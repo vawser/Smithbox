@@ -433,17 +433,16 @@ public class MapData : IDisposable
 
     public void UpdateMapObjectName(string mapID, string mapObjectKey, string mapObjectName)
     {
-        var srcDir = Path.Combine(ParamDebugTools.ProjectFolder,
-            "src", "Smithbox.Data", "Assets", "MSB",
-            ProjectUtils.GetGameDirectory(Project), "Map Object Names");
-
         var projDir = Path.Combine(Project.Descriptor.ProjectPath, ".smithbox", "Project", "Map Object Names");
 
         var targetDir = projDir;
 
-        if(CFG.Current.Developer.Developer_Enable_Tools)
+        // Developer tools write the bundled names in the Smithbox checkout instead (the project's when cancelled)
+        if (CFG.Current.Developer.Developer_Enable_Tools && ParamDebugTools.PickSmithboxRepo() is { } repo)
         {
-            targetDir = srcDir;
+            targetDir = Path.Combine(repo,
+                "src", "Smithbox.Data", "Assets", "MSB",
+                ProjectUtils.GetGameDirectory(Project), "Map Object Names");
         }
 
         if(!Directory.Exists(targetDir))

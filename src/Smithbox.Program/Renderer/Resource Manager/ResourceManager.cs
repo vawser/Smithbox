@@ -48,7 +48,6 @@ public static class ResourceManager
         public int Passes;
     }
 
-    public static bool _scheduleWorldMapLoad;
     public static bool _scheduleCompassLoad;
 
     /// <summary>
@@ -271,10 +270,6 @@ public static class ResourceManager
         }, TaskScheduler.Default);
     }
 
-    public static void ScheduleWorldMapRefresh()
-    {
-        _scheduleWorldMapLoad = true;
-    }
     public static void ScheduleCompassRefresh()
     {
         _scheduleCompassLoad = true;
@@ -354,12 +349,6 @@ public static class ResourceManager
             }
 
             RunMissingTextureLoad();
-
-            if (_scheduleWorldMapLoad)
-            {
-                _scheduleWorldMapLoad = false;
-                ResourceFallbacks.LoadWorldMapTextures(DefaultPool);
-            }
 
             if (_scheduleCompassLoad)
             {

@@ -133,10 +133,6 @@
       "Text": "正在加载附加纹理"
     },
     {
-      "Key": "REND_Job_World_Map_Textures",
-      "Text": "正在加载世界地图纹理"
-    },
-    {
       "Key": "REND_FlverResource_Load_Failed",
       "Text": "FlverResource：加载 {0} 失败"
     },

@@ -500,7 +500,7 @@ public class Param : SoulsFile<Param>
         // If a row size is already read it must match our computed row size
         else if (byteOffset != RowSize)
         {
-            //GenerateBaseParamDefFile(def, RowSize, fileName);
+            //GenerateBaseParamDefFile(def, RowSize, fileName, outputFolder);
 
             throw new Exception($@"Row size paramdef mismatch for {ParamType} - byteOffset:{byteOffset} - rowSize:{RowSize}");
         }
@@ -510,7 +510,11 @@ public class Param : SoulsFile<Param>
 
     private static List<string> WrittenParamTypes = new();
 
-    public static void GenerateBaseParamDefFile(PARAMDEF def, int rowSize, string fileName)
+    /// <summary>
+    /// Writes a placeholder paramdef XML (unkXX fields sized to the row) for a param whose def doesn't match.
+    /// Debugging aid; the caller chooses the output folder.
+    /// </summary>
+    public static void GenerateBaseParamDefFile(PARAMDEF def, int rowSize, string fileName, string outputFolder)
     {
         var paramType = $"{def.ParamType}";
 
@@ -554,7 +558,7 @@ public class Param : SoulsFile<Param>
         fileText.AppendLine($"  </Fields>");
         fileText.AppendLine($"</PARAMDEF>");
 
-        var outputPath = $"C:\\Users\\benja\\Programming\\C#\\Smithbox\\src\\Smithbox.Data\\Assets\\PARAM\\DB_NT\\Defs\\{fileName}.xml";
+        var outputPath = Path.Combine(outputFolder, $"{fileName}.xml");
         File.WriteAllText(outputPath, fileText.ToString());
 
         WrittenParamTypes.Add(paramType);

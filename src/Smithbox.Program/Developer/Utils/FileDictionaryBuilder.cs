@@ -11,7 +11,10 @@ public static class FileDictionaryBuilder
 {
     public static void BuildFileDictionary()
     {
-        var baseDir = @"G:\Game Data Repository\Duskbloods\0400d1d02399a000-BebTjl\base\romfs";
+        // The game's root folder, holding its files unpacked
+        var baseDir = DeveloperFolders.Pick("DEV_Folder_File_Dictionary_Source");
+        if (baseDir == null)
+            return;
 
         var fileDictionary = new FileDictionary { Entries = new() };
 
@@ -55,9 +58,11 @@ public static class FileDictionaryBuilder
         };
         var json = JsonSerializer.Serialize(fileDictionary, typeof(FileDictionary), options);
 
-        var outputDir = @"C:\Users\benja\Programming\C#\Smithbox\src\Smithbox.Data\Assets\File Dictionaries\new_dict.json";
+        var outputDir = DeveloperFolders.Pick("DEV_Folder_File_Dictionary_Output");
+        if (outputDir == null)
+            return;
 
-        File.WriteAllText(outputDir, json);
+        File.WriteAllText(Path.Combine(outputDir, "new_dict.json"), json);
     }
 
     public static string NormalizePath(string path)

@@ -9,7 +9,11 @@ namespace StudioCore.Editors.ParamEditor;
 
 public static class ParamDebugTools
 {
-    public static string ProjectFolder = @"C:\Users\benja\Programming\C#\Smithbox";
+    /// <summary>
+    /// The Smithbox source checkout (holding src/Smithbox.Data), for developer tools that write the bundled data.
+    /// Picked once per session; null if cancelled.
+    /// </summary>
+    public static string PickSmithboxRepo() => StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Smithbox_Repo");
 
     public static void DisplayQuickTableNameExport(ParamEditorScreen editor, ProjectEntry project)
     {
@@ -17,9 +21,9 @@ public static class ParamDebugTools
 
         ImGui.SameLine();
 
-        if (ImGui.Button($"{Icons.Copyright}##tableNameExport"))
+        if (ImGui.Button($"{Icons.Copyright}##tableNameExport") && PickSmithboxRepo() is { } repo)
         {
-            var dir = Path.Combine(ProjectFolder,
+            var dir = Path.Combine(repo,
                 "src", "Smithbox.Data", "Assets", "PARAM",
                 ProjectUtils.GetGameDirectory(project), "Param Table Names", "English");
 
@@ -41,9 +45,9 @@ public static class ParamDebugTools
 
         ImGui.SameLine();
 
-        if (ImGui.Button($"{Icons.Copyright}"))
+        if (ImGui.Button($"{Icons.Copyright}") && PickSmithboxRepo() is { } repo)
         {
-            var dir = Path.Combine(ProjectFolder,
+            var dir = Path.Combine(repo,
                 "src", "Smithbox.Data", "Assets", "PARAM",
                 ProjectUtils.GetGameDirectory(project), "Param Row Names", "English");
 

@@ -853,7 +853,11 @@ public class ProjectEnumMenu
     {
         var curProject = Smithbox.Orchestrator.SelectedProject;
 
-        var dir = Path.Combine(ParamDebugTools.ProjectFolder,
+        var repo = ParamDebugTools.PickSmithboxRepo();
+        if (repo == null)
+            return;
+
+        var dir = Path.Combine(repo,
             "src", "Smithbox.Data", "Assets", "PARAM",
             ProjectUtils.GetGameDirectory(curProject), "Param Enums");
 

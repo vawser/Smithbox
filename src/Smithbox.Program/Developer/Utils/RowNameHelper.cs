@@ -12,7 +12,14 @@ public static class RowNameHelper
 {
     public static void TranslateFromCsvToJson()
     {
-        var csvSrc = @"C:\Users\benja\Programming\Dump\gameparam_dlc02";
+        // A folder of param CSV exports (ID, name) in, row name JSON out
+        var csvSrc = DeveloperFolders.Pick("DEV_Folder_Row_Name_Csv_Source");
+        if (csvSrc == null)
+            return;
+
+        var outputFolder = DeveloperFolders.Pick("DEV_Folder_Row_Name_Output");
+        if (outputFolder == null)
+            return;
 
         foreach(var file in Directory.EnumerateFiles(csvSrc))
         {
@@ -61,9 +68,7 @@ public static class RowNameHelper
                 };
                 var json = JsonSerializer.Serialize(newRowNameEntry, typeof(RowNameParam), options);
 
-                var outputDir = $@"C:\Users\benja\Programming\C#\Smithbox\src\Smithbox.Data\Assets\PARAM\ER\Param Row Names\English (Machine Translated)\{filename}.json";
-
-                File.WriteAllText(outputDir, json);
+                File.WriteAllText(Path.Combine(outputFolder, $"{filename}.json"), json);
             }
             catch (Exception)
             {

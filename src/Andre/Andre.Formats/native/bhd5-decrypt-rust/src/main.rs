@@ -12,8 +12,9 @@ RYh0r1Q950xc2qSNloNsjpDoSKoYN0T7u5rnMn/4mtclnWPVRWU940zr1rymv4Jc
 3umNf6cT1XqrS1gSaK1JWZfsSeD6Dwk3uvquvfY6YlGRygIlVEMAvKrDRMHylsLt
 qqhYkZNXMdy0NXopf1rEHKy9poaHEmJldwIFAP////8=
 -----END RSA PUBLIC KEY-----"#;
-    let filename = r#"C:\SteamLibrary\steamapps\common\Elden Ring\Game\data2.bhd"#;
-    let mut f = File::open(filename).unwrap();
+    // Usage: bhd5-decrypt-rust <path to an ER .bhd, e.g. Game\data2.bhd>
+    let filename = std::env::args().nth(1).expect("usage: bhd5-decrypt-rust <path to .bhd>");
+    let mut f = File::open(&filename).unwrap();
     let mut ans = vec!();
     let bytes = f.read_to_end(&mut ans).unwrap();
     println!("{}", bytes);

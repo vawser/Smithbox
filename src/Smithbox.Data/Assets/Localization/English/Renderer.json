@@ -153,10 +153,6 @@
       "Text": "Additional Textures"
     },
     {
-      "Key": "REND_Job_World_Map_Textures",
-      "Text": "World Map Textures"
-    },
-    {
       "Key": "REND_Job_Compass_Textures",
       "Text": "Compass Textures"
     },

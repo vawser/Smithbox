@@ -51,7 +51,11 @@ public static class HavokAliasGenerator
 
     public static void GenerateHavokObjectName(ProjectEntry project, HavokCategoryMode category, FileDictionaryEntry binderEntry, string filePath, string havokObjectID, string groupName)
     {
-        var srcDir = Path.Combine(ParamDebugTools.ProjectFolder,
+        var repo = ParamDebugTools.PickSmithboxRepo();
+        if (repo == null)
+            return;
+
+        var srcDir = Path.Combine(repo,
             "src", "Smithbox.Data", "Assets", "HAVOK", "Aliases",
             ProjectUtils.GetGameDirectory(project));
 

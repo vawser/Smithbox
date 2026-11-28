@@ -447,6 +447,70 @@
     {
       "Key": "DEV_Param_Export_Row_Names_TT",
       "Text": "Export the row names of the current param to the Smithbox.Data folder."
+    },
+    {
+      "Key": "DEV_Folder_Pick_Log",
+      "Text": "Select a folder: {0}"
+    },
+    {
+      "Key": "DEV_Folder_Pick_Cancelled",
+      "Text": "No folder selected ({0}), so nothing was done."
+    },
+    {
+      "Key": "DEV_Folder_Smithbox_Repo",
+      "Text": "the Smithbox source checkout (the folder holding src\\Smithbox.Data)"
+    },
+    {
+      "Key": "DEV_Folder_Havok_Behbnd",
+      "Text": "the folder holding c0000.behbnd.dcx (new_c0000.behbnd.dcx is written beside it)"
+    },
+    {
+      "Key": "DEV_Folder_Gparam_Annotations",
+      "Text": "the output folder for the GPARAM annotation files"
+    },
+    {
+      "Key": "DEV_Folder_DS2_Menu",
+      "Text": "the DS2 Scholar of the First Sin Game\\menu folder"
+    },
+    {
+      "Key": "DEV_Folder_Param_Annotations",
+      "Text": "the output folder for param annotations (a subfolder per game is made in it)"
+    },
+    {
+      "Key": "DEV_Folder_Param_Meta",
+      "Text": "the output folder for param meta, layouts and enums (a subfolder per game is made in it)"
+    },
+    {
+      "Key": "DEV_Folder_File_Dictionary_Source",
+      "Text": "the unpacked game folder to build the file dictionary from"
+    },
+    {
+      "Key": "DEV_Folder_File_Dictionary_Output",
+      "Text": "the output folder for new_dict.json"
+    },
+    {
+      "Key": "DEV_Folder_ParamDef_Output",
+      "Text": "the output folder for the paramdef XML files"
+    },
+    {
+      "Key": "DEV_Folder_ParamDef_Binary_Source",
+      "Text": "the folder of unpacked binary PARAMDEF files to convert"
+    },
+    {
+      "Key": "DEV_Folder_Row_Name_Csv_Source",
+      "Text": "the folder of param CSV exports (ID, name) to convert to row names"
+    },
+    {
+      "Key": "DEV_Folder_Row_Name_Output",
+      "Text": "the output folder for the row name JSON files"
+    },
+    {
+      "Key": "DEV_Folder_Thumbnail_Output",
+      "Text": "the MSB assets folder (src\\Smithbox.Data\\Assets\\MSB); thumbnails go in <game>\\Thumbnails under it"
+    },
+    {
+      "Key": "DEV_Folder_DS3_Mapstudio",
+      "Text": "a DS3 project's map\\mapstudio folder"
     }
   ]
 }

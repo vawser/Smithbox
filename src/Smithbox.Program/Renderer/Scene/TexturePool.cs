@@ -856,12 +856,6 @@ public class TexturePool
                     checkPow = false;
                 }
 
-                // Ignore the World Map textures
-                if (WorldMapTool.TextureExlusions.Contains(tex.Name))
-                {
-                    checkPow = false;
-                }
-
                 if (tex.Name.Contains("compass"))
                 {
                     checkPow = false;

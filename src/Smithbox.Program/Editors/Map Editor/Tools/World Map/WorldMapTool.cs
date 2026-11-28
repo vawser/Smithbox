@@ -14,7 +14,7 @@ namespace StudioCore.Editors.MapEditor;
 /// The Map Information window: the world map with the map tiles over it (World Map mode), and the editor for the
 /// ER mapinfotexbnd layers (Map Information Editor mode). See Claude/Documentation/Map Editor.md (World map).
 /// </summary>
-public class WorldMapTool : IResourceEventListener
+public class WorldMapTool
 {
     public enum WorldMapMode
     {
@@ -38,7 +38,7 @@ public class WorldMapTool : IResourceEventListener
 
     public MapInfoEditor MapInfo { get; }
 
-    /// <summary>The game's map tiles (ER, NR); null for games still using the bundled image</summary>
+    /// <summary>The game's map tiles (ER, NR); null for other games, which have no world map</summary>
     private readonly WorldMapTileSet GameTiles;
 
     /// <summary>
@@ -94,18 +94,6 @@ public class WorldMapTool : IResourceEventListener
     /// <summary>Centre the map on the next draw (first show, reset, map source change)</summary>
     private bool _centerPending = true;
 
-    public static List<string> TextureExlusions = new List<string>()
-    {
-        "world_map_vanilla",
-        "world_map_sote",
-        "world_map_limveld",
-        "world_map_limveld_mountaintops",
-        "world_map_limveld_crater",
-        "world_map_limveld_rotted_woods",
-        "world_map_limveld_noklateo",
-        "world_map_forsaken_hollows"
-    };
-
     public WorldMapTool(MapEditorView view, ProjectEntry project)
     {
         View = view;
@@ -123,7 +111,7 @@ public class WorldMapTool : IResourceEventListener
             ResetView();
         };
 
-        // ER draws the game's own map tiles (GameTiles), so it needs no bundled image
+        // ER and NR draw the game's own map tiles (GameTiles), read from the project's menu folder
         if (View.Project.Descriptor.ProjectType is ProjectType.ER)
         {
             CurrentMapSource = WorldMapImageSource.LandsBetween;
@@ -132,10 +120,6 @@ public class WorldMapTool : IResourceEventListener
         if (View.Project.Descriptor.ProjectType is ProjectType.NR)
         {
             CurrentMapSource = WorldMapImageSource.Limveld;
-
-            // NR also draws the game's own tiles; the bundled images are only a fallback
-            if (GameTiles == null)
-                RegisterWorldMapListeners();
         }
     }
 
@@ -453,20 +437,14 @@ public class WorldMapTool : IResourceEventListener
 
         var gameMap = GameMapOf(CurrentMapSource);
         var useGameTiles = GameTiles != null && gameMap != null;
-        TextureResource texRes = null;
 
-        // Map size in image units: L0 map pixels for the game's tiles, texels for a bundled image
-        Vector2 imageSize;
+        // Map size in image units: L0 map pixels of the game's tiles
+        var imageSize = Vector2.Zero;
 
         if (useGameTiles)
         {
             GameTiles.EnsureLoading();
             imageSize = new Vector2(GameTiles.ImageSize);
-        }
-        else
-        {
-            texRes = GetImageTextureHandle(GetImagePath())?.Get();
-            imageSize = texRes != null ? GetImageSize(texRes, false) : Vector2.Zero;
         }
 
         // Pan and zoom first
@@ -509,10 +487,6 @@ public class WorldMapTool : IResourceEventListener
                     : LOC.Get("MAP_WorldMapTiles_Loading");
                 drawList.AddText(canvasMin + new Vector2(12, 12) * DPI.UIScale(), ImGui.GetColorU32(ImGuiCol.Text), status);
             }
-        }
-        else if (texRes != null)
-        {
-            drawList.AddImage(new ImTextureID(texRes.GPUTexture.TexHandle), ImageMin, ImageMin + MapTextureSize);
         }
 
         if (editorMode)
@@ -640,22 +614,6 @@ public class WorldMapTool : IResourceEventListener
             canvasSize - new Vector2(margin, margin));
     }
 
-    private string GetImagePath()
-    {
-        return CurrentMapSource switch
-        {
-            WorldMapImageSource.LandsBetween => "smithbox/world_map/world_map_vanilla",
-            WorldMapImageSource.ShadowOfTheErdtree => "smithbox/world_map/world_map_sote",
-            WorldMapImageSource.Limveld => "smithbox/world_map/world_map_limveld",
-            WorldMapImageSource.Limveld_Mountaintops => "smithbox/world_map/world_map_limveld_mountaintops",
-            WorldMapImageSource.Limveld_Crater => "smithbox/world_map/world_map_limveld_crater",
-            WorldMapImageSource.Limveld_Rotted_Woods => "smithbox/world_map/world_map_limveld_rotted_woods",
-            WorldMapImageSource.Limveld_Noklateo => "smithbox/world_map/world_map_limveld_noklateo",
-            WorldMapImageSource.Forsaken_Hollows => "smithbox/world_map/world_map_forsaken_hollows",
-            _ => ""
-        };
-    }
-
     /// <summary>The layout of the map information area (m60 or m61)</summary>
     private WorldMapLayout GetLayout(string area)
     {
@@ -720,33 +678,6 @@ public class WorldMapTool : IResourceEventListener
     private bool IsMapLoaded(string mapId)
     {
         return View.Selection.GetMapContainerFromMapID(mapId) is { LoadState: MapContentLoadState.Loaded };
-    }
-
-    private void RegisterWorldMapListeners()
-    {
-        if (Project.Descriptor.ProjectType is ProjectType.ER)
-        {
-            ResourceManager.DefaultPool.AddListener<TextureResource>("smithbox/world_map/world_map_vanilla", this, AccessLevel.AccessGPUOptimizedOnly);
-
-            ResourceManager.DefaultPool.AddListener<TextureResource>("smithbox/world_map/world_map_sote", this, AccessLevel.AccessGPUOptimizedOnly);
-        }
-
-        if (Project.Descriptor.ProjectType is ProjectType.NR)
-        {
-            ResourceManager.DefaultPool.AddListener<TextureResource>("smithbox/world_map/world_map_limveld", this, AccessLevel.AccessGPUOptimizedOnly);
-
-            ResourceManager.DefaultPool.AddListener<TextureResource>("smithbox/world_map/world_map_limveld_mountaintops", this, AccessLevel.AccessGPUOptimizedOnly);
-
-            ResourceManager.DefaultPool.AddListener<TextureResource>("smithbox/world_map/world_map_limveld_crater", this, AccessLevel.AccessGPUOptimizedOnly);
-
-            ResourceManager.DefaultPool.AddListener<TextureResource>("smithbox/world_map/world_map_limveld_rotted_woods", this, AccessLevel.AccessGPUOptimizedOnly);
-
-            ResourceManager.DefaultPool.AddListener<TextureResource>("smithbox/world_map/world_map_limveld_noklateo", this, AccessLevel.AccessGPUOptimizedOnly);
-
-            ResourceManager.DefaultPool.AddListener<TextureResource>("smithbox/world_map/world_map_forsaken_hollows", this, AccessLevel.AccessGPUOptimizedOnly);
-        }
-
-        View.Universe.ScheduleWorldMapRefresh();
     }
 
     private void GenerateWorldMapLayout_Vanilla()
@@ -855,47 +786,6 @@ public class WorldMapTool : IResourceEventListener
         }
 
         return matches;
-    }
-
-    public void OnResourceLoaded(IResourceHandle handle, int tag)
-    {
-    }
-
-    public void OnResourceUnloaded(IResourceHandle handle, int tag)
-    {
-    }
-
-    private Vector2 GetImageSize(TextureResource texRes, bool includeZoomFactor)
-    {
-        Vector2 size = new Vector2(0, 0);
-
-        if (texRes.GPUTexture != null)
-        {
-            var Width = texRes.GPUTexture.Width;
-            var Height = texRes.GPUTexture.Height;
-
-            if (Height != 0 && Width != 0)
-            {
-                if (includeZoomFactor)
-                {
-                    size = new Vector2(Width * MapZoomFactor.X, Height * MapZoomFactor.Y);
-                }
-                else
-                {
-                    size = new Vector2(Width, Height);
-                }
-            }
-        }
-
-        return size;
-    }
-
-    /// <summary>
-    ///     The world map textures are found by name (the last part of the path is the name).
-    /// </summary>
-    public ResourceHandle<TextureResource> GetImageTextureHandle(string path)
-    {
-        return ResourceManager.DefaultPool.TryFind<TextureResource>(path, out var handle) ? handle : null;
     }
 
     /// <summary>

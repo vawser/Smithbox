@@ -56,7 +56,10 @@ public static class MapScratchpadUtil
 
     public static void Process()
     {
-        var mapDir = @"G:\Modding\Dark Souls III\Projects\Cinders-Reforged\map\mapstudio";
+        // A DS3 project's map/mapstudio folder
+        var mapDir = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_DS3_Mapstudio");
+        if (mapDir == null)
+            return;
 
         foreach(var file in Directory.EnumerateFiles(mapDir))
         {

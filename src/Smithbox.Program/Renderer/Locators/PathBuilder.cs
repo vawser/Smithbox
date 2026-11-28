@@ -673,40 +673,6 @@ public class PathBuilder
     }
 
     /// <summary>
-    /// Used to the external assets Smithbox loads in (i.e. the world map TPFs)
-    /// </summary>
-    /// <param name="project"></param>
-    /// <param name="virtPath"></param>
-    /// <returns></returns>
-    public static string GetAbsolutePath(ProjectEntry project, string virtPath)
-    {
-        var absPath = "";
-
-        var p = virtPath.Split('/');
-        var i = 0;
-
-        // --- SMITHBOX ---
-        // Used for designed TPF elements that are tend rendered as images within Smithbox
-        // i.e. the world maps
-        if (p[i].Equals("smithbox"))
-        {
-            i++;
-
-            var containerName = p[i];
-
-            if (p[i] == "world_map")
-            {
-                absPath = Path.Combine(
-                    AppContext.BaseDirectory, "Assets", "MSB", ProjectUtils.GetGameDirectory(project.Descriptor.ProjectType),
-                    "Maps", $"{containerName}.tpf.dcx");
-            }
-
-        }
-
-        return absPath;
-    }
-
-    /// <summary>
     /// Demon's Souls keeps most files as both X and X.dcx with the same data. The .dcx is the one the file lists keep
     /// and saves write (mirrored to X), so it is read wherever it exists; a file that is only uncompressed is read as is.
     /// </summary>

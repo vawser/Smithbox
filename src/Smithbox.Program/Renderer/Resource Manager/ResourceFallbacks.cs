@@ -298,23 +298,6 @@ internal static class ResourceFallbacks
     }
 
     /// <summary>
-    ///     Loads the world map textures that ship with Smithbox
-    /// </summary>
-    public static void LoadWorldMapTextures(ResourcePool pool)
-    {
-        ProjectEntry? project = Smithbox.Orchestrator.SelectedProject;
-        // ER's world map is built from the game's own map tiles (WorldMapTileSet), so only the others use the bundled image
-        if (project == null || project.Descriptor.ProjectType is not (ProjectType.NR
-                or ProjectType.DB_NT
-                or ProjectType.DB))
-        {
-            return;
-        }
-
-        LoadSmithboxTextures(pool, project, "smithbox/world_map", LOC.Get("REND_Job_World_Map_Textures"));
-    }
-
-    /// <summary>
     ///     Loads the compass texture that ships with Smithbox. It is a loose DDS in the Assets folder, read directly so
     ///     that no Oodle (DCX_KRAK) is needed: the texture is wrapped in an uncompressed in-memory TPF for the pool.
     /// </summary>
@@ -347,16 +330,6 @@ internal static class ResourceFallbacks
             new LoadOptions { Types = ResourceType.Texture, JobName = LOC.Get("REND_Job_Compass_Textures") });
     }
 
-    private static void LoadSmithboxTextures(ResourcePool pool, ProjectEntry project, string virtualPath, string jobName)
-    {
-        var absPath = PathBuilder.GetAbsolutePath(project, virtualPath);
-        if (absPath == null || !File.Exists(absPath) || pool.IsContainerLoaded(absPath))
-        {
-            return;
-        }
-
-        pool.LoadExternalContainer(absPath, new LoadOptions { Types = ResourceType.Texture, JobName = jobName });
-    }
 
     /// <summary>
     ///     Asks the container a virtual path names for a texture, if the container exists. True when it does and it

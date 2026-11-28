@@ -108,7 +108,9 @@ public static class GparamExtraction
             }
         }
 
-        var outputDir = @"C:\Users\benja\Programming\C#\Smithbox\src\Smithbox.Data\Assets\GPARAM\temp";
+        var outputDir = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Gparam_Annotations");
+        if (outputDir == null)
+            return;
 
         var options = new JsonSerializerOptions
         {

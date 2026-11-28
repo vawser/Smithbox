@@ -121,17 +121,16 @@ public class HavokData : IDisposable
 
     public void UpdateHavokObjectName(HavokCategoryMode category, FileDictionaryEntry binderEntry, string filePath, string havokObjectID, string havokObjectName)
     {
-        var srcDir = Path.Combine(ParamDebugTools.ProjectFolder,
-            "src", "Smithbox.Data", "Assets", "HAVOK", "Aliases",
-            ProjectUtils.GetGameDirectory(Project));
-
         var projDir = Path.Combine(Project.Descriptor.ProjectPath, ".smithbox", "Project", "HAVOK", "Aliases");
 
         var targetDir = projDir;
 
-        if (CFG.Current.Developer.Developer_Enable_Tools)
+        // Developer tools write the bundled aliases in the Smithbox checkout instead (the project's when cancelled)
+        if (CFG.Current.Developer.Developer_Enable_Tools && ParamDebugTools.PickSmithboxRepo() is { } repo)
         {
-            targetDir = srcDir;
+            targetDir = Path.Combine(repo,
+                "src", "Smithbox.Data", "Assets", "HAVOK", "Aliases",
+                ProjectUtils.GetGameDirectory(Project));
         }
 
         if (!Directory.Exists(targetDir))

@@ -21,6 +21,10 @@ public static class IconLayouts
 
     public static void GenerateIconLayouts_DS2()
     {
+        // Asked once here; TraverseDS2Icons reuses the answer
+        if (DeveloperFolders.Pick("DEV_Folder_DS2_Menu") == null)
+            return;
+
         TraverseDS2Icons("tex\\icon", "ic_", "/menu/tex/icon", 128, 256, "Item", true);
 
         TraverseDS2Icons("tex\\icon\\bonfire_area", "ic_area_", "/menu/tex/icon/bonfire_area", 256, 128, "Bonfire Area");
@@ -41,7 +45,11 @@ public static class IconLayouts
 
     public static void TraverseDS2Icons(string path, string prefix, string imagePath, int width, int height, string type, bool special = false)
     {
-        var searchPath = $"F:\\SteamLibrary\\steamapps\\common\\Dark Souls II Scholar of the First Sin\\Game\\menu\\{path}";
+        var menuFolder = DeveloperFolders.Pick("DEV_Folder_DS2_Menu");
+        if (menuFolder == null)
+            return;
+
+        var searchPath = Path.Combine(menuFolder, path);
 
         foreach (var file in Directory.EnumerateFiles(searchPath))
         {

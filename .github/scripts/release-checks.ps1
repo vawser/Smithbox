@@ -73,6 +73,8 @@ $tracked = (git -c core.quotepath=off ls-files -z) -split "`0" | Where-Object { 
 
 foreach ($path in $tracked) {
     if (Test-Allowed $path) { continue }
+    # Deleted in the working tree but not committed yet: already dealt with (in CI the tree is a clean checkout)
+    if (-not (Test-Path -LiteralPath $path)) { continue }
 
     $name = Split-Path $path -Leaf
 
@@ -86,6 +88,8 @@ foreach ($path in $tracked) {
 
 foreach ($path in $tracked) {
     if (Test-Allowed $path) { continue }
+    # This script names the patterns it looks for
+    if ($path -eq '.github/scripts/release-checks.ps1') { continue }
     if ($sourceExtensions -notcontains [System.IO.Path]::GetExtension($path).ToLowerInvariant()) { continue }
     if (-not (Test-Path -LiteralPath $path)) { continue }
     if ((Get-Item -LiteralPath $path).Length -gt $maxScanBytes) { continue }

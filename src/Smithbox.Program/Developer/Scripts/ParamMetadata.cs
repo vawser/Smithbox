@@ -28,7 +28,11 @@ public static class ParamMetadata
 
         var type = ProjectUtils.GetGameDirectory(curProject.Descriptor.ProjectType);
 
-        var outputFolder = $@"C:\Users\benja\Programming\Reference\Annotations\{type}";
+        var annotationsRoot = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Param_Annotations");
+        if (annotationsRoot == null)
+            return;
+
+        var outputFolder = Path.Combine(annotationsRoot, type);
 
         if (!Directory.Exists(outputFolder))
         {
@@ -74,7 +78,11 @@ public static class ParamMetadata
 
         var type = ProjectUtils.GetGameDirectory(curProject.Descriptor.ProjectType);
 
-        var outputFolder = $@"C:\Users\benja\Programming\Reference\Annotations\{type}";
+        var annotationsRoot = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Param_Annotations");
+        if (annotationsRoot == null)
+            return;
+
+        var outputFolder = Path.Combine(annotationsRoot, type);
 
         if (!Directory.Exists(outputFolder))
         {
@@ -139,7 +147,11 @@ public static class ParamMetadata
 
         var type = ProjectUtils.GetGameDirectory(curProject.Descriptor.ProjectType);
 
-        var outputFolder = $@"C:\Users\benja\Programming\Reference\Meta\{type}";
+        var metaRoot = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Param_Meta");
+        if (metaRoot == null)
+            return;
+
+        var outputFolder = Path.Combine(metaRoot, type);
 
         if (!Directory.Exists(outputFolder))
         {
@@ -218,7 +230,11 @@ public static class ParamMetadata
 
         var type = ProjectUtils.GetGameDirectory(curProject.Descriptor.ProjectType);
 
-        var outputFolder = $@"C:\Users\benja\Programming\Reference\Meta\{type}";
+        var metaRoot = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Param_Meta");
+        if (metaRoot == null)
+            return;
+
+        var outputFolder = Path.Combine(metaRoot, type);
 
 
         if (!Directory.Exists(outputFolder))
@@ -267,7 +283,11 @@ public static class ParamMetadata
 
         var type = ProjectUtils.GetGameDirectory(curProject.Descriptor.ProjectType);
 
-        var outputFolder = $@"C:\Users\benja\Programming\Reference\Meta\{type}";
+        var metaRoot = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Param_Meta");
+        if (metaRoot == null)
+            return;
+
+        var outputFolder = Path.Combine(metaRoot, type);
 
         if (!Directory.Exists(outputFolder))
         {

@@ -28,8 +28,13 @@ public static class DS3_HavokVariable_Util
     public static HavokPropertyCache HavokPropertyCache = new();
     public static void Process()
     {
-        var filePath = @"C:\Users\benja\Programming\Dump\c0000.behbnd.dcx";
-        var writefilePath = @"C:\Users\benja\Programming\Dump\new_c0000.behbnd.dcx";
+        // Reads c0000.behbnd.dcx from the picked folder and writes new_c0000.behbnd.dcx beside it
+        var folder = StudioCore.Application.DeveloperFolders.Pick("DEV_Folder_Havok_Behbnd");
+        if (folder == null)
+            return;
+
+        var filePath = Path.Combine(folder, "c0000.behbnd.dcx");
+        var writefilePath = Path.Combine(folder, "new_c0000.behbnd.dcx");
         var internalPath = @"N:\FDP\data\INTERROOT_win64\Action\c0000\Export\Behaviors\c0000.hkx";
         // Load
         var fileData = File.ReadAllBytes(filePath);

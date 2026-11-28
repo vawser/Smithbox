@@ -120,7 +120,8 @@ public class WorldMapLayoutGenerator
 
     public string _folderPath = "";
 
-    public string exportPath = $"F:\\SteamLibrary\\steamapps\\common\\ELDEN RING\\Game\\layout_export.txt";
+    /// <summary>The export file in the chosen folder (typed or picked)</summary>
+    private string exportPath => Path.Combine(_folderPath, "layout_export.txt");
 
     public bool GenerateDLC = false;
 
@@ -168,12 +169,18 @@ public class WorldMapLayoutGenerator
         if (result)
         {
             _folderPath = newFolderPath;
-            exportPath = $"{_folderPath}//layout_export.txt";
         }
     }
 
     public void GenerateMap()
     {
+        // No folder yet: ask for one rather than writing somewhere unexpected
+        if (string.IsNullOrWhiteSpace(_folderPath))
+            SetExportDirectory();
+
+        if (string.IsNullOrWhiteSpace(_folderPath))
+            return;
+
         if (GenerateDLC)
         {
             CalcSOTEWorldMapLayout();

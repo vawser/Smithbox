@@ -22,8 +22,11 @@ public static class ParamDefHelper
         fileText.AppendLine($"  </Fields>");
         fileText.AppendLine($"</PARAMDEF>");
 
-        var outputPath = $"C:\\Users\\benja\\Programming\\C#\\Smithbox\\src\\Smithbox.Data\\Assets\\PARAM\\DB\\Defs\\{filename}.xml";
-        File.WriteAllText(outputPath, fileText.ToString());
+        var defsFolder = DeveloperFolders.Pick("DEV_Folder_ParamDef_Output");
+        if (defsFolder == null)
+            return;
+
+        File.WriteAllText(Path.Combine(defsFolder, $"{filename}.xml"), fileText.ToString());
     }
 
     private static List<string> WrittenParamTypes = new();
@@ -72,8 +75,11 @@ public static class ParamDefHelper
         fileText.AppendLine($"  </Fields>");
         fileText.AppendLine($"</PARAMDEF>");
 
-        var outputPath = $"C:\\Users\\benja\\Programming\\C#\\Smithbox\\src\\Smithbox.Data\\Assets\\PARAM\\DB\\Defs\\{fileName}.xml";
-        File.WriteAllText(outputPath, fileText.ToString());
+        var defsFolder = DeveloperFolders.Pick("DEV_Folder_ParamDef_Output");
+        if (defsFolder == null)
+            return;
+
+        File.WriteAllText(Path.Combine(defsFolder, $"{fileName}.xml"), fileText.ToString());
 
         WrittenParamTypes.Add(paramType);
     }
@@ -96,9 +102,15 @@ public static class ParamDefHelper
 
     public static void ConvertPARAMDEFtoXML()
     {
-        var srcDir = @"C:\Users\benja\Programming\Dump\er_switch\paramdef\paramdef-paramdefbnd-dcx";
-        var outputDir = @"C:\Users\benja\Programming\Dump\er_switch\paramdef\output";
-        
+        // A folder of unpacked binary PARAMDEF files in, XML paramdefs out
+        var srcDir = DeveloperFolders.Pick("DEV_Folder_ParamDef_Binary_Source");
+        if (srcDir == null)
+            return;
+
+        var outputDir = DeveloperFolders.Pick("DEV_Folder_ParamDef_Output");
+        if (outputDir == null)
+            return;
+
         foreach(var file in Directory.EnumerateFiles(srcDir))
         {
             var filename = Path.GetFileNameWithoutExtension(file);

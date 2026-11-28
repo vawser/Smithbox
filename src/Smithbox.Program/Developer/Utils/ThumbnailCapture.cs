@@ -13,12 +13,16 @@ namespace StudioCore.Application;
 
 public static class ThumbnailCapture
 {
-    private static string SaveDir = @"C:\Users\benja\Programming\C#\Smithbox\src\Smithbox.Data\Assets\MSB";
-
     public static void CaptureThumbnail(ModelEditorView view, string modelName)
     {
+        // The MSB assets folder (Smithbox.Data/Assets/MSB); thumbnails go in <game>/Thumbnails under it. Asked once
+        // per session, as this runs per model.
+        var msbAssetsFolder = DeveloperFolders.Pick("DEV_Folder_Thumbnail_Output");
+        if (msbAssetsFolder == null)
+            return;
+
         var curProject = view.Project;
-        var saveDir = Path.Join(SaveDir, ProjectUtils.GetGameDirectory(curProject), "Thumbnails");
+        var saveDir = Path.Join(msbAssetsFolder, ProjectUtils.GetGameDirectory(curProject), "Thumbnails");
 
         if(!Directory.Exists(saveDir))
         {

@@ -1559,11 +1559,6 @@ public class MapUniverse : IUniverse
     {
         ResourceManager.SchedulePostTextureRefresh();
     }
-
-    public void ScheduleWorldMapRefresh()
-    {
-        ResourceManager.ScheduleWorldMapRefresh();
-    }
 }
 
 [JsonSourceGenerationOptions(WriteIndented = true,
