@@ -95,56 +95,6 @@ You can then push your changes to the remote repository like so:
 Go to the main Smithbox repository and click Pull Requests, and then click the New pull request button, and select your branch.
 </details>
 
-# Translation
-Smithbox now supports translations for param meta data (such as row names, field names and descriptions, etc).
-
-To add support for a new language (such as Chinese), you need to do the following:
-
-## Add the Language
-Edit the *Annotation Languages.json*, adding a new entry like so:
-
-`{
-    "Name": "Chinese",
-    "Folder": "Chinese"
-}`
-
-If you are adding new row names, you also need to edit the *Row Import Languages.json*, including the same entry as above.
-
-## Discrete Translation
-### Row Names
-The row name metadata can be found in *Assets/PARAM/<project type>/Param Row Names/<language>*. 
-
-If you are adding a new language, you will need to create a new folder here with the name you defined in the JSON above. 
-
-You can then add JSON files that define the row name data. I recommend copying over the existing English ones into your new folder and then editing them.
-
-### Param Annotations
-The same applies for field annotations, except they are in the *Param Annotations* folder.
-
-### Table Names
-The same applies for Table Names, except they are in the *Param Table Names* folder.
-
-## Embedded Translation
-### Enums
-Enum metadata supports multiple languages too. You can open a enum JSON and add a new entry to the Names list, like so:
-
-`{
-          "Language": "English",
-          "Text": "Point"
-        }`
-
-The language string needs to be the same as the string you defined for the Name property in the *Annotation Languages.json* file.
-
-### Param Categories
-The same applies for Param Categories, except they are in the *Param Categories* folder.
-
-### Field Layouts
-The same applies for Field Lyaouts, except they are in the *Field Layouts* folder.
-
-
-
-
-
 
 
 
