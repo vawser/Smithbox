@@ -621,6 +621,14 @@
       "Text": "Event files to merge event by event: {0}"
     },
     {
+      "Key": "PARAM_ProjectMerge_Esd_Files_to_Merge",
+      "Text": "Loose ESD files to merge state by state: {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Esd_Merges",
+      "Text": "  {0}: ESDs merged state by state: {1}"
+    },
+    {
       "Key": "PARAM_ProjectMerge_Binder_Gparam_Merges",
       "Text": "  {0}: GPARAM entries merged entry by entry: {1}"
     },

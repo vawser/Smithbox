@@ -56,36 +56,44 @@ public static class EsdChecks
     private static void Machine(List<EsdProblem> list, ESD esd, long mid, Dictionary<long, ESD.State> machine, EsdKindCatalog cat)
     {
         foreach (var (sid, state) in machine)
+            State(list, state, mid, sid, machine.ContainsKey, esd.StateGroups.ContainsKey, cat);
+    }
+
+    /// <summary>
+    /// One state's problems, with the machine's states and the file's machines given as lookups (the merge guard
+    /// checks a merged state against a machine it hasn't built: Claude/Documentation/ESD Merge Plan.md §3.2)
+    /// </summary>
+    public static void State(List<EsdProblem> list, ESD.State state, long mid, long sid, System.Func<long, bool> hasState,
+        System.Func<long, bool> hasMachine, EsdKindCatalog cat)
+    {
+        foreach (var c in state.EntryCommands.Concat(state.WhileCommands).Concat(state.ExitCommands))
+            Command(list, hasMachine, mid, sid, c, cat);
+
+        var seen = new HashSet<ESD.Condition>(ReferenceEqualityComparer.Instance);
+        var stack = new Stack<ESD.Condition>(state.Conditions);
+        while (stack.Count > 0)
         {
-            foreach (var c in state.EntryCommands.Concat(state.WhileCommands).Concat(state.ExitCommands))
-                Command(list, esd, mid, sid, c, cat);
+            var c = stack.Pop();
+            if (!seen.Add(c))
+                continue;
 
-            var seen = new HashSet<ESD.Condition>(ReferenceEqualityComparer.Instance);
-            var stack = new Stack<ESD.Condition>(state.Conditions);
-            while (stack.Count > 0)
-            {
-                var c = stack.Pop();
-                if (!seen.Add(c))
-                    continue;
+            if (c.TargetState is long t && !hasState(t))
+                list.Add(new EsdProblem { Kind = EsdProblemKind.MissingTarget, Machine = mid, State = sid, Item = c, Value = t });
 
-                if (c.TargetState is long t && !machine.ContainsKey(t))
-                    list.Add(new EsdProblem { Kind = EsdProblemKind.MissingTarget, Machine = mid, State = sid, Item = c, Value = t });
+            Expression(list, mid, sid, c, c.Evaluator, cat);
 
-                Expression(list, mid, sid, c, c.Evaluator, cat);
-
-                foreach (var p in c.PassCommands)
-                    Command(list, esd, mid, sid, p, cat);
-                foreach (var s in c.Subconditions)
-                    stack.Push(s);
-            }
+            foreach (var p in c.PassCommands)
+                Command(list, hasMachine, mid, sid, p, cat);
+            foreach (var s in c.Subconditions)
+                stack.Push(s);
         }
     }
 
-    private static void Command(List<EsdProblem> list, ESD esd, long mid, long sid, ESD.CommandCall c, EsdKindCatalog cat)
+    private static void Command(List<EsdProblem> list, System.Func<long, bool> hasMachine, long mid, long sid, ESD.CommandCall c, EsdKindCatalog cat)
     {
         var kind = EsdLayout.KindOf(c);
 
-        if (kind == EsdCommandKind.CallMachine && !esd.StateGroups.ContainsKey(c.CommandID))
+        if (kind == EsdCommandKind.CallMachine && !hasMachine(c.CommandID))
             list.Add(new EsdProblem { Kind = EsdProblemKind.MissingMachine, Machine = mid, State = sid, Item = c, Value = c.CommandID });
 
         if (kind == EsdCommandKind.Game && cat?.Command(c.CommandBank, c.CommandID) is { } def && def.Args.Count > 0

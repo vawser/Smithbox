@@ -38,5 +38,11 @@ public enum ProjectInitType
     /// The VFS and file locator only, no editor data: EMEVD Merge reads the project's own event files itself
     /// (Claude/Documentation/EMEVD Merge Plan.md §6)
     /// </summary>
-    EmevdEditorOnly
+    EmevdEditorOnly,
+
+    /// <summary>
+    /// The VFS and file locator only, no editor data: ESD Merge reads the project's own ESD files itself
+    /// (Claude/Documentation/ESD Merge Plan.md §6)
+    /// </summary>
+    EsdEditorOnly
 }

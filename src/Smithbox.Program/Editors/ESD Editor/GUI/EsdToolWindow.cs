@@ -14,6 +14,7 @@ public class EsdToolWindow
     public EsdSearchTool SearchTool;
     public EsdCalledByTool CalledByTool;
     public EventFlagTool EventFlagTool;
+    public EsdMergeTool MergeTool;
 
     private readonly ToolSections Sections = new();
 
@@ -23,6 +24,7 @@ public class EsdToolWindow
         PaletteTool = new(view);
         SearchTool = new(view);
         CalledByTool = new(view);
+        MergeTool = new(view);
         EventFlagTool = new(view.Project, "esd",
             new EventFlagSearch("EVENTFLAG_Tool_Find_Esd", flag => SearchTool.SearchValue(flag, true)));
     }
@@ -54,6 +56,12 @@ public class EsdToolWindow
 
         // Event Flags
         EventFlagTool.OnToolWindow();
+
+        // Data
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
+
+        // Merge (Claude/Documentation/ESD Merge Plan.md §8)
+        MergeTool.OnToolWindow();
 
         Sections.End();
     }

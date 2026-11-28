@@ -37,4 +37,13 @@ public sealed class EsdEditorSettings : ICfgSection
     public bool EsdEditor_File_List_Display_Aliases = true;
     public bool EsdEditor_Machine_List_Display_Aliases = true;
     public bool EsdEditor_Properties_Display_Bytecode = true;
+
+    // ESD Merge (Tools window > Data): the source kind (EsdMergeSourceType), how conflicts start
+    // (EsdMergeConflictMode), whether removals start ticked, merging inside states, and where the last mod folder or
+    // file was picked from (Claude/Documentation/ESD Merge Plan.md §8)
+    public int EsdEditor_Merge_Source_Type = 0;
+    public int EsdEditor_Merge_Conflict_Mode = 0;
+    public bool EsdEditor_Merge_Include_Removals = false;
+    public bool EsdEditor_Merge_Lists = true;
+    public string EsdEditor_Merge_Last_Folder = "";
 }

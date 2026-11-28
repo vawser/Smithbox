@@ -157,6 +157,42 @@
       "Text": "Event files merged event by event: {0}"
     },
     {
+      "Key": "PARAM_AutoMerge_Warning_Esd_Merge_Skipped",
+      "Text": "{0}: ESD merge skipped ({1}), so the file is a whole-file conflict"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Esd",
+      "Text": "{0}: check {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Failed_Esd_Rebuild",
+      "Text": "Couldn't merge ESD file {0}: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Esd_Merge_Unresolved_Conflicts",
+      "Text": "ESD file {0} still has unresolved conflicts."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Both_Changed",
+      "Text": "Both mods changed this in the ESD, differently."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Both_Added",
+      "Text": "Both mods have this under the same ID and the game doesn't, differently. Later takes the whole of it."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Deleted_Changed",
+      "Text": "The earlier mod deleted this and the later one changed it. Later puts it back."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Adds_Problem",
+      "Text": "Both mods changed this state, and merging it part by part would leave a problem neither has (such as a transition to a deleted state). Later takes the whole state."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Esd_Files_Merged",
+      "Text": "Loose ESD files merged state by state: {0}"
+    },
+    {
       "Key": "PARAM_AutoMerge_Conflict_Binder_Merge_Diff_Data",
       "Text": "Both binders contain this entry with different data. No safe merge is available for this entry type."
     },

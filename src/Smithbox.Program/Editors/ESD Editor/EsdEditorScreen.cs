@@ -129,6 +129,12 @@ public class EsdEditorScreen : EditorScreen
                 Save();
             GUI.Tooltip(LOC.Get("ESD_Menubar_Save_TT", dirty));
 
+            ImGui.Separator();
+
+            if (ImGui.MenuItem($"{LOC.Get("ESD_Merge_From_File_Action")}##esdMergeFromFile", "", false, View != null && Bank != null))
+                View?.ToolWindow.MergeTool.MergeFromFile();
+            GUI.Tooltip(LOC.Get("ESD_Merge_From_File_Action_TT"));
+
             ImGui.EndMenu();
         }
     }

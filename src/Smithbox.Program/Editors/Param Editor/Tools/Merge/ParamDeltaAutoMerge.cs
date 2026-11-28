@@ -923,8 +923,85 @@ public sealed class ParamDeltaAutoMergeTool
             VanillaEmevd = ReadVanillaEmevd,
             EmevdLayouts = LoadEmevdLayouts,
             VanillaSfxBinder = ReadVanillaFile,
-            SfxFormat = SfxMergeFormat
+            SfxFormat = SfxMergeFormat,
+            VanillaEsd = ReadVanillaEsd,
+            EsdCatalogFor = EsdCatalogFor
         };
+    }
+
+    // The game's ESD binders this merge has read: relative path → (entry name without .esd → bytes), null when the game has none
+    private readonly Dictionary<string, Dictionary<string, byte[]>> VanillaEsdBinders = new(StringComparer.OrdinalIgnoreCase);
+    private object VanillaEsdProject;
+
+    /// <summary>
+    /// The game's ESD for a Full Mod merge path (Claude/Documentation/ESD Merge Plan.md §9.6): a binder entry by name
+    /// (the binder read once per merge), or the loose file as stored. Null when the game has none.
+    /// </summary>
+    private byte[] ReadVanillaEsd(string relativePath, string entryName)
+    {
+        if (entryName == null)
+            return ReadVanillaFile(relativePath);
+
+        lock (VanillaEsdBinders)
+        {
+            // Another project's game files are another game's
+            if (!ReferenceEquals(VanillaEsdProject, Patcher.Project))
+            {
+                VanillaEsdBinders.Clear();
+                VanillaEsdProject = Patcher.Project;
+            }
+
+            if (!VanillaEsdBinders.TryGetValue(relativePath, out var entries))
+            {
+                entries = null;
+                var data = ReadVanillaFile(relativePath);
+                if (data != null)
+                {
+                    entries = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+                    foreach (var e in StudioCore.Editors.EsdEditor.EsdMergeSource.ReadContainer(data, true, ""))
+                        entries.TryAdd(e.Name, e.Bytes.ToArray());
+                }
+                VanillaEsdBinders[relativePath] = entries;
+            }
+
+            return entries != null && entries.TryGetValue(Path.GetFileNameWithoutExtension(entryName), out var bytes) ? bytes : null;
+        }
+    }
+
+    private StudioCore.Editors.EsdEditor.EsdCatalog CachedEsdCatalog;
+    private ProjectType CachedEsdCatalogType;
+
+    /// <summary>The ESD catalogue for a path's script kind: the ESD Editor's if loaded, else the game's file (cached)</summary>
+    private StudioCore.Editors.EsdEditor.EsdKindCatalog EsdCatalogFor(string relativePath)
+    {
+        var project = Patcher.Project;
+        if (project == null)
+            return null;
+
+        var catalog = project.Handler?.EsdData?.Catalog;
+        if (catalog == null)
+        {
+            var type = project.Descriptor.ProjectType;
+            if (CachedEsdCatalog == null || CachedEsdCatalogType != type)
+            {
+                CachedEsdCatalogType = type;
+                CachedEsdCatalog = null;
+                var name = StudioCore.Editors.EsdEditor.EsdCatalog.FileName(type);
+                var path = name == null ? null : Path.Join(AppContext.BaseDirectory, "Assets", "ESD", "Catalogues", $"{name}.json");
+                try
+                {
+                    if (path != null && File.Exists(path))
+                        CachedEsdCatalog = StudioCore.Editors.EsdEditor.EsdCatalog.Load(path);
+                }
+                catch
+                {
+                    // Names only: the merge works without it
+                }
+            }
+            catalog = CachedEsdCatalog;
+        }
+
+        return catalog?.For(StudioCore.Editors.EsdEditor.EsdBank.KindOf("/" + relativePath.Replace('\\', '/').TrimStart('/')));
     }
 
     /// <summary>The game's file at a Full Mod merge path, as stored (the effect binders' three-way merge). Null when the game has none.</summary>
@@ -2005,6 +2082,7 @@ public sealed class ParamDeltaAutoMergeTool
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Binder_Files_to_Merge", LastFullModAnalysis.BinderFiles)}");
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Gparam_Files_to_Merge", LastFullModAnalysis.GparamFiles)}");
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Emevd_Files_to_Merge", LastFullModAnalysis.EmevdFiles)}");
+            ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Esd_Files_to_Merge", LastFullModAnalysis.EsdFiles)}");
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Regulation_Merges", LastFullModAnalysis.RegulationFiles)}");
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Ignored_Metadata_Files", LastFullModAnalysis.IgnoredFiles)}");
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Conflicts", LastFullModAnalysis.Conflicts.Count)}");
@@ -2045,6 +2123,12 @@ public sealed class ParamDeltaAutoMergeTool
                     {
                         GUI.WrappedText(LOC.Get("PARAM_ProjectMerge_Binder_TimeAct_Merges",
                             plan.RelativePath, summary.TimeActSemanticMerges));
+                    }
+
+                    if (summary.EsdSemanticMerges > 0)
+                    {
+                        GUI.WrappedText(LOC.Get("PARAM_ProjectMerge_Binder_Esd_Merges",
+                            plan.RelativePath, summary.EsdSemanticMerges));
                     }
 
                     if (summary.FxSemanticMerges > 0 || summary.FxRenumbered > 0)

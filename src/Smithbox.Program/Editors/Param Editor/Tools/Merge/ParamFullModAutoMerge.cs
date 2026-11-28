@@ -26,7 +26,10 @@ public enum FullModMergeAction
     GparamMerge = 6,
 
     /// <summary>A loose event file merged event by event, line by line (EmevdFullModMerge, EMEVD Merge Plan.md §9.6)</summary>
-    EmevdMerge = 7
+    EmevdMerge = 7,
+
+    /// <summary>A loose ESD (DS2 ezstate, DES loose talk / menu, chr c0000.esd) merged state by state (EsdFullModMerge, ESD Merge Plan.md §9.6)</summary>
+    EsdMerge = 8
 }
 
 public enum FullModMergeConflictType
@@ -55,7 +58,13 @@ public enum FullModMergeConflictType
     /// An effect binder entry (an effect, texture, model or anibnd) both mods changed differently, against the game's copy
     /// (FxFullModMerge, Claude/Documentation/FX Merge Plan.md §8)
     /// </summary>
-    FxEffect = 7
+    FxEffect = 7,
+
+    /// <summary>
+    /// An ESD (a talk / chr / menu binder entry, or a loose .esd) part both mods changed differently: a state, part of
+    /// one, a machine, or the file's properties (EsdFullModMerge, Claude/Documentation/ESD Merge Plan.md §9.6)
+    /// </summary>
+    EsdState = 8
 }
 
 public enum FullModConflictResolution
@@ -111,6 +120,9 @@ public sealed class FullModBinderSummary
 
     /// <summary>Entries a later mod added to an effect binder under a file id the earlier one had taken: given the next free id</summary>
     public int FxRenumbered { get; set; }
+
+    /// <summary>ESD (.esd) entries merged state by state (EsdFullModMerge)</summary>
+    public int EsdSemanticMerges { get; set; }
     public int Conflicts { get; set; }
 }
 
@@ -144,6 +156,7 @@ public sealed class FullModMergeAnalysis
     public int IgnoredFiles => Files.Count(e => e.Action == FullModMergeAction.Ignored);
     public int GparamFiles => Files.Count(e => e.Action == FullModMergeAction.GparamMerge);
     public int EmevdFiles => Files.Count(e => e.Action == FullModMergeAction.EmevdMerge);
+    public int EsdFiles => Files.Count(e => e.Action == FullModMergeAction.EsdMerge);
 
     public bool CanBuild
     {
@@ -205,6 +218,15 @@ public sealed class ParamFullModAutoMerge
     /// (then two-way). With <see cref="SfxFormat"/>, effect binder entries merge three-way (FX Merge Plan §8).
     /// </summary>
     public Func<string, byte[]> VanillaSfxBinder { get; set; }
+
+    /// <summary>
+    /// The game's ESD for a mod's: (relative path, binder entry name or null for a loose file) → its bytes as the
+    /// binder holds them (a loose file's as stored), or null when the game has none (then two-way)
+    /// </summary>
+    public Func<string, string, byte[]> VanillaEsd { get; set; }
+
+    /// <summary>The ESD catalogue for a path's script kind (the merge guard's arg counts and the talk-list warning); may be null</summary>
+    public Func<string, StudioCore.Editors.EsdEditor.EsdKindCatalog> EsdCatalogFor { get; set; }
 
     /// <summary>The project's effect format (null: effect binders merge as any binder does)</summary>
     public Func<StudioCore.Editors.FxEditor.FxMergeFormat> SfxFormat { get; set; }
@@ -378,6 +400,10 @@ public sealed class ParamFullModAutoMerge
                     BuildEmevd(plan.SourcePaths, analysis, plan.RelativePath, destination);
                     break;
 
+                case FullModMergeAction.EsdMerge:
+                    BuildEsd(plan.SourcePaths, analysis, plan.RelativePath, destination);
+                    break;
+
                 case FullModMergeAction.Conflict:
                 {
                     var conflict = analysis.Conflicts.FirstOrDefault(e =>
@@ -440,6 +466,12 @@ public sealed class ParamFullModAutoMerge
         }
 
         if (analysis.BinderMergeEnabled && EmevdFullModMerge.IsEmevdFile(relativePath) && TryAnalyzeEmevdGroup(plan, analysis))
+        {
+            analysis.Files.Add(plan);
+            return;
+        }
+
+        if (analysis.BinderMergeEnabled && StudioCore.Editors.EsdEditor.EsdFullModMerge.IsLooseEsdFile(relativePath) && TryAnalyzeEsdGroup(plan, analysis))
         {
             analysis.Files.Add(plan);
             return;
@@ -585,6 +617,145 @@ public sealed class ParamFullModAutoMerge
         analysis.Conflicts.AddRange(conflicts);
         analysis.Warnings.AddRange(warnings.Select(w => LOC.Get("PARAM_AutoMerge_Warning_Emevd", plan.RelativePath, w)));
         return true;
+    }
+
+    /// <summary>
+    /// Loose ESD files in more than one mod: each later one merged into the earlier result state by state. False (with a
+    /// warning) when one doesn't read as an ESD, so the file stays a whole-file conflict.
+    /// </summary>
+    private bool TryAnalyzeEsdGroup(FullModFilePlan plan, FullModMergeAnalysis analysis)
+    {
+        var conflicts = new List<FullModMergeConflict>();
+        var warnings = new List<string>();
+
+        if (!TryMergeLooseEsdFiles(plan.SourcePaths, analysis.Strategy, plan.RelativePath, outputPath: null,
+                conflicts, warnings, resolutionMap: null, out var error))
+        {
+            if (!string.IsNullOrWhiteSpace(error))
+                analysis.Warnings.Add(LOC.Get("PARAM_AutoMerge_Warning_Esd_Merge_Skipped", plan.RelativePath, error));
+
+            return false;
+        }
+
+        plan.Action = FullModMergeAction.EsdMerge;
+        plan.SelectedSourcePath = SelectSource(plan.SourcePaths, analysis.Strategy);
+        analysis.Conflicts.AddRange(conflicts);
+        analysis.Warnings.AddRange(warnings.Select(w => LOC.Get("PARAM_AutoMerge_Warning_Esd", plan.RelativePath, w)));
+        return true;
+    }
+
+    private void BuildEsd(IReadOnlyList<string> sourcePaths, FullModMergeAnalysis analysis, string relativePath, string outputPath)
+    {
+        var conflicts = new List<FullModMergeConflict>();
+        var resolutionMap = analysis.Conflicts
+            .Where(e => e.Type == FullModMergeConflictType.EsdState)
+            .GroupBy(ConflictKey, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(e => e.Key, e => e.Last(), StringComparer.OrdinalIgnoreCase);
+
+        if (!TryMergeLooseEsdFiles(sourcePaths, analysis.Strategy, relativePath, outputPath, conflicts, new List<string>(), resolutionMap, out var error))
+            throw new InvalidOperationException(LOC.Get("PARAM_AutoMerge_Failed_Esd_Rebuild", relativePath, error ?? ""));
+
+        if (conflicts.Any(e => EffectiveResolution(e.Resolution, analysis.Strategy) == FullModConflictResolution.Unresolved))
+            throw new InvalidOperationException(LOC.Get("PARAM_AutoMerge_Esd_Merge_Unresolved_Conflicts", relativePath));
+    }
+
+    private bool TryMergeLooseEsdFiles(IReadOnlyList<string> sourcePaths, ParamDeltaConflictStrategy strategy, string relativePath,
+        string outputPath, List<FullModMergeConflict> conflicts, List<string> warnings,
+        IReadOnlyDictionary<string, FullModMergeConflict> resolutionMap, out string error)
+    {
+        error = null;
+
+        if (sourcePaths.Count < 2)
+            return false;
+
+        try
+        {
+            var merged = File.ReadAllBytes(sourcePaths[0]);
+
+            for (var i = 1; i < sourcePaths.Count; i++)
+            {
+                if (!TryMergeEsdBytes(merged, File.ReadAllBytes(sourcePaths[i]), relativePath, null, "", strategy,
+                        SourceLabel(sourcePaths[0]), SourceLabel(sourcePaths[i]), conflicts, resolutionMap,
+                        out var next, out var fileWarnings, out error))
+                    return false;
+
+                warnings.AddRange(fileWarnings);
+                merged = next;
+            }
+
+            if (!string.IsNullOrWhiteSpace(outputPath))
+            {
+                var directory = Path.GetDirectoryName(outputPath);
+                if (!string.IsNullOrWhiteSpace(directory))
+                    Directory.CreateDirectory(directory);
+
+                File.WriteAllBytes(outputPath, merged);
+            }
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// One later ESD into the earlier result (a binder entry, or a loose file when <paramref name="entryName"/> is
+    /// null). Each conflict becomes an EsdState conflict, resolved by a saved resolution, else the strategy; Use Later
+    /// takes theirs, anything else keeps the earlier one.
+    /// </summary>
+    private bool TryMergeEsdBytes(byte[] existing, byte[] incoming, string relativePath, string entryName,
+        string internalPrefix, ParamDeltaConflictStrategy strategy, string existingSource, string incomingSource,
+        List<FullModMergeConflict> conflicts, IReadOnlyDictionary<string, FullModMergeConflict> resolutionMap,
+        out byte[] merged, out List<string> warnings, out string error)
+    {
+        byte[] vanilla = null;
+
+        try
+        {
+            vanilla = VanillaEsd?.Invoke(relativePath, entryName);
+        }
+        catch
+        {
+            // No game copy to compare with: two-way
+        }
+
+        StudioCore.Editors.EsdEditor.EsdKindCatalog catalog = null;
+        try
+        {
+            catalog = EsdCatalogFor?.Invoke(relativePath);
+        }
+        catch
+        {
+            // Names only: the merge works without it
+        }
+
+        var name = Path.GetFileNameWithoutExtension(Path.GetFileName(entryName ?? relativePath).Replace(".dcx", "", StringComparison.OrdinalIgnoreCase));
+
+        return StudioCore.Editors.EsdEditor.EsdFullModMerge.TryMerge(existing, incoming, vanilla, name, catalog, conflict =>
+        {
+            var fullModConflict = new FullModMergeConflict
+            {
+                Type = FullModMergeConflictType.EsdState,
+                RelativePath = relativePath,
+                InternalPath = string.IsNullOrWhiteSpace(internalPrefix) ? conflict.InternalPath : $"{internalPrefix} -> {conflict.InternalPath}",
+                ExistingSource = existingSource,
+                IncomingSource = incomingSource,
+                ExistingValue = conflict.ExistingValue ?? "",
+                IncomingValue = conflict.IncomingValue ?? "",
+                Message = LOC.Get($"PARAM_AutoMerge_Conflict_Esd_{conflict.Reason ?? "Both_Changed"}"),
+                Resolution = ResolutionFromStrategy(strategy)
+            };
+
+            if (resolutionMap != null && resolutionMap.TryGetValue(ConflictKey(fullModConflict), out var saved))
+                fullModConflict.Resolution = saved.Resolution;
+
+            conflicts.Add(fullModConflict);
+
+            return EffectiveResolution(fullModConflict.Resolution, strategy) == FullModConflictResolution.UseLater;
+        }, out merged, out _, out warnings, out error);
     }
 
     private void BuildEmevd(IReadOnlyList<string> sourcePaths, FullModMergeAnalysis analysis, string relativePath, string outputPath)
@@ -927,7 +1098,8 @@ public sealed class ParamFullModAutoMerge
         var conflicts = new List<FullModMergeConflict>();
         var resolutionMap = analysis.Conflicts
             .Where(e => e.Type is FullModMergeConflictType.BinderEntry or FullModMergeConflictType.MatbinValue
-                or FullModMergeConflictType.GparamValue or FullModMergeConflictType.TimeActEvent or FullModMergeConflictType.FxEffect)
+                or FullModMergeConflictType.GparamValue or FullModMergeConflictType.TimeActEvent or FullModMergeConflictType.FxEffect
+                or FullModMergeConflictType.EsdState)
             .GroupBy(ConflictKey, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(e => e.Key, e => e.Last(), StringComparer.OrdinalIgnoreCase);
 
@@ -1139,6 +1311,30 @@ public sealed class ParamFullModAutoMerge
             {
                 existingFile.Bytes = mergedTimeActBytes;
                 summary.TimeActSemanticMerges++;
+                continue;
+            }
+
+            // An ESD in a talk / chr / menu binder: merged state by state against the game's (ESD Merge Plan.md §9.6)
+            if (depth == 0 && StudioCore.Editors.EsdEditor.EsdFullModMerge.IsEsdBinder(relativePath) &&
+                StudioCore.Editors.EsdEditor.EsdFullModMerge.IsEsdEntry(existingFile.Name) &&
+                StudioCore.Editors.EsdEditor.EsdFullModMerge.IsEsdEntry(incomingFile.Name) &&
+                TryMergeEsdBytes(
+                    existingFile.Bytes.ToArray(),
+                    incomingFile.Bytes.ToArray(),
+                    relativePath,
+                    Path.GetFileName(existingFile.Name.Replace('\\', '/')),
+                    internalPath,
+                    strategy,
+                    existingSource,
+                    incomingSource,
+                    conflicts,
+                    resolutionMap,
+                    out var mergedEsdBytes,
+                    out _,
+                    out _))
+            {
+                existingFile.Bytes = mergedEsdBytes;
+                summary.EsdSemanticMerges++;
                 continue;
             }
 
@@ -1910,6 +2106,7 @@ public sealed class ParamFullModAutoMerge
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Binder_Files_Merged", analysis.BinderFiles));
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Gparam_Files_Merged", analysis.GparamFiles));
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Emevd_Files_Merged", analysis.EmevdFiles));
+        builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Esd_Files_Merged", analysis.EsdFiles));
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Regulation_Files_Merged", analysis.RegulationFiles));
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Ignored_Metadata_Files", analysis.IgnoredFiles));
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Conflicts", analysis.Conflicts.Count));

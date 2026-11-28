@@ -39,13 +39,31 @@ public class EsdEditorView
         Properties = new(this);
         Commands = new(this);
         Links = new(this);
+        // Before the Tools window: its Merge tool (P5) subscribes to the analyser
+        MergeAnalyser = new(project);
         ToolWindow = new(this);
     }
+
+    /// <summary>ESD Merge's analysis, run off the UI thread and drained here every frame</summary>
+    public EsdMergeAnalyser MergeAnalyser;
+
+    // The selected ESD's machines as last drawn: a merge (or its undo) swaps them, so a selected item may be gone
+    private object LastStateGroups;
 
     public void Display(uint dockspaceId)
     {
         if (Project.Handler.EsdData?.PrimaryBank == null)
             return;
+
+        MergeAnalyser.ProcessPending();
+
+        var groups = Selection.SelectedFile?.Esd?.StateGroups;
+        if (!ReferenceEquals(groups, LastStateGroups))
+        {
+            if (LastStateGroups != null && groups != null)
+                Selection.ClearItem();
+            LastStateGroups = groups;
+        }
 
         // An undo or redo can take the selected ESD out of its binder, or the binder / loose file out of the list (a
         // duplicate undone, a delete redone)
