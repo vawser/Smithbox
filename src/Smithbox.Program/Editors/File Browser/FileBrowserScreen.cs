@@ -119,7 +119,7 @@ public class FileBrowserScreen : EditorScreen
             return;
         }
 
-        Process.Start("explorer.exe", $"\"{System.IO.Path.GetFullPath(folder)}\"");
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(folder);
     }
 
     public void EditMenu()

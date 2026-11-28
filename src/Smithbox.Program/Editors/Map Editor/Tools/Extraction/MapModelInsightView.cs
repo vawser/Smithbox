@@ -268,7 +268,7 @@ public class MapModelInsightView
 
     public void OpenExportDirectory()
     {
-        Process.Start("explorer.exe", CFG.Current.MapEditor.MapEditor_ModelDataExtraction_DefaultOutputFolder);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(CFG.Current.MapEditor.MapEditor_ModelDataExtraction_DefaultOutputFolder);
     }
 
     public void ExtractFLVER(ProjectEntry project, MapFlverInsightEntry entry, string outputDirectory)

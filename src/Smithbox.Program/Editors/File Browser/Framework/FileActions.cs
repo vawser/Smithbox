@@ -82,13 +82,13 @@ public class FileActions
 
             if (isFolder && Directory.Exists(full))
             {
-                Process.Start("explorer.exe", $"\"{full}\"");
+                StudioCore.Platforms.PlatformServices.Current.OpenFolder(full);
                 return;
             }
 
             if (!isFolder && File.Exists(full))
             {
-                Process.Start("explorer.exe", $"/select,\"{full}\"");
+                StudioCore.Platforms.PlatformServices.Current.RevealFile(full);
                 return;
             }
         }

@@ -148,7 +148,7 @@ public class SoundPlayerBar
             ImGui.TextUnformatted(LOC.Get(key, job.Label, job.Done, job.Total, job.Failed));
             ImGui.SameLine();
             if (ImGui.SmallButton($"{LOC.Get("SOUND_Export_Open_Folder")}##soundExportOpen") && Directory.Exists(job.Folder))
-                Process.Start("explorer.exe", job.Folder);
+                StudioCore.Platforms.PlatformServices.Current.OpenFolder(job.Folder);
             ImGui.SameLine();
             if (ImGui.SmallButton($"{LOC.Get("SOUND_Export_Dismiss")}##soundExportDismiss"))
                 View.ExportJob = null;

@@ -697,7 +697,7 @@ public class InterfacePrefs
 
                 if (ImGui.Button($"{LOC.Get("PREF_Theme_Open_Folder")}##themeOpenFolder", DPI.SelectorButtonSize))
                 {
-                    Process.Start("explorer.exe", Path.Join(AppContext.BaseDirectory, "Assets", "Themes")); 
+                    StudioCore.Platforms.PlatformServices.Current.OpenFolder(Path.Join(AppContext.BaseDirectory, "Assets", "Themes")); 
                 }
             }
         };

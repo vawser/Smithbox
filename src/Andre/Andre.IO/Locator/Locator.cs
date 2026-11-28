@@ -383,29 +383,18 @@ namespace Andre.IO
                             var fname = Path.GetFileNameWithoutExtension(p);
                             ans.Add(new(objtpf, $"obj/{obj}/tex/{fname}", fname));
                         }
-#if WINDOWS
-                        else if (Regex.IsMatch(p, @".*obj\\o\d+\\tex"))
-#else
-                        else if (Regex.IsMatch(p, @".*obj/o\d+/tex"))
-#endif
+                        // [\\/]: either separator, so one build matches on every OS
+                        else if (Regex.IsMatch(p, @".*obj[\\/]o\d+[\\/]tex"))
                         {
                             var fname = Path.GetFileNameWithoutExtension(p);
-#if WINDOWS
-                            var objn = Regex.Match(p, @".*obj\\(o\d+)\\tex").Groups[1].Value;
-#else
-                            var objn = Regex.Match(p, @".*obj/(o\d+)/tex").Groups[1].Value;
-#endif
+                            var objn = Regex.Match(p, @".*obj[\\/](o\d+)[\\/]tex").Groups[1].Value;
                             var bnd = GetObjectBndLocation(objn, fs, game);
                             var tpf = new TpfLocation(bnd, $"obj/{objn}/{objn}.tpf", objn, "tex");
                             ans.Add(new(tpf, $"obj/{objn}/tex/{fname}", fname));
                         }
                         else if (p.Contains(Path.Join("model","map")))
                         {
-#if WINDOWS
-                            var mapid = Regex.Match(p, @".*model\\map\\(m\d\d).*").Groups[1].Value;
-#else
-                            var mapid = Regex.Match(p, @".*model/map/(m\d\d).*").Groups[1].Value;
-#endif
+                            var mapid = Regex.Match(p, @".*model[\\/]map[\\/](m\d\d).*").Groups[1].Value;
                             var fname = Path.GetFileNameWithoutExtension(p);
                             TpfLocation tpf;
                             if (fs.DirectoryExists("map/tx"))

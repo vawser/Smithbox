@@ -403,7 +403,7 @@ public class ParamUpgrader
         if (ImGui.Button($"{LOC.Get("PARAM_Upgrader_Generator_Open_Folder")}##upgraderOpenFolder"))
         {
             Directory.CreateDirectory(history.UserDiffDir);
-            Process.Start("explorer.exe", $"\"{history.UserDiffDir}\"");
+            StudioCore.Platforms.PlatformServices.Current.OpenFolder(history.UserDiffDir);
         }
 
         GUI.Tooltip(LOC.Get("PARAM_Upgrader_Generator_Open_Folder_TT"));

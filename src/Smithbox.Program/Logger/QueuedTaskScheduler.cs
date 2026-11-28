@@ -156,9 +156,9 @@ public sealed class QueuedTaskScheduler : TaskScheduler, IDisposable
             if (threadName != null)
                 _threads[i].Name = threadName + " (" + i + ")";
 
-#if WINDOWS
-            _threads[i].SetApartmentState(threadApartmentState);
-#endif //! else all MTA 
+            // Apartment state only exists on Windows; elsewhere every thread is MTA
+            if (OperatingSystem.IsWindows())
+                _threads[i].SetApartmentState(threadApartmentState);
         }
 
         // Start all of the threads

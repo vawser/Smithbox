@@ -488,7 +488,7 @@ public class TimeActAnimationSelectionWindow
         if (ImGui.MenuItem($"{LOC.Get("TAE_SelectionWindow_Context_Open_Export_Folder")}##openAnimationExportFolder", "",
             false, Directory.Exists(CFG.Current.TimeActEditor.TimeActEditor_Export_Directory)))
         {
-            Process.Start("explorer.exe", CFG.Current.TimeActEditor.TimeActEditor_Export_Directory);
+            StudioCore.Platforms.PlatformServices.Current.OpenFolder(CFG.Current.TimeActEditor.TimeActEditor_Export_Directory);
         }
     }
     #endregion

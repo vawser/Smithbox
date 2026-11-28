@@ -209,7 +209,7 @@ public class ModelExportTool
 
     public void OpenOutputDirectory()
     {
-        Process.Start("explorer.exe", CFG.Current.ModelEditor.ModelExport_Output_Directory);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(CFG.Current.ModelEditor.ModelExport_Output_Directory);
     }
 
     public void DetectFlverSelectionMenu()

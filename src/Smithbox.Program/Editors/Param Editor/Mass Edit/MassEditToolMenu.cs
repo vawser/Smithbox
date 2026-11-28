@@ -370,7 +370,7 @@ public class MassEditToolMenu
     {
         var projectScriptDir = Path.Combine(Parent.Editor.Project.Descriptor.ProjectPath, ".smithbox", "Assets", "Scripts");
 
-        Process.Start("explorer.exe", projectScriptDir);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(projectScriptDir);
     }
 
     private void MassEditScriptSetup()

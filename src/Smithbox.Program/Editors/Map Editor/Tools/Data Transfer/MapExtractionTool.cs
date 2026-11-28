@@ -278,7 +278,7 @@ public class MapExtractionTool
 
         if (!string.IsNullOrWhiteSpace(path) && Directory.Exists(path))
         {
-            Process.Start("explorer.exe", path);
+            StudioCore.Platforms.PlatformServices.Current.OpenFolder(path);
         }
     }
 }

@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "PLATFORM_Open_Failed",
+      "Text": "Couldn't open {0}."
+    },
+    {
+      "Key": "PLATFORM_Feature_Unavailable",
+      "Text": "This feature isn't available on {0}."
+    },
+    {
+      "Key": "PLATFORM_Oodle_Missing",
+      "Text": "No Oodle library for {0} was found in the game folder ({1}). Games that use Oodle won't open until one is added next to Smithbox."
+    }
+  ]
+}

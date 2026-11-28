@@ -740,10 +740,6 @@ public class Smithbox
     }
 
 
-    //Unhappy with this being here
-    [DllImport("user32.dll", EntryPoint = "ShowWindow")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool _user32_ShowWindow(IntPtr hWnd, int nCmdShow);
 
     /// <summary>
     /// Called from Program.cs - Try to shutdown things gracefully on a crash
@@ -817,14 +813,6 @@ public class Smithbox
         }
 
         TaskManager.ThrowTaskExceptions();
-
-        //var commandsplit = EditorCommandQueue.GetNextCommand();
-        //if (commandsplit != null && commandsplit[0] == "windowFocus")
-        //{
-        //    //this is a hack, cannot grab focus except for when un-minimising
-        //    _user32_ShowWindow(_context.Window.Handle, 6);
-        //    _user32_ShowWindow(_context.Window.Handle, 9);
-        //}
 
         GUI.ApplyBaseStyle();
 

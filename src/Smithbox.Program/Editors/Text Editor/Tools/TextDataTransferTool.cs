@@ -455,7 +455,7 @@ public class TextDataTransferTool
         {
             // The Exported Text folder only exists after the first export
             Directory.CreateDirectory(dir);
-            Process.Start("explorer.exe", $"\"{dir}\"");
+            StudioCore.Platforms.PlatformServices.Current.OpenFolder(dir);
         }
         catch (Exception ex)
         {

@@ -205,12 +205,10 @@ namespace Andre.Formats
 #if DEBUG
                 AndreLogging.For(this).LogDebug("Decrypting {}", Path.GetFileName(bhdPath));
 #endif
-                byte[] decrypted;
-#if WINDOWS
-                decrypted = DecryptNative(accessor.Memory, bhdPath, game);
-#else
-                decrypted = DecryptSlow(bhdPath, game);
-#endif
+                // The native (Rust) decryptor ships for Windows only; the managed one works everywhere
+                byte[] decrypted = OperatingSystem.IsWindows()
+                    ? DecryptNative(accessor.Memory, bhdPath, game)
+                    : DecryptSlow(bhdPath, game);
                 bhd = BHD5.Read(decrypted, bhdGame);
                 BhdWasEncrypted = true;
             }

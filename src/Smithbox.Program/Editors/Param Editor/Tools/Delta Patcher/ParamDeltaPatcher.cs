@@ -493,7 +493,7 @@ public class ParamDeltaPatcher
     {
         var storageDir = ProjectUtils.GetParamDeltaFolder();
 
-        Process.Start("explorer.exe", storageDir);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(storageDir);
     }
 
     #region IO

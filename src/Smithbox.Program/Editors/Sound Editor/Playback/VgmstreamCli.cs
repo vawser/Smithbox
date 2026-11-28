@@ -35,10 +35,11 @@ public sealed class SoundInfo
 /// </summary>
 public static class VgmstreamCli
 {
-    /// <summary>Folder holding vgmstream-cli.exe. Defaults to "vgmstream" next to the program.</summary>
+    /// <summary>Folder holding vgmstream-cli. Defaults to "vgmstream" next to the program.</summary>
     public static string Folder = Path.Combine(AppContext.BaseDirectory, "vgmstream");
 
-    public static string ExePath => Path.Combine(Folder, OperatingSystem.IsWindows() ? "vgmstream-cli.exe" : "vgmstream-cli");
+    /// <summary>The decoder for this OS (vgmstream-cli.exe on Windows); a port ships its own build in the same folder</summary>
+    public static string ExePath => Path.Combine(Folder, StudioCore.Platforms.PlatformServices.Current.SoundDecoderExecutable);
 
     public static bool IsAvailable => File.Exists(ExePath);
 

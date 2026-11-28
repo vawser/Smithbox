@@ -126,7 +126,7 @@ public class TextureExport
 
     public void OpenExportFolder()
     {
-        Process.Start("explorer.exe", CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation);
     }
 
     public void ExportTextureHandler()

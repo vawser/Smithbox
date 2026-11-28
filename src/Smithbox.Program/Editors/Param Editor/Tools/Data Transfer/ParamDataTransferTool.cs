@@ -183,7 +183,7 @@ public class ParamDataTransferTool
 
     public void OpenImportDirectory()
     {
-        Process.Start("explorer.exe", ImportDirectory);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(ImportDirectory);
     }
 
     public void ImportAllFields(ImportSourceType importType, string csvPath, string targetParam = "")
@@ -307,7 +307,7 @@ public class ParamDataTransferTool
 
     public void OpenExportDirectory()
     {
-        Process.Start("explorer.exe", ExportDirectory);
+        StudioCore.Platforms.PlatformServices.Current.OpenFolder(ExportDirectory);
     }
 
     public void CopyOutputToClipboard()

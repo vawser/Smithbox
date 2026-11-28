@@ -188,7 +188,7 @@ public class TextStoredExportList
         try
         {
             // Opens the folder with the file selected
-            Process.Start("explorer.exe", $"/select,\"{SelectedKey}\"");
+            StudioCore.Platforms.PlatformServices.Current.RevealFile(SelectedKey);
         }
         catch (Exception ex)
         {
