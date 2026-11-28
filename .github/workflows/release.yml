@@ -75,23 +75,19 @@ jobs:
         shell: pwsh
         run: ./.github/scripts/release-checks.ps1
 
-      # Smithbox.Release builds Vulkan, OpenGL and Updater, assembles Smithbox.Release/Output and moves the
-      # libraries into Output/Libs. Its paths are built from $(SolutionDir), which is only set when building
-      # through the solution, so it is passed explicitly here. Forward slash at the end: a trailing backslash
-      # before a closing quote would escape the quote.
+      # Smithbox.Release builds Vulkan, OpenGL and Updater, assembles Smithbox.Release/Output from the folders
+      # those builds report, and moves the libraries into Output/Libs (restoring Smithbox.ReleaseLayout itself)
       - name: Build release
         shell: pwsh
         run: >
           dotnet build Smithbox.Release/Smithbox.Release.csproj
           -c Release-win
-          -p:SolutionDir=${{ github.workspace }}/
           -p:Version="${{ env.TAG }}"
           -p:AssemblyVersion="${{ steps.version.outputs.numeric }}"
           -p:FileVersion="${{ steps.version.outputs.numeric }}"
           -p:InformationalVersion="${{ env.TAG }}"
 
-      # The golden and registry tests find their data by walking up from bin, so they run on the default
-      # layout and configuration (the one they are run with locally)
+      # The tests find golden files and Smithbox.Data through the project folder recorded at build (TestPaths.cs)
       - name: Test
         run: dotnet test src/Smithbox.Tests/Smithbox.Tests.csproj
 

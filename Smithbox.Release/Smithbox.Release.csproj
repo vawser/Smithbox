@@ -9,6 +9,14 @@
   </PropertyGroup>
 
   <!--
+    Where the release is assembled: Output beside this project, so it doesn't depend on $(SolutionDir) (empty when
+    this project is built on its own). Can be overridden: -p:ReleaseDir=<folder>\
+  -->
+  <PropertyGroup>
+    <ReleaseDir Condition="'$(ReleaseDir)'==''">$(MSBuildThisFileDirectory)Output\</ReleaseDir>
+  </PropertyGroup>
+
+  <!--
     RuntimeIdentifier is NOT inferred from the Configuration name.
     Without this, $(RuntimeIdentifier) is empty, the bin paths below
     resolve to the wrong (non-RID) folder, the file globs match
@@ -76,34 +84,41 @@
       projects' own RID inference and breaks SelfContained-inferring
       SDK logic (NETSDK1191), which is worse than not passing it.
     -->
+    <!--
+      TargetOutputs is each app's built assembly (…\Smithbox.Vulkan.dll), so its folder is where that app was
+      really built, whatever the output layout (bin, an artifacts path, a custom OutputPath).
+    -->
     <MSBuild Projects="@(ProjectsToBuild)"
              Targets="Build"
              Properties="Configuration=$(Configuration);Platform=$(Platform)"
-             Condition="'$(RuntimeIdentifier)'==''" />
+             Condition="'$(RuntimeIdentifier)'==''">
+      <Output TaskParameter="TargetOutputs" ItemName="AppBuildOutputs" />
+    </MSBuild>
     <MSBuild Projects="@(ProjectsToBuild)"
              Targets="Build"
              Properties="Configuration=$(Configuration);Platform=$(Platform);RuntimeIdentifier=$(RuntimeIdentifier)"
-             Condition="'$(RuntimeIdentifier)'!=''" />
+             Condition="'$(RuntimeIdentifier)'!=''">
+      <Output TaskParameter="TargetOutputs" ItemName="AppBuildOutputs" />
+    </MSBuild>
   </Target>
 
   <Target Name="AssembleRelease" AfterTargets="Build">
 
+    <!-- The folders the apps were just built to (BuildDependencies), not paths guessed from the configuration -->
     <PropertyGroup>
-      <ReleaseDir>$(SolutionDir)Smithbox.Release\Output\</ReleaseDir>
-      <VulkanOutDir>$(SolutionDir)src\Smithbox.Vulkan\bin\$(Configuration)\net10.0\$(RuntimeIdentifier)\</VulkanOutDir>
-      <OpenGLOutDir>$(SolutionDir)src\Smithbox.OpenGL\bin\$(Configuration)\net10.0\$(RuntimeIdentifier)\</OpenGLOutDir>
-      <UpdaterOutDir>$(SolutionDir)src\Smithbox.Updater\bin\$(Configuration)\net10.0\$(RuntimeIdentifier)\</UpdaterOutDir>
+      <VulkanOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.Vulkan')->'%(RootDir)%(Directory)')</VulkanOutDir>
+      <OpenGLOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.OpenGL')->'%(RootDir)%(Directory)')</OpenGLOutDir>
+      <UpdaterOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.Updater')->'%(RootDir)%(Directory)')</UpdaterOutDir>
     </PropertyGroup>
 
-    <!-- Fail loudly instead of silently copying nothing if a RID/path is wrong -->
-    <Error Text="RuntimeIdentifier is empty for Configuration '$(Configuration)'. Cannot locate build outputs."
-           Condition="'$(RuntimeIdentifier)'==''" />
-    <Error Text="Vulkan output folder not found: $(VulkanOutDir)"
-           Condition="!Exists('$(VulkanOutDir)')" />
-    <Error Text="OpenGL output folder not found: $(OpenGLOutDir)"
-           Condition="!Exists('$(OpenGLOutDir)')" />
-    <Error Text="Updater output folder not found: $(UpdaterOutDir)"
-           Condition="!Exists('$(UpdaterOutDir)')" />
+    <!-- Fail loudly instead of assembling a partial release -->
+    <Error Text="Vulkan build output not reported (outputs: @(AppBuildOutputs))"
+           Condition="'$(VulkanOutDir)'=='' Or !Exists('$(VulkanOutDir)')" />
+    <Error Text="OpenGL build output not reported (outputs: @(AppBuildOutputs))"
+           Condition="'$(OpenGLOutDir)'=='' Or !Exists('$(OpenGLOutDir)')" />
+    <Error Text="Updater build output not reported (outputs: @(AppBuildOutputs))"
+           Condition="'$(UpdaterOutDir)'=='' Or !Exists('$(UpdaterOutDir)')" />
+    <Error Text="ReleaseDir is empty" Condition="'$(ReleaseDir)'==''" />
 
     <RemoveDir Directories="$(ReleaseDir)" Condition="Exists('$(ReleaseDir)')" />
 
@@ -144,7 +159,6 @@
   <Target Name="MoveLibrariesToLibsFolder" AfterTargets="AssembleRelease" Condition="$(RuntimeIdentifier.StartsWith('win'))">
 
     <PropertyGroup>
-      <ReleaseDir>$(SolutionDir)Smithbox.Release\Output\</ReleaseDir>
       <ReleaseLayoutApps>Smithbox.Vulkan;Smithbox.OpenGL;Smithbox.Updater</ReleaseLayoutApps>
       <DotNetHost Condition="'$(DOTNET_HOST_PATH)'!=''">$(DOTNET_HOST_PATH)</DotNetHost>
       <DotNetHost Condition="'$(DotNetHost)'==''">dotnet</DotNetHost>
@@ -156,6 +170,15 @@
       build references first (BuildProjectReferences=false), so that copy fails on a rebuild.
       Being in Smithbox.sln is what restores it. A no-op when it is already up to date.
     -->
+    <!--
+      Restored first: the tool isn't referenced by this project, so building only Smithbox.Release (release.yml, a clean
+      checkout) never restores it and the build fails with NETSDK1004. A separate Restore call with its own session id
+      gives restore the fresh evaluation it needs; a no-op when the tool is already restored.
+    -->
+    <MSBuild Projects="..\src\Smithbox.ReleaseLayout\Smithbox.ReleaseLayout.csproj"
+             Targets="Restore"
+             Properties="Configuration=$(Configuration);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+
     <MSBuild Projects="..\src\Smithbox.ReleaseLayout\Smithbox.ReleaseLayout.csproj"
              Targets="Build"
              Properties="Configuration=$(Configuration)">
