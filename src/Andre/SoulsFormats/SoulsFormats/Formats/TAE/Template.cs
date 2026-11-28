@@ -408,7 +408,6 @@ namespace SoulsFormats
                         case ParamType.f32: br.Position += 4; break;
                         case ParamType.f32grad:
                             br.Position += 8; break;
-                            break;
                         case ParamType.f64: br.Position += 8; break;
 #endif
                         default: throw new Exception($"Invalid ParamTemplate ParamType: {Type.ToString()}");

@@ -121,8 +121,10 @@ public sealed class HavokBehaviorPoseGraph
             if (type == "hkbLayerGenerator" && Get(node, "m_layers") is IList layers)
             {
                 var onPath = IndexOf(layers, next);
+                // Null entries are skipped (Collect would ignore them, but Label needs a node)
                 for (var j = 0; j < onPath; j++)
-                    context.Collect(layers[j], 1, null, 0, true, Label(layers[j]), underlays, 0);
+                    if (layers[j] is { } layer)
+                        context.Collect(layer, 1, null, 0, true, Label(layer), underlays, 0);
             }
         }
 
@@ -136,7 +138,8 @@ public sealed class HavokBehaviorPoseGraph
             {
                 var onPath = IndexOf(layers, next);
                 for (var j = onPath + 1; j < layers.Count; j++)
-                    context.Collect(layers[j], 1, null, 0, false, Label(layers[j]), overlays, 0);
+                    if (layers[j] is { } layer)
+                        context.Collect(layer, 1, null, 0, false, Label(layer), overlays, 0);
             }
             else if (type == "hkbBlenderGenerator" && Get(node, "m_children") is IList children)
             {
@@ -145,8 +148,8 @@ public sealed class HavokBehaviorPoseGraph
 
                 for (var j = 0; j < children.Count; j++)
                 {
-                    if (j != onPath)
-                        context.Collect(children[j], 1, null, Math.Max(pathWeight, 0), false, Label(children[j]), overlays, 0);
+                    if (j != onPath && children[j] is { } child)
+                        context.Collect(child, 1, null, Math.Max(pathWeight, 0), false, Label(child), overlays, 0);
                 }
             }
         }

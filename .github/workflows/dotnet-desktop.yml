@@ -42,21 +42,12 @@ jobs:
           restore-keys: |
             nuget-${{ runner.os }}-
 
-      # Whole solution first, so projects outside the release (Smithbox.Developer, tools) are compile-checked too
+      # The whole solution, so projects outside the release (Smithbox.Developer, tools) are compile-checked too.
+      # Smithbox.Release is in the solution (mapped to Release-win), so this also assembles Smithbox.Release/Output.
       - name: Build solution
         run: dotnet build Smithbox.sln --configuration Release-win -p:SourceRevisionId=${{ github.sha }}
 
-      # Then the release folder, built exactly as release.yml does. The solution maps Smithbox.Release to plain
-      # "Release" under Release-win, which would assemble a different build of the apps, so it is built directly.
-      # The apps are already up to date from the step above, so this mostly assembles Output.
-      - name: Assemble release folder
-        run: >
-          dotnet build Smithbox.Release/Smithbox.Release.csproj
-          -c Release-win
-          -p:SolutionDir=${{ github.workspace }}/
-          -p:SourceRevisionId=${{ github.sha }}
-
-      # Default layout and configuration: the golden and registry tests find their data by walking up from bin
+      # The tests find golden files and Smithbox.Data through the project folder recorded at build (TestPaths.cs)
       - name: Test
         run: dotnet test src/Smithbox.Tests/Smithbox.Tests.csproj
 

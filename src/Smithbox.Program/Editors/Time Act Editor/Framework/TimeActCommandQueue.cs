@@ -329,6 +329,5 @@ public class TimeActCommandQueue
         view.AnimationSelectionWindow.ScrollTo(animation);
 
         return view;
-        view.AnimationSelectionWindow.ScrollTo(animation);
     }
 }
