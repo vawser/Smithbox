@@ -151,7 +151,7 @@ public class IrradianceVolumeBank
 
                 if (fs.FileExists(infoEntry.Path))
                 {
-                    var binder = BND4.Read(fs.ReadFile(infoEntry.Path).Value);
+                    var binder = BND4.Read(fs.ReadFileOrThrow(infoEntry.Path));
 
                     foreach (var file in binder.Files)
                     {

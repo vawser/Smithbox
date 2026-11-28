@@ -754,7 +754,7 @@ public partial class NavigationTool
 
             if (!otherType && path != null && Project.VFS.FS.FileExists(path))
             {
-                var binder = SoulsFormats.BND4.Read(Project.VFS.FS.ReadFile(path).Value);
+                var binder = SoulsFormats.BND4.Read(Project.VFS.FS.ReadFileOrThrow(path));
                 var file = binder.Files.FirstOrDefault(f => string.Equals(
                     System.IO.Path.GetFileName(f.Name).Split('.')[0], descriptor.AssetName, StringComparison.OrdinalIgnoreCase));
 

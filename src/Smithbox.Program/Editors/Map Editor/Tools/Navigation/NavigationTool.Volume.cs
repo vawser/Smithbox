@@ -90,7 +90,7 @@ public partial class NavigationTool
         if (!Project.VFS.FS.FileExists(path))
             return null;
 
-        var binder = BND4.Read(Project.VFS.FS.ReadFile(path).Value);
+        var binder = BND4.Read(Project.VFS.FS.ReadFileOrThrow(path));
         var hkx = binder.Files.FirstOrDefault(f => f.Name.EndsWith(".hkx", StringComparison.OrdinalIgnoreCase));
         if (hkx == null)
             return null;

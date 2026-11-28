@@ -197,7 +197,7 @@ public class GparamUniverse : IUniverse
             {
                 if (msb == null && fs.FileExists(path))
                 {
-                    msb = MsbGameAdapter.For(type).Read(fs.ReadFile(path).Value);
+                    msb = MsbGameAdapter.For(type).Read(fs.ReadFileOrThrow(path));
                 }
 
                 // What its lighting needs: the volumes' IVINFOs and the BTL lights

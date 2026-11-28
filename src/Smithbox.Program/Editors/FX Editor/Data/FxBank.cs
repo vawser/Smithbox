@@ -98,7 +98,7 @@ public partial class FxBank : IDisposable
                 {
                     if (FS.FileExists(binder.Path))
                     {
-                        var reader = FxBinderIndex.Open(FS.ReadFile(binder.Path).Value, dlse);
+                        var reader = FxBinderIndex.Open(FS.ReadFileOrThrow(binder.Path), dlse);
 
                         // Only a binder the project has saved can differ from the game's: its effects are compared
                         // with the game's copy of the binder (FX.md (Effect List and Effect Tree actions) §1)
@@ -249,7 +249,7 @@ public partial class FxBank : IDisposable
         var vfs = Project.VFS.VanillaFS;
         if (!vfs.FileExists(path))
             return result;
-        return FxBinderIndex.ReadEffects(FxBinderIndex.Open(vfs.ReadFile(path).Value, IsFfx), EffectExtension);
+        return FxBinderIndex.ReadEffects(FxBinderIndex.Open(vfs.ReadFileOrThrow(path), IsFfx), EffectExtension);
     }
 
     /// <summary>One binder's copy of a DLSE effect, as read by indexing.</summary>
@@ -531,7 +531,7 @@ public partial class FxBank : IDisposable
 
         try
         {
-            var reader = IsFfx ? OpenBinder(FS.ReadFile(source.Binder.Path).Value) : new BND4Reader(FS.ReadFile(source.Binder.Path).Value);
+            var reader = IsFfx ? OpenBinder(FS.ReadFileOrThrow(source.Binder.Path)) : new BND4Reader(FS.ReadFileOrThrow(source.Binder.Path));
             var file = reader.Files.FirstOrDefault(f => f.Name == source.InternalName);
             if (file == null)
             {
@@ -800,7 +800,7 @@ public partial class FxBank : IDisposable
             SaveCurrent = binderEntry.Filename;
             try
             {
-                var bnd = BND4.Read(FS.ReadFile(binderEntry.Path).Value);
+                var bnd = BND4.Read(FS.ReadFileOrThrow(binderEntry.Path));
                 bool groupOk = true;
 
                 // Removals first, so an id deleted and made again in one save gets a fresh file
@@ -953,7 +953,7 @@ public partial class FxBank : IDisposable
                     TableRemoves = isTableBinder ? recordRemoves.Select(e => e.Id).ToList() : null,
                     AfterEdits = files => resourcesWritten = WritePendingResources(files, binderEntry.Path, resources),
                 };
-                var written = Model.FfxBinders.Write(FS.ReadFile(binderEntry.Path).Value, edit, out var missing, out var plain);
+                var written = Model.FfxBinders.Write(FS.ReadFileOrThrow(binderEntry.Path), edit, out var missing, out var plain);
                 if (isTableBinder)
                 {
                     foreach (var t in edit.UnreadTables)

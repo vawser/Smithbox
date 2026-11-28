@@ -215,7 +215,7 @@ public partial class FxBank
         {
             try
             {
-                var reader = OpenBinder(FS.ReadFile(source[0].Binder.Path).Value);
+                var reader = OpenBinder(FS.ReadFileOrThrow(source[0].Binder.Path));
                 var wanted = source.Select(r => r.InternalName).ToHashSet(StringComparer.OrdinalIgnoreCase);
                 foreach (var file in reader.Files.Where(f => wanted.Contains(f.Name)).Take(kind == "texture" ? 40 : 1))
                 {

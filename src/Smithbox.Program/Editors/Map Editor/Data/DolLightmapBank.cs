@@ -370,7 +370,7 @@ public class DolLightmapBank
             if (!fs.FileExists(bhdPath) || !fs.FileExists(bdtPath))
                 return;
 
-            using var binder = BXF4.Read(fs.ReadFile(bhdPath).Value, fs.ReadFile(bdtPath).Value);
+            using var binder = BXF4.Read(fs.ReadFileOrThrow(bhdPath), fs.ReadFileOrThrow(bdtPath));
 
             foreach (var file in binder.Files)
             {

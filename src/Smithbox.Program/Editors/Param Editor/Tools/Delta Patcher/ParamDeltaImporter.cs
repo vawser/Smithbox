@@ -235,8 +235,9 @@ public class ParamDeltaImporter
         // Keyed by row instance, so it tells apart rows that share an ID
         HashSet<Param.Row> vanillaDiffCache = Patcher.Project.Handler.ParamData.PrimaryBank.GetVanillaDiffRows(paramName);
 
-        // Template for added rows
-        var srcRow = srcParam.Rows.First();
+        // Template for added rows. A param with no rows has none: added rows then start zeroed, with the delta's
+        // fields applied on top.
+        var srcRow = srcParam.Rows.FirstOrDefault();
 
         var positions = ParamRowGroups.BuildPositionMap(srcParam);
         var targets = rowDeltas
@@ -258,7 +259,10 @@ public class ParamDeltaImporter
                 if (!addRows)
                     continue;
 
-                var newRow = new Param.Row(target ?? srcRow);
+                var template = target ?? srcRow;
+                var newRow = template != null
+                    ? new Param.Row(template)
+                    : new Param.Row(rowDelta.ID, rowDelta.Name, srcParam);
 
                 newRow.ID = rowDelta.ID;
                 newRow.Name = rowDelta.Name;

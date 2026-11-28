@@ -305,7 +305,7 @@ public sealed class ModelCollisionFiles
 
         if (fs.FileExists(file.BinderPath))
         {
-            binder = BND4.Read(fs.ReadFile(file.BinderPath).Value);
+            binder = BND4.Read(fs.ReadFileOrThrow(file.BinderPath));
         }
         else
         {
@@ -316,7 +316,7 @@ public sealed class ModelCollisionFiles
                 return false;
             }
 
-            var other = BND4.Read(fs.ReadFile(otherPath).Value);
+            var other = BND4.Read(fs.ReadFileOrThrow(otherPath));
             var template = FindEntry(other, GetEntryName(Other(file.Type))) ?? other.Files.FirstOrDefault();
 
             if (template == null)
@@ -341,7 +341,7 @@ public sealed class ModelCollisionFiles
         else
         {
             // A new entry in an existing binder: named and flagged as the model's other layer, or the binder's first
-            var otherEntry = fs.FileExists(otherPath) ? FindEntry(BND4.Read(fs.ReadFile(otherPath).Value), GetEntryName(Other(file.Type))) : null;
+            var otherEntry = fs.FileExists(otherPath) ? FindEntry(BND4.Read(fs.ReadFileOrThrow(otherPath)), GetEntryName(Other(file.Type))) : null;
             var template = otherEntry ?? binder.Files.FirstOrDefault();
 
             if (template == null)

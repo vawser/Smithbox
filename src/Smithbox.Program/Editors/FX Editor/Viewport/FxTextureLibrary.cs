@@ -348,7 +348,7 @@ public class FxTextureLibrary : IResourceEventListener
             try
             {
                 // BND4 (FXR3 games, DS2, BB) is read entry by entry; BND3 (DES, DS1, DS1R) is read whole
-                var raw = fs.ReadFile(path).Value;
+                var raw = fs.ReadFileOrThrow(path);
                 var unpacked = SoulsFormats.DCX.Is(raw) ? SoulsFormats.DCX.Decompress(raw) : raw;
                 bool bnd3 = unpacked.Length >= 4 && System.Text.Encoding.ASCII.GetString(unpacked.Span[..4]) == "BND3";
                 var reader = bnd3 ? null : new SoulsFormats.BND4Reader(raw);

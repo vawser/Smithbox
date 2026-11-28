@@ -456,7 +456,7 @@ public class GparamLightingBank
             {
                 if (fs.FileExists(entry.Path))
                 {
-                    gparam = GPARAM.Read(fs.ReadFile(entry.Path).Value);
+                    gparam = GPARAM.Read(fs.ReadFileOrThrow(entry.Path));
                 }
             }
             catch (Exception e)

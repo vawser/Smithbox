@@ -510,7 +510,7 @@ public partial class PartsTokenIdListTool
 
         try
         {
-            var data = fs.ReadFile(entry.Path).Value;
+            var data = fs.ReadFileOrThrow(entry.Path);
             var compression = DCX.Type.None;
 
             if (DCX.Is(data))

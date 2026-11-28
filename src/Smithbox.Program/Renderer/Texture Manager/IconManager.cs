@@ -215,7 +215,7 @@ public class IconManager
         {
             try
             {
-                TPF curTPF = bankCopy ?? TPF.Read(curProject.VFS.FS.ReadFile(relativePath).Value);
+                TPF curTPF = bankCopy ?? TPF.Read(curProject.VFS.FS.ReadFileOrThrow(relativePath));
 
                 // DS2 TPFs only contain 1 texture, so we can skip proper matching
                 var curTex = curTPF.Textures.FirstOrDefault();

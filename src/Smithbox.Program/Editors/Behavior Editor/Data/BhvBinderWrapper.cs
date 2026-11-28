@@ -116,7 +116,7 @@ public class BhvBinderWrapper
 
         try
         {
-            var binder = BND4.Read(TargetFS.ReadFile(FilePath).Value);
+            var binder = BND4.Read(TargetFS.ReadFileOrThrow(FilePath));
 
             foreach (var entry in binder.Files)
             {

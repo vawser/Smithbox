@@ -138,7 +138,7 @@ public class NavigationBank
 
                 try
                 {
-                    nvc = new NvcFile { Name = entry.Filename, Nvc = NVC.Read(FS.ReadFile(entry.Path).Value) };
+                    nvc = new NvcFile { Name = entry.Filename, Nvc = NVC.Read(FS.ReadFileOrThrow(entry.Path)) };
                     NvcFiles[entry.Filename] = nvc;
                 }
                 catch (Exception e)
@@ -258,7 +258,7 @@ public class NavigationBank
     {
         var newData = write();
 
-        if (FS.FileExists(path) && BytePerfectHelper.Md5Equal(FS.ReadFile(path).Value.ToArray(), newData))
+        if (FS.FileExists(path) && BytePerfectHelper.Md5Equal(FS.ReadFileOrThrow(path).ToArray(), newData))
             return;
 
         Project.VFS.ProjectFS.WriteFile(path, newData);

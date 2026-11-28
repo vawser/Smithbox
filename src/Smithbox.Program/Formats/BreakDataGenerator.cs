@@ -107,7 +107,7 @@ public class BreakDataGenerator
 
             try
             {
-                var data = DCX.Decompress(vanillaFS.ReadFile(entry.Path).Value, out var compression);
+                var data = DCX.Decompress(vanillaFS.ReadFileOrThrow(entry.Path), out var compression);
                 if (!compressionFound)
                 {
                     Compression = compression;
@@ -283,7 +283,7 @@ public class BreakDataGenerator
             return null;
 
         // A vanilla file that can't be read must not be replaced by a rebuilt one, so this is left to throw
-        return read(DCX.Decompress(vanillaFS.ReadFile(path).Value));
+        return read(DCX.Decompress(vanillaFS.ReadFileOrThrow(path)));
     }
 
     private bool WriteIfChanged(string path, byte[] data)
@@ -291,7 +291,7 @@ public class BreakDataGenerator
         var targetFS = Project.Handler.MapData.PrimaryBank.TargetFS;
         if (targetFS.FileExists(path))
         {
-            var current = DCX.Decompress(targetFS.ReadFile(path).Value);
+            var current = DCX.Decompress(targetFS.ReadFileOrThrow(path));
             if (BytePerfectHelper.Md5Equal(current.Span, data))
                 return false;
         }
@@ -312,7 +312,7 @@ public class BreakDataGenerator
         if (entry == null || !fs.FileExists(entry.Path))
             return null;
 
-        var data = fs.ReadFile(entry.Path).Value;
+        var data = fs.ReadFileOrThrow(entry.Path);
 
         return Project.Descriptor.ProjectType switch
         {

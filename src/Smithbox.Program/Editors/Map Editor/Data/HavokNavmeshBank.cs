@@ -572,7 +572,7 @@ public class HavokNavmeshBank
 
         try
         {
-            var nvva = NVA.Read(fs.ReadFile(entry.Path).Value);
+            var nvva = NVA.Read(fs.ReadFileOrThrow(entry.Path));
 
             NavVolumeFiles.Add(entry.Filename, nvva);
 

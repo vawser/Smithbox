@@ -52,7 +52,7 @@ public class NgpBank
 
         try
         {
-            var data = FS.ReadFile(path).Value.ToArray();
+            var data = FS.ReadFileOrThrow(path).ToArray();
             if (DCX.Is(data))
                 data = DCX.Decompress(data, out DCX.Type _).ToArray();
 
@@ -142,7 +142,7 @@ public class NgpBank
         {
             var data = doc.Ngp.Write();
 
-            if (!FS.FileExists(path) || !BytePerfectHelper.Md5Equal(FS.ReadFile(path).Value.ToArray(), data))
+            if (!FS.FileExists(path) || !BytePerfectHelper.Md5Equal(FS.ReadFileOrThrow(path).ToArray(), data))
                 Project.VFS.ProjectFS.WriteFile(path, data);
 
             doc.Edited = false;

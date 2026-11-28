@@ -89,7 +89,7 @@ public class MaterialDefinitionDumper
 
             foreach (var bundlePath in bundlePaths)
             {
-                foreach (BinderFile bundle in BND4.Read(project.VFS.FS.ReadFile(bundlePath).Value).Files)
+                foreach (BinderFile bundle in BND4.Read(project.VFS.FS.ReadFileOrThrow(bundlePath)).Files)
                 {
                     if (!bundle.Name.EndsWith(".shaderbdle"))
                         continue;

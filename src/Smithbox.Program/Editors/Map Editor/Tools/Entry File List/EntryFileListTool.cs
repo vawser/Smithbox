@@ -672,7 +672,7 @@ public partial class EntryFileListTool
 
         try
         {
-            return ENFL.Read(fs.ReadFile(entry.Path).Value);
+            return ENFL.Read(fs.ReadFileOrThrow(entry.Path));
         }
         catch (Exception e)
         {

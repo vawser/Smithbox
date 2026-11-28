@@ -62,7 +62,7 @@ public class FogVolumeBank
         if (!fs.FileExists(entry.Path))
             return null;
 
-        var data = DCX.Decompress(fs.ReadFile(entry.Path).Value, out compression);
+        var data = DCX.Decompress(fs.ReadFileOrThrow(entry.Path), out compression);
 
         return FVB.Read(data);
     }
@@ -172,7 +172,7 @@ public class FogVolumeBank
                 // Only write the file if the volumes have changed, so an unedited map isn't added to the project
                 if (fs.FileExists(entry.Path))
                 {
-                    var oldBytes = DCX.Decompress(fs.ReadFile(entry.Path).Value, out _);
+                    var oldBytes = DCX.Decompress(fs.ReadFileOrThrow(entry.Path), out _);
 
                     // The game's files keep old data in the unused space of their strings, which is written as zeroes,
                     // so an unedited file is compared by what it holds rather than by its bytes
@@ -309,7 +309,7 @@ public class FogVolumeBank
             {
                 if (fs.FileExists(entry.Path))
                 {
-                    var gparam = GPARAM.Read(fs.ReadFile(entry.Path).Value);
+                    var gparam = GPARAM.Read(fs.ReadFileOrThrow(entry.Path));
                     group = gparam.Params.FirstOrDefault(p => p.Key == FogGroupKey);
                 }
             }

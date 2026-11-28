@@ -72,7 +72,7 @@ public class MapInfoTexBank
                     if (!fs.FileExists(path))
                         continue;
 
-                    var tile = MapInfoTexTile.Read(name, path, fs.ReadFile(path).Value);
+                    var tile = MapInfoTexTile.Read(name, path, fs.ReadFileOrThrow(path));
 
                     if (tile != null)
                         tiles[name] = tile;
@@ -346,7 +346,7 @@ public class MapInfoTexBank
     {
         try
         {
-            var fresh = MapInfoTexTile.Read(tile.Name, tile.Path, Project.VFS.FS.ReadFile(tile.Path).Value);
+            var fresh = MapInfoTexTile.Read(tile.Name, tile.Path, Project.VFS.FS.ReadFileOrThrow(tile.Path));
 
             if (fresh == null)
                 return;

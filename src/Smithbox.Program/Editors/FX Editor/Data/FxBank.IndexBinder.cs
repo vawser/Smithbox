@@ -22,7 +22,7 @@ public partial class FxBank
         }
 
         bool dlse = IsFfx;
-        var reader = FxBinderIndex.Open(FS.ReadFile(binder.Path).Value, dlse);
+        var reader = FxBinderIndex.Open(FS.ReadFileOrThrow(binder.Path), dlse);
         var sorted = FxBinderIndex.Classify(reader, EffectExtension);
         var lists = sorted.Where(f => f.Kind == FxBinderFileKind.ResourceList)
             .GroupBy(f => f.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First().Header, StringComparer.OrdinalIgnoreCase);

@@ -108,7 +108,7 @@ public class MultiPlayerWallBank
             // Only write the file if the panels have changed, so an unedited tile isn't added to the project
             if (fs.FileExists(entry.Path))
             {
-                var oldBytes = DCX.Decompress(fs.ReadFile(entry.Path).Value, out _);
+                var oldBytes = DCX.Decompress(fs.ReadFileOrThrow(entry.Path), out _);
 
                 if (BytePerfectHelper.Md5Equal(oldBytes.Span, newBytes))
                     return true;

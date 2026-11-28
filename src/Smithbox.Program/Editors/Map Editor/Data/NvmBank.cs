@@ -86,13 +86,13 @@ public class NvmBank
 
         try
         {
-            docs.Files = NvmReader.ReadBinder(Decompressed(FS.ReadFile(binderPath).Value));
+            docs.Files = NvmReader.ReadBinder(Decompressed(FS.ReadFileOrThrow(binderPath)));
 
             if (Existing(Profile.McpPath(mapId)) is string mcpPath)
-                docs.Mcp = MCP.Read(Decompressed(FS.ReadFile(mcpPath).Value));
+                docs.Mcp = MCP.Read(Decompressed(FS.ReadFileOrThrow(mcpPath)));
 
             if (Existing(Profile.McgPath(mapId)) is string mcgPath)
-                docs.Mcg = MCG.Read(Decompressed(FS.ReadFile(mcgPath).Value));
+                docs.Mcg = MCG.Read(Decompressed(FS.ReadFileOrThrow(mcgPath)));
         }
         catch (Exception e)
         {
@@ -237,7 +237,7 @@ public class NvmBank
 
             try
             {
-                var raw = FS.ReadFile(binderPath).Value.ToArray();
+                var raw = FS.ReadFileOrThrow(binderPath).ToArray();
                 bool compressed = DCX.Is(raw);
                 DCX.Type compression = DCX.Type.None;
                 var data = compressed ? DCX.Decompress(raw, out compression).ToArray() : raw;
@@ -301,7 +301,7 @@ public class NvmBank
     /// <summary>Writes a file to the project, unless it is the same as the file it replaces.</summary>
     private void WriteFile(string path, byte[] data)
     {
-        if (FS.FileExists(path) && BytePerfectHelper.Md5Equal(FS.ReadFile(path).Value.ToArray(), data))
+        if (FS.FileExists(path) && BytePerfectHelper.Md5Equal(FS.ReadFileOrThrow(path).ToArray(), data))
             return;
 
         Project.VFS.ProjectFS.WriteFile(path, data);

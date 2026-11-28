@@ -554,7 +554,7 @@ public class AiThreadInfoTool
 
         try
         {
-            var data = Project.VFS.FS.ReadFile(path).Value;
+            var data = Project.VFS.FS.ReadFileOrThrow(path);
             var compression = DCX.Type.None;
 
             if (DCX.Is(data))
