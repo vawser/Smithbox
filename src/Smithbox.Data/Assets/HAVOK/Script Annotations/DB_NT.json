@@ -3,438 +3,2350 @@
   "Exe": null,
   "Env": [
     {
+      "Id": 104,
+      "Name": "GetWeaponSwitchRequest",
+      "Official": "武器切替リクエストを取得"
+    },
+    {
+      "Id": 105,
+      "Name": "GetCommandIDFromEvent",
+      "Official": "イベントからのコマンドIDを取得"
+    },
+    {
       "Id": 106,
-      "Name": "GetAIActionType"
+      "Name": "GetAIActionType",
+      "Official": "AI行動タイプを取得"
     },
     {
       "Id": 107,
-      "Name": "GetAIChainActionType"
+      "Name": "GetAIChainActionType",
+      "Official": "AI連続行動タイプを取得"
     },
     {
       "Id": 113,
-      "Name": "IsItemUseMenuOpening"
+      "Name": "IsItemUseMenuOpening",
+      "Official": "アイテム使用メニュー開くか"
+    },
+    {
+      "Id": 114,
+      "Name": "IsMagicUseMenuOpening",
+      "Official": "魔法使用メニュー開くか"
     },
     {
       "Id": 115,
-      "Name": "IsItemUseMenuOpened"
+      "Name": "IsItemUseMenuOpened",
+      "Official": "アイテム使用メニュー開いているか"
+    },
+    {
+      "Id": 116,
+      "Name": "IsMagicUseMenuOpened",
+      "Official": "魔法使用メニュー開いているか"
     },
     {
       "Id": 118,
-      "Name": "GetAIChainStepType"
+      "Name": "GetAIChainStepType",
+      "Official": "AI連続ステップタイプを取得"
     },
     {
       "Id": 120,
-      "Name": "GetAIAtkCancelType"
+      "Name": "GetAIAtkCancelType",
+      "Official": "AI攻撃キャンセルタイプを取得"
     },
     {
       "Id": 123,
-      "Name": "GetAIEndureCancelType"
+      "Name": "GetAIEndureCancelType",
+      "Official": "AI耐えるキャンセルタイプを取得"
     },
     {
       "Id": 124,
-      "Name": "GetAIVersusBackstabCancelType"
+      "Name": "GetAIVersusBackstabCancelType",
+      "Official": "AI対バクスタキャンセルタイプを取得"
+    },
+    {
+      "Id": 125,
+      "Name": "GetAIImmediateActionType",
+      "Official": "AI即時アクションタイプを取得"
     },
     {
       "Id": 200,
-      "Name": "IsFalling"
+      "Name": "IsFalling",
+      "Official": "落下しているか"
     },
     {
       "Id": 201,
-      "Name": "IsLanding"
+      "Name": "IsLanding",
+      "Official": "着地しているか"
     },
     {
       "Id": 202,
-      "Name": "GetReceivedDamageType"
+      "Name": "GetReceivedDamageType",
+      "Official": "食らったダメージタイプを取得"
+    },
+    {
+      "Id": 205,
+      "Name": "IsNormalDmgPassThroughDuringThrow",
+      "Official": "投げ中に通常ダメージが通るか"
     },
     {
       "Id": 206,
-      "Name": "IsThrowing"
+      "Name": "IsThrowing",
+      "Official": "投げ中か？"
     },
     {
       "Id": 207,
-      "Name": "GetWeaponSwitchState"
+      "Name": "GetWeaponSwitchState",
+      "Official": "武器切替状態を取得"
     },
     {
       "Id": 222,
-      "Name": "GetReceivedDamageDirection"
+      "Name": "GetReceivedDamageDirection",
+      "Official": "食らったダメージ方向を取得"
     },
     {
       "Id": 224,
-      "Name": "GetFallHeight"
+      "Name": "GetFallHeight",
+      "Official": "落下した高さを取得"
     },
     {
       "Id": 225,
       "Name": "GetEquipWeaponCategory",
-      "Comment": "args: <hand index>"
+      "Comment": "args: <hand index>",
+      "Official": "装備武器カテゴリ番号取得"
+    },
+    {
+      "Id": 227,
+      "Name": "GetMagicAnimType",
+      "Official": "魔法アニメタイプ取得"
     },
     {
       "Id": 231,
-      "Name": "GetItemAnimType"
+      "Name": "GetItemAnimType",
+      "Official": "アイテムアニメタイプ取得"
+    },
+    {
+      "Id": 232,
+      "Name": "IsMagicUseable",
+      "Official": "魔法使用可能か"
     },
     {
       "Id": 233,
-      "Name": "IsItemUseable"
+      "Name": "IsItemUseable",
+      "Official": "アイテム使用可能か"
     },
     {
       "Id": 234,
-      "Name": "IsPrecisionShoot"
+      "Name": "IsPrecisionShoot",
+      "Official": "精密射撃中か"
     },
     {
       "Id": 235,
-      "Name": "IsFireDamaged"
+      "Name": "IsFireDamaged",
+      "Official": "観察視点中か"
     },
     {
       "Id": 236,
-      "Name": "GetDamageLevel"
+      "Name": "GetDamageLevel",
+      "Official": "ダメージレベル取得"
     },
     {
       "Id": 237,
-      "Name": "GetGuardLevelAction"
+      "Name": "GetGuardLevelAction",
+      "Official": "ガードレベルアクション取得"
+    },
+    {
+      "Id": 243,
+      "Name": "IsGuardFromAtkCancel",
+      "Official": "攻撃キャンセルからのガード有効か"
+    },
+    {
+      "Id": 245,
+      "Name": "IsOutOfAmmo",
+      "Official": "矢がない"
     },
     {
       "Id": 248,
-      "Name": "IsTruelyLanding"
+      "Name": "IsTruelyLanding",
+      "Official": "本当に着地しているか"
     },
     {
       "Id": 251,
-      "Name": "GetSpecialStayAnimID"
+      "Name": "GetSpecialStayAnimID",
+      "Official": "初期待機アニメID取得"
     },
     {
       "Id": 254,
-      "Name": "IsGenerateAction"
+      "Name": "IsGenerateAction",
+      "Official": "ジェネレートアクションするか"
     },
     {
       "Id": 256,
-      "Name": "HasReceivedAnyDamage"
+      "Name": "HasReceivedAnyDamage",
+      "Official": "少しでもダメージを食らったか"
     },
     {
       "Id": 257,
-      "Name": "GetMoveAnimParamID"
+      "Name": "GetMoveAnimParamID",
+      "Official": "移動アニメパラメータID取得"
     },
     {
       "Id": 258,
-      "Name": "GetGuardLevel"
+      "Name": "GetGuardLevel",
+      "Official": "ガードレベル取得"
+    },
+    {
+      "Id": 259,
+      "Name": "IsRequestTurnAnimStart",
+      "Official": "旋回アニメ開始要求があるか"
+    },
+    {
+      "Id": 261,
+      "Name": "IsFlying",
+      "Official": "飛行中か"
+    },
+    {
+      "Id": 263,
+      "Name": "GetEquipWeightRatioForFalling",
+      "Official": "落下用装備重量比率取得"
     },
     {
       "Id": 265,
-      "Name": "IsWeakPoint"
+      "Name": "IsWeakPoint",
+      "Official": "弱点か取得"
+    },
+    {
+      "Id": 267,
+      "Name": "GetLadderActionState",
+      "Official": "はしごアクション状態取得"
     },
     {
       "Id": 271,
-      "Name": "IsSpecialTransitionPossible"
+      "Name": "IsSpecialTransitionPossible",
+      "Official": "特殊遷移可能か"
     },
     {
       "Id": 273,
-      "Name": "GetThrowAnimID"
+      "Name": "GetThrowAnimID",
+      "Official": "投げアニメIDを取得"
     },
     {
       "Id": 274,
-      "Name": "DidOpponentDieFromThrow"
+      "Name": "DidOpponentDieFromThrow",
+      "Official": "相手が投げ死亡したか？"
+    },
+    {
+      "Id": 275,
+      "Name": "WasThrowEscaped",
+      "Official": "投げ抜けされたか？"
     },
     {
       "Id": 276,
-      "Name": "IsThrowSelfDeath"
+      "Name": "IsThrowSelfDeath",
+      "Official": "自分が投げ死亡したか？"
     },
     {
       "Id": 277,
-      "Name": "IsThrowEscapeSuccess"
+      "Name": "IsThrowEscapeSuccess",
+      "Official": "投げ抜け成功したか？"
     },
     {
       "Id": 278,
       "Name": "GetGuardMotionCategory",
-      "Comment": "args: <hand index>"
+      "Comment": "args: <hand index>",
+      "Official": "ガードモーションカテゴリ取得"
+    },
+    {
+      "Id": 279,
+      "Name": "IsBeingThrown",
+      "Official": "自分が投げられたか？"
+    },
+    {
+      "Id": 280,
+      "Name": "IsSelfThrow",
+      "Official": "自分が投げたか？"
+    },
+    {
+      "Id": 281,
+      "Name": "IsThrowDeathState",
+      "Official": "投げ死亡状態か？"
+    },
+    {
+      "Id": 283,
+      "Name": "IsOnLadder",
+      "Official": "はしご中か"
+    },
+    {
+      "Id": 284,
+      "Name": "GetPhysicalAttribute",
+      "Official": "物理属性を取得"
     },
     {
       "Id": 285,
-      "Name": "GetSpecialAttribute"
+      "Name": "GetSpecialAttribute",
+      "Official": "特殊属性を取得"
+    },
+    {
+      "Id": 287,
+      "Name": "HasReceivedAnyDamage_AnimEnd",
+      "Official": "少しでもダメージを食らったか_アニメ終了"
+    },
+    {
+      "Id": 291,
+      "Name": "IsSomeoneOnLadder",
+      "Official": "はしご上に誰かいるか"
+    },
+    {
+      "Id": 292,
+      "Name": "IsSomeoneUnderLadder",
+      "Official": "はしご下に誰かいるか"
+    },
+    {
+      "Id": 294,
+      "Name": "DoesLadderHaveCharacters",
+      "Official": "はしごにキャラがいるか"
+    },
+    {
+      "Id": 295,
+      "Name": "IsLadderRightHandStayState",
+      "Official": "はしごの右待機状態か"
+    },
+    {
+      "Id": 297,
+      "Name": "IsInputDirectionMatch",
+      "Official": "入力方向が一致するか"
     },
     {
       "Id": 298,
-      "Name": "IsSpecialTransition2Possible"
+      "Name": "IsSpecialTransition2Possible",
+      "Official": "特殊遷移２可能か"
+    },
+    {
+      "Id": 299,
+      "Name": "IsVersusDivineDamage",
+      "Official": "対神聖ダメージか"
+    },
+    {
+      "Id": 300,
+      "Name": "IsGeneralAnimCancelPossible",
+      "Official": "汎用アニメキャンセル可能か"
+    },
+    {
+      "Id": 301,
+      "Name": "GetEventEzStateFlag",
+      "Official": "イベントEzStateフラグ取得"
+    },
+    {
+      "Id": 302,
+      "Name": "IsLadderEventEnd",
+      "Official": "はしごイベント終了か"
+    },
+    {
+      "Id": 303,
+      "Name": "IsReachBottomOfLadder",
+      "Official": "はしご下到着か"
+    },
+    {
+      "Id": 304,
+      "Name": "IsReachTopOfLadder",
+      "Official": "はしご上到着か"
     },
     {
       "Id": 305,
       "Name": "GetStateChangeType",
-      "Comment": "args: <state change id>"
+      "Comment": "args: <state change id>",
+      "Official": "状態変化タイプを取得"
+    },
+    {
+      "Id": 306,
+      "Name": "IsOnLastRungOfLadder",
+      "Official": "はしごの最終段にいるか"
+    },
+    {
+      "Id": 313,
+      "Name": "IsAnimEndBySkillCancel",
+      "Official": "技量キャンセルでアニメ終了したか"
+    },
+    {
+      "Id": 315,
+      "Name": "IsHamariFallDeath",
+      "Official": "落下ハマリで死亡させるか"
+    },
+    {
+      "Id": 317,
+      "Name": "IsSlope",
+      "Official": "斜面か"
+    },
+    {
+      "Id": 320,
+      "Name": "IsSpecialTurning",
+      "Official": "特殊旋回中か"
+    },
+    {
+      "Id": 321,
+      "Name": "GetIntValueForTest",
+      "Official": "テスト用Int値取得"
+    },
+    {
+      "Id": 322,
+      "Name": "IsObjActInterpolatedMotion",
+      "Official": "ObjActによる移動補間中か"
+    },
+    {
+      "Id": 323,
+      "Name": "GetObjActTargetDirection",
+      "Official": "ObjActのターゲット方向取得"
+    },
+    {
+      "Id": 324,
+      "Name": "GetObjActRemainingInterpolateTime",
+      "Official": "ObjAct残り補間時間取得"
+    },
+    {
+      "Id": 327,
+      "Name": "IsMovingLaterally",
+      "Official": "平行移動中か"
+    },
+    {
+      "Id": 328,
+      "Name": "IsNet",
+      "Official": "ネットか"
     },
     {
       "Id": 329,
-      "Name": "HasBrokenSA"
+      "Name": "HasBrokenSA",
+      "Official": "SAブレイクしたか"
     },
     {
       "Id": 330,
-      "Name": "IsEmergencyQuickTurnActivated"
+      "Name": "IsEmergencyQuickTurnActivated",
+      "Official": "緊急時クイックターン発動許可中か"
     },
     {
       "Id": 333,
-      "Name": "GetFrameDeltaTime"
+      "Name": "GetFrameDeltaTime",
+      "Official": "DT取得"
     },
     {
       "Id": 334,
       "Name": "GetBehaviorID",
-      "Comment": "args: <hand index>"
+      "Comment": "args: <hand index>",
+      "Official": "Behavior用識別値取得"
+    },
+    {
+      "Id": 335,
+      "Name": "IsTwoHandPossible",
+      "Official": "両手持ち可能か"
     },
     {
       "Id": 336,
-      "Name": "IsPartDamageAdditiveBlendInvalid"
+      "Name": "IsPartDamageAdditiveBlendInvalid",
+      "Official": "部位・ダメージ加算ブレンド無効か"
+    },
+    {
+      "Id": 338,
+      "Name": "IsBoltLoaded",
+      "Official": "ボルト装填状態取得"
     },
     {
       "Id": 339,
       "Name": "IsAnimEnd",
-      "Comment": "args: <unknown index>"
+      "Comment": "args: <unknown index>",
+      "Official": "アニメ終了か"
+    },
+    {
+      "Id": 340,
+      "Name": "IsTwinSwords",
+      "Official": "双剣か"
     },
     {
       "Id": 342,
-      "Name": "GetThrowEscapeResistCount"
+      "Name": "GetThrowEscapeResistCount",
+      "Official": "投げ抜け抵抗回数取得"
+    },
+    {
+      "Id": 343,
+      "Name": "IsEmergencyEvasionPossible",
+      "Official": "緊急回避可能か"
     },
     {
       "Id": 345,
       "Name": "GetEquipWeaponSpecialCategoryNumber",
-      "Comment": "args: <hand index>"
+      "Comment": "args: <hand index>",
+      "Official": "装備武器特殊カテゴリ番号取得"
     },
     {
       "Id": 346,
-      "Name": "CheckForEventAnimPlaybackRequest"
+      "Name": "CheckForEventAnimPlaybackRequest",
+      "Official": "イベントアニメ再生要求があるか"
+    },
+    {
+      "Id": 347,
+      "Name": "IsFemale",
+      "Official": "女性か"
+    },
+    {
+      "Id": 348,
+      "Name": "GetDelayTurnAngleDifference",
+      "Official": "遅延旋回角度差取得"
     },
     {
       "Id": 349,
-      "Name": "IsDamageMotionOff"
+      "Name": "IsDamageMotionOff",
+      "Official": "ダメージモーション無効か"
+    },
+    {
+      "Id": 350,
+      "Name": "HasReachedStatsNeededForWeapon",
+      "Official": "武器能力開放ステータス値到達か"
+    },
+    {
+      "Id": 351,
+      "Name": "UpperArmControlOuterAngle",
+      "Official": "上腕制御外側角度"
+    },
+    {
+      "Id": 352,
+      "Name": "UpperArmControlTopAndBottomAngle",
+      "Official": "上腕制御上下角度"
+    },
+    {
+      "Id": 353,
+      "Name": "CompleteLadderSlideDown",
+      "Official": "はしご滑り降り完了"
+    },
+    {
+      "Id": 354,
+      "Name": "GetLadderRungCount",
+      "Official": "はしご段数取得"
+    },
+    {
+      "Id": 355,
+      "Name": "GetNumberOfRungsBelowOnLadder",
+      "Official": "滑り降り停止先のはしご段数取得"
+    },
+    {
+      "Id": 356,
+      "Name": "GetBowAndArrowSlot",
+      "Official": "弓矢スロット取得"
+    },
+    {
+      "Id": 357,
+      "Name": "GetWeaponStorageSpotType",
+      "Official": "武器格納場所タイプ取得"
+    },
+    {
+      "Id": 358,
+      "Name": "GetStayAnimCategory",
+      "Official": "待機アニメカテゴリ取得"
+    },
+    {
+      "Id": 360,
+      "Name": "IsEquipmentMenuOpen",
+      "Official": "装備メニュー開いているか"
+    },
+    {
+      "Id": 361,
+      "Name": "GetRemainingArrowCount",
+      "Official": "矢の残弾数取得"
     },
     {
       "Id": 1000,
-      "Name": "GetHP"
+      "Name": "GetHP",
+      "Official": "HP取得"
     },
     {
       "Id": 1001,
-      "Name": "GetStamina"
+      "Name": "GetStamina",
+      "Official": "スタミナ取得"
     },
     {
       "Id": 1007,
-      "Name": "IsCOMPlayer"
+      "Name": "IsCOMPlayer",
+      "Official": "COMプレイヤか"
+    },
+    {
+      "Id": 1008,
+      "Name": "GetAITargetAwareState",
+      "Official": "AIのターゲット認識状態取得"
+    },
+    {
+      "Id": 1009,
+      "Name": "IsAIChangeToAwareState",
+      "Official": "AI認識状態に変化あるか"
+    },
+    {
+      "Id": 1010,
+      "Name": "GetAITargetAwareStatePreviousFrame",
+      "Official": "前のフレームのAIターゲット認識状態取得"
+    },
+    {
+      "Id": 1020,
+      "Name": "IsRevivalSpEffectActive",
+      "Official": "復活特殊効果発動中か"
     },
     {
       "Id": 1101,
-      "Name": "IsInvincibleDebugMode"
+      "Name": "IsInvincibleDebugMode",
+      "Official": "無敵デバッグモード有効か"
     },
     {
       "Id": 1104,
-      "Name": "GetGestureRequestNumber"
+      "Name": "GetGestureRequestNumber",
+      "Official": "エモートリクエスト番号を取得"
     },
     {
       "Id": 1105,
-      "Name": "IsStayState"
+      "Name": "IsStayState",
+      "Official": "待機ステートか"
     },
     {
       "Id": 1106,
       "Name": "ActionRequest",
-      "Comment": "args: <action arm index>"
+      "Comment": "args: <action arm index>",
+      "Official": "アクションリクエスト"
+    },
+    {
+      "Id": 1107,
+      "Name": "ActionCancelRequest",
+      "Official": "アクション解除リクエスト"
     },
     {
       "Id": 1108,
       "Name": "ActionDuration",
-      "Comment": "args: <action arm index>"
+      "Comment": "args: <action arm index>",
+      "Official": "アクション継続時間"
     },
     {
       "Id": 1109,
-      "Name": "HasActionRequest"
+      "Name": "HasActionRequest",
+      "Official": "何かアクションリクエストがあるか"
     },
     {
       "Id": 1110,
-      "Name": "MovementRequest"
+      "Name": "MovementRequest",
+      "Official": "移動リクエスト"
+    },
+    {
+      "Id": 1111,
+      "Name": "MovementRequestDuration",
+      "Official": "移動リクエスト継続時間"
     },
     {
       "Id": 1112,
-      "Name": "HasThrowRequest"
+      "Name": "HasThrowRequest",
+      "Official": "投げ要求か"
+    },
+    {
+      "Id": 1113,
+      "Name": "IsGuardCancelPossible",
+      "Official": "ガードキャンセル可能か"
     },
     {
       "Id": 1114,
       "Name": "DoesAnimExist",
-      "Comment": "args: <anim id>, *<anim id>"
+      "Comment": "args: <anim id>, *<anim id>",
+      "Official": "アニメが存在するか"
+    },
+    {
+      "Id": 1115,
+      "Name": "GetAIMovementType",
+      "Official": "AI移動タイプ取得"
     },
     {
       "Id": 1116,
       "Name": "HasSpEffect",
-      "Comment": "args: <SpEffect ID>"
+      "Comment": "args: <SpEffect ID>",
+      "Official": "特殊効果IDを取得"
     },
     {
       "Id": 1117,
-      "Name": "IsConversationEnd"
+      "Name": "IsConversationEnd",
+      "Official": "会話が終了したか"
+    },
+    {
+      "Id": 1118,
+      "Name": "IsLocked",
+      "Official": "ロック中か"
     },
     {
       "Id": 1119,
-      "Name": "GetAtkDirection"
+      "Name": "GetAtkDirection",
+      "Official": "攻撃方向取得"
     },
     {
       "Id": 1120,
-      "Name": "GetPartGroup"
+      "Name": "GetPartGroup",
+      "Official": "部位グループ取得"
     },
     {
       "Id": 1121,
-      "Name": "GetKnockbackDistance"
+      "Name": "GetKnockbackDistance",
+      "Official": "ノックバック距離取得"
+    },
+    {
+      "Id": 1122,
+      "Name": "ActionReleaseRequest",
+      "Official": "アクションリリースリクエスト"
     },
     {
       "Id": 2000,
-      "Name": "IsMoveCancelPossible"
+      "Name": "IsMoveCancelPossible",
+      "Official": "移動キャンセル可能か"
+    },
+    {
+      "Id": 2002,
+      "Name": "GetSpecialMovementType",
+      "Official": "特殊移動タイプ取得"
     },
     {
       "Id": 2003,
       "Name": "GetGeneralTAEFlag",
-      "Comment": "args: <flag>"
+      "Comment": "args: <flag>",
+      "Official": "TAE汎用フラグ取得"
     },
     {
       "Id": 2010,
-      "Name": "GetMaxStamina"
+      "Name": "GetMaxStamina",
+      "Official": "最大スタミナ取得"
+    },
+    {
+      "Id": 2011,
+      "Name": "GetGeneralMSBParameter",
+      "Official": "MSB汎用パラメータ取得"
+    },
+    {
+      "Id": 2012,
+      "Name": "IsHitWall",
+      "Official": "壁に当たっているか"
     },
     {
       "Id": 2013,
-      "Name": "GetMaxHP"
+      "Name": "GetMaxHP",
+      "Official": "最大HP取得"
+    },
+    {
+      "Id": 2016,
+      "Name": "GetFP",
+      "Official": "MP取得"
+    },
+    {
+      "Id": 2017,
+      "Name": "IsCeremonyComplete",
+      "Official": "儀式完了か"
+    },
+    {
+      "Id": 3000,
+      "Name": "CanShootWire",
+      "Official": "ワイヤー射出可否"
+    },
+    {
+      "Id": 3002,
+      "Name": "GetHorizontalMoveSpeed",
+      "Official": "水平移動速度取得"
+    },
+    {
+      "Id": 3003,
+      "Name": "GetVerticalMoveSpeed",
+      "Official": "垂直移動速度取得"
+    },
+    {
+      "Id": 3007,
+      "Name": "IsWallDirectionInput",
+      "Official": "壁方向入力か"
+    },
+    {
+      "Id": 3008,
+      "Name": "IsDebugDashMoving",
+      "Official": "デバッグダッシュ移動中か"
+    },
+    {
+      "Id": 3011,
+      "Name": "IsOnDockingTargetEnd",
+      "Official": "ドッキングターゲットの端点上か"
+    },
+    {
+      "Id": 3014,
+      "Name": "HasCrouchRequest",
+      "Official": "しゃがみリクエストがあるか"
+    },
+    {
+      "Id": 3017,
+      "Name": "GetDockingEdgeVariationID",
+      "Official": "ドッキングエッジバリエーションID取得"
+    },
+    {
+      "Id": 3018,
+      "Name": "GetAttackDeflectWinReaction",
+      "Official": "攻撃はじき勝ち挙動取得"
+    },
+    {
+      "Id": 3019,
+      "Name": "GetAttackDeflectLoseReaction",
+      "Official": "攻撃はじき負け挙動取得"
+    },
+    {
+      "Id": 3021,
+      "Name": "GetDirectionFromCharaPoint",
+      "Official": "指定キャラ基準点からの方向を取得"
+    },
+    {
+      "Id": 3022,
+      "Name": "GetAngleDiffToCharaPoint",
+      "Official": "指定キャラ基準点との角度差を取得"
+    },
+    {
+      "Id": 3023,
+      "Name": "GetHorizontalDistanceToCharaPoint",
+      "Official": "指定キャラ基準点の水平距離を取得"
+    },
+    {
+      "Id": 3024,
+      "Name": "GetVerticalDistanceToCharaPoint",
+      "Official": "指定キャラ基準点の垂直距離を取得"
+    },
+    {
+      "Id": 3025,
+      "Name": "IsTouchingSwimArea",
+      "Official": "水泳あたりに接触しているか？"
+    },
+    {
+      "Id": 3026,
+      "Name": "Test_IsTouchingAnything",
+      "Official": "テスト_何かに接触しているか"
+    },
+    {
+      "Id": 3027,
+      "Name": "GetNextSlotWeaponCategory",
+      "Official": "次スロット武器カテゴリ番号取得"
+    },
+    {
+      "Id": 3028,
+      "Name": "IsFullyDead",
+      "Official": "完全死亡したか？"
+    },
+    {
+      "Id": 3029,
+      "Name": "IsDockingEdgeInvalid",
+      "Official": "ドッキング中のエッジが無効か"
+    },
+    {
+      "Id": 3030,
+      "Name": "IsFallPreventionAssistActive",
+      "Official": "落下防止アシスト中か"
+    },
+    {
+      "Id": 3032,
+      "Name": "GetReceivedDamageDirectionFrontBack",
+      "Official": "食らったダメージ方向を前後で取得"
+    },
+    {
+      "Id": 3033,
+      "Name": "IsActionUnlocked",
+      "Official": "アクション解禁か"
+    },
+    {
+      "Id": 3034,
+      "Name": "HasUserEdgeJumpRequest",
+      "Official": "ユーザエッジジャンプ要求があるか"
+    },
+    {
+      "Id": 3035,
+      "Name": "CanActivateAction",
+      "Official": "アクション発動可能か"
+    },
+    {
+      "Id": 3036,
+      "Name": "HasSpEffectByBehaviorRefID",
+      "Official": "特殊効果発動中か_Behavior参照ID"
+    },
+    {
+      "Id": 3037,
+      "Name": "CanReleaseCrouchCollision",
+      "Official": "しゃがみキャラあたりを解除できるか"
+    },
+    {
+      "Id": 3038,
+      "Name": "CanDiveUnderwater",
+      "Official": "水中潜水できるか"
+    },
+    {
+      "Id": 3039,
+      "Name": "CanSurface",
+      "Official": "水上浮上できるか"
+    },
+    {
+      "Id": 3040,
+      "Name": "GetMapVisibilityType",
+      "Official": "マップ視界タイプ取得"
+    },
+    {
+      "Id": 3041,
+      "Name": "GetStatusEffectTiming",
+      "Official": "状態異常発動タイミング取得"
+    },
+    {
+      "Id": 3043,
+      "Name": "CanStartWallHug",
+      "Official": "壁張り付き開始できるか"
+    },
+    {
+      "Id": 3044,
+      "Name": "CanStartGroundHang",
+      "Official": "地上ぶら下がり開始できるか"
+    },
+    {
+      "Id": 3045,
+      "Name": "CanStartAirHang",
+      "Official": "空中ぶら下がり開始できるか"
+    },
+    {
+      "Id": 3046,
+      "Name": "GetDockingCandidateEdgeVariationID",
+      "Official": "ドッキング候補エッジバリエーションID取得"
+    },
+    {
+      "Id": 3047,
+      "Name": "IsOnDockingTargetCorner",
+      "Official": "ドッキングターゲットの曲がり角上か"
+    },
+    {
+      "Id": 3048,
+      "Name": "CanHangMoveOuterCornerLeft",
+      "Official": "左にぶら下がり外周L字移動できるか"
+    },
+    {
+      "Id": 3049,
+      "Name": "CanHangMoveOuterCornerRight",
+      "Official": "右にぶら下がり外周L字移動できるか"
+    },
+    {
+      "Id": 3050,
+      "Name": "CanHangClimbUp",
+      "Official": "ぶら下がりよじ登りできるか"
+    },
+    {
+      "Id": 3051,
+      "Name": "HasObstacleAtDockingStart",
+      "Official": "ドッキング始端方向に障害物があるか"
+    },
+    {
+      "Id": 3052,
+      "Name": "HasObstacleAtDockingEnd",
+      "Official": "ドッキング終端方向に障害物があるか"
+    },
+    {
+      "Id": 3053,
+      "Name": "GetTalkParamBehaviorRefID",
+      "Official": "会話パラメータBehavior参照ID取得"
+    },
+    {
+      "Id": 3054,
+      "Name": "GetTalkEzStateBehaviorRefID",
+      "Official": "会話EzStateBehavior参照ID取得"
+    },
+    {
+      "Id": 3055,
+      "Name": "GetSavedState",
+      "Official": "セーブされた状態を取得"
+    },
+    {
+      "Id": 3056,
+      "Name": "GetGuardDeflectLoseReaction",
+      "Official": "ガードはじき負け挙動取得"
+    },
+    {
+      "Id": 3057,
+      "Official": "ガードはじき勝ち挙動取得"
+    },
+    {
+      "Id": 3058,
+      "Name": "GetLipSyncRequest",
+      "Official": "口パクリクエスト"
+    },
+    {
+      "Id": 3059,
+      "Name": "CanHangMoveInnerCornerLeft",
+      "Official": "左にぶら下がり内周L字移動できるか"
+    },
+    {
+      "Id": 3060,
+      "Name": "CanHangMoveInnerCornerRight",
+      "Official": "右にぶら下がり内周L字移動できるか"
+    },
+    {
+      "Id": 3061,
+      "Name": "GetSafePositionReturnState",
+      "Official": "安全位置復帰状態を取得"
+    },
+    {
+      "Id": 3062,
+      "Name": "GetThrowAITargetRecognitionState",
+      "Official": "投げ用AIのターゲット認識状態取得"
+    },
+    {
+      "Id": 3063,
+      "Name": "HasPostureBroken",
+      "Official": "体幹ブレイクしたか"
+    },
+    {
+      "Id": 3064,
+      "Name": "GetPostureCounterReaction",
+      "Official": "体幹カウンターリアクション取得"
+    },
+    {
+      "Id": 3065,
+      "Name": "HasReachedVerticalMoveTop",
+      "Official": "垂直移動で上端到達したか"
+    },
+    {
+      "Id": 3066,
+      "Name": "HasReachedVerticalMoveBottom",
+      "Official": "垂直移動で下端到達したか"
+    },
+    {
+      "Id": 3067,
+      "Name": "IsInitialStayReleaseMet",
+      "Official": "初期待機解除条件を満たしたか"
+    },
+    {
+      "Id": 3068,
+      "Name": "GetClanActionCountRemaining",
+      "Official": "氏族アクション残り回数取得"
+    },
+    {
+      "Id": 3069,
+      "Name": "IsAirDown",
+      "Official": "空中ダウンしたか"
+    },
+    {
+      "Id": 3070,
+      "Name": "WasThrowInterruptedBySelfDeath",
+      "Official": "自分が死亡して投げ中断したか？"
+    },
+    {
+      "Id": 3071,
+      "Name": "WasThrowInterruptedByOpponentDeath",
+      "Official": "相手が死亡して投げ中断したか？"
+    },
+    {
+      "Id": 3072,
+      "Name": "WasThrowInterruptedBySelfPostureBreak",
+      "Official": "自分が体幹ブレイクして投げ中断したか？"
+    },
+    {
+      "Id": 3073,
+      "Name": "WasThrowInterruptedByOpponentPostureBreak",
+      "Official": "相手が体幹ブレイクして投げ中断したか？"
+    },
+    {
+      "Id": 3074,
+      "Name": "IsEnhancedRevival",
+      "Official": "強化蘇生か"
+    },
+    {
+      "Id": 3075,
+      "Name": "IsAreaRevival",
+      "Official": "範囲蘇生か"
+    },
+    {
+      "Id": 3076,
+      "Name": "GetRosterAccessAnimRequest",
+      "Official": "名簿アクセスアニメ再生要求"
+    },
+    {
+      "Id": 3077,
+      "Official": "バディ契約_アニメリクエスト"
+    },
+    {
+      "Id": 3078,
+      "Name": "GetGroundChainEscapeCount",
+      "Official": "地上チェイン抜け成立カウント取得"
+    },
+    {
+      "Id": 3079,
+      "Name": "IsAirChainStart",
+      "Official": "空中チェイン開始か"
+    },
+    {
+      "Id": 3080,
+      "Name": "IsPassingUserEdge",
+      "Official": "ユーザーエッジを通過中か"
+    },
+    {
+      "Id": 3081,
+      "Name": "GetAnimMoveVerticalTurnTargetDistance",
+      "Official": "アニメ移動量上下旋回ターゲットとの距離取得"
+    },
+    {
+      "Id": 3082,
+      "Name": "GetWallBounceReaction",
+      "Official": "壁弾かれ挙動取得"
+    },
+    {
+      "Id": 3083,
+      "Name": "GetDanceCharmAnimRequest",
+      "Official": "舞魅了_アニメリクエスト"
+    },
+    {
+      "Id": 3084,
+      "Name": "WasHitByTurnUndead",
+      "Official": "ターンアンデッド食らったか"
+    },
+    {
+      "Id": 3085,
+      "Name": "GetGargoyleRevivalAnimRequest",
+      "Official": "ガーゴイル蘇生アニメ要求"
+    },
+    {
+      "Id": 3086,
+      "Name": "PrecalcPullKnockbackDistance",
+      "Official": "引き寄せノックバック距離を事前計算"
+    },
+    {
+      "Id": 3087,
+      "Name": "GetCurrentBP",
+      "Official": "現在BP量を取得"
+    },
+    {
+      "Id": 3088,
+      "Name": "GetSerpentSummonDirection",
+      "Official": "大蛇召喚_召喚方向取得"
+    },
+    {
+      "Id": 3089,
+      "Name": "IsPCNPCAIJumpMoving",
+      "Official": "PCNPC_AIがジャンプ移動中か"
+    },
+    {
+      "Id": 3090,
+      "Official": "特殊効果発動タイミング取得"
+    },
+    {
+      "Id": 3091,
+      "Name": "GetSpEffectTimingByBehaviorRefID",
+      "Official": "特殊効果発動タイミング取得_Behavior参照ID"
+    },
+    {
+      "Id": 3092,
+      "Official": "特殊効果発動タイミング取得_状態変化タイプ"
+    },
+    {
+      "Id": 3093,
+      "Name": "ExecGargoyleRevival",
+      "Official": "ガーゴイル蘇生実行"
+    },
+    {
+      "Id": 3094,
+      "Name": "IsCharmReleased",
+      "Official": "魅了解除されたか"
+    },
+    {
+      "Id": 3095,
+      "Name": "HasReachedPhysicsHomingTarget",
+      "Official": "物理ホーミングで目標地点に到達したか"
+    },
+    {
+      "Id": 3096,
+      "Name": "WasRepelledByCollision",
+      "Official": "衝突判定で弾かれたか"
+    },
+    {
+      "Id": 3097,
+      "Name": "IsClanActionUnusableBySpecialType",
+      "Official": "氏族アクションが専用処理タイプの判定で使用不可か"
+    },
+    {
+      "Id": 3098,
+      "Name": "IsBPMax",
+      "Official": "BPがMAXか"
+    },
+    {
+      "Id": 3099,
+      "Name": "HasTurnAngleChangedSharply",
+      "Official": "振り向き角度が急激に変更されたか"
+    },
+    {
+      "Id": 4000,
+      "Name": "HasCameraAngleChangedSharply",
+      "Official": "カメラ角度が急激に変更されたか"
+    },
+    {
+      "Id": 4001,
+      "Name": "IsSummonGroupChildMember",
+      "Official": "敵呼び寄せグループの子メンバーか"
+    },
+    {
+      "Id": 4002,
+      "Name": "IsThrowDamage",
+      "Official": "投げダメージか"
+    },
+    {
+      "Id": 4003,
+      "Name": "StartElderExcaliburWarp",
+      "Official": "串刺しの古老_エクスカリバーワープ開始"
+    },
+    {
+      "Id": 4004,
+      "Name": "IsEnhancedRevivalRevive",
+      "Official": "強化蘇生復活か"
+    },
+    {
+      "Id": 4005,
+      "Name": "GetEmoteAnimID",
+      "Official": "エモートアニメIDを取得"
+    },
+    {
+      "Id": 4006,
+      "Name": "GetMultiBossHP",
+      "Official": "複数ボスHP取得"
+    },
+    {
+      "Id": 4007,
+      "Name": "GetPhaseEndAnimID",
+      "Official": "フェーズ終了時アニメIDを取得"
+    },
+    {
+      "Id": 4008,
+      "Name": "HasClanActionTimeRemaining",
+      "Official": "氏族アクション稼働時間が残っているか"
+    },
+    {
+      "Id": 4009,
+      "Name": "IsClanActionCancelable",
+      "Official": "氏族アクションキャンセル可能か"
+    },
+    {
+      "Id": 4010,
+      "Name": "IsInChainCountResetGrace",
+      "Official": "チェインカウントリセット猶予時間中か"
+    },
+    {
+      "Id": 4011,
+      "Name": "ShouldPlayAirCriticalDamage",
+      "Official": "空中クリティカルダメージ再生するか"
+    },
+    {
+      "Id": 4012,
+      "Name": "GetDelayedSpEffectID",
+      "Official": "ディレイ方式特殊効果IDを取得"
+    },
+    {
+      "Id": 4013,
+      "Name": "HasDelayedSpEffectByBehaviorRefID",
+      "Official": "ディレイ方式特殊効果発動中か_Behavior参照ID"
+    },
+    {
+      "Id": 4014,
+      "Name": "GetDelayedState",
+      "Official": "ディレイ方式ステート取得"
+    },
+    {
+      "Id": 4015,
+      "Name": "GetDelayedEquipWeaponCategory",
+      "Official": "ディレイ方式装備武器カテゴリ番号取得"
+    },
+    {
+      "Id": 4016,
+      "Official": "ディレイ方式装備武器特殊カテゴリ番号取得"
+    },
+    {
+      "Id": 4017,
+      "Name": "GetAppearedEvilGod",
+      "Official": "出現している邪神取得"
+    },
+    {
+      "Id": 4018,
+      "Name": "GetCharaTypeID",
+      "Official": "キャラタイプID取得"
+    },
+    {
+      "Id": 4019,
+      "Name": "IsReturnWarpChara",
+      "Official": "帰還ワープするキャラか"
+    },
+    {
+      "Id": 4020,
+      "Name": "ShouldPlayBuddySwapAnim",
+      "Official": "バディ交換アニメ再生するか"
+    },
+    {
+      "Id": 4030,
+      "Name": "ShouldPlayLocustEggHatchAnim",
+      "Official": "蝗の卵孵化アニメを再生するか"
+    },
+    {
+      "Id": 4031,
+      "Name": "GetGenerateAnimSet",
+      "Official": "ジェネレート時アニメセットを取得"
+    },
+    {
+      "Id": 4032,
+      "Name": "IsGenerateInitialStay",
+      "Official": "ジェネレート初期待機か"
+    },
+    {
+      "Id": 4033,
+      "Name": "GetPrayerAnimRequest",
+      "Official": "祈りアニメ再生要求"
+    },
+    {
+      "Id": 4040,
+      "Official": "ディレイ方式特殊効果発動タイミング取得"
+    },
+    {
+      "Id": 4041,
+      "Name": "GetDelayedSpEffectTimingByBehaviorRefID",
+      "Official": "ディレイ方式特殊効果発動タイミング取得_Behavior参照ID"
+    },
+    {
+      "Id": 4042,
+      "Official": "ディレイ方式特殊効果発動タイミング取得_状態変化タイプ"
+    },
+    {
+      "Id": 4043,
+      "Name": "IsDLOverrideAttackOnPostureBreak",
+      "Official": "体幹崩れ時にDLを優先上書きする攻撃か"
+    },
+    {
+      "Id": 4044,
+      "Name": "IsWeakPointCollapse",
+      "Official": "弱点崩れか取得"
+    },
+    {
+      "Id": 4045,
+      "Name": "HasHitBelowDuringVerticalMove",
+      "Official": "垂直移動中_真下にアタリがあるか"
+    },
+    {
+      "Id": 4046,
+      "Name": "GetWarpAnimID",
+      "Official": "ワープアニメIDを取得"
+    },
+    {
+      "Id": 4047,
+      "Name": "GetTurnTargetAngleDiff",
+      "Official": "旋回目標角度差取得"
+    },
+    {
+      "Id": 4048,
+      "Name": "HasHitAboveDuringVerticalMove",
+      "Official": "垂直移動中_真上にアタリがあるか"
+    },
+    {
+      "Id": 4049,
+      "Name": "ShouldPlayBuddyVanishOnOwnerDeath",
+      "Official": "オーナー死亡時バディ消滅アニメ再生するか"
+    },
+    {
+      "Id": 4050,
+      "Name": "IsDeathStayActivated",
+      "Official": "死亡待機アクティベートか"
+    },
+    {
+      "Id": 4051,
+      "Name": "GetSacrificeMimicryType",
+      "Official": "贄擬態種別取得"
+    },
+    {
+      "Id": 4052,
+      "Name": "IsStepCancelPossible",
+      "Official": "ステップキャンセル可能か"
+    },
+    {
+      "Id": 4053,
+      "Name": "GetCharaLabelID",
+      "Official": "キャララベルIDを取得"
+    },
+    {
+      "Id": 4054,
+      "Name": "IsJustGuardSuccess",
+      "Official": "ジャストガード成功"
+    },
+    {
+      "Id": 4055,
+      "Name": "IsJustEvadeSuccess",
+      "Official": "ジャスト回避成功"
+    },
+    {
+      "Id": 4056,
+      "Name": "HasAddDamagePromoted",
+      "Official": "加算ダメージ昇格したか"
+    },
+    {
+      "Id": 4057,
+      "Name": "HasBuddyFallRecovered",
+      "Official": "バディ落下復帰したか"
+    },
+    {
+      "Id": 4058,
+      "Name": "HasClanActionSlotReset",
+      "Official": "氏族アクションスロットリセットしたか"
+    },
+    {
+      "Id": 4059,
+      "Name": "HasHitBelow",
+      "Official": "真下にヒットがあるか"
+    },
+    {
+      "Id": 4060,
+      "Name": "HasExecutedFearReaction",
+      "Official": "恐怖リアクション実行済みか"
+    },
+    {
+      "Id": 4061,
+      "Official": "落下復帰待ち中か"
+    },
+    {
+      "Id": 4062,
+      "Official": "真下に着地可能なヒットがあるか"
     }
   ],
   "Act": [
     {
+      "Id": 9,
+      "Name": "SetAnimIDOffset",
+      "Official": "アニメIDオフセット設定"
+    },
+    {
       "Id": 101,
       "Name": "SwitchMotion",
-      "Comment": "args: <bool>"
+      "Comment": "args: <bool>",
+      "Official": "移動切替"
+    },
+    {
+      "Id": 102,
+      "Name": "SetAllowedThrowAttackType",
+      "Official": "投げ攻撃可能タイプ設定"
+    },
+    {
+      "Id": 103,
+      "Name": "SetAllowedThrowDefenseType",
+      "Official": "投げ防御可能タイプ設定"
+    },
+    {
+      "Id": 108,
+      "Name": "SendMessageIDToEvents",
+      "Official": "イベントへのメッセージIDを発行"
+    },
+    {
+      "Id": 110,
+      "Name": "SetStaminaRecoveryDisabled",
+      "Official": "スタミナ回復不可を設定"
+    },
+    {
+      "Id": 111,
+      "Name": "SetAIBusyDoingAction",
+      "Official": "AIが行動中か設定"
+    },
+    {
+      "Id": 113,
+      "Name": "SetBowStance",
+      "Official": "弓構え中か設定"
+    },
+    {
+      "Id": 115,
+      "Name": "SetSpecialMovement",
+      "Official": "特殊移動切替"
+    },
+    {
+      "Id": 116,
+      "Name": "SetIsWeaponChanging",
+      "Official": "武器チェンジ中か設定"
+    },
+    {
+      "Id": 117,
+      "Name": "SetIsItemInUse",
+      "Official": "アイテム使用中か設定"
+    },
+    {
+      "Id": 118,
+      "Name": "SetIsMagicInUse",
+      "Official": "魔法使用中か設定"
     },
     {
       "Id": 123,
-      "Name": "OpenMenuWhenUsingItem"
+      "Name": "OpenMenuWhenUsingItem",
+      "Official": "アイテム使用時のメニューを開く"
+    },
+    {
+      "Id": 124,
+      "Name": "OpenMenuWhenUsingMagic",
+      "Official": "魔法使用時のメニューを開く"
+    },
+    {
+      "Id": 125,
+      "Name": "BlowDamageTurn",
+      "Official": "吹っ飛びダメージ旋回"
+    },
+    {
+      "Id": 126,
+      "Name": "SetDeathStay",
+      "Official": "死亡待機設定"
+    },
+    {
+      "Id": 127,
+      "Name": "CloseMenuWhenUsingItem",
+      "Official": "アイテム使用時のメニューを閉じる"
+    },
+    {
+      "Id": 128,
+      "Name": "CloseMenuWhenUsingMagic",
+      "Official": "魔法使用時のメニューを閉じる"
+    },
+    {
+      "Id": 129,
+      "Name": "DisallowAdditiveTurning",
+      "Official": "追加旋回不可"
     },
     {
       "Id": 130,
-      "Name": "ChangeFlightStatus"
+      "Name": "ChangeFlightStatus",
+      "Official": "飛行状態切替"
+    },
+    {
+      "Id": 131,
+      "Name": "ShowFixedYAxisDirectionDisplay",
+      "Official": "表示方向をY軸中心に固定"
+    },
+    {
+      "Id": 133,
+      "Name": "SetLadderActionState",
+      "Official": "はしごアクション状態設定"
+    },
+    {
+      "Id": 135,
+      "Name": "ForceCancelThrowAnim",
+      "Official": "投げアニメ強制停止"
     },
     {
       "Id": 136,
       "Name": "SetThrowState",
-      "Comment": "args: <index> # ENUM: THROW_TYPE"
+      "Comment": "args: <index> # ENUM: THROW_TYPE",
+      "Official": "投げ状態の設定"
+    },
+    {
+      "Id": 137,
+      "Name": "StartSlidingDownLadder",
+      "Official": "はしご滑り降り開始"
     },
     {
       "Id": 138,
       "Name": "SetIsEventActionPossible",
-      "Comment": "args: <bool>"
+      "Comment": "args: <bool>",
+      "Official": "イベントアクション可能か設定"
     },
     {
       "Id": 139,
-      "Name": "RequestThrowAnimInterrupt"
+      "Name": "RequestThrowAnimInterrupt",
+      "Official": "投げアニメ停止要請"
+    },
+    {
+      "Id": 140,
+      "Name": "SetHandStateOfLadder",
+      "Official": "はしごの手状態を設定"
     },
     {
       "Id": 141,
       "Name": "SetDamageAnimType",
-      "Comment": "args: <index> # ENUM: DAMAGE_FLAG"
+      "Comment": "args: <index> # ENUM: DAMAGE_FLAG",
+      "Official": "ダメージアニメタイプ設定"
+    },
+    {
+      "Id": 142,
+      "Name": "DownwardSlideTurn",
+      "Official": "滑り降り旋回"
+    },
+    {
+      "Id": 143,
+      "Name": "InterruptAttack",
+      "Official": "攻撃が中断された"
     },
     {
       "Id": 144,
-      "Name": "SkyDeathWarp"
+      "Name": "SkyDeathWarp",
+      "Official": "空中死亡ワープ"
+    },
+    {
+      "Id": 145,
+      "Name": "ClearSlopeInfo",
+      "Official": "斜面情報をクリア"
+    },
+    {
+      "Id": 146,
+      "Name": "ReceiveStateInput",
+      "Official": "ステート入力受付"
+    },
+    {
+      "Id": 147,
+      "Name": "SetCanChangeEquipmentOn",
+      "Official": "メニューからの装備変更可能"
     },
     {
       "Id": 148,
       "Name": "SetHavokVariable",
-      "Comment": "args: <string>, <value>"
+      "Comment": "args: <string>, <value>",
+      "Official": "バリアブル設定"
+    },
+    {
+      "Id": 149,
+      "Name": "AimAtSelfPosition",
+      "Official": "自分の拠点を狙う"
     },
     {
       "Id": 150,
-      "Name": "SetIsItemAnimationPlaying"
+      "Name": "SetIsItemAnimationPlaying",
+      "Official": "アイテムアニメ中か設定"
     },
     {
       "Id": 151,
-      "Name": "DoAIReplanningAtCancelTiming"
+      "Name": "DoAIReplanningAtCancelTiming",
+      "Official": "キャンセルタイミングでAIへのリプランニング要求"
     },
     {
       "Id": 152,
-      "Name": "DenyEventAnimPlaybackRequest"
+      "Name": "DenyEventAnimPlaybackRequest",
+      "Official": "イベントアニメ再生要求拒否"
+    },
+    {
+      "Id": 153,
+      "Name": "InvokeBackstab",
+      "Official": "バックスタブ発動"
     },
     {
       "Id": 154,
       "Name": "WeaponParameterReference",
-      "Comment": "args: <hand index>"
+      "Comment": "args: <hand index>",
+      "Official": "武器パラメータ参照先"
+    },
+    {
+      "Id": 155,
+      "Name": "AINotifyAttackType",
+      "Official": "AI通知攻撃タイプ"
     },
     {
       "Id": 158,
-      "Name": "RequestAIReplanning"
+      "Name": "RequestAIReplanning",
+      "Official": "AIへのリプランニング要求"
     },
     {
       "Id": 159,
-      "Name": "TurnTowardAttacker"
+      "Name": "TurnTowardAttacker",
+      "Official": "攻撃者の方向を向く"
     },
     {
       "Id": 160,
       "Name": "SetThrowPossibilityState_Attacker",
-      "Comment": "args: <index>"
+      "Comment": "args: <index>",
+      "Official": "投げ可能状態（投げ側）設定"
     },
     {
       "Id": 161,
       "Name": "SetThrowPossibilityState_Defender",
-      "Comment": "args: <index>"
+      "Comment": "args: <index>",
+      "Official": "投げ可能状態（受け側）設定"
+    },
+    {
+      "Id": 162,
+      "Name": "NotifyAIMagicCast",
+      "Official": "貪欲者の印スリップダメージ無効"
+    },
+    {
+      "Id": 200,
+      "Name": "StateIdentifier",
+      "Official": "ステート識別子"
+    },
+    {
+      "Id": 1000,
+      "Name": "ChangeHP",
+      "Official": "HP追加"
     },
     {
       "Id": 1001,
       "Name": "ChangeStamina",
-      "Comment": "args: <value> # ENUM: STAMINA_REDUCE"
+      "Comment": "args: <value> # ENUM: STAMINA_REDUCE",
+      "Official": "スタミナ追加"
+    },
+    {
+      "Id": 1002,
+      "Official": "MP追加"
+    },
+    {
+      "Id": 2000,
+      "Name": "SetStealthState",
+      "Official": "隠密状態の設定"
     },
     {
       "Id": 2001,
       "Name": "SetMovementScaleMult",
-      "Comment": "args: <value>"
+      "Comment": "args: <value>",
+      "Official": "移動量倍率設定"
     },
     {
       "Id": 2002,
       "Name": "AddSpEffect",
-      "Comment": "args: <id>"
+      "Comment": "args: <id>",
+      "Official": "特殊効果適応"
     },
     {
       "Id": 2004,
       "Name": "SetTurnSpeed",
-      "Comment": "args: <degrees>"
+      "Comment": "args: <degrees>",
+      "Official": "旋回速度の設定"
+    },
+    {
+      "Id": 2005,
+      "Name": "SetCeremonyState",
+      "Official": "儀式状態の設定"
+    },
+    {
+      "Id": 2006,
+      "Name": "SetDamageMotionBlendRatio",
+      "Official": "ダメージモーションブレンド率設定"
+    },
+    {
+      "Id": 2007,
+      "Name": "SetForceTurnTarget",
+      "Official": "強制旋回対象設定"
+    },
+    {
+      "Id": 2008,
+      "Name": "ForceTurn",
+      "Official": "強制旋回"
+    },
+    {
+      "Id": 2009,
+      "Name": "SpecialTurn",
+      "Official": "特殊旋回"
+    },
+    {
+      "Id": 2010,
+      "Name": "SetInSpecialGuard",
+      "Official": "特殊ガード中"
+    },
+    {
+      "Id": 2013,
+      "Name": "ChooseBowAndArrowSlot",
+      "Official": "弓矢スロット選択"
     },
     {
       "Id": 2014,
       "Name": "Set4DirectionMovementThreshold",
-      "Comment": "args: <front right angle>, <front left angle>, <back left angle>, <back right angle> #"
+      "Comment": "args: <front right angle>, <front left angle>, <back left angle>, <back right angle> #",
+      "Official": "4方向移動閾値設定"
     },
     {
       "Id": 2015,
       "Name": "LockonSystemUnableToTurnAngle",
-      "Comment": "args: <angle>, <angle>"
+      "Comment": "args: <angle>, <angle>",
+      "Official": "ロックオン時システム旋回不可角度"
     },
     {
       "Id": 2018,
-      "Name": "LockonFixedAngleCancel"
+      "Name": "LockonFixedAngleCancel",
+      "Official": "ロックオン中角度固定解除"
     },
     {
       "Id": 2019,
       "Name": "TurnToLockonTargetImmediately",
-      "Comment": "args: *<value>"
+      "Comment": "args: *<value>",
+      "Official": "ロックオン対象へ即座に旋回"
+    },
+    {
+      "Id": 2020,
+      "Name": "SetSpecialInterpolation",
+      "Official": "特殊補間設定"
+    },
+    {
+      "Id": 2021,
+      "Name": "LadderSlideDownCancel",
+      "Official": "はしご滑り降り解除"
+    },
+    {
+      "Id": 2022,
+      "Name": "DisableMagicIDSwitching",
+      "Official": "魔法ID切り替え無効"
+    },
+    {
+      "Id": 2023,
+      "Name": "DisableToolIDSwitching",
+      "Official": "道具ID切り替え無効"
     },
     {
       "Id": 2024,
-      "Name": "UseItemDecision"
+      "Name": "UseItemDecision",
+      "Official": "使用アイテム決定"
+    },
+    {
+      "Id": 2026,
+      "Name": "DecideMagicUse",
+      "Official": "使用魔法決定"
+    },
+    {
+      "Id": 3002,
+      "Name": "ExecAirControl",
+      "Official": "空中制御実行"
+    },
+    {
+      "Id": 3003,
+      "Name": "FaceNearestWirePoint",
+      "Official": "ワイヤー最近点を向く"
+    },
+    {
+      "Id": 3004,
+      "Name": "ApplySpEffectToLockTarget",
+      "Official": "ロック対象に特殊効果適応"
+    },
+    {
+      "Id": 3009,
+      "Name": "ResetSA",
+      "Official": "SAリセット"
+    },
+    {
+      "Id": 3011,
+      "Name": "SetUnderwater",
+      "Official": "水中"
+    },
+    {
+      "Id": 3014,
+      "Name": "SwitchBGMState",
+      "Official": "BGM状態切り替え"
+    },
+    {
+      "Id": 3015,
+      "Name": "FaceParriedTarget",
+      "Official": "パリィした相手の方向を向く"
+    },
+    {
+      "Id": 3016,
+      "Name": "SetFallPreventionAssist",
+      "Official": "落下防止アシスト"
+    },
+    {
+      "Id": 3017,
+      "Official": "ワイヤー障害物判定設定"
+    },
+    {
+      "Id": 3018,
+      "Name": "SetWireActionActive",
+      "Official": "ワイヤーアクション中設定"
+    },
+    {
+      "Id": 3019,
+      "Name": "SetLockHomingActionActive",
+      "Official": "ロックホーミングアクション中設定"
+    },
+    {
+      "Id": 3020,
+      "Name": "AllowAnimSpeedChange",
+      "Official": "アニメ再生速度変更処理を許可"
+    },
+    {
+      "Id": 3021,
+      "Name": "SetAITargetHomingActionActive",
+      "Official": "AIターゲットホーミングアクション中設定"
+    },
+    {
+      "Id": 3022,
+      "Name": "SetUserEdgeHomingActionActive",
+      "Official": "ユーザエッジホーミングアクション中設定"
+    },
+    {
+      "Id": 3023,
+      "Name": "SetMoveDistancePreCalcAnimID",
+      "Official": "移動量事前計算アニメID設定"
+    },
+    {
+      "Id": 3024,
+      "Name": "SetAlwaysCancelable",
+      "Official": "常時キャンセル可能"
+    },
+    {
+      "Id": 3025,
+      "Name": "TurnToDirection",
+      "Official": "指定方向を向く"
+    },
+    {
+      "Id": 3026,
+      "Name": "CheckWallHugStart",
+      "Official": "壁張り付き開始判定実行"
+    },
+    {
+      "Id": 3027,
+      "Name": "CheckGroundHangStart",
+      "Official": "地上ぶら下がり開始判定実行"
+    },
+    {
+      "Id": 3028,
+      "Name": "CheckAirHangStart",
+      "Official": "空中ぶら下がり開始判定実行"
+    },
+    {
+      "Id": 3029,
+      "Name": "SetTalkAnimState",
+      "Official": "会話アニメ状態設定"
+    },
+    {
+      "Id": 3030,
+      "Name": "ShowActionGuide",
+      "Official": "アクションガイド表示"
+    },
+    {
+      "Id": 3031,
+      "Name": "DisableUpdateLevel30",
+      "Official": "更新レベル30無効"
+    },
+    {
+      "Id": 3033,
+      "Name": "SetTurnDisabled",
+      "Official": "旋回不可の設定"
+    },
+    {
+      "Id": 3034,
+      "Name": "SetActionButtonExecutable",
+      "Official": "アクションボタン実行可能"
+    },
+    {
+      "Id": 3036,
+      "Name": "DisableHighSpeedFloorSnapExtension",
+      "Official": "高速移動中の床吸着延長無効"
+    },
+    {
+      "Id": 3037,
+      "Name": "SetAIAttackStateTransition",
+      "Official": "AI攻撃ステート遷移"
+    },
+    {
+      "Id": 3038,
+      "Name": "ExecKnockBack",
+      "Official": "ノックバック実行"
+    },
+    {
+      "Id": 3039,
+      "Name": "CheckAirDamage",
+      "Official": "空中ダメージ判定"
+    },
+    {
+      "Id": 3040,
+      "Name": "SetClanWeaponChangeable",
+      "Official": "氏族武器チェンジ可能"
+    },
+    {
+      "Id": 3041,
+      "Name": "SwitchHitByPart",
+      "Official": "部位を指定してヒット切り替え"
+    },
+    {
+      "Id": 3042,
+      "Name": "CheckAirItemUse",
+      "Official": "空中アイテム使用判定"
+    },
+    {
+      "Id": 3043,
+      "Name": "NotifyAIBehaviorState",
+      "Official": "AIへBehavior状態を通知"
+    },
+    {
+      "Id": 3044,
+      "Name": "RequestAIClanActionSwitchResult",
+      "Official": "AIへ氏族アクション切り替えの成功判定要求"
+    },
+    {
+      "Id": 3045,
+      "Name": "AutoCaptureAttackTarget",
+      "Official": "攻撃自動捕捉"
+    },
+    {
+      "Id": 3046,
+      "Name": "NotifyAIJumpMoving",
+      "Official": "AIへジャンプ移動中通知"
+    },
+    {
+      "Id": 3047,
+      "Name": "DisableTelepathyInvisibility",
+      "Official": "精神感応_透明化無効"
+    },
+    {
+      "Id": 3048,
+      "Name": "EnableAirChain",
+      "Official": "空中チェイン可能"
+    },
+    {
+      "Id": 3049,
+      "Name": "StartDegradedAction",
+      "Official": "劣化アクション開始"
+    },
+    {
+      "Id": 3050,
+      "Name": "SetDeathAnimPlaying",
+      "Official": "死亡アニメ中"
+    },
+    {
+      "Id": 3051,
+      "Name": "CarryOverAnimPlaybackTime",
+      "Official": "アニメの再生秒数引き継ぎ"
+    },
+    {
+      "Id": 3052,
+      "Name": "CloseRingMenu",
+      "Official": "リングメニューを閉じる"
+    },
+    {
+      "Id": 3055,
+      "Name": "SetClanActionSwitching",
+      "Official": "氏族アクション切り替え中"
+    },
+    {
+      "Id": 3056,
+      "Name": "CheckGrounded",
+      "Official": "地上判定"
+    },
+    {
+      "Id": 3059,
+      "Name": "SetGargoyleRevivalAnimPlaying",
+      "Official": "ガーゴイル蘇生アニメ中"
+    },
+    {
+      "Id": 3060,
+      "Name": "CheckBPOnLightAttackInput",
+      "Official": "弱攻撃キー入力時にBP量を判定"
+    },
+    {
+      "Id": 3061,
+      "Name": "CheckBPOnHeavyAttackInput",
+      "Official": "強攻撃キー入力時にBP量を判定"
+    },
+    {
+      "Id": 3062,
+      "Name": "CheckBPOnMidRangeAttackInput",
+      "Official": "中距離攻撃キー入力時にBP量を判定"
+    },
+    {
+      "Id": 3063,
+      "Official": "弱攻撃キーリリースタイミングでBP量を判定"
+    },
+    {
+      "Id": 3064,
+      "Name": "CheckBPOnHeavyAttackRelease",
+      "Official": "強攻撃キーリリースタイミングでBP量を判定"
+    },
+    {
+      "Id": 3065,
+      "Name": "CheckBPOnMidRangeAttackRelease",
+      "Official": "中距離攻撃キーリリースタイミングでBP量を判定"
+    },
+    {
+      "Id": 3066,
+      "Name": "NotifyElderExcaliburWarpPosition",
+      "Official": "古老エクスカリバー_ワープ座標通知"
+    },
+    {
+      "Id": 3067,
+      "Name": "AllowObservationView",
+      "Official": "観察視点許可"
+    },
+    {
+      "Id": 3068,
+      "Name": "DisableMasterScaleMoveMultiplier",
+      "Official": "マスタースケール移動量倍率無効化"
+    },
+    {
+      "Id": 3069,
+      "Name": "SetBuddySummonDoorOpenAnimPlaying",
+      "Official": "バディ召喚扉_開放アニメ中"
+    },
+    {
+      "Id": 3070,
+      "Name": "SetInitialState",
+      "Official": "初期ステート設定"
+    },
+    {
+      "Id": 3071,
+      "Name": "NotifySummonWaiting",
+      "Official": "呼び寄せ待機中を通知"
+    },
+    {
+      "Id": 3072,
+      "Name": "CheckClanActionCountOnLightAttackInput",
+      "Official": "弱攻撃キー入力時に氏族アクション残り回数を判定"
+    },
+    {
+      "Id": 3073,
+      "Name": "CheckClanActionCountOnHeavyAttackInput",
+      "Official": "強攻撃キー入力時に氏族アクション残り回数を判定"
+    },
+    {
+      "Id": 3074,
+      "Name": "CheckClanActionCountOnClanActionInput",
+      "Official": "氏族アクションキー入力時に氏族アクション残り回数を判定"
+    },
+    {
+      "Id": 3075,
+      "Name": "CheckStaminaOnRoarInput",
+      "Official": "咆哮キー入力時にスタミナ残量を判定"
+    },
+    {
+      "Id": 3076,
+      "Name": "CheckStaminaOnClanActionInput",
+      "Official": "氏族アクションキー入力時にスタミナ残量を判定"
+    },
+    {
+      "Id": 3077,
+      "Name": "CheckStaminaOnStepInput",
+      "Official": "ステップキー入力時にスタミナ残量を判定"
+    },
+    {
+      "Id": 3078,
+      "Name": "CheckStaminaOnJumpInput",
+      "Official": "ジャンプキー入力時にスタミナ残量を判定"
+    },
+    {
+      "Id": 3079,
+      "Official": "ポータルアクセス中を通知"
+    },
+    {
+      "Id": 3080,
+      "Name": "EnableMimicry",
+      "Official": "擬態可能"
+    },
+    {
+      "Id": 3081,
+      "Name": "CheckBPOnLeftLightAttackInput",
+      "Official": "左手弱攻撃キー入力時にBP量を判定"
+    },
+    {
+      "Id": 3082,
+      "Name": "SetWarpPreparing",
+      "Official": "ワープ準備中"
+    },
+    {
+      "Id": 3083,
+      "Name": "ResetDelayedPreviewModel",
+      "Official": "ディレイ方式先行モデルリセット"
+    },
+    {
+      "Id": 3084,
+      "Name": "NotifyLobbyAnimType",
+      "Official": "ロビー制御用アニメタイプ通知"
+    },
+    {
+      "Id": 3085,
+      "Name": "SetDelayedState",
+      "Official": "ディレイ方式ステート設定"
+    },
+    {
+      "Id": 3086,
+      "Name": "NotifyBuddyCoverAttackState",
+      "Official": "バディかばい_攻撃系ステート通知"
+    },
+    {
+      "Id": 3087,
+      "Name": "DisableBuddySwapAnim",
+      "Official": "バディ交換アニメ再生不可"
+    },
+    {
+      "Id": 3088,
+      "Name": "ExecGenerate",
+      "Official": "ジェネレート実行"
+    },
+    {
+      "Id": 3089,
+      "Name": "HoldSpectateFadeIn",
+      "Official": "観戦_暗転明け保留"
+    },
+    {
+      "Id": 3091,
+      "Name": "ContinuePrayerHold",
+      "Official": "祈り長押し操作継続"
+    },
+    {
+      "Id": 3092,
+      "Name": "ResetWeakPointCollapseDurability",
+      "Official": "弱点崩れ耐久値リセット"
+    },
+    {
+      "Id": 3093,
+      "Name": "DisableBuddyVanishAnim",
+      "Official": "バディ消滅アニメ再生不可"
+    },
+    {
+      "Id": 3094,
+      "Name": "ApplyDelayedSpEffect",
+      "Official": "ディレイ方式特殊効果適応"
+    },
+    {
+      "Id": 3095,
+      "Name": "ResetChainCount",
+      "Official": "チェインカウントリセット"
+    },
+    {
+      "Id": 3096,
+      "Name": "DisablePreviewModelCharaHit",
+      "Official": "先行モデルのキャラ当たり無効"
+    },
+    {
+      "Id": 3097,
+      "Name": "SetGuardBulletsOnly",
+      "Official": "弾丸のみガード可能"
+    },
+    {
+      "Id": 3098,
+      "Name": "ResetFallHeight",
+      "Official": "落下した高さをリセット"
+    },
+    {
+      "Id": 3099,
+      "Name": "DecideClanActionUse",
+      "Official": "使用氏族アクション決定"
+    },
+    {
+      "Id": 3100,
+      "Name": "PreventJustStepMashing",
+      "Official": "ジャストステップ連打防止"
+    },
+    {
+      "Id": 3101,
+      "Name": "ApplySpEffectOnGuardStunForceCancel",
+      "Official": "ガード硬直強制キャンセル時特殊効果発動"
+    },
+    {
+      "Id": 3102,
+      "Official": "共通キー入力受付"
+    },
+    {
+      "Id": 3103,
+      "Name": "SetStunned",
+      "Official": "硬直中"
+    },
+    {
+      "Id": 3104,
+      "Name": "UseItem",
+      "Official": "アイテム使用"
+    },
+    {
+      "Id": 3105,
+      "Name": "TriggerAirCriticalThrow",
+      "Official": "空中クリティカル投げ発生"
+    },
+    {
+      "Id": 3106,
+      "Name": "TriggerDegradedReadThrow",
+      "Official": "劣化見切り投げ発生"
+    },
+    {
+      "Id": 3107,
+      "Name": "PlayDamageAnimOnAddDamagePromotion",
+      "Official": "加算ダメージ昇格でダメージアニメを再生"
+    },
+    {
+      "Id": 3108,
+      "Name": "SystemTurnToAccessedAsset",
+      "Official": "アクセスしたアセット方向へシステム旋回"
+    },
+    {
+      "Id": 3109,
+      "Name": "ApplySpEffectLocal",
+      "Official": "特殊効果ローカル適応"
+    },
+    {
+      "Id": 3110,
+      "Name": "WaitLandingStunCheck",
+      "Official": "着地硬直判定待機"
+    },
+    {
+      "Id": 3111,
+      "Name": "ExecFearReaction",
+      "Official": "恐怖リアクション実行"
+    },
+    {
+      "Id": 3112,
+      "Name": "ExecStaminaActionWhileExhausted",
+      "Official": "スタミナ枯渇状態でスタミナ消費アクションを実行"
+    },
+    {
+      "Id": 3113,
+      "Name": "AcceptEmoteInput",
+      "Official": "エモートキー入力受付"
+    },
+    {
+      "Id": 3114,
+      "Name": "SetEmoteCancelable",
+      "Official": "エモートキャンセル可能"
+    },
+    {
+      "Id": 3115,
+      "Official": "味方の救援ワープ不可"
+    },
+    {
+      "Id": 3116,
+      "Official": "接敵判定無効"
+    },
+    {
+      "Id": 3117,
+      "Official": "先行実行で完全無敵"
+    },
+    {
+      "Id": 3900,
+      "Name": "Test_AddAirStickMove",
+      "Official": "テスト_空中水平スティック方向移動量加算"
+    },
+    {
+      "Id": 3901,
+      "Name": "Test_AddAirMoveDirection",
+      "Official": "テスト_空中水平移動方向移動量加算"
+    },
+    {
+      "Id": 3902,
+      "Name": "Test_AddAirVerticalMove",
+      "Official": "テスト_空中垂直移動量加算"
+    },
+    {
+      "Id": 3903,
+      "Name": "Test_ResetAirMove",
+      "Official": "テスト_空中移動量リセット"
     },
     {
       "Id": 9000,
-      "Name": "DebugLogOutput"
+      "Name": "DebugLogOutput",
+      "Official": "デバッグログ出力"
+    },
+    {
+      "Id": 9003,
+      "Official": "マーカー開始"
+    },
+    {
+      "Id": 9004,
+      "Official": "マーカー終了"
+    },
+    {
+      "Id": 9100,
+      "Name": "Wait",
+      "Official": "待機"
     },
     {
       "Id": 9101,
-      "Name": "ResetInputQueue"
+      "Name": "ResetInputQueue",
+      "Official": "入力受付リセット"
     },
     {
       "Id": 9102,
-      "Name": "SetIsEventAnim"
+      "Name": "SetIsEventAnim",
+      "Official": "イベントアニメ中か設定"
     },
     {
       "Id": 9103,
       "Name": "SetAIAttackState",
-      "Comment": "args: <index>"
+      "Comment": "args: <index>",
+      "Official": "AI攻撃ステート"
     },
     {
       "Id": 9104,
-      "Name": "SetIsTurnAnimInProgress"
+      "Name": "SetIsTurnAnimInProgress",
+      "Official": "旋回アニメ中か設定"
     },
     {
       "Id": 9105,
       "Name": "SetTurnAnimCorrectionRate",
-      "Comment": "args: <degrees>"
+      "Comment": "args: <degrees>",
+      "Official": "旋回アニメ補正率を計算"
     }
   ]
 }

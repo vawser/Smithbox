@@ -1366,6 +1366,12 @@
       "Returns": "integer 0-255"
     },
     {
+      "Id": 541,
+      "Name": "IsMountFallingDeadly",
+      "Official": "騎乗_落下ハマリで死亡させるか",
+      "Handled": false
+    },
+    {
       "Id": 542,
       "Name": "GetPhysicalAttributeMount",
       "Official": "馬の物理属性を取得",
@@ -1855,10 +1861,22 @@
       "Takes": "int"
     },
     {
+      "Id": 109,
+      "Name": "SetAttackType",
+      "Official": "攻撃タイプ設定",
+      "Handled": false
+    },
+    {
       "Id": 110,
       "Name": "SetStaminaRecoveryDisabled",
       "Official": "スタミナ回復不可を設定",
       "Takes": "nothing"
+    },
+    {
+      "Id": 115,
+      "Name": "SetSpecialMovement",
+      "Official": "特殊移動切替",
+      "Handled": false
     },
     {
       "Id": 118,
@@ -1929,6 +1947,12 @@
       "Name": "ShowFixedYAxisDirectionDisplay",
       "Official": "表示方向をY軸中心に固定",
       "Takes": "int"
+    },
+    {
+      "Id": 132,
+      "Name": "WhiffPossibility",
+      "Official": "空振り可能",
+      "Handled": false
     },
     {
       "Id": 133,

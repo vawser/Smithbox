@@ -254,6 +254,11 @@
       "Returns": "integer"
     },
     {
+      "Id": 208,
+      "Official": "ため攻撃準備完了しているか",
+      "Handled": false
+    },
+    {
       "Id": 209,
       "Name": "IsEquipmentSwitchPossible",
       "Official": "装備切替可能な状態か",
@@ -296,6 +301,11 @@
       "Returns": "integer 0-255"
     },
     {
+      "Id": 215,
+      "Official": "がりがり攻撃に変更可能か",
+      "Handled": false
+    },
+    {
       "Id": 216,
       "Name": "IsChangeToDeflectAtk",
       "Official": "はじき攻撃に変更可能か",
@@ -329,6 +339,11 @@
       "Official": "大攻撃でコンボ可能か",
       "Takes": "int",
       "Returns": "integer"
+    },
+    {
+      "Id": 221,
+      "Official": "マップアクション可能か",
+      "Handled": false
     },
     {
       "Id": 222,
@@ -381,6 +396,16 @@
       "Returns": "integer"
     },
     {
+      "Id": 229,
+      "Official": "背後攻撃可能か",
+      "Handled": false
+    },
+    {
+      "Id": 230,
+      "Official": "パリィ後攻撃可能か",
+      "Handled": false
+    },
+    {
       "Id": 231,
       "Name": "GetItemAnimType",
       "Official": "アイテムアニメタイプ取得",
@@ -408,6 +433,11 @@
       "Official": "精密射撃中か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
+    },
+    {
+      "Id": 235,
+      "Official": "炎ダメージ中か",
+      "Handled": false
     },
     {
       "Id": 236,
@@ -951,6 +981,12 @@
       "Returns": "true/false"
     },
     {
+      "Id": 316,
+      "Name": "IsClient",
+      "Official": "クライアントか",
+      "Handled": false
+    },
+    {
       "Id": 317,
       "Name": "IsSlope",
       "Official": "斜面か",
@@ -1123,6 +1159,11 @@
       "Official": "双剣か",
       "Takes": "int",
       "Returns": "integer 0-255"
+    },
+    {
+      "Id": 341,
+      "Official": "遅延旋回用TurnAngle取得",
+      "Handled": false
     },
     {
       "Id": 342,
@@ -1305,6 +1346,16 @@
       "Returns": "decimal, rounded down"
     },
     {
+      "Id": 1005,
+      "Official": "成仏不可か",
+      "Handled": false
+    },
+    {
+      "Id": 1006,
+      "Official": "蘇生可能か",
+      "Handled": false
+    },
+    {
       "Id": 1007,
       "Name": "IsCOMPlayer",
       "Official": "COMプレイヤか",
@@ -1345,6 +1396,11 @@
       "Official": "無敵デバッグモード有効か",
       "Takes": "nothing",
       "Returns": "true/false"
+    },
+    {
+      "Id": 1102,
+      "Official": "PGテストモード起動しているか",
+      "Handled": false
     },
     {
       "Id": 1103,
@@ -1627,6 +1683,11 @@
       "Takes": "int, int, int, int, ..."
     },
     {
+      "Id": 2,
+      "Official": "待機アニメ変更",
+      "Handled": false
+    },
+    {
       "Id": 3,
       "Name": "ChangeGeneralAnimCategorized",
       "Comment": "args: <anim category>, <anim id>, <layer index>, <blend>, <isLoop>",
@@ -1727,6 +1788,11 @@
       "Handled": false
     },
     {
+      "Id": 105,
+      "Official": "ため攻撃準備完了設定",
+      "Handled": false
+    },
+    {
       "Id": 106,
       "Name": "SetEquipmentChangeable",
       "Official": "装備変更可能か設定",
@@ -1775,6 +1841,11 @@
       "Name": "SetBowStance",
       "Official": "弓構え中か設定",
       "Takes": "int"
+    },
+    {
+      "Id": 114,
+      "Official": "精密射程モード切替",
+      "Handled": false
     },
     {
       "Id": 115,

@@ -278,6 +278,11 @@
       "Returns": "integer 0-255"
     },
     {
+      "Id": 235,
+      "Official": "炎ダメージ中か",
+      "Handled": false
+    },
+    {
       "Id": 236,
       "Name": "GetDamageLevel",
       "Official": "ダメージレベル取得",
@@ -398,6 +403,12 @@
       "Returns": "integer"
     },
     {
+      "Id": 253,
+      "Name": "IsRunTurnAnimPlaying",
+      "Official": "走り旋回アニメ再生するか",
+      "Handled": false
+    },
+    {
       "Id": 254,
       "Name": "IsGenerateAction",
       "Official": "ジェネレートアクションするか",
@@ -438,6 +449,12 @@
       "Official": "旋回アニメ開始要求があるか",
       "Takes": "nothing",
       "Returns": "true/false"
+    },
+    {
+      "Id": 260,
+      "Name": "IsTurningWithAnim",
+      "Official": "アニメで旋回中か",
+      "Handled": false
     },
     {
       "Id": 261,
@@ -749,6 +766,12 @@
       "Returns": "true/false"
     },
     {
+      "Id": 316,
+      "Name": "IsClient",
+      "Official": "クライアントか",
+      "Handled": false
+    },
+    {
       "Id": 317,
       "Name": "IsSlope",
       "Official": "斜面か",
@@ -907,6 +930,11 @@
       "Official": "双剣か",
       "Takes": "int",
       "Returns": "integer 0-255"
+    },
+    {
+      "Id": 341,
+      "Official": "遅延旋回用TurnAngle取得",
+      "Handled": false
     },
     {
       "Id": 342,
@@ -1115,6 +1143,11 @@
       "Official": "無敵デバッグモード有効か",
       "Takes": "nothing",
       "Returns": "true/false"
+    },
+    {
+      "Id": 1102,
+      "Official": "PGテストモード起動しているか",
+      "Handled": false
     },
     {
       "Id": 1104,
@@ -1352,6 +1385,11 @@
       "Official": "デバッグダッシュ移動中か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
+    },
+    {
+      "Id": 3009,
+      "Official": "ドッキングターゲット設定済みか",
+      "Handled": false
     },
     {
       "Id": 3011,
@@ -1707,10 +1745,93 @@
   ],
   "Act": [
     {
+      "Id": 0,
+      "Name": "ChangeGeneralAnim",
+      "Official": "通常アニメ変更",
+      "Handled": false
+    },
+    {
+      "Id": 1,
+      "Name": "ChangeUpperBodyAnim",
+      "Official": "上半身アニメ変更",
+      "Handled": false
+    },
+    {
+      "Id": 2,
+      "Official": "待機アニメ変更",
+      "Handled": false
+    },
+    {
+      "Id": 3,
+      "Name": "ChangeGeneralAnimCategorized",
+      "Official": "カテゴリ別通常アニメ変更",
+      "Handled": false
+    },
+    {
+      "Id": 4,
+      "Name": "ChangeUpperBodyAnimCategorized",
+      "Official": "カテゴリ別上半身アニメ変更",
+      "Handled": false
+    },
+    {
+      "Id": 5,
+      "Name": "ChangeGeneralAnimAdditiveCategorized",
+      "Official": "カテゴリ別追加通常アニメ変更",
+      "Handled": false
+    },
+    {
+      "Id": 6,
+      "Name": "ChangeUpperBodyAnimAdditiveCategorized",
+      "Official": "カテゴリ別追加上半身アニメ変更",
+      "Handled": false
+    },
+    {
+      "Id": 7,
+      "Name": "ChangeGeneralAnimCategorizedMatchPlaybackTime",
+      "Official": "再生時間を合わせたカテゴリ別通常アニメ変更",
+      "Handled": false
+    },
+    {
+      "Id": 8,
+      "Name": "ChangeUpperBodyAnimCategorizedMatchPlaybackTime",
+      "Official": "再生時間を合わせたカテゴリ別上半身アニメ変更",
+      "Handled": false
+    },
+    {
       "Id": 9,
       "Name": "SetAnimIDOffset",
       "Official": "アニメIDオフセット設定",
       "Takes": "int"
+    },
+    {
+      "Id": 10,
+      "Name": "SetAdditiveBlendAnimation",
+      "Official": "加算ブレンドアニメーション設定",
+      "Handled": false
+    },
+    {
+      "Id": 11,
+      "Name": "SetAdditiveBlendAnimationSlotted",
+      "Official": "スロット指定加算ブレンドアニメーション設定",
+      "Handled": false
+    },
+    {
+      "Id": 12,
+      "Name": "ChangeBlendAnimationCategorized",
+      "Official": "カテゴリ別ブレンドアニメ変更",
+      "Handled": false
+    },
+    {
+      "Id": 13,
+      "Name": "ChangeUpperAndLowerBodySyncedAnimCategorized",
+      "Official": "下半身同期したカテゴリ別上半身アニメ変更",
+      "Handled": false
+    },
+    {
+      "Id": 100,
+      "Name": "SetActiveActionState",
+      "Official": "能動アクション状態切替",
+      "Handled": false
     },
     {
       "Id": 101,
@@ -1732,6 +1853,17 @@
       "Comment": "args: <index> # ENUM: THROW_STATE",
       "Official": "投げ防御可能タイプ設定",
       "Takes": "int"
+    },
+    {
+      "Id": 104,
+      "Name": "SwitchEquippedWeapon",
+      "Official": "装備武器切替",
+      "Handled": false
+    },
+    {
+      "Id": 105,
+      "Official": "ため攻撃準備完了設定",
+      "Handled": false
     },
     {
       "Id": 106,
@@ -1772,10 +1904,21 @@
       "Takes": "int"
     },
     {
+      "Id": 112,
+      "Name": "BowTurn",
+      "Official": "弓用の旋回",
+      "Handled": false
+    },
+    {
       "Id": 113,
       "Name": "SetBowStance",
       "Official": "弓構え中か設定",
       "Takes": "int"
+    },
+    {
+      "Id": 114,
+      "Official": "精密射程モード切替",
+      "Handled": false
     },
     {
       "Id": 115,
@@ -1914,6 +2057,12 @@
       "Comment": "args: <index> # ENUM: THROW_TYPE",
       "Official": "投げ状態の設定",
       "Takes": "int"
+    },
+    {
+      "Id": 137,
+      "Name": "StartSlidingDownLadder",
+      "Official": "はしご滑り降り開始",
+      "Handled": false
     },
     {
       "Id": 138,
@@ -2092,6 +2241,18 @@
       "Comment": "args: <value> # ENUM: STAMINA_REDUCE",
       "Official": "スタミナ追加",
       "Takes": "int"
+    },
+    {
+      "Id": 1100,
+      "Name": "SyncAtInit_Active",
+      "Official": "初期化時に同期するか_能動",
+      "Handled": false
+    },
+    {
+      "Id": 1101,
+      "Name": "SyncAtInit_Passive",
+      "Official": "初期化時に同期するか_受動",
+      "Handled": false
     },
     {
       "Id": 2000,
@@ -2275,6 +2436,21 @@
       "Takes": "int"
     },
     {
+      "Id": 3005,
+      "Official": "ドッキング開始",
+      "Handled": false
+    },
+    {
+      "Id": 3006,
+      "Official": "ドッキング終了",
+      "Handled": false
+    },
+    {
+      "Id": 3007,
+      "Official": "ドッキングリクエスト",
+      "Handled": false
+    },
+    {
       "Id": 3009,
       "Name": "ResetSA",
       "Official": "SAリセット",
@@ -2304,6 +2480,11 @@
       "Comment": "args: <bool>",
       "Official": "落下防止アシスト",
       "Takes": "int"
+    },
+    {
+      "Id": 3017,
+      "Official": "ワイヤー障害物判定設定",
+      "Handled": false
     },
     {
       "Id": 3018,
@@ -2500,6 +2681,16 @@
       "Name": "Test_SpEffectTypeSpecifyDelete",
       "Official": "【テスト】特殊効果タイプ指定削除",
       "Takes": "int"
+    },
+    {
+      "Id": 9003,
+      "Official": "マーカー開始",
+      "Handled": false
+    },
+    {
+      "Id": 9004,
+      "Official": "マーカー終了",
+      "Handled": false
     },
     {
       "Id": 9100,
