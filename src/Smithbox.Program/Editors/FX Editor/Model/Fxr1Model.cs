@@ -1154,7 +1154,7 @@ public sealed class Fxr1FieldValue : IFxValue, IFxCurveValue, IFxTypedValue, IFx
     public void SetCurve(FxrCurve curve) { if (ticks != null) Fxr1Curves.Set(ticks, kind, curve); }
 
     private static string ResourceOf(string name) =>
-        name.StartsWith("TextureID", StringComparison.Ordinal) ? "texture" : name == "ModelID" ? "model" : null;
+        name.StartsWith("TextureID", StringComparison.OrdinalIgnoreCase) ? "texture" : name.Equals("ModelID", StringComparison.OrdinalIgnoreCase) ? "model" : null;
 
     /// <summary>An int / short / byte / float field. A changed component is stored as the field's type.</summary>
     public static Fxr1FieldValue Scalar(string name, object owner, FieldInfo f)

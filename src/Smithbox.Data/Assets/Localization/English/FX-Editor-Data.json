@@ -43,6 +43,14 @@
     {
       "Key": "FX_Data_Save_Start",
       "Text": "[FX Editor] Saving {0} effects to {1} binders in {2}."
+    },
+    {
+      "Key": "FX_Data_Saved_Resources",
+      "Text": "[FX Editor] Wrote imported files into {0}: {1}"
+    },
+    {
+      "Key": "FX_Data_Failed_Read_Sample",
+      "Text": "[FX Editor] Could not read a sample texture, model or animation from {0}; the import is built with default settings."
     }
   ]
 }

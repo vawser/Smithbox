@@ -27,6 +27,8 @@ public class FxTextureLibrary : IResourceEventListener
     private readonly ConcurrentQueue<(string Name, Kind Kind, byte[] Data, List<string> ModelTextures)> Read = new();
     private readonly Dictionary<(int Id, string Type), string> Names = new();
 
+    private int SeenResourceVersion;
+
     /// <summary>Textures a model asked for: when one arrives, the models' textures are refreshed.</summary>
     private readonly HashSet<string> ModelTextures = new(StringComparer.OrdinalIgnoreCase);
 
@@ -219,6 +221,19 @@ public class FxTextureLibrary : IResourceEventListener
 
     private void StartLoad(string name, Kind kind)
     {
+        // An import not saved yet is read from the bank, not a binder (FX.md §2.2)
+        if (Host.Data.Bank.PendingResource(kind == Kind.Model ? "model" : "texture", name) is { } pending)
+        {
+            var bytes = pending.Bytes;
+            List<string> textures = null;
+            if (kind == Kind.Model)
+                textures = MaterialTextures(bytes, Host.Project.Handler.MaterialData?.PrimaryBank);
+            else if (!NormalNames.Contains(name))
+                bytes = AsColour(bytes);
+            Read.Enqueue((name, kind, bytes, textures));
+            return;
+        }
+
         var index = kind == Kind.Model ? Host.Data.Bank.Models : Host.Data.Bank.Textures;
         if (!index.TryGetValue(name, out var binders) || binders.Count == 0)
             return;
@@ -417,6 +432,13 @@ public class FxTextureLibrary : IResourceEventListener
     /// <summary>Reads waiting binders and hands what was read to the resource pool. Call on the main thread each frame.</summary>
     public void Update()
     {
+        // An import was staged or dropped: what was resolved or loaded for its name may be something else now
+        if (SeenResourceVersion != Host.Data.Bank.ResourceVersion)
+        {
+            SeenResourceVersion = Host.Data.Bank.ResourceVersion;
+            Clear();
+        }
+
         ReadNextBinder();
 
         while (FailedReads.TryDequeue(out var failed))

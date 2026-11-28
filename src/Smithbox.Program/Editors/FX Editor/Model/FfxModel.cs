@@ -550,7 +550,11 @@ public sealed class FfxValueAdapter : IFxValue, IFxCurveValue, IFxListValue, IFx
     public bool IsStored => true;
     public string Description => Def?.Desc;
     public string Enum => FfxEnums.Name(owner.Schema, Def);
-    public string Resource => Param is Param40 ? "texture" : null;
+    // Textures are type 40; models type 41 (DES 35), the type the ResourceSet lists as models (FX.md §5.5, F3c), or a
+    // slot named modelID
+    public string Resource => Param is Param40 ? "texture"
+        : Name is "modelID" or "ModelID" || Param.FileType == 41 || owner.Game == SoulsFormats.FfxGame.DES && Param.FileType == 35 ? "model"
+        : null;
     public string TextureType => null;
     public IReadOnlyList<FxEnumMember> EnumMembers => FfxEnums.Members(owner.Schema, Def);
     public string Argument => null;

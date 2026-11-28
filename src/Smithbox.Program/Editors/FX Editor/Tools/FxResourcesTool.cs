@@ -15,7 +15,7 @@ public class FxResourcesTool
     private readonly FxEditorView Editor;
 
     // Rebuilt when the effect or an edit changes it
-    private (FxEntry, object, int) BuiltFor;
+    private (FxEntry, object, int, int) BuiltFor;
     private List<Row> Rows = new();
     private int Edits => Editor.Data?.EditVersion ?? 0;
 
@@ -58,6 +58,8 @@ public class FxResourcesTool
         }
 
         Rebuild(entry);
+
+        DisplayPendingImports();
 
         // Textures and models
         GUI.Spacer();
@@ -107,9 +109,40 @@ public class FxResourcesTool
         }
     }
 
+    /// <summary>
+    /// Textures and models imported in the Action Inspector (FX.md §2.2) that the next save writes, each with the
+    /// binders it goes to; Remove drops one (the binders keep what they hold, and fields set to its id stay set).
+    /// </summary>
+    private void DisplayPendingImports()
+    {
+        var pending = Editor.Data.Bank.PendingResources;
+        if (pending.Count == 0)
+            return;
+
+        GUI.Spacer();
+        GUI.SimpleHeader(LOC.Get("FX_ResourcesTool_Pending_Header"), LOC.Get("FX_ResourcesTool_Pending_Header_TT"));
+
+        FxPendingResource remove = null;
+        for (int i = 0; i < pending.Count; i++)
+        {
+            var p = pending[i];
+            ImGui.PushID($"fxPendingResource{i}");
+            GUI.WrappedText($"{LOC.Get($"FX_ResourcesTool_Kind_{p.Kind}")}  {p.FileName}  {LOC.Get(p.Replaces ? "FX_ResourcesTool_Pending_Replaces" : "FX_ResourcesTool_Pending_New")}");
+            ImGui.Indent();
+            ImGui.TextDisabled(string.Join(", ", p.Binders.Select(b => b.Filename)));
+            if (ImGui.Button($"{LOC.Get("FX_ResourcesTool_Pending_Remove")}##remove"))
+                remove = p;
+            GUI.Tooltip(LOC.Get("FX_ResourcesTool_Pending_Remove_TT"));
+            ImGui.Unindent();
+            ImGui.PopID();
+        }
+        if (remove != null)
+            Editor.Data.Bank.RemovePendingResource(remove);
+    }
+
     private void Rebuild(FxEntry entry)
     {
-        var key = (entry, (object)entry.Fxr, Edits);
+        var key = (entry, (object)entry.Fxr, Edits, Editor.Data.Bank.ResourceVersion);
         if (key.Equals(BuiltFor))
             return;
         BuiltFor = key;

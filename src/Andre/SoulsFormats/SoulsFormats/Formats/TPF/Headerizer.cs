@@ -616,20 +616,49 @@ namespace SoulsFormats
             var pixelFormat = (DrSwizzler.DDS.DXEnums.DXGIFormat)ddsHeader.GetDXGIFormat();
             int width = ddsHeader.dwWidth;
             int height = ddsHeader.dwHeight;
+
+            // Each mip's buffer is sized as ReadPS4Images reads it: a quarter of the one before, no less than the slice
+            // minimum or the swizzle tile (the mip's own size only agrees with that for square textures)
+            long sliceBufferMin = images.Count > 1 ? 0x400 : sourceBytesPerPixelSet * 0x40;
+            long bufferLength = Math.Max(formatBpp * (long)width * height / 8, sliceBufferMin);
             for (int m = 0; m < maxMipCount; m++)
             {
                 var bufferLengthMin = GetDeswizzleSize(formatBpp, width, height, minBLockDimension, out int deSwizzWidth, out int deSwizzHeight);
+                if (m > 0 && bufferLength != sliceBufferMin)
+                    bufferLength = Math.Max(bufferLength / 4, sliceBufferMin);
+                if (bufferLengthMin > bufferLength)
+                    bufferLength = bufferLengthMin;
+                // A single mip: as before, its own size
+                long mipBuffer = maxMipCount > 1 ? bufferLength : bufferLengthMin;
                 foreach (var img in images)
                 {
                     if (img.subImages.Count > m)
                     {
-                        var buffer = DrSwizzler.Swizzler.PS4Swizzle(img.subImages[m], width, height, pixelFormat, (int)bufferLengthMin);
+                        // The inverse of ReadPS4Images: a mip of one block or less is stored as it is; a mip smaller than
+                        // the swizzle tile (8 x 8 blocks) is placed in a tile-sized image first and swizzled at that size
+                        // (swizzling it at its own size left the game's small mips blank: FX.md §2.2, BB sfx TPFs)
+                        byte[] buffer;
+                        var mip = img.subImages[m];
+                        if (formatBpp * width * height / 8 <= sourceBytesPerPixelSet)
+                            buffer = mip;
+                        else if (deSwizzWidth != width || deSwizzHeight != height)
+                        {
+                            var tile = new byte[bufferLengthMin];
+                            int rowBytes = width / pixelBlockSize * sourceBytesPerPixelSet;
+                            int tileRowBytes = deSwizzWidth / pixelBlockSize * sourceBytesPerPixelSet;
+                            int rows = height / pixelBlockSize;
+                            for (int r = 0; r < rows && (r + 1) * rowBytes <= mip.Length; r++)
+                                Array.Copy(mip, r * rowBytes, tile, r * tileRowBytes, rowBytes);
+                            buffer = DrSwizzler.Swizzler.PS4Swizzle(tile, deSwizzWidth, deSwizzHeight, pixelFormat, (int)bufferLengthMin);
+                        }
+                        else
+                            buffer = DrSwizzler.Swizzler.PS4Swizzle(mip, width, height, pixelFormat, (int)bufferLengthMin);
                         bw.WriteBytes(buffer);
 
                         //Pad out mipmap buffers as needed
-                        if (buffer.Length < bufferLengthMin)
+                        if (buffer.Length < mipBuffer)
                         {
-                            bw.WritePattern((int)bufferLengthMin - buffer.Length, 0);
+                            bw.WritePattern((int)mipBuffer - buffer.Length, 0);
                         }
                     }
                 }
@@ -822,18 +851,22 @@ namespace SoulsFormats
                     depth = ddsHeader.dwDepth;
                 }
 
+                // Each mip's size from its own width and height in blocks: quartering the size went wrong for
+                // non-square textures once one side reaches a block (128x32 BC7's 8x2 mip is 2 blocks, not 1), which
+                // misplaced every mip after it (FX.md §2.2, BB sfx TPFs)
+                int mipCount = Math.Max(1, ddsHeader.dwMipMapCount);
                 for (int i = 0; i < depth; i++)
                 {
                     Image img = new Image();
-                    var imageSize = fullImageSize;
-                    for (int m = 0; m < ddsHeader.dwMipMapCount; m++)
+                    for (int m = 0; m < mipCount; m++)
                     {
+                        int w = Math.Max(1, ddsHeader.dwWidth >> m), h = Math.Max(1, ddsHeader.dwHeight >> m);
+                        long blocksWide = Math.Max(1, (w + pixelBlockSize - 1) / pixelBlockSize);
+                        long blocksHigh = Math.Max(1, (h + pixelBlockSize - 1) / pixelBlockSize);
+                        long imageSize = pixelBlockSize > 1
+                            ? blocksWide * blocksHigh * sourceBytesPerPixelSet
+                            : Math.Max(sourceBytesPerPixelSet, formatBpp * (long)w * h / 8);
                         img.subImages.Add(br.ReadBytes((int)imageSize));
-                        imageSize /= 4;
-                        if (imageSize < sourceBytesPerPixelSet)
-                        {
-                            imageSize = sourceBytesPerPixelSet;
-                        }
                     }
                     imageList.Add(img);
                 }

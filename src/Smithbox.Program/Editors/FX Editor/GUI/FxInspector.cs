@@ -12,7 +12,7 @@ namespace StudioCore.Editors.FxEditor;
 /// Fields and constant properties can be edited here; a property's name (or a keyframed property's summary) opens
 /// it in the Curve Editor, where its keys, function and modifiers are edited.
 /// </summary>
-public class FxInspector
+public partial class FxInspector
 {
     private readonly FxEditorView Editor;
 
@@ -57,6 +57,8 @@ public class FxInspector
                 GUI.WrappedText(LOC.Get("FX_Inspector_No_Selection"));
                 break;
         }
+
+        DisplayResourceImportModal();
 
         ImGui.EndChild();
     }
@@ -852,6 +854,9 @@ public class FxInspector
         else
             CommitOnDeactivate(id, () => { }); // Not an id: dropped when the field is left
 
+        // Browse the sfx textures or models, or import a file as one (FX.md §2.2)
+        DisplayResourceButtons(id, resource, textureType, current, commit);
+
         if (parsed == null)
         {
             GUI.WrappedTextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("FX_Inspector_Resource_Invalid"));
@@ -886,8 +891,12 @@ public class FxInspector
         }
         else if (resource == "model")
             known = Data.Bank.Models.ContainsKey($"s{shown:D5}");
+        else if (resource == "anibnd")
+            known = Data.Bank.Animations.ContainsKey($"s{shown:D5}");
 
-        if (known || !Data.Bank.IsIndexed)
+        if (Data.Bank.PendingResource(resource, Path.GetFileNameWithoutExtension(file)) != null)
+            ImGui.TextDisabled(LOC.Get("FX_Inspector_Resource_Pending", file));
+        else if (known || !Data.Bank.IsIndexed)
             ImGui.TextDisabled(file);
         else
             GUI.WrappedTextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("FX_Inspector_Resource_Missing", file));

@@ -55,14 +55,11 @@ DS3: param def/meta sweep
 #----------------------------------------------------
 # Animation Editor TODO
 #----------------------------------------------------
-- FBX import
-- gltf/FBX export
 
 #----------------------------------------------------
 # Time Act Editor TODO
 #----------------------------------------------------
 - DS2: TAE support (requires some additional stuff for the 'network' concept DS2 has)
-- Merge tool
 
 #----------------------------------------------------
 # Havok/Behavior Editor TODO
@@ -97,7 +94,6 @@ DS3: param def/meta sweep
 # FX Editor TODO
 #----------------------------------------------------
 - Merge tool
-- Add model/texture assignment helper (places new texture in suitable binder)
 
 #----------------------------------------------------
 # EMEVD Editor TODO

@@ -14,7 +14,7 @@ namespace StudioCore.Editors.FxEditor;
 /// tables only); an effect's FXR is read when it is first selected. Saving writes the effect to every binder
 /// that holds it, through the project file system.
 /// </summary>
-public class FxBank : IDisposable
+public partial class FxBank : IDisposable
 {
     public FxData Data;
     public ProjectEntry Project;
@@ -93,6 +93,7 @@ public class FxBank : IDisposable
             var entries = new SortedDictionary<int, FxEntry>();
             var textures = new Dictionary<string, List<FxBinderRef>>(StringComparer.OrdinalIgnoreCase);
             var models = new Dictionary<string, List<FxBinderRef>>(StringComparer.OrdinalIgnoreCase);
+            var animations = new Dictionary<string, List<FxBinderRef>>(StringComparer.OrdinalIgnoreCase);
             // DLSE: every copy of each id, in binder order, grouped into versions once every binder is read
             var copies = new Dictionary<int, List<DlseCopy>>();
             bool effectTable = false;
@@ -135,6 +136,15 @@ public class FxBank : IDisposable
                             {
                                 if (!textures.TryGetValue(texture, out var list))
                                     textures[texture] = list = new();
+                                list.Add(new FxBinderRef(binder, file.Name));
+                                continue;
+                            }
+
+                            // Effect animations (s<id>.anibnd, beside a RichModel's FLVER), the same way
+                            if (TryParseAnibnd(file.Name, out var anibnd))
+                            {
+                                if (!animations.TryGetValue(anibnd, out var list))
+                                    animations[anibnd] = list = new();
                                 list.Add(new FxBinderRef(binder, file.Name));
                                 continue;
                             }
@@ -216,6 +226,7 @@ public class FxBank : IDisposable
 
             _finishedTextures = textures;
             _finishedModels = models;
+            _finishedAnimations = animations;
             _finishedEffectTable = effectTable;
             _finishedTableBinders = tableBinders;
             _finished.Enqueue(entries);
@@ -243,6 +254,10 @@ public class FxBank : IDisposable
     /// <summary>Effect models by name (s88300), with the binders holding them. Filled by indexing.</summary>
     public Dictionary<string, List<FxBinderRef>> Models { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
     private volatile Dictionary<string, List<FxBinderRef>> _finishedModels;
+
+    /// <summary>Effect animations by name (s88760, as sfxhkxs88760.anibnd), with the binders holding them. Filled by indexing.</summary>
+    public Dictionary<string, List<FxBinderRef>> Animations { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
+    private volatile Dictionary<string, List<FxBinderRef>> _finishedAnimations;
 
     /// <summary>The game's own copy of a binder: its effects' bytes by internal name. Empty when the game has no such binder.</summary>
     private Dictionary<string, byte[]> ReadVanillaEffects(string path)
@@ -462,6 +477,18 @@ public class FxBank : IDisposable
         return null;
     }
 
+    /// <summary>s88760.anibnd(.dcx), with any folder, to s88760.</summary>
+    public static bool TryParseAnibnd(string internalName, out string name)
+    {
+        name = Path.GetFileName(internalName.Replace('\\', '/'));
+        if (name.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase))
+            name = name[..^4];
+        if (!name.EndsWith(".anibnd", StringComparison.OrdinalIgnoreCase))
+            return false;
+        name = name[..^7];
+        return name.Length > 1 && name[0] is 's' or 'S';
+    }
+
     /// <summary>s88610_a.tpf(.dcx), with any folder, to s88610_a.</summary>
     public static bool TryParseTexture(string internalName, out string name)
     {
@@ -494,11 +521,14 @@ public class FxBank : IDisposable
     /// <summary>Picks up a finished index. Call on the main thread.</summary>
     public void Update()
     {
+        ApplySavedResources();
+
         if (_finished.TryDequeue(out var entries))
         {
             Entries = entries;
             Textures = _finishedTextures ?? Textures;
             Models = _finishedModels ?? Models;
+            Animations = _finishedAnimations ?? Animations;
             HasEffectTable = _finishedEffectTable;
             TableBinders = _finishedTableBinders ?? new();
             IsIndexing = false;
@@ -699,7 +729,7 @@ public class FxBank : IDisposable
     }
 
     /// <summary>Whether a save has anything to do: modified effects, or files to add or remove.</summary>
-    public bool HasChanges => Deleted.Count > 0 || AllEntries.Any(e => e.IsLoaded && e.IsDirty);
+    public bool HasChanges => Deleted.Count > 0 || PendingResources.Count > 0 || AllEntries.Any(e => e.IsLoaded && e.IsDirty);
 
     /// <summary>Every entry, with every version of the ids that have several (DES).</summary>
     public IEnumerable<FxEntry> AllEntries => Entries.Values.SelectMany(e => e.Versions ?? (IEnumerable<FxEntry>)new[] { e });
@@ -761,16 +791,19 @@ public class FxBank : IDisposable
             // DS2 / DS2S effect tables: new ids that need a record, deleted ids whose record goes (§22.8)
             var recordAdds = HasEffectTable ? AllEntries.Where(e => e.NeedsRecord).ToList() : new();
             var recordRemoves = HasEffectTable ? dlseDeleted.Where(d => !Entries.ContainsKey(d.Id)).ToList() : new();
+            var dlseResources = PendingResources.ToList();
             await Task.Yield();
-            return SaveDlse(dlse, dlseRemovals, dlseDeleted, recordAdds, recordRemoves);
+            return SaveDlse(dlse, dlseRemovals, dlseDeleted, recordAdds, recordRemoves, dlseResources);
         }
         var list = entries.Where(e => e.Fxr != null).ToList();
         var removals = PendingRemovals();
         var deleted = Deleted.ToList();
+        // Imported textures and models, as they are now: an import made while the save runs waits for the next one
+        var resources = PendingResources.ToList();
 
         await Task.Yield();
 
-        if (list.Count == 0 && removals.Count == 0)
+        if (list.Count == 0 && removals.Count == 0 && resources.Count == 0)
         {
             Smithbox.Log(this, LOC.Get("FX_Data_Save_Nothing"));
             return true;
@@ -801,16 +834,21 @@ public class FxBank : IDisposable
             .SelectMany(e => e.Binders.Select(b => (binder: b.Binder, entry: e, r: b, remove: false)))
             .Concat(removals.Select(x => (binder: x.where.Binder, x.entry, r: x.where, remove: true)))
             .GroupBy(x => x.binder.Path, StringComparer.OrdinalIgnoreCase)
+            .Select(g => (binder: g.First().binder, items: g.ToList()))
             .ToList();
+
+        // Binders only an import touches are read and written too; those an effect touches take it in the same write
+        foreach (var binder in resources.SelectMany(p => p.Binders))
+            if (!work.Any(w => w.binder.Path.Equals(binder.Path, StringComparison.OrdinalIgnoreCase)))
+                work.Add((binder, new()));
 
         SaveTotal = work.Count;
         SaveDone = 0;
 
         bool ok = true;
         var done = new List<(FxEntry entry, FxBinderRef r, bool remove)>();
-        foreach (var group in work)
+        foreach (var (binderEntry, group) in work)
         {
-            var binderEntry = group.First().binder;
             SaveCurrent = binderEntry.Filename;
             try
             {
@@ -836,12 +874,14 @@ public class FxBank : IDisposable
                     file.Bytes = bytes[entry];
                     UpdateResourceList(bnd, entry);
                 }
+                var resourcesWritten = WritePendingResources(bnd.Files, binderEntry.Path, resources);
                 var written = bnd.Write();
                 Project.VFS.ProjectFS.WriteFile(binderEntry.Path, written);
                 Smithbox.Log(this, LOC.Get("FX_Data_Saved_Binder", binderEntry.Path, group.Count(), written.Length / 1024));
 
                 if (groupOk)
                     done.AddRange(group.Select(x => (x.entry, x.r, x.remove)));
+                OnResourcesWritten(binderEntry, resourcesWritten);
             }
             catch (Exception e)
             {
@@ -892,10 +932,10 @@ public class FxBank : IDisposable
     /// laid out as the binder numbers its files (FX.md, FFX §22, F8; <see cref="Model.FfxBinders.SchemeOf"/>).
     /// </summary>
     private bool SaveDlse(List<FxEntry> list, List<(FxEntry entry, FxBinderRef where)> removals, List<FxEntry> deleted,
-        List<FxEntry> recordAdds, List<FxEntry> recordRemoves)
+        List<FxEntry> recordAdds, List<FxEntry> recordRemoves, List<FxPendingResource> resources)
     {
         bool tables = recordAdds.Count > 0 || recordRemoves.Count > 0;
-        if (list.Count == 0 && removals.Count == 0 && !tables)
+        if (list.Count == 0 && removals.Count == 0 && !tables && resources.Count == 0)
         {
             Smithbox.Log(this, LOC.Get("FX_Data_Save_Nothing"));
             return true;
@@ -935,6 +975,10 @@ public class FxBank : IDisposable
             foreach (var tb in TableBinders)
                 if (!work.Any(w => w.binder.Path.Equals(tb.Path, StringComparison.OrdinalIgnoreCase)))
                     work.Add((tb, new()));
+        // Binders only an import touches (DS2's res binders, DES's commonresources)
+        foreach (var binder in resources.SelectMany(p => p.Binders))
+            if (!work.Any(w => w.binder.Path.Equals(binder.Path, StringComparison.OrdinalIgnoreCase)))
+                work.Add((binder, new()));
         SaveTotal = work.Count;
         SaveDone = 0;
 
@@ -949,6 +993,7 @@ public class FxBank : IDisposable
             try
             {
                 var writes = group.Where(x => !x.remove).ToList();
+                List<(FxPendingResource pending, string internalName)> resourcesWritten = new();
                 var edit = new Model.FfxBinders.Edit(
                     Replace: writes.Where(x => x.entry.OnDisk.ContainsKey(binderEntry.Path)).Select(x => (x.r.InternalName, bytes[x.entry])).ToList(),
                     Add: writes.Where(x => !x.entry.OnDisk.ContainsKey(binderEntry.Path)).Select(x => (x.r.InternalName, bytes[x.entry], x.entry.Id)).ToList(),
@@ -958,6 +1003,7 @@ public class FxBank : IDisposable
                         ? recordAdds.Select(e => (e.Id, e.RecordFrom, (IReadOnlyDictionary<string, byte[]>)e.RecordBodies?.GetValueOrDefault(binderEntry.Path))).ToList()
                         : null,
                     TableRemoves = isTableBinder ? recordRemoves.Select(e => e.Id).ToList() : null,
+                    AfterEdits = files => resourcesWritten = WritePendingResources(files, binderEntry.Path, resources),
                 };
                 var written = Model.FfxBinders.Write(FS.ReadFile(binderEntry.Path).Value, edit, out var missing, out var plain);
                 if (isTableBinder)
@@ -997,6 +1043,7 @@ public class FxBank : IDisposable
                     Project.VFS.ProjectFS.WriteFile(twin, plain);
                     Smithbox.Log(this, LOC.Get("FX_Data_Saved_Binder", twin, group.Count(), plain.Length / 1024));
                 }
+                OnResourcesWritten(binderEntry, resourcesWritten);
                 if (groupOk)
                     done.AddRange(group.Select(x => (x.entry, x.r, x.remove)));
             }

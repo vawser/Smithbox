@@ -29,6 +29,9 @@ public static class FfxBinders
         /// <summary>Ids whose records are removed from the binder's tables.</summary>
         public IReadOnlyList<int> TableRemoves { get; init; }
 
+        /// <summary>Run on the binder's files after the other edits (imported textures, models and animations: FX.md §2.2).</summary>
+        public Action<List<BinderFile>> AfterEdits { get; init; }
+
         /// <summary>Filled by <see cref="Write(Memory{byte}, Edit, out List{string}, out byte[])"/>: each removed record, by id and table file name.</summary>
         public Dictionary<(int Id, string Table), byte[]> RemovedRecords { get; } = new();
 
@@ -91,6 +94,8 @@ public static class FfxBinders
 
         if (edit.TableAdds?.Count > 0 || edit.TableRemoves?.Count > 0)
             EditTables(bnd.Files, edit);
+
+        edit.AfterEdits?.Invoke(bnd.Files);
 
         if (bnd3)
         {

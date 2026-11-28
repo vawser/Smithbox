@@ -385,6 +385,7 @@ public class FxEditorScreen : EditorScreen
         return bank.DirtyEntries
             .SelectMany(e => e.Binders.Select(b => $"{b.Binder.Path} ({e.Stem})"))
             .Concat(bank.PendingRemovals().Select(x => $"{x.where.Binder.Path} ({LOC.Get("FX_Unsaved_Removal", x.entry.Stem)})"))
+            .Concat(bank.PendingResources.SelectMany(p => p.Binders.Select(b => $"{b.Path} ({p.FileName})")))
             .Distinct()
             .OrderBy(e => e)
             .ToList();
