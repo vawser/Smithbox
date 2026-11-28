@@ -1,4 +1,5 @@
 using StudioCore.Interface;
+using StudioCore.Keybinds;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -62,6 +63,61 @@ public static class ConfigFiles
             Smithbox.LogWarning(owner, LOC.Get("SYS_Config_Save_Failed", file), e);
             return false;
         }
+    }
+
+    ///------------------------------------------------------------
+    /// Save on change
+    ///------------------------------------------------------------
+    // The settings are fields that the UI changes through refs, so there is no setter to save from. Instead each
+    // owner keeps its file's content as last written, and the file is written again when the current content differs.
+    private static float _timeSinceChangeCheck;
+
+    /// <summary>How often, in seconds, <see cref="SaveChanged"/> compares the settings with the saved files</summary>
+    public const float ChangeCheckInterval = 1.0f;
+
+    /// <summary>
+    /// Called every frame. Saves Configuration.json, Interface.json and the bindings when they have changed since
+    /// they were last saved, checking once every <see cref="ChangeCheckInterval"/> seconds. Pass
+    /// <paramref name="editInProgress"/> while a widget is being used (a slider dragged, a field typed in), so the
+    /// files are written once the edit ends, not on every step of it.
+    /// </summary>
+    public static void SaveChanged(float deltaseconds, bool editInProgress)
+    {
+        _timeSinceChangeCheck += deltaseconds;
+
+        if (_timeSinceChangeCheck < ChangeCheckInterval || editInProgress)
+            return;
+
+        _timeSinceChangeCheck = 0;
+
+        CFG.SaveIfChanged();
+        UI.SaveIfChanged();
+        InputManager.SaveBindingsIfChanged();
+    }
+
+    /// <summary>
+    /// Writes the file with <see cref="TryWrite"/> if <paramref name="serialize"/> gives something other than
+    /// <paramref name="lastSaved"/>, which is then updated. It's updated even when the write fails, so a file that
+    /// can't be written isn't retried (and warned about) every check, only after the next change.
+    /// </summary>
+    public static void WriteIfChanged(string file, Func<string> serialize, ref string lastSaved, Type owner)
+    {
+        string content;
+        try
+        {
+            content = serialize();
+        }
+        catch (Exception)
+        {
+            // A list being changed by a background task while it's read: the next check picks the change up
+            return;
+        }
+
+        if (content == lastSaved)
+            return;
+
+        lastSaved = content;
+        TryWrite(file, content, owner);
     }
 
     /// <summary>

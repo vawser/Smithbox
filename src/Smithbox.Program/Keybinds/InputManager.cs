@@ -414,7 +414,10 @@ public static class InputManager
     /// </summary>
     public static bool SaveKeybinds()
     {
-        var filestring = JsonSerializer.Serialize(_bindings, ProjectJsonSerializerContext.Default.KeybindStore);
+        var filestring = SerializeKeybinds();
+
+        // Recorded even when the write fails, so SaveBindingsIfChanged doesn't retry (and warn) every check
+        _lastSavedKeybinds = filestring;
 
         return ConfigFiles.TryWrite(KeybindPath, filestring, typeof(InputManager));
     }
@@ -424,9 +427,32 @@ public static class InputManager
     /// </summary>
     public static bool SaveMousebinds()
     {
-        var filestring = JsonSerializer.Serialize(_mouseBindings, ProjectJsonSerializerContext.Default.MousebindStore);
+        var filestring = SerializeMousebinds();
+
+        _lastSavedMousebinds = filestring;
 
         return ConfigFiles.TryWrite(MousebindPath, filestring, typeof(InputManager));
+    }
+
+    // Keybinds.json's and Mousebinds.json's content as last written (see ConfigFiles.SaveChanged)
+    private static string _lastSavedKeybinds;
+    private static string _lastSavedMousebinds;
+
+    private static string SerializeKeybinds()
+        => JsonSerializer.Serialize(_bindings, ProjectJsonSerializerContext.Default.KeybindStore);
+
+    private static string SerializeMousebinds()
+        => JsonSerializer.Serialize(_mouseBindings, ProjectJsonSerializerContext.Default.MousebindStore);
+
+    /// <summary>Saves the keybinds and mousebinds that have changed since they were last saved</summary>
+    public static void SaveBindingsIfChanged()
+    {
+        // Before Init the paths aren't known yet
+        if (KeybindPath != "")
+            ConfigFiles.WriteIfChanged(KeybindPath, SerializeKeybinds, ref _lastSavedKeybinds, typeof(InputManager));
+
+        if (MousebindPath != "")
+            ConfigFiles.WriteIfChanged(MousebindPath, SerializeMousebinds, ref _lastSavedMousebinds, typeof(InputManager));
     }
 
     public static void LoadKeybinds(string path)

@@ -240,6 +240,9 @@ public class UI
                 }
 
                 MigrateVanillaColours(Current, filestring);
+
+                // What's on disk: SaveIfChanged writes the file again only if loading or the user changed it
+                _lastSavedJson = filestring;
             }
             catch (Exception e)
             {
@@ -331,6 +334,7 @@ public class UI
         var json = JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.UI);
 
         ConfigFiles.Write(file, json);
+        _lastSavedJson = json;
     }
 
     /// <summary>
@@ -341,7 +345,25 @@ public class UI
         var file = Path.Combine(ProjectUtils.GetConfigurationFolder(), "Interface.json");
         var json = JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.UI);
 
+        // Recorded even when the write fails, so SaveIfChanged doesn't retry (and warn) every check
+        _lastSavedJson = json;
+
         return ConfigFiles.TryWrite(file, json, typeof(UI));
+    }
+
+    // Interface.json's content as last read or written (see ConfigFiles.SaveChanged)
+    private static string _lastSavedJson;
+
+    /// <summary>Saves Interface.json if a colour or other interface value has changed since it was last saved</summary>
+    public static void SaveIfChanged()
+    {
+        if (Current == null)
+            return;
+
+        var file = Path.Combine(ProjectUtils.GetConfigurationFolder(), "Interface.json");
+        ConfigFiles.WriteIfChanged(file,
+            () => JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.UI),
+            ref _lastSavedJson, typeof(UI));
     }
 
     /// <summary>

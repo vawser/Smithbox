@@ -998,6 +998,10 @@ public class Smithbox
 
         GUI.UnapplyBaseStyle();
 
+        // Saves a changed setting, interface colour or binding straight away, so it isn't lost if Smithbox doesn't
+        // close normally
+        ConfigFiles.SaveChanged(deltaseconds, ImGui.IsAnyItemActive());
+
         ResourceManager.UpdateTasks();
 
         if (!_initialLoadComplete)

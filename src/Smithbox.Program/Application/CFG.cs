@@ -269,6 +269,10 @@ public class CFG
 
                 MigrateGridSettings(filestring);
                 ClampInterfaceScale();
+
+                // What's on disk: SaveIfChanged writes the file again only if loading changed it (a migration, a
+                // clamped value, a setting new to this version) or the user changes a setting
+                _lastSavedJson = filestring;
             }
             catch (Exception e)
             {
@@ -290,8 +294,26 @@ public class CFG
     public static bool TrySave()
     {
         var file = Path.Combine(ProjectUtils.GetConfigurationFolder(), "Configuration.json");
+        var json = ToJson(Current);
 
-        return ConfigFiles.TryWrite(file, ToJson(Current), typeof(CFG));
+        // Recorded even when the write fails, so SaveIfChanged doesn't retry (and warn) every check until the
+        // settings change again
+        _lastSavedJson = json;
+
+        return ConfigFiles.TryWrite(file, json, typeof(CFG));
+    }
+
+    // Configuration.json's content as last read or written (see ConfigFiles.SaveChanged)
+    private static string _lastSavedJson;
+
+    /// <summary>Saves Configuration.json if a setting has changed since it was last saved</summary>
+    public static void SaveIfChanged()
+    {
+        if (Current == null)
+            return;
+
+        var file = Path.Combine(ProjectUtils.GetConfigurationFolder(), "Configuration.json");
+        ConfigFiles.WriteIfChanged(file, () => ToJson(Current), ref _lastSavedJson, typeof(CFG));
     }
 
     /// <summary>
@@ -314,8 +336,10 @@ public class CFG
     {
         var folder = ProjectUtils.GetConfigurationFolder();
         var file = Path.Combine(folder, "Configuration.json");
+        var json = ToJson(Current);
 
-        ConfigFiles.Write(file, ToJson(Current));
+        ConfigFiles.Write(file, json);
+        _lastSavedJson = json;
     }
 
     /// <summary>
