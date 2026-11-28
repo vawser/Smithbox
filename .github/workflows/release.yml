@@ -1,0 +1,166 @@
+# Builds a release from a version tag and attaches it to a DRAFT GitHub release for review.
+#
+#   git tag 2.2.7 && git push origin 2.2.7          -> draft release "2.2.7"
+#   git tag 2.3.0-beta1 && git push origin 2.3.0-beta1 -> draft pre-release (the updater's releases/latest skips it)
+#
+# Nothing is published until the draft is reviewed and published by hand on GitHub.
+#
+# Release notes: the "## <version>" section of CHANGELOG.md, else its "## Unreleased" section, else GitHub's
+# generated notes (merged PRs and commits since the previous tag).
+
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+-*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build (re-run a release build)'
+        required: true
+
+permissions:
+  contents: write   # create the draft release and upload its assets
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TAG }}
+          submodules: false
+
+      - name: Work out version
+        id: version
+        shell: pwsh
+        run: |
+          $tag = $env:TAG
+          if ($tag -notmatch '^(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z.-]+)?$') {
+            Write-Output "::error::Tag '$tag' is not <major>.<minor>.<patch>[-suffix]"
+            exit 1
+          }
+          # Assembly and file versions must be numeric; the suffix only goes in the informational version
+          $numeric = "$($Matches[1]).$($Matches[2]).$($Matches[3])"
+          $prerelease = [bool]$Matches[4]
+          "numeric=$numeric"       >> $env:GITHUB_OUTPUT
+          "prerelease=$prerelease" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v5.0.1
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      - name: Release checks (repository)
+        shell: pwsh
+        run: ./.github/scripts/release-checks.ps1
+
+      # Smithbox.Release builds Vulkan, OpenGL and Updater, assembles Smithbox.Release/Output and moves the
+      # libraries into Output/Libs. Its paths are built from $(SolutionDir), which is only set when building
+      # through the solution, so it is passed explicitly here. Forward slash at the end: a trailing backslash
+      # before a closing quote would escape the quote.
+      - name: Build release
+        shell: pwsh
+        run: >
+          dotnet build Smithbox.Release/Smithbox.Release.csproj
+          -c Release-win
+          -p:SolutionDir=${{ github.workspace }}/
+          -p:Version="${{ env.TAG }}"
+          -p:AssemblyVersion="${{ steps.version.outputs.numeric }}"
+          -p:FileVersion="${{ steps.version.outputs.numeric }}"
+          -p:InformationalVersion="${{ env.TAG }}"
+
+      # The golden and registry tests find their data by walking up from bin, so they run on the default
+      # layout and configuration (the one they are run with locally)
+      - name: Test
+        run: dotnet test src/Smithbox.Tests/Smithbox.Tests.csproj
+
+      - name: Release checks (output)
+        shell: pwsh
+        run: ./.github/scripts/release-checks.ps1 -ReleaseDir Smithbox.Release/Output
+
+      - name: Check the built version
+        shell: pwsh
+        run: |
+          $exe = 'Smithbox.Release/Output/Smithbox.Vulkan.exe'
+          $fileVersion = (Get-Item $exe).VersionInfo.FileVersion
+          Write-Output "Smithbox.Vulkan.exe FileVersion: $fileVersion"
+          # FileVersion is four-part (2.2.7.0); the updater compares it with the tag
+          if (-not $fileVersion.StartsWith('${{ steps.version.outputs.numeric }}')) {
+            Write-Output "::error::FileVersion '$fileVersion' doesn't match tag '${{ env.TAG }}'"
+            exit 1
+          }
+
+      # The updater downloads the FIRST .zip asset of the latest release and extracts it into the folder the
+      # user picks, so there must be exactly one zip, with the release files at its root.
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $zip = "dist/Smithbox-$env:TAG.zip"
+          7z a -tzip -mx=7 $zip ./Smithbox.Release/Output/*
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path $zip -Leaf)" | Out-File -Encoding ascii dist/SHA256SUMS.txt
+          Get-Content dist/SHA256SUMS.txt
+
+      - name: Release notes
+        shell: pwsh
+        run: |
+          $notes = ''
+          if (Test-Path CHANGELOG.md) {
+            $text = Get-Content CHANGELOG.md -Raw
+            foreach ($heading in @([regex]::Escape($env:TAG), 'Unreleased')) {
+              $match = [regex]::Match($text, "(?ms)^##\s*\[?$heading\]?[^\n]*\n(.*?)(?=^##\s|\z)")
+              if ($match.Success -and $match.Groups[1].Value.Trim()) { $notes = $match.Groups[1].Value.Trim(); break }
+            }
+          }
+          if ($notes) {
+            $notes | Out-File -Encoding utf8 dist/notes.md
+            "NOTES_ARGS=--notes-file dist/notes.md" >> $env:GITHUB_ENV
+          } else {
+            "NOTES_ARGS=--generate-notes" >> $env:GITHUB_ENV
+          }
+
+      - name: Create draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Not $args: that name is PowerShell's automatic variable
+          $ghArgs = @('release', 'create', $env:TAG,
+                      "dist/Smithbox-$env:TAG.zip", 'dist/SHA256SUMS.txt',
+                      '--draft', '--title', "Smithbox $env:TAG", '--verify-tag')
+          $ghArgs += $env:NOTES_ARGS -split ' '
+          if ('${{ steps.version.outputs.prerelease }}' -eq 'True') { $ghArgs += '--prerelease' }
+          gh @ghArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # Kept for 30 days so a failed release step can be inspected without rebuilding
+      - name: Upload build
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Smithbox-${{ env.TAG }}
+          path: dist/
+          retention-days: 30

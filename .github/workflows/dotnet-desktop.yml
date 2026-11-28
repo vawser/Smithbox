@@ -1,3 +1,7 @@
+# Nightly / pull-request build. Produces the same folder as a release (Smithbox.Release/Output: Vulkan, OpenGL and
+# Updater, with libraries in Libs), so a "latest build" download matches what a release contains.
+# Releases themselves are built by release.yml from a version tag.
+
 name: .NET
 
 on:
@@ -5,6 +9,11 @@ on:
     branches:
       - main
   pull_request:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true   # a newer push to the same branch / PR replaces a running build
+
 jobs:
   build:
     runs-on: windows-latest
@@ -15,9 +24,14 @@ jobs:
       - uses: actions/checkout@v6
         with:
           submodules: false
+
+      # net10.0 for the apps; Smithbox.Data is net9.0 and the Veldrid projects net8.0
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "9.0.x"
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
           cache: false
 
       - name: Cache NuGet packages
@@ -28,17 +42,34 @@ jobs:
           restore-keys: |
             nuget-${{ runner.os }}-
 
-      - name: Restore
-        run: dotnet restore /p:Configuration=Release-win
+      # Whole solution first, so projects outside the release (Smithbox.Developer, tools) are compile-checked too
+      - name: Build solution
+        run: dotnet build Smithbox.sln --configuration Release-win -p:SourceRevisionId=${{ github.sha }}
 
-      - name: Build
-        run: dotnet build --configuration Release-win --no-restore
+      # Then the release folder, built exactly as release.yml does. The solution maps Smithbox.Release to plain
+      # "Release" under Release-win, which would assemble a different build of the apps, so it is built directly.
+      # The apps are already up to date from the step above, so this mostly assembles Output.
+      - name: Assemble release folder
+        run: >
+          dotnet build Smithbox.Release/Smithbox.Release.csproj
+          -c Release-win
+          -p:SolutionDir=${{ github.workspace }}/
+          -p:SourceRevisionId=${{ github.sha }}
 
-      - name: Publish
-        run: dotnet publish '${{ runner.workspace }}/Smithbox/src/Smithbox.Vulkan/Smithbox.Vulkan.csproj' --configuration Release-win -o deploy
+      # Default layout and configuration: the golden and registry tests find their data by walking up from bin
+      - name: Test
+        run: dotnet test src/Smithbox.Tests/Smithbox.Tests.csproj
+
+      # Reported as annotations on the run but not failing it: nightly builds aren't public releases, and
+      # release.yml enforces the same checks
+      - name: Release checks
+        continue-on-error: true
+        shell: pwsh
+        run: ./.github/scripts/release-checks.ps1 -ReleaseDir Smithbox.Release/Output
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v6
         with:
           name: "Smithbox-SHA${{ github.sha }}"
-          path: "${{ runner.workspace }}/Smithbox/deploy"
+          path: Smithbox.Release/Output
+          retention-days: 30
