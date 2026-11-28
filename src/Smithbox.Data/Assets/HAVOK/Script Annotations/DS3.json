@@ -1,5 +1,6 @@
 {
   "Source": "ER names where this game's use matches ER's (EnvActMatch)",
+  "Exe": null,
   "Env": [
     {
       "Id": 105,
@@ -139,7 +140,7 @@
     },
     {
       "Id": 265,
-      "Name": "GetIsWeakPoint"
+      "Name": "IsWeakPoint"
     },
     {
       "Id": 271,
@@ -365,7 +366,8 @@
     },
     {
       "Id": 1116,
-      "Name": "GetSpEffectID"
+      "Name": "HasSpEffect",
+      "Comment": "args: <SpEffect ID>"
     },
     {
       "Id": 1117,

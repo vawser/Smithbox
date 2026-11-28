@@ -13,7 +13,11 @@ namespace StudioCore.Editors.HavokEditor;
 /// </summary>
 public class HavokScriptAnnotations
 {
-    public record Entry(int Id, string Name, string Comment);
+    /// <summary>
+    /// One ID: its name (null: none known), the community's note, and from the game's exe (when surveyed) what the
+    /// handler reads after the ID (Takes), what env gives back (Returns), and Handled false when the game ignores it
+    /// </summary>
+    public record Entry(int Id, string Name, string Comment, string Takes = null, string Returns = null, bool? Handled = null);
 
     private class FileData
     {
@@ -27,6 +31,9 @@ public class HavokScriptAnnotations
 
     /// <summary>Where the names came from (the file's Source)</summary>
     public string Source { get; private set; }
+
+    /// <summary>The game, for "not handled in ER"</summary>
+    public ProjectType Game { get; private set; }
 
     private static readonly object CacheLock = new();
     private static readonly Dictionary<ProjectType, HavokScriptAnnotations> Cache = new();
@@ -47,7 +54,7 @@ public class HavokScriptAnnotations
                 try
                 {
                     var data = JsonSerializer.Deserialize<FileData>(File.ReadAllText(path));
-                    result = new HavokScriptAnnotations { Source = data.Source };
+                    result = new HavokScriptAnnotations { Source = data.Source, Game = game };
 
                     foreach (var e in data.Env)
                         result.Env.TryAdd(e.Id, e);
@@ -140,7 +147,7 @@ public class HavokScriptAnnotations
 
     private static string NameFor(Dictionary<int, Entry> names, int id, bool isEnv, HashSet<string> taken)
     {
-        var name = names.TryGetValue(id, out var e) ? e.Name : $"Unknown{id}";
+        var name = names.TryGetValue(id, out var e) && e.Name != null ? e.Name : $"Unknown{id}";
 
         // A name the script uses for something else: kept apart, so the script means what it did
         if (taken.Contains(name))
@@ -158,13 +165,35 @@ public class HavokScriptAnnotations
         sb.Append("-- Unknown<id>: an ID with no known name\n");
         sb.Append("------------------------------------------\n\n");
 
-        Section(sb, "Conditions", "env( <condition>, <args> )", env, Env);
-        Section(sb, "Commands", "act( <command>, <args> )", act, Act);
+        Section(sb, "Conditions", "env( <condition>, <args> )", env, Env, true);
+        Section(sb, "Commands", "act( <command>, <args> )", act, Act, false);
 
         return sb.ToString();
     }
 
-    private static void Section(StringBuilder sb, string title, string usage, SortedDictionary<int, string> used, Dictionary<int, Entry> names)
+    // The definition's comment: the community's note, then what the game does with the ID:
+    // "args: <id> | takes: int = -1 | returns: true/false", or "not handled in ER: always 0"
+    private string Comment(Entry e, bool isEnv)
+    {
+        var parts = new List<string>();
+
+        if (!string.IsNullOrEmpty(e?.Comment))
+            parts.Add(e.Comment);
+
+        if (e?.Handled == false)
+            parts.Add(isEnv ? $"not handled in {Game}: always 0" : $"not handled in {Game}: does nothing");
+        else
+        {
+            if (e?.Takes != null)
+                parts.Add($"takes: {e.Takes}");
+            if (isEnv && e?.Returns != null)
+                parts.Add($"returns: {e.Returns}");
+        }
+
+        return string.Join(" | ", parts);
+    }
+
+    private void Section(StringBuilder sb, string title, string usage, SortedDictionary<int, string> used, Dictionary<int, Entry> names, bool isEnv)
     {
         if (used.Count == 0)
             return;
@@ -189,8 +218,11 @@ public class HavokScriptAnnotations
 
             sb.Append(name).Append(" = ").Append(id);
 
-            if (names.TryGetValue(id, out var e) && !string.IsNullOrEmpty(e.Comment))
-                sb.Append(" -- ").Append(e.Comment);
+            names.TryGetValue(id, out var e);
+            var comment = Comment(e, isEnv);
+
+            if (comment.Length > 0)
+                sb.Append(" -- ").Append(comment);
 
             sb.Append('\n');
         }
