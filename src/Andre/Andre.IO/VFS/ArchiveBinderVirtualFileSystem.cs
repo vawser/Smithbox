@@ -86,22 +86,31 @@ namespace Andre.IO.VFS
             }
         }
 
-        public static BhdDictionary GetDictionaryForGame(Game game)
-            => game switch
+        /// <param name="dictionaryFolder">
+        /// The folder holding the UXM dictionaries. Default: "Assets/UXM Dictionaries" relative to the working directory,
+        /// which the app sets to its program folder; tests and tools pass Smithbox.Data's folder.
+        /// </param>
+        public static BhdDictionary GetDictionaryForGame(Game game, string? dictionaryFolder = null)
+        {
+            dictionaryFolder ??= Path.Join("Assets", "UXM Dictionaries");
+            string Read(string fileName) => File.ReadAllText(Path.Join(dictionaryFolder, fileName));
+
+            return game switch
             {
                 Game.DES => throw new NotImplementedException(),
-                Game.DS1 => new(File.ReadAllText(Path.Join("Assets","UXM Dictionaries","DarkSoulsDictionary.txt")), BHD5.Game.DarkSouls1),
-                Game.DS1R => new(File.ReadAllText(Path.Join("Assets","UXM Dictionaries","DarkSoulsDictionary.txt")), BHD5.Game.DarkSouls1),
-                Game.DS2S => new(File.ReadAllText(Path.Join("Assets","UXM Dictionaries","DarkSouls2Dictionary.txt")), BHD5.Game.DarkSouls2),
-                Game.DS3 => new(File.ReadAllText(Path.Join("Assets","UXM Dictionaries","DarkSouls3Dictionary.txt")), BHD5.Game.DarkSouls3),
+                Game.DS1 => new(Read("DarkSoulsDictionary.txt"), BHD5.Game.DarkSouls1),
+                Game.DS1R => new(Read("DarkSoulsDictionary.txt"), BHD5.Game.DarkSouls1),
+                Game.DS2S => new(Read("DarkSouls2Dictionary.txt"), BHD5.Game.DarkSouls2),
+                Game.DS3 => new(Read("DarkSouls3Dictionary.txt"), BHD5.Game.DarkSouls3),
                 Game.BB => throw new NotImplementedException(),
-                Game.SDT => new(File.ReadAllText(Path.Join("Assets","UXM Dictionaries","SekiroDictionary.txt")), BHD5.Game.DarkSouls3),
-                Game.ER => new(File.ReadAllText(Path.Join("Assets","UXM Dictionaries","EldenRingDictionary.txt")), BHD5.Game.EldenRing),
-                Game.NR => new(File.ReadAllText(Path.Join("Assets","UXM Dictionaries","EldenRingNightreignDictionary.txt")), BHD5.Game.EldenRing),
-                Game.AC6 => new(File.ReadAllText(Path.Join("Assets","UXM Dictionaries","ArmoredCore6Dictionary.txt")), BHD5.Game.EldenRing),
-                Game.DS2 => new(File.ReadAllText(Path.Join("Assets","UXM Dictionaries","ScholarDictionary.txt")), BHD5.Game.DarkSouls2),
+                Game.SDT => new(Read("SekiroDictionary.txt"), BHD5.Game.DarkSouls3),
+                Game.ER => new(Read("EldenRingDictionary.txt"), BHD5.Game.EldenRing),
+                Game.NR => new(Read("EldenRingNightreignDictionary.txt"), BHD5.Game.EldenRing),
+                Game.AC6 => new(Read("ArmoredCore6Dictionary.txt"), BHD5.Game.EldenRing),
+                Game.DS2 => new(Read("ScholarDictionary.txt"), BHD5.Game.DarkSouls2),
                 _ => throw new ArgumentOutOfRangeException(nameof(game), game, null)
             };
+        }
 
         /// <summary>
         /// Constructs an ArchiveBinderVirtualFileSystem from a game folder and the type of game.
@@ -109,10 +118,11 @@ namespace Andre.IO.VFS
         /// </summary>
         /// <param name="folder"></param>
         /// <param name="game"></param>
+        /// <param name="dictionaryFolder">See <see cref="GetDictionaryForGame"/>; null for the default</param>
         /// <returns></returns>
-        public static ArchiveBinderVirtualFileSystem FromGameFolder(string folder, Game game)
+        public static ArchiveBinderVirtualFileSystem FromGameFolder(string folder, Game game, string? dictionaryFolder = null)
         {
-            BhdDictionary dictionary = GetDictionaryForGame(game);
+            BhdDictionary dictionary = GetDictionaryForGame(game, dictionaryFolder);
             var binders = BinderArchive.FindBHDs(folder, game)
                 .Select(s => new BinderArchive(s, s.Replace(".bhd5", ".bdt").Replace(".bhd", ".bdt"), game))
                 .ToArray();
