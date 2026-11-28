@@ -85,6 +85,22 @@
       "Text": "This GPARAM field has another value type in each mod. Later replaces the whole field."
     },
     {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Both_Changed",
+      "Text": "Both mods changed this effect, differently. Later takes the whole effect."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Both_Added",
+      "Text": "Both mods have this effect and the game doesn't, with different contents. Later takes the whole effect."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Resource_Changed",
+      "Text": "Both mods changed this texture, model or animation, differently. Later takes the whole file."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Resource_Added",
+      "Text": "Both mods have this texture, model or animation and the game doesn't, with different contents. Later takes the whole file."
+    },
+    {
       "Key": "PARAM_AutoMerge_Conflict_TimeAct_Both_Changed",
       "Text": "Both mods changed this in the time act, differently."
     },
@@ -103,6 +119,42 @@
     {
       "Key": "PARAM_AutoMerge_Report_Gparam_Files_Merged",
       "Text": "GPARAM files merged entry by entry: {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Emevd_Merge_Skipped",
+      "Text": "{0}: event file merge skipped ({1}), so the file is a whole-file conflict"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Emevd",
+      "Text": "{0}: check {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Failed_Emevd_Rebuild",
+      "Text": "Couldn't merge event file {0}: {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Emevd_Merge_Unresolved_Conflicts",
+      "Text": "Event file {0} still has unresolved conflicts."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Both_Changed",
+      "Text": "Both mods changed this in the event file, differently."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Both_Added",
+      "Text": "Both mods have an event with this ID and the game doesn't, with different lines. Later takes the whole event."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Deleted_Changed",
+      "Text": "The earlier mod deleted this event and the later one changed it. Later puts it back."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Lines_Not_Merged",
+      "Text": "Both mods changed this event, and its lines couldn't be merged one by one ({0}). Later takes all of its lines."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Emevd_Files_Merged",
+      "Text": "Event files merged event by event: {0}"
     },
     {
       "Key": "PARAM_AutoMerge_Conflict_Binder_Merge_Diff_Data",

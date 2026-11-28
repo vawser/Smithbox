@@ -148,9 +148,11 @@ public static class FxModelCompare
                 case FxValueKind.IntList when v is IFxListValue l:
                     return type + (l.GetList() is { } list ? string.Join(" ", list) : "(none)");
                 default:
+                    // Exact text: G7 printed 1065353216 and 1065353217 alike (BB stores float bit patterns as ints), so
+                    // Compare and the merge's equality fallback missed such edits (FX Merge Plan, P0)
                     var d = v.Get();
                     if (d != null)
-                        return type + string.Join(" ", d.Select(x => x.ToString("G7", CultureInfo.InvariantCulture)));
+                        return type + string.Join(" ", d.Select(x => v.Kind == FxValueKind.Int ? Exact(x) : x.ToString("G9", CultureInfo.InvariantCulture)));
                     if (v is IFxArgumentValue arg)
                         return type + $"argument {arg.ArgumentIndex} ({string.Join(" ", arg.Extra)})";
                     if (v is IFxCallValue call)
@@ -164,11 +166,16 @@ public static class FxModelCompare
         }
     }
 
+    /// <summary>A whole number in full; anything else round-trippable.</summary>
+    private static string Exact(double x) =>
+        x == Math.Floor(x) && Math.Abs(x) < 9e15 ? ((long)x).ToString(CultureInfo.InvariantCulture) : x.ToString("R", CultureInfo.InvariantCulture);
+
     private static string Curve(FxrCurve c)
     {
         if (c == null)
             return "(none)";
-        static string F(float f) => f.ToString("G7", CultureInfo.InvariantCulture);
+        // G9 round-trips a float exactly (G7 merged values one step apart)
+        static string F(float f) => f.ToString("G9", CultureInfo.InvariantCulture);
         static string Arr(float[] a) => a == null ? "" : string.Join(",", a.Select(F));
         var head = $"{c.Function}{(c.Loop ? " loop" : "")}";
         if (c.Constant != null && c.Keyframes.Count == 0)
@@ -185,9 +192,9 @@ public static class FxModelCompare
         return e.Kind switch
         {
             FxExpressionKind.Compare => $"({Expression(e.Operands.ElementAtOrDefault(0))} {e.Operator} {Expression(e.Operands.ElementAtOrDefault(1))})",
-            FxExpressionKind.Constant => e.Value?.ToString("G7", CultureInfo.InvariantCulture) ?? "?",
+            FxExpressionKind.Constant => e.Value?.ToString("R", CultureInfo.InvariantCulture) ?? "?",
             _ when e.Operands.Count > 0 => $"{e.Kind}({string.Join(", ", e.Operands.Select(Expression))})",
-            _ => e.Value is { } val ? $"{e.Kind}[{e.Index}] {val.ToString("G7", CultureInfo.InvariantCulture)}" : $"{e.Kind}[{e.Index}]",
+            _ => e.Value is { } val ? $"{e.Kind}[{e.Index}] {val.ToString("R", CultureInfo.InvariantCulture)}" : $"{e.Kind}[{e.Index}]",
         };
     }
 }

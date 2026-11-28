@@ -136,6 +136,14 @@ public class EmevdEditorScreen : EditorScreen
 
             ImGui.Separator();
 
+            if (ImGui.MenuItem($"{LOC.Get("EMEVD_Merge_From_File_Action")}##emevdMergeFromFile"))
+            {
+                View.ToolWindow.MergeTool.MergeFromFile();
+            }
+            GUI.Tooltip(LOC.Get("EMEVD_Merge_From_File_Action_TT"));
+
+            ImGui.Separator();
+
             if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Allow_Unmodified_Save")}##allowUnmodifiedSave"))
             {
                 CFG.Current.EmevdEditor.EmevdEditor_Allow_Unmodified_Save = !CFG.Current.EmevdEditor.EmevdEditor_Allow_Unmodified_Save;

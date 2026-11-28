@@ -39,4 +39,13 @@ public sealed class EmevdEditorSettings : ICfgSection
     public bool EmevdEditor_File_List_Display_Event_Count = true;
     public bool EmevdEditor_Event_List_Display_Aliases = true;
     public bool EmevdEditor_Event_List_Display_Line_Count = true;
+
+    // EMEVD Merge (Tools window > Data): the source kind (EmevdMergeSourceType), how conflicts start
+    // (EmevdMergeConflictMode), whether removals start ticked, line-by-line merging, and where the last mod folder or
+    // file was picked from (Claude/Documentation/EMEVD Merge Plan.md §8)
+    public int EmevdEditor_Merge_Source_Type = 0;
+    public int EmevdEditor_Merge_Conflict_Mode = 0;
+    public bool EmevdEditor_Merge_Include_Removals = false;
+    public bool EmevdEditor_Merge_Lines = true;
+    public string EmevdEditor_Merge_Last_Folder = "";
 }

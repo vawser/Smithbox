@@ -1,5 +1,6 @@
 using Andre.IO.VFS;
 using SoulsFormats;
+using StudioCore.Application;
 using StudioCore.Editors.Common;
 
 namespace StudioCore.Editors.EmevdEditor;
@@ -156,6 +157,60 @@ public class EmevdBank
         var entry = vanilla?.Files.FirstOrDefault(f =>
             string.Equals(System.IO.Path.GetFileName(f.Name), entryName, StringComparison.OrdinalIgnoreCase));
         return entry?.Bytes.ToArray();
+    }
+
+    /// <summary>
+    /// The game's regulation .emevd entries by entry name (one read of the binder, for EMEVD Merge's vanilla side);
+    /// empty if the game's regulation can't be read. Call off the UI thread.
+    /// </summary>
+    public Dictionary<string, byte[]> ReadVanillaRegulationEntries()
+    {
+        using var vanilla = ReadRegulation(Project.VFS.VanillaFS);
+        var entries = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var f in vanilla?.Files.Where(f => f.Name.EndsWith(".emevd", StringComparison.OrdinalIgnoreCase)) ?? [])
+            entries.TryAdd(System.IO.Path.GetFileName(f.Name), f.Bytes.ToArray());
+
+        return entries;
+    }
+
+    /// <summary>
+    /// Lists a file just written to the project's /event folder (EMEVD Merge's Add File): a new entry in the file
+    /// dictionary and a file in this bank, in its sorted place. Returns the file, or the existing one of that name.
+    /// </summary>
+    public EmevdFileWrapper AddFile(string path)
+    {
+        var slash = path.LastIndexOf('/');
+        var fileName = path[(slash + 1)..];
+        var dot = fileName.IndexOf('.');
+        var name = dot < 0 ? fileName : fileName[..dot];
+
+        if (FindFile(name) is { } existing)
+            return existing;
+
+        var entries = Project.Locator.FileDictionary.Entries;
+        if (!entries.Any(e => string.Equals(e.Path, path, StringComparison.OrdinalIgnoreCase)))
+        {
+            entries.Add(new FileDictionaryEntry
+            {
+                Archive = "",
+                Path = path,
+                Folder = path[..slash],
+                Filename = name,
+                Extension = "emevd",
+                Validated = true
+            });
+        }
+
+        var file = new EmevdFileWrapper(this, path, name, true, null);
+
+        Files = Files.Append(file)
+            .OrderBy(f => SortGroup(f.Name))
+            .ThenBy(f => f.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        ByName[name] = file;
+
+        return file;
     }
 
     /// <summary>A regulation .emevd entry's bytes as read at setup or last saved; null if the regulation has none</summary>

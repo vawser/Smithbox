@@ -43,6 +43,8 @@ public class FxEditorView : IEditorView
     public FxSearchTool SearchTool;
     public FxReferencesTool ReferencesTool;
     public FxResourcesTool ResourcesTool;
+    // FX Merge (Tools window → Data; FX Merge Plan §7)
+    public FxMergeTool MergeTool;
     public FxReloaderTool ReloaderTool;
     public ViewportGridTool GridTool;
     public ViewportRenderingTool RenderingTool;
@@ -75,6 +77,7 @@ public class FxEditorView : IEditorView
         SearchTool = new FxSearchTool(this);
         ReferencesTool = new FxReferencesTool(this);
         ResourcesTool = new FxResourcesTool(this);
+        MergeTool = new FxMergeTool(this);
         ReloaderTool = new FxReloaderTool(this);
         GridTool = new ViewportGridTool(ViewportGridEditor.Fx, () => ViewportWindow?.Viewport as VulkanViewport);
         RenderingTool = new ViewportRenderingTool(() => ViewportWindow?.Viewport as VulkanViewport);
@@ -99,6 +102,9 @@ public class FxEditorView : IEditorView
 
     public void Display(uint dockspaceId)
     {
+        // A merge analysis that finished on its worker, even with the Tools window closed
+        MergeTool.ProcessPending();
+
         Window($"{LOC.Get("FX_Window_Effect_List")}###fxEditor_EffectList_{ViewIndex}", dockspaceId, EditorFocusContext.FxEditor_EffectList, EffectList.Display);
         Window($"{LOC.Get("FX_Window_Effect_Tree")}###fxEditor_EffectTree_{ViewIndex}", dockspaceId, EditorFocusContext.FxEditor_EffectTree, EffectTree.Display);
         Window($"{LOC.Get("FX_Window_Inspector")}###fxEditor_Inspector_{ViewIndex}", dockspaceId, EditorFocusContext.FxEditor_Inspector, Inspector.Display);

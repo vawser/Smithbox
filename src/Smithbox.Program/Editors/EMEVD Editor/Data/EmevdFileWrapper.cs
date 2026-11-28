@@ -77,7 +77,7 @@ public class EmevdFileWrapper
             return cached;
 
         var status = !vanilla.TryGetValue(ev.ID, out var original) ? VanillaStatus.Added
-            : SameEvent(ev, original) ? VanillaStatus.Unchanged
+            : EmevdCompare.SameEvent(ev, original) ? VanillaStatus.Unchanged
             : VanillaStatus.Modified;
 
         EventStatusCache[ev] = status;
@@ -106,36 +106,6 @@ public class EmevdFileWrapper
         }
 
         Volatile.Write(ref VanillaEvents, events);
-    }
-
-    /// <summary>Same rest behaviour, and the same instructions (bank, ID, layer, argument bytes) and parameters in order</summary>
-    private static bool SameEvent(EMEVD.Event a, EMEVD.Event b)
-    {
-        if (a.RestBehavior != b.RestBehavior || a.Instructions.Count != b.Instructions.Count ||
-            a.Parameters.Count != b.Parameters.Count)
-            return false;
-
-        for (var i = 0; i < a.Instructions.Count; i++)
-        {
-            var x = a.Instructions[i];
-            var y = b.Instructions[i];
-
-            if (x.Bank != y.Bank || x.ID != y.ID || x.Layer != y.Layer ||
-                !(x.ArgData ?? Array.Empty<byte>()).AsSpan().SequenceEqual(y.ArgData ?? Array.Empty<byte>()))
-                return false;
-        }
-
-        for (var i = 0; i < a.Parameters.Count; i++)
-        {
-            var x = a.Parameters[i];
-            var y = b.Parameters[i];
-
-            if (x.InstructionIndex != y.InstructionIndex || x.TargetStartByte != y.TargetStartByte ||
-                x.SourceStartByte != y.SourceStartByte || x.ByteCount != y.ByteCount || x.UnkID != y.UnkID)
-                return false;
-        }
-
-        return true;
     }
 
     // Edits done minus edits undone since the last load or save

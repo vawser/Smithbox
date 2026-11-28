@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -32,5 +32,11 @@ public enum ProjectInitType
     /// The VFS and file locator only, no editor data: Time Act Merge reads the project's own anibnds itself
     /// (Claude/Documentation/Time Act.md §5.2)
     /// </summary>
-    TimeActEditorOnly
+    TimeActEditorOnly,
+
+    /// <summary>
+    /// The VFS and file locator only, no editor data: EMEVD Merge reads the project's own event files itself
+    /// (Claude/Documentation/EMEVD Merge Plan.md §6)
+    /// </summary>
+    EmevdEditorOnly
 }

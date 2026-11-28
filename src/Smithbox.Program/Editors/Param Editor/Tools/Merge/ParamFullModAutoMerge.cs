@@ -1,4 +1,5 @@
 using SoulsFormats;
+using StudioCore.Editors.EmevdEditor;
 using StudioCore.Editors.GparamEditor;
 using StudioCore.Editors.TimeActEditor;
 using System;
@@ -22,7 +23,10 @@ public enum FullModMergeAction
     Ignored = 5,
 
     /// <summary>A loose GPARAM merged entry by entry (GparamFullModMerge, Gparam.md §7.5, D4)</summary>
-    GparamMerge = 6
+    GparamMerge = 6,
+
+    /// <summary>A loose event file merged event by event, line by line (EmevdFullModMerge, EMEVD Merge Plan.md §9.6)</summary>
+    EmevdMerge = 7
 }
 
 public enum FullModMergeConflictType
@@ -39,7 +43,19 @@ public enum FullModMergeConflictType
     /// A time act entry both mods changed differently: an event's timing or content, an animation, a header
     /// (Claude/Documentation/Time Act.md §5.4)
     /// </summary>
-    TimeActEvent = 5
+    TimeActEvent = 5,
+
+    /// <summary>
+    /// An event file entry both mods changed differently: an event, its lines, its rest behaviour, or the file's
+    /// properties (Claude/Documentation/EMEVD Merge Plan.md §9.6)
+    /// </summary>
+    EmevdEvent = 6,
+
+    /// <summary>
+    /// An effect binder entry (an effect, texture, model or anibnd) both mods changed differently, against the game's copy
+    /// (FxFullModMerge, Claude/Documentation/FX Merge Plan.md §8)
+    /// </summary>
+    FxEffect = 7
 }
 
 public enum FullModConflictResolution
@@ -89,6 +105,12 @@ public sealed class FullModBinderSummary
 
     /// <summary>Time act (.tae) entries merged event by event</summary>
     public int TimeActSemanticMerges { get; set; }
+
+    /// <summary>Effect binder entries merged three-way against the game's copy (FxFullModMerge)</summary>
+    public int FxSemanticMerges { get; set; }
+
+    /// <summary>Entries a later mod added to an effect binder under a file id the earlier one had taken: given the next free id</summary>
+    public int FxRenumbered { get; set; }
     public int Conflicts { get; set; }
 }
 
@@ -121,6 +143,7 @@ public sealed class FullModMergeAnalysis
     public int ConflictFiles => Files.Count(e => e.Action == FullModMergeAction.Conflict);
     public int IgnoredFiles => Files.Count(e => e.Action == FullModMergeAction.Ignored);
     public int GparamFiles => Files.Count(e => e.Action == FullModMergeAction.GparamMerge);
+    public int EmevdFiles => Files.Count(e => e.Action == FullModMergeAction.EmevdMerge);
 
     public bool CanBuild
     {
@@ -168,6 +191,27 @@ public sealed class ParamFullModAutoMerge
     /// </summary>
     public Func<string, int, string, byte[]> VanillaTimeAct { get; set; }
 
+    /// <summary>
+    /// The game's event file for a mod's loose event file: (relative path) → its bytes as stored, or null when the game
+    /// has none (then two-way)
+    /// </summary>
+    public Func<string, byte[]> VanillaEmevd { get; set; }
+
+    /// <summary>The game's instruction layouts, for merging event lines (null: whole-event conflicts)</summary>
+    public Func<EmevdCatalog> EmevdLayouts { get; set; }
+
+    /// <summary>
+    /// The game's effect binder for a mod's one: (relative path) → its bytes as stored, or null when the game has none
+    /// (then two-way). With <see cref="SfxFormat"/>, effect binder entries merge three-way (FX Merge Plan §8).
+    /// </summary>
+    public Func<string, byte[]> VanillaSfxBinder { get; set; }
+
+    /// <summary>The project's effect format (null: effect binders merge as any binder does)</summary>
+    public Func<StudioCore.Editors.FxEditor.FxMergeFormat> SfxFormat { get; set; }
+
+    // The game's copy of each effect binder this merge touches, read once (null: the game has none)
+    private readonly Dictionary<string, StudioCore.Editors.FxEditor.FxVanillaBinder> SfxVanillaCache = new(StringComparer.OrdinalIgnoreCase);
+
     public ParamFullModAutoMerge(ParamRegulationAutoMerge regulationMerge)
     {
         RegulationMerge = regulationMerge;
@@ -205,6 +249,7 @@ public sealed class ParamFullModAutoMerge
         bool ignoreSmithboxMetadata)
     {
         HashCache.Clear();
+        SfxVanillaCache.Clear();
 
         var analysis = new FullModMergeAnalysis
         {
@@ -329,6 +374,10 @@ public sealed class ParamFullModAutoMerge
                     BuildGparam(plan.SourcePaths, analysis, plan.RelativePath, destination);
                     break;
 
+                case FullModMergeAction.EmevdMerge:
+                    BuildEmevd(plan.SourcePaths, analysis, plan.RelativePath, destination);
+                    break;
+
                 case FullModMergeAction.Conflict:
                 {
                     var conflict = analysis.Conflicts.FirstOrDefault(e =>
@@ -386,6 +435,12 @@ public sealed class ParamFullModAutoMerge
         if (IsRootRegulation(relativePath))
         {
             AnalyzeRegulationGroup(plan, analysis);
+            analysis.Files.Add(plan);
+            return;
+        }
+
+        if (analysis.BinderMergeEnabled && EmevdFullModMerge.IsEmevdFile(relativePath) && TryAnalyzeEmevdGroup(plan, analysis))
+        {
             analysis.Files.Add(plan);
             return;
         }
@@ -504,6 +559,130 @@ public sealed class ParamFullModAutoMerge
         analysis.Conflicts.AddRange(conflicts);
         return true;
     }
+
+    #region EMEVD
+
+    /// <summary>
+    /// Loose event files in more than one mod: each later one merged into the earlier result event by event, line by
+    /// line. False (with a warning) when one doesn't read as an EMEVD, so the file stays a whole-file conflict.
+    /// </summary>
+    private bool TryAnalyzeEmevdGroup(FullModFilePlan plan, FullModMergeAnalysis analysis)
+    {
+        var conflicts = new List<FullModMergeConflict>();
+        var warnings = new List<string>();
+
+        if (!TryMergeEmevdFiles(plan.SourcePaths, analysis.Strategy, plan.RelativePath, outputPath: null,
+                conflicts, warnings, resolutionMap: null, out var error))
+        {
+            if (!string.IsNullOrWhiteSpace(error))
+                analysis.Warnings.Add(LOC.Get("PARAM_AutoMerge_Warning_Emevd_Merge_Skipped", plan.RelativePath, error));
+
+            return false;
+        }
+
+        plan.Action = FullModMergeAction.EmevdMerge;
+        plan.SelectedSourcePath = SelectSource(plan.SourcePaths, analysis.Strategy);
+        analysis.Conflicts.AddRange(conflicts);
+        analysis.Warnings.AddRange(warnings.Select(w => LOC.Get("PARAM_AutoMerge_Warning_Emevd", plan.RelativePath, w)));
+        return true;
+    }
+
+    private void BuildEmevd(IReadOnlyList<string> sourcePaths, FullModMergeAnalysis analysis, string relativePath, string outputPath)
+    {
+        var conflicts = new List<FullModMergeConflict>();
+        var resolutionMap = analysis.Conflicts
+            .Where(e => e.Type == FullModMergeConflictType.EmevdEvent)
+            .GroupBy(ConflictKey, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(e => e.Key, e => e.Last(), StringComparer.OrdinalIgnoreCase);
+
+        if (!TryMergeEmevdFiles(sourcePaths, analysis.Strategy, relativePath, outputPath, conflicts, new List<string>(), resolutionMap, out var error))
+            throw new InvalidOperationException(LOC.Get("PARAM_AutoMerge_Failed_Emevd_Rebuild", relativePath, error ?? ""));
+
+        if (conflicts.Any(e => EffectiveResolution(e.Resolution, analysis.Strategy) == FullModConflictResolution.Unresolved))
+            throw new InvalidOperationException(LOC.Get("PARAM_AutoMerge_Emevd_Merge_Unresolved_Conflicts", relativePath));
+    }
+
+    private bool TryMergeEmevdFiles(IReadOnlyList<string> sourcePaths, ParamDeltaConflictStrategy strategy, string relativePath,
+        string outputPath, List<FullModMergeConflict> conflicts, List<string> warnings,
+        IReadOnlyDictionary<string, FullModMergeConflict> resolutionMap, out string error)
+    {
+        error = null;
+
+        if (sourcePaths.Count < 2)
+            return false;
+
+        try
+        {
+            byte[] vanilla = null;
+            try
+            {
+                vanilla = VanillaEmevd?.Invoke(relativePath);
+            }
+            catch
+            {
+                // No game copy to compare with: two-way
+            }
+
+            var catalog = EmevdLayouts?.Invoke();
+            var name = Path.GetFileName(relativePath);
+            var merged = File.ReadAllBytes(sourcePaths[0]);
+
+            for (var i = 1; i < sourcePaths.Count; i++)
+            {
+                var existingSource = SourceLabel(sourcePaths[0]);
+                var incomingSource = SourceLabel(sourcePaths[i]);
+
+                if (!EmevdFullModMerge.TryMerge(merged, File.ReadAllBytes(sourcePaths[i]), vanilla, name, catalog, conflict =>
+                    {
+                        var fullModConflict = new FullModMergeConflict
+                        {
+                            Type = FullModMergeConflictType.EmevdEvent,
+                            RelativePath = relativePath,
+                            InternalPath = conflict.InternalPath,
+                            ExistingSource = existingSource,
+                            IncomingSource = incomingSource,
+                            ExistingValue = conflict.ExistingValue ?? "",
+                            IncomingValue = conflict.IncomingValue ?? "",
+                            Message = conflict.Reason is "Both_Added" or "Deleted_Changed" or "Both_Changed" or null
+                                ? LOC.Get($"PARAM_AutoMerge_Conflict_Emevd_{conflict.Reason ?? "Both_Changed"}")
+                                : LOC.Get("PARAM_AutoMerge_Conflict_Emevd_Lines_Not_Merged", conflict.Reason),
+                            Resolution = ResolutionFromStrategy(strategy)
+                        };
+
+                        if (resolutionMap != null && resolutionMap.TryGetValue(ConflictKey(fullModConflict), out var saved))
+                            fullModConflict.Resolution = saved.Resolution;
+
+                        conflicts.Add(fullModConflict);
+
+                        return EffectiveResolution(fullModConflict.Resolution, strategy) == FullModConflictResolution.UseLater;
+                    }, out var next, out _, out var fileWarnings, out error))
+                {
+                    return false;
+                }
+
+                warnings.AddRange(fileWarnings);
+                merged = next;
+            }
+
+            if (!string.IsNullOrWhiteSpace(outputPath))
+            {
+                var directory = Path.GetDirectoryName(outputPath);
+                if (!string.IsNullOrWhiteSpace(directory))
+                    Directory.CreateDirectory(directory);
+
+                File.WriteAllBytes(outputPath, merged);
+            }
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+            return false;
+        }
+    }
+
+    #endregion
 
     #region GPARAM
 
@@ -685,6 +864,58 @@ public sealed class ParamFullModAutoMerge
             }, out merged, out _, out _);
     }
 
+    /// <summary>
+    /// One effect binder entry both mods hold differently, three-way against the game's (FxFullModMerge): a side
+    /// equal to the game's gives way to the other; ffxreslists are unioned; each real conflict becomes an FxEffect
+    /// conflict, resolved by a saved resolution, else the strategy (Use Later takes the later mod's). False when the
+    /// entry isn't one the effect merge knows.
+    /// </summary>
+    private bool TryMergeSfxEntry(BinderFile existingFile, BinderFile incomingFile, StudioCore.Editors.FxEditor.FxMergeFormat format,
+        string relativePath, string internalPath, ParamDeltaConflictStrategy strategy, string existingSource, string incomingSource,
+        List<FullModMergeConflict> conflicts, IReadOnlyDictionary<string, FullModMergeConflict> resolutionMap)
+    {
+        if (!SfxVanillaCache.TryGetValue(relativePath, out var vanilla))
+        {
+            try
+            {
+                var bytes = VanillaSfxBinder?.Invoke(relativePath);
+                vanilla = bytes == null ? null : StudioCore.Editors.FxEditor.FxFullModMerge.ReadVanilla(bytes, format);
+            }
+            catch
+            {
+                // No game copy to compare with: two-way
+                vanilla = null;
+            }
+            SfxVanillaCache[relativePath] = vanilla;
+        }
+
+        if (!StudioCore.Editors.FxEditor.FxFullModMerge.TryMergeEntry(existingFile.Bytes.ToArray(), incomingFile.Bytes.ToArray(), vanilla,
+                existingFile.Name, internalPath, format, conflict =>
+                {
+                    var fullModConflict = new FullModMergeConflict
+                    {
+                        Type = FullModMergeConflictType.FxEffect,
+                        RelativePath = relativePath,
+                        InternalPath = conflict.InternalPath,
+                        ExistingSource = existingSource,
+                        IncomingSource = incomingSource,
+                        ExistingValue = conflict.ExistingValue ?? "",
+                        IncomingValue = conflict.IncomingValue ?? "",
+                        Message = LOC.Get($"PARAM_AutoMerge_Conflict_Fx_{conflict.Reason}"),
+                        Resolution = ResolutionFromStrategy(strategy)
+                    };
+                    if (resolutionMap != null && resolutionMap.TryGetValue(ConflictKey(fullModConflict), out var saved))
+                        fullModConflict.Resolution = saved.Resolution;
+                    conflicts.Add(fullModConflict);
+                    return EffectiveResolution(fullModConflict.Resolution, strategy) == FullModConflictResolution.UseLater;
+                }, out var merged, out _))
+            return false;
+
+        if (!ReferenceEquals(merged, null) && !merged.AsSpan().SequenceEqual(existingFile.Bytes.Span))
+            existingFile.Bytes = merged;
+        return true;
+    }
+
     #endregion
 
     private void BuildBinder(
@@ -696,7 +927,7 @@ public sealed class ParamFullModAutoMerge
         var conflicts = new List<FullModMergeConflict>();
         var resolutionMap = analysis.Conflicts
             .Where(e => e.Type is FullModMergeConflictType.BinderEntry or FullModMergeConflictType.MatbinValue
-                or FullModMergeConflictType.GparamValue or FullModMergeConflictType.TimeActEvent)
+                or FullModMergeConflictType.GparamValue or FullModMergeConflictType.TimeActEvent or FullModMergeConflictType.FxEffect)
             .GroupBy(ConflictKey, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(e => e.Key, e => e.Last(), StringComparer.OrdinalIgnoreCase);
 
@@ -816,9 +1047,21 @@ public sealed class ParamFullModAutoMerge
                 ? displayName
                 : $"{internalPrefix} -> {displayName}";
 
+            var sfxFormat = depth == 0 && StudioCore.Editors.FxEditor.FxFullModMerge.IsSfxBinder(relativePath) ? SfxFormat?.Invoke() : null;
+
             if (!currentMap.TryGetValue(key, out var existingFile))
             {
                 var clone = CloneBinderFile(incomingFile);
+                // An effect binder's file ids: one the earlier mod already gave another file moves to the next free one
+                if (sfxFormat != null)
+                {
+                    var id = StudioCore.Editors.FxEditor.FxFullModMerge.FreeIdFor(current.Files, clone, sfxFormat);
+                    if (id != clone.ID)
+                    {
+                        clone.ID = id;
+                        summary.FxRenumbered++;
+                    }
+                }
                 current.Files.Add(clone);
                 currentMap[key] = clone;
                 summary.AddedEntries++;
@@ -828,6 +1071,15 @@ public sealed class ParamFullModAutoMerge
             if (BinderEntryEquivalent(existingFile, incomingFile))
             {
                 summary.IdenticalEntries++;
+                continue;
+            }
+
+            // An effect binder's effect, list, texture, model or anibnd: three-way against the game's copy
+            if (sfxFormat != null &&
+                TryMergeSfxEntry(existingFile, incomingFile, sfxFormat, relativePath, internalPath, strategy,
+                    existingSource, incomingSource, conflicts, resolutionMap))
+            {
+                summary.FxSemanticMerges++;
                 continue;
             }
 
@@ -1657,6 +1909,7 @@ public sealed class ParamFullModAutoMerge
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Identical_Duplicate_Files", analysis.IdenticalFiles));
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Binder_Files_Merged", analysis.BinderFiles));
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Gparam_Files_Merged", analysis.GparamFiles));
+        builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Emevd_Files_Merged", analysis.EmevdFiles));
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Regulation_Files_Merged", analysis.RegulationFiles));
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Ignored_Metadata_Files", analysis.IgnoredFiles));
         builder.AppendLine(LOC.Get("PARAM_AutoMerge_Report_Conflicts", analysis.Conflicts.Count));

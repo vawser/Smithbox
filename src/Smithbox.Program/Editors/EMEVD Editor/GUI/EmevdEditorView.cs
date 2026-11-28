@@ -27,6 +27,9 @@ public class EmevdEditorView
     public EmevdRoleLinks RoleLinks;
     public EmevdTemplateLibrary Templates;
 
+    /// <summary>EMEVD Merge's analysis (Claude/Documentation/EMEVD Merge Plan.md §7); drained every frame</summary>
+    public EmevdMergeAnalyser MergeAnalyser;
+
     public int ViewIndex;
 
     public EmevdEditorView(EmevdEditorScreen editor, ProjectEntry project, int viewIndex)
@@ -43,6 +46,9 @@ public class EmevdEditorView
         Properties = new(this);
         ArgEditor = new(this);
         Structure = new(this);
+
+        // Before the Tools window: its Merge tool listens for results
+        MergeAnalyser = new(project);
         ToolWindow = new(this);
         EventCommands = new(this);
         RoleLinks = new(this);
@@ -70,6 +76,9 @@ public class EmevdEditorView
     {
         if (Project.Handler.EmevdData?.PrimaryBank == null)
             return;
+
+        // Merge results arrive while the panel is closed too
+        MergeAnalyser.ProcessPending();
 
         Window("EMEVD_Window_Files", "emevdEditor_Files", EditorFocusContext.EmevdEditor_FileList, dockspaceId, FileList.Draw);
         Window("EMEVD_Window_Events", "emevdEditor_Events", EditorFocusContext.EmevdEditor_EventList, dockspaceId, EventList.Draw);

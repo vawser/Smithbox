@@ -919,8 +919,89 @@ public sealed class ParamDeltaAutoMergeTool
         FullModMerge = new ParamFullModAutoMerge(RegulationMerge)
         {
             VanillaGparam = ReadVanillaGparam,
-            VanillaTimeAct = ReadVanillaTimeAct
+            VanillaTimeAct = ReadVanillaTimeAct,
+            VanillaEmevd = ReadVanillaEmevd,
+            EmevdLayouts = LoadEmevdLayouts,
+            VanillaSfxBinder = ReadVanillaFile,
+            SfxFormat = SfxMergeFormat
         };
+    }
+
+    /// <summary>The game's file at a Full Mod merge path, as stored (the effect binders' three-way merge). Null when the game has none.</summary>
+    private byte[] ReadVanillaFile(string relativePath)
+    {
+        var fs = Patcher.Project?.VFS?.VanillaFS;
+        if (fs == null || string.IsNullOrWhiteSpace(relativePath))
+            return null;
+        var path = "/" + relativePath.Replace('\\', '/').TrimStart('/');
+        return fs.FileExists(path) ? fs.ReadFile(path)?.ToArray() : null;
+    }
+
+    /// <summary>
+    /// The project's effect format for the Full Mod merge (FX Merge Plan §8): the FX Editor's schemas when it has
+    /// loaded them (the model step of the equality ladder), else none (bytes and the layout-free form still apply).
+    /// </summary>
+    private StudioCore.Editors.FxEditor.FxMergeFormat SfxMergeFormat()
+    {
+        var project = Patcher.Project;
+        if (project == null)
+            return null;
+        var fx = project.Handler?.FxData;
+        return StudioCore.Editors.FxEditor.FxFullModMerge.FormatFor(project.Descriptor.ProjectType.ToString(), fx?.Schema, fx?.FfxSchema);
+    }
+
+    /// <summary>
+    /// The game's event file for a Full Mod merge file (Claude/Documentation/EMEVD Merge Plan.md §9.6): the file at the same path, or
+    /// with the compression extension added or dropped. Null when the game has none.
+    /// </summary>
+    private byte[] ReadVanillaEmevd(string relativePath)
+    {
+        var fs = Patcher.Project?.VFS?.VanillaFS;
+        if (fs == null || string.IsNullOrWhiteSpace(relativePath))
+            return null;
+
+        var path = "/" + relativePath.Replace('\\', '/').TrimStart('/');
+        var other = path.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase) ? path[..^4] : path + ".dcx";
+
+        foreach (var candidate in new[] { path, other })
+        {
+            if (fs.FileExists(candidate))
+                return fs.ReadFile(candidate)?.ToArray();
+        }
+
+        return null;
+    }
+
+    private StudioCore.Editors.EmevdEditor.EmevdCatalog CachedEmevdLayouts;
+
+    /// <summary>
+    /// The game's EMEVD instruction layouts, for merging event lines: the EMEVD Editor's if it's loaded, else read
+    /// once from Assets/EMEVD/Layouts. Null when the game has none (events are then whole-event conflicts).
+    /// </summary>
+    private StudioCore.Editors.EmevdEditor.EmevdCatalog LoadEmevdLayouts()
+    {
+        var project = Patcher.Project;
+        if (project == null)
+            return null;
+
+        if (project.Handler?.EmevdData?.Catalog is { } loaded)
+            return loaded;
+
+        if (CachedEmevdLayouts != null && CachedEmevdLayouts.Game == StudioCore.Editors.EmevdEditor.EmevdCatalog.LayoutName(project.Descriptor.ProjectType))
+            return CachedEmevdLayouts;
+
+        try
+        {
+            var name = StudioCore.Editors.EmevdEditor.EmevdCatalog.LayoutName(project.Descriptor.ProjectType);
+            var path = Path.Join(AppContext.BaseDirectory, "Assets", "EMEVD", "Layouts", $"{name}.json");
+            CachedEmevdLayouts = File.Exists(path) ? StudioCore.Editors.EmevdEditor.EmevdCatalog.Load(path) : null;
+        }
+        catch
+        {
+            CachedEmevdLayouts = null;
+        }
+
+        return CachedEmevdLayouts;
     }
 
     /// <summary>
@@ -1923,6 +2004,7 @@ public sealed class ParamDeltaAutoMergeTool
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Identical_Duplicate_Files", LastFullModAnalysis.IdenticalFiles)}");
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Binder_Files_to_Merge", LastFullModAnalysis.BinderFiles)}");
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Gparam_Files_to_Merge", LastFullModAnalysis.GparamFiles)}");
+            ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Emevd_Files_to_Merge", LastFullModAnalysis.EmevdFiles)}");
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Regulation_Merges", LastFullModAnalysis.RegulationFiles)}");
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Ignored_Metadata_Files", LastFullModAnalysis.IgnoredFiles)}");
             ImGui.Text($"{LOC.Get("PARAM_ProjectMerge_Conflicts", LastFullModAnalysis.Conflicts.Count)}");
@@ -1963,6 +2045,12 @@ public sealed class ParamDeltaAutoMergeTool
                     {
                         GUI.WrappedText(LOC.Get("PARAM_ProjectMerge_Binder_TimeAct_Merges",
                             plan.RelativePath, summary.TimeActSemanticMerges));
+                    }
+
+                    if (summary.FxSemanticMerges > 0 || summary.FxRenumbered > 0)
+                    {
+                        GUI.WrappedText(LOC.Get("PARAM_ProjectMerge_Binder_Fx_Merges",
+                            plan.RelativePath, summary.FxSemanticMerges, summary.FxRenumbered));
                     }
                 }
             }

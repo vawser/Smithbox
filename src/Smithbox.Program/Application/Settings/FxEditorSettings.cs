@@ -73,6 +73,13 @@ public sealed class FxEditorSettings : ICfgSection
     public float FxEditor_Preview_Wind_Strength = 10;
     public bool FxEditor_Preview_Effect_Forces = true;
 
+    // Merge (Claude/Documentation/FX Merge Plan.md §7)
+    public string FxEditor_Merge_Last_Folder = "";
+    public int FxEditor_Merge_Source_Type = 1; // FxMergeSourceType: 0 project, 1 mod folder, 2 binder, 3 loose files
+    public int FxEditor_Merge_Conflict_Mode = 0; // FxMergeConflictStart: 0 keep mine, 1 take theirs, 2 ask each
+    public bool FxEditor_Merge_Include_Removals = false;
+    public bool FxEditor_Merge_Bring_Resources = true;
+
     // Effects are small, so the FX Editor shows a 1 m grid from the start
     public ViewportGridSet FxEditor_Grids = new()
     {

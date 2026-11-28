@@ -58,17 +58,8 @@ public partial class FxBank : IDisposable
         if (IsIndexing || IsIndexed)
             return;
 
-        var binders = Project.Locator.SfxFiles?.Entries?
-            .OrderBy(e => e.Path, StringComparer.OrdinalIgnoreCase)
-            .ToList() ?? new();
-
-        // DES and DS2 ship some binders twice, as x.ffxbnd and x.ffxbnd.dcx with the same files; the .dcx is the one
-        // read (DS2S ships only the .dcx copies)
-        if (IsFfx)
-        {
-            var paths = binders.Select(b => b.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            binders = binders.Where(b => !(b.Path.EndsWith(".ffxbnd", StringComparison.OrdinalIgnoreCase) && paths.Contains(b.Path + ".dcx"))).ToList();
-        }
+        // In path order; DES / DS2 twins (x.ffxbnd beside x.ffxbnd.dcx) read once, from the .dcx
+        var binders = FxBinderIndex.ReadOrder(Project.Locator.SfxFiles?.Entries ?? new(), e => e.Path, IsFfx);
         bool dlse = IsFfx;
         var effectExtension = EffectExtension;
 
@@ -107,7 +98,7 @@ public partial class FxBank : IDisposable
                 {
                     if (FS.FileExists(binder.Path))
                     {
-                        var reader = dlse ? OpenBinder(FS.ReadFile(binder.Path).Value) : new BND4Reader(FS.ReadFile(binder.Path).Value);
+                        var reader = FxBinderIndex.Open(FS.ReadFile(binder.Path).Value, dlse);
 
                         // Only a binder the project has saved can differ from the game's: its effects are compared
                         // with the game's copy of the binder (FX.md (Effect List and Effect Tree actions) §1)
@@ -115,51 +106,43 @@ public partial class FxBank : IDisposable
                         if (Project.VFS.ProjectFS.FileExists(binder.Path))
                             vanilla = ReadVanillaEffects(binder.Path);
 
+                        var sorted = FxBinderIndex.Classify(reader, effectExtension);
+
                         // Each effect's ffxreslist, for copying into binders it's added to
                         var lists = new Dictionary<string, BinderFileHeader>(StringComparer.OrdinalIgnoreCase);
-                        foreach (var file in reader.Files)
-                            if (file.Name.EndsWith(".ffxreslist", StringComparison.OrdinalIgnoreCase))
-                                lists[Path.GetFileNameWithoutExtension(file.Name.Replace('\\', '/'))] = file;
+                        foreach (var f in sorted)
+                            if (f.Kind == FxBinderFileKind.ResourceList)
+                                lists[f.Key] = f.Header;
 
-                        foreach (var file in reader.Files)
+                        foreach (var f in sorted)
                         {
-                            // DS2 / DS2S keep a per-effect table (FX.md, FFX §22.2): effects can't be added or removed until it's understood
-                            if (file.Name.EndsWith(".sfxparam", StringComparison.OrdinalIgnoreCase))
+                            var file = f.Header;
+                            Dictionary<string, List<FxBinderRef>> resources = null;
+                            switch (f.Kind)
                             {
-                                effectTable = true;
-                                if (!tableBinders.Contains(binder))
-                                    tableBinders.Add(binder);
+                                // DS2 / DS2S keep a per-effect table (FX.md, FFX §22.2): effects can't be added or removed until it's understood
+                                case FxBinderFileKind.EffectTable:
+                                    effectTable = true;
+                                    if (!tableBinders.Contains(binder))
+                                        tableBinders.Add(binder);
+                                    continue;
+                                // Effect textures (s<id>[_type].tpf), animations (s<id>.anibnd, beside a RichModel's
+                                // FLVER) and models (s<id>.flver): which binders hold them, for the viewport
+                                case FxBinderFileKind.Texture: resources = textures; break;
+                                case FxBinderFileKind.Animation: resources = animations; break;
+                                case FxBinderFileKind.Model: resources = models; break;
+                                case FxBinderFileKind.Effect: break;
+                                default: continue;
                             }
-
-                            // Effect textures (s<id>[_type].tpf): which binders hold them, for the viewport
-                            if (TryParseTexture(file.Name, out var texture))
+                            if (resources != null)
                             {
-                                if (!textures.TryGetValue(texture, out var list))
-                                    textures[texture] = list = new();
+                                if (!resources.TryGetValue(f.Key, out var list))
+                                    resources[f.Key] = list = new();
                                 list.Add(new FxBinderRef(binder, file.Name));
                                 continue;
                             }
 
-                            // Effect animations (s<id>.anibnd, beside a RichModel's FLVER), the same way
-                            if (TryParseAnibnd(file.Name, out var anibnd))
-                            {
-                                if (!animations.TryGetValue(anibnd, out var list))
-                                    animations[anibnd] = list = new();
-                                list.Add(new FxBinderRef(binder, file.Name));
-                                continue;
-                            }
-
-                            // Effect models (s<id>.flver), the same way
-                            if (TryParseModel(file.Name, out var model))
-                            {
-                                if (!models.TryGetValue(model, out var list))
-                                    models[model] = list = new();
-                                list.Add(new FxBinderRef(binder, file.Name));
-                                continue;
-                            }
-
-                            if (!TryParseId(file.Name, effectExtension, out var id))
-                                continue;
+                            int id = f.Id;
 
                             if (dlse)
                             {
@@ -266,11 +249,7 @@ public partial class FxBank : IDisposable
         var vfs = Project.VFS.VanillaFS;
         if (!vfs.FileExists(path))
             return result;
-        var reader = IsFfx ? OpenBinder(vfs.ReadFile(path).Value) : new BND4Reader(vfs.ReadFile(path).Value);
-        foreach (var file in reader.Files)
-            if (file.Name.EndsWith(EffectExtension, StringComparison.OrdinalIgnoreCase))
-                result[file.Name] = reader.ReadFile(file).ToArray();
-        return result;
+        return FxBinderIndex.ReadEffects(FxBinderIndex.Open(vfs.ReadFile(path).Value, IsFfx), EffectExtension);
     }
 
     /// <summary>One binder's copy of a DLSE effect, as read by indexing.</summary>
@@ -344,12 +323,7 @@ public partial class FxBank : IDisposable
     public string EffectExtension => IsFfx && Data.FfxGame != SoulsFormats.FfxGame.BB ? ".ffx" : ".fxr";
 
     /// <summary>A BND3 (DES, DS1, DS1R) or BND4 (DS2) binder, compressed or not.</summary>
-    private static BinderReader OpenBinder(Memory<byte> bytes)
-    {
-        if (DCX.Is(bytes))
-            bytes = DCX.Decompress(bytes);
-        return bytes.Length >= 4 && bytes.Span[..4].SequenceEqual("BND3"u8) ? new BND3Reader(bytes) : new BND4Reader(bytes);
-    }
+    private static BinderReader OpenBinder(Memory<byte> bytes) => FxBinderIndex.Open(bytes, ffx: true);
 
     /// <summary>The game's copy of the effect, read fresh; null when it has none (or it's the same as the project's, see <see cref="ReadCopy"/>).</summary>
     public FXR ReadVanilla(FxEntry entry)
@@ -445,19 +419,7 @@ public partial class FxBank : IDisposable
     public string StemFor(int id) => IsFfx ? Model.FfxEffectFile.Stem(id, NameWidth) : $"f{id:D9}";
 
     /// <summary>s88300.flver(.dcx), or DS2's s000010.flv, with any folder, to s88300.</summary>
-    public static bool TryParseModel(string internalName, out string name)
-    {
-        name = Path.GetFileName(internalName.Replace('\\', '/'));
-        if (name.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase))
-            name = name[..^4];
-        if (name.EndsWith(".flver", StringComparison.OrdinalIgnoreCase))
-            name = name[..^6];
-        else if (name.EndsWith(".flv", StringComparison.OrdinalIgnoreCase))
-            name = name[..^4];
-        else
-            return false;
-        return name.Length > 1 && name[0] is 's' or 'S';
-    }
+    public static bool TryParseModel(string internalName, out string name) => FxBinderIndex.TryParseModel(internalName, out name);
 
     /// <summary>
     /// The name of the texture (or model) with this id as a binder holds it, whatever its digit count (DES s0003,
@@ -478,28 +440,10 @@ public partial class FxBank : IDisposable
     }
 
     /// <summary>s88760.anibnd(.dcx), with any folder, to s88760.</summary>
-    public static bool TryParseAnibnd(string internalName, out string name)
-    {
-        name = Path.GetFileName(internalName.Replace('\\', '/'));
-        if (name.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase))
-            name = name[..^4];
-        if (!name.EndsWith(".anibnd", StringComparison.OrdinalIgnoreCase))
-            return false;
-        name = name[..^7];
-        return name.Length > 1 && name[0] is 's' or 'S';
-    }
+    public static bool TryParseAnibnd(string internalName, out string name) => FxBinderIndex.TryParseAnibnd(internalName, out name);
 
     /// <summary>s88610_a.tpf(.dcx), with any folder, to s88610_a.</summary>
-    public static bool TryParseTexture(string internalName, out string name)
-    {
-        name = Path.GetFileName(internalName.Replace('\\', '/'));
-        if (name.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase))
-            name = name[..^4];
-        if (!name.EndsWith(".tpf", StringComparison.OrdinalIgnoreCase))
-            return false;
-        name = name[..^4];
-        return name.Length > 1 && name[0] is 's' or 'S';
-    }
+    public static bool TryParseTexture(string internalName, out string name) => FxBinderIndex.TryParseTexture(internalName, out name);
 
     // FXRs are mostly zeros and repeated words, so they pack small (the index holds one per effect)
     private static byte[] Pack(ReadOnlySpan<byte> data)
@@ -510,7 +454,18 @@ public partial class FxBank : IDisposable
         return output.ToArray();
     }
 
-    private static byte[] Unpack(byte[] packed, int length)
+    /// <summary>
+    /// The effect's bytes as a save would write them: the loaded file when it has unsaved edits, else the packed copy
+    /// from indexing; null when it has neither (FX Merge's view of mine, FX Merge Plan §5). Main thread.
+    /// </summary>
+    public byte[] CurrentBytes(FxEntry entry)
+    {
+        if (entry.IsLoaded && entry.IsDirty)
+            return Model.FfxEffectFile.Write(entry.File);
+        return entry.Packed == null ? null : Unpack(entry.Packed, entry.PackedLength);
+    }
+
+    internal static byte[] Unpack(byte[] packed, int length)
     {
         var result = new byte[length];
         using var deflate = new System.IO.Compression.DeflateStream(new MemoryStream(packed), System.IO.Compression.CompressionMode.Decompress);
@@ -542,14 +497,7 @@ public partial class FxBank : IDisposable
     public static bool TryParseId(string internalName, out int id) => TryParseId(internalName, ".fxr", out id);
 
     /// <summary>f000620400.fxr, or f0000030.ffx with <paramref name="extension"/> ".ffx" (with any folder), to the id.</summary>
-    public static bool TryParseId(string internalName, string extension, out int id)
-    {
-        id = 0;
-        var name = Path.GetFileName(internalName.Replace('\\', '/'));
-        if (!name.EndsWith(extension, StringComparison.OrdinalIgnoreCase) || name.Length < 2 || name[0] is not ('f' or 'F'))
-            return false;
-        return int.TryParse(name[1..^extension.Length], out id);
-    }
+    public static bool TryParseId(string internalName, string extension, out int id) => FxBinderIndex.TryParseId(internalName, extension, out id);
 
     // ---------------------------------------------------------------- load
 
@@ -1148,6 +1096,10 @@ public partial class FxBank : IDisposable
             Path.GetFileName(f.Name.Replace('\\', '/')).Equals($"{entry.Stem}.ffxreslist", StringComparison.OrdinalIgnoreCase));
         if (listFile == null)
             return;
+
+        // FX Merge took another mod's list: it replaces the stored one, then gets the same appending
+        if (entry.ReplaceResourceList && entry.ResourceList != null)
+            listFile.Bytes = entry.ResourceList.ToArray();
 
         var text = Encoding.ASCII.GetString(listFile.Bytes.Span);
         var lines = text.Split("\r\n", StringSplitOptions.RemoveEmptyEntries).ToList();

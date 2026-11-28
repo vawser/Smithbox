@@ -330,6 +330,58 @@ public partial class FxBank
         return pending;
     }
 
+    /// <summary>
+    /// Stages a resource another mod holds (FX Merge, FX Merge Plan §3), as an import: into the given binders under its
+    /// file name there (replacing a file of that name), listed in the index at once, written on save, and listed in the
+    /// Resources tool with Remove (not undoable, as imports aren't).
+    /// </summary>
+    public FxPendingResource StageMergedResource(string kind, string name, string fileName, byte[] bytes, List<FileDictionaryEntry> binders)
+    {
+        var pending = new FxPendingResource
+        {
+            Kind = kind,
+            Id = ResourceIdOf(name) ?? -1,
+            Name = name,
+            FileName = fileName,
+            Bytes = bytes,
+        };
+        foreach (var binder in binders)
+        {
+            pending.Binders.Add(binder);
+            pending.Templates[binder.Path] = TemplateName(kind, binder.Path);
+        }
+        pending.BandedGame = pending.Binders.Count > 0 && ResourceSample(kind, pending.Binders[0].Path) is { FileId: >= 100000 };
+
+        var earlier = PendingResource(kind, name);
+        if (earlier != null)
+        {
+            foreach (var b in earlier.Binders)
+                if (!pending.Binders.Any(x => x.Path.Equals(b.Path, StringComparison.OrdinalIgnoreCase)))
+                {
+                    pending.Binders.Add(b);
+                    pending.Templates[b.Path] = earlier.Templates.GetValueOrDefault(b.Path);
+                }
+            RemovePendingResource(earlier);
+        }
+
+        var index = IndexFor(kind);
+        if (!index.TryGetValue(name, out var refs))
+            index[name] = refs = new();
+        pending.Replaces = refs.Count > 0;
+        foreach (var b in pending.Binders)
+        {
+            if (refs.Any(x => x.Binder.Path.Equals(b.Path, StringComparison.OrdinalIgnoreCase)))
+                continue;
+            var added = new FxBinderRef(b, pending.FileName);
+            refs.Add(added);
+            pending.AddedRefs.Add(added);
+        }
+
+        PendingResources.Add(pending);
+        ResourceVersion++;
+        return pending;
+    }
+
     /// <summary>Drops an import that isn't saved: the binders keep what they hold.</summary>
     public void RemovePendingResource(FxPendingResource pending)
     {

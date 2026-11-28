@@ -36,6 +36,11 @@ public class FxToolWindow
 
         Editor.ResourcesTool.OnToolWindow();
 
+        // Data: FX Merge (FX Merge Plan D2)
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
+
+        Editor.MergeTool.OnToolWindow();
+
         // Game Memory
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));
 

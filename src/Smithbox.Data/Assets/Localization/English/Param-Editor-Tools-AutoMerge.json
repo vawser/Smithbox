@@ -617,12 +617,20 @@
       "Text": "GPARAM files to merge entry by entry: {0}"
     },
     {
+      "Key": "PARAM_ProjectMerge_Emevd_Files_to_Merge",
+      "Text": "Event files to merge event by event: {0}"
+    },
+    {
       "Key": "PARAM_ProjectMerge_Binder_Gparam_Merges",
       "Text": "  {0}: GPARAM entries merged entry by entry: {1}"
     },
     {
       "Key": "PARAM_ProjectMerge_Binder_TimeAct_Merges",
       "Text": "  {0}: time acts merged event by event: {1}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Fx_Merges",
+      "Text": "  {0}: effect binder entries merged against the game's copy: {1}; added entries given a free file id: {2}"
     },
     {
       "Key": "PARAM_ProjectMerge_Regulation_Merges",

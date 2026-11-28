@@ -190,6 +190,12 @@ public partial class FxEffectList
             RequestImport();
         GUI.Tooltip(LOC.Get("FX_EffectList_Import_TT", Ext));
 
+        // Merge from File: a binder or an effect file, into the Merge tool (FX Merge Plan §7)
+        ImGui.SameLine();
+        if (ImGui.Button($"{Icons.CodeFork}##fxMergeFromFile", DPI.IconButtonSize))
+            Editor.MergeTool.MergeFromFile();
+        GUI.Tooltip(LOC.Get("FX_Merge_From_File_Action_TT"));
+
         // Project Check: FXR3 only (its checks read FXR nodes)
         bool structure = Data.CanEditStructure;
         ImGui.BeginDisabled(!structure);
@@ -743,7 +749,8 @@ public partial class FxEffectList
     }
 
     /// <summary>After effects were added, removed or replaced: drop a selection that points at what's gone.</summary>
-    private void OnEffectsChanged()
+    /// <summary>After effects were added or removed (also FX Merge's apply and undo).</summary>
+    internal void OnEffectsChanged()
     {
         var selected = Editor.Selection.Entry;
         // A version (DES) stays selected while its id is in the bank

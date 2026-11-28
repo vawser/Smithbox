@@ -115,6 +115,12 @@ public class FxEntry
     /// <summary>The effect's ffxreslist (ER, AC6, NR) from the first binder that has one; copied into binders it's added to.</summary>
     public byte[] ResourceList;
 
+    /// <summary>
+    /// Save writes <see cref="ResourceList"/> over the stored list (before appending what the effect uses) instead of
+    /// keeping the stored one: set when FX Merge takes another mod's list (FX Merge Plan §3).
+    /// </summary>
+    public bool ReplaceResourceList;
+
     public FxVanillaState Vanilla = FxVanillaState.Same;
 
     /// <summary>The game's copy of a <see cref="FxVanillaState.Modified"/> effect, deflated like <see cref="Packed"/>.</summary>
