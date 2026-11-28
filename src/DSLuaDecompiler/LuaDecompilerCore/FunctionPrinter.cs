@@ -911,10 +911,26 @@ public partial class FunctionPrinter
         Append($"{label.LabelName}:");
     }
     
+    /// <summary>
+    /// A SETLIST that DetectListInitializersPass couldn't fold into the table's constructor (other statements stand
+    /// between them: NR c0000.hks heroFootOffsetTables, DB_NT c9997.hks g_TransController). Printed as a multiple
+    /// assignment, t[1], t[2], ... = a, b, ..., which is valid Lua and does the same: SETLIST stores values already
+    /// evaluated, and a multiple assignment evaluates every value before assigning. (Smithbox: was printed as
+    /// t[1...n] := a, b, ..., which isn't Lua, so the text couldn't be loaded.)
+    /// </summary>
     private void VisitListRangeAssignment(ListRangeAssignment listRangeAssignment)
     {
-        VisitIdentifierReference(listRangeAssignment.Table);
-        Append($"[{listRangeAssignment.Indices.Begin}...{listRangeAssignment.Indices.End - 1}] := ");
+        for (var index = listRangeAssignment.Indices.Begin; index < listRangeAssignment.Indices.End; index++)
+        {
+            VisitIdentifierReference(listRangeAssignment.Table);
+            Append($"[{index}]");
+            if (index != listRangeAssignment.Indices.End - 1)
+            {
+                Append(", ");
+            }
+        }
+
+        Append(" = ");
         for (var i = 0; i < listRangeAssignment.Values.Count; i++)
         {
             VisitExpression(listRangeAssignment.Values[i]);

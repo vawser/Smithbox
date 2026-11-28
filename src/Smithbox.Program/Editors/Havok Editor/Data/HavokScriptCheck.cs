@@ -37,11 +37,22 @@ public static class HavokScriptCheck
 
     // The engine functions the scripts call (every one called in vanilla ER, NR, DS3, SDT and DB_NT scripts, BehaviorSurvey
     // envact): they answer a neutral value, so a top level that calls one still runs
-    private static readonly string[] EngineNumber =
-    {
-        "env", "hkbGetVariable", "hkbGetBoneLocalSpace", "hkbGetBoneModelSpace", "hkbGetOldBoneModelSpace",
-        "hkbGetWorldFromModel",
-    };
+    private static readonly string[] EngineNumber = { "env", "hkbGetVariable" };
+
+    // The Havok math types (NR c0000.hks builds tables of hkVector4 / hkQuaternion at its top level; the bone
+    // functions return transforms): objects whose every method does nothing and returns another such object
+    private const string EngineTypes = @"
+        local function hkObject()
+            return setmetatable({}, { __index = function () return function () return hkObject() end end })
+        end
+        local function hkType() return { new = function () return hkObject() end } end
+        hkVector4 = hkType()
+        hkQuaternion = hkType()
+        hkQsTransform = hkType()
+        hkbGetBoneLocalSpace = hkObject
+        hkbGetBoneModelSpace = hkObject
+        hkbGetOldBoneModelSpace = hkObject
+        hkbGetWorldFromModel = hkObject";
 
     private static readonly string[] EngineNothing =
     {
@@ -126,6 +137,7 @@ public static class HavokScriptCheck
             unpack = unpack or table.unpack
             table.getn = table.getn or function (t) return #t end
             collectgarbage = collectgarbage or function () return 0 end");
+        script.DoString(EngineTypes);
 
         foreach (var f in EngineNumber)
             g[f] = (Func<DynValue>)(() => DynValue.NewNumber(0));

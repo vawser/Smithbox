@@ -4,8 +4,10 @@ using StudioCore.Editors.Common;
 namespace StudioCore.Editors.HavokEditor;
 
 /// <summary>
-/// The Script window: the shown behavior file's paired action scripts (HavokScriptIndex), read only, with line
-/// numbers, a function list, find, and Back. Call sites and callbacks elsewhere jump here (ShowLine).
+/// The Script window: the shown behavior file's paired action scripts (HavokScriptIndex), with line numbers, a
+/// function list, find, and Back. Call sites and callbacks elsewhere jump here (ShowLine). Edit swaps the lines for a
+/// text box over the whole script, applied when it is left (a click elsewhere, a save, a jump; Escape undoes the
+/// typing since the box was entered); the editor's Save writes the edited scripts to the project as source text.
 /// See Claude/Documentation/Behavior.md (Havok behavior views).
 /// </summary>
 public class HavokScriptView
@@ -14,6 +16,13 @@ public class HavokScriptView
     private readonly HavokBehaviorView Owner;
 
     private HavokScript Script;
+
+    // Editing: the script the edit box's text belongs to (it can differ from Script for the frame another script is
+    // picked: the box applies to its own script first), and the revision of the text it was filled from
+    private bool Editing;
+    private HavokScript EditScript;
+    private string EditBuffer = "";
+    private int EditRevision = -1;
     private int HighlightLine = -1;
     private bool ScrollToHighlight;
 
@@ -53,6 +62,10 @@ public class HavokScriptView
         if (script == null)
             return;
 
+        // The edit box can't scroll to a line: back to reading
+        if (Editing)
+            SetEditing(false);
+
         if (Script != null)
             History.Push((Script, HighlightLine));
 
@@ -60,6 +73,45 @@ public class HavokScriptView
         HighlightLine = line;
         ScrollToHighlight = true;
         FocusRequested = true;
+    }
+
+    /// <summary>The edit box holds text not yet applied to its script</summary>
+    public bool HasPendingEdit => Editing && EditScript != null && EditScript.IsReady && EditBuffer != EditScript.Text;
+
+    /// <summary>The script the edit box holds unapplied text for, or null</summary>
+    public HavokScript PendingScript => HasPendingEdit ? EditScript : null;
+
+    /// <summary>Applies the edit box's text to its script (before a save, or when it is left)</summary>
+    public void CommitPending()
+    {
+        if (HasPendingEdit)
+            ApplyEdit();
+    }
+
+    private void ApplyEdit()
+    {
+        EditScript.Commit(EditBuffer);
+        EditRevision = EditScript.Revision;
+
+        // The line numbers moved: the find, the check and the highlight are for the old text
+        FindFor = null;
+
+        if (ReferenceEquals(CheckedScript, EditScript))
+        {
+            CheckedScript = null;
+            CheckResult = null;
+        }
+
+        Owner.Scripts.Changed();
+    }
+
+    private void SetEditing(bool editing)
+    {
+        if (!editing)
+            CommitPending();
+
+        Editing = editing;
+        EditScript = null;
     }
 
     public void DisplayWindow()
@@ -75,6 +127,8 @@ public class HavokScriptView
         // Another behavior file shown: its first script
         if (Script == null || !scripts.Any(s => ReferenceEquals(s, Script)))
         {
+            CommitPending();
+            EditScript = null;
             Script = scripts[0];
             History.Clear();
             HighlightLine = -1;
@@ -96,11 +150,52 @@ public class HavokScriptView
         }
 
         DisplayCheck();
-        DisplayLines();
+
+        if (Editing)
+            DisplayEditor();
+        else
+            DisplayLines();
+    }
+
+    private void DisplayEditor()
+    {
+        if (EditScript == null)
+        {
+            EditScript = Script;
+            EditBuffer = Script.Text;
+            EditRevision = Script.Revision;
+        }
+
+        var bufferSize = (nuint)(System.Text.Encoding.UTF8.GetByteCount(EditBuffer) + 65536);
+        ImGui.InputTextMultiline("##havokScriptEdit", ref EditBuffer, bufferSize, new System.Numerics.Vector2(-1, -1), ImGuiInputTextFlags.AllowTabInput);
+
+        if (GUI.InputCommitted())
+            ApplyEdit();
+
+        if (!ImGui.IsItemActive())
+        {
+            // Another script was picked: the box follows it
+            if (!ReferenceEquals(EditScript, Script))
+            {
+                CommitPending();
+                EditScript = Script;
+                EditBuffer = Script.Text;
+                EditRevision = Script.Revision;
+            }
+            // The text changed outside the box (Revert, a save)
+            else if (EditRevision != Script.Revision)
+            {
+                EditBuffer = Script.Text;
+                EditRevision = Script.Revision;
+            }
+        }
     }
 
     private void StartCheck(List<HavokScript> scripts)
     {
+        // The check runs on the text being edited
+        CommitPending();
+
         var script = Script;
         var text = string.Join("\n", script.Lines);
 
@@ -178,9 +273,12 @@ public class HavokScriptView
     /// <summary>False when Reload dropped the scripts this frame</summary>
     private bool DisplayHeader(List<HavokScript> scripts)
     {
-        ImGui.BeginChild("havokScriptHeader", EditorFilters.GetHeaderSize() * new System.Numerics.Vector2(1, 2), ImGuiChildFlags.Borders);
+        // Three rows, the child sized to them: the script (what is shown), the actions on it, and finding in it
+        ImGui.BeginChild("havokScriptHeader", System.Numerics.Vector2.Zero, ImGuiChildFlags.Borders | ImGuiChildFlags.AutoResizeY);
 
-        // Back
+        var groupGap = 16f * DPI.UIScale();
+
+        // Row 1: Back, the script, where it came from, unsaved
         ImGui.BeginDisabled(History.Count == 0);
         if (ImGui.ArrowButton("##scriptBack", ImGuiDir.Left))
         {
@@ -192,18 +290,28 @@ public class HavokScriptView
         ImGui.EndDisabled();
         GUI.Tooltip(LOC.Get("HAVOK_Script_Back_TT"));
 
-        // Script
         ImGui.SameLine();
-        ImGui.SetNextItemWidth(200f * DPI.UIScale());
+        ImGui.SetNextItemWidth(260f * DPI.UIScale());
 
         if (ImGui.BeginCombo("##scriptPick", Script.Name))
         {
             foreach (var script in scripts)
             {
-                if (ImGui.Selectable($"{script.Name}##pick_{script.Path}", ReferenceEquals(script, Script)))
+                var name = script.IsDirty ? $"{script.Name} *" : script.Name;
+
+                if (ImGui.Selectable($"{name}##pick_{script.Path}", ReferenceEquals(script, Script)))
                 {
-                    if (!ReferenceEquals(script, Script))
+                    // Editing stays on: the box applies to its script, then follows the picked one
+                    if (!ReferenceEquals(script, Script) && Editing)
+                    {
+                        History.Push((Script, HighlightLine));
+                        Script = script;
+                        HighlightLine = -1;
+                    }
+                    else if (!ReferenceEquals(script, Script))
+                    {
                         ShowLine(script, 0);
+                    }
                 }
             }
 
@@ -217,9 +325,42 @@ public class HavokScriptView
             (Script.IsText ? "" : "  " + LOC.Get(Script.IsAnnotated ? "HAVOK_Script_Decompiled_Annotated" : "HAVOK_Script_Decompiled")));
         GUI.Tooltip(LOC.Get("HAVOK_Script_Source_TT"));
 
+        if (Script.IsDirty)
+        {
+            ImGui.SameLine();
+            ImGui.TextColored(UI.Current.ImGui_ModifiedFilter_Text, LOC.Get("HAVOK_Script_Unsaved"));
+            GUI.Tooltip(LOC.Get("HAVOK_Script_Unsaved_TT"));
+        }
+
+        // Edit: a text box over the whole script; the editor's Save writes it
+        ImGui.SameLine();
+        ImGui.BeginDisabled(!Script.IsReady || Script.Error != null);
+        if (ImGui.SmallButton($"{LOC.Get(Editing ? "HAVOK_Script_Read" : "HAVOK_Script_Edit")}##scriptEditToggle"))
+            SetEditing(!Editing);
+        ImGui.EndDisabled();
+        GUI.Tooltip(LOC.Get("HAVOK_Script_Edit_TT"));
+
+        // Revert: back to the text as read or last saved
+        if (Script.IsDirty)
+        {
+            ImGui.SameLine();
+            if (ImGui.SmallButton($"{LOC.Get("HAVOK_Script_Revert")}##scriptRevert"))
+            {
+                Script.Revert();
+                Owner.Scripts.Changed();
+                FindFor = null;
+
+                // The box fills again from the reverted text (its deactivation this frame then applies that)
+                EditScript = null;
+            }
+            GUI.Tooltip(LOC.Get("HAVOK_Script_Revert_TT"));
+        }
+
         ImGui.SameLine();
         if (ImGui.SmallButton($"{LOC.Get("HAVOK_Script_Reload")}##scriptReload"))
         {
+            CommitPending();
+            EditScript = null;
             Owner.Scripts.Reload();
             Script = null;
             History.Clear();
@@ -233,6 +374,8 @@ public class HavokScriptView
         ImGui.SameLine();
         if (ImGui.Checkbox($"{LOC.Get("HAVOK_Script_Annotate")}##scriptAnnotate", ref CFG.Current.BehaviorEditor.BehaviorEditor_Script_Annotate))
         {
+            CommitPending();
+            EditScript = null;
             Owner.Scripts.Reload();
             Script = null;
             History.Clear();
@@ -340,6 +483,10 @@ public class HavokScriptView
     {
         if (FindMatches.Count == 0)
             return;
+
+        // The edit box can't scroll to a line: back to reading
+        if (Editing)
+            SetEditing(false);
 
         FindIndex = ((FindIndex + step) % FindMatches.Count + FindMatches.Count) % FindMatches.Count;
         HighlightLine = FindMatches[FindIndex];

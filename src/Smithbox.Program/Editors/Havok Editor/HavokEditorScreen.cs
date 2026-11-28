@@ -25,6 +25,11 @@ public class HavokEditorScreen : EditorScreen
     public HavokBank HavokBank;
 
     /// <summary>
+    /// The action scripts paired with behavior files, shared by every view so they all edit and save the same text
+    /// </summary>
+    public HavokScriptIndex Scripts;
+
+    /// <summary>
     /// Hosted by the Behavior Editor (outside AC6): only behbnds are shown, as one list of their behavior files,
     /// and the Category and Binder windows are left out. The Havok Editor itself has no Behavior category.
     /// </summary>
@@ -77,6 +82,8 @@ public class HavokEditorScreen : EditorScreen
         HavokBank.GetPinnedWrappers = GetPinnedWrappers;
         HavokBank.GetPinnedBinders = GetPinnedBinders;
         HavokBank.PreserveSelections = PreserveSelections;
+
+        Scripts = new(project);
 
         if (BehaviorMode)
         {
@@ -461,6 +468,10 @@ public class HavokEditorScreen : EditorScreen
             return;
         }
 
+        // The shown file's edited action scripts are saved with it
+        CommitScriptEdits();
+        var scriptsSaved = Scripts.Save(Scripts.ScriptsFor(fileEntry, filePath));
+
         var saving = CaptureDirtyBehaviors(activeView, fileEntry);
 
         if (RunSave(() => data.SaveHavokFile(category, fileEntry, filePath), fileEntry.Path))
@@ -468,6 +479,17 @@ public class HavokEditorScreen : EditorScreen
             ValidateSaved(activeView, saving);
             OnSaveComplete();
         }
+        else if (scriptsSaved)
+        {
+            OnSaveComplete();
+        }
+    }
+
+    /// <summary>Applies the text being typed in any view's Script window to its script, so a save includes it</summary>
+    private void CommitScriptEdits()
+    {
+        foreach (var view in ViewHandler?.Views ?? new())
+            view.PropertyView?.BehaviorView?.ScriptView?.CommitPending();
     }
 
     /// <summary>
@@ -484,6 +506,10 @@ public class HavokEditorScreen : EditorScreen
             return;
 
         var data = activeView.HavokBank;
+
+        CommitScriptEdits();
+        var scriptsSaved = Scripts.Save(Scripts.Unsaved());
+
         var saving = CaptureDirtyBehaviors(activeView, null);
 
         if (RunSave(() => data.SaveAllHavokFiles(), ""))
@@ -491,11 +517,28 @@ public class HavokEditorScreen : EditorScreen
             ValidateSaved(activeView, saving);
             OnSaveComplete();
         }
+        else if (scriptsSaved)
+        {
+            OnSaveComplete();
+        }
     }
 
     public List<string> GetUnsavedFiles()
     {
-        return HavokBank?.GetDirtyFiles() ?? new();
+        var files = HavokBank?.GetDirtyFiles() ?? new();
+
+        // The edited scripts, and those with typing not yet applied (read only: applying would index the text again)
+        var scripts = new HashSet<HavokScript>(Scripts?.Unsaved() ?? new());
+
+        foreach (var view in ViewHandler?.Views ?? new())
+        {
+            if (view.PropertyView?.BehaviorView?.ScriptView?.PendingScript is { } pending)
+                scripts.Add(pending);
+        }
+
+        files.AddRange(scripts.Select(s => s.Name).OrderBy(n => n, StringComparer.OrdinalIgnoreCase));
+
+        return files;
     }
 
     // Saves from the bank directly, as SaveAll needs an active view
@@ -505,9 +548,18 @@ public class HavokEditorScreen : EditorScreen
             return;
 
         var bank = HavokBank;
+
+        CommitScriptEdits();
+        var scriptsSaved = Scripts?.Save(Scripts.Unsaved()) ?? false;
+
         var saving = CaptureDirtyBehaviors(bank, null);
 
-        if (RunSave(() => bank.SaveAllHavokFiles(), ""))
+        if (!RunSave(() => bank.SaveAllHavokFiles(), ""))
+        {
+            if (scriptsSaved)
+                OnSaveComplete();
+        }
+        else
         {
             // No view to validate with: only the name tables
             var names = new Dictionary<HavokBehaviorNameTables.Table, List<string>>();

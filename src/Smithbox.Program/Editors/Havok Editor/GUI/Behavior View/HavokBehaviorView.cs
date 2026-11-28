@@ -58,7 +58,7 @@ public class HavokBehaviorView
         EventView = new(view, this, project);
         ModifierView = new(view, this, project);
         Changes = new(view, project);
-        Scripts = new(project);
+        Scripts = view.Editor.Scripts;
         ScriptView = new(view, this);
         Bookmarks = new(project);
         OutlineView = new(view, this, project);

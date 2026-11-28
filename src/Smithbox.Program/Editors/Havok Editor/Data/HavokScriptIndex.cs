@@ -20,8 +20,8 @@ public class HavokScript
     /// <summary>The file name, e.g. c0000.hks</summary>
     public string Name { get; init; }
 
-    /// <summary>Read from the project's copy (else the game's)</summary>
-    public bool FromProject { get; init; }
+    /// <summary>Read from the project's copy (else the game's); set once saved to the project</summary>
+    public bool FromProject { get; set; }
 
     /// <summary>Source text in the file (else decompiled bytecode)</summary>
     public bool IsText { get; private set; }
@@ -33,6 +33,26 @@ public class HavokScript
     public string Error { get; private set; }
 
     public string[] Lines { get; private set; } = Array.Empty<string>();
+
+    /// <summary>The text as it is now (the lines joined)</summary>
+    public string Text { get; private set; } = "";
+
+    /// <summary>Counts text changes, so views showing the text know to read it again</summary>
+    public int Revision { get; private set; }
+
+    /// <summary>The text differs from the one read or last saved</summary>
+    public bool IsDirty => IsReady && Error == null && Text != SavedText;
+
+    /// <summary>
+    /// The decompiler couldn't place part of the bytecode: the text is missing code the game runs, so saving it would
+    /// drop that code
+    /// </summary>
+    public bool IsDecompileIncomplete { get; private set; }
+
+    // The text as read or last saved; how the file was stored, so a save writes it back the same way
+    private string SavedText = "";
+    private DCX.Type Compression = DCX.Type.None;
+    private bool UsesCrlf;
 
     /// <summary>The functions defined, in order, with their line (0-based)</summary>
     public List<(string Name, int Line)> Functions { get; } = new();
@@ -70,7 +90,10 @@ public class HavokScript
         try
         {
             if (DCX.Is(data))
-                data = DCX.Decompress(data).ToArray();
+            {
+                data = DCX.Decompress(data, out var compression);
+                Compression = compression;
+            }
 
             string text;
 
@@ -85,6 +108,7 @@ public class HavokScript
                     throw new InvalidOperationException(result.ErrorMessage ?? LOC.Get("HAVOK_Script_Decompile_Failed"));
 
                 text = result.DecompiledSource.Replace("\r\n", "\n");
+                IsDecompileIncomplete = LuaDecompile.IsIncomplete(text);
 
                 if (annotations != null)
                 {
@@ -97,9 +121,12 @@ public class HavokScript
             {
                 IsText = true;
                 text = LuaLexer.ShiftJis.GetString(data);
+                UsesCrlf = text.Contains("\r\n", StringComparison.Ordinal);
             }
 
-            Index(text.Replace("\r\n", "\n").Split('\n'));
+            text = text.Replace("\r\n", "\n");
+            Index(text.Split('\n'));
+            Text = SavedText = text;
         }
         catch (Exception e)
         {
@@ -109,8 +136,68 @@ public class HavokScript
         IsReady = true;
     }
 
+    /// <summary>Replaces the text (from the Script window's edit box), indexing it again; nothing if it's unchanged</summary>
+    public void Commit(string text)
+    {
+        if (!IsReady || Error != null)
+            return;
+
+        text = text.Replace("\r\n", "\n");
+
+        if (text == Text)
+            return;
+
+        Index(text.Split('\n'));
+        Text = text;
+        Revision++;
+    }
+
+    /// <summary>Back to the text as read or last saved</summary>
+    public void Revert() => Commit(SavedText);
+
+    /// <summary>Why the text can't be saved, or null</summary>
+    public string SaveProblem()
+    {
+        if (!IsReady)
+            return LOC.Get("HAVOK_Script_Loading", Name);
+
+        if (Error != null)
+            return Error;
+
+        // The edit kept the decompiler's warning: the text is still missing code
+        if (IsDecompileIncomplete && LuaDecompile.IsIncomplete(Text))
+            return LOC.Get("HAVOK_Script_Save_Incomplete", Name);
+
+        if (LuaLexer.FindUnencodable(Text) is { } bad)
+            return LOC.Get("HAVOK_Script_Save_Unencodable", Name, bad.Line, bad.Column, bad.Char);
+
+        return null;
+    }
+
+    /// <summary>The file's bytes for the text: source text, stored as the file was (line endings, compression)</summary>
+    public byte[] ToBytes()
+    {
+        var text = UsesCrlf ? Text.Replace("\n", "\r\n") : Text;
+        var bytes = LuaLexer.ShiftJis.GetBytes(text);
+
+        return Compression == DCX.Type.None ? bytes : DCX.Compress(bytes, Compression);
+    }
+
+    /// <summary>Written to the project: the text is now the saved one, and source text</summary>
+    public void MarkSaved()
+    {
+        SavedText = Text;
+        IsText = true;
+        FromProject = true;
+        Revision++;
+    }
+
     private void Index(string[] lines)
     {
+        Functions.Clear();
+        Literals.Clear();
+        Definitions.Clear();
+
         var lineFunction = new int[lines.Length];
         var current = -1;
 
@@ -183,12 +270,64 @@ public class HavokScriptIndex
         Project = project;
     }
 
-    /// <summary>Forget every script, so they're read again (after editing them outside Smithbox)</summary>
+    /// <summary>
+    /// Forget every script, so they're read again (after editing them outside Smithbox); a script with unsaved edits
+    /// is kept as it is
+    /// </summary>
     public void Reload()
     {
-        Scripts.Clear();
+        foreach (var (path, script) in Scripts)
+        {
+            if (!script.IsDirty)
+                Scripts.TryRemove(path, out _);
+        }
+
         LastPairing = default;
         Interlocked.Increment(ref VersionCount);
+    }
+
+    /// <summary>A script's text was edited: callers rebuild what they work out from the scripts</summary>
+    public void Changed() => Interlocked.Increment(ref VersionCount);
+
+    /// <summary>The scripts with unsaved edits</summary>
+    public List<HavokScript> Unsaved() => Scripts.Values.Where(s => s.IsDirty).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ToList();
+
+    /// <summary>
+    /// Writes the scripts' text to the project (as source text). A script that can't be saved is logged and left
+    /// unsaved. Returns whether anything was written.
+    /// </summary>
+    public bool Save(IEnumerable<HavokScript> scripts)
+    {
+        var any = false;
+
+        foreach (var script in scripts.Where(s => s.IsDirty).ToList())
+        {
+            var problem = script.SaveProblem();
+
+            if (problem != null)
+            {
+                Smithbox.LogError(this, LOC.Get("HAVOK_Script_Save_Refused", script.Name, problem));
+                continue;
+            }
+
+            try
+            {
+                Project.VFS.ProjectFS.WriteFile(script.Path, script.ToBytes());
+                script.MarkSaved();
+                any = true;
+
+                Smithbox.Log(this, LOC.Get("HAVOK_Script_Saved", script.Name));
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("HAVOK_Script_Save_Failed", script.Name), e);
+            }
+        }
+
+        if (any)
+            Changed();
+
+        return any;
     }
 
     /// <summary>
