@@ -1,5 +1,4 @@
-﻿using Octokit;
-using StudioCore.Editors.ParamEditor;
+﻿using StudioCore.Editors.ParamEditor;
 using System;
 using System.Collections.Generic;
 using System.Text;

@@ -1,5 +1,4 @@
 using Andre.Formats;
-using Octokit;
 using StudioCore.Application;
 using System;
 using System.Collections.Generic;

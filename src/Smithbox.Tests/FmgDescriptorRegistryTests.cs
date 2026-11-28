@@ -24,18 +24,7 @@ public class FmgDescriptorRegistryTests
         return data;
     }
 
-    private static string AssetsFolder()
-    {
-        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
-        {
-            var assets = Path.Combine(dir.FullName, "Smithbox.Data", "Assets");
-
-            if (Directory.Exists(assets))
-                return assets;
-        }
-
-        throw new DirectoryNotFoundException("Smithbox.Data/Assets wasn't found above " + AppContext.BaseDirectory);
-    }
+    private static string AssetsFolder() => TestPaths.AssetsFolder;
 
     private static FmgDescriptors Read(ProjectType type, out string file)
     {

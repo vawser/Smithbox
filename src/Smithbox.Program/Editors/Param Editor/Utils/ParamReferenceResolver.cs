@@ -1,6 +1,5 @@
 ﻿using Andre.Formats;
 using Hexa.NET.ImGui;
-using Octokit;
 using StudioCore.Application;
 using StudioCore.Editors.TextEditor;
 using System;

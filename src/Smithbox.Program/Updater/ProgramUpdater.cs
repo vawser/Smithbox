@@ -232,8 +232,18 @@ public class ProgramUpdater
                 throw new Exception(LOC.Get("UPDATER_Log_No_Zip_Asset_Found"));
 
             var downloadUrl = zipAsset.Value.GetProperty("browser_download_url").GetString();
-            var assetName = zipAsset.Value.GetProperty("name").GetString();
+            // File name only, so a name with path parts can't place the download outside the temp folder
+            var assetName = Path.GetFileName(zipAsset.Value.GetProperty("name").GetString());
             var tempZipPath = Path.Combine(Path.GetTempPath(), assetName);
+
+            // GitHub publishes a "sha256:<hex>" digest per asset; older assets have none (null or missing)
+            string expectedSha256 = null;
+            if (zipAsset.Value.TryGetProperty("digest", out var digestProp) && digestProp.ValueKind == JsonValueKind.String)
+            {
+                var digest = digestProp.GetString();
+                if (digest != null && digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
+                    expectedSha256 = digest.Substring("sha256:".Length);
+            }
 
             // --- 2. Download with byte-level progress ---
             // Download phase occupies 0.05 -> 0.80 of the overall bar
@@ -280,6 +290,33 @@ public class ProgramUpdater
                         Percent = percent
                     });
                 }
+            }
+
+            // --- 2b. Check the download against the release's published checksum before touching the install ---
+            if (expectedSha256 != null)
+            {
+                ReportProgress(new UpdaterProgress
+                {
+                    PhaseLabel = LOC.Get("UPDATER_Phase_Verifying"),
+                    StepLabel = assetName,
+                    Percent = downloadEnd
+                });
+
+                string actualSha256;
+                await using (var zipStream = File.OpenRead(tempZipPath))
+                {
+                    actualSha256 = Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(zipStream));
+                }
+
+                if (!string.Equals(actualSha256, expectedSha256, StringComparison.OrdinalIgnoreCase))
+                {
+                    File.Delete(tempZipPath);
+                    throw new Exception(LOC.Get("UPDATER_Log_Digest_Mismatch"));
+                }
+            }
+            else
+            {
+                Smithbox.Log(typeof(ProgramUpdater), LOC.Get("UPDATER_Log_No_Digest"));
             }
 
             // --- 3. Extract with entry-level progress ---

@@ -52,12 +52,7 @@ public class GameProfileTests
 
         Assert.NotNull(name);
 
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "Smithbox.Data")))
-            dir = dir.Parent;
-
-        Assert.NotNull(dir);
-        Assert.True(File.Exists(Path.Combine(dir.FullName, "Smithbox.Data", "Assets", "File Dictionaries", name)),
+        Assert.True(File.Exists(Path.Combine(TestPaths.AssetsFolder, "File Dictionaries", name)),
             $"{type}: {name} isn't in Smithbox.Data/Assets/File Dictionaries");
     }
 

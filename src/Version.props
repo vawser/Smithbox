@@ -1,0 +1,9 @@
+<Project>
+  <!--
+    The Smithbox version, shared by the four apps (Vulkan, OpenGL, Updater, Developer). Change it here only.
+    release.yml overrides it from the release tag (-p:Version / AssemblyVersion / FileVersion).
+  -->
+  <PropertyGroup>
+    <Version>2.2.7</Version>
+  </PropertyGroup>
+</Project>

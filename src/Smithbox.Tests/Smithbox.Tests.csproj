@@ -22,4 +22,9 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <!-- The project folder, so tests find golden files and Smithbox.Data whatever the output folder (TestPaths.cs) -->
+  <ItemGroup>
+    <AssemblyMetadata Include="TestProjectDir" Value="$(MSBuildProjectDirectory)" />
+  </ItemGroup>
+
 </Project>

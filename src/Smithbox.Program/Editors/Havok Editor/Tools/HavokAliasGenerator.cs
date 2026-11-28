@@ -1,6 +1,5 @@
 ﻿using Havok.Shared;
 using Microsoft.AspNetCore.Mvc.ViewEngines;
-using Octokit;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.ParamEditor;
 using System;

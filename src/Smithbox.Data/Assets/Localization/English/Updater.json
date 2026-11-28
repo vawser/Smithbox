@@ -131,6 +131,18 @@
     {
       "Key": "UPDATER_VersionCheck_ParseWarning",
       "Text": "Couldn't read one or both versions as a System.Version."
+    },
+    {
+      "Key": "UPDATER_Phase_Verifying",
+      "Text": "Checking the download..."
+    },
+    {
+      "Key": "UPDATER_Log_Digest_Mismatch",
+      "Text": "The download doesn't match the checksum published with the release, so it wasn't installed. Please try again."
+    },
+    {
+      "Key": "UPDATER_Log_No_Digest",
+      "Text": "The release has no published checksum, so the download couldn't be checked."
     }
   ]
 }

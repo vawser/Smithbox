@@ -1,5 +1,4 @@
-﻿using Octokit;
-using Andre.Formats;
+﻿using Andre.Formats;
 using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;

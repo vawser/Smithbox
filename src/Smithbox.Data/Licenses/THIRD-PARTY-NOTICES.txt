@@ -131,7 +131,6 @@ Iced                          MIT           Copyright (C) 2018-present iced proj
 McMaster.Extensions.CommandLineUtils  Apache-2.0  Copyright (c) Nate McMaster
 NativeFileDialogSharp         Zlib          milleniumbug
 NativeLibraryLoader           MIT           Copyright (c) Eric Mellino
-Octokit                       MIT           Copyright (c) 2017 GitHub, Inc.
 Pfim                          MIT           Copyright (c) Nick Babcock
 ProcessMemoryUtilities.Net    MIT           Copyright (c) 2019 michel-pi; Copyright (c) 2018 Lucas Trzesniewski
 Silk.NET (Core, Maths, OpenGL, SDL)  MIT    Copyright (c) .NET Foundation and Contributors

@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.Logging;
-using Octokit;
 using StudioCore.Application;
 using StudioCore.Utilities;
 using System;

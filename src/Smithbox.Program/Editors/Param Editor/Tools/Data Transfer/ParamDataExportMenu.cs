@@ -1,5 +1,4 @@
 ﻿using Hexa.NET.ImGui;
-using Octokit;
 using SoulsFormats;
 using StudioCore.Editors.Common;
 using StudioCore.Utilities;

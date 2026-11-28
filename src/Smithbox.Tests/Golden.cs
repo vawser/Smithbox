@@ -30,15 +30,6 @@ internal static class Golden
         Assert.Equal(expectedLines.Length, actualLines.Length);
     }
 
-    // Found from the test assembly: [CallerFilePath] is made relative by the PathMap in Directory.Build.props
-    private static string SourceFolder()
-    {
-        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
-        {
-            if (File.Exists(Path.Combine(dir.FullName, "Smithbox.Tests.csproj")))
-                return dir.FullName;
-        }
-
-        throw new DirectoryNotFoundException("Smithbox.Tests.csproj wasn't found above " + AppContext.BaseDirectory);
-    }
+    // Recorded at build time ([CallerFilePath] is made relative by the PathMap in Directory.Build.props)
+    private static string SourceFolder() => TestPaths.TestProjectFolder;
 }

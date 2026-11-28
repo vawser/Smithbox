@@ -1,6 +1,5 @@
 ﻿using Hexa.NET.ImGui;
 using Microsoft.Extensions.Logging;
-using Octokit;
 using SoulsFormats;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MetadataEditor;

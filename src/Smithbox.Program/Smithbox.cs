@@ -1,6 +1,5 @@
 using Hexa.NET.ImGui;
 using Microsoft.Extensions.Logging;
-using Octokit;
 using SoapstoneLib;
 using SoulsFormats;
 using StudioCore.Application;

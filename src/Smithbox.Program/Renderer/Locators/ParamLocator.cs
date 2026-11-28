@@ -1,5 +1,4 @@
-﻿using Octokit;
-using SoulsFormats;
+﻿using SoulsFormats;
 using StudioCore.Application;
 using System.IO;
 using System.Linq;

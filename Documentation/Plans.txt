@@ -93,7 +93,6 @@ DS3: param def/meta sweep
 #----------------------------------------------------
 # FX Editor TODO
 #----------------------------------------------------
-- Merge tool
 
 #----------------------------------------------------
 # EMEVD Editor TODO
@@ -104,7 +103,6 @@ DS3: param def/meta sweep
 # ESD Editor TODO
 #----------------------------------------------------
 - Aliases for ID references within States graph
-- Merge tool
 
 #----------------------------------------------------
 # Sound Editor TODO

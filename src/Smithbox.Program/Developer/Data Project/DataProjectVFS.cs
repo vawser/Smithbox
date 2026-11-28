@@ -1,5 +1,4 @@
 ﻿using Andre.IO.VFS;
-using Octokit;
 using System;
 using System.Collections.Generic;
 using System.Text;
