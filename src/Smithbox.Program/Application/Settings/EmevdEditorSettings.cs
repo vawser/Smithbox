@@ -39,6 +39,7 @@ public sealed class EmevdEditorSettings : ICfgSection
     public bool EmevdEditor_File_List_Display_Event_Count = true;
     public bool EmevdEditor_Event_List_Display_Aliases = true;
     public bool EmevdEditor_Event_List_Display_Line_Count = true;
+    public bool EmevdEditor_Properties_Display_Type_Column = true;
 
     // EMEVD Merge (Tools window > Data): the source kind (EmevdMergeSourceType), how conflicts start
     // (EmevdMergeConflictMode), whether removals start ticked, line-by-line merging, and where the last mod folder or

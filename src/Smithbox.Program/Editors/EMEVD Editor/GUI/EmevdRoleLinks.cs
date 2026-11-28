@@ -27,7 +27,7 @@ public class EmevdRoleLinks
     private ProjectEntry Project => View.Project;
 
     /// <summary>The value an arg holds, as used by its role (-1 for "none" in either signedness)</summary>
-    private static long ValueOf(EmevdArg arg) => arg.Type == EmevdArgType.U32 && arg.Int == uint.MaxValue ? -1 : arg.Int;
+    public static long ValueOf(EmevdArg arg) => arg.Type == EmevdArgType.U32 && arg.Int == uint.MaxValue ? -1 : arg.Int;
 
     /// <summary>The param an arg's value is a row of, given the line (for args whose param another arg picks)</summary>
     public static string ParamOf(EmevdLine line, EmevdArg arg)
@@ -152,9 +152,37 @@ public class EmevdRoleLinks
     /// </summary>
     public void Button(string id, EmevdLine line, EmevdArg arg)
     {
+        var (go, tooltip) = Link(line, arg);
+
+        if (go == null)
+            return;
+
+        var def = arg.Def;
+        var v = ValueOf(arg);
+
+        if (ImGui.Button($"{Icons.ExternalLink}##{id}"))
+            go();
+        GUI.Tooltip(tooltip);
+
+        // A flag's uses in talk / character scripts: the ESD Editor's Search (esd/search)
+        if (def.Role == EmevdArgRole.EventFlag && v > 0 && Project.Descriptor.EnableEsdEditor)
+        {
+            ImGui.SameLine();
+            if (ImGui.Button($"{Icons.CommentO}##{id}_esd"))
+                EditorCommandQueue.AddCommand($"esd/search/{v}");
+            GUI.Tooltip(LOC.Get("EMEVD_Role_Link_Flag_Esd_TT", v));
+        }
+    }
+
+    /// <summary>
+    /// Where an arg's value leads and the link's tooltip: the action the link button and the Properties window's
+    /// right-click menu run. Null when the value has no link (none, a parameter sets it, or the editor isn't open).
+    /// </summary>
+    public (Action go, string tooltip) Link(EmevdLine line, EmevdArg arg)
+    {
         var def = arg.Def;
         if (def.Role == EmevdArgRole.None || line.Params.ContainsKey(arg.Offset))
-            return;
+            return (null, null);
 
         var v = ValueOf(arg);
         string tooltip = null;
@@ -228,21 +256,7 @@ public class EmevdRoleLinks
             }
         }
 
-        if (go == null)
-            return;
-
-        if (ImGui.Button($"{Icons.ExternalLink}##{id}"))
-            go();
-        GUI.Tooltip(tooltip);
-
-        // A flag's uses in talk / character scripts: the ESD Editor's Search (esd/search)
-        if (def.Role == EmevdArgRole.EventFlag && v > 0 && Project.Descriptor.EnableEsdEditor)
-        {
-            ImGui.SameLine();
-            if (ImGui.Button($"{Icons.CommentO}##{id}_esd"))
-                EditorCommandQueue.AddCommand($"esd/search/{v}");
-            GUI.Tooltip(LOC.Get("EMEVD_Role_Link_Flag_Esd_TT", v));
-        }
+        return (go, tooltip);
     }
 
     /// <summary>A warning icon for an event flag arg the game doesn't store (same line; nothing otherwise)</summary>
