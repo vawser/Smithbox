@@ -76,6 +76,12 @@ curve approximation)
   Copyright (c) EvenTorset. https://github.com/EvenTorset/fxr
   License: see upstream.
 
+EldenRingHKS (Behavior Editor: the env/act names and argument notes in
+Assets/HAVOK/Script Annotations, from the community's annotated c0000.hks, curated by ividyon,
+with names by Vawser, Exelot, ElaDiDu and others)
+  https://github.com/ividyon/EldenRingHKS
+  License: see upstream.
+
 ESDLang (ESD Editor: call.Done() / call.Get() expression names)
   Apache-2.0. See Licenses/ESDLang/LICENSE.txt.
 
@@ -129,6 +135,7 @@ Hexa.NET.DirectXTex           MIT           Copyright (c) 2022 Juna Meinhold
 HexaGen.Runtime, HexaGen.Runtime.COM  MIT   Copyright (c) 2023 Juna Meinhold
 Iced                          MIT           Copyright (C) 2018-present iced project and contributors. https://github.com/icedland/iced
 McMaster.Extensions.CommandLineUtils  Apache-2.0  Copyright (c) Nate McMaster
+MoonSharp                     MIT           Copyright (c) 2014-2016 Marco Mastropaolo. https://github.com/moonsharp-devs/moonsharp
 NativeFileDialogSharp         Zlib          milleniumbug
 NativeLibraryLoader           MIT           Copyright (c) Eric Mellino
 Pfim                          MIT           Copyright (c) Nick Babcock
