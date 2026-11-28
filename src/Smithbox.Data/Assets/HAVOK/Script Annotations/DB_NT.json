@@ -1,0 +1,438 @@
+{
+  "Source": "ER names where this game's use matches ER's (EnvActMatch)",
+  "Env": [
+    {
+      "Id": 106,
+      "Name": "GetAIActionType"
+    },
+    {
+      "Id": 107,
+      "Name": "GetAIChainActionType"
+    },
+    {
+      "Id": 113,
+      "Name": "IsItemUseMenuOpening"
+    },
+    {
+      "Id": 115,
+      "Name": "IsItemUseMenuOpened"
+    },
+    {
+      "Id": 118,
+      "Name": "GetAIChainStepType"
+    },
+    {
+      "Id": 120,
+      "Name": "GetAIAtkCancelType"
+    },
+    {
+      "Id": 123,
+      "Name": "GetAIDefenseCancelType"
+    },
+    {
+      "Id": 124,
+      "Name": "GetAIVersusBackstabCancelType"
+    },
+    {
+      "Id": 200,
+      "Name": "IsFalling"
+    },
+    {
+      "Id": 201,
+      "Name": "IsLanding"
+    },
+    {
+      "Id": 202,
+      "Name": "GetReceivedDamageType"
+    },
+    {
+      "Id": 206,
+      "Name": "IsThrowing"
+    },
+    {
+      "Id": 207,
+      "Name": "GetWeaponSwitchState"
+    },
+    {
+      "Id": 222,
+      "Name": "GetReceivedDamageDirection"
+    },
+    {
+      "Id": 224,
+      "Name": "GetFallHeight"
+    },
+    {
+      "Id": 225,
+      "Name": "GetEquipWeaponCategory",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 231,
+      "Name": "GetItemAnimType"
+    },
+    {
+      "Id": 233,
+      "Name": "IsItemUseable"
+    },
+    {
+      "Id": 234,
+      "Name": "IsPrecisionShoot"
+    },
+    {
+      "Id": 235,
+      "Name": "IsFireDamaged"
+    },
+    {
+      "Id": 236,
+      "Name": "GetDamageLevel"
+    },
+    {
+      "Id": 237,
+      "Name": "GetGuardLevelAction"
+    },
+    {
+      "Id": 248,
+      "Name": "IsTruelyLanding"
+    },
+    {
+      "Id": 251,
+      "Name": "GetSpecialStayAnimID"
+    },
+    {
+      "Id": 254,
+      "Name": "IsGenerateAction"
+    },
+    {
+      "Id": 256,
+      "Name": "HasReceivedAnyDamage"
+    },
+    {
+      "Id": 257,
+      "Name": "GetMoveAnimParamID"
+    },
+    {
+      "Id": 258,
+      "Name": "GetGuardLevel"
+    },
+    {
+      "Id": 265,
+      "Name": "GetIsWeakPoint"
+    },
+    {
+      "Id": 271,
+      "Name": "IsSpecialTransitionPossible"
+    },
+    {
+      "Id": 273,
+      "Name": "GetThrowAnimID"
+    },
+    {
+      "Id": 274,
+      "Name": "DidOpponentDieFromThrow"
+    },
+    {
+      "Id": 276,
+      "Name": "IsThrowSelfDeath"
+    },
+    {
+      "Id": 277,
+      "Name": "IsThrowSuccess"
+    },
+    {
+      "Id": 278,
+      "Name": "GetGuardMotionCategory",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 285,
+      "Name": "GetSpecialAttribute"
+    },
+    {
+      "Id": 298,
+      "Name": "IsSpecialTransition2Possible"
+    },
+    {
+      "Id": 305,
+      "Name": "GetStateChangeType",
+      "Comment": "args: <state change id>"
+    },
+    {
+      "Id": 329,
+      "Name": "HasBrokenSA"
+    },
+    {
+      "Id": 330,
+      "Name": "IsEmergencyQuickTurnActivated"
+    },
+    {
+      "Id": 333,
+      "Name": "ObtainedDT"
+    },
+    {
+      "Id": 334,
+      "Name": "GetBehaviorID",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 336,
+      "Name": "IsPartDamageAdditiveBlendInvalid"
+    },
+    {
+      "Id": 339,
+      "Name": "IsAnimEnd",
+      "Comment": "args: <unknown index>"
+    },
+    {
+      "Id": 342,
+      "Name": "GetThrowDefenseCount"
+    },
+    {
+      "Id": 345,
+      "Name": "GetEquipWeaponSpecialCategoryNumber",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 346,
+      "Name": "CheckForEventAnimPlaybackRequest"
+    },
+    {
+      "Id": 349,
+      "Name": "IsDamageMotionOff"
+    },
+    {
+      "Id": 1000,
+      "Name": "GetHP"
+    },
+    {
+      "Id": 1001,
+      "Name": "GetStamina"
+    },
+    {
+      "Id": 1007,
+      "Name": "IsCOMPlayer"
+    },
+    {
+      "Id": 1101,
+      "Name": "IsInvincibleDebugMode"
+    },
+    {
+      "Id": 1104,
+      "Name": "GetGestureRequestNumber"
+    },
+    {
+      "Id": 1105,
+      "Name": "IsStayState"
+    },
+    {
+      "Id": 1106,
+      "Name": "ActionRequest",
+      "Comment": "args: <action arm index>"
+    },
+    {
+      "Id": 1108,
+      "Name": "ActionDuration",
+      "Comment": "args: <action arm index>"
+    },
+    {
+      "Id": 1109,
+      "Name": "HasActionRequest"
+    },
+    {
+      "Id": 1110,
+      "Name": "MovementRequest"
+    },
+    {
+      "Id": 1112,
+      "Name": "HasThrowRequest"
+    },
+    {
+      "Id": 1114,
+      "Name": "DoesAnimExist",
+      "Comment": "args: <anim id>, *<anim id>"
+    },
+    {
+      "Id": 1116,
+      "Name": "GetSpEffectID"
+    },
+    {
+      "Id": 1117,
+      "Name": "IsConversationEnd"
+    },
+    {
+      "Id": 1119,
+      "Name": "GetAtkDirection"
+    },
+    {
+      "Id": 1120,
+      "Name": "GetPartGroup"
+    },
+    {
+      "Id": 1121,
+      "Name": "GetKnockbackDistance"
+    },
+    {
+      "Id": 2000,
+      "Name": "IsMoveCancelPossible"
+    },
+    {
+      "Id": 2003,
+      "Name": "GetGeneralTAEFlag",
+      "Comment": "args: <flag>"
+    },
+    {
+      "Id": 2010,
+      "Name": "GetMaxStamina"
+    },
+    {
+      "Id": 2013,
+      "Name": "GetMaxHP"
+    }
+  ],
+  "Act": [
+    {
+      "Id": 101,
+      "Name": "SwitchMotion",
+      "Comment": "args: <bool>"
+    },
+    {
+      "Id": 123,
+      "Name": "OpenMenuWhenUsingItem"
+    },
+    {
+      "Id": 130,
+      "Name": "ChangeFlightStatus"
+    },
+    {
+      "Id": 136,
+      "Name": "SetThrowState",
+      "Comment": "args: <index> # ENUM: THROW_TYPE"
+    },
+    {
+      "Id": 138,
+      "Name": "SetIsEventActionPossible",
+      "Comment": "args: <bool>"
+    },
+    {
+      "Id": 139,
+      "Name": "RequestThrowAnimInterrupt"
+    },
+    {
+      "Id": 141,
+      "Name": "SetDamageAnimType",
+      "Comment": "args: <index> # ENUM: DAMAGE_FLAG"
+    },
+    {
+      "Id": 144,
+      "Name": "SkyDeathWarp"
+    },
+    {
+      "Id": 148,
+      "Name": "SetHavokVariable",
+      "Comment": "args: <string>, <value>"
+    },
+    {
+      "Id": 150,
+      "Name": "SetIsItemAnimationPlaying"
+    },
+    {
+      "Id": 151,
+      "Name": "DoAIReplanningAtCancelTiming"
+    },
+    {
+      "Id": 152,
+      "Name": "DenyEventAnimPlaybackRequest"
+    },
+    {
+      "Id": 154,
+      "Name": "WeaponParameterReference",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 158,
+      "Name": "RequestAIReplanning"
+    },
+    {
+      "Id": 159,
+      "Name": "TurnTowardAttacker"
+    },
+    {
+      "Id": 160,
+      "Name": "SetThrowPossibilityState_Attacker",
+      "Comment": "args: <index>"
+    },
+    {
+      "Id": 161,
+      "Name": "SetThrowPossibilityState_Defender",
+      "Comment": "args: <index>"
+    },
+    {
+      "Id": 1001,
+      "Name": "ChangeStamina",
+      "Comment": "args: <value> # ENUM: STAMINA_REDUCE"
+    },
+    {
+      "Id": 2001,
+      "Name": "SetMovementScaleMult",
+      "Comment": "args: <value>"
+    },
+    {
+      "Id": 2002,
+      "Name": "AddSpEffect",
+      "Comment": "args: <id>"
+    },
+    {
+      "Id": 2004,
+      "Name": "SetTurnSpeed",
+      "Comment": "args: <degrees>"
+    },
+    {
+      "Id": 2014,
+      "Name": "Set4DirectionMovementThreshold",
+      "Comment": "args: <front right angle>, <front left angle>, <back left angle>, <back right angle> #"
+    },
+    {
+      "Id": 2015,
+      "Name": "LockonSystemUnableToTurnAngle",
+      "Comment": "args: <angle>, <angle>"
+    },
+    {
+      "Id": 2018,
+      "Name": "LockonFixedAngleCancel"
+    },
+    {
+      "Id": 2019,
+      "Name": "TurnToLockonTargetImmediately",
+      "Comment": "args: *<value>"
+    },
+    {
+      "Id": 2024,
+      "Name": "UseItemDecision"
+    },
+    {
+      "Id": 9000,
+      "Name": "DebugLogOutput"
+    },
+    {
+      "Id": 9101,
+      "Name": "ResetInputQueue"
+    },
+    {
+      "Id": 9102,
+      "Name": "SetIsEventAnim"
+    },
+    {
+      "Id": 9103,
+      "Name": "SetAIAttackState",
+      "Comment": "args: <index>"
+    },
+    {
+      "Id": 9104,
+      "Name": "SetIsTurnAnimInProgress"
+    },
+    {
+      "Id": 9105,
+      "Name": "SetTurnAnimCorrectionRate",
+      "Comment": "args: <degrees>"
+    }
+  ]
+}

@@ -132,7 +132,7 @@ public class HavokScriptView
 
         ImGui.SameLine();
         ImGui.TextDisabled(LOC.Get(Script.FromProject ? "HAVOK_Script_From_Project" : "HAVOK_Script_From_Game") +
-            (Script.IsText ? "" : "  " + LOC.Get("HAVOK_Script_Decompiled")));
+            (Script.IsText ? "" : "  " + LOC.Get(Script.IsAnnotated ? "HAVOK_Script_Decompiled_Annotated" : "HAVOK_Script_Decompiled")));
         GUI.Tooltip(LOC.Get("HAVOK_Script_Source_TT"));
 
         ImGui.SameLine();
@@ -146,6 +146,19 @@ public class HavokScriptView
             return false;
         }
         GUI.Tooltip(LOC.Get("HAVOK_Script_Reload_TT"));
+
+        // Annotate: name the env/act IDs; the scripts are read again to apply it
+        ImGui.SameLine();
+        if (ImGui.Checkbox($"{LOC.Get("HAVOK_Script_Annotate")}##scriptAnnotate", ref CFG.Current.BehaviorEditor.BehaviorEditor_Script_Annotate))
+        {
+            Owner.Scripts.Reload();
+            Script = null;
+            History.Clear();
+            FindFor = null;
+            ImGui.EndChild();
+            return false;
+        }
+        GUI.Tooltip(LOC.Get("HAVOK_Script_Annotate_TT"));
 
         if (Script.IsReady && Script.Error == null)
         {

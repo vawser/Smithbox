@@ -39,6 +39,9 @@ public sealed class BehaviorEditorSettings : ICfgSection
     // After a save, add the behaviors' new event, variable and state names to action/*nameid.txt
     public bool BehaviorEditor_Update_Name_Tables = true;
 
+    // Name the env/act IDs of decompiled action scripts (HavokScriptAnnotations)
+    public bool BehaviorEditor_Script_Annotate = true;
+
     // Havok behaviors: the file list of every behbnd's files
     public bool BehaviorEditor_FileList_Display_Full_Path = false;
     public bool BehaviorEditor_FileList_Display_Aliases = true;

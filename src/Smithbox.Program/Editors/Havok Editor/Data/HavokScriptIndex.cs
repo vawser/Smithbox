@@ -26,6 +26,9 @@ public class HavokScript
     /// <summary>Source text in the file (else decompiled bytecode)</summary>
     public bool IsText { get; private set; }
 
+    /// <summary>The env/act IDs were named (HavokScriptAnnotations)</summary>
+    public bool IsAnnotated { get; private set; }
+
     public volatile bool IsReady;
     public string Error { get; private set; }
 
@@ -62,7 +65,7 @@ public class HavokScript
     }
 
     /// <summary>Reads and indexes the script (off the UI thread)</summary>
-    public void Load(byte[] data)
+    public void Load(byte[] data, HavokScriptAnnotations annotations = null)
     {
         try
         {
@@ -81,7 +84,14 @@ public class HavokScript
                 if (result.DecompiledSource == null)
                     throw new InvalidOperationException(result.ErrorMessage ?? LOC.Get("HAVOK_Script_Decompile_Failed"));
 
-                text = result.DecompiledSource;
+                text = result.DecompiledSource.Replace("\r\n", "\n");
+
+                if (annotations != null)
+                {
+                    var annotated = annotations.Apply(text);
+                    IsAnnotated = !ReferenceEquals(annotated, text);
+                    text = annotated;
+                }
             }
             else
             {
@@ -240,7 +250,11 @@ public class HavokScriptIndex
                     if (data == null)
                         throw new FileNotFoundException(path);
 
-                    script.Load(data.Value.ToArray());
+                    var annotations = CFG.Current.BehaviorEditor.BehaviorEditor_Script_Annotate
+                        ? HavokScriptAnnotations.For(Project.Descriptor.ProjectType)
+                        : null;
+
+                    script.Load(data.Value.ToArray(), annotations);
                 }
                 catch (Exception e)
                 {

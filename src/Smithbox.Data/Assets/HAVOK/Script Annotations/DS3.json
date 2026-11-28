@@ -1,0 +1,642 @@
+{
+  "Source": "ER names where this game's use matches ER's (EnvActMatch)",
+  "Env": [
+    {
+      "Id": 105,
+      "Name": "GetCommandIDFromEvent"
+    },
+    {
+      "Id": 106,
+      "Name": "GetAIActionType"
+    },
+    {
+      "Id": 107,
+      "Name": "GetAIChainActionType"
+    },
+    {
+      "Id": 113,
+      "Name": "IsItemUseMenuOpening"
+    },
+    {
+      "Id": 114,
+      "Name": "IsMagicUseMenuOpening"
+    },
+    {
+      "Id": 115,
+      "Name": "IsItemUseMenuOpened"
+    },
+    {
+      "Id": 116,
+      "Name": "IsMagicUseMenuOpened"
+    },
+    {
+      "Id": 118,
+      "Name": "GetAIChainStepType"
+    },
+    {
+      "Id": 120,
+      "Name": "GetAIAtkCancelType"
+    },
+    {
+      "Id": 200,
+      "Name": "IsFalling"
+    },
+    {
+      "Id": 201,
+      "Name": "IsLanding"
+    },
+    {
+      "Id": 202,
+      "Name": "GetReceivedDamageType"
+    },
+    {
+      "Id": 206,
+      "Name": "IsThrowing"
+    },
+    {
+      "Id": 207,
+      "Name": "GetWeaponSwitchState"
+    },
+    {
+      "Id": 222,
+      "Name": "GetReceivedDamageDirection"
+    },
+    {
+      "Id": 224,
+      "Name": "GetFallHeight"
+    },
+    {
+      "Id": 225,
+      "Name": "GetEquipWeaponCategory",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 227,
+      "Name": "GetMagicAnimType"
+    },
+    {
+      "Id": 231,
+      "Name": "GetItemAnimType"
+    },
+    {
+      "Id": 232,
+      "Name": "IsMagicUseable",
+      "Comment": "args: <hand index>, <unknown index>"
+    },
+    {
+      "Id": 233,
+      "Name": "IsItemUseable"
+    },
+    {
+      "Id": 234,
+      "Name": "IsPrecisionShoot"
+    },
+    {
+      "Id": 236,
+      "Name": "GetDamageLevel"
+    },
+    {
+      "Id": 237,
+      "Name": "GetGuardLevelAction"
+    },
+    {
+      "Id": 243,
+      "Name": "IsGuardFromAtkCancel"
+    },
+    {
+      "Id": 245,
+      "Name": "IsOutOfAmmo",
+      "Comment": "args: <slot index> # 1 is left slot, 0 is right slot"
+    },
+    {
+      "Id": 248,
+      "Name": "IsTruelyLanding"
+    },
+    {
+      "Id": 251,
+      "Name": "GetSpecialStayAnimID"
+    },
+    {
+      "Id": 254,
+      "Name": "IsGenerateAction"
+    },
+    {
+      "Id": 256,
+      "Name": "HasReceivedAnyDamage"
+    },
+    {
+      "Id": 257,
+      "Name": "GetMoveAnimParamID"
+    },
+    {
+      "Id": 261,
+      "Name": "IsFlying"
+    },
+    {
+      "Id": 262,
+      "Name": "IsAbilityInsufficient",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 265,
+      "Name": "GetIsWeakPoint"
+    },
+    {
+      "Id": 271,
+      "Name": "IsSpecialTransitionPossible"
+    },
+    {
+      "Id": 273,
+      "Name": "GetThrowAnimID"
+    },
+    {
+      "Id": 274,
+      "Name": "DidOpponentDieFromThrow"
+    },
+    {
+      "Id": 275,
+      "Name": "HasThrowEnded"
+    },
+    {
+      "Id": 276,
+      "Name": "IsThrowSelfDeath"
+    },
+    {
+      "Id": 277,
+      "Name": "IsThrowSuccess"
+    },
+    {
+      "Id": 278,
+      "Name": "GetGuardMotionCategory",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 279,
+      "Name": "IsBeingThrown"
+    },
+    {
+      "Id": 283,
+      "Name": "IsOnLadder"
+    },
+    {
+      "Id": 284,
+      "Name": "GetPhysicalAttribute"
+    },
+    {
+      "Id": 285,
+      "Name": "GetSpecialAttribute"
+    },
+    {
+      "Id": 291,
+      "Name": "IsSomeoneOnLadder",
+      "Comment": "args: <check distance>, <unknown index>"
+    },
+    {
+      "Id": 292,
+      "Name": "IsSomeoneUnderLadder",
+      "Comment": "args: <check distance>, <unknown index>"
+    },
+    {
+      "Id": 294,
+      "Name": "DoesLadderHaveCharacters",
+      "Comment": "args: <check distance>, <unknown index>, <unknown index>"
+    },
+    {
+      "Id": 296,
+      "Name": "IsDescendingToFloor"
+    },
+    {
+      "Id": 298,
+      "Name": "IsSpecialTransition2Possible"
+    },
+    {
+      "Id": 299,
+      "Name": "IsVersusDivineDamage"
+    },
+    {
+      "Id": 301,
+      "Name": "GetEventEzStateFlag",
+      "Comment": "args: <EzState command id>"
+    },
+    {
+      "Id": 302,
+      "Name": "IsLadderEventEnd"
+    },
+    {
+      "Id": 303,
+      "Name": "IsReachBottomOfLadder"
+    },
+    {
+      "Id": 304,
+      "Name": "IsReachTopOfLadder"
+    },
+    {
+      "Id": 305,
+      "Name": "GetStateChangeType",
+      "Comment": "args: <state change id>"
+    },
+    {
+      "Id": 306,
+      "Name": "IsOnLastRungOfLadder"
+    },
+    {
+      "Id": 311,
+      "Name": "GetWeaponDurability"
+    },
+    {
+      "Id": 313,
+      "Name": "IsAnimEndBySkillCancel"
+    },
+    {
+      "Id": 315,
+      "Name": "IsHamariFallDeath",
+      "Comment": "args: <unknown index>"
+    },
+    {
+      "Id": 317,
+      "Name": "IsSlope"
+    },
+    {
+      "Id": 322,
+      "Name": "IsObjActInterpolatedMotion"
+    },
+    {
+      "Id": 326,
+      "Name": "GetSwordArtID",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 327,
+      "Name": "IsMovingLaterally"
+    },
+    {
+      "Id": 329,
+      "Name": "HasBrokenSA"
+    },
+    {
+      "Id": 330,
+      "Name": "IsEmergencyQuickTurnActivated"
+    },
+    {
+      "Id": 333,
+      "Name": "ObtainedDT"
+    },
+    {
+      "Id": 334,
+      "Name": "GetBehaviorID",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 335,
+      "Name": "IsTwoHandPossible",
+      "Comment": "args: <hand index>"
+    },
+    {
+      "Id": 1000,
+      "Name": "GetHP"
+    },
+    {
+      "Id": 1001,
+      "Name": "GetStamina"
+    },
+    {
+      "Id": 1003,
+      "Name": "GetRandomInt"
+    },
+    {
+      "Id": 1007,
+      "Name": "IsCOMPlayer"
+    },
+    {
+      "Id": 1008,
+      "Name": "GetAITargetAwareState"
+    },
+    {
+      "Id": 1009,
+      "Name": "IsAIChangeToAwareState"
+    },
+    {
+      "Id": 1010,
+      "Name": "GetAITargetAwareStatePreviousFrame"
+    },
+    {
+      "Id": 1101,
+      "Name": "IsInvincibleDebugMode"
+    },
+    {
+      "Id": 1104,
+      "Name": "GetGestureRequestNumber"
+    },
+    {
+      "Id": 1106,
+      "Name": "ActionRequest",
+      "Comment": "args: <action arm index>"
+    },
+    {
+      "Id": 1107,
+      "Name": "ActionCancelRequest",
+      "Comment": "args: <action arm index>"
+    },
+    {
+      "Id": 1108,
+      "Name": "ActionDuration",
+      "Comment": "args: <action arm index>"
+    },
+    {
+      "Id": 1109,
+      "Name": "HasActionRequest"
+    },
+    {
+      "Id": 1110,
+      "Name": "MovementRequest"
+    },
+    {
+      "Id": 1111,
+      "Name": "MovementRequestDuration"
+    },
+    {
+      "Id": 1112,
+      "Name": "HasThrowRequest"
+    },
+    {
+      "Id": 1114,
+      "Name": "DoesAnimExist",
+      "Comment": "args: <anim id>, *<anim id>"
+    },
+    {
+      "Id": 1116,
+      "Name": "GetSpEffectID"
+    },
+    {
+      "Id": 1117,
+      "Name": "IsConversationEnd"
+    },
+    {
+      "Id": 1119,
+      "Name": "GetAtkDirection"
+    },
+    {
+      "Id": 1120,
+      "Name": "GetPartGroup"
+    },
+    {
+      "Id": 1121,
+      "Name": "GetKnockbackDistance"
+    },
+    {
+      "Id": 2000,
+      "Name": "IsMoveCancelPossible"
+    },
+    {
+      "Id": 2003,
+      "Name": "GetGeneralTAEFlag",
+      "Comment": "args: <flag>"
+    },
+    {
+      "Id": 2005,
+      "Name": "GetCeremonyState"
+    },
+    {
+      "Id": 2010,
+      "Name": "GetMaxStamina"
+    },
+    {
+      "Id": 2011,
+      "Name": "GetGeneralMSBParameter"
+    },
+    {
+      "Id": 2012,
+      "Name": "IsHitWall"
+    }
+  ],
+  "Act": [
+    {
+      "Id": 100,
+      "Name": "SetActiveActionState"
+    },
+    {
+      "Id": 101,
+      "Name": "SwitchMotion",
+      "Comment": "args: <bool>"
+    },
+    {
+      "Id": 102,
+      "Name": "SetAllowedThrowAttackType",
+      "Comment": "args: <index> # ENUM: THROW_STATE"
+    },
+    {
+      "Id": 103,
+      "Name": "SetAllowedThrowDefenseType",
+      "Comment": "args: <index> # ENUM: THROW_STATE"
+    },
+    {
+      "Id": 104,
+      "Name": "SwitchEquippedWeapon"
+    },
+    {
+      "Id": 107,
+      "Name": "SetUnableToFall"
+    },
+    {
+      "Id": 108,
+      "Name": "SendMessageIDToEvents",
+      "Comment": "args: <event call>"
+    },
+    {
+      "Id": 109,
+      "Name": "SetAttackType",
+      "Comment": "args: <index> # -1"
+    },
+    {
+      "Id": 110,
+      "Name": "SetStaminaRecoveryDisabled"
+    },
+    {
+      "Id": 111,
+      "Name": "SetAIBusyDoingAction"
+    },
+    {
+      "Id": 112,
+      "Name": "BowTurn"
+    },
+    {
+      "Id": 113,
+      "Name": "SetBowStance"
+    },
+    {
+      "Id": 117,
+      "Name": "SetIsItemInUse",
+      "Comment": "args: <bool>"
+    },
+    {
+      "Id": 118,
+      "Name": "SetIsMagicInUse",
+      "Comment": "args: <bool>"
+    },
+    {
+      "Id": 122,
+      "Name": "SetIsHeadTurnPossible"
+    },
+    {
+      "Id": 123,
+      "Name": "OpenMenuWhenUsingItem"
+    },
+    {
+      "Id": 124,
+      "Name": "OpenMenuWhenUsingMagic",
+      "Comment": "args: <action arm index>"
+    },
+    {
+      "Id": 125,
+      "Name": "BlowDamageTurn"
+    },
+    {
+      "Id": 126,
+      "Name": "SetDeathStay",
+      "Comment": "args: <bool> # TRUE, FALSE"
+    },
+    {
+      "Id": 129,
+      "Name": "DisallowAdditiveTurning",
+      "Comment": "args: <bool>"
+    },
+    {
+      "Id": 132,
+      "Name": "WhiffPossibility"
+    },
+    {
+      "Id": 133,
+      "Name": "SetLadderActionState",
+      "Comment": "args: <index>"
+    },
+    {
+      "Id": 135,
+      "Name": "ForceCancelThrowAnim"
+    },
+    {
+      "Id": 136,
+      "Name": "SetThrowState",
+      "Comment": "args: <index> # ENUM: THROW_TYPE"
+    },
+    {
+      "Id": 138,
+      "Name": "SetIsEventActionPossible",
+      "Comment": "args: <bool>"
+    },
+    {
+      "Id": 139,
+      "Name": "RequestThrowAnimInterrupt"
+    },
+    {
+      "Id": 140,
+      "Name": "SetHandStateOfLadder"
+    },
+    {
+      "Id": 141,
+      "Name": "SetDamageAnimType",
+      "Comment": "args: <index> # ENUM: DAMAGE_FLAG"
+    },
+    {
+      "Id": 142,
+      "Name": "DownwardSlideTurn",
+      "Comment": "args: <index>"
+    },
+    {
+      "Id": 143,
+      "Name": "InterruptAttack"
+    },
+    {
+      "Id": 145,
+      "Name": "ClearSlopeInfo"
+    },
+    {
+      "Id": 147,
+      "Name": "SetCanChangeEquipmentOn"
+    },
+    {
+      "Id": 148,
+      "Name": "SetHavokVariable",
+      "Comment": "args: <string>, <value>"
+    },
+    {
+      "Id": 1001,
+      "Name": "ChangeStamina",
+      "Comment": "args: <value> # ENUM: STAMINA_REDUCE"
+    },
+    {
+      "Id": 1100,
+      "Name": "SyncAtInit_Active"
+    },
+    {
+      "Id": 1101,
+      "Name": "SyncAtInit_Passive"
+    },
+    {
+      "Id": 2001,
+      "Name": "SetMovementScaleMult",
+      "Comment": "args: <value>"
+    },
+    {
+      "Id": 2002,
+      "Name": "AddSpEffect",
+      "Comment": "args: <id>"
+    },
+    {
+      "Id": 2004,
+      "Name": "SetTurnSpeed",
+      "Comment": "args: <degrees>"
+    },
+    {
+      "Id": 2005,
+      "Name": "SetCeremonyState"
+    },
+    {
+      "Id": 2006,
+      "Name": "SetDamageMotionBlendRatio",
+      "Comment": "args: <value>"
+    },
+    {
+      "Id": 2007,
+      "Name": "SetForceTurnTarget"
+    },
+    {
+      "Id": 2008,
+      "Name": "ForceTurn"
+    },
+    {
+      "Id": 2011,
+      "Name": "SetWeaponCancelType",
+      "Comment": "args: <index>"
+    },
+    {
+      "Id": 9000,
+      "Name": "DebugLogOutput"
+    },
+    {
+      "Id": 9100,
+      "Name": "Wait"
+    },
+    {
+      "Id": 9101,
+      "Name": "ResetInputQueue"
+    },
+    {
+      "Id": 9102,
+      "Name": "SetIsEventAnim"
+    },
+    {
+      "Id": 9103,
+      "Name": "SetAIAttackState",
+      "Comment": "args: <index>"
+    },
+    {
+      "Id": 9104,
+      "Name": "SetIsTurnAnimInProgress"
+    },
+    {
+      "Id": 9105,
+      "Name": "SetTurnAnimCorrectionRate",
+      "Comment": "args: <degrees>"
+    }
+  ]
+}
