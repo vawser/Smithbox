@@ -31,7 +31,7 @@ Smithbox reads the game's files directly, so you don't need to unpack the game f
 
 **Looks and sound**
 - **Material Editor**: how surfaces look, such as metal, cloth or skin.
-- **Texture Viewer**: view and export the game's images.
+- **Texture Editor**: view and export the game's images, or edit GFX files.
 - **FX Editor**: visual effects such as fire, magic and sparks.
 - **Sound Editor**: listen to and export the game's sounds.
 
