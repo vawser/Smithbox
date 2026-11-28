@@ -27,6 +27,11 @@ public class HavokScriptView
 
     private string FunctionFilter = "";
 
+    // Check: run in the background on the shown script (HavokScriptCheck); the result is for CheckedScript only
+    private HavokScript CheckedScript;
+    private Task<HavokScriptCheck.Result> CheckTask;
+    private HavokScriptCheck.Result CheckResult;
+
     /// <summary>Set by a jump, so the window is brought to the front</summary>
     public bool FocusRequested;
 
@@ -90,7 +95,84 @@ public class HavokScriptView
             return;
         }
 
+        DisplayCheck();
         DisplayLines();
+    }
+
+    private void StartCheck(List<HavokScript> scripts)
+    {
+        var script = Script;
+        var text = string.Join("\n", script.Lines);
+
+        // The character's other scripts load with it in game: run first, so the names they define are there
+        var companions = scripts
+            .Where(s => !ReferenceEquals(s, script) && s.IsReady && s.Error == null)
+            .Select(s => (s.Name, string.Join("\n", s.Lines)))
+            .ToList();
+
+        CheckedScript = script;
+        CheckResult = null;
+        CheckTask = Task.Run(() => HavokScriptCheck.Run(text, script.Name, companions));
+    }
+
+    /// <summary>The check's result for the shown script: passed, or each problem with a jump to its line</summary>
+    private void DisplayCheck()
+    {
+        if (CheckTask is { IsCompleted: true } && CheckResult == null)
+            CheckResult = CheckTask.IsFaulted ? null : CheckTask.Result;
+
+        if (!ReferenceEquals(CheckedScript, Script))
+            return;
+
+        if (CheckTask is { IsCompleted: false })
+        {
+            ImGui.TextDisabled(LOC.Get("HAVOK_Script_Checking_Name", Script.Name));
+            return;
+        }
+
+        var result = CheckResult;
+
+        if (result == null)
+            return;
+
+        var lineHeight = ImGui.GetTextLineHeightWithSpacing();
+        var rows = 1 + Math.Min(result.Problems.Count, 6);
+        ImGui.BeginChild("havokScriptCheck", new System.Numerics.Vector2(0, rows * lineHeight + ImGui.GetStyle().WindowPadding.Y * 2), ImGuiChildFlags.Borders);
+
+        var errors = result.Problems.Count(p => p.Severity == HavokScriptCheck.Severity.Error);
+        var warnings = result.Problems.Count - errors;
+
+        if (errors == 0)
+        {
+            ImGui.TextColored(UI.Current.ImGui_Benefit_Text_Color, LOC.Get("HAVOK_Script_Check_Passed", result.Functions, result.Names, result.Time.TotalSeconds.ToString("0.00")));
+        }
+        else
+        {
+            ImGui.TextColored(UI.Current.ImGui_Invalid_Text_Color, LOC.Get("HAVOK_Script_Check_Failed", errors, warnings));
+        }
+
+        GUI.Tooltip(LOC.Get("HAVOK_Script_Check_Limits_TT"));
+
+        ImGui.SameLine();
+        if (ImGui.SmallButton($"{LOC.Get("HAVOK_Script_Check_Close")}##scriptCheckClose"))
+        {
+            CheckedScript = null;
+            CheckResult = null;
+        }
+
+        for (var i = 0; i < result.Problems.Count; i++)
+        {
+            var p = result.Problems[i];
+            var colour = p.Severity == HavokScriptCheck.Severity.Error ? UI.Current.ImGui_Invalid_Text_Color : UI.Current.ImGui_ModifiedFilter_Text;
+            var text = p.Line > 0 ? LOC.Get("HAVOK_Script_Check_At_Line", p.Line, p.Message) : p.Message;
+
+            ImGui.PushStyleColor(ImGuiCol.Text, colour);
+            if (ImGui.Selectable($"{text}##scriptCheckProblem{i}") && p.Line > 0 && p.Line <= Script.Lines.Length)
+                ShowLine(Script, p.Line - 1);
+            ImGui.PopStyleColor();
+        }
+
+        ImGui.EndChild();
     }
 
     /// <summary>False when Reload dropped the scripts this frame</summary>
@@ -159,6 +241,15 @@ public class HavokScriptView
             return false;
         }
         GUI.Tooltip(LOC.Get("HAVOK_Script_Annotate_TT"));
+
+        // Check: load and run the script's top level, as the game does when it loads it
+        ImGui.SameLine();
+        var checking = CheckTask != null && !CheckTask.IsCompleted;
+        ImGui.BeginDisabled(checking || !Script.IsReady || Script.Error != null);
+        if (ImGui.SmallButton($"{LOC.Get(checking ? "HAVOK_Script_Checking" : "HAVOK_Script_Check")}##scriptCheck"))
+            StartCheck(scripts);
+        ImGui.EndDisabled();
+        GUI.Tooltip(LOC.Get("HAVOK_Script_Check_TT"));
 
         if (Script.IsReady && Script.Error == null)
         {

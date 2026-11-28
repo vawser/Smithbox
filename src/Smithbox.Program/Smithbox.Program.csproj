@@ -106,6 +106,8 @@
     <PackageReference Include="Hexa.NET.ImNodes" Version="2.2.7" />
     <PackageReference Include="Hexa.NET.ImPlot" Version="2.2.7" />
     <PackageReference Include="Iced" Version="1.21.0" />
+    <!-- Lua runtime for the Behavior Editor's action script check (HavokScriptCheck) -->
+    <PackageReference Include="MoonSharp" Version="2.0.0" />
   </ItemGroup>
 
   <ItemGroup>
