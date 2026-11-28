@@ -34,7 +34,7 @@ public class Memory
     public static IntPtr AttachProc(string procName)
     {
         IntPtr ZeroRt = new(0);
-        Process[] processes = Process.GetProcessesByName(procName);
+        Process[] processes = StudioCore.Platforms.PlatformServices.FindGameProcesses(procName);
         if (processes.Length > 0)
         {
             Process Process = processes[0];

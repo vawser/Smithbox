@@ -17,10 +17,9 @@
   </PropertyGroup>
 
   <!--
-    RuntimeIdentifier is NOT inferred from the Configuration name.
-    Without this, $(RuntimeIdentifier) is empty, the bin paths below
-    resolve to the wrong (non-RID) folder, the file globs match
-    nothing, and the Copy tasks silently no-op with no error.
+    RuntimeIdentifier is NOT inferred from the Configuration name, so each configuration sets one; the apps are built
+    for it. A port picks another from the command line, which overrides these (e.g. Apple silicon:
+    dotnet build Smithbox.Release -c Release-osx -p:RuntimeIdentifier=osx-arm64). See PORTING.md.
   -->
   <PropertyGroup Condition="'$(Configuration)'=='Release-win' Or '$(Configuration)'=='Debug-win'">
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>

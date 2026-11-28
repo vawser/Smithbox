@@ -17,7 +17,7 @@ public class AOBReader
     {
         try
         {
-            Process[] processesByName = Process.GetProcessesByName(processName);
+            Process[] processesByName = StudioCore.Platforms.PlatformServices.FindGameProcesses(processName);
             if (processesByName.Length == 0)
             {
                 Smithbox.LogError(this, LOC.Get("MEM_No_Process_Found", processName));

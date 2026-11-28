@@ -34,6 +34,10 @@
     <ProjectReference Include="..\SoulsFormats\SoulsFormats\Andre.SoulsFormats.csproj" />
     <ProjectReference Include="..\Andre.Core\Andre.Core.csproj" />
     <None Remove="bhd5_decrypt_rust.dll" />
+  </ItemGroup>
+
+  <!-- The native BHD decryptor is a Windows DLL and is only used on Windows (BinderArchive falls back to managed code) -->
+  <ItemGroup Condition="$(Configuration.EndsWith('-win')) Or !$(Configuration.Contains('-'))">
     <AdditionalFiles Include="bhd5_decrypt_rust.dll">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </AdditionalFiles>

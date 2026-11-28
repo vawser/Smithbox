@@ -376,7 +376,7 @@ public class ItemGib
     private void GiveItems(GameOffsetsEntry offsets, GameOffsetBaseEntry itemGiveBase, List<ItemGiveEntry> items)
     {
         var name = offsets.exeName.Replace(".exe", "");
-        var process = Process.GetProcessesByName(name).FirstOrDefault();
+        var process = StudioCore.Platforms.PlatformServices.FindGameProcesses(name).FirstOrDefault();
         if (process == null)
         {
             Smithbox.LogError(this, LOC.Get("PARAM_Tools_Memory_No_Game_Process", offsets.exeName), LogPriority.High);

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace SoulsFormats;
 
@@ -11,68 +12,80 @@ public class Oodle
         public NoOodleFoundException(string message) : base(message) { }
     }
 
+    // Logical library names for the Oodle26/28/29 DllImports. The resolver below maps each to the file this OS uses,
+    // so one build works on every platform (no #if per OS).
+    internal const string Lib6 = "oo2core_6";
+    internal const string Lib8 = "oo2core_8";
+    internal const string Lib9 = "oo2core_9";
+
+    /// <summary>The Oodle library file for a version (6, 8 or 9) on the running OS, as the games ship it</summary>
+    public static string LibraryFileName(int version)
+    {
+        if (OperatingSystem.IsWindows())
+            return $"oo2core_{version}_win64.dll";
+
+        if (OperatingSystem.IsMacOS())
+            return $"liboo2coremac64.2.{version}.dylib";
+
+        return $"liboo2corelinux64.so.{version}";
+    }
+
+    private static int _resolverRegistered;
+
+    /// <summary>
+    /// Maps the logical names to this OS's file, loading it from the program folder first (where OodleSetup copies it;
+    /// in a release the SoulsFormats assembly itself sits in Libs) and then by the normal search. Called from the
+    /// Oodle26/28/29 static constructors, so it is in place before their first P/Invoke. Once per assembly.
+    /// </summary>
+    internal static void RegisterResolver()
+    {
+        if (Interlocked.Exchange(ref _resolverRegistered, 1) == 1)
+            return;
+
+        NativeLibrary.SetDllImportResolver(typeof(Oodle).Assembly, (libraryName, assembly, searchPath) =>
+        {
+            int version = libraryName switch { Lib6 => 6, Lib8 => 8, Lib9 => 9, _ => 0 };
+            if (version == 0)
+                return IntPtr.Zero; // not Oodle: default probing
+
+            var fileName = LibraryFileName(version);
+
+            if (NativeLibrary.TryLoad(Path.Join(AppContext.BaseDirectory, fileName), out var handle))
+                return handle;
+
+            return NativeLibrary.TryLoad(fileName, assembly, searchPath, out handle) ? handle : IntPtr.Zero;
+        });
+    }
+
     static bool Oodle6Exists = false;
     static bool Oodle8Exists = false;
     static bool Oodle9Exists = false;
 
+    private static bool OodleFileExists(int version) =>
+        Path.Exists(Path.Join(AppContext.BaseDirectory, LibraryFileName(version)));
+
     private static bool CanUseOodle6()
     {
-        if (Oodle6Exists)
-        {
-            return true;
-        }
-#if WINDOWS
-        if (Path.Exists(Path.Join(AppContext.BaseDirectory, "oo2core_6_win64.dll")))
-#elif OSX
-        if (Path.Exists(Path.Join(AppContext.BaseDirectory, "liboo2coremac64.2.6.dylib")))
-#elif LINUX
-        if (Path.Exists(Path.Join(AppContext.BaseDirectory, "liboo2corelinux64.so.6")))
-#endif
-        {
+        if (!Oodle6Exists && OodleFileExists(6))
             Oodle6Exists = true;
-            return true;
-        }
-        return false;
+
+        return Oodle6Exists;
     }
 
     private static bool CanUseOodle8()
     {
-        if (Oodle8Exists)
-        {
-            return true;
-        }
-#if WINDOWS
-        if (Path.Exists(Path.Join(AppContext.BaseDirectory, "oo2core_8_win64.dll")))
-#elif OSX
-        if (Path.Exists(Path.Join(AppContext.BaseDirectory, "liboo2coremac64.2.8.dylib")))
-#elif LINUX
-        if (Path.Exists(Path.Join(AppContext.BaseDirectory, "liboo2corelinux64.so.8")))
-#endif
-        {
+        if (!Oodle8Exists && OodleFileExists(8))
             Oodle8Exists = true;
-            return true;
-        }
-        return false;
+
+        return Oodle8Exists;
     }
 
     private static bool CanUseOodle9()
     {
-        if (Oodle9Exists)
-        {
-            return true;
-        }
-#if WINDOWS
-        if (Path.Exists(Path.Join(AppContext.BaseDirectory, "oo2core_9_win64.dll")))
-#elif OSX
-        if (Path.Exists(Path.Join(AppContext.BaseDirectory, "liboo2coremac64.2.9.dylib")))
-#elif LINUX
-        if (Path.Exists(Path.Join(AppContext.BaseDirectory, "liboo2corelinux64.so.9")))
-#endif
-        {
+        if (!Oodle9Exists && OodleFileExists(9))
             Oodle9Exists = true;
-            return true;
-        }
-        return false;
+
+        return Oodle9Exists;
     }
 
     /// <summary>
@@ -118,19 +131,9 @@ public class Oodle
             if (CanUseOodle9())
                 return new Oodle29();
         }
-#if WINDOWS
         throw new NoOodleFoundException($"Could not find a supported version of oo2core. "
             + $"Oodle is not distributed with Smithbox. Load a Sekiro, Elden Ring, Armored Core VI or Nightreign project so it is copied from the game folder, "
-            + $"or copy oo2core_6_win64.dll, oo2core_8_win64.dll or oo2core_9_win64.dll from one of those game folders into the Smithbox program directory");
-#elif OSX
-        throw new NoOodleFoundException($"Could not find a supported version of oo2core. "
-            + $"Oodle is not distributed with Smithbox. Load a Sekiro, Elden Ring, Armored Core VI or Nightreign project so it is copied from the game folder, "
-            + $"or copy liboo2coremac64.2.6.dylib, liboo2coremac64.2.8.dylib or liboo2coremac64.2.9.dylib from one of those game folders into the Smithbox program directory");
-#elif LINUX
-        throw new NoOodleFoundException($"Could not find a supported version of oo2core. "
-            + $"Oodle is not distributed with Smithbox. Load a Sekiro, Elden Ring, Armored Core VI or Nightreign project so it is copied from the game folder, "
-            + $"or copy liboo2corelinux64.so.6, liboo2corelinux64.so.8 or liboo2corelinux64.so.9 from one of those game folders into the Smithbox program directory");
-#endif
+            + $"or copy {LibraryFileName(6)}, {LibraryFileName(8)} or {LibraryFileName(9)} from one of those game folders into the Smithbox program directory");
     }
 
     [StructLayout(LayoutKind.Sequential)]

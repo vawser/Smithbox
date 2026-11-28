@@ -333,6 +333,10 @@ public static unsafe class TextureEncoder
 
         GpuTried = true;
 
+        // Direct3D 11 is Windows-only: elsewhere the CPU encoder is used (GpuDevice stays null)
+        if (!StudioCore.Platforms.PlatformServices.Current.Features.GpuTextureEncoding)
+            return null;
+
         try
         {
             var hr = Vortice.Direct3D11.D3D11.D3D11CreateDevice(null, Vortice.Direct3D.DriverType.Hardware,

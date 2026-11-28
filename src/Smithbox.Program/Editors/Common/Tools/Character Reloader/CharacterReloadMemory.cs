@@ -88,7 +88,7 @@ public static class CharacterReloadMemory
             CloseHandle();
         }
 
-        var processes = System.Diagnostics.Process.GetProcessesByName(procName);
+        var processes = StudioCore.Platforms.PlatformServices.FindGameProcesses(procName);
         if (processes.Length == 0)
             return false;
 

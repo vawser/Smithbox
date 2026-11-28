@@ -77,7 +77,7 @@ public class ScaleformReloader
     {
         foreach (var exe in offsets.Select(o => o.ExeName).Distinct(StringComparer.OrdinalIgnoreCase))
         {
-            var running = System.Diagnostics.Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exe)).FirstOrDefault();
+            var running = StudioCore.Platforms.PlatformServices.FindGameProcesses(Path.GetFileNameWithoutExtension(exe)).FirstOrDefault();
             if (running == null)
                 continue;
 

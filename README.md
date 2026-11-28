@@ -50,6 +50,8 @@ If Smithbox closes straight away or your graphics card is old, start **Smithbox.
 * Intel graphics don't work well at the moment. You'll need an NVIDIA or AMD card for the 3D view.
 * 4 GB of video memory (8 GB recommended) to edit maps in Dark Souls 3, Bloodborne, Sekiro or Elden Ring, as their maps are large.
 
+Smithbox is released for Windows only. If you'd like to maintain a Linux or macOS version, see [PORTING.md](PORTING.md).
+
 ## Links
 Smithbox is a fork of [DSMapStudio](https://github.com/soulsmods/DSMapStudio).
 

@@ -5,8 +5,8 @@
       "Text": "Couldn't open {0}."
     },
     {
-      "Key": "PLATFORM_Feature_Unavailable",
-      "Text": "This feature isn't available on {0}."
+      "Key": "PLATFORM_GameMemory_Unavailable",
+      "Text": "Reloading changes into a running game isn't available on {0}."
     },
     {
       "Key": "PLATFORM_Oodle_Missing",

@@ -11,6 +11,14 @@
     <None Update="Licenses\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- Which OS this build is for, from the configuration name (Release-win, Release-linux, ...; plain Debug/Release is Windows) -->
+  <PropertyGroup>
+    <SmithboxTargetOs Condition="$(Configuration.EndsWith('-linux'))">linux</SmithboxTargetOs>
+    <SmithboxTargetOs Condition="$(Configuration.EndsWith('-osx'))">osx</SmithboxTargetOs>
+    <SmithboxTargetOs Condition="'$(SmithboxTargetOs)'==''">win</SmithboxTargetOs>
+  </PropertyGroup>
+
+  <!-- Every platform -->
   <ItemGroup>
     <Content Include="imgui.ini">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -18,10 +26,15 @@
     <Content Include="imgui.default">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="SDL2.dll">
+    <!-- Managed assembly -->
+    <Content Include="Veldrid.ImGui.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Veldrid.ImGui.dll">
+  </ItemGroup>
+
+  <!-- Windows native libraries: copied only into Windows builds -->
+  <ItemGroup Condition="'$(SmithboxTargetOs)'=='win'">
+    <Content Include="SDL2.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="libveldrid-spirv.dll">
@@ -34,6 +47,28 @@
     <Content Include="vgmstream\**">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+
+  <!--
+    Linux and macOS native libraries, supplied by a port (see PORTING.md and Native/README.md). Whatever is in
+    Native/linux-x64 or Native/osx is copied to the top of the output, keeping subfolders
+    (Native/linux-x64/vgmstream/vgmstream-cli lands in vgmstream/). The README files stay behind.
+  -->
+  <ItemGroup Condition="'$(SmithboxTargetOs)'=='linux'">
+    <Content Include="Native\linux-x64\**" Exclude="Native\**\README.md">
+      <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup Condition="'$(SmithboxTargetOs)'=='osx'">
+    <Content Include="Native\osx\**" Exclude="Native\**\README.md">
+      <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Native\**" />
   </ItemGroup>
 
   <PropertyGroup Condition="$(Configuration.StartsWith('Debug'))">

@@ -122,7 +122,7 @@ public class GameLink : IGameProcess
             return false;
         }
 
-        var processes = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(ExeName));
+        var processes = StudioCore.Platforms.PlatformServices.FindGameProcesses(Path.GetFileNameWithoutExtension(ExeName));
         if (processes.Length == 0)
         {
             State = LinkState.NotRunning;

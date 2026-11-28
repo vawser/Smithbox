@@ -25,7 +25,7 @@ jobs:
         with:
           submodules: false
 
-      # net10.0 for the apps; Smithbox.Data is net9.0 and the Veldrid projects net8.0
+      # net10.0 for the apps and Smithbox.Data; the Veldrid projects are net8.0
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
@@ -64,3 +64,45 @@ jobs:
           name: "Smithbox-SHA${{ github.sha }}"
           path: Smithbox.Release/Output
           retention-days: 30
+
+  # Linux and macOS aren't supported releases, but they should keep compiling so a port can follow main (PORTING.md).
+  # Compile only: no tests, no artifacts. Informational: a failure shows on the job without failing the run.
+  portability:
+    name: "Compile (${{ matrix.name }})"
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-latest
+            configuration: Release-linux
+          - name: macOS
+            os: macos-latest
+            configuration: Release-osx
+    env:
+      NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: false
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+          cache: false
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v5.0.1
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            nuget-${{ runner.os }}-
+
+      # Smithbox.Developer references Smithbox.Program and Smithbox.Data, so this compiles all shared code
+      - name: Build
+        run: dotnet build src/Smithbox.Developer/Smithbox.Developer.csproj --configuration ${{ matrix.configuration }}

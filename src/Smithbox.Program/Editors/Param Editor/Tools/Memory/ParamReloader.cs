@@ -168,10 +168,10 @@ public class ParamReloader
                     return;
                 }
 
-                Process[] processArray = Process.GetProcessesByName(offsets.exeName);
+                Process[] processArray = StudioCore.Platforms.PlatformServices.FindGameProcesses(offsets.exeName);
                 if (!processArray.Any())
                 {
-                    processArray = Process.GetProcessesByName(offsets.exeName.Replace(".exe", ""));
+                    processArray = StudioCore.Platforms.PlatformServices.FindGameProcesses(offsets.exeName.Replace(".exe", ""));
                 }
 
                 if (processArray.Any())
