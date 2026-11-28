@@ -76,6 +76,7 @@ public class EmevdMergeSource : IDisposable
     {
         if (OwnsFileSystem)
             FileSystem?.Dispose();
+        GC.SuppressFinalize(this);
     }
 
     public static EmevdMergeSource Failed(EmevdMergeSourceType type, string name, string code, string detail = null) =>

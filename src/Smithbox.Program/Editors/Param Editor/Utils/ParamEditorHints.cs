@@ -6,7 +6,7 @@ namespace StudioCore.Editors.ParamEditor;
 
 public static class ParamEditorHints
 {
-    public static string SearchBarHint =
+    public static readonly string SearchBarHint =
         @"For help with regex or examples, consult the main help menu.
 This searchbar utilise Regex, and words surrounded by ! in commands indicate that a Regex expression may be used instead of plain text.
 All other words in capitals are parameters for the given command.

@@ -79,6 +79,7 @@ public class EsdMergeSource : IDisposable
     {
         if (OwnsFileSystem)
             FileSystem?.Dispose();
+        GC.SuppressFinalize(this);
     }
 
     public static EsdMergeSource Failed(EsdMergeSourceType type, string name, string code, string detail = null) =>

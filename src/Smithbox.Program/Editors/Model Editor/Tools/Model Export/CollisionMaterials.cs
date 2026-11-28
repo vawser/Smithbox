@@ -6,7 +6,7 @@ namespace StudioCore.Editors.ModelEditor;
 
 public static class ColMatConfig
 {
-    public static Dictionary<int, string> DS3_MatNames = new()
+    public static readonly Dictionary<int, string> DS3_MatNames = new()
     {
         { 0, "Dummy" },
         { 1, "Cobblestone" },
@@ -42,7 +42,7 @@ public static class ColMatConfig
         { 31, "GodGraveNet" }
     };
 
-    public static Dictionary<int, string> DS3_MatProperties = new()
+    public static readonly Dictionary<int, string> DS3_MatProperties = new()
     {
         { 100, "Safe1" },
         { 200, "Safe2" },
@@ -51,7 +51,7 @@ public static class ColMatConfig
         { 500, "Slide2" },
     };
 
-    public static Dictionary<int, string> ER_MatNames = new()
+    public static readonly Dictionary<int, string> ER_MatNames = new()
     {
         { 0, "None" },
         { 1, "Stock" },
@@ -105,7 +105,7 @@ public static class ColMatConfig
         { 49, "LakeofRot" }
     };
 
-    public static Dictionary<int, string> ER_MatProperties = new()
+    public static readonly Dictionary<int, string> ER_MatProperties = new()
     {
         { 100, "Safe1" },
         { 200, "Safe2" },

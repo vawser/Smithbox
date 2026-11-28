@@ -240,8 +240,10 @@ dotnet_naming_style.begins_with_i.capitalization = pascal_case
 # Async: a blocking call (.Wait(), .Result, sync I/O) inside an async method, where an async overload exists
 dotnet_diagnostic.CA1849.severity = warning
 
-# Shared state: public or protected static fields that aren't readonly or const
-dotnet_diagnostic.CA2211.severity = warning
+# Shared state: public or protected static fields that aren't readonly or const. An IDE suggestion since 2026-11-28:
+# every field that is never reassigned was made readonly (125); the rest are deliberate shared state, many of them
+# ImGui dock classes that must be passed by ref (Interface/GUI.cs). New code should still prefer readonly.
+dotnet_diagnostic.CA2211.severity = suggestion
 
 # Disposal: a type owning a disposable field without being IDisposable, a disposable field never disposed,
 # and Dispose() not calling GC.SuppressFinalize
@@ -253,3 +255,21 @@ dotnet_diagnostic.CA1816.severity = warning
 # constructed with the parameter name and message swapped, or an unknown parameter name
 dotnet_diagnostic.CA1065.severity = warning
 dotnet_diagnostic.CA2208.severity = warning
+
+# Where the disposal rules can't see how lifetimes work, they are IDE suggestions instead of build warnings
+# (reviewed 2026-11-28, Claude/Documentation/Release Readiness.md B8). Everywhere else they stay warnings.
+
+# Renderer: pipelines come from StaticResourceCache (shared, must not be disposed per proxy), and GPU buffers are
+# released by UnregisterAndRelease / DestroyRenderables through SceneRenderer.DisposeAfterFramesInFlight, not Dispose()
+[src/Smithbox.Program/Renderer/**.cs]
+dotnet_diagnostic.CA1001.severity = suggestion
+dotnet_diagnostic.CA2213.severity = suggestion
+
+# Editors: views, screens, tools and query runs live as long as their editor or the app and own cancellation tokens
+# (no OS resources without a timer) or viewport objects released with the editor
+[src/Smithbox.Program/Editors/**.cs]
+dotnet_diagnostic.CA1001.severity = suggestion
+
+# Editor banks: TargetFS is the project's shared file system, borrowed and disposed with the project
+[src/Smithbox.Program/Editors/**/Data/*Bank.cs]
+dotnet_diagnostic.CA2213.severity = suggestion

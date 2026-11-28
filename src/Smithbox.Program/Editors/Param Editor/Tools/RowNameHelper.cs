@@ -83,7 +83,7 @@ public static class RowNameHelper
             {
                 try
                 {
-                    var filestring = File.ReadAllText(sourceFile);
+                    var filestring = await File.ReadAllTextAsync(sourceFile);
 
                     RowNameParam item = JsonSerializer.Deserialize(filestring, ParamEditorJsonSerializerContext.Default.RowNameParam);
 
@@ -105,7 +105,7 @@ public static class RowNameHelper
             {
                 try
                 {
-                    var filestring = File.ReadAllText(file);
+                    var filestring = await File.ReadAllTextAsync(file);
 
                     RowNameParam item = JsonSerializer.Deserialize(filestring, ParamEditorJsonSerializerContext.Default.RowNameParam);
 
@@ -302,7 +302,7 @@ public static class RowNameHelper
                 };
                 var json = JsonSerializer.Serialize(paramEntry, typeof(RowNameParam), options);
 
-                File.WriteAllText(fullPath, json);
+                await File.WriteAllTextAsync(fullPath, json);
 
                 Smithbox.Log(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Exported_Names", fullPath));
             }
@@ -341,7 +341,7 @@ public static class RowNameHelper
                     }
                 }
 
-                File.WriteAllText(fullPath, textOuput);
+                await File.WriteAllTextAsync(fullPath, textOuput);
             }
         }
 
@@ -578,7 +578,7 @@ public static class RowNameHelper
 
         try
         {
-            var filestring = File.ReadAllText(sourceFilepath);
+            var filestring = await File.ReadAllTextAsync(sourceFilepath);
 
             var entries = filestring.Split("\n");
             var mapping = new Dictionary<int, string>();
@@ -673,7 +673,7 @@ public static class RowNameHelper
                 {
                     var param = project.Handler.ParamData.PrimaryBank.Params[filename];
 
-                    var lines = File.ReadLines(file);
+                    var lines = await File.ReadAllLinesAsync(file);
                     Dictionary<int, string> nameDict = lines
                         .Select((value, index) => new { index, value })
                         .ToDictionary(x => x.index, x => x.value);

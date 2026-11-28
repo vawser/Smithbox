@@ -651,6 +651,7 @@ public sealed class LuaTimeAct : IDisposable
 
     // Who the effects were collected for (the character, what it animates with, and the effect filters)
     private (LuaCharacter? Character, string? Animations, bool Tae, bool Bullets, bool Hits) CollectedFor;
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2213", Justification = "An iterator over in-memory effects (no resources); dropped by setting it to null")]
     private IEnumerator<int>? Collector;
     private readonly HashSet<int> Collected = new();
     private int CollectedAnimations;

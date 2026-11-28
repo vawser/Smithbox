@@ -102,7 +102,7 @@ public class GparamData : IDisposable
 
         if (Path.Exists(sourcefile))
         {
-            var file = File.ReadAllText(sourcefile);
+            var file = await File.ReadAllTextAsync(sourcefile);
             try
             {
                 GparamAnnotationLanguages = JsonSerializer.Deserialize(file, GparamEditorJsonSerializerContext.Default.GparamAnnotationLanguages);
@@ -137,7 +137,7 @@ public class GparamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, GparamEditorJsonSerializerContext.Default.GparamAnnotationEntry);
@@ -172,7 +172,7 @@ public class GparamData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(sourceFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, GparamEditorJsonSerializerContext.Default.GparamEnumEntry);

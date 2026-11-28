@@ -11,7 +11,7 @@ namespace StudioCore.Developer;
 
 public static class IconLayouts
 {
-    public static string BuildFolder = "";
+    public static readonly string BuildFolder = "";
 
     public static void Apply()
     {

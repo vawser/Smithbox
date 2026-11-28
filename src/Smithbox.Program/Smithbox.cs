@@ -21,6 +21,7 @@ using Thread = System.Threading.Thread;
 
 namespace StudioCore;
 
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1001", Justification = "The application object: its context and loggers live until the process exits (Exit/CrashShutdown release the context)")]
 public class Smithbox
 {
     public static Smithbox Instance { get; set; }

@@ -31,6 +31,7 @@ public sealed class AnimationRetargetProject : IDisposable
     public ProjectType Game => Descriptor.ProjectType;
 
     // Borrowed, not owned: the open project's own, or the one of <see cref="Opened" /> (disposed with it)
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2213", Justification = "Borrowed: the open project's file system, or Opened's, which Dispose releases")]
     public VirtualFileSystem FS = EmptyVirtualFileSystem.Instance;
 
     /// <summary>The characters with an anibnd, by id</summary>
@@ -203,6 +204,7 @@ public sealed class AnimationRetargetProject : IDisposable
 public sealed class AnimationRetargetCharacter : IDisposable
 {
     // Shared by the project's characters; the Retarget tool disposes it
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2213", Justification = "Shared by the characters of one project; the Retarget tool disposes the project")]
     public AnimationRetargetProject Project = null!;
     public string Name = "";
     public AnimationPackage Package = null!;

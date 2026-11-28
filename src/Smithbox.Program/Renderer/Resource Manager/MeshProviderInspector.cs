@@ -8,7 +8,7 @@ namespace StudioCore.Renderer;
 
 public static class MeshProviderInspector
 {
-    public static Dictionary<int, MeshProviderContext> Providers = new();
+    public static readonly Dictionary<int, MeshProviderContext> Providers = new();
 
     public static void Add(string virtPath, MeshProvider provider)
     {

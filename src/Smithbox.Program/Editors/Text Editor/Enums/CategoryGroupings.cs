@@ -4,13 +4,13 @@ namespace StudioCore.Editors.TextEditor;
 
 public static class CategoryGroupings
 {
-    public static List<TextContainerCategory> DES_Languages = new()
+    public static readonly List<TextContainerCategory> DES_Languages = new()
     {
         TextContainerCategory.Japanese,
         TextContainerCategory.English
     };
 
-    public static List<TextContainerCategory> DS1_Languages = new()
+    public static readonly List<TextContainerCategory> DS1_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -24,7 +24,7 @@ public static class CategoryGroupings
         TextContainerCategory.TraditionalChinese
     };
 
-    public static List<TextContainerCategory> DS1R_Languages = new()
+    public static readonly List<TextContainerCategory> DS1R_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -41,7 +41,7 @@ public static class CategoryGroupings
         TextContainerCategory.SimplifiedChinese
     };
 
-    public static List<TextContainerCategory> DS2_Languages = new()
+    public static readonly List<TextContainerCategory> DS2_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -57,7 +57,7 @@ public static class CategoryGroupings
         TextContainerCategory.Portuguese,
     };
 
-    public static List<TextContainerCategory> BB_Languages = new()
+    public static readonly List<TextContainerCategory> BB_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -82,7 +82,7 @@ public static class CategoryGroupings
         TextContainerCategory.Turkish
     };
 
-    public static List<TextContainerCategory> DS3_Languages = new()
+    public static readonly List<TextContainerCategory> DS3_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -100,7 +100,7 @@ public static class CategoryGroupings
     };
 
 
-    public static List<TextContainerCategory> SDT_Languages = new()
+    public static readonly List<TextContainerCategory> SDT_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -118,7 +118,7 @@ public static class CategoryGroupings
         TextContainerCategory.Portuguese,
     };
 
-    public static List<TextContainerCategory> ER_Languages = new()
+    public static readonly List<TextContainerCategory> ER_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -137,7 +137,7 @@ public static class CategoryGroupings
         TextContainerCategory.Arabic,
     };
 
-    public static List<TextContainerCategory> NR_Languages = new()
+    public static readonly List<TextContainerCategory> NR_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -156,7 +156,7 @@ public static class CategoryGroupings
         TextContainerCategory.PortugueseLatin,
     };
 
-    public static List<TextContainerCategory> AC6_Languages = new()
+    public static readonly List<TextContainerCategory> AC6_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -175,7 +175,7 @@ public static class CategoryGroupings
         TextContainerCategory.Arabic,
     };
 
-    public static List<TextContainerCategory> DB_NT_Languages = new()
+    public static readonly List<TextContainerCategory> DB_NT_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -196,7 +196,7 @@ public static class CategoryGroupings
         TextContainerCategory.PortugueseLatin,
     };
 
-    public static List<TextContainerCategory> DB_Languages = new()
+    public static readonly List<TextContainerCategory> DB_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -217,7 +217,7 @@ public static class CategoryGroupings
         TextContainerCategory.PortugueseLatin,
     };
 
-    public static List<TextContainerCategory> AC4_Languages = new()
+    public static readonly List<TextContainerCategory> AC4_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.EnglishUK, // I remember seeing a UK lang in an old AC4 regulation, but I forget where...
@@ -226,7 +226,7 @@ public static class CategoryGroupings
         TextContainerCategory.Spanish
     };
 
-    public static List<TextContainerCategory> ACFA_Languages = new()
+    public static readonly List<TextContainerCategory> ACFA_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.EnglishUK, // I remember seeing a UK lang in an old AC4 regulation, but I forget where...
@@ -235,7 +235,7 @@ public static class CategoryGroupings
         TextContainerCategory.Spanish
     };
 
-    public static List<TextContainerCategory> ACV_Languages = new()
+    public static readonly List<TextContainerCategory> ACV_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -247,7 +247,7 @@ public static class CategoryGroupings
         TextContainerCategory.TraditionalChinese
     };
 
-    public static List<TextContainerCategory> ACVD_Languages = new()
+    public static readonly List<TextContainerCategory> ACVD_Languages = new()
     {
         TextContainerCategory.English,
         TextContainerCategory.French,
@@ -259,7 +259,7 @@ public static class CategoryGroupings
         TextContainerCategory.TraditionalChinese
     };
 
-    public static List<TextContainerCategory> NonLanguages = new()
+    public static readonly List<TextContainerCategory> NonLanguages = new()
     {
         TextContainerCategory.None,
         TextContainerCategory.Common,

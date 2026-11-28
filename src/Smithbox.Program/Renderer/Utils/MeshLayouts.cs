@@ -95,7 +95,7 @@ public unsafe struct FlverLayoutMinimal
     public fixed sbyte Normal[4];
     public fixed byte Color[4];
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("uv1", VkFormat.R16G16Sint),
         new VertexElementDescription("normal", VkFormat.R8G8B8A8Sint),
@@ -108,7 +108,7 @@ public unsafe struct FlverLayoutSky
     public Vector3 Position;
     public fixed sbyte Normal[4];
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("normal", VkFormat.R8G8B8A8Sint));
 }
@@ -123,7 +123,7 @@ public unsafe struct FlverLayout
     public fixed sbyte Bitangent[4];
     public fixed byte Color[4];
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("uv1", VkFormat.R16G16Sint),
         new VertexElementDescription("normal", VkFormat.R8G8B8A8Sint),
@@ -143,7 +143,7 @@ public unsafe struct FlverLayoutUV2
     public fixed byte Color[4];
     public fixed short Uv2[2];
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("uv1", VkFormat.R16G16Sint),
         new VertexElementDescription("normal", VkFormat.R8G8B8A8Sint),
@@ -165,7 +165,7 @@ public unsafe struct FlverLayoutUV3
     public fixed short Uv2[2];
     public fixed short Uv3[2];
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("uv1", VkFormat.R16G16Sint),
         new VertexElementDescription("normal", VkFormat.R8G8B8A8Sint),
@@ -189,7 +189,7 @@ public unsafe struct FlverLayoutUV4
     public fixed short Uv3[2];
     public fixed short Uv4[2];
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("uv1", VkFormat.R16G16Sint),
         new VertexElementDescription("normal", VkFormat.R8G8B8A8Sint),
@@ -228,7 +228,7 @@ public unsafe struct FlverLayoutDeform
     /// <summary>The bits of four half floats, which can hold anything from a phase to a model space pivot</summary>
     public fixed ushort TexCoord3[4];
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("uv1", VkFormat.R16G16Sint),
         new VertexElementDescription("normal", VkFormat.R8G8B8A8Sint),
@@ -250,7 +250,7 @@ public unsafe struct CollisionLayout
     public fixed byte Color[4];
     public fixed byte Barycentric[4];
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("normal", VkFormat.R8G8B8A8Sint),
         new VertexElementDescription("color", VkFormat.R8G8B8A8Uint),
@@ -266,7 +266,7 @@ public unsafe struct NavmeshLayout
     public fixed byte Color[4];
     public fixed byte Barycentric[4];
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("normal", VkFormat.R8G8B8A8Sint),
         new VertexElementDescription("color", VkFormat.R8G8B8A8Uint),
@@ -279,7 +279,7 @@ public unsafe struct PositionColor
     public Vector3 Position;
     public fixed byte Color[4];
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("color", VkFormat.R8G8B8A8Uint));
 }
@@ -321,7 +321,7 @@ public struct VertexPositionColorNormal
         Normal = normal;
     }
 
-    public static VertexLayoutDescription Layout = new(
+    public static readonly VertexLayoutDescription Layout = new(
         new VertexElementDescription("position", VkFormat.R32G32B32Sfloat),
         new VertexElementDescription("color", VkFormat.R8G8B8A8Uint),
         new VertexElementDescription("normal", VkFormat.R32G32B32Sfloat));

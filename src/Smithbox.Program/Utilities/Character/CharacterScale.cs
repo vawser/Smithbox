@@ -317,7 +317,7 @@ public static class CharacterScale
     };
 
     /// <summary>The Assets folder the templates are read from; null: the one beside the program (offline tools set it)</summary>
-    public static string? AssetsRoot;
+    public static readonly string? AssetsRoot;
 
     /// <summary>
     ///     The time act event fields that are distances (§4.7), by their names in each game's template, so an event ID

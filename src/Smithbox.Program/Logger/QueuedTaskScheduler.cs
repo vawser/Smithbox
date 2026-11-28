@@ -32,6 +32,7 @@ public sealed class QueuedTaskScheduler : TaskScheduler, IDisposable
     private static readonly ThreadLocal<bool> _taskProcessingThread = new();
 
     /// <summary>The collection of tasks to be executed on our custom threads.</summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2213", Justification = "The worker threads may still be draining it after Dispose; the scheduler lives as long as the app")]
     private readonly BlockingCollection<Task> _blockingTaskQueue;
 
     /// <summary>
@@ -41,6 +42,7 @@ public sealed class QueuedTaskScheduler : TaskScheduler, IDisposable
     private readonly int _concurrencyLevel;
 
     /// <summary>Cancellation token used for disposal.</summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2213", Justification = "Dispose cancels it to stop the threads, which may still be reading it; the scheduler lives as long as the app")]
     private readonly CancellationTokenSource _disposeCancellation = new();
 
     /// <summary>The queue of tasks to process when using an underlying target scheduler.</summary>

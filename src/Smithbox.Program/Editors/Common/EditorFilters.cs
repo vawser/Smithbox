@@ -11,11 +11,11 @@ namespace StudioCore.Editors.Common;
 
 public static class EditorFilters
 {
-    public static string SplitChr = "+";
-    public static string PartSplitChr = "_";
-    public static string AliasSplitChr = " ";
+    public static readonly string SplitChr = "+";
+    public static readonly string PartSplitChr = "_";
+    public static readonly string AliasSplitChr = " ";
 
-    public static string OR_Chr = "|";
+    public static readonly string OR_Chr = "|";
 
     public static Vector2 GetHeaderSize()
     {

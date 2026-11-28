@@ -312,7 +312,7 @@ public class ProjectOrchestrator : IDisposable
             {
                 try
                 {
-                    var filestring = File.ReadAllText(entry);
+                    var filestring = await File.ReadAllTextAsync(entry);
 
                     var curProjectDescriptor =
                         JsonSerializer.Deserialize(filestring, ProjectJsonSerializerContext.Default.ProjectDescriptor);

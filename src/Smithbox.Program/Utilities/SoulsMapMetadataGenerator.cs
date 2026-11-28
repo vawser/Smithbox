@@ -11,7 +11,7 @@ namespace StudioCore.Utilities;
 
 public static class SoulsMapMetadataGenerator
 {
-    public static float MCEpsilon = 0.001f;
+    public static readonly float MCEpsilon = 0.001f;
     private class RoomInfo
     {
         public int roomId = -1; //Id of the NVM itself

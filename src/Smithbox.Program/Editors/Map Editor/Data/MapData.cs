@@ -308,7 +308,7 @@ public class MapData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(projectFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.SpawnStateEntry);
@@ -332,7 +332,7 @@ public class MapData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(sourceFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.SpawnStateEntry);
@@ -366,7 +366,7 @@ public class MapData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(projectFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.AssetMaskEntry);
@@ -390,7 +390,7 @@ public class MapData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(sourceFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.AssetMaskEntry);
@@ -520,7 +520,7 @@ public class MapData : IDisposable
 
         if (File.Exists(sourcePath))
         {
-            var file = File.ReadAllText(sourcePath);
+            var file = await File.ReadAllTextAsync(sourcePath);
             try
             {
                 var speedTreeList = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.SpeedTreeList);
@@ -547,7 +547,7 @@ public class MapData : IDisposable
 
         if (File.Exists(sourcePath))
         {
-            var file = File.ReadAllText(sourcePath);
+            var file = await File.ReadAllTextAsync(sourcePath);
             try
             {
                 var grassList = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.GrassList);
@@ -614,9 +614,9 @@ public class MapData : IDisposable
             {
                 var fs = new FileStream(projectFile, FileMode.Create);
                 var data = Encoding.ASCII.GetBytes(template);
-                fs.Write(data, 0, data.Length);
-                fs.Flush();
-                fs.Dispose();
+                await fs.WriteAsync(data, 0, data.Length);
+                await fs.FlushAsync();
+                await fs.DisposeAsync();
             }
             catch (Exception ex)
             {

@@ -25,7 +25,7 @@ public static class HavokScratchpad
 
 public static class DS3_HavokVariable_Util
 {
-    public static HavokPropertyCache HavokPropertyCache = new();
+    public static readonly HavokPropertyCache HavokPropertyCache = new();
     public static void Process()
     {
         // Reads c0000.behbnd.dcx from the picked folder and writes new_c0000.behbnd.dcx beside it

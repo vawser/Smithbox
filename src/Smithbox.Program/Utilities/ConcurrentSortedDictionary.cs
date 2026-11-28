@@ -105,6 +105,7 @@ public enum SearchResult
 /// <summary>
 /// Implementation of a concurrent B+Tree. https://en.wikipedia.org/wiki/B+tree#
 /// </summary>
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1001", Justification = "The ReaderWriterLockSlim holds no OS handle unless contended waits create one; dictionaries live as long as their owners")]
 public partial class ConcurrentSortedDictionary<Key, Value> : IEnumerable<KeyValuePair<Key, Value>> where Key : IComparable<Key>
 {
     private volatile ConcurrentKTreeNode<Key, Value> _root;

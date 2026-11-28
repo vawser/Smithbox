@@ -111,7 +111,11 @@ public class GparamMergeSource : IDisposable
     /// <summary>A file system the source opened itself (a mod folder), disposed with it</summary>
     private VirtualFileSystem OwnedFileSystem { get; init; }
 
-    public void Dispose() => OwnedFileSystem?.Dispose();
+    public void Dispose()
+    {
+        OwnedFileSystem?.Dispose();
+        GC.SuppressFinalize(this);
+    }
 
     public List<GparamMergeSourceFile> Files { get; } = new();
 

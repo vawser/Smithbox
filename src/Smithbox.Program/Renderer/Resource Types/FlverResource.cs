@@ -22,8 +22,8 @@ public class FlverResource : IResource, IDisposable
     private static readonly Stack<FlverCache> FlverCaches = new();
     private static readonly object CacheLock = new();
 
-    public static Dictionary<string, FLVER2.BufferLayout> MaterialLayouts = new();
-    public static object _matLayoutLock = new();
+    public static readonly Dictionary<string, FLVER2.BufferLayout> MaterialLayouts = new();
+    public static readonly object _matLayoutLock = new();
 
     public FLVER0? FlverDeS;
     public FLVER2? Flver;
@@ -2425,7 +2425,7 @@ public class FlverResource : IResource, IDisposable
     /// Debug switch. When true, the UV range of every sub-mesh is logged as it is loaded, and sub-meshes whose
     /// UVs don't fit the packed 16 bit range are flagged.
     /// </summary>
-    public static bool ReportUVRanges = false;
+    public static readonly bool ReportUVRanges = false;
 
     /// <summary>
     /// Largest magnitude a UV can have once packed as 16 bit fixed point with 11 fractional bits.

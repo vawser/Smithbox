@@ -1129,7 +1129,11 @@ public partial class FxBank : IDisposable
 
     public void Dispose()
     {
+        // Disposing after Cancel is safe for the indexing task: it was scheduled with the token, and disposal only
+        // drops that registration
         _cancel?.Cancel();
+        _cancel?.Dispose();
+        _cancel = null;
         Entries = new();
         GC.SuppressFinalize(this);
     }

@@ -13,7 +13,7 @@ namespace StudioCore.Editors.MapEditor;
 public static class MapEditorDecorations
 {
 
-    public static List<string> DS2_ObjectInstanceParams = new List<string>
+    public static readonly List<string> DS2_ObjectInstanceParams = new List<string>
     {
         "mapobjectinstanceparam",
         "treasureboxparam"

@@ -13,7 +13,7 @@ public static class RequestFileReload
         Object
     }
 
-    public static ProjectType Type;
+    public static readonly ProjectType Type;
 
     internal static long GetReloadPtr()
     {

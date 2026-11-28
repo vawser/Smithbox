@@ -459,7 +459,13 @@ public class WorldMapTileSet : IDisposable
                                 Memory<byte> data;
 
                                 lock (ReaderLock)
+                                {
+                                    // Disposed while loading (project closed): nothing left to read
+                                    if (Reader == null)
+                                        continue;
+
                                     data = Reader.ReadFile(request.Source.File);
+                                }
 
                                 var tpf = TPF.Read(data);
 
@@ -517,6 +523,14 @@ public class WorldMapTileSet : IDisposable
             entry.Handle.Dispose();
 
         Textures.Clear();
+
+        // The reader first, under its lock (a loader may be mid-read), then the memory it reads from
+        lock (ReaderLock)
+        {
+            Reader?.Dispose();
+            Reader = null;
+        }
+
         MappedData?.Dispose();
         MappedData = null;
         GC.SuppressFinalize(this);

@@ -327,7 +327,7 @@ public class ProgramUpdater
             if (!Directory.Exists(destinationFolder))
                 Directory.CreateDirectory(destinationFolder);
 
-            using (var archive = ZipFile.OpenRead(tempZipPath))
+            await using (var archive = await ZipFile.OpenReadAsync(tempZipPath))
             {
                 var totalEntries = archive.Entries.Count;
                 var processed = 0;
@@ -351,7 +351,7 @@ public class ProgramUpdater
                     else
                     {
                         Directory.CreateDirectory(Path.GetDirectoryName(destPath)!);
-                        entry.ExtractToFile(destPath, overwrite: true);
+                        await entry.ExtractToFileAsync(destPath, overwrite: true);
                     }
 
                     processed++;

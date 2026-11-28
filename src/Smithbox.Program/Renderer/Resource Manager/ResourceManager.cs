@@ -15,7 +15,7 @@ namespace StudioCore.Renderer;
 /// </summary>
 public static class ResourceManager
 {
-    public static Smithbox BaseEditor;
+    public static readonly Smithbox BaseEditor;
 
     public static QueuedTaskScheduler JobScheduler = new(4, "JobMaster");
     public static readonly TaskFactory JobTaskFactory = new(JobScheduler);

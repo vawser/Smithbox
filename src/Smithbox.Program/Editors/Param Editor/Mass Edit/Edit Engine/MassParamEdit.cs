@@ -10,7 +10,7 @@ namespace StudioCore.Editors.ParamEditor;
 
 public static class MassParamEdit
 {
-    public static Dictionary<string, object> massEditVars = new();
+    public static readonly Dictionary<string, object> massEditVars = new();
 
     // "\;" and "\:" in a script stand for a literal ; or : (which otherwise separate commands and stages). They are
     // swapped for these private-use characters before the script is split, and swapped back where a value is used

@@ -831,7 +831,7 @@ public static class SceneRenderer
         /// If set to true, a fallback that uses direct draw calls instead of
         /// indirect will be used
         /// </summary>
-        public static bool UseDirect = false;
+        public static readonly bool UseDirect = false;
 
         private readonly uint[] _batchCount;
         private readonly BatchInfo[] _batches;

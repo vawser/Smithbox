@@ -5,6 +5,7 @@ using System.Text;
 
 namespace StudioCore.Developer;
 
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Design", "CA1001", Justification = "Developer tool: lives as long as the data project and is dropped with it; its file systems are shared with the project")]
 public class DataProjectVFS
 {
     public DataProjectEntry Project;

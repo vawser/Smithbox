@@ -32,6 +32,7 @@ public sealed class SoundPlayer : IDisposable
     private Thread _worker;
     private CancellationTokenSource _cancel;
     private readonly SoundOutput _output = new();
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2213", Justification = "Owned by the worker thread, which kills and disposes the process in its finally block")]
     private volatile Process _proc;
 
     // decoded PCM16 of the current sound, grown by the worker
@@ -146,13 +147,16 @@ public sealed class SoundPlayer : IDisposable
 
     private void StopWorker()
     {
-        _cancel?.Cancel();
+        var cancel = _cancel;
+        cancel?.Cancel();
         // the worker may be blocked reading the decoder's stdout; killing the process ends that read
         var proc = _proc;
         if (proc != null) VgmstreamCli.Kill(proc);
         _worker?.Join(2000);
         _worker = null;
         _cancel = null;
+        // Safe even if the worker outlived the Join: it only polls IsCancellationRequested, which works after Dispose
+        cancel?.Dispose();
         _output.Clear();
     }
 

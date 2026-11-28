@@ -7,51 +7,51 @@ using System.Text;
 namespace StudioCore.Application;
 public static class GUI
 {
-    public static uint EDITOR_DOCK_GROUP = 1000;
-    public static uint PROJECT_EDITOR_DOCK_GROUP = 1001;
-    public static uint FILE_BROWSER_DOCK_GROUP = 1003;
-    public static uint GPARAM_EDITOR_DOCK_GROUP = 1004;
-    public static uint MAP_EDITOR_DOCK_GROUP = 1006;
-    public static uint MATERIAL_EDITOR_DOCK_GROUP = 1007;
-    public static uint MODEL_EDITOR_DOCK_GROUP = 1008;
-    public static uint PARAM_EDITOR_DOCK_GROUP = 1009;
-    public static uint TEXT_EDITOR_DOCK_GROUP = 1010;
-    public static uint TEXTURE_VIEWER_DOCK_GROUP = 1011;
-    public static uint HAVOK_EDITOR_DOCK_GROUP = 1013;
-    public static uint TIME_ACT_EDITOR_DOCK_GROUP = 1014;
-    public static uint FX_EDITOR_DOCK_GROUP = 1015;
-    public static uint BEHAVIOR_EDITOR_DOCK_GROUP = 1016;
-    public static uint EMEVD_EDITOR_DOCK_GROUP = 1017;
-    public static uint ESD_EDITOR_DOCK_GROUP = 1018;
-    public static uint SOUND_EDITOR_DOCK_GROUP = 1019;
-    public static uint CUTSCENE_EDITOR_DOCK_GROUP = 1020;
-    public static uint SETTINGS_EDITOR_DOCK_GROUP = 1021;
-    public static uint PROJECTILE_EDITOR_DOCK_GROUP = 1022;
-    public static uint FACEGEN_EDITOR_DOCK_GROUP = 1023;
-    public static uint LUA_EDITOR_DOCK_GROUP = 1024;
-    public static uint ANIMATION_EDITOR_DOCK_GROUP = 1025;
+    public static readonly uint EDITOR_DOCK_GROUP = 1000;
+    public static readonly uint PROJECT_EDITOR_DOCK_GROUP = 1001;
+    public static readonly uint FILE_BROWSER_DOCK_GROUP = 1003;
+    public static readonly uint GPARAM_EDITOR_DOCK_GROUP = 1004;
+    public static readonly uint MAP_EDITOR_DOCK_GROUP = 1006;
+    public static readonly uint MATERIAL_EDITOR_DOCK_GROUP = 1007;
+    public static readonly uint MODEL_EDITOR_DOCK_GROUP = 1008;
+    public static readonly uint PARAM_EDITOR_DOCK_GROUP = 1009;
+    public static readonly uint TEXT_EDITOR_DOCK_GROUP = 1010;
+    public static readonly uint TEXTURE_VIEWER_DOCK_GROUP = 1011;
+    public static readonly uint HAVOK_EDITOR_DOCK_GROUP = 1013;
+    public static readonly uint TIME_ACT_EDITOR_DOCK_GROUP = 1014;
+    public static readonly uint FX_EDITOR_DOCK_GROUP = 1015;
+    public static readonly uint BEHAVIOR_EDITOR_DOCK_GROUP = 1016;
+    public static readonly uint EMEVD_EDITOR_DOCK_GROUP = 1017;
+    public static readonly uint ESD_EDITOR_DOCK_GROUP = 1018;
+    public static readonly uint SOUND_EDITOR_DOCK_GROUP = 1019;
+    public static readonly uint CUTSCENE_EDITOR_DOCK_GROUP = 1020;
+    public static readonly uint SETTINGS_EDITOR_DOCK_GROUP = 1021;
+    public static readonly uint PROJECTILE_EDITOR_DOCK_GROUP = 1022;
+    public static readonly uint FACEGEN_EDITOR_DOCK_GROUP = 1023;
+    public static readonly uint LUA_EDITOR_DOCK_GROUP = 1024;
+    public static readonly uint ANIMATION_EDITOR_DOCK_GROUP = 1025;
 
-    public static uint MAP_EDITOR_VIEW_DOCK_GROUP = 1100;
-    public static uint MODEL_EDITOR_VIEW_DOCK_GROUP = 1101;
-    public static uint FILE_BROWSER_VIEW_DOCK_GROUP = 1103;
-    public static uint GPARAM_EDITOR_VIEW_DOCK_GROUP = 1104;
-    public static uint MATERIAL_EDITOR_VIEW_DOCK_GROUP = 1106;
-    public static uint PARAM_EDITOR_VIEW_DOCK_GROUP = 1107;
-    public static uint TEXT_EDITOR_VIEW_DOCK_GROUP = 1108;
-    public static uint TEXTURE_VIEWER_VIEW_DOCK_GROUP = 1109;
-    public static uint PROJECT_EDITOR_VIEW_DOCK_GROUP = 1110;
-    public static uint HAVOK_EDITOR_VIEW_DOCK_GROUP = 1112;
-    public static uint TIME_ACT_EDITOR_VIEW_DOCK_GROUP = 1113;
-    public static uint BEHAVIOR_EDITOR_VIEW_DOCK_GROUP = 1114;
-    public static uint EMEVD_EDITOR_VIEW_DOCK_GROUP = 1115;
-    public static uint ESD_EDITOR_VIEW_DOCK_GROUP = 1116;
-    public static uint SOUND_EDITOR_VIEW_DOCK_GROUP = 1117;
-    public static uint FX_EDITOR_VIEW_DOCK_GROUP = 1118;
-    public static uint CUTSCENE_EDITOR_VIEW_DOCK_GROUP = 1119;
-    public static uint PROJECTILE_EDITOR_VIEW_DOCK_GROUP = 1120;
-    public static uint FACEGEN_EDITOR_VIEW_DOCK_GROUP = 1121;
-    public static uint LUA_EDITOR_VIEW_DOCK_GROUP = 1122;
-    public static uint ANIMATION_EDITOR_VIEW_DOCK_GROUP = 1123;
+    public static readonly uint MAP_EDITOR_VIEW_DOCK_GROUP = 1100;
+    public static readonly uint MODEL_EDITOR_VIEW_DOCK_GROUP = 1101;
+    public static readonly uint FILE_BROWSER_VIEW_DOCK_GROUP = 1103;
+    public static readonly uint GPARAM_EDITOR_VIEW_DOCK_GROUP = 1104;
+    public static readonly uint MATERIAL_EDITOR_VIEW_DOCK_GROUP = 1106;
+    public static readonly uint PARAM_EDITOR_VIEW_DOCK_GROUP = 1107;
+    public static readonly uint TEXT_EDITOR_VIEW_DOCK_GROUP = 1108;
+    public static readonly uint TEXTURE_VIEWER_VIEW_DOCK_GROUP = 1109;
+    public static readonly uint PROJECT_EDITOR_VIEW_DOCK_GROUP = 1110;
+    public static readonly uint HAVOK_EDITOR_VIEW_DOCK_GROUP = 1112;
+    public static readonly uint TIME_ACT_EDITOR_VIEW_DOCK_GROUP = 1113;
+    public static readonly uint BEHAVIOR_EDITOR_VIEW_DOCK_GROUP = 1114;
+    public static readonly uint EMEVD_EDITOR_VIEW_DOCK_GROUP = 1115;
+    public static readonly uint ESD_EDITOR_VIEW_DOCK_GROUP = 1116;
+    public static readonly uint SOUND_EDITOR_VIEW_DOCK_GROUP = 1117;
+    public static readonly uint FX_EDITOR_VIEW_DOCK_GROUP = 1118;
+    public static readonly uint CUTSCENE_EDITOR_VIEW_DOCK_GROUP = 1119;
+    public static readonly uint PROJECTILE_EDITOR_VIEW_DOCK_GROUP = 1120;
+    public static readonly uint FACEGEN_EDITOR_VIEW_DOCK_GROUP = 1121;
+    public static readonly uint LUA_EDITOR_VIEW_DOCK_GROUP = 1122;
+    public static readonly uint ANIMATION_EDITOR_VIEW_DOCK_GROUP = 1123;
 
     public static ImGuiWindowClass DockGroup_EditorView = new(
         classId: EDITOR_DOCK_GROUP, 
@@ -161,7 +161,7 @@ public static class GUI
         classId: TEXTURE_VIEWER_VIEW_DOCK_GROUP,
         dockingAllowUnclassed: false);
 
-    public static ImGuiWindowClass DockGroup_ProjectEditorView = new(
+    public static readonly ImGuiWindowClass DockGroup_ProjectEditorView = new(
         classId: PROJECT_EDITOR_VIEW_DOCK_GROUP,
         dockingAllowUnclassed: false);
 

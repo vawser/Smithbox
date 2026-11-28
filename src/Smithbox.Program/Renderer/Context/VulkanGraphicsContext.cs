@@ -10,7 +10,7 @@ namespace StudioCore.Renderer;
 public class VulkanGraphicsContext : IGraphicsContext
 {
     private const bool UseRenderdoc = false;
-    public static RenderDoc RenderDocManager;
+    public static readonly RenderDoc RenderDocManager;
     private readonly bool _colorSrgb = false;
     private GraphicsDevice _gd;
 

@@ -14,8 +14,8 @@ public class ResourceViewer
     public static long MeshConsumptionSize = -1;
     public static long TexConsumptionSize = -1;
 
-    public static List<string> ProcessedMeshes = new List<string>();
-    public static List<string> ProcessedTextures = new List<string>();
+    public static readonly List<string> ProcessedMeshes = new List<string>();
+    public static readonly List<string> ProcessedTextures = new List<string>();
 
     public ResourceViewer() { }
 

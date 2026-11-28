@@ -1119,7 +1119,7 @@ public class ProjectConfigureMenu
 public static class ProjectTypeOrder
 {
     // Used so the project type combo box has a specific order
-    public static List<ProjectType> Order = new()
+    public static readonly List<ProjectType> Order = new()
     {
         ProjectType.DES,
         ProjectType.DS1,

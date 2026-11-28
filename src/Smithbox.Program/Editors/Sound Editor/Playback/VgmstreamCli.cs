@@ -36,7 +36,7 @@ public sealed class SoundInfo
 public static class VgmstreamCli
 {
     /// <summary>Folder holding vgmstream-cli. Defaults to "vgmstream" next to the program.</summary>
-    public static string Folder = Path.Combine(AppContext.BaseDirectory, "vgmstream");
+    public static readonly string Folder = Path.Combine(AppContext.BaseDirectory, "vgmstream");
 
     /// <summary>The decoder for this OS (vgmstream-cli.exe on Windows); a port ships its own build in the same folder</summary>
     public static string ExePath => Path.Combine(Folder, StudioCore.Platforms.PlatformServices.Current.SoundDecoderExecutable);
@@ -44,7 +44,7 @@ public static class VgmstreamCli
     public static bool IsAvailable => File.Exists(ExePath);
 
     /// <summary>Where source bytes are written for vgmstream to read.</summary>
-    public static string TempFolder = Path.Combine(Path.GetTempPath(), "Smithbox", "Sound");
+    public static readonly string TempFolder = Path.Combine(Path.GetTempPath(), "Smithbox", "Sound");
 
     private static readonly ConcurrentDictionary<string, string> TempFiles = new();
     private static readonly object WriteLock = new();

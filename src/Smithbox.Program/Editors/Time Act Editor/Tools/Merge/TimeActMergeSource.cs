@@ -103,6 +103,7 @@ public class TimeActMergeSource : IDisposable
     {
         if (OwnsFileSystem)
             FileSystem?.Dispose();
+        GC.SuppressFinalize(this);
     }
 
     public static TimeActMergeSource Failed(TimeActMergeSourceType type, string name, string code, string detail = null) =>

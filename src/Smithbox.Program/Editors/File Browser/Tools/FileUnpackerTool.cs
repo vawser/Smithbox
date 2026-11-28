@@ -466,7 +466,7 @@ public class FileUnpackerTool
             var newManifest = !File.Exists(manifestPath);
             manifestWriter = new StreamWriter(manifestPath, append: true);
             if (newManifest)
-                manifestWriter.WriteLine(ManifestHeader);
+                await manifestWriter.WriteLineAsync(ManifestHeader);
 
             // Plan: resolve every entry once, up front
             var work = new List<UnpackWork>(targetFileDictionary.Entries.Count);
@@ -532,8 +532,11 @@ public class FileUnpackerTool
                     switch (UnpackOne(item, archiveHandles))
                     {
                         case UnpackResult.Written:
+                            // Synchronous on purpose: parallel workers share the writer under a lock, and a lock can't await
+#pragma warning disable CA1849
                             lock (manifestLock)
                                 manifestWriter.WriteLine(item.Path);
+#pragma warning restore CA1849
 
                             Interlocked.Increment(ref written);
                             break;
@@ -573,8 +576,11 @@ public class FileUnpackerTool
         {
             try
             {
+                // Synchronous on purpose: under the same lock as the workers' writes
+#pragma warning disable CA1849
                 lock (manifestLock)
                     manifestWriter?.Dispose();
+#pragma warning restore CA1849
             }
             catch (Exception e)
             {

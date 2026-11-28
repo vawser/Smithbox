@@ -13,7 +13,7 @@ public static class ParamUtils
     /// <summary>
     ///     Map related params.
     /// </summary>
-    public static List<string> DS2MapParamlist = new()
+    public static readonly List<string> DS2MapParamlist = new()
     {
         "demopointlight",
         "demospotlight",
@@ -32,7 +32,7 @@ public static class ParamUtils
         "treasureboxparam"
     };
 
-    public static List<string> SystemParamPrefixes_ER = new List<string>()
+    public static readonly List<string> SystemParamPrefixes_ER = new List<string>()
     {
         "CameraFadeParam",
         "CommonSystemParam",
@@ -42,22 +42,22 @@ public static class ParamUtils
         "SoundCommonSystemParam"
     };
 
-    public static List<string> SystemParamPrefixes_AC6 = new List<string>()
+    public static readonly List<string> SystemParamPrefixes_AC6 = new List<string>()
     {
         "CameraFadeParam"
     };
 
-    public static List<string> GraphicsParamPrefixes_AC6 = new List<string>()
+    public static readonly List<string> GraphicsParamPrefixes_AC6 = new List<string>()
     {
         "GraphicsConfig"
     };
 
-    public static List<string> EventParamPrefixes_AC6 = new List<string>()
+    public static readonly List<string> EventParamPrefixes_AC6 = new List<string>()
     {
         "EFID"
     };
 
-    public static List<string> SystemParamPrefixes_NR = new List<string>()
+    public static readonly List<string> SystemParamPrefixes_NR = new List<string>()
     {
         "CameraFadeParam",
         "CommonSystemParam",
@@ -67,12 +67,12 @@ public static class ParamUtils
         "SoundCommonSystemParam"
     };
 
-    public static List<string> EventParamPrefixes_NR = new List<string>()
+    public static readonly List<string> EventParamPrefixes_NR = new List<string>()
     {
         "EFID"
     };
 
-    public static List<string> SystemParamPrefixes_DB = new List<string>()
+    public static readonly List<string> SystemParamPrefixes_DB = new List<string>()
     {
         "CameraFadeParam",
         "DefaultKeyAssign",
@@ -85,7 +85,7 @@ public static class ParamUtils
         "SoundPerfParam"
     };
 
-    public static List<string> GraphicsParamPrefixes_DB = new List<string>()
+    public static readonly List<string> GraphicsParamPrefixes_DB = new List<string>()
     {
         "Gconfig_AAQuality",
         "Gconfig_DecalQuality",

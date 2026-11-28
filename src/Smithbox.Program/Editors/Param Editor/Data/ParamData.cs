@@ -881,7 +881,7 @@ public class ParamData : IDisposable
 
         if (Path.Exists(sourcefile))
         {
-            var file = File.ReadAllText(sourcefile);
+            var file = await File.ReadAllTextAsync(sourcefile);
             try
             {
                 ParamAnnotationLanguages = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamAnnotationLanguages);
@@ -922,7 +922,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamAnnotationEntry);
@@ -955,7 +955,7 @@ public class ParamData : IDisposable
 
         if (Path.Exists(sourcefile))
         {
-            var file = File.ReadAllText(sourcefile);
+            var file = await File.ReadAllTextAsync(sourcefile);
             try
             {
                 RowImportLanguages = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamImportLanguages);
@@ -994,7 +994,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamEnumEntry);
@@ -1026,7 +1026,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamEnumEntry);
@@ -1063,7 +1063,7 @@ public class ParamData : IDisposable
             {
                 var fileName = Path.Combine(projectFolder, $"Annotations.json");
 
-                var file = File.ReadAllText(fileName);
+                var file = await File.ReadAllTextAsync(fileName);
 
                 try
                 {
@@ -1084,7 +1084,7 @@ public class ParamData : IDisposable
             {
                 var fileName = Path.Combine(sourceFolder, $"Annotations.json");
 
-                var file = File.ReadAllText(fileName);
+                var file = await File.ReadAllTextAsync(fileName);
 
                 try
                 {
@@ -1114,7 +1114,7 @@ public class ParamData : IDisposable
             {
                 var fileName = Path.Combine(projectFolder, $"Annotations.json");
 
-                var file = File.ReadAllText(fileName);
+                var file = await File.ReadAllTextAsync(fileName);
 
                 try
                 {
@@ -1142,7 +1142,7 @@ public class ParamData : IDisposable
             {
                 var fileName = Path.Combine(sourceFolder, $"Annotations.json");
 
-                var file = File.ReadAllText(fileName);
+                var file = await File.ReadAllTextAsync(fileName);
 
                 try
                 {
@@ -1173,7 +1173,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.IconConfigurationEntry);
@@ -1205,7 +1205,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.IconConfigurationEntry);
@@ -1238,7 +1238,7 @@ public class ParamData : IDisposable
         {
             foreach (var entry in Directory.EnumerateFiles(sourceFolder))
             {
-                var file = File.ReadAllText(entry);
+                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
                     var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamReloaderOffsetEntry);
@@ -1272,7 +1272,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCategoryEntry);
@@ -1298,7 +1298,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCategoryEntry);
@@ -1334,7 +1334,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCommutativityEntry);
@@ -1360,7 +1360,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCommutativityEntry);
@@ -1396,7 +1396,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.FieldReferenceGroup);
@@ -1422,7 +1422,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.FieldReferenceGroup);
@@ -1458,7 +1458,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(projectFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.FieldLayout);
@@ -1484,7 +1484,7 @@ public class ParamData : IDisposable
             {
                 foreach (var entry in Directory.EnumerateFiles(sourceFolder))
                 {
-                    var file = File.ReadAllText(entry);
+                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.FieldLayout);

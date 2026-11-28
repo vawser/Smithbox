@@ -794,7 +794,7 @@ public static class MapEditorActionHelper
         }
     }
 
-    public static Regex WithIndex = new Regex(@"^(.+)_(\d+)$");
+    public static readonly Regex WithIndex = new Regex(@"^(.+)_(\d+)$");
     public static void SetNameHandleDuplicate(MapContainer map, IEnumerable<MsbEntity> entities, MsbEntity target, string name)
     {
         var baseName = name;
