@@ -32,55 +32,81 @@ public static class EditorStub
             commands = null;
         }
 
-        // The editors with a viewport draw it behind their window, so the window is see-through where it is
-        if (Smithbox.Instance._context.Device == null)
-        {
-            ImGui.PushStyleColor(ImGuiCol.WindowBg, *ImGui.GetStyleColorVec4(ImGuiCol.WindowBg));
-        }
-        else
-        {
-            ImGui.PushStyleColor(ImGuiCol.WindowBg, new Vector4(0.0f, 0.0f, 0.0f, 0.0f));
-        }
-
-        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(0.0f, 0.0f));
-
         var screen = entry.Screen(handler);
 
-        if (EditorHost.Begin($"{LOC.Get(entry.LabelKey)}###{entry.WindowId}", ImGuiWindowFlags.MenuBar))
-        {
-            ImGui.PopStyleColor(1);
-            ImGui.PopStyleVar(1);
+        // An editor that hit an error shows the error panel until Retry (EditorFaults)
+        var fault = EditorFaults.Get(screen);
 
-            if (screen != null)
+        // Everything this editor opens from here on (window, popups, style pushes...) is ended back to this point
+        // if it throws, so the rest of the frame can still be drawn
+        var recovery = new ImGuiErrorRecoveryState();
+        ImGuiP.ErrorRecoveryStoreState(ref recovery);
+
+        try
+        {
+            // The editors with a viewport draw it behind their window, so the window is see-through where it is.
+            // A stopped editor's viewport isn't drawn, so its panel is opaque.
+            if (Smithbox.Instance._context.Device == null || fault != null)
             {
-                screen.OnGUI(commands);
+                ImGui.PushStyleColor(ImGuiCol.WindowBg, *ImGui.GetStyleColorVec4(ImGuiCol.WindowBg));
             }
             else
             {
-                GUI.Spacer();
-                ImGui.Text(LOC.Get("EDITOR_Editor_Is_Loading"));
+                ImGui.PushStyleColor(ImGuiCol.WindowBg, new Vector4(0.0f, 0.0f, 0.0f, 0.0f));
             }
 
-            ImGui.End();
+            ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(0.0f, 0.0f));
 
-            if (screen != null)
+            if (EditorHost.Begin($"{LOC.Get(entry.LabelKey)}###{entry.WindowId}", ImGuiWindowFlags.MenuBar))
             {
-                handler.FocusedEditor = screen;
+                ImGui.PopStyleColor(1);
+                ImGui.PopStyleVar(1);
 
-                // Time-dependent viewport work: a no-op for the editors without a viewport
-                screen.Update(dt);
+                if (fault != null)
+                {
+                    EditorFaults.DrawPanel(entry, screen, fault);
+                }
+                else if (screen != null)
+                {
+                    screen.OnGUI(commands);
+                }
+                else
+                {
+                    GUI.Spacer();
+                    ImGui.Text(LOC.Get("EDITOR_Editor_Is_Loading"));
+                }
+
+                ImGui.End();
+
+                if (screen != null)
+                {
+                    handler.FocusedEditor = screen;
+
+                    // Time-dependent viewport work: a no-op for the editors without a viewport
+                    if (fault == null)
+                    {
+                        screen.Update(dt);
+                    }
+                }
+            }
+            else
+            {
+                if (entry.DefocusWhenHidden)
+                {
+                    screen?.OnDefocus();
+                }
+
+                ImGui.PopStyleColor(1);
+                ImGui.PopStyleVar(1);
+                ImGui.End();
             }
         }
-        else
+        // Only an editor's own error is caught: one with no editor yet (or in the error panel itself) still ends
+        // the program, through the crash handler, as before
+        catch (Exception e) when (screen != null && fault == null)
         {
-            if (entry.DefocusWhenHidden)
-            {
-                screen?.OnDefocus();
-            }
-
-            ImGui.PopStyleColor(1);
-            ImGui.PopStyleVar(1);
-            ImGui.End();
+            EditorFaults.Recover(ref recovery);
+            EditorFaults.Record(entry, screen, e);
         }
     }
 
@@ -90,6 +116,10 @@ public static class EditorStub
     /// </summary>
     public static void Draw(ProjectEditorHandler handler, GraphicsDevice device, CommandList cl)
     {
+        // A stopped editor's viewport isn't drawn: its state may be what threw
+        if (EditorFaults.IsFaulted(handler.FocusedEditor))
+            return;
+
         handler.FocusedEditor?.Draw(device, cl);
     }
 

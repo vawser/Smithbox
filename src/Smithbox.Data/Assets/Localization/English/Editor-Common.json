@@ -281,6 +281,50 @@
       "Text": "The editor is loading..."
     },
     {
+      "Key": "EDITOR_Fault_Title",
+      "Text": "The {0} stopped because of an error"
+    },
+    {
+      "Key": "EDITOR_Fault_Body",
+      "Text": "The rest of Smithbox is still working, and your changes in this editor and the others are kept. The last thing you did here may not have finished, so check it before you save. Retry opens the editor again."
+    },
+    {
+      "Key": "EDITOR_Fault_Crash_Log",
+      "Text": "The details are in the crash log: {0}"
+    },
+    {
+      "Key": "EDITOR_Fault_No_Crash_Log",
+      "Text": "The crash log couldn't be written. Use Copy Error Details to keep them."
+    },
+    {
+      "Key": "EDITOR_Fault_Retry",
+      "Text": "Retry"
+    },
+    {
+      "Key": "EDITOR_Fault_Retry_TT",
+      "Text": "Open the editor again. If the same error happens, this panel comes back."
+    },
+    {
+      "Key": "EDITOR_Fault_Copy",
+      "Text": "Copy Error Details"
+    },
+    {
+      "Key": "EDITOR_Fault_Copy_TT",
+      "Text": "Copy the error and where it happened, for a bug report."
+    },
+    {
+      "Key": "EDITOR_Fault_Open_Folder",
+      "Text": "Open Crash Log Folder"
+    },
+    {
+      "Key": "EDITOR_Fault_Open_Folder_TT",
+      "Text": "Open the folder that holds the crash log."
+    },
+    {
+      "Key": "EDITOR_Fault_Log",
+      "Text": "The {0} stopped because of an error and shows an error panel until Retry. Crash log: {1}"
+    },
+    {
       "Key": "EDITOR_Menubar_Manual_Save_Output_TT",
       "Text": "Choose which files a manual save writes."
     },
