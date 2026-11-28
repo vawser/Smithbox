@@ -149,7 +149,11 @@ public class MassEdit
         return LOC.Get("PARAM_Action_Name_Mass_Edit", text);
     }
 
-    public void ExecuteMassEdit(string commandString, ParamBank targetBank, ParamSelection context)
+    /// <summary>
+    /// Runs a mass edit script on the bank. Returns the result, which is also shown in the Mass Edit window
+    /// (the MCP server reports it back to the caller).
+    /// </summary>
+    public MassEditResult ExecuteMassEdit(string commandString, ParamBank targetBank, ParamSelection context)
     {
         // Mass edits apply their changes directly (through a child ActionManager), so the save guard on the
         // editor's ActionManager doesn't cover them. Refuse the whole edit while a save is running.
@@ -158,7 +162,7 @@ public class MassEdit
             var reason = LOC.Get("PARAM_Action_Blocked_During_Save");
             Smithbox.Log(this, reason, Microsoft.Extensions.Logging.LogLevel.Warning);
             State.MassEditResult = reason;
-            return;
+            return new MassEditResult(ParamMassEditResultType.OPERATIONERROR, reason);
         }
 
         CurrentView.Selection.SortSelection();
@@ -179,6 +183,8 @@ public class MassEdit
         }
 
         State.MassEditResult = r.Information;
+
+        return r;
     }
 
     public void OpenMassEditPopup(string popup)

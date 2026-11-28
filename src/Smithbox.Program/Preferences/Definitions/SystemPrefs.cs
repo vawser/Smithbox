@@ -318,4 +318,151 @@ public class SystemPrefs
     }
 
     #endregion
+
+    #region MCP Server
+    public static PreferenceItem Mcp_Enable_Server()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 0,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Enable_Server",
+            Description = "PREF_Mcp_Enable_Server_TT",
+
+            Draw = () => {
+                if (ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Mcp_Enable_Server))
+                {
+                    StudioCore.Utilities.MCP.McpServerHost.ApplySettings();
+                }
+            }
+        };
+    }
+
+    public static PreferenceItem Mcp_Port()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 1,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Port",
+            Description = "PREF_Mcp_Port_TT",
+
+            Draw = () => {
+                DPI.ApplyInputWidth();
+                ImGui.InputInt("##inputValue", ref CFG.Current.Program.Mcp_Port, 0, 0);
+
+                // Applied when the field is left, so the server doesn't restart on every digit
+                if (GUI.InputCommitted())
+                {
+                    CFG.Current.Program.Mcp_Port = Math.Clamp(CFG.Current.Program.Mcp_Port, 1, 65535);
+                    StudioCore.Utilities.MCP.McpServerHost.ApplySettings();
+                }
+            }
+        };
+    }
+
+    public static PreferenceItem Mcp_Allow_Edits()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 2,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Allow_Edits",
+            Description = "PREF_Mcp_Allow_Edits_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Mcp_Allow_Edits);
+            }
+        };
+    }
+
+    public static PreferenceItem Mcp_Allow_Saving()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 3,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Allow_Saving",
+            Description = "PREF_Mcp_Allow_Saving_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Mcp_Allow_Saving);
+            }
+        };
+    }
+
+    public static PreferenceItem Mcp_Status()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 4,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+            InlineName = false,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Status",
+            Description = "PREF_Mcp_Status_TT",
+
+            Draw = () => {
+                var url = StudioCore.Utilities.MCP.McpServerHost.Url;
+
+                if (StudioCore.Utilities.MCP.McpServerHost.IsRunning)
+                {
+                    ImGui.TextWrapped(LOC.Get("PREF_Mcp_Status_Running", url));
+                }
+                else if (StudioCore.Utilities.MCP.McpServerHost.LastError != null && CFG.Current.Program.Mcp_Enable_Server)
+                {
+                    ImGui.TextWrapped(StudioCore.Utilities.MCP.McpServerHost.LastError);
+                }
+                else
+                {
+                    ImGui.TextWrapped(LOC.Get("PREF_Mcp_Status_Stopped"));
+                }
+
+                if (ImGui.Button($"{LOC.Get("PREF_Mcp_Copy_Url")}##mcpCopyUrl"))
+                {
+                    PlatformUtils.Instance.SetClipboardText(url);
+                }
+
+                // For clients that start a command: the stdio shim next to Smithbox, when it's there
+                var shim = System.IO.Path.Combine(AppContext.BaseDirectory,
+                    OperatingSystem.IsWindows() ? "Smithbox.Mcp.exe" : "Smithbox.Mcp");
+
+                if (System.IO.File.Exists(shim))
+                {
+                    ImGui.SameLine();
+
+                    if (ImGui.Button($"{LOC.Get("PREF_Mcp_Copy_Stdio_Config")}##mcpCopyStdio"))
+                    {
+                        var config = "{\n  \"mcpServers\": {\n    \"smithbox\": {\n" +
+                            $"      \"command\": {System.Text.Json.JsonSerializer.Serialize(shim)},\n" +
+                            $"      \"args\": [\"--port\", \"{CFG.Current.Program.Mcp_Port}\"]\n" +
+                            "    }\n  }\n}";
+
+                        PlatformUtils.Instance.SetClipboardText(config);
+                    }
+                }
+            }
+        };
+    }
+
+    #endregion
 }

@@ -1,4 +1,4 @@
-# Nightly / pull-request build. Produces the same folder as a release (Smithbox.Release/Output: Vulkan, OpenGL and
+# Nightly / pull-request build. Produces the same folder as a release (Smithbox.Release/Output: Vulkan, OpenGL, the MCP shim and
 # Updater, with libraries in Libs), so a "latest build" download matches what a release contains.
 # Releases themselves are built by release.yml from a version tag.
 

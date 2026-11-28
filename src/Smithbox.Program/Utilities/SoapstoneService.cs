@@ -9,9 +9,11 @@ using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MapEditor;
 using StudioCore.Editors.ParamEditor;
+using StudioCore.Utilities.MCP;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -59,7 +61,76 @@ public class SoapstoneService : SoapstoneServiceV1
         Version = version;
     }
 
+    #region UI thread
+    // Every call runs on the UI thread, between frames (McpMainThread, shared with the MCP server). gRPC answers on
+    // Kestrel's thread pool, while the project, banks, maps and selection are changed by the UI each frame, so a read
+    // there could see a row list mid-change, and the Open* calls drive the editors' UI state.
+    // The ...OnUiThread bodies have no awaits, so each one completes inside its frame; their results are already
+    // lists, built there.
+
     public override async Task<ServerInfoResponse> GetServerInfo(ServerCallContext context)
+        => await McpMainThread.RunAsync(() => GetServerInfoOnUiThread(context), context.CancellationToken);
+
+    public override async Task<IEnumerable<SoulsObject>> GetObjects(
+        ServerCallContext context,
+        EditorResource resource,
+        List<SoulsKey> keys,
+        RequestedProperties properties)
+        => await McpMainThread.RunAsync(() => GetObjectsOnUiThread(context, resource, keys, properties), context.CancellationToken);
+
+    public override async Task<IEnumerable<SoulsObject>> SearchObjects(
+        ServerCallContext context,
+        EditorResource resource,
+        SoulsKeyType resultType,
+        PropertySearch search,
+        RequestedProperties properties,
+        SearchOptions options)
+        => await McpMainThread.RunAsync(
+            () => SearchObjectsOnUiThread(context, resource, resultType, search, properties, options), context.CancellationToken);
+
+    public override async Task OpenResource(ServerCallContext context, EditorResource resource)
+        => await RunOnUiThread(() => OpenResourceOnUiThread(context, resource), context);
+
+    public override async Task OpenObject(
+        ServerCallContext context,
+        EditorResource resource,
+        SoulsKey key)
+        => await RunOnUiThread(() => OpenObjectOnUiThread(context, resource, key), context);
+
+    public override async Task OpenSearch(
+        ServerCallContext context,
+        EditorResource resource,
+        SoulsKeyType resultType,
+        PropertySearch search,
+        bool openFirstResult)
+        => await RunOnUiThread(() => OpenSearchOnUiThread(context, resource, resultType, search, openFirstResult), context);
+
+    public override async Task<ListParamsResponse> ListParams(ServerCallContext context)
+        => await McpMainThread.RunAsync(() => ListParamsOnUiThread(context), context.CancellationToken);
+
+    public override async Task<DescribeParamResponse> DescribeParam(ServerCallContext context, string paramName)
+        => await McpMainThread.RunAsync(() => DescribeParamOnUiThread(context, paramName), context.CancellationToken);
+
+    public override async Task<GetParamRowResponse> GetParamRow(ServerCallContext context, string paramName, int rowIndex, bool vanilla = false)
+        => await McpMainThread.RunAsync(() => GetParamRowOnUiThread(context, paramName, rowIndex, vanilla), context.CancellationToken);
+
+    public override async Task<GetParamRowsResponse> GetParamRows(ServerCallContext context, string paramName, int rowId, bool vanilla = false)
+        => await McpMainThread.RunAsync(() => GetParamRowsOnUiThread(context, paramName, rowId, vanilla), context.CancellationToken);
+
+    public override async Task<ListParamRowsResponse> ListParamRows(ServerCallContext context, string paramName, bool vanilla = false)
+        => await McpMainThread.RunAsync(() => ListParamRowsOnUiThread(context, paramName, vanilla), context.CancellationToken);
+
+    private static async Task RunOnUiThread(Func<Task> body, ServerCallContext context)
+    {
+        await McpMainThread.RunAsync(async () =>
+        {
+            await body();
+            return true;
+        }, context.CancellationToken);
+    }
+    #endregion
+
+    private async Task<ServerInfoResponse> GetServerInfoOnUiThread(ServerCallContext context)
     {
         ServerInfoResponse response = new()
         {
@@ -282,7 +353,7 @@ public class SoapstoneService : SoapstoneServiceV1
         return string.IsNullOrEmpty(resource.Name) || key == resource.Name;
     }
 
-    public override async Task<IEnumerable<SoulsObject>> GetObjects(
+    private async Task<IEnumerable<SoulsObject>> GetObjectsOnUiThread(
         ServerCallContext context,
         EditorResource resource,
         List<SoulsKey> keys,
@@ -427,7 +498,7 @@ public class SoapstoneService : SoapstoneServiceV1
         return results;
     }
 
-    public override async Task<IEnumerable<SoulsObject>> SearchObjects(
+    private async Task<IEnumerable<SoulsObject>> SearchObjectsOnUiThread(
         ServerCallContext context,
         EditorResource resource,
         SoulsKeyType resultType,
@@ -622,7 +693,7 @@ public class SoapstoneService : SoapstoneServiceV1
         return results;
     }
 
-    public override async Task OpenResource(ServerCallContext context, EditorResource resource)
+    private async Task OpenResourceOnUiThread(ServerCallContext context, EditorResource resource)
     {
         var curProject = Smithbox.Orchestrator.SelectedProject;
 
@@ -640,7 +711,7 @@ public class SoapstoneService : SoapstoneServiceV1
         }
     }
 
-    public override async Task OpenObject(
+    private async Task OpenObjectOnUiThread(
         ServerCallContext context,
         EditorResource resource,
         SoulsKey key)
@@ -707,7 +778,7 @@ public class SoapstoneService : SoapstoneServiceV1
         }
     }
 
-    public override async Task OpenSearch(
+    private async Task OpenSearchOnUiThread(
         ServerCallContext context,
         EditorResource resource,
         SoulsKeyType resultType,
@@ -748,7 +819,22 @@ public class SoapstoneService : SoapstoneServiceV1
         }
     }
 
+    /// <summary>
+    /// Runs a mass edit on the UI thread (the edit itself is already undoable: MassEdit pushes a child ActionManager).
+    /// </summary>
     public override async Task<ExecuteMassEditResponse> ExecuteMassEdit(ServerCallContext context, string script)
+    {
+        try
+        {
+            return await McpMainThread.Run(() => ExecuteMassEditOnUiThread(script), context.CancellationToken);
+        }
+        catch (Exception ex)
+        {
+            return new ExecuteMassEditResponse { Success = false, Result = $"Error executing mass edit: {ex.Message}", Changes = 0 };
+        }
+    }
+
+    private static ExecuteMassEditResponse ExecuteMassEditOnUiThread(string script)
     {
         ExecuteMassEditResponse response = new()
         {
@@ -786,11 +872,12 @@ public class SoapstoneService : SoapstoneServiceV1
                 return response;
             }
 
-            // Execute the mass edit script
-            activeView.MassEdit.ExecuteMassEdit(script, bank, activeView.Selection);
+            // Execute the mass edit script. Success only when it ran: a parse or operation error used to be reported
+            // as success, with the error text as the result.
+            var result = activeView.MassEdit.ExecuteMassEdit(script, bank, activeView.Selection);
 
-            response.Success = true;
-            response.Result = activeView.MassEdit.State.MassEditResult ?? "Script executed.";
+            response.Success = result?.Type == ParamMassEditResultType.SUCCESS;
+            response.Result = result?.Information ?? activeView.MassEdit.State.MassEditResult ?? "Script executed.";
             response.Changes = 0; // MassEdit doesn't expose exact change count, but result string has info
         }
         catch (Exception ex)
@@ -802,13 +889,30 @@ public class SoapstoneService : SoapstoneServiceV1
         return response;
     }
 
+    /// <summary>
+    /// Checks the params and starts the reload on the UI thread, then waits for the reload here, on the gRPC thread:
+    /// waiting on the UI thread would stop the frames for as long as the game write takes.
+    /// </summary>
     public override async Task<ReloadParamsResponse> ReloadParams(ServerCallContext context, string[] paramNames)
     {
+        var (response, waitForReload) = await McpMainThread.Run(() => ReloadParamsOnUiThread(paramNames), context.CancellationToken);
+
+        if (waitForReload)
+        {
+            TaskManager.WaitAll();
+        }
+
+        return response;
+    }
+
+    private (ReloadParamsResponse Response, bool WaitForReload) ReloadParamsOnUiThread(string[] paramNames)
+    {
         ReloadParamsResponse response = new();
+        var waitForReload = false;
 
         if (Smithbox.Orchestrator.SelectedProject == null)
         {
-            return response;
+            return (response, waitForReload);
         }
 
         var curProject = Smithbox.Orchestrator.SelectedProject;
@@ -817,13 +921,13 @@ public class SoapstoneService : SoapstoneServiceV1
         {
             if (curProject.Handler.ParamEditor == null)
             {
-                return response;
+                return (response, waitForReload);
             }
 
             var activeView = curProject.Handler.ParamEditor.ViewHandler.ActiveView;
             if (activeView == null)
             {
-                return response;
+                return (response, waitForReload);
             }
 
             var reloader = curProject.Handler.ParamEditor.ViewHandler.ActiveView.ToolMenu.ParamReloader;
@@ -831,7 +935,7 @@ public class SoapstoneService : SoapstoneServiceV1
             if (!reloader.CanReloadMemoryParams(activeView.GetPrimaryBank()))
             {
                 response.FailedParams.AddRange(paramNames ?? Array.Empty<string>());
-                return response;
+                return (response, waitForReload);
             }
 
             var reloadableParams = reloader.GetReloadableParams();
@@ -863,8 +967,8 @@ public class SoapstoneService : SoapstoneServiceV1
                 if (response.ReloadedParams.Count > 0)
                 {
                     reloader.ReloadMemoryParams(bank, response.ReloadedParams.ToArray());
-                    // Wait for the reload task to complete before returning
-                    TaskManager.WaitAll();
+                    // Waited for by ReloadParams, off the UI thread
+                    waitForReload = true;
                 }
             }
         }
@@ -874,10 +978,10 @@ public class SoapstoneService : SoapstoneServiceV1
             Smithbox.LogError(this, $"ReloadParams error: {ex.Message}");
         }
 
-        return response;
+        return (response, waitForReload);
     }
 
-    public override async Task<ListParamsResponse> ListParams(ServerCallContext context)
+    private async Task<ListParamsResponse> ListParamsOnUiThread(ServerCallContext context)
     {
         ListParamsResponse response = new();
 
@@ -899,7 +1003,7 @@ public class SoapstoneService : SoapstoneServiceV1
         return response;
     }
 
-    public override async Task<DescribeParamResponse> DescribeParam(ServerCallContext context, string paramName)
+    private async Task<DescribeParamResponse> DescribeParamOnUiThread(ServerCallContext context, string paramName)
     {
         DescribeParamResponse response = new()
         {
@@ -987,7 +1091,7 @@ public class SoapstoneService : SoapstoneServiceV1
             : curProject.Handler.ParamData?.PrimaryBank;
     }
 
-    public override async Task<GetParamRowResponse> GetParamRow(ServerCallContext context, string paramName, int rowIndex, bool vanilla = false)
+    private async Task<GetParamRowResponse> GetParamRowOnUiThread(ServerCallContext context, string paramName, int rowIndex, bool vanilla = false)
     {
         GetParamRowResponse response = new()
         {
@@ -1006,7 +1110,7 @@ public class SoapstoneService : SoapstoneServiceV1
         return BuildRowResponse(param, param.Rows[rowIndex], rowIndex);
     }
 
-    public override async Task<GetParamRowsResponse> GetParamRows(ServerCallContext context, string paramName, int rowId, bool vanilla = false)
+    private async Task<GetParamRowsResponse> GetParamRowsOnUiThread(ServerCallContext context, string paramName, int rowId, bool vanilla = false)
     {
         GetParamRowsResponse response = new()
         {
@@ -1033,7 +1137,7 @@ public class SoapstoneService : SoapstoneServiceV1
         return response;
     }
 
-    public override async Task<ListParamRowsResponse> ListParamRows(ServerCallContext context, string paramName, bool vanilla = false)
+    private async Task<ListParamRowsResponse> ListParamRowsOnUiThread(ServerCallContext context, string paramName, bool vanilla = false)
     {
         ListParamRowsResponse response = new()
         {
@@ -1060,8 +1164,26 @@ public class SoapstoneService : SoapstoneServiceV1
         return response;
     }
 
+    /// <summary>
+    /// Sets one cell, as an edit made in the Param Editor would: on the UI thread (between frames, so it never races
+    /// the editor drawing the row), as a PropertiesChangedAction on the editor's ActionManager (so it shows in History,
+    /// can be undone, and marks the param modified for the unsaved-changes prompt and the save).
+    /// </summary>
     public override async Task<SetParamCellResponse> SetParamCell(
         ServerCallContext context, string paramName, int rowIndex, string fieldName, string value)
+    {
+        try
+        {
+            return await McpMainThread.Run(() => SetParamCellOnUiThread(paramName, rowIndex, fieldName, value),
+                context.CancellationToken);
+        }
+        catch (Exception ex)
+        {
+            return new SetParamCellResponse { Message = $"Error: {ex.Message}" };
+        }
+    }
+
+    private static SetParamCellResponse SetParamCellOnUiThread(string paramName, int rowIndex, string fieldName, string value)
     {
         SetParamCellResponse response = new();
 
@@ -1077,6 +1199,14 @@ public class SoapstoneService : SoapstoneServiceV1
             response.Message = "No params loaded";
             return response;
         }
+
+        var editor = curProject.Handler.ParamEditor;
+        if (editor == null)
+        {
+            response.Message = "Param Editor is not available";
+            return response;
+        }
+
         if (!curProject.Handler.ParamData.PrimaryBank.Params.TryGetValue(paramName, out Param param))
         {
             response.Message = $"Param '{paramName}' not found";
@@ -1100,7 +1230,26 @@ public class SoapstoneService : SoapstoneServiceV1
 
             Param.Cell cell = nullableCell.Value;
             object typedValue = ConvertValue(value, cell.Def.DisplayType);
-            cell.Value = typedValue;
+
+            if (Equals(cell.Value, typedValue))
+            {
+                response.Success = true;
+                response.Message = $"{paramName}[{rowIndex}].{fieldName} is already {value}";
+                return response;
+            }
+
+            // Boxed: the action sets Value on this cell, which writes through to the row
+            var action = new PropertiesChangedAction(typeof(Param.Cell).GetProperty("Value"), (object)cell, typedValue)
+            {
+                DisplayName = $"Soapstone edit: {fieldName} ({paramName} row {row.ID})"
+            };
+
+            // Refused only by the save guard
+            if (!editor.ActionManager.ExecuteAction(action))
+            {
+                response.Message = "Edit refused: a save is in progress";
+                return response;
+            }
 
             response.Success = true;
             response.Message = $"Set {paramName}[{rowIndex}].{fieldName} = {value}";
@@ -1115,18 +1264,21 @@ public class SoapstoneService : SoapstoneServiceV1
 
     private static object ConvertValue(string strValue, PARAMDEF.DefType defType)
     {
+        var inv = CultureInfo.InvariantCulture;
+
         return defType switch
         {
-            PARAMDEF.DefType.s8 => sbyte.Parse(strValue),
-            PARAMDEF.DefType.u8 => byte.Parse(strValue),
-            PARAMDEF.DefType.s16 => short.Parse(strValue),
-            PARAMDEF.DefType.u16 => ushort.Parse(strValue),
-            PARAMDEF.DefType.s32 or PARAMDEF.DefType.b32 => int.Parse(strValue),
-            PARAMDEF.DefType.u32 => uint.Parse(strValue),
-            PARAMDEF.DefType.f32 or PARAMDEF.DefType.angle32 => float.Parse(strValue),
-            PARAMDEF.DefType.f64 => double.Parse(strValue),
+            PARAMDEF.DefType.s8 => sbyte.Parse(strValue, inv),
+            PARAMDEF.DefType.u8 => byte.Parse(strValue, inv),
+            PARAMDEF.DefType.s16 => short.Parse(strValue, inv),
+            PARAMDEF.DefType.u16 => ushort.Parse(strValue, inv),
+            PARAMDEF.DefType.s32 or PARAMDEF.DefType.b32 => int.Parse(strValue, inv),
+            PARAMDEF.DefType.u32 => uint.Parse(strValue, inv),
+            PARAMDEF.DefType.f32 or PARAMDEF.DefType.angle32 => float.Parse(strValue, NumberStyles.Float, inv),
+            PARAMDEF.DefType.f64 => double.Parse(strValue, NumberStyles.Float, inv),
             PARAMDEF.DefType.fixstr or PARAMDEF.DefType.fixstrW => strValue,
-            _ => strValue,
+            // dummy8 (byte[]) would fail in the action with a string; refuse it plainly
+            _ => throw new FormatException($"{defType} fields can't be set through Soapstone")
         };
     }
 }

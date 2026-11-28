@@ -60,6 +60,9 @@ public enum SectionCategory
     [Display(Name = "PREF_Category_Loggers")]
     Loggers = 101,
 
+    [Display(Name = "PREF_Category_MCP_Server")]
+    McpServer = 102,
+
     // Project
     [Display(Name = "PREF_Category_Automatic_Save")]
     AutomaticSave = 200,

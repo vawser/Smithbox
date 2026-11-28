@@ -674,6 +674,13 @@ public class Smithbox
             }
         }
 
+        // MCP server for AI assistants (Utilities/MCP), when enabled in Settings > System
+        if (ProgramType is ProgramType.Editor or ProgramType.Developer
+            && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active)
+        {
+            StudioCore.Utilities.MCP.McpServerHost.ApplySettings();
+        }
+
         long previousFrameTicks = 0;
         Stopwatch sw = new();
         sw.Start();
@@ -814,6 +821,9 @@ public class Smithbox
         }
 
         TaskManager.ThrowTaskExceptions();
+
+        // MCP tool calls run here, between frames, so they never race the editors or their actions
+        StudioCore.Utilities.MCP.McpMainThread.Drain();
 
         GUI.ApplyBaseStyle();
 

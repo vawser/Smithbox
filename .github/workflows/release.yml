@@ -75,7 +75,7 @@ jobs:
         shell: pwsh
         run: ./.github/scripts/release-checks.ps1
 
-      # Smithbox.Release builds Vulkan, OpenGL and Updater, assembles Smithbox.Release/Output from the folders
+      # Smithbox.Release builds Vulkan, OpenGL, Updater and the MCP shim (Smithbox.Mcp), assembles Smithbox.Release/Output from the folders
       # those builds report, and moves the libraries into Output/Libs (restoring Smithbox.ReleaseLayout itself)
       - name: Build release
         shell: pwsh

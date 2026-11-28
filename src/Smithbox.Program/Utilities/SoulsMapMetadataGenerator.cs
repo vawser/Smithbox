@@ -36,7 +36,7 @@ public static class SoulsMapMetadataGenerator
 
     public class MCCombo
     {
-        public MCP mcp = new MCP();
+        public SoulsFormats.MCP mcp = new SoulsFormats.MCP();
         public MCG mcg = new MCG();
 
         public MCCombo(bool bigEndian = true)
@@ -374,7 +374,7 @@ public static class SoulsMapMetadataGenerator
             //Process into MCP Rooms
             foreach (var room in tempRooms)
             {
-                var mcpRoom = new MCP.Room();
+                var mcpRoom = new SoulsFormats.MCP.Room();
                 mcpRoom.LocalIndex = room.roomId;
                 mcpRoom.BoundingBoxMax = room.BoundingBoxMax;
                 mcpRoom.BoundingBoxMin = room.BoundingBoxMin;

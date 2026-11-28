@@ -119,6 +119,62 @@
     {
       "Key": "PREF_Developer_Smithbox_Build_Folder_TT",
       "Text": "The Smithbox build folder (where Smithbox.sln is)."
+    },
+    {
+      "Key": "PREF_Mcp_Enable_Server",
+      "Text": "Enable MCP Server"
+    },
+    {
+      "Key": "PREF_Mcp_Enable_Server_TT",
+      "Text": "Lets AI assistants on this computer (such as Claude, or tools in VS Code and Cursor) read and edit the params and text of the open project. Only programs on this computer can connect."
+    },
+    {
+      "Key": "PREF_Mcp_Port",
+      "Text": "Port"
+    },
+    {
+      "Key": "PREF_Mcp_Port_TT",
+      "Text": "The port the server listens on. Change it if another program already uses it. The assistant's settings must use the same port."
+    },
+    {
+      "Key": "PREF_Mcp_Allow_Edits",
+      "Text": "Allow Edits"
+    },
+    {
+      "Key": "PREF_Mcp_Allow_Edits_TT",
+      "Text": "Lets assistants change params and text. Their changes show as unsaved changes and can be undone like your own. When off, assistants can only read."
+    },
+    {
+      "Key": "PREF_Mcp_Allow_Saving",
+      "Text": "Allow Saving"
+    },
+    {
+      "Key": "PREF_Mcp_Allow_Saving_TT",
+      "Text": "Lets assistants save the project. When off, their changes stay unsaved until you save them yourself."
+    },
+    {
+      "Key": "PREF_Mcp_Status",
+      "Text": "Status"
+    },
+    {
+      "Key": "PREF_Mcp_Status_TT",
+      "Text": "Whether the server is running, and the address to give the assistant. Copy Command Setup copies the settings for assistants that start a program instead of using an address."
+    },
+    {
+      "Key": "PREF_Mcp_Status_Running",
+      "Text": "Running at {0}"
+    },
+    {
+      "Key": "PREF_Mcp_Status_Stopped",
+      "Text": "Stopped."
+    },
+    {
+      "Key": "PREF_Mcp_Copy_Url",
+      "Text": "Copy Address"
+    },
+    {
+      "Key": "PREF_Mcp_Copy_Stdio_Config",
+      "Text": "Copy Command Setup"
     }
   ]
 }

@@ -108,6 +108,13 @@
     <PackageReference Include="Iced" Version="1.21.0" />
     <!-- Lua runtime for the Behavior Editor's action script check (HavokScriptCheck) -->
     <PackageReference Include="MoonSharp" Version="2.0.0" />
+    <!-- MCP server for AI assistants (Utilities/MCP) -->
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Kestrel for the MCP server (Soapstone's gRPC server already brings it in through Grpc.AspNetCore) -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
   <ItemGroup>

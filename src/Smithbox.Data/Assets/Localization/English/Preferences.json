@@ -13,6 +13,10 @@
       "Text": "Loggers"
     },
     {
+      "Key": "PREF_Category_MCP_Server",
+      "Text": "MCP Server (AI Assistants)"
+    },
+    {
       "Key": "PREF_Category_Automatic_Save",
       "Text": "Automatic Save"
     },

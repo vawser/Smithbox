@@ -45,6 +45,26 @@
       "Text": "The Soapstone server is stopped."
     },
     {
+      "Key": "SYS_MCP_Server_Running",
+      "Text": "The MCP server is running at {0}."
+    },
+    {
+      "Key": "SYS_MCP_Server_Stopped",
+      "Text": "The MCP server is stopped."
+    },
+    {
+      "Key": "SYS_MCP_Server_Start_Failed",
+      "Text": "The MCP server could not start on port {0}: {1}"
+    },
+    {
+      "Key": "SYS_MCP_Server_Stop_Failed",
+      "Text": "The MCP server did not stop cleanly: {0}"
+    },
+    {
+      "Key": "SYS_MCP_Invalid_Port",
+      "Text": "The MCP server port must be between 1 and 65535 (it is {0})."
+    },
+    {
       "Key": "SYS_Warning_Header",
       "Text": "Warning"
     },

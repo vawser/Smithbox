@@ -61,10 +61,13 @@
     <ProjectReference Include="..\src\Smithbox.Updater\Smithbox.Updater.csproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>
+    <ProjectReference Include="..\src\Smithbox.Mcp\Smithbox.Mcp.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
   </ItemGroup>
 
   <!--
-    Safety net: explicitly (re)build the three dependent projects with the
+    Safety net: explicitly (re)build the dependent projects with the
     exact same Configuration/RuntimeIdentifier this project is using.
     Under "Build Solution" in VS this is effectively a no-op (they're
     already up to date), but it guarantees correctness if this project is
@@ -76,6 +79,8 @@
       <ProjectsToBuild Include="..\src\Smithbox.Vulkan\Smithbox.Vulkan.csproj" />
       <ProjectsToBuild Include="..\src\Smithbox.OpenGL\Smithbox.OpenGL.csproj" />
       <ProjectsToBuild Include="..\src\Smithbox.Updater\Smithbox.Updater.csproj" />
+      <!-- Stdio shim for the MCP server (Utilities/MCP): AI assistants that start a command run it -->
+      <ProjectsToBuild Include="..\src\Smithbox.Mcp\Smithbox.Mcp.csproj" />
     </ItemGroup>
     <!--
       Only forward RuntimeIdentifier when it's actually set. Passing
@@ -108,6 +113,7 @@
       <VulkanOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.Vulkan')->'%(RootDir)%(Directory)')</VulkanOutDir>
       <OpenGLOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.OpenGL')->'%(RootDir)%(Directory)')</OpenGLOutDir>
       <UpdaterOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.Updater')->'%(RootDir)%(Directory)')</UpdaterOutDir>
+      <McpOutDir>@(AppBuildOutputs->WithMetadataValue('Filename','Smithbox.Mcp')->'%(RootDir)%(Directory)')</McpOutDir>
     </PropertyGroup>
 
     <!-- Fail loudly instead of assembling a partial release -->
@@ -117,6 +123,8 @@
            Condition="'$(OpenGLOutDir)'=='' Or !Exists('$(OpenGLOutDir)')" />
     <Error Text="Updater build output not reported (outputs: @(AppBuildOutputs))"
            Condition="'$(UpdaterOutDir)'=='' Or !Exists('$(UpdaterOutDir)')" />
+    <Error Text="MCP shim build output not reported (outputs: @(AppBuildOutputs))"
+           Condition="'$(McpOutDir)'=='' Or !Exists('$(McpOutDir)')" />
     <Error Text="ReleaseDir is empty" Condition="'$(ReleaseDir)'==''" />
 
     <RemoveDir Directories="$(ReleaseDir)" Condition="Exists('$(ReleaseDir)')" />
@@ -130,7 +138,16 @@
       <VulkanFiles Include="$(VulkanOutDir)**\*" Exclude="$(VulkanOutDir)**\oo2core_*;$(VulkanOutDir)**\liboo2core*" />
       <OpenGLFiles Include="$(OpenGLOutDir)**\*" Exclude="$(OpenGLOutDir)**\oo2core_*;$(OpenGLOutDir)**\liboo2core*" />
       <UpdaterFiles Include="$(UpdaterOutDir)**\*" Exclude="$(UpdaterOutDir)**\oo2core_*;$(UpdaterOutDir)**\liboo2core*" />
+      <McpFiles Include="$(McpOutDir)**\*" Exclude="$(McpOutDir)**\oo2core_*;$(McpOutDir)**\liboo2core*" />
     </ItemGroup>
+
+    <!--
+      The MCP shim first: it shares the runtime and package DLLs with the apps (identical builds today), so if a
+      version ever differs, the apps' copies are the ones that end up in the release.
+    -->
+    <Copy SourceFiles="@(McpFiles)"
+          DestinationFolder="$(ReleaseDir)%(RecursiveDir)"
+          SkipUnchangedFiles="false" />
 
     <Copy SourceFiles="@(VulkanFiles)"
           DestinationFolder="$(ReleaseDir)%(RecursiveDir)"
@@ -158,7 +175,7 @@
   <Target Name="MoveLibrariesToLibsFolder" AfterTargets="AssembleRelease" Condition="$(RuntimeIdentifier.StartsWith('win'))">
 
     <PropertyGroup>
-      <ReleaseLayoutApps>Smithbox.Vulkan;Smithbox.OpenGL;Smithbox.Updater</ReleaseLayoutApps>
+      <ReleaseLayoutApps>Smithbox.Vulkan;Smithbox.OpenGL;Smithbox.Updater;Smithbox.Mcp</ReleaseLayoutApps>
       <DotNetHost Condition="'$(DOTNET_HOST_PATH)'!=''">$(DOTNET_HOST_PATH)</DotNetHost>
       <DotNetHost Condition="'$(DotNetHost)'==''">dotnet</DotNetHost>
     </PropertyGroup>

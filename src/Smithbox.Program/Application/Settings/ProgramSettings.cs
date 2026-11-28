@@ -46,4 +46,13 @@ public sealed class ProgramSettings : ICfgSection
 
     // Block_
     public bool Block_OpenGL_Warning = false;
+
+    // Mcp_
+    ///------------------------------------------------------------
+    /// MCP Server (Utilities/MCP): lets AI assistants read and edit the open project
+    ///------------------------------------------------------------
+    public bool Mcp_Enable_Server = false;
+    public int Mcp_Port = 22730; // Soapstone uses 22720
+    public bool Mcp_Allow_Edits = true;
+    public bool Mcp_Allow_Saving = true;
 }

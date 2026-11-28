@@ -421,15 +421,24 @@ public class ParamEditorScreen : EditorScreen
 
     public async void Save(bool autoSave = false)
     {
+        await SaveAsync(autoSave);
+    }
+
+    /// <summary>
+    /// Save, awaitable: true when the params were written. Call on the UI thread (the MCP server does, through
+    /// McpMainThread); only the bank write moves to a worker thread.
+    /// </summary>
+    public async Task<bool> SaveAsync(bool autoSave = false)
+    {
         if (autoSave && !CFG.Current.ParamEditor.ParamEditor_Allow_Automatic_Save)
         {
-            return;
+            return false;
         }
 
         if (Interlocked.CompareExchange(ref _saveInProgress, 1, 0) != 0)
         {
             Smithbox.LogError(this, LOC.Get("PARAM_Param_Save_in_Progress"));
-            return;
+            return false;
         }
 
         try
@@ -441,11 +450,12 @@ public class ParamEditorScreen : EditorScreen
             _acDesigns?.Save();
 
             // The bank write itself moves to a worker thread
-            await SaveParams();
+            return await SaveParams();
         }
         catch (Exception e)
         {
             Smithbox.LogError(this, e.Message, e);
+            return false;
         }
         finally
         {
