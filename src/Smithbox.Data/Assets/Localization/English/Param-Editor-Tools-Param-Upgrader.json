@@ -109,6 +109,14 @@
       "Text": "The upgrade failed: {0}"
     },
     {
+      "Key": "PARAM_Upgrader_Backup_Failed",
+      "Text": "The upgrade wasn't applied, because the backup regulation.bin.prev couldn't be written."
+    },
+    {
+      "Key": "PARAM_Upgrader_Save_Failed",
+      "Text": "The params were upgraded, but saving them failed. Fix the problem in the log, then save the Param Editor."
+    },
+    {
       "Key": "PARAM_Upgrader_Conflict_Check_Failed",
       "Text": "Failed to work out the param upgrade."
     },

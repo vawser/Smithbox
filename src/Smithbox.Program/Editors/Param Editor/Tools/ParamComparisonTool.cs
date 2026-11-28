@@ -414,7 +414,16 @@ public class ParamComparisonTool
 
     public async void LoadComparisonParams()
     {
-        await Project.Handler.ParamData.SetupAuxBank(TargetProject, true);
+        // async void: an exception after the await would end the program without the crash save.
+        // A project that was moved or has a broken regulation fails here; the user can pick another.
+        try
+        {
+            await Project.Handler.ParamData.SetupAuxBank(TargetProject, true);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_AuxBank_FAIL", TargetProject?.Descriptor?.ProjectName), e);
+        }
     }
 
     public void ViewReport()
@@ -858,8 +867,20 @@ public class ParamComparisonTool
 
             AllowGenerate = false;
 
-            await View.Project.Handler.ParamData.SetupAuxBank(TargetProject, true);
-            AllowGenerate = true;
+            // async void: an exception after the await would end the program without the crash save.
+            // AllowGenerate is restored either way, or the report could never be generated again.
+            try
+            {
+                await View.Project.Handler.ParamData.SetupAuxBank(TargetProject, true);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_AuxBank_FAIL", TargetProject?.Descriptor?.ProjectName), e);
+            }
+            finally
+            {
+                AllowGenerate = true;
+            }
         }
     }
 }

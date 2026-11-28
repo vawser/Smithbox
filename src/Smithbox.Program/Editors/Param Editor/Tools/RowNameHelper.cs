@@ -19,8 +19,18 @@ public static class RowNameHelper
     #region Row Name Import
     public static async void ImportRowNames(ProjectEntry project, ParamBank bank, string language, string filepath = "")
     {
-        Task<bool> importRowNameTask = ImportRowNamesTask(project, bank, language, filepath, "");
-        bool rowNamesImported = await importRowNameTask;
+        bool rowNamesImported;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            rowNamesImported = await ImportRowNamesTask(project, bank, language, filepath, "");
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Log_Imported_Names_FAIL"), e);
+            return;
+        }
 
         if (rowNamesImported)
         {
@@ -35,8 +45,18 @@ public static class RowNameHelper
 
     public static async void ImportRowNamesForParam(ProjectEntry project, ParamBank bank, string language, string targetParam = "", string filepath = "")
     {
-        Task<bool> importRowNameTask = ImportRowNamesTask(project, bank, language, filepath, targetParam);
-        bool rowNamesImported = await importRowNameTask;
+        bool rowNamesImported;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            rowNamesImported = await ImportRowNamesTask(project, bank, language, filepath, targetParam);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Log_Imported_Specific_Names_FAIL", targetParam), e);
+            return;
+        }
 
         if (rowNamesImported)
         {
@@ -241,13 +261,24 @@ public static class RowNameHelper
     {
         var exportDir = Path.Combine(filepath, "Row Name Export");
 
-        if (!Directory.Exists(exportDir))
-        {
-            Directory.CreateDirectory(exportDir);
-        }
+        bool rowNamesExported;
 
-        Task<bool> exportRowNameTask = ExportRowNamesTask(project, exportDir, exportType, filepath, paramName);
-        bool rowNamesExported = await exportRowNameTask;
+        // async void: an exception after the await would end the program without the crash save, and one
+        // before it (a folder that can't be created) would end it from the menu click
+        try
+        {
+            if (!Directory.Exists(exportDir))
+            {
+                Directory.CreateDirectory(exportDir);
+            }
+
+            rowNamesExported = await ExportRowNamesTask(project, exportDir, exportType, filepath, paramName);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Log_Exported_Names_FAIL", exportDir), e);
+            return;
+        }
 
 
         if (rowNamesExported)
@@ -551,8 +582,18 @@ public static class RowNameHelper
     #region Row Name CSV Import
     public static async void ImportRowNamesForParam_CSV(ProjectEntry project, string filepath = "", string targetParam = "")
     {
-        Task<bool> importRowNameTask = ImportRowNamesTask_CSV(project, filepath, targetParam);
-        bool rowNamesImported = await importRowNameTask;
+        bool rowNamesImported;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            rowNamesImported = await ImportRowNamesTask_CSV(project, filepath, targetParam);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Import_Specific_Row_Names_FAIL", targetParam), e);
+            return;
+        }
 
         if (rowNamesImported)
         {
@@ -632,8 +673,18 @@ public static class RowNameHelper
     #region Row Name Import (Legacy)
     public static async void ImportRowNamesForParam_Legacy(ProjectEntry project, string folderPath = "", string targetParam = "")
     {
-        Task<bool> importRowNameTask = ImportRowNamesTask_Legacy(project, folderPath, targetParam);
-        bool rowNamesImported = await importRowNameTask;
+        bool rowNamesImported;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            rowNamesImported = await ImportRowNamesTask_Legacy(project, folderPath, targetParam);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Legacy_Import_Row_Names_FAIL"), e);
+            return;
+        }
 
         if (rowNamesImported)
         {

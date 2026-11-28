@@ -1063,6 +1063,14 @@ public class MapUniverse : IUniverse
         var paramNames = new[] { "generatorregistparam", "generatorlocation", "generatorparam",
             "eventparam", "eventlocation", "mapobjectinstanceparam" };
 
+        // ParamData only exists when the project has the Param Editor turned on
+        if (Project.Handler.ParamData?.PrimaryBank?.Params == null)
+        {
+            Smithbox.LogError(this, LOC.Get("MAP_Universe_DS2_Generator_No_Param_Data", mapid));
+            map.DS2GeneratorsLoaded = false;
+            return;
+        }
+
         var missing = paramNames.Where(p => !Project.Handler.ParamData.PrimaryBank.Params.ContainsKey($"{p}_{mapid}")).ToList();
 
         if (missing.Count > 0)

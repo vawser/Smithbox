@@ -181,6 +181,10 @@
       "Text": "{0}: the generators, events and object instances weren't loaded, because these params are missing: {1}. They won't be saved for this map."
     },
     {
+      "Key": "MAP_Universe_DS2_Generator_No_Param_Data",
+      "Text": "{0}: the generators, events and object instances weren't loaded, because the Param Editor is turned off for this project. They won't be saved for this map."
+    },
+    {
       "Key": "MAP_Universe_DS2_Generator_Duplicate_IDs",
       "Text": "{0}: these param rows share an ID with an earlier row: {1}. Each is shown as a separate object. Make the IDs unique before saving."
     },

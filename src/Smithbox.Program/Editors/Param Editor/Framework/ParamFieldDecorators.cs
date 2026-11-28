@@ -1533,7 +1533,11 @@ public static class AC6_FieldOffsetHelper
             string operationType = ParamUtils.GetFieldValue(context, $"extract{index}_Operation");
             string fieldOffset = ParamUtils.GetFieldValue(context, $"extract{index}_MemberTailOffset");
 
-            var decimalOffset = int.Parse($"{fieldOffset}");
+            // GetFieldValue gives "" when the paramdef has no such field
+            if (!int.TryParse(fieldOffset, out var decimalOffset))
+            {
+                return;
+            }
 
             switch (primitiveType)
             {
@@ -1601,7 +1605,15 @@ public static class AC6_FieldOffsetHelper
                     break;
             }
 
-            var firstRow = curView.GetPrimaryBank().Params[paramString].Rows.First();
+            // A target value not listed above leaves paramString empty; it is drawn every frame, so it must not throw
+            if (paramString.Length == 0 ||
+                !curView.GetPrimaryBank().Params.TryGetValue(paramString, out var targetParam) ||
+                targetParam.Rows.Count == 0)
+            {
+                return;
+            }
+
+            var firstRow = targetParam.Rows[0];
             var internalName = "";
             var displayName = "";
 

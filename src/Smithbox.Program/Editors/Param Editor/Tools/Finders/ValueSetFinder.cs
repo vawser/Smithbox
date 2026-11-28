@@ -136,10 +136,14 @@ public class ValueSetFinder
 
     public void ProcessParam(ref List<FieldSearchResult> output, string paramKey, Andre.Formats.Param param, HashSet<string> values)
     {
+        // A param with no rows has no values to match (and no first row to take the fields from)
+        if (param == null || param.Rows.Count == 0)
+            return;
+
         Dictionary<string, HashSet<string>> fieldValueSets = new();
 
         // Setup the dictionary
-        foreach (var cell in param.Rows.First().Cells)
+        foreach (var cell in param.Rows[0].Cells)
         {
             fieldValueSets.Add(cell.Def.InternalName, new HashSet<string>());
         }

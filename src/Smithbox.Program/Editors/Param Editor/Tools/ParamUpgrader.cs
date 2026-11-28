@@ -304,27 +304,58 @@ public class ParamUpgrader
         var paramData = Project.Handler.ParamData;
         var primaryBank = paramData.PrimaryBank;
 
-        // Backup original
+        // async void: an exception after an await would end the program without the crash save, so each step
+        // catches its own and says how far the upgrade got
+
+        // Backup original. A backup that can't be written (read-only, locked, disk full) stops the upgrade
+        // before anything is changed.
         if (CFG.Current.Project.Project_Enable_Backup_Saves)
         {
-            var data = Project.VFS.ProjectFS.GetFile(RegulationHistory.RegulationFile)?.GetData().ToArray();
-            if (data != null)
-                await File.WriteAllBytesAsync(Path.Join(Project.Descriptor.ProjectPath, "regulation.bin.prev"), data);
+            try
+            {
+                var data = Project.VFS.ProjectFS.GetFile(RegulationHistory.RegulationFile)?.GetData().ToArray();
+                if (data != null)
+                    await File.WriteAllBytesAsync(Path.Join(Project.Descriptor.ProjectPath, "regulation.bin.prev"), data);
+            }
+            catch (Exception e)
+            {
+                var reason = LOC.Get("PARAM_Upgrader_Backup_Failed");
+                SetStatus(LOC.Get("PARAM_Upgrader_Status_Failed", reason), true);
+                Smithbox.LogError(this, reason, e);
+                return;
+            }
         }
 
-        primaryBank._params = prepared.Params;
-        primaryBank._paramVersion = prepared.ToVersion;
-        primaryBank._pendingUpgrade = true;
+        try
+        {
+            primaryBank._params = prepared.Params;
+            primaryBank._paramVersion = prepared.ToVersion;
+            primaryBank._pendingUpgrade = true;
 
-        CacheBank.ClearCaches();
-        paramData.RefreshAllParamDiffCaches(false);
+            // The params are replaced from here on, so the prepared upgrade can't be applied a second time
+            Prepared = null;
 
-        // The upgrade rebuilds the params from the new game version, so all of them need to be written
-        primaryBank.MarkAllParamsDirty();
+            CacheBank.ClearCaches();
+            paramData.RefreshAllParamDiffCaches(false);
 
-        await primaryBank.Save();
+            // The upgrade rebuilds the params from the new game version, so all of them need to be written
+            primaryBank.MarkAllParamsDirty();
 
-        Prepared = null;
+            // A save that fails without throwing has already logged why
+            if (!await primaryBank.Save())
+            {
+                SetStatus(LOC.Get("PARAM_Upgrader_Save_Failed"), true);
+                return;
+            }
+        }
+        catch (Exception e)
+        {
+            var reason = LOC.Get("PARAM_Upgrader_Save_Failed");
+            SetStatus(reason, true);
+            Smithbox.LogError(this, reason, e);
+            return;
+        }
+
         SetStatus(LOC.Get("PARAM_Upgrader_Upgraded_Primary_Bank_Params"), false);
         Smithbox.Log(this, LOC.Get("PARAM_Upgrader_Upgraded_Primary_Bank_Params"));
     }

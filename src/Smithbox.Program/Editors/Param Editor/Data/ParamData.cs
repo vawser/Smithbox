@@ -457,8 +457,18 @@ public class ParamData : IDisposable
     // For the project meta switch
     public async void ReloadMeta()
     {
-        Task<bool> paramMetaTask = SetupParamMeta();
-        bool paramMetaTaskResult = await paramMetaTask;
+        bool paramMetaTaskResult;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            paramMetaTaskResult = await SetupParamMeta();
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Reload_Param_Meta_FAIL"), e);
+            return;
+        }
 
         if (paramMetaTaskResult)
         {

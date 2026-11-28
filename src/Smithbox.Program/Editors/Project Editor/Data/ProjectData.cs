@@ -67,8 +67,18 @@ public class ProjectData : IDisposable
     public async void ReloadAliases()
     {
         // Aliases
-        Task<bool> aliasesTask = SetupAliases();
-        bool aliasesSetup = await aliasesTask;
+        bool aliasesSetup;
+
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            aliasesSetup = await SetupAliases();
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("PROJECT_Data_Reload_Aliases_FAIL", Project.Descriptor.ProjectName), e);
+            return;
+        }
 
         if (aliasesSetup)
         {

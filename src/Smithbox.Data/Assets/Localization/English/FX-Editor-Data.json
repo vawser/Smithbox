@@ -41,6 +41,10 @@
       "Text": "[FX Editor] A save is still running. Wait for it to finish."
     },
     {
+      "Key": "FX_Data_Save_Failed",
+      "Text": "[FX Editor] The save stopped because of an error. Changes that weren't saved are still in the editor."
+    },
+    {
       "Key": "FX_Data_Save_Start",
       "Text": "[FX Editor] Saving {0} effects to {1} binders in {2}."
     },

@@ -349,13 +349,23 @@ public class GparamEditorScreen : EditorScreen
         if (activeView == null)
             return;
 
-        if(autoSave && CFG.Current.GparamEditor.GparamEditor_Allow_Automatic_Save || !autoSave)
+        // No file is selected until one is picked, and auto-save calls this without the user doing anything
+        if ((autoSave && CFG.Current.GparamEditor.GparamEditor_Allow_Automatic_Save || !autoSave) &&
+            activeView.Selection.SelectedFileEntry is { } selectedEntry)
         {
-            var targetScript = Project.Handler.GparamData.PrimaryBank.Entries.FirstOrDefault(e => e.Key.Filename == activeView.Selection.SelectedFileEntry.Filename && e.Key.Extension == activeView.Selection.SelectedFileEntry.Extension);
+            var targetScript = Project.Handler.GparamData.PrimaryBank.Entries.FirstOrDefault(e => e.Key.Filename == selectedEntry.Filename && e.Key.Extension == selectedEntry.Extension);
 
             if (targetScript.Key != null)
             {
-                await Project.Handler.GparamData.PrimaryBank.SaveGraphicsParam(targetScript.Key, targetScript.Value);
+                // async void: an exception after the await would end the program without the crash save
+                try
+                {
+                    await Project.Handler.GparamData.PrimaryBank.SaveGraphicsParam(targetScript.Key, targetScript.Value);
+                }
+                catch (Exception e)
+                {
+                    Smithbox.LogError(this, LOC.Get("GPARAM_Data_Save_Failed"), e);
+                }
             }
         }
 
@@ -411,7 +421,15 @@ public class GparamEditorScreen : EditorScreen
     {
         if (autoSave && CFG.Current.GparamEditor.GparamEditor_Allow_Automatic_Save || !autoSave)
         {
-            await Project.Handler.GparamData.PrimaryBank.SaveAllGraphicsParams();
+            // async void: an exception after the await would end the program without the crash save
+            try
+            {
+                await Project.Handler.GparamData.PrimaryBank.SaveAllGraphicsParams();
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("GPARAM_Data_Save_Failed"), e);
+            }
         }
 
         // Save the configuration JSONs

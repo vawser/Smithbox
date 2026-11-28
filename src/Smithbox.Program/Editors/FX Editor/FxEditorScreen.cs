@@ -367,10 +367,18 @@ public class FxEditorScreen : EditorScreen
         if (autoSave && !Data.Bank.HasChanges)
             return;
 
-        await Data.Bank.SaveGuarded(dirty);
+        // async void: an exception after the await would end the program without the crash save
+        try
+        {
+            await Data.Bank.SaveGuarded(dirty);
 
-        // Node notes are keyed by position in the saved effect, so they're written once it is saved
-        Notes.OnSaved(dirty);
+            // Node notes are keyed by position in the saved effect, so they're written once it is saved
+            Notes.OnSaved(dirty);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("FX_Data_Save_Failed"), e);
+        }
 
         Smithbox.Instance.SaveConfiguration();
     }
