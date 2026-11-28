@@ -320,44 +320,60 @@ public class HavokScriptView
 
         GUI.Tooltip(LOC.Get("HAVOK_Script_Pick_TT"));
 
-        ImGui.SameLine();
-        ImGui.TextDisabled(LOC.Get(Script.FromProject ? "HAVOK_Script_From_Project" : "HAVOK_Script_From_Game") +
-            (Script.IsText ? "" : "  " + LOC.Get(Script.IsAnnotated ? "HAVOK_Script_Decompiled_Annotated" : "HAVOK_Script_Decompiled")));
+        // Where it came from: game / project, and how it is shown (decompiled, annotated)
+        var source = LOC.Get(Script.FromProject ? "HAVOK_Script_From_Project" : "HAVOK_Script_From_Game");
+
+        if (!Script.IsText)
+            source += " · " + LOC.Get(Script.IsAnnotated ? "HAVOK_Script_Decompiled_Annotated" : "HAVOK_Script_Decompiled");
+
+        ImGui.SameLine(0, groupGap);
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextDisabled(source);
         GUI.Tooltip(LOC.Get("HAVOK_Script_Source_TT"));
 
         if (Script.IsDirty)
         {
-            ImGui.SameLine();
+            ImGui.SameLine(0, groupGap);
             ImGui.TextColored(UI.Current.ImGui_ModifiedFilter_Text, LOC.Get("HAVOK_Script_Unsaved"));
             GUI.Tooltip(LOC.Get("HAVOK_Script_Unsaved_TT"));
         }
 
+        // Row 2: editing (Edit, Revert), then Check, then reading (Reload, Annotate). Revert is always there, disabled
+        // with nothing to revert, so the buttons after it don't move.
+
         // Edit: a text box over the whole script; the editor's Save writes it
-        ImGui.SameLine();
         ImGui.BeginDisabled(!Script.IsReady || Script.Error != null);
-        if (ImGui.SmallButton($"{LOC.Get(Editing ? "HAVOK_Script_Read" : "HAVOK_Script_Edit")}##scriptEditToggle"))
+        if (ImGui.Button($"{LOC.Get(Editing ? "HAVOK_Script_Read" : "HAVOK_Script_Edit")}##scriptEditToggle"))
             SetEditing(!Editing);
         ImGui.EndDisabled();
         GUI.Tooltip(LOC.Get("HAVOK_Script_Edit_TT"));
 
         // Revert: back to the text as read or last saved
-        if (Script.IsDirty)
-        {
-            ImGui.SameLine();
-            if (ImGui.SmallButton($"{LOC.Get("HAVOK_Script_Revert")}##scriptRevert"))
-            {
-                Script.Revert();
-                Owner.Scripts.Changed();
-                FindFor = null;
-
-                // The box fills again from the reverted text (its deactivation this frame then applies that)
-                EditScript = null;
-            }
-            GUI.Tooltip(LOC.Get("HAVOK_Script_Revert_TT"));
-        }
-
         ImGui.SameLine();
-        if (ImGui.SmallButton($"{LOC.Get("HAVOK_Script_Reload")}##scriptReload"))
+        ImGui.BeginDisabled(!Script.IsDirty);
+        if (ImGui.Button($"{LOC.Get("HAVOK_Script_Revert")}##scriptRevert"))
+        {
+            Script.Revert();
+            Owner.Scripts.Changed();
+            FindFor = null;
+
+            // The box fills again from the reverted text (its deactivation this frame then applies that)
+            EditScript = null;
+        }
+        ImGui.EndDisabled();
+        GUI.Tooltip(LOC.Get("HAVOK_Script_Revert_TT"));
+
+        // Check: load and run the script's top level, as the game does when it loads it
+        ImGui.SameLine(0, groupGap);
+        var checking = CheckTask != null && !CheckTask.IsCompleted;
+        ImGui.BeginDisabled(checking || !Script.IsReady || Script.Error != null);
+        if (ImGui.Button($"{LOC.Get(checking ? "HAVOK_Script_Checking" : "HAVOK_Script_Check")}##scriptCheck"))
+            StartCheck(scripts);
+        ImGui.EndDisabled();
+        GUI.Tooltip(LOC.Get("HAVOK_Script_Check_TT"));
+
+        ImGui.SameLine(0, groupGap);
+        if (ImGui.Button($"{LOC.Get("HAVOK_Script_Reload")}##scriptReload"))
         {
             CommitPending();
             EditScript = null;
@@ -385,19 +401,10 @@ public class HavokScriptView
         }
         GUI.Tooltip(LOC.Get("HAVOK_Script_Annotate_TT"));
 
-        // Check: load and run the script's top level, as the game does when it loads it
-        ImGui.SameLine();
-        var checking = CheckTask != null && !CheckTask.IsCompleted;
-        ImGui.BeginDisabled(checking || !Script.IsReady || Script.Error != null);
-        if (ImGui.SmallButton($"{LOC.Get(checking ? "HAVOK_Script_Checking" : "HAVOK_Script_Check")}##scriptCheck"))
-            StartCheck(scripts);
-        ImGui.EndDisabled();
-        GUI.Tooltip(LOC.Get("HAVOK_Script_Check_TT"));
-
         if (Script.IsReady && Script.Error == null)
         {
-            // Functions
-            ImGui.SetNextItemWidth(200f * DPI.UIScale());
+            // Row 3: Functions, Find
+            ImGui.SetNextItemWidth(260f * DPI.UIScale());
 
             if (ImGui.BeginCombo("##scriptFunctions", LOC.Get("HAVOK_Script_Functions", Script.Functions.Count), ImGuiComboFlags.HeightLarge))
             {
@@ -433,7 +440,7 @@ public class HavokScriptView
             GUI.Tooltip(LOC.Get("HAVOK_Script_Functions_TT"));
 
             // Find: the matches follow the text; the arrows step through them
-            ImGui.SameLine();
+            ImGui.SameLine(0, groupGap);
             ImGui.SetNextItemWidth(220f * DPI.UIScale());
             ImGui.InputTextWithHint("##scriptFind", LOC.Get("HAVOK_Script_Find_Hint"), ref Find, 255);
 
