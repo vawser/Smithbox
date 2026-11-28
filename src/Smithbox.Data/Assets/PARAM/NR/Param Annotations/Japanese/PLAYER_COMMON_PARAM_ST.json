@@ -1010,18 +1010,18 @@
       "Description": ""
     },
     {
-      "Field": "fh_unknown_66",
-      "Name": "fh_unknown_66",
+      "Field": "communionShareInterval",
+      "Name": "communionShareInterval",
       "Description": ""
     },
     {
-      "Field": "fh_unknown_67",
-      "Name": "fh_unknown_67",
+      "Field": "alternateLethalHitEffectId",
+      "Name": "alternateLethalHitEffectId",
       "Description": ""
     },
     {
-      "Field": "fh_unknown_68",
-      "Name": "fh_unknown_68",
+      "Field": "specialInvincibilityEffectId",
+      "Name": "specialInvincibilityEffectId",
       "Description": ""
     },
     {

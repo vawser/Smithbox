@@ -1010,17 +1010,17 @@
       "Description": "SpEffect applied to a linked enemy that takes Communion damage. Retail: 708130."
     },
     {
-      "Field": "fh_unknown_66",
+      "Field": "communionShareInterval",
       "Name": "Communion Share Interval",
       "Description": "Seconds before the link's share SpEffects can be applied again. Retail: 0.3."
     },
     {
-      "Field": "fh_unknown_67",
+      "Field": "alternateLethalHitEffectId",
       "Name": "Alternate Lethal Hit SpEffect",
-      "Description": "While a character has this SpEffect, a hit that would kill it skips the normal lethal-hit handling and goes through a separate one (what that one does is not established). It is re-applied every update, also to Executor's Beast, while State SpEffect C is active. Retail: 8970040 ([Boss Raid] Cold Mirage)."
+      "Description": "While a character has this SpEffect, a hit that would kill it is caught before the normal lethal-hit handling: the hit is marked for its action script and the usual hit reaction is skipped. The hit counts as lethal when it would bring the character's HP to 0 and it isn't Immortal or, for a character linked to another one, when it is greater than that character's HP. Action scripts check the mark with env 1012 (IsColdMirageLethalHit). It is re-applied every update, also to Executor's Beast, while State SpEffect C is active. Retail: 8970040 ([Boss Raid] Cold Mirage)."
     },
     {
-      "Field": "fh_unknown_68",
+      "Field": "specialInvincibilityEffectId",
       "Name": "Special Invincibility SpEffect",
       "Description": "While a character has this SpEffect, attacks with AtkParam \"Is Invalidated by Special Invincibility\" do no damage to it. Retail: 8970041 ([Boss Raid] Cold Mirage - Invulnerable)."
     },

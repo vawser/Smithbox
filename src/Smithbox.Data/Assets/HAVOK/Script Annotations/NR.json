@@ -5,54 +5,63 @@
     {
       "Id": 105,
       "Name": "GetCommandIDFromEvent",
+      "Official": "イベントからのコマンドIDを取得",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 106,
       "Name": "GetAIActionType",
+      "Official": "AI行動タイプを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 107,
       "Name": "GetAIChainActionType",
+      "Official": "AI連続行動タイプを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 113,
       "Name": "IsItemUseMenuOpening",
+      "Official": "アイテム使用メニュー開くか",
       "Takes": "nothing",
-      "Returns": "true/false"
+      "Returns": "integer 0-255"
     },
     {
       "Id": 114,
       "Name": "IsMagicUseMenuOpening",
+      "Official": "魔法使用メニュー開くか",
       "Takes": "int = 1",
-      "Returns": "true/false"
+      "Returns": "integer 0-255"
     },
     {
       "Id": 115,
       "Name": "IsItemUseMenuOpened",
+      "Official": "アイテム使用メニュー開いているか",
       "Takes": "nothing",
-      "Returns": "true/false"
+      "Returns": "integer 0-255"
     },
     {
       "Id": 116,
       "Name": "IsMagicUseMenuOpened",
+      "Official": "魔法使用メニュー開いているか",
       "Takes": "nothing",
-      "Returns": "true/false"
+      "Returns": "integer 0-255"
     },
     {
       "Id": 118,
       "Name": "GetAIChainStepType",
+      "Official": "AI連続ステップタイプを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 120,
       "Name": "GetAIAtkCancelType",
+      "Official": "AI攻撃キャンセルタイプを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
@@ -60,78 +69,91 @@
       "Id": 121,
       "Name": "GetWeaponCancelType",
       "Comment": "args: <hand index>",
+      "Official": "剣戟キャンセルタイプを取得",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 122,
       "Name": "IsWeaponCancelPossible",
+      "Official": "剣戟キャンセル可能か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 123,
-      "Name": "GetAIDefenseCancelType",
+      "Name": "GetAIEndureCancelType",
+      "Official": "AI耐えるキャンセルタイプを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 124,
       "Name": "GetAIVersusBackstabCancelType",
+      "Official": "AI対バクスタキャンセルタイプを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 200,
       "Name": "IsFalling",
+      "Official": "落下しているか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 201,
       "Name": "IsLanding",
+      "Official": "着地しているか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 202,
       "Name": "GetReceivedDamageType",
+      "Official": "食らったダメージタイプを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 205,
       "Name": "IsNormalDmgPassThroughDuringThrow",
+      "Official": "投げ中に通常ダメージが通るか",
       "Takes": "nothing",
-      "Returns": "always 0"
+      "Returns": "integer"
     },
     {
       "Id": 206,
       "Name": "IsThrowing",
+      "Official": "投げ中か？",
       "Takes": "nothing",
-      "Returns": "always 0"
+      "Returns": "integer"
     },
     {
       "Id": 207,
       "Name": "GetWeaponSwitchState",
+      "Official": "武器切替状態を取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 222,
       "Name": "GetReceivedDamageDirection",
+      "Official": "食らったダメージ方向を取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 223,
-      "Name": "GetMapActionID",
+      "Name": "GetReceivedDamageDirectionFrontBack",
+      "Official": "食らったダメージ方向を前後で取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 224,
       "Name": "GetFallHeight",
+      "Official": "落下した高さを取得",
       "Takes": "nothing",
       "Returns": "decimal x100 (integer)"
     },
@@ -139,18 +161,21 @@
       "Id": 225,
       "Name": "GetEquipWeaponCategory",
       "Comment": "args: <hand index>",
+      "Official": "装備武器カテゴリ番号取得",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 227,
       "Name": "GetMagicAnimType",
+      "Official": "魔法アニメタイプ取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 231,
       "Name": "GetItemAnimType",
+      "Official": "アイテムアニメタイプ取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
@@ -158,42 +183,49 @@
       "Id": 232,
       "Name": "IsMagicUseable",
       "Comment": "args: <hand index>, <unknown index>",
+      "Official": "魔法使用可能か",
       "Takes": "int = 1, int = 0",
-      "Returns": "true/false"
+      "Returns": "integer 0-255"
     },
     {
       "Id": 233,
       "Name": "IsItemUseable",
+      "Official": "アイテム使用可能か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 234,
       "Name": "IsPrecisionShoot",
+      "Official": "精密射撃中か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 235,
-      "Name": "IsFireDamaged",
+      "Name": "IsInLookoutMode",
+      "Official": "遠見台モード中か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 236,
       "Name": "GetDamageLevel",
+      "Official": "ダメージレベル取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 237,
       "Name": "GetGuardLevelAction",
+      "Official": "ガードレベルアクション取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 243,
       "Name": "IsGuardFromAtkCancel",
+      "Official": "攻撃キャンセルからのガード有効か",
       "Takes": "nothing",
       "Returns": "integer"
     },
@@ -201,60 +233,70 @@
       "Id": 245,
       "Name": "IsOutOfAmmo",
       "Comment": "args: <slot index> # 1 is left slot, 0 is right slot",
+      "Official": "矢がない",
       "Takes": "int",
       "Returns": "true/false"
     },
     {
       "Id": 246,
       "Name": "IsUseCatLanding",
+      "Official": "猫の着地有効か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 247,
-      "Name": "GetHoverMoveState",
+      "Name": "GetHoverOptionState",
+      "Official": "ホバーオプション状態取得",
       "Takes": "nothing",
-      "Returns": "true/false"
+      "Returns": "integer 0-255"
     },
     {
       "Id": 248,
       "Name": "IsTruelyLanding",
+      "Official": "本当に着地しているか",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 251,
       "Name": "GetSpecialStayAnimID",
+      "Official": "特殊待機アニメID取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 254,
       "Name": "IsGenerateAction",
+      "Official": "ジェネレートアクションするか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 255,
-      "Name": "GetSpecialStayCancelAnimID",
+      "Name": "IsBuddySpawning",
+      "Official": "バディ生成するか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 256,
       "Name": "HasReceivedAnyDamage",
+      "Official": "少しでもダメージを食らったか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 257,
       "Name": "GetMoveAnimParamID",
+      "Official": "移動アニメパラメータID取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 258,
       "Name": "GetGuardLevel",
+      "Official": "ガードレベル取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
@@ -262,78 +304,91 @@
       "Id": 262,
       "Name": "IsAbilityInsufficient",
       "Comment": "args: <hand index>",
+      "Official": "能力不足か",
       "Takes": "int",
       "Returns": "true/false"
     },
     {
       "Id": 263,
       "Name": "GetEquipWeightRatioForFalling",
+      "Official": "落下用装備重量比率取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 264,
       "Name": "GetFlightMotionState",
+      "Official": "飛行移動状態取得",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 265,
-      "Name": "IsWeakPoint",
+      "Name": "ShouldPlayWeakPointAnim",
+      "Official": "弱点アニメ再生するか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 267,
       "Name": "GetLadderActionState",
+      "Official": "はしごアクション状態取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 269,
       "Name": "IsCoopWait",
+      "Official": "協力待ちか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 270,
       "Name": "IsCoop",
+      "Official": "協力か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 271,
       "Name": "IsSpecialTransitionPossible",
+      "Official": "特殊遷移可能か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 273,
       "Name": "GetThrowAnimID",
+      "Official": "投げアニメIDを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 274,
       "Name": "DidOpponentDieFromThrow",
+      "Official": "相手が投げ死亡したか？",
       "Takes": "nothing",
-      "Returns": "always 0"
+      "Returns": "integer"
     },
     {
       "Id": 275,
-      "Name": "HasThrowEnded",
+      "Name": "WasThrowEscaped",
+      "Official": "投げ抜けされたか？",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 276,
       "Name": "IsThrowSelfDeath",
+      "Official": "自分が投げ死亡したか？",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 277,
-      "Name": "IsThrowSuccess",
+      "Name": "IsThrowEscapeSuccess",
+      "Official": "投げ抜け成功したか？",
       "Takes": "nothing",
       "Returns": "integer"
     },
@@ -341,48 +396,56 @@
       "Id": 278,
       "Name": "GetGuardMotionCategory",
       "Comment": "args: <hand index>",
+      "Official": "ガードモーションカテゴリ取得",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 279,
       "Name": "IsBeingThrown",
+      "Official": "自分が投げられたか？",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 280,
       "Name": "IsSelfThrow",
+      "Official": "自分が投げたか？",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 281,
       "Name": "IsThrowDeathState",
+      "Official": "投げ死亡状態か？",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 283,
       "Name": "IsOnLadder",
+      "Official": "はしご中か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 284,
       "Name": "GetPhysicalAttribute",
+      "Official": "物理属性を取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 285,
       "Name": "GetSpecialAttribute",
+      "Official": "特殊属性を取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 287,
       "Name": "HasReceivedAnyDamage_AnimEnd",
+      "Official": "少しでもダメージを食らったか_アニメ終了",
       "Takes": "nothing",
       "Returns": "true/false"
     },
@@ -390,6 +453,7 @@
       "Id": 291,
       "Name": "IsSomeoneOnLadder",
       "Comment": "args: <check distance>, <unknown index>",
+      "Official": "はしご上に誰かいるか",
       "Takes": "float, float",
       "Returns": "integer 0-255"
     },
@@ -397,6 +461,7 @@
       "Id": 292,
       "Name": "IsSomeoneUnderLadder",
       "Comment": "args: <check distance>, <unknown index>",
+      "Official": "はしご下に誰かいるか",
       "Takes": "float, float",
       "Returns": "integer 0-255"
     },
@@ -404,30 +469,35 @@
       "Id": 294,
       "Name": "DoesLadderHaveCharacters",
       "Comment": "args: <check distance>, <unknown index>, <unknown index>",
+      "Official": "はしごにキャラがいるか",
       "Takes": "float, int, int",
       "Returns": "integer 0-255"
     },
     {
       "Id": 295,
       "Name": "IsLadderRightHandStayState",
+      "Official": "はしごの右待機状態か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 298,
-      "Name": "IsSpecialTransition2Possible",
+      "Name": "IsVersusDragonDamage",
+      "Official": "対竜特攻ダメージか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 299,
       "Name": "IsVersusDivineDamage",
+      "Official": "対神聖ダメージか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 300,
       "Name": "IsGeneralAnimCancelPossible",
+      "Official": "汎用アニメキャンセル可能か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
@@ -435,18 +505,21 @@
       "Id": 301,
       "Name": "GetEventEzStateFlag",
       "Comment": "args: <EzState command id>",
+      "Official": "イベントEzStateフラグ取得",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 303,
       "Name": "IsReachBottomOfLadder",
+      "Official": "はしご下到着か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 304,
       "Name": "IsReachTopOfLadder",
+      "Official": "はしご上到着か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
@@ -454,18 +527,21 @@
       "Id": 305,
       "Name": "GetStateChangeType",
       "Comment": "args: <state change id>",
+      "Official": "状態変化タイプを取得",
       "Takes": "int = 0",
       "Returns": "integer 0-255"
     },
     {
       "Id": 306,
       "Name": "IsOnLastRungOfLadder",
+      "Official": "はしごの最終段にいるか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 313,
       "Name": "IsAnimEndBySkillCancel",
+      "Official": "技量キャンセルでアニメ終了したか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
@@ -473,36 +549,42 @@
       "Id": 315,
       "Name": "IsHamariFallDeath",
       "Comment": "args: <unknown index>",
+      "Official": "落下ハマリで死亡させるか",
       "Takes": "float",
       "Returns": "true/false"
     },
     {
       "Id": 316,
       "Name": "IsClient",
+      "Official": "クライアントか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 317,
       "Name": "IsSlope",
+      "Official": "斜面か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 322,
       "Name": "IsObjActInterpolatedMotion",
+      "Official": "ObjActによる移動補間中か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 323,
       "Name": "GetObjActTargetDirection",
+      "Official": "ObjActのターゲット方向取得",
       "Takes": "nothing",
       "Returns": "angle in degrees (integer)"
     },
     {
       "Id": 324,
       "Name": "GetObjActRemainingInterpolateTime",
+      "Official": "ObjAct残り補間時間取得",
       "Takes": "nothing",
       "Returns": "decimal x1000 (integer)"
     },
@@ -510,42 +592,49 @@
       "Id": 326,
       "Name": "GetSwordArtID",
       "Comment": "args: <hand index>",
+      "Official": "剣戟Id取得",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 327,
       "Name": "IsMovingLaterally",
+      "Official": "平行移動中か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 328,
       "Name": "IsNet",
+      "Official": "ネットか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 329,
       "Name": "HasBrokenSA",
+      "Official": "SAブレイクしたか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 330,
       "Name": "IsEmergencyQuickTurnActivated",
+      "Official": "緊急時クイックターン発動許可中か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 331,
       "Name": "IsDoubleChantPossible",
+      "Official": "二重詠唱可能か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 333,
-      "Name": "ObtainedDT",
+      "Name": "GetFrameDeltaTime",
+      "Official": "DT取得",
       "Takes": "nothing",
       "Returns": "decimal x1000 (integer)"
     },
@@ -553,6 +642,7 @@
       "Id": 334,
       "Name": "GetBehaviorID",
       "Comment": "args: <hand index>",
+      "Official": "Behavior用識別値取得",
       "Takes": "int",
       "Returns": "integer"
     },
@@ -560,18 +650,21 @@
       "Id": 335,
       "Name": "IsTwoHandPossible",
       "Comment": "args: <hand index>",
+      "Official": "両手持ち可能か",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 336,
       "Name": "IsPartDamageAdditiveBlendInvalid",
+      "Official": "部位・ダメージ加算ブレンド無効か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 337,
       "Name": "IsThrowPosRealign",
+      "Official": "投げ位置合わせ中か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
@@ -579,6 +672,7 @@
       "Id": 338,
       "Name": "IsBoltLoaded",
       "Comment": "args: <slot index>",
+      "Official": "ボルト装填状態取得",
       "Takes": "int",
       "Returns": "integer 0-255"
     },
@@ -586,6 +680,7 @@
       "Id": 339,
       "Name": "IsAnimEnd",
       "Comment": "args: <unknown index>",
+      "Official": "アニメ終了か",
       "Takes": "int",
       "Returns": "integer 0-255"
     },
@@ -593,12 +688,14 @@
       "Id": 340,
       "Name": "IsTwinSwords",
       "Comment": "args: <hand index>",
+      "Official": "双剣か",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 342,
-      "Name": "GetThrowDefenseCount",
+      "Name": "GetThrowEscapeResistCount",
+      "Official": "投げ抜け抵抗回数取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
@@ -606,6 +703,7 @@
       "Id": 343,
       "Name": "IsEmergencyEvasionPossible",
       "Comment": "args: <unknown index>",
+      "Official": "緊急回避可能か",
       "Takes": "int",
       "Returns": "integer"
     },
@@ -613,6 +711,7 @@
       "Id": 344,
       "Name": "HasEnoughArtsPoints",
       "Comment": "args: <button index>, <hand index>",
+      "Official": "アーツポイント足りるか",
       "Takes": "int, int",
       "Returns": "integer 0-255"
     },
@@ -620,30 +719,35 @@
       "Id": 345,
       "Name": "GetEquipWeaponSpecialCategoryNumber",
       "Comment": "args: <hand index>",
+      "Official": "装備武器特殊カテゴリ番号取得",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 346,
       "Name": "CheckForEventAnimPlaybackRequest",
+      "Official": "イベントアニメ再生要求があるか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 347,
       "Name": "IsFemale",
+      "Official": "女性か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 348,
       "Name": "GetDelayTurnAngleDifference",
+      "Official": "遅延旋回角度差取得",
       "Takes": "nothing",
       "Returns": "angle in degrees (integer)"
     },
     {
       "Id": 349,
       "Name": "IsDamageMotionOff",
+      "Official": "ダメージモーション無効か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
@@ -651,30 +755,35 @@
       "Id": 350,
       "Name": "HasReachedStatsNeededForWeapon",
       "Comment": "args: <hand index>  -- Checks for the attainmentWepStatus fields in EquipParamWeapon",
+      "Official": "武器能力開放ステータス値到達か",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 353,
       "Name": "CompleteLadderSlideDown",
+      "Official": "はしご滑り降り完了",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 354,
       "Name": "GetLadderRungCount",
+      "Official": "はしご段数取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 355,
       "Name": "GetNumberOfRungsBelowOnLadder",
+      "Official": "滑り降り停止先のはしご段数取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 356,
       "Name": "GetBowAndArrowSlot",
+      "Official": "弓矢スロット取得",
       "Takes": "int",
       "Returns": "integer"
     },
@@ -682,24 +791,28 @@
       "Id": 357,
       "Name": "GetWeaponStorageSpotType",
       "Comment": "args: <hand index>",
+      "Official": "武器格納場所タイプ取得",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 358,
       "Name": "GetStayAnimCategory",
+      "Official": "待機アニメカテゴリ取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 360,
       "Name": "IsEquipmentMenuOpen",
+      "Official": "装備メニュー開いているか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 361,
       "Name": "GetRemainingArrowCount",
+      "Official": "矢の残弾数取得",
       "Takes": "int",
       "Returns": "integer"
     },
@@ -707,30 +820,35 @@
       "Id": 362,
       "Name": "HasSpEffectType",
       "Comment": "args: <enum> SP_EFFECT_TYPE_",
+      "Official": "かかっている状態変化タイプを取得",
       "Takes": "int = 0",
       "Returns": "integer 0-255"
     },
     {
       "Id": 363,
       "Name": "IsPlayerInRangeOfMount",
+      "Official": "PCが馬の一定範囲にいるか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 364,
-      "Name": "GetEventID",
+      "Name": "GetEventAnimID",
+      "Official": "イベントアニメIDを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 365,
       "Name": "IsMultiplayer",
+      "Official": "マルチ中か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 366,
       "Name": "GetSpiritspringJumpHeight",
+      "Official": "大ジャンプ高さを取得",
       "Takes": "nothing",
       "Returns": "decimal x100 (integer)"
     },
@@ -738,439 +856,561 @@
       "Id": 367,
       "Name": "GetTwistMaxAngle",
       "Comment": "args: <twist part>, <posture type>",
+      "Official": "姿勢制御角度を取得",
       "Takes": "int = 0, int = 0",
       "Returns": "integer"
     },
     {
       "Id": 368,
       "Name": "IsAutomaticTesting",
+      "Official": "自動テスト中か",
       "Handled": false
     },
     {
       "Id": 369,
+      "Name": "IsSkillReady",
+      "Official": "スキル使用可能か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 370,
+      "Name": "IsUltimateArtReady",
+      "Official": "ウルト使用可能か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 371,
+      "Name": "GetHeroID",
+      "Official": "ヒーローIDを取得",
       "Takes": "nothing",
-      "Returns": "true/false"
+      "Returns": "integer 0-255"
     },
     {
       "Id": 372,
+      "Name": "GetRescuePoints",
+      "Official": "救助ポイント取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 373,
+      "Name": "GetRescueTimer",
+      "Official": "救助タイマー取得",
       "Takes": "nothing",
       "Returns": "decimal x1000 (integer)"
     },
     {
       "Id": 374,
+      "Official": "共鳴状態か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 375,
+      "Name": "GetUltimateArtGauge",
+      "Official": "ウルトゲージ取得",
       "Takes": "nothing",
       "Returns": "decimal, rounded down"
     },
     {
       "Id": 376,
+      "Name": "GetBuddyHP",
+      "Comment": "args: <slot>",
+      "Official": "バディHP取得",
       "Takes": "int",
       "Returns": "integer"
     },
     {
       "Id": 377,
+      "Name": "GetBirdMoveTriggerType",
+      "Official": "鳥移動発火タイプ取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 378,
+      "Name": "IsThrowCounterSuccess",
+      "Official": "投げカウンター成立か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 379,
+      "Official": "投げカウンターアニメIDを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 380,
+      "Name": "IsBuddySummoned",
+      "Comment": "args: <slot>",
+      "Official": "バディ召喚中か",
       "Takes": "int",
       "Returns": "true/false"
     },
     {
       "Id": 381,
+      "Name": "CanSummonBuddy",
+      "Comment": "args: <slot>",
+      "Official": "バディ召喚条件を満たしているか",
       "Takes": "int",
       "Returns": "true/false"
     },
     {
       "Id": 382,
+      "Name": "WasThrowInterruptedByDefender",
+      "Official": "防御側で投げ中断したか",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 383,
+      "Name": "GetStackedElementCount",
+      "Official": "スタック中の属性数取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 384,
+      "Name": "GetBirdMoveDiveCount",
+      "Official": "鳥移動急降下判定カウント",
       "Takes": "nothing",
       "Returns": "decimal x1000 (integer)"
     },
     {
       "Id": 385,
+      "Name": "HasMountBrokenSA",
+      "Official": "馬側がSAブレイクしたか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 386,
+      "Name": "GetBeastPairHP",
+      "Official": "魔獣ペアのHP取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 387,
+      "Name": "GetBeastPairUltimateArtGauge",
+      "Official": "魔獣ペアのウルトゲージ取得",
       "Takes": "nothing",
       "Returns": "decimal, rounded down"
     },
     {
       "Id": 388,
+      "Name": "HasDamageBreak",
+      "Official": "損傷破壊したか",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 389,
+      "Name": "GetGameMode",
+      "Official": "ゲームモード取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 390,
+      "Name": "HasSpecialSABreak",
+      "Official": "特殊なSAブレイクをしたか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 391,
+      "Name": "HasNullifiedLethalDamage",
+      "Official": "致死ダメージを無効化したか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 392,
+      "Name": "GetNullifiedDamageDirection",
+      "Official": "無効化したダメージ方向取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 393,
+      "Name": "HasBrokenSubSA",
+      "Official": "サブSAブレイクしたか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 394,
+      "Name": "GetBirdMoveStickSpeedRatio",
+      "Comment": "args: <direction>",
+      "Official": "鳥移動スティック移動の速度比率取得",
       "Takes": "int",
       "Returns": "decimal x100 (integer)"
     },
     {
       "Id": 395,
+      "Name": "IsBirdMoveCastHit",
+      "Official": "鳥移動中キャストに当たったか",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 396,
+      "Name": "HasMountDamageBreak",
+      "Official": "馬側が損傷破壊したか",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 397,
+      "Name": "HasJamaisVuDamage",
+      "Official": "ジャメヴュダメージが発生したか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 398,
+      "Official": "攻撃に設定されたダメージレベル取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 399,
+      "Name": "GetReceivedWeakElementValue",
+      "Official": "被弱点属性攻撃値を取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 400,
       "Name": "GetPoise",
+      "Official": "SA取得",
       "Takes": "nothing",
       "Returns": "decimal, rounded down"
     },
     {
       "Id": 402,
       "Name": "GetMaxPoise",
+      "Official": "最大SA取得",
       "Takes": "nothing",
       "Returns": "decimal, rounded down"
     },
     {
       "Id": 403,
       "Name": "GetSpEffectEventAnimID",
+      "Official": "特殊効果イベントアニメ遷移取得",
       "Takes": "nothing",
       "Returns": "always 0"
     },
     {
       "Id": 404,
       "Name": "GetNpcAIAttackRequestID",
+      "Official": "現在のNpcAI攻撃要求ユニークID取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 405,
       "Name": "GetNpcAIAttackRequestIDAfterBlend",
+      "Official": "遷移確定時のNpcAI攻撃要求ユニークID取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 406,
       "Name": "GetRollAngle",
+      "Official": "ローリング方向取得",
       "Takes": "nothing",
       "Returns": "decimal x100 (integer)"
     },
     {
       "Id": 407,
       "Name": "GetJumpAngle",
+      "Official": "ジャンプ方向取得",
       "Takes": "nothing",
       "Returns": "decimal x100 (integer)"
     },
     {
       "Id": 408,
       "Name": "GetSwordArtsRollAngle",
+      "Official": "アーツ方向取得",
       "Takes": "nothing",
       "Returns": "decimal x100 (integer)"
     },
     {
       "Id": 409,
-      "Name": "HasDamageSpecialAttribute",
-      "Comment": "args: <special attribute>",
+      "Name": "IsStatusEffectTriggered",
+      "Comment": "args: <status effect>",
+      "Official": "状態異常が発動したか",
       "Takes": "int",
       "Returns": "integer 0-255"
     },
     {
       "Id": 410,
+      "Official": "フックショットモード中か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 411,
+      "Name": "IsHookshotMoveInterrupted",
+      "Official": "フックショット接近を中断するか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 412,
+      "Name": "GetHookshotHitTarget",
+      "Official": "フックショット攻撃のヒット対象を取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 413,
+      "Name": "GetHookshotAttackerDistance",
+      "Official": "フックショット攻撃者との距離を取得",
       "Takes": "nothing",
       "Returns": "decimal x100 (integer)"
     },
     {
       "Id": 420,
+      "Name": "GetUltGaugeGainFromHit",
+      "Official": "食らった攻撃のウルトゲージ増加量取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 421,
+      "Name": "IsAutoEvadeTriggered",
+      "Official": "オート回避発動したか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 422,
+      "Name": "GetAutoEvadeDirection",
+      "Official": "オート回避したダメージ方向取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 423,
+      "Name": "GetMoveTargetPitch",
+      "Official": "移動対象点への上下角度",
       "Takes": "nothing",
       "Returns": "decimal x100 (integer)"
     },
     {
       "Id": 424,
+      "Name": "GetMoveTargetDistance",
+      "Official": "移動対象点との距離を取得",
       "Takes": "nothing",
       "Returns": "decimal x100 (integer)"
     },
     {
       "Id": 425,
+      "Name": "HasStakeAttackHitMoveTarget",
+      "Official": "移動対象キャラへ突き刺し遷移攻撃がヒットしたか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 426,
+      "Name": "IsAttackNullified",
+      "Official": "カット率低下時に確率で無効化が発動したか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 500,
       "Name": "IsOnMount",
+      "Official": "騎乗中か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 502,
       "Name": "IsMount",
+      "Official": "馬か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 504,
-      "Name": "IsSummoningRide",
+      "Name": "HasMountRequest",
+      "Official": "騎乗要求があるか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 505,
-      "Name": "IsMovingOnMount",
+      "Name": "IsMountAlignSuccess",
+      "Official": "騎乗位置合わせ成功か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 506,
-      "Name": "IsIdleOnMount",
+      "Name": "IsMountAlignFailed",
+      "Official": "騎乗位置合わせ失敗か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 507,
       "Name": "GetMountRidingAnimID",
+      "Official": "騎乗アニメIDを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 520,
       "Name": "GetDismountingDirection",
+      "Official": "下馬方向取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 521,
       "Name": "GetDismountingDirectionRun",
+      "Official": "下馬方向取得_走り",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 522,
-      "Name": "IsMountDamageFromDirection",
+      "Name": "IsDismountDirectionSafe",
       "Comment": "args: <direction>",
+      "Official": "下馬方向は安全か",
       "Takes": "int = 0",
       "Returns": "true/false"
     },
     {
       "Id": 530,
       "Name": "GetMountDamageLevel",
+      "Official": "馬のダメージレベル取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 531,
       "Name": "GetMountGuardLevel",
+      "Official": "馬のガードレベル取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 532,
       "Name": "GetMountAttackDirection",
+      "Official": "馬の攻撃方向取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 533,
       "Name": "GetMountRecievedDamageAngle",
+      "Official": "馬が食らったダメージ方向を取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 534,
       "Name": "GetMountRecievedDamageType",
+      "Official": "馬が食らったダメージタイプを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 535,
       "Name": "HasMountReceivedAnyDamage",
+      "Official": "馬が少しでもダメージを食らったか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 536,
       "Name": "GetMountGuardLevelAction",
+      "Official": "馬のガードレベルアクション取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 537,
       "Name": "IsMountFalling",
+      "Official": "騎乗_落下しているか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 538,
       "Name": "GetMountFallHeight",
+      "Official": "騎乗_落下した高さを取得",
       "Takes": "nothing",
       "Returns": "decimal x100 (integer)"
     },
     {
       "Id": 539,
-      "Name": "IsMountInFallLoop",
+      "Name": "IsMountLanding",
+      "Official": "騎乗_着地しているか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 540,
       "Name": "IsMountTrulyLanding",
+      "Official": "騎乗_本当に着地しているか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 542,
       "Name": "GetPhysicalAttributeMount",
+      "Official": "馬の物理属性を取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 543,
       "Name": "GetMountSpecialAttribute",
+      "Official": "馬の特殊属性を取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 544,
       "Name": "GetSlope",
+      "Official": "斜度取得",
       "Takes": "nothing",
       "Returns": "angle in degrees (integer)"
     },
     {
       "Id": 545,
-      "Name": "IsMountDead",
+      "Name": "GetMountHP",
+      "Official": "馬のHP取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 546,
-      "Name": "IsMountWeakPoint",
+      "Name": "ShouldMountPlayWeakPointAnim",
+      "Official": "馬の弱点アニメ再生するか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 547,
-      "Name": "GetMountDamageAnimID",
+      "Name": "DoesMountAnimExist",
+      "Official": "馬のアニメが存在するか",
       "Takes": "int = -1, int = -1",
       "Returns": "integer"
     },
     {
       "Id": 548,
       "Name": "InNoRidingArea",
+      "Official": "騎乗禁止エリアにいるか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
@@ -1178,30 +1418,35 @@
       "Id": 549,
       "Name": "HasMountSpEffect",
       "Comment": "args: <SpEffect ID>",
+      "Official": "馬の特殊効果IDを取得",
       "Takes": "int = -1",
       "Returns": "integer 0-255"
     },
     {
       "Id": 550,
       "Name": "HasMountSpEffectType",
+      "Official": "馬の状態変化タイプを取得",
       "Takes": "int = 0",
       "Returns": "integer 0-255"
     },
     {
       "Id": 551,
       "Name": "GetMountStateInfo",
+      "Official": "馬のかかっている状態変化タイプを取得",
       "Takes": "int = 0",
       "Returns": "integer 0-255"
     },
     {
       "Id": 552,
       "Name": "IsNewRidingTest",
+      "Official": "新騎乗テストか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 553,
       "Name": "GetMountBehaviorID",
+      "Official": "馬のBehavior用識別値取得",
       "Takes": "int",
       "Returns": "integer"
     },
@@ -1209,108 +1454,132 @@
       "Id": 554,
       "Name": "HasMountStatusEffect",
       "Comment": "args: <status effect>",
+      "Official": "馬の状態異常が発動したか",
       "Takes": "int",
       "Returns": "integer 0-255"
     },
     {
       "Id": 555,
       "Name": "IsRidingPcMount",
+      "Official": "PCの馬に乗ってるか",
       "Handled": false
     },
     {
       "Id": 600,
       "Name": "GetFlyRouteState",
+      "Official": "飛行巡回状態を取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 700,
       "Name": "IsAIJumpRequested",
+      "Official": "AIジャンプ開始要求があるか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 701,
       "Name": "IsAIJumping",
+      "Official": "AIジャンプ中か？",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 710,
+      "Name": "GetWallJumpCastCheck",
+      "Official": "壁ジャンプ中キャスト判定結果を取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 711,
+      "Name": "IsWallJumpModelInterpolationDone",
+      "Official": "壁ジャンプ中モデル表示補間が完了したか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 1000,
       "Name": "GetHP",
+      "Official": "HP取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 1001,
       "Name": "GetStamina",
+      "Official": "スタミナ取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 1007,
       "Name": "IsCOMPlayer",
+      "Official": "COMプレイヤか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 1008,
       "Name": "GetAITargetAwareState",
+      "Official": "AIのターゲット認識状態取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 1009,
       "Name": "IsAIChangeToAwareState",
+      "Official": "AI認識状態に変化あるか",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 1010,
       "Name": "GetAITargetAwareStatePreviousFrame",
+      "Official": "前のフレームのAIターゲット認識状態取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 1011,
+      "Name": "GetEstusCount",
+      "Official": "エスト瓶の残数取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 1012,
+      "Name": "IsMistDragonBuffTriggered",
+      "Official": "ミストドラゴン永続バフが発動したか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 1013,
+      "Name": "HasLinkDamage",
+      "Official": "リンクダメージが発生したか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 1101,
       "Name": "IsInvincibleDebugMode",
+      "Official": "無敵デバッグモード有効か",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 1104,
       "Name": "GetGestureRequestNumber",
+      "Official": "ジェスチャーIDを取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 1105,
       "Name": "IsStayState",
+      "Official": "待機ステートか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
@@ -1318,6 +1587,7 @@
       "Id": 1106,
       "Name": "ActionRequest",
       "Comment": "args: <action arm index>",
+      "Official": "アクションリクエスト",
       "Takes": "int = 0",
       "Returns": "true/false"
     },
@@ -1325,6 +1595,7 @@
       "Id": 1107,
       "Name": "ActionCancelRequest",
       "Comment": "args: <action arm index>",
+      "Official": "アクション解除リクエスト",
       "Takes": "int = 0",
       "Returns": "integer 0-255"
     },
@@ -1332,36 +1603,42 @@
       "Id": 1108,
       "Name": "ActionDuration",
       "Comment": "args: <action arm index>",
+      "Official": "アクション継続時間",
       "Takes": "int = 0",
       "Returns": "decimal x1000 (integer)"
     },
     {
       "Id": 1109,
       "Name": "HasActionRequest",
+      "Official": "何かアクションリクエストがあるか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 1110,
       "Name": "MovementRequest",
+      "Official": "移動リクエスト",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 1111,
       "Name": "MovementRequestDuration",
+      "Official": "移動リクエスト継続時間",
       "Takes": "nothing",
       "Returns": "decimal x1000 (integer)"
     },
     {
       "Id": 1112,
       "Name": "HasThrowRequest",
+      "Official": "投げ要求か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 1113,
       "Name": "IsGuardCancelPossible",
+      "Official": "ガードキャンセル可能か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
@@ -1369,12 +1646,14 @@
       "Id": 1114,
       "Name": "DoesAnimExist",
       "Comment": "args: <anim id>, *<anim id>",
+      "Official": "アニメが存在するか",
       "Takes": "int = -1, int = -1",
       "Returns": "integer"
     },
     {
       "Id": 1115,
       "Name": "GetAIMovementType",
+      "Official": "AI移動タイプ取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
@@ -1382,53 +1661,64 @@
       "Id": 1116,
       "Name": "HasSpEffect",
       "Comment": "args: <SpEffect ID>",
+      "Official": "特殊効果IDを取得",
       "Takes": "int = -1",
       "Returns": "integer 0-255"
     },
     {
       "Id": 1117,
       "Name": "IsConversationEnd",
+      "Official": "会話が終了したか",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 1118,
       "Name": "IsLocked",
+      "Official": "ロック中か",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 1119,
       "Name": "GetAtkDirection",
+      "Official": "攻撃方向取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 1120,
       "Name": "GetPartGroup",
+      "Official": "部位グループ取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 1121,
       "Name": "GetKnockbackDistance",
+      "Official": "ノックバック距離取得",
       "Takes": "nothing",
       "Returns": "decimal, rounded down"
     },
     {
       "Id": 1122,
+      "Name": "GetShiftActionDuration",
+      "Comment": "args: <action arm>",
+      "Official": "シフト裏アクション継続時間",
       "Takes": "int = 0",
       "Returns": "decimal x1000 (integer)"
     },
     {
       "Id": 2000,
       "Name": "IsMoveCancelPossible",
+      "Official": "移動キャンセル可能か",
       "Takes": "nothing",
       "Returns": "true/false"
     },
     {
       "Id": 2002,
       "Name": "GetSpecialMovementType",
+      "Official": "特殊移動タイプ取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
@@ -1436,69 +1726,84 @@
       "Id": 2003,
       "Name": "GetGeneralTAEFlag",
       "Comment": "args: <flag>",
+      "Official": "TAE汎用フラグ取得",
       "Takes": "int = 0",
       "Returns": "integer 0-255"
     },
     {
       "Id": 2010,
       "Name": "GetMaxStamina",
+      "Official": "最大スタミナ取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 2011,
       "Name": "GetGeneralMSBParameter",
+      "Official": "MSB汎用パラメータ取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 2012,
       "Name": "IsHitWall",
+      "Official": "壁に当たっているか",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 2013,
       "Name": "GetMaxHP",
+      "Official": "最大HP取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 2016,
       "Name": "GetFP",
+      "Official": "MP取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 3000,
       "Name": "IsSpeaking",
+      "Official": "口パクリクエスト",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 3001,
       "Name": "GetTalkBehavior",
+      "Official": "会話パラメータBehavior参照ID取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 3002,
       "Name": "GetTalkEzStateBehaviourID",
+      "Official": "会話EzStateBehavior参照ID取得",
       "Takes": "nothing",
       "Returns": "integer"
     },
     {
       "Id": 3003,
+      "Name": "GetReactionAnimName",
+      "Official": "リアクション加算アニメ\u3000リアクション名を取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
     {
       "Id": 3004,
+      "Name": "GetReactionAnimBlendRate",
+      "Official": "リアクション加算アニメ\u3000ブレンド率を取得",
       "Takes": "nothing",
       "Returns": "decimal x2 (integer)"
     },
     {
       "Id": 3005,
+      "Name": "GetReactionAnimStartDelay",
+      "Official": "リアクション加算アニメ\u3000開始待機時間を取得",
       "Takes": "nothing",
       "Returns": "integer 0-255"
     },
@@ -1512,521 +1817,632 @@
     {
       "Id": 9,
       "Name": "SetAnimIDOffset",
+      "Official": "アニメIDオフセット設定",
       "Takes": "int"
     },
     {
       "Id": 101,
       "Name": "SwitchMotion",
       "Comment": "args: <bool>",
+      "Official": "移動切替",
       "Takes": "int"
     },
     {
       "Id": 102,
       "Name": "SetAllowedThrowAttackType",
       "Comment": "args: <index> # ENUM: THROW_STATE",
+      "Official": "投げ攻撃可能タイプ設定",
       "Takes": "int"
     },
     {
       "Id": 103,
       "Name": "SetAllowedThrowDefenseType",
       "Comment": "args: <index> # ENUM: THROW_STATE",
+      "Official": "投げ防御可能タイプ設定",
       "Takes": "int"
     },
     {
       "Id": 107,
       "Name": "SetUnableToFall",
+      "Official": "落下不可か設定",
       "Takes": "int"
     },
     {
       "Id": 108,
       "Name": "SendMessageIDToEvents",
       "Comment": "args: <event call>",
+      "Official": "イベントへのメッセージIDを発行",
       "Takes": "int"
     },
     {
       "Id": 110,
       "Name": "SetStaminaRecoveryDisabled",
+      "Official": "スタミナ回復不可を設定",
       "Takes": "nothing"
     },
     {
       "Id": 118,
       "Name": "SetIsMagicInUse",
       "Comment": "args: <bool>",
+      "Official": "魔法使用中か設定",
       "Handled": false
     },
     {
       "Id": 120,
       "Name": "RemoveBinoculars",
+      "Official": "メガネ外す",
       "Takes": "nothing"
     },
     {
       "Id": 123,
       "Name": "OpenMenuWhenUsingItem",
+      "Official": "アイテム使用時のメニューを開く",
       "Takes": "nothing"
     },
     {
       "Id": 124,
+      "Name": "OpenMenuWhenUsingMagic",
+      "Comment": "args: <action arm index>",
+      "Official": "魔法使用時のメニューを開く",
       "Takes": "int = 21"
     },
     {
       "Id": 125,
       "Name": "BlowDamageTurn",
+      "Official": "吹っ飛びダメージ旋回",
       "Takes": "nothing"
     },
     {
       "Id": 126,
       "Name": "SetDeathStay",
       "Comment": "args: <bool> # TRUE, FALSE",
+      "Official": "死亡待機設定",
       "Takes": "int = 0"
     },
     {
       "Id": 127,
       "Name": "CloseMenuWhenUsingItem",
+      "Official": "アイテム使用時のメニューを閉じる",
       "Takes": "nothing"
     },
     {
       "Id": 128,
       "Name": "CloseMenuWhenUsingMagic",
+      "Official": "魔法使用時のメニューを閉じる",
       "Takes": "nothing"
     },
     {
       "Id": 129,
       "Name": "DisallowAdditiveTurning",
       "Comment": "args: <bool>",
+      "Official": "追加旋回不可",
       "Takes": "int"
     },
     {
       "Id": 130,
       "Name": "ChangeFlightStatus",
+      "Official": "飛行状態切替",
       "Takes": "int"
     },
     {
       "Id": 131,
       "Name": "ShowFixedYAxisDirectionDisplay",
+      "Official": "表示方向をY軸中心に固定",
       "Takes": "int"
     },
     {
       "Id": 133,
       "Name": "SetLadderActionState",
       "Comment": "args: <index>",
+      "Official": "はしごアクション状態設定",
       "Takes": "int"
     },
     {
       "Id": 134,
-      "Name": "SetInsufficientStrengthAnimID",
+      "Name": "NotifyLadderActionReadyState",
+      "Official": "はしごアクション準備状態通知",
       "Takes": "nothing"
     },
     {
       "Id": 135,
       "Name": "ForceCancelThrowAnim",
+      "Official": "投げアニメ強制停止",
       "Takes": "nothing"
     },
     {
       "Id": 136,
       "Name": "SetThrowState",
       "Comment": "args: <index> # ENUM: THROW_TYPE",
+      "Official": "投げ状態の設定",
       "Takes": "int"
     },
     {
       "Id": 138,
       "Name": "SetIsEventActionPossible",
       "Comment": "args: <bool>",
+      "Official": "イベントアクション可能か設定",
       "Takes": "int"
     },
     {
       "Id": 139,
       "Name": "RequestThrowAnimInterrupt",
+      "Official": "投げアニメ停止要請",
       "Takes": "nothing"
     },
     {
       "Id": 141,
       "Name": "SetDamageAnimType",
       "Comment": "args: <index> # ENUM: DAMAGE_FLAG",
+      "Official": "ダメージアニメタイプ設定",
       "Takes": "int, float (optional)"
     },
     {
       "Id": 142,
       "Name": "DownwardSlideTurn",
       "Comment": "args: <index>",
+      "Official": "滑り降り旋回",
       "Takes": "int"
     },
     {
       "Id": 143,
       "Name": "InterruptAttack",
+      "Official": "攻撃が中断された",
       "Takes": "nothing"
     },
     {
       "Id": 144,
       "Name": "SkyDeathWarp",
+      "Official": "空中死亡ワープ",
       "Takes": "int"
     },
     {
       "Id": 145,
       "Name": "ClearSlopeInfo",
+      "Official": "斜面情報をクリア",
       "Takes": "nothing"
     },
     {
       "Id": 147,
       "Name": "SetCanChangeEquipmentOn",
+      "Official": "メニューからの装備変更可能",
       "Takes": "nothing"
     },
     {
       "Id": 148,
       "Name": "SetHavokVariable",
       "Comment": "args: <string>, <value>",
+      "Official": "バリアブル設定",
       "Takes": "string (optional), ..."
     },
     {
       "Id": 150,
       "Name": "SetIsItemAnimationPlaying",
+      "Official": "アイテムアニメ中か設定",
       "Takes": "nothing"
     },
     {
       "Id": 151,
       "Name": "DoAIReplanningAtCancelTiming",
+      "Official": "キャンセルタイミングでAIへのリプランニング要求",
       "Takes": "nothing"
     },
     {
       "Id": 152,
       "Name": "DenyEventAnimPlaybackRequest",
+      "Official": "イベントアニメ再生要求拒否",
       "Takes": "nothing"
     },
     {
       "Id": 153,
       "Name": "InvokeBackstab",
+      "Official": "バックスタブ発動",
       "Takes": "nothing"
     },
     {
       "Id": 154,
       "Name": "WeaponParameterReference",
       "Comment": "args: <hand index>",
+      "Official": "武器パラメータ参照先",
       "Takes": "int"
     },
     {
       "Id": 155,
       "Name": "AINotifyAttackType",
       "Comment": "args: <index>",
+      "Official": "AI通知攻撃タイプ",
       "Takes": "int"
     },
     {
       "Id": 156,
       "Name": "SetAutoCaptureTarget",
+      "Official": "自動捕捉対象設定",
       "Takes": "nothing"
     },
     {
       "Id": 157,
       "Name": "ClearAutoCaptureTarget",
+      "Official": "自動捕捉対象クリア",
       "Takes": "nothing"
     },
     {
       "Id": 159,
       "Name": "TurnTowardAttacker",
+      "Official": "攻撃者の方向を向く",
       "Takes": "int"
     },
     {
       "Id": 160,
-      "Name": "SetThrowPossibilityState_Attacker",
-      "Comment": "args: <index>",
+      "Name": "SetGuardWeaponParameterReference",
+      "Comment": "args: <hand>",
+      "Official": "ガード武器パラメータ参照先",
       "Takes": "int"
     },
     {
       "Id": 161,
-      "Name": "SetThrowPossibilityState_Defender",
-      "Comment": "args: <index>",
+      "Name": "PlayAdditionalWeaponAnim",
+      "Official": "追加武器アニメ再生",
       "Takes": "int"
     },
     {
       "Id": 162,
       "Name": "NotifyAIMagicCast",
+      "Official": "魔法発動時AI通知",
       "Takes": "nothing"
     },
     {
       "Id": 163,
       "Name": "SetCanChangeEquipmentOff",
+      "Official": "メニューからの装備変更不可",
       "Takes": "nothing"
     },
     {
       "Id": 1000,
       "Name": "ChangeHP",
       "Comment": "args: <value>",
+      "Official": "HP追加",
       "Takes": "int = 0"
     },
     {
       "Id": 1001,
       "Name": "ChangeStamina",
       "Comment": "args: <value> # ENUM: STAMINA_REDUCE",
+      "Official": "スタミナ追加",
       "Takes": "int = 0"
     },
     {
       "Id": 2001,
       "Name": "SetMovementScaleMult",
       "Comment": "args: <value>",
+      "Official": "移動量倍率設定",
       "Takes": "float"
     },
     {
       "Id": 2002,
       "Name": "AddSpEffect",
       "Comment": "args: <id>",
+      "Official": "特殊効果適応",
       "Takes": "int"
     },
     {
       "Id": 2004,
       "Name": "SetTurnSpeed",
       "Comment": "args: <degrees>",
+      "Official": "旋回速度の設定",
       "Takes": "float"
     },
     {
       "Id": 2006,
       "Name": "SetDamageMotionBlendRatio",
       "Comment": "args: <value>",
+      "Official": "ダメージモーションブレンド率設定",
       "Takes": "float"
     },
     {
       "Id": 2007,
       "Name": "SetForceTurnTarget",
+      "Official": "強制旋回対象設定",
       "Takes": "float"
     },
     {
       "Id": 2008,
       "Name": "ForceTurn",
+      "Official": "強制旋回",
       "Takes": "nothing"
     },
     {
       "Id": 2011,
       "Name": "SetWeaponCancelType",
       "Comment": "args: <index>",
+      "Official": "剣戟キャンセルタイプを設定",
       "Takes": "int"
     },
     {
       "Id": 2012,
       "Name": "SetIsPreciseShootingPossible",
+      "Official": "精密射撃可能か",
       "Takes": "nothing"
     },
     {
       "Id": 2013,
       "Name": "ChooseBowAndArrowSlot",
       "Comment": "args: <slot index> # 0, 1",
+      "Official": "弓矢スロット選択",
       "Takes": "int"
     },
     {
       "Id": 2014,
       "Name": "Set4DirectionMovementThreshold",
       "Comment": "args: <front right angle>, <front left angle>, <back left angle>, <back right angle> #",
+      "Official": "4方向移動閾値設定",
       "Takes": "int, int, int, int"
     },
     {
       "Id": 2015,
       "Name": "LockonSystemUnableToTurnAngle",
       "Comment": "args: <angle>, <angle>",
+      "Official": "ロックオン時システム旋回不可角度",
       "Takes": "int, int"
     },
     {
       "Id": 2016,
       "Name": "ReserveArtsPointsUse",
       "Comment": "args: <button index>, <hand index>",
+      "Official": "アーツポイント使用予約",
       "Takes": "int, int"
     },
     {
       "Id": 2018,
       "Name": "LockonFixedAngleCancel",
+      "Official": "ロックオン中角度固定解除",
       "Takes": "nothing"
     },
     {
       "Id": 2019,
       "Name": "TurnToLockonTargetImmediately",
       "Comment": "args: *<value>",
+      "Official": "ロックオン対象へ即座に旋回",
       "Takes": "float (optional)"
     },
     {
       "Id": 2020,
       "Name": "SetSpecialInterpolation",
       "Comment": "args: <value>, <bool>",
+      "Official": "特殊補間設定",
       "Takes": "int, int"
     },
     {
       "Id": 2021,
       "Name": "LadderSlideDownCancel",
+      "Official": "はしご滑り降り解除",
       "Takes": "nothing"
     },
     {
       "Id": 2022,
       "Name": "DisableMagicIDSwitching",
+      "Official": "魔法ID切り替え無効",
       "Takes": "nothing"
     },
     {
       "Id": 2023,
       "Name": "DisableToolIDSwitching",
+      "Official": "道具ID切り替え無効",
       "Takes": "nothing"
     },
     {
       "Id": 2024,
       "Name": "UseItemDecision",
+      "Official": "使用アイテム決定",
       "Takes": "nothing"
     },
     {
       "Id": 2025,
       "Name": "SetNpcAIAttackRequestIDAfterBlend",
       "Comment": "args: <value>",
+      "Official": "遷移確定時のNpcAI攻撃要求ユニークID保存",
       "Takes": "int"
     },
     {
       "Id": 2026,
       "Name": "DecideMagicUse",
+      "Official": "使用魔法決定",
       "Takes": "int = 0"
     },
     {
       "Id": 2027,
       "Name": "FallPreventionAssist",
+      "Official": "落下防止アシスト",
       "Takes": "nothing"
     },
     {
       "Id": 2028,
+      "Official": "会話アニメ状態設定",
       "Takes": "int"
     },
     {
       "Id": 2029,
       "Name": "FaceDirection",
       "Comment": "args: <degrees>",
+      "Official": "指定方向を向く",
       "Takes": "float"
     },
     {
       "Id": 2030,
-      "Name": "ChangeBuddyState",
+      "Name": "RequestBuddyRemoval",
+      "Official": "バディ削除要求",
       "Takes": "nothing"
     },
     {
       "Id": 2031,
       "Name": "PlayEventSync",
+      "Official": "同期付きイベント発行",
       "Takes": "string (optional)"
     },
     {
       "Id": 2040,
       "Name": "AllowBuddyWarp",
+      "Official": "バディワープ可能か設定",
       "Takes": "nothing"
     },
     {
       "Id": 2050,
       "Name": "NotifyAIOfBehaviourState",
       "Comment": "args: <index>, <index> # IDX_AINOTE_STATETYPE, IDX_AINOTE_STATETYPE",
+      "Official": "AIへのBehavior状態通知",
       "Takes": "int, int"
     },
     {
       "Id": 2060,
+      "Official": "フックショットモードON",
       "Takes": "nothing"
     },
     {
       "Id": 2070,
+      "Official": "ジャンプターゲットをロック",
       "Takes": "nothing"
     },
     {
       "Id": 2080,
+      "Name": "EnableTalkThrow",
+      "Official": "会話投げ可能",
       "Takes": "nothing"
     },
     {
       "Id": 2090,
+      "Name": "SetFallUltWallPassThrough",
+      "Official": "落下中のウルト岩壁すり抜け設定",
       "Takes": "nothing"
     },
     {
       "Id": 2091,
+      "Name": "SetReceivedWeakElementValue",
+      "Comment": "args: <count>",
+      "Official": "被弱点属性攻撃値を設定",
       "Takes": "int = 0"
     },
     {
       "Id": 3000,
       "Name": "Mounting",
+      "Official": "騎乗",
       "Takes": "nothing"
     },
     {
       "Id": 3003,
-      "Name": "PlayRideAnim",
+      "Name": "FireMountEvent",
+      "Comment": "args: <event>",
+      "Official": "馬にイベント発行",
       "Takes": "string (optional)"
     },
     {
       "Id": 3004,
-      "Name": "ApplyRideBlend",
-      "Comment": "args: <blend anim>, <rate>",
+      "Name": "SetMountVariable",
+      "Comment": "args: <variable>, <value>",
+      "Official": "馬のヴァリアブルを設定",
       "Takes": "..."
     },
     {
       "Id": 3005,
       "Name": "Dismount",
+      "Official": "騎乗解除",
       "Takes": "nothing"
     },
     {
       "Id": 3006,
       "Name": "AllowMounting",
+      "Official": "騎乗可能か設定",
       "Takes": "nothing"
     },
     {
       "Id": 3007,
-      "Name": "ApplyDamageFlag",
-      "Comment": "args: <index>",
+      "Name": "SetMountDamageAnimType",
+      "Comment": "args: <damage anim type>",
+      "Official": "馬にダメージアニメタイプ設定",
       "Takes": "int, float (optional)"
     },
     {
       "Id": 4000,
       "Name": "RequestAIJumpInterupt",
+      "Official": "AIジャンプ中断要求",
       "Takes": "nothing"
     },
     {
       "Id": 4001,
       "Name": "NotifyAIOfJumpState",
+      "Official": "AIジャンプ状態遷移通知",
       "Takes": "nothing"
     },
     {
       "Id": 4002,
       "Name": "AIJumpState",
+      "Official": "AIジャンプステート",
       "Takes": "nothing"
     },
     {
+      "Id": 4010,
+      "Name": "ExecWallJumpCapsuleWarp",
+      "Official": "壁ジャンプ中カプセルワープ実行",
+      "Handled": false
+    },
+    {
       "Id": 4011,
+      "Name": "ConfirmWallJumpCapsuleWarpPos",
+      "Official": "壁ジャンプ中カプセルワープ位置確定",
       "Takes": "nothing"
     },
     {
       "Id": 9000,
       "Name": "DebugLogOutput",
+      "Official": "デバッグログ出力",
       "Takes": "string (optional)"
     },
     {
       "Id": 9001,
       "Name": "ClearSpEffect",
       "Comment": "args: <id>",
+      "Official": "【テスト】特殊効果削除",
       "Takes": "int"
     },
     {
       "Id": 9002,
       "Name": "Test_SpEffectTypeSpecifyDelete",
+      "Official": "【テスト】特殊効果タイプ指定削除",
       "Takes": "int"
     },
     {
       "Id": 9100,
       "Name": "Wait",
+      "Official": "待機",
       "Takes": "nothing"
     },
     {
       "Id": 9101,
       "Name": "ResetInputQueue",
+      "Official": "入力受付リセット",
       "Takes": "nothing"
     },
     {
       "Id": 9102,
       "Name": "SetIsEventAnim",
+      "Official": "イベントアニメ中か設定",
       "Takes": "nothing"
     },
     {
       "Id": 9103,
       "Name": "SetAIAttackState",
       "Comment": "args: <index>",
+      "Official": "AI攻撃ステート",
       "Takes": "int = 0"
     },
     {
       "Id": 9104,
       "Name": "SetIsTurnAnimInProgress",
+      "Official": "旋回アニメ中か設定",
       "Takes": "nothing"
     },
     {
       "Id": 9105,
       "Name": "SetTurnAnimCorrectionRate",
       "Comment": "args: <degrees>",
+      "Official": "旋回アニメ補正率を計算",
       "Takes": "int = 90"
     },
     {

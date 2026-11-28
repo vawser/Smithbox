@@ -28,7 +28,7 @@
     },
     {
       "Id": 123,
-      "Name": "GetAIDefenseCancelType"
+      "Name": "GetAIEndureCancelType"
     },
     {
       "Id": 124,
@@ -137,7 +137,7 @@
     },
     {
       "Id": 277,
-      "Name": "IsThrowSuccess"
+      "Name": "IsThrowEscapeSuccess"
     },
     {
       "Id": 278,
@@ -167,7 +167,7 @@
     },
     {
       "Id": 333,
-      "Name": "ObtainedDT"
+      "Name": "GetFrameDeltaTime"
     },
     {
       "Id": 334,
@@ -185,7 +185,7 @@
     },
     {
       "Id": 342,
-      "Name": "GetThrowDefenseCount"
+      "Name": "GetThrowEscapeResistCount"
     },
     {
       "Id": 345,

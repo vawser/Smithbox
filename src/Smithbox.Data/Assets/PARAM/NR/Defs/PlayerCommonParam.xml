@@ -602,9 +602,9 @@
     <Field Def="s32 fh_unknown_63" FirstVersion="10310025"/>
     <Field Def="s32 fh_unknown_64" FirstVersion="10310025"/>
     <Field Def="s32 fh_unknown_65" FirstVersion="10310025"/>
-    <Field Def="f32 fh_unknown_66" FirstVersion="10310025"/>
-    <Field Def="s32 fh_unknown_67" FirstVersion="10310025"/>
-    <Field Def="s32 fh_unknown_68" FirstVersion="10310025"/>
+    <Field Def="f32 communionShareInterval" FirstVersion="10310025"/>
+    <Field Def="s32 alternateLethalHitEffectId" FirstVersion="10310025"/>
+    <Field Def="s32 specialInvincibilityEffectId" FirstVersion="10310025"/>
     <Field Def="s32 fh_unknown_69" FirstVersion="10310025"/>
     <Field Def="f32 fh_unknown_70" FirstVersion="10310025"/>
     <Field Def="f32 fh_unknown_71" FirstVersion="10310025"/>

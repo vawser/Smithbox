@@ -17,7 +17,7 @@ public class HavokScriptAnnotations
     /// One ID: its name (null: none known), the community's note, and from the game's exe (when surveyed) what the
     /// handler reads after the ID (Takes), what env gives back (Returns), and Handled false when the game ignores it
     /// </summary>
-    public record Entry(int Id, string Name, string Comment, string Takes = null, string Returns = null, bool? Handled = null);
+    public record Entry(int Id, string Name, string Comment, string Takes = null, string Returns = null, bool? Handled = null, string Official = null);
 
     private class FileData
     {
@@ -179,6 +179,10 @@ public class HavokScriptAnnotations
 
         if (!string.IsNullOrEmpty(e?.Comment))
             parts.Add(e.Comment);
+
+        // FromSoftware's own (Japanese) name for the ID, from the exe's name table
+        if (!string.IsNullOrEmpty(e?.Official))
+            parts.Add($"official: {e.Official}");
 
         if (e?.Handled == false)
             parts.Add(isEnv ? $"not handled in {Game}: always 0" : $"not handled in {Game}: does nothing");
