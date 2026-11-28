@@ -5,92 +5,109 @@ Smithbox is a modding tool for Elden Ring, Elden Ring: Nightreign, Armored Core 
 [![Github All Releases](https://img.shields.io/github/downloads/vawser/Smithbox/total.svg)](https://github.com/vawser/Smithbox/releases/latest)
 [![Smithbox Discord](https://img.shields.io/badge/Discord%20-%237289DA.svg?&logo=discord&logoColor=white)](https://discord.gg/5p9bRKkK4J)
 
-## Key Features
-- **Map Editor**: a visual editor for editing maps.
-- **Model Editor**: a model editor for viewing and editing models. Similar to the FLVER Editor.
-- **Param Editor**: a table editor for editing parameters, which contain most of the data that defines each game.
-- **Text Editor**: an editor for editing text localization.
-- **Graphics Param Editor**: an editor for editing GPARAM files.
-- **Material Editor**: an editor for editing MTD and MATBIN materials.
-- **Texture Viewer**: a simple to use viewer for looking and extracting textures.
-- **File Browser**: a browser of the files contained within the data directory, plus the project directory. Allows easy extraction.
-- **Havok Editor**: an editor for editing HKX files. Supports ER and NR projects only.
-- **Time Act Editor**: an editor for editing TAE files. Includes animation playback.
+## Features
+Smithbox reads the game's files directly, so you don't need to unpack the game first. Some editors only work with some games.
 
-You no longer need to unpack a game for any of the editors.
+**The world**
+- **Map Editor**: move, add and remove enemies, objects, items and lights in a 3D view of the map.
+- **EMEVD Editor**: the event scripts that control what happens in the world, such as boss fights, doors and item pickups.
+- **Cutscene Editor**: view and adjust cutscenes.
+- **Graphics Param Editor**: lighting, fog and colour settings for each area.
+
+**Game data**
+- **Param Editor**: the tables behind most of the game, such as weapon stats, enemy health, item effects and drop rates.
+- **Text Editor**: in-game text, such as item names, descriptions and dialogue.
+- **ESD Editor**: how NPCs talk, and how shops and menus behave.
+- **Lua Editor**: the scripts that decide how enemies fight.
+- **Projectile Editor**: projectiles such as arrows and spells.
+
+**Characters and animation**
+- **Model Editor**: view and edit 3D models of characters, weapons and objects.
+- **Animation Editor**: adjust existing animations.
+- **Time Act Editor**: what happens during an animation, such as when an attack hits or a sound plays. Includes playback.
+- **Behavior Editor**: how characters move from one animation to the next.
+- **Havok Editor**: the animation and physics files the games use.
+- **FaceGen Editor**: character faces.
+
+**Looks and sound**
+- **Material Editor**: how surfaces look, such as metal, cloth or skin.
+- **Texture Viewer**: view and export the game's images.
+- **FX Editor**: visual effects such as fire, magic and sparks.
+- **Sound Editor**: listen to and export the game's sounds.
+
+**Files**
+- **File Browser**: browse the game's files and your project's files, and export them.
 
 ## Usage
-Once installed, click the **Smithbox.Vulkan.exe** to launch the fully featured version of Smithbox.
+Start **Smithbox.Vulkan.exe** for the full version of Smithbox.
 
-If your computer cannot use Vulkan (old graphics card), you should use **Smithbox.OpenGL.exe**. 
-This provides most of the features of Smithbox, except for anything to do with the viewport, which mostly affects the Map and Model Editor.
+If Smithbox closes straight away or your graphics card is old, start **Smithbox.OpenGL.exe** instead. It has the same editors, but without the 3D view, which mostly affects the Map Editor and Model Editor.
+
+## Requirements
+* Windows 10 or 11, 64-bit. You don't need to install .NET: it comes with Smithbox.
+* [Visual C++ Redistributable x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)
+* For the 3D view: a graphics card that supports Vulkan 1.3, with up-to-date drivers. That means NVIDIA 900 series or newer, or AMD Radeon 400 series or newer.
+* Intel graphics don't work well at the moment. You'll need an NVIDIA or AMD card for the 3D view.
+* 4 GB of video memory (8 GB recommended) to edit maps in Dark Souls 3, Bloodborne, Sekiro or Elden Ring, as their maps are large.
 
 ## Links
-Smithbox is a fork of the [DSMapStudio repository](https://github.com/soulsmods/DSMapStudio).
+Smithbox is a fork of [DSMapStudio](https://github.com/soulsmods/DSMapStudio).
 
-### Smithbox Tutorials
-You can find helpful information and guides/tutorials about Smithbox at [soulsmodding.com](https://www.soulsmodding.com/doku.php?id=smithbox).
+### Guides
+You can find guides for Smithbox at [soulsmodding.com](https://www.soulsmodding.com/doku.php?id=smithbox).
 
-### Unpacking Files
-If you want to unpack games files, you should use [Nuxe](https://github.com/JKAnderson/Nuxe/releases).
+### Other tools
+* **Unpacking the game**: Smithbox doesn't need it, but if you want the files on disk, use [Nuxe](https://github.com/JKAnderson/Nuxe/releases).
+* **Event scripts**: [DarkScript3](https://github.com/AinTunez/DarkScript3), an alternative to the EMEVD Editor.
+* **NPC and menu scripts**: [ESDLang](https://github.com/thefifthmatt/ESDLang) or [ESDStudio](https://github.com/GompDS/ESDStudio), alternatives to the ESD Editor.
 
-### Scripts
-If you want to edit EMEVD scripts, you should use [DarkScript3](https://github.com/AinTunez/DarkScript3).
+## Troubleshooting
+### The game says my save is corrupted when I launch my mod
+This comes from how the mod is launched, not from Smithbox. For most recent games, use [ME3](https://github.com/garyttierney/me3) to launch mods. Smithbox can create an ME3 profile for you.
 
-If you want to edit ESD scripts, you should use [ESDLang](https://github.com/thefifthmatt/ESDLang) or [ESDStudio](https://github.com/GompDS/ESDStudio) if you want a GUI interface.
+For Dark Souls 1, Dark Souls 2 and Dark Souls 3 before version 1.15.2, use ModEngine2 or a similar launcher. Create your character with the unmodded game first, then turn your mods on.
+
+### Smithbox starts and then closes straight away
+Your graphics card probably doesn't support Vulkan. Start **Smithbox.OpenGL.exe** instead. Everything works except the 3D view.
+
+### Smithbox shows an error message
+Please report it on the [Smithbox Discord](https://discord.gg/5p9bRKkK4J) or in the [Issues](https://github.com/vawser/Smithbox/issues) tab, with the error message. Smithbox also saves a crash log, and the message tells you where.
+
+### How do I get the latest development build?
+Official releases come out when a large set of changes is finished. To try newer changes sooner:
+
+1. Open the [Actions](https://github.com/vawser/Smithbox/actions) tab and pick the latest successful run on `main`.
+2. At the bottom of the run's page, download the file named **Smithbox-SHA...**.
+
+You need a GitHub account to download it. Development builds may have unfinished features.
 
 ## License
 Smithbox is licensed under the [GNU General Public License v3.0 or later](LICENSE).
 
 Smithbox is a fork of DSMapStudio, whose code (Copyright (c) 2018 Katalash, Meowmaritus) is used under the MIT License. Third-party components and their licenses are listed in [Licenses](src/Smithbox.Data/Licenses), which is also included in each release.
 
-Smithbox does not include Oodle. Projects for games that use it copy `oo2core` from the game folder automatically.
+Smithbox doesn't include Oodle, a compression library some games use. Smithbox copies it from your game folder when needed.
 
 ## Support
 If you enjoy Smithbox, feel free to support me (Vawser) via [Ko-fi](https://ko-fi.com/vawser)!
 
-## Troubleshooting
-### My game is telling me there is a 'Save Corruption' error when I launch my mod.
-
-This is an issue with your mod launch setup. For most modern games, it is recommended that you use [ME3](https://github.com/garyttierney/me3) to launch your mods. Smithbox has support for creating a ME3 profile built-in.
-
-For DS1, DS2 and pre 1.15.2 DS3, you will still need to use ModEngine2 or other mod launching solutions. In this case, you typically need to run the game with vanilla once when creating a new character. And then enable any mods. 
-
-### Smithbox starts and then immediately closes
-
-This is likely due to your graphics card lacking support for Vulkan. By default Smithbox will launch and try and use the Vulkan backend. 
-
-If this occurs, you can go to %AppData%\Local\Smithbox\Configuration, open the Configuration.json file with a text editor, and then change the System_RenderingBackend variable to 0. This will make Smithbox use the OpenGL backend, which is supported by almost all graphics cards (however it will disable viewport functionality).
-
-### Smithbox displays an error message box when I do X action
-
-If you experience a crash, please report it to the [Smithbox Discord](https://discord.gg/5p9bRKkK4J) or post the error message in the Issues tab in this repository. This will help me find and fix the causes of such crashes.
-
-### How do I use the latest build of Smithbox
-
-To download the latest build of Smithbox, outside of the official releases, click on the green tick next to the latest commit when viewing the repository. Click on Details, and then on Summary. Scroll down, and you will see a link starting with: Smithbox-SHA, click on it to download the latest  build. 
-
-Note: you will need a Github account to be able to navigate into the Github Actions page and download the build.
-
-The latest build may be incomplete, as it is the in-development build of Smithbox, but it does allow you to immediately benefit from new additions and changes, whereas the official builds are only created when a substantial amount of changes has been finished.
-
 ## Credits (Smithbox)
-* Vawser 
-* ivi 
-* nex3 
-* gixxpunk 
-* Strackeror 
-* FireWolf700 
-* GoogleBen 
-* LordExelot 
-* Pear0533 
-* Metito 
-* WarpZehpyr 
-* twistedgwazi 
-* FeeeeK 
-* colaaaaaa123 
-* alson041 
-* gracenotes 
+* Vawser
+* ivi
+* nex3
+* gixxpunk
+* Strackeror
+* FireWolf700
+* GoogleBen
+* LordExelot
+* Pear0533
+* Metito
+* WarpZehpyr
+* twistedgwazi
+* FeeeeK
+* colaaaaaa123
+* alson041
+* gracenotes
 
 ## Credits (DSMapStudio)
 * Katalash
@@ -106,23 +123,13 @@ The latest build may be incomplete, as it is the in-development build of Smithbo
 * Shadowth117
 
 ## Libraries
-Smithbox utilises the following libraries and projects:
+Smithbox uses the following libraries and projects:
 * [SoulsFormats](https://github.com/JKAnderson/SoulsFormats) - Credit to TKGP
 * [SoapstoneLib](https://github.com/soulsmods/SoapstoneLib) - Credit to gracenotes
 * [HKLib](https://github.com/The12thAvenger/HKLib) - Credit to The12thAvenger
 * [Hexa.NET.ImGui](https://github.com/HexaEngine/Hexa.NET.ImGui) - Credit to JunaMeinhold
 * [Tracy Profiler](https://github.com/wolfpld/tracy)
 * [Veldrid](https://github.com/veldrid/veldrid)
-
-## Requirements
-* Windows 7/8/8.1/10/11 (64-bit only)
-* [Visual C++ Redistributable x64](https://aka.ms/vs/16/release/vc_redist.x64.exe)
-* For the error message "You must install or update .NET to run this application", use these exact download links. It is not enough to install the default .NET runtime.
-  * [Microsoft .NET Core 7.0 Desktop Runtime](https://aka.ms/dotnet/7.0/windowsdesktop-runtime-win-x64.exe)
-  * [Microsoft .NET Core 7.0 ASP.NET Core Runtime](https://aka.ms/dotnet/7.0/aspnetcore-runtime-win-x64.exe)
-* A Vulkan 1.3 compatible graphics card with up to date graphics drivers: NVIDIA Maxwell (900 series) and newer or AMD Polaris (Radeon 400 series) and newer.
-* Intel GPUs currently don't seem to be working properly. At the moment you will need a dedicated NVIDIA or AMD GPU.
-* A 4GB (8GB recommended) of VRAM if modding DS3/BB/Sekiro/ER maps due to huge map sizes.
 
 ## AI Disclaimer
 Claude Code with Opus 5.5 has been used to generate code and metadata within Smithbox.
