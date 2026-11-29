@@ -56,6 +56,15 @@ public class MassEditToolMenu
                 ImGui.EndTabItem();
             }
 
+            // Structured
+            if (ImGui.BeginTabItem($"{LOC.Get("PARAM_MassEdit_Tab_Structured")}##structuredTab"))
+            {
+                Parent.Structured.Display();
+
+                ImGui.EndTabItem();
+            }
+            GUI.Tooltip(LOC.Get("PARAM_MassEdit_Tab_Structured_TT"));
+
             ImGui.EndTabBar();
         }
     }

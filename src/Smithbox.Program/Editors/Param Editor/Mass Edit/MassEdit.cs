@@ -16,6 +16,7 @@ public class MassEdit
 
     public MassEditToolMenu ToolMenu;
     public MassEditPopupMenu PopupMenu;
+    public ParamStructuredMassEdit Structured;
 
     // These are created here so the Mass Edit systems are local to the current project
     public SearchEngine<ParamSelection, (ParamMassEditRowSource, Param.Row)> PARSE;
@@ -58,6 +59,7 @@ public class MassEdit
 
         ToolMenu = new(this);
         PopupMenu = new(this);
+        Structured = new(this);
     }
 
     public void ApplyMassEdit(string commandString)
