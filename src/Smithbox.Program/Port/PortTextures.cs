@@ -6,7 +6,8 @@ using DxImage = Hexa.NET.DirectXTex.Image;
 
 namespace StudioCore.Port;
 
-public enum TextureJobKind { Copy, MetalAlbedo, Metallic }
+/// <summary>Channel: a BC4 mask from a weighted sum of a source texture's channels (SDT's _3m masks into ER blend edges).</summary>
+public enum TextureJobKind { Copy, MetalAlbedo, Metallic, Channel }
 
 /// <summary>One ported texture: its AET name and how it is made.</summary>
 public sealed class TextureJob
@@ -17,6 +18,13 @@ public sealed class TextureJob
     public string Source;
     /// <summary>The DS3 specular map (MetalAlbedo, Metallic).</summary>
     public string Spec;
+    /// <summary>Channel: what multiplies the source's R, G and B (the sum is clamped to 0-1).</summary>
+    public float[] Weights;
+    /// <summary>
+    /// Channel: 0 for the sum as it is, else the sum c becomes k (c + 0.01) / (1 + k (c + 0.01)): the vertex weight at
+    /// which Sekiro's carved blend starts, for an ER hard blend to start there too (<see cref="PortPiecesSdt"/>).
+    /// </summary>
+    public float Curve;
 }
 
 /// <summary>
@@ -67,10 +75,16 @@ public static class PortTextures
                     if (dds == null) { missing++; log.Warn($"{job.Aet}: no specular map {job.Spec}"); continue; }
                     (format, flags1) = (mTemplate?.Format ?? 103, mTemplate?.Flags1 ?? 0);
                 }
+                else if (job.Kind == TextureJobKind.Channel)
+                {
+                    dds = ChannelMap(textures, job.Source, job.Weights, job.Curve, out mean);
+                    if (dds == null) { missing++; log.Warn($"{job.Aet}: {job.Source} is not in the source area's texture binders, or doesn't decode"); continue; }
+                    (format, flags1) = (mTemplate?.Format ?? 103, mTemplate?.Flags1 ?? 0);
+                }
                 else
                 {
                     var src = Source(textures, job.Source);
-                    if (src == null) { missing++; log.Warn($"{job.Aet}: {job.Source} is not in the DS3 area's texture binders"); continue; }
+                    if (src == null) { missing++; log.Warn($"{job.Aet}: {job.Source} is not in the source area's texture binders"); continue; }
                     (format, flags1, dds) = (src.Format, src.Flags1, src.Bytes.ToArray());
                     if (job.Kind == TextureJobKind.MetalAlbedo)
                     {
@@ -134,11 +148,11 @@ public static class PortTextures
 
             if (job.Kind == TextureJobKind.Copy)
                 log.Check(tex.Bytes.AsSpan().SequenceEqual(Source(textures, job.Source).Bytes), $"{tex.Name}: byte-equal to {job.Source}");
-            else if (job.Kind == TextureJobKind.Metallic)
+            else if (job.Kind is TextureJobKind.Metallic or TextureJobKind.Channel)
             {
                 double sum = 0;
                 image.ProcessPixelRows(rows => { for (int y = 0; y < rows.Height; y++) foreach (var p in rows.GetRowSpan(y)) sum += p.R / 255.0; });
-                log.Check(Math.Abs(sum / (image.Width * image.Height) - mean) < 0.02, $"{tex.Name}: metallic mean after BC4");
+                log.Check(Math.Abs(sum / (image.Width * image.Height) - mean) < 0.02, $"{tex.Name}: {(job.Kind == TextureJobKind.Metallic ? "metallic" : "mask")} mean after BC4");
             }
 
             if (log.Check(lowByName.TryGetValue(tex.Name + "_l", out var l), $"{tex.Name}: _l twin"))
@@ -195,6 +209,36 @@ public static class PortTextures
                 pixels[o + 3] = 255;
                 sum += v / 255.0;
             }
+        mean = sum / (ow * oh);
+        return Encode(pixels, ow, oh, R8G8B8A8_UNORM, BC4_UNORM, false, "ATI1");
+    }
+
+    /// <summary>
+    /// BC4 mask at the source's size (at least 4x4): sat(R w0 + G w1 + B w2) of the stored values (masks are data, not
+    /// colour, so no sRGB conversion).
+    /// </summary>
+    private static byte[] ChannelMap(Dictionary<string, BinderFile> textures, string source, float[] weights, float curve, out double mean)
+    {
+        mean = 0;
+        var (img, _) = PortPieces.Decode(textures, source);
+        if (img == null || weights is not { Length: >= 3 }) { img?.Dispose(); return null; }
+
+        int w = img.Width, h = img.Height, ow = Math.Max(w, 4), oh = Math.Max(h, 4);
+        var pixels = new byte[ow * oh * 4];
+        double sum = 0;
+        for (int y = 0; y < oh; y++)
+            for (int x = 0; x < ow; x++)
+            {
+                var p = img[x * w / ow, y * h / oh];
+                var c = Math.Clamp((p.R * weights[0] + p.G * weights[1] + p.B * weights[2]) / 255f, 0, 1);
+                if (curve > 0) c = curve * (c + 0.01f) / (1 + curve * (c + 0.01f));
+                var v = (byte)Math.Round(c * 255);
+                var o = (y * ow + x) * 4;
+                pixels[o] = pixels[o + 1] = pixels[o + 2] = v;
+                pixels[o + 3] = 255;
+                sum += v / 255.0;
+            }
+        img.Dispose();
         mean = sum / (ow * oh);
         return Encode(pixels, ow, oh, R8G8B8A8_UNORM, BC4_UNORM, false, "ATI1");
     }

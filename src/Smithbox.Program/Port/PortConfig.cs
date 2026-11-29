@@ -56,6 +56,60 @@ public sealed class PortRule
     /// <summary>null = either; true / false = the material is / isn't metal.</summary>
     public bool? Metallic { get; set; }
     public string Shader { get; set; }
+
+    /// <summary>
+    /// SDT only: which source sampler fills an ER sampler, as ER role and rank ("A0") -> the SDT sampler's Texture2D
+    /// number (M[Multiple]'s base layer is Texture2D_8 albedo with Texture2D_3 normal). A sampler not listed, or whose
+    /// source is empty, is filled by role and rank.
+    /// </summary>
+    public Dictionary<string, int> Slots { get; set; }
+
+    /// <summary>SDT only: the meshes of this material are left out (fog and cloud sheets, sky domes).</summary>
+    public bool Drop { get; set; }
+
+    /// <summary>
+    /// SDT only: the ER blend mask (B0) is made from this Texture2D's channels, weighted by the MTD's graph param
+    /// <see cref="MaskWeights"/> (a Float3 such as "float3_0", read as {graph}_snp_0_float3_0): the mask selector of
+    /// Sekiro's M[Multiple] paint layer.
+    /// </summary>
+    public int? MaskSlot { get; set; }
+    public string MaskWeights { get; set; }
+
+    /// <summary>
+    /// SDT only: Sekiro's painted tint (TEXCOORD3.rgb, applied where it is dark, times the graph's color_6) becomes the
+    /// ER blend's COLOR0 multiplier, in donors that have COLOR0.
+    /// </summary>
+    public bool Tint { get; set; }
+
+    /// <summary>
+    /// SDT only, with <see cref="Tint"/>: the graph param of a linear tint, albedo × lerp(1, tint, strength), as
+    /// M[MultipleGround] draws it ("float_2"); null for M[Multiple]'s tint (where the tint is dark, times color_6).
+    /// </summary>
+    public string TintStrength { get; set; }
+
+    /// <summary>
+    /// SDT only: the ER blend weight (TEXCOORD1.x) is baked from Sekiro's up-facing layer: sat(dot(up, normal)) ×
+    /// TEXCOORD5.y, up being this Float3 graph param ("float3_7"). Sekiro takes the world normal per pixel; the bake
+    /// takes the vertex's model-space normal, which holds for parts turned only about the vertical.
+    /// </summary>
+    public string UpVector { get; set; }
+
+    /// <summary>
+    /// SDT only: ER's [Mb3], a hard, inverted blend per layer, w = sat(1 − 1.4 × 2 × (2 (1 − t) − (1 − mask))) =
+    /// sat(5.6 t − 1.8 − 2.8 mask) at its default sharpness 2. Sekiro's weights v become t = 0.3214 + 0.5 v
+    /// (TEXCOORD1.x from Sekiro's TEXCOORD1.x; TEXCOORD1.y from the <see cref="UpVector"/> bake), and the mask holds
+    /// the v where Sekiro's carved blend starts (<see cref="MaskSharpness"/>), so ER's layer starts where Sekiro's does.
+    /// </summary>
+    public bool HardBlend { get; set; }
+
+    /// <summary>SDT only, with <see cref="HardBlend"/>: the graph params whose product is the mask carve's k ("float_4", "float_29").</summary>
+    public List<string> MaskSharpness { get; set; }
+
+    /// <summary>
+    /// SDT only: the MATBIN keeps all of its template's params (an ER water's blend mode, colours and flow), none copied
+    /// from the source MTD (<see cref="PortConfig.CopiedParams"/>).
+    /// </summary>
+    public bool KeepTemplateParams { get; set; }
     /// <summary>direct, open (an open question in Materials and Textures.md (DS3 → ER material port)) or handcheck.</summary>
     public string Status { get; set; }
     public string Note { get; set; }

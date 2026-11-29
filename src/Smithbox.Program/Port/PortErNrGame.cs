@@ -119,4 +119,23 @@ public sealed class ErNrGame
         OwnHavokLayout = true,
         Switch2Textures = true
     };
+
+    /// <summary>
+    /// Sekiro, as a source only (SDT -> ER), for the collision converter: its hk2016 compressed meshes don't copy into
+    /// hk2018 and are rebuilt from their triangles. Its map pieces and materials go through <see cref="SdtErMapPort"/>'s
+    /// own converter (MTDs, not MATBINs).
+    /// </summary>
+    public static readonly ErNrGame SDT = new()
+    {
+        Name = "SDT",
+        Root = @"N:\NTC\data\Target\INTERROOT_win64",
+        Havok = global::Havok.HavokProfile.SDT,
+        BoneInNormalW = true,
+        SplitBuffers = false,
+        AssetParamDef = "ObjectParam.xml",
+        ParamDefFolder = "SDT",
+        ParamBinderPath = "/param/gameparam/gameparam.parambnd.dcx",
+        Regulation = bytes => BND4.Read(bytes),
+        AetTexturePath = stem => stem
+    };
 }

@@ -82,7 +82,7 @@ public sealed class PortGame : IDisposable
     /// <summary>The project folder's absolute path of a game path.</summary>
     public string ProjectFile(string path) => Path.Combine(Descriptor.ProjectPath, path.TrimStart('/'));
 
-    /// <summary>A map's map piece binders: DS3 and DB_NT map/mAA_BB_00_00/, ER and NR map/mAA/mAA_BB_CC_DD/.</summary>
+    /// <summary>A map's map piece binders: DS3, SDT and DB_NT map/mAA_BB_00_00/, ER and NR map/mAA/mAA_BB_CC_DD/.</summary>
     public List<string> MapPieces(string mapId)
     {
         var folder = MapFolder(mapId);
@@ -90,7 +90,7 @@ public sealed class PortGame : IDisposable
             && p.EndsWith(".mapbnd.dcx", StringComparison.OrdinalIgnoreCase)).OrderBy(p => p).ToList();
     }
 
-    public string MapFolder(string mapId) => Descriptor.ProjectType is ProjectType.DS3 or ProjectType.DB_NT ? $"/map/{mapId}/" : $"/map/{mapId[..3]}/{mapId}/";
+    public string MapFolder(string mapId) => Descriptor.ProjectType is ProjectType.DS3 or ProjectType.SDT or ProjectType.DB_NT ? $"/map/{mapId}/" : $"/map/{mapId[..3]}/{mapId}/";
 
     /// <summary>The maps with an MSB, from map/mapstudio.</summary>
     public List<string> Maps() => Paths

@@ -1,0 +1,21 @@
+{
+  "Notes": "SDT -> ER collision surfaces (SDT to ER Map Port Plan.md). A material ID is surface (id % 100) + property (id / 100, kept). Unlisted surfaces keep their ID. Remapped: SDT surfaces whose ER row of the same ID hurts or sinks (ER 7 lava, 22/25/27/38/47 SpEffect 4100/4101, 30 SpEffect 4200, 46 scarlet swamp) or means something else, to the plain ER surface closest in sound. NeedsNewRow: SDT 40 (cloud) has no fall damage, which no vanilla ER row has.",
+  "Remap": {
+    "7": 4,
+    "22": 21,
+    "25": 0,
+    "27": 5,
+    "30": 3,
+    "34": 2,
+    "35": 21,
+    "36": 21,
+    "37": 21,
+    "38": 21,
+    "45": 3,
+    "46": 1,
+    "47": 4
+  },
+  "NeedsNewRow": {
+    "40": 40
+  }
+}

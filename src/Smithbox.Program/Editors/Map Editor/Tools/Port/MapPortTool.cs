@@ -156,8 +156,11 @@ public class MapPortTool
         GUI.Tooltip(LOC.Get("PORT_Clear_Target_TT"));
         ImGui.Checkbox($"{LOC.Get("PORT_Collision")}##mapPortCollision", ref Collision);
         GUI.Tooltip(LOC.Get("PORT_Collision_TT" + Pair.KeySuffix));
-        ImGui.Checkbox($"{LOC.Get("PORT_Objects" + Pair.KeySuffix)}##mapPortObjects", ref Objects);
-        GUI.Tooltip(LOC.Get("PORT_Objects_TT" + Pair.KeySuffix));
+        if (Pair.HasObjects)
+        {
+            ImGui.Checkbox($"{LOC.Get("PORT_Objects" + Pair.KeySuffix)}##mapPortObjects", ref Objects);
+            GUI.Tooltip(LOC.Get("PORT_Objects_TT" + Pair.KeySuffix));
+        }
         if (Pair.HasBreakablesOption)
         {
             ImGui.BeginDisabled(!Objects);
@@ -176,10 +179,11 @@ public class MapPortTool
         ImGui.EndDisabled();
 
         // Objects need asset param rows, which are added in the Param Editor's loaded params
-        var paramsReady = !Objects || MapPortParams.TryGetParam(Project, PortObjects.AssetParamName, out _, out _);
+        var objects = Objects && Pair.HasObjects;
+        var paramsReady = !objects || MapPortParams.TryGetParam(Project, PortObjects.AssetParamName, out _, out _);
         if (!paramsReady)
             GUI.WrappedTextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("MAP_Port_Params_Not_Ready", PortObjects.AssetParamName));
-        else if (Objects)
+        else if (objects)
             GUI.WrappedText(LOC.Get("MAP_Port_Params_Note"));
 
         // Actions
@@ -389,6 +393,7 @@ public class MapPortTool
             }
         }
 
+        var objects = Objects && Pair.HasObjects;
         var request = new PortRequest
         {
             Pair = Pair,
@@ -399,11 +404,11 @@ public class MapPortTool
             Offset = Offset,
             ClearTarget = ClearTarget,
             Collision = Collision,
-            Objects = Objects,
+            Objects = objects,
             Breakables = Breakables || !Pair.HasBreakablesOption,
             LightShell = LightShell && Pair.HasLightShell,
             // Read here, on the main thread: the port's thread never touches the Param Editor's params
-            AssetParamGroups = Objects ? MapPortParams.AssetParamGroups(Project) : null
+            AssetParamGroups = objects ? MapPortParams.AssetParamGroups(Project) : null
         };
 
         Port = MapPort.Create(request.Pair);

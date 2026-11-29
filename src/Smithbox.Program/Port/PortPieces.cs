@@ -66,9 +66,11 @@ public sealed class PortPieces
         Log = log;
         TargetShort = targetMap[..6];
 
-        Mtds = BND4.Read(input.Read("/mtd/allmaterialbnd.mtdbnd.dcx")).Files
-            .Where(f => f.Name.EndsWith(".mtd", StringComparison.OrdinalIgnoreCase))
-            .ToDictionary(f => Path.GetFileNameWithoutExtension(f.Name), f => MTD.Read(f.Bytes), StringComparer.OrdinalIgnoreCase);
+        // Sekiro's binder has some names twice (M[ARSN]_4m in two folders): the first is kept
+        Mtds = new Dictionary<string, MTD>(StringComparer.OrdinalIgnoreCase);
+        foreach (var f in BND4.Read(input.Read("/mtd/allmaterialbnd.mtdbnd.dcx")).Files.Where(f => f.Name.EndsWith(".mtd", StringComparison.OrdinalIgnoreCase)))
+            if (!Mtds.ContainsKey(Path.GetFileNameWithoutExtension(f.Name)))
+                Mtds[Path.GetFileNameWithoutExtension(f.Name)] = MTD.Read(f.Bytes);
 
         // The DS3 area's texture binders (mAA_000N.tpfbhd)
         Textures = new Dictionary<string, BinderFile>(StringComparer.OrdinalIgnoreCase);
@@ -79,7 +81,7 @@ public sealed class PortPieces
             foreach (var f in bxf.Files)
                 Textures.TryAdd(Path.GetFileName(f.Name.Replace('\\', '/')).Split('.')[0], f);
         }
-        Log.Line($"DS3 {ds3Map}: {Mtds.Count} MTDs, {Textures.Count} area textures");
+        Log.Line($"{input.Descriptor.ProjectType} {ds3Map}: {Mtds.Count} MTDs, {Textures.Count} area textures");
 
         // The AET group being filled: the manifest's, else the first group from AetGroupFrom that neither the game nor
         // the project uses. Container IDs are stored as group * 1000 + id; older manifests stored the id alone, for
@@ -134,7 +136,14 @@ public sealed class PortPieces
         return found;
     }
 
-    private string Aet(string key, string suffix)
+    /// <summary>The source game's MTDs by name (DS3 and SDT keep them in /mtd/allmaterialbnd.mtdbnd.dcx).</summary>
+    internal IReadOnlyDictionary<string, MTD> SourceMtds => Mtds;
+
+    /// <summary>
+    /// The AET texture name of a source texture key and role suffix: the manifest's container, else the next free one
+    /// in the group being filled. Also used by the SDT port's material converter (<see cref="PortPiecesSdt"/>).
+    /// </summary>
+    internal string Aet(string key, string suffix)
     {
         key = key.ToLowerInvariant();
         if (!Manifest.AetIds.TryGetValue(key, out var id))

@@ -65,6 +65,7 @@ public abstract class MapPort
         "ER_NR" => new ErNrMapPort(),
         "NR_ER" => new NrErMapPort(),
         "DB_NT_ER" => new DbntErMapPort(),
+        "SDT_ER" => new SdtErMapPort(),
         _ => throw new NotSupportedException($"No map port for {pair.Id}")
     };
 

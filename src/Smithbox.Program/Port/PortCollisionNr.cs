@@ -106,7 +106,7 @@ public sealed class ErNrCollision
                         data = null;
                     }
                 }
-                else Note(bodies.Count != 1 ? $"{Source.Name} file with several bodies: rebuilt from its triangles" : $"{Source.Name} shape not a FromSoftware compressed mesh: rebuilt from its triangles");
+                else Note(bodies.Count != 1 ? $"{Source.Name} file with several bodies: rebuilt from its triangles" : $"{Source.Name} shape not an hk2018 FromSoftware compressed mesh: rebuilt from its triangles");
 
                 if (data == null)
                 {

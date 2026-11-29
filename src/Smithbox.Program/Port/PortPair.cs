@@ -30,6 +30,9 @@ public sealed class PortPair
     public bool HasLightShell { get; private init; }
     public bool HasBreakablesOption { get; private init; }
 
+    /// <summary>Whether the port can bring the source's objects or assets over (off: the option isn't shown).</summary>
+    public bool HasObjects { get; private init; } = true;
+
     /// <summary>
     /// Appended to the keys of option texts that differ by pair (PORT_Objects, PORT_Collision_TT...): "" for the
     /// first pair's texts, "_ER_NR" for ER -> NR.
@@ -98,8 +101,25 @@ public sealed class PortPair
         SourceMapKey = "PORT_DB_NT_Map"
     };
 
-    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr, NrToEr, DbntToEr];
+    /// <summary>
+    /// SDT to ER Map Port Plan.md (<see cref="SdtErMapPort"/>): Sekiro map pieces, materials, textures and collision
+    /// into an ER map. Objects aren't ported yet (plan P2).
+    /// </summary>
+    public static readonly PortPair SdtToEr = new()
+    {
+        Id = "SDT_ER",
+        Source = ProjectType.SDT,
+        Target = ProjectType.ER,
+        RequiredAssets = ["Materials.json", "HitMaterials.json"],
+        Ready = true,
+        HasObjects = false,
+        KeySuffix = "_SDT_ER",
+        DescriptionKey = "MAP_Port_Description_SDT_ER",
+        SourceMapKey = "PORT_SDT_Map"
+    };
 
-    /// <summary>The built pairs that port into this project type (ER: from DS3, NR and DB_NT), in <see cref="All"/>'s order.</summary>
+    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr, NrToEr, DbntToEr, SdtToEr];
+
+    /// <summary>The built pairs that port into this project type (ER: from DS3, NR, DB_NT and SDT), in <see cref="All"/>'s order.</summary>
     public static IReadOnlyList<PortPair> ForTarget(ProjectType target) => All.Where(p => p.Ready && p.Target == target).ToList();
 }

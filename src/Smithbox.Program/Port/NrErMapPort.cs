@@ -121,7 +121,7 @@ public class NrErMapPort : MapPort
         WriteMsb(nrMsb, vanilla, msb, target, pieceNumbers, collisionNumbers, pieceBoxes, collision.Boxes, assets);
     }
 
-    private void LogNotes(string title, Dictionary<string, int> notes)
+    protected void LogNotes(string title, Dictionary<string, int> notes)
     {
         if (notes.Count == 0) return;
         Log.Line($"{title}:");
@@ -260,7 +260,7 @@ public class NrErMapPort : MapPort
 
     // ---- collision ----------------------------------------------------------------------------------------------
 
-    private void PortCollision(SourceMap nrMsb, string source, string target, ErNrCollision collision, Dictionary<string, string> numbers, CancellationToken cancel)
+    protected void PortCollision(SourceMap nrMsb, string source, string target, ErNrCollision collision, Dictionary<string, string> numbers, CancellationToken cancel)
     {
         var models = nrMsb.Collisions.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(m => m).ToList();
         var naming = Editors.MapEditor.CollisionEditorNaming.For("ER");
@@ -302,7 +302,7 @@ public class NrErMapPort : MapPort
 
     // ---- MSB ----------------------------------------------------------------------------------------------------
 
-    private void WriteMsb(SourceMap nrMsb, MSBE vanilla, MSBE msb, string target, Dictionary<string, string> pieceNumbers,
+    protected void WriteMsb(SourceMap nrMsb, MSBE vanilla, MSBE msb, string target, Dictionary<string, string> pieceNumbers,
         Dictionary<string, string> collisionNumbers, Dictionary<string, (Vector3 Min, Vector3 Max)> pieceBoxes,
         Dictionary<string, (Vector3 Min, Vector3 Max)> collisionBoxes, Dictionary<string, string> assets)
     {
