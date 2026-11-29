@@ -12,6 +12,8 @@
 
     { "Key": "MAP_Port_Description_BB_ER", "Text": "Port a whole Bloodborne map into an existing map in this project ({0}): every map piece the map places, with its materials and textures (converted from the PS4 formats), its collision, its static and breakable objects, and the map's parts at their Bloodborne positions plus the offset. Sky domes are drawn unlit. Enemies, regions and events aren't ported. The source project is only read." },
 
+    { "Key": "MAP_Port_Description_DS1R_ER", "Text": "Port a whole Dark Souls Remastered map into an existing map in this project ({0}): every map piece the map places, with its materials and textures, its collision, its static and breakable objects with their physics, and the map's parts at their Dark Souls positions plus the offset. Baked lighting is left out, as Elden Ring lights the map itself; sky domes are drawn unlit, and fog, mist, cloud and light shaft sheets are left out. Enemies, regions and events aren't ported. The source project is only read." },
+
     { "Key": "MAP_Port_Source_Game", "Text": "Port from" },
     { "Key": "MAP_Port_Source_Game_TT", "Text": "The game the map is ported from. Its projects are listed below." },
     { "Key": "MAP_Port_Source_Game_DS3_ER", "Text": "Dark Souls III" },
@@ -20,6 +22,7 @@
     { "Key": "MAP_Port_Source_Game_DB_NT_ER", "Text": "The Duskbloods (Network Test)" },
     { "Key": "MAP_Port_Source_Game_SDT_ER", "Text": "Sekiro: Shadows Die Twice" },
     { "Key": "MAP_Port_Source_Game_BB_ER", "Text": "Bloodborne" },
+    { "Key": "MAP_Port_Source_Game_DS1R_ER", "Text": "Dark Souls Remastered" },
 
     { "Key": "MAP_Port_Source_Header", "Text": "Source Project" },
     { "Key": "MAP_Port_Source_Header_TT", "Text": "The project the map is read from ({0}). Projects are created in the Project Editor." },

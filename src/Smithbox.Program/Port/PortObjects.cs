@@ -95,7 +95,7 @@ public sealed class PortObjects
             var bytes = Input.Read(path);
             if (bytes == null) { Log.Warn($"{model}: {path} not found"); skippedParts += group.Count(); continue; }
 
-            var bnd = BND4.Read(bytes);
+            var bnd = PortGame.ReadBnd(bytes);
             BinderFile File(string suffix) => bnd.Files.FirstOrDefault(f => Path.GetFileName(f.Name).Equals(model + suffix, StringComparison.OrdinalIgnoreCase));
             if (bnd.Files.Any(f => f.Name.EndsWith(".anibnd", StringComparison.OrdinalIgnoreCase)))
             {
@@ -126,8 +126,9 @@ public sealed class PortObjects
             foreach (var (src, suffix, id) in new[] { (intactFlver, "", 200), (broken, "_1", 201) })
             {
                 if (src == null) continue;
-                var flver = FLVER2.Read(src.Bytes);
-                var original = FLVER2.Read(src.Bytes);
+                // DS1R's FLVERs are made ER-shaped first (PortFlverDs1: strips, a node per vertex in NormalW)
+                var flver = Pieces.ReadSource(src.Bytes, isObject: true);
+                var original = Pieces.ReadSource(src.Bytes, isObject: true, countNotes: false);
                 if (suffix == "") renderTriangles = RenderTriangles(original);
                 var stem = model + suffix;
                 Pieces.Convert(flver, stem, asset + suffix, out var uvFixes, new PortPieces.ObjectModel
@@ -139,6 +140,7 @@ public sealed class PortObjects
                         : Rename
                 });
                 Pieces.CheckPiece(asset + suffix, original, flver, uvFixes);
+                PortFlverEr.Normalize(flver);
                 files.Add(new BinderFile(flverTemplate.Flags, id, AssetPath(flverTemplate.Name, asset).Replace(asset + ".flver", asset + suffix + ".flver"), flver.Write()));
             }
 
@@ -152,8 +154,26 @@ public sealed class PortObjects
             {
                 var src = File(suffix + ".hkx");
                 if (src == null || (suffix == "_1" && broken == null)) continue;
-                var built = Physics.Convert(PortPhysics.Bytes(src), Rename, suffix == "" ? asset : null, $"{model}{suffix} ({asset}{suffix})", Stats, suffix == "" ? renderTriangles : null);
+                // The intact state's single body takes the asset's name, the name of its model's single bone; a model
+                // of several bones (DS1R's o1180...) has kept their names, so the body takes its first non-dummy bone's
+                var intactBones = files.FirstOrDefault(f => f.ID == 200) is { } intactFile
+                    ? FLVER2.Read(intactFile.Bytes).Nodes.Select(n => n.Name).Where(n => !n.StartsWith("dummy", StringComparison.OrdinalIgnoreCase)).ToList()
+                    : [];
+                var single = intactBones.Count == 0 || intactBones.Contains(asset, StringComparer.OrdinalIgnoreCase) ? asset : intactBones[0];
+                var built = Physics.Convert(PortPhysics.Bytes(src), Rename, suffix == "" ? single : null, $"{model}{suffix} ({asset}{suffix})", Stats, suffix == "" ? renderTriangles : null);
                 if (built == null) continue;
+
+                // Each body drives the bone of its name: a body with no bone of that name in its model moves nothing
+                var renderModel = files.FirstOrDefault(f => f.ID == (suffix == "" ? 200 : 201));
+                if (renderModel != null)
+                {
+                    var bones = FLVER2.Read(renderModel.Bytes).Nodes.Select(n => n.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                    var unbound = Havok.Files.HavokFile.Read(built, Havok.HavokProfile.ER).Objects.OfType<Havok.hk2018.hknpBodyCinfo>()
+                        .Select(b => b.m_name).Where(n => !bones.Contains(n ?? "")).ToList();
+                    if (unbound.Count > 0)
+                        Log.Warn($"{renderModel.Name.Split('\\')[^1]}: {unbound.Count} physics bodies with no bone of their name ({string.Join(", ", unbound.Take(5))})");
+                }
+
                 var templateFile = Physics.BinderTemplate.Files.First(f => f.ID == id);
                 var data = DCX.Is(templateFile.Bytes.ToArray()) ? DCX.Compress(built, DcxType(templateFile)) : built;
                 hkxFiles.Add(new BinderFile(templateFile.Flags, id, AssetPath(templateFile.Name, asset), data) { CompressionType = templateFile.CompressionType });
@@ -261,8 +281,9 @@ public sealed class PortObjects
         // doesn't have (BB has 25 of DS3's 72) are skipped below
         var game = Input.Descriptor.ProjectType.ToString();
         var gameparam = Input.Read("/param/gameparam/gameparam.parambnd.dcx");
-        var ds3Reg = gameparam != null ? BND4.Read(gameparam)
-            : SFUtil.DecryptDS3Regulation(Input.Read("/Data0.bdt") ?? throw new InvalidOperationException($"{game} Data0.bdt not found"));
+        // DS1R's gameparam is a BND3
+        var ds3Reg = gameparam != null ? PortGame.ReadBnd(gameparam)
+            : (IBinder)SFUtil.DecryptDS3Regulation(Input.Read("/Data0.bdt") ?? throw new InvalidOperationException($"{game} Data0.bdt not found"));
         var ds3Param = Param.Read(ds3Reg.Files.First(f => f.Name.EndsWith("ObjectParam.param", StringComparison.OrdinalIgnoreCase)).Bytes);
         ds3Param.ApplyParamdef(PARAMDEF.XmlDeserialize(Path.Combine(AppContext.BaseDirectory, "Assets", "PARAM", game, "Defs", "ObjectParam.xml")));
 

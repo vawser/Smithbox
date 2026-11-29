@@ -146,6 +146,7 @@ public sealed class SdtErMapPort : NrErMapPort
             var original = FLVER2.Read(file.Bytes);
             boxes[model] = (flver.Header.BoundingBoxMin, flver.Header.BoundingBoxMax);
             var materials = pieces.Convert(flver, Path.GetFileNameWithoutExtension(file.Name), newStem);
+            PortFlverEr.Normalize(flver);
 
             var outBnd = BND4.Read(Output.Read(templatePath));
             outBnd.Files = [new BinderFile(templateFile.Flags, templateFile.ID, templateFile.Name.Replace(templateStem, newStem), flver.Write())];

@@ -108,6 +108,12 @@ public sealed class ErNrAssets
                     }
                     foreach (var n in flver.Nodes) n.Name = Regex.Replace(n.Name ?? "", Regex.Escape(model), asset.ToUpperInvariant(), RegexOptions.IgnoreCase);
                     Flvers.Convert(flver, Materials.ShaderOf, asset: true);
+                    // Into ER: ER's bone count, bone list and node flag conventions (PortFlverEr); NR's own are left alone
+                    if (Target == ErNrGame.ER)
+                    {
+                        var fixes = PortFlverEr.Normalize(flver);
+                        if (fixes > 0) Note("model brought to ER's bone conventions (face set bone counts, mesh bone lists, node flags)");
+                    }
                     f.Bytes = flver.Write();
                 }
                 else if (f.Name.EndsWith(".anibnd", StringComparison.OrdinalIgnoreCase))

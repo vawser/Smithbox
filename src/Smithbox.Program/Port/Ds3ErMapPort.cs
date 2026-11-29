@@ -35,7 +35,20 @@ public sealed class Ds3ErMapPort : MapPort
     /// </summary>
     private MSB3 ReadSourceMsb(string map)
     {
-        var bytes = Input.Read($"/map/mapstudio/{map}.msb.dcx") ?? throw new InvalidOperationException($"{map}.msb.dcx not found in the {Game} project");
+        var bytes = Input.Read(Input.MsbPath(map)) ?? throw new InvalidOperationException($"{Input.MsbPath(map)} not found in the {Game} project");
+        if (Request.Pair.Source == ProjectType.DS1R)
+        {
+            var ds1 = MSB1.Read(bytes);
+            var converted = new MSB3();
+            foreach (var p in ds1.Parts.MapPieces)
+                converted.Parts.MapPieces.Add(new MSB3.Part.MapPiece { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
+            foreach (var p in ds1.Parts.Collisions)
+                converted.Parts.Collisions.Add(new MSB3.Part.Collision { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
+            foreach (var p in ds1.Parts.Objects)
+                converted.Parts.Objects.Add(new MSB3.Part.Object { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
+            Log.Line($"DS1R MSB: {ds1.Parts.Enemies.Count} enemies, {ds1.Parts.ConnectCollisions.Count} connect collisions, {ds1.Parts.Navmeshes.Count} navmeshes, {ds1.Regions.GetEntries().Count} regions and {ds1.Events.GetEntries().Count} events not ported");
+            return converted;
+        }
         if (Request.Pair.Source != ProjectType.BB)
             return MSB3.Read(bytes);
 
@@ -95,9 +108,12 @@ public sealed class Ds3ErMapPort : MapPort
             Progress = 0.02f + 0.48f * done++ / Math.Max(1, models.Count);
             Stage = $"Map pieces ({done}/{models.Count})";
 
-            // DS3 binds a map piece's FLVER in a mapbnd; BB keeps it loose (mAA_BB_CC_DD_NNNNNN.flver.dcx)
+            // DS3 binds a map piece's FLVER in a mapbnd; BB keeps it loose (mAA_BB_CC_DD_NNNNNN.flver.dcx), DS1R too,
+            // named for the model and its area (m2000B1A10.flver.dcx)
             var ds3Path = $"/map/{modelMap}/{modelMap}_{model[1..]}.mapbnd.dcx";
-            var loosePath = $"/map/{modelMap}/{modelMap}_{model[1..]}.flver.dcx";
+            var loosePath = Request.Pair.Source == ProjectType.DS1R
+                ? $"/map/{modelMap}/{model}A{modelMap[1..3]}.flver.dcx"
+                : $"/map/{modelMap}/{modelMap}_{model[1..]}.flver.dcx";
             BinderFile file;
             if (Input.Read(ds3Path) is { } bytes)
             {
@@ -112,11 +128,19 @@ public sealed class Ds3ErMapPort : MapPort
             pieceNumbers[model] = number;
             var newStem = $"{target}_{number}";
 
-            var flver = FLVER2.Read(file.Bytes);
-            var original = FLVER2.Read(file.Bytes);
+            var flver = pieces.ReadSource(file.Bytes);
+            var original = pieces.ReadSource(file.Bytes, countNotes: false);
             var stem = Path.GetFileNameWithoutExtension(file.Name);
+            if (flver.Meshes.Count == 0)
+            {
+                // Every mesh was a dropped sheet (a DS1R light shaft or cloud piece): nothing to place
+                pieceNumbers.Remove(model);
+                Log.Line($"  {model}: every mesh left out by a drop rule; not ported");
+                continue;
+            }
             pieceBoxes[model] = (flver.Header.BoundingBoxMin, flver.Header.BoundingBoxMax);
             pieces.Convert(flver, stem, newStem, out var uvFixes);
+            PortFlverEr.Normalize(flver);
 
             var outBnd = BND4.Read(Output.Read(erTemplate));
             outBnd.Files = [new BinderFile(templateFile.Flags, templateFile.ID,
@@ -218,7 +242,8 @@ public sealed class Ds3ErMapPort : MapPort
 
     private void PortCollision(MSB3 ds3Msb, string ds3Map, string target, Dictionary<string, string> numbers, CancellationToken cancel)
     {
-        var ds3Naming = CollisionEditorNaming.For("DS3");
+        // DS1R names a collision file for its model and area (h1000B1A10.hkx.dcx)
+        var ds3Naming = CollisionEditorNaming.For(Request.Pair.Source == ProjectType.DS1R ? "DS1R" : "DS3");
         var erNaming = CollisionEditorNaming.For("ER");
         var ds3Models = ds3Msb.Parts.Collisions.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(m => m).ToList();
         var needsRow = new Dictionary<int, int>();
@@ -232,7 +257,7 @@ public sealed class Ds3ErMapPort : MapPort
             if (!Input.Exists(ds3Bhd)) { Log.Warn($"{type}: {Game} {ds3Bhd} not found"); continue; }
             if (!Output.Exists(erBhd)) { Log.Warn($"{type}: ER {erBhd} not found; {target} gets no {type} collision"); continue; }
 
-            var ds3 = BXF4.Read(Input.Read(ds3Bhd), Input.Read(Path.ChangeExtension(ds3Bhd, ".hkxbdt")));
+            var ds3 = PortGame.ReadBxf(Input.Read(ds3Bhd), Input.Read(Path.ChangeExtension(ds3Bhd, ".hkxbdt")));
             var er = BXF4.Read(Output.Read(erBhd), Output.Read(Path.ChangeExtension(erBhd, ".hkxbdt")));
             var compendiumFile = er.Files.FirstOrDefault(f => f.Name.Contains(".compendium"));
             var compendium = compendiumFile == null ? null : Havok.Files.HavokFile.ReadCompendium(Bytes(compendiumFile), Havok.HavokProfile.ER);
@@ -271,6 +296,25 @@ public sealed class Ds3ErMapPort : MapPort
                     foreach (var body in CollisionGeometry.Bodies(doc.Objects))
                     {
                         var transform = CollisionGeometry.BodyTransform(body);
+
+                        // DS1R's hkp mesh (a MOPP over a storage-extended mesh): a storage per surface
+                        if (Havok.Builders.HkpMeshShapeRebuild.Read(body.Shape) is { } hkp)
+                        {
+                            for (int s = 0; s < hkp.StorageTriangles.Count; s++)
+                            {
+                                var source = hkp.StorageMaterials[s];
+                                var m = HitConfig.Map(source, out var row);
+                                foreach (var (ta, tb, tc) in hkp.StorageTriangles[s])
+                                {
+                                    vertices.Add(Vector3.Transform(hkp.StorageVertices[s][ta], transform));
+                                    vertices.Add(Vector3.Transform(hkp.StorageVertices[s][tb], transform));
+                                    vertices.Add(Vector3.Transform(hkp.StorageVertices[s][tc], transform));
+                                    materials.Add(m);
+                                }
+                                if (row) needsRow[(int)(source % 100)] = needsRow.GetValueOrDefault((int)(source % 100)) + hkp.StorageTriangles[s].Count;
+                            }
+                            continue;
+                        }
 
                         // A body that isn't a mesh (BB's h000020 in m21, an invisible wall, is a convex hull) as its
                         // shape's triangles; such a shape has no surface per triangle, so it takes surface 0

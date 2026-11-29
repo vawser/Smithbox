@@ -41,7 +41,32 @@ public sealed class PortPieces
 
     private readonly PortConfig Config;
     private readonly PortGame Input;
+    private readonly PortGame Output;
     private readonly PortManifest Manifest;
+
+    /// <summary>The template MATBINs' own samplers (type -> path and scale), read from the target game's allmaterial.</summary>
+    private Dictionary<string, MATBIN> TemplateMatbins;
+
+    private MATBIN TemplateMatbin(ShaderTemplate tpl)
+    {
+        if (TemplateMatbins == null)
+        {
+            TemplateMatbins = new Dictionary<string, MATBIN>(StringComparer.OrdinalIgnoreCase);
+            TemplateBinder = Output.ReadVanilla("/material/allmaterial.matbinbnd.dcx");
+            if (TemplateBinder != null)
+                foreach (var f in BND4.Read(TemplateBinder).Files)
+                    TemplateMatbins.TryAdd(f.Name, null);
+        }
+        if (!TemplateMatbins.TryGetValue(tpl.BinderName ?? "", out var mb)) return null;
+        if (mb == null && TemplateBinder != null)
+        {
+            var file = BND4.Read(TemplateBinder).Files.FirstOrDefault(f => f.Name.Equals(tpl.BinderName, StringComparison.OrdinalIgnoreCase));
+            TemplateMatbins[tpl.BinderName] = mb = file == null ? null : MATBIN.Read(file.Bytes);
+        }
+        return mb;
+    }
+
+    private byte[] TemplateBinder;
     private readonly PortLog Log;
     private readonly string TargetShort;
     private readonly Dictionary<string, MTD> Mtds;
@@ -62,25 +87,33 @@ public sealed class PortPieces
     {
         Config = config;
         Input = input;
+        Output = output;
         Manifest = manifest;
         Log = log;
         TargetShort = targetMap[..6];
 
-        // Sekiro's binder has some names twice (M[ARSN]_4m in two folders): the first is kept
+        // Sekiro's binder has some names twice (M[ARSN]_4m in two folders): the first is kept. DS1R keeps its MTDs in
+        // the BND3 /mtd/Mtd.mtdbnd.dcx
         Mtds = new Dictionary<string, MTD>(StringComparer.OrdinalIgnoreCase);
-        foreach (var f in BND4.Read(input.Read("/mtd/allmaterialbnd.mtdbnd.dcx")).Files.Where(f => f.Name.EndsWith(".mtd", StringComparison.OrdinalIgnoreCase)))
-            if (!Mtds.ContainsKey(Path.GetFileNameWithoutExtension(f.Name)))
-                Mtds[Path.GetFileNameWithoutExtension(f.Name)] = MTD.Read(f.Bytes);
+        var mtdBytes = input.Read("/mtd/allmaterialbnd.mtdbnd.dcx") ?? input.Read("/mtd/mtd.mtdbnd.dcx")
+            ?? throw new InvalidOperationException($"No MTD binder in the {input.Descriptor.ProjectType} project");
+        foreach (var f in PortGame.ReadBnd(mtdBytes).Files.Where(f => f.Name.EndsWith(".mtd", StringComparison.OrdinalIgnoreCase)))
+            if (!Mtds.ContainsKey(Path.GetFileNameWithoutExtension(f.Name.Replace('\\', '/'))))
+                Mtds[Path.GetFileNameWithoutExtension(f.Name.Replace('\\', '/'))] = MTD.Read(f.Bytes);
 
-        // The DS3 area's texture binders (mAA_000N.tpfbhd)
+        // The DS3 area's texture binders (mAA_000N.tpfbhd; DS1R's are BXF3)
         Textures = new Dictionary<string, BinderFile>(StringComparer.OrdinalIgnoreCase);
         var area = ds3Map[..3];
-        foreach (var bhd in input.Paths.Where(p => Regex.IsMatch(p, $@"^/map/{area}/{area}_\d{{4}}\.tpfbhd$", RegexOptions.IgnoreCase)).OrderBy(p => p))
+        foreach (var bhd in input.Paths.Where(p => Regex.IsMatch(p, $@"^/map/{area}/{area}(dlc)?_\d{{4}}\.tpfbhd$", RegexOptions.IgnoreCase)).OrderBy(p => p))
         {
-            var bxf = BXF4.Read(input.Read(bhd), input.Read(Path.ChangeExtension(bhd, ".tpfbdt")));
+            var bxf = PortGame.ReadBxf(input.Read(bhd), input.Read(Path.ChangeExtension(bhd, ".tpfbdt")));
             foreach (var f in bxf.Files)
                 Textures.TryAdd(Path.GetFileName(f.Name.Replace('\\', '/')).Split('.')[0], f);
         }
+        // DS1R also keeps an area's scrolling and animated textures (m10's sludge, m12's water) in one loose TPF
+        foreach (var tpfPath in input.Paths.Where(p => Regex.IsMatch(p, $@"^/map/{area}/[^/]+\.tpf\.dcx$", RegexOptions.IgnoreCase)).OrderBy(p => p))
+            if (input.Read(tpfPath) is { } loose)
+                AddTextures(TPF.Read(loose));
         Log.Line($"{input.Descriptor.ProjectType} {ds3Map}: {Mtds.Count} MTDs, {Textures.Count} area textures");
 
         // The AET group being filled: the manifest's, else the first group from AetGroupFrom that neither the game nor
@@ -120,10 +153,10 @@ public sealed class PortPieces
 
         var area = ds3Map[..3];
         int found = 0;
-        foreach (var bhd in Input.Paths.Where(p => Regex.IsMatch(p, @"^/map/m\d\d/m\d\d_\d{4}\.tpfbhd$", RegexOptions.IgnoreCase) && !p.StartsWith($"/map/{area}/", StringComparison.OrdinalIgnoreCase)).OrderBy(p => p))
+        foreach (var bhd in Input.Paths.Where(p => Regex.IsMatch(p, @"^/map/m\d\d/m\d\d(dlc)?_\d{4}\.tpfbhd$", RegexOptions.IgnoreCase) && !p.StartsWith($"/map/{area}/", StringComparison.OrdinalIgnoreCase)).OrderBy(p => p))
         {
             if (wanted.Count == 0) break;
-            var bxf = BXF4.Read(Input.Read(bhd), Input.Read(Path.ChangeExtension(bhd, ".tpfbdt")));
+            var bxf = PortGame.ReadBxf(Input.Read(bhd), Input.Read(Path.ChangeExtension(bhd, ".tpfbdt")));
             foreach (var f in bxf.Files)
             {
                 var name = Path.GetFileName(f.Name.Replace('\\', '/')).Split('.')[0];
@@ -131,6 +164,24 @@ public sealed class PortPieces
                 Textures[name] = f;
                 found++;
                 Log.Line($"  {name}: found in {bhd}");
+            }
+        }
+
+        // The other areas' loose TPFs (DS1R's mAA_9999.tpf.dcx)
+        foreach (var tpfPath in Input.Paths.Where(p => Regex.IsMatch(p, @"^/map/m\d\d/[^/]+\.tpf\.dcx$", RegexOptions.IgnoreCase) && !p.StartsWith($"/map/{area}/", StringComparison.OrdinalIgnoreCase)).OrderBy(p => p))
+        {
+            if (wanted.Count == 0) break;
+            if (Input.Read(tpfPath) is not { } bytes) continue;
+            var tpf = TPF.Read(bytes);
+            var hits = tpf.Textures.Where(t => wanted.Contains(t.Name)).ToList();
+            if (hits.Count == 0) continue;
+            var single = new TPF { Platform = tpf.Platform, Encoding = tpf.Encoding, Flag2 = tpf.Flag2, Textures = hits };
+            AddTextures(single);
+            foreach (var t in hits)
+            {
+                wanted.Remove(t.Name);
+                found++;
+                Log.Line($"  {t.Name}: found in {tpfPath}");
             }
         }
         return found;
@@ -178,6 +229,26 @@ public sealed class PortPieces
         public bool Broken;
     }
 
+    /// <summary>
+    /// A source FLVER as the converter reads it: a DS1R one made ER-shaped first (<see cref="PortFlverDs1"/>), and
+    /// the meshes of materials a rule drops (<see cref="PortRule.Drop"/>) taken out. Read this way for both the copy
+    /// that is converted and the one it is checked against.
+    /// </summary>
+    public FLVER2 ReadSource(Memory<byte> bytes, bool isObject = false, bool countNotes = true)
+    {
+        var flver = FLVER2.Read(bytes);
+        if (PortFlverDs1.IsDs1(flver))
+            PortFlverDs1.Prepare(flver, isObject);
+
+        var dropped = flver.Materials.Select(m => Config.Rules.FirstOrDefault(r => r.Matches(MtdName.Parse(Leaf(m.MTD)), false))?.Drop == true).ToList();
+        var before = flver.Meshes.Count;
+        flver.Meshes.RemoveAll(m => m.MaterialIndex >= 0 && m.MaterialIndex < dropped.Count && dropped[m.MaterialIndex]);
+        const string note = "mesh left out (its material's rule drops it: fog, cloud or light shaft sheet)";
+        if (flver.Meshes.Count < before && countNotes)
+            Notes[note] =Notes.GetValueOrDefault(note) + before - flver.Meshes.Count;
+        return flver;
+    }
+
     /// <summary>Converts one DS3 map piece (or, with obj, object) FLVER in place into an ER one named newStem. Returns its materials.</summary>
     public List<PortedMaterial> Convert(FLVER2 flver, string stem, string newStem, out List<UvFix> uvFixes, ObjectModel obj = null)
     {
@@ -199,13 +270,17 @@ public sealed class PortPieces
         {
             foreach (var n in flver.Nodes) n.Name = obj.RenameBone(n.Name);
             flver.Skeletons = ObjectSkeleton(flver.Nodes);
-            if (obj.Broken)
+            // ER flags the nodes vertices bind to Mesh, Bone in every model of several nodes (1,149 of 1,149 in 300 ER
+            // asset models; PortHarness unk06): the broken state always, and an intact model of several bones (DS1R's,
+            // whose node flags are 0, crashed ER). A Disabled node (ER's own root entry) stays disabled
+            if (obj.Broken || flver.Nodes.Count > 1)
             {
                 var meshNodes = flver.Meshes.SelectMany(m => m.Vertices.Select(v => v.NormalW).Append(m.NodeIndex)).ToHashSet();
                 var dummyNodes = flver.Dummies.SelectMany(d => new int[] { d.ParentBoneIndex, d.AttachBoneIndex }).ToHashSet();
                 for (int i = 0; i < flver.Nodes.Count; i++)
                     flver.Nodes[i].Flags = (meshNodes.Contains(i) ? FLVER.Node.NodeFlags.Mesh | FLVER.Node.NodeFlags.Bone : 0)
-                        | (dummyNodes.Contains(i) ? FLVER.Node.NodeFlags.DummyOwner : 0);
+                        | (dummyNodes.Contains(i) ? FLVER.Node.NodeFlags.DummyOwner : 0)
+                        | (flver.Nodes[i].Flags & FLVER.Node.NodeFlags.Disabled);
             }
         }
 
@@ -463,7 +538,9 @@ public sealed class PortPieces
 
         var mb = new MATBIN { ShaderPath = tpl.ShaderPath };
         foreach (var p in tpl.Params) mb.Params.Add(p.ToParam());
-        foreach (var c in Config.CopiedParams)
+        // A rule that keeps its template's params (DS1R water and sky) copies none from the MTD: DS1R water's
+        // g_BlendMode 3 over ER water's 2 drew the ported water black (2026-11-29)
+        foreach (var c in rule?.KeepTemplateParams == true ? new List<string>() : Config.CopiedParams)
         {
             var dst = mb.Params.FirstOrDefault(p => p.Name == c);
             var src = mtd?.Params.FirstOrDefault(p => p.Name == c);
@@ -475,6 +552,16 @@ public sealed class PortPieces
         foreach (var s in tpl.Samplers)
         {
             var sampler = new MATBIN.Sampler { Type = s.Type, Unk14 = new Vector2(s.Unk14[0], s.Unk14[1]) };
+
+            // The template's own texture (DS1R water: ER's water albedo and ripples)
+            if (rule?.UseTemplateTextures == true && TemplateMatbin(tpl)?.Samplers.FirstOrDefault(x => x.Type == s.Type) is { } templateSampler)
+            {
+                sampler.Path = templateSampler.Path;
+                sampler.Unk14 = templateSampler.Unk14;
+                mb.Samplers.Add(sampler);
+                continue;
+            }
+
             var hit = mat.Textures.Select((t, i) => (t, i, r: ds3Ranked[i]))
                 .FirstOrDefault(x => !used.Contains(x.i) && x.r.Role == s.Role && x.r.Rank == s.Rank && IsTexture(Leaf(x.t.Path)));
 
@@ -484,11 +571,11 @@ public sealed class PortPieces
                 var leaf = Leaf(hit.t.Path);
                 // The texture's base name: its role suffix (_a, _n, _m, _em...) off. A name without one keeps its number:
                 // m40_00_mask_311 and _312 were both "m40_00_mask" and shared one AET name (2026-11-22)
-                var ds3Base = TextureBase(leaf);
+                var ds3Base = Base(leaf);
 
                 // A metal material's albedo is recoloured with its F0, so it and its metallic map get a container
                 // of their own (keyed by albedo + specular map); everything else is keyed by its DS3 name
-                var metalKey = $"{TextureBase(albedo ?? "")}|{spec}";
+                var metalKey = $"{Base(albedo ?? "")}|{spec}";
                 var own = isMetal && s.Role is "M" or "A" && s.Rank == 0;
                 var aet = own ? Aet(metalKey, Config.Suffixes[s.Role]) : Aet(ds3Base, Config.Suffixes[s.Role]);
                 var kind = !own ? TextureJobKind.Copy : s.Role == "M" ? TextureJobKind.Metallic : TextureJobKind.MetalAlbedo;
@@ -570,6 +657,11 @@ public sealed class PortPieces
 
     /// <summary>A DS3 texture name without its role suffix (one to three letters: _a, _n, _m, _em); a name ending in a number is kept whole.</summary>
     public static string TextureBase(string name) => Regex.Replace(name, "_[A-Za-z]{1,3}$", "");
+
+    /// <summary>A source texture name without its role suffix: the config's suffixes only, when it lists them (DS1R).</summary>
+    private string Base(string name) => Config.TextureSuffixes is { Count: > 0 } suffixes
+        ? Regex.Replace(name, $"_({string.Join("|", suffixes.Select(Regex.Escape))})$", "", RegexOptions.IgnoreCase)
+        : TextureBase(name);
 
     // ---- metallic test ------------------------------------------------------------------------------------------
 
@@ -738,6 +830,9 @@ public sealed class PortPieces
                     else if (m.Index == 1) cols.Add(new FLVER.VertexColor(1f, 1f, 0f, 0f));
                     else cols.Add(c);
                 }
+                // A source without the colour (DS1R and BB have no COLOR1): ER's own value, COLOR1 (r 1, g 0, b 0,
+                // a 1) in 6,104 of ER's m12_03 water vertices and its map pieces, else white
+                else if (m.Index == 1) cols.Add(new FLVER.VertexColor(1f, 1f, 0f, 0f));
                 else cols.Add(new FLVER.VertexColor(1f, 1f, 1f, 1f));
             }
             else if (m.Semantic == FLVER.LayoutSemantic.Tangent)

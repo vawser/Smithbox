@@ -67,6 +67,7 @@ public abstract class MapPort
         "DB_NT_ER" => new DbntErMapPort(),
         "SDT_ER" => new SdtErMapPort(),
         "BB_ER" => new Ds3ErMapPort(),
+        "DS1R_ER" => new Ds3ErMapPort(),
         _ => throw new NotSupportedException($"No map port for {pair.Id}")
     };
 
@@ -138,8 +139,9 @@ public abstract class MapPort
         var taken = takenThisRun.Concat(Manifest.Models.Where(m => m.Key.StartsWith(target + "|", StringComparison.OrdinalIgnoreCase)
                 && char.ToLowerInvariant(m.Key.Split('|')[^1][0]) == char.ToLowerInvariant(sourceModel[0])).Select(m => m.Value))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // A source number that isn't six digits (DS1R's m2000B1, h1000B1) can't name an ER model: it takes a free one
         var number = sourceModel[1..];
-        if (exists(number) || taken.Contains(number))
+        if (!System.Text.RegularExpressions.Regex.IsMatch(number, @"^\d{6}$") || exists(number) || taken.Contains(number))
         {
             var n = 900000;
             while (exists($"{n:000000}") || taken.Contains($"{n:000000}")) n++;

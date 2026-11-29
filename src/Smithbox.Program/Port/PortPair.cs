@@ -138,8 +138,29 @@ public sealed class PortPair
         SourceMapKey = "PORT_BB_Map"
     };
 
-    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr, NrToEr, DbntToEr, SdtToEr, BbToEr];
+    /// <summary>
+    /// Game Port.md §5 (DS1R -> ER; <see cref="Ds3ErMapPort"/>): Dark Souls Remastered through the DS3 port's stages,
+    /// reading MSB1, loose map piece FLVERs (0x2000C: node-space vertices and triangle strips, made ER-shaped by
+    /// <see cref="PortFlverDs1"/>), BXF3 texture binders, hk2015 hkp collision meshes and objbnd physics (rebuilt as
+    /// hknp bodies by <see cref="PortPhysics.ConvertHkp"/>). Materials.json is DS3_ER's ER shaders with DS1R's rules
+    /// (Ds1rErPortSurvey --gen).
+    /// </summary>
+    public static readonly PortPair Ds1rToEr = new()
+    {
+        Id = "DS1R_ER",
+        Source = ProjectType.DS1R,
+        Target = ProjectType.ER,
+        RequiredAssets = ["Materials.json", "HitMaterials.json"],
+        Ready = true,
+        HasLightShell = true,
+        HasBreakablesOption = true,
+        KeySuffix = "_DS1R_ER",
+        DescriptionKey = "MAP_Port_Description_DS1R_ER",
+        SourceMapKey = "PORT_DS1R_Map"
+    };
 
-    /// <summary>The built pairs that port into this project type (ER: from DS3, NR, DB_NT, SDT and BB), in <see cref="All"/>'s order.</summary>
+    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr, NrToEr, DbntToEr, SdtToEr, BbToEr, Ds1rToEr];
+
+    /// <summary>The built pairs that port into this project type (ER: from DS3, NR, DB_NT, SDT, BB and DS1R), in <see cref="All"/>'s order.</summary>
     public static IReadOnlyList<PortPair> ForTarget(ProjectType target) => All.Where(p => p.Ready && p.Target == target).ToList();
 }

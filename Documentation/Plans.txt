@@ -11,9 +11,6 @@ Rendering Replication Plan.md
 # Map Editor TODO
 #----------------------------------------------------
 
-- Port:
-    - DS1R -> ER
-
 - Variant tool: add support for Objects
 
 #----------------------------------------------------

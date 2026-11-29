@@ -33,6 +33,13 @@ public sealed class PortConfig
     /// <summary>The shader of a material no rule matches.</summary>
     public string DefaultShader { get; set; }
 
+    /// <summary>
+    /// The role suffixes a source texture name can end in (DS1R: n, s, h, a), taken off for its AET container key.
+    /// Null: any one to three letters (DS3's _a, _n, _r, _em...). DS1R names its albedo without a suffix, so a name
+    /// such as m12_sky would otherwise lose its "_sky".
+    /// </summary>
+    public List<string> TextureSuffixes { get; set; }
+
     /// <summary>Ordered: the first rule that matches a DS3 MTD name gives its ER shader.</summary>
     public List<PortRule> Rules { get; set; } = new();
 
@@ -47,6 +54,11 @@ public sealed class PortRule
     public string Id { get; set; }
     /// <summary>Regex on the MTD base (the part up to the first ']', e.g. M[ARSN]).</summary>
     public string Base { get; set; }
+    /// <summary>
+    /// Regex on the whole MTD name (case-insensitive). DS1R names put the material's kind in bracket groups and
+    /// suffixes (M_9Glass[DSB][ML]_Spec, A10_cloud[Dn]_Add), which the base and tokens don't split usefully.
+    /// </summary>
+    public string Name { get; set; }
     /// <summary>The _Nm blend layer count (0 = none); null = any.</summary>
     public int? Blend { get; set; }
     /// <summary>Tokens (lower case, after the base, split on '_') that must all be present / one of / none of.</summary>
@@ -64,7 +76,10 @@ public sealed class PortRule
     /// </summary>
     public Dictionary<string, int> Slots { get; set; }
 
-    /// <summary>SDT only: the meshes of this material are left out (fog and cloud sheets, sky domes).</summary>
+    /// <summary>
+    /// SDT and DS1R: the meshes of this material are left out (fog, cloud and light shaft sheets, which ER has no
+    /// translucent or additive map shader for).
+    /// </summary>
     public bool Drop { get; set; }
 
     /// <summary>
@@ -110,6 +125,13 @@ public sealed class PortRule
     /// from the source MTD (<see cref="PortConfig.CopiedParams"/>).
     /// </summary>
     public bool KeepTemplateParams { get; set; }
+
+    /// <summary>
+    /// DS1R water: every sampler takes the template MATBIN's own texture (ER's water albedo and ripple normals), none
+    /// from the source. DS1R's water has a normal map only, which on its own left ER's water hard-looking, with no
+    /// albedo.
+    /// </summary>
+    public bool UseTemplateTextures { get; set; }
     /// <summary>direct, open (an open question in Materials and Textures.md (DS3 → ER material port)) or handcheck.</summary>
     public string Status { get; set; }
     public string Note { get; set; }
@@ -117,6 +139,7 @@ public sealed class PortRule
     public bool Matches(MtdName name, bool metallic)
     {
         if (Base != null && !Regex.IsMatch(name.Base, Base, RegexOptions.IgnoreCase)) return false;
+        if (Name != null && !Regex.IsMatch(name.Name, Name, RegexOptions.IgnoreCase)) return false;
         if (Blend != null && Blend != name.Blend) return false;
         if (All != null && !All.All(name.Tokens.Contains)) return false;
         if (Any != null && !Any.Any(name.Tokens.Contains)) return false;

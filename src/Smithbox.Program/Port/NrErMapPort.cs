@@ -177,6 +177,7 @@ public class NrErMapPort : MapPort
                     }
                     foreach (var n in flver.Nodes) n.Name = n.Name?.Replace(sourceStem, newStem, StringComparison.OrdinalIgnoreCase);
                     Flvers.Convert(flver, Materials.ShaderOf, asset: false);
+                    PortFlverEr.Normalize(flver);
                     data = flver.Write();
                 }
                 outBnd.Files.Add(new BinderFile(f.Flags, f.ID, RenameEntry(f.Name, sourceStem, newStem, source, target), data) { CompressionType = f.CompressionType });

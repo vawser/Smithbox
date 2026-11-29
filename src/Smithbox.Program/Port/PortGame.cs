@@ -90,7 +90,18 @@ public sealed class PortGame : IDisposable
             && p.EndsWith(".mapbnd.dcx", StringComparison.OrdinalIgnoreCase)).OrderBy(p => p).ToList();
     }
 
-    public string MapFolder(string mapId) => Descriptor.ProjectType is ProjectType.DS3 or ProjectType.SDT or ProjectType.DB_NT or ProjectType.BB ? $"/map/{mapId}/" : $"/map/{mapId[..3]}/{mapId}/";
+    public string MapFolder(string mapId) => Descriptor.ProjectType is ProjectType.DS3 or ProjectType.SDT or ProjectType.DB_NT or ProjectType.BB or ProjectType.DS1R ? $"/map/{mapId}/" : $"/map/{mapId[..3]}/{mapId}/";
+
+    /// <summary>A map's MSB path: DS1R keeps it uncompressed (map/MapStudio/mAA_BB_CC_DD.msb).</summary>
+    public string MsbPath(string mapId) => $"/map/mapstudio/{mapId}{MsbExtension}";
+
+    private string MsbExtension => Descriptor.ProjectType == ProjectType.DS1R ? ".msb" : ".msb.dcx";
+
+    /// <summary>A binder of either version (DS1R's BND3, the later games' BND4), DCX or not.</summary>
+    public static IBinder ReadBnd(byte[] bytes) => BND3.Is(bytes) ? BND3.Read(bytes) : BND4.Read(bytes);
+
+    /// <summary>A split binder of either version (DS1R's BXF3, the later games' BXF4).</summary>
+    public static IBinder ReadBxf(byte[] bhd, byte[] bdt) => BXF3.IsBHD(bhd) ? BXF3.Read(bhd, bdt) : BXF4.Read(bhd, bdt);
 
     /// <summary>
     /// The folder a map's models are in: its own, else its base map's (BB's m23_00_00_01 places the models of
@@ -106,8 +117,8 @@ public sealed class PortGame : IDisposable
 
     /// <summary>The maps with an MSB, from map/mapstudio.</summary>
     public List<string> Maps() => Paths
-        .Where(p => p.StartsWith("/map/mapstudio/", StringComparison.OrdinalIgnoreCase) && p.EndsWith(".msb.dcx", StringComparison.OrdinalIgnoreCase))
-        .Select(p => Path.GetFileName(p)[..^".msb.dcx".Length])
+        .Where(p => p.StartsWith("/map/mapstudio/", StringComparison.OrdinalIgnoreCase) && p.EndsWith(MsbExtension, StringComparison.OrdinalIgnoreCase))
+        .Select(p => Path.GetFileName(p).Split('.')[0])
         .Where(m => System.Text.RegularExpressions.Regex.IsMatch(m, @"^m\d\d_\d\d_\d\d_\d\d$"))
         .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(m => m).ToList();
 

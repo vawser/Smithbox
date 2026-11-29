@@ -29,6 +29,20 @@ public static class PortTpf
         return tpf;
     }
 
+    /// <summary>
+    /// A PC format byte as ER numbers it: DS1R's own numbers for BC4 (24), BC5 (36), BC6H (37) and BC7 (38) become
+    /// ER's 103, 104, 100 and 102 (TextureFormats.SuggestFormatByte); the shared ones (DXT1 0 and 1, DXT5 5, and the
+    /// later games' 100+) are kept.
+    /// </summary>
+    public static byte ErFormat(byte format) => format switch
+    {
+        24 => 103,
+        36 => 104,
+        37 => 100,
+        38 => 102,
+        _ => format
+    };
+
     /// <summary>The PC TPF format byte of a DXGI format (BC1 0 / 108, BC4 103, BC5 104, BC7 102 / 106), else the source's.</summary>
     private static byte PcFormat(int dxgi, byte source) => dxgi switch
     {

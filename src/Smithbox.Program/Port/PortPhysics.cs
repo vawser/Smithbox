@@ -17,7 +17,7 @@ namespace StudioCore.Port;
 /// from the shape's size (Ds3ErPortSurvey erpolytopes). A single static mesh body is rebuilt with the Collision
 /// Editor's builder on an ER static asset template instead.
 /// </summary>
-public sealed class PortPhysics
+public sealed partial class PortPhysics
 {
     /// <summary>The template binders, from the ER game: the pot (dynamic, intact + broken) and a static mesh asset.</summary>
     public const string DynamicTemplateBinder = "/asset/aeg/aeg099/aeg099_200_l.geomhkxbnd.dcx";
@@ -58,6 +58,11 @@ public sealed class PortPhysics
     public byte[] Convert(byte[] ds3Hkx, Func<string, string> rename, string singleName, string label, PortObjectStats stats, List<Vector3> renderTriangles = null)
     {
         var doc = Havok.Files.HavokFile.Read(ds3Hkx, SourceProfile);
+
+        // DS1R's objects are hkp rigid bodies (hk2015), rebuilt as hknp bodies
+        if (doc.Objects.OfType<Havok.hk2015.hkpRigidBody>().Any())
+            return ConvertHkp(doc, rename, singleName, label, stats);
+
         var system = doc.Objects.OfType<H14.hknpPhysicsSystemData>().FirstOrDefault();
         if (system == null) { Log.Warn($"{label}: no physics system"); return null; }
         var bodies = system.m_bodyCinfos.Where(b => b != null).ToList();
@@ -68,6 +73,45 @@ public sealed class PortPhysics
         // A single static mesh body: the Collision Editor's builder on the static asset template
         if (bodies.Count == 1 && bodies[0].m_shape is IHavokCompressedMesh && !IsMoving(system, bodies[0]))
             return StaticMesh(bodies[0], NameOf(bodies[0]), label, stats, renderTriangles);
+
+        // The intact state with no dynamic body: one static compressed mesh of every body's triangles, as ER builds
+        // 400 of its 412 intact asset bodies (PortHarness physcheck; static polytopes are 5). Ported objects whose
+        // intact collision was static polytopes crashed ER (2026-11-29)
+        bool Dynamic(H14.hknpBodyCinfo b) => b.m_motionId < (uint)system.m_motionCinfos.Count && system.m_motionCinfos[(int)b.m_motionId].m_inverseMass > 0;
+        if (singleName != null && !bodies.Any(Dynamic))
+        {
+            var vertices = new List<Vector3>();
+            var materials = new List<uint>();
+            foreach (var b in bodies)
+            {
+                var transform = CollisionGeometry.BodyTransform(b);
+                if (b.m_shape is IHavokCompressedMesh compressed)
+                {
+                    var byKey = CollisionEditorShapes.GetMaterialsByKey(b.m_shape);
+                    var shift = 32 - compressed.BitsPerKey;
+                    foreach (var (key, a, c1, c2) in CollisionGeometry.CompressedTriangles(compressed))
+                    {
+                        vertices.Add(Vector3.Transform(a, transform));
+                        vertices.Add(Vector3.Transform(c1, transform));
+                        vertices.Add(Vector3.Transform(c2, transform));
+                        materials.Add(HitConfig.Map(byKey.TryGetValue(key >> shift, out var dm) ? dm : 0, out _));
+                    }
+                    continue;
+                }
+                var before = vertices.Count;
+                try { CollisionGeometry.AppendTriangles(b.m_shape, transform, vertices); }
+                catch (Exception e) { Log.Warn($"{label}: body '{b.m_name}' ({b.m_shape?.GetType().Name}) gives no triangles: {e.Message}"); }
+                vertices.RemoveRange(vertices.Count - (vertices.Count - before) % 3, (vertices.Count - before) % 3);
+                materials.AddRange(Enumerable.Repeat(HitConfig.Map(0, out _), (vertices.Count - before) / 3));
+            }
+            if (materials.Count == 0 && renderTriangles is { Count: > 0 })
+            {
+                vertices = renderTriangles;
+                materials = Enumerable.Repeat(HitConfig.Map(0, out _), renderTriangles.Count / 3).ToList();
+                stats.Note("physics: intact collision from the render mesh (no shape triangles)");
+            }
+            return BuildStaticMesh(vertices, materials, singleName, label, stats, $"intact state as one static mesh (from {string.Join(" + ", bodies.Select(b => b.m_shape?.GetType().Name).Distinct().OrderBy(x => x))})");
+        }
 
         var target = Havok.Files.HavokFile.Read(DynamicTemplate, Havok.HavokProfile.ER);
         var targetSystem = target.Objects.OfType<H18.hknpPhysicsSystemData>().First();
@@ -81,7 +125,38 @@ public sealed class PortPhysics
 
         foreach (var b in bodies)
         {
-            var shape = Shape(b.m_shape, out var why);
+            // A fixed or keyframed body: a static mesh of its triangles, in its own space (MeshShape); the others convert
+            H18.hknpShape shape = null;
+            string why = null;
+            if (!Dynamic(b))
+            {
+                var vertices = new List<Vector3>();
+                var materials = new List<uint>();
+                if (b.m_shape is IHavokCompressedMesh compressed)
+                {
+                    var byKey = CollisionEditorShapes.GetMaterialsByKey(b.m_shape);
+                    var shift = 32 - compressed.BitsPerKey;
+                    foreach (var (key, a, c1, c2) in CollisionGeometry.CompressedTriangles(compressed))
+                    {
+                        vertices.AddRange([a, c1, c2]);
+                        materials.Add(HitConfig.Map(byKey.TryGetValue(key >> shift, out var dm) ? dm : 0, out _));
+                    }
+                }
+                else
+                {
+                    try { CollisionGeometry.AppendTriangles(b.m_shape, Matrix4x4.Identity, vertices); } catch { }
+                    vertices.RemoveRange(vertices.Count - vertices.Count % 3, vertices.Count % 3);
+                    materials.AddRange(Enumerable.Repeat(HitConfig.Map(0, out _), vertices.Count / 3));
+                }
+                shape = MeshShape(vertices, materials);
+                if (shape != null) stats.Note("physics body: fixed body of a several-body file as a static mesh");
+            }
+            shape ??= Shape(b.m_shape, out why);
+
+            // A box (DS3 and BB store theirs as polytopes): ER's box shape, as ER builds 608 of its 662 moving fragments
+            if (shape is H18.hknpConvexPolytopeShape polytope && polytope is not H18.hknpBoxShape
+                && TryBox(PortHull.Build(polytope.m_vertices.Select(v => new Vector3(v.X, v.Y, v.Z))), out var boxCentre, out var boxAxes, out var boxHalf))
+                shape = BoxShape(boxCentre, boxAxes, boxHalf, 1);
             if (shape == null)
             {
                 Log.Warn($"{label}: body '{b.m_name}' ({b.m_shape?.GetType().Name}) left out: {why}");
@@ -94,10 +169,16 @@ public sealed class PortPhysics
             var dynamic = motion != null && motion.m_inverseMass > 0;
 
             var body = Clone(bodyTemplate);
+            body.m_dragProperties = CopyDrag(bodyTemplate.m_dragProperties);
             body.m_shape = shape;
             body.m_name = NameOf(b);
             body.m_motionType = (byte)(motion == null ? 0 : dynamic ? 2 : 1);
             body.m_mass = dynamic ? 1 / motion.m_inverseMass : 0;
+
+            // Mass properties from the shape itself, for the body's mass (1 for a static or keyframed body): the
+            // hk2014 ones copied over came out corrupt from BB (negative and NaN masses, axes not unit; PortHarness
+            // polycheck) and with the centre outside the shape for 30 DS3 bodies
+            SetMassProperties(shape, body.m_mass > 0 ? body.m_mass : 1);
             body.m_position = b.m_position;
             body.m_orientation = b.m_orientation;
             body.m_materialId = (ushort)index;
@@ -183,6 +264,40 @@ public sealed class PortPhysics
         return written;
     }
 
+    /// <summary>
+    /// One static compressed mesh body (the Collision Editor's builder on the static asset template aeg027_000), from
+    /// triangles already in the file's space, with their ER surfaces. Null if it can't be built.
+    /// </summary>
+    private byte[] BuildStaticMesh(List<Vector3> vertices, List<uint> materials, string name, string label, PortObjectStats stats, string note)
+    {
+        if (materials.Count == 0) { Log.Warn($"{label}: no triangles for a static mesh"); return null; }
+        var template = Havok.Files.HavokFile.Read(StaticTemplate, Havok.HavokProfile.ER);
+        if (!CollisionEditorShapes.MakeNewCollision(template, "000", vertices, Enumerable.Range(0, vertices.Count).ToList(), materials))
+        {
+            Log.Warn($"{label}: the Collision Editor's builder refused the mesh ({materials.Count} triangles)");
+            return null;
+        }
+        foreach (var b in template.Objects.OfType<H18.hknpBodyCinfo>()) b.m_name = name;
+        stats.Note($"physics: {note}");
+        var written = Havok.Files.HavokFile.Write(template);
+        Check(written, [name], label);
+        return written;
+    }
+
+    /// <summary>
+    /// A static compressed mesh shape from triangles in a body's own space (the Collision Editor's builder on the static
+    /// template), for a fixed or keyframed body of a file with several (a breakable's base: ER's static bodies in its
+    /// broken states are meshes, 11 of 11). Null if it can't be built.
+    /// </summary>
+    private H18.hknpShape MeshShape(List<Vector3> vertices, List<uint> materials)
+    {
+        if (materials.Count == 0) return null;
+        var template = Havok.Files.HavokFile.Read(StaticTemplate, Havok.HavokProfile.ER);
+        if (!CollisionEditorShapes.MakeNewCollision(template, "000", vertices, Enumerable.Range(0, vertices.Count).ToList(), materials))
+            return null;
+        return template.Objects.OfType<H18.hknpBodyCinfo>().FirstOrDefault()?.m_shape;
+    }
+
     /// <summary>Read back: the bodies, by name, and every shape decodes.</summary>
     private void Check(byte[] written, List<string> names, string label)
     {
@@ -215,9 +330,12 @@ public sealed class PortPhysics
 
     private static H18.hknpConvexPolytopeShape Polytope(H14.hknpConvexPolytopeShape p)
     {
+        // A box (DS3's and BB's boxes are polytopes with USE_NORMAL_TO_FIND_SUPPORT_PLANE) becomes a plain polytope:
+        // ER sets that flag only on an hknpBoxShape (614 of 614 in 400 ER asset physics files, never on its 59 plain
+        // polytopes; PortHarness physcheck), whose m_obb a plain polytope doesn't have
         var s = new H18.hknpConvexPolytopeShape
         {
-            m_flags = Flags(p.m_flags),
+            m_flags = Flags(p.m_flags) & ~H18.hknpShape.FlagsEnum.USE_NORMAL_TO_FIND_SUPPORT_PLANE,
             m_type = H18.hknpShapeType.Enum.CONVEX_POLYTOPE,
             m_numShapeKeyBits = p.m_numShapeKeyBits,
             m_dispatchType = H18.hknpCollisionDispatchType.Enum.CONVEX,
@@ -225,7 +343,9 @@ public sealed class PortPhysics
             m_userData = p.m_userData,
             m_properties = Properties(p.m_properties),
             m_vertices = p.m_vertices.ToList(),
-            m_planes = p.m_planes.ToList(),
+            // A plane per face, unit length: hk2014 pads its plane list (631 DS3 and all 82 BB polytopes had more
+            // planes than faces, the extra ones not unit), where every ER polytope has one plane per face
+            m_planes = p.m_planes.Take(p.m_faces.Count).Select(UnitPlane).ToList(),
             m_faces = p.m_faces.Select(f => new H18.hknpConvexPolytopeShape.Face { m_firstIndex = f.m_firstIndex, m_numIndices = f.m_numIndices, m_minHalfAngle = f.m_minHalfAngle }).ToList(),
             m_indices = p.m_indices.ToList()
         };
@@ -301,6 +421,41 @@ public sealed class PortPhysics
             result.m_entries.Add(new H18.hkRefCountedProperties.Entry { m_object = copy, m_key = e.m_key, m_flags = e.m_flags });
         }
         return result.m_entries.Count > 0 ? result : null;
+    }
+
+    /// <summary>
+    /// A drag object of the body's own: ER gives each body its own hknpRefDragProperties or none (11 ER asset physics
+    /// files: 7 of 7, 18 of 18, 54 of 54, or 0), never one shared. A shallow copy of the template body shared the pot
+    /// fragment's between all the bodies of a file (every DS1R, DS3 and BB multi-body file), a reference-counted object
+    /// released once per body; ported objects crashed ER (2026-11-29).
+    /// </summary>
+    public static H18.hknpRefDragProperties CopyDrag(H18.hknpRefDragProperties source)
+    {
+        if (source == null) return null;
+        var copy = Clone(source);
+        copy.m_dragProperties = new H18.hknpDragProperties();
+        Array.Copy(source.m_dragProperties.m_centerAndOffset, copy.m_dragProperties.m_centerAndOffset, copy.m_dragProperties.m_centerAndOffset.Length);
+        Array.Copy(source.m_dragProperties.m_angularEffectsAndArea, copy.m_dragProperties.m_angularEffectsAndArea, copy.m_dragProperties.m_angularEffectsAndArea.Length);
+        Array.Copy(source.m_dragProperties.m_armUVs, copy.m_dragProperties.m_armUVs, copy.m_dragProperties.m_armUVs.Length);
+        return copy;
+    }
+
+    /// <summary>Gives every body of a system its own drag object (see <see cref="CopyDrag"/>); returns how many were shared.</summary>
+    public static int UnshareDrag(IEnumerable<H18.hknpBodyCinfo> bodies)
+    {
+        var seen = new HashSet<H18.hknpRefDragProperties>(ReferenceEqualityComparer.Instance);
+        int shared = 0;
+        foreach (var b in bodies)
+        {
+            if (b.m_dragProperties == null) continue;
+            if (!seen.Add(b.m_dragProperties))
+            {
+                b.m_dragProperties = CopyDrag(b.m_dragProperties);
+                seen.Add(b.m_dragProperties);
+                shared++;
+            }
+        }
+        return shared;
     }
 
     private static readonly MethodInfo MemberwiseCloneMethod = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);

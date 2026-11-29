@@ -85,7 +85,7 @@ public static class PortTextures
                 {
                     var src = Source(textures, job.Source);
                     if (src == null) { missing++; log.Warn($"{job.Aet}: {job.Source} is not in the source area's texture binders"); continue; }
-                    (format, flags1, dds) = (src.Format, src.Flags1, src.Bytes.ToArray());
+                    (format, flags1, dds) = (PortTpf.ErFormat(src.Format), src.Flags1, src.Bytes.ToArray());
                     if (job.Kind == TextureJobKind.MetalAlbedo)
                     {
                         dds = Recolour(config, textures, dds, job.Spec);
