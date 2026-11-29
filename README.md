@@ -8,40 +8,31 @@ Smithbox is a modding tool for Elden Ring, Elden Ring: Nightreign, Armored Core 
 ## Features
 Smithbox reads the game's files directly, so you don't need to unpack the game first. Some editors only work with some games.
 
-**World**
 - **Map Editor**: move, add and remove enemies, objects, items and lights in a 3D view of the map.
-- **EMEVD Editor**: the event scripts that control what happens in the world, such as boss fights, doors and item pickups.
 - **Cutscene Editor**: view and adjust cutscenes.
-- **Graphics Param Editor**: lighting, fog and colour settings for each area.
-
-**Game Data**
 - **Param Editor**: the tables behind most of the game, such as weapon stats, enemy health, item effects and drop rates.
+- **Graphics Param Editor**: lighting, fog and colour settings for each area.
 - **Text Editor**: in-game text, such as item names, descriptions and dialogue.
-- **ESD Editor**: how NPCs talk, and how shops and menus behave.
-- **Lua Editor**: the scripts that decide how enemies fight.
-- **Projectile Editor**: projectiles such as arrows and spells.
-
-**Characters and Animation**
 - **Model Editor**: view and edit 3D models of characters, weapons and objects.
 - **Animation Editor**: adjust existing animations.
 - **Time Act Editor**: what happens during an animation, such as when an attack hits or a sound plays. Includes playback.
 - **Behavior Editor**: how characters move from one animation to the next.
 - **Havok Editor**: the animation and physics files the games use.
-- **FaceGen Editor**: character faces.
-
-**Looks and Sound**
+- **FX Editor**: visual effects such as fire, magic and sparks.
+- **EMEVD Editor**: the event scripts that control what happens in the world, such as boss fights, doors and item pickups.
+- **ESD Editor**: how NPCs talk, and how shops and menus behave.
 - **Material Editor**: how surfaces look, such as metal, cloth or skin.
 - **Texture Editor**: view and export the game's images, or edit GFX files.
-- **FX Editor**: visual effects such as fire, magic and sparks.
 - **Sound Editor**: listen to and export the game's sounds.
-
-**Files**
+- **Projectile Editor**: projectiles such as arrows and spells.
+- **FaceGen Editor**: character faces.
+- **Lua Editor**: the scripts that decide how enemies fight.
 - **File Browser**: browse the game's files and your project's files, and export them.
 
 ## Usage
 Start **Smithbox.Vulkan.exe** for the full version of Smithbox.
 
-If Smithbox closes straight away or your graphics card is old, start **Smithbox.OpenGL.exe** instead. It has the same editors, but without the 3D view, which mostly affects the Map Editor and Model Editor.
+If Smithbox closes straight away or your graphics card is old, start **Smithbox.OpenGL.exe** instead. It has the same editors, but without the 3D view.
 
 ## Requirements
 * Windows 10 or 11, 64-bit. You don't need to install .NET: it comes with Smithbox.
@@ -54,11 +45,8 @@ Smithbox is released for Windows only. If you'd like to maintain a Linux or macO
 
 ## Links
 Smithbox is a fork of [DSMapStudio](https://github.com/soulsmods/DSMapStudio).
-
-### Guides
 You can find guides for Smithbox at [soulsmodding.com](https://www.soulsmodding.com/doku.php?id=smithbox).
 
-### Other tools
 * **Unpacking the game**: Smithbox doesn't need it, but if you want the files on disk, use [Nuxe](https://github.com/JKAnderson/Nuxe/releases).
 * **Event scripts**: [DarkScript3](https://github.com/AinTunez/DarkScript3), an alternative to the EMEVD Editor.
 * **NPC and menu scripts**: [ESDLang](https://github.com/thefifthmatt/ESDLang) or [ESDStudio](https://github.com/GompDS/ESDStudio), alternatives to the ESD Editor.
