@@ -104,8 +104,11 @@ public sealed class ErNrMaterials
                 var name = Path.GetFileNameWithoutExtension(f.Name);
                 if (result.ContainsKey(name)) continue;
                 result[name] = MATBIN.Read(f.Bytes);
-                if (folders != null && Regex.Match(f.Name, @"\\matbin\\([^\\]+)\\", RegexOptions.IgnoreCase) is { Success: true } m)
-                    folders[name] = m.Groups[1].Value;
+                // ER, NR: ...\matbin\{folder}\...; DB_NT's entries are relative, {folder}\{name}.matbin
+                if (folders == null) continue;
+                var m = Regex.Match(f.Name, @"\\matbin\\([^\\]+)\\", RegexOptions.IgnoreCase);
+                if (!m.Success) m = Regex.Match(f.Name, @"^([^\\:]+)\\[^\\]+\.matbin$", RegexOptions.IgnoreCase);
+                if (m.Success) folders[name] = m.Groups[1].Value;
             }
         }
         return result;
@@ -156,10 +159,14 @@ public sealed class ErNrMaterials
         }
 
         var used = new HashSet<MATBIN.Sampler>();
+        var layers = Layers(src.Samplers);
         foreach (var s in baseMb.Samplers)
         {
             var from = src.Samplers.FirstOrDefault(x => x.Type == s.Type && !used.Contains(x))
-                ?? src.Samplers.FirstOrDefault(x => !used.Contains(x) && Role(x.Type) == Role(s.Type) && Role(s.Type) != null);
+                ?? src.Samplers.FirstOrDefault(x => !used.Contains(x) && Role(x.Type) == Role(s.Type) && Role(s.Type) != null)
+                ?? (Kind(s.Type) is { } kind
+                    ? src.Samplers.FirstOrDefault(x => !used.Contains(x) && layers.TryGetValue(x, out var l) && l.Kind == kind && l.Layer == TargetLayer(s.Type))
+                    : null);
             var sampler = new MATBIN.Sampler { Type = s.Type, Unk14 = s.Unk14, Path = s.Path };
             if (from != null)
             {
@@ -234,6 +241,67 @@ public sealed class ErNrMaterials
     /// <summary>A sampler type's role: AlbedoMap_0, NormalMap_1... (the part after "snp_Texture2D_N_"), or null.</summary>
     private static string Role(string type) => Regex.Match(type ?? "", @"Texture2D_\d+_(.+)$") is { Success: true } m ? m.Groups[1].Value : null;
 
+    // ---- sampler layers -----------------------------------------------------------------------------------------
+    // The third way a target sampler finds its source texture, when neither the type nor the role names match: DB_NT
+    // names a blend's layers otherwise than ER and NR (M[AMSN][Mb2]: AlbedoMap_0 and AlbedoMap where ER has
+    // GSBlendMap_AlbedoMap_0 and _1; its Mb3 numbers two different layers _2). Each source albedo, in sampler order, is
+    // a layer; a normal, metallic or emissive map joins the layer whose albedo is from the same AET container (a layer's
+    // textures share one), else the first layer still without one; masks are numbered in order.
+
+    /// <summary>A sampler's kind: A albedo, N normal, M metallic, E emissive, B blend mask or edge; null for others.</summary>
+    private static string Kind(string type)
+    {
+        var role = Regex.Match(type ?? "", @"Texture2D(?:Array)?_\d+_(.+)$") is { Success: true } m ? m.Groups[1].Value.ToLowerInvariant() : null;
+        if (role == null) return null;
+        if (role.Contains("albedo")) return "A";
+        if (role.Contains("normal")) return "N";
+        if (role.Contains("metallic")) return "M";
+        if (role.Contains("emissive")) return "E";
+        if (role.Contains("mask") || role.Contains("blendedge")) return "B";
+        return null;
+    }
+
+    /// <summary>The layer a target sampler type names: its trailing number (GSBlendMap_AlbedoMap_1 is layer 1), else 0.</summary>
+    private static int TargetLayer(string type) => Regex.Match(type ?? "", @"_(\d+)$") is { Success: true } m ? int.Parse(m.Groups[1].Value) : 0;
+
+    private static int SamplerIndex(string type) => Regex.Match(type ?? "", @"Texture2D(?:Array)?_(\d+)_") is { Success: true } m ? int.Parse(m.Groups[1].Value) : int.MaxValue;
+
+    /// <summary>The source samplers with a texture, by kind and layer (see above).</summary>
+    private static Dictionary<MATBIN.Sampler, (string Kind, int Layer)> Layers(IEnumerable<MATBIN.Sampler> samplers)
+    {
+        var result = new Dictionary<MATBIN.Sampler, (string, int)>();
+        var list = samplers.Where(s => !string.IsNullOrEmpty(s.Path) && Kind(s.Type) != null).OrderBy(s => SamplerIndex(s.Type)).ToList();
+        static string Container(MATBIN.Sampler s) => Regex.Match(Stem(s.Path), @"^AET\d{3}_\d{3}", RegexOptions.IgnoreCase) is { Success: true } m ? m.Value.ToLowerInvariant() : Stem(s.Path).ToLowerInvariant();
+
+        var albedos = list.Where(s => Kind(s.Type) == "A").ToList();
+        for (int i = 0; i < albedos.Count; i++) result[albedos[i]] = ("A", i);
+        foreach (var kind in new[] { "N", "M", "E" })
+        {
+            var left = list.Where(s => Kind(s.Type) == kind).ToList();
+            var filled = new bool[albedos.Count];
+            for (int i = 0; i < albedos.Count; i++)
+            {
+                var same = left.FirstOrDefault(s => Container(s) == Container(albedos[i]));
+                if (same == null) continue;
+                result[same] = (kind, i);
+                left.Remove(same);
+                filled[i] = true;
+            }
+            for (int i = 0; i < albedos.Count && left.Count > 0; i++)
+            {
+                if (filled[i]) continue;
+                result[left[0]] = (kind, i);
+                left.RemoveAt(0);
+            }
+            // A material without albedos: in order
+            if (albedos.Count == 0)
+                for (int i = 0; i < left.Count; i++) result[left[i]] = (kind, i);
+        }
+        var masks = list.Where(s => Kind(s.Type) == "B").ToList();
+        for (int i = 0; i < masks.Count; i++) result[masks[i]] = ("B", i);
+        return result;
+    }
+
     private static object Clone(object v) => v is Array a ? a.Clone() : v;
 
     // ---- textures -----------------------------------------------------------------------------------------------
@@ -290,18 +358,23 @@ public sealed class ErNrMaterials
     /// <summary>
     /// Copies every container job: the source container and its _l twin, textures renamed. Returns the containers
     /// written; a missing source container is noted (its textures then don't exist in the project).
+    /// <paramref name="convert"/>, if given, turns each source TPF into the target's platform first (DB_NT's Switch 2
+    /// textures); <paramref name="progress"/> gets the share of containers done.
     /// </summary>
-    public int WriteTextures(Func<string, byte[]> readSource, Action<string, byte[]> write, CancellationToken cancel)
+    public int WriteTextures(Func<string, byte[]> readSource, Action<string, byte[]> write, CancellationToken cancel,
+        Func<TPF, TPF> convert = null, Action<float> progress = null)
     {
-        int written = 0;
+        int written = 0, done = 0;
         foreach (var job in Containers.Values)
         {
             cancel.ThrowIfCancellationRequested();
+            progress?.Invoke(done++ / (float)Math.Max(1, Containers.Count));
             foreach (var twin in new[] { "", "_l" })
             {
                 var bytes = readSource($"/asset/aet/{job.Source[..6]}/{job.Source}{twin}.tpf.dcx");
                 if (bytes == null) { if (twin == "") Note($"{SourceGame.Name} AET container missing: its textures are not copied"); continue; }
                 var tpf = TPF.Read(bytes);
+                if (convert != null) tpf = convert(tpf);
                 foreach (var t in tpf.Textures)
                     t.Name = Regex.Replace(t.Name, $"^{Regex.Escape(job.Source)}", job.Target.ToUpperInvariant(), RegexOptions.IgnoreCase);
                 write($"/asset/aet/{job.Target[..6]}/{job.Target}{twin}.tpf.dcx", tpf.Write());

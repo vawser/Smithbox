@@ -82,8 +82,24 @@ public sealed class PortPair
         SourceMapKey = "PORT_NR_Map"
     };
 
-    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr, NrToEr];
+    /// <summary>
+    /// Game Port.md (DB_NT -> ER; <see cref="DbntErMapPort"/>): the NR -> ER port's stages from The Duskbloods network
+    /// test. Layouts.json is ER's own (a copy of NR_ER's, written by ErNrPortSurvey donors-er).
+    /// </summary>
+    public static readonly PortPair DbntToEr = new()
+    {
+        Id = "DB_NT_ER",
+        Source = ProjectType.DB_NT,
+        Target = ProjectType.ER,
+        RequiredAssets = ["Layouts.json", "HitMaterials.json"],
+        Ready = true,
+        KeySuffix = "_DB_NT_ER",
+        DescriptionKey = "MAP_Port_Description_DB_NT_ER",
+        SourceMapKey = "PORT_DB_NT_Map"
+    };
 
-    /// <summary>The built pairs that port into this project type (ER: from DS3 and from NR), in <see cref="All"/>'s order.</summary>
+    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr, NrToEr, DbntToEr];
+
+    /// <summary>The built pairs that port into this project type (ER: from DS3, NR and DB_NT), in <see cref="All"/>'s order.</summary>
     public static IReadOnlyList<PortPair> ForTarget(ProjectType target) => All.Where(p => p.Ready && p.Target == target).ToList();
 }

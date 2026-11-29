@@ -138,12 +138,21 @@ public static unsafe class TextureEncoder
                     return Fail(result, "Cubemaps, arrays and volume textures can only be imported as a DDS file already in the texture's format, size and mip count");
 
                 var top = loaded.GetImage(0, 0, 0);
-                hr = DirectXTex.IsCompressed(top->Format)
-                    ? DirectXTex.Decompress(top, work, &working)
-                    : DirectXTex.Convert(top, work, TexFilterFlags.Default, 0.5f, &working);
+                if (top->Format == work)
+                {
+                    // Already in the working format (an uncompressed R8G8B8A8 DDS): DirectXTex won't convert a format to
+                    // itself, so 'working' takes the loaded image as it is (its top level is used below)
+                    (loaded, working) = (working, loaded);
+                }
+                else
+                {
+                    hr = DirectXTex.IsCompressed(top->Format)
+                        ? DirectXTex.Decompress(top, work, &working)
+                        : DirectXTex.Convert(top, work, TexFilterFlags.Default, 0.5f, &working);
 
-                if (hr.IsFailure)
-                    return Fail(result, $"Failed to decode the DDS file's format {top->Format} (0x{hr.Value:X8})");
+                    if (hr.IsFailure)
+                        return Fail(result, $"Failed to decode the DDS file's format {top->Format} (0x{hr.Value:X8})");
+                }
             }
             else
             {

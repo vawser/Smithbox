@@ -1,0 +1,9 @@
+{
+  "Notes": "DB_NT surfaces ER\u0027s HitMtrlParam lacks, each mapped to the most similar DB_NT row ER has (ErNrPortSurvey hitmtrl-dbnt, 2026-11-29). The other 48 DB_NT rows are ER rows too, so those surfaces keep their ID (rows are 96 bytes in DB_NT, 100 in ER: not compared across games).",
+  "Remap": {
+    "41": 0,
+    "42": 0,
+    "80": 0
+  },
+  "NeedsNewRow": {}
+}

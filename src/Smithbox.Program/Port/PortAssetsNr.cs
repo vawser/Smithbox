@@ -113,6 +113,7 @@ public sealed class ErNrAssets
                 else if (f.Name.EndsWith(".anibnd", StringComparison.OrdinalIgnoreCase))
                 {
                     var anibnd = BND4.Read(f.Bytes);
+                    if (Source.OwnHavokLayout) RetargetBinder(anibnd, "anibnd");
                     foreach (var inner in anibnd.Files)
                     {
                         inner.Name = Rename(inner.Name, model, asset);
@@ -122,7 +123,7 @@ public sealed class ErNrAssets
                     Note("animated: anibnd copied (names renamed, animations as they are)");
                 }
                 else if (f.Name.EndsWith(".hkx", StringComparison.OrdinalIgnoreCase))
-                    f.Bytes = RenameInside(f.Bytes.ToArray(), model, asset);
+                    f.Bytes = RenameInside(Source.OwnHavokLayout ? Retarget(f.Bytes.ToArray(), null, "geombnd hkx") : f.Bytes.ToArray(), model, asset);
                 f.Name = Rename(f.Name, model, asset);
             }
             write(GeomStem(asset) + ".geombnd.dcx", geom.Write());
@@ -132,9 +133,10 @@ public sealed class ErNrAssets
                 var hkx = ReadSource($"{source}{suffix}.geomhkxbnd.dcx");
                 if (hkx == null) continue;
                 var bnd = BND4.Read(hkx);
+                if (Source.OwnHavokLayout) RetargetBinder(bnd, "physics");
                 foreach (var f in bnd.Files)
                 {
-                    f.Name = Rename(f.Name, model, asset);
+                    f.Name = Rename(f.Name, model, asset, $@"hkx{suffix.ToUpperInvariant()}\");
                     f.Bytes = RenameInside(f.Bytes.ToArray(), model, asset);
                 }
                 write($"{GeomStem(asset)}{suffix}.geomhkxbnd.dcx", bnd.Write());
@@ -147,13 +149,78 @@ public sealed class ErNrAssets
 
     /// <summary>
     /// A source binder entry name for the new asset: the model's name (AEG001_003) and its group folder (\AEG001\)
-    /// replaced, the source's root changed to the target's.
+    /// replaced, the source's root changed to the target's. A relative name (DB_NT: sib\AEG099_210.flver) gets the
+    /// target's full form, {Root}\asset\aeg\AEG900\AEG900_000\{folder}{name}, as ER names its entries (physics files
+    /// in the hkx_L or hkx_H folder: <paramref name="folder"/>).
     /// </summary>
-    public string Rename(string name, string model, string asset)
+    public string Rename(string name, string model, string asset, string folder = "")
     {
         var s = Regex.Replace(name ?? "", Regex.Escape(model), asset.ToUpperInvariant(), RegexOptions.IgnoreCase);
         s = Regex.Replace(s, $@"\\{Regex.Escape(model[..6])}\\", $@"\{asset[..6].ToUpperInvariant()}\", RegexOptions.IgnoreCase);
+        if (!Source.FullAssetEntryNames && Target.FullAssetEntryNames && !s.Contains(@":\"))
+            return $@"{Target.Root}\asset\aeg\{asset[..6].ToUpperInvariant()}\{asset.ToUpperInvariant()}\{folder}{s}";
         return ChangeRoot(s, Source, Target);
+    }
+
+    // ---- Havok layout (DB_NT) -----------------------------------------------------------------------------------
+
+    /// <summary>
+    /// The Havok files of a binder written in the target's layout (<see cref="Retarget"/>), with the binder's type
+    /// compendium (anibnd) used to read them; the compendium is dropped once no file refers to it.
+    /// </summary>
+    private void RetargetBinder(BND4 bnd, string what)
+    {
+        var compendiumFile = bnd.Files.FirstOrDefault(f => f.Name.Contains(".compendium", StringComparison.OrdinalIgnoreCase));
+        global::Havok.HavokCompendium compendium = null;
+        if (compendiumFile != null)
+        {
+            try { compendium = global::Havok.Files.HavokFile.ReadCompendium(Raw(compendiumFile.Bytes.ToArray(), out _), Source.Havok); }
+            catch (Exception e) { Note($"{what}: {Source.Name} compendium not readable ({e.GetType().Name}); its files copied as they are"); return; }
+        }
+        var all = true;
+        foreach (var f in bnd.Files.Where(f => f != compendiumFile && Regex.IsMatch(f.Name ?? "", @"\.hkx(\.dcx)?$", RegexOptions.IgnoreCase)))
+        {
+            var before = f.Bytes.ToArray();
+            var after = Retarget(before, compendium, what);
+            all &= !ReferenceEquals(before, after);
+            f.Bytes = after;
+        }
+        if (compendiumFile != null && all) bnd.Files.Remove(compendiumFile);
+    }
+
+    /// <summary>
+    /// A Havok file read with the source's profile and written with the target's (in the same DCX), so its objects
+    /// take the target's memory layout. The root is a fresh copy: the tagfile writer reuses the TYPE section it read
+    /// for the same root object, which would keep the source's layout. The result reads back with the target's
+    /// profile, or the file is kept as it is (the same array returned) with a note.
+    /// </summary>
+    public byte[] Retarget(byte[] data, global::Havok.HavokCompendium compendium, string what)
+    {
+        try
+        {
+            var raw = Raw(data, out var dcx);
+            var doc = global::Havok.Files.HavokFile.Read(raw, Source.Havok, compendium);
+            var root = (global::Havok.IHavokObject)MemberwiseClone.Invoke(doc.Root, null);
+            var written = global::Havok.Files.HavokFile.Write(new global::Havok.HavokDocument(root, Target.Havok, doc.Source));
+            var back = global::Havok.Files.HavokFile.Read(written, Target.Havok);
+            if (back.Objects.Count != doc.Objects.Count) throw new InvalidDataException($"read back with {back.Objects.Count} of {doc.Objects.Count} objects");
+            Note($"{what}: Havok files written in {Target.Name}'s layout");
+            return dcx == DCX.Type.None ? written : DCX.Compress(written, dcx).ToArray();
+        }
+        catch (Exception e)
+        {
+            Note($"{what}: a Havok file couldn't be written in {Target.Name}'s layout ({e.GetType().Name}); copied as it is");
+            return data;
+        }
+    }
+
+    private static readonly System.Reflection.MethodInfo MemberwiseClone =
+        typeof(object).GetMethod("MemberwiseClone", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+
+    private static byte[] Raw(byte[] data, out DCX.Type type)
+    {
+        type = DCX.Type.None;
+        return DCX.Is(data) ? DCX.Decompress(data, out type).ToArray() : data;
     }
 
     /// <summary>A binder entry name with the source's root changed to the target's.</summary>
@@ -216,13 +283,13 @@ public sealed class ErNrAssets
 
     /// <summary>
     /// The asset rows: per ported asset, the target's row of the source asset's ID where it has one (else its first
-    /// row) with the source's values for every field both have. <paramref name="sourceRegulation"/> is the source's
-    /// regulation.bin (still encrypted), <paramref name="sourceDef"/> the source's asset paramdef,
-    /// <paramref name="targetRowIds"/> the IDs the target's asset param has.
+    /// row) with the source's values for every field both have. <paramref name="sourceParams"/> is the source's
+    /// <see cref="ErNrGame.ParamBinderPath"/> file (still encrypted), <paramref name="sourceDef"/> the source's asset
+    /// paramdef, <paramref name="targetRowIds"/> the IDs the target's asset param has.
     /// </summary>
-    public PortParamPlan BuildParamPlan(byte[] sourceRegulation, PARAMDEF sourceDef, IReadOnlyCollection<int> targetRowIds, out string summary)
+    public PortParamPlan BuildParamPlan(byte[] sourceParams, PARAMDEF sourceDef, IReadOnlyCollection<int> targetRowIds, out string summary)
     {
-        var reg = Source.Regulation(sourceRegulation);
+        var reg = Source.Regulation(sourceParams);
         var file = reg.Files.First(f => Path.GetFileNameWithoutExtension(f.Name).Equals(AssetParam, StringComparison.OrdinalIgnoreCase));
         var srcParam = Param.Read(file.Bytes);
         srcParam.ApplyParamdef(sourceDef);

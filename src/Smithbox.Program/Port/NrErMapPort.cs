@@ -14,12 +14,38 @@ namespace StudioCore.Port;
 /// layouts (Assets/Game Port/NR_ER/Layouts.json), <see cref="ErNrMaterials"/>, <see cref="ErNrCollision"/> with
 /// NR_ER/HitMaterials.json, <see cref="ErNrAssets"/>; this class reads and writes the files and builds the MSBE parts.
 /// Enemies, regions and events are not ported. Reads the input project, writes the output project's folder only.
-/// Runs on a background thread.
+/// Runs on a background thread. <see cref="DbntErMapPort"/> runs the same stages from DB_NT: it gives its own
+/// <see cref="Src"/> and <see cref="ReadSource"/>.
 /// </summary>
-public sealed class NrErMapPort : MapPort
+public class NrErMapPort : MapPort
 {
-    private static readonly ErNrGame Src = ErNrGame.NR;
+    /// <summary>The source game (NR here).</summary>
+    protected virtual ErNrGame Src => ErNrGame.NR;
     private static readonly ErNrGame Dst = ErNrGame.ER;
+
+    /// <summary>A source MSB part, as the port reads it: name, model and transform.</summary>
+    protected sealed record SourcePart(string Name, string ModelName, Vector3 Position, Vector3 Rotation, Vector3 Scale);
+
+    /// <summary>The source map's parts the port places: map pieces, collisions and assets.</summary>
+    protected sealed class SourceMap
+    {
+        public List<SourcePart> MapPieces = new();
+        public List<SourcePart> Collisions = new();
+        public List<SourcePart> Assets = new();
+    }
+
+    /// <summary>The source map's MSB as <see cref="SourceMap"/> (NR: MSB_NR).</summary>
+    protected virtual SourceMap ReadSource(string source)
+    {
+        var msb = MSB_NR.Read(Input.Read($"/map/mapstudio/{source}.msb.dcx") ?? throw new InvalidOperationException($"{source}.msb.dcx not found in the {Src.Name} project"));
+        static SourcePart P(MSB_NR.Part p) => new(p.Name, p.ModelName, p.Position, p.Rotation, p.Scale);
+        return new SourceMap
+        {
+            MapPieces = msb.Parts.MapPieces.Select(P).ToList(),
+            Collisions = msb.Parts.Collisions.Select(P).ToList(),
+            Assets = msb.Parts.Assets.Select(P).ToList()
+        };
+    }
 
     /// <summary>ER's own FLVER version, which every ported FLVER reads back as.</summary>
     private const int ErFlverVersion = 0x2001A;
@@ -43,11 +69,11 @@ public sealed class NrErMapPort : MapPort
         Log.Line($"{source} -> {target}, offset {Request.Offset}, clear {Request.ClearTarget}, collision {Request.Collision}, assets {Request.Objects}");
         Log.Line($"Layouts.json: {layouts.Generated}; {layouts.Shaders.Count} ER shaders");
 
-        var nrMsb = MSB_NR.Read(Input.Read($"/map/mapstudio/{source}.msb.dcx") ?? throw new InvalidOperationException($"{source}.msb.dcx not found in the NR project"));
+        var nrMsb = ReadSource(source);
         var targetMsbPath = $"/map/mapstudio/{target}.msb.dcx";
         var vanilla = MSBE.Read(Output.ReadVanilla(targetMsbPath) ?? Output.Read(targetMsbPath));
         var msb = MSBE.Read(Output.Read(targetMsbPath));
-        Log.Line($"NR MSB: {nrMsb.Parts.MapPieces.Count} map pieces, {nrMsb.Parts.Collisions.Count} collisions, {nrMsb.Parts.Assets.Count} assets");
+        Log.Line($"{Src.Name} MSB: {nrMsb.MapPieces.Count} map pieces, {nrMsb.Collisions.Count} collisions, {nrMsb.Assets.Count} assets");
 
         Flvers = new ErNrFlver(layouts, Dst);
         var folders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -72,10 +98,13 @@ public sealed class NrErMapPort : MapPort
         Step("Materials", 0.55f);
         WriteMatbins();
         Step("Textures", 0.6f);
-        var written = Materials.WriteTextures(Input.Read, Output.Write, cancel);
+        var switch2 = Src.Switch2Textures ? new Switch2Textures() : null;
+        var written = Materials.WriteTextures(Input.Read, Output.Write, cancel, switch2 == null ? null : switch2.Convert,
+            p => { Progress = 0.6f + 0.2f * p; Stage = $"Textures ({p:P0})"; });
         Manifest.AetGroup = Materials.AetGroup;
-        Log.Line($"AET: {Materials.Containers.Count} NR containers copied as {written} files (with their _l twins), group {Materials.AetGroup:000}");
+        Log.Line($"AET: {Materials.Containers.Count} {Src.Name} containers copied as {written} files (with their _l twins), group {Materials.AetGroup:000}");
         LogNotes("Material and texture notes", Materials.Notes);
+        if (switch2 != null) LogNotes("Switch 2 texture notes", switch2.Notes);
         LogNotes("Model notes", Flvers.Notes);
 
         // Collision
@@ -106,10 +135,10 @@ public sealed class NrErMapPort : MapPort
     /// Each NR map piece model: its binder (FLVER, and grass if it has one) with the entries renamed for the target
     /// (model number, map folder, ER's root), the FLVER converted, in the layout of the target's own binders.
     /// </summary>
-    private void PortPieces(MSB_NR nrMsb, string source, string target, Dictionary<string, string> numbers,
+    private void PortPieces(SourceMap nrMsb, string source, string target, Dictionary<string, string> numbers,
         Dictionary<string, (Vector3 Min, Vector3 Max)> boxes, CancellationToken cancel)
     {
-        var models = nrMsb.Parts.MapPieces.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(m => m).ToList();
+        var models = nrMsb.MapPieces.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(m => m).ToList();
         var templatePath = Output.MapPieces(target).FirstOrDefault(p => Output.ReadVanilla(p) != null)
             ?? throw new InvalidOperationException($"{target} has no vanilla map piece to take the binder layout from");
 
@@ -166,20 +195,25 @@ public sealed class NrErMapPort : MapPort
         Log.Line($"Ported {ported} of {models.Count} map piece models");
     }
 
-    /// <summary>An NR map piece binder entry for the target: model stem, map folder and root.</summary>
-    private static string RenameEntry(string name, string sourceStem, string newStem, string source, string target)
+    /// <summary>
+    /// A source map piece binder entry for the target: model stem, map folder and root. ER nests a map's folder in its
+    /// area (\map\m30\m30_00_00_00\), as NR does; DB_NT doesn't (\map\m81_00_00_00\).
+    /// </summary>
+    private string RenameEntry(string name, string sourceStem, string newStem, string source, string target)
     {
         var s = Regex.Replace(name ?? "", Regex.Escape(sourceStem), newStem, RegexOptions.IgnoreCase);
+        var targetFolder = $@"\map\{target[..3]}\{target}\";
+        s = Regex.Replace(s, $@"\\map\\({Regex.Escape(source[..3])}\\)?{Regex.Escape(source)}\\", targetFolder.Replace("$", "$$"), RegexOptions.IgnoreCase);
         s = Regex.Replace(s, $@"\\{Regex.Escape(source)}\\", $@"\{target}\", RegexOptions.IgnoreCase);
         return ErNrAssets.ChangeRoot(s, Src, Dst);
     }
 
     // ---- assets -------------------------------------------------------------------------------------------------
 
-    private Dictionary<string, string> PortAssets(MSB_NR nrMsb, CancellationToken cancel)
+    private Dictionary<string, string> PortAssets(SourceMap nrMsb, CancellationToken cancel)
     {
-        var models = nrMsb.Parts.Assets.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-        Log.Line($"NR MSB: {nrMsb.Parts.Assets.Count} assets of {models.Count} models");
+        var models = nrMsb.Assets.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        Log.Line($"{Src.Name} MSB: {nrMsb.Assets.Count} assets of {models.Count} models");
         var porter = new ErNrAssets(Src, Dst, Input.Read, Materials, Flvers, Output.Paths, Request.AssetParamGroups, Manifest.Models, Manifest.AegGroup);
         porter.Port(models, Output.Write, cancel, p => { Progress = 0.35f + 0.2f * p; Stage = $"Assets ({p:P0})"; });
         Manifest.AegGroup = porter.AegGroup;
@@ -194,13 +228,14 @@ public sealed class NrErMapPort : MapPort
             Log.Check(bnd.Files.Where(f => f.Name.EndsWith(".flver", StringComparison.OrdinalIgnoreCase)).All(f => FLVER2.Read(f.Bytes).Header.Version == ErFlverVersion), $"{asset}: FLVERs read back as ER's");
         }
 
-        // The param rows, from NR's regulation onto ER's rows; applied through the Param Editor afterwards
+        // The param rows, from the source's params (NR's regulation, DB_NT's gameparam_nt) onto ER's rows; applied
+        // through the Param Editor afterwards
         if (porter.Assets.Count > 0)
         {
-            var nrReg = Input.Read("/regulation.bin") ?? throw new InvalidOperationException("NR regulation.bin not found");
+            var nrReg = Input.Read(Src.ParamBinderPath) ?? throw new InvalidOperationException($"{Src.Name} {Src.ParamBinderPath} not found");
             var erReg = Dst.Regulation(Output.Read("/regulation.bin") ?? throw new InvalidOperationException("ER regulation.bin not found"));
             var erParam = Param.Read(erReg.Files.First(f => Path.GetFileNameWithoutExtension(f.Name).Equals(ErNrAssets.AssetParam, StringComparison.OrdinalIgnoreCase)).Bytes);
-            var nrDef = PARAMDEF.XmlDeserialize(Path.Combine(AppContext.BaseDirectory, "Assets", "PARAM", "NR", "Defs", Src.AssetParamDef));
+            var nrDef = PARAMDEF.XmlDeserialize(Path.Combine(AppContext.BaseDirectory, "Assets", "PARAM", Src.ParamDefFolder, "Defs", Src.AssetParamDef));
             ParamPlan = porter.BuildParamPlan(nrReg, nrDef, erParam.Rows.Select(r => r.ID).ToList(), out var summary);
             Log.Line($"{ErNrAssets.AssetParam}: {summary}. Applied through the Param Editor when the port finishes.");
         }
@@ -225,9 +260,9 @@ public sealed class NrErMapPort : MapPort
 
     // ---- collision ----------------------------------------------------------------------------------------------
 
-    private void PortCollision(MSB_NR nrMsb, string source, string target, ErNrCollision collision, Dictionary<string, string> numbers, CancellationToken cancel)
+    private void PortCollision(SourceMap nrMsb, string source, string target, ErNrCollision collision, Dictionary<string, string> numbers, CancellationToken cancel)
     {
-        var models = nrMsb.Parts.Collisions.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(m => m).ToList();
+        var models = nrMsb.Collisions.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(m => m).ToList();
         var naming = Editors.MapEditor.CollisionEditorNaming.For("ER");
         var builtH = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var type in new[] { "h", "l" })
@@ -235,7 +270,7 @@ public sealed class NrErMapPort : MapPort
             cancel.ThrowIfCancellationRequested();
             var nrBhd = $"{Input.MapFolder(source)}{type}{source[1..]}.hkxbhd";
             var erBhd = $"{Output.MapFolder(target)}{type}{target[1..]}.hkxbhd";
-            if (!Input.Exists(nrBhd)) { Log.Warn($"{type}: NR {nrBhd} not found"); continue; }
+            if (!Input.Exists(nrBhd)) { Log.Warn($"{type}: {Src.Name} {nrBhd} not found"); continue; }
             if (!Output.Exists(erBhd)) { Log.Warn($"{type}: ER {erBhd} not found; {target} gets no {type} collision"); continue; }
 
             var nrBinder = BXF4.Read(Input.Read(nrBhd), Input.Read(Path.ChangeExtension(nrBhd, ".hkxbdt")));
@@ -252,7 +287,7 @@ public sealed class NrErMapPort : MapPort
             Output.Write(erBhd, bhd);
             Output.Write(Path.ChangeExtension(erBhd, ".hkxbdt"), bdt);
             foreach (var p in r.Problems) Log.Warn(p);
-            Log.Line($"{type}: {r.Copied} with NR's shape, {r.Rebuilt} rebuilt from triangles, {r.Failed} failed, into {erBhd}");
+            Log.Line($"{type}: {r.Copied} with {Src.Name}'s shape, {r.Rebuilt} rebuilt from triangles, {r.Failed} failed, into {erBhd}");
             if (type == "h") builtH.UnionWith(r.Built);
         }
 
@@ -267,7 +302,7 @@ public sealed class NrErMapPort : MapPort
 
     // ---- MSB ----------------------------------------------------------------------------------------------------
 
-    private void WriteMsb(MSB_NR nrMsb, MSBE vanilla, MSBE msb, string target, Dictionary<string, string> pieceNumbers,
+    private void WriteMsb(SourceMap nrMsb, MSBE vanilla, MSBE msb, string target, Dictionary<string, string> pieceNumbers,
         Dictionary<string, string> collisionNumbers, Dictionary<string, (Vector3 Min, Vector3 Max)> pieceBoxes,
         Dictionary<string, (Vector3 Min, Vector3 Max)> collisionBoxes, Dictionary<string, string> assets)
     {
@@ -334,7 +369,7 @@ public sealed class NrErMapPort : MapPort
             m.SibPath = Regex.Replace(pieceModelTemplate.SibPath ?? "", @"m\d{6}", m.Name);
             msb.Models.MapPieces.Add(m);
         }
-        foreach (var nr in nrMsb.Parts.MapPieces)
+        foreach (var nr in nrMsb.MapPieces)
         {
             if (!pieceNumbers.TryGetValue(nr.ModelName, out var number)) continue;
             var part = (MSBE.Part.MapPiece)pieceTemplate.DeepCopy();
@@ -354,7 +389,7 @@ public sealed class NrErMapPort : MapPort
                 m.SibPath = Regex.Replace(colModelTemplate.SibPath ?? "", @"h\d{6}", m.Name);
                 msb.Models.Collisions.Add(m);
             }
-            foreach (var nr in nrMsb.Parts.Collisions)
+            foreach (var nr in nrMsb.Collisions)
             {
                 if (!collisionNumbers.TryGetValue(nr.ModelName, out var number)) continue;
                 var part = (MSBE.Part.Collision)colTemplate.DeepCopy();
@@ -366,7 +401,7 @@ public sealed class NrErMapPort : MapPort
         else if (Request.Collision && collisionNumbers.Count > 0)
             Log.Warn($"No ER map has a collision part to copy; no collision parts added");
 
-        // Assets: one per NR asset part of a ported model
+        // Assets: one per source asset part of a ported model
         int assetParts = 0;
         if (assets.Count > 0 && assetTemplate == null)
             Log.Warn($"No ER map has an asset part to copy; no asset parts added");
@@ -380,7 +415,7 @@ public sealed class NrErMapPort : MapPort
                     .Replace($@"\{assetTemplate.ModelName[..6]}\", $@"\{asset[..6]}\", StringComparison.OrdinalIgnoreCase);
                 msb.Models.Assets.Add(m);
             }
-            foreach (var nr in nrMsb.Parts.Assets)
+            foreach (var nr in nrMsb.Assets)
             {
                 if (!assets.TryGetValue(nr.ModelName, out var asset)) continue;
                 var part = (MSBE.Part.Asset)assetTemplate.DeepCopy();
@@ -394,9 +429,9 @@ public sealed class NrErMapPort : MapPort
         // GI: one EnvMap box around the collision (else the map pieces), as the other ports add
         var fromCollision = collisionBoxes.Count > 0;
         var placed = fromCollision
-            ? nrMsb.Parts.Collisions.Where(p => collisionNumbers.ContainsKey(p.ModelName) && collisionBoxes.ContainsKey(p.ModelName))
+            ? nrMsb.Collisions.Where(p => collisionNumbers.ContainsKey(p.ModelName) && collisionBoxes.ContainsKey(p.ModelName))
                 .Select(p => (p.Position + Request.Offset, p.Rotation, p.Scale, collisionBoxes[p.ModelName].Min, collisionBoxes[p.ModelName].Max)).ToList()
-            : nrMsb.Parts.MapPieces.Where(p => pieceNumbers.ContainsKey(p.ModelName) && pieceBoxes.ContainsKey(p.ModelName))
+            : nrMsb.MapPieces.Where(p => pieceNumbers.ContainsKey(p.ModelName) && pieceBoxes.ContainsKey(p.ModelName))
                 .Select(p => (p.Position + Request.Offset, p.Rotation, p.Scale, pieceBoxes[p.ModelName].Min, pieceBoxes[p.ModelName].Max)).ToList();
         if (placed.Count > 0)
         {
@@ -407,7 +442,7 @@ public sealed class NrErMapPort : MapPort
 
         var path = $"/map/mapstudio/{target}.msb.dcx";
         Output.Write(path, msb.Write());
-        Log.Line($"MSB: {pieces} map piece parts, {collisions} collision parts, {assetParts} asset parts added, at the NR positions + {Request.Offset}");
+        Log.Line($"MSB: {pieces} map piece parts, {collisions} collision parts, {assetParts} asset parts added, at the {Src.Name} positions + {Request.Offset}");
 
         // Read back
         var back = MSBE.Read(Output.Read(path));
