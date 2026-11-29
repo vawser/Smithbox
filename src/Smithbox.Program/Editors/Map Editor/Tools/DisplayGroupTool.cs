@@ -8,6 +8,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace StudioCore.Editors.MapEditor;
 
@@ -426,6 +428,7 @@ public class DisplayGroupTool
         GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Description"));
 
         // Shared by every tab, so it runs before the tab bar
+        UpdateAutoAssign();
         RefreshStats(dg);
         UpdateConnectView(dg);
         DisplayConnectViewStatus();
@@ -452,6 +455,12 @@ public class DisplayGroupTool
             if (ImGui.BeginTabItem($"{LOC.Get("MAP_DisplayGroups_Tab_Edit")}##displayGroupsTabEdit"))
             {
                 DisplayEditTab(dg, targets);
+                ImGui.EndTabItem();
+            }
+
+            if (ImGui.BeginTabItem($"{LOC.Get("MAP_DisplayGroups_Tab_Auto")}##displayGroupsTabAuto"))
+            {
+                DisplayAutoTab();
                 ImGui.EndTabItem();
             }
 
@@ -1355,6 +1364,391 @@ public class DisplayGroupTool
             RefreshAllRenderGroups();
         else
             _statsTime = DateTime.MinValue;
+    }
+
+    #endregion
+
+    #region Auto Assign
+
+    private enum AutoAssignState
+    {
+        Idle,
+
+        /// <summary>Waiting for the First Person collision world to be built.</summary>
+        ReadingCollision,
+
+        /// <summary>The job is testing visibility.</summary>
+        Running
+    }
+
+    private AutoAssignState _autoState = AutoAssignState.Idle;
+    private readonly DisplayGroupAutoSettings _autoSettings = new();
+
+    /// <summary>The map Auto Assign changes, or null for all loaded maps.</summary>
+    private string _autoMap;
+
+    private Task<DisplayGroupAutoAssign.Result> _autoTask;
+    private CancellationTokenSource _autoCancel;
+    private DisplayGroupAutoAssign.Progress _autoProgress;
+    private DateTime _autoStarted;
+    private List<string> _autoResult = new();
+
+    /// <summary>The ids of the maps this view has loaded, in order.</summary>
+    private List<string> LoadedMapIds()
+    {
+        return Project.Handler.MapData.PrimaryBank.Maps
+            .Where(e => e.Value.MapContainer?.OwnerView == View)
+            .Select(e => e.Key.Filename)
+            .OrderBy(id => id, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+    }
+
+    /// <summary>
+    /// Auto Assign: one group per collision, and each map object drawn with the groups of the collisions it can be
+    /// seen from (DisplayGroupAutoAssign).
+    /// </summary>
+    private void DisplayAutoTab()
+    {
+        GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Auto_Hint"));
+
+        var maps = LoadedMapIds();
+        if (_autoMap != null && !maps.Contains(_autoMap))
+            _autoMap = null;
+
+        bool idle = _autoState == AutoAssignState.Idle;
+
+        // Maps
+        GUI.Spacer();
+        GUI.SimpleHeader(LOC.Get("MAP_DisplayGroups_Auto_Maps_Header"), LOC.Get("MAP_DisplayGroups_Auto_Maps_TT"));
+
+        ImGui.BeginDisabled(!idle);
+        ImGui.SetNextItemWidth(-1);
+        if (ImGui.BeginCombo("##displayGroupsAutoMap", _autoMap ?? LOC.Get("MAP_DisplayGroups_Auto_All_Maps")))
+        {
+            if (ImGui.Selectable($"{LOC.Get("MAP_DisplayGroups_Auto_All_Maps")}##autoMapAll", _autoMap == null))
+                _autoMap = null;
+
+            foreach (var map in maps)
+            {
+                if (ImGui.Selectable($"{map}##autoMap_{map}", _autoMap == map))
+                    _autoMap = map;
+            }
+
+            ImGui.EndCombo();
+        }
+        GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Maps_TT"));
+
+        // Mode
+        GUI.Spacer();
+        GUI.SimpleHeader(LOC.Get("MAP_DisplayGroups_Auto_Mode_Header"), LOC.Get("MAP_DisplayGroups_Auto_Mode_TT"));
+
+        if (ImGui.RadioButton($"{LOC.Get("MAP_DisplayGroups_Auto_Mode_Rebuild")}##autoModeRebuild", _autoSettings.Mode == DisplayGroupAutoMode.Rebuild))
+            _autoSettings.Mode = DisplayGroupAutoMode.Rebuild;
+        GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Mode_Rebuild_TT"));
+
+        if (ImGui.RadioButton($"{LOC.Get("MAP_DisplayGroups_Auto_Mode_Fill")}##autoModeFill", _autoSettings.Mode == DisplayGroupAutoMode.FillUngrouped))
+            _autoSettings.Mode = DisplayGroupAutoMode.FillUngrouped;
+        GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Mode_Fill_TT"));
+
+        // Settings
+        GUI.Spacer();
+        GUI.SimpleHeader(LOC.Get("MAP_DisplayGroups_Auto_Settings_Header"), LOC.Get("MAP_DisplayGroups_Auto_Settings_TT"));
+
+        ImGui.SetNextItemWidth(-1);
+        ImGui.SliderInt("##displayGroupsAutoSamples", ref _autoSettings.MaxSamples, 1, 64,
+            string.Format(LOC.Get("MAP_DisplayGroups_Auto_Samples"), "%d"));
+        GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Samples_TT"));
+
+        ImGui.SetNextItemWidth(-1);
+        ImGui.SliderFloat("##displayGroupsAutoEye", ref _autoSettings.EyeHeight, 0.5f, 3.0f,
+            string.Format(LOC.Get("MAP_DisplayGroups_Auto_Eye_Height"), "%.1f"));
+        GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Eye_Height_TT"));
+
+        var distance = (int)_autoSettings.MaxDistance;
+        ImGui.SetNextItemWidth(-1);
+        if (ImGui.SliderInt("##displayGroupsAutoDistance", ref distance, 0, 1000,
+            distance == 0 ? LOC.Get("MAP_DisplayGroups_Auto_Distance_None") : string.Format(LOC.Get("MAP_DisplayGroups_Auto_Distance"), "%d")))
+        {
+            _autoSettings.MaxDistance = distance;
+        }
+        GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Distance_TT"));
+        ImGui.EndDisabled();
+
+        // Run
+        GUI.Spacer();
+
+        if (idle)
+        {
+            if (GUI.ExplainedButton(LOC.Get("MAP_DisplayGroups_Auto_Run"), LOC.Get("MAP_DisplayGroups_Auto_Run_TT"), maps.Any()))
+                StartAutoAssign();
+        }
+        else
+        {
+            if (_autoState == AutoAssignState.ReadingCollision)
+            {
+                var status = View.FirstPersonCollision.Status;
+                GUI.WrappedText(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Status_Collision"), status.Done, status.Total));
+            }
+            else
+            {
+                GUI.WrappedText(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Status_Running"),
+                    Volatile.Read(ref _autoProgress.Done), _autoProgress.Total));
+            }
+
+            if (GUI.ExplainedButton(LOC.Get("MAP_DisplayGroups_Auto_Cancel"), LOC.Get("MAP_DisplayGroups_Auto_Cancel_TT"), true))
+                CancelAutoAssign();
+        }
+
+        foreach (var line in _autoResult)
+        {
+            GUI.WrappedText(line);
+        }
+    }
+
+    private void StartAutoAssign()
+    {
+        var world = View.FirstPersonCollision;
+        _autoResult = new List<string>();
+
+        if (!world.CanUse())
+        {
+            _autoResult.Add(LOC.Get("MAP_DisplayGroups_Auto_Error_Unsupported"));
+            return;
+        }
+
+        if (!CFG.Current.MapEditor.MapEditor_ModelLoad_Collisions)
+        {
+            _autoResult.Add(LOC.Get("MAP_DisplayGroups_Auto_Error_Collision_Loading"));
+            return;
+        }
+
+        if (!world.RequestBuild())
+        {
+            _autoResult.Add(LOC.Get("MAP_DisplayGroups_Auto_Error_No_Collision"));
+            return;
+        }
+
+        _autoStarted = DateTime.UtcNow;
+        _autoState = AutoAssignState.ReadingCollision;
+    }
+
+    private void CancelAutoAssign()
+    {
+        if (_autoState == AutoAssignState.Running)
+        {
+            // The job notices and ends; its result is dropped in UpdateAutoAssign
+            _autoCancel?.Cancel();
+            return;
+        }
+
+        // The collision build carries on for First Person; only this run stops waiting for it
+        _autoState = AutoAssignState.Idle;
+        _autoResult = new List<string> { LOC.Get("MAP_DisplayGroups_Auto_Result_Cancelled") };
+    }
+
+    /// <summary>Moves a run on: starts the job once the collision is read, and applies its result when it ends.</summary>
+    private void UpdateAutoAssign()
+    {
+        if (_autoState == AutoAssignState.ReadingCollision)
+        {
+            var world = View.FirstPersonCollision;
+            world.Update();
+
+            if (world.IsBuilding)
+                return;
+
+            if (world.Current.Meshes.Count == 0)
+            {
+                _autoState = AutoAssignState.Idle;
+                _autoResult = new List<string> { LOC.Get("MAP_DisplayGroups_Auto_Error_No_Collision") };
+                return;
+            }
+
+            RunAutoAssign(world.Current);
+        }
+        else if (_autoState == AutoAssignState.Running && _autoTask != null && _autoTask.IsCompleted)
+        {
+            FinishAutoAssign();
+        }
+    }
+
+    /// <summary>Whether Auto Assign gives a map object groups of its own.</summary>
+    private static bool IsAutoTarget(Entity ent)
+    {
+        if (!ent.HasRenderGroups || ent.DrawGroups == null)
+            return false;
+
+        // Inherits its collision's groups (the same arrays)
+        if (!string.IsNullOrEmpty(ent.RenderGroupRefName))
+            return false;
+
+        // Not drawn as map geometry, or with groups of their own meaning
+        return !EntityHelper.IsPartConnectCollision(ent)
+            && !EntityHelper.IsPartNavmesh(ent)
+            && !EntityHelper.IsPartPlayer(ent)
+            && !EntityHelper.IsPartDummyEnemy(ent)
+            && !EntityHelper.IsPartDummyAsset(ent);
+    }
+
+    /// <summary>A fall protection mesh (an invisible wall): it mustn't block sight.</summary>
+    private static bool IsFallMesh(FirstPersonMesh mesh)
+    {
+        if (mesh.Kind != FirstPersonMeshKind.Map || string.IsNullOrEmpty(mesh.Source))
+            return false;
+
+        var name = mesh.Source.Substring(mesh.Source.LastIndexOf('|') + 1);
+        return name.StartsWith("f", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>Takes the snapshot on the main thread and starts the job.</summary>
+    private void RunAutoAssign(FirstPersonCollisionSet collision)
+    {
+        var floors = new Dictionary<(string, string), FirstPersonTriangleTree>();
+        var occluders = new List<FirstPersonTriangleTree>();
+
+        foreach (var mesh in collision.Meshes)
+        {
+            if (IsFallMesh(mesh))
+                continue;
+
+            occluders.Add(mesh.Tree);
+
+            if (mesh.Kind == FirstPersonMeshKind.Map)
+                floors.TryAdd((mesh.MapId, mesh.PartName), mesh.Tree);
+        }
+
+        var targets = new List<DisplayGroupAutoAssign.Target>();
+
+        foreach (var entry in Project.Handler.MapData.PrimaryBank.Maps)
+        {
+            var container = entry.Value.MapContainer;
+            if (container?.OwnerView != View)
+                continue;
+
+            var mapId = entry.Key.Filename;
+            bool inScope = _autoMap == null || string.Equals(_autoMap, mapId, StringComparison.OrdinalIgnoreCase);
+
+            foreach (Entity ent in container.Objects)
+            {
+                if (!IsAutoTarget(ent))
+                    continue;
+
+                bool isCollision = EntityHelper.IsPartCollision(ent);
+                var display = isCollision ? ent.DisplayGroups : null;
+                var bounds = DisplayGroupNeighbours.BoundsOf(ent);
+
+                targets.Add(new DisplayGroupAutoAssign.Target
+                {
+                    Owner = ent,
+                    Name = ent.Name,
+                    MapId = mapId,
+                    Min = bounds.Min,
+                    Max = bounds.Max,
+                    IsCollision = isCollision,
+                    InScope = inScope,
+                    Draw = ent.DrawGroups,
+                    Display = display,
+                    DrawCopy = (uint[])ent.DrawGroups.Clone(),
+                    DisplayCopy = (uint[])display?.Clone(),
+                    Floor = isCollision ? floors.GetValueOrDefault((mapId, ent.Name)) : null
+                });
+            }
+        }
+
+        if (!targets.Any(t => t.InScope))
+        {
+            _autoState = AutoAssignState.Idle;
+            _autoResult = new List<string> { LOC.Get("MAP_DisplayGroups_Auto_Error_No_Targets") };
+            return;
+        }
+
+        var settings = new DisplayGroupAutoSettings
+        {
+            Mode = _autoSettings.Mode,
+            MaxSamples = _autoSettings.MaxSamples,
+            EyeHeight = _autoSettings.EyeHeight,
+            MaxDistance = _autoSettings.MaxDistance
+        };
+
+        int words = _dispGroupCount;
+        var cancel = new CancellationTokenSource();
+        var progress = new DisplayGroupAutoAssign.Progress();
+
+        _autoCancel = cancel;
+        _autoProgress = progress;
+        _autoTask = Task.Run(() => DisplayGroupAutoAssign.Compute(targets, occluders, words, settings, progress, cancel.Token));
+        _autoState = AutoAssignState.Running;
+    }
+
+    /// <summary>Applies a finished job's groups as one undo step, and writes the summary.</summary>
+    private void FinishAutoAssign()
+    {
+        var task = _autoTask;
+        _autoTask = null;
+        _autoCancel?.Dispose();
+        _autoCancel = null;
+        _autoState = AutoAssignState.Idle;
+
+        if (task.IsCanceled || task.Exception?.GetBaseException() is OperationCanceledException)
+        {
+            _autoResult = new List<string> { LOC.Get("MAP_DisplayGroups_Auto_Result_Cancelled") };
+            return;
+        }
+
+        if (task.IsFaulted)
+        {
+            Smithbox.LogError<DisplayGroupTool>(LOC.Get("MAP_DisplayGroups_Auto_Result_Failed"), task.Exception?.GetBaseException());
+            _autoResult = new List<string> { LOC.Get("MAP_DisplayGroups_Auto_Result_Failed") };
+            return;
+        }
+
+        var result = task.Result;
+        var changes = new List<DisplayGroupEditAction.Change>();
+
+        foreach (var a in result.Assignments)
+        {
+            // Deleted, or given other arrays, while the job ran
+            if (a.Target.Owner is not Entity ent || ent.Container == null || ent.DrawGroups != a.Target.Draw)
+                continue;
+
+            if (a.Draw != null)
+                AddChange(changes, a.Target.Draw, a.Draw, ent);
+
+            if (a.Display != null && a.Target.Display != null)
+                AddChange(changes, a.Target.Display, a.Display, ent);
+        }
+
+        var lines = new List<string>();
+
+        if (_autoSettings.Mode == DisplayGroupAutoMode.Rebuild)
+        {
+            lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Rebuild"), result.Samplers, result.Groups));
+            if (result.Merged > 0)
+                lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Merged"), result.Merged));
+        }
+        else
+        {
+            lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Fill"), result.Samplers));
+            if (result.NewCollisions > 0)
+                lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_New_Collisions"), result.NewCollisions, result.Groups));
+        }
+
+        lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Grouped"), result.Grouped));
+
+        if (result.Unseen > 0)
+            lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Unseen"), result.Unseen));
+
+        if (result.NoFloor > 0)
+            lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_No_Floor"), result.NoFloor));
+
+        lines.Add(changes.Any()
+            ? string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Changes"), changes.Count, $"{(DateTime.UtcNow - _autoStarted).TotalSeconds:0.#}")
+            : LOC.Get("MAP_DisplayGroups_Auto_Result_Unchanged"));
+
+        _autoResult = lines;
+
+        if (changes.Any())
+            View.ViewportActionManager.ExecuteAction(new DisplayGroupEditAction(changes, AfterGroupEdit));
     }
 
     #endregion
