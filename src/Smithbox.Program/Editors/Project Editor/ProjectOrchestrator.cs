@@ -45,10 +45,13 @@ public class ProjectOrchestrator : IDisposable
 
     private bool InitExistingProjects = false;
 
+    // Set on the main thread once the stored projects are in Projects
+    private bool _existingProjectsAdded = false;
+
     /// <summary>
     /// Whether the stored projects have been read into <see cref="Projects"/>, which happens on the first frames.
     /// </summary>
-    public bool ExistingProjectsRead => InitExistingProjects;
+    public bool ExistingProjectsRead => _existingProjectsAdded;
 
     // Top-Level Editors
     public ProjectScreen ProjectEditor;
@@ -296,13 +299,17 @@ public class ProjectOrchestrator : IDisposable
         catch (Exception e)
         {
             Smithbox.LogError(this, "Failed to load the existing projects.", LogPriority.High, e);
+
+            RunOnMainThread(() => _existingProjectsAdded = true);
         }
     }
 
     private async Task LoadExistingProjectsCore()
     {
-        // Read all the stored project jsons and create an existing Project dict
+        // Read all the stored project jsons. The awaits below resume on the thread pool, so the entries are
+        // collected here and added to Projects on the main thread, which the UI reads every frame.
         var projectJsonList = GetStoredProjectJsonList();
+        var readProjects = new List<ProjectEntry>();
 
         for (int i = 0; i < projectJsonList.Count; i++)
         {
@@ -326,7 +333,7 @@ public class ProjectOrchestrator : IDisposable
                         var newProject = new ProjectEntry();
                         newProject.Descriptor = curProjectDescriptor;
 
-                        Projects.Add(newProject);
+                        readProjects.Add(newProject);
                     }
                 }
                 catch (Exception e)
@@ -336,21 +343,24 @@ public class ProjectOrchestrator : IDisposable
             }
         }
 
-        // A render snapshot run loads its own projects
-        if (CFG.Current.Project.Project_Enable_Auto_Load && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active)
+        RunOnMainThread(() =>
         {
-            // Auto-load marks a single project (SetAsAutoLoad clears the others), so the first marked is used. A
-            // snapshot is iterated, as the user can add projects while this one loads.
-            var projectEntry = Projects.ToList().FirstOrDefault(e => e.Descriptor.AutoSelect);
+            Projects.AddRange(readProjects);
+            _existingProjectsAdded = true;
 
-            if (projectEntry != null && !IsProjectLoading)
+            // A render snapshot run loads its own projects
+            if (CFG.Current.Project.Project_Enable_Auto_Load && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active)
             {
-                // StartupProject selects it, which also points the Project Editor at it
-                await StartupProject(projectEntry);
-            }
-        }
+                // Auto-load marks a single project (SetAsAutoLoad clears the others), so the first marked is used
+                var projectEntry = readProjects.FirstOrDefault(e => e.Descriptor.AutoSelect);
 
-        return;
+                if (projectEntry != null && !IsProjectLoading)
+                {
+                    // StartupProject selects it, which also points the Project Editor at it
+                    _ = StartupProject(projectEntry);
+                }
+            }
+        });
     }
 
     public ProjectEntry CreateProject(ProjectDescriptor newProjectDescriptor)

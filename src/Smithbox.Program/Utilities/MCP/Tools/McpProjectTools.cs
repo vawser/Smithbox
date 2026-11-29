@@ -38,6 +38,7 @@ public static class McpProjectTools
 
             var paramsLoaded = !loading && handler?.ParamEditor != null && handler.ParamData?.PrimaryBank?.Params?.Count > 0;
             var textLoaded = !loading && handler?.TextEditor != null && handler.TextData?.PrimaryBank != null;
+            var mapsLoaded = !loading && handler?.MapEditor != null && handler.MapData?.PrimaryBank != null;
 
             return ToJson(new
             {
@@ -52,12 +53,14 @@ public static class McpProjectTools
                 editors = new
                 {
                     @params = paramsLoaded,
-                    text = textLoaded
+                    text = textLoaded,
+                    maps = mapsLoaded
                 },
                 unsaved = new
                 {
                     @params = paramsLoaded ? handler.ParamEditor.GetUnsavedFiles() : new List<string>(),
-                    text = textLoaded ? handler.TextEditor.GetUnsavedFiles() : new List<string>()
+                    text = textLoaded ? handler.TextEditor.GetUnsavedFiles() : new List<string>(),
+                    maps = mapsLoaded ? handler.MapEditor.GetUnsavedFiles() : new List<string>()
                 },
                 allowEdits = CFG.Current.Program.Mcp_Allow_Edits,
                 allowSaving = CFG.Current.Program.Mcp_Allow_Saving
@@ -66,22 +69,37 @@ public static class McpProjectTools
     }
 
     [McpServerTool(Name = "undo", Title = "Undo the last edit", Destructive = true, OpenWorld = false)]
-    [Description("Undoes the last action in the Param Editor or the Text Editor (whoever made it: the assistant or the user). " +
-                 "Returns the name of the action that was undone.")]
+    [Description("Undoes the last action in the Param Editor, the Text Editor or the Map Editor (whoever made it: the " +
+                 "assistant or the user). Returns the name of the action that was undone.")]
     public static Task<string> Undo(
-        [Description("Which editor: 'params' or 'text'.")] string editor,
+        [Description("Which editor: 'params', 'text' or 'map'.")] string editor,
         CancellationToken cancellationToken)
     {
         return McpMainThread.Run(() =>
         {
             RequireEditsAllowed();
             var project = RequireProject();
+            var which = editor?.Trim().ToLowerInvariant();
 
-            Editors.Common.ActionManager actions = editor?.Trim().ToLowerInvariant() switch
+            // The Map Editor keeps its own (viewport) action history
+            if (which is "map" or "maps")
+            {
+                var mapActions = McpMapTools.RequireMapEditor(project).View.ViewportActionManager;
+
+                if (!mapActions.CanUndo())
+                    throw Error("There is nothing to undo in the Map Editor.");
+
+                var mapName = Editors.MapEditor.MapHistory.Describe(mapActions.PeekUndoAction());
+                mapActions.UndoAction();
+
+                return ToJson(new { undone = mapName ?? "(unnamed action)" });
+            }
+
+            Editors.Common.ActionManager actions = which switch
             {
                 "params" or "param" => RequireParamEditor(project).ActionManager,
                 "text" => RequireTextEditor(project).ViewHandler.ActiveView.ActionManager,
-                _ => throw Error("editor must be 'params' or 'text'.")
+                _ => throw Error("editor must be 'params', 'text' or 'map'.")
             };
 
             if (!actions.CanUndo())
@@ -95,22 +113,29 @@ public static class McpProjectTools
     }
 
     [McpServerTool(Name = "save", Title = "Save the project", Destructive = true, OpenWorld = false)]
-    [Description("Writes the unsaved param and/or text changes to the project folder, as Save does in Smithbox. " +
-                 "Only use when the user wants the changes saved.")]
+    [Description("Writes the unsaved param, text and/or map changes to the project folder, as Save does in Smithbox. " +
+                 "Map saves run Smithbox's Save Check first, which can stop the save. Only use when the user wants the " +
+                 "changes saved.")]
     public static async Task<string> Save(
-        [Description("What to save: 'params', 'text' or 'all'.")] string target,
+        [Description("What to save: 'params', 'text', 'maps' or 'all' (every editor the project uses).")] string target,
         CancellationToken cancellationToken)
     {
         var which = target?.Trim().ToLowerInvariant();
 
-        if (which is not ("params" or "param" or "text" or "all"))
-            throw Error("target must be 'params', 'text' or 'all'.");
+        if (which is not ("params" or "param" or "text" or "maps" or "map" or "all"))
+            throw Error("target must be 'params', 'text', 'maps' or 'all'.");
 
-        var saveParams = which is "params" or "param" or "all";
-        var saveText = which is "text" or "all";
+        // 'all' covers the editors this project has; naming one it doesn't have is an error (from its Require)
+        var handler = await McpMainThread.Run(() => RequireProject().Handler, cancellationToken);
+        var all = which == "all";
+
+        var saveParams = which is "params" or "param" || (all && handler?.ParamEditor != null);
+        var saveText = which is "text" || (all && handler?.TextEditor != null);
+        var saveMaps = which is "maps" or "map" || (all && handler?.MapEditor != null);
 
         string paramResult = null;
         string textResult = null;
+        string mapResult = null;
 
         if (saveParams)
         {
@@ -150,6 +175,28 @@ public static class McpProjectTools
             }, cancellationToken);
         }
 
-        return ToJson(new { @params = paramResult, text = textResult });
+        if (saveMaps)
+        {
+            mapResult = await McpMainThread.Run(() =>
+            {
+                RequireSavingAllowed();
+                var (editor, _) = McpMapTools.RequireMapEditor(RequireProject());
+
+                var unsaved = editor.GetUnsavedFiles();
+                if (unsaved.Count == 0)
+                    return "No unsaved map changes.";
+
+                // The same save as the menu: the Save Check runs and may stop it (and open its window)
+                editor.Save();
+
+                var left = editor.GetUnsavedFiles();
+                return left.Count == 0
+                    ? $"Saved {unsaved.Count} map file(s)."
+                    : $"Not saved: {string.Join(", ", left)}. Smithbox's Save Check may have found problems (shown in its " +
+                      "Save Check window), or the save failed (see the Smithbox log).";
+            }, cancellationToken);
+        }
+
+        return ToJson(new { @params = paramResult, text = textResult, maps = mapResult });
     }
 }

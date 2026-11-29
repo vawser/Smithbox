@@ -178,15 +178,18 @@ public class MapLightCollector
         // The parts by name, as the events hold their part: the MSB stores the part's index, read back as its name
         Dictionary<string, Entity> partsByName = null;
 
+        // One copy, as the list is rebuilt on each read. The light holds its region's index in the saved order.
+        var regions = map.Regions;
+
         foreach (var entity in map.Events)
         {
             if (entity is not MsbEntity eventEntity || eventEntity.WrappedObject is not MSBD.Event.Light light)
                 continue;
 
-            if (light.PointLightID < 0 || light.PointLightID >= map.Regions.Count || light.PointLightBankID < 0)
+            if (light.PointLightID < 0 || light.PointLightID >= regions.Count || light.PointLightBankID < 0)
                 continue;
 
-            if (map.Regions[light.PointLightID] is not MsbEntity region || !region.EditorVisible)
+            if (regions[light.PointLightID] is not MsbEntity region || !region.EditorVisible)
                 continue;
 
             // A light goes with its candlestick or torch: hidden while its part is hidden in the editor

@@ -29,15 +29,18 @@ public static class McpTools
     {
         typeof(McpProjectTools),
         typeof(McpParamTools),
-        typeof(McpTextTools)
+        typeof(McpTextTools),
+        typeof(McpMapTools)
     };
 
     public const string ServerInstructions =
         "Smithbox is an editor for FromSoftware game data (Demon's Souls to Elden Ring and Armored Core VI). " +
-        "These tools work on the project open in Smithbox: its params (game data tables: rows with an ID and named fields) " +
-        "and its text (FMG files: entries with an ID and a string). " +
+        "These tools work on the project open in Smithbox: its params (game data tables: rows with an ID and named fields), " +
+        "its text (FMG files: entries with an ID and a string), and its maps (MSB files: parts such as enemies and assets, " +
+        "regions and events, each with a unique name in its map). " +
         "Start with get_status. Before reading or editing a param, call describe_param to learn its fields, types, enums " +
-        "and references. Values are passed and returned as strings. " +
+        "and references. A map must be loaded (load_map) before its objects can be read or edited; get_map_entity shows " +
+        "an object's fields. Values are passed and returned as strings. " +
         "Edits show in Smithbox as normal unsaved changes and can be undone (the undo tool, or Ctrl+Z in Smithbox). " +
         "Nothing reaches the project files until save is called. For changes to many rows, prefer run_mass_edit " +
         "(see get_mass_edit_help) over many set_fields calls.";

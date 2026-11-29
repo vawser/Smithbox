@@ -120,10 +120,12 @@ public class EntityRenameAction
 
             List<MapObjectNameInfo> partNames = GetNameListInfo(mapid, "Part");
 
-            // Parts
-            for (int i = 0; i < loadedMap.Parts.Count; i++)
+            // Parts (one copy: the list is rebuilt on each read)
+            var parts = loadedMap.Parts;
+
+            for (int i = 0; i < parts.Count; i++)
             {
-                var ent = loadedMap.Parts[i];
+                var ent = parts[i];
 
                 var name = partNames.Where(e => e.Index == i).FirstOrDefault();
 
@@ -148,9 +150,11 @@ public class EntityRenameAction
             List<MapObjectNameInfo> regionNames = GetNameListInfo(mapid, "Point");
 
             // Regions
-            for (int i = 0; i < loadedMap.Regions.Count; i++)
+            var regions = loadedMap.Regions;
+
+            for (int i = 0; i < regions.Count; i++)
             {
-                var ent = loadedMap.Regions[i];
+                var ent = regions[i];
 
                 var name = regionNames.Where(e => e.Index == i).FirstOrDefault();
 
@@ -175,9 +179,11 @@ public class EntityRenameAction
             List<MapObjectNameInfo> eventNames = GetNameListInfo(mapid, "Event");
 
             // Events
-            for (int i = 0; i < loadedMap.Events.Count; i++)
+            var events = loadedMap.Events;
+
+            for (int i = 0; i < events.Count; i++)
             {
-                var ent = loadedMap.Events[i];
+                var ent = events[i];
 
                 var name = eventNames.Where(e => e.Index == i).FirstOrDefault();
 

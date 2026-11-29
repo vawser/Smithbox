@@ -94,9 +94,32 @@ public class MapContainer : ObjectContainer
 
     public Entity MapOffsetNode { get; set; }
 
-    public List<Entity> Parts;
-    public List<Entity> Events;
-    public List<Entity> Regions;
+    /// <summary>
+    /// The MSB parts, regions and events of the map, in Objects order (the order they are saved in). Built from
+    /// Objects on each read, so objects added, duplicated or deleted after load are included: a stored list missed
+    /// them, as those actions only change Objects. Each read makes a new list, so take a local copy when reading
+    /// one more than once, and add or remove objects through Objects.
+    /// </summary>
+    public List<Entity> Parts => ObjectsOfType(MsbEntityType.Part);
+
+    /// <inheritdoc cref="Parts"/>
+    public List<Entity> Events => ObjectsOfType(MsbEntityType.Event);
+
+    /// <inheritdoc cref="Parts"/>
+    public List<Entity> Regions => ObjectsOfType(MsbEntityType.Region);
+
+    private List<Entity> ObjectsOfType(MsbEntityType type)
+    {
+        var result = new List<Entity>();
+
+        foreach (var obj in Objects)
+        {
+            if (obj is MsbEntity msbEntity && msbEntity.Type == type)
+                result.Add(obj);
+        }
+
+        return result;
+    }
 
     public List<Entity> Models;
     public List<Entity> Layers;
@@ -237,10 +260,6 @@ public class MapContainer : ObjectContainer
         LightProbeParents = new();
         FogVolumeParents = new();
 
-        Parts = new();
-        Events = new();
-        Regions = new();
-
         Models = new();
         Layers = new();
         Routes = new();
@@ -315,7 +334,6 @@ public class MapContainer : ObjectContainer
         {
             using var __partScope = Profiler.TracyZoneAuto();
             var n = new MsbEntity(View.Universe, this, p, MsbEntityType.Part);
-            Parts.Add(n);
             Objects.Add(n);
             RootObject.AddChild(n);
             __partScope.Dispose();
@@ -325,7 +343,6 @@ public class MapContainer : ObjectContainer
         {
             using var __regionScope = Profiler.TracyZoneAuto();
             var n = new MsbEntity(View.Universe, this, p, MsbEntityType.Region);
-            Regions.Add(n);
             Objects.Add(n);
             RootObject.AddChild(n);
             __regionScope.Dispose();
@@ -335,7 +352,6 @@ public class MapContainer : ObjectContainer
         {
             using var __eventScope = Profiler.TracyZoneAuto();
             var n = new MsbEntity(View.Universe, this, p, MsbEntityType.Event);
-            Events.Add(n);
 
             if (p is MSB2.Event.MapOffset mo1)
             {
