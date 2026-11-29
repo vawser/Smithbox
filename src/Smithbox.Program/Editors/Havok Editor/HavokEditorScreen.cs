@@ -364,6 +364,13 @@ public class HavokEditorScreen : EditorScreen
                 }
                 GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Search);
 
+                // Mass Edit
+                if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Mass_Edit")}##behaviorMassEditToolToggle"))
+                {
+                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Mass_Edit = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Mass_Edit;
+                }
+                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Mass_Edit);
+
                 // Templates
                 if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Templates")}##behaviorTemplatesToolToggle"))
                 {

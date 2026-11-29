@@ -12,6 +12,7 @@ public class HavokToolView
 
     // Behavior Editor only
     public HavokBehaviorSearchTool BehaviorSearch;
+    public HavokMassEditTool BehaviorMassEdit;
     public HavokBehaviorProblemsTool BehaviorProblems;
     public HavokBehaviorChangesTool BehaviorChanges;
     public HavokBehaviorMergeTool BehaviorMerge;
@@ -28,6 +29,7 @@ public class HavokToolView
 
         CharacterReloader = new(project);
         BehaviorSearch = new(view, project);
+        BehaviorMassEdit = new(view, project);
         BehaviorProblems = new(view, project);
         BehaviorChanges = new(view, project);
         BehaviorMerge = new(view, project);
@@ -48,6 +50,10 @@ public class HavokToolView
             // Search
             if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Search)
                 BehaviorSearch.OnToolWindow();
+
+            // Mass Edit
+            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Mass_Edit)
+                BehaviorMassEdit.OnToolWindow();
 
             // Actions
             if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates || CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment)

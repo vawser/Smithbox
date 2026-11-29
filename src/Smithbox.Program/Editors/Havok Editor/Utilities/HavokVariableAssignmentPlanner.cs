@@ -158,7 +158,7 @@ public static class HavokVariableAssignmentPlanner
         return results;
     }
 
-    private static bool MatchText(string value, string text, bool exact)
+    public static bool MatchText(string value, string text, bool exact)
     {
         if (value == null)
             return false;
@@ -190,7 +190,7 @@ public static class HavokVariableAssignmentPlanner
     /// <summary>
     /// The animations an object plays: a clip's own, or the clips of a selector
     /// </summary>
-    private static IEnumerable<string> GetAnimationNames(HavokBehaviorSymbols symbols, object obj)
+    public static IEnumerable<string> GetAnimationNames(HavokBehaviorSymbols symbols, object obj)
     {
         if (obj.GetType().Name == "hkbClipGenerator")
         {
@@ -211,7 +211,7 @@ public static class HavokVariableAssignmentPlanner
         }
     }
 
-    private static bool MatchCondition(object obj, HavokAssignCondition condition)
+    public static bool MatchCondition(object obj, HavokAssignCondition condition)
     {
         var fieldName = condition.Field.Trim();
 
@@ -275,7 +275,7 @@ public static class HavokVariableAssignmentPlanner
     /// <summary>
     /// A match's line: what it is, its animation, and its state machine
     /// </summary>
-    private static string Describe(HavokBehaviorSymbols symbols, object obj)
+    public static string Describe(HavokBehaviorSymbols symbols, object obj)
     {
         var name = HavokBehaviorSymbols.GetValue(obj, "m_name") as string ?? "";
         var typeName = obj.GetType().Name;

@@ -231,6 +231,7 @@ public sealed class InterfaceSettings : ICfgSection
 
     public bool Interface_BehaviorEditor_ToolWindow = true;
     public bool Interface_BehaviorEditor_Tool_Search = true;
+    public bool Interface_BehaviorEditor_Tool_Mass_Edit = true;
     public bool Interface_BehaviorEditor_Tool_Problems = true;
     public bool Interface_BehaviorEditor_Tool_Changes = true;
     public bool Interface_BehaviorEditor_Tool_Merge = true;
