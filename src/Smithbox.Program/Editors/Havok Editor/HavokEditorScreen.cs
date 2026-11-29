@@ -371,6 +371,13 @@ public class HavokEditorScreen : EditorScreen
                 }
                 GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates);
 
+                // Variable Assignment
+                if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Variable_Assignment")}##behaviorVariableAssignmentToolToggle"))
+                {
+                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment;
+                }
+                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment);
+
                 // Changes
                 if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Changes")}##behaviorChangesToolToggle"))
                 {

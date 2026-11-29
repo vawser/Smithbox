@@ -17,6 +17,7 @@ public class HavokToolView
     public HavokBehaviorMergeTool BehaviorMerge;
     public HavokBehaviorBookmarksTool BehaviorBookmarks;
     public HavokBehaviorTemplatesTool BehaviorTemplates;
+    public HavokVariableAssignmentTool VariableAssignment;
 
     private ToolSections Sections = new();
 
@@ -32,6 +33,7 @@ public class HavokToolView
         BehaviorMerge = new(view, project);
         BehaviorBookmarks = new(view, project);
         BehaviorTemplates = new(view, project);
+        VariableAssignment = new(view, project);
     }
 
     public void Draw()
@@ -48,12 +50,17 @@ public class HavokToolView
                 BehaviorSearch.OnToolWindow();
 
             // Actions
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates)
+            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates || CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment)
             {
                 ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Actions"));
 
                 // Templates
-                BehaviorTemplates.OnToolWindow();
+                if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates)
+                    BehaviorTemplates.OnToolWindow();
+
+                // Variable Assignment
+                if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment)
+                    VariableAssignment.OnToolWindow();
             }
 
             // Browse

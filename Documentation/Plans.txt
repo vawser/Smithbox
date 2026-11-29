@@ -13,7 +13,6 @@ Rendering Replication Plan.md
 
 - Port:
     - DS1R -> ER
-    - SDT -> ER
     - BB -> ER
     
 

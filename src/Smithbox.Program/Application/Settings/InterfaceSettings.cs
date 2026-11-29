@@ -236,6 +236,7 @@ public sealed class InterfaceSettings : ICfgSection
     public bool Interface_BehaviorEditor_Tool_Merge = true;
     public bool Interface_BehaviorEditor_Tool_Bookmarks = true;
     public bool Interface_BehaviorEditor_Tool_Templates = true;
+    public bool Interface_BehaviorEditor_Tool_Variable_Assignment = true;
 
     // Havok behaviors: the viewport that plays the behavior selection's clips on a character
     public bool Interface_BehaviorEditor_Viewport = true;
