@@ -137,8 +137,8 @@ public sealed class ErNrMapPort : MapPort
                     foreach (var m in flver.Materials)
                     {
                         var mtd = Materials.Port(m.MTD);
+                        Materials.PortTextures(m, m.MTD);
                         if (mtd != null) m.MTD = mtd;
-                        foreach (var t in m.Textures.Where(t => !string.IsNullOrEmpty(t.Path))) t.Path = Materials.TexturePath(t.Path);
                     }
                     foreach (var n in flver.Nodes) n.Name = n.Name?.Replace(sourceStem, newStem, StringComparison.OrdinalIgnoreCase);
                     Flvers.Convert(flver, Materials.ShaderOf, asset: false);

@@ -200,6 +200,30 @@ public sealed class ErNrMaterials
         return $"{dir}{name}.matxml";
     }
 
+    /// <summary>
+    /// A FLVER material's textures for the target, from its source MATBIN: each texture takes the path of the source
+    /// sampler of its slot (the FLVER texture's ParamName is the source sampler type), renamed by
+    /// <see cref="TexturePath"/>; a slot the MATBIN gives no texture keeps the FLVER's own path, renamed. DB_NT's
+    /// FLVERs often name the normal map in the albedo slot (an exporter leftover; the game draws the MATBIN's), so
+    /// copying the FLVER's paths drew normal maps as albedo. Call with the source MTD, before it is replaced.
+    /// </summary>
+    public void PortTextures(FLVER2.Material material, string sourceMtd)
+    {
+        Src.TryGetValue(Stem(sourceMtd), out var src);
+        var fixedPaths = 0;
+        foreach (var t in material.Textures)
+        {
+            var sampler = src?.Samplers.FirstOrDefault(s => s.Type == t.ParamName && !string.IsNullOrEmpty(s.Path));
+            if (sampler != null)
+            {
+                if (!Stem(sampler.Path).Equals(Stem(t.Path), StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(t.Path)) fixedPaths++;
+                t.Path = TexturePath(sampler.Path);
+            }
+            else if (!string.IsNullOrEmpty(t.Path)) t.Path = TexturePath(t.Path);
+        }
+        if (fixedPaths > 0) Note($"FLVER texture path differed from its {SourceGame.Name} MATBIN's: the MATBIN's used");
+    }
+
     /// <summary>The target shader of a ported MTD (for <see cref="ErNrFlver"/>), or null.</summary>
     public string ShaderOf(string mtd) => Matbins.TryGetValue(Stem(mtd), out var m) ? m.Shader : null;
 
