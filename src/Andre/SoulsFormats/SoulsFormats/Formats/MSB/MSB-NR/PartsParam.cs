@@ -1571,13 +1571,14 @@ namespace SoulsFormats
                 private protected override void DeepCopyTo(Part part)
                 {
                     var enemy = (EnemyBase)part;
-                    enemy.EntityData = EntityData.DeepCopy();
-                    enemy.DisplayData = DisplayData.DeepCopy();
-                    enemy.GparamData = GparamData.DeepCopy();
-                    enemy.Unk88Data = Unk88Data.DeepCopy();
-                    enemy.TileData = TileData.DeepCopy();
-                    enemy.UnkA8Data = UnkA8Data.DeepCopy();
-                    enemy.Unk78Data = Unk78Data.DeepCopy();
+                    // A DummyEnemy has no UnkA8 (scenario placement) block, so the optional blocks are copied when present
+                    enemy.EntityData = EntityData?.DeepCopy();
+                    enemy.DisplayData = DisplayData?.DeepCopy();
+                    enemy.GparamData = GparamData?.DeepCopy();
+                    enemy.Unk88Data = Unk88Data?.DeepCopy();
+                    enemy.TileData = TileData?.DeepCopy();
+                    enemy.UnkA8Data = UnkA8Data?.DeepCopy();
+                    enemy.Unk78Data = Unk78Data?.DeepCopy();
                     enemy.CondemnedSpEffectSetParamIds = (int[])CondemnedSpEffectSetParamIds.Clone();
                     enemy.SpEffectSetParamIds = (int[])SpEffectSetParamIds.Clone();
                 }

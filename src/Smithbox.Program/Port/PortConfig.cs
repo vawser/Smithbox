@@ -291,6 +291,12 @@ public sealed class PortManifest
     /// the DS3 map); "asset|{ds3 object model}" -> ER asset name; "{targetMap}|envbox" -> the EnvMap box's name.
     /// </summary>|{ds3 model}" -> ER model number (map pieces m, collisions h).</summary>
     public Dictionary<string, string> Models { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// What Clear Target removed from a target map's vanilla content, so a later port with it off can put it back:
+    /// "{targetMap}|parts" and "{targetMap}|events" -> names (MapPort.RestoreCleared).
+    /// </summary>
+    public Dictionary<string, List<string>> Cleared { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 }
 
 /// <summary>
@@ -353,6 +359,7 @@ public static class PortRoles
 [JsonSerializable(typeof(PortConfig))]
 [JsonSerializable(typeof(HitMaterialConfig))]
 [JsonSerializable(typeof(PortManifest))]
+[JsonSerializable(typeof(NrLayoutConfig))]
 internal partial class PortJsonContext : JsonSerializerContext
 {
 }

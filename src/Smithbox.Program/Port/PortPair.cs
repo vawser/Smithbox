@@ -1,0 +1,76 @@
+using StudioCore.Application;
+
+namespace StudioCore.Port;
+
+/// <summary>
+/// A source game and the game it is ported into (Game Port.md; ER to NR Map Port Plan.md P1). The Map Editor's Port Map
+/// tool picks the pair from the loaded project's type, which is the target. Each pair has its own port
+/// (<see cref="MapPort.Create"/>), asset folder, manifest and reports.
+/// </summary>
+public sealed class PortPair
+{
+    /// <summary>"DS3_ER": names the asset folder, the manifest (.smithbox/port/{Id}.json) and the reports.</summary>
+    public string Id { get; private init; }
+    public ProjectType Source { get; private init; }
+    public ProjectType Target { get; private init; }
+
+    /// <summary>The files the port reads from its asset folder; a missing one stops the port.</summary>
+    public IReadOnlyList<string> RequiredAssets { get; private init; } = [];
+
+    /// <summary>
+    /// Whether the port is built. A pair that isn't stays out of the tool, so a project of its target type doesn't
+    /// show the Port Map tool yet.
+    /// </summary>
+    public bool Ready { get; private init; }
+
+    /// <summary>
+    /// The options only this pair's port reads: the light-blocking shell (an ER catacomb's, ER target only) and
+    /// "breakables keep breaking" (DS3 objects, which can be ported static).
+    /// </summary>
+    public bool HasLightShell { get; private init; }
+    public bool HasBreakablesOption { get; private init; }
+
+    /// <summary>
+    /// Appended to the keys of option texts that differ by pair (PORT_Objects, PORT_Collision_TT...): "" for the
+    /// first pair's texts, "_ER_NR" for ER -> NR.
+    /// </summary>
+    public string KeySuffix { get; private init; } = "";
+
+    /// <summary>Localization keys: the tool's description, and the source map combo's label.</summary>
+    public string DescriptionKey { get; private init; }
+    public string SourceMapKey { get; private init; }
+
+    /// <summary>Assets/Game Port/{Id}, beside the executable.</summary>
+    public string AssetFolder => Path.Combine(AppContext.BaseDirectory, "Assets", "Game Port", Id);
+
+    public static readonly PortPair Ds3ToEr = new()
+    {
+        Id = "DS3_ER",
+        Source = ProjectType.DS3,
+        Target = ProjectType.ER,
+        RequiredAssets = ["Materials.json", "HitMaterials.json"],
+        Ready = true,
+        HasLightShell = true,
+        HasBreakablesOption = true,
+        DescriptionKey = "MAP_Port_Description",
+        SourceMapKey = "PORT_DS3_Map"
+    };
+
+    /// <summary>ER to NR Map Port Plan.md (<see cref="ErNrMapPort"/>).</summary>
+    public static readonly PortPair ErToNr = new()
+    {
+        Id = "ER_NR",
+        Source = ProjectType.ER,
+        Target = ProjectType.NR,
+        RequiredAssets = ["Layouts.json", "HitMaterials.json"],
+        Ready = true,
+        KeySuffix = "_ER_NR",
+        DescriptionKey = "MAP_Port_Description_ER_NR",
+        SourceMapKey = "PORT_ER_Map"
+    };
+
+    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr];
+
+    /// <summary>The built pair that ports into this project type, or null.</summary>
+    public static PortPair ForTarget(ProjectType target) => All.FirstOrDefault(p => p.Ready && p.Target == target);
+}

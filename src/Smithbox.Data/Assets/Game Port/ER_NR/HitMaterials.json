@@ -1,0 +1,9 @@
+{
+  "Notes": "ER surfaces NR\u0027s HitMtrlParam lacks, each mapped to the most similar ER row NR has (ErNrPortSurvey hitmtrl, 2026-11-29). Rows 0-49 are in both (46 of 48 byte-equal), so the other surfaces keep their ID.",
+  "Remap": {
+    "60": 23,
+    "61": 46,
+    "62": 7
+  },
+  "NeedsNewRow": {}
+}

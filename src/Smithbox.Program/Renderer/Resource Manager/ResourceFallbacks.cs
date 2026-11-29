@@ -173,7 +173,6 @@ internal static class ResourceFallbacks
             {
                 ruleMatched |= AddRuleContainer(project, pool, ruleNames, ruleTried, $"aet/{name.Substring(0, 10)}/tex", name);
             }
-
             // Character textures whose container is named after a different character than the model
             // e.g. the chrbnd is c2025 but the texbnd is c2029
             if (CFG.Current.MapEditor.MapEditor_TextureLoad_Characters)

@@ -369,7 +369,6 @@ public class FlverResource : IResource, IDisposable
         // Textures are found by name, in the same pool as this model. A character texture with a larger copy in another
         // character's container (BB c1020's in c4110's, as c4110_c1020_*) is drawn with the copy (TextureUpgrades)
         string textureName = TextureUpgrades.Resolve(curProject, ResourceName.Normalize(path));
-
         // TEMPORARY BB texture diagnostics (BbTextureDiag)
         if (dest.DiagTag != null)
         {

@@ -14,9 +14,10 @@ using System.Threading.Tasks;
 namespace StudioCore.Editors.MapEditor;
 
 /// <summary>
-/// The Map Editor's Port tool: the map port (<see cref="MapPort"/>) with the loaded project as the output,
-/// so only the source (DS3) project is picked. A target map loaded in the editor is unloaded before the port writes
-/// its files, as saving it afterwards would overwrite the ported MSB.
+/// The Map Editor's Port Map tool: the map port (<see cref="MapPort"/>) with the loaded project as the output, so only
+/// the source project is picked. The loaded project's type picks the pair (<see cref="PortPair.ForTarget"/>), and so
+/// the source game. A target map loaded in the editor is unloaded before the port writes its files, as saving it
+/// afterwards would overwrite the ported MSB.
 /// </summary>
 public class MapPortTool
 {
@@ -56,8 +57,11 @@ public class MapPortTool
         Project = project;
     }
 
-    /// <summary>Only Elden Ring projects: the port writes DS3 maps into ER maps.</summary>
-    public bool CanUse() => Project.Descriptor.ProjectType is ProjectType.ER;
+    /// <summary>The built pair that ports into the loaded project's game (DS3 into ER), or null.</summary>
+    private PortPair Pair => PortPair.ForTarget(Project.Descriptor.ProjectType);
+
+    /// <summary>Only projects of a game a built pair ports into.</summary>
+    public bool CanUse() => Pair != null;
 
     private bool Running => PortTask is { IsCompleted: false };
 
@@ -85,11 +89,11 @@ public class MapPortTool
 
         FinishPort();
 
-        GUI.WrappedText(LOC.Get("MAP_Port_Description", Project.Descriptor.ProjectName));
+        GUI.WrappedText(LOC.Get(Pair.DescriptionKey, Project.Descriptor.ProjectName));
 
         // Source project
         GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("MAP_Port_Source_Header"), LOC.Get("MAP_Port_Source_Header_TT"));
+        GUI.SimpleHeader(LOC.Get("MAP_Port_Source_Header"), LOC.Get("MAP_Port_Source_Header_TT", Pair.Source));
 
         ImGui.BeginDisabled(Running);
         DisplaySourceProjects();
@@ -98,7 +102,7 @@ public class MapPortTool
         GUI.ConditionalMultiButtonInput("mapPortProjectActions",
             "mapPortRefresh", LOC.Get("PORT_Refresh_Projects"), LOC.Get("PORT_Refresh_Projects_TT"), ReadProjects, !Running);
 
-        var problems = PortChecks.Validate(Source, Project.Descriptor);
+        var problems = PortChecks.Validate(Pair, Source, Project.Descriptor);
         if (problems.Count > 0)
         {
             GUI.Spacer();
@@ -124,7 +128,7 @@ public class MapPortTool
 
         ImGui.BeginDisabled(Running);
 
-        MapCombo(LOC.Get("PORT_DS3_Map"), SourceMaps, ref SourceMap, "mapPortSourceMap", false);
+        MapCombo(LOC.Get(Pair.SourceMapKey), SourceMaps, ref SourceMap, "mapPortSourceMap", false);
         MapCombo(LOC.Get("PORT_Target_Map"), TargetMaps, ref TargetMap, "mapPortTargetMap", true);
 
         if (TargetMap != "" && IsLoaded(TargetMap))
@@ -145,17 +149,23 @@ public class MapPortTool
         ImGui.Checkbox($"{LOC.Get("PORT_Clear_Target")}##mapPortClear", ref ClearTarget);
         GUI.Tooltip(LOC.Get("PORT_Clear_Target_TT"));
         ImGui.Checkbox($"{LOC.Get("PORT_Collision")}##mapPortCollision", ref Collision);
-        GUI.Tooltip(LOC.Get("PORT_Collision_TT"));
-        ImGui.Checkbox($"{LOC.Get("PORT_Objects")}##mapPortObjects", ref Objects);
-        GUI.Tooltip(LOC.Get("PORT_Objects_TT"));
-        ImGui.BeginDisabled(!Objects);
-        ImGui.Indent();
-        ImGui.Checkbox($"{LOC.Get("PORT_Breakables")}##mapPortBreakables", ref Breakables);
-        GUI.Tooltip(LOC.Get("PORT_Breakables_TT"));
-        ImGui.Unindent();
-        ImGui.EndDisabled();
-        ImGui.Checkbox($"{LOC.Get("PORT_LightShell")}##mapPortLightShell", ref LightShell);
-        GUI.Tooltip(LOC.Get("PORT_LightShell_TT"));
+        GUI.Tooltip(LOC.Get("PORT_Collision_TT" + Pair.KeySuffix));
+        ImGui.Checkbox($"{LOC.Get("PORT_Objects" + Pair.KeySuffix)}##mapPortObjects", ref Objects);
+        GUI.Tooltip(LOC.Get("PORT_Objects_TT" + Pair.KeySuffix));
+        if (Pair.HasBreakablesOption)
+        {
+            ImGui.BeginDisabled(!Objects);
+            ImGui.Indent();
+            ImGui.Checkbox($"{LOC.Get("PORT_Breakables")}##mapPortBreakables", ref Breakables);
+            GUI.Tooltip(LOC.Get("PORT_Breakables_TT"));
+            ImGui.Unindent();
+            ImGui.EndDisabled();
+        }
+        if (Pair.HasLightShell)
+        {
+            ImGui.Checkbox($"{LOC.Get("PORT_LightShell")}##mapPortLightShell", ref LightShell);
+            GUI.Tooltip(LOC.Get("PORT_LightShell_TT"));
+        }
 
         ImGui.EndDisabled();
 
@@ -181,7 +191,7 @@ public class MapPortTool
     {
         if (SourceProjects.Count == 0)
         {
-            GUI.WrappedText(LOC.Get("PORT_No_Projects_Of_Type", ProjectType.DS3));
+            GUI.WrappedText(LOC.Get("PORT_No_Projects_Of_Type", Pair.Source));
             return;
         }
 
@@ -268,12 +278,13 @@ public class MapPortTool
     private void ReadProjects()
     {
         var projects = new List<ProjectDescriptor>();
+        var sourceType = Pair.Source;
         foreach (var file in ProjectOrchestrator.GetStoredProjectJsonList())
         {
             try
             {
                 var descriptor = JsonSerializer.Deserialize(File.ReadAllText(file), ProjectJsonSerializerContext.Default.ProjectDescriptor);
-                if (descriptor is { ProjectType: ProjectType.DS3 })
+                if (descriptor != null && descriptor.ProjectType == sourceType)
                     projects.Add(descriptor);
             }
             catch (Exception e)
@@ -343,21 +354,22 @@ public class MapPortTool
 
         var request = new PortRequest
         {
+            Pair = Pair,
             Input = Source,
             Output = Project.Descriptor,
-            Ds3Map = SourceMap,
+            SourceMap = SourceMap,
             TargetMap = TargetMap,
             Offset = Offset,
             ClearTarget = ClearTarget,
             Collision = Collision,
             Objects = Objects,
-            Breakables = Breakables,
-            LightShell = LightShell,
+            Breakables = Breakables || !Pair.HasBreakablesOption,
+            LightShell = LightShell && Pair.HasLightShell,
             // Read here, on the main thread: the port's thread never touches the Param Editor's params
             AssetParamGroups = Objects ? MapPortParams.AssetParamGroups(Project) : null
         };
 
-        Port = new MapPort();
+        Port = MapPort.Create(request.Pair);
         Cancel = new CancellationTokenSource();
         PortRegistered = false;
 
@@ -366,6 +378,51 @@ public class MapPortTool
         PortTask = Task.Run(() => port.Run(request, token));
 
         Smithbox.Log(this, LOC.Get("MAP_Port_Started", SourceMap, request.Input.ProjectName, TargetMap));
+    }
+
+    /// <summary>
+    /// The material bank (shared by the renderer and the Material Editor) reads its binders once, when the project
+    /// loads. A port rewrites the project's allmaterial, so until it's read again the renderer can't find the ported
+    /// MATBINs (their models draw untextured), and saving in the Material Editor would write the old binder back over
+    /// the port's. The binder is read again into a new wrapper, unless it has unsaved material edits, which a reload
+    /// would lose: then the user is told to save or discard them and port again. Loaded models keep their materials
+    /// until the map is loaded again.
+    /// </summary>
+    private void ReloadPortedMaterials()
+    {
+        var bank = Project.Handler.MaterialData?.PrimaryBank;
+        if (bank == null)
+            return;
+
+        const string path = "/material/allmaterial.matbinbnd.dcx";
+        var entry = bank.MATBINs.Keys.FirstOrDefault(e => string.Equals(e.Path, path, StringComparison.OrdinalIgnoreCase));
+        if (entry == null)
+            return;
+
+        if (bank.MATBINs.TryGetValue(entry, out var current) && current.IsDirty())
+        {
+            Port.Log.Warn(LOC.Get("MAP_Port_Materials_Dirty"));
+            Smithbox.LogWarning(this, LOC.Get("MAP_Port_Materials_Dirty"));
+            return;
+        }
+
+        var wrapper = new MaterialEditor.MATBINWrapper(Project, entry, bank.TargetFS);
+        Task.Run(async () =>
+        {
+            try
+            {
+                if (await wrapper.Load())
+                {
+                    bank.MATBINs[entry] = wrapper;
+                    bank.RebuildLookups();
+                    Smithbox.Log(this, LOC.Get("MAP_Port_Materials_Reloaded"));
+                }
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("MAP_Port_Materials_Reload_Failed"), e);
+            }
+        });
     }
 
     /// <summary>
@@ -406,6 +463,8 @@ public class MapPortTool
         {
             Smithbox.LogError(this, LOC.Get("MAP_Port_Register_Failed"), e);
         }
+
+        ReloadPortedMaterials();
 
         if (Port.Succeeded)
             Smithbox.Log(this, LOC.Get("MAP_Port_Finished_Log", TargetMap, added));
