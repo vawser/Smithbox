@@ -14,11 +14,42 @@ namespace StudioCore.Port;
 /// A whole DS3 map into an existing ER map (Game Port.md §1 Smithbox.Port, P1 and P1a): every map piece the DS3 MSB places,
 /// with its materials and textures, the h and l collision, and the MSB parts at their DS3 transforms plus the offset.
 /// Reads the input project, writes the output project's folder only. Runs on a background thread.
+/// Also runs the BB -> ER port (Game Port.md §4): Bloodborne has DS3's FLVER version, MTD names and hk2014 collision;
+/// what differs is read here (MSBB, loose map piece FLVERs, BB's Havok layouts) and in <see cref="PortTpf"/> (PS4
+/// textures) and <see cref="PortObjects"/> (BB's ObjectParam).
 /// </summary>
 public sealed class Ds3ErMapPort : MapPort
 {
     private PortConfig Config;
     private HitMaterialConfig HitConfig;
+
+    /// <summary>The source game, for the log: DS3 or BB.</summary>
+    private string Game => Request.Pair.Source.ToString();
+
+    /// <summary>The source game's hk2014 layouts (BB's are the PS4 ABI's).</summary>
+    private Havok.HavokProfile SourceHavok => Havok.HavokProfile.FromGame(Game) ?? Havok.HavokProfile.DS3;
+
+    /// <summary>
+    /// The source map's MSB as an MSB3. A BB map's MSBB becomes one holding just what the port reads (each map piece,
+    /// collision and object part's name, model and transform), so the stages below are the same for both games.
+    /// </summary>
+    private MSB3 ReadSourceMsb(string map)
+    {
+        var bytes = Input.Read($"/map/mapstudio/{map}.msb.dcx") ?? throw new InvalidOperationException($"{map}.msb.dcx not found in the {Game} project");
+        if (Request.Pair.Source != ProjectType.BB)
+            return MSB3.Read(bytes);
+
+        var bb = MSBB.Read(bytes);
+        var msb = new MSB3();
+        foreach (var p in bb.Parts.MapPieces)
+            msb.Parts.MapPieces.Add(new MSB3.Part.MapPiece { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
+        foreach (var p in bb.Parts.Collisions)
+            msb.Parts.Collisions.Add(new MSB3.Part.Collision { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
+        foreach (var p in bb.Parts.Objects)
+            msb.Parts.Objects.Add(new MSB3.Part.Object { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
+        Log.Line($"BB MSB: {bb.Parts.Enemies.Count} enemies, {bb.Parts.ConnectCollisions.Count} connect collisions, {bb.Regions.GetEntries().Count} regions and {bb.Events.GetEntries().Count} events not ported");
+        return msb;
+    }
 
     protected override void Execute(CancellationToken cancel)
     {
@@ -35,11 +66,15 @@ public sealed class Ds3ErMapPort : MapPort
         Log.Line($"{ds3Map} -> {target}, offset {Request.Offset}, clear {Request.ClearTarget}, collision {Request.Collision}, objects {Request.Objects}, breakables {Request.Breakables}");
         Log.Line($"Materials.json: {Config.Generated}; {Config.Rules.Count} rules, {Config.Shaders.Count} shaders");
 
-        var ds3Msb = MSB3.Read(Input.Read($"/map/mapstudio/{ds3Map}.msb.dcx"));
+        var ds3Msb = ReadSourceMsb(ds3Map);
         var targetMsbPath = $"/map/mapstudio/{target}.msb.dcx";
         var vanillaMsb = MSBE.Read(Output.ReadVanilla(targetMsbPath) ?? Output.Read(targetMsbPath));
         var msb = MSBE.Read(Output.Read(targetMsbPath));
-        Log.Line($"DS3 MSB: {ds3Msb.Parts.MapPieces.Count} map pieces of {ds3Msb.Parts.MapPieces.Select(p => p.ModelName).Distinct().Count()} models, {ds3Msb.Parts.Collisions.Count} collisions");
+        Log.Line($"{Game} MSB: {ds3Msb.Parts.MapPieces.Count} map pieces of {ds3Msb.Parts.MapPieces.Select(p => p.ModelName).Distinct().Count()} models, {ds3Msb.Parts.Collisions.Count} collisions");
+
+        // The folder the map's models are in (a BB map variant, m23_00_00_01, uses its base map's)
+        var modelMap = Input.ModelMapId(ds3Map) ?? ds3Map;
+        if (modelMap != ds3Map) Log.Line($"{ds3Map} has no folder of its own: its models are read from {modelMap}'s");
 
         // Map pieces
         Step("Map pieces", 0.02f);
@@ -60,13 +95,18 @@ public sealed class Ds3ErMapPort : MapPort
             Progress = 0.02f + 0.48f * done++ / Math.Max(1, models.Count);
             Stage = $"Map pieces ({done}/{models.Count})";
 
-            var ds3Path = $"/map/{ds3Map}/{ds3Map}_{model[1..]}.mapbnd.dcx";
-            var bytes = Input.Read(ds3Path);
-            if (bytes == null) { Log.Warn($"{model}: {ds3Path} not found"); continue; }
-
-            var bnd = BND4.Read(bytes);
-            var file = bnd.Files.FirstOrDefault(f => f.Name.EndsWith(".flver", StringComparison.OrdinalIgnoreCase));
-            if (file == null) { Log.Warn($"{model}: no FLVER in {ds3Path}"); continue; }
+            // DS3 binds a map piece's FLVER in a mapbnd; BB keeps it loose (mAA_BB_CC_DD_NNNNNN.flver.dcx)
+            var ds3Path = $"/map/{modelMap}/{modelMap}_{model[1..]}.mapbnd.dcx";
+            var loosePath = $"/map/{modelMap}/{modelMap}_{model[1..]}.flver.dcx";
+            BinderFile file;
+            if (Input.Read(ds3Path) is { } bytes)
+            {
+                file = BND4.Read(bytes).Files.FirstOrDefault(f => f.Name.EndsWith(".flver", StringComparison.OrdinalIgnoreCase));
+                if (file == null) { Log.Warn($"{model}: no FLVER in {ds3Path}"); continue; }
+            }
+            else if (Input.Read(loosePath) is { } loose)
+                file = new BinderFile(SoulsFormats.Binder.FileFlags.Flag1, 200, $"{modelMap}_{model[1..]}.flver", DCX.Is(loose) ? DCX.Decompress(loose).ToArray() : loose);
+            else { Log.Warn($"{model}: neither {ds3Path} nor {loosePath} found"); continue; }
 
             var number = ModelNumber(target, model, n => Output.Exists($"{Output.MapFolder(target)}{target}_{n}.mapbnd.dcx"), pieceNumbers.Values);
             pieceNumbers[model] = number;
@@ -116,7 +156,7 @@ public sealed class Ds3ErMapPort : MapPort
         var missing = pieces.Jobs.Values.SelectMany(j => new[] { j.Source, j.Spec }).Where(n => n != null && !pieces.Textures.ContainsKey(n)).Distinct().ToList();
         if (missing.Count > 0)
         {
-            Stage = "Textures (searching the other DS3 areas)";
+            Stage = $"Textures (searching the other {Game} areas)";
             var found = pieces.FindTextures(missing, ds3Map);
             Log.Line($"{missing.Count} textures not in {ds3Map[..3]}'s binders: {found} found in other areas");
         }
@@ -128,7 +168,7 @@ public sealed class Ds3ErMapPort : MapPort
         if (Request.Collision)
         {
             Step("Collision", 0.8f);
-            PortCollision(ds3Msb, ds3Map, target, collisionNumbers, cancel);
+            PortCollision(ds3Msb, modelMap, target, collisionNumbers, cancel);
         }
 
         // MSB
@@ -189,7 +229,7 @@ public sealed class Ds3ErMapPort : MapPort
             cancel.ThrowIfCancellationRequested();
             var ds3Bhd = $"/map/{ds3Map}/{type}{ds3Map[1..]}.hkxbhd";
             var erBhd = $"{Output.MapFolder(target)}{type}{target[1..]}.hkxbhd";
-            if (!Input.Exists(ds3Bhd)) { Log.Warn($"{type}: DS3 {ds3Bhd} not found"); continue; }
+            if (!Input.Exists(ds3Bhd)) { Log.Warn($"{type}: {Game} {ds3Bhd} not found"); continue; }
             if (!Output.Exists(erBhd)) { Log.Warn($"{type}: ER {erBhd} not found; {target} gets no {type} collision"); continue; }
 
             var ds3 = BXF4.Read(Input.Read(ds3Bhd), Input.Read(Path.ChangeExtension(ds3Bhd, ".hkxbdt")));
@@ -225,13 +265,24 @@ public sealed class Ds3ErMapPort : MapPort
 
                 try
                 {
-                    var doc = Havok.Files.HavokFile.Read(Bytes(ds3File), Havok.HavokProfile.DS3);
+                    var doc = Havok.Files.HavokFile.Read(Bytes(ds3File), SourceHavok);
                     var vertices = new List<Vector3>();
                     var materials = new List<uint>();
                     foreach (var body in CollisionGeometry.Bodies(doc.Objects))
                     {
-                        if (body.Shape is not IHavokCompressedMesh mesh) continue;
                         var transform = CollisionGeometry.BodyTransform(body);
+
+                        // A body that isn't a mesh (BB's h000020 in m21, an invisible wall, is a convex hull) as its
+                        // shape's triangles; such a shape has no surface per triangle, so it takes surface 0
+                        if (body.Shape is not IHavokCompressedMesh mesh)
+                        {
+                            var before = vertices.Count;
+                            CollisionGeometry.AppendTriangles(body.Shape, transform, vertices);
+                            materials.AddRange(Enumerable.Repeat(HitConfig.Map(0, out _), (vertices.Count - before) / 3));
+                            if (vertices.Count > before)
+                                Log.Line($"  {model} {type}: a {body.Shape?.GetType().Name} body, built from its {(vertices.Count - before) / 3} triangles");
+                            continue;
+                        }
                         var byKey = CollisionEditorShapes.GetMaterialsByKey(body.Shape);
                         var shift = 32 - mesh.BitsPerKey;
                         foreach (var (key, a, b, c) in CollisionGeometry.CompressedTriangles(mesh))
@@ -452,7 +503,7 @@ public sealed class Ds3ErMapPort : MapPort
 
         var path = $"/map/mapstudio/{target}.msb.dcx";
         Output.Write(path, msb.Write());
-        Log.Line($"MSB: {pieces} map piece parts, {collisions} collision parts, {assetParts} asset parts added, at the DS3 positions + {Request.Offset}");
+        Log.Line($"MSB: {pieces} map piece parts, {collisions} collision parts, {assetParts} asset parts added, at the {Game} positions + {Request.Offset}");
 
         // Read back
         var back = MSBE.Read(Output.Read(path));

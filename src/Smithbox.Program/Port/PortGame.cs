@@ -90,7 +90,19 @@ public sealed class PortGame : IDisposable
             && p.EndsWith(".mapbnd.dcx", StringComparison.OrdinalIgnoreCase)).OrderBy(p => p).ToList();
     }
 
-    public string MapFolder(string mapId) => Descriptor.ProjectType is ProjectType.DS3 or ProjectType.SDT or ProjectType.DB_NT ? $"/map/{mapId}/" : $"/map/{mapId[..3]}/{mapId}/";
+    public string MapFolder(string mapId) => Descriptor.ProjectType is ProjectType.DS3 or ProjectType.SDT or ProjectType.DB_NT or ProjectType.BB ? $"/map/{mapId}/" : $"/map/{mapId[..3]}/{mapId}/";
+
+    /// <summary>
+    /// The folder a map's models are in: its own, else its base map's (BB's m23_00_00_01 places the models of
+    /// m23_00_00_00 and has no folder of its own), or null when there is neither.
+    /// </summary>
+    public string ModelMapId(string mapId)
+    {
+        bool Has(string m) => Paths.Any(p => p.StartsWith(MapFolder(m), StringComparison.OrdinalIgnoreCase));
+        if (Has(mapId)) return mapId;
+        var baseMap = mapId[..^2] + "00";
+        return Has(baseMap) ? baseMap : null;
+    }
 
     /// <summary>The maps with an MSB, from map/mapstudio.</summary>
     public List<string> Maps() => Paths

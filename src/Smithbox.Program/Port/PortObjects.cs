@@ -71,13 +71,13 @@ public sealed class PortObjects
         Manifest = manifest;
         Log = log;
         Pieces = pieces;
-        Physics = new PortPhysics(output, hitConfig, log);
+        Physics = new PortPhysics(output, hitConfig, log, Havok.HavokProfile.FromGame(input.Descriptor.ProjectType.ToString()));
     }
 
     public void Run(MSB3 ds3Msb, CancellationToken cancel, Action<float> progress)
     {
         var parts = ds3Msb.Parts.Objects.GroupBy(o => o.ModelName, StringComparer.OrdinalIgnoreCase).OrderBy(g => g.Key).ToList();
-        Log.Line($"DS3 MSB: {ds3Msb.Parts.Objects.Count} objects of {parts.Count} models");
+        Log.Line($"{Input.Descriptor.ProjectType} MSB: {ds3Msb.Parts.Objects.Count} objects of {parts.Count} models");
 
         PickGroup();
         Log.Line($"AEG group {AegGroup:000}");
@@ -257,9 +257,14 @@ public sealed class PortObjects
     {
         if (Rows.Count == 0) return;
 
-        var ds3Reg = SFUtil.DecryptDS3Regulation(Input.Read("/Data0.bdt") ?? throw new InvalidOperationException("DS3 Data0.bdt not found"));
+        // DS3 keeps its params in the encrypted Data0.bdt, BB in gameparam.parambnd.dcx. Fields the source's ObjectParam
+        // doesn't have (BB has 25 of DS3's 72) are skipped below
+        var game = Input.Descriptor.ProjectType.ToString();
+        var gameparam = Input.Read("/param/gameparam/gameparam.parambnd.dcx");
+        var ds3Reg = gameparam != null ? BND4.Read(gameparam)
+            : SFUtil.DecryptDS3Regulation(Input.Read("/Data0.bdt") ?? throw new InvalidOperationException($"{game} Data0.bdt not found"));
         var ds3Param = Param.Read(ds3Reg.Files.First(f => f.Name.EndsWith("ObjectParam.param", StringComparison.OrdinalIgnoreCase)).Bytes);
-        ds3Param.ApplyParamdef(PARAMDEF.XmlDeserialize(Path.Combine(AppContext.BaseDirectory, "Assets", "PARAM", "DS3", "Defs", "ObjectParam.xml")));
+        ds3Param.ApplyParamdef(PARAMDEF.XmlDeserialize(Path.Combine(AppContext.BaseDirectory, "Assets", "PARAM", game, "Defs", "ObjectParam.xml")));
 
         var plan = new PortParamPlan { ParamName = AssetParamName };
         int values = 0, noDs3Row = 0;
@@ -268,7 +273,7 @@ public sealed class PortObjects
             var row = new PortParamRow
             {
                 Id = int.Parse(asset[3..6]) * 1000 + int.Parse(asset[7..10]),
-                Name = $"DS3 o{ds3Id:000000}",
+                Name = $"{game} o{ds3Id:000000}",
                 TemplateId = templateId
             };
 
@@ -286,7 +291,7 @@ public sealed class PortObjects
         }
 
         ParamPlan = plan;
-        Log.Line($"{AssetParamName}: {plan.Rows.Count} rows planned (templates {BreakableTemplateRow} breakable, {StaticTemplateRow} static), {values} DS3 ObjectParam values"
+        Log.Line($"{AssetParamName}: {plan.Rows.Count} rows planned (templates {BreakableTemplateRow} breakable, {StaticTemplateRow} static), {values} {game} ObjectParam values"
             + (noDs3Row > 0 ? $"; {noDs3Row} models have no ObjectParam row" : "")
             + ". Applied through the Param Editor when the port finishes.");
     }

@@ -176,7 +176,7 @@ public static class PortTextures
     private static string Suffix(string name) => name[(name.LastIndexOf('_') + 1)..].ToLowerInvariant();
 
     private static TPF.Texture Source(Dictionary<string, BinderFile> textures, string name) =>
-        name != null && textures.TryGetValue(name, out var f) ? TPF.Read(f.Bytes).Textures.FirstOrDefault() : null;
+        name != null && textures.TryGetValue(name, out var f) ? PortTpf.Read(f.Bytes).Textures.FirstOrDefault() : null;
 
     // ---- pixels -------------------------------------------------------------------------------------------------
 

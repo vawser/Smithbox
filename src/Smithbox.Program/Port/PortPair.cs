@@ -118,8 +118,28 @@ public sealed class PortPair
         SourceMapKey = "PORT_SDT_Map"
     };
 
-    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr, NrToEr, DbntToEr, SdtToEr];
+    /// <summary>
+    /// Game Port.md §4 (BB -> ER; <see cref="Ds3ErMapPort"/>): Bloodborne is the DS3 engine's predecessor (the same FLVER
+    /// version, MTD names and hk2014 collision), so the DS3 port runs it, reading MSBB, loose map piece FLVERs, PS4
+    /// textures (deswizzled, <see cref="PortTpf"/>) and BB's Havok layouts. Materials.json is DS3_ER's with BB's rules
+    /// first (BbErPortSurvey --gen).
+    /// </summary>
+    public static readonly PortPair BbToEr = new()
+    {
+        Id = "BB_ER",
+        Source = ProjectType.BB,
+        Target = ProjectType.ER,
+        RequiredAssets = ["Materials.json", "HitMaterials.json"],
+        Ready = true,
+        HasLightShell = true,
+        HasBreakablesOption = true,
+        KeySuffix = "_BB_ER",
+        DescriptionKey = "MAP_Port_Description_BB_ER",
+        SourceMapKey = "PORT_BB_Map"
+    };
 
-    /// <summary>The built pairs that port into this project type (ER: from DS3, NR, DB_NT and SDT), in <see cref="All"/>'s order.</summary>
+    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr, NrToEr, DbntToEr, SdtToEr, BbToEr];
+
+    /// <summary>The built pairs that port into this project type (ER: from DS3, NR, DB_NT, SDT and BB), in <see cref="All"/>'s order.</summary>
     public static IReadOnlyList<PortPair> ForTarget(ProjectType target) => All.Where(p => p.Ready && p.Target == target).ToList();
 }

@@ -28,11 +28,15 @@ public sealed class PortPhysics
     private readonly HitMaterialConfig HitConfig;
     private readonly PortLog Log;
 
+    /// <summary>The source game's hk2014 layouts: DS3's, or BB's (PS4 ABI)</summary>
+    private readonly Havok.HavokProfile SourceProfile;
+
     /// <summary>The pot's collision binder, the layout ported binders copy (names, IDs, flags).</summary>
     public BND4 BinderTemplate { get; }
 
-    public PortPhysics(PortGame output, HitMaterialConfig hitConfig, PortLog log)
+    public PortPhysics(PortGame output, HitMaterialConfig hitConfig, PortLog log, Havok.HavokProfile sourceProfile = null)
     {
+        SourceProfile = sourceProfile ?? Havok.HavokProfile.DS3;
         HitConfig = hitConfig;
         Log = log;
         BinderTemplate = BND4.Read(output.ReadVanilla(DynamicTemplateBinder) ?? throw new InvalidOperationException($"{DynamicTemplateBinder} not found in the ER game"));
@@ -53,7 +57,7 @@ public sealed class PortPhysics
     /// </summary>
     public byte[] Convert(byte[] ds3Hkx, Func<string, string> rename, string singleName, string label, PortObjectStats stats, List<Vector3> renderTriangles = null)
     {
-        var doc = Havok.Files.HavokFile.Read(ds3Hkx, Havok.HavokProfile.DS3);
+        var doc = Havok.Files.HavokFile.Read(ds3Hkx, SourceProfile);
         var system = doc.Objects.OfType<H14.hknpPhysicsSystemData>().FirstOrDefault();
         if (system == null) { Log.Warn($"{label}: no physics system"); return null; }
         var bodies = system.m_bodyCinfos.Where(b => b != null).ToList();

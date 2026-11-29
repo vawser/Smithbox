@@ -282,6 +282,8 @@ public sealed class PortPieces
     /// <summary>Adds the textures of an objbnd's own TPF (one single-texture TPF each, as the area binders hold them).</summary>
     public void AddTextures(TPF tpf)
     {
+        // A PS4 TPF (a BB objbnd's) as PC, before its textures are written out one per TPF
+        tpf = PortTpf.ToPc(tpf);
         foreach (var t in tpf.Textures)
         {
             if (Textures.ContainsKey(t.Name)) continue;
@@ -447,7 +449,7 @@ public sealed class PortPieces
 
         var ds3Ranked = PortRoles.Rank(mat.Textures.Select(t => t.ParamName));
         string Tex(string role, int rank) => mat.Textures.Zip(ds3Ranked).Where(x => x.Second.Role == role && x.Second.Rank == rank)
-            .Select(x => Leaf(x.First.Path)).FirstOrDefault(p => p.Length > 0);
+            .Select(x => Leaf(x.First.Path)).FirstOrDefault(IsTexture);
 
         var albedo = Tex("A", 0);
         var spec = Tex("M", 0);
@@ -474,7 +476,7 @@ public sealed class PortPieces
         {
             var sampler = new MATBIN.Sampler { Type = s.Type, Unk14 = new Vector2(s.Unk14[0], s.Unk14[1]) };
             var hit = mat.Textures.Select((t, i) => (t, i, r: ds3Ranked[i]))
-                .FirstOrDefault(x => !used.Contains(x.i) && x.r.Role == s.Role && x.r.Rank == s.Rank && Leaf(x.t.Path).Length > 0);
+                .FirstOrDefault(x => !used.Contains(x.i) && x.r.Role == s.Role && x.r.Rank == s.Rank && IsTexture(Leaf(x.t.Path)));
 
             if (hit.t != null)
             {
@@ -510,7 +512,7 @@ public sealed class PortPieces
         }
 
         for (int i = 0; i < mat.Textures.Count; i++)
-            if (!used.Contains(i) && Leaf(mat.Textures[i].Path).Length > 0)
+            if (!used.Contains(i) && IsTexture(Leaf(mat.Textures[i].Path)))
                 pm.Dropped.Add($"{ds3Ranked[i].Role}{ds3Ranked[i].Rank}");
 
         // One MATBIN per distinct result, its name kept across runs
@@ -558,6 +560,13 @@ public sealed class PortPieces
     }
 
     public static string Leaf(string path) => string.IsNullOrEmpty(path) ? "" : Path.GetFileNameWithoutExtension(path.Replace('\\', '/'));
+
+    /// <summary>
+    /// Whether a texture slot's leaf names a real texture: not empty, and not one of the engine's placeholders
+    /// (BB's SYSTEX_DummyNormal, SYSTEX_DummyBlendMask..., in /other/systex.tpf.dcx), which leave the ER sampler on
+    /// its own fallback texture.
+    /// </summary>
+    public static bool IsTexture(string leaf) => leaf.Length > 0 && !leaf.StartsWith("SYSTEX_Dummy", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>A DS3 texture name without its role suffix (one to three letters: _a, _n, _m, _em); a name ending in a number is kept whole.</summary>
     public static string TextureBase(string name) => Regex.Replace(name, "_[A-Za-z]{1,3}$", "");
@@ -626,7 +635,7 @@ public sealed class PortPieces
     internal static (Image<Rgba32> Image, bool Srgb) Decode(Dictionary<string, BinderFile> textures, string name)
     {
         if (name == null || !textures.TryGetValue(name, out var f)) return (null, false);
-        var tex = TPF.Read(f.Bytes).Textures.FirstOrDefault();
+        var tex = PortTpf.Read(f.Bytes).Textures.FirstOrDefault();
         if (tex == null) return (null, false);
         var dds = tex.Bytes.ToArray();
         // DX10 header: DXGI format at 128. sRGB: R8G8B8A8 29, BC1 72, BC2 75, BC3 78, B8G8R8A8 91, B8G8R8X8 93, BC7 99.
