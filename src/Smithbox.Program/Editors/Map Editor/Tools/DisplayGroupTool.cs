@@ -1475,6 +1475,10 @@ public class DisplayGroupTool
 
         ImGui.Checkbox($"{LOC.Get("MAP_DisplayGroups_Auto_Neighbours")}##displayGroupsAutoNeighbours", ref _autoSettings.IncludeNeighbours);
         GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Neighbours_TT"));
+
+        // Shared with First Person mode: both use its collision world, which is read again when this changes
+        ImGui.Checkbox($"{LOC.Get("MAP_DisplayGroups_Auto_Asset_Collision")}##displayGroupsAutoAssets", ref CFG.Current.MapEditor.MapEditor_FirstPerson_Assets);
+        GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Asset_Collision_TT"));
         ImGui.EndDisabled();
 
         // Run

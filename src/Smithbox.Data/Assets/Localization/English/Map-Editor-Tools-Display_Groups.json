@@ -52,6 +52,8 @@
     { "Key": "MAP_DisplayGroups_Auto_Distance", "Text": "View distance: {0} m" },
     { "Key": "MAP_DisplayGroups_Auto_Distance_None", "Text": "View distance: no limit" },
     { "Key": "MAP_DisplayGroups_Auto_Distance_TT", "Text": "Map objects farther than this from a collision aren't seen from it. 0 means no limit. A limit makes large maps much faster." },
+    { "Key": "MAP_DisplayGroups_Auto_Asset_Collision", "Text": "Assets block sight" },
+    { "Key": "MAP_DisplayGroups_Auto_Asset_Collision_TT", "Text": "Include the collision of assets (walls, doors, crates and other placed objects) as well as the map's own collision when testing what can be seen. Turn it off if assets are hiding things they shouldn't. This is the same setting as First Person mode's asset collision, so changing it here changes it there too, and the collision is read again on the next run." },
     { "Key": "MAP_DisplayGroups_Auto_Run", "Text": "Assign Groups" },
     { "Key": "MAP_DisplayGroups_Auto_Run_TT", "Text": "Read the collision of the loaded maps if needed, test what each collision can see, then apply the groups as one undo step. Keep this tool window open while it runs." },
     { "Key": "MAP_DisplayGroups_Auto_Cancel", "Text": "Cancel" },
