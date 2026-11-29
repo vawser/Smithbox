@@ -622,6 +622,9 @@ public class HavokCollisionBank
         }
 
         MapCollisions.Remove(mapId);
+
+        // Read again on the next load, which no longer has the removed files
+        RemovedResources.Remove(mapId);
     }
 
     public void RefreshCollision()
@@ -798,6 +801,10 @@ public class HavokCollisionBank
 
         CollisionBinders[fileName] = (mapId, type);
         NewFiles[fileName] = (mapId, type);
+
+        // A file made again after it was removed is drawn again
+        if (RemovedResources.TryGetValue(mapId, out var removedNames))
+            removedNames.Remove(ResourceName.Normalize(fileName));
 
         // Sekiro's collision is held as it is read at load, where the walls and viewport find it
         if (Project.Descriptor.ProjectType is ProjectType.SDT)
@@ -1048,8 +1055,38 @@ public class HavokCollisionBank
                 names.RemoveAll(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase));
         }
 
+        // The viewport's pool may still hold the removed files' meshes, so the parts stop drawing them
+        foreach (var name in gone)
+        {
+            if (!RemovedResources.TryGetValue(mapId, out var set))
+                RemovedResources[mapId] = set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            set.Add(ResourceName.Normalize(name));
+        }
+
         removed = gone.Count;
         return success;
+    }
+
+    /// <summary>
+    /// The resource names (ResourceName.Normalize) of the collision files removed from each map since it was loaded.
+    /// The viewport's resource pool can still hold their meshes, so collision parts don't draw them.
+    /// </summary>
+    private readonly Dictionary<string, HashSet<string>> RemovedResources = new();
+
+    /// <summary>Whether a collision resource is of a file that was removed from its map's binders.</summary>
+    public bool IsRemovedCollision(string resourceName)
+    {
+        if (string.IsNullOrEmpty(resourceName))
+            return false;
+
+        foreach (var set in RemovedResources.Values)
+        {
+            if (set.Contains(resourceName))
+                return true;
+        }
+
+        return false;
     }
 
     public bool SaveMapCollisionFiles(string mapId)

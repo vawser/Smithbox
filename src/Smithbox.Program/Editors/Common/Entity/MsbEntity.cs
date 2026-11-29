@@ -371,13 +371,15 @@ public class MsbEntity : Entity
         var curUniverse = Owner as MapUniverse;
 
         List<ResourceDescriptor> assets = new();
+        var bank = curUniverse.View.HavokCollisionBank;
 
-        foreach (var type in curUniverse.View.HavokCollisionBank.GetVisibleCollisionTypes())
+        foreach (var type in bank.GetVisibleCollisionTypes())
         {
             var asset = ModelLocator.GetMapCollisionModel(curProject, amapid, name, false, type);
 
-            // Some games store a single collision for every type, or don't have the type at all
-            if (!asset.IsValid() || assets.Any(e => e.Name == asset.Name))
+            // Some games store a single collision for every type, or don't have the type at all. A file removed by
+            // the Collision Editor can still be in the resource pool, so it isn't drawn.
+            if (!asset.IsValid() || assets.Any(e => e.Name == asset.Name) || bank.IsRemovedCollision(asset.Name))
                 continue;
 
             assets.Add(asset);
@@ -385,7 +387,13 @@ public class MsbEntity : Entity
 
         if (assets.Count == 0)
         {
-            assets.Add(ModelLocator.GetMapCollisionModel(curProject, amapid, name));
+            var fallback = ModelLocator.GetMapCollisionModel(curProject, amapid, name);
+
+            // The part is still drawn (and selectable) by its low collision
+            if (bank.IsRemovedCollision(fallback.Name))
+                fallback = ModelLocator.GetMapCollisionModel(curProject, amapid, name, false, HavokCollisionType.Low);
+
+            assets.Add(fallback);
         }
 
         RenderSceneMesh = CreateCollisionMesh(assets[0], false);
