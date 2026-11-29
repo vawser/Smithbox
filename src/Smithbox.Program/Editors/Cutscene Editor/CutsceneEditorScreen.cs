@@ -30,6 +30,9 @@ public class CutsceneEditorScreen : EditorScreen
     /// <summary>Events of every resource type, from the project's cutscenes, to add new ones from</summary>
     public CutsceneTemplateIndex Templates;
 
+    /// <summary>The project's cuts with the player and one camera, to start new cuts from</summary>
+    public CutsceneStarterIndex Starters;
+
     /// <summary>The map chosen for each cutscene this session, over the one its name implies</summary>
     public readonly Dictionary<string, string> MapForCutscene = new(StringComparer.OrdinalIgnoreCase);
 
@@ -50,6 +53,7 @@ public class CutsceneEditorScreen : EditorScreen
         Project = project;
 
         Templates = new CutsceneTemplateIndex(project, () => Data?.Files ?? new List<CutsceneFile>());
+        Starters = new CutsceneStarterIndex(project, () => Data?.Files ?? new List<CutsceneFile>());
 
         ViewHandler = new CutsceneViewHandler(this, project);
     }
@@ -120,6 +124,9 @@ public class CutsceneEditorScreen : EditorScreen
         if (view.ActionManager.CanRedo() && InputManager.IsPressed(KeybindID.Redo))
             view.ActionManager.RedoAction();
 
+        // The gizmo's mode keys (translate, rotate), for the placement and camera key gizmos
+        StudioCore.Editors.Viewport.GizmoState.OnShortcut();
+
         view.Shortcuts();
     }
 
@@ -133,6 +140,10 @@ public class CutsceneEditorScreen : EditorScreen
         if (ImGui.MenuItem($"{LOC.Get("CUTSCENE_File_New")}##cutsceneNew", "", false, Data.Files.Count > 0 && view != null))
             view!.ListView.NewFile();
         GUI.Tooltip(LOC.Get("CUTSCENE_Menu_New_TT"));
+
+        if (ImGui.MenuItem($"{LOC.Get("CUTSCENE_File_New_Starter")}##cutsceneNewStarter", "", false, Data.Files.Count > 0 && view != null))
+            view!.ListView.NewStarterFile();
+        GUI.Tooltip(LOC.Get("CUTSCENE_File_New_Starter_TT"));
 
         ImGui.Separator();
 

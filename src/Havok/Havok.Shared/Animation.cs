@@ -214,4 +214,20 @@ public interface IHavokAnimationContainer
     /// over; every other object in the document is left as it was.
     /// </summary>
     void ReplaceAnimation(IHavokAnimationBinding binding, HavokAnimationContent content);
+
+    /// <summary>
+    /// Adds a skeleton and a binding for it, named as the skeleton, with one transform track per bone in bone order
+    /// and no animation yet: give it one with <see cref="ReplaceAnimation" />, then name its tracks with
+    /// <see cref="SetTrackNames" />. What a cutscene cut needs for a new actor. Not every SDK's class set has it.
+    /// </summary>
+    IHavokAnimationBinding AddSkeletonBinding(HavokNewSkeleton skeleton) =>
+        throw new NotSupportedException("This game's Havok files can't have skeletons added.");
+
+    /// <summary>Gives the binding's animation one annotation track per name (no annotations), as cut clips have one per track.</summary>
+    void SetTrackNames(IHavokAnimationBinding binding, IReadOnlyList<string> names) =>
+        throw new NotSupportedException("This game's Havok files can't have track names set.");
 }
+
+/// <summary>A skeleton to add: bones in order, each with its parent (-1 for a root) and reference pose.</summary>
+public sealed record HavokNewSkeleton(string Name, IReadOnlyList<string> BoneNames, IReadOnlyList<short> Parents,
+    IReadOnlyList<HavokQsTransform> ReferencePose);

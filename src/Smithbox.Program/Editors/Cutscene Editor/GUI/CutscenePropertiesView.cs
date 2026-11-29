@@ -161,6 +161,18 @@ public class CutscenePropertiesView
 
             if (scene.Cameras.FirstOrDefault(c => c.ResourceIndex == e.ResourceIndex) is { } camera)
                 DisplayCameraClip(camera);
+
+            // A Model event: its actor moves with the viewport's gizmo
+            if (resource.Type == CutsceneResourceTypes.Model && scene.Actors.Any(a => a.ResourceIndex == e.ResourceIndex))
+            {
+                ImGui.SeparatorText(LOC.Get("CUTSCENE_Actor_Move_Header"));
+                GizmoModeButtons("actor");
+                if (Editor.ActorGizmo.IsWriting)
+                    ImGui.TextDisabled(LOC.Get("CUTSCENE_Actor_Move_Writing"));
+                else
+                    ImGui.TextWrapped(LOC.Get(CFG.Current.CutsceneEditor.CutsceneEditor_Look_Through_Camera
+                        ? "CUTSCENE_Actor_Move_Look_Through" : "CUTSCENE_Actor_Move_Hint"));
+            }
         }
 
         DisplayParameters("event", e.Parameters, true, e);
@@ -362,6 +374,8 @@ public class CutscenePropertiesView
     {
         var offset = keys.Mode == CutsceneCameraMode.Offset;
         ImGui.SeparatorText(LOC.Get(offset ? "CUTSCENE_Keys_Key_Offset" : "CUTSCENE_Keys_Key", key.Frame));
+
+        GizmoModeButtons("key");
 
         // Edited live, so the viewport follows a drag; one undo step when let go
         var changed = false;
@@ -760,6 +774,11 @@ public class CutscenePropertiesView
                 GUI.Tooltip(LOC.Get("CUTSCENE_Properties_Move_TT"));
                 ImGui.SameLine();
             }
+            else
+            {
+                Editor.PlacementTool.AddOffsetsButton(scene, $"list{p.HktResourceIndex}", true);
+                ImGui.SameLine();
+            }
 
             ImGui.Text($"{p.HktName}: {Vec(m.Translation)}{(p.Keys.Count == 0 ? $"  ({LOC.Get("CUTSCENE_Properties_Origin")})" : "")}");
         }
@@ -781,9 +800,13 @@ public class CutscenePropertiesView
         ImGui.SeparatorText(LOC.Get("CUTSCENE_Properties_Placement", placement.HktName));
         ImGui.TextDisabled(LOC.Get("CUTSCENE_Properties_Placement_Hint"));
 
+        GizmoModeButtons("placement");
+
         var first = placement.Keys[0];
         var translation = first.Translation;
-        var rotation = first.Rotation;
+        // Stored in radians, shown and typed in degrees
+        const float toDegrees = 180f / MathF.PI;
+        var rotation = first.Rotation * toDegrees;
 
         var changed = false;
         var t = translation;
@@ -810,7 +833,7 @@ public class CutscenePropertiesView
         if (changed && FieldEditStart != null)
         {
             var dt = t - FieldEditStart[0].Item1;
-            var dr = r - FieldEditStart[0].Item2;
+            var dr = r / toDegrees - FieldEditStart[0].Item2;
             CutscenePlacementAction.Apply(placement.Keys, CutscenePlacementAction.Shifted(FieldEditStart, dt, dr));
         }
 
@@ -826,6 +849,35 @@ public class CutscenePropertiesView
 
         if (ImGui.Button($"{LOC.Get("CUTSCENE_Properties_Placement_Done")}##cutscenePlacementDone"))
             Editor.SelectedPlacement = null;
+    }
+
+    /// <summary>
+    /// Translate / Rotate for the viewport gizmo (the shared gizmo mode, which the gizmo's Shift+W / Shift+E keys
+    /// also set). The placement and camera key gizmos take no scale: Scale reads as Translate.
+    /// </summary>
+    public static void GizmoModeButtons(string id)
+    {
+        var mode = StudioCore.Editors.Viewport.GizmoState.Mode;
+        ModeButton(LOC.Get("CUTSCENE_Gizmo_Translate"), StudioCore.Editors.Viewport.GizmoState.GizmosMode.Translate,
+            mode != StudioCore.Editors.Viewport.GizmoState.GizmosMode.Rotate, StudioCore.Keybinds.KeybindID.Cycle_Gizmo_Translation_Mode, id);
+        ImGui.SameLine();
+        ModeButton(LOC.Get("CUTSCENE_Gizmo_Rotate"), StudioCore.Editors.Viewport.GizmoState.GizmosMode.Rotate,
+            mode == StudioCore.Editors.Viewport.GizmoState.GizmosMode.Rotate, StudioCore.Keybinds.KeybindID.Cycle_Gizmo_Rotation_Mode, id);
+    }
+
+    private static void ModeButton(string label, StudioCore.Editors.Viewport.GizmoState.GizmosMode target, bool active,
+        StudioCore.Keybinds.KeybindID key, string id)
+    {
+        if (active)
+            ImGui.PushStyleColor(ImGuiCol.Button, ImGui.GetStyle().Colors[(int)ImGuiCol.ButtonActive]);
+
+        if (ImGui.Button($"{label}##cutsceneGizmo_{id}_{target}"))
+            StudioCore.Editors.Viewport.GizmoState.Mode = target;
+
+        if (active)
+            ImGui.PopStyleColor();
+
+        GUI.Tooltip(LOC.Get("CUTSCENE_Gizmo_Mode_TT", label, StudioCore.Keybinds.InputManager.GetHint(key)));
     }
 
     private static void Row(string label, string value)

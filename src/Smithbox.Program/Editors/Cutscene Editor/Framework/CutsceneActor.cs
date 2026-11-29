@@ -41,6 +41,20 @@ public sealed class CutsceneActor : IDisposable
     public HavokSkeletonData? Skeleton;
     public HavokClip? Clip;
 
+    /// <summary>
+    /// Laid over the actor's place while its gizmo is dragged, until the moved clip is written: in the HKT's space,
+    /// before the cut's placement (world = bones · PreviewOffset · placement)
+    /// </summary>
+    public Matrix4x4 PreviewOffset = Matrix4x4.Identity;
+
+    /// <summary>Plays another clip of the same skeleton (the actor's, written again)</summary>
+    public void SetClip(HavokClip? clip)
+    {
+        Clip = clip;
+        if (clip != null)
+            Animator?.Play(clip);
+    }
+
     public CutsceneModel? Model;
     public CutsceneActorState State { get; private set; }
     public string? Status { get; private set; }

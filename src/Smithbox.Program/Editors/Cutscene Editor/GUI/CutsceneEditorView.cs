@@ -45,6 +45,18 @@ public class CutsceneEditorView : IEditorView
     /// <summary>The viewport gizmo on <see cref="SelectedPlacement" /></summary>
     public CutscenePlacementGizmoTarget PlacementGizmo;
 
+    /// <summary>The viewport gizmo on the selected Model event's actor</summary>
+    public CutsceneActorGizmoTarget ActorGizmo;
+
+    /// <summary>Cut Placement (Tools, Transform): puts the cut where its player should stand</summary>
+    public CutscenePlacementTool PlacementTool;
+
+    /// <summary>Picking a spot on the map in the viewport, for the Cut Placement and Actors tools</summary>
+    public CutsceneViewportPick ViewportPick;
+
+    /// <summary>Actors (Tools, Transform): the cut's actors, removed and added</summary>
+    public CutsceneActorsTool ActorsTool;
+
     /// <summary>The cut placement (offset.sib) being moved, picked with its event in the timeline or the properties</summary>
     public CutscenePlacement? SelectedPlacement;
 
@@ -84,6 +96,9 @@ public class CutsceneEditorView : IEditorView
 
     /// <summary>Events of every resource type, from the project's cutscenes, to add new ones from (shared by the views)</summary>
     public CutsceneTemplateIndex Templates => Editor.Templates;
+
+    /// <summary>The cuts new starter cuts can be made from (shared by the views)</summary>
+    public CutsceneStarterIndex Starters => Editor.Starters;
 
     // The map chosen for each cutscene this session, over the one its name implies (shared by the views)
     private Dictionary<string, string> MapForCutscene => Editor.MapForCutscene;
@@ -129,6 +144,10 @@ public class CutsceneEditorView : IEditorView
         ViewportWindow = new CutsceneViewportWindow(this, project);
         Backdrop = new CutsceneMapBackdrop(project, () => RenderScene);
         PlacementGizmo = new CutscenePlacementGizmoTarget(this);
+        ActorGizmo = new CutsceneActorGizmoTarget(this);
+        ViewportPick = new CutsceneViewportPick(this);
+        ActorsTool = new CutsceneActorsTool(this);
+        PlacementTool = new CutscenePlacementTool(this);
         CameraKeyGizmo = new CutsceneCameraKeyGizmoTarget(this);
         Subtitles = new CutsceneSubtitles(this);
         Fades = new CutsceneFades(this);
@@ -336,6 +355,13 @@ public class CutsceneEditorView : IEditorView
 
         RefreshCameras();
 
+        // An actor moved (or the move undone): its clip was written again
+        if (Scene != null && Scene.ActorClipVersionRead != Scene.File.ActorClipVersion)
+        {
+            Scene.ReloadActorClips(Project);
+            ViewportWindow.InvalidateLines();
+        }
+
         // A selected event that an undo took away
         if (SelectedEvent != null && Scene != null && CutsceneMqbOps.TimelineOf(Scene.Cut, SelectedEvent) < 0)
         {
@@ -510,6 +536,25 @@ public class CutsceneEditorView : IEditorView
     /// <summary>The shortcuts that act on this view's list and timeline (the screen handles save, undo and redo)</summary>
     public void Shortcuts()
     {
+        // Deselect (Escape) steps back one level: picking a spot, then the camera key, then the event. Not while typing,
+        // nor while a popup or menu is open, which the same key closes.
+        if (!ImGui.GetIO().WantTextInput && !ImGui.IsPopupOpen("", ImGuiPopupFlags.AnyPopupId | ImGuiPopupFlags.AnyPopupLevel) &&
+            InputManager.IsPressed(KeybindID.CutsceneEditor_Deselect))
+        {
+            if (ViewportPick.Picking)
+                ViewportPick.Cancel();
+            else if (SelectedCameraKey >= 0)
+                SelectedCameraKey = -1;
+            else if (SelectedEvent != null || SelectedPlacement != null)
+            {
+                SelectedEvent = null;
+                SelectedTimeline = -1;
+                SelectedPlacement = null;
+            }
+
+            return;
+        }
+
         // In the list: copy, paste, and delete its cutscenes and cuts
         if (FocusManager.IsFocus(EditorFocusContext.CutsceneEditor_List))
         {
@@ -714,6 +759,7 @@ public class CutsceneEditorView : IEditorView
     public void Update(float dt)
     {
         ApplyBuiltScene();
+        ActorGizmo.Update();
         Backdrop.Update();
         UpdateMapGroups();
 
@@ -792,6 +838,7 @@ public class CutsceneEditorView : IEditorView
         Models.Dispose();
         Backdrop.UnloadMap();
         Subtitles.Dispose();
+        ActorsTool.Dispose();
         Sounds.Dispose();
         Effects.Dispose();
         ViewportWindow.Dispose();

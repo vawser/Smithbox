@@ -53,6 +53,10 @@
       "Text": "Animation Editor"
     },
     {
+      "Key": "INPUT_CATEGORY_Cutscene_Editor",
+      "Text": "Cutscene Editor"
+    },
+    {
       "Key": "INPUT_CATEGORY_Developer",
       "Text": "Developer"
     },

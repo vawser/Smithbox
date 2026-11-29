@@ -1303,6 +1303,8 @@
     { "Key": "KEY_AnimationEditor_Copy_Pose", "Text": "Copy Pose" },
     { "Key": "KEY_AnimationEditor_Copy_Pose_TT", "Text": "In the Animation Editor, copy the offsets of every keyed bone (and the root) at the playing frame." },
     { "Key": "KEY_AnimationEditor_Paste_Offsets", "Text": "Paste Offsets" },
-    { "Key": "KEY_AnimationEditor_Paste_Offsets_TT", "Text": "In the Animation Editor, key the copied offsets at the playing frame of the selected clip, by bone name." }
+    { "Key": "KEY_AnimationEditor_Paste_Offsets_TT", "Text": "In the Animation Editor, key the copied offsets at the playing frame of the selected clip, by bone name." },
+    { "Key": "KEY_CutsceneEditor_Deselect", "Text": "Deselect" },
+    { "Key": "KEY_CutsceneEditor_Deselect_TT", "Text": "In the Cutscene Editor, step back from what is selected: stop picking a spot in the viewport, then deselect the camera key, then the event (back to the cut's properties)." }
   ]
 }

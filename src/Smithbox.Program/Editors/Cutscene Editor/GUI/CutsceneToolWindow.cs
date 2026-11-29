@@ -3,7 +3,10 @@ using StudioCore.Editors.Common;
 
 namespace StudioCore.Editors.CutsceneEditor;
 
-/// <summary>The Cutscene Editor's Tools window (see Claude/Documentation/UI.md (Tools window conventions)): General → Cutscene Filters.</summary>
+/// <summary>
+/// The Cutscene Editor's Tools window (see Claude/Documentation/UI.md (Tools window conventions)): General → Cutscene
+/// Filters; Transform → Cut Placement, Actors; Preview → Character Preview.
+/// </summary>
 public class CutsceneToolWindow
 {
     private readonly CutsceneEditorView Editor;
@@ -26,6 +29,12 @@ public class CutsceneToolWindow
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_General"));
 
         FiltersTool.OnToolWindow();
+
+        // Transform: where the cut stands, and who is in it
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Transform"));
+
+        Editor.PlacementTool.OnToolWindow();
+        Editor.ActorsTool.OnToolWindow();
 
         // Preview
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));

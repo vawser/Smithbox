@@ -111,20 +111,10 @@ public class CutsceneTimelineView
         GUI.Tooltip(LOC.Get("CUTSCENE_Timeline_Speed_TT"));
 
         ImGui.SameLine();
-        ImGui.Checkbox($"{LOC.Get("CUTSCENE_Timeline_Loop")}##cutsceneLoop", ref CFG.Current.CutsceneEditor.CutsceneEditor_Loop);
-
-        ImGui.SameLine();
-        ImGui.Checkbox($"{LOC.Get("CUTSCENE_Timeline_Next_Cut")}##cutsceneNextCut", ref CFG.Current.CutsceneEditor.CutsceneEditor_Continue_To_Next_Cut);
-        GUI.Tooltip(LOC.Get("CUTSCENE_Timeline_Next_Cut_TT"));
-
-        ImGui.SameLine();
-        ImGui.Checkbox($"{LOC.Get("CUTSCENE_Timeline_Look_Through")}##cutsceneLookThrough", ref CFG.Current.CutsceneEditor.CutsceneEditor_Look_Through_Camera);
-        GUI.Tooltip(LOC.Get("CUTSCENE_Menu_Look_Through_TT"));
-
-        ImGui.SameLine();
         if (ImGui.Button($"{LOC.Get("CUTSCENE_Timeline_Add_Event")}##cutsceneAddEvent"))
         {
             Editor.Templates.Start();
+            AddAt = ((int)Editor.Playback.Frame, Editor.SelectedTimeline);
             ImGui.OpenPopup("##cutsceneAddEventMenu");
         }
         GUI.Tooltip(LOC.Get("CUTSCENE_Timeline_Add_Event_TT"));
@@ -139,7 +129,23 @@ public class CutsceneTimelineView
                 ? LOC.Get("CUTSCENE_Timeline_Camera_Fov", camera.Name, f * 180 / MathF.PI)
                 : camera.Name);
         }
+
+        // Second row: how playing goes on and what the viewport looks through
+        ImGui.Checkbox($"{LOC.Get("CUTSCENE_Timeline_Loop")}##cutsceneLoop", ref CFG.Current.CutsceneEditor.CutsceneEditor_Loop);
+
+        ImGui.SameLine();
+        ImGui.Checkbox($"{LOC.Get("CUTSCENE_Timeline_Next_Cut")}##cutsceneNextCut", ref CFG.Current.CutsceneEditor.CutsceneEditor_Continue_To_Next_Cut);
+        GUI.Tooltip(LOC.Get("CUTSCENE_Timeline_Next_Cut_TT"));
+
+        ImGui.SameLine();
+        ImGui.Checkbox($"{LOC.Get("CUTSCENE_Timeline_Look_Through")}##cutsceneLookThrough", ref CFG.Current.CutsceneEditor.CutsceneEditor_Look_Through_Camera);
+        GUI.Tooltip(LOC.Get("CUTSCENE_Menu_Look_Through_TT"));
     }
+
+    // Where Add Event puts the new event: its frame, and the timeline it goes under (-1 for the root). The header's
+    // button takes the playhead and the selected timeline; a right-click on empty track space, the frame and row
+    // under the mouse.
+    private (int Frame, int Parent) AddAt;
 
     private void BuildRows(MQB.Cut cut)
     {
@@ -335,6 +341,20 @@ public class CutsceneTimelineView
             ImGui.OpenPopup("##cutsceneEventMenu");
         }
 
+        // A right-click on empty track space: Add Event, at the frame under the mouse, under the row it is on (as the
+        // Time Act Editor adds at the clicked time)
+        if (ImGui.IsItemClicked(ImGuiMouseButton.Right) && hoveredEvent == null)
+        {
+            var row = (int)MathF.Floor((mouse.Y - origin.Y - ruler) / rowHeight);
+            var under = mouse.Y > origin.Y + ruler && row >= 0 && row < Rows.Count ? Rows[row].Timeline : -1;
+            var at = mouse.X > origin.X + gutter ? (int)MathF.Round(XToFrame(mouse.X)) : (int)Editor.Playback.Frame;
+
+            Editor.Templates.Start();
+            AddAt = (Math.Clamp(at, 0, frames - 1), under);
+            AddFilter = "";
+            ImGui.OpenPopup("##cutsceneAddEventMenu");
+        }
+
         if (DragEvent != null)
         {
             if (active)
@@ -370,6 +390,7 @@ public class CutsceneTimelineView
         }
 
         EventMenu(scene);
+        AddEventMenu(scene);
 
         if (hoveredEvent != null)
         {
@@ -396,10 +417,10 @@ public class CutsceneTimelineView
             return;
         }
 
-        var parent = Editor.SelectedTimeline;
+        var (frame, parent) = AddAt;
         ImGui.TextDisabled(parent >= 0
-            ? LOC.Get("CUTSCENE_Timeline_Add_Under", parent, (int)Editor.Playback.Frame)
-            : LOC.Get("CUTSCENE_Timeline_Add_Root", (int)Editor.Playback.Frame));
+            ? LOC.Get("CUTSCENE_Timeline_Add_Under", parent, frame)
+            : LOC.Get("CUTSCENE_Timeline_Add_Root", frame));
 
         ImGui.SetNextItemWidth(220 * DPI.UIScale());
         ImGui.InputTextWithHint("##cutsceneAddFilter", LOC.Get("CUTSCENE_List_Filter_Hint"), ref AddFilter, 64);
@@ -411,7 +432,7 @@ public class CutsceneTimelineView
                 continue;
 
             if (ImGui.Selectable($"{name}##addType{template.Type}"))
-                AddFromTemplate(scene, template, parent);
+                AddFromTemplate(scene, template, parent, frame);
 
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip(LOC.Get("CUTSCENE_Timeline_Template_TT", template.Source, template.Resource.Name, template.Event.Parameters.Count));
@@ -421,10 +442,10 @@ public class CutsceneTimelineView
     }
 
     /// <summary>
-    /// A new event of a template's type at the playhead, under the selected timeline, with a resource of its own (named
+    /// A new event of a template's type at a frame, under a timeline (see <see cref="AddAt" />), with a resource of its own (named
     /// as the template's, made unique). The template's values are its starting values.
     /// </summary>
-    private void AddFromTemplate(CutsceneScene scene, CutsceneTemplate template, int parentTimeline)
+    private void AddFromTemplate(CutsceneScene scene, CutsceneTemplate template, int parentTimeline, int frame)
     {
         if (Editor.SelectedFile is not { Mqb: { } mqb } file)
             return;
@@ -437,7 +458,7 @@ public class CutsceneTimelineView
 
         var e = CutsceneMqbOps.Clone(template.Event);
         e.ID = CutsceneMqbOps.NextEventId(mqb);
-        e.StartFrame = Math.Clamp((int)Editor.Playback.Frame, 0, Math.Max(0, scene.FrameCount - 1));
+        e.StartFrame = Math.Clamp(frame, 0, Math.Max(0, scene.FrameCount - 1));
         CutsceneMqbOps.SetDuration(e, Math.Clamp(template.Event.Duration, 1, Math.Max(1, scene.FrameCount - e.StartFrame)));
 
         var parent = parentTimeline >= 0 && parentTimeline < scene.Cut.Timelines.Count ? parentTimeline : -1;

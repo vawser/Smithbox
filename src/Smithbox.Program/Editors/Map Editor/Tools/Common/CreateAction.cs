@@ -578,8 +578,35 @@ public class CreateAction
             $"box {box.Min} - {box.Max}, camera {cameraBefore} -> {GetCameraPosition()}");
     }
 
+    /// <summary>
+    /// Creates a part of the class with a model at a position and rotation (the MSB's own values: map space, degrees),
+    /// named from its model as the Create tool names parts, not selected; one undo step in this view. For other
+    /// editors: the Cutscene Editor's Actors tool makes a DummyEnemy for a new cutscene actor this way. Null if the
+    /// game's MSB has no such part class.
+    /// </summary>
+    public MsbEntity CreatePartAt(MapContainer map, string partClass, string modelName, Vector3 position, Vector3 rotation)
+    {
+        var type = GetPartClass(partClass);
+        if (type == null || map == null)
+            return null;
+
+        return AddNewEntity(type, MsbEntityType.Part, map, select: false, placeAtOrb: false, setup: entry =>
+        {
+            void Set<T>(string name, T value)
+            {
+                var prop = entry.GetType().GetProperty(name);
+                if (prop != null && prop.CanWrite && prop.PropertyType == typeof(T))
+                    prop.SetValue(entry, value);
+            }
+
+            Set("ModelName", modelName);
+            Set("Position", position);
+            Set("Rotation", rotation);
+        });
+    }
+
     private MsbEntity AddNewEntity(Type typ, MsbEntityType etype, MapContainer map, Entity parent = null, Action<object> setup = null,
-        bool select = true)
+        bool select = true, bool placeAtOrb = true)
     {
         var newent = typ.GetConstructor(Type.EmptyTypes).Invoke(new object[0]);
 
@@ -609,7 +636,8 @@ public class CreateAction
 
         parent ??= map.RootObject;
 
-        PlaceAtPlacementOrb(newent, parent);
+        if (placeAtOrb)
+            PlaceAtPlacementOrb(newent, parent);
 
         EntAddAction act = new(View, map, new List<MsbEntity> { obj }, parent) { SelectAdded = select };
         View.ViewportActionManager.ExecuteAction(act);

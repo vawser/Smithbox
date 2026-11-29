@@ -75,4 +75,42 @@ public partial class hkaAnimationContainer : IHavokAnimationContainer
         if (index >= 0) m_animations[index] = created;
         else m_animations.Add(created);
     }
+
+    // A new actor of a cutscene cut (the Cutscene Editor's Add Actor): a skeleton, and a binding of it with one track
+    // per bone and no animation yet (ReplaceAnimation gives it one)
+    IHavokAnimationBinding IHavokAnimationContainer.AddSkeletonBinding(HavokNewSkeleton skeleton)
+    {
+        if (skeleton.BoneNames.Count != skeleton.Parents.Count || skeleton.BoneNames.Count != skeleton.ReferencePose.Count)
+            throw new ArgumentException("A bone name, parent and reference pose are needed for every bone.", nameof(skeleton));
+
+        var created = new hkaSkeleton { m_name = skeleton.Name };
+        for (var i = 0; i < skeleton.BoneNames.Count; i++)
+        {
+            var pose = skeleton.ReferencePose[i];
+            created.m_parentIndices.Add(skeleton.Parents[i]);
+            created.m_bones.Add(new hkaBone { m_name = skeleton.BoneNames[i] });
+            created.m_referencePose.Add(new hkQsTransform
+            {
+                m_translation = new System.Numerics.Vector4(pose.Translation, 1),
+                m_rotation = pose.Rotation,
+                m_scale = new System.Numerics.Vector4(pose.Scale, 0)
+            });
+        }
+
+        var binding = new hkaAnimationBinding { m_originalSkeletonName = skeleton.Name };
+        for (var i = 0; i < skeleton.BoneNames.Count; i++)
+            binding.m_transformTrackToBoneIndices.Add((short)i);
+
+        m_skeletons.Add(created);
+        m_bindings.Add(binding);
+        return binding;
+    }
+
+    void IHavokAnimationContainer.SetTrackNames(IHavokAnimationBinding binding, IReadOnlyList<string> names)
+    {
+        if (binding is not hkaAnimationBinding { m_animation: { } animation } target || !m_bindings.Contains(target))
+            throw new ArgumentException("The binding isn't one of this container's, or has no animation.", nameof(binding));
+
+        animation.m_annotationTracks = names.Select(n => new hkaAnnotationTrack { m_trackName = n }).ToList();
+    }
 }

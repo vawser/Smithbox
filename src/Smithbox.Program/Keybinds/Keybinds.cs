@@ -526,6 +526,10 @@ public enum KeybindID
     [Display(Name = "KEY_AnimationEditor_Paste_Offsets", Description = "KEY_AnimationEditor_Paste_Offsets_TT")]
     AnimationEditor_Paste_Offsets,
 
+    // Cutscene Editor
+    [Display(Name = "KEY_CutsceneEditor_Deselect", Description = "KEY_CutsceneEditor_Deselect_TT")]
+    CutsceneEditor_Deselect,
+
     // Developer
     [Display(Name = "KEY_CaptureThumbnailImage", Description = "KEY_CaptureThumbnailImage_TT")]
     CaptureThumbnailImage
@@ -750,6 +754,7 @@ public static class DefaultKeyBindings
         InputManager.Bind(KeybindID.AnimationEditor_Apply_Key_Last_Frame, new() { Key = Key.L });
         InputManager.Bind(KeybindID.AnimationEditor_Copy_Pose, new() { Key = Key.C, Ctrl = true, Shift = true });
         InputManager.Bind(KeybindID.AnimationEditor_Paste_Offsets, new() { Key = Key.V, Ctrl = true, Shift = true });
+        InputManager.Bind(KeybindID.CutsceneEditor_Deselect, new() { Key = Key.Escape });
 
         InputManager.Bind(KeybindID.CaptureThumbnailImage, new() { Key = Key.F8 });
     }
@@ -950,6 +955,7 @@ public static class KeybindMetadata
         { KeybindID.AnimationEditor_Apply_Key_Last_Frame, InputCategory.AnimationEditor },
         { KeybindID.AnimationEditor_Copy_Pose, InputCategory.AnimationEditor },
         { KeybindID.AnimationEditor_Paste_Offsets, InputCategory.AnimationEditor },
+        { KeybindID.CutsceneEditor_Deselect, InputCategory.CutsceneEditor },
 
         { KeybindID.CaptureThumbnailImage, InputCategory.Developer },
     };

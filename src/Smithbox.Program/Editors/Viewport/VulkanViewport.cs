@@ -618,6 +618,13 @@ public class VulkanViewport : IViewport
             painting = true;
         }
 
+        // And placing the cut's player in the Cutscene Editor (Place Player > Pick in Viewport)
+        if (Owner is CutsceneUniverse cutsceneUniverse &&
+            cutsceneUniverse.View.ViewportPick.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
         // And picking the First Person tool's spawn
         if (Owner is MapUniverse firstPersonUniverse &&
             firstPersonUniverse.View.FirstPersonTool.HandleViewportInput(this, ray, canPick))
@@ -1325,6 +1332,13 @@ public class VulkanViewport : IViewport
         if (Owner is CutsceneUniverse cutsceneKeyUniverse && cutsceneKeyUniverse.View.CameraKeyGizmo.HasTarget)
         {
             Gizmos.Target = cutsceneKeyUniverse.View.CameraKeyGizmo;
+            return;
+        }
+
+        // The Cutscene Editor's selected Model event: its actor
+        if (Owner is CutsceneUniverse cutsceneActorUniverse && cutsceneActorUniverse.View.ActorGizmo.HasTarget)
+        {
+            Gizmos.Target = cutsceneActorUniverse.View.ActorGizmo;
             return;
         }
 

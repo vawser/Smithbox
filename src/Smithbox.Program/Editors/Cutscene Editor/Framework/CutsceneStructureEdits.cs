@@ -70,6 +70,35 @@ public static class CutsceneFileOps
         return new CutsceneFileAction(() => data.Insert(file), () => data.Remove(file));
     }
 
+    /// <summary>
+    /// A new cutscene beside another (as <see cref="AddBlank" />) whose one cut, cut0010, is a starter cut
+    /// (<see cref="CutsceneStarter" />): the player and a camera, ready to play.
+    /// </summary>
+    public static CutsceneFileAction? AddStarter(CutsceneData data, CutsceneFile beside, string name, CutsceneCutClipboard starter)
+    {
+        if (Refused(data.NameRefusal(beside, name), name))
+            return null;
+
+        var project = data.Project;
+        var raw = beside.ReadRaw(project);
+        var template = beside.ReadMqbOnly(project);
+        if (raw == null || template == null)
+        {
+            Smithbox.LogError(typeof(CutsceneFileOps), LOC.Get("CUTSCENE_File_Template_Failed", beside.Entry.Path));
+            return null;
+        }
+
+        // Built once, before the file is in the list: adding and removing it is the whole action
+        var file = CutsceneFile.CreateBlank(CutsceneData.EntryFor(beside, name), raw, template);
+        var cutName = file.Mqb!.Cuts[0].Name;
+        file.Mqb.Cuts.Clear();
+        if (CutsceneCutOps.Paste(project, file, 0, cutName, starter) is not { } paste)
+            return null;
+        paste.Execute();
+
+        return new CutsceneFileAction(() => data.Insert(file), () => data.Remove(file));
+    }
+
     /// <summary>A copy of a cutscene under a new name, its unsaved edits included</summary>
     public static CutsceneFileAction? Paste(CutsceneData data, CutsceneFile source, string name)
     {

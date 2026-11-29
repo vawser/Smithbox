@@ -50,10 +50,11 @@ public sealed class CutscenePlacement
         return ToMatrix(last.Translation, last.Rotation, last.Scale);
     }
 
-    // Rotation in degrees, as MSB parts store theirs (see Entity, which reads them the same way)
-    internal static Matrix4x4 ToMatrix(Vector3 translation, Vector3 rotationDegrees, Vector3 scale)
+    // Rotation in radians: every MQB transform of every surveyed game is within ±2π (ER offset.sib -0.96, SDT -3.13,
+    // AC6 -6.283; Claude/Tools/CutsceneSurvey), and the game played a key read as degrees at another angle. Turned X,
+    // then Z, then Y, as MSB parts are (Transform).
+    internal static Matrix4x4 ToMatrix(Vector3 translation, Vector3 radians, Vector3 scale)
     {
-        var radians = rotationDegrees * (MathF.PI / 180f);
         if (scale == Vector3.Zero)
             scale = Vector3.One;
 
@@ -183,6 +184,7 @@ public sealed class CutsceneScene : IDisposable
     private void Read(ProjectEntry project)
     {
         HavokVersionRead = File.HavokVersion;
+        ActorClipVersionRead = File.ActorClipVersion;
         var mqb = File.Mqb!;
         var resources = mqb.Resources;
 
@@ -391,7 +393,41 @@ public sealed class CutsceneScene : IDisposable
     public void Update(float frame)
     {
         foreach (var actor in Actors)
-            actor.Update(frame, RootOf(actor.Resource, frame));
+            actor.Update(frame, actor.PreviewOffset * RootOf(actor.Resource, frame));
+    }
+
+    /// <summary>The file's <see cref="CutsceneFile.ActorClipVersion" /> the actors' clips were read at</summary>
+    public int ActorClipVersionRead { get; private set; }
+
+    /// <summary>Reads the actors' clips again from their cut Havok files, after one was written (an actor moved)</summary>
+    public void ReloadActorClips(ProjectEntry project)
+    {
+        ActorClipVersionRead = File.ActorClipVersion;
+        var resources = File.Mqb!.Resources;
+
+        foreach (var group in Actors.GroupBy(a => a.Resource.ParentIndex))
+        {
+            if (group.Key < 0 || group.Key >= resources.Count || File.GetHavokFile(resources[group.Key]) is not { } bytes)
+                continue;
+
+            try
+            {
+                var byName = new Dictionary<string, HavokSceneTrack>(StringComparer.OrdinalIgnoreCase);
+                foreach (var track in HavokAnimationReader.ReadScene(project.Descriptor.ProjectType, bytes, null))
+                    byName.TryAdd(track.Skeleton.Name, track);
+
+                foreach (var actor in group)
+                {
+                    actor.PreviewOffset = Matrix4x4.Identity;
+                    if (byName.TryGetValue(actor.Name, out var track))
+                        actor.SetClip(track.Clip);
+                }
+            }
+            catch (Exception ex)
+            {
+                Problems.Add(LOC.Get("CUTSCENE_Problem_Havok_Read", resources[group.Key].Name, ex.Message));
+            }
+        }
     }
 
     /// <summary>What the cut is built from, for the log: for checking the camera axes and placement.</summary>

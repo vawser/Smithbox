@@ -39,6 +39,9 @@ public class CutsceneFile
     /// <summary>Bumped whenever a cut Havok file changes, so the viewport reads its cameras again</summary>
     public int HavokVersion { get; private set; }
 
+    /// <summary>Bumped when an actor's clip is written (an actor moved), so the shown cut reads its actors' clips again</summary>
+    public int ActorClipVersion { get; set; }
+
     // The cut Havok files as they were read from the project, and the ones camera keys apply to: as the game has them
     // (read when first needed), or carried over from the cutscene a new one was copied or renamed from
     private readonly Dictionary<string, byte[]> LoadedHavokFiles = new(StringComparer.OrdinalIgnoreCase);
@@ -482,6 +485,21 @@ public class CutsceneFile
 
         HavokFiles[key] = bytes;
         ModifiedHavok.Add(key);
+        HavokVersion++;
+    }
+
+    /// <summary>
+    /// Replaces the base a camera bake starts from for an HKT (<see cref="GetBaseHavokFile" />), for a structure edit
+    /// of the Havok file that a save's bake must keep, such as an added actor. In memory only: the game's file is not
+    /// touched.
+    /// </summary>
+    public void SetBaseHavokFile(ProjectEntry project, MQB.Resource hktResource, byte[] bytes)
+    {
+        var key = HavokKey(hktResource.Path ?? "")
+                  ?? throw new InvalidOperationException($"{hktResource.Name} names no cut Havok file.");
+
+        VanillaHavokFiles ??= ReadVanillaHavokFiles(project);
+        VanillaHavokFiles[key] = bytes;
         HavokVersion++;
     }
 

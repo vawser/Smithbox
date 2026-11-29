@@ -54,6 +54,18 @@ public class CutsceneMapBackdrop
     public bool HasCollision => Collision is { Meshes.Count: > 0 };
     public int CollisionPartCount => Collision?.Meshes.Count ?? 0;
 
+    /// <summary>The MSB of the map drawn, null if none: its points and parts are places to put the cut's player</summary>
+    public IMsb? LoadedMsb { get; private set; }
+
+    /// <summary>Where a ray first meets the map's player collision, within 5000 units; null if it meets none</summary>
+    public Vector3? RayCastCollision(Vector3 origin, Vector3 direction)
+    {
+        if (Collision == null || direction == Vector3.Zero)
+            return null;
+
+        return Collision.RayCast(origin, Vector3.Normalize(direction), 5000f, out var hit) ? hit.Point : null;
+    }
+
     /// <summary>The collision the groups were last taken from (chosen, or under the point), null if none</summary>
     public string? StandingOn { get; private set; }
 
@@ -346,6 +358,7 @@ public class CutsceneMapBackdrop
 
         Pending = null;
         LoadingMapId = null;
+        LoadedMsb = null;
 
         foreach (var mesh in Meshes)
             mesh.Dispose();
@@ -418,6 +431,7 @@ public class CutsceneMapBackdrop
 
         MeshUid = $"CutsceneMap_{Generation}";
         LoadedMapId = mapId;
+        LoadedMsb = msb;
 
         var pieceAssets = new HashSet<ResourceDescriptor>();
         var assetAssets = new HashSet<ResourceDescriptor>();

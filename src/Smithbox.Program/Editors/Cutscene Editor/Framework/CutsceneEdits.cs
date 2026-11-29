@@ -4,6 +4,7 @@ using StudioCore.Editors.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 
 namespace StudioCore.Editors.CutsceneEditor;
 
@@ -247,6 +248,118 @@ public static class CutsceneMqbOps
             if (!names.Contains(candidate))
                 return candidate;
         }
+    }
+
+    /// <summary>The cut's HKT timelines whose parent timeline holds no offset.sib: what stays at the origin</summary>
+    public static List<int> UnplacedHkts(MQB mqb, MQB.Cut cut)
+    {
+        bool Has(int t, int type) => t >= 0 && t < cut.Timelines.Count && cut.Timelines[t].Events.Any(e =>
+            e.ResourceIndex >= 0 && e.ResourceIndex < mqb.Resources.Count && mqb.Resources[e.ResourceIndex].Type == type);
+
+        return Enumerable.Range(0, cut.Timelines.Count)
+            .Where(t => Has(t, CutsceneResourceTypes.Animation) && !Has(cut.Timelines[t].ParentIndex, CutsceneResourceTypes.Offset))
+            .ToList();
+    }
+
+    /// <summary>
+    /// An action giving each HKT of the cut that has none an offset.sib, laid out as the vanilla files have them
+    /// (Claude/Tools/CutsceneSurvey): a resource "offset.sib" (type 265, no parent, no path, no parameters), and a
+    /// timeline just before the HKT's, under the HKT's old parent, with one event over the HKT event's frames and two
+    /// keys at its first and last frame. The HKT's timeline goes under it. The keys are at the origin, so nothing moves
+    /// until the placement is edited. Null if every HKT has one.
+    /// </summary>
+    public static CutsceneEditAction? AddOffsets(CutsceneFile file, MQB.Cut cut)
+    {
+        var mqb = file.Mqb!;
+        var targets = UnplacedHkts(mqb, cut).ToHashSet();
+        if (targets.Count == 0)
+            return null;
+
+        var oldTimelines = cut.Timelines.ToList();
+        var oldParents = oldTimelines.Select(t => t.ParentIndex).ToList();
+
+        // Where each old timeline goes, with an offset timeline in front of each target
+        var newIndex = new int[oldTimelines.Count];
+        for (int t = 0, n = 0; t < oldTimelines.Count; t++)
+        {
+            if (targets.Contains(t))
+                n++;
+            newIndex[t] = n++;
+        }
+
+        int Map(int parent) => parent >= 0 && parent < newIndex.Length ? newIndex[parent] : -1;
+
+        var nextId = NextEventId(mqb);
+        var resources = new List<MQB.Resource>();
+        var newTimelines = new List<MQB.Timeline>();
+        var newParents = new List<int>();
+
+        for (var t = 0; t < oldTimelines.Count; t++)
+        {
+            var timeline = oldTimelines[t];
+            if (targets.Contains(t))
+            {
+                var hkt = timeline.Events.First(e => e.ResourceIndex >= 0 && e.ResourceIndex < mqb.Resources.Count &&
+                                                     mqb.Resources[e.ResourceIndex].Type == CutsceneResourceTypes.Animation);
+                var duration = Math.Max(1, hkt.Duration);
+
+                var resource = new MQB.Resource
+                {
+                    Name = "offset.sib",
+                    ParentIndex = -1,
+                    Type = CutsceneResourceTypes.Offset,
+                    Parameters = new List<MQB.Parameter>(),
+                    Path = ""
+                };
+
+                var e = new MQB.Event
+                {
+                    ID = nextId++,
+                    ResourceIndex = mqb.Resources.Count + resources.Count,
+                    StartFrame = hkt.StartFrame,
+                    Duration = duration,
+                    Unk18 = duration,
+                    Unk1C = duration,
+                    Parameters = new List<MQB.Parameter>(),
+                    Transforms = new List<MQB.Transform>
+                    {
+                        new() { Frame = hkt.StartFrame, Scale = Vector3.One },
+                        new() { Frame = hkt.StartFrame + duration - 1, Scale = Vector3.One }
+                    }
+                };
+
+                resources.Add(resource);
+
+                var offset = new MQB.Timeline { Parameters = new List<MQB.Parameter>(), Events = new List<MQB.Event> { e } };
+                newTimelines.Add(offset);
+                newParents.Add(Map(oldParents[t]));
+
+                newTimelines.Add(timeline);
+                newParents.Add(newTimelines.Count - 2);
+            }
+            else
+            {
+                newTimelines.Add(timeline);
+                newParents.Add(Map(oldParents[t]));
+            }
+        }
+
+        return new CutsceneEditAction(file,
+            () =>
+            {
+                mqb.Resources.AddRange(resources);
+                for (var i = 0; i < newTimelines.Count; i++)
+                    newTimelines[i].ParentIndex = newParents[i];
+                cut.Timelines = newTimelines.ToList();
+            },
+            () =>
+            {
+                cut.Timelines = oldTimelines.ToList();
+                for (var i = 0; i < oldTimelines.Count; i++)
+                    oldTimelines[i].ParentIndex = oldParents[i];
+                foreach (var r in resources)
+                    mqb.Resources.Remove(r);
+            });
     }
 
     /// <summary>The types an event can be added of from a template: not the ones that need the cut's Havok data</summary>

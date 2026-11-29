@@ -19,6 +19,7 @@ public class CutsceneListView
     private readonly CutsceneEditorView Editor;
 
     private string Filter = "";
+    private bool ExactFilter;
     public bool ScrollToSelection;
 
     private static readonly Regex NamePattern = new(@"^s(\d{2})_(\d{2})_(\d{4})$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
@@ -114,8 +115,7 @@ public class CutsceneListView
         if (files == null)
             return;
 
-        ImGui.SetNextItemWidth(-1);
-        ImGui.InputTextWithHint("##cutsceneFilter", LOC.Get("CUTSCENE_List_Filter_Hint"), ref Filter, 128);
+        EditorFilters.DisplayFramedListFilter("cutsceneList", ref Filter, ref ExactFilter);
 
         var selected = Editor.SelectedFile;
 
@@ -158,18 +158,10 @@ public class CutsceneListView
             {
                 var alias = AliasOf(file.Name);
 
-                // A search with "modified" / "added" goes through the shared filter (its + and | too); others keep the
-                // plain name / alias match
-                if (EditorFilters.HasStatusTerm(Filter))
-                {
-                    var match = EditorFilters.IsMatch(Filter, file.Name, false,
-                        () => file.IsNew ? VanillaStatus.Added : Editor.Project.VFS.FileStatus(file.Entry.Path), alias ?? "");
-                    if (!match)
-                        continue;
-                }
-                else if (Filter.Length > 0
-                    && !file.Name.Contains(Filter, StringComparison.OrdinalIgnoreCase)
-                    && !(alias?.Contains(Filter, StringComparison.OrdinalIgnoreCase) ?? false))
+                // The shared filter: name or alias, + and |, Exact, and "modified" / "added" (the status is only read
+                // when a term asks for it)
+                if (!EditorFilters.IsMatch(Filter, file.Name, ExactFilter,
+                        () => file.IsNew ? VanillaStatus.Added : Editor.Project.VFS.FileStatus(file.Entry.Path), alias ?? ""))
                     continue;
 
                 var isSelected = file == selected;
@@ -247,6 +239,10 @@ public class CutsceneListView
             AskName(NameMode.NewFile, file, -1, Data.SuggestName(file));
         GUI.Tooltip(LOC.Get("CUTSCENE_File_New_TT2"));
 
+        if (ImGui.MenuItem(LOC.Get("CUTSCENE_File_New_Starter")))
+            AskName(NameMode.StarterFile, file, -1, Data.SuggestName(file));
+        GUI.Tooltip(LOC.Get("CUTSCENE_File_New_Starter_TT"));
+
         var renameRefusal = CutsceneFileOps.RenameRefusal(file);
         if (ImGui.MenuItem(LOC.Get("CUTSCENE_File_Rename"), "", false, renameRefusal == null))
             AskName(NameMode.RenameFile, file, -1, file.Name);
@@ -281,6 +277,10 @@ public class CutsceneListView
         if (ImGui.MenuItem(LOC.Get("CUTSCENE_Cut_Add")))
             AskName(NameMode.NewCut, file, index, CutsceneCutOps.SuggestName(file, index));
         GUI.Tooltip(LOC.Get("CUTSCENE_Cut_Add_TT"));
+
+        if (ImGui.MenuItem(LOC.Get("CUTSCENE_Cut_Add_Starter")))
+            AskName(NameMode.StarterCut, file, index, CutsceneCutOps.SuggestName(file, index));
+        GUI.Tooltip(LOC.Get("CUTSCENE_Cut_Add_Starter_TT"));
 
         if (ImGui.MenuItem(LOC.Get("CUTSCENE_Cut_Rename")))
             AskName(NameMode.RenameCut, file, index, cut.Name);
@@ -337,6 +337,14 @@ public class CutsceneListView
             AskName(NameMode.NewFile, beside, -1, Data.SuggestName(beside));
     }
 
+    /// <summary>A new cutscene with a starter cut, beside the selected one (else the first), its name and source asked first</summary>
+    public void NewStarterFile()
+    {
+        var beside = Editor.SelectedFile ?? Data.Files.FirstOrDefault();
+        if (beside != null)
+            AskName(NameMode.StarterFile, beside, -1, Data.SuggestName(beside));
+    }
+
     private void CopyFile(CutsceneFile file)
     {
         Editor.CopiedFile = file;
@@ -368,7 +376,13 @@ public class CutsceneListView
 
     // ---- the name popup
 
-    private enum NameMode { NewFile, RenameFile, PasteFile, NewCut, RenameCut, PasteCut }
+    private enum NameMode { NewFile, RenameFile, PasteFile, NewCut, RenameCut, PasteCut, StarterFile, StarterCut }
+
+    private static bool IsStarter(NameMode mode) => mode is NameMode.StarterFile or NameMode.StarterCut;
+
+    // The cut a starter is made from (kept between popups), and the starter list's filter
+    private CutsceneStarterSource? StarterSource;
+    private string StarterFilter = "";
 
     // What the popup is for, the cutscene (or, pasting one, the copied cutscene) and the cut it acts on, and the name
     private NameMode Mode;
@@ -384,6 +398,62 @@ public class CutsceneListView
         NameCut = cut;
         NameText = suggestion;
         OpenNamePopup = true;
+
+        if (IsStarter(mode))
+            Editor.Starters.Start();
+    }
+
+    private string StarterLabel(CutsceneStarterSource s)
+    {
+        var alias = AliasOf(s.FileName);
+        var text = LOC.Get("CUTSCENE_Starter_Source", s.FileName, s.CutName, s.Duration, (s.Duration / s.Framerate).ToString("0.0"), s.OtherActors);
+        return alias != null ? $"{text}  {alias}" : text;
+    }
+
+    /// <summary>The cut a starter is made from: the project's cuts with the player and one camera, fewest other actors first</summary>
+    private void DisplayStarterSource()
+    {
+        var index = Editor.Starters;
+        ImGui.TextDisabled(LOC.Get("CUTSCENE_Starter_From"));
+
+        if (!index.IsReady)
+        {
+            ImGui.TextDisabled(LOC.Get(index.IsBuilding ? "CUTSCENE_Starter_Reading" : "CUTSCENE_Starter_None"));
+            return;
+        }
+
+        var sources = index.Sources;
+        if (sources.Count == 0)
+        {
+            ImGui.TextDisabled(LOC.Get("CUTSCENE_Starter_None"));
+            return;
+        }
+
+        if (StarterSource == null || !sources.Contains(StarterSource))
+            StarterSource = sources[0];
+
+        ImGui.SetNextItemWidth(420f * DPI.UIScale());
+        if (ImGui.BeginCombo("##cutsceneStarterSource", StarterLabel(StarterSource)))
+        {
+            ImGui.SetNextItemWidth(-1);
+            if (ImGui.IsWindowAppearing())
+                ImGui.SetKeyboardFocusHere();
+            ImGui.InputTextWithHint("##cutsceneStarterFilter", LOC.Get("CUTSCENE_List_Filter_Hint"), ref StarterFilter, 64);
+
+            foreach (var s in sources)
+            {
+                var label = StarterLabel(s);
+                if (StarterFilter.Length > 0 && !label.Contains(StarterFilter, StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                if (ImGui.Selectable($"{label}##starter_{s.FileName}_{s.CutName}", s == StarterSource))
+                    StarterSource = s;
+            }
+
+            ImGui.EndCombo();
+        }
+
+        GUI.Tooltip(LOC.Get("CUTSCENE_Starter_From_TT"));
     }
 
     private void DrawNamePopup()
@@ -398,7 +468,7 @@ public class CutsceneListView
             return;
 
         var file = NameFile;
-        var isCut = Mode is NameMode.NewCut or NameMode.RenameCut or NameMode.PasteCut;
+        var isCut = Mode is NameMode.NewCut or NameMode.RenameCut or NameMode.PasteCut or NameMode.StarterCut;
         var cut = isCut && file?.Mqb is { } m && NameCut >= 0 && NameCut < m.Cuts.Count ? m.Cuts[NameCut] : null;
         if (file == null || isCut && cut == null || Mode == NameMode.PasteCut && Editor.CopiedCut == null)
         {
@@ -414,6 +484,8 @@ public class CutsceneListView
             NameMode.PasteFile => LOC.Get("CUTSCENE_Name_Paste_File", file.Name),
             NameMode.NewCut => LOC.Get("CUTSCENE_Name_New_Cut", cut!.Name),
             NameMode.RenameCut => LOC.Get("CUTSCENE_Name_Rename_Cut", cut!.Name),
+            NameMode.StarterFile => LOC.Get("CUTSCENE_Name_Starter_File", file.Name),
+            NameMode.StarterCut => LOC.Get("CUTSCENE_Name_Starter_Cut", cut!.Name),
             _ => LOC.Get("CUTSCENE_Name_Paste_Cut", Editor.CopiedCut!.Cut.Name, Editor.CopiedCut.SourceName, cut!.Name)
         });
 
@@ -422,13 +494,17 @@ public class CutsceneListView
             ImGui.SetKeyboardFocusHere();
         ImGui.InputText("##cutsceneNameText", ref NameText, 64);
 
-        // Leaving the field after an edit applies it, unless the click that left it was on Cancel (checked below)
-        var committed = GUI.InputCommitted();
+        // Leaving the field after an edit applies it, unless the click that left it was on Cancel (checked below). A
+        // starter also asks for its source, so only its Create button applies it.
+        var committed = GUI.InputCommitted() && !IsStarter(Mode);
+
+        if (IsStarter(Mode))
+            DisplayStarterSource();
 
         var name = NameText.Trim();
         var refusal = Mode switch
         {
-            NameMode.NewFile or NameMode.PasteFile => Data.NameRefusal(file, name),
+            NameMode.NewFile or NameMode.PasteFile or NameMode.StarterFile => Data.NameRefusal(file, name),
             NameMode.RenameFile => CutsceneFileOps.RenameRefusal(file) ?? Data.NameRefusal(file, name, file),
             NameMode.RenameCut => CutsceneCutOps.NameRefusal(file, name, cut),
             _ => CutsceneCutOps.NameRefusal(file, name)
@@ -446,7 +522,7 @@ public class CutsceneListView
             _ => LOC.Get("CUTSCENE_Name_Create")
         };
 
-        ImGui.BeginDisabled(refusal != null);
+        ImGui.BeginDisabled(refusal != null || IsStarter(Mode) && StarterSource == null);
         var go = ImGui.Button($"{label}##cutsceneNameGo");
         ImGui.EndDisabled();
 
@@ -497,6 +573,31 @@ public class CutsceneListView
             case NameMode.RenameCut:
                 Editor.Execute(CutsceneCutOps.Rename(project, file, file.Mqb!.Cuts[cutIndex], name));
                 break;
+            case NameMode.StarterFile:
+            {
+                if (StarterSource == null || CutsceneStarter.From(Data, StarterSource) is not { } starter)
+                    break;
+
+                var action = CutsceneFileOps.AddStarter(Data, file, name, starter);
+                Editor.Execute(action);
+                if (action != null && Data.Files.FirstOrDefault(f => f.Name == name) is { } made)
+                {
+                    Editor.Select(made, 0);
+                    ScrollToSelection = true;
+                }
+                break;
+            }
+            case NameMode.StarterCut:
+            {
+                if (StarterSource == null || CutsceneStarter.From(Data, StarterSource) is not { } starter)
+                    break;
+
+                var action = CutsceneCutOps.Paste(project, file, cutIndex + 1, name, starter);
+                Editor.Execute(action);
+                if (action != null && file == Editor.SelectedFile)
+                    Editor.SelectCut(cutIndex + 1);
+                break;
+            }
         }
     }
 }

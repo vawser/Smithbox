@@ -11,7 +11,8 @@ using System.Numerics;
 namespace StudioCore.Editors.CutsceneEditor;
 
 /// <summary>
-/// Moves a cut: every key of its offset.sib event by the same translation and rotation (degrees), so a placement that
+/// Moves a cut: every key of its offset.sib event by the same translation and rotation (radians, as the MQB stores
+/// them; the properties show degrees), so a placement that
 /// moves over the cut keeps its motion. The keys are the MQB's own transforms.
 /// </summary>
 public class CutscenePlacementAction : EditorAction
@@ -35,7 +36,7 @@ public class CutscenePlacementAction : EditorAction
     public static (Vector3, Vector3)[] Snapshot(List<MQB.Transform> keys) =>
         keys.Select(k => (k.Translation, k.Rotation)).ToArray();
 
-    /// <summary>The keys of a snapshot, moved and turned by the same amount</summary>
+    /// <summary>The keys of a snapshot, moved and turned by the same amount (rotation in radians)</summary>
     public static (Vector3, Vector3)[] Shifted((Vector3 Translation, Vector3 Rotation)[] from, Vector3 translation, Vector3 rotation) =>
         from.Select(k => (k.Translation + translation, k.Rotation + rotation)).ToArray();
 
@@ -93,7 +94,8 @@ public class CutscenePlacementGizmoTarget : IGizmoTarget
             return Transform.Default;
 
         var key = placement.Keys[0];
-        return new Transform(key.Translation, key.Rotation * (MathF.PI / 180f), Vector3.One);
+        // The keys' rotation is in radians, as the gizmo's
+        return new Transform(key.Translation, key.Rotation, Vector3.One);
     }
 
     private (Vector3 Translation, Vector3 Rotation) Delta(Transform original, Transform current, GizmoState.GizmosMode mode)
@@ -101,7 +103,7 @@ public class CutscenePlacementGizmoTarget : IGizmoTarget
         return mode switch
         {
             GizmoState.GizmosMode.Translate => (current.Position - original.Position, Vector3.Zero),
-            GizmoState.GizmosMode.Rotate => (Vector3.Zero, (current.EulerRotation - original.EulerRotation) * (180f / MathF.PI)),
+            GizmoState.GizmosMode.Rotate => (Vector3.Zero, current.EulerRotation - original.EulerRotation),
             _ => (Vector3.Zero, Vector3.Zero)
         };
     }
