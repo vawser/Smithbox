@@ -221,183 +221,40 @@ public class PreferencesMenu
             ImGui.EndTabItem();
         }
 
-        if (curProject != null && curProject.Handler != null && 
-            curProject.Handler.MapEditor != null)
-        {
-            if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Map_Editor")}##mapEditorTab"))
-            {
-                ImGui.BeginChild("mapEditorPrefSection");
+        // Editor tabs are shown only when the editor is loaded and has preferences: an editor whose settings
+        // are all in its own windows has no tab
+        var handler = curProject?.Handler;
 
-                if (MapEditorPrefList.Count > 0)
-                {
-                    DisplaySettings(MapEditorPrefList);
-                }
-                else
-                {
-                    ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                }
-
-                ImGui.EndChild();
-
-                ImGui.EndTabItem();
-            }
-        }
-
-        if (curProject != null && curProject.Handler != null &&
-            curProject.Handler.ModelEditor != null)
-        {
-            if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Model_Editor")}##modelEditorTab"))
-            {
-                ImGui.BeginChild("modelEditorPrefSection");
-
-                if (ModelEditorPrefList.Count > 0)
-                {
-                    DisplaySettings(ModelEditorPrefList);
-                }
-                else
-                {
-                    ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                }
-
-                ImGui.EndChild();
-
-                ImGui.EndTabItem();
-            }
-        }
-
-        if (curProject != null && curProject.Handler != null &&
-            curProject.Handler.ParamEditor != null)
-        {
-            if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Param_Editor")}##paramEditorTab"))
-            {
-                ImGui.BeginChild("paramEditorPrefSection");
-
-                if (ParamEditorPrefList.Count > 0)
-                {
-                    DisplaySettings(ParamEditorPrefList);
-                }
-                else
-                {
-                    ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                }
-
-                ImGui.EndChild();
-
-                ImGui.EndTabItem();
-            }
-        }
-
-        if (curProject != null && curProject.Handler != null &&
-            curProject.Handler.TextEditor != null)
-        {
-            if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Text_Editor")}##textEditorTab"))
-            {
-                ImGui.BeginChild("textEditorPrefSection");
-
-                if (TextEditorPrefList.Count > 0)
-                {
-                    DisplaySettings(TextEditorPrefList);
-                }
-                else
-                {
-                    ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                }
-
-                ImGui.EndChild();
-
-                ImGui.EndTabItem();
-            }
-        }
-
-        if (curProject != null && curProject.Handler != null &&
-            curProject.Handler.GparamEditor != null)
-        {
-            if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Graphics_Param_Editor")}##gparamEditorTab"))
-            {
-                ImGui.BeginChild("gparamEditorPrefSection");
-
-                if (GparamEditorPrefList.Count > 0)
-                {
-                    DisplaySettings(GparamEditorPrefList);
-                }
-                else
-                {
-                    ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                }
-
-                ImGui.EndChild();
-
-                ImGui.EndTabItem();
-            }
-        }
-
-        if (curProject != null && curProject.Handler != null &&
-            curProject.Handler.MaterialEditor != null)
-        {
-            if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Material_Editor")}##materialEditorTab"))
-            {
-                ImGui.BeginChild("materialEditorPrefSection");
-
-                if (MaterialEditorPrefList.Count > 0)
-                {
-                    DisplaySettings(MaterialEditorPrefList);
-                }
-                else
-                {
-                    ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                }
-
-                ImGui.EndChild();
-
-                ImGui.EndTabItem();
-            }
-        }
-
-        if (curProject != null && curProject.Handler != null &&
-            curProject.Handler.TextureViewer != null)
-        {
-            if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Texture_Viewer")}##textureViewerTab"))
-            {
-                ImGui.BeginChild("textureViewerPrefSection");
-
-                if (TextureViewerPrefList.Count > 0)
-                {
-                    DisplaySettings(TextureViewerPrefList);
-                }
-                else
-                {
-                    ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                }
-
-                ImGui.EndChild();
-
-                ImGui.EndTabItem();
-            }
-        }
-
-        if (curProject != null && curProject.Handler != null &&
-            curProject.Handler.TimeActEditor != null)
-        {
-            if (ImGui.BeginTabItem($"{LOC.Get("PREF_Tab_Time_Act_Editor")}##timeActEditorTab"))
-            {
-                ImGui.BeginChild("timeActEditorPrefSection");
-
-                if (TimeActEditorPrefList.Count > 0)
-                {
-                    DisplaySettings(TimeActEditorPrefList);
-                }
-                else
-                {
-                    ImGui.Text(LOC.Get("PREF_No_Preferences_Yet"));
-                }
-
-                ImGui.EndChild();
-
-                ImGui.EndTabItem();
-            }
-        }
+        DisplayEditorTab(handler?.MapEditor != null, "PREF_Tab_Map_Editor", "mapEditor", MapEditorPrefList);
+        DisplayEditorTab(handler?.ModelEditor != null, "PREF_Tab_Model_Editor", "modelEditor", ModelEditorPrefList);
+        DisplayEditorTab(handler?.ParamEditor != null, "PREF_Tab_Param_Editor", "paramEditor", ParamEditorPrefList);
+        DisplayEditorTab(handler?.TextEditor != null, "PREF_Tab_Text_Editor", "textEditor", TextEditorPrefList);
+        DisplayEditorTab(handler?.GparamEditor != null, "PREF_Tab_Graphics_Param_Editor", "gparamEditor", GparamEditorPrefList);
+        DisplayEditorTab(handler?.MaterialEditor != null, "PREF_Tab_Material_Editor", "materialEditor", MaterialEditorPrefList);
+        DisplayEditorTab(handler?.TextureViewer != null, "PREF_Tab_Texture_Viewer", "textureViewer", TextureViewerPrefList);
+        DisplayEditorTab(handler?.TimeActEditor != null, "PREF_Tab_Time_Act_Editor", "timeActEditor", TimeActEditorPrefList);
 
         ImGui.EndTabBar();
+    }
+
+    /// <summary>
+    /// A tab of one editor's preferences, skipped when the editor isn't loaded or has no preferences
+    /// </summary>
+    private void DisplayEditorTab(bool editorLoaded, string titleKey, string id, List<PreferenceItem> prefs)
+    {
+        if (!editorLoaded || prefs.Count == 0)
+            return;
+
+        if (ImGui.BeginTabItem($"{LOC.Get(titleKey)}##{id}Tab"))
+        {
+            ImGui.BeginChild($"{id}PrefSection");
+
+            DisplaySettings(prefs);
+
+            ImGui.EndChild();
+
+            ImGui.EndTabItem();
+        }
     }
 
     private string searchFilter = "";

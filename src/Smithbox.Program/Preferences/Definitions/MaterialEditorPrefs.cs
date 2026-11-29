@@ -15,24 +15,5 @@ public class MaterialEditorPrefs
         return typeof(MaterialEditorPrefs);
     }
 
-    #region Properties
-    public static PreferenceItem MaterialEditor_Properties_Display_Community_Names()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 0,
-            Category = PreferenceCategory.MaterialEditor,
-            Spacer = true,
-
-            Section = SectionCategory.MaterialEditor_Properties,
-
-            Title = "PREF_MaterialEditor_Properties_Display_Community_Names",
-            Description = "PREF_MaterialEditor_Properties_Display_Community_Names_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.MaterialEditor.MaterialEditor_Properties_Display_Community_Names);
-            }
-        };
-    }
-    #endregion
+    // The Material Editor's only setting so far, Community Names, is the book toggle in its Properties window
 }

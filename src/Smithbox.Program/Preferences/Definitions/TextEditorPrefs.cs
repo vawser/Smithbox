@@ -865,24 +865,6 @@ public class TextEditorPrefs
             }
         };
     }
-    public static PreferenceItem TextEditor_Container_List_Display_Primary_Category_Only()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 0,
-            Category = PreferenceCategory.TextEditor,
-            Spacer = true,
-
-            Section = SectionCategory.TextEditor_Container_List,
-
-            Title = "PREF_TextEditor_Container_List_Display_Primary_Category_Only",
-            Description = "PREF_TextEditor_Container_List_Display_Primary_Category_Only_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.TextEditor.TextEditor_Container_List_Display_Primary_Category_Only);
-            }
-        };
-    }
     public static PreferenceItem TextEditor_Container_List_Hide_Unused_Containers()
     {
         return new PreferenceItem
@@ -941,24 +923,6 @@ public class TextEditorPrefs
     #endregion
 
     #region Text File List
-    public static PreferenceItem TextEditor_Text_File_List_Grouped_Display()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 1,
-            Category = PreferenceCategory.TextEditor,
-            Spacer = true,
-
-            Section = SectionCategory.TextEditor_Text_File_List,
-
-            Title = "PREF_TextEditor_Text_File_List_Grouped_Display",
-            Description = "PREF_TextEditor_Text_File_List_Grouped_Display_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.TextEditor.TextEditor_Text_File_List_Grouped_Display);
-            }
-        };
-    }
     public static PreferenceItem TextEditor_Text_File_List_Display_ID()
     {
         return new PreferenceItem
@@ -1162,47 +1126,6 @@ public class TextEditorPrefs
             }
         };
     }
-    public static PreferenceItem TextEditor_Language_Sync_Apply_Prefix()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 1,
-            Category = PreferenceCategory.TextEditor,
-            Spacer = true,
-
-            Section = SectionCategory.TextEditor_Language_Sync,
-
-            Title = "PREF_TextEditor_Language_Sync_Apply_Prefix",
-            Description = "PREF_TextEditor_Language_Sync_Apply_Prefix_TT",
-
-            Draw = () =>
-            {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.TextEditor.TextEditor_Language_Sync_Apply_Prefix);
-            }
-        };
-    }
-    public static PreferenceItem TextEditor_Language_Sync_Prefix()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 2,
-            Category = PreferenceCategory.TextEditor,
-            Spacer = true,
-            InlineName = false,
-
-            Section = SectionCategory.TextEditor_Language_Sync,
-
-            Title = "PREF_TextEditor_Language_Sync_Prefix",
-            Description = "PREF_TextEditor_Language_Sync_Prefix_TT",
-
-            Draw = () =>
-            {
-                DPI.ApplyInputWidth();
-                ImGui.InputText("##inputValue", ref CFG.Current.TextEditor.TextEditor_Language_Sync_Prefix, 255);
-            }
-        };
-    }
-
     #endregion
 
     #region Text Clipboard

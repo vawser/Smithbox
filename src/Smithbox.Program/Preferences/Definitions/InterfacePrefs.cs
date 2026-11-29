@@ -206,25 +206,6 @@ public class InterfacePrefs
         };
     }
 
-    public static PreferenceItem Interface_Tool_Window_Dropdown_Navigation()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 8,
-            Category = PreferenceCategory.Interface,
-            Spacer = true,
-
-            Section = SectionCategory.General,
-
-            Title = "PREF_Interface_Tool_Window_Dropdown_Navigation",
-            Description = "PREF_Interface_Tool_Window_Dropdown_Navigation_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_Tool_Window_Dropdown_Navigation);
-            }
-        };
-    }
-
     #endregion
 
     #region Editor Rail

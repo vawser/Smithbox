@@ -43,7 +43,7 @@ public class MapEditorPrefs
         };
     }
 
-    public static PreferenceItem MapEditor_Hold_Idle_Poses_On_Load()
+    public static PreferenceItem MapEditor_IgnoreSaveExceptions()
     {
         return new PreferenceItem
         {
@@ -53,12 +53,12 @@ public class MapEditorPrefs
 
             Section = SectionCategory.MapEditor_General,
 
-            Title = "PREF_MapEditor_Hold_Idle_Poses_On_Load",
-            Description = "PREF_MapEditor_Hold_Idle_Poses_On_Load_TT",
+            Title = "PREF_MapEditor_IgnoreSaveExceptions",
+            Description = "PREF_MapEditor_IgnoreSaveExceptions_TT",
 
             Draw = () =>
             {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.MapEditor.MapEditor_Hold_Idle_Poses_On_Load);
+                ImGui.Checkbox("##inputValue", ref CFG.Current.MapEditor.MapEditor_IgnoreSaveExceptions);
             }
         };
     }
@@ -188,46 +188,6 @@ public class MapEditorPrefs
     #endregion
 
     #region Map Object Properties
-    public static PreferenceItem MapEditor_Properties_Enable_Commmunity_Names()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 0,
-            Category = PreferenceCategory.MapEditor,
-            Spacer = true,
-
-            Section = SectionCategory.MapEditor_Map_Object_Properties,
-
-            Title = "PREF_MapEditor_Properties_Enable_Commmunity_Names",
-            Description = "PREF_MapEditor_Properties_Enable_Commmunity_Names_TT",
-
-            Draw = () =>
-            {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.MapEditor.MapEditor_Properties_Enable_Commmunity_Names);
-            }
-        };
-    }
-
-    public static PreferenceItem MapEditor_Properties_Display_Unknown_Properties()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 1,
-            Category = PreferenceCategory.MapEditor,
-            Spacer = true,
-
-            Section = SectionCategory.MapEditor_Map_Object_Properties,
-
-            Title = "PREF_MapEditor_Properties_Display_Unknown_Properties",
-            Description = "PREF_MapEditor_Properties_Display_Unknown_Properties_TT",
-
-            Draw = () =>
-            {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.MapEditor.MapEditor_Properties_Display_Unknown_Properties);
-            }
-        };
-    }
-
     public static PreferenceItem MapEditor_Properties_Enable_Referenced_Rename()
     {
         return new PreferenceItem

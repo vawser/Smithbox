@@ -281,6 +281,14 @@
       "Text": "点区域：高亮色"
     },
     {
+      "Key": "PREF_Viewport_Light_Probe_Base_Color",
+      "Text": "光照探针：基础色"
+    },
+    {
+      "Key": "PREF_Viewport_Light_Probe_Highlight_Color",
+      "Text": "光照探针：高亮色"
+    },
+    {
       "Key": "PREF_Viewport_Dummy_Polygon_Base_Color",
       "Text": "虚拟多边形：基础色"
     },

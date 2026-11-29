@@ -289,6 +289,14 @@
       "Text": "Point Region: Highlight Color"
     },
     {
+      "Key": "PREF_Viewport_Light_Probe_Base_Color",
+      "Text": "Light Probe: Base Color"
+    },
+    {
+      "Key": "PREF_Viewport_Light_Probe_Highlight_Color",
+      "Text": "Light Probe: Highlight Color"
+    },
+    {
       "Key": "PREF_Viewport_Dummy_Polygon_Base_Color",
       "Text": "Dummy Polygon: Base Color"
     },

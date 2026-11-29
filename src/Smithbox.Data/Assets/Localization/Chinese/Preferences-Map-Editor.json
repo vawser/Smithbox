@@ -9,6 +9,14 @@
       "Text": "启用后，不会加载 Havok 碰撞体和导航网格。"
     },
     {
+      "Key": "PREF_MapEditor_IgnoreSaveExceptions",
+      "Text": "地图保存失败时继续保存"
+    },
+    {
+      "Key": "PREF_MapEditor_IgnoreSaveExceptions_TT",
+      "Text": "某张地图保存失败时，记录错误并在地图列表中标记该地图，然后继续保存其他地图，而不是弹出错误信息并停止。"
+    },
+    {
       "Key": "PREF_MapEditor_Map_List_Enable_Load_on_Double_Click",
       "Text": "启用双击加载"
     },

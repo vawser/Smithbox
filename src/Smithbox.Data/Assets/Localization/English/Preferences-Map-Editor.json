@@ -9,6 +9,14 @@
       "Text": "Don't load Havok collisions and navmeshes."
     },
     {
+      "Key": "PREF_MapEditor_IgnoreSaveExceptions",
+      "Text": "Keep Saving When a Map Fails"
+    },
+    {
+      "Key": "PREF_MapEditor_IgnoreSaveExceptions_TT",
+      "Text": "When a map fails to save, log the error and mark the map in the Map List, then carry on saving the other maps instead of stopping with an error message."
+    },
+    {
       "Key": "PREF_MapEditor_Map_List_Enable_Load_on_Double_Click",
       "Text": "Enable Load on Double-click"
     },

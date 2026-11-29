@@ -846,42 +846,6 @@ public class ParamEditorPrefs
             }
         };
     }
-    public static PreferenceItem ParamEditor_Param_List_Display_Community_Names()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 2,
-            Category = PreferenceCategory.ParamEditor,
-            Spacer = true,
-
-            Section = SectionCategory.ParamEditor_Param_List,
-
-            Title = "PREF_ParamEditor_Param_List_Display_Community_Names",
-            Description = "PREF_ParamEditor_Param_List_Display_Community_Names_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue_param", ref CFG.Current.ParamEditor.ParamEditor_Param_List_Display_Community_Names);
-            }
-        };
-    }
-    public static PreferenceItem ParamEditor_Param_List_Display_Categories()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 3,
-            Category = PreferenceCategory.ParamEditor,
-            Spacer = true,
-
-            Section = SectionCategory.ParamEditor_Param_List,
-
-            Title = "PREF_ParamEditor_Param_List_Display_Categories",
-            Description = "PREF_ParamEditor_Param_List_Display_Categories_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.ParamEditor.ParamEditor_Param_List_Display_Categories);
-            }
-        };
-    }
     #endregion
 
     #region Row List
@@ -936,24 +900,6 @@ public class ParamEditorPrefs
 
             Draw = () => {
                 ImGui.Checkbox("##inputValue", ref CFG.Current.ParamEditor.ParamEditor_Row_List_Enable_Row_Grouping);
-            }
-        };
-    }
-    public static PreferenceItem ParamEditor_Row_List_Display_Decorators()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 3,
-            Category = PreferenceCategory.ParamEditor,
-            Spacer = true,
-
-            Section = SectionCategory.ParamEditor_Row_List,
-
-            Title = "PREF_ParamEditor_Row_List_Display_Decorators",
-            Description = "PREF_ParamEditor_Row_List_Display_Decorators_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue_row", ref CFG.Current.ParamEditor.ParamEditor_Row_List_Display_Decorators);
             }
         };
     }
@@ -1052,24 +998,6 @@ public class ParamEditorPrefs
             }
         };
     }
-    public static PreferenceItem ParamEditor_Field_List_Display_Offsets()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 3,
-            Category = PreferenceCategory.ParamEditor,
-            Spacer = true,
-
-            Section = SectionCategory.ParamEditor_Field_List,
-
-            Title = "PREF_ParamEditor_Field_List_Display_Offsets",
-            Description = "PREF_ParamEditor_Field_List_Display_Offsets_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Offsets);
-            }
-        };
-    }
     public static PreferenceItem ParamEditor_Field_List_Display_Color_Picker()
     {
         return new PreferenceItem
@@ -1139,24 +1067,6 @@ public class ParamEditorPrefs
 
             Draw = () => {
                 ImGui.Checkbox("##inputValue", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Model_Link);
-            }
-        };
-    }
-    public static PreferenceItem ParamEditor_Field_List_Display_Padding()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 8,
-            Category = PreferenceCategory.ParamEditor,
-            Spacer = true,
-
-            Section = SectionCategory.ParamEditor_Field_List,
-
-            Title = "PREF_ParamEditor_Field_List_Display_Padding",
-            Description = "PREF_ParamEditor_Field_List_Display_Padding_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Padding);
             }
         };
     }
@@ -1333,24 +1243,6 @@ public class ParamEditorPrefs
 
     #region Field Layouts
 
-    public static PreferenceItem ParamEditor_Field_List_Enable_Field_Grouping()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 0,
-            Category = PreferenceCategory.ParamEditor,
-            Spacer = true,
-
-            Section = SectionCategory.ParamEditor_Field_Layouts,
-
-            Title = "PREF_ParamEditor_Field_List_Enable_Field_Layouts",
-            Description = "PREF_ParamEditor_Field_List_Enable_Field_Layouts_TT",
-
-            Draw = () => {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layouts);
-            }
-        };
-    }
     public static PreferenceItem ParamEditor_Field_List_Enable_Field_Layout_Category_Names()
     {
         return new PreferenceItem

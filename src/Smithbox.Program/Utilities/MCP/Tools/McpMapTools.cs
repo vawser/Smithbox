@@ -478,7 +478,7 @@ public static class McpMapTools
         return typeof(object);
     }
 
-    private static object ParseMapValue(Type type, string text, string path)
+    internal static object ParseMapValue(Type type, string text, string path)
     {
         if (text == null)
             throw Error($"No value given for {path}.");
@@ -545,7 +545,7 @@ public static class McpMapTools
     #endregion
 
     #region Formatting
-    private static string FormatMapValue(object value)
+    internal static string FormatMapValue(object value)
     {
         return value switch
         {

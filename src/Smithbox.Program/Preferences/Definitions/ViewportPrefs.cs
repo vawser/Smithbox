@@ -47,66 +47,6 @@ public class ViewportPrefs
     #endregion
 
     #region Rendering
-    public static PreferenceItem Viewport_Enable_Rendering()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 0,
-            Category = PreferenceCategory.Viewport,
-            Spacer = true,
-
-            Section = SectionCategory.Rendering,
-
-            Title = "PREF_Viewport_Enable_Rendering",
-            Description = "PREF_Viewport_Enable_Rendering_TT",
-
-            Draw = () =>
-            {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Viewport.Viewport_Enable_Rendering);
-            }
-        };
-    }
-
-    public static PreferenceItem Viewport_Enable_Texturing()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 1,
-            Category = PreferenceCategory.Viewport,
-            Spacer = true,
-
-            Section = SectionCategory.Rendering,
-
-            Title = "PREF_Viewport_Enable_Texturing",
-            Description = "PREF_Viewport_Enable_Texturing_TT",
-
-            Draw = () =>
-            {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Viewport.Viewport_Enable_Texturing);
-            }
-        };
-    }
-
-    public static PreferenceItem Viewport_Enable_Culling()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 2,
-            Category = PreferenceCategory.Viewport,
-            Spacer = true,
-
-            Section = SectionCategory.Rendering,
-
-            Title = "PREF_Viewport_Enable_Culling",
-            Description = "PREF_Viewport_Enable_Culling_TT",
-
-            Draw = () =>
-            {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Viewport.Viewport_Enable_Culling);
-            }
-        };
-    }
-
     public static PreferenceItem Viewport_Limit_Buffer_Indirect_Draw()
     {
         return new PreferenceItem
@@ -269,26 +209,6 @@ public class ViewportPrefs
     #endregion
 
     #region Model Rendering
-    public static PreferenceItem Viewport_Enable_Model_Masks()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 0,
-            Category = PreferenceCategory.Viewport,
-            Spacer = true,
-
-            Section = SectionCategory.Rendering,
-
-            Title = "PREF_Viewport_Enable_Model_Masks",
-            Description = "PREF_Viewport_Enable_Model_Masks_TT",
-
-            Draw = () =>
-            {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Viewport.Viewport_Enable_Model_Masks);
-            }
-        };
-    }
-
     public static PreferenceItem Viewport_Enable_LOD_Facesets()
     {
         return new PreferenceItem
@@ -430,26 +350,6 @@ public class ViewportPrefs
             Draw = () => {
                 DPI.ApplyInputWidth();
                 ImGui.DragFloat("##inputValue", ref CFG.Current.Viewport.Viewport_Selection_Dither_Opacity);
-            }
-        };
-    }
-
-    public static PreferenceItem Viewport_Enable_Box_Selection()
-    {
-        return new PreferenceItem
-        {
-            OrderID = 4,
-            Category = PreferenceCategory.Viewport,
-            Spacer = true,
-
-            Section = SectionCategory.Selection,
-
-            Title = "PREF_Viewport_Enable_Box_Selection",
-            Description = "PREF_Viewport_Enable_Box_Selection_TT",
-
-            Draw = () =>
-            {
-                ImGui.Checkbox("##inputValue", ref CFG.Current.Viewport.Viewport_Enable_Box_Selection);
             }
         };
     }
@@ -704,11 +604,7 @@ public class ViewportPrefs
                     CFG.Current.Viewport.Viewport_Navmesh_Gate_Color = Utils.GetRgbColor(curColor);
                 }
 
-                DPI.ApplyInputWidth();
-                ImGui.SliderFloat(
-                    $"{LOC.Get("PREF_Viewport_Collision_Opacity")}##Viewport_Collision_Opacity",
-                    ref CFG.Current.Viewport.Viewport_Collision_Opacity, 0.0f, 1.0f);
-                GUI.Tooltip(LOC.Get("PREF_Viewport_Collision_Opacity_TT"));
+                // Collision opacity is set in the Rendering tool, beside the collision display options
             }
         };
     }
@@ -772,6 +668,16 @@ public class ViewportPrefs
                 ImGui.ColorEdit3(
                     $"{LOC.Get("PREF_Viewport_Point_Region_Highlight_Color")}##Viewport_Point_Region_Highlight_Color",
                     ref CFG.Current.Viewport.Viewport_Point_Region_Highlight_Color);
+
+                DPI.ApplyInputWidth();
+                ImGui.ColorEdit3(
+                    $"{LOC.Get("PREF_Viewport_Light_Probe_Base_Color")}##GFX_Renderable_LightProbeSphere_BaseColor",
+                    ref CFG.Current.Graphics.GFX_Renderable_LightProbeSphere_BaseColor);
+
+                DPI.ApplyInputWidth();
+                ImGui.ColorEdit3(
+                    $"{LOC.Get("PREF_Viewport_Light_Probe_Highlight_Color")}##GFX_Renderable_LightProbeSphere_HighlightColor",
+                    ref CFG.Current.Graphics.GFX_Renderable_LightProbeSphere_HighlightColor);
 
                 DPI.ApplyInputWidth();
                 ImGui.DragFloat(
@@ -883,11 +789,7 @@ public class ViewportPrefs
                     $"{LOC.Get("PREF_Viewport_Directional_Light_Highlight_Color")}##Viewport_Directional_Light_Highlight_Color",
                     ref CFG.Current.Viewport.Viewport_Directional_Light_Highlight_Color);
 
-                DPI.ApplyInputWidth();
-                ImGui.DragFloat(
-                    $"{LOC.Get("PREF_Viewport_Light_Intensity_Scale")}##Viewport_Light_Intensity_Scale",
-                    ref CFG.Current.Viewport.Viewport_Light_Intensity_Scale, 0.1f, 0.1f, 1000.0f);
-                GUI.Tooltip(LOC.Get("PREF_Viewport_Light_Intensity_Scale_TT"));
+                // Light intensity scale is set in the Rendering tool, where it can follow the map's exposure
 
                 DPI.ApplyInputWidth();
                 ImGui.ColorEdit3(
