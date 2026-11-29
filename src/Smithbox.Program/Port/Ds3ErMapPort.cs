@@ -43,7 +43,7 @@ public sealed class Ds3ErMapPort : MapPort
             foreach (var p in ds1.Parts.MapPieces)
                 converted.Parts.MapPieces.Add(new MSB3.Part.MapPiece { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
             foreach (var p in ds1.Parts.Collisions)
-                converted.Parts.Collisions.Add(new MSB3.Part.Collision { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
+                converted.Parts.Collisions.Add(new MSB3.Part.Collision { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale, HitFilterID = p.HitFilterID });
             foreach (var p in ds1.Parts.Objects)
                 converted.Parts.Objects.Add(new MSB3.Part.Object { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
             Log.Line($"DS1R MSB: {ds1.Parts.Enemies.Count} enemies, {ds1.Parts.ConnectCollisions.Count} connect collisions, {ds1.Parts.Navmeshes.Count} navmeshes, {ds1.Regions.GetEntries().Count} regions and {ds1.Events.GetEntries().Count} events not ported");
@@ -57,7 +57,7 @@ public sealed class Ds3ErMapPort : MapPort
         foreach (var p in bb.Parts.MapPieces)
             msb.Parts.MapPieces.Add(new MSB3.Part.MapPiece { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
         foreach (var p in bb.Parts.Collisions)
-            msb.Parts.Collisions.Add(new MSB3.Part.Collision { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
+            msb.Parts.Collisions.Add(new MSB3.Part.Collision { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale, HitFilterID = p.HitFilterID });
         foreach (var p in bb.Parts.Objects)
             msb.Parts.Objects.Add(new MSB3.Part.Object { Name = p.Name, ModelName = p.ModelName, Position = p.Position, Rotation = p.Rotation, Scale = p.Scale });
         Log.Line($"BB MSB: {bb.Parts.Enemies.Count} enemies, {bb.Parts.ConnectCollisions.Count} connect collisions, {bb.Regions.GetEntries().Count} regions and {bb.Events.GetEntries().Count} events not ported");
@@ -247,17 +247,30 @@ public sealed class Ds3ErMapPort : MapPort
         var erNaming = CollisionEditorNaming.For("ER");
         var ds3Models = ds3Msb.Parts.Collisions.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(m => m).ToList();
         var needsRow = new Dictionary<int, int>();
-        var builtH = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var builtAny = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var type in new[] { "h", "l" })
+        // Both source binders: a model with only one of h and l gets the other built from it. ER plays on the l
+        // collision (the h is mostly for foot IK), and DS1R keeps its slide surfaces only in l, so l comes first: its
+        // boxes size the GI bounds, and a model with l or h collision gets its collision part
+        IBinder SourceBinder(string type)
+        {
+            var bhd = $"/map/{ds3Map}/{type}{ds3Map[1..]}.hkxbhd";
+            return Input.Exists(bhd) ? PortGame.ReadBxf(Input.Read(bhd), Input.Read(Path.ChangeExtension(bhd, ".hkxbdt"))) : null;
+        }
+        var sources = new Dictionary<string, IBinder> { ["l"] = SourceBinder("l"), ["h"] = SourceBinder("h") };
+        BinderFile SourceFile(string type, string id) => sources[type]?.Files.FirstOrDefault(f =>
+            Path.GetFileName(f.Name.Replace('\\', '/')).Equals(ds3Naming.FileName(type, ds3Map, id), StringComparison.OrdinalIgnoreCase));
+
+        foreach (var type in new[] { "l", "h" })
         {
             cancel.ThrowIfCancellationRequested();
             var ds3Bhd = $"/map/{ds3Map}/{type}{ds3Map[1..]}.hkxbhd";
+            var other = type == "l" ? "h" : "l";
             var erBhd = $"{Output.MapFolder(target)}{type}{target[1..]}.hkxbhd";
-            if (!Input.Exists(ds3Bhd)) { Log.Warn($"{type}: {Game} {ds3Bhd} not found"); continue; }
+            if (sources["l"] == null && sources["h"] == null) { Log.Warn($"{Game} has no h or l collision binder for {ds3Map}"); break; }
+            if (sources[type] == null) Log.Warn($"{type}: {Game} {ds3Bhd} not found; built from the {other} collision");
             if (!Output.Exists(erBhd)) { Log.Warn($"{type}: ER {erBhd} not found; {target} gets no {type} collision"); continue; }
 
-            var ds3 = PortGame.ReadBxf(Input.Read(ds3Bhd), Input.Read(Path.ChangeExtension(ds3Bhd, ".hkxbdt")));
             var er = BXF4.Read(Output.Read(erBhd), Output.Read(Path.ChangeExtension(erBhd, ".hkxbdt")));
             var compendiumFile = er.Files.FirstOrDefault(f => f.Name.Contains(".compendium"));
             var compendium = compendiumFile == null ? null : Havok.Files.HavokFile.ReadCompendium(Bytes(compendiumFile), Havok.HavokProfile.ER);
@@ -281,11 +294,13 @@ public sealed class Ds3ErMapPort : MapPort
             {
                 cancel.ThrowIfCancellationRequested();
                 var id = model[1..];
-                var ds3File = ds3.Files.FirstOrDefault(f => Path.GetFileName(f.Name.Replace('\\', '/')).Equals(ds3Naming.FileName(type, ds3Map, id), StringComparison.OrdinalIgnoreCase));
-                if (ds3File == null) { if (type == "h") Log.Warn($"{model}: no {type} file in {ds3Bhd}"); continue; }
+                var ds3File = SourceFile(type, id);
+                if (ds3File == null && (ds3File = SourceFile(other, id)) != null)
+                    Log.Line($"  {model}: no {type} collision in {Game}; its {type} built from the {other} one");
+                if (ds3File == null) { if (type == "l") Log.Warn($"{model}: no l or h collision file"); continue; }
 
                 var number = numbers.TryGetValue(model, out var known) ? known
-                    : ModelNumber(target, model, n => hkx.Any(f => f.Name.EndsWith(erNaming.FileName("h", target, n), StringComparison.OrdinalIgnoreCase)), numbers.Values);
+                    : ModelNumber(target, model, n => hkx.Any(f => f.Name.EndsWith(erNaming.FileName(type, target, n), StringComparison.OrdinalIgnoreCase)), numbers.Values);
                 numbers[model] = number;
 
                 try
@@ -360,11 +375,10 @@ public sealed class Ds3ErMapPort : MapPort
                     var backMesh = back.Count == 1 ? back[0].Shape as IHavokCompressedMesh : null;
                     Log.Check(backMesh != null && CollisionGeometry.CompressedTriangles(backMesh).Count() == materials.Count, $"{model} {type}: read back with {materials.Count} triangles");
                     built++;
-                    if (type == "h")
-                    {
-                        builtH.Add(model);
+                    builtAny.Add(model);
+                    // The GI bounds from the l mesh (built first), else the h
+                    if (!CollisionBoxes.ContainsKey(model))
                         CollisionBoxes[model] = (vertices.Aggregate(new Vector3(float.MaxValue), Vector3.Min), vertices.Aggregate(new Vector3(float.MinValue), Vector3.Max));
-                    }
                 }
                 catch (Exception e)
                 {
@@ -379,11 +393,11 @@ public sealed class Ds3ErMapPort : MapPort
             Log.Line($"{type}: {built} built, {failed} failed, into {erBhd}");
         }
 
-        // A collision part needs its h file: models whose h mesh wasn't built get no part
-        foreach (var model in numbers.Keys.Where(m => !builtH.Contains(m)).ToList())
+        // A collision part needs its collision: models with neither an l nor an h mesh built get no part
+        foreach (var model in numbers.Keys.Where(m => !builtAny.Contains(m)).ToList())
         {
             numbers.Remove(model);
-            Log.Warn($"{model}: no h collision built, so it gets no collision part");
+            Log.Warn($"{model}: no l or h collision built, so it gets no collision part");
         }
 
         foreach (var (surface, tris) in needsRow.OrderBy(n => n.Key))
@@ -480,14 +494,17 @@ public sealed class Ds3ErMapPort : MapPort
                 m.SibPath = Regex.Replace(colModelTemplate.SibPath ?? "", @"h\d{6}", m.Name);
                 msb.Models.Collisions.Add(m);
             }
+            var hitFilters = new PortHitFilter();
             foreach (var ds3 in ds3Msb.Parts.Collisions)
             {
                 if (!collisionNumbers.TryGetValue(ds3.ModelName, out var number)) continue;
                 var part = (MSBE.Part.Collision)colTemplate.DeepCopy();
                 Place(part, $"h{number}", PartName($"h{number}"), ds3.Position, ds3.Rotation, ds3.Scale, colTemplate.SibPath);
+                part.HitFilterID = hitFilters.ToEr(ds3.HitFilterID);
                 msb.Parts.Collisions.Add(part);
                 collisions++;
             }
+            Log.Line($"Collision parts: {hitFilters.Summary()}");
         }
         else if (Request.Collision && collisionNumbers.Count > 0)
             Log.Warn($"{target} has no vanilla collision part to copy; no collision parts added");

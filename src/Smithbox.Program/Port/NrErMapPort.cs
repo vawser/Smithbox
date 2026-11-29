@@ -24,7 +24,7 @@ public class NrErMapPort : MapPort
     private static readonly ErNrGame Dst = ErNrGame.ER;
 
     /// <summary>A source MSB part, as the port reads it: name, model and transform.</summary>
-    protected sealed record SourcePart(string Name, string ModelName, Vector3 Position, Vector3 Rotation, Vector3 Scale);
+    protected sealed record SourcePart(string Name, string ModelName, Vector3 Position, Vector3 Rotation, Vector3 Scale, byte HitFilter = 8);
 
     /// <summary>The source map's parts the port places: map pieces, collisions and assets.</summary>
     protected sealed class SourceMap
@@ -42,7 +42,7 @@ public class NrErMapPort : MapPort
         return new SourceMap
         {
             MapPieces = msb.Parts.MapPieces.Select(P).ToList(),
-            Collisions = msb.Parts.Collisions.Select(P).ToList(),
+            Collisions = msb.Parts.Collisions.Select(c => P(c) with { HitFilter = c.HitFilterID }).ToList(),
             Assets = msb.Parts.Assets.Select(P).ToList()
         };
     }
@@ -265,8 +265,10 @@ public class NrErMapPort : MapPort
     {
         var models = nrMsb.Collisions.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(m => m).ToList();
         var naming = Editors.MapEditor.CollisionEditorNaming.For("ER");
-        var builtH = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var type in new[] { "h", "l" })
+        // l first: ER plays on the l collision (the h is mostly for foot IK); its boxes size the GI bounds, and a model
+        // with l or h collision gets its collision part
+        var builtAny = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var type in new[] { "l", "h" })
         {
             cancel.ThrowIfCancellationRequested();
             var nrBhd = $"{Input.MapFolder(source)}{type}{source[1..]}.hkxbhd";
@@ -280,7 +282,7 @@ public class NrErMapPort : MapPort
             string NumberOf(string model)
             {
                 if (numbers.TryGetValue(model, out var known)) return known;
-                return numbers[model] = ModelNumber(target, model, n => existing.Contains(naming.FileName("h", target, n)), numbers.Values);
+                return numbers[model] = ModelNumber(target, model, n => existing.Contains(naming.FileName(type, target, n)), numbers.Values);
             }
 
             var r = collision.PortLayer(type, nrBinder, source, erBinder, target, models, NumberOf, cancel);
@@ -289,14 +291,14 @@ public class NrErMapPort : MapPort
             Output.Write(Path.ChangeExtension(erBhd, ".hkxbdt"), bdt);
             foreach (var p in r.Problems) Log.Warn(p);
             Log.Line($"{type}: {r.Copied} with {Src.Name}'s shape, {r.Rebuilt} rebuilt from triangles, {r.Failed} failed, into {erBhd}");
-            if (type == "h") builtH.UnionWith(r.Built);
+            builtAny.UnionWith(r.Built);
         }
 
-        // A collision part needs its h file: models whose h file wasn't built get no part
-        foreach (var model in numbers.Keys.Where(m => !builtH.Contains(m)).ToList())
+        // A collision part needs its collision: models with neither an l nor an h file built get no part
+        foreach (var model in numbers.Keys.Where(m => !builtAny.Contains(m)).ToList())
         {
             numbers.Remove(model);
-            Log.Warn($"{model}: no h collision built, so it gets no collision part");
+            Log.Warn($"{model}: no l or h collision built, so it gets no collision part");
         }
         LogNotes("Collision notes", collision.Notes);
     }
@@ -390,14 +392,17 @@ public class NrErMapPort : MapPort
                 m.SibPath = Regex.Replace(colModelTemplate.SibPath ?? "", @"h\d{6}", m.Name);
                 msb.Models.Collisions.Add(m);
             }
+            var hitFilters = new PortHitFilter();
             foreach (var nr in nrMsb.Collisions)
             {
                 if (!collisionNumbers.TryGetValue(nr.ModelName, out var number)) continue;
                 var part = (MSBE.Part.Collision)colTemplate.DeepCopy();
                 Place(part, $"h{number}", PartName($"h{number}"), nr.Position, nr.Rotation, nr.Scale, colTemplate.SibPath, otherNames);
+                part.HitFilterID = hitFilters.ToEr(nr.HitFilter);
                 msb.Parts.Collisions.Add(part);
                 collisions++;
             }
+            Log.Line($"Collision parts: {hitFilters.Summary()}");
         }
         else if (Request.Collision && collisionNumbers.Count > 0)
             Log.Warn($"No ER map has a collision part to copy; no collision parts added");

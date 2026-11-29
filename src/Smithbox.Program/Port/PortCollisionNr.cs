@@ -136,8 +136,9 @@ public sealed class ErNrCollision
                     problems.Add($"{model} {type}: read back with {backMaterials.Count} of {materials.Count} triangles or other materials");
 
                 built.Add(model);
-                if (type == "h")
-                    Boxes[model] = (vertices.Aggregate(new Vector3(float.MaxValue), Vector3.Min), vertices.Aggregate(new Vector3(float.MinValue), Vector3.Max));
+                // The first layer built sizes the GI bounds (l for ports into ER, which build it first)
+                if (!Boxes.ContainsKey(model))
+                    Boxes[model] =(vertices.Aggregate(new Vector3(float.MaxValue), Vector3.Min), vertices.Aggregate(new Vector3(float.MinValue), Vector3.Max));
             }
             catch (Exception e)
             {

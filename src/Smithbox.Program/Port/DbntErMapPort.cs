@@ -25,7 +25,7 @@ public sealed class DbntErMapPort : NrErMapPort
         var map = new SourceMap
         {
             MapPieces = msb.Parts.MapPieces.Select(P).ToList(),
-            Collisions = msb.Parts.Collisions.Select(P).ToList(),
+            Collisions = msb.Parts.Collisions.Select(c => P(c) with { HitFilter = c.HitFilterID }).ToList(),
             Assets = msb.Parts.Assets.Select(P).ToList()
         };
 

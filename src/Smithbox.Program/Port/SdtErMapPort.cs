@@ -25,7 +25,7 @@ public sealed class SdtErMapPort : NrErMapPort
         var map = new SourceMap
         {
             MapPieces = msb.Parts.MapPieces.Select(P).ToList(),
-            Collisions = msb.Parts.Collisions.Select(P).ToList()
+            Collisions = msb.Parts.Collisions.Select(c => P(c) with { HitFilter = c.HitFilterID }).ToList()
         };
         if (msb.Parts.Objects.Count > 0)
             Log.Line($"{msb.Parts.Objects.Count} objects of {msb.Parts.Objects.Select(o => o.ModelName).Distinct().Count()} models not ported (objects come in a later version of the SDT port)");
