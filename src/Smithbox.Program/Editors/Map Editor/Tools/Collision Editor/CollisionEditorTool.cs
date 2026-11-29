@@ -27,6 +27,7 @@ public enum CollisionEditorSource
     Material,
     Create,
     Subtract,
+    Merge,
     Cleanup
 }
 
@@ -226,6 +227,13 @@ public partial class CollisionEditorTool
             {
                 OpenTab = CollisionEditorSource.Subtract;
                 DisplaySubtractTab();
+                ImGui.EndTabItem();
+            }
+
+            if (BeginTab("MAP_CollisionEditor_Tab_Merge", "collisionEditorTabMerge"))
+            {
+                OpenTab = CollisionEditorSource.Merge;
+                DisplayMergeTab();
                 ImGui.EndTabItem();
             }
 
@@ -616,6 +624,9 @@ public partial class CollisionEditorTool
             return false;
 
         DropUnloadedFiles();
+
+        // The Merge tab merges into the part selected first, so the selection's order is followed whichever tab is open
+        UpdateMergeOrder();
 
         // The tab is drawn after the viewport, so it is open if it was drawn last frame. Leaving it (another tab,
         // the section closed, another tool) stops editing; pending edits are kept.
