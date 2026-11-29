@@ -4,6 +4,6 @@
     release.yml overrides it from the release tag (-p:Version / AssemblyVersion / FileVersion).
   -->
   <PropertyGroup>
-    <Version>2.2.7</Version>
+    <Version>3.0.0</Version>
   </PropertyGroup>
 </Project>
