@@ -656,6 +656,7 @@
       "Key": "HAVOK_VariableView_Bindings_Member",
       "Text": "Member Path"
     },
+    { "Key": "HAVOK_VariableView_Bindings_Row_TT", "Text": "Click to show the object in the Outline." },
     { "Key": "HAVOK_BehaviorActions_Duplicate_Selector", "Text": "Duplicate Selector..." },
     { "Key": "HAVOK_BehaviorActions_Duplicate_State_Machine", "Text": "Duplicate State Machine..." },
     { "Key": "HAVOK_BehaviorActions_Duplicate_Generator_TT", "Text": "Copy this item and everything below it. A copy held by a state goes into a new state in the same state machine; a copy held by a selector's list goes at the end of that list." },

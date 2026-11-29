@@ -312,12 +312,20 @@ public class HavokVariableView
             ImGui.TableSetupColumn(LOC.Get("HAVOK_VariableView_Bindings_Member"), ImGuiTableColumnFlags.WidthStretch);
             ImGui.TableHeadersRow();
 
+            var row = 0;
+
             foreach (var (bindable, binding) in bindings)
             {
                 ImGui.TableNextRow();
 
+                // Click a row to show the bound object in the Outline
                 ImGui.TableSetColumnIndex(0);
-                ImGui.Text(HavokBehaviorSymbols.GetLabel(bindable));
+                if (ImGui.Selectable($"{HavokBehaviorSymbols.GetLabel(bindable)}##variableBinding{row}", false, ImGuiSelectableFlags.SpanAllColumns))
+                    Owner.OutlineView.Navigate(bindable);
+
+                GUI.Tooltip(LOC.Get("HAVOK_VariableView_Bindings_Row_TT"));
+
+                row++;
 
                 ImGui.TableSetColumnIndex(1);
                 ImGui.Text(HavokBehaviorSymbols.GetMemberPath(binding));
