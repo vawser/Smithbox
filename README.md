@@ -8,20 +8,20 @@ Smithbox is a modding tool for Elden Ring, Elden Ring: Nightreign, Armored Core 
 ## Features
 Smithbox reads the game's files directly, so you don't need to unpack the game first. Some editors only work with some games.
 
-**The world**
+**World**
 - **Map Editor**: move, add and remove enemies, objects, items and lights in a 3D view of the map.
 - **EMEVD Editor**: the event scripts that control what happens in the world, such as boss fights, doors and item pickups.
 - **Cutscene Editor**: view and adjust cutscenes.
 - **Graphics Param Editor**: lighting, fog and colour settings for each area.
 
-**Game data**
+**Game Data**
 - **Param Editor**: the tables behind most of the game, such as weapon stats, enemy health, item effects and drop rates.
 - **Text Editor**: in-game text, such as item names, descriptions and dialogue.
 - **ESD Editor**: how NPCs talk, and how shops and menus behave.
 - **Lua Editor**: the scripts that decide how enemies fight.
 - **Projectile Editor**: projectiles such as arrows and spells.
 
-**Characters and animation**
+**Characters and Animation**
 - **Model Editor**: view and edit 3D models of characters, weapons and objects.
 - **Animation Editor**: adjust existing animations.
 - **Time Act Editor**: what happens during an animation, such as when an attack hits or a sound plays. Includes playback.
@@ -29,7 +29,7 @@ Smithbox reads the game's files directly, so you don't need to unpack the game f
 - **Havok Editor**: the animation and physics files the games use.
 - **FaceGen Editor**: character faces.
 
-**Looks and sound**
+**Looks and Sound**
 - **Material Editor**: how surfaces look, such as metal, cloth or skin.
 - **Texture Editor**: view and export the game's images, or edit GFX files.
 - **FX Editor**: visual effects such as fire, magic and sparks.
