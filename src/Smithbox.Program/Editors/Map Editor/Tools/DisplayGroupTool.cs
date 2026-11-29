@@ -1460,7 +1460,7 @@ public class DisplayGroupTool
         GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Samples_TT"));
 
         ImGui.SetNextItemWidth(-1);
-        ImGui.SliderFloat("##displayGroupsAutoEye", ref _autoSettings.EyeHeight, 0.5f, 3.0f,
+        ImGui.SliderFloat("##displayGroupsAutoEye", ref _autoSettings.EyeHeight, 0.5f, 4.0f,
             string.Format(LOC.Get("MAP_DisplayGroups_Auto_Eye_Height"), "%.1f"));
         GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Eye_Height_TT"));
 
@@ -1472,6 +1472,9 @@ public class DisplayGroupTool
             _autoSettings.MaxDistance = distance;
         }
         GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Distance_TT"));
+
+        ImGui.Checkbox($"{LOC.Get("MAP_DisplayGroups_Auto_Neighbours")}##displayGroupsAutoNeighbours", ref _autoSettings.IncludeNeighbours);
+        GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Neighbours_TT"));
         ImGui.EndDisabled();
 
         // Run
@@ -1667,7 +1670,8 @@ public class DisplayGroupTool
             Mode = _autoSettings.Mode,
             MaxSamples = _autoSettings.MaxSamples,
             EyeHeight = _autoSettings.EyeHeight,
-            MaxDistance = _autoSettings.MaxDistance
+            MaxDistance = _autoSettings.MaxDistance,
+            IncludeNeighbours = _autoSettings.IncludeNeighbours
         };
 
         int words = _dispGroupCount;

@@ -12,7 +12,6 @@ Rendering Replication Plan.md
 #----------------------------------------------------
 
 - Port:
-    - DB_NT -> ER
     - DS1R -> ER
     - SDT -> ER
     - BB -> ER

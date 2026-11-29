@@ -22,10 +22,17 @@ public sealed class DisplayGroupAutoSettings
     public DisplayGroupAutoMode Mode = DisplayGroupAutoMode.Rebuild;
 
     /// <summary>The most sample points on one collision's floor.</summary>
-    public int MaxSamples = 16;
+    public int MaxSamples = 32;
 
-    /// <summary>How far above the floor a sample point sits, in metres.</summary>
-    public float EyeHeight = 1.6f;
+    /// <summary>How far above the floor a sample point sits, in metres: about the camera's height.</summary>
+    public float EyeHeight = 2.5f;
+
+    /// <summary>
+    /// A collision also counts what the collisions touching it see, so what lies past a boundary is drawn before
+    /// the player crosses it. Retail DS3 groups agree far better with this on (High Wall: 77% of retail pairs seen,
+    /// against 41% without).
+    /// </summary>
+    public bool IncludeNeighbours = true;
 
     /// <summary>Map objects farther than this from every sample point aren't seen; 0 for no limit.</summary>
     public float MaxDistance;
@@ -49,7 +56,10 @@ public static class DisplayGroupAutoAssign
     private const float FloorNormalY = 0.7f;
 
     /// <summary>Floor area per sample point, in square metres, up to the maximum.</summary>
-    private const float AreaPerSample = 25.0f;
+    private const float AreaPerSample = 10.0f;
+
+    /// <summary>Collisions whose boxes are this close count as touching, in metres.</summary>
+    private const float NeighbourGap = 1.0f;
 
     /// <summary>A sample point needs this much headroom; less means the triangle is the underside of a slab.</summary>
     private const float MinHeadroom = 0.5f;
@@ -163,6 +173,9 @@ public static class DisplayGroupAutoAssign
         result.Samplers = samplers.Count;
         result.NoFloor = noFloor;
 
+        if (settings.IncludeNeighbours)
+            visible = Spread(targets, samplers, visible);
+
         if (fill)
             AssignFill(targets, samplers, visible, words, result);
         else
@@ -242,6 +255,39 @@ public static class DisplayGroupAutoAssign
 
         token.ThrowIfCancellationRequested();
         return visible;
+    }
+
+    /// <summary>
+    /// Each sampler also sees what the samplers whose boxes touch its own (within <see cref="NeighbourGap"/>) see.
+    /// A sampler's own row (seeing itself) isn't passed on, so a collision doesn't draw in its neighbours' groups
+    /// unless it is seen from them.
+    /// </summary>
+    public static bool[][] Spread(List<Target> targets, List<int> samplers, bool[][] visible)
+    {
+        var spread = new bool[samplers.Count][];
+
+        Parallel.For(0, samplers.Count, s =>
+        {
+            var self = targets[samplers[s]];
+            var row = (bool[])visible[s].Clone();
+
+            for (var n = 0; n < samplers.Count; n++)
+            {
+                if (n == s || BoxDistance(self, targets[samplers[n]]) > NeighbourGap)
+                    continue;
+
+                var other = visible[n];
+                for (var t = 0; t < row.Length; t++)
+                {
+                    if (other[t] && t != samplers[n])
+                        row[t] = true;
+                }
+            }
+
+            spread[s] = row;
+        });
+
+        return spread;
     }
 
     /// <summary>A seed from a name that is the same in every run (string.GetHashCode is randomised per process).</summary>
