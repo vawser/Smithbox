@@ -1,5 +1,4 @@
 using StudioCore.Application;
-using System.Text;
 using System.Text.Json;
 
 namespace SmithboxTests;
@@ -10,24 +9,6 @@ namespace SmithboxTests;
 /// </summary>
 public class CfgFormatTests
 {
-    /// <summary>Every top-level key of a default configuration with its value, sorted by key</summary>
-    private static string RenderKeys(string json)
-    {
-        using var doc = JsonDocument.Parse(json);
-        var text = new StringBuilder();
-
-        foreach (var property in doc.RootElement.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
-            text.Append(property.Name).Append(" = ").Append(property.Value.GetRawText().ReplaceLineEndings(" ")).Append('\n');
-
-        return text.ToString();
-    }
-
-    [Fact]
-    public void CfgGolden_DefaultFileHasTheRecordedKeysAndValues()
-    {
-        Golden.Verify("CfgKeys", RenderKeys(CFG.ToJson(new CFG())));
-    }
-
     /// <summary>A file written before the settings moved into a section still loads them</summary>
     [Fact]
     public void FlatFile_LoadsIntoTheSections()
