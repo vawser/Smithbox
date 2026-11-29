@@ -67,7 +67,7 @@ public static class CutsceneActorOps
     /// save's camera bake starts from. One undo step.
     /// </summary>
     public static CutsceneEditAction Add(ProjectEntry project, CutsceneFile file, MQB.Cut cut, int hktResource, MQB.Event hktEvent,
-        string name, ActorTemplate template, byte[] havok, byte[] baseHavok)
+        string name, ActorTemplate template, byte[] havok, byte[] baseHavok, int? equipDispType = null)
     {
         var mqb = file.Mqb!;
         var hkt = mqb.Resources[hktResource];
@@ -85,8 +85,12 @@ public static class CutsceneActorOps
         e.Unk1C = hktEvent.Duration;
         e.Transforms = new List<MQB.Transform> { new() { Frame = hktEvent.StartFrame, Scale = System.Numerics.Vector3.One } };
 
-        var add = CutsceneMqbOps.AddEvent(file, cut, e, CutsceneMqbOps.TimelineOf(cut, hktEvent),
-            template.TimelineParameters.Select(CutsceneMqbOps.Clone).ToList(), resource);
+        // Its timeline's settings, with what a c0000 wears where the format has the field
+        var parameters = template.TimelineParameters.Select(CutsceneMqbOps.Clone).ToList();
+        if (equipDispType is { } equip && parameters.FirstOrDefault(p => p.Name.Equals("equipDispType", StringComparison.OrdinalIgnoreCase)) is { } field)
+            field.Value = Converted(field, equip);
+
+        var add = CutsceneMqbOps.AddEvent(file, cut, e, CutsceneMqbOps.TimelineOf(cut, hktEvent), parameters, resource);
 
         var oldHavok = file.GetHavokFile(hkt);
         var oldBase = file.GetBaseHavokFile(project, hkt);
@@ -105,6 +109,48 @@ public static class CutsceneActorOps
                     file.SetHavokFile(hkt, oldHavok);
                 if (oldBase != null)
                     file.SetBaseHavokFile(project, hkt, oldBase);
+            });
+    }
+
+    /// <summary>Sets a timeline parameter's value in the value type it already has (UInt for equipDispType)</summary>
+    public static object Converted(MQB.Parameter p, int value) => p.Value switch
+    {
+        uint => (uint)Math.Max(0, value),
+        byte => (byte)Math.Max(0, value),
+        sbyte => (sbyte)value,
+        short => (short)value,
+        ushort => (ushort)Math.Max(0, value),
+        _ => value
+    };
+
+    /// <summary>
+    /// An actor's equipDispType set on every timeline that shows it (what a c0000 wears where the format has the field:
+    /// 0/1 the player's equipment, 2 none). One undo step; the shown cut is built again to dress it
+    /// (<see cref="CutsceneFile.LookVersion" />). Null without the field.
+    /// </summary>
+    public static CutsceneEditAction? SetEquipDispType(CutsceneFile file, int actor, int value)
+    {
+        var parameters = file.Mqb!.Cuts.SelectMany(c => c.Timelines)
+            .Where(t => t.Events.Any(e => e.ResourceIndex == actor))
+            .Select(t => t.Parameters.FirstOrDefault(p => p.Name.Equals("equipDispType", StringComparison.OrdinalIgnoreCase)))
+            .OfType<MQB.Parameter>()
+            .ToList();
+        if (parameters.Count == 0)
+            return null;
+
+        var before = parameters.Select(p => p.Value).ToList();
+        return new CutsceneEditAction(file,
+            () =>
+            {
+                foreach (var p in parameters)
+                    p.Value = Converted(p, value);
+                file.LookVersion++;
+            },
+            () =>
+            {
+                for (var i = 0; i < parameters.Count; i++)
+                    parameters[i].Value = before[i];
+                file.LookVersion++;
             });
     }
 

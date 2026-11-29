@@ -21,8 +21,9 @@ public sealed record CutsceneCastEntry(string Map, string PartName, int NpcParam
 /// resolve that way, 6 by the same name.</item>
 /// </list>
 /// The maps looked in are the one shown behind the cutscene, then every map of its area and block (sAA_BB_* →
-/// mAA_BB_*). The player (c0000_0000) is no part: it is dressed by the Character Preview tool. MSBs are read once
-/// per project and map, from the Map Editor's copy when it has one. Safe to call off the main thread.
+/// mAA_BB_*). The player (c0000_0000) is no part: it is dressed by the Character Preview tool. A map's parts are the
+/// Map Editor's live ones when it has the map open, else the saved file's, read once and again after a save
+/// (<see cref="Parts" />, <see cref="Forget" />). Safe to call off the main thread.
 /// </summary>
 public static class CutsceneCast
 {
@@ -33,8 +34,10 @@ public static class CutsceneCast
     {
         yield return actorName;
 
-        // ER's 9000 block: cXXXX_0NNN → cXXXX_9NNN
-        if (Regex.IsMatch(actorName, @"^c\d{4}_\d{4}$") && actorName[6] != '9')
+        // ER's 9000 block: cXXXX_0NNN → cXXXX_9NNN. Not for c0000: maps place unrelated human NPCs as c0000_9000, which
+        // 29 of ER's c0000_0000 (player) actors would meet (CutsceneActorProbe --npcs); no vanilla c0000 actor needs it.
+        if (Regex.IsMatch(actorName, @"^c\d{4}_\d{4}$") && actorName[6] != '9' &&
+            !actorName.StartsWith("c0000_", StringComparison.OrdinalIgnoreCase))
             yield return $"{actorName[..6]}9{actorName[7..]}";
     }
 
@@ -70,8 +73,7 @@ public static class CutsceneCast
         {
             foreach (var map in maps)
             {
-                var msb = Msb(project, map);
-                var part = msb?.Parts.GetEntries().FirstOrDefault(p =>
+                var part = Parts(project, map).FirstOrDefault(p =>
                     p.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && p.GetType().Name.Contains("Enemy"));
 
                 if (part != null)
@@ -94,6 +96,37 @@ public static class CutsceneCast
         return -1;
     }
 
+    /// <summary>
+    /// A map's parts: the Map Editor's own when it has the map open (new parts and edits included, saved or not), else
+    /// the map file's, read once and read again after the Map Editor saves the map (<see cref="Forget" />)
+    /// </summary>
+    public static List<IMsbPart> Parts(ProjectEntry project, string map)
+    {
+        var entry = project.Handler.MapData?.PrimaryBank?.Maps?.FirstOrDefault(e => e.Key.Filename.Equals(map, StringComparison.OrdinalIgnoreCase));
+        if (entry?.Value?.MapContainer is { LoadState: MapContentLoadState.Loaded } container)
+        {
+            // Read off the main thread too (the cut is built on a worker): a list changed under it is read from the file
+            try
+            {
+                return container.Objects.ToList().Select(o => o.WrappedObject).OfType<IMsbPart>().ToList();
+            }
+            catch (InvalidOperationException)
+            {
+            }
+        }
+
+        return Msb(project, map)?.Parts.GetEntries().ToList() ?? new List<IMsbPart>();
+    }
+
+    /// <summary>Drops a map's file from the cache, after the Map Editor wrote it, so the next lookup reads it again</summary>
+    public static void Forget(ProjectEntry project, string map)
+    {
+        if (Msbs.TryGetValue(project, out var cache))
+            cache.TryRemove(map, out _);
+    }
+
+    // The map file as saved: not the bank's MSB, which is the file as it was when the map was opened and never gains
+    // the parts made since
     private static IMsb? Msb(ProjectEntry project, string map)
     {
         var cache = Msbs.GetValue(project, _ => new ConcurrentDictionary<string, IMsb?>(StringComparer.OrdinalIgnoreCase));
@@ -103,9 +136,6 @@ public static class CutsceneCast
             var wrapper = entry?.Value;
             if (wrapper == null)
                 return null;
-
-            if (wrapper.MSB is { } loaded)
-                return loaded;
 
             try
             {

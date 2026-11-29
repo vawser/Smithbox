@@ -24,6 +24,9 @@ public class CutsceneData : IDisposable
     /// </summary>
     public List<(string Path, string Name)> PendingDeletes { get; } = new();
 
+    /// <summary>Community names and descriptions of MQB parameters (Assets/CUTSCENE/MQB Meta.json)</summary>
+    public CutsceneMeta Meta { get; private set; } = new();
+
     private static readonly Regex NamePattern = new(@"^s\d{2}_\d{2}_\d{4}$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     public CutsceneData(ProjectEntry project)
@@ -34,6 +37,8 @@ public class CutsceneData : IDisposable
     public async Task<bool> Setup()
     {
         await Task.Yield();
+
+        Meta = CutsceneMeta.Load();
 
         try
         {

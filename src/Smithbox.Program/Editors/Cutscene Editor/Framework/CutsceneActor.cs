@@ -4,6 +4,7 @@ using StudioCore.Editors.Common;
 using StudioCore.Renderer;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 
@@ -117,10 +118,44 @@ public sealed class CutsceneActor : IDisposable
     public bool IsComposite => Model != null && CharacterComposition.IsComposite(Model.ModelName);
 
     /// <summary>
-    /// The player: c0000 that stands for no map part, dressed in what the Character Preview tool chose. A c0000 with a
-    /// part is an NPC, dressed in its part's CharaInit.
+    /// The player: c0000_0000 standing for no map part, as every game names it (ER: 89 of its 90 c0000 actors)
+    /// (Claude/Tools/CutsceneActorProbe).
     /// </summary>
-    public bool IsPlayer => IsComposite && Cast == null;
+    public bool IsPlayer => IsComposite && Cast == null && CutsceneStarter.IsPlayer(Resource);
+
+    /// <summary>
+    /// The actor's timeline's equipDispType, null where the format has no such field (DS3, SDT). Where it has one, it
+    /// is what a c0000 wears, whatever map part it stands for (ER, tested in game): 0 and 1 the player's equipment, 2
+    /// none.
+    /// </summary>
+    public int? EquipDispType;
+
+    public const int EquipDispNone = 2;
+
+    /// <summary>A timeline's equipDispType, null without the field</summary>
+    public static int? EquipDispTypeOf(MQB.Timeline timeline) =>
+        timeline.Parameters.FirstOrDefault(p => p.Name.Equals("equipDispType", StringComparison.OrdinalIgnoreCase))?.Value switch
+        {
+            uint v => (int)v,
+            int v => v,
+            byte v => v,
+            sbyte v => v,
+            short v => v,
+            ushort v => v,
+            _ => null
+        };
+
+    /// <summary>
+    /// Whether the actor is dressed as the player (the Character Preview tool's choice): with an equipDispType, any
+    /// c0000 whose type isn't 2; without one, the player (an NPC c0000 wears its part's CharaInit, as DS3 and SDT do)
+    /// </summary>
+    public bool WearsPlayerEquipment => IsComposite && (EquipDispType is { } t ? t != EquipDispNone : IsPlayer);
+
+    /// <summary>
+    /// The CharaInit an actor that isn't dressed as the player wears: none (a bare body) with an equipDispType, else
+    /// its part's (-1 for none)
+    /// </summary>
+    public int NpcCharaInit => EquipDispType != null ? -1 : Cast?.CharaInitId ?? -1;
 
     /// <summary>The NpcParam model masks the actor's mesh was made with, null for none (all shown)</summary>
     public int[]? Masks { get; private set; }
@@ -206,16 +241,18 @@ public sealed class CutsceneActor : IDisposable
 
         RigTask = pool != null ? pool.Rig(modelName, ReadRig) : ReadRig();
 
-        // A c0000 NPC wears its own equipment: its map part's CharaInit row (a bare body without one)
-        if (IsComposite && Cast != null)
+        // A c0000 not dressed as the player: its part's CharaInit row where the format has no equipDispType (DS3,
+        // SDT), else none; a bare body without one
+        if (IsComposite && !WearsPlayerEquipment)
         {
+            var charaInit = NpcCharaInit;
             try
             {
-                Dress(CharacterComposition.Resolve(project, Cast.CharaInitId));
+                Dress(CharacterComposition.Resolve(project, charaInit));
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, LOC.Get("CUTSCENE_Actor_Look_Failed", Name, Cast.CharaInitId), e);
+                Smithbox.LogError(this, LOC.Get("CUTSCENE_Actor_Look_Failed", Name, charaInit), e);
             }
         }
     }

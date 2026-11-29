@@ -584,7 +584,10 @@ public class CreateAction
     /// editors: the Cutscene Editor's Actors tool makes a DummyEnemy for a new cutscene actor this way. Null if the
     /// game's MSB has no such part class.
     /// </summary>
-    public MsbEntity CreatePartAt(MapContainer map, string partClass, string modelName, Vector3 position, Vector3 rotation)
+    /// <param name="ints">Further int properties to set, each by the first of its names the class has (the formats
+    /// name some fields differently: CharaInitID / CharaInitParamId)</param>
+    public MsbEntity CreatePartAt(MapContainer map, string partClass, string modelName, Vector3 position, Vector3 rotation,
+        IEnumerable<(string[] Names, int Value)> ints = null)
     {
         var type = GetPartClass(partClass);
         if (type == null || map == null)
@@ -602,6 +605,13 @@ public class CreateAction
             Set("ModelName", modelName);
             Set("Position", position);
             Set("Rotation", rotation);
+
+            foreach (var (names, value) in ints ?? Enumerable.Empty<(string[], int)>())
+            {
+                var name = names.FirstOrDefault(n => entry.GetType().GetProperty(n)?.PropertyType == typeof(int));
+                if (name != null)
+                    Set(name, value);
+            }
         });
     }
 

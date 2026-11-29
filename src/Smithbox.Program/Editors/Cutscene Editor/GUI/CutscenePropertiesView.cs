@@ -27,7 +27,48 @@ public class CutscenePropertiesView
         Links = new CutsceneParameterLinks(editor);
     }
 
+    // ---- the filter header: a search over parameter names (internal and community), and the community names toggle
+
+    private string Filter = "";
+    private bool ExactFilter = false;
+
+    private bool Filtering => !string.IsNullOrWhiteSpace(Filter);
+
+    private CutsceneMeta Meta => Editor.Data.Meta;
+
+    private static bool ShowCommunityNames => CFG.Current.CutsceneEditor.CutsceneEditor_Properties_Display_Community_Names;
+
+    /// <summary>Whether a parameter (or another named item) matches the filter, by its internal or community name</summary>
+    private bool Matches(string name) =>
+        !Filtering || EditorFilters.IsMatch(Filter, name, ExactFilter, Meta.NameOf(name) ?? "");
+
+    private void DisplayHeader()
+    {
+        ImGui.BeginChild("##cutscenePropertiesHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+
+        EditorFilters.DisplaySearchbar("cutsceneProperties", ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        if (ImGui.Button($"{Icons.Book}##cutscenePropertiesCommunityNames", DPI.IconButtonSize))
+            CFG.Current.CutsceneEditor.CutsceneEditor_Properties_Display_Community_Names = !ShowCommunityNames;
+
+        GUI.Tooltip(LOC.Get("CUTSCENE_Properties_Community_Names_TT",
+            LOC.Get(ShowCommunityNames ? "CUTSCENE_Properties_Community_Names_Community" : "CUTSCENE_Properties_Community_Names_Internal")));
+
+        ImGui.EndChild();
+    }
+
     public void Display()
+    {
+        DisplayHeader();
+
+        // The rest scrolls under the header
+        ImGui.BeginChild("##cutscenePropertiesContent", Vector2.Zero, ImGuiChildFlags.None);
+        DisplayContent();
+        ImGui.EndChild();
+    }
+
+    private void DisplayContent()
     {
         var mqb = Editor.SelectedFile?.Mqb;
         var scene = Editor.Scene;
@@ -529,8 +570,19 @@ public class CutscenePropertiesView
         if (parameters.Count == 0)
             return;
 
+        // The ones the filter keeps, by index (links read their neighbours, so the indexes stay the list's own)
+        var shown = Enumerable.Range(0, parameters.Count).Where(i => Matches(parameters[i].Name)).ToList();
+
         if (header)
-            ImGui.SeparatorText(LOC.Get("CUTSCENE_Properties_Parameters", parameters.Count));
+            ImGui.SeparatorText(Filtering
+                ? LOC.Get("CUTSCENE_Properties_Parameters_Filtered", shown.Count, parameters.Count)
+                : LOC.Get("CUTSCENE_Properties_Parameters", parameters.Count));
+
+        if (shown.Count == 0)
+        {
+            ImGui.TextDisabled(LOC.Get("CUTSCENE_Properties_Filter_No_Match"));
+            return;
+        }
 
         if (!ImGui.BeginTable($"##cutsceneParams_{id}", 3, ImGuiTableFlags.RowBg | ImGuiTableFlags.Borders | ImGuiTableFlags.Resizable))
             return;
@@ -540,12 +592,12 @@ public class CutscenePropertiesView
         ImGui.TableSetupColumn(LOC.Get("CUTSCENE_Properties_Value"), ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableHeadersRow();
 
-        for (var i = 0; i < parameters.Count; i++)
+        foreach (var i in shown)
         {
             var p = parameters[i];
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
-            ImGui.Text(p.Name);
+            DisplayParameterName(p.Name);
             ImGui.TableNextColumn();
             ImGui.TextDisabled(p.MemberCount > 1 ? $"{p.Type}{p.MemberCount}" : p.Type.ToString());
             ImGui.TableNextColumn();
@@ -559,6 +611,27 @@ public class CutscenePropertiesView
         }
 
         ImGui.EndTable();
+    }
+
+    /// <summary>
+    /// A parameter's name: its community name while they are shown and the meta has one, else its internal name.
+    /// The tooltip gives the other name and the description.
+    /// </summary>
+    private void DisplayParameterName(string internalName)
+    {
+        var community = Meta.NameOf(internalName);
+        var description = Meta.DescriptionOf(internalName);
+
+        ImGui.Text(ShowCommunityNames && community != null ? community : internalName);
+
+        var other = community == null ? null : ShowCommunityNames ? internalName : community;
+        if (other == null && string.IsNullOrEmpty(description))
+            return;
+
+        var tooltip = other ?? "";
+        if (!string.IsNullOrEmpty(description))
+            tooltip = tooltip.Length > 0 ? $"{tooltip}\n\n{description}" : description;
+        GUI.Tooltip(tooltip);
     }
 
     /// <summary>A widget for a value of the parameter's type, which edits it live; one undo step per edit.</summary>
@@ -725,7 +798,7 @@ public class CutscenePropertiesView
             ImGui.TextColored(UI.Current.ImGui_Warning_Text_Color, problem);
 
         ImGui.SeparatorText(LOC.Get("CUTSCENE_Properties_Cameras", scene.Cameras.Count));
-        foreach (var c in scene.Cameras)
+        foreach (var c in scene.Cameras.Where(c => Matches(c.Name)))
         {
             var range = c.Events.Count > 0 ? $"{c.Events.Min(e => e.StartFrame)}-{c.Events.Max(e => e.StartFrame + e.Duration)}" : "-";
             ImGui.Text($"{c.Name}  f{range}  fov {(c.FovRadians(Editor.Playback.Frame) is { } f ? $"{f * 180 / MathF.PI:0.0}°" : "-")}  near {c.NearPlane:0.###} far {c.FarPlane:0}");
@@ -740,7 +813,7 @@ public class CutscenePropertiesView
             ImGui.TableSetupColumn(LOC.Get("CUTSCENE_Properties_State"));
             ImGui.TableHeadersRow();
 
-            foreach (var a in scene.Actors)
+            foreach (var a in scene.Actors.Where(a => Matches(a.Name) || Matches(a.Model?.ModelName ?? "")))
             {
                 ImGui.TableNextRow();
                 ImGui.TableNextColumn();
@@ -763,7 +836,7 @@ public class CutscenePropertiesView
         }
 
         ImGui.SeparatorText(LOC.Get("CUTSCENE_Properties_Placements", scene.Placements.Count));
-        foreach (var p in scene.Placements.Values)
+        foreach (var p in scene.Placements.Values.Where(p => Matches(p.HktName)))
         {
             var m = p.At(Editor.Playback.Frame);
 

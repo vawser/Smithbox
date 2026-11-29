@@ -103,7 +103,7 @@ public sealed class CutsceneScene : IDisposable
 
     /// <summary>
     /// The map part each character actor stands for (<see cref="CutsceneCast" />): its NpcParam masks, and for a
-    /// c0000 NPC its CharaInit look. Reads the MSBs of the cutscene's area once per session.
+    /// c0000 NPC its CharaInit look. A c0000 other than c0000_0000 that finds no part is reported (it shows bare).
     /// </summary>
     private void FindCast(ProjectEntry project, string? shownMap)
     {
@@ -114,7 +114,14 @@ public sealed class CutsceneScene : IDisposable
         {
             var maps = CutsceneCast.CandidateMaps(project, File.Name, shownMap);
             foreach (var actor in Actors.Where(a => a.Model?.Kind == CutsceneModelKind.Character))
+            {
                 actor.Cast = CutsceneCast.Find(project, maps, actor.Name);
+
+                // A c0000 other than the player that stands for no map part, where its look would come from the part
+                // (no equipDispType): shown as a bare body, not as the player
+                if (actor.IsComposite && actor.EquipDispType == null && actor.Cast == null && !CutsceneStarter.IsPlayer(actor.Resource))
+                    Problems.Add(LOC.Get("CUTSCENE_Problem_No_Map_Part", actor.Name, string.Join(", ", maps.Take(4))));
+            }
         }
         catch (Exception ex)
         {
@@ -185,6 +192,7 @@ public sealed class CutsceneScene : IDisposable
     {
         HavokVersionRead = File.HavokVersion;
         ActorClipVersionRead = File.ActorClipVersion;
+        LookVersionRead = File.LookVersion;
         var mqb = File.Mqb!;
         var resources = mqb.Resources;
 
@@ -263,6 +271,9 @@ public sealed class CutsceneScene : IDisposable
                     if (!actors.TryGetValue(e.ResourceIndex, out var actor))
                         actors[e.ResourceIndex] = actor = new CutsceneActor(e.ResourceIndex, resource);
                     actor.Events.Add(e);
+
+                    // What a c0000 wears, where the format has the field (ER on): its first timeline's
+                    actor.EquipDispType ??= CutsceneActor.EquipDispTypeOf(timeline);
                 }
                 else if (resource.Type == 3)
                 {
@@ -370,14 +381,14 @@ public sealed class CutsceneScene : IDisposable
     }
 
     /// <summary>
-    /// Puts the cut's player (c0000 with no map part) in an appearance: the Character Preview tool's choice. c0000
-    /// NPCs keep their own look, from their part's CharaInit.
+    /// Puts the actors dressed as the player (<see cref="CutsceneActor.WearsPlayerEquipment" />) in an appearance: the
+    /// Character Preview tool's choice. Other c0000 actors keep their own look (none, or their part's CharaInit).
     /// </summary>
     public void DressPlayers(CharacterAppearance? appearance)
     {
         foreach (var actor in Actors)
         {
-            if (actor.IsPlayer)
+            if (actor.WearsPlayerEquipment)
                 actor.Dress(appearance);
         }
     }
@@ -395,6 +406,9 @@ public sealed class CutsceneScene : IDisposable
         foreach (var actor in Actors)
             actor.Update(frame, actor.PreviewOffset * RootOf(actor.Resource, frame));
     }
+
+    /// <summary>The file's <see cref="CutsceneFile.LookVersion" /> the actors were dressed at</summary>
+    public int LookVersionRead { get; private set; }
 
     /// <summary>The file's <see cref="CutsceneFile.ActorClipVersion" /> the actors' clips were read at</summary>
     public int ActorClipVersionRead { get; private set; }

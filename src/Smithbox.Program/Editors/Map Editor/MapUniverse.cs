@@ -1027,6 +1027,9 @@ public class MapUniverse : IUniverse
             var newMapData = msb.Write(adapter.Compression);
             Project.VFS.ProjectFS.WriteFile(curEntry.Path, newMapData);
 
+            // The Cutscene Editor's actor lookup reads the map file again
+            StudioCore.Editors.CutsceneEditor.CutsceneCast.Forget(Project, map.Name);
+
             if (ds2Params != null)
             {
                 WriteDS2Generators(ds2Params);

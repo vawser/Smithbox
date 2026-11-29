@@ -66,6 +66,10 @@ public sealed class CutsceneEditorSettings : ICfgSection
     public bool CutsceneEditor_Continue_To_Next_Cut = false;
     public float CutsceneEditor_Playback_Speed = 1.0f;
 
+    // The Properties window names MQB parameters by their community names (Assets/CUTSCENE/MQB Meta.json) instead of
+    // their internal ones
+    public bool CutsceneEditor_Properties_Display_Community_Names = true;
+
     // Writes what each cut is built from (actors, cameras, placement, the camera's first frame) to the log
     public bool CutsceneEditor_Diagnostics_Log = false;
 }

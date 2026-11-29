@@ -355,6 +355,13 @@ public class CutsceneEditorView : IEditorView
 
         RefreshCameras();
 
+        // What an actor wears was changed: the cut is built again, so it is dressed anew
+        if (Scene != null && Scene.LookVersionRead != Scene.File.LookVersion)
+        {
+            RebuildAt(SelectedCut);
+            return;
+        }
+
         // An actor moved (or the move undone): its clip was written again
         if (Scene != null && Scene.ActorClipVersionRead != Scene.File.ActorClipVersion)
         {

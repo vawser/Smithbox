@@ -29,12 +29,12 @@ public class CutsceneActorsTool : IDisposable
 
     private static readonly Regex NameShape = new(@"^c\d{4}_\d{4}$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
-    private enum Source { Map, NewDummy }
+    private enum Source { Map, NewDummy, Character }
 
     private Source Mode = Source.Map;
 
     /// <summary>An Enemy or DummyEnemy part of the map: what an actor stands for</summary>
-    private sealed record MapEnemy(string Name, string Kind, string Model, Vector3 Position, float Facing);
+    private sealed record MapEnemy(string Name, string Kind, string Model, Vector3 Position, float Facing, int CharaInit, int NpcParam);
 
     private string PartFilter = "";
     private bool PartExact;
@@ -51,6 +51,15 @@ public class CutsceneActorsTool : IDisposable
     private AnimationPackage? Package;
     private string? PackageError;
 
+    // A new c0000 DummyEnemy's equipment and NpcParam (-1: none)
+    private int CharaInitId = -1;
+    private int NpcParamId = -1;
+    private string CharaInitFilter = "";
+    private string NpcParamFilter = "";
+
+    // What a c0000 wears where the format has equipDispType: 0 the player's equipment, 2 none
+    private int EquipDisp;
+
     private string AnimationFilter = "";
     private AnimationEntry? Animation;
     private bool Loop = true;
@@ -65,7 +74,7 @@ public class CutsceneActorsTool : IDisposable
     private BuildRequest? Building;
 
     private sealed record BuildRequest(CutsceneFile File, MQB.Cut Cut, MQB.Resource Hkt, MQB.Event HktEvent, string Name,
-        CutsceneActorOps.ActorTemplate Template);
+        CutsceneActorOps.ActorTemplate Template, int? EquipDispType);
 
     private sealed record BuildResult(byte[]? Havok, byte[]? Base, string? Error, HavokClipWriteResult? Written);
 
@@ -137,9 +146,14 @@ public class CutsceneActorsTool : IDisposable
         if (ImGui.RadioButton($"{LOC.Get("CUTSCENE_ActorsTool_New_Dummy")}##cutsceneActorSourceDummy", Mode == Source.NewDummy))
             Mode = Source.NewDummy;
         GUI.Tooltip(LOC.Get("CUTSCENE_ActorsTool_New_Dummy_TT"));
+        ImGui.SameLine();
+        if (ImGui.RadioButton($"{LOC.Get("CUTSCENE_ActorsTool_Character_Only")}##cutsceneActorSourceCharacter", Mode == Source.Character))
+            Mode = Source.Character;
+        GUI.Tooltip(LOC.Get("CUTSCENE_ActorsTool_Character_Only_TT"));
 
+        var equipField = HasEquipField(scene, mqb);
         var mapId = Editor.Backdrop.LoadedMapId;
-        if (mapId == null)
+        if (mapId == null && Mode != Source.Character)
         {
             CancelOwnPick();
             GUI.WrappedText(LOC.Get("CUTSCENE_ActorsTool_No_Map"));
@@ -148,13 +162,24 @@ public class CutsceneActorsTool : IDisposable
 
         string? name;
         MapContainer? container = null;
-        if (Mode == Source.Map)
+        if (Mode == Source.Character)
         {
-            DisplayMapParts(mqb, mapId);
+            // A character no map part stands for, as ER's story characters are (c2180 Melina, c89xx): named freely
+            DisplayCharacter(forDummy: false, equipField);
+            name = Character != null
+                ? CutsceneActorBuilder.SuggestName(mqb, scene.Actors.Select(a => a.Name).Concat(scene.Cameras.Select(c => c.Name)), Character)
+                : null;
+        }
+        else if (Mode == Source.Map)
+        {
+            DisplayMapParts(mqb, mapId!, equipField);
             name = Part != null ? ActorNameFor(mqb, Part.Name) : null;
+            if (Part != null && IsC0000(Part.Model) && equipField)
+                DisplayEquipDisp();
         }
         else
         {
+            mapId = mapId!;
             container = LoadedInMapEditor(mapId);
             if (container == null)
             {
@@ -167,7 +192,7 @@ public class CutsceneActorsTool : IDisposable
                 return;
             }
 
-            DisplayCharacter();
+            DisplayCharacter(forDummy: true, equipField);
             name = null;
         }
 
@@ -223,17 +248,20 @@ public class CutsceneActorsTool : IDisposable
 
         var building = BuildTask != null;
         var ready = !building && Package != null && Animation != null && refusal == null &&
-                    (Mode == Source.NewDummy || Part != null);
+                    (Mode == Source.NewDummy || name != null);
+
+        // What a c0000 wears, where the format sets it on the timeline
+        int? equip = equipField && Character != null && IsC0000(Character) ? EquipDisp : null;
 
         GUI.ConditionalMultiButtonInput("cutsceneActorActions",
-            "cutsceneActorGo", LOC.Get(building ? "CUTSCENE_Actor_Add_Building" : Mode == Source.Map ? "CUTSCENE_Actor_Add" : "CUTSCENE_ActorsTool_Add_Dummy"),
-            LOC.Get(Mode == Source.Map ? "CUTSCENE_Actor_Add_TT" : "CUTSCENE_ActorsTool_Add_Dummy_TT"),
+            "cutsceneActorGo", LOC.Get(building ? "CUTSCENE_Actor_Add_Building" : Mode == Source.NewDummy ? "CUTSCENE_ActorsTool_Add_Dummy" : "CUTSCENE_Actor_Add"),
+            LOC.Get(Mode == Source.NewDummy ? "CUTSCENE_ActorsTool_Add_Dummy_TT" : Mode == Source.Map ? "CUTSCENE_Actor_Add_TT" : "CUTSCENE_ActorsTool_Character_Add_TT"),
             () =>
             {
-                if (Mode == Source.Map && name != null)
-                    StartBuild(scene, mqb, hktIndex, hktEvent, name);
-                else if (Mode == Source.NewDummy && container != null)
-                    AddDummyThenActor(scene, mqb, hktIndex, hktEvent, container);
+                if (Mode == Source.NewDummy && container != null)
+                    AddDummyThenActor(scene, mqb, hktIndex, hktEvent, container, equipField, equip);
+                else if (name != null)
+                    StartBuild(scene, mqb, hktIndex, hktEvent, name, equip);
             }, ready);
     }
 
@@ -269,7 +297,29 @@ public class CutsceneActorsTool : IDisposable
                 ImGui.TableNextColumn();
                 ImGui.Text(a.Model?.ModelName ?? "-");
                 ImGui.TableNextColumn();
-                ImGui.Text(a.IsPlayer ? LOC.Get("CUTSCENE_ActorsTool_Player") : a.Cast?.PartName ?? "-");
+                if (a.IsComposite && a.EquipDispType is { } equip)
+                {
+                    // Where the format has equipDispType, it is what a c0000 wears: chosen here
+                    ImGui.SetNextItemWidth(-1);
+                    var shown = equip == CutsceneActor.EquipDispNone ? 1 : 0;
+                    string[] choices = [LOC.Get("CUTSCENE_ActorsTool_Equip_Player"), LOC.Get("CUTSCENE_ActorsTool_Equip_None")];
+                    if (ImGui.Combo($"##cutsceneActorEquip{a.ResourceIndex}", ref shown, choices, choices.Length)
+                        && Editor.SelectedFile is { } file
+                        && CutsceneActorOps.SetEquipDispType(file, a.ResourceIndex, shown == 1 ? CutsceneActor.EquipDispNone : 0) is { } action)
+                        Editor.Execute(action);
+                    GUI.Tooltip(LOC.Get("CUTSCENE_ActorsTool_Equip_TT", equip));
+                }
+                else if (a.IsPlayer)
+                    ImGui.Text(LOC.Get("CUTSCENE_ActorsTool_Player"));
+                else if (a.Cast is { } cast)
+                    ImGui.Text(a.IsComposite ? $"{cast.PartName}  {LOC.Get("CUTSCENE_ActorsTool_CharaInit_Short", cast.CharaInitId)}" : cast.PartName);
+                else if (a.IsComposite)
+                {
+                    ImGui.TextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("CUTSCENE_ActorsTool_Unresolved"));
+                    GUI.Tooltip(LOC.Get("CUTSCENE_ActorsTool_Unresolved_TT", a.Name));
+                }
+                else
+                    ImGui.Text("-");
             }
 
             ImGui.EndTable();
@@ -303,19 +353,61 @@ public class CutsceneActorsTool : IDisposable
 
     private static bool IsEnemyKind(object part) => part.GetType().Name is "Enemy" or "DummyEnemy";
 
-    /// <summary>The map's Enemy and DummyEnemy parts: the Map Editor's (with unsaved changes) when it has the map, else the backdrop's</summary>
-    private List<MapEnemy> MapEnemies(string mapId)
-    {
-        IEnumerable<IMsbPart> parts = LoadedInMapEditor(mapId) is { } container
-            ? container.Objects.Select(o => o.WrappedObject).OfType<IMsbPart>()
-            : Editor.Backdrop.LoadedMsb?.Parts.GetEntries() ?? Enumerable.Empty<IMsbPart>();
-
-        return parts.Where(IsEnemyKind)
-            .Select(p => new MapEnemy(p.Name, p.GetType().Name, p.ModelName ?? "", p.Position, p.Rotation.Y))
+    /// <summary>
+    /// The map's Enemy and DummyEnemy parts, as the actor lookup sees them (<see cref="CutsceneCast.Parts" />): the
+    /// Map Editor's, unsaved changes included, when it has the map open, else the saved file's
+    /// </summary>
+    private List<MapEnemy> MapEnemies(string mapId) =>
+        CutsceneCast.Parts(Project, mapId).Where(IsEnemyKind)
+            .Select(p => new MapEnemy(p.Name, p.GetType().Name, p.ModelName ?? "", p.Position, p.Rotation.Y,
+                IntOf(p, "CharaInitID", "CharaInitParamId"), IntOf(p, "NPCParamID", "NpcParamId")))
             .ToList();
+
+    private static int IntOf(object part, params string[] names)
+    {
+        foreach (var name in names)
+            if (part.GetType().GetProperty(name)?.GetValue(part) is int v)
+                return v;
+        return -1;
     }
 
-    private void DisplayMapParts(MQB mqb, string mapId)
+    private static bool IsC0000(string model) => CharacterComposition.IsComposite(model);
+
+    /// <summary>
+    /// Whether the cutscene's actor timelines have equipDispType (ER on), which then sets what a c0000 wears in place
+    /// of its part's CharaInit: the cut's actors say, else an actor event to copy from
+    /// </summary>
+    private bool HasEquipField(CutsceneScene scene, MQB mqb)
+    {
+        if (scene.Actors.Count > 0)
+            return scene.Actors.Any(a => a.EquipDispType != null);
+
+        if (EquipFieldFor.Mqb != mqb)
+        {
+            var template = CutsceneActorOps.FindTemplate(Editor.Data, mqb, scene.Cut);
+            EquipFieldFor = (mqb, template?.TimelineParameters.Any(p => p.Name.Equals("equipDispType", StringComparison.OrdinalIgnoreCase)) == true);
+        }
+
+        return EquipFieldFor.Has;
+    }
+
+    private (MQB? Mqb, bool Has) EquipFieldFor;
+
+    /// <summary>What a new c0000 actor wears, where the format sets it on the timeline (equipDispType)</summary>
+    private void DisplayEquipDisp()
+    {
+        GUI.Spacer();
+        GUI.SimpleHeader(LOC.Get("CUTSCENE_ActorsTool_Equip_Header"), LOC.Get("CUTSCENE_ActorsTool_Equip_Header_TT"));
+
+        var shown = EquipDisp == CutsceneActor.EquipDispNone ? 1 : 0;
+        string[] choices = [LOC.Get("CUTSCENE_ActorsTool_Equip_Player"), LOC.Get("CUTSCENE_ActorsTool_Equip_None")];
+        ImGui.SetNextItemWidth(-1);
+        if (ImGui.Combo("##cutsceneActorEquipNew", ref shown, choices, choices.Length))
+            EquipDisp = shown == 1 ? CutsceneActor.EquipDispNone : 0;
+        GUI.Tooltip(LOC.Get("CUTSCENE_ActorsTool_Equip_Header_TT"));
+    }
+
+    private void DisplayMapParts(MQB mqb, string mapId, bool equipField)
     {
         var enemies = MapEnemies(mapId);
         if (enemies.Count == 0)
@@ -338,11 +430,15 @@ public class CutsceneActorsTool : IDisposable
 
             var inUse = used.Contains(p.Name);
             ImGui.BeginDisabled(inUse);
-            if (ImGui.Selectable($"{p.Name}  {p.Model}  ({p.Kind})##cutsceneActorPart_{p.Name}", Part?.Name == p.Name))
+            // A c0000's equipment is its CharaInit where the format has no equipDispType, so it is shown beside it
+            var look = IsC0000(p.Model) && !equipField ? $"  {LOC.Get("CUTSCENE_ActorsTool_CharaInit_Short", p.CharaInit)}" : "";
+            if (ImGui.Selectable($"{p.Name}  {p.Model}  ({p.Kind}){look}##cutsceneActorPart_{p.Name}", Part?.Name == p.Name))
                 ChoosePart(p);
             ImGui.EndDisabled();
             if (inUse)
                 GUI.Tooltip(LOC.Get("CUTSCENE_ActorsTool_Part_In_Use", p.Name));
+            else if (IsC0000(p.Model) && !equipField && p.CharaInit < 0)
+                GUI.Tooltip(LOC.Get("CUTSCENE_ActorsTool_Part_No_CharaInit", p.Name));
         }
         ImGui.EndChild();
     }
@@ -357,20 +453,10 @@ public class CutsceneActorsTool : IDisposable
     }
 
     /// <summary>
-    /// The actor's name for a part: the part's own, or in ER the 0NNN twin of a 9NNN part (c4750_9000 → c4750_0000),
-    /// as most of ER's cutscenes name theirs, when that is free (<see cref="CutsceneCast.PartNames" /> finds either)
+    /// The actor's name for a part: the part's own, which every game's lookup finds (ER's cutscenes name 6 of theirs so,
+    /// the rest by the 9000-block twin, <see cref="CutsceneCast.PartNames" />)
     /// </summary>
-    private string ActorNameFor(MQB mqb, string partName)
-    {
-        if (Project.Descriptor.ProjectType == ProjectType.ER && Regex.IsMatch(partName, @"^c\d{4}_9\d{3}$"))
-        {
-            var twin = $"{partName[..6]}0{partName[7..]}";
-            if (!mqb.Resources.Any(r => string.Equals(r.Name, twin, StringComparison.OrdinalIgnoreCase)))
-                return twin;
-        }
-
-        return partName;
-    }
+    private static string ActorNameFor(MQB mqb, string partName) => partName;
 
     // ---- a new DummyEnemy
 
@@ -385,7 +471,7 @@ public class CutsceneActorsTool : IDisposable
         .OrderBy(c => c.Key, StringComparer.OrdinalIgnoreCase)
         .ToList();
 
-    private void DisplayCharacter()
+    private void DisplayCharacter(bool forDummy, bool equipField)
     {
         Characters ??= ReadCharacters();
 
@@ -420,18 +506,109 @@ public class CutsceneActorsTool : IDisposable
         }
         ImGui.EndDisabled();
         GUI.Tooltip(LOC.Get("CUTSCENE_ActorsTool_Character_TT"));
+
+        // What a c0000 wears: the timeline's equipDispType where the format has it, else (for a new DummyEnemy) its
+        // part's CharaInit, chosen here
+        if (Character != null && IsC0000(Character))
+        {
+            if (equipField)
+            {
+                DisplayEquipDisp();
+            }
+            else if (forDummy)
+            {
+                GUI.Spacer();
+                GUI.SimpleHeader(LOC.Get("CUTSCENE_ActorsTool_CharaInit_Header"), LOC.Get("CUTSCENE_ActorsTool_CharaInit_Header_TT"));
+                ParamRowCombo("CharaInitParam", "cutsceneActorCharaInit", ref CharaInitId, ref CharaInitFilter);
+                GUI.Tooltip(LOC.Get("CUTSCENE_ActorsTool_CharaInit_Header_TT"));
+                if (CharaInitId < 0)
+                    GUI.WrappedTextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("CUTSCENE_ActorsTool_CharaInit_None_Warning"));
+            }
+            else
+            {
+                GUI.WrappedTextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("CUTSCENE_ActorsTool_C0000_No_Part_Warning"));
+            }
+        }
+
+        // A DummyEnemy's NpcParam (an actor of no part has none)
+        if (forDummy)
+        {
+            GUI.Spacer();
+            GUI.SimpleHeader(LOC.Get("CUTSCENE_ActorsTool_NpcParam_Header"), LOC.Get("CUTSCENE_ActorsTool_NpcParam_Header_TT"));
+            ParamRowCombo("NpcParam", "cutsceneActorNpcParam", ref NpcParamId, ref NpcParamFilter);
+            GUI.Tooltip(LOC.Get("CUTSCENE_ActorsTool_NpcParam_Header_TT"));
+        }
+    }
+
+    /// <summary>A row of a param by ID and name (filtered, the first 500 matches), or None (-1)</summary>
+    private void ParamRowCombo(string paramName, string id, ref int value, ref string filter)
+    {
+        var param = Project.Handler.ParamData?.PrimaryBank?.Params is { } bank && bank.TryGetValue(paramName, out var p) ? p : null;
+        string Label(int rowId)
+        {
+            if (rowId < 0)
+                return LOC.Get("CUTSCENE_ActorsTool_Row_None");
+            var name = param != null && param.ContainsRow(rowId) ? param[rowId]?.Name : null;
+            return string.IsNullOrEmpty(name) ? rowId.ToString() : $"{rowId}  {name}";
+        }
+
+        ImGui.SetNextItemWidth(-1);
+        if (!ImGui.BeginCombo($"##{id}", Label(value)))
+            return;
+
+        ImGui.SetNextItemWidth(-1);
+        if (ImGui.IsWindowAppearing())
+            ImGui.SetKeyboardFocusHere();
+        ImGui.InputTextWithHint($"##{id}Filter", LOC.Get("CUTSCENE_List_Filter_Hint"), ref filter, 64);
+
+        if (ImGui.Selectable($"{LOC.Get("CUTSCENE_ActorsTool_Row_None")}##{id}_none", value < 0))
+            value = -1;
+
+        if (param == null)
+        {
+            ImGui.TextDisabled(LOC.Get("CUTSCENE_ActorsTool_No_Param", paramName));
+        }
+        else
+        {
+            var shown = 0;
+            foreach (var row in param.Rows)
+            {
+                var label = string.IsNullOrEmpty(row.Name) ? row.ID.ToString() : $"{row.ID}  {row.Name}";
+                if (filter.Length > 0 && !label.Contains(filter, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                if (++shown > 500)
+                {
+                    ImGui.TextDisabled(LOC.Get("CUTSCENE_Actor_Add_Animation_More"));
+                    break;
+                }
+
+                if (ImGui.Selectable($"{label}##{id}_{row.ID}", row.ID == value))
+                    value = row.ID;
+            }
+        }
+
+        ImGui.EndCombo();
     }
 
     /// <summary>
     /// Makes a DummyEnemy of the character in the map through the Map Editor (named as it names parts, at the position
     /// and facing; undone and saved there), then builds the actor for it
     /// </summary>
-    private void AddDummyThenActor(CutsceneScene scene, MQB mqb, int hktIndex, MQB.Event hktEvent, MapContainer container)
+    private void AddDummyThenActor(CutsceneScene scene, MQB mqb, int hktIndex, MQB.Event hktEvent, MapContainer container,
+        bool equipField, int? equipDispType)
     {
         if (Character == null || container.OwnerView?.CreateAction is not { } create)
             return;
 
-        var created = create.CreatePartAt(container, "DummyEnemy", Character, Position, new Vector3(0, Facing, 0));
+        // Its look: the CharaInit (a c0000's equipment) and the NpcParam (model masks, and the rest of what it is)
+        var ints = new List<(string[] Names, int Value)>
+        {
+            (new[] { "NPCParamID", "NpcParamId" }, NpcParamId)
+        };
+        if (IsC0000(Character) && !equipField)
+            ints.Add((new[] { "CharaInitID", "CharaInitParamId" }, CharaInitId));
+
+        var created = create.CreatePartAt(container, "DummyEnemy", Character, Position, new Vector3(0, Facing, 0), ints);
         if (created == null)
         {
             Smithbox.LogError(this, LOC.Get("CUTSCENE_ActorsTool_Dummy_Failed", Character, container.Name));
@@ -447,7 +624,7 @@ public class CutsceneActorsTool : IDisposable
             return;
         }
 
-        StartBuild(scene, mqb, hktIndex, hktEvent, name);
+        StartBuild(scene, mqb, hktIndex, hktEvent, name, equipDispType);
     }
 
     // ---- animation
@@ -611,7 +788,7 @@ public class CutsceneActorsTool : IDisposable
 
     // ---- building
 
-    private void StartBuild(CutsceneScene scene, MQB mqb, int hktIndex, MQB.Event hktEvent, string name)
+    private void StartBuild(CutsceneScene scene, MQB mqb, int hktIndex, MQB.Event hktEvent, string name, int? equipDispType)
     {
         if (Editor.SelectedFile is not { } file || Package?.Skeleton is not { } skeleton || Animation is not { } animation || Character == null)
             return;
@@ -649,7 +826,7 @@ public class CutsceneActorsTool : IDisposable
         var loop = Loop;
         var chr = Character;
 
-        Building = new BuildRequest(file, scene.Cut, hkt, hktEvent, name, template);
+        Building = new BuildRequest(file, scene.Cut, hkt, hktEvent, name, template, equipDispType);
         BuildTask = Task.Run(() =>
         {
             try
@@ -691,7 +868,7 @@ public class CutsceneActorsTool : IDisposable
         }
 
         Editor.Execute(CutsceneActorOps.Add(Project, request.File, request.Cut, hktIndex, request.HktEvent, request.Name,
-            request.Template, result.Havok, result.Base));
+            request.Template, result.Havok, result.Base, request.EquipDispType));
 
         var written = result.Written is { } w
             ? w.Format == HavokClipFormat.Spline

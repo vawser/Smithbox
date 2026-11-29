@@ -42,6 +42,9 @@ public class CutsceneFile
     /// <summary>Bumped when an actor's clip is written (an actor moved), so the shown cut reads its actors' clips again</summary>
     public int ActorClipVersion { get; set; }
 
+    /// <summary>Bumped when what an actor wears is changed (equipDispType), so the shown cut is built again to dress it</summary>
+    public int LookVersion { get; set; }
+
     // The cut Havok files as they were read from the project, and the ones camera keys apply to: as the game has them
     // (read when first needed), or carried over from the cutscene a new one was copied or renamed from
     private readonly Dictionary<string, byte[]> LoadedHavokFiles = new(StringComparer.OrdinalIgnoreCase);
