@@ -12,13 +12,11 @@ Rendering Replication Plan.md
 #----------------------------------------------------
 
 - Port:
-    - NR -> ER
     - DB_NT -> ER
     - DS1R -> ER
     - SDT -> ER
     - BB -> ER
     
-    - ER -> NR
 
 - Variant tool: add support for Objects
 

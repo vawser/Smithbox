@@ -5,29 +5,28 @@ using System.Text.RegularExpressions;
 namespace StudioCore.Port;
 
 /// <summary>
-/// ER materials and their textures for an NR project (ER to NR Map Port Plan.md P3/P4; decided 2026-11-29: every ER
-/// texture is copied under a new AET name, so the port looks as it does in ER, and every material is a ported MATBIN
-/// that names them).
+/// Materials and their textures of one of ER and NR for a project of the other (ER to NR Map Port Plan.md P3/P4, NR ->
+/// ER §5; decided 2026-11-29: every source texture is copied under a new AET name, so the port looks as it does in the
+/// source game, and every material is a ported MATBIN that names them).
 /// <list type="bullet">
-/// <item>MATBIN: built on NR's MATBIN of the same name (every ER material the surveyed maps use has one, with the same
-/// shader and samplers), else on an NR MATBIN of the same shader, else of the nearest NR shader
-/// (<see cref="NrShaderFor"/>). It keeps that base's params (NR dropped g_GX_PrimCullNone and added shader defaults),
-/// with ER's values where the name and type match, and ER's samplers with the texture paths renamed. NR writes bare
-/// file names (ShaderPath "M[AMSN_V].spx", SourcePath "x.matxml", sampler "AET250_805_a.tif"); Key = the
-/// MaterialKeys hash of SourcePath, as in ER. Named "{ER name}_er" so it never replaces one of NR's own.</item>
-/// <item>Textures: each ER AET container (and its _l twin, whose textures are the same names + "_l") is copied byte for
-/// byte, renamed into an AET group neither the game nor the project uses (<see cref="AetGroupFrom"/> up), one new
-/// container per ER container, kept across runs by the manifest. Both games use the same TPF header and formats.</item>
+/// <item>MATBIN: built on the target's MATBIN of the same name (every ER material the surveyed maps use has one in NR,
+/// with the same shader and samplers), else on a target MATBIN of the same shader, else of the nearest target shader
+/// (<see cref="TargetShaderFor"/>). It keeps that base's params (NR dropped g_GX_PrimCullNone and added shader
+/// defaults), with the source's values where the name and type match, and the source's samplers with the texture paths
+/// renamed. Paths are written as the target writes them, taken from the base: NR bare file names (ShaderPath
+/// "M[AMSN_V].spx", SourcePath "x.matxml", sampler "AET250_805_a.tif"), ER full source paths
+/// (N:\GR\data\Material\mtd\{folder}\matxml\x.matxml...). Key = the MaterialKeys hash of SourcePath, as in both games.
+/// Named "{source name}_er" (from ER) or "_nr" (from NR), so it never replaces one of the target's own.</item>
+/// <item>Textures: each source AET container (and its _l twin, whose textures are the same names + "_l") is copied byte
+/// for byte, renamed into an AET group neither the game nor the project uses (<see cref="AetGroupFrom"/> up), one new
+/// container per source container, kept across runs by the manifest. Both games use the same TPF header and formats.</item>
 /// </list>
 /// Depends only on SoulsFormats and MaterialKeys, so the offline test (Claude/Tools/ErNrPortSurvey) links this file.
 /// </summary>
-public sealed class ErToNrMaterials
+public sealed class ErNrMaterials
 {
     /// <summary>The first AET group tried for new containers. NR's highest groups in use are 830 and 990.</summary>
     public const int AetGroupFrom = 900;
-
-    /// <summary>NR's allmaterial entry root.</summary>
-    public const string NrMatbinRoot = @"W:\CL\data\Target\INTERROOT_win64\material\matbin\";
 
     /// <summary>Every MATBIN binder of ER and NR, in lookup order (ER also has _dlc02; speedtree holds tree materials).</summary>
     public static readonly string[] MatbinBinders = ["/material/allmaterial.matbinbnd.dcx", "/material/allmaterial_dlc01.matbinbnd.dcx",
@@ -35,16 +34,19 @@ public sealed class ErToNrMaterials
 
     public sealed record PortedMatbin(string Name, string BinderName, MATBIN Matbin, string Shader);
 
-    /// <summary>An ER AET container and the NR one it is copied to (base names, e.g. aet210_013 -> aet900_000).</summary>
+    /// <summary>A source AET container and the target one it is copied to (base names, e.g. aet210_013 -> aet900_000).</summary>
     public sealed record ContainerJob(string Source, string Target);
 
-    private readonly IReadOnlyDictionary<string, MATBIN> Er;
-    private readonly IReadOnlyDictionary<string, MATBIN> Nr;
-    private readonly Dictionary<string, List<MATBIN>> NrByShader = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ErNrGame SourceGame;
+    private readonly ErNrGame TargetGame;
+    private readonly IReadOnlyDictionary<string, MATBIN> Src;
+    private readonly IReadOnlyDictionary<string, MATBIN> Dst;
+    private readonly IReadOnlyDictionary<string, string> SrcFolders;
+    private readonly Dictionary<string, List<MATBIN>> DstByShader = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<int> UsedAetGroups;
 
     /// <summary>
-    /// The manifest's AET containers ("ernr|{ER base name}" -> group * 1000 + id; <see cref="PortManifest.AetIds"/>),
+    /// The manifest's AET containers ("{pair key}|{source base name}" -> group * 1000 + id; <see cref="PortManifest.AetIds"/>),
     /// updated as containers are allocated.
     /// </summary>
     private readonly Dictionary<string, int> AetIds;
@@ -55,26 +57,30 @@ public sealed class ErToNrMaterials
     /// <summary>Ported MATBINs by name.</summary>
     public Dictionary<string, PortedMatbin> Matbins { get; } = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>The ER AET containers to copy, by ER base name.</summary>
+    /// <summary>The source AET containers to copy, by source base name.</summary>
     public SortedDictionary<string, ContainerJob> Containers { get; } = new(StringComparer.OrdinalIgnoreCase);
 
     public Dictionary<string, int> Notes { get; } = new();
 
-    /// <param name="er">ER's MATBINs by name (every binder: <see cref="ReadAll"/>).</param>
-    /// <param name="nr">NR's MATBINs by name.</param>
+    /// <param name="sourceMatbins">The source game's MATBINs by name (every binder: <see cref="ReadAll"/>).</param>
+    /// <param name="targetMatbins">The target game's MATBINs by name.</param>
+    /// <param name="sourceFolders">The allmaterial folder (Map_m10_00, Parts...) of each source MATBIN, by name (<see cref="ReadAll"/>).</param>
     /// <param name="outputPaths">The output project's paths (game and project), for the AET groups already used.</param>
     /// <param name="aetIds">The manifest's container ids (kept across runs); <paramref name="aetGroup"/> its group, -1 for none.</param>
-    public ErToNrMaterials(IReadOnlyDictionary<string, MATBIN> er, IReadOnlyDictionary<string, MATBIN> nr, IEnumerable<string> outputPaths,
-        Dictionary<string, int> aetIds, int aetGroup)
+    public ErNrMaterials(ErNrGame source, ErNrGame target, IReadOnlyDictionary<string, MATBIN> sourceMatbins, IReadOnlyDictionary<string, MATBIN> targetMatbins,
+        IReadOnlyDictionary<string, string> sourceFolders, IEnumerable<string> outputPaths, Dictionary<string, int> aetIds, int aetGroup)
     {
-        Er = er;
-        Nr = nr;
+        SourceGame = source;
+        TargetGame = target;
+        Src = sourceMatbins;
+        Dst = targetMatbins;
+        SrcFolders = sourceFolders ?? new Dictionary<string, string>();
         AetIds = aetIds;
         AetGroup = aetGroup;
-        foreach (var m in nr.Values)
+        foreach (var m in targetMatbins.Values)
         {
             var s = Stem(m.ShaderPath);
-            if (!NrByShader.TryGetValue(s, out var list)) NrByShader[s] = list = new();
+            if (!DstByShader.TryGetValue(s, out var list)) DstByShader[s] = list = new();
             list.Add(m);
         }
         UsedAetGroups = outputPaths.Select(p => Regex.Match(p, @"^/asset/aet/aet(\d{3})/", RegexOptions.IgnoreCase))
@@ -82,8 +88,11 @@ public sealed class ErToNrMaterials
         if (AetGroup < 0) AetGroup = NewAetGroup();
     }
 
-    /// <summary>Every MATBIN of a game's binders by name, the first binder listed winning.</summary>
-    public static Dictionary<string, MATBIN> ReadAll(Func<string, byte[]> read)
+    /// <summary>
+    /// Every MATBIN of a game's binders by name, the first binder listed winning. <paramref name="folders"/>, if given,
+    /// gets each one's allmaterial folder (the entry name's "\matbin\{folder}\"): NR's SourcePath is a bare file name.
+    /// </summary>
+    public static Dictionary<string, MATBIN> ReadAll(Func<string, byte[]> read, Dictionary<string, string> folders = null)
     {
         var result = new Dictionary<string, MATBIN>(StringComparer.OrdinalIgnoreCase);
         foreach (var path in MatbinBinders)
@@ -91,8 +100,13 @@ public sealed class ErToNrMaterials
             var bytes = read(path);
             if (bytes == null) continue;
             foreach (var f in BND4.Read(bytes).Files.Where(f => f.Name.EndsWith(".matbin", StringComparison.OrdinalIgnoreCase)))
-                if (!result.ContainsKey(Path.GetFileNameWithoutExtension(f.Name)))
-                    result[Path.GetFileNameWithoutExtension(f.Name)] = MATBIN.Read(f.Bytes);
+            {
+                var name = Path.GetFileNameWithoutExtension(f.Name);
+                if (result.ContainsKey(name)) continue;
+                result[name] = MATBIN.Read(f.Bytes);
+                if (folders != null && Regex.Match(f.Name, @"\\matbin\\([^\\]+)\\", RegexOptions.IgnoreCase) is { Success: true } m)
+                    folders[name] = m.Groups[1].Value;
+            }
         }
         return result;
     }
@@ -104,43 +118,48 @@ public sealed class ErToNrMaterials
     // ---- MATBINs ------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// The ported MATBIN for an ER FLVER material's MTD path, made on first use. Returns its MTD for the NR FLVER (bare
-    /// "{name}.matxml"), or null when ER has no MATBIN of that name (the material is left as it is).
+    /// The ported MATBIN for a source FLVER material's MTD path, made on first use. Returns its MTD for the target FLVER
+    /// (the MATBIN's SourcePath: NR "{name}.matxml", ER the full path), or null when the source has no MATBIN of that
+    /// name (the material is left as it is).
     /// </summary>
-    public string Port(string erMtd)
+    public string Port(string sourceMtd)
     {
-        var erName = Stem(erMtd);
-        var name = $"{erName}_er";
-        if (Matbins.ContainsKey(name)) return $"{name}.matxml";
-        if (!Er.TryGetValue(erName, out var er)) { Note($"material {erName}: no ER MATBIN of that name; left as it is"); return null; }
+        var srcName = Stem(sourceMtd);
+        var name = $"{srcName}_{SourceGame.Name.ToLowerInvariant()}";
+        if (Matbins.TryGetValue(name, out var done)) return done.Matbin.SourcePath;
+        if (!Src.TryGetValue(srcName, out var src)) { Note($"material {srcName}: no {SourceGame.Name} MATBIN of that name; left as it is"); return null; }
 
-        var erShader = Stem(er.ShaderPath);
-        var shader = NrShaderFor(erShader);
-        // NR's MATBIN of the same name, else the one of the shader whose sampler types match ER's best (a blend
-        // shader's MATBINs differ in how many layers they fill)
-        var erTypes = er.Samplers.Select(s => s.Type).ToHashSet(StringComparer.Ordinal);
-        var baseMb = Nr.TryGetValue(erName, out var same) && Stem(same.ShaderPath).Equals(shader, StringComparison.OrdinalIgnoreCase) ? same
-            : NrByShader.TryGetValue(shader, out var list)
-                ? list.OrderByDescending(m => m.Samplers.Count(s => erTypes.Contains(s.Type))).ThenBy(m => Math.Abs(m.Samplers.Count - er.Samplers.Count)).First()
+        var srcShader = Stem(src.ShaderPath);
+        var shader = TargetShaderFor(srcShader);
+        // The target's MATBIN of the same name, else the one of the shader whose sampler types match the source's best
+        // (a blend shader's MATBINs differ in how many layers they fill)
+        var srcTypes = src.Samplers.Select(s => s.Type).ToHashSet(StringComparer.Ordinal);
+        var baseMb = Dst.TryGetValue(srcName, out var same) && Stem(same.ShaderPath).Equals(shader, StringComparison.OrdinalIgnoreCase) ? same
+            : DstByShader.TryGetValue(shader, out var list)
+                ? list.OrderByDescending(m => m.Samplers.Count(s => srcTypes.Contains(s.Type))).ThenBy(m => Math.Abs(m.Samplers.Count - src.Samplers.Count)).First()
                 : null;
-        if (baseMb == null) { Note($"material {erName}: no NR MATBIN to build on; left as it is"); return null; }
-        if (!shader.Equals(erShader, StringComparison.OrdinalIgnoreCase)) Note($"ER shader {erShader} not in NR: {shader} used");
-        else if (same == null) Note("material not in NR: built on an NR MATBIN of its shader");
+        if (baseMb == null) { Note($"material {srcName}: no {TargetGame.Name} MATBIN to build on; left as it is"); return null; }
+        if (!shader.Equals(srcShader, StringComparison.OrdinalIgnoreCase)) Note($"{SourceGame.Name} shader {srcShader} not in {TargetGame.Name}: {shader} used");
+        else if (same == null) Note($"material not in {TargetGame.Name}: built on a {TargetGame.Name} MATBIN of its shader");
 
-        var mb = new MATBIN { ShaderPath = $"{shader}.spx", SourcePath = $"{name}.matxml" };
-        var erParams = er.Params.ToDictionary(p => p.Name, StringComparer.Ordinal);
+        // The entry folder the source files it under (Map_m10_00, Map_Preset, Parts...)
+        var folder = SrcFolders.TryGetValue(srcName, out var f) ? f
+            : Regex.Match(src.SourcePath ?? "", @"\\mtd\\([^\\]+)\\", RegexOptions.IgnoreCase) is { Success: true } m ? m.Groups[1].Value : "Map_Port";
+
+        var mb = new MATBIN { ShaderPath = baseMb.ShaderPath, SourcePath = SourcePathLike(baseMb.SourcePath, folder, name) };
+        var srcParams = src.Params.ToDictionary(p => p.Name, StringComparer.Ordinal);
         foreach (var p in baseMb.Params)
         {
             var copy = new MATBIN.Param { Name = p.Name, Type = p.Type };
-            copy.Value = erParams.TryGetValue(p.Name, out var ep) && ep.Type == p.Type ? Clone(ep.Value) : Clone(p.Value);
+            copy.Value = srcParams.TryGetValue(p.Name, out var sp) && sp.Type == p.Type ? Clone(sp.Value) : Clone(p.Value);
             mb.Params.Add(copy);
         }
 
         var used = new HashSet<MATBIN.Sampler>();
         foreach (var s in baseMb.Samplers)
         {
-            var from = er.Samplers.FirstOrDefault(x => x.Type == s.Type && !used.Contains(x))
-                ?? er.Samplers.FirstOrDefault(x => !used.Contains(x) && Role(x.Type) == Role(s.Type) && Role(s.Type) != null);
+            var from = src.Samplers.FirstOrDefault(x => x.Type == s.Type && !used.Contains(x))
+                ?? src.Samplers.FirstOrDefault(x => !used.Contains(x) && Role(x.Type) == Role(s.Type) && Role(s.Type) != null);
             var sampler = new MATBIN.Sampler { Type = s.Type, Unk14 = s.Unk14, Path = s.Path };
             if (from != null)
             {
@@ -148,54 +167,64 @@ public sealed class ErToNrMaterials
                 sampler.Path = TexturePath(from.Path);
                 sampler.Unk14 = from.Unk14;
             }
-            else if (!string.IsNullOrEmpty(s.Path)) Note($"sampler {Role(s.Type) ?? s.Type} with no ER texture: NR's {Stem(s.Path)} kept");
+            else if (!string.IsNullOrEmpty(s.Path)) Note($"sampler {Role(s.Type) ?? s.Type} with no {SourceGame.Name} texture: {TargetGame.Name}'s {Stem(s.Path)} kept");
             mb.Samplers.Add(sampler);
         }
-        foreach (var x in er.Samplers.Where(x => !used.Contains(x) && !string.IsNullOrEmpty(x.Path)))
-            Note($"ER sampler {Role(x.Type) ?? x.Type} with no NR sampler: dropped");
+        foreach (var x in src.Samplers.Where(x => !used.Contains(x) && !string.IsNullOrEmpty(x.Path)))
+            Note($"{SourceGame.Name} sampler {Role(x.Type) ?? x.Type} with no {TargetGame.Name} sampler: dropped");
 
         MaterialKeys.Apply(mb);
         foreach (var p in mb.Params) MaterialKeys.Apply(p);
         foreach (var s in mb.Samplers) MaterialKeys.Apply(s);
 
-        // The entry folder ER files it under (Map_m10_00, Map_Preset, Parts...), NR's root
-        var folder = Regex.Match(er.SourcePath ?? "", @"\\mtd\\([^\\]+)\\", RegexOptions.IgnoreCase) is { Success: true } f ? f.Groups[1].Value : "Map_Port";
-        Matbins[name] = new PortedMatbin(name, $@"{NrMatbinRoot}{folder}\matxml\{name}.matbin", mb, shader);
-        return $"{name}.matxml";
+        Matbins[name] = new PortedMatbin(name, $@"{TargetGame.MatbinRoot}{folder}\matxml\{name}.matbin", mb, shader);
+        return mb.SourcePath;
     }
 
-    /// <summary>The NR shader of a ported MTD (for <see cref="ErToNrFlver"/>), or null.</summary>
+    /// <summary>
+    /// A SourcePath written as the target writes its base's: the base's folder (ER's ...\mtd\{folder}\matxml\, with the
+    /// source folder put in; NR's none) and "{name}.matxml".
+    /// </summary>
+    private static string SourcePathLike(string basePath, string folder, string name)
+    {
+        var i = (basePath ?? "").LastIndexOf('\\');
+        var dir = i >= 0 ? basePath[..(i + 1)] : "";
+        dir = Regex.Replace(dir, @"\\mtd\\[^\\]+\\", $@"\mtd\{folder.Replace("$", "$$")}\", RegexOptions.IgnoreCase);
+        return $"{dir}{name}.matxml";
+    }
+
+    /// <summary>The target shader of a ported MTD (for <see cref="ErNrFlver"/>), or null.</summary>
     public string ShaderOf(string mtd) => Matbins.TryGetValue(Stem(mtd), out var m) ? m.Shader : null;
 
     /// <summary>
-    /// An NR shader for an ER one: the same name if NR has it, else the name with its last [tag] or _suffix taken off
-    /// until NR has it (M[AMSN_V][Mb3][Snow_VtxMask] -> M[AMSN_V][Mb3]; M[AMSN_V]_MeshDecalBlend -> M[AMSN_V]),
-    /// else M[AMSN_V] (map) or C[AMSN] (character).
+    /// A target shader for a source one: the same name if the target has it, else the name with its last [tag] or
+    /// _suffix taken off until the target has it (M[AMSN_V][Mb3][Snow_VtxMask] -> M[AMSN_V][Mb3];
+    /// M[AMSN_V]_MeshDecalBlend -> M[AMSN_V]), else M[AMSN_V] (map) or C[AMSN] (character).
     /// </summary>
-    public string NrShaderFor(string erShader)
+    public string TargetShaderFor(string srcShader)
     {
-        // SpeedTree shaders are generated variants (SpeedTree_50f1f_w36369a7) with their own vertex layout: one NR lacks
-        // takes NR's SpeedTree shader with the longest common name prefix, never a map shader
-        if (erShader.StartsWith("SpeedTree", StringComparison.OrdinalIgnoreCase) && !NrByShader.ContainsKey(erShader))
+        // SpeedTree shaders are generated variants (SpeedTree_50f1f_w36369a7) with their own vertex layout: one the target
+        // lacks takes its SpeedTree shader with the longest common name prefix, never a map shader
+        if (srcShader.StartsWith("SpeedTree", StringComparison.OrdinalIgnoreCase) && !DstByShader.ContainsKey(srcShader))
         {
-            var tree = NrByShader.Keys.Where(k => k.StartsWith("SpeedTree", StringComparison.OrdinalIgnoreCase))
-                .OrderByDescending(k => CommonPrefix(k, erShader)).ThenBy(k => k, StringComparer.OrdinalIgnoreCase).FirstOrDefault();
+            var tree = DstByShader.Keys.Where(k => k.StartsWith("SpeedTree", StringComparison.OrdinalIgnoreCase))
+                .OrderByDescending(k => CommonPrefix(k, srcShader)).ThenBy(k => k, StringComparer.OrdinalIgnoreCase).FirstOrDefault();
             if (tree != null) return tree;
         }
 
-        var s = erShader;
-        while (s.Length > 0 && !NrByShader.ContainsKey(s))
+        var s = srcShader;
+        while (s.Length > 0 && !DstByShader.ContainsKey(s))
         {
             if (s.EndsWith(']')) { var i = s.LastIndexOf('['); s = i > 0 ? s[..i] : ""; }
             else { var i = s.LastIndexOf('_'); s = i > 0 ? s[..i] : ""; }
         }
-        // NR's own shader of that name (SpeedTree and the older GXFlver shaders have no [tags]); a shortened name only
-        // while it keeps a [tag], so "M" alone never matches
-        if (s.Length > 0 && (s.Equals(erShader, StringComparison.OrdinalIgnoreCase) || s.Contains('['))) return s;
-        return erShader.StartsWith('C') && NrByShader.ContainsKey("C[AMSN]") ? "C[AMSN]" : "M[AMSN_V]";
+        // The target's own shader of that name (SpeedTree and the older GXFlver shaders have no [tags]); a shortened name
+        // only while it keeps a [tag], so "M" alone never matches
+        if (s.Length > 0 && (s.Equals(srcShader, StringComparison.OrdinalIgnoreCase) || s.Contains('['))) return s;
+        return srcShader.StartsWith('C') && DstByShader.ContainsKey("C[AMSN]") ? "C[AMSN]" : "M[AMSN_V]";
     }
 
-    private static int CommonPrefix(string a, string b)
+    internal static int CommonPrefix(string a, string b)
     {
         var n = 0;
         while (n < a.Length && n < b.Length && char.ToLowerInvariant(a[n]) == char.ToLowerInvariant(b[n])) n++;
@@ -210,28 +239,29 @@ public sealed class ErToNrMaterials
     // ---- textures -----------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// An ER texture path as NR writes it (bare file name), an AET texture renamed into its new container
-    /// (AET210_013_a -> AET900_000_a). Other textures (SYSTEX, which both games keep in /other/systex.tpf) keep their name.
+    /// A source texture path as the target writes it (<see cref="ErNrGame.AetTexturePath"/>), an AET texture renamed
+    /// into its new container (AET210_013_a -> AET900_000_a). Other textures (SYSTEX, which both games keep in
+    /// /other/systex.tpf) keep their name, as a bare file name.
     /// </summary>
-    public string TexturePath(string erPath)
+    public string TexturePath(string srcPath)
     {
-        var stem = Stem(erPath);
-        if (stem.Length == 0) return erPath ?? "";
+        var stem = Stem(srcPath);
+        if (stem.Length == 0) return srcPath ?? "";
         var m = Regex.Match(stem, @"^AET(\d{3})_(\d{3})(.*)$", RegexOptions.IgnoreCase);
         if (!m.Success)
         {
-            if (!stem.StartsWith("SYSTEX", StringComparison.OrdinalIgnoreCase)) Note($"texture {Regex.Replace(stem, @"\d", "#")}: not an AET texture; name kept (NR may not have it)");
+            if (!stem.StartsWith("SYSTEX", StringComparison.OrdinalIgnoreCase)) Note($"texture {Regex.Replace(stem, @"\d", "#")}: not an AET texture; name kept ({TargetGame.Name} may not have it)");
             return $"{stem}.tif";
         }
         var source = $"aet{m.Groups[1].Value}_{m.Groups[2].Value}";
-        return $"{NewContainer(source).ToUpperInvariant()}{m.Groups[3].Value}.tif";
+        return TargetGame.AetTexturePath($"{NewContainer(source).ToUpperInvariant()}{m.Groups[3].Value}");
     }
 
-    /// <summary>The new container (aetGGG_NNN) of an ER one, allocated on first use and kept by the manifest.</summary>
+    /// <summary>The new container (aetGGG_NNN) of a source one, allocated on first use and kept by the manifest.</summary>
     private string NewContainer(string source)
     {
         if (Containers.TryGetValue(source, out var job)) return job.Target;
-        var key = $"ernr|{source}";
+        var key = $"{ErNrGame.Key(SourceGame, TargetGame)}|{source}";
         if (!AetIds.TryGetValue(key, out var id))
         {
             var taken = AetIds.Values.Where(v => v / 1000 == AetGroup).Select(v => v % 1000).ToHashSet();
@@ -258,10 +288,10 @@ public sealed class ErToNrMaterials
     }
 
     /// <summary>
-    /// Copies every container job: the ER container and its _l twin, textures renamed. Returns the containers written;
-    /// a missing ER container is noted (its textures then don't exist in the project).
+    /// Copies every container job: the source container and its _l twin, textures renamed. Returns the containers
+    /// written; a missing source container is noted (its textures then don't exist in the project).
     /// </summary>
-    public int WriteTextures(Func<string, byte[]> readEr, Action<string, byte[]> write, CancellationToken cancel)
+    public int WriteTextures(Func<string, byte[]> readSource, Action<string, byte[]> write, CancellationToken cancel)
     {
         int written = 0;
         foreach (var job in Containers.Values)
@@ -269,8 +299,8 @@ public sealed class ErToNrMaterials
             cancel.ThrowIfCancellationRequested();
             foreach (var twin in new[] { "", "_l" })
             {
-                var bytes = readEr($"/asset/aet/{job.Source[..6]}/{job.Source}{twin}.tpf.dcx");
-                if (bytes == null) { if (twin == "") Note("ER AET container missing: its textures are not copied"); continue; }
+                var bytes = readSource($"/asset/aet/{job.Source[..6]}/{job.Source}{twin}.tpf.dcx");
+                if (bytes == null) { if (twin == "") Note($"{SourceGame.Name} AET container missing: its textures are not copied"); continue; }
                 var tpf = TPF.Read(bytes);
                 foreach (var t in tpf.Textures)
                     t.Name = Regex.Replace(t.Name, $"^{Regex.Escape(job.Source)}", job.Target.ToUpperInvariant(), RegexOptions.IgnoreCase);

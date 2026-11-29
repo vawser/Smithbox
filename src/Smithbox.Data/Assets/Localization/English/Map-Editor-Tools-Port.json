@@ -4,6 +4,14 @@
     { "Key": "MAP_Port_Description", "Text": "Port a whole Dark Souls III map into an existing map in this project ({0}): every map piece the DS3 map places, with its materials and textures, its collision, and the map's parts at their DS3 positions plus the offset. The source project is only read." },
     { "Key": "MAP_Port_Description_ER_NR", "Text": "Port a whole Elden Ring map into an existing map in this project ({0}): every map piece and asset the ER map places, with their materials and textures, its collision, and the map's parts at their ER positions plus the offset. Enemies, regions and events aren't ported. The source project is only read." },
 
+    { "Key": "MAP_Port_Description_NR_ER", "Text": "Port a whole Nightreign map into an existing map in this project ({0}): every map piece and asset the NR map places, with their materials and textures, its collision, and the map's parts at their NR positions plus the offset. Enemies, regions and events aren't ported. The source project is only read." },
+
+    { "Key": "MAP_Port_Source_Game", "Text": "Port from" },
+    { "Key": "MAP_Port_Source_Game_TT", "Text": "The game the map is ported from. Its projects are listed below." },
+    { "Key": "MAP_Port_Source_Game_DS3_ER", "Text": "Dark Souls III" },
+    { "Key": "MAP_Port_Source_Game_ER_NR", "Text": "Elden Ring" },
+    { "Key": "MAP_Port_Source_Game_NR_ER", "Text": "Elden Ring Nightreign" },
+
     { "Key": "MAP_Port_Source_Header", "Text": "Source Project" },
     { "Key": "MAP_Port_Source_Header_TT", "Text": "The project the map is read from ({0}). Projects are created in the Project Editor." },
 

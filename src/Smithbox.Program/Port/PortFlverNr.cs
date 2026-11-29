@@ -5,24 +5,29 @@ using System.Numerics;
 namespace StudioCore.Port;
 
 /// <summary>
-/// Assets/Game Port/ER_NR/Layouts.json: how NR lays out the vertices of each shader, taken from NR's own map pieces and
-/// assets (ER to NR Map Port Plan.md P2; written by Claude/Tools/ErNrPortSurvey donors).
+/// Assets/Game Port/{pair}/Layouts.json: how the target game lays out the vertices of each shader, taken from its own
+/// map pieces and assets (ER to NR Map Port Plan.md P2; written by Claude/Tools/ErNrPortSurvey donors, from NR for
+/// ER_NR and from ER for NR_ER). The type names keep "Nr" from the first pair; the data is either game's.
 /// </summary>
 public sealed class NrLayoutConfig
 {
     public string Generated { get; set; }
-    /// <summary>FLVER2.FLVERHeader scalars NR's map pieces share (Version 0x20021, Unk68, Unk74), by name.</summary>
+    /// <summary>FLVER2.FLVERHeader scalars the game's map pieces share (NR: Version 0x20021, Unk68 1, Unk74 16), by name.</summary>
     public Dictionary<string, string> Header { get; set; } = new();
-    /// <summary>The GX list for a shader NR has no donor for: NR's most common one (GX00 only).</summary>
+    /// <summary>The GX list for a shader the game has no donor for: its most common one (NR: GX00 only).</summary>
     public NrGx DefaultGx { get; set; }
     /// <summary>By MATBIN shader name (file stem of ShaderPath, e.g. "M[AMSN_V]").</summary>
     public Dictionary<string, NrLayoutDonor> Shaders { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>The face sets' Unk06 the game writes (ER 1). Null in the first ER_NR file: 0, as NR writes.</summary>
+    public int? FaceSetUnk06 { get; set; }
+    /// <summary>The NormalW the game's map piece vertices carry, when one value is the rule (ER). Null: left as it is.</summary>
+    public int? PieceNormalW { get; set; }
 }
 
-/// <summary>NR's most common mesh layout for one shader: its vertex buffers in order, and its GX list.</summary>
+/// <summary>The game's most common mesh layout for one shader: its vertex buffers in order, and its GX list.</summary>
 public sealed class NrLayoutDonor
 {
-    /// <summary>NR meshes that use the shader; of them, those with this layout.</summary>
+    /// <summary>Meshes that use the shader; of them, those with this layout.</summary>
     public int Meshes { get; set; }
     public int WithLayout { get; set; }
     public string Example { get; set; }
@@ -73,46 +78,50 @@ public sealed class NrGxItem
 }
 
 /// <summary>
-/// An ER FLVER rewritten for NR (ER to NR Map Port Plan.md P2). Both games share the format family, materials and
-/// vertex data (shared assets match vertex for vertex); NR changed how the data is laid out:
+/// A FLVER of one of ER and NR rewritten for the other (ER to NR Map Port Plan.md P2; NR -> ER §5). Both games share
+/// the format family, materials and vertex data (shared assets match vertex for vertex); they lay the data out
+/// differently:
 /// <list type="bullet">
-/// <item>Header: version 0x20021, Unk68 1, Unk74 16 (NR's map pieces), from <see cref="NrLayoutConfig.Header"/>.</item>
+/// <item>Header: the target's map piece scalars (<see cref="NrLayoutConfig.Header"/>): NR version 0x20021, Unk68 1,
+/// Unk74 16; ER 0x2001A, Unk68 4, Unk74 0.</item>
 /// <item>Vertices: most NR shaders read one buffer per attribute, each member carrying an input stream (Position 0,
-/// Normal 1, Tangent 2, BoneIndices 4, the rest from 7), where ER interleaves one buffer. Each mesh takes the layout NR
-/// uses for its material's shader (<see cref="NrLayoutConfig.Shaders"/>); a shader NR lacks gets
-/// <see cref="GenericBuffers"/>.</item>
-/// <item>BoneIndices0 UShort2: (0, 0) on map pieces; on assets both halves hold the vertex's bone, which ER keeps in
-/// NormalW (NR's NormalW is then 0).</item>
+/// Normal 1, Tangent 2, BoneIndices 4, the rest from 7), where ER interleaves one buffer. Each mesh takes the layout the
+/// target uses for its material's shader (<see cref="NrLayoutConfig.Shaders"/>); a shader the target lacks gets
+/// <see cref="GenericBuffers"/> (NR) or <see cref="InterleavedBuffers"/> (ER).</item>
+/// <item>Bones: an asset's rigid vertex names its bone in NormalW in ER and in both halves of BoneIndices0 UShort2 in NR
+/// (NormalW 0); map pieces have BoneIndices (0, 0) in NR and no bone members in ER.</item>
 /// <item>VertexColor1 (ER's vertex AO) is dropped where NR's layout has none: 98% of the ER vertices that carry it have
-/// no colour in NR's copy of the same asset. VertexColor0 is kept.</item>
-/// <item>GX lists: the donor's (NR has no GXMD items). Face sets: Unk06 0 (ER writes 1); LOD face sets kept, as NR's
-/// assets keep them.</item>
+/// no colour in NR's copy of the same asset. Into ER it is ER's "no occlusion" where ER's layout reads it.</item>
+/// <item>GX lists: the donor's (NR has no GXMD items). Face sets: Unk06 the target's (NR 0, ER 1); LOD face sets kept.</item>
 /// </list>
 /// Depends only on SoulsFormats, so the offline test (Claude/Tools/ErNrPortSurvey convert) links this file.
 /// </summary>
-public sealed class ErToNrFlver
+public sealed class ErNrFlver
 {
     private readonly NrLayoutConfig Config;
+    private readonly ErNrGame Target;
 
     /// <summary>What the conversion did, counted (shaders without a donor, data dropped), for the port's log.</summary>
     public Dictionary<string, int> Notes { get; } = new();
 
-    public ErToNrFlver(NrLayoutConfig config)
+    /// <param name="config">The target game's layouts.</param>
+    public ErNrFlver(NrLayoutConfig config, ErNrGame target)
     {
         Config = config;
+        Target = target;
     }
 
     private void Note(string text) => Notes[text] = Notes.GetValueOrDefault(text) + 1;
 
     /// <summary>
-    /// Converts an ER FLVER in place. <paramref name="shaderOf"/> gives the NR shader name (ShaderPath file stem) of a
+    /// Converts a FLVER in place. <paramref name="shaderOf"/> gives the target shader name (ShaderPath file stem) of a
     /// material's MTD path, or null if unknown. <paramref name="asset"/>: an asset FLVER, whose vertices carry their bone.
     /// </summary>
     public void Convert(FLVER2 flver, Func<string, string> shaderOf, bool asset)
     {
         // A few ER models are of an older version (0x20014, Sekiro-era assets) and have no skeleton set, which every
         // version from 0x2001A writes: one bone per node with the node links, for both lists (as ER's assets have it)
-        if (flver.Header.Version != 0x2001A) Note($"ER FLVER of version 0x{flver.Header.Version:X} (ER's own is 0x2001A)");
+        if (flver.Header.Version is not (0x2001A or 0x20021)) Note($"FLVER of version 0x{flver.Header.Version:X} (ER's own is 0x2001A, NR's 0x20021)");
         if (flver.Skeletons == null)
         {
             List<FLVER2.SkeletonSet.Bone> Bones() => flver.Nodes.Select((n, i) => new FLVER2.SkeletonSet.Bone(i)
@@ -135,11 +144,11 @@ public sealed class ErToNrFlver
             var mat = flver.Materials[i];
             var shader = shaderOf(mat.MTD);
             donors[i] = Donor(shader, out var from);
-            if (donors[i] == null) Note($"shader {shader ?? "(unknown)"}: no NR layout, generic split layout and NR's default GX list");
+            if (donors[i] == null) Note($"shader {shader ?? "(unknown)"}: no {Target.Name} layout, generic layout and {Target.Name}'s default GX list");
             else if (!from.Equals(shader, StringComparison.OrdinalIgnoreCase))
             {
                 borrowed[i] = true;
-                Note($"shader {shader}: no NR model uses it; layout of {from}");
+                Note($"shader {shader}: no {Target.Name} model uses it; layout of {from}");
             }
 
             var gx = donors[i]?.Gx ?? Config.DefaultGx;
@@ -158,14 +167,14 @@ public sealed class ErToNrFlver
         foreach (var mesh in flver.Meshes)
         {
             var src = mesh.VertexBuffers.SelectMany(vb => flver.BufferLayouts[vb.LayoutIndex]).ToList();
-            var buffers = donors[mesh.MaterialIndex]?.Buffers.Select(b => b.Select(m => m.ToMember()).ToList()).ToList() ?? GenericBuffers(src);
+            var buffers = donors[mesh.MaterialIndex]?.Buffers.Select(b => b.Select(m => m.ToMember()).ToList()).ToList() ?? Generic(src, asset);
 
             // A borrowed layout (a related shader's) must not lose UVs the mesh's own shader reads: an overlay shader
             // ([Ov_N2_T]) falling back on plain M[AMSN_V] would drop its overlay UVs. The generic layout keeps them all.
             if (borrowed[mesh.MaterialIndex] && UvCount(buffers.SelectMany(b => b)) < UvCount(src))
             {
-                buffers = GenericBuffers(src);
-                Note("borrowed layout holds fewer UVs than the mesh: generic split layout instead");
+                buffers = Generic(src, asset);
+                Note("borrowed layout holds fewer UVs than the mesh: generic layout instead");
             }
 
             mesh.VertexBuffers = new List<FLVER2.VertexBuffer>();
@@ -186,19 +195,33 @@ public sealed class ErToNrFlver
             NoteDropped(src, dst);
             foreach (var v in mesh.Vertices) Remap(v, src, dst, asset);
 
-            foreach (var fs in mesh.FaceSets) fs.Unk06 = 0;
+            foreach (var fs in mesh.FaceSets) fs.Unk06 = (short)(Config.FaceSetUnk06 ?? 0);
         }
         flver.BufferLayouts = layouts;
     }
 
+    private List<List<FLVER.LayoutMember>> Generic(List<FLVER.LayoutMember> src, bool asset) =>
+        Target.SplitBuffers ? GenericBuffers(src) : InterleavedBuffers(src, asset);
+
     /// <summary>
-    /// The donor of a shader: its own, else (a shader NR's MATBINs name but none of its models use, such as
+    /// The donor of a shader: its own, else (a shader the target's MATBINs name but none of its models use, such as
     /// M[AMSN_V][Ov_N2_T]_Edge) the nearest one with its last [tag] or _suffix taken off, as for the materials
-    /// (<see cref="ErToNrMaterials.NrShaderFor"/>). Null when none is found.
+    /// (<see cref="ErNrMaterials.TargetShaderFor"/>). Null when none is found.
     /// </summary>
     private NrLayoutDonor Donor(string shader, out string from)
     {
         from = shader ?? "";
+
+        // A SpeedTree shader the donors lack (a generated variant, or one the donor sample missed) takes the SpeedTree
+        // donor with the longest common name, as the materials do: trees read their own layout, never a map shader's
+        if (from.StartsWith("SpeedTree", StringComparison.OrdinalIgnoreCase) && !Config.Shaders.ContainsKey(from))
+        {
+            var name = from;
+            var tree = Config.Shaders.Keys.Where(k => k.StartsWith("SpeedTree", StringComparison.OrdinalIgnoreCase) && !k.Contains("billboard", StringComparison.OrdinalIgnoreCase) == !name.Contains("billboard", StringComparison.OrdinalIgnoreCase))
+                .OrderByDescending(k => ErNrMaterials.CommonPrefix(k, name)).ThenBy(k => k, StringComparer.OrdinalIgnoreCase).FirstOrDefault();
+            if (tree != null) { from = tree; return Config.Shaders[tree]; }
+        }
+
         while (from.Length > 0)
         {
             if (Config.Shaders.TryGetValue(from, out var d)) return d;
@@ -242,17 +265,42 @@ public sealed class ErToNrFlver
         return buffers;
     }
 
-    /// <summary>Notes ER data with no place in the NR layout.</summary>
+    /// <summary>
+    /// ER's interleaved layout for a shader with no donor: one buffer, stream 0, in ER's member order (Position, Normal,
+    /// Tangents, Bitangent, colours, UVs). NR's bone members are left out (ER's map pieces have none, and an ER asset's
+    /// vertex keeps its bone in NormalW); NR's split UVs keep their types.
+    /// </summary>
+    public static List<List<FLVER.LayoutMember>> InterleavedBuffers(List<FLVER.LayoutMember> src, bool asset)
+    {
+        int Order(FLVER.LayoutSemantic s) => s switch
+        {
+            FLVER.LayoutSemantic.Position => 0,
+            FLVER.LayoutSemantic.Normal => 1,
+            FLVER.LayoutSemantic.Tangent => 2,
+            FLVER.LayoutSemantic.Bitangent => 3,
+            FLVER.LayoutSemantic.VertexColor => 4,
+            FLVER.LayoutSemantic.UV => 5,
+            _ => 6
+        };
+        var members = src.Where(m => m.Semantic is not (FLVER.LayoutSemantic.BoneIndices or FLVER.LayoutSemantic.BoneWeights))
+            .OrderBy(m => Order(m.Semantic)).ThenBy(m => m.Index)
+            .Select(m => new FLVER.LayoutMember(m.Type, m.Semantic, m.Index, 0)).ToList();
+        if (!members.Any(m => m.Semantic == FLVER.LayoutSemantic.Position))
+            members.Insert(0, new FLVER.LayoutMember(FLVER.LayoutType.Float3, FLVER.LayoutSemantic.Position, 0, 0));
+        return [members];
+    }
+
+    /// <summary>Notes source data with no place in the target layout.</summary>
     private void NoteDropped(List<FLVER.LayoutMember> src, List<FLVER.LayoutMember> dst)
     {
         foreach (var m in src)
         {
             if (m.Semantic == FLVER.LayoutSemantic.BoneIndices || m.Semantic == FLVER.LayoutSemantic.BoneWeights) continue;
             if (!dst.Any(d => d.Semantic == m.Semantic && (d.Index == m.Index || m.Semantic == FLVER.LayoutSemantic.UV)))
-                Note($"{m.Semantic}{m.Index} dropped (NR's layout has none)");
+                Note($"{m.Semantic}{m.Index} dropped ({Target.Name}'s layout has none)");
         }
         int Entries(IEnumerable<FLVER.LayoutMember> ms) => ms.Where(m => m.Semantic == FLVER.LayoutSemantic.UV).Sum(m => UvEntries(m.Type));
-        if (Entries(dst) < Entries(src)) Note("UV entries dropped (NR's layout holds fewer)");
+        if (Entries(dst) < Entries(src)) Note($"UV entries dropped ({Target.Name}'s layout holds fewer)");
     }
 
     private static int UvCount(IEnumerable<FLVER.LayoutMember> members) => members.Where(m => m.Semantic == FLVER.LayoutSemantic.UV).Sum(m => UvEntries(m.Type));
@@ -262,12 +310,12 @@ public sealed class ErToNrFlver
     private static bool ByteUv(FLVER.LayoutType t) => t is FLVER.LayoutType.UByte4Norm or FLVER.LayoutType.UByte4 or FLVER.LayoutType.Byte4;
 
     /// <summary>
-    /// A vertex's lists rebuilt for the NR members. UVs: byte-normalised members take ER's byte UVs, the others ER's
-    /// other UVs, each in order (so a Short4 UV0 that NR stores as Short2 keeps its first pair). Colours and tangents: the
-    /// same semantic index, else a default (colour 0 white, colour 1 ER's "no occlusion" R 1, tangent the first).
-    /// Bones: see <see cref="ErToNrFlver"/>.
+    /// A vertex's lists rebuilt for the target members. UVs: byte-normalised members take the source's byte UVs, the
+    /// others its other UVs, each in order (so a Short4 UV0 that NR stores as Short2 keeps its first pair). Colours and
+    /// tangents: the same semantic index, else a default (colour 0 white, colour 1 ER's "no occlusion" R 1, tangent the
+    /// first). Bones: see <see cref="ErNrFlver"/>.
     /// </summary>
-    private static void Remap(FLVER.Vertex v, List<FLVER.LayoutMember> src, List<FLVER.LayoutMember> dst, bool asset)
+    private void Remap(FLVER.Vertex v, List<FLVER.LayoutMember> src, List<FLVER.LayoutMember> dst, bool asset)
     {
         var real = new List<Vector3>();
         var bytes = new List<Vector3>();
@@ -321,18 +369,19 @@ public sealed class ErToNrFlver
             }
         }
 
-        // An asset's rigid vertex names its bone in NormalW in ER; NR puts it in both BoneIndices halves
-        if (dst.Any(m => m.Semantic == FLVER.LayoutSemantic.BoneIndices))
+        // An asset's rigid vertex: its bone from where the source keeps it to where the target does
+        var bone = asset ? (hadBones ? v.BoneIndices[0] : v.NormalW) : 0;
+        var dstBones = dst.Any(m => m.Semantic == FLVER.LayoutSemantic.BoneIndices);
+        if (dstBones && !hadBones)
         {
-            if (!hadBones)
-            {
-                var bone = asset ? v.NormalW : 0;
-                v.BoneIndices = default;
-                v.BoneIndices[0] = bone;
-                v.BoneIndices[1] = bone;
-            }
-            if (asset) v.NormalW = 0;
+            v.BoneIndices = default;
+            v.BoneIndices[0] = bone;
+            v.BoneIndices[1] = bone;
         }
+        // A layout with bone members holds the bone there, with NormalW 0, in both games (ErNrPortSurvey donors-er: ER's
+        // asset vertices with bone members have NormalW 0); without them ER keeps it in NormalW
+        if (asset) v.NormalW = dstBones ? 0 : Target.BoneInNormalW ? bone : v.NormalW;
+        else if (Config.PieceNormalW is { } normalW) v.NormalW = normalW;
         if (dst.Any(m => m.Semantic == FLVER.LayoutSemantic.BoneWeights) && !hadWeights)
         {
             v.BoneWeights = default;

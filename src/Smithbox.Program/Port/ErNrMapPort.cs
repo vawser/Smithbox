@@ -11,15 +11,15 @@ namespace StudioCore.Port;
 /// <summary>
 /// A whole ER map into an existing NR map (ER to NR Map Port Plan.md P7): every map piece, collision and asset the ER
 /// MSB places, with materials, textures and asset params, at their ER transforms plus the offset. The stages are the
-/// ER -> NR porters: <see cref="ErToNrFlver"/> (P2), <see cref="ErToNrMaterials"/> (P3/P4),
-/// <see cref="ErToNrCollision"/> (P5), <see cref="ErToNrAssets"/> (P6); this class reads and writes the files and
+/// ER/NR porters run ER -> NR: <see cref="ErNrFlver"/> (P2), <see cref="ErNrMaterials"/> (P3/P4),
+/// <see cref="ErNrCollision"/> (P5), <see cref="ErNrAssets"/> (P6); this class reads and writes the files and
 /// builds the MSB_NR parts. Enemies, regions and events are not ported. Reads the input project, writes the output
 /// project's folder only. Runs on a background thread.
 /// </summary>
 public sealed class ErNrMapPort : MapPort
 {
-    private ErToNrMaterials Materials;
-    private ErToNrFlver Flvers;
+    private ErNrMaterials Materials;
+    private ErNrFlver Flvers;
 
     protected override void Execute(CancellationToken cancel)
     {
@@ -43,8 +43,9 @@ public sealed class ErNrMapPort : MapPort
         var msb = MSB_NR.Read(Output.Read(targetMsbPath));
         Log.Line($"ER MSB: {erMsb.Parts.MapPieces.Count} map pieces, {erMsb.Parts.Collisions.Count} collisions, {erMsb.Parts.Assets.Count} assets");
 
-        Flvers = new ErToNrFlver(layouts);
-        Materials = new ErToNrMaterials(ErToNrMaterials.ReadAll(Input.Read), ErToNrMaterials.ReadAll(Output.Read), Output.Paths, Manifest.AetIds, Manifest.AetGroup);
+        Flvers = new ErNrFlver(layouts, ErNrGame.NR);
+        var folders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        Materials = new ErNrMaterials(ErNrGame.ER, ErNrGame.NR, ErNrMaterials.ReadAll(Input.Read, folders), ErNrMaterials.ReadAll(Output.Read), folders, Output.Paths, Manifest.AetIds, Manifest.AetGroup);
         Manifest.AetGroup = Materials.AetGroup;
 
         // Map pieces
@@ -73,7 +74,7 @@ public sealed class ErNrMapPort : MapPort
 
         // Collision
         var collisionNumbers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        var collision = new ErToNrCollision(hit.Remap);
+        var collision = new ErNrCollision(ErNrGame.ER, ErNrGame.NR, hit.Remap);
         if (Request.Collision)
         {
             Step("Collision", 0.8f);
@@ -164,7 +165,7 @@ public sealed class ErNrMapPort : MapPort
     {
         var s = Regex.Replace(name ?? "", Regex.Escape(sourceStem), newStem, RegexOptions.IgnoreCase);
         s = Regex.Replace(s, $@"\\{Regex.Escape(source)}\\", $@"\{target}\", RegexOptions.IgnoreCase);
-        return Regex.Replace(s, Regex.Escape(ErToNrAssets.ErRoot), ErToNrAssets.NrRoot.Replace("$", "$$"), RegexOptions.IgnoreCase);
+        return ErNrAssets.ChangeRoot(s, ErNrGame.ER, ErNrGame.NR);
     }
 
     // ---- assets -------------------------------------------------------------------------------------------------
@@ -173,7 +174,7 @@ public sealed class ErNrMapPort : MapPort
     {
         var models = erMsb.Parts.Assets.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         Log.Line($"ER MSB: {erMsb.Parts.Assets.Count} assets of {models.Count} models");
-        var porter = new ErToNrAssets(Input.Read, Materials, Flvers, Output.Paths, Request.AssetParamGroups, Manifest.Models, Manifest.AegGroup);
+        var porter = new ErNrAssets(ErNrGame.ER, ErNrGame.NR, Input.Read, Materials, Flvers, Output.Paths, Request.AssetParamGroups, Manifest.Models, Manifest.AegGroup);
         porter.Port(models, Output.Write, cancel, p => { Progress = 0.35f + 0.2f * p; Stage = $"Assets ({p:P0})"; });
         Manifest.AegGroup = porter.AegGroup;
         Log.Line($"Ported {porter.Assets.Count} of {models.Count} asset models into AEG group {porter.AegGroup:000}");
@@ -192,10 +193,10 @@ public sealed class ErNrMapPort : MapPort
         {
             var erReg = Input.Read("/regulation.bin") ?? throw new InvalidOperationException("ER regulation.bin not found");
             var nrReg = SFUtil.DecryptNightreignRegulation(Output.Read("/regulation.bin") ?? throw new InvalidOperationException("NR regulation.bin not found"));
-            var nrParam = Param.Read(nrReg.Files.First(f => Path.GetFileNameWithoutExtension(f.Name).Equals(ErToNrAssets.NrAssetParam, StringComparison.OrdinalIgnoreCase)).Bytes);
+            var nrParam = Param.Read(nrReg.Files.First(f => Path.GetFileNameWithoutExtension(f.Name).Equals(ErNrAssets.AssetParam, StringComparison.OrdinalIgnoreCase)).Bytes);
             var erDef = PARAMDEF.XmlDeserialize(Path.Combine(AppContext.BaseDirectory, "Assets", "PARAM", "ER", "Defs", "AssetGeometryParam.xml"));
             ParamPlan = porter.BuildParamPlan(erReg, erDef, nrParam.Rows.Select(r => r.ID).ToList(), out var summary);
-            Log.Line($"{ErToNrAssets.NrAssetParam}: {summary}. Applied through the Param Editor when the port finishes.");
+            Log.Line($"{ErNrAssets.AssetParam}: {summary}. Applied through the Param Editor when the port finishes.");
         }
         return porter.Assets;
     }
@@ -218,7 +219,7 @@ public sealed class ErNrMapPort : MapPort
 
     // ---- collision ----------------------------------------------------------------------------------------------
 
-    private void PortCollision(MSBE erMsb, string source, string target, ErToNrCollision collision, Dictionary<string, string> numbers, CancellationToken cancel)
+    private void PortCollision(MSBE erMsb, string source, string target, ErNrCollision collision, Dictionary<string, string> numbers, CancellationToken cancel)
     {
         var models = erMsb.Parts.Collisions.Select(p => p.ModelName).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(m => m).ToList();
         var naming = Editors.MapEditor.CollisionEditorNaming.For("ER");
@@ -276,7 +277,7 @@ public sealed class ErNrMapPort : MapPort
         var ourModels = pieceNumbers.Values.Select(n => $"m{n}").Concat(collisionNumbers.Values.Select(n => $"h{n}")).Concat(assets.Values).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var portModels = Manifest.Models.Where(m => m.Key.StartsWith(target + "|", StringComparison.OrdinalIgnoreCase))
             .Select(m => $"{m.Key.Split('|')[^1][0]}{m.Value}")
-            .Concat(Manifest.Models.Where(m => m.Key.StartsWith("ernr-asset|", StringComparison.OrdinalIgnoreCase)).Select(m => m.Value))
+            .Concat(Manifest.Models.Where(m => m.Key.StartsWith(ErNrAssets.AssetKeyPrefix(ErNrGame.ER, ErNrGame.NR), StringComparison.OrdinalIgnoreCase)).Select(m => m.Value))
             .Concat(ourModels).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var removed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var earlier = RemoveParts(msb, p => portModels.Contains(p.ModelName ?? ""), removed);
@@ -523,7 +524,7 @@ public sealed class ErNrMapPort : MapPort
     }
 
     /// <summary>The world box of the placed models (corners through scale, rotation, position) plus a margin; models wider than maxSize left out.</summary>
-    private static (Vector3 Min, Vector3 Max) Bounds(IEnumerable<(Vector3 Position, Vector3 Rotation, Vector3 Scale, Vector3 BoxMin, Vector3 BoxMax)> parts, float margin, float maxSize)
+    internal static (Vector3 Min, Vector3 Max) Bounds(IEnumerable<(Vector3 Position, Vector3 Rotation, Vector3 Scale, Vector3 BoxMin, Vector3 BoxMax)> parts, float margin, float maxSize)
     {
         var min = new Vector3(float.MaxValue);
         var max = new Vector3(float.MinValue);
@@ -577,7 +578,7 @@ public sealed class ErNrMapPort : MapPort
         return (events, references);
     }
 
-    private static int ClearReferences(object obj, HashSet<string> removed, int depth)
+    internal static int ClearReferences(object obj, HashSet<string> removed, int depth)
     {
         if (obj == null || depth > 3) return 0;
         int count = 0;

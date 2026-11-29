@@ -15,8 +15,8 @@ namespace StudioCore.Editors.MapEditor;
 
 /// <summary>
 /// The Map Editor's Port Map tool: the map port (<see cref="MapPort"/>) with the loaded project as the output, so only
-/// the source project is picked. The loaded project's type picks the pair (<see cref="PortPair.ForTarget"/>), and so
-/// the source game. A target map loaded in the editor is unloaded before the port writes its files, as saving it
+/// the source project is picked. The loaded project's type picks the pairs (<see cref="PortPair.ForTarget"/>); when
+/// there are several (ER: from DS3 or from NR), the source game combo picks one, and so the source game. A target map loaded in the editor is unloaded before the port writes its files, as saving it
 /// afterwards would overwrite the ported MSB.
 /// </summary>
 public class MapPortTool
@@ -57,11 +57,16 @@ public class MapPortTool
         Project = project;
     }
 
-    /// <summary>The built pair that ports into the loaded project's game (DS3 into ER), or null.</summary>
-    private PortPair Pair => PortPair.ForTarget(Project.Descriptor.ProjectType);
+    /// <summary>The built pairs that port into the loaded project's game (ER: from DS3 and from NR).</summary>
+    private IReadOnlyList<PortPair> Pairs => PortPair.ForTarget(Project.Descriptor.ProjectType);
+
+    /// <summary>The pair picked in the source game combo, else the first; only one when the game has one pair.</summary>
+    private string PairId = "";
+
+    private PortPair Pair => Pairs.FirstOrDefault(p => p.Id == PairId) ?? Pairs.FirstOrDefault();
 
     /// <summary>Only projects of a game a built pair ports into.</summary>
-    public bool CanUse() => Pair != null;
+    public bool CanUse() => Pairs.Count > 0;
 
     private bool Running => PortTask is { IsCompleted: false };
 
@@ -96,6 +101,7 @@ public class MapPortTool
         GUI.SimpleHeader(LOC.Get("MAP_Port_Source_Header"), LOC.Get("MAP_Port_Source_Header_TT", Pair.Source));
 
         ImGui.BeginDisabled(Running);
+        DisplaySourceGame();
         DisplaySourceProjects();
         ImGui.EndDisabled();
 
@@ -185,6 +191,37 @@ public class MapPortTool
             StartPort, !Running && SourceMap != "" && TargetMap != "" && paramsReady);
 
         DisplayProgress();
+    }
+
+    /// <summary>
+    /// The game the map is ported from, when the loaded project's game has more than one pair (ER: DS3 or NR). A new
+    /// pick lists that game's projects and clears the source project and map.
+    /// </summary>
+    private void DisplaySourceGame()
+    {
+        var pairs = Pairs;
+        if (pairs.Count < 2)
+            return;
+
+        var current = Pair;
+        ImGui.Text(LOC.Get("MAP_Port_Source_Game"));
+        ImGui.SetNextItemWidth(-1);
+        if (ImGui.BeginCombo("##mapPortSourceGame", LOC.Get($"MAP_Port_Source_Game_{current.Id}")))
+        {
+            foreach (var p in pairs)
+            {
+                if (ImGui.Selectable($"{LOC.Get($"MAP_Port_Source_Game_{p.Id}")}##mapPortSourceGame_{p.Id}", p == current) && p != current)
+                {
+                    PairId = p.Id;
+                    SourceId = Guid.Empty;
+                    SourceMap = "";
+                    SourceMaps = new();
+                    ReadProjects();
+                }
+            }
+            ImGui.EndCombo();
+        }
+        GUI.Tooltip(LOC.Get("MAP_Port_Source_Game_TT"));
     }
 
     private void DisplaySourceProjects()

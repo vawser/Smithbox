@@ -6,20 +6,23 @@ using System.Numerics;
 namespace StudioCore.Port;
 
 /// <summary>
-/// ER map collision into an NR map (ER to NR Map Port Plan.md P5). Both games use hk2018 tagfiles of one
-/// fsnpCustomParamCompressedMeshShape body per file, named alike (CollisionEditorNaming), but each map's binder has its
-/// own type compendium (m10_00's differs between the games), so ER's files can't be copied as bytes. Each ER file is
-/// read with ER's compendium, and its shape object (the generated hk2018 classes are shared) goes into the body of an
-/// NR template file of the target binder, read with the target's compendium: the mesh, its welding and BVH stay ER's
-/// exactly, and the file is written in the target's types. The body keeps the template's NR settings (filter, quality,
-/// motion) with ER's position, orientation and the new model's name. If the shape can't be written so, the mesh is
-/// rebuilt from its triangles on the template, as the DS3 port does (CollisionEditorShapes.MakeNewCollision).
-/// Surfaces (material id % 100, HitMtrlParam rows) NR lacks (ER's 60-62) are remapped by
-/// Assets/Game Port/ER_NR/HitMaterials.json; rows 0-49 are in both, 46 of 48 shared rows byte-equal.
+/// Map collision of one of ER and NR into a map of the other (ER to NR Map Port Plan.md P5, NR -> ER §5). Both games
+/// use hk2018 tagfiles of one fsnpCustomParamCompressedMeshShape body per file, named alike (CollisionEditorNaming),
+/// but each map's binder has its own type compendium (m10_00's differs between the games), so the source's files can't
+/// be copied as bytes. Each source file is read with the source's compendium, and its shape object (the generated
+/// hk2018 classes are shared) goes into the body of a template file of the target binder, read with the target's
+/// compendium: the mesh, its welding and BVH stay the source's exactly, and the file is written in the target's types.
+/// The body keeps the template's settings (filter, quality, motion) with the source's position, orientation and the
+/// new model's name. If the shape can't be written so, the mesh is rebuilt from its triangles on the template, as the
+/// DS3 port does (CollisionEditorShapes.MakeNewCollision). Surfaces (material id % 100, HitMtrlParam rows) the target
+/// lacks are remapped by the pair's HitMaterials.json (ER's 60-62 into NR; NR's 50-56 into ER); rows 0-49 are in both,
+/// 46 of 48 shared rows byte-equal.
 /// </summary>
-public sealed class ErToNrCollision
+public sealed class ErNrCollision
 {
     private readonly IReadOnlyDictionary<int, int> SurfaceRemap;
+    private readonly ErNrGame Source;
+    private readonly ErNrGame Target;
     private static readonly CollisionEditorNaming Naming = CollisionEditorNaming.For("ER");
 
     public Dictionary<string, int> Notes { get; } = new();
@@ -27,8 +30,10 @@ public sealed class ErToNrCollision
     /// <summary>The h mesh box of each ported model (its own space), for the EnvMap bounds.</summary>
     public Dictionary<string, (Vector3 Min, Vector3 Max)> Boxes { get; } = new(StringComparer.OrdinalIgnoreCase);
 
-    public ErToNrCollision(IReadOnlyDictionary<int, int> surfaceRemap)
+    public ErNrCollision(ErNrGame source, ErNrGame target, IReadOnlyDictionary<int, int> surfaceRemap)
     {
+        Source = source;
+        Target = target;
         SurfaceRemap = surfaceRemap;
     }
 
@@ -37,7 +42,8 @@ public sealed class ErToNrCollision
     public sealed record LayerResult(int Copied, int Rebuilt, int Failed, List<string> Built, List<string> Problems);
 
     /// <summary>
-    /// Ports the ER models' files of one layer (h or l) from the ER binder into the NR binder (in place).
+    /// Ports the source models' files of one layer (h or l) from the source binder into the target binder (in place).
+    /// The erX / nrX names are the source's and the target's (they date from the ER -> NR port).
     /// <paramref name="numberOf"/> gives a model's number in the target. Returns what was built; the caller writes the
     /// binder. Models without a file in this layer are skipped (an l file is optional).
     /// </summary>
@@ -46,8 +52,8 @@ public sealed class ErToNrCollision
     {
         var problems = new List<string>();
         var built = new List<string>();
-        var erCompendium = ReadCompendium(erBinder, Havok.HavokProfile.ER);
-        var nrCompendium = ReadCompendium(nrBinder, Havok.HavokProfile.NR);
+        var erCompendium = ReadCompendium(erBinder, Source.Havok);
+        var nrCompendium = ReadCompendium(nrBinder, Target.Havok);
 
         var nrFiles = nrBinder.Files.Where(f => f.Name.Contains(".hkx.dcx") && f.Name.Split('\\').Length == 2).ToList();
         var sample = nrFiles.FirstOrDefault() ?? throw new InvalidOperationException($"The target's {type} binder has no collision file to copy the layout from");
@@ -59,9 +65,9 @@ public sealed class ErToNrCollision
         foreach (var f in nrFiles)
         {
             var b = Bytes(f);
-            if (CollisionEditorShapes.IsTemplate(Havok.Files.HavokFile.Read(b, Havok.HavokProfile.NR, nrCompendium))) { templateBytes = b; break; }
+            if (CollisionEditorShapes.IsTemplate(Havok.Files.HavokFile.Read(b, Target.Havok, nrCompendium))) { templateBytes = b; break; }
         }
-        if (templateBytes == null) { problems.Add($"{type}: no NR template collision in the target binder"); return new LayerResult(0, 0, 0, built, problems); }
+        if (templateBytes == null) { problems.Add($"{type}: no {Target.Name} template collision in the target binder"); return new LayerResult(0, 0, 0, built, problems); }
 
         int copied = 0, rebuilt = 0, failed = 0;
         foreach (var model in erModels)
@@ -69,12 +75,12 @@ public sealed class ErToNrCollision
             cancel.ThrowIfCancellationRequested();
             var erName = Naming.FileName(type, erMap, model[1..]);
             var erFile = erBinder.Files.FirstOrDefault(f => Path.GetFileName(f.Name.Replace('\\', '/')).Equals(erName, StringComparison.OrdinalIgnoreCase));
-            if (erFile == null) { if (type == "h") problems.Add($"{model}: no {type} file in the ER binder"); continue; }
+            if (erFile == null) { if (type == "h") problems.Add($"{model}: no {type} file in the {Source.Name} binder"); continue; }
 
             var number = numberOf(model);
             try
             {
-                var erDoc = Havok.Files.HavokFile.Read(Bytes(erFile), Havok.HavokProfile.ER, erCompendium);
+                var erDoc = Havok.Files.HavokFile.Read(Bytes(erFile), Source.Havok, erCompendium);
                 var (vertices, materials) = Triangles(erDoc);
                 if (materials.Count == 0) { problems.Add($"{model} {type}: no triangles"); continue; }
 
@@ -85,7 +91,7 @@ public sealed class ErToNrCollision
                     try
                     {
                         RemapSurfaces(erShape);
-                        var template = Havok.Files.HavokFile.Read(templateBytes, Havok.HavokProfile.NR, nrCompendium);
+                        var template = Havok.Files.HavokFile.Read(templateBytes, Target.Havok, nrCompendium);
                         var body = (Havok.hk2018.hknpBodyCinfo)CollisionEditorShapes.GetTemplateBody(template);
                         body.m_shape = erShape;
                         body.m_position = erBody.m_position;
@@ -100,11 +106,11 @@ public sealed class ErToNrCollision
                         data = null;
                     }
                 }
-                else Note(bodies.Count != 1 ? "ER file with several bodies: rebuilt from its triangles" : "ER shape not a FromSoftware compressed mesh: rebuilt from its triangles");
+                else Note(bodies.Count != 1 ? $"{Source.Name} file with several bodies: rebuilt from its triangles" : $"{Source.Name} shape not a FromSoftware compressed mesh: rebuilt from its triangles");
 
                 if (data == null)
                 {
-                    var template = Havok.Files.HavokFile.Read(templateBytes, Havok.HavokProfile.NR, nrCompendium);
+                    var template = Havok.Files.HavokFile.Read(templateBytes, Target.Havok, nrCompendium);
                     var remapped = materials.Select(Remap).ToList();
                     if (!CollisionEditorShapes.MakeNewCollision(template, number, vertices, Enumerable.Range(0, vertices.Count).ToList(), remapped))
                     {
@@ -123,7 +129,7 @@ public sealed class ErToNrCollision
                 else nrBinder.Files.Add(new BinderFile(sample.Flags, nrBinder.Files.Max(f => f.ID) + 1, name, compressed) { CompressionType = sample.CompressionType });
 
                 // Read back: one body, the same triangle count, the remapped materials
-                var back = Havok.Files.HavokFile.Read(DCX.Decompress(compressed).ToArray(), Havok.HavokProfile.NR, nrCompendium);
+                var back = Havok.Files.HavokFile.Read(DCX.Decompress(compressed).ToArray(), Target.Havok, nrCompendium);
                 var (backVertices, backMaterials) = Triangles(back);
                 var expected = materials.Select(Remap).OrderBy(m => m).ToList();
                 if (CollisionGeometry.Bodies(back.Objects).Count() != 1 || backMaterials.Count != materials.Count || !backMaterials.OrderBy(m => m).SequenceEqual(expected))

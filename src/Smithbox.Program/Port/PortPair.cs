@@ -69,8 +69,21 @@ public sealed class PortPair
         SourceMapKey = "PORT_ER_Map"
     };
 
-    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr];
+    /// <summary>ER to NR Map Port Plan.md §5 (<see cref="NrErMapPort"/>): the ER -> NR port run the other way.</summary>
+    public static readonly PortPair NrToEr = new()
+    {
+        Id = "NR_ER",
+        Source = ProjectType.NR,
+        Target = ProjectType.ER,
+        RequiredAssets = ["Layouts.json", "HitMaterials.json"],
+        Ready = true,
+        KeySuffix = "_NR_ER",
+        DescriptionKey = "MAP_Port_Description_NR_ER",
+        SourceMapKey = "PORT_NR_Map"
+    };
 
-    /// <summary>The built pair that ports into this project type, or null.</summary>
-    public static PortPair ForTarget(ProjectType target) => All.FirstOrDefault(p => p.Ready && p.Target == target);
+    public static IReadOnlyList<PortPair> All { get; } = [Ds3ToEr, ErToNr, NrToEr];
+
+    /// <summary>The built pairs that port into this project type (ER: from DS3 and from NR), in <see cref="All"/>'s order.</summary>
+    public static IReadOnlyList<PortPair> ForTarget(ProjectType target) => All.Where(p => p.Ready && p.Target == target).ToList();
 }

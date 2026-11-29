@@ -63,6 +63,7 @@ public abstract class MapPort
     {
         "DS3_ER" => new Ds3ErMapPort(),
         "ER_NR" => new ErNrMapPort(),
+        "NR_ER" => new NrErMapPort(),
         _ => throw new NotSupportedException($"No map port for {pair.Id}")
     };
 
