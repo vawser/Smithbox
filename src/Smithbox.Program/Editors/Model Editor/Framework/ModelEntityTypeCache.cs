@@ -79,6 +79,12 @@ public class ModelEntityTypeCache
             { ModelEntityType.HKX, new Dictionary<Type, List<ModelEntity>>() }
         };
 
+        // ACB: DS2 only, so the category is shown only for the models that have one
+        if (container.ACB_Parent != null)
+        {
+            modelcache.Add(ModelEntityType.ACB, new Dictionary<Type, List<ModelEntity>>());
+        }
+
 
         // Fill the cache
         foreach (Entity obj in container.Objects)

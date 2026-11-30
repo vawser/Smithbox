@@ -19,5 +19,6 @@ public enum ModelEntityType
     HKXPWV,
     EDGE,
     GRASS,
-    HKX
+    HKX,
+    ACB
 }

@@ -443,6 +443,9 @@ public class ModelWrapper
     // GRASS
     public GRASS GRASS { get; set; }
 
+    // ACB: the asset configuration of a DS2 object, character or parts binder
+    public ACB ACB { get; set; }
+
     public bool HasCollision { get; set; } = false;
     public string HKX_Name { get; set; }
     public string HKX_BinderName { get; set; }
@@ -496,6 +499,24 @@ public class ModelWrapper
     private string HKXPWV_FileName;
     private string GRASS_FileName;
     private string EDGE_FileName;
+    private string ACB_FileName;
+
+    /// <summary>
+    /// Whether this model holds its binder's ACB file. DS2 object, character and parts binders keep one ACB for the
+    /// whole binder (Ds2AcbSurvey: 4305 binders, never more than one), named after the binder or the part it is based
+    /// on, so it goes to the model named as the binder, or the binder's first model when none is. Map piece binders
+    /// (mapbhd) are left out: their ACB is the map's, which the Map Editor edits.
+    /// </summary>
+    private bool IsAcbOwner()
+    {
+        if (Parent.Path.EndsWith(".mapbhd", StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        var owner = Parent.Models.FirstOrDefault(m => string.Equals(m.Name, Parent.Name, StringComparison.OrdinalIgnoreCase))
+            ?? Parent.Models.FirstOrDefault();
+
+        return owner == this;
+    }
 
     // The edgebhd/edgebdt of a Sekiro map holds the EDGE file of each collision, named with the collision's number
     // (m11_00_00_00_000200.edge.dcx for h000200). A map piece with the same number shows it, read-only.
@@ -700,6 +721,9 @@ public class ModelWrapper
         GRASS = null;
         GRASS_FileName = null;
         GRASS_IsNew = false;
+
+        ACB = null;
+        ACB_FileName = null;
 
         try
         {
@@ -1097,6 +1121,20 @@ public class ModelWrapper
                 }
             }
         }
+
+        // ACB: one per binder, see IsAcbOwner
+        if (filepath.EndsWith(".acb") && ACB == null && IsAcbOwner())
+        {
+            try
+            {
+                ACB = ACB.Read(data);
+                ACB_FileName = filepath;
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("MODEL_Data_Failed_To_Read_ACB", filepath), e);
+            }
+        }
     }
 
     /// <summary>
@@ -1425,6 +1463,22 @@ public class ModelWrapper
                     Smithbox.LogError(this, LOC.Get("MODEL_Data_Failed_To_Write_EDGE", filepath), e);
                     isWritten = false;
                 }
+            }
+        }
+
+        // ACB: every vanilla object, character and parts ACB writes back byte for byte (Ds2AcbSurvey)
+        if (filepath.EndsWith(".acb") && ACB != null && filepath == ACB_FileName)
+        {
+            try
+            {
+                file.Bytes = ACB.Write();
+
+                Smithbox.Log(this, LOC.Get("MODEL_Data_Write_ACB_Log", filepath));
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("MODEL_Data_Failed_To_Write_ACB", filepath), e);
+                isWritten = false;
             }
         }
 

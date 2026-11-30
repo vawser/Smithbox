@@ -25,6 +25,10 @@
       "Text": "Failed to read GRASS file: {0}"
     },
     {
+      "Key": "MODEL_Data_Failed_To_Read_ACB",
+      "Text": "Failed to read ACB file: {0}"
+    },
+    {
       "Key": "MODEL_Data_Failed_To_Read_EDGE",
       "Text": "Failed to read EDGE file: {0}"
     },
@@ -45,6 +49,10 @@
       "Text": "Failed to write GRASS file: {0}"
     },
     {
+      "Key": "MODEL_Data_Failed_To_Write_ACB",
+      "Text": "Failed to write ACB file: {0}"
+    },
+    {
       "Key": "MODEL_Data_Failed_To_Write_EDGE",
       "Text": "Failed to write EDGE file: {0}"
     },
@@ -63,6 +71,10 @@
     {
       "Key": "MODEL_Data_Write_GRASS_Log",
       "Text": "Wrote GRASS file: {0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_ACB_Log",
+      "Text": "Wrote ACB file: {0}"
     },
     {
       "Key": "MODEL_Data_Write_EDGE_Log",

@@ -15,6 +15,10 @@
     {
       "Key": "EDITOR_PropEdit_Add_List_Entry_TT",
       "Text": "Add a new entry to the end of this list."
+    },
+    {
+      "Key": "EDITOR_PropEdit_Add_List_Entry_Typed_TT",
+      "Text": "Add a new entry to the end of this list. Pick which kind of entry to add."
     }
   ]
 }

@@ -31,6 +31,7 @@ public class ModelContainer : ObjectContainer
     public Entity HKXPWV_Parent = null;
     public Entity EDGE_Parent = null;
     public Entity GRASS_Parent = null;
+    public Entity ACB_Parent = null;
     public Entity FLVER_Parent = null;
 
     // The collision stored alongside the FLVER for objects
@@ -262,6 +263,17 @@ public class ModelContainer : ObjectContainer
             var newObject = new ModelEntity(View.Universe, this, wrapper.GRASS, ModelEntityType.GRASS);
 
             GRASS_Parent = newObject;
+
+            Objects.Add(newObject);
+            RootObject.AddChild(newObject);
+        }
+
+        // ACB: the whole file, edited in place (its asset list) and written back by the model's save
+        if (wrapper.ACB != null)
+        {
+            var newObject = new ModelEntity(View.Universe, this, wrapper.ACB, ModelEntityType.ACB);
+
+            ACB_Parent = newObject;
 
             Objects.Add(newObject);
             RootObject.AddChild(newObject);

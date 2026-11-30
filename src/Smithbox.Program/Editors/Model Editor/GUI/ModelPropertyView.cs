@@ -252,6 +252,10 @@ public class ModelPropertyView
         {
             metaType = "GRASS";
         }
+        else if (first.WrappedObject is ACB)
+        {
+            metaType = "ACB";
+        }
 
         var meta = ModelMetaHelper.GetMeta(Project, type, metaType);
 
@@ -520,6 +524,9 @@ public class ModelPropertyView
 
         ImGui.Text(name);
 
+        // A property without a public setter (an ACB asset's Type) is shown, not edited: setting it would throw
+        var rowReadOnly = _readOnly || (arrayIndex < 0 && prop != null && prop.SetMethod is not { IsPublic: true });
+
         // Remove-from-list button (only passed in by list entries)
         if (onRemove != null && !_readOnly)
         {
@@ -549,12 +556,12 @@ public class ModelPropertyView
         if (isPicker)
         {
             // A pick is a whole edit: it is changed and committed at once
-            changed = _referencePicker.Draw(prop, type, oldval, owner, _readOnly, out newval);
+            changed = _referencePicker.Draw(prop, type, oldval, owner, rowReadOnly, out newval);
             committed = changed;
         }
         else
         {
-            ImGui.BeginDisabled(_readOnly);
+            ImGui.BeginDisabled(rowReadOnly);
 
             (bool, bool) propEditResults = PropertyRow(type, oldval, out newval, prop, entSelection);
 
@@ -599,7 +606,7 @@ public class ModelPropertyView
             ModelPropertyDecorators.MaterialRefRow(View, classMeta, prop, oldval, ref newval);
         }
 
-        if (!_readOnly)
+        if (!rowReadOnly)
         {
             UpdateProperty(prop, entSelection, oldval, newval, changed, committed, arrayIndex, classIndex, owner);
         }
@@ -787,6 +794,31 @@ public class ModelPropertyView
         return true;
     }
 
+    private static readonly Dictionary<Type, List<Type>> ConcreteListElementTypes = new();
+
+    /// <summary>
+    /// The types an entry of a list of an abstract class can be made as: those deriving from it in its own assembly
+    /// with a public parameterless constructor (ACB.Asset: PWV, General, Model, Texture, GITexture, Motion). Null when
+    /// the element type isn't abstract, or nothing derives from it.
+    /// </summary>
+    private static List<Type> GetConcreteListElementTypes(Type elementType)
+    {
+        if (!elementType.IsClass || !elementType.IsAbstract)
+            return null;
+
+        if (!ConcreteListElementTypes.TryGetValue(elementType, out var types))
+        {
+            types = elementType.Assembly.GetTypes()
+                .Where(t => !t.IsAbstract && elementType.IsAssignableFrom(t) && t.GetConstructor(Type.EmptyTypes) != null)
+                .OrderBy(t => t.MetadataToken)
+                .ToList();
+
+            ConcreteListElementTypes[elementType] = types;
+        }
+
+        return types.Count > 0 ? types : null;
+    }
+
     private void PropEditorGenericList(
         ModelClass classMeta,
         string metaType,
@@ -812,13 +844,44 @@ public class ModelPropertyView
         if (list != null && !_readOnly)
         {
             ImGui.AlignTextToFramePadding();
+
+            // An abstract element (an ACB asset) has no default: the entry is made as one of its concrete types
+            var concreteTypes = GetConcreteListElementTypes(elementType);
+
             if (ImGui.Button($"{LOC.Get("EDITOR_PropEdit_Add_List_Entry")}##addListEntry"))
             {
-                var newEntry = PropFinderUtil.CreateDefaultListElement(elementType);
-                var action = new ModelAddListEntryAction(firstEnt, prop, obj, newEntry, list.Count);
-                View.ViewportActionManager.ExecuteAction(action);
+                if (concreteTypes != null)
+                {
+                    ImGui.OpenPopup("##addListEntryType");
+                }
+                else
+                {
+                    var newEntry = PropFinderUtil.CreateDefaultListElement(elementType);
+
+                    // Nothing to add for a type that can't be made, rather than a null entry the save can't write
+                    if (newEntry != null || !elementType.IsClass)
+                    {
+                        var action = new ModelAddListEntryAction(firstEnt, prop, obj, newEntry, list.Count);
+                        View.ViewportActionManager.ExecuteAction(action);
+                    }
+                }
             }
-            GUI.Tooltip(LOC.Get("EDITOR_PropEdit_Add_List_Entry_TT"));
+            GUI.Tooltip(LOC.Get(concreteTypes != null ? "EDITOR_PropEdit_Add_List_Entry_Typed_TT" : "EDITOR_PropEdit_Add_List_Entry_TT"));
+
+            if (concreteTypes != null && ImGui.BeginPopup("##addListEntryType"))
+            {
+                foreach (var concreteType in concreteTypes)
+                {
+                    if (ImGui.Selectable(concreteType.Name))
+                    {
+                        var newEntry = Activator.CreateInstance(concreteType);
+                        var action = new ModelAddListEntryAction(firstEnt, prop, obj, newEntry, list.Count);
+                        View.ViewportActionManager.ExecuteAction(action);
+                    }
+                }
+
+                ImGui.EndPopup();
+            }
         }
 
         ImGui.NextColumn();
