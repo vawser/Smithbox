@@ -88,19 +88,6 @@ public class IrradianceVolumeBank
             return;
 
         var volumes = LoadVolumes(map.Name);
-
-        // Temporary diagnostics for checking the links, see Lighting.md §1 Irradiance volumes phase 1
-        var summary = Summarise(map);
-        Smithbox.Log(this, LOC.Get("MAP_GI_Load_Summary",
-            map.Name,
-            volumes.Infos.Count,
-            string.Join(" ", volumes.Bakes.Select(b => $"{b:D2} ({volumes.CountInBake(b)})")),
-            volumes.BakeFiles.Values.Sum(f => f.Count),
-            summary.Boxes,
-            summary.Linked,
-            summary.Unlinked,
-            summary.LinkedWithoutVolume,
-            summary.SkippedByGame));
     }
 
     /// <summary>

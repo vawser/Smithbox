@@ -131,9 +131,6 @@ public partial class FirstPersonTool
 
         FirstPersonMouse.Capture(Smithbox.Instance._context.Window, ViewportCentre(viewport), WalkKeys);
 
-        // Diagnostic for verification: remove once walking is confirmed in the app
-        Smithbox.Log(typeof(FirstPersonTool), $"[First Person] Enter at {Spawn.Value}, viewport {viewport.Width}x{viewport.Height}, {World.Current.Meshes.Count} meshes, kill height {Controller.KillHeight:0.#}", LogLevel.Debug);
-
         PlaceCamera();
         UpdateDrawing();
     }
@@ -149,9 +146,6 @@ public partial class FirstPersonTool
 
         if (!IsWalking)
             return;
-
-        // Diagnostic for verification: remove once walking is confirmed in the app
-        Smithbox.Log(typeof(FirstPersonTool), $"[First Person] Exit at {Controller.Feet}, {Controller.StepCount} steps, {Controller.StepUps} step-ups", LogLevel.Debug);
 
         var viewport = WalkViewport;
         var camera = viewport.ViewportCamera;
@@ -293,9 +287,6 @@ public partial class FirstPersonTool
                 Controller.KillHeight = min.Y - 50;
 
             WalkStatus = LOC.Get("MAP_FirstPerson_Status_Rebuilt");
-
-            // Diagnostic for verification: remove once the rebuild is confirmed in the app
-            Smithbox.Log(typeof(FirstPersonTool), $"[First Person] Collision rebuilt mid-session: {World.Status.Describe()}", LogLevel.Debug);
         }
 
         if (ImGui.GetFrameCount() - LastWalkFrame > 1 && FirstPersonMouse.IsCaptured)
@@ -421,9 +412,6 @@ public partial class FirstPersonTool
         {
             Controller.Teleport(feet);
             WalkStatus = "";
-
-            // Diagnostic for verification: remove once teleporting is confirmed in the app
-            Smithbox.Log(typeof(FirstPersonTool), $"[First Person] Teleport to {feet} ({target.Mesh?.PartName}, {target.Distance:0.#} m away)", LogLevel.Debug);
         }
         else
         {

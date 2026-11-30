@@ -53,8 +53,6 @@ public class DolLightmapBank
     private readonly Dictionary<string, AreaIndex> Areas = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<object, PartState> Parts = new(ReferenceEqualityComparer.Instance);
 
-    // The maps whose parts were reported once settled (temporary diagnostics)
-    private readonly HashSet<string> ReportedMaps = new(StringComparer.OrdinalIgnoreCase);
 
     public DolLightmapBank(ProjectEntry project)
     {
@@ -169,10 +167,6 @@ public class DolLightmapBank
                     if (part.Proxy != null && !ReferenceEquals(part.Proxy.Lightmap, state.Binding))
                         part.Proxy.Lightmap = state.Binding;
                 }
-
-                // Temporary diagnostics until checked in the app
-                if (mapPending == 0 && mapPieces > 0 && ReportedMaps.Add(map.MapId))
-                    Smithbox.Log(this, $"Lightmaps of {map.MapId}: {mapLit} of {mapPieces} map pieces lit, {table.Count} entries");
             }
         }
 
@@ -411,8 +405,6 @@ public class DolLightmapBank
         }
         finally
         {
-            // Temporary diagnostics until checked in the app
-            Smithbox.Log(this, $"Lightmaps of {area}: {index.Names.Count} textures, {index.HdrScales.Count} HDR scales of bake {Bake}");
             index.Ready = true;
         }
     }

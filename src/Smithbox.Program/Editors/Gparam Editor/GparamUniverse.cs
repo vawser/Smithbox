@@ -409,11 +409,6 @@ public class GparamUniverse : IUniverse
             otherTextures.Add(texture);
         }
 
-        // Temporary diagnostics until the viewport is checked in the app
-        Smithbox.Log(this, $"[Gparam Viewport] {mapId}: {Meshes.Count} meshes ({PieceMeshes.Count} map pieces) from " +
-            $"{msb.Parts.GetEntries().Count} parts, {pieceAssets.Count} piece models, {assetAssets.Count} asset models, " +
-            $"{mapTextures.Count + assetTextures.Count + otherTextures.Count} texture containers");
-
         _ = LoadResources(Generation, mapId, pieceAssets, assetAssets, mapTextures, assetTextures, otherTextures);
     }
 
@@ -527,17 +522,6 @@ public class GparamUniverse : IUniverse
         if (TryGetBounds(includeUnavailable: false, out var bounds))
         {
             View.ViewportWindow.Viewport?.FitBox(bounds);
-
-            // Temporary diagnostics until the viewport is checked in the app
-            var camera = (View.ViewportWindow.Viewport as VulkanViewport)?.ViewportCamera.CameraTransform.Position;
-            Smithbox.Log(this, $"[Gparam Viewport] Framed {LoadedMapId}: {Meshes.Count(m => m._meshProvider.IsAvailable())} of " +
-                $"{Meshes.Count} meshes available, bounds {bounds.Min} to {bounds.Max}, camera at {camera}");
-        }
-        else
-        {
-            // Temporary diagnostics until the viewport is checked in the app
-            Smithbox.Log(this, $"[Gparam Viewport] {LoadedMapId}: no mesh had bounds to frame " +
-                $"({Meshes.Count(m => m._meshProvider.IsAvailable())} of {Meshes.Count} available)");
         }
     }
 

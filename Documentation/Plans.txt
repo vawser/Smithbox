@@ -1,16 +1,12 @@
-#-------------
-# Blue Sky
-#-------------
-Game-accurate rendering: Rendering Replication Plan.md
-
 #----------------------------------------------------
-# Bugs from User Reports
+# Known Bugs
 #----------------------------------------------------
+- FX loading seems to create a long lag spike occasionally when a FX load is invoked
+- Input spike on first selection (likely shader related, wireframe compute?) of a map object
 
 #----------------------------------------------------
 # Project
 #----------------------------------------------------
-- FX loading when indirectly called seems to sometimes create a long lag spike (~30 seconds) for the first call
 
 #----------------------------------------------------
 # Map Editor TODO
@@ -74,6 +70,8 @@ Game-accurate rendering: Rendering Replication Plan.md
 #----------------------------------------------------
 # Cutscene Editor
 #----------------------------------------------------
+- Look at why some cutscenes lack their surrounding elements (separate map via connect collisions, display groups?)
+
 - Subtitles:
     - Need timing cuts as some sounds play partial in cut X and then continue in cut Y
     
@@ -109,8 +107,11 @@ Game-accurate rendering: Rendering Replication Plan.md
 - Add option for Lua compile on save
 - Improve accuracy of Battle Sim: currently a bit janky
 - Add reference outline: quick links to used SpEffects/animations
+- Facing on target entity is inverse
 
 #----------------------------------------------------
 # Rendering
 #----------------------------------------------------
+- Game-accurate rendering: Rendering Replication Plan.md
 - NR: two-part animations (upper/lower body) don't yet play correctly.
+

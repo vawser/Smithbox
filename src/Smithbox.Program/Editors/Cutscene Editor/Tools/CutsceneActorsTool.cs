@@ -87,6 +87,7 @@ public class CutsceneActorsTool : IDisposable
     {
         Package?.Dispose();
         Package = null;
+        GC.SuppressFinalize(this);
     }
 
     private ProjectEntry Project => Editor.Project;
@@ -179,7 +180,6 @@ public class CutsceneActorsTool : IDisposable
         }
         else
         {
-            mapId = mapId!;
             container = LoadedInMapEditor(mapId);
             if (container == null)
             {
@@ -345,7 +345,7 @@ public class CutsceneActorsTool : IDisposable
     // ---- the map's enemies
 
     /// <summary>The map as the Map Editor has it loaded (so a new part can be made in it), or null</summary>
-    private MapContainer? LoadedInMapEditor(string mapId)
+    private MapContainer? LoadedInMapEditor(string? mapId)
     {
         var entry = Project.Handler.MapData?.PrimaryBank?.Maps?.FirstOrDefault(e => e.Key.Filename.Equals(mapId, StringComparison.OrdinalIgnoreCase));
         return entry?.Value?.MapContainer is { LoadState: MapContentLoadState.Loaded } container ? container : null;

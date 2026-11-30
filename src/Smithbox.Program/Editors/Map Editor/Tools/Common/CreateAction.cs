@@ -480,10 +480,6 @@ public class CreateAction
             return;
         }
 
-        // TEMP diagnostic: remove once placement is confirmed
-        var orbBefore = GetOrbPosition();
-        var cameraBefore = GetCameraPosition();
-
         // Not selected, so the browser stays in create mode for quick creation: the camera frames it instead
         var created = AddNewEntity(partType, MsbEntityType.Part, map, select: false, setup: entry =>
         {
@@ -501,10 +497,6 @@ public class CreateAction
 
             created.LoadModelTextures();
         }
-
-        // TEMP diagnostic: remove once placement is confirmed
-        Smithbox.Log(this, $"[Model Browser Create] {created.Name}: orb {orbBefore}, camera {cameraBefore}, " +
-            $"part position {created.GetPropertyValue<Vector3>("Position")}, entity world {created.GetWorldMatrix().Translation}");
 
         // The mesh loads asynchronously, so its bounds aren't known yet: framed by Update once they are
         PendingFrame = (created, DateTime.UtcNow);
@@ -568,14 +560,7 @@ public class CreateAction
 
         PendingFrame = null;
 
-        // TEMP diagnostic: remove once placement is confirmed
-        var cameraBefore = GetCameraPosition();
-
         View.FrameAction.ApplyViewportFrameWithBox(box);
-
-        // TEMP diagnostic: remove once placement is confirmed
-        Smithbox.Log(this, $"[Model Browser Create] framed {ent.Name}: mesh loaded {loaded}, entity world {position}, " +
-            $"box {box.Min} - {box.Max}, camera {cameraBefore} -> {GetCameraPosition()}");
     }
 
     /// <summary>

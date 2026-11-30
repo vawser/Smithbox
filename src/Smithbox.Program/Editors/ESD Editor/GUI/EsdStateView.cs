@@ -623,7 +623,6 @@ public class EsdStateView
         else if (EditCommentBlock != null && !CFG.Current.EsdEditor.EsdEditor_Show_Comments)
         {
             // Comments hidden while one was open (an editor opened this frame, from a block's menu, shows next frame)
-            CommentDiag("editor closed: comments hidden");
             EndCommentEdit(true);
         }
 
@@ -667,11 +666,7 @@ public class EsdStateView
         CommentText = Comments.Get(block) ?? "";
         FocusComment = true;
         CFG.Current.EsdEditor.EsdEditor_Show_Comments = true;
-        CommentDiag($"begin on {row.Kind} (state {row.StateId}), row {EditCommentRow} of {Rows.Count}");
     }
-
-    // TEMPORARY diagnostics for the comment editor: remove once Add Comment is confirmed working
-    private void CommentDiag(string what) => Smithbox.Log(this, $"[ESD Comments] {what}");
 
     /// <summary>
     /// Closes the editor. keepChange: the editor went away without the field being left (its block scrolled out of the
@@ -709,7 +704,6 @@ public class EsdStateView
 
             if (editRow < 0 || View.Selection.SelectedFile != EditCommentFile)
             {
-                CommentDiag($"editor closed: block row {editRow}, same file {View.Selection.SelectedFile == EditCommentFile}");
                 EndCommentEdit(true);
             }
             else
@@ -812,7 +806,6 @@ public class EsdStateView
 
         if (GUI.InputCommitted())
         {
-            CommentDiag("commit (field left after an edit)");
             Comments?.Set(EditCommentFile, EditCommentBlock, CommentText);
             EndCommentEdit(false);
         }
@@ -820,25 +813,21 @@ public class EsdStateView
         {
             if (ImGui.IsKeyPressed(ImGuiKey.Escape, false))
             {
-                CommentDiag("escape");
                 EndCommentEdit(false);
             }
             else if (clickedAway)
             {
-                CommentDiag("left with no edit");
                 EndCommentEdit(false);
             }
             else
             {
                 // Focus taken away without the user leaving (a closing menu hands focus back to its window): take it back
-                CommentDiag("focus lost without a click or escape: refocusing");
                 FocusComment = true;
             }
         }
         else if (!active && !focusing && clickedAway)
         {
             // Never focused (or focus didn't take), and the user clicked elsewhere: nothing was typed
-            CommentDiag("clicked away while not active");
             EndCommentEdit(false);
         }
 

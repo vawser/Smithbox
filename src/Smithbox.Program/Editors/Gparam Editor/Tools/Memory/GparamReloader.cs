@@ -501,11 +501,6 @@ public class GparamReloader
         if (before.Handle == -1)
             return new(gameName, ReloadOutcome.Failed, LOC.Get("GPARAM_Reloader_No_Handle", gameName), DateTime.Now);
 
-        // TEMP diagnostics for the first in-game checks of the reload (2026-11-17)
-        Smithbox.Log(typeof(GparamReloader),
-            $"[Gparam Editor] Reload {gameName}: before rc 0x{before.ResCap:X} handle 0x{before.Handle:X} active {before.Active} " +
-            $"slot {before.Slot} id {before.MainId} list IDs [{string.Join(",", before.ListIds)}], {gparam.Length} bytes");
-
         var nameBytes = Encoding.Unicode.GetBytes(before.Name + "\0");
 
         var dataBuffer = Link.Alloc(gparam.Length);
@@ -538,12 +533,6 @@ public class GparamReloader
                 finished = false;
                 return new(gameName, ReloadOutcome.Failed, LOC.Get("GPARAM_Reloader_Timeout"), DateTime.Now);
             }
-
-            // TEMP diagnostics (2026-11-17)
-            var after = ReadResCaps(out _)?.FirstOrDefault(r => r.ResCap == before.ResCap);
-            Smithbox.Log(typeof(GparamReloader),
-                $"[Gparam Editor] Reload {gameName}: exit {exitCode}; after " + (after == null ? "rc gone" :
-                $"handle 0x{after.Handle:X} active {after.Active} slot {after.Slot} id {after.MainId} list IDs [{string.Join(",", after.ListIds)}]"));
 
             return exitCode switch
             {

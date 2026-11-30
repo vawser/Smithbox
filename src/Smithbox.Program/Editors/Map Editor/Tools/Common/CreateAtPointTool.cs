@@ -953,10 +953,6 @@ public class CreateAtPointTool
             return;
         }
 
-        // Diagnostic for verification: remove once placement is confirmed
-        Smithbox.Log(this, $"[Create at Point] point placed: screen {AwaitingScreen}, depth {depth:0.########}, point {point}, double-click {createNow}",
-            LogLevel.Debug);
-
         Point = point;
         Status = "";
 

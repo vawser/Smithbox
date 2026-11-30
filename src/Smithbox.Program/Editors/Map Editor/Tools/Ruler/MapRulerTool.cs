@@ -189,9 +189,6 @@ public class MapRulerTool
             return;
         }
 
-        // Diagnostic for verification: remove once placement is confirmed
-        Smithbox.Log(typeof(MapRulerTool), $"[Ruler] {AwaitingPoint} placed: screen {AwaitingScreen}, depth {depth:0.########}, point {point}", LogLevel.Debug);
-
         SetPoint(AwaitingPoint, point);
         Status = "";
 

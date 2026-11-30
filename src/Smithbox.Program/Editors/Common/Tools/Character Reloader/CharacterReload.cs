@@ -164,14 +164,6 @@ public static class CharacterReload
             }
         }
 
-        // Diagnostics: the addresses, to compare against the analysis when a game update breaks the reload
-        Smithbox.Log(typeof(CharacterReload), LOC.Get("COMMON_CharacterReloader_Log_Resolved",
-            offsets.exeVersion,
-            ToHex(result.WorldChrManGlobal),
-            ToHex(result.RequestFunction),
-            ToHex(result.PlayerReloadFlag),
-            ToHex(result.CrashPatch)));
-
         Resolved = result;
         return result;
     }

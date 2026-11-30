@@ -249,9 +249,6 @@ public partial class FirstPersonTool
         Spawn = feet;
         CheckedSet = World.Current;
         Status = "";
-
-        // Diagnostic for verification: remove once spawn picking is confirmed in the app
-        Smithbox.Log(typeof(FirstPersonTool), $"[First Person] Spawn {SpawnState} at {feet}: {ground.Mesh?.Kind} collision of {ground.Mesh?.PartName} ({ground.Mesh?.Source}), normal {ground.Normal}", LogLevel.Debug);
     }
 
     #endregion

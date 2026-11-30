@@ -733,9 +733,6 @@ public sealed class LuaTimeAct : IDisposable
             if (EffectsReady)
             {
                 PreloadLogged = true;
-                Smithbox.Log(this, $"[Lua FX preload] {self.Name} ({self.AnimationName}): {Collected.Count} effects from " +
-                                   $"{CollectedAnimations} animations ready in {PreloadClock.Elapsed.TotalSeconds:0.00} s " +
-                                   $"(bank indexed at {IndexedAt:0.00} s, TAE read at {CollectedAt:0.00} s)");
             }
         }
 

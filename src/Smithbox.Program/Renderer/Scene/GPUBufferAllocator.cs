@@ -184,12 +184,6 @@ public class GPUBufferAllocator
             var oldStagingBuffer = _stagingBuffer;
             var oldSize = (uint)BufferSize;
 
-            // TEMPORARY BB texture diagnostics (BbTextureDiag)
-            if (BbTextureDiag.TracedTextures.Count > 0)
-            {
-                BbTextureDiag.Write($"RESIZE buffer '{_name}' {oldSize} -> {newSize}");
-            }
-
             BufferDescription desc = new(
                 newSize,
                 _usage | VkBufferUsageFlags.TransferDst | VkBufferUsageFlags.TransferSrc,

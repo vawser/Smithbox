@@ -175,11 +175,6 @@ public class GparamLiveReloader
         Registrations = registrations;
         RegistrationCount = registrations.Count;
         ScannedFor = Link.AttachId;
-
-        // TEMP diagnostics for the first in-game checks (2026-11-18)
-        Smithbox.Log(typeof(GparamLiveReloader),
-            $"[Gparam Editor] Live scan: {vtables.Count} MetaInfoInit vtable(s), {registrations.Count} registration(s), " +
-            $"{scanned / (1024 * 1024)} MB in {watch.ElapsedMilliseconds} ms");
     }
 
     /// <summary>
@@ -445,12 +440,6 @@ public class GparamLiveReloader
         }
 
         Pushed[gameName] = bytes;
-
-        // TEMP diagnostics (2026-11-18)
-        Smithbox.Log(typeof(GparamLiveReloader),
-            $"[Gparam Editor] Live push {gameName}: previous = {source} ({agree} live value(s) agree), {changed} changed value(s), " +
-            $"{changedLive} in registered fields, {written} live value(s) written" +
-            (notLive.Count > 0 ? $"; not registered: {string.Join(", ", notLive.Take(10))}{(notLive.Count > 10 ? ", ..." : "")}" : ""));
 
         if (changed == 0)
             return new(gameName, ReloadOutcome.Reloaded, LOC.Get("GPARAM_Reloader_Patch_Unchanged", gameName), DateTime.Now);

@@ -239,10 +239,6 @@ public class CollisionEditorUserDefined
             return;
         }
 
-        // Diagnostic for verification: remove once placement is confirmed
-        Smithbox.Log(this, $"[Collision User-Defined] point {Points.Count} placed: screen {AwaitingScreen}, depth {depth:0.########}, point {point}",
-            Microsoft.Extensions.Logging.LogLevel.Debug);
-
         Points.Add(point);
         Status = "";
         Changed();

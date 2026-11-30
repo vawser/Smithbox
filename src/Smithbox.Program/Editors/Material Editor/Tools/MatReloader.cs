@@ -453,10 +453,6 @@ public class MatReloader
         {
             HasBaseline = true;
             BaselineTime = now;
-
-            // TEMP diagnostics for the first in-app check of the model list: count and name format (2026-11-14)
-            Smithbox.Log(typeof(MatReloader),
-                $"[Material Editor] Loaded models: {models.Count}; sample: {string.Join(", ", models.Where((_, i) => i % Math.Max(1, models.Count / 12) == 0).Take(12).Select(m => m.Name))}");
         }
 
         materials.Sort((a, c) => string.Compare(a.Name, c.Name, StringComparison.OrdinalIgnoreCase));

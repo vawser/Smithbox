@@ -618,16 +618,6 @@ public class MapContainer : ObjectContainer
         }
 
         NavmeshParent = nvaRoot;
-
-        // TEMP DIAGNOSTIC (DS3 navmesh placement): remove once checked
-        if (View.Project.Descriptor.ProjectType is ProjectType.DS3 && nvaRoot.Children.FirstOrDefault() is Entity first
-            && first.WrappedObject is NVA.Navmesh firstEntry)
-        {
-            var offset = MapOffset;
-            Smithbox.Log(this, $"[NavPlacementDiag] {mapName}: map offset pos {offset.Position} rot {offset.EulerRotation}; " +
-                $"first navmesh entry pos {firstEntry.Position} rot {firstEntry.Rotation}; entity world translation " +
-                $"{first.GetWorldMatrix().Translation}; parented to {(nvaRoot.Parent == RootObject ? "map root" : "map offset node")}");
-        }
     }
 
     // AC6 specific
