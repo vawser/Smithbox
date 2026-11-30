@@ -11,9 +11,24 @@ namespace StudioCore.Editors.Viewport;
 /// </summary>
 public static class GizmoState
 {
-    public static GizmosMode Mode = GizmosMode.Translate;
-    public static GizmosSpace Space = GizmosSpace.Local;
-    public static GizmosOrigin Origin = GizmosOrigin.BoundingBox;
+    // Backed by CFG so the choices persist between sessions
+    public static GizmosMode Mode
+    {
+        get => CFG.Current.Viewport.Viewport_Gizmo_Mode;
+        set => CFG.Current.Viewport.Viewport_Gizmo_Mode = value;
+    }
+
+    public static GizmosSpace Space
+    {
+        get => CFG.Current.Viewport.Viewport_Gizmo_Space;
+        set => CFG.Current.Viewport.Viewport_Gizmo_Space = value;
+    }
+
+    public static GizmosOrigin Origin
+    {
+        get => CFG.Current.Viewport.Viewport_Gizmo_Origin;
+        set => CFG.Current.Viewport.Viewport_Gizmo_Origin = value;
+    }
 
     public static void OnMenu(VulkanViewport viewport)
     {

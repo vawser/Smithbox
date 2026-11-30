@@ -90,6 +90,11 @@ public sealed class ViewportSettings : ICfgSection
     // Degrees per step while snapping a gizmo rotation (Ctrl held), 0 for none
     public float Viewport_Gizmo_Snap_Rotation_Step = 15f;
 
+    // Gizmo mode, space and origin (shared by every viewport)
+    public GizmoState.GizmosMode Viewport_Gizmo_Mode = GizmoState.GizmosMode.Translate;
+    public GizmoState.GizmosSpace Viewport_Gizmo_Space = GizmoState.GizmosSpace.Local;
+    public GizmoState.GizmosOrigin Viewport_Gizmo_Origin = GizmoState.GizmosOrigin.BoundingBox;
+
     // Viewport Grids (shared by every grid)
     public int Viewport_Grid_Major_Line_Interval = 10;
     public bool Viewport_Grid_Display_Axis_Lines = true;

@@ -17,11 +17,13 @@ Game-accurate rendering: Rendering Replication Plan.md
 #----------------------------------------------------
 - Variant tool: add support for Objects
 - Character Port: support porting characters
+- Add option to allow selected map objects to display when selected, even if hidden
 
 #----------------------------------------------------
 # Model Editor TODO
 #----------------------------------------------------
 - Model Editor: Proper model creation workflow
+- GXItem support
 - Character Scale: add support for DES, DS1R
 
 #----------------------------------------------------
@@ -101,6 +103,7 @@ Game-accurate rendering: Rendering Replication Plan.md
 #----------------------------------------------------
 - Add option for Lua compile on save
 - Improve accuracy of Battle Sim: currently a bit janky
+- Add reference outline: quick links to used SpEffects/animations
 
 #----------------------------------------------------
 # Rendering
