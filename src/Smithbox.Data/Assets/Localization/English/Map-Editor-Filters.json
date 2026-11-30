@@ -134,7 +134,7 @@
     },
     {
       "Key": "MAP_Filters_Navmeshes_TT",
-      "Text": "Show or hide navmeshes."
+      "Text": "Show or hide the navmesh overlay, the same as Show overlay in the Navigation tool. It is drawn on the map chosen in the Navigation tool, or the selected map. Its layers and colours are set in the tool."
     },
     {
       "Key": "MAP_Filters_Nav_Volumes_Title",

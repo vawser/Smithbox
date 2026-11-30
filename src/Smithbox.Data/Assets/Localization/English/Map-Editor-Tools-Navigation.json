@@ -394,7 +394,7 @@
     },
     {
       "Key": "MAP_Navigation_Help_Overlay",
-      "Text": "1. Tick Show overlay above the tabs, and choose the n or o set.\n2. Turn layers on or off: faces, edges, links and gates. Each line layer shows its colour.\n3. The other tabs edit what the overlay draws. To hide the Map Editor's own navmesh drawing, use the Navmesh render filter."
+      "Text": "1. Tick Show overlay above the tabs, and choose the n or o set.\n2. Turn layers on or off: faces, edges, links and gates. Each line layer shows its colour.\n3. The other tabs edit what the overlay draws. The Navmeshes filter in the viewport's filter menu also shows or hides the overlay."
     },
     {
       "Key": "MAP_Navigation_Help_Regenerate",
@@ -594,7 +594,7 @@
     },
     {
       "Key": "MAP_Navigation_Overlay_Show_TT",
-      "Text": "Draw the overlay of the map picked above. Reading a map's navmesh files for the first time can take a moment. To hide the Map Editor's own navmesh drawing, use the Navmesh render filter, which doesn't hide the overlay."
+      "Text": "Draw the overlay of the map picked above. Reading a map's navmesh files for the first time can take a moment. The Navmeshes filter in the viewport's filter menu toggles it too."
     },
     {
       "Key": "MAP_Navigation_Overlay_Set_N",

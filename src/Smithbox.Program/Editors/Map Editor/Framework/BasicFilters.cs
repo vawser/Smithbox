@@ -30,7 +30,8 @@ public class BasicFilters
         scene.SetDrawFilter(RenderFilter.Grass, CFG.Current.MapEditor.MapEditor_BasicFilter_Grass);
         scene.SetDrawFilter(RenderFilter.EdgePoint, CFG.Current.MapEditor.MapEditor_BasicFilter_EdgePoint);
         scene.SetDrawFilter(RenderFilter.Wall, CFG.Current.MapEditor.MapEditor_BasicFilter_Wall);
-        scene.SetDrawFilter(RenderFilter.Navmesh, CFG.Current.MapEditor.MapEditor_BasicFilter_Navmesh);
+        // The old navmesh drawing is always hidden at startup: the Navmeshes filter shows the Navigation tool's overlay instead
+        scene.SetDrawFilter(RenderFilter.Navmesh, false);
         scene.SetDrawFilter(RenderFilter.NavVolume, CFG.Current.MapEditor.MapEditor_BasicFilter_NavVolume);
         scene.SetDrawFilter(RenderFilter.SpeedTree, CFG.Current.MapEditor.MapEditor_BasicFilter_SpeedTree);
         scene.SetDrawFilter(RenderFilter.AutoInvade, CFG.Current.MapEditor.MapEditor_BasicFilter_InvasionPoint);
@@ -60,7 +61,6 @@ public class BasicFilters
         CFG.Current.MapEditor.MapEditor_BasicFilter_Grass = filter.HasFlag(RenderFilter.Grass);
         CFG.Current.MapEditor.MapEditor_BasicFilter_EdgePoint = filter.HasFlag(RenderFilter.EdgePoint);
         CFG.Current.MapEditor.MapEditor_BasicFilter_Wall = filter.HasFlag(RenderFilter.Wall);
-        CFG.Current.MapEditor.MapEditor_BasicFilter_Navmesh = filter.HasFlag(RenderFilter.Navmesh);
         CFG.Current.MapEditor.MapEditor_BasicFilter_NavVolume = filter.HasFlag(RenderFilter.NavVolume);
         CFG.Current.MapEditor.MapEditor_BasicFilter_SpeedTree = filter.HasFlag(RenderFilter.SpeedTree);
         CFG.Current.MapEditor.MapEditor_BasicFilter_InvasionPoint = filter.HasFlag(RenderFilter.AutoInvade);
@@ -261,16 +261,15 @@ public class BasicFilters
             GUI.Tooltip(LOC.Get("MAP_Filters_Walls_TT"));
         }
 
-        // Navmesh
-        if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Navmeshes_Title")}##toggleFilter_Navmesh"))
+        // Navmesh: the Navigation tool's overlay, not a draw filter (the old navmesh drawing stays hidden)
+        if (View.NavigationTool.CanUse())
         {
-            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.Navmesh);
-            StoreFilterState();
-            View.DelayPicking();
+            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Navmeshes_Title")}##toggleFilter_Navmesh"))
+                View.NavigationTool.SetOverlayShown(!View.NavigationTool.IsOverlayShown);
+            ticked = View.NavigationTool.IsOverlayShown;
+            GUI.ShowActiveStatus(ticked);
+            GUI.Tooltip(LOC.Get("MAP_Filters_Navmeshes_TT"));
         }
-        ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.Navmesh);
-        GUI.ShowActiveStatus(ticked);
-        GUI.Tooltip(LOC.Get("MAP_Filters_Navmeshes_TT"));
 
         // Nav Volumes
         if (View.Project.Descriptor.ProjectType is ProjectType.AC6)

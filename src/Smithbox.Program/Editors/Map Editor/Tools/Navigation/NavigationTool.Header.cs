@@ -85,6 +85,69 @@ public partial class NavigationTool
         }
     }
 
+    /// <summary>Whether the overlay of the game's navigation format (NVA, NVM or NGP) is shown. The Navmeshes filter reads it.</summary>
+    public bool IsOverlayShown => CanUse() && (IsNvmMode ? NvmShowOverlay : IsNgpMode ? NgpShowOverlay : ShowOverlay);
+
+    /// <summary>
+    /// Shows or hides the overlay from outside the tool (the Map Editor's Navmeshes filter), as the Show overlay checkbox
+    /// does. It is drawn on the map chosen in the tool, or else the selected or first loaded map, even while the tool
+    /// window is closed. Nothing is shown while no map is loaded.
+    /// </summary>
+    public void SetOverlayShown(bool show)
+    {
+        if (!CanUse())
+            return;
+
+        MapContainer map = null;
+
+        if (show)
+        {
+            var maps = LoadedMaps();
+            if (maps.Count == 0)
+                return;
+
+            if (maps.All(m => m.Name != SelectedMap))
+            {
+                var selected = View.Selection.SelectedMapContainer;
+                SelectedMap = selected != null && maps.Contains(selected) ? selected.Name : maps[0].Name;
+            }
+
+            map = maps.First(m => m.Name == SelectedMap);
+        }
+
+        if (IsNvmMode)
+        {
+            // The viewport draws it on the chosen map next frame
+            NvmShowOverlay = show;
+            if (show)
+                NvmOverlayDirty = true;
+            else
+                ClearNvmOverlay();
+        }
+        else if (IsNgpMode)
+        {
+            NgpShowOverlay = show;
+            if (show)
+                NgpOverlayDirty = true;
+            else
+                ClearNgpOverlay();
+        }
+        else
+        {
+            ShowOverlay = show;
+            if (!show)
+            {
+                ClearOverlay();
+                return;
+            }
+
+            // The viewport only redraws an overlay it already has, so the first drawing is made here
+            OverlayDirty = true;
+            if (map.NavmeshParent?.WrappedObject is SoulsFormats.NVA && Bank.HasNavmeshFiles(map))
+                RebuildOverlay(map);
+        }
+    }
+
     /// <summary>The mode that takes the viewport's clicks, if any, with a button that stops it.</summary>
     private void DisplayModeStatus()
     {
