@@ -18,6 +18,7 @@ Game-accurate rendering: Rendering Replication Plan.md
 - Variant tool: add support for Objects
 - Character Port: support porting characters
 - Add option to allow selected map objects to display when selected, even if hidden
+- Snap to Mesh tool: add mode switch between targeting FLVER or collision meshes for position plant
 
 #----------------------------------------------------
 # Model Editor TODO
@@ -29,8 +30,9 @@ Game-accurate rendering: Rendering Replication Plan.md
 #----------------------------------------------------
 # Param Editor TODO
 #----------------------------------------------------
-- SDT: param def/meta sweep
-- DS3: param def/meta sweep
+- SDT: param RE for param def/meta sweep
+- DS3: param RE for param def/meta sweep
+- DB_NT: param RE via the main file
 
 #----------------------------------------------------
 # Text Editor TODO
@@ -53,6 +55,9 @@ Game-accurate rendering: Rendering Replication Plan.md
 #----------------------------------------------------
 # Animation Editor TODO
 #----------------------------------------------------
+- Add option to add collapsible categories for each aXXX group in the Clips list
+- Add Character Preview (replace Weapon Assignment)
+- Add direct conversion tool so clips can be converted to other Havok formats
 
 #----------------------------------------------------
 # Time Act Editor TODO
