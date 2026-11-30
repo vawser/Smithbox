@@ -105,6 +105,14 @@
       "Text": "Hide warnings from the game archive file dictionary (unnamed file hashes, duplicate file names and uncached lookups) in the warning log."
     },
     {
+      "Key": "PREF_Logger_Enable_Project_Load_Log",
+      "Text": "Project Load Log"
+    },
+    {
+      "Key": "PREF_Logger_Enable_Project_Load_Log_TT",
+      "Text": "Write each step of loading a project, and how much memory it uses, to project_load_log.txt in the Smithbox folder. Turn this on if Smithbox closes while a project loads, then include the file when you report it."
+    },
+    {
       "Key": "PREF_Developer_Enable_Tools",
       "Text": "Enable Developer Tools"
     },

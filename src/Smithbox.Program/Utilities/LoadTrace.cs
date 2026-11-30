@@ -1,3 +1,4 @@
+using StudioCore.Application;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -26,8 +27,14 @@ public static class LoadTrace
     private static Timer _memoryTimer;
     private static int _memoryUsers;
 
+    /// <summary>Off by default: the System preference "Project Load Log"</summary>
+    public static bool Enabled => CFG.Current?.Program?.Logger_Enable_Project_Load_Log == true;
+
     public static void Write(string message)
     {
+        if (!Enabled)
+            return;
+
         lock (_lock)
         {
             try
@@ -71,7 +78,8 @@ public static class LoadTrace
     {
         lock (_lock)
         {
-            if (_memoryUsers++ == 0)
+            // Counted even when off, so a Stop after the preference is changed mid-load stays paired
+            if (_memoryUsers++ == 0 && Enabled)
                 _memoryTimer = new Timer(_ => Write("memory sample"), null, 1000, 1000);
         }
     }

@@ -43,6 +43,7 @@ public sealed class ProgramSettings : ICfgSection
     public bool Logger_Enable_Log_Popups = true;
     public bool Logger_Enable_Scope_Logging = false;
     public bool Logger_Hide_File_Dictionary_Warnings = true;
+    public bool Logger_Enable_Project_Load_Log = false;
 
     // Block_
     public bool Block_OpenGL_Warning = false;

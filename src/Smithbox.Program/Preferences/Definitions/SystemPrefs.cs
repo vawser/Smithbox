@@ -259,6 +259,24 @@ public class SystemPrefs
             }
         };
     }
+    public static PreferenceItem Logger_Enable_Project_Load_Log()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 8,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.Loggers,
+
+            Title = "PREF_Logger_Enable_Project_Load_Log",
+            Description = "PREF_Logger_Enable_Project_Load_Log_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Logger_Enable_Project_Load_Log);
+            }
+        };
+    }
 
     #endregion
 
