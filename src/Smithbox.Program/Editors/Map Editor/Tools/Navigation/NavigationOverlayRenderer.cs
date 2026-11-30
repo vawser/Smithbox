@@ -1,3 +1,4 @@
+using StudioCore.Application;
 using StudioCore.Renderer;
 using System;
 using System.Collections.Generic;
@@ -71,13 +72,11 @@ public sealed class NavigationOverlayRenderer
         }
     }
 
-    /// <summary>Distinct, fairly light colours for the face data values; the first is for 0 (no flags).</summary>
-    private static readonly Vector3[] FacePalette =
-    {
-        new(0.35f, 0.75f, 0.45f), new(0.95f, 0.55f, 0.20f), new(0.30f, 0.55f, 0.95f), new(0.90f, 0.30f, 0.60f),
-        new(0.95f, 0.85f, 0.25f), new(0.55f, 0.35f, 0.90f), new(0.25f, 0.85f, 0.85f), new(0.95f, 0.35f, 0.30f),
-        new(0.60f, 0.85f, 0.25f), new(0.85f, 0.60f, 0.95f), new(0.55f, 0.55f, 0.55f), new(0.95f, 0.70f, 0.60f),
-    };
+    /// <summary>
+    /// The colours for the face data values, from the Viewport preferences (0 to 1); the first is usually for 0 (no flags).
+    /// </summary>
+    private static Vector3[] FacePalette()
+        => CFG.Current.Viewport.Viewport_Navmesh_Face_Colors().Select(c => c / 255f).ToArray();
 
     /// <summary>The colour of each line layer.</summary>
     /// <summary>The opacity of a gate marker's fill (0 to 100).</summary>
@@ -139,11 +138,12 @@ public sealed class NavigationOverlayRenderer
 
         var faceBatches = overlay.Batches.Values.Where(b => b.Layer == NavOverlayLayer.Faces).OrderBy(b => b.Key).ToList();
         var legend = new List<(uint, Vector3, int)>();
+        var palette = FacePalette();
 
         for (int i = 0; i < faceBatches.Count; i++)
         {
             var batch = faceBatches[i];
-            var color = FacePalette[((legendColors?.Count ?? 0) + i) % FacePalette.Length];
+            var color = palette[((legendColors?.Count ?? 0) + i) % palette.Length];
 
             if (legendColors != null)
             {

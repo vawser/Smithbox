@@ -237,6 +237,18 @@
       "Text": "导航网格门：基础色"
     },
     {
+      "Key": "PREF_Viewport_Header_Navmesh_Faces",
+      "Text": "导航工具面"
+    },
+    {
+      "Key": "PREF_Viewport_Header_Navmesh_Faces_TT",
+      "Text": "导航工具填充导航网格面所用的颜色。每种面按其面数据值的顺序，从第一个开始依次使用此列表中的下一个颜色。更改会在下次重绘叠加层时显示。"
+    },
+    {
+      "Key": "PREF_Viewport_Navmesh_Face_Color",
+      "Text": "面颜色"
+    },
+    {
       "Key": "PREF_Viewport_Collision_Opacity",
       "Text": "碰撞与导航网格：不透明度"
     },

@@ -156,6 +156,49 @@ public sealed class ViewportSettings : ICfgSection
     public Vector3 Viewport_Navmesh_Gate_Color = new Vector3(50, 220, 0);
     public float Viewport_Collision_Opacity = 1.0f;
 
+    // The Navigation tool's face fills: one colour per face data value, handed out in order of value (slot 1 is
+    // usually 0, no flags), wrapping round after the last
+    public Vector3 Viewport_Navmesh_Face_Color_1 = new Vector3(89, 191, 115);
+    public Vector3 Viewport_Navmesh_Face_Color_2 = new Vector3(242, 140, 51);
+    public Vector3 Viewport_Navmesh_Face_Color_3 = new Vector3(77, 140, 242);
+    public Vector3 Viewport_Navmesh_Face_Color_4 = new Vector3(230, 77, 153);
+    public Vector3 Viewport_Navmesh_Face_Color_5 = new Vector3(242, 217, 64);
+    public Vector3 Viewport_Navmesh_Face_Color_6 = new Vector3(140, 89, 230);
+    public Vector3 Viewport_Navmesh_Face_Color_7 = new Vector3(64, 217, 217);
+    public Vector3 Viewport_Navmesh_Face_Color_8 = new Vector3(242, 89, 77);
+    public Vector3 Viewport_Navmesh_Face_Color_9 = new Vector3(153, 217, 64);
+    public Vector3 Viewport_Navmesh_Face_Color_10 = new Vector3(217, 153, 242);
+    public Vector3 Viewport_Navmesh_Face_Color_11 = new Vector3(140, 140, 140);
+    public Vector3 Viewport_Navmesh_Face_Color_12 = new Vector3(242, 179, 153);
+
+    /// <summary>The face data palette slots, in order, as 0-255 RGB.</summary>
+    public Vector3[] Viewport_Navmesh_Face_Colors() =>
+    [
+        Viewport_Navmesh_Face_Color_1, Viewport_Navmesh_Face_Color_2, Viewport_Navmesh_Face_Color_3, Viewport_Navmesh_Face_Color_4,
+        Viewport_Navmesh_Face_Color_5, Viewport_Navmesh_Face_Color_6, Viewport_Navmesh_Face_Color_7, Viewport_Navmesh_Face_Color_8,
+        Viewport_Navmesh_Face_Color_9, Viewport_Navmesh_Face_Color_10, Viewport_Navmesh_Face_Color_11, Viewport_Navmesh_Face_Color_12,
+    ];
+
+    /// <summary>Sets one face data palette slot (0-based) to a 0-255 RGB colour.</summary>
+    public void Set_Viewport_Navmesh_Face_Color(int slot, Vector3 color)
+    {
+        switch (slot)
+        {
+            case 0: Viewport_Navmesh_Face_Color_1 = color; break;
+            case 1: Viewport_Navmesh_Face_Color_2 = color; break;
+            case 2: Viewport_Navmesh_Face_Color_3 = color; break;
+            case 3: Viewport_Navmesh_Face_Color_4 = color; break;
+            case 4: Viewport_Navmesh_Face_Color_5 = color; break;
+            case 5: Viewport_Navmesh_Face_Color_6 = color; break;
+            case 6: Viewport_Navmesh_Face_Color_7 = color; break;
+            case 7: Viewport_Navmesh_Face_Color_8 = color; break;
+            case 8: Viewport_Navmesh_Face_Color_9 = color; break;
+            case 9: Viewport_Navmesh_Face_Color_10 = color; break;
+            case 10: Viewport_Navmesh_Face_Color_11 = color; break;
+            case 11: Viewport_Navmesh_Face_Color_12 = color; break;
+        }
+    }
+
     // The bake of the irradiance volumes to light maps with (AC6, ER, NR), the NN of mAA_BB_CC_DD_envmap_NN
     public int Viewport_GI_Bake = 0;
 

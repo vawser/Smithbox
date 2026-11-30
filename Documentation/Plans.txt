@@ -1,7 +1,7 @@
 #-------------
 # Blue Sky
 #-------------
-Rendering Replication Plan.md
+Game-accurate rendering: Rendering Replication Plan.md
 
 #----------------------------------------------------
 # Bugs from User Reports
@@ -16,6 +16,7 @@ Rendering Replication Plan.md
 # Map Editor TODO
 #----------------------------------------------------
 - Variant tool: add support for Objects
+- Character Port: support porting characters
 
 #----------------------------------------------------
 # Model Editor TODO
@@ -99,6 +100,7 @@ Rendering Replication Plan.md
 # Lua Editor TODO
 #----------------------------------------------------
 - Add option for Lua compile on save
+- Improve accuracy of Battle Sim: currently a bit janky
 
 #----------------------------------------------------
 # Rendering

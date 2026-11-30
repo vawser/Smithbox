@@ -68,6 +68,10 @@ public static class PreferencesUtil
         CFG.Current.Viewport.Viewport_Navmesh_Gate_Color = CFG.Default.Viewport.Viewport_Navmesh_Gate_Color;
         CFG.Current.Viewport.Viewport_Collision_Opacity = CFG.Default.Viewport.Viewport_Collision_Opacity;
 
+        var defaultFaceColors = CFG.Default.Viewport.Viewport_Navmesh_Face_Colors();
+        for (int i = 0; i < defaultFaceColors.Length; i++)
+            CFG.Current.Viewport.Set_Viewport_Navmesh_Face_Color(i, defaultFaceColors[i]);
+
         CFG.Current.Viewport.Viewport_Box_Region_Base_Color = CFG.Default.Viewport.Viewport_Box_Region_Base_Color;
         CFG.Current.Viewport.Viewport_Box_Region_Highlight_Color = CFG.Default.Viewport.Viewport_Box_Region_Highlight_Color;
 

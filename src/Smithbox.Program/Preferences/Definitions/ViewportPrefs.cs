@@ -604,6 +604,23 @@ public class ViewportPrefs
                     CFG.Current.Viewport.Viewport_Navmesh_Gate_Color = Utils.GetRgbColor(curColor);
                 }
 
+                GUI.SimpleHeader(
+                    LOC.Get("PREF_Viewport_Header_Navmesh_Faces"),
+                    LOC.Get("PREF_Viewport_Header_Navmesh_Faces_TT"));
+
+                var faceColors = CFG.Current.Viewport.Viewport_Navmesh_Face_Colors();
+                for (int i = 0; i < faceColors.Length; i++)
+                {
+                    curColor = Utils.GetDecimalColor(faceColors[i]);
+                    DPI.ApplyInputWidth();
+                    if (ImGui.ColorEdit3(
+                        $"{LOC.Get("PREF_Viewport_Navmesh_Face_Color")} {i + 1}##Viewport_Navmesh_Face_Color_{i + 1}",
+                        ref curColor))
+                    {
+                        CFG.Current.Viewport.Set_Viewport_Navmesh_Face_Color(i, Utils.GetRgbColor(curColor));
+                    }
+                }
+
                 // Collision opacity is set in the Rendering tool, beside the collision display options
             }
         };

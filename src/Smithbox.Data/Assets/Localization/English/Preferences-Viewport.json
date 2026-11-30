@@ -245,6 +245,18 @@
       "Text": "Navmesh Gate: Base Color"
     },
     {
+      "Key": "PREF_Viewport_Header_Navmesh_Faces",
+      "Text": "Navigation Tool Faces"
+    },
+    {
+      "Key": "PREF_Viewport_Header_Navmesh_Faces_TT",
+      "Text": "The colors the Navigation tool fills navmesh faces with. Each kind of face gets the next color in this list, starting from the first, in order of its face data value. Changes show the next time the overlay is redrawn."
+    },
+    {
+      "Key": "PREF_Viewport_Navmesh_Face_Color",
+      "Text": "Face Color"
+    },
+    {
       "Key": "PREF_Viewport_Collision_Opacity",
       "Text": "Collision & Navmesh: Opacity"
     },
