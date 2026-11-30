@@ -238,7 +238,7 @@
     },
     {
       "Key": "MAP_Options_LightAtlas_Automatic_Add_Toggle_TT",
-      "Text": "When enabled, adding map pieces or objects to a map, or changing their model, creates light atlas entries for them, copying the properties of the last part with the same model. If no part has the model, you are asked whether to add a default entry."
+      "Text": "When enabled, adding map pieces or objects to a map, or changing their model, creates light atlas entries for them, copying the properties of the last part with the same model. If no part in the map's light atlas has the model, no entry is added: either the model has its own lightmap, which the new parts share, or it has no lightmap in this map."
     },
     {
       "Key": "MAP_Options_LightAtlas_Automatic_Delete_Toggle",
@@ -249,12 +249,64 @@
       "Text": "When enabled, deleting parts, moving them to another map or changing their model also deletes any light atlas entry that points to them."
     },
     {
-      "Key": "MAP_LightAtlas_Dialog_Add_Default_Title",
-      "Text": "Light Atlas"
+      "Key": "MAP_LightAtlas_Add_Entry",
+      "Text": "Add Light Atlas Entry"
     },
     {
-      "Key": "MAP_LightAtlas_Dialog_Add_Default",
-      "Text": "These models are not in the light atlas of {0}:\n\n{1}\n\nAdd default light atlas entries for the new parts?"
+      "Key": "MAP_LightAtlas_Add_Entry_TT",
+      "Text": "Add a light atlas entry for this part, so it is lit by one of the baked lightmaps its model has in this map. Only lightmaps that exist can be chosen: Smithbox can't bake new ones."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_File",
+      "Text": "File"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Reading",
+      "Text": "Reading the map's lightmaps..."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_None",
+      "Text": "{0} has no atlas lightmaps in {1} (bake {2}), so an entry would have nothing to light the part with. If the model has a lightmap of its own in this map, its parts already share it without an entry."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Close",
+      "Text": "Close"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Atlas",
+      "Text": "Atlas"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Atlas_TT",
+      "Text": "The atlas lightmaps of this model in this map."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Region",
+      "Text": "Region"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Region_TT",
+      "Text": "The part of the atlas the new entry uses. Copying another part's region gives this part that part's baked light and shadows. The region can be changed afterwards in the entry's properties."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Whole",
+      "Text": "Whole texture"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Region_Of",
+      "Text": "{0} (offset {1}, scale {2})"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Existing",
+      "Text": "This part already has an entry in {0}. The game uses one entry per part."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Apply",
+      "Text": "Add"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Cancel",
+      "Text": "Cancel"
     },
     {
       "Key": "MAP_Universe_Log_Map_Already_Loading",

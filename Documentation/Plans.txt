@@ -6,6 +6,7 @@ Rendering Replication Plan.md
 #----------------------------------------------------
 # Project
 #----------------------------------------------------
+- FX loading when indirectly called seems to sometimes create a long lag spike (~30 seconds) for the first call
 
 #----------------------------------------------------
 # Map Editor TODO
@@ -56,6 +57,8 @@ DS3: param def/meta sweep
 # Havok/Behavior Editor TODO
 #----------------------------------------------------
 - Character Reloader: add support for DS2S / DS1R
+- Script lines should stay in Edit mode
+- Replacement action to replace japanese string with annotation var
 
 #----------------------------------------------------
 # Cutscene Editor
@@ -66,6 +69,7 @@ DS3: param def/meta sweep
 #----------------------------------------------------
 # FX Editor TODO
 #----------------------------------------------------
+- Add conversion tool to convert between FX types
 
 #----------------------------------------------------
 # EMEVD Editor TODO

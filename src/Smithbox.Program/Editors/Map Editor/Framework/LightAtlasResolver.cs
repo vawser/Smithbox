@@ -1,5 +1,4 @@
-﻿using Hexa.NET.ImGui;
-using SoulsFormats;
+﻿using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Utilities;
@@ -14,11 +13,6 @@ public class LightAtlasResolver
     private MapEditorView View;
     private ProjectEntry Project;
     private MapContainer Parent;
-
-    // Answers to the default entry prompt, kept for a frame so a selection edited
-    // as several actions only asks once for each model
-    private readonly Dictionary<string, bool> DefaultEntryAnswers = new();
-    private int DefaultEntryAnswersFrame = -1;
 
     public LightAtlasResolver(MapEditorView view, ProjectEntry project, MapContainer parent)
     {
@@ -45,8 +39,8 @@ public class LightAtlasResolver
         }
     }
 
-    // Automatically add new entries for new parts, returning the entities created.
-    // May prompt the user, so this should only be called on the first execute of an action
+    // Automatically add new entries for new parts, copied from a part of the same model, returning the entities created.
+    // Only called on the first execute of an action: undo and redo replay the result (LightAtlasEdit)
     public List<MsbEntity> AutomaticAddition(IEnumerable<MsbEntity> parts)
     {
         return AddEntries(parts
@@ -138,35 +132,15 @@ public class LightAtlasResolver
         if (!View.LightAtlasBank.CanUse() || Parent.LightAtlasParents.Count == 0)
             return added;
 
-        var unknownParts = new List<(MsbEntity Part, string ModelName)>();
-
         foreach (var (part, modelName) in parts)
         {
-            var inherited = false;
-
-            // A part can be present in several of the map's atlas files, so each is handled separately
+            // A part can be present in several of the map's atlas files, so each is handled separately.
+            // A model with no entry in a file gets none: either it has a lightmap of its own in the map, which its new
+            // parts share without an entry, or it has no lightmap in the map, so there is no atlas to point at
             foreach (var atlasParent in Parent.LightAtlasParents)
             {
-                if (AddInheritedEntries(atlasParent, part, modelName, added))
-                    inherited = true;
+                AddInheritedEntries(atlasParent, part, modelName, added);
             }
-
-            if (!inherited)
-                unknownParts.Add((part, modelName));
-        }
-
-        var defaultModels = GetDefaultEntryModels(unknownParts.Select(e => e.ModelName).Distinct().ToList());
-
-        foreach (var (part, modelName) in unknownParts)
-        {
-            if (!defaultModels.Contains(modelName))
-                continue;
-
-            var entry = new BTAB.Entry { PartName = part.Name };
-
-            var atlasParent = Parent.LightAtlasParents[0];
-
-            added.Add(AddEntry(atlasParent, entry, atlasParent.Children.Count));
         }
 
         return added;
@@ -216,40 +190,11 @@ public class LightAtlasResolver
 
         return newEntity;
     }
-
-    // Returns the models the user wants default entries for, prompting for any not already answered
-    private HashSet<string> GetDefaultEntryModels(List<string> modelNames)
-    {
-        var frame = ImGui.GetFrameCount();
-
-        if (frame != DefaultEntryAnswersFrame)
-        {
-            DefaultEntryAnswers.Clear();
-            DefaultEntryAnswersFrame = frame;
-        }
-
-        var unanswered = modelNames.Where(e => !DefaultEntryAnswers.ContainsKey(e)).ToList();
-
-        if (unanswered.Count > 0)
-        {
-            var result = PlatformUtils.Instance.MessageBox(
-                LOC.Get("MAP_LightAtlas_Dialog_Add_Default", Parent.Name, string.Join("\n", unanswered)),
-                LOC.Get("MAP_LightAtlas_Dialog_Add_Default_Title"),
-                MessageBoxButtons.YesNo);
-
-            foreach (var modelName in unanswered)
-            {
-                DefaultEntryAnswers[modelName] = result == DialogResult.Yes;
-            }
-        }
-
-        return modelNames.Where(e => DefaultEntryAnswers[e]).ToHashSet();
-    }
 }
 
 /// <summary>
 /// The light atlas entries an action added and removed for the parts it changed. The edit is worked out
-/// once, as doing so may prompt the user, and is then reversed and reapplied as the action is undone and redone.
+/// once, and is then reversed and reapplied as the action is undone and redone.
 /// </summary>
 public class LightAtlasEdit
 {

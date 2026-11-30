@@ -1419,6 +1419,8 @@ public static class MapEditorDecorations
             }
             GUI.Tooltip("Select the light atlas entry that points to this map object.");
         }
+
+        LightAtlasEntryCreator.Draw(view, ent, windowWidth);
     }
 }
 

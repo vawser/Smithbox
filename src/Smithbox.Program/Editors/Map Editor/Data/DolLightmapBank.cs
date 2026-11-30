@@ -417,6 +417,53 @@ public class DolLightmapBank
         }
     }
 
+    // The atlas IDs found by GetAtlasIds, by map code, model and bake
+    private readonly Dictionary<string, List<int>> AtlasIds = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The IDs of the atlases of a model in a map's bake: those with both DOL textures,
+    /// AABBCCDD_model_gi_NNNN_00_dol_00/01_atlasIII. Null while the area's lightmap names are read, or for a map name
+    /// lightmaps don't use. Doesn't depend on the viewport's lightmap setting.
+    /// </summary>
+    public IReadOnlyList<int> GetAtlasIds(string mapId, string model, string bake)
+    {
+        var code = GetMapCode(mapId);
+
+        if (code == null || string.IsNullOrEmpty(model) || string.IsNullOrEmpty(bake))
+            return null;
+
+        var index = GetAreaIndex(mapId.Substring(0, 3));
+
+        if (!index.Ready)
+            return null;
+
+        var key = $"{code}_{model}_{bake}";
+
+        lock (AtlasIds)
+        {
+            if (AtlasIds.TryGetValue(key, out var cached))
+                return cached;
+
+            var colorPrefix = $"{code}_{model}_gi_{bake}_00_dol_00_atlas";
+            var ids = new List<int>();
+
+            foreach (var name in index.Names)
+            {
+                if (!name.StartsWith(colorPrefix, StringComparison.OrdinalIgnoreCase) ||
+                    !int.TryParse(name.AsSpan(colorPrefix.Length), out var id))
+                    continue;
+
+                if (index.Names.Contains($"{code}_{model}_gi_{bake}_00_dol_01_atlas{id:D3}"))
+                    ids.Add(id);
+            }
+
+            ids.Sort();
+            AtlasIds[key] = ids;
+
+            return ids;
+        }
+    }
+
     /// <summary>Forget every part's lightmaps, so they are found again (after the setting is switched)</summary>
     public void Reset()
     {
