@@ -32,8 +32,7 @@ public class Startup
 
     public static void Load()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var startupDir = Path.Join(localAppDataPath, "Smithbox", "Configuration");
+        var startupDir = ProjectUtils.GetConfigurationFolder();
         var startupFile = Path.Combine(startupDir, "Startup.json");
 
         if (!File.Exists(startupFile))
@@ -80,8 +79,7 @@ public class Startup
     }
     public static void Save()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var startupDir = Path.Join(localAppDataPath, "Smithbox", "Configuration");
+        var startupDir = ProjectUtils.GetConfigurationFolder();
         var startupFile = Path.Combine(startupDir, "Startup.json");
 
         if (!Directory.Exists(startupDir))

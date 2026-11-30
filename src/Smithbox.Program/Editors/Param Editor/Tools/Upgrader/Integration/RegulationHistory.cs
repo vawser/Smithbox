@@ -68,8 +68,7 @@ public sealed class RegulationHistory
         ProjectUtils.GetGameDirectory(Project), "Upgrader Diffs");
 
     private string LocalRoot => Path.Join(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "Smithbox", "Param Upgrader", ProjectUtils.GetGameDirectory(Project));
+        ProjectUtils.GetBaseFolder(), "Param Upgrader", ProjectUtils.GetGameDirectory(Project));
 
     /// <summary>Where diffs made in the Param Upgrader are written</summary>
     public string UserDiffDir => Path.Join(LocalRoot, "Diffs");

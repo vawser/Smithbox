@@ -12,7 +12,7 @@ namespace StudioCore.Utilities;
 /// disk. It covers a process that closes during project load without a crash log (out of memory, stack overflow or a
 /// native crash, none of which reach the crash handler): each line is appended and the file closed at once, so
 /// everything before the process died is kept.
-/// The file is "project_load_log.txt" beside the executable (or in %LocalAppData%\Smithbox if that folder can't be
+/// The file is "project_load_log.txt" beside the executable (or in %LocalAppData%\Smithbox\v3 if that folder can't be
 /// written, e.g. under Program Files), started fresh each session.
 /// </summary>
 public static class LoadTrace
@@ -115,7 +115,7 @@ public static class LoadTrace
         {
             // The executable's folder, rather than the working directory, which can still be the launching folder
             AppContext.BaseDirectory,
-            Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Smithbox")
+            AppDataFolder.Root
         };
 
         foreach (var folder in folders)

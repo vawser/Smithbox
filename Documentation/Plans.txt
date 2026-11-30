@@ -77,6 +77,7 @@ Rendering Replication Plan.md
 #----------------------------------------------------
 # EMEVD Editor TODO
 #----------------------------------------------------
+- Update DS2 emevd source
 - Add auto-fill value ranges for templates (i.e. disable enemies with entity IDs between X and Y)
 
 #----------------------------------------------------

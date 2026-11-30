@@ -11,7 +11,7 @@ public static class CrashLogFile
 {
     /// <summary>
     /// Writes the crash log to the "Crash Logs" folder beside the executable or, if that folder can't be written
-    /// (e.g. Smithbox is under Program Files), to %LocalAppData%\Smithbox\Crash Logs. Returns the file written, or
+    /// (e.g. Smithbox is under Program Files), to %LocalAppData%\Smithbox\v3\Crash Logs. Returns the file written, or
     /// null if neither could be written.
     /// </summary>
     public static string Write(List<string> lines)
@@ -22,7 +22,7 @@ public static class CrashLogFile
         {
             // The executable's folder, rather than the working directory, which can still be the launching folder
             Path.Join(AppContext.BaseDirectory, "Crash Logs"),
-            Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Smithbox", "Crash Logs")
+            Path.Join(AppDataFolder.Root, "Crash Logs")
         };
 
         foreach (var folder in folders)

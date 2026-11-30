@@ -2,6 +2,7 @@
 using SoulsFormats;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Logger;
+using StudioCore.Utilities;
 
 namespace StudioCore.Application;
 
@@ -55,24 +56,19 @@ public class ProjectUtils
         Smithbox.Orchestrator.RemoveProject(curProject);
     }
 
+    /// <summary>%LocalAppData%\Smithbox\v3, kept apart from the folder Smithbox 2.x uses</summary>
     public static string GetBaseFolder()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-        return Path.Join(localAppDataPath, "Smithbox");
+        return AppDataFolder.Root;
     }
 
     public static string GetConfigurationFolder()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-        return Path.Join(localAppDataPath, "Smithbox", "Configuration");
+        return Path.Join(AppDataFolder.Root, "Configuration");
     }
     public static string GetParamDeltaFolder()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-        return Path.Join(localAppDataPath, "Smithbox", "Data", "Param Deltas");
+        return Path.Join(AppDataFolder.Root, "Data", "Param Deltas");
     }
 
     public static string GetThemeFolder()
@@ -82,9 +78,7 @@ public class ProjectUtils
 
     public static string GetProjectsFolder()
     {
-        string localAppDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-        return Path.Join(localAppDataPath, "Smithbox", "Projects");
+        return Path.Join(AppDataFolder.Root, "Projects");
     }
 
     public static string GetLocalProjectFolder(ProjectEntry project)

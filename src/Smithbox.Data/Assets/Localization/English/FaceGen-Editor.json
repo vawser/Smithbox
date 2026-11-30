@@ -183,7 +183,7 @@
     { "Key": "FACEGEN_Library_Saved", "Text": "FaceGen Editor: saved the face to {0}." },
     { "Key": "FACEGEN_Library_Save_Failed", "Text": "FaceGen Editor: couldn't save the face to {0}." },
     { "Key": "FACEGEN_Library_Shared", "Text": "Shared" },
-    { "Key": "FACEGEN_Library_Shared_TT", "Text": "The library every project uses (%LocalAppData%\\Smithbox\\Data\\Faces)." },
+    { "Key": "FACEGEN_Library_Shared_TT", "Text": "The library every project uses (%LocalAppData%\\Smithbox\\v3\\Data\\Faces)." },
     { "Key": "FACEGEN_Library_Project", "Text": "This Project" },
     { "Key": "FACEGEN_Library_Project_TT", "Text": "This project's own library (<project>\\.smithbox\\Faces), kept with the mod." },
     { "Key": "FACEGEN_Library_List_Header", "Text": "Library" },

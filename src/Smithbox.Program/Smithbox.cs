@@ -793,7 +793,7 @@ public class Smithbox
             }
             catch (Exception e)
             {
-                var path = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData));
+                var path = ProjectUtils.GetConfigurationFolder();
 
                 PlatformUtils.Instance.MessageBox(
                     LOC.Get("SYS_FAILED_TO_SAVE_CONFIG", path, e.Message, e.StackTrace),
