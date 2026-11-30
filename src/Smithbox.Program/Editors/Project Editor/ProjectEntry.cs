@@ -147,6 +147,10 @@ public class ProjectEntry
         Initialized = false;
         IsInitializing = true;
 
+        // Project load log (LoadTrace): kept on disk, so a load that closes the program still shows where it stopped
+        var traceName = $"Project \"{Descriptor.ProjectName}\" ({Descriptor.ProjectType}, {initType}{(silent ? ", silent" : "")})";
+        LoadTrace.Write($"{traceName}: init start");
+
 
         VFS = new(this);
         Locator = new(this);
@@ -170,6 +174,8 @@ public class ProjectEntry
                 Percent = 0.05f
             });
         }
+
+        LoadTrace.Write($"{traceName}: VFS start");
 
         try
         {
@@ -209,6 +215,8 @@ public class ProjectEntry
             });
         }
 
+        LoadTrace.Write($"{traceName}: locator start");
+
         try
         {
             await Locator.Initialize(reportProgress, silent);
@@ -230,14 +238,24 @@ public class ProjectEntry
             });
         }
 
+        LoadTrace.Write($"{traceName}: data start");
+        LoadTrace.StartMemorySampling();
+
         try
         {
             await Handler.InitializeData(initType, silent);
         }
         catch (Exception e)
         {
+            LoadTrace.Write($"{traceName}: data threw {e.GetType().Name}: {e.Message}");
             Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Failed_Init_Failed_Project_Data_Setup"), e);
         }
+        finally
+        {
+            LoadTrace.StopMemorySampling();
+        }
+
+        LoadTrace.Write($"{traceName}: editors start");
 
         IsLoadingData = false;
         IsCreatingEditors = true;
@@ -264,6 +282,8 @@ public class ProjectEntry
         IsCreatingEditors = false;
         Initialized = true;
         IsInitializing = false;
+
+        LoadTrace.Write($"{traceName}: init done");
 
         if (!silent)
         {

@@ -4,6 +4,10 @@
 Rendering Replication Plan.md
 
 #----------------------------------------------------
+# Bugs from User Reports
+#----------------------------------------------------
+
+#----------------------------------------------------
 # Project
 #----------------------------------------------------
 - FX loading when indirectly called seems to sometimes create a long lag spike (~30 seconds) for the first call
@@ -11,7 +15,6 @@ Rendering Replication Plan.md
 #----------------------------------------------------
 # Map Editor TODO
 #----------------------------------------------------
-
 - Variant tool: add support for Objects
 
 #----------------------------------------------------
@@ -23,8 +26,8 @@ Rendering Replication Plan.md
 #----------------------------------------------------
 # Param Editor TODO
 #----------------------------------------------------
-SDT: param def/meta sweep
-DS3: param def/meta sweep
+- SDT: param def/meta sweep
+- DS3: param def/meta sweep
 
 #----------------------------------------------------
 # Text Editor TODO

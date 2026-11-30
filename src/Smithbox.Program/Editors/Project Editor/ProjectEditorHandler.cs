@@ -20,6 +20,7 @@ using StudioCore.Editors.TimeActEditor;
 using StudioCore.Editors.Viewport;
 using StudioCore.Memory;
 using StudioCore.Renderer;
+using StudioCore.Utilities;
 
 namespace StudioCore.Application;
 
@@ -184,17 +185,17 @@ public class ProjectEditorHandler : IDisposable
 
         // Project data
         CommonData = new(Project);
-        _commonDataTask = CommonData.Setup();
+        _commonDataTask = LoadTrace.Traced("CommonData", () => CommonData.Setup());
         tasks.Add(_commonDataTask);
 
         // Project data
         ProjectData = new(Project);
-        _projectDataTask = ProjectData.Setup();
+        _projectDataTask = LoadTrace.Traced("ProjectData", () => ProjectData.Setup());
         tasks.Add(_projectDataTask);
 
         // Texture data 
         TextureData = new(Project);
-        _textureDataTask = TextureData.Setup();
+        _textureDataTask = LoadTrace.Traced("TextureData", () => TextureData.Setup());
         tasks.Add(_textureDataTask);
 
         // Material data (shared dependency of the map, model and time act viewports, and the Material Editor).
@@ -206,11 +207,11 @@ public class ProjectEditorHandler : IDisposable
 
         if (needsMaterialData)
         {
-            _materialDataTask = Task.Run(async () =>
+            _materialDataTask = LoadTrace.Traced("MaterialData", () => Task.Run(async () =>
             {
                 MaterialData = new(Project);
                 return await MaterialData.Setup();
-            });
+            }));
 
             tasks.Add(_materialDataTask);
         }
@@ -220,7 +221,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined or ProjectInitType.MapEditorOnly)
         {
             MapData = new(Project);
-            _mapDataTask = MapData.Setup();
+            _mapDataTask = LoadTrace.Traced("MapData", () => MapData.Setup());
             tasks.Add(_mapDataTask);
         }
 
@@ -229,7 +230,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             ModelData = new(Project);
-            _modelDataTask = ModelData.Setup();
+            _modelDataTask = LoadTrace.Traced("ModelData", () => ModelData.Setup());
             tasks.Add(_modelDataTask);
         }
 
@@ -238,7 +239,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             TimeActData = new(Project);
-            _timeActDataTask = TimeActData.Setup();
+            _timeActDataTask = LoadTrace.Traced("TimeActData", () => TimeActData.Setup());
             tasks.Add(_timeActDataTask);
         }
 
@@ -247,7 +248,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined or ProjectInitType.ParamEditorOnly)
         {
             ParamData = new(Project);
-            _paramDataTask = ParamData.Setup();
+            _paramDataTask = LoadTrace.Traced("ParamData", () => ParamData.Setup());
             tasks.Add(_paramDataTask);
         }
 
@@ -257,7 +258,7 @@ public class ProjectEditorHandler : IDisposable
         {
             TextData = new(Project);
             // Auxiliary projects (TextEditorOnly) skip the background load of the other languages
-            _textDataTask = TextData.Setup(preloadOtherLanguages: initType is ProjectInitType.ProjectDefined);
+            _textDataTask = LoadTrace.Traced("TextData", () => TextData.Setup(preloadOtherLanguages: initType is ProjectInitType.ProjectDefined));
             tasks.Add(_textDataTask);
         }
 
@@ -266,7 +267,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             GparamData = new(Project);
-            _gparamDataTask = GparamData.Setup();
+            _gparamDataTask = LoadTrace.Traced("GparamData", () => GparamData.Setup());
             tasks.Add(_gparamDataTask);
         }
 
@@ -275,7 +276,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             HavokData = new(Project);
-            _havokDataTask = HavokData.Setup();
+            _havokDataTask = LoadTrace.Traced("HavokData", () => HavokData.Setup());
             tasks.Add(_havokDataTask);
         }
 
@@ -285,7 +286,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             FxData = new(Project);
-            _fxDataTask = FxData.Setup();
+            _fxDataTask = LoadTrace.Traced("FxData", () => FxData.Setup());
             tasks.Add(_fxDataTask);
         }
 
@@ -295,7 +296,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             CutsceneData = new(Project);
-            _cutsceneDataTask = CutsceneData.Setup();
+            _cutsceneDataTask = LoadTrace.Traced("CutsceneData", () => CutsceneData.Setup());
             tasks.Add(_cutsceneDataTask);
         }
 
@@ -305,7 +306,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             BehaviorData = new(Project);
-            _behaviorDataTask = BehaviorData.Setup();
+            _behaviorDataTask = LoadTrace.Traced("BehaviorData", () => BehaviorData.Setup());
             tasks.Add(_behaviorDataTask);
         }
 
@@ -315,7 +316,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             EmevdData = new(Project);
-            _emevdDataTask = EmevdData.Setup();
+            _emevdDataTask = LoadTrace.Traced("EmevdData", () => EmevdData.Setup());
             tasks.Add(_emevdDataTask);
         }
 
@@ -325,7 +326,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             EsdData = new(Project);
-            _esdDataTask = EsdData.Setup();
+            _esdDataTask = LoadTrace.Traced("EsdData", () => EsdData.Setup());
             tasks.Add(_esdDataTask);
         }
 
@@ -335,7 +336,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             LuaData = new(Project);
-            _luaDataTask = LuaData.Setup();
+            _luaDataTask = LoadTrace.Traced("LuaData", () => LuaData.Setup());
             tasks.Add(_luaDataTask);
         }
 
@@ -345,7 +346,7 @@ public class ProjectEditorHandler : IDisposable
             initType is ProjectInitType.ProjectDefined)
         {
             SoundData = new(Project);
-            _soundDataTask = SoundData.Setup();
+            _soundDataTask = LoadTrace.Traced("SoundData", () => SoundData.Setup());
             tasks.Add(_soundDataTask);
         }
 
