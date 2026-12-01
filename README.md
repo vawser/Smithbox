@@ -83,7 +83,6 @@ If you enjoy Smithbox, feel free to support me (Vawser) via [Ko-fi](https://ko-f
 
 ## Credits (Smithbox)
 * Vawser
-* ivi
 * nex3
 * gixxpunk
 * Strackeror
