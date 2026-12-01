@@ -148,23 +148,27 @@ public class MapListView : IActionEventHandler
 
         if (ImGui.BeginPopupContextItem($@"mapListGearMenu"))
         {
-            // Display Map Information
-            if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapInformation_Toggle")}##mapInformationToggle"))
+            // Windows
+            if (ImGui.BeginMenu($"{LOC.Get("MAP_MapList_Window_Menu")}##additionalWindowsMenu"))
             {
-                View.WorldMapTool.ToggleWindow();
-            }
-            GUI.Tooltip(LOC.Get("MAP_MapInfo_Open_TT", InputManager.GetHint(KeybindID.MapEditor_Toggle_World_Map_Menu)));
+                // Display Map Information
+                if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapInformation_Toggle")}##mapInformationToggle"))
+                {
+                    View.WorldMapTool.ToggleWindow();
+                }
+                GUI.Tooltip(LOC.Get("MAP_MapInfo_Open_TT", InputManager.GetHint(KeybindID.MapEditor_Toggle_World_Map_Menu)));
 
-            // Display Map Data Tables
-            if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle")}##mapDataToggle"))
-            {
-                View.ToggleMapData();
-            }
-            GUI.Tooltip(View.ShowMapData
-                ? LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_OFF")
-                : LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_ON"));
+                // Display Map Data Tables
+                if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle")}##mapDataToggle"))
+                {
+                    View.ToggleMapData();
+                }
+                GUI.Tooltip(View.ShowMapData
+                    ? LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_OFF")
+                    : LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_ON"));
 
-            ImGui.Separator();
+                ImGui.EndMenu();
+            }
 
             // Map List Filters
             View.MapListFilterTool.DisplayMenuList();

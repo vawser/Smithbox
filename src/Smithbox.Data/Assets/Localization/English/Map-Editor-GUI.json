@@ -1,9 +1,20 @@
 {
   "Entries": [
     {
-      "Key": "MAP_",
-      "Text": ""
+      "Key": "MAP_MapList_Window_Menu",
+      "Text": "Additional Views"
+    },
+    {
+      "Key": "MAP_MapList_Display_World_Map",
+      "Text": "Display World Map"
+    },
+    {
+      "Key": "MAP_MapList_Display_Map_Information",
+      "Text": "Display Map Information View"
+    },
+    {
+      "Key": "MAP_MapList_Display_Map_Data",
+      "Text": "Display Map Data View"
     }
-    
   ]
 }

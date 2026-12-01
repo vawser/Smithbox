@@ -19,6 +19,11 @@
 - Snap to Mesh tool: add mode switch between targeting FLVER or collision meshes for position plant
 - Add different light marker types back for Editor mode
 
+- Map Additional Views:
+    - Make Map Data its own window like Map Information, instead of taking over the viewport
+    - Split World Map and Map Information window into two windows
+    - Update the gear menu for Map List for this new arrangement
+
 - Map Content List: change presentation
     - Map ID and Name
     - Filter bar

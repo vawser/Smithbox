@@ -37,54 +37,78 @@ public class MapPropertyView
     {
         ImGui.BeginChild($"framedList_MapProperties", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
+        MapPropertyGearMenu();
+        ImGui.SameLine();
+
         EditorFilters.DisplaySearchbar("MapPropSearch", ref MapPropFilter, ref ExactMapPropFilter);
-
-        // Action: Go To
-        DisplayGoToButton();
-
-        // Action: Open in Havok Editor
-        if (IsCollisionType())
-        {
-            DisplayHavokEditorButton(HavokCategoryMode.Map_Collision, GetHavokCollisionTarget(),
-                "MAP_Properties_Havok_Editor_TT", "MAP_Properties_Havok_Editor_Unavailable_TT");
-        }
-        else if (IsNavmeshType())
-        {
-            DisplayHavokEditorButton(HavokCategoryMode.Navmesh, GetHavokNavmeshTarget(),
-                "MAP_Properties_Havok_Editor_Navmesh_TT", "MAP_Properties_Havok_Editor_Navmesh_Unavailable_TT");
-        }
-
-        // Toggle: Community Names
-        GUI.DisplayToggleButton("communityNameToggle", Icons.Book,
-            ref CFG.Current.MapEditor.MapEditor_Properties_Enable_Commmunity_Names,
-            "MAP_Properties_Toggle_Community_Names_Internal",
-            "MAP_Properties_Toggle_Community_Names_Community",
-            "MAP_Properties_Toggle_Community_Names_TT");
-
-        DisplayMsbHeaderToggles();
 
         ImGui.EndChild();
     }
 
-    /// <summary>
-    /// Shows the selected entity (the first, with several selected) in the Map Contents tree
-    /// </summary>
-    private void DisplayGoToButton()
+    private void MapPropertyGearMenu()
     {
-        var target = GetGoToTarget();
-
-        ImGui.SameLine();
-
-        ImGui.BeginDisabled(target == null);
-
-        if (ImGui.Button($"{Icons.LocationArrow}##propertiesGoTo", DPI.IconButtonSize))
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            View.MapContentView.RevealEntity(target);
+            ImGui.OpenPopup("mapPropertyGearMenu");
         }
 
-        ImGui.EndDisabled();
+        if (ImGui.BeginPopupContextItem($@"mapPropertyGearMenu"))
+        {
+            // Go to in List
+            var target = GetGoToTarget();
 
-        GUI.Tooltip(LOC.Get("MAP_Properties_Go_To_TT"));
+            ImGui.BeginDisabled(target == null);
+            if (ImGui.MenuItem($"{LOC.Get("MAP_Properties_GearMenu_Go_to_in_List")}##gotoAction"))
+            {
+                View.MapContentView.RevealEntity(target);
+            }
+            GUI.Tooltip(LOC.Get("MAP_Properties_GearMenu_Go_to_in_List_TT"));
+
+            ImGui.EndDisabled();
+
+            ImGui.Separator();
+
+            // Name Display
+            if(ImGui.BeginMenu($"{LOC.Get("MAP_Properties_GearMenu_Name_Display")}##nameDisplayMenu"))
+            {
+                var internalNaming = CFG.Current.MapEditor.MapEditor_Properties_Enable_Commmunity_Names == false;
+                var communityNaming = CFG.Current.MapEditor.MapEditor_Properties_Enable_Commmunity_Names == true;
+
+                // Internal
+                ImGui.Checkbox($"{LOC.Get("MAP_Properties_GearMenu_Name_Display_Internal")}##internalToggle", ref internalNaming);
+                if(ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.MapEditor.MapEditor_Properties_Enable_Commmunity_Names = false;
+                }
+                GUI.Tooltip(LOC.Get("MAP_Properties_Toggle_Community_Names_Internal"));
+
+                // Community
+                ImGui.Checkbox($"{LOC.Get("MAP_Properties_GearMenu_Name_Display_Community")}##communityToggle", ref communityNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.MapEditor.MapEditor_Properties_Enable_Commmunity_Names = true;
+                }
+                GUI.Tooltip(LOC.Get("MAP_Properties_Toggle_Community_Names_Community"));
+
+                ImGui.EndMenu();
+            }
+
+            // Properties List
+            if (ImGui.BeginMenu($"{LOC.Get("MAP_Properties_GearMenu_Properties_List")}##propertiesListMenu"))
+            {
+                // Display Unknown Properties
+                ImGui.Checkbox($"{LOC.Get("MAP_Properties_GearMenu_Display_Unknown_Properties")}##displayUnknownPropertiesToggle", ref CFG.Current.MapEditor.MapEditor_Properties_Display_Unknown_Properties);
+                GUI.Tooltip(LOC.Get("MAP_Properties_GearMenu_Display_Unknown_Properties_TT"));
+
+                // Display Padding Properties
+                ImGui.Checkbox($"{LOC.Get("MAP_Properties_GearMenu_Display_Padding_Properties")}##displayPaddingPropertiesToggle", ref CFG.Current.MapEditor.MapEditor_Field_List_Display_Padding);
+                GUI.Tooltip(LOC.Get("MAP_Properties_GearMenu_Display_Padding_Properties_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            ImGui.EndPopup();
+        }
     }
 
     /// <summary>
@@ -102,33 +126,6 @@ public class MapPropertyView
         }
 
         return null;
-    }
-
-    /// <summary>
-    /// Shows a file of the selected entity (its collision or navmesh file) in the Havok Editor
-    /// </summary>
-    private void DisplayHavokEditorButton(HavokCategoryMode category, (string Binder, string File)? target,
-        string tooltipKey, string unavailableKey)
-    {
-        var available = target != null
-            && Project.Descriptor.EnableHavokEditor
-            && EditorConditions.SupportsHavokEditor(Project.Descriptor.ProjectType)
-            && Project.Handler.HavokEditor != null;
-
-        ImGui.SameLine();
-
-        ImGui.BeginDisabled(!available);
-
-        if (ImGui.Button($"{Icons.ExternalLink}##propertiesHavokEditor", DPI.IconButtonSize))
-        {
-            EditorCommandQueue.AddCommand($"hkx/select/{category}/{target.Value.Binder}/{target.Value.File}");
-        }
-
-        ImGui.EndDisabled();
-
-        GUI.Tooltip(available
-            ? LOC.Get(tooltipKey, target.Value.File)
-            : LOC.Get(unavailableKey));
     }
 
     /// <summary>
@@ -214,25 +211,6 @@ public class MapPropertyView
             return null;
 
         return (mapName, fileName);
-    }
-
-    public void DisplayMsbHeaderToggles()
-    {
-        // Toggle: Display Unknown
-        GUI.DisplayToggleButton("displayUnkToggle", Icons.Eye,
-            ref CFG.Current.MapEditor.MapEditor_Properties_Display_Unknown_Properties,
-            "MAP_Properties_Toggle_Unknown_Field_Hide",
-            "MAP_Properties_Toggle_Unknown_Field_Show",
-            "MAP_Properties_Toggle_Unknown_Field_TT");
-
-        // Toggle: Display Padding
-        GUI.DisplayToggleButton("displayPaddingToggle", Icons.Hubzilla,
-            ref CFG.Current.MapEditor.MapEditor_Field_List_Display_Padding,
-            "MAP_Properties_Toggle_Padding_Hide",
-            "MAP_Properties_Toggle_Padding_Show",
-            "MAP_Properties_Toggle_Padding_TT");
-
-        // The References sections are hidden and shown by double-clicking their titles
     }
 
     public bool IsCollisionType()

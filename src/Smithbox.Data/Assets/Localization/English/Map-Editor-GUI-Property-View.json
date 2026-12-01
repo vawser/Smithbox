@@ -1,12 +1,52 @@
 {
   "Entries": [
     {
+      "Key": "MAP_Properties_GearMenu_Properties_List",
+      "Text": "Properties List"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Unknown_Properties",
+      "Text": "Display Unknown Properties"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Unknown_Properties_TT",
+      "Text": "If enabled, properties with unknown in their internal name will be displayed."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Padding_Properties",
+      "Text": "Display Padding Properties"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Padding_Properties_TT",
+      "Text": "If enabled, properties tagged as padding will be displayed."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Go_to_in_List",
+      "Text": "Go to in List"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Go_to_in_List_TT",
+      "Text": "Jump to this map object in the Contents list."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Name_Display",
+      "Text": "Name Display"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Name_Display_Internal",
+      "Text": "Internal"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Name_Display_Community",
+      "Text": "Community"
+    },
+    {
       "Key": "MAP_Properties_Toggle_Community_Names_Internal",
-      "Text": "Display internal names"
+      "Text": "Display internal names for properties."
     },
     {
       "Key": "MAP_Properties_Toggle_Community_Names_Community",
-      "Text": "Display community names"
+      "Text": "Display community names for properties."
     },
     {
       "Key": "MAP_Properties_Toggle_Community_Names_TT",
