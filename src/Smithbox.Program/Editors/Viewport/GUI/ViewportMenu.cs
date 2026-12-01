@@ -42,7 +42,7 @@ public class ViewportMenu
         }
         if (Owner is ModelUniverse modelUniverse)
         {
-            modelUniverse.View.ViewportFilters.FilterButtonBar();
+            modelUniverse.View.ViewportFilters.DisplayButtonBar();
         }
         if (Owner is TimeActUniverse timeActUniverse)
         {
