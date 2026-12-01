@@ -528,7 +528,7 @@ public class CreateAction
             return;
 
         // Undone, or the map unloaded, before it was framed
-        if (ent.Container is not MapContainer map || map.LoadState is not MapContentLoadState.Loaded || !map.Objects.Contains(ent))
+        if (ent.Container is not MapContainer map || map.LoadState is not MapListType.Loaded || !map.Objects.Contains(ent))
         {
             PendingFrame = null;
             return;

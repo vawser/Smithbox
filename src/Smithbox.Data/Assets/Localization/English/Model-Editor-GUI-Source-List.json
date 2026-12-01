@@ -45,12 +45,24 @@
       "Text": "Couldn't read {0} to find its EDGE and GRASS files."
     },
     {
+      "Key": "MODEL_SourceList_Toggle_Load_Mode",
+      "Text": "Load Style"
+    },
+    {
       "Key": "MODEL_SourceList_Toggle_Load_Mode_Select",
       "Text": "Load on Select"
     },
     {
+      "Key": "MODEL_SourceList_Toggle_Load_Mode_Select_TT",
+      "Text": "Model container is loaded when selected in the source list."
+    },
+    {
       "Key": "MODEL_SourceList_Toggle_Load_Mode_Double_Click",
       "Text": "Load on Double-Click"
+    },
+    {
+      "Key": "MODEL_SourceList_Toggle_Load_Mode_Double_Click_TT",
+      "Text": "Model container is loaded when double-clicked in the source list."
     },
     {
       "Key": "MODEL_SourceList_Toggle_Load_Mode_TT",

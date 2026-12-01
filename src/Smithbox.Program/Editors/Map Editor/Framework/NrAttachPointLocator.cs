@@ -81,7 +81,7 @@ public static class NrAttachPointLocator
             string name = null;
             var container = entry.Value?.MapContainer;
 
-            if (container is { LoadState: MapContentLoadState.Loaded })
+            if (container is { LoadState: MapListType.Loaded })
             {
                 name = container.Objects
                     .FirstOrDefault(e => e is MsbEntity { Type: MsbEntityType.Region } && GetEntityId(e.WrappedObject) == entityId)?.Name;

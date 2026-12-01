@@ -23,6 +23,10 @@
     {
       "Key": "MODEL_View_Model_Open_In_Other_View",
       "Text": "Model '{0}' is already open in View {1}. Unload it there, or close that view, to open it here."
+    },
+    {
+      "Key": "MODEL_FileList_GearMenu_None",
+      "Text": "None."
     }
   ]
 }

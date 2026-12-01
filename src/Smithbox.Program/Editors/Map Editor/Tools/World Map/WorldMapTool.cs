@@ -1,6 +1,7 @@
 ﻿using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
+using StudioCore.Editors.Viewport;
 using StudioCore.Keybinds;
 using StudioCore.Renderer;
 using System.Collections.Generic;
@@ -182,83 +183,153 @@ public class WorldMapTool
         }
     }
 
-    #region Menus
-
-    public void ModeMenu()
+    /// <summary>
+    /// The window, as one of the view's Map Editor windows: in the view's dockspace, so it can be docked beside
+    /// the viewport. It first docks into the viewport's node, as a tab next to it.
+    /// </summary>
+    public void Display(uint dockspaceId, int viewIndex, uint viewportDockId)
     {
-        if (ImGui.MenuItem($"{LOC.Get("MAP_MapInfo_Mode_World_Map")}##worldMapModeWorldMap", "", Mode == WorldMapMode.WorldMap))
-        {
-            Mode = WorldMapMode.WorldMap;
-        }
-        GUI.Tooltip(LOC.Get("MAP_MapInfo_Mode_World_Map_TT"));
+        if (!IsAvailable(Project) || !CFG.Current.Interface.Interface_MapEditor_MapInformation)
+            return;
 
-        if (MapInfoEditor.IsSupported(Project))
+        BuildLayouts();
+
+        ImGui.SetNextWindowDockID(viewportDockId != 0 ? viewportDockId : dockspaceId, ImGuiCond.FirstUseEver);
+        ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
+
+        if (ImGui.Begin($"{LOC.Get("MAP_MapInfo_Window_Title")}##mapEditor_MapInformation_{viewIndex}", GUI.GetMainWindowFlags()))
         {
-            if (ImGui.MenuItem($"{LOC.Get("MAP_MapInfo_Mode_Editor")}##worldMapModeEditor", "", Mode == WorldMapMode.MapInformation))
+            DisplayContents();
+        }
+        else
+        {
+            MapInfo.CancelPainting();
+        }
+
+        ImGui.End();
+    }
+
+    private void DisplayContents()
+    {
+        var editorMode = Mode == WorldMapMode.MapInformation && MapInfoEditor.IsSupported(Project);
+        var area = MapInfoEditor.AreaOf(CurrentMapSource);
+
+        if (ImGui.BeginMenuBar())
+        {
+            MapInfoGearMenu();
+
+            ImGui.Separator();
+
+            ControlHintMenu();
+
+            ImGui.EndMenuBar();
+        }
+
+        if (ImGui.IsWindowHovered(ImGuiHoveredFlags.RootAndChildWindows))
+        {
+            FocusManager.SetFocus(EditorFocusContext.MapEditor_WorldMap);
+            View.Editor.ViewHandler.ActiveView = View;
+        }
+
+        // Side panel: the mode's options
+        if (editorMode)
+        {
+            ImGui.BeginChild("##mapInfoPanel", new Vector2(320 * DPI.UIScale(), 0), ImGuiChildFlags.Borders | ImGuiChildFlags.ResizeX);
+            MapInfo.DisplayPanel(area);
+            ImGui.EndChild();
+        }
+        else
+        {
+            ImGui.BeginChild("##worldMapPanel", new Vector2(260 * DPI.UIScale(), 0), ImGuiChildFlags.Borders | ImGuiChildFlags.ResizeX);
+            DisplayWorldMapPanel();
+            ImGui.EndChild();
+        }
+
+        ImGui.SameLine();
+
+        DisplayCanvas(editorMode, area);
+
+        var focused = FocusManager.IsFocus(EditorFocusContext.MapEditor_WorldMap)
+            && ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows);
+
+        if (focused)
+        {
+            if (editorMode)
+                MapInfo.HandleShortcuts();
+
+            if (!ImGui.IsAnyItemActive() && InputManager.IsPressed(KeybindID.MapEditor_Reset_World_Map_Zoom_Level))
             {
-                Mode = WorldMapMode.MapInformation;
+                ResetView();
             }
-            GUI.Tooltip(LOC.Get("MAP_MapInfo_Mode_Editor_TT"));
         }
     }
 
-    public void ControlsMenu()
+    private void MapInfoGearMenu()
     {
-        if (ImGui.MenuItem($"{LOC.Get("MAP_MapInfo_Controls")}##worldMapControls"))
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("controlHint");
+            ImGui.OpenPopup("mapInfoGearMenu");
         }
 
-        if (ImGui.BeginPopup("controlHint"))
+        if (ImGui.BeginPopupContextItem($@"mapInfoGearMenu"))
         {
-            if (Mode == WorldMapMode.WorldMap)
+            // Mode
+            if(ImGui.BeginMenu($"{LOC.Get("MAP_MapInfo_Mode")}##modeMenu"))
             {
-                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Drag", InputManager.GetMouseHint(MousebindID.MapEditor_World_Map_Drag_Start)));
-                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Select", InputManager.GetMouseHint(MousebindID.MapEditor_Select_Map_In_World_Map)));
-            }
-            else
-            {
-                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Paint", InputManager.GetMouseHint(MousebindID.MapEditor_Map_Information_Paint)));
-                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Pick", InputManager.GetMouseHint(MousebindID.MapEditor_Map_Information_Pick)));
-                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Drag", InputManager.GetMouseHint(MousebindID.MapEditor_Map_Information_Pan)));
-                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Undo",
-                    InputManager.GetHint(KeybindID.Undo), InputManager.GetHint(KeybindID.Redo), InputManager.GetHint(KeybindID.Save)));
+                var worldMap = Mode == WorldMapMode.WorldMap;
+                var mapInfoEditor = Mode == WorldMapMode.MapInformation;
+
+                // World Map
+                ImGui.Checkbox($"{LOC.Get("MAP_MapInfo_Mode_World_Map")}##worldMapToggle", ref worldMap);
+                if(ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    Mode = WorldMapMode.WorldMap;
+                }
+                GUI.Tooltip(LOC.Get("MAP_MapInfo_Mode_World_Map_TT"));
+
+                // Map Information Editor
+                ImGui.Checkbox($"{LOC.Get("MAP_MapInfo_Mode_Editor")}##mapInfoToggle", ref mapInfoEditor);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    Mode = WorldMapMode.MapInformation;
+                }
+                GUI.Tooltip(LOC.Get("MAP_MapInfo_Mode_Editor_TT"));
+
+                ImGui.EndMenu();
             }
 
-            ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Zoom"));
-            ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Reset_Zoom", InputManager.GetHint(KeybindID.MapEditor_Reset_World_Map_Zoom_Level)));
+            // Map Source
+            if (ImGui.BeginMenu($"{LOC.Get("MAP_MapInfo_Map_Source")}##mapSourceMenu"))
+            {
+                if (Project.Descriptor.ProjectType is ProjectType.ER)
+                {
+                    SourceItem(WorldMapImageSource.LandsBetween, "MAP_MapInfo_Source_Lands_Between");
+                    SourceItem(WorldMapImageSource.ShadowOfTheErdtree, "MAP_MapInfo_Source_SotE");
+                }
+
+                if (Project.Descriptor.ProjectType is ProjectType.NR)
+                {
+                    SourceItem(WorldMapImageSource.Limveld, "MAP_MapInfo_Source_Limveld");
+                    SourceItem(WorldMapImageSource.Limveld_Mountaintops, "MAP_MapInfo_Source_Limveld_Mountaintops");
+                    SourceItem(WorldMapImageSource.Limveld_Crater, "MAP_MapInfo_Source_Limveld_Crater");
+                    SourceItem(WorldMapImageSource.Limveld_Rotted_Woods, "MAP_MapInfo_Source_Limveld_Rotted_Woods");
+                    SourceItem(WorldMapImageSource.Limveld_Noklateo, "MAP_MapInfo_Source_Limveld_Noklateo");
+                    SourceItem(WorldMapImageSource.Forsaken_Hollows, "MAP_MapInfo_Source_Forsaken_Hollows");
+                }
+
+                ImGui.EndMenu();
+            }
 
             ImGui.EndPopup();
         }
     }
 
-    public void MapSourceMenu()
-    {
-        if (ImGui.BeginMenu($"{LOC.Get("MAP_MapInfo_Map_Source")}##worldMapSource"))
-        {
-            if (Project.Descriptor.ProjectType is ProjectType.ER)
-            {
-                SourceItem(WorldMapImageSource.LandsBetween, "MAP_MapInfo_Source_Lands_Between");
-                SourceItem(WorldMapImageSource.ShadowOfTheErdtree, "MAP_MapInfo_Source_SotE");
-            }
-
-            if (Project.Descriptor.ProjectType is ProjectType.NR)
-            {
-                SourceItem(WorldMapImageSource.Limveld, "MAP_MapInfo_Source_Limveld");
-                SourceItem(WorldMapImageSource.Limveld_Mountaintops, "MAP_MapInfo_Source_Limveld_Mountaintops");
-                SourceItem(WorldMapImageSource.Limveld_Crater, "MAP_MapInfo_Source_Limveld_Crater");
-                SourceItem(WorldMapImageSource.Limveld_Rotted_Woods, "MAP_MapInfo_Source_Limveld_Rotted_Woods");
-                SourceItem(WorldMapImageSource.Limveld_Noklateo, "MAP_MapInfo_Source_Limveld_Noklateo");
-                SourceItem(WorldMapImageSource.Forsaken_Hollows, "MAP_MapInfo_Source_Forsaken_Hollows");
-            }
-
-            ImGui.EndMenu();
-        }
-    }
-
     private void SourceItem(WorldMapImageSource source, string key)
     {
-        if (ImGui.MenuItem($"{LOC.Get(key)}##worldMapSource_{source}", "", CurrentMapSource == source))
+        var isUsed = CurrentMapSource == source;
+
+        ImGui.Checkbox($"{LOC.Get(key)}##worldMapSource_{source}", ref isUsed);
+        if(ImGui.IsItemDeactivatedAfterEdit())
         {
             CurrentMapSource = source;
             _centerPending = true;
@@ -334,85 +405,33 @@ public class WorldMapTool
         }
     }
 
-    #endregion
-
-    /// <summary>
-    /// The window, as one of the view's Map Editor windows: in the view's dockspace, so it can be docked beside
-    /// the viewport. It first docks into the viewport's node, as a tab next to it.
-    /// </summary>
-    public void Display(uint dockspaceId, int viewIndex, uint viewportDockId)
+    private void ControlHintMenu()
     {
-        if (!IsAvailable(Project) || !CFG.Current.Interface.Interface_MapEditor_MapInformation)
-            return;
-
-        BuildLayouts();
-
-        ImGui.SetNextWindowDockID(viewportDockId != 0 ? viewportDockId : dockspaceId, ImGuiCond.FirstUseEver);
-        ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
-
-        if (ImGui.Begin($"{LOC.Get("MAP_MapInfo_Window_Title")}##mapEditor_MapInformation_{viewIndex}", GUI.GetMainWindowFlags()))
+        if (ImGui.Button($"{Icons.QuestionCircle}", DPI.IconButtonSize))
         {
-            DisplayContents();
-        }
-        else
-        {
-            MapInfo.CancelPainting();
+            ImGui.OpenPopup("controlHintMenu");
         }
 
-        ImGui.End();
-    }
-
-    private void DisplayContents()
-    {
-        var editorMode = Mode == WorldMapMode.MapInformation && MapInfoEditor.IsSupported(Project);
-        var area = MapInfoEditor.AreaOf(CurrentMapSource);
-
-        if (ImGui.BeginMenuBar())
+        if (ImGui.BeginPopupContextItem($@"controlHintMenu"))
         {
-            ModeMenu();
-            ImGui.Separator();
-            ControlsMenu();
-            MapSourceMenu();
-
-            ImGui.EndMenuBar();
-        }
-
-        if (ImGui.IsWindowHovered(ImGuiHoveredFlags.RootAndChildWindows))
-        {
-            FocusManager.SetFocus(EditorFocusContext.MapEditor_WorldMap);
-            View.Editor.ViewHandler.ActiveView = View;
-        }
-
-        // Side panel: the mode's options
-        if (editorMode)
-        {
-            ImGui.BeginChild("##mapInfoPanel", new Vector2(320 * DPI.UIScale(), 0), ImGuiChildFlags.Borders | ImGuiChildFlags.ResizeX);
-            MapInfo.DisplayPanel(area);
-            ImGui.EndChild();
-        }
-        else
-        {
-            ImGui.BeginChild("##worldMapPanel", new Vector2(260 * DPI.UIScale(), 0), ImGuiChildFlags.Borders | ImGuiChildFlags.ResizeX);
-            DisplayWorldMapPanel();
-            ImGui.EndChild();
-        }
-
-        ImGui.SameLine();
-
-        DisplayCanvas(editorMode, area);
-
-        var focused = FocusManager.IsFocus(EditorFocusContext.MapEditor_WorldMap)
-            && ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows);
-
-        if (focused)
-        {
-            if (editorMode)
-                MapInfo.HandleShortcuts();
-
-            if (!ImGui.IsAnyItemActive() && InputManager.IsPressed(KeybindID.MapEditor_Reset_World_Map_Zoom_Level))
+            if (Mode == WorldMapMode.WorldMap)
             {
-                ResetView();
+                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Drag", InputManager.GetMouseHint(MousebindID.MapEditor_World_Map_Drag_Start)));
+                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Select", InputManager.GetMouseHint(MousebindID.MapEditor_Select_Map_In_World_Map)));
             }
+            else
+            {
+                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Paint", InputManager.GetMouseHint(MousebindID.MapEditor_Map_Information_Paint)));
+                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Pick", InputManager.GetMouseHint(MousebindID.MapEditor_Map_Information_Pick)));
+                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Drag", InputManager.GetMouseHint(MousebindID.MapEditor_Map_Information_Pan)));
+                ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Undo",
+                    InputManager.GetHint(KeybindID.Undo), InputManager.GetHint(KeybindID.Redo), InputManager.GetHint(KeybindID.Save)));
+            }
+
+            ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Zoom"));
+            ImGui.Text(LOC.Get("MAP_MapInfo_Controls_Reset_Zoom", InputManager.GetHint(KeybindID.MapEditor_Reset_World_Map_Zoom_Level)));
+
+            ImGui.EndPopup();
         }
     }
 
@@ -677,7 +696,7 @@ public class WorldMapTool
 
     private bool IsMapLoaded(string mapId)
     {
-        return View.Selection.GetMapContainerFromMapID(mapId) is { LoadState: MapContentLoadState.Loaded };
+        return View.Selection.GetMapContainerFromMapID(mapId) is { LoadState: MapListType.Loaded };
     }
 
     private void GenerateWorldMapLayout_Vanilla()

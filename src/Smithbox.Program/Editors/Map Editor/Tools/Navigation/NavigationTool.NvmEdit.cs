@@ -276,7 +276,7 @@ public partial class NavigationTool
         // Copies whose NVM is no longer the bank's (an undo or redo) or whose map went
         if (NvmVertexCopies.Count > 0)
         {
-            var data = NvmVertexMap != null && NvmVertexMap.LoadState == MapContentLoadState.Loaded ? Nvm.GetMap(NvmVertexMap) : null;
+            var data = NvmVertexMap != null && NvmVertexMap.LoadState == MapListType.Loaded ? Nvm.GetMap(NvmVertexMap) : null;
 
             foreach (var name in NvmVertexCopies.Keys.ToList())
             {

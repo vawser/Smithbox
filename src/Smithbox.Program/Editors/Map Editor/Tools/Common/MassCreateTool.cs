@@ -410,7 +410,7 @@ public partial class MassCreateTool
         if (Active == null)
             return;
 
-        if (Active.Map.LoadState is not MapContentLoadState.Loaded)
+        if (Active.Map.LoadState is not MapListType.Loaded)
         {
             Smithbox.LogError<MassCreateTool>("Mass create stopped: the target map was unloaded.");
             End();

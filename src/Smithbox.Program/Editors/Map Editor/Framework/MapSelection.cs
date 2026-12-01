@@ -83,7 +83,7 @@ public class MapSelection
         // "Active Map" follows the map the content tree shows
         if (MapTargetPicker.IsActiveMap(target))
         {
-            return SelectedMapContainer is { LoadState: MapContentLoadState.Loaded } active ? active : null;
+            return SelectedMapContainer is { LoadState: MapListType.Loaded } active ? active : null;
         }
 
         if (target.Container == null || string.IsNullOrEmpty(target.MapID))

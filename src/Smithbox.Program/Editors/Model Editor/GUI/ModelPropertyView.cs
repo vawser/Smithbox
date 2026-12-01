@@ -58,43 +58,96 @@ public class ModelPropertyView
     {
         GUI.DisplayHeader("headerSection_ModelEditor");
 
+        ModelPropertyGearMenu();
+        ImGui.SameLine();
+
         EditorFilters.DisplaySearchbar("propSearch_ModelEditor", ref PropertyListFilter, ref ExactPropertyListFilter);
 
         // Explains the value search, which can't be found otherwise
         ImGui.SameLine();
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextDisabled(Icons.QuestionCircle);
-        GUI.Tooltip(LOC.Get("MODEL_Properties_Search_Hint_TT"));
+        SearchHintMenu();
 
-        // Toggle: Community Names
-        GUI.DisplayToggleButton("communityNameToggle", Icons.Book, 
-            ref CFG.Current.ModelEditor.ModelEditor_Properties_Enable_Commmunity_Names,
-            "MODEL_Properties_Toggle_Community_Names_Internal",
-            "MODEL_Properties_Toggle_Community_Names_Community",
-            "MODEL_Properties_Toggle_Community_Names_TT");
+        ImGui.SameLine();
 
-        // Toggle: Type Column
-        GUI.DisplayToggleButton("typeColToggle", Icons.Calculator, 
-            ref CFG.Current.ModelEditor.ModelEditor_Properties_Enable_Type_Column,
-            "MODEL_Properties_Toggle_Type_Col_Hide",
-            "MODEL_Properties_Toggle_Type_Col_Show",
-            "MODEL_Properties_Toggle_Type_Col_TT");
-
-        // Toggle: Mesh Data
-        GUI.DisplayToggleButton("meshDataToggle", Icons.Database,
-            ref CFG.Current.ModelEditor.ModelEditor_Properties_Enable_Mesh_Fields,
-            "MODEL_PropertyView_Mesh_Data_Toggle_Hide",
-            "MODEL_PropertyView_Mesh_Data_Toggle_Show",
-            "MODEL_PropertyView_Mesh_Data_Toggle_TT");
-
-        // Toggle: Tree Auto-Open
-        GUI.DisplayToggleButton("treeAutoOpenToggle", Icons.Tree,
-            ref CFG.Current.ModelEditor.ModelEditor_Properties_Auto_Open_Tree,
-            "MODEL_PropertyView_TreeState_Open",
-            "MODEL_PropertyView_TreeState_Closed",
-            "MODEL_PropertyView_TreeState_TT");
+        ModelPropertyQuickActions();
 
         GUI.EndHeader();
+    }
+
+    private void SearchHintMenu()
+    {
+        if (ImGui.Button($"{Icons.QuestionCircle}", DPI.IconButtonSize))
+        {
+            ImGui.OpenPopup("searchHintMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"searchHintMenu"))
+        {
+            ImGui.Text(LOC.Get("MODEL_Properties_Search_Hint_TT"));
+
+            ImGui.EndPopup();
+        }
+    }
+
+    private void ModelPropertyGearMenu()
+    {
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
+        {
+            ImGui.OpenPopup("modelPropertyGearMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"modelPropertyGearMenu"))
+        {
+            // Name Display
+            if (ImGui.BeginMenu($"{LOC.Get("MODEL_Properties_List_Name_Display_Menu")}##propertiesListMenu"))
+            {
+                var internalNaming = CFG.Current.ModelEditor.ModelEditor_Properties_Enable_Commmunity_Names == false;
+                var communityNaming = CFG.Current.ModelEditor.ModelEditor_Properties_Enable_Commmunity_Names == true;
+
+                // Internal
+                ImGui.Checkbox($"{LOC.Get("MODEL_Properties_Name_Display_Internal")}##internalToggle", ref internalNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ModelEditor.ModelEditor_Properties_Enable_Commmunity_Names = false;
+                }
+                GUI.Tooltip(LOC.Get("MODEL_Properties_Name_Display_Internal_TT"));
+
+                // Community
+                ImGui.Checkbox($"{LOC.Get("MODEL_Properties_Name_Display_Community")}##communityToggle", ref communityNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ModelEditor.ModelEditor_Properties_Enable_Commmunity_Names = true;
+                }
+                GUI.Tooltip(LOC.Get("MODEL_Properties_Name_Display_Community_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            // Properties List
+            if (ImGui.BeginMenu($"{LOC.Get("MODEL_Properties_List_Menu")}##propertiesListMenu"))
+            {
+                // Type Column
+                ImGui.Checkbox($"{LOC.Get("MODEL_Properties_Toggle_Type_Col")}##typeColToggle", ref CFG.Current.ModelEditor.ModelEditor_Properties_Enable_Type_Column);
+                GUI.Tooltip(LOC.Get("MODEL_Properties_Toggle_Type_Col_TT"));
+
+                // Mesh Data
+                ImGui.Checkbox($"{LOC.Get("MODEL_PropertyView_Mesh_Data_Toggle")}##meshDataToggle", ref CFG.Current.ModelEditor.ModelEditor_Properties_Enable_Mesh_Fields);
+                GUI.Tooltip(LOC.Get("MODEL_PropertyView_Mesh_Data_Toggle_TT"));
+
+                // Auto Open Tree
+                ImGui.Checkbox($"{LOC.Get("MODEL_PropertyView_TreeState_Open")}##treeNodeOpenToggle", ref CFG.Current.ModelEditor.ModelEditor_Properties_Auto_Open_Tree);
+                GUI.Tooltip(LOC.Get("MODEL_PropertyView_TreeState_Open_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            ImGui.EndPopup();
+        }
+    }
+
+    private void ModelPropertyQuickActions()
+    {
+
     }
 
     public void DisplayPropertyEditor()

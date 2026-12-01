@@ -60,7 +60,7 @@ public static class McpMapTools
                     continue;
 
                 var container = view.Selection.GetMapContainerFromMapID(id);
-                var loaded = container != null && container.LoadState is MapContentLoadState.Loaded;
+                var loaded = container != null && container.LoadState is MapListType.Loaded;
 
                 if (loadedOnly && !loaded)
                     continue;
@@ -334,7 +334,7 @@ public static class McpMapTools
     private static bool IsLoaded(MapEditorView view, string mapId)
     {
         var container = view.Selection.GetMapContainerFromMapID(mapId);
-        return container != null && container.LoadState is MapContentLoadState.Loaded;
+        return container != null && container.LoadState is MapListType.Loaded;
     }
 
     private static MapContainer RequireLoadedMap(ProjectEntry project, MapEditorView view, string map)

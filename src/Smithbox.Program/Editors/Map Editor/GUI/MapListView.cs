@@ -34,8 +34,9 @@ public class MapListView : IActionEventHandler
 
         ImGui.BeginChild("MapListSection", new Vector2(0, 0), ImGuiChildFlags.Borders);
 
-        DisplayMapList(MapContentLoadState.Loaded);
-        DisplayMapList(MapContentLoadState.Unloaded);
+        DisplayMapList(MapListType.Loaded);
+        DisplayMapList(MapListType.Pinned);
+        DisplayMapList(MapListType.Unloaded);
 
         ImGui.EndChild();
     }
@@ -52,8 +53,8 @@ public class MapListView : IActionEventHandler
     private HashSet<string> FilteredMapList = new();
 
     // The filtered entries of each list, rebuilt only when one of their inputs changes rather than every frame
-    private readonly Dictionary<MapContentLoadState, List<MapWrapper>> _filteredEntries = new();
-    private readonly Dictionary<MapContentLoadState, int> _filteredEntriesKey = new();
+    private readonly Dictionary<MapListType, List<MapWrapper>> _filteredEntries = new();
+    private readonly Dictionary<MapListType, int> _filteredEntriesKey = new();
     private int _listVersion;
 
     public void ClearMapList()
@@ -106,6 +107,10 @@ public class MapListView : IActionEventHandler
         ImGui.EndDisabled();
         GUI.Tooltip(LOC.Get("MAP_List_Search_Clear_TT"));
 
+        ImGui.SameLine();
+
+        MapListQuickActions();
+
         // A vanilla-state search is redone every frame: file statuses arrive from background compares
         if (_updateMapList || EditorFilters.HasStatusTerm(FileListFilter))
         {
@@ -148,27 +153,23 @@ public class MapListView : IActionEventHandler
 
         if (ImGui.BeginPopupContextItem($@"mapListGearMenu"))
         {
-            // Windows
-            if (ImGui.BeginMenu($"{LOC.Get("MAP_MapList_Window_Menu")}##additionalWindowsMenu"))
+            // Display Map Information
+            if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapInformation_Toggle")}##mapInformationToggle"))
             {
-                // Display Map Information
-                if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapInformation_Toggle")}##mapInformationToggle"))
-                {
-                    View.WorldMapTool.ToggleWindow();
-                }
-                GUI.Tooltip(LOC.Get("MAP_MapInfo_Open_TT", InputManager.GetHint(KeybindID.MapEditor_Toggle_World_Map_Menu)));
-
-                // Display Map Data Tables
-                if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle")}##mapDataToggle"))
-                {
-                    View.ToggleMapData();
-                }
-                GUI.Tooltip(View.ShowMapData
-                    ? LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_OFF")
-                    : LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_ON"));
-
-                ImGui.EndMenu();
+                View.WorldMapTool.ToggleWindow();
             }
+            GUI.Tooltip(LOC.Get("MAP_MapInfo_Open_TT", InputManager.GetHint(KeybindID.MapEditor_Toggle_World_Map_Menu)));
+
+            // Display Map Data Tables
+            if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle")}##mapDataToggle"))
+            {
+                View.ToggleMapData();
+            }
+            GUI.Tooltip(View.ShowMapData
+                ? LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_OFF")
+                : LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_ON"));
+
+            ImGui.Separator();
 
             // Map List Filters
             View.MapListFilterTool.DisplayMenuList();
@@ -181,6 +182,29 @@ public class MapListView : IActionEventHandler
 
             ImGui.EndPopup();
         }
+    }
+
+    private void MapListQuickActions()
+    {
+        // Map Information
+        if (ImGui.Button($"{Icons.Map}", DPI.IconButtonSize))
+        {
+            View.WorldMapTool.ToggleWindow();
+        }
+        GUI.Tooltip(LOC.Get("MAP_MapInfo_Open_TT", InputManager.GetHint(KeybindID.MapEditor_Toggle_World_Map_Menu)));
+
+        ImGui.SameLine();
+
+        // Map Data
+        if (ImGui.Button($"{Icons.Table}", DPI.IconButtonSize))
+        {
+            View.ToggleMapData();
+        }
+        GUI.Tooltip(View.ShowMapData
+            ? LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_OFF")
+            : LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_ON"));
+
+        ImGui.SameLine();
     }
 
     private static readonly Regex MapIdDigitRun = new(@"(?<![0-9_])(m?)((?:[0-9]{2}){2,})(?![0-9_])", RegexOptions.IgnoreCase);
@@ -310,19 +334,9 @@ public class MapListView : IActionEventHandler
     /// <summary>
     /// Handles the two types of map ID list
     /// </summary>
-    private void DisplayMapList(MapContentLoadState loadType)
+    private void DisplayMapList(MapListType loadType)
     {
         var filteredEntries = GetFilteredEntries(loadType);
-
-        // How much of the unloaded list the search and filters leave, so an empty list doesn't look like one
-        // still loading
-        if (loadType == MapContentLoadState.Unloaded && IsListNarrowed())
-        {
-            if (filteredEntries.Count == 0)
-                ImGui.TextColored(UI.Current.ImGui_Invalid_Text_Color, LOC.Get("MAP_List_No_Matches"));
-            else
-                ImGui.TextDisabled(LOC.Get("MAP_List_Match_Count", filteredEntries.Count, _unloadedTotal));
-        }
 
         var clipper = new ImGuiListClipper();
         clipper.Begin(filteredEntries.Count);
@@ -389,7 +403,7 @@ public class MapListView : IActionEventHandler
                     GUI.DisplayColoredAlias(displayedName, UI.Current.ImGui_Invalid_Text_Color, CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor);
                     GUI.Tooltip(LOC.Get("MAP_List_Save_Failed_TT", saveError));
                 }
-                else if (loadType == MapContentLoadState.Loaded)
+                else if (loadType == MapListType.Loaded)
                 {
                     GUI.DisplayColoredAlias(displayedName, UI.Current.ImGui_AliasName_Text, CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor);
                 }
@@ -408,7 +422,10 @@ public class MapListView : IActionEventHandler
 
         clipper.End();
 
-        if (loadType == MapContentLoadState.Loaded)
+        if (loadType == MapListType.Loaded)
+            ImGui.Separator();
+
+        if (loadType == MapListType.Pinned)
             ImGui.Separator();
     }
 
@@ -462,7 +479,7 @@ public class MapListView : IActionEventHandler
     /// Click: select only this map. Ctrl+click: add or remove it. Shift+click: select the range from the last
     /// clicked map (added to the selection with Ctrl held).
     /// </summary>
-    private void OnClick(MapWrapper wrapper, MapContentLoadState loadType)
+    private void OnClick(MapWrapper wrapper, MapListType loadType)
     {
         var io = ImGui.GetIO();
         var name = wrapper.Name;
@@ -497,7 +514,7 @@ public class MapListView : IActionEventHandler
         }
 
         // A loaded map clicked becomes the active map, as before (not when Ctrl+click took it out of the selection)
-        if (loadType == MapContentLoadState.Loaded && _selectedMaps.Contains(name))
+        if (loadType == MapListType.Loaded && _selectedMaps.Contains(name))
         {
             View.Selection.SelectedMapID = name;
             View.Selection.SelectedMapContainer = wrapper.MapContainer;
@@ -535,11 +552,11 @@ public class MapListView : IActionEventHandler
     /// clicked map is already loaded, in which case it is framed). Unloading a loaded map drops its collision,
     /// navmesh and models, which are slow to load again, so that is left to the context menu.
     /// </summary>
-    private void OnDoubleClick(MapWrapper wrapper, MapContentLoadState loadType)
+    private void OnDoubleClick(MapWrapper wrapper, MapListType loadType)
     {
         LoadMaps(GetSelectedMaps(wrapper), wrapper.Name);
 
-        if (loadType == MapContentLoadState.Loaded && wrapper.MapContainer != null)
+        if (loadType == MapListType.Loaded && wrapper.MapContainer != null)
         {
             View.ViewportWindow.FrameMap(wrapper.MapContainer);
         }
@@ -550,8 +567,8 @@ public class MapListView : IActionEventHandler
     /// </summary>
     private List<MapWrapper> GetVisibleMaps()
     {
-        var visible = new List<MapWrapper>(GetFilteredEntries(MapContentLoadState.Loaded));
-        visible.AddRange(GetFilteredEntries(MapContentLoadState.Unloaded));
+        var visible = new List<MapWrapper>(GetFilteredEntries(MapListType.Loaded));
+        visible.AddRange(GetFilteredEntries(MapListType.Unloaded));
         return visible;
     }
 
@@ -571,7 +588,7 @@ public class MapListView : IActionEventHandler
 
     private static bool IsLoaded(MapWrapper wrapper)
     {
-        return wrapper.MapContainer != null && wrapper.MapContainer.LoadState is MapContentLoadState.Loaded;
+        return wrapper.MapContainer != null && wrapper.MapContainer.LoadState is MapListType.Loaded;
     }
 
     /// <summary>
@@ -659,7 +676,7 @@ public class MapListView : IActionEventHandler
     /// The entries of the list, rebuilt only when the search, the filters, the toggles or the set of loaded maps
     /// change. Running every filter pattern over every map was otherwise done twice a frame.
     /// </summary>
-    private List<MapWrapper> GetFilteredEntries(MapContentLoadState loadType)
+    private List<MapWrapper> GetFilteredEntries(MapListType loadType)
     {
         var key = HashCode.Combine(_listVersion, View.MapListFilterTool.FilterVersion, GetLoadedMapsSignature());
 
@@ -687,7 +704,7 @@ public class MapListView : IActionEventHandler
 
         foreach (var wrapper in Project.Handler.MapData.PrimaryBank.Maps.Values)
         {
-            if (wrapper.MapContainer != null && wrapper.MapContainer.LoadState is MapContentLoadState.Loaded)
+            if (wrapper.MapContainer != null && wrapper.MapContainer.LoadState is MapListType.Loaded)
             {
                 // Order-independent, so the dictionary's order doesn't matter
                 hash ^= wrapper.Name.GetHashCode();
@@ -701,7 +718,7 @@ public class MapListView : IActionEventHandler
     // The unloaded maps before the search and filters, for the "N of M" line
     private int _unloadedTotal;
 
-    private List<MapWrapper> BuildFilteredEntries(MapContentLoadState loadType)
+    private List<MapWrapper> BuildFilteredEntries(MapListType loadType)
     {
         var filteredEntries = new List<MapWrapper>();
         var unloadedTotal = 0;
@@ -711,10 +728,10 @@ public class MapListView : IActionEventHandler
         {
             var wrapper = entry.Value;
 
-            var isLoaded = wrapper.MapContainer != null && wrapper.MapContainer.LoadState is MapContentLoadState.Loaded;
-            var isUnloaded = wrapper.MapContainer == null || wrapper.MapContainer.LoadState is MapContentLoadState.Unloaded;
+            var isLoaded = wrapper.MapContainer != null && wrapper.MapContainer.LoadState is MapListType.Loaded;
+            var isUnloaded = wrapper.MapContainer == null || wrapper.MapContainer.LoadState is MapListType.Unloaded;
 
-            if (loadType is MapContentLoadState.Loaded)
+            if (loadType is MapListType.Loaded)
             {
                 // A loaded map is never hidden by the search or a filter, so it can't drop out of sight while open
                 if (isLoaded)
@@ -734,7 +751,7 @@ public class MapListView : IActionEventHandler
             filteredEntries.Add(wrapper);
         }
 
-        if (loadType is MapContentLoadState.Unloaded)
+        if (loadType is MapListType.Unloaded)
             _unloadedTotal = unloadedTotal;
 
         // In ID order, whatever order the files were found in

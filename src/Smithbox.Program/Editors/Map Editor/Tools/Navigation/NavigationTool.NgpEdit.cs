@@ -251,7 +251,7 @@ public partial class NavigationTool
         // Copies whose mesh is no longer the bank's (an undo or redo) or whose map went
         if (NgpVertexCopies.Count > 0)
         {
-            var data = NgpVertexMap != null && NgpVertexMap.LoadState == MapContentLoadState.Loaded ? Ngp.GetMap(NgpVertexMap) : null;
+            var data = NgpVertexMap != null && NgpVertexMap.LoadState == MapListType.Loaded ? Ngp.GetMap(NgpVertexMap) : null;
 
             foreach (var mesh in NgpVertexCopies.Keys.ToList())
             {

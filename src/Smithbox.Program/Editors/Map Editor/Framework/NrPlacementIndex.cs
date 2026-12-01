@@ -88,7 +88,7 @@ public class NrPlacementIndex
         {
             var map = wrapper?.MapContainer;
 
-            if (map is { LoadState: MapContentLoadState.Loaded })
+            if (map is { LoadState: MapListType.Loaded })
             {
                 foreach (var ent in map.Objects)
                 {

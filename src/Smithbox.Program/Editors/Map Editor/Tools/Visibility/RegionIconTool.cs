@@ -65,7 +65,7 @@ public class RegionIconTool
         {
             var map = wrapper.MapContainer;
 
-            if (map == null || map.LoadState is not MapContentLoadState.Loaded)
+            if (map == null || map.LoadState is not MapListType.Loaded)
                 continue;
 
             foreach (var entity in map.Objects)
@@ -133,7 +133,7 @@ public class RegionIconTool
         {
             var map = wrapper.MapContainer;
 
-            if (map == null || map.LoadState is not MapContentLoadState.Loaded)
+            if (map == null || map.LoadState is not MapListType.Loaded)
                 continue;
 
             // A map is drawn in the scene of the view that loaded it

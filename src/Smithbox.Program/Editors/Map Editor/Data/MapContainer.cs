@@ -48,7 +48,7 @@ public class MapContainer : ObjectContainer
     // can be byte perfect
     private readonly Dictionary<string, IMsbModel> LoadedModels;
 
-    public MapContentLoadState LoadState = MapContentLoadState.Unloaded;
+    public MapListType LoadState = MapListType.Unloaded;
 
     [XmlIgnore]
     public List<Entity> BTLParents;

@@ -2,6 +2,7 @@
 using SoulsFormats.KF4;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
+using StudioCore.Editors.MapEditor;
 using StudioCore.Editors.MetadataEditor;
 using StudioCore.Keybinds;
 using StudioCore.Utilities;
@@ -137,6 +138,9 @@ public class ModelContainerList
     {
         ImGui.BeginChild($"framedListFilter_modelEditor_SourceList", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
+        ModelSourceGearMenu();
+        ImGui.SameLine();
+
         EditorFilters.DisplaySearchbar("modelEditor_SourceList", ref ContainerListFilter, ref ExactContainerListFilter);
 
         // Filters as you type, like the other lists, and when the options the filter uses change
@@ -154,20 +158,6 @@ public class ModelContainerList
 
         // edge: / grass: list only the containers with those files
         var command = ParseSidecarCommand(ContainerListFilter, out var commandRest);
-
-        ImGui.SameLine();
-
-        // Load Mode
-        var loadMode = LOC.Get("MODEL_SourceList_Toggle_Load_Mode_Select");
-        if (CFG.Current.ModelEditor.ModelEditor_ModelSourceList_RequireDoubleClick)
-            loadMode = LOC.Get("MODEL_SourceList_Toggle_Load_Mode_Double_Click");
-
-        ImGui.AlignTextToFramePadding();
-        if (ImGui.Button($"{Icons.Bars}"))
-        {
-            CFG.Current.ModelEditor.ModelEditor_ModelSourceList_RequireDoubleClick = !CFG.Current.ModelEditor.ModelEditor_ModelSourceList_RequireDoubleClick;
-        }
-        GUI.Tooltip(LOC.Get("MODEL_SourceList_Toggle_Load_Mode_TT", loadMode));
 
         ImGui.EndChild();
 
@@ -259,6 +249,44 @@ public class ModelContainerList
         }
 
         CachedSearchMatches[CurrentTab] = matches;
+    }
+
+    private void ModelSourceGearMenu()
+    {
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
+        {
+            ImGui.OpenPopup("modelSourceGearMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"modelSourceGearMenu"))
+        {
+            // Load Style
+            if(ImGui.BeginMenu($"{LOC.Get("MODEL_SourceList_Toggle_Load_Mode")}##loadStyleMenu"))
+            {
+                var onSelect = CFG.Current.ModelEditor.ModelEditor_ModelSourceList_RequireDoubleClick == false;
+                var onDoubleClick = CFG.Current.ModelEditor.ModelEditor_ModelSourceList_RequireDoubleClick == true;
+
+                // Load on Select
+                ImGui.Checkbox($"{LOC.Get("MODEL_SourceList_Toggle_Load_Mode_Select")}", ref onSelect);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ModelEditor.ModelEditor_ModelSourceList_RequireDoubleClick = false;
+                }
+                GUI.Tooltip($"{LOC.Get("MODEL_SourceList_Toggle_Load_Mode_Select_TT")}");
+
+                // Load on Double-Click
+                ImGui.Checkbox($"{LOC.Get("MODEL_SourceList_Toggle_Load_Mode_Double_Click")}", ref onDoubleClick);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ModelEditor.ModelEditor_ModelSourceList_RequireDoubleClick = true;
+                }
+                GUI.Tooltip($"{LOC.Get("MODEL_SourceList_Toggle_Load_Mode_Double_Click_TT")}");
+
+                ImGui.EndMenu();
+            }
+
+            ImGui.EndPopup();
+        }
     }
 
     /// <summary>

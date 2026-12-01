@@ -214,7 +214,7 @@ public class BasicFilters
 
         if (ticked)
         {
-            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Viewport_Filter_ON_Text_Color);
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Default_Text_Color);
         }
         else
         {

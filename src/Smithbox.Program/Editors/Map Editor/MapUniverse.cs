@@ -134,7 +134,7 @@ public class MapUniverse : IUniverse
             return true;
         }
 
-        if (View.Selection.GetMapContainerFromMapID(mapid) is { LoadState: MapContentLoadState.Loaded })
+        if (View.Selection.GetMapContainerFromMapID(mapid) is { LoadState: MapListType.Loaded })
         {
             Smithbox.LogError(this, LOC.Get("MAP_Universe_Log_Map_Already_Loaded", mapid));
             return false;
@@ -188,7 +188,7 @@ public class MapUniverse : IUniverse
         var existingMap = View.Selection.GetMapContainerFromMapID(mapid);
 
         if (existingMap != null &&
-            existingMap.LoadState is MapContentLoadState.Loaded)
+            existingMap.LoadState is MapListType.Loaded)
         {
             Smithbox.LogError(this, LOC.Get("MAP_Universe_Log_Map_Already_Loaded", mapid));
             return false;
@@ -310,7 +310,7 @@ public class MapUniverse : IUniverse
                 }
 
                 Project.Handler.MapData.PrimaryBank.Maps[fileEntry].MapContainer = newMap;
-                newMap.LoadState = MapContentLoadState.Loaded;
+                newMap.LoadState = MapListType.Loaded;
 
                 if (Smithbox.Instance.CurrentBackend is RenderingBackend.Vulkan && CFG.Current.Viewport.Viewport_Enable_Rendering)
                 {
@@ -494,7 +494,7 @@ public class MapUniverse : IUniverse
 
     private bool IsStillLoaded(MapContainer map)
     {
-        return map.LoadState is MapContentLoadState.Loaded && View.Selection.GetMapContainerFromMapID(map.Name) == map;
+        return map.LoadState is MapListType.Loaded && View.Selection.GetMapContainerFromMapID(map.Name) == map;
     }
 
     /// <summary>
@@ -718,7 +718,7 @@ public class MapUniverse : IUniverse
                     View.SessionPreviewTool.OnMapUnloaded(wrapper.MapContainer);
                     View.SmallBasePlacement.OnMapUnloaded(wrapper.MapContainer);
 
-                    wrapper.MapContainer.LoadState = MapContentLoadState.Unloaded;
+                    wrapper.MapContainer.LoadState = MapListType.Unloaded;
                     wrapper.MapContainer.Unload();
                     wrapper.MapContainer.Clear();
                     wrapper.MapContainer = null;

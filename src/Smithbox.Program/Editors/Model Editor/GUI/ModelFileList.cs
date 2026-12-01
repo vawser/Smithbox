@@ -34,14 +34,41 @@ public class ModelFileList
             LOC.Get("MODEL_FileList_Header"),
             LOC.Get("MODEL_FileList_Header_TT"));
 
-        EditorFilters.DisplayFramedListFilter("modelEditor_fileList",
-            ref FileListFilter, ref ExactFileListFilter);
+        DisplayHeader();
 
         ImGui.BeginChild($"FileSection", new Vector2(0, 0), ImGuiChildFlags.Borders);
 
         DisplayModelSelectionList();
 
         ImGui.EndChild();
+    }
+
+
+    public void DisplayHeader()
+    {
+        ImGui.BeginChild($"framedListFilter_modelEditor_fileList", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+
+        ModelFileGearMenu();
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar("modelEditor_fileList", ref FileListFilter, ref ExactFileListFilter);
+
+        ImGui.EndChild();
+    }
+
+    private void ModelFileGearMenu()
+    {
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
+        {
+            ImGui.OpenPopup("modelFileGearMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"modelFileGearMenu"))
+        {
+            ImGui.Text(LOC.Get("MODEL_FileList_GearMenu_None"));
+
+            ImGui.EndPopup();
+        }
     }
 
     /// <summary>

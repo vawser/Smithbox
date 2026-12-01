@@ -107,7 +107,7 @@ public class MsbQueryRunner
     /// </summary>
     public bool IsLoadedHere(MapContainer map)
     {
-        return map is { LoadState: MapContentLoadState.Loaded } && (map.OwnerView == null || map.OwnerView == View);
+        return map is { LoadState: MapListType.Loaded } && (map.OwnerView == null || map.OwnerView == View);
     }
 
     /// <summary>

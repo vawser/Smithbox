@@ -46,7 +46,7 @@ public class ConnectionsTool
 
         var map = View.Selection.SelectedMapContainer;
 
-        if (map == null || map.LoadState is not MapContentLoadState.Loaded)
+        if (map == null || map.LoadState is not MapListType.Loaded)
         {
             GUI.Spacer();
             GUI.WrappedText(LOC.Get("MAP_Connections_No_Map"));
@@ -172,7 +172,7 @@ public class ConnectionsTool
             if (ImGui.TreeNodeEx($"{title}##connIn_{source}", ImGuiTreeNodeFlags.SpanAvailWidth))
             {
                 var sourceMap = View.Selection.GetMapContainerFromMapID(source);
-                var loaded = sourceMap is { LoadState: MapContentLoadState.Loaded };
+                var loaded = sourceMap is { LoadState: MapListType.Loaded };
 
                 if (!loaded)
                 {
@@ -212,7 +212,7 @@ public class ConnectionsTool
     {
         var targetMap = View.Selection.GetMapContainerFromMapID(target);
 
-        if (targetMap is { LoadState: MapContentLoadState.Loaded })
+        if (targetMap is { LoadState: MapListType.Loaded })
         {
             return ConnectCollisions.ConnectsIn(targetMap)
                 .Count(e => string.Equals(ConnectCollisions.TargetName(((MSBE.Part.ConnectCollision)e.WrappedObject).MapID), mapName, StringComparison.OrdinalIgnoreCase));
@@ -321,7 +321,7 @@ public class ConnectionsTool
 
         foreach (var wrapper in Project.Handler.MapData.PrimaryBank.Maps.Values)
         {
-            if (wrapper.MapContainer is { LoadState: MapContentLoadState.Loaded } container)
+            if (wrapper.MapContainer is { LoadState: MapListType.Loaded } container)
                 loaded[wrapper.Name] = container;
         }
 
@@ -340,7 +340,7 @@ public class ConnectionsTool
 
     private void LoadMap(string mapName)
     {
-        if (View.Selection.GetMapContainerFromMapID(mapName) is { LoadState: MapContentLoadState.Loaded })
+        if (View.Selection.GetMapContainerFromMapID(mapName) is { LoadState: MapListType.Loaded })
             return;
 
         if (Project.Locator?.MapFiles?.Entries?.Any(e => string.Equals(e.Filename, mapName, StringComparison.OrdinalIgnoreCase)) != true)

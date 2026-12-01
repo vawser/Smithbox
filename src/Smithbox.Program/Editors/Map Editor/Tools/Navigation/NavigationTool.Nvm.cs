@@ -1178,7 +1178,7 @@ public partial class NavigationTool
     /// </summary>
     private bool HandleNvmViewportInput(Ray ray, bool canInteract)
     {
-        if (NvmContainer != null && NvmContainer.LoadState != MapContentLoadState.Loaded)
+        if (NvmContainer != null && NvmContainer.LoadState != MapListType.Loaded)
         {
             NvmStroke.Clear();
             ClearNvmOverlay();

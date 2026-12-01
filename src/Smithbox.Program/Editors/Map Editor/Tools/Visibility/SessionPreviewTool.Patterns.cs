@@ -38,7 +38,7 @@ public partial class SessionPreviewTool
 
         var loadedBases = Project.Handler.MapData.PrimaryBank.Maps
             .Select(e => e.Value?.MapContainer)
-            .Where(m => m is { LoadState: MapContentLoadState.Loaded } && NrPatternSites.OfBase(Project, m.Name).Count > 0)
+            .Where(m => m is { LoadState: MapListType.Loaded } && NrPatternSites.OfBase(Project, m.Name).Count > 0)
             .Select(m => m.Name)
             .OrderBy(n => n)
             .ToList();
@@ -220,7 +220,7 @@ public partial class SessionPreviewTool
         {
             var map = entry.Value?.MapContainer;
 
-            if (map is not { LoadState: MapContentLoadState.Loaded })
+            if (map is not { LoadState: MapListType.Loaded })
                 continue;
 
             foreach (var obj in map.Objects)

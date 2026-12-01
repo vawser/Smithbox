@@ -1,4 +1,5 @@
 ﻿using Hexa.NET.ImGui;
+using Org.BouncyCastle.Crypto;
 using SoulsFormats;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MapEditor;
@@ -96,15 +97,90 @@ public class ModelContentsView : IActionEventHandler
     {
         ImGui.BeginChild($"framedListFilter_modelEditor_ContentTree", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
+        ModelContentsGearMenu();
+        ImGui.SameLine();
+
         EditorFilters.DisplaySearchbar("modelEditor_ContentTree",
             ref ContentTreeFilter, ref ExactContentTreeFilter);
 
+        ImGui.SameLine();
+        ModelContentsQuickAction();
+
+        ImGui.EndChild();
+    }
+
+    private void ModelContentsGearMenu()
+    {
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
+        {
+            ImGui.OpenPopup("modelContentsGearMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"modelContentsGearMenu"))
+        {
+            var wrapper = View.Selection.SelectedModelWrapper;
+
+            ImGui.BeginDisabled(wrapper?.Container == null);
+            // Show All
+            if (ImGui.MenuItem($"{LOC.Get("MODEL_Contents_Toggle_Show_All")}##showAllAction"))
+            {
+                if (wrapper != null && wrapper.Container != null)
+                {
+                    foreach (var entry in wrapper.Container.Objects)
+                    {
+                        entry.EditorVisible = true;
+                    }
+                }
+            }
+            GUI.Tooltip(LOC.Get("MODEL_Contents_Toggle_Show_All_TT"));
+
+            // Hide All
+            if (ImGui.MenuItem($"{LOC.Get("MODEL_Contents_Toggle_Hide_All")}##hideAllAction"))
+            {
+                if (wrapper != null && wrapper.Container != null)
+                {
+                    foreach (var entry in wrapper.Container.Objects)
+                    {
+                        entry.EditorVisible = false;
+                    }
+                }
+            }
+            GUI.Tooltip(LOC.Get("MODEL_Contents_Toggle_Hide_All_TT"));
+
+            // Refresh Viewport
+            if (ImGui.MenuItem($"{LOC.Get("MODEL_Contents_Refresh_Viewport")}##refreshAction"))
+            {
+                View.RefreshViewportFromEdits();
+            }
+            GUI.Tooltip(LOC.Get("MODEL_Editor_Viewport_Refresh_TT"));
+            ImGui.EndDisabled();
+
+            ImGui.Separator();
+
+            // Model Contents List
+            if(ImGui.BeginMenu($"{LOC.Get("MODEL_Contents_Model_Contents_List_Menu")}##modelContentsListMenu"))
+            {
+                // Open Tree Nodes Automatically
+                ImGui.Checkbox($"{LOC.Get("MODEL_Contents_OpenTreeNodes")}##toggleTreeNodeOpen", ref CFG.Current.ModelEditor.ModelEditor_Contents_Auto_Open_Tree);
+                GUI.Tooltip(LOC.Get("MODEL_Contents_OpenTreeNodes_TT"));
+
+                // Display Node Hierarchy
+                ImGui.Checkbox($"{LOC.Get("MODEL_Contents_Display_Node_Hierarchy")}##toggleNodeHierarchy", ref CFG.Current.ModelEditor.ModelEditor_Contents_Node_Hierarchy);
+                GUI.Tooltip(LOC.Get("MODEL_Contents_Node_Hierarchy_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            ImGui.EndPopup();
+        }
+    }
+
+    private void ModelContentsQuickAction()
+    {
         var wrapper = View.Selection.SelectedModelWrapper;
 
-        ImGui.SameLine();
-
+        ImGui.BeginDisabled(wrapper?.Container == null);
         // Show All
-        ImGui.SameLine();
         if (ImGui.Button($"{Icons.Eye}", DPI.IconButtonSize))
         {
             if (wrapper != null && wrapper.Container != null)
@@ -115,10 +191,11 @@ public class ModelContentsView : IActionEventHandler
                 }
             }
         }
-        GUI.Tooltip(LOC.Get("MODEL_Contents_Toggle_Show_All_TT"));
+        GUI.Tooltip(LOC.Get("MAP_Contents_Show_All_Action_TT"));
+
+        ImGui.SameLine();
 
         // Hide All
-        ImGui.SameLine();
         if (ImGui.Button($"{Icons.EyeSlash}", DPI.IconButtonSize))
         {
             if (wrapper != null && wrapper.Container != null)
@@ -129,49 +206,17 @@ public class ModelContentsView : IActionEventHandler
                 }
             }
         }
-        GUI.Tooltip(LOC.Get("MODEL_Contents_Toggle_Hide_All_TT"));
+        GUI.Tooltip(LOC.Get("MAP_Contents_Hide_All_Action_TT"));
 
-
-        // Auto-Open Tree
-        ImGui.SameLine();
-        if (ImGui.Button($"{Icons.Tree}##toggleAutoOpen"))
-        {
-            CFG.Current.ModelEditor.ModelEditor_Contents_Auto_Open_Tree = !CFG.Current.ModelEditor.ModelEditor_Contents_Auto_Open_Tree;
-        }
-
-        var autoTreeMode = LOC.Get("MODEL_Contents_TreeState_Open");
-        if (CFG.Current.ModelEditor.ModelEditor_Contents_Auto_Open_Tree)
-            autoTreeMode = LOC.Get("MODEL_Contents_TreeState_Closed");
-
-        GUI.Tooltip(LOC.Get("MODEL_Contents_TreeState_TT", autoTreeMode));
-
-        // Node Hierarchy
-        ImGui.SameLine();
-        if (ImGui.Button($"{Icons.Sitemap}##toggleNodeHierarchy"))
-        {
-            CFG.Current.ModelEditor.ModelEditor_Contents_Node_Hierarchy = !CFG.Current.ModelEditor.ModelEditor_Contents_Node_Hierarchy;
-        }
-
-        var hierarchyMode = CFG.Current.ModelEditor.ModelEditor_Contents_Node_Hierarchy
-            ? LOC.Get("MODEL_Contents_Node_Hierarchy_On")
-            : LOC.Get("MODEL_Contents_Node_Hierarchy_Off");
-
-        GUI.Tooltip(LOC.Get("MODEL_Contents_Node_Hierarchy_TT", hierarchyMode));
-
-        // Refresh Viewport: spins while a preview of the edits is on its way
         ImGui.SameLine();
 
-        var isPreviewPending = wrapper?.Container?.IsPreviewPending ?? false;
-
-        ImGui.BeginDisabled(wrapper?.Container == null);
-        if (ImGui.Button($"{(isPreviewPending ? Icons.Spinner : Icons.Refresh)}##refreshViewportFromEdits"))
+        // Refresh
+        if (ImGui.Button($"{Icons.Refresh}", DPI.IconButtonSize))
         {
             View.RefreshViewportFromEdits();
         }
+        GUI.Tooltip(LOC.Get("MAP_Contents_Show_All_Action_TT"));
         ImGui.EndDisabled();
-        GUI.Tooltip(LOC.Get("MODEL_Editor_Viewport_Refresh_TT"));
-
-        ImGui.EndChild();
     }
 
     public bool CanDisplayModelObject(ModelContainer container, ModelEntity entity)

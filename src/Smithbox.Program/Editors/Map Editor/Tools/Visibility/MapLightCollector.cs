@@ -62,7 +62,7 @@ public class MapLightCollector
 
         var maps = View.Project.Handler.MapData.PrimaryBank.Maps.Values
             .Select(w => w.MapContainer)
-            .Where(m => m != null && m.LoadState == MapContentLoadState.Loaded)
+            .Where(m => m != null && m.LoadState == MapListType.Loaded)
             .ToHashSet();
 
         foreach (var stale in MapLights.Keys.Where(m => !maps.Contains(m)).ToList())

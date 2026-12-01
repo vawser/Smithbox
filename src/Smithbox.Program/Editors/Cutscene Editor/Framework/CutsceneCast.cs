@@ -103,7 +103,7 @@ public static class CutsceneCast
     public static List<IMsbPart> Parts(ProjectEntry project, string map)
     {
         var entry = project.Handler.MapData?.PrimaryBank?.Maps?.FirstOrDefault(e => e.Key.Filename.Equals(map, StringComparison.OrdinalIgnoreCase));
-        if (entry?.Value?.MapContainer is { LoadState: MapContentLoadState.Loaded } container)
+        if (entry?.Value?.MapContainer is { LoadState: MapListType.Loaded } container)
         {
             // Read off the main thread too (the cut is built on a worker): a list changed under it is read from the file
             try

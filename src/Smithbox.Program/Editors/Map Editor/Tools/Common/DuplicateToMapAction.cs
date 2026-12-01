@@ -285,7 +285,7 @@ public class DuplicateToMapAction
     public void PasteInto(MapContainer map)
     {
         // Nothing to paste: no empty undo step, and the selection is left alone
-        if (!HasCopiedObjects || map == null || map.LoadState is not MapContentLoadState.Loaded)
+        if (!HasCopiedObjects || map == null || map.LoadState is not MapListType.Loaded)
             return;
 
         var view = map.OwnerView ?? View;
@@ -315,7 +315,7 @@ public class DuplicateToMapAction
         {
             var map = group.Key != null ? View.Selection.GetMapContainerFromMapID(group.Key) : null;
 
-            if (map == null || map.LoadState is not MapContentLoadState.Loaded)
+            if (map == null || map.LoadState is not MapListType.Loaded)
             {
                 skipped += group.Count();
                 continue;
@@ -464,7 +464,7 @@ public class DuplicateToMapAction
             // Every loaded map, by ID
             var maps = Project.Handler.MapData.PrimaryBank.Maps.Values
                 .Select(e => e.MapContainer)
-                .Where(e => e != null && e.LoadState is MapContentLoadState.Loaded)
+                .Where(e => e != null && e.LoadState is MapListType.Loaded)
                 .OrderBy(e => e.Name)
                 .ToList();
 
@@ -486,7 +486,7 @@ public class DuplicateToMapAction
     /// </summary>
     public void OnPasteIntoMapContext(MapContainer map)
     {
-        if (!HasCopiedObjects || map == null || map.LoadState is not MapContentLoadState.Loaded)
+        if (!HasCopiedObjects || map == null || map.LoadState is not MapListType.Loaded)
             return;
 
         if (ImGui.Selectable($"{LOC.Get("MAP_Clipboard_Paste_Here", MapHistory.NameObjects(StoredSelection))}##clipboardPasteHere_{map.Name}"))
@@ -500,7 +500,7 @@ public class DuplicateToMapAction
     {
         var sources = CopiedSourceMaps;
 
-        var loaded = sources.Count(e => View.Selection.GetMapContainerFromMapID(e) is { LoadState: MapContentLoadState.Loaded });
+        var loaded = sources.Count(e => View.Selection.GetMapContainerFromMapID(e) is { LoadState: MapListType.Loaded });
 
         var label = sources.Count == 1
             ? LOC.Get("MAP_Clipboard_Paste_Source_One", sources[0])

@@ -348,7 +348,7 @@ public class CutsceneActorsTool : IDisposable
     private MapContainer? LoadedInMapEditor(string? mapId)
     {
         var entry = Project.Handler.MapData?.PrimaryBank?.Maps?.FirstOrDefault(e => e.Key.Filename.Equals(mapId, StringComparison.OrdinalIgnoreCase));
-        return entry?.Value?.MapContainer is { LoadState: MapContentLoadState.Loaded } container ? container : null;
+        return entry?.Value?.MapContainer is { LoadState: MapListType.Loaded } container ? container : null;
     }
 
     private static bool IsEnemyKind(object part) => part.GetType().Name is "Enemy" or "DummyEnemy";

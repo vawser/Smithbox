@@ -493,7 +493,7 @@ public partial class NavigationTool
         if (IsNgpMode)
             return HandleNgpViewportInput(ray, canInteract);
 
-        if (OverlayContainer != null && OverlayContainer.LoadState != MapContentLoadState.Loaded)
+        if (OverlayContainer != null && OverlayContainer.LoadState != MapListType.Loaded)
         {
             Stroke.Clear();
             StrokeOrder.Clear();

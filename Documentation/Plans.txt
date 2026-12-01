@@ -19,6 +19,10 @@
 - Snap to Mesh tool: add mode switch between targeting FLVER or collision meshes for position plant
 - Add different light marker types back for Editor mode
 
+- Map List:
+    - Add Pinned list
+    - Add Pin, Unpin and Clear actions
+
 - Map Additional Views:
     - Make Map Data its own window like Map Information, instead of taking over the viewport
     - Split World Map and Map Information window into two windows
@@ -36,8 +40,6 @@
 - Map Content List: right-click on Part selection -> option to Assign Part Names (fills in all currently filled part names with the user's entry) - Allows for easy collision part switching
 
 - Tool: Light Shell -> create light shell of arbitary size
-
-- Shortcuts to toggle Map-Piece / Asset / Region / Light / Collison / Navmesh visibility (Shift+Num<x>)
 
 - Bugs:
     - creating a new map object via Model Browser isn't detected as an addition when saving

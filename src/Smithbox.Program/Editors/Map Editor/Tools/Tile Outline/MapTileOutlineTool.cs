@@ -111,7 +111,7 @@ public class MapTileOutlineTool
         {
             var map = wrapper.MapContainer;
 
-            if (map == null || map.LoadState is not MapContentLoadState.Loaded || map.RootObject == null)
+            if (map == null || map.LoadState is not MapListType.Loaded || map.RootObject == null)
                 continue;
 
             // A map is drawn in the scene of the view that loaded it

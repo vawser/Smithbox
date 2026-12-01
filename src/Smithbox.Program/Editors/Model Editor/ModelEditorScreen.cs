@@ -313,6 +313,15 @@ public class ModelEditorScreen : EditorScreen
         }
     }
 
+    public void FilterButtonBar()
+    {
+        var activeView = ViewHandler.ActiveView;
+
+        if (activeView == null)
+            return;
+
+        activeView?.ViewportFilters.DisplayButtonBar();
+    }
     public void OptionsMenu()
     {
         // Otpions

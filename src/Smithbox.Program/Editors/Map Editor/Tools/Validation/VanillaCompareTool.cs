@@ -61,7 +61,7 @@ public class VanillaCompareTool
         GUI.Spacer();
         GUI.SimpleHeader(LOC.Get("MAP_Vanilla_Tool_Results_Header", ComparedMap.Name), LOC.Get("MAP_Vanilla_Tool_Results_Header_TT"));
 
-        if (ComparedMap.LoadState is not MapContentLoadState.Loaded)
+        if (ComparedMap.LoadState is not MapListType.Loaded)
         {
             GUI.WrappedText(LOC.Get("MAP_Vanilla_Tool_Unloaded"));
             return;

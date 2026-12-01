@@ -1,52 +1,52 @@
 {
   "Entries": [
     {
-      "Key": "MODEL_Properties_Toggle_Community_Names_Internal",
+      "Key": "MODEL_Properties_List_Menu",
+      "Text": "Properties List"
+    },
+    {
+      "Key": "MODEL_Properties_List_Name_Display_Menu",
+      "Text": "Name Display"
+    },
+    {
+      "Key": "MODEL_Properties_Name_Display_Internal",
       "Text": "Internal"
     },
     {
-      "Key": "MODEL_Properties_Toggle_Community_Names_Community",
+      "Key": "MODEL_Properties_Name_Display_Internal_TT",
+      "Text": "If enabled, internal names are used for the field naming."
+    },
+    {
+      "Key": "MODEL_Properties_Name_Display_Community",
       "Text": "Community"
     },
     {
-      "Key": "MODEL_Properties_Toggle_Community_Names_TT",
-      "Text": "Toggle field names between internal and community names.\n\nCurrent Mode:\n{0}"
+      "Key": "MODEL_Properties_Name_Display_Community_TT",
+      "Text": "If enabled, community names are used for the field naming."
     },
     {
-      "Key": "MODEL_Properties_Toggle_Type_Col_Hide",
-      "Text": "Hide Type Column"
-    },
-    {
-      "Key": "MODEL_Properties_Toggle_Type_Col_Show",
-      "Text": "Show Type Column"
-    },
-    {
-      "Key": "MODEL_PropertyView_TreeState_Open",
-      "Text": "Tree nodes open automatically."
-    },
-    {
-      "Key": "MODEL_PropertyView_TreeState_Closed",
-      "Text": "Tree nodes must be opened manually."
-    },
-    {
-      "Key": "MODEL_PropertyView_TreeState_TT",
-      "Text": "Toggle whether tree nodes open automatically.\n\nCurrent Mode:\n{0}"
+      "Key": "MODEL_Properties_Toggle_Type_Col",
+      "Text": "Display Type Column"
     },
     {
       "Key": "MODEL_Properties_Toggle_Type_Col_TT",
-      "Text": "Toggle the Type column.\n\nCurrent Mode:\n{0}"
+      "Text": "If enabled, the field type column is displayed."
     },
     {
-      "Key": "MODEL_PropertyView_Mesh_Data_Toggle_Hide",
-      "Text": "Hide Mesh Fields"
+      "Key": "MODEL_PropertyView_TreeState_Open",
+      "Text": "Tree Nodes Open Automatically"
     },
     {
-      "Key": "MODEL_PropertyView_Mesh_Data_Toggle_Show",
-      "Text": "Show Mesh Fields"
+      "Key": "MODEL_PropertyView_TreeState_Open_TT",
+      "Text": "Toggle whether tree nodes open automatically."
+    },
+    {
+      "Key": "MODEL_PropertyView_Mesh_Data_Toggle",
+      "Text": "Display Mesh Fields"
     },
     {
       "Key": "MODEL_PropertyView_Mesh_Data_Toggle_TT",
-      "Text": "Toggle fields tagged as 'mesh data'.\n\nCurrent Mode:\n{0}"
+      "Text": "If enabled, fields relating to mesh data are displayed."
     },
     {
       "Key": "MODEL_Properties_Multi_Edit",

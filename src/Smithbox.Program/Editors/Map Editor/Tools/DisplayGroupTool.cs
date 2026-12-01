@@ -1033,7 +1033,7 @@ public class DisplayGroupTool
         var targetName = ConnectCollisions.TargetName(connect.MapID);
         var target = targetName != null ? View.Selection.GetMapContainerFromMapID(targetName) : null;
 
-        if (target == null || target.LoadState is not MapContentLoadState.Loaded)
+        if (target == null || target.LoadState is not MapListType.Loaded)
         {
             Smithbox.LogWarning<DisplayGroupTool>(LOC.Get("MAP_DisplayGroups_Warning_Connect_Target_Not_Loaded", targetName ?? "-"));
             return;
@@ -1064,9 +1064,9 @@ public class DisplayGroupTool
 
         // Gone: deleted, or a map unloaded
         if (_connectView.WrappedObject is not MSBE.Part.ConnectCollision connect
-            || _connectView.Container is not MapContainer { LoadState: MapContentLoadState.Loaded } map
+            || _connectView.Container is not MapContainer { LoadState: MapListType.Loaded } map
             || !map.Objects.Contains(_connectView)
-            || _connectViewTarget.LoadState is not MapContentLoadState.Loaded)
+            || _connectViewTarget.LoadState is not MapListType.Loaded)
         {
             ClearConnectView();
             return;

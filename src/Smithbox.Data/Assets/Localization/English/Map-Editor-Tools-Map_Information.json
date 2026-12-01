@@ -3,6 +3,8 @@
     { "Key": "MAP_MapInfo_Window_Title", "Text": "Map Information" },
     { "Key": "MAP_MapInfo_Open_TT", "Text": "Show or hide the Map Information window: the world map with the map tiles over it, and the Map Information Editor. It docks like the other Map Editor windows, for example next to the viewport.\nShortcut: {0}" },
 
+    { "Key": "MAP_MapInfo_Mode", "Text": "Mode" },
+    
     { "Key": "MAP_MapInfo_Mode_World_Map", "Text": "World Map" },
     { "Key": "MAP_MapInfo_Mode_World_Map_TT", "Text": "Show the world map with the map tiles over it. Right-click the map to pick the maps there, and load them from the side panel." },
     { "Key": "MAP_MapInfo_Mode_Editor", "Text": "Map Information Editor" },

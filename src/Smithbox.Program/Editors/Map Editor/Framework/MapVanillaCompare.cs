@@ -157,14 +157,14 @@ public class MapVanillaCompare
 
     private MapState GetState(MapContainer map)
     {
-        if (map == null || map.LoadState is not MapContentLoadState.Loaded)
+        if (map == null || map.LoadState is not MapListType.Loaded)
             return null;
 
         if (States.TryGetValue(map, out var state))
             return state;
 
         // Maps unloaded since are let go
-        foreach (var stale in States.Keys.Where(m => m.LoadState is not MapContentLoadState.Loaded).ToList())
+        foreach (var stale in States.Keys.Where(m => m.LoadState is not MapListType.Loaded).ToList())
         {
             States.Remove(stale);
         }

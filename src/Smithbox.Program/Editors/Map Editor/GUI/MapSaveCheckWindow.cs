@@ -58,7 +58,7 @@ public class MapSaveCheckWindow
 
     private void CheckAgain()
     {
-        Issues = MapCheck.Run(Project, Maps.Where(m => m?.LoadState is MapContentLoadState.Loaded));
+        Issues = MapCheck.Run(Project, Maps.Where(m => m?.LoadState is MapListType.Loaded));
     }
 
     private bool StopsSave => MapCheck.StopsSave(Issues, CFG.Current.MapEditor.MapEditor_SaveCheck_Stop_On_Warnings);
@@ -203,7 +203,7 @@ public class MapSaveCheckWindow
     private void DisplayRow(MapCheckIssue issue, int index)
     {
         // An object deleted, or a map unloaded, since the check
-        var current = issue.Map.LoadState is MapContentLoadState.Loaded && issue.Map.Objects.Contains(issue.Entity);
+        var current = issue.Map.LoadState is MapListType.Loaded && issue.Map.Objects.Contains(issue.Entity);
 
         ImGui.TableNextRow();
 

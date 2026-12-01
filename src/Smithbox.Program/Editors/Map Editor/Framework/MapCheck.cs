@@ -83,7 +83,7 @@ public static class MapCheck
 
         foreach (var map in maps)
         {
-            if (map == null || map.LoadState is not MapContentLoadState.Loaded)
+            if (map == null || map.LoadState is not MapListType.Loaded)
                 continue;
 
             CheckReferences(map, issues);

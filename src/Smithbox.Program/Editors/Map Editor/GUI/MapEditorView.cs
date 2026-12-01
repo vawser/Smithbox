@@ -549,7 +549,7 @@ public class MapEditorView : IEditorView
         _lastSyncedSelection = first;
 
         if (first?.Container is MapContainer map &&
-            map.LoadState is MapContentLoadState.Loaded &&
+            map.LoadState is MapListType.Loaded &&
             map != Selection.SelectedMapContainer)
         {
             Selection.SelectedMapID = map.Name;

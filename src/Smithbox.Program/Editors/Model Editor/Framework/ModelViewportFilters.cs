@@ -105,6 +105,138 @@ public class ModelViewportFilters
 
             ImGui.EndMenu();
         }
+    }
 
+    private void ViewportFilterButton(string icon, string desc, RenderFilter type)
+    {
+        bool ticked = View.RenderScene.DrawFilter.HasFlag(type);
+
+        if (ticked)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Default_Text_Color);
+        }
+        else
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Viewport_Filter_OFF_Text_Color);
+        }
+
+        if (ImGui.Button(icon, DPI.IconButtonSize))
+        {
+            View.RenderScene.ToggleDrawFilter(type);
+        }
+        ImGui.PopStyleColor();
+
+        GUI.Tooltip(LOC.Get(desc));
+    }
+
+    public void DisplayButtonBar()
+    {
+        // Map Pieces
+        ViewportFilterButton($"{Icons.University}##mapPieceFilter", "MAP_Filters_Map_Pieces_TT", RenderFilter.MapPiece);
+
+        // Assets/Objects
+        if (View.Project.Descriptor.ProjectType is ProjectType.ER
+            or ProjectType.AC6
+            or ProjectType.NR
+            or ProjectType.DB_NT
+            or ProjectType.DB)
+        {
+            ViewportFilterButton($"{Icons.Cubes}##assetFilter", "MAP_Filters_Assets_TT", RenderFilter.Object);
+        }
+        else
+        {
+            ViewportFilterButton($"{Icons.Cubes}##objectFilter", "MAP_Filters_Objects_TT", RenderFilter.Object);
+        }
+
+        // Character
+        ViewportFilterButton($"{Icons.Users}##characterFilter", "MAP_Filters_Characters_TT", RenderFilter.Character);
+
+        if (View.Project.Descriptor.ProjectType is not (ProjectType.DS2 or ProjectType.DS2S))
+        {
+            // Dummy Enemy
+            ViewportFilterButton($"{Icons.Child}##dummyCharacterFilter", "MAP_Filters_Dummy_Enemies_TT", RenderFilter.DummyEnemy);
+
+            // Dummy Assets/Objects
+            if (View.Project.Descriptor.ProjectType is ProjectType.ER
+                or ProjectType.AC6
+                or ProjectType.NR
+                or ProjectType.DB_NT
+                or ProjectType.DB)
+            {
+                ViewportFilterButton($"{Icons.Cube}##dummyAssetFilter", "MAP_Filters_Dummy_Assets_TT", RenderFilter.DummyAsset);
+            }
+            else
+            {
+                ViewportFilterButton($"{Icons.Cube}##dummyObjectFilter", "MAP_Filters_Dummy_Objects_TT", RenderFilter.DummyAsset);
+            }
+        }
+
+        // Region
+        ViewportFilterButton($"{Icons.Diaspora}##regionFilter", "MAP_Filters_Regions_TT", RenderFilter.Region);
+
+        // Light
+        ViewportFilterButton($"{Icons.LightbulbO}##lightFilter", "MAP_Filters_Lights_TT", RenderFilter.Light);
+
+        // Collision
+        ViewportFilterButton($"{Icons.Map}##collisionFilter", "MAP_Filters_Collisions_TT", RenderFilter.Collision);
+
+        // Connect Collision
+        ViewportFilterButton($"{Icons.MapO}##connectCollisionFilter", "MAP_Filters_Connect_Collisions_TT", RenderFilter.ConnectCollision);
+
+        // Object / Asset Collision
+        if (View.Project.Descriptor.ProjectType is ProjectType.ER
+            or ProjectType.AC6
+            or ProjectType.NR
+            or ProjectType.DB_NT
+            or ProjectType.DB)
+        {
+            ViewportFilterButton($"{Icons.SocialHome}##assetCollisionFilter", "MAP_Filters_Asset_Collisions_TT", RenderFilter.ObjectCollision);
+        }
+        else
+        {
+            ViewportFilterButton($"{Icons.SocialHome}##objectCollisionFilter", "MAP_Filters_Object_Collisions_TT", RenderFilter.ObjectCollision);
+        }
+
+        // Grass
+        ViewportFilterButton($"{Icons.GoogleWallet}##grassFilter", "MAP_Filters_Grass_TT", RenderFilter.Grass);
+
+        if (View.Project.Descriptor.ProjectType is ProjectType.SDT)
+        {
+            // Edge Points
+            ViewportFilterButton($"{Icons.Hubzilla}##edgeFilter", "MAP_Filters_Edge_Points_TT", RenderFilter.EdgePoint);
+
+            // Wall
+            ViewportFilterButton($"{Icons.Building}##wallFilter", "MAP_Filters_Walls_TT", RenderFilter.Wall);
+        }
+
+        // Navmesh
+        if (View.NavigationTool.CanUse())
+        {
+            NavmeshFilterButton($"{Icons.Blind}##navFilter", "MAP_Filters_Navmeshes_TT");
+        }
+
+        // Speed Trees
+        ViewportFilterButton($"{Icons.Tree}##speedTreeFilter", "MAP_Filters_Speed_Trees_TT", RenderFilter.SpeedTree);
+
+        if (View.Project.Descriptor.ProjectType is ProjectType.ER)
+        {
+            // Invasion Points
+            ViewportFilterButton($"{Icons.Globe}##invasionPointFilter", "MAP_Filters_Invasion_Points_TT", RenderFilter.AutoInvade);
+
+            // Multi Player Walls
+            ViewportFilterButton($"{Icons.MapMarker}##mfrFilter", "MAP_Filters_Multiplayer_Walls_TT", RenderFilter.MultiPlayerWall);
+        }
+
+        if (View.Project.Descriptor.ProjectType is ProjectType.AC6)
+        {
+            // Mission Area Limits
+            ViewportFilterButton($"{Icons.MapMarker}##missionAreaFilter", "MAP_Filters_Map_Limits_TT", RenderFilter.MapLimit);
+        }
+
+        if (View.FogVolumeBank.CanUse())
+        {
+            // Fog Volumes
+            ViewportFilterButton($"{Icons.Cloud}##fogVolumeFilter", "MAP_Filters_Fog_Volumes_TT", RenderFilter.FogVolume);
+        }
     }
 }

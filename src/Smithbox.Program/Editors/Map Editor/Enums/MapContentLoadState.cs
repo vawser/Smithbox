@@ -2,8 +2,9 @@
 
 namespace StudioCore.Editors.MapEditor;
 
-public enum MapContentLoadState
+public enum MapListType
 {
     [Display(Name = "Unloaded")] Unloaded = 0,
     [Display(Name = "Loaded")] Loaded = 1,
+    [Display(Name = "Pinned")] Pinned = 2,
 }

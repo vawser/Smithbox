@@ -21,6 +21,30 @@
       "Text": "If enabled, properties tagged as padding will be displayed."
     },
     {
+      "Key": "MAP_Properties_GearMenu_Frame",
+      "Text": "Frame"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Frame_TT",
+      "Text": "Frame this map object in the viewport."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Show",
+      "Text": "Show Map Object"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Show_TT",
+      "Text": "Make this map object visible."
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Hide",
+      "Text": "Hide Map Object"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Hide_TT",
+      "Text": "Make this map object invisible."
+    },
+    {
       "Key": "MAP_Properties_GearMenu_Go_to_in_List",
       "Text": "Go to in List"
     },

@@ -76,7 +76,7 @@ public class MapContentView
         _pendingReveal = null;
 
         // The tree shows the active map only
-        if (ent.Container is MapContainer map && map.LoadState is MapContentLoadState.Loaded &&
+        if (ent.Container is MapContainer map && map.LoadState is MapListType.Loaded &&
             map != View.Selection.SelectedMapContainer)
         {
             View.Selection.SelectedMapID = map.Name;
@@ -263,15 +263,19 @@ public class MapContentView
 
         ImGui.BeginChild($"framedListFilter_mapContentTree", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        MapContentGeatMenu();
+        MapContentGearMenu();
         ImGui.SameLine();
 
         View.MapContentFilter.DisplaySearch(map);
 
+        ImGui.SameLine();
+
+        MapContentQuickActions();
+
         ImGui.EndChild();
     }
 
-    private void MapContentGeatMenu()
+    private void MapContentGearMenu()
     {
         var map = View.Selection.SelectedMapContainer;
 
@@ -282,6 +286,22 @@ public class MapContentView
 
         if (ImGui.BeginPopupContextItem($@"mapContentGearMenu"))
         {
+            // Show All
+            if (ImGui.MenuItem($"{LOC.Get("MAP_Contents_Show_All_Action")}##showAllVisAction"))
+            {
+                ToggleEntityVisibility(true);
+            }
+            GUI.Tooltip(LOC.Get("MAP_Contents_Show_All_Action_TT"));
+
+            // Hide All
+            if (ImGui.MenuItem($"{LOC.Get("MAP_Contents_Hide_All_Action")}##hideAllVisAction"))
+            {
+                ToggleEntityVisibility(false);
+            }
+            GUI.Tooltip(LOC.Get("MAP_Contents_Hide_All_Action_TT"));
+
+            ImGui.Separator();
+
             // Contents List
             if (ImGui.BeginMenu($"{LOC.Get("MAP_Contents_Contents_List")}##contentsListMenu"))
             {
@@ -354,28 +374,6 @@ public class MapContentView
                 }
             }
 
-            ImGui.Separator();
-
-            // Visibility
-            if (ImGui.BeginMenu($"{LOC.Get("MAP_Contents_Visibility_Menu")}##visMenu"))
-            {
-                // Show All
-                if (ImGui.MenuItem($"{LOC.Get("MAP_Contents_Show_All_Action")}##showAllVisAction"))
-                {
-                    ToggleEntityVisibility(true);
-                }
-                GUI.Tooltip(LOC.Get("MAP_Contents_Show_All_Action_TT"));
-
-                // Hide All
-                if (ImGui.MenuItem($"{LOC.Get("MAP_Contents_Hide_All_Action")}##hideAllVisAction"))
-                {
-                    ToggleEntityVisibility(false);
-                }
-                GUI.Tooltip(LOC.Get("MAP_Contents_Hide_All_Action_TT"));
-
-                ImGui.EndMenu();
-            }
-
             if (View.Project.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR)
             {
                 // Toggle: Tile Outlines
@@ -387,6 +385,25 @@ public class MapContentView
 
             ImGui.EndPopup();
         }
+    }
+
+    private void MapContentQuickActions()
+    {
+        // Show All
+        if (ImGui.Button($"{Icons.Eye}", DPI.IconButtonSize))
+        {
+            ToggleEntityVisibility(true);
+        }
+        GUI.Tooltip(LOC.Get("MAP_Contents_Show_All_Action_TT"));
+
+        ImGui.SameLine();
+
+        // Hide All
+        if (ImGui.Button($"{Icons.EyeSlash}", DPI.IconButtonSize))
+        {
+            ToggleEntityVisibility(false);
+        }
+        GUI.Tooltip(LOC.Get("MAP_Contents_Hide_All_Action_TT"));
     }
 
     private void ToggleEntityVisibility(bool state)

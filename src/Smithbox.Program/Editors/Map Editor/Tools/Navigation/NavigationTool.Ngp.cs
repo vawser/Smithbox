@@ -1160,7 +1160,7 @@ public partial class NavigationTool
     /// </summary>
     private bool HandleNgpViewportInput(Ray ray, bool canInteract)
     {
-        if (NgpContainer != null && NgpContainer.LoadState != MapContentLoadState.Loaded)
+        if (NgpContainer != null && NgpContainer.LoadState != MapListType.Loaded)
         {
             NgpStroke.Clear();
             ClearNgpOverlay();

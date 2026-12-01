@@ -516,7 +516,7 @@ public class PrefabTool
             return;
         }
 
-        if (ActiveImport.Map.LoadState is not MapContentLoadState.Loaded)
+        if (ActiveImport.Map.LoadState is not MapListType.Loaded)
         {
             Smithbox.LogError<PrefabTool>($"Failed to import prefab {ActiveImport.Name}: the target map was unloaded.");
             EndImport();

@@ -563,7 +563,7 @@ public class MapEditorScreen : EditorScreen
         // map lighting's time of day
         var loadedMaps = activeView.Project.Handler.MapData.PrimaryBank.Maps.Values
             .Select(w => w.MapContainer)
-            .Where(m => m != null && m.LoadState == MapContentLoadState.Loaded)
+            .Where(m => m != null && m.LoadState == MapListType.Loaded)
             .ToList();
 
         // Editor mode draws fullbright and reads no volumes (SceneRenderPipeline), so the table is only rebuilt in Game
@@ -770,7 +770,7 @@ public class MapEditorScreen : EditorScreen
     {
         return Project.Handler.MapData.PrimaryBank.Maps.Values
             .Select(w => w.MapContainer)
-            .Where(m => m != null && m.LoadState is MapContentLoadState.Loaded &&
+            .Where(m => m != null && m.LoadState is MapListType.Loaded &&
                 (CFG.Current.MapEditor.MapEditor_Allow_Unmodified_Save || m.IsDirty(MapFileType.MSB)))
             .ToList();
     }

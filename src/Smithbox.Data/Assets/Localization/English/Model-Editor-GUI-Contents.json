@@ -21,8 +21,16 @@
       "Text": "This FLVER has no built-in collision."
     },
     {
+      "Key": "MODEL_Contents_Toggle_Show_All",
+      "Text": "Show All"
+    },
+    {
       "Key": "MODEL_Contents_Toggle_Show_All_TT",
       "Text": "Show all model objects."
+    },
+    {
+      "Key": "MODEL_Contents_Toggle_Hide_All",
+      "Text": "Hide All"
     },
     {
       "Key": "MODEL_Contents_Toggle_Hide_All_TT",
@@ -53,20 +61,28 @@
       "Text": "Show or hide this model object."
     },
     {
-      "Key": "MODEL_Contents_TreeState_Open",
+      "Key": "MODEL_Contents_Refresh_Viewport",
+      "Text": "Refresh Viewport"
+    },
+    {
+      "Key": "MODEL_Contents_Model_Contents_List_Menu",
+      "Text": "Contents List"
+    },
+    {
+      "Key": "MODEL_Contents_OpenTreeNodes",
+      "Text": "Open Tree Nodes Automatically"
+    },
+    {
+      "Key": "MODEL_Contents_OpenTreeNodes_TT",
       "Text": "Tree nodes open automatically."
     },
     {
-      "Key": "MODEL_Contents_TreeState_Closed",
-      "Text": "Tree nodes must be opened manually."
-    },
-    {
-      "Key": "MODEL_Contents_TreeState_TT",
-      "Text": "Toggle whether tree nodes open automatically.\n\nCurrent Mode:\n{0}"
+      "Key": "MODEL_Contents_Display_Node_Hierarchy",
+      "Text": "Display Node Hierarchy"
     },
     {
       "Key": "MODEL_Contents_Node_Hierarchy_TT",
-      "Text": "Toggle how nodes are listed.\n\nCurrent Mode:\n{0}\n\nIn the hierarchy, drag a bone onto another bone to place it under that bone, or onto the Node header to place it at the top of the skeleton. Drag a dummy onto a bone to attach it to that bone or move it into the bone's space.\nMoved bones and dummies keep their position in the model."
+      "Text": "Toggle how nodes are listed.\n\nIn the hierarchy, drag a bone onto another bone to place it under that bone, or onto the Node header to place it at the top of the skeleton. Drag a dummy onto a bone to attach it to that bone or move it into the bone's space.\nMoved bones and dummies keep their position in the model."
     },
     {
       "Key": "MODEL_Contents_Drop_Into_Own_Child",

@@ -485,7 +485,7 @@ public partial class NavigationTool
     /// </summary>
     private void DropStaleVertexFiles()
     {
-        if (VertexMap != null && VertexMap.LoadState != MapContentLoadState.Loaded)
+        if (VertexMap != null && VertexMap.LoadState != MapListType.Loaded)
         {
             VertexFiles.Clear();
             HiddenNavmeshDrawings.Clear();

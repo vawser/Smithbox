@@ -137,7 +137,7 @@ public class ViewportRenderingTool
             var chosen = CFG.Current.Viewport.Viewport_Map_Lighting_File;
             postMaps = mapView.Project.Handler.MapData.PrimaryBank.Maps.Values
                 .Select(w => w.MapContainer)
-                .Where(m => m != null && m.LoadState == MapContentLoadState.Loaded)
+                .Where(m => m != null && m.LoadState == MapListType.Loaded)
                 .Select(m => (m.Name, postBank.ChooseFile(m.Name, chosen)))
                 .ToList();
         }
@@ -519,7 +519,7 @@ public class ViewportRenderingTool
 
         var maps = view.Project.Handler.MapData.PrimaryBank.Maps.Values
             .Select(w => w.MapContainer)
-            .Where(m => m != null && m.LoadState == MapContentLoadState.Loaded)
+            .Where(m => m != null && m.LoadState == MapListType.Loaded)
             .ToList();
 
         var summaries = maps.Select(m => (Map: m, Summary: view.IrradianceVolumeBank.Summarise(m))).ToList();
@@ -857,7 +857,7 @@ public class ViewportRenderingTool
 
         var maps = view.Project.Handler.MapData.PrimaryBank.Maps.Values
             .Select(w => w.MapContainer)
-            .Where(m => m != null && m.LoadState == MapContentLoadState.Loaded)
+            .Where(m => m != null && m.LoadState == MapListType.Loaded)
             .ToList();
 
         GUI.Spacer();
@@ -924,7 +924,7 @@ public class ViewportRenderingTool
 
         var maps = view.Project.Handler.MapData.PrimaryBank.Maps.Values
             .Select(w => w.MapContainer)
-            .Where(m => m != null && m.LoadState == MapContentLoadState.Loaded)
+            .Where(m => m != null && m.LoadState == MapListType.Loaded)
             .OrderBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
 

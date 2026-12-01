@@ -37,7 +37,7 @@ public class IrradianceVolumeIdTool
     {
         return Project.Handler.MapData.PrimaryBank.Maps.Values
             .Select(w => w.MapContainer)
-            .Where(m => m != null && m.LoadState == MapContentLoadState.Loaded)
+            .Where(m => m != null && m.LoadState == MapListType.Loaded)
             .OrderBy(m => m.Name);
     }
 

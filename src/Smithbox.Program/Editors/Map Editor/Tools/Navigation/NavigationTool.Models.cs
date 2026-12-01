@@ -428,7 +428,7 @@ public partial class NavigationTool
         DrawFrame++;
 
         var map = ModelEditMap ?? OverlayContainer;
-        if (RefreshDrawnNavmeshes && map != null && map.LoadState == MapContentLoadState.Loaded)
+        if (RefreshDrawnNavmeshes && map != null && map.LoadState == MapListType.Loaded)
         {
             RefreshDrawnNavmeshes = false;
             RefreshMapNavmeshDrawing(map);

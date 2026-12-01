@@ -58,7 +58,7 @@ public static class PropInfo_Part_ConnectCollision
 
             var targetMap = view.Selection.GetMapContainerFromMapID(target);
 
-            if (targetMap is { LoadState: MapContentLoadState.Loaded })
+            if (targetMap is { LoadState: MapListType.Loaded })
             {
                 if (GUI.ExplainedButton(LOC.Get("MAP_ConnectCollision_View_From_Here"), LOC.Get("MAP_ConnectCollision_View_From_Here_TT", target), true))
                     view.DisplayGroupTool.ViewFromConnect(ent);
@@ -150,7 +150,7 @@ public static class PropInfo_Part_ConnectCollision
         GUI.Tooltip(LOC.Get("MAP_ConnectCollision_Usage_TT"));
 
         // Connections back, when the target map is loaded
-        if (target != null && view.Selection.GetMapContainerFromMapID(target) is { LoadState: MapContentLoadState.Loaded } loadedTarget)
+        if (target != null && view.Selection.GetMapContainerFromMapID(target) is { LoadState: MapListType.Loaded } loadedTarget)
         {
             var back = ConnectCollisions.ConnectsIn(loadedTarget)
                 .Where(e => string.Equals(ConnectCollisions.TargetName(((MSBE.Part.ConnectCollision)e.WrappedObject).MapID), map.Name, StringComparison.OrdinalIgnoreCase))
