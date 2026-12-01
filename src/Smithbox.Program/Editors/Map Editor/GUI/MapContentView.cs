@@ -285,8 +285,41 @@ public class MapContentView
             // Contents List
             if (ImGui.BeginMenu($"{LOC.Get("MAP_Contents_Contents_List")}##contentsListMenu"))
             {
+                var treeListType_Flat = false;
+                var treeListType_Tree = false;
+
+                if(View.MapContentView.ContentViewType is MapContentViewType.Flat)
+                {
+                    treeListType_Flat = true;
+                }
+                if (View.MapContentView.ContentViewType is MapContentViewType.ObjectType)
+                {
+                    treeListType_Tree = true;
+                }
+
+                ImGui.Checkbox($"{LOC.Get("MAP_Options_ContentDisplay_Action_Flat")}", ref treeListType_Flat);
+                if(ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    View.MapContentView.ContentViewType = MapContentViewType.Flat;
+                }
+                GUI.Tooltip($"{LOC.Get("MAP_Options_ContentDisplay_Action_Flat_TT")}");
+
+                ImGui.Checkbox($"{LOC.Get("MAP_Options_ContentDisplay_Action_Tree")}", ref treeListType_Tree);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    View.MapContentView.ContentViewType = MapContentViewType.ObjectType;
+                }
+                GUI.Tooltip($"{LOC.Get("MAP_Options_ContentDisplay_Action_Tree_TT")}");
+
+                ImGui.Separator();
+
+                // Tree Open Behavior
                 ImGui.Checkbox($"{LOC.Get("MAP_Contents_Tree_Open_Behavior")}", ref CFG.Current.MapEditor.MapEditor_MapContentList_Auto_Open_Tree);
                 GUI.Tooltip($"{LOC.Get("MAP_Contents_TreeState_TT")}");
+
+                // Highlight Changes from Vanilla
+                ImGui.Checkbox($"{LOC.Get("MAP_Vanilla_Highlight")}", ref CFG.Current.MapEditor.MapEditor_Vanilla_Highlight);
+                GUI.Tooltip($"{LOC.Get("MAP_Vanilla_Highlight_TT")}");
 
                 ImGui.EndMenu();
             }
@@ -297,6 +330,28 @@ public class MapContentView
                 DisplayNameOptions();
 
                 ImGui.EndMenu();
+            }
+
+            // Light Maps
+            if (View.LightAtlasBank.CanUse())
+            {
+                // Light Atlases
+                if (ImGui.BeginMenu($"{LOC.Get("MAP_Options_LightAtlas_Header")}##lightAtlasesHeader"))
+                {
+                    // Automatic Adjust
+                    ImGui.Checkbox($"{LOC.Get("MAP_Options_LightAtlas_Automatic_Adjust_Toggle")}", ref CFG.Current.MapEditor.MapEditor_LightAtlas_AutomaticAdjust);
+                    GUI.Tooltip($"{LOC.Get("MAP_Options_LightAtlas_Automatic_Adjust_Toggle_TT")}");
+
+                    // Automatic Add
+                    ImGui.Checkbox($"{LOC.Get("MAP_Options_LightAtlas_Automatic_Add_Toggle")}", ref CFG.Current.MapEditor.MapEditor_LightAtlas_AutomaticAdd);
+                    GUI.Tooltip($"{LOC.Get("MAP_Options_LightAtlas_Automatic_Add_Toggle_TT")}");
+
+                    // Automatic Delete
+                    ImGui.Checkbox($"{LOC.Get("MAP_Options_LightAtlas_Automatic_Delete_Toggle")}", ref CFG.Current.MapEditor.MapEditor_LightAtlas_AutomaticDelete);
+                    GUI.Tooltip($"{LOC.Get("MAP_Options_LightAtlas_Automatic_Delete_Toggle_TT")}");
+
+                    ImGui.EndMenu();
+                }
             }
 
             ImGui.Separator();
