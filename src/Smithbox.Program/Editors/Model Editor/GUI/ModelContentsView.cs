@@ -168,6 +168,14 @@ public class ModelContentsView : IActionEventHandler
                 ImGui.Checkbox($"{LOC.Get("MODEL_Contents_Display_Node_Hierarchy")}##toggleNodeHierarchy", ref CFG.Current.ModelEditor.ModelEditor_Contents_Node_Hierarchy);
                 GUI.Tooltip(LOC.Get("MODEL_Contents_Node_Hierarchy_TT"));
 
+                // Display Node Name in Mesh Entry
+                ImGui.Checkbox($"{LOC.Get("MODEL_Editor_Contents_Display_Node_Name_in_Mesh_Entry")}##toggleNodeHierarchy", ref CFG.Current.ModelEditor.ModelEditor_Contents_NodeNameInMeshEntry);
+                GUI.Tooltip(LOC.Get("MODEL_Editor_Contents_Display_Node_Name_in_Mesh_Entry_TT"));
+
+                // Highlight Changes from Vanilla
+                ImGui.Checkbox($"{LOC.Get("MODEL_Vanilla_Highlight")}##toggleNodeHierarchy", ref CFG.Current.ModelEditor.ModelEditor_Vanilla_Highlight);
+                GUI.Tooltip(LOC.Get("MODEL_Vanilla_Highlight_TT"));
+
                 ImGui.EndMenu();
             }
 

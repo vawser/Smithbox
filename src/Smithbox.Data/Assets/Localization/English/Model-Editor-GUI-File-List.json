@@ -25,8 +25,8 @@
       "Text": "Model '{0}' is already open in View {1}. Unload it there, or close that view, to open it here."
     },
     {
-      "Key": "MODEL_FileList_GearMenu_None",
-      "Text": "None."
+      "Key": "MODEL_FileList_Menu_Header",
+      "Text": "File List"
     }
   ]
 }

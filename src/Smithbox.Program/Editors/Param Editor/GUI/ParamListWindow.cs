@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Components.Forms;
 using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
+using StudioCore.Editors.MapEditor;
+using StudioCore.Editors.ModelEditor;
+using StudioCore.Editors.TimeActEditor;
 using StudioCore.Keybinds;
 using StudioCore.Utilities;
 using System;
@@ -81,6 +84,9 @@ public class ParamListWindow
     {
         ImGui.BeginChild("ParamFileHeaderSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
+        ParamEditorGearMenu();
+        ImGui.SameLine();
+
         // Collapse / stretch toggle, shared with the other editors' search bars
         ImGui.AlignTextToFramePadding();
         EditorFilters.DisplaySearchbarSizeToggle();
@@ -121,62 +127,75 @@ public class ParamListWindow
             }
         }
 
-        if (AllowTableGroupToggle())
-        {
-            // Toggle: Table List
-            GUI.DisplayToggleButton("tableListView", Icons.Table,
-                ref CFG.Current.ParamEditor.ParamEditor_Display_Table_List,
-                "PARAM_ParamWindow_ToggleTableGroup_Hidden",
-                "PARAM_ParamWindow_ToggleTableGroup_Visible",
-                "PARAM_ParamWindow_ToggleTableGroup_Hint");
-        }
-
-        // Toggle: Community Names
-        GUI.DisplayToggleButton("communityNamesToggle", Icons.Book,
-            ref CFG.Current.ParamEditor.ParamEditor_Param_List_Display_Community_Names,
-            "PARAM_ParamWindow_ToggleCommunityNames_Source",
-            "PARAM_ParamWindow_ToggleCommunityNames_Community",
-            "PARAM_ParamWindow_ToggleCommunityNames_Hint");
-
-        // Toggle: Param Categories
-        GUI.DisplayToggleButton("paramCategoriesToggle", Icons.Cubes,
-            ref CFG.Current.ParamEditor.ParamEditor_Param_List_Display_Categories,
-            "PARAM_ParamWindow_ToggleCategories_Hidden",
-            "PARAM_ParamWindow_ToggleCategories_Visible",
-            "PARAM_ParamWindow_ToggleCategories_Hint");
-
-        if (Project.Descriptor.ProjectType is ProjectType.DS3)
-        {
-            // Toggle: Stay Params
-            GUI.DisplayToggleButton("stayParamToggle", Icons.Database,
-                ref CFG.Current.ParamEditor.ParamEditor_Param_List_Display_StayParams,
-                "PARAM_ParamWindow_ToggleStayParams_Hidden",
-                "PARAM_ParamWindow_ToggleStayParams_Visible",
-                "PARAM_ParamWindow_ToggleStayParams_Hint");
-        }
-
-        if (Project.Descriptor.ProjectType is ProjectType.SDT)
-        {
-            // Toggle: Far Model Params
-            GUI.DisplayToggleButton("farModelParamToggle", Icons.Map,
-                ref CFG.Current.ParamEditor.ParamEditor_Param_List_Display_FarModelParams,
-                "PARAM_ParamWindow_ToggleFarModelParams_Hidden",
-                "PARAM_ParamWindow_ToggleFarModelParams_Visible",
-                "PARAM_ParamWindow_ToggleFarModelParams_Hint");
-        }
-
-        // Match count, from the previous frame's list (drawn after this header)
-        if (_shownParamCount >= 0 && _totalParamCount >= 0)
-        {
-            ImGui.SameLine();
-            ImGui.AlignTextToFramePadding();
-            ImGui.TextDisabled(LOC.Get("PARAM_ParamWindow_Search_Match_Count",
-                _shownParamCount.ToString("N0"), _totalParamCount.ToString("N0")));
-        }
-
         ParamFieldUtils.DisplaySearchError(_paramSearchError);
 
         ImGui.EndChild();
+    }
+
+    private void ParamEditorGearMenu()
+    {
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
+        {
+            ImGui.OpenPopup("paramListGearMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"paramListGearMenu"))
+        {
+            // Name Display
+            if (ImGui.BeginMenu($"{LOC.Get("PARAM_ParamWindow_ParamList_Name_Display")}##nameDisplayMenu"))
+            {
+                var internalNaming = CFG.Current.ParamEditor.ParamEditor_Param_List_Display_Community_Names == false;
+                var communityNaming = CFG.Current.ParamEditor.ParamEditor_Param_List_Display_Community_Names == true;
+
+                // Internal
+                ImGui.Checkbox($"{LOC.Get("PARAM_ParamWindow_NameDisplay_Internal")}##internalToggle", ref internalNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ParamEditor.ParamEditor_Param_List_Display_Community_Names = false;
+                }
+                GUI.Tooltip(LOC.Get("PARAM_ParamWindow_NameDisplay_Internal_TT"));
+
+                // Community
+                ImGui.Checkbox($"{LOC.Get("PARAM_ParamWindow_NameDisplay_Community")}##communityToggle", ref communityNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ParamEditor.ParamEditor_Param_List_Display_Community_Names = true;
+                }
+                GUI.Tooltip(LOC.Get("PARAM_ParamWindow_NameDisplay_Community_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            // Param List
+            if (ImGui.BeginMenu($"{LOC.Get("PARAM_ParamWindow_ParamList")}##paramListMenu"))
+            {
+                // Display Table Column
+                ImGui.Checkbox($"{LOC.Get("PARAM_ParamWindow_Display_Table_View")}", ref CFG.Current.ParamEditor.ParamEditor_Display_Table_List);
+                GUI.Tooltip(LOC.Get("PARAM_ParamWindow_Display_Table_View_TT"));
+
+                // Display Param Categories
+                ImGui.Checkbox($"{LOC.Get("PARAM_ParamWindow_DisplayParamCategories")}", ref CFG.Current.ParamEditor.ParamEditor_Param_List_Display_Categories);
+                GUI.Tooltip(LOC.Get("PARAM_ParamWindow_DisplayParamCategories_TT"));
+
+                if (Project.Descriptor.ProjectType is ProjectType.DS3)
+                {
+                    // Toggle: Stay Params
+                    ImGui.Checkbox($"{LOC.Get("PARAM_ParamWindow_DisplayStayParams")}", ref CFG.Current.ParamEditor.ParamEditor_Param_List_Display_StayParams);
+                    GUI.Tooltip(LOC.Get("PARAM_ParamWindow_DisplayStayParams_TT"));
+                }
+
+                if (Project.Descriptor.ProjectType is ProjectType.SDT)
+                {
+                    // Toggle: Far Model Params
+                    ImGui.Checkbox($"{LOC.Get("PARAM_ParamWindow_DisplayFarParams")}", ref CFG.Current.ParamEditor.ParamEditor_Param_List_Display_FarModelParams);
+                    GUI.Tooltip(LOC.Get("PARAM_ParamWindow_DisplayFarParams_TT"));
+                }
+
+                ImGui.EndMenu();
+            }
+
+            ImGui.EndPopup();
+        }
     }
 
     private int _shownParamCount = -1;
@@ -659,7 +678,7 @@ public class ParamListWindow
                     {
                         ParamDebugTools.OutputParamInformation(Editor, Project, paramKey);
                     }
-                    GUI.Tooltip(LOC.Get("PARAM_ParamWindow_Action_Copy_Field_TT2"));
+                    GUI.Tooltip(LOC.Get("PARAM_ParamWindow_Action_Copy_Field_TT"));
 
                     ImGui.EndMenu();
                 }

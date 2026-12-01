@@ -285,6 +285,16 @@ public class ModelContainerList
                 ImGui.EndMenu();
             }
 
+            // Source List
+            if (ImGui.BeginMenu($"{LOC.Get("MODEL_SourceList_Menu_Header")}##sourceListMenu"))
+            {
+                // Include Alias in Search
+                ImGui.Checkbox($"{LOC.Get("MODEL_Editor_Container_Include_Alias_in_Search")}", ref CFG.Current.ModelEditor.ModelEditor_Containers_IncludeAliasInSearch);
+                GUI.Tooltip($"{LOC.Get("MODEL_Editor_Container_Include_Alias_in_Search_TT")}");
+
+                ImGui.EndMenu();
+            }
+
             ImGui.EndPopup();
         }
     }

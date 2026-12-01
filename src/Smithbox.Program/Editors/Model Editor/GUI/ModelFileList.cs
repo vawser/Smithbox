@@ -65,7 +65,15 @@ public class ModelFileList
 
         if (ImGui.BeginPopupContextItem($@"modelFileGearMenu"))
         {
-            ImGui.Text(LOC.Get("MODEL_FileList_GearMenu_None"));
+            // File List
+            if (ImGui.BeginMenu($"{LOC.Get("MODEL_FileList_Menu_Header")}##fileListMenu"))
+            {
+                // Auto-Select First Entries
+                ImGui.Checkbox($"{LOC.Get("MODEL_Editor_Files_AutoSelect_First")}", ref CFG.Current.ModelEditor.ModelEditor_Files_AutoLoadFirstEntry);
+                GUI.Tooltip($"{LOC.Get("MODEL_Editor_Files_AutoSelect_First_TT")}");
+
+                ImGui.EndMenu();
+            }
 
             ImGui.EndPopup();
         }

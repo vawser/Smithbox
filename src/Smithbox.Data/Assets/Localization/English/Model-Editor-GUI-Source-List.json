@@ -45,6 +45,10 @@
       "Text": "Couldn't read {0} to find its EDGE and GRASS files."
     },
     {
+      "Key": "MODEL_SourceList_Menu_Header",
+      "Text": "Source List"
+    },
+    {
       "Key": "MODEL_SourceList_Toggle_Load_Mode",
       "Text": "Load Style"
     },

@@ -2363,6 +2363,10 @@
     {
       "Key": "VIEWPORT_Overlay_Active_Map",
       "Text": "Active Map: {0}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Viewport_Refresh",
+      "Text": "Viewport Refresh"
     }
   ]
 }

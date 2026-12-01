@@ -25,68 +25,64 @@
       "Text": "{0} / {1}"
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleTableGroup_Hidden",
-      "Text": "Hidden"
+      "Key": "PARAM_ParamWindow_ParamList",
+      "Text": "Param List"
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleTableGroup_Visible",
-      "Text": "Visible"
+      "Key": "PARAM_ParamWindow_ParamList_Name_Display",
+      "Text": "Name Display"
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleTableGroup_Hint",
-      "Text": "Toggle the Table Group window.\n\nCurrent Mode:\n{0}"
+      "Key": "PARAM_ParamWindow_Display_Table_View",
+      "Text": "Display Table Section"
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleCommunityNames_Source",
-      "Text": "Source"
+      "Key": "PARAM_ParamWindow_Display_Table_View_TT",
+      "Text": "Toggles the display of the Tables section along side the Rows section."
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleCommunityNames_Community",
+      "Key": "PARAM_ParamWindow_NameDisplay_Internal",
+      "Text": "Internal"
+    },
+    {
+      "Key": "PARAM_ParamWindow_NameDisplay_Internal_TT",
+      "Text": "Use the source param names."
+    },
+    {
+      "Key": "PARAM_ParamWindow_NameDisplay_Community",
       "Text": "Community"
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleCommunityNames_Hint",
-      "Text": "Toggle community names for params.\n\nCurrent Mode:\n{0}"
+      "Key": "PARAM_ParamWindow_NameDisplay_Community_TT",
+      "Text": "Use the community-provided param names."
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleCategories_Hidden",
-      "Text": "Hidden"
+      "Key": "PARAM_ParamWindow_DisplayParamCategories",
+      "Text": "Display Param Categories"
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleCategories_Visible",
-      "Text": "Visible"
+      "Key": "PARAM_ParamWindow_DisplayParamCategories_TT",
+      "Text": "If enabled, params will be sorted into categories."
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleCategories_Hint",
-      "Text": "Toggle param categories.\n\nCurrent Mode:\n{0}"
+      "Key": "PARAM_ParamWindow_DisplayStayParams",
+      "Text": "Display Stay Params"
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleStayParams_Hidden",
-      "Text": "Hidden"
+      "Key": "PARAM_ParamWindow_DisplayStayParams_TT",
+      "Text": "If enabled, stayparams will be displayed."
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleStayParams_Visible",
-      "Text": "Visible"
+      "Key": "PARAM_ParamWindow_DisplayFarParams",
+      "Text": "Display Far Model Params"
     },
     {
-      "Key": "PARAM_ParamWindow_ToggleStayParams_Hint",
-      "Text": "Toggle stay params.\n\nCurrent Mode:\n{0}"
+      "Key": "PARAM_ParamWindow_DisplayFarParams_TT",
+      "Text": "If enabled, far model params will be displayed."
     },
     {
       "Key": "PARAM_ParamWindow_Category_StayParams",
       "Text": "Stay Params"
-    },
-    {
-      "Key": "PARAM_ParamWindow_ToggleFarModelParams_Hidden",
-      "Text": "Hidden"
-    },
-    {
-      "Key": "PARAM_ParamWindow_ToggleFarModelParams_Visible",
-      "Text": "Visible"
-    },
-    {
-      "Key": "PARAM_ParamWindow_ToggleFarModelParams_Hint",
-      "Text": "Toggle far model params.\n\nCurrent Mode:\n{0}"
     },
     {
       "Key": "PARAM_ParamWindow_Category_FarModelParams",

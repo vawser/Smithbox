@@ -390,8 +390,17 @@ public class ViewportMenu
 
     private void ModelSettingsMenu(Action updateDisplayNodes)
     {
-        ImGui.Separator();
+        // Viewport Refresh
+        if (ImGui.BeginMenu($"{LOC.Get("VIEWPORT_Menubar_Header_Viewport_Refresh")}##viewportRefresh"))
+        {
+            // Live Preview
+            ImGui.Checkbox($"{LOC.Get("MODEL_Editor_Viewport_Live_Preview")}", ref CFG.Current.ModelEditor.ModelEditor_Viewport_Live_Preview);
+            GUI.Tooltip($"{LOC.Get("MODEL_Editor_Viewport_Live_Preview_TT")}");
 
+            ImGui.EndMenu();
+        }
+
+        // Display Nodes
         if (ImGui.BeginMenu($"{LOC.Get("VIEWPORT_Menubar_Header_Display_Nodes")}##displayNodeMenuHeader"))
         {
             ImGui.DragFloat(

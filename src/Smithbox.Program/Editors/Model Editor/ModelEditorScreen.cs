@@ -324,82 +324,10 @@ public class ModelEditorScreen : EditorScreen
     }
     public void OptionsMenu()
     {
-        // Otpions
+        // Options
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_Options")}##optionsMenuHeader"))
         {
             ToolSections.ToolsOptionsMenu();
-
-            // Containers
-            if (ImGui.BeginMenu($"{LOC.Get("MODEL_Editor_Option_Container_Header")}##containerMenuHeaer"))
-            {
-                // Include Alias in Search
-                if (ImGui.MenuItem($"{LOC.Get("MODEL_Editor_Container_Include_Alias_in_Search")}##includeAliasInSearchToggle"))
-                {
-                    CFG.Current.ModelEditor.ModelEditor_Containers_IncludeAliasInSearch = !CFG.Current.ModelEditor.ModelEditor_Containers_IncludeAliasInSearch;
-                }
-                GUI.Tooltip(LOC.Get("MODEL_Editor_Container_Include_Alias_in_Search_TT"));
-                GUI.ShowActiveStatus(CFG.Current.ModelEditor.ModelEditor_Containers_IncludeAliasInSearch);
-
-                ImGui.EndMenu();
-            }
-
-            // Files
-            if (ImGui.BeginMenu($"{LOC.Get("MODEL_Editor_Option_Files_Header")}##filesMenuHeaer"))
-            {
-                // Auto-Select First Entries
-                if (ImGui.MenuItem($"{LOC.Get("MODEL_Editor_Files_AutoSelect_First")}##autoSelectFirstFileToggle"))
-                {
-                    CFG.Current.ModelEditor.ModelEditor_Files_AutoLoadFirstEntry = !CFG.Current.ModelEditor.ModelEditor_Files_AutoLoadFirstEntry;
-                }
-                GUI.Tooltip(LOC.Get("MODEL_Editor_Files_AutoSelect_First_TT"));
-                GUI.ShowActiveStatus(CFG.Current.ModelEditor.ModelEditor_Files_AutoLoadFirstEntry);
-
-                ImGui.EndMenu();
-            }
-
-            // Contents
-            if (ImGui.BeginMenu($"{LOC.Get("MODEL_Editor_Option_Contents_Header")}##contentsMenuHeaer"))
-            {
-                // Display Node Name in Mesh Entry
-                if (ImGui.MenuItem($"{LOC.Get("MODEL_Editor_Contents_Display_Node_Name_in_Mesh_Entry")}##nodeNameInMeshEntryToggle"))
-                {
-                    CFG.Current.ModelEditor.ModelEditor_Contents_NodeNameInMeshEntry = !CFG.Current.ModelEditor.ModelEditor_Contents_NodeNameInMeshEntry;
-                }
-                GUI.Tooltip($"{LOC.Get("MODEL_Editor_Contents_Display_Node_Name_in_Mesh_Entry_TT")}");
-                GUI.ShowActiveStatus(CFG.Current.ModelEditor.ModelEditor_Contents_NodeNameInMeshEntry);
-
-                // Highlight Changes from Vanilla
-                if (ImGui.MenuItem($"{LOC.Get("MODEL_Vanilla_Highlight")}##vanillaHighlightToggle"))
-                {
-                    CFG.Current.ModelEditor.ModelEditor_Vanilla_Highlight = !CFG.Current.ModelEditor.ModelEditor_Vanilla_Highlight;
-                }
-                GUI.Tooltip(LOC.Get("MODEL_Vanilla_Highlight_TT"));
-                GUI.ShowActiveStatus(CFG.Current.ModelEditor.ModelEditor_Vanilla_Highlight);
-
-                ImGui.EndMenu();
-            }
-
-            // Viewport
-            if (ImGui.BeginMenu($"{LOC.Get("MODEL_Editor_Option_Viewport_Header")}##viewportMenuHeader"))
-            {
-                // Live Preview
-                if (ImGui.MenuItem($"{LOC.Get("MODEL_Editor_Viewport_Live_Preview")}##livePreviewToggle"))
-                {
-                    CFG.Current.ModelEditor.ModelEditor_Viewport_Live_Preview = !CFG.Current.ModelEditor.ModelEditor_Viewport_Live_Preview;
-                }
-                GUI.Tooltip(LOC.Get("MODEL_Editor_Viewport_Live_Preview_TT"));
-                GUI.ShowActiveStatus(CFG.Current.ModelEditor.ModelEditor_Viewport_Live_Preview);
-
-                // Refresh Viewport
-                if (ImGui.MenuItem($"{LOC.Get("MODEL_Editor_Viewport_Refresh")}##refreshViewport", false,
-                    ViewHandler.ActiveView?.Selection.SelectedModelWrapper?.Container != null))
-                {
-                    ViewHandler.ActiveView?.RefreshViewportFromEdits();
-                }
-                GUI.Tooltip(LOC.Get("MODEL_Editor_Viewport_Refresh_TT"));
-
-                ImGui.EndMenu();
-            }
 
             ImGui.EndMenu();
         }
