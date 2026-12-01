@@ -193,6 +193,9 @@ public class UI
     public Vector4 ParamRowDiffBackgroundColor = new Vector4(0.255f, 0.412f, 0.125f, 1.0f); // DARK GREEN
     public Vector4 ParamRowModifiedFilterBackgroundColor = new Vector4(0.45f, 0.33f, 0.08f, 1.0f); // DARK AMBER
 
+    public Vector4 ImGui_Viewport_Filter_OFF_Text_Color = new Vector4(1.0f, 0f, 0f, 1.0f);
+    public Vector4 ImGui_Viewport_Filter_ON_Text_Color = new Vector4(0.0f, 1.0f, 0.0f, 1.0f);
+
     //****************************
     // UI
     //****************************

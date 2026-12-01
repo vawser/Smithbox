@@ -941,6 +941,26 @@
       "Text": "Gizmos"
     },
     {
+      "Key": "VIEWPORT_Menubar_Header_Rendering",
+      "Text": "Rendering"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_General",
+      "Text": "General"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_RenderMode",
+      "Text": "Render Mode"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_TextureMode",
+      "Text": "Texture Mode"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_WireframeMode",
+      "Text": "Wireframe Mode"
+    },
+    {
       "Key": "VIEWPORT_Menubar_Header_Settings",
       "Text": "Settings"
     },
@@ -1047,6 +1067,14 @@
     {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Origin_Bounding_Box_TT",
       "Text": "Orient the gizmo origin using the bounding box."
+    },
+    {
+      "Key": "VIEWPORT_Gizmo_Menu_Header_Appearance",
+      "Text": "Appearance"
+    },
+    {
+      "Key": "VIEWPORT_Gizmo_Menu_Header_Snapping",
+      "Text": "Snapping"
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Rendering",

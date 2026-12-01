@@ -18,15 +18,15 @@
     },
     {
       "Key": "MAP_Filter_Header_Region_Visibility",
-      "Text": "Region Visibility"
+      "Text": "Region Types"
     },
     {
       "Key": "MAP_Filter_Header_Collision_Visibility",
-      "Text": "Collision Visibility"
+      "Text": "Collisions"
     },
     {
       "Key": "MAP_Filter_Header_Patrol_Route_Visibility",
-      "Text": "Patrol Route Visibility"
+      "Text": "Patrol Routes"
     },
     {
       "Key": "MAP_Filter_Header_Patrol_Route_Visibility_Action_Display",

@@ -99,19 +99,6 @@ public class HavokCollisionBank
         if (!visible && GetVisibleCollisionTypes().Count <= 1)
             return;
 
-        switch (type)
-        {
-            case HavokCollisionType.Low:
-                CFG.Current.MapEditor.MapEditor_Display_Low_Collision = visible;
-                break;
-            case HavokCollisionType.High:
-                CFG.Current.MapEditor.MapEditor_Display_High_Collision = visible;
-                break;
-            case HavokCollisionType.FallProtection:
-                CFG.Current.MapEditor.MapEditor_Display_FallProtection_Collision = visible;
-                break;
-        }
-
         // The Model Editor displays a single type, which follows the one displayed here
         CFG.Current.Viewport.CurrentHavokCollisionType = PrimaryCollisionType;
 

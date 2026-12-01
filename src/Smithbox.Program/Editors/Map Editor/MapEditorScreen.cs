@@ -1,4 +1,5 @@
-﻿using Hexa.NET.ImGui;
+﻿using Havok.hk2019.hkLog.Kw;
+using Hexa.NET.ImGui;
 using Microsoft.Extensions.Logging;
 using SoulsFormats;
 using StudioCore.Editors.Common;
@@ -339,6 +340,16 @@ public class MapEditorScreen : EditorScreen
         }
     }
 
+    public void FilterButtonBar()
+    {
+        var activeView = ViewHandler.ActiveView;
+
+        if (activeView == null)
+            return;
+
+        activeView?.BasicFilters.DisplayButtonBar();
+    }
+
     public void FilterMenu()
     {
         var activeView = ViewHandler.ActiveView;
@@ -356,60 +367,6 @@ public class MapEditorScreen : EditorScreen
 
             ImGui.Separator();
 
-            // Filter Presets
-            if (ImGui.BeginMenu($"{LOC.Get("MAP_Filter_Header_FilterPresets")}##filterPresetsMenuHeader"))
-            {
-                if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_1.Name))
-                {
-                    activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_1.Filters;
-
-                    activeView.BasicFilters.StoreFilterState();
-                    activeView.DelayPicking();
-                }
-
-                if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_2.Name))
-                {
-                    activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_2.Filters;
-
-                    activeView.BasicFilters.StoreFilterState();
-                    activeView.DelayPicking();
-                }
-
-                if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_3.Name))
-                {
-                    activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_3.Filters;
-
-                    activeView.BasicFilters.StoreFilterState();
-                    activeView.DelayPicking();
-                }
-
-                if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_4.Name))
-                {
-                    activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_4.Filters;
-
-                    activeView.BasicFilters.StoreFilterState();
-                    activeView.DelayPicking();
-                }
-
-                if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_5.Name))
-                {
-                    activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_5.Filters;
-
-                    activeView.BasicFilters.StoreFilterState();
-                    activeView.DelayPicking();
-                }
-
-                if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_6.Name))
-                {
-                    activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_6.Filters;
-
-                    activeView.BasicFilters.StoreFilterState();
-                    activeView.DelayPicking();
-                }
-
-                ImGui.EndMenu();
-            }
-
             // Region Filters
             if (ImGui.BeginMenu($"{LOC.Get("MAP_Filter_Header_Region_Visibility")}##regionVisibilityHeader", validViewportState))
             {
@@ -418,40 +375,93 @@ public class MapEditorScreen : EditorScreen
                 ImGui.EndMenu();
             }
 
-            // Collision Filters
-            if (ImGui.BeginMenu($"{LOC.Get("MAP_Filter_Header_Collision_Visibility")}##collisionVisibilityHeader", validViewportState))
-            {
-                CollisionMenu();
+            ImGui.EndMenu();
+        }
 
-                ImGui.EndMenu();
+        // Filter Presets
+        if (ImGui.BeginMenu($"{LOC.Get("MAP_Filter_Header_FilterPresets")}##filterPresetsMenuHeader"))
+        {
+            if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_1.Name))
+            {
+                activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_1.Filters;
+
+                activeView.BasicFilters.StoreFilterState();
+                activeView.DelayPicking();
             }
 
-            // Patrol Routes
-            if (ImGui.BeginMenu($"{LOC.Get("MAP_Filter_Header_Patrol_Route_Visibility")}##patrolRouteVisibilityHeader", validViewportState))
+            if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_2.Name))
             {
-                if (activeView.Project.Descriptor.ProjectType != ProjectType.DS2S && activeView.Project.Descriptor.ProjectType != ProjectType.DS2)
-                {
-                    // Display
-                    if (ImGui.MenuItem($"{LOC.Get("MAP_Filter_Header_Patrol_Route_Visibility_Action_Display")}##displayPatrolRoutes"))
-                    {
-                        activeView.PatrolDrawManager.Generate();
-                        activeView.DelayPicking();
-                    }
-                    GUI.Tooltip(LOC.Get("MAP_Filter_Header_Patrol_Route_Visibility_Action_Display_TT"));
+                activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_2.Filters;
 
-                    // Clear
-                    if (ImGui.MenuItem($"{LOC.Get("MAP_Filter_Header_Patrol_Route_Visibility_Action_Clear")}##clearPatrolRoutes"))
-                    {
-                        activeView.PatrolDrawManager.Clear();
-                        activeView.DelayPicking();
-                    }
-                    GUI.Tooltip(LOC.Get("MAP_Filter_Header_Patrol_Route_Visibility_Action_Clear_TT"));
-                }
+                activeView.BasicFilters.StoreFilterState();
+                activeView.DelayPicking();
+            }
 
-                ImGui.EndMenu();
+            if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_3.Name))
+            {
+                activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_3.Filters;
+
+                activeView.BasicFilters.StoreFilterState();
+                activeView.DelayPicking();
+            }
+
+            if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_4.Name))
+            {
+                activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_4.Filters;
+
+                activeView.BasicFilters.StoreFilterState();
+                activeView.DelayPicking();
+            }
+
+            if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_5.Name))
+            {
+                activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_5.Filters;
+
+                activeView.BasicFilters.StoreFilterState();
+                activeView.DelayPicking();
+            }
+
+            if (ImGui.MenuItem(CFG.Current.Viewport.Viewport_Filter_Preset_6.Name))
+            {
+                activeView.ViewportHandler.ActiveViewport.RenderScene.DrawFilter = CFG.Current.Viewport.Viewport_Filter_Preset_6.Filters;
+
+                activeView.BasicFilters.StoreFilterState();
+                activeView.DelayPicking();
             }
 
             ImGui.EndMenu();
+        }
+
+        // Collision Filters
+        if (ImGui.BeginMenu($"{LOC.Get("MAP_Filter_Header_Collision_Visibility")}##collisionVisibilityHeader", validViewportState))
+        {
+            CollisionMenu();
+
+            ImGui.EndMenu();
+        }
+
+        // Patrol Routes
+        if (activeView.PatrolDrawManager.IsSupported())
+        {
+            if (ImGui.BeginMenu($"{LOC.Get("MAP_Filter_Header_Patrol_Route_Visibility")}##patrolRouteVisibilityHeader", validViewportState))
+            {
+                ImGui.Checkbox($"{LOC.Get("MAP_Filter_Header_Patrol_Route_Visibility_Action_Display")}##displayPatrolRoutes", ref activeView.PatrolDrawManager.DisplayRoutes);
+
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    if (activeView.PatrolDrawManager.DisplayRoutes)
+                    {
+                        activeView.PatrolDrawManager.Generate();
+                    }
+                    else
+                    {
+                        activeView.PatrolDrawManager.Clear();
+                    }
+                }
+                GUI.Tooltip(LOC.Get("MAP_Filter_Header_Patrol_Route_Visibility_Action_Display_TT"));
+
+                ImGui.EndMenu();
+            }
         }
     }
 
@@ -467,27 +477,31 @@ public class MapEditorScreen : EditorScreen
 
         var bank = activeView.HavokCollisionBank;
 
-        // Each type is toggled on its own, so any combination of them can be displayed
-        foreach (var type in bank.GetSupportedCollisionTypes())
+        // Low Collision
+        ImGui.Checkbox($"{LOC.Get("MAP_Collision_Header_Low")}##lowCollisionToggle", ref CFG.Current.MapEditor.MapEditor_Display_Low_Collision);
+        if(ImGui.IsItemDeactivatedAfterEdit())
         {
-            var (header, id) = type switch
-            {
-                HavokCollisionType.High => ("MAP_Collision_Header_High", "toggleHighCollision"),
-                HavokCollisionType.FallProtection => ("MAP_Collision_Header_Fall_Protection", "toggleFallProtectionCollision"),
-                _ => ("MAP_Collision_Header_Low", "toggleLowCollision")
-            };
-
-            if (ImGui.MenuItem($"{LOC.Get(header)}##{id}"))
-            {
-                bank.ToggleCollisionType(type);
-                activeView.DelayPicking();
-            }
-            GUI.Tooltip(LOC.Get($"{header}_TT"));
-            GUI.ShowActiveStatus(bank.IsCollisionTypeVisible(type));
+            bank.ToggleCollisionType(HavokCollisionType.Low);
         }
+        GUI.Tooltip(LOC.Get($"MAP_Collision_Header_Low_TT"));
+
+
+        // High Collision
+        ImGui.Checkbox($"{LOC.Get("MAP_Collision_Header_High")}##highCollisionToggle", ref CFG.Current.MapEditor.MapEditor_Display_High_Collision);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            bank.ToggleCollisionType(HavokCollisionType.High);
+        }
+        GUI.Tooltip(LOC.Get($"MAP_Collision_Header_High_TT"));
+
+        // Fall Collision
+        ImGui.Checkbox($"{LOC.Get("MAP_Collision_Header_Fall_Protection")}##fallCollisionToggle", ref CFG.Current.MapEditor.MapEditor_Display_FallProtection_Collision);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            bank.ToggleCollisionType(HavokCollisionType.FallProtection);
+        }
+        GUI.Tooltip(LOC.Get($"MAP_Collision_Header_Fall_Protection_TT"));
     }
-
-
 
     public void OptionsMenu()
     {

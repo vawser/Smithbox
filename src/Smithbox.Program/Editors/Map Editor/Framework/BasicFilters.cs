@@ -71,282 +71,295 @@ public class BasicFilters
         CFG.Current.MapEditor.LastSceneFilter = filter;
     }
 
+    private void ViewportFilterEntry(string name, string desc, RenderFilter type)
+    {
+        var ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(type);
+
+        ImGui.Checkbox(LOC.Get(name), ref ticked);
+        if(ImGui.IsItemDeactivatedAfterEdit())
+        {
+            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(type);
+        }
+
+        GUI.Tooltip(LOC.Get(desc));
+    }
+
+    private void NavmeshFilterEntry(string name, string desc)
+    {
+        var ticked = View.NavigationTool.IsOverlayShown;
+
+        ImGui.Checkbox(LOC.Get(name), ref ticked);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            View.NavigationTool.SetOverlayShown(!View.NavigationTool.IsOverlayShown);
+        }
+
+        GUI.Tooltip(LOC.Get(desc));
+    }
+
     public void Display()
     {
-        bool ticked;
+        // Map Pieces
+        ViewportFilterEntry($"MAP_Filters_Map_Pieces_Title", "MAP_Filters_Map_Pieces_TT", RenderFilter.MapPiece);
 
-        // Map Piece
-        if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Map_Pieces_Title")}##toggleFilter_MapPiece"))
-        {
-            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.MapPiece);
-            StoreFilterState();
-            View.DelayPicking();
-        }
-        ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.MapPiece);
-        GUI.ShowActiveStatus(ticked);
-        GUI.Tooltip(LOC.Get("MAP_Filters_Map_Pieces_TT"));
-
-        if (View.Project.Descriptor.ProjectType is ProjectType.ER 
-            or ProjectType.AC6 
+        // Assets/Objects
+        if (View.Project.Descriptor.ProjectType is ProjectType.ER
+            or ProjectType.AC6
             or ProjectType.NR
             or ProjectType.DB_NT
             or ProjectType.DB)
         {
-            // Asset
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Assets_Title")}##toggleFilter_Asset"))
-            {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.Object);
-                StoreFilterState();
-                View.DelayPicking();
-            }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.Object);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Assets_TT"));
+            ViewportFilterEntry($"MAP_Filters_Assets_Title", "MAP_Filters_Assets_TT", RenderFilter.Object);
         }
         else
         {
-            // Object
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Objects_Title")}##toggleFilter_Object"))
-            {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.Object);
-                StoreFilterState();
-                View.DelayPicking();
-            }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.Object);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Objects_TT"));
+            ViewportFilterEntry($"MAP_Filters_Objects_Title", "MAP_Filters_Objects_TT", RenderFilter.Object);
         }
 
         // Character
-        if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Characters_Title")}##toggleFilter_Character"))
-        {
-            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.Character);
-            StoreFilterState();
-            View.DelayPicking();
-        }
-        ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.Character);
-        GUI.ShowActiveStatus(ticked);
-        GUI.Tooltip(LOC.Get("MAP_Filters_Characters_TT"));
-
-        var usesAssets = View.Project.Descriptor.ProjectType is ProjectType.ER
-            or ProjectType.AC6
-            or ProjectType.NR
-            or ProjectType.DB_NT
-            or ProjectType.DB;
+        ViewportFilterEntry($"MAP_Filters_Characters_Title", "MAP_Filters_Characters_TT", RenderFilter.Character);
 
         if (View.Project.Descriptor.ProjectType is not (ProjectType.DS2 or ProjectType.DS2S))
         {
             // Dummy Enemy
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Dummy_Enemies_Title")}##toggleFilter_DummyEnemy"))
-            {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.DummyEnemy);
-                StoreFilterState();
-                View.DelayPicking();
-            }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.DummyEnemy);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Dummy_Enemies_TT"));
+            ViewportFilterEntry($"MAP_Filters_Dummy_Enemies_Title", "MAP_Filters_Dummy_Enemies_TT", RenderFilter.DummyEnemy);
 
-            // Dummy Asset / Object
-            var dummyAssetTitle = usesAssets
-                ? LOC.Get("MAP_Filters_Dummy_Assets_Title")
-                : LOC.Get("MAP_Filters_Dummy_Objects_Title");
-
-            if (ImGui.MenuItem($"{dummyAssetTitle}##toggleFilter_DummyAsset"))
+            // Dummy Assets/Objects
+            if (View.Project.Descriptor.ProjectType is ProjectType.ER
+                or ProjectType.AC6
+                or ProjectType.NR
+                or ProjectType.DB_NT
+                or ProjectType.DB)
             {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.DummyAsset);
-                StoreFilterState();
-                View.DelayPicking();
+                ViewportFilterEntry($"MAP_Filters_Dummy_Assets_Title", "MAP_Filters_Dummy_Assets_TT", RenderFilter.DummyAsset);
             }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.DummyAsset);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(usesAssets
-                ? LOC.Get("MAP_Filters_Dummy_Assets_TT")
-                : LOC.Get("MAP_Filters_Dummy_Objects_TT"));
+            else
+            {
+                ViewportFilterEntry($"MAP_Filters_Dummy_Objects_Title", "MAP_Filters_Dummy_Objects_TT", RenderFilter.DummyAsset);
+            }
         }
 
         // Region
-        if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Regions_Title")}##toggleFilter_Region"))
-        {
-            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.Region);
-            StoreFilterState();
-            View.DelayPicking();
-        }
-        ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.Region);
-        GUI.ShowActiveStatus(ticked);
-        GUI.Tooltip(LOC.Get("MAP_Filters_Regions_TT"));
+        ViewportFilterEntry($"MAP_Filters_Regions_Title", "MAP_Filters_Regions_TT", RenderFilter.Region);
 
         // Light
-        if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Lights_Title")}##toggleFilter_Light"))
-        {
-            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.Light);
-            StoreFilterState();
-            View.DelayPicking();
-        }
-        ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.Light);
-        GUI.ShowActiveStatus(ticked);
-        GUI.Tooltip(LOC.Get("MAP_Filters_Lights_TT"));
+        ViewportFilterEntry($"MAP_Filters_Lights_Title", "MAP_Filters_Lights_TT", RenderFilter.Light);
 
         // Collision
-        if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Collisions_Title")}##toggleFilter_Collision"))
-        {
-            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.Collision);
-            StoreFilterState();
-            View.DelayPicking();
-        }
-        ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.Collision);
-        GUI.ShowActiveStatus(ticked);
-        GUI.Tooltip(LOC.Get("MAP_Filters_Collisions_TT"));
+        ViewportFilterEntry($"MAP_Filters_Collisions_Title", "MAP_Filters_Collisions_TT", RenderFilter.Collision);
 
-        // Collision
-        if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Connect_Collisions_Title")}##toggleFilter_ConnectCollision"))
-        {
-            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.ConnectCollision);
-            StoreFilterState();
-            View.DelayPicking();
-        }
-        ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.ConnectCollision);
-        GUI.ShowActiveStatus(ticked);
-        GUI.Tooltip(LOC.Get("MAP_Filters_Connect_Collisions_TT"));
+        // Connect Collision
+        ViewportFilterEntry($"MAP_Filters_Connect_Collisions_Title", "MAP_Filters_Connect_Collisions_TT", RenderFilter.ConnectCollision);
 
         // Object / Asset Collision
-        var objectCollisionTitle = usesAssets
-            ? LOC.Get("MAP_Filters_Asset_Collisions_Title")
-            : LOC.Get("MAP_Filters_Object_Collisions_Title");
-
-        if (ImGui.MenuItem($"{objectCollisionTitle}##toggleFilter_ObjectCollision"))
+        if (View.Project.Descriptor.ProjectType is ProjectType.ER
+            or ProjectType.AC6
+            or ProjectType.NR
+            or ProjectType.DB_NT
+            or ProjectType.DB)
         {
-            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.ObjectCollision);
-            StoreFilterState();
-            View.DelayPicking();
+            ViewportFilterEntry($"MAP_Filters_Asset_Collisions_Title", "MAP_Filters_Asset_Collisions_TT", RenderFilter.ObjectCollision);
         }
-        ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.ObjectCollision);
-        GUI.ShowActiveStatus(ticked);
-        GUI.Tooltip(usesAssets
-            ? LOC.Get("MAP_Filters_Asset_Collisions_TT")
-            : LOC.Get("MAP_Filters_Object_Collisions_TT"));
+        else
+        {
+            ViewportFilterEntry($"MAP_Filters_Object_Collisions_Title", "MAP_Filters_Object_Collisions_TT", RenderFilter.ObjectCollision);
+        }
 
         // Grass
-        if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Grass_Title")}##toggleFilter_Grass"))
-        {
-            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.Grass);
-            StoreFilterState();
-            View.DelayPicking();
-        }
-        ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.Grass);
-        GUI.ShowActiveStatus(ticked);
-        GUI.Tooltip(LOC.Get("MAP_Filters_Grass_TT"));
+        ViewportFilterEntry($"MAP_Filters_Grass_Title", "MAP_Filters_Grass_TT", RenderFilter.Grass);
 
-        // Edge Points
         if (View.Project.Descriptor.ProjectType is ProjectType.SDT)
         {
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Edge_Points_Title")}##toggleFilter_EdgePoint"))
-            {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.EdgePoint);
-                StoreFilterState();
-                View.DelayPicking();
-            }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.EdgePoint);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Edge_Points_TT"));
+            // Edge Points
+            ViewportFilterEntry($"MAP_Filters_Edge_Points_Title", "MAP_Filters_Edge_Points_TT", RenderFilter.EdgePoint);
 
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Walls_Title")}##toggleFilter_Wall"))
-            {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.Wall);
-                StoreFilterState();
-                View.DelayPicking();
-            }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.Wall);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Walls_TT"));
+            // Wall
+            ViewportFilterEntry($"MAP_Filters_Walls_Title", "MAP_Filters_Walls_TT", RenderFilter.Wall);
         }
 
-        // Navmesh: the Navigation tool's overlay, not a draw filter (the old navmesh drawing stays hidden)
+        // Navmesh
         if (View.NavigationTool.CanUse())
         {
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Navmeshes_Title")}##toggleFilter_Navmesh"))
-                View.NavigationTool.SetOverlayShown(!View.NavigationTool.IsOverlayShown);
-            ticked = View.NavigationTool.IsOverlayShown;
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Navmeshes_TT"));
-        }
-
-        // Nav Volumes
-        if (View.Project.Descriptor.ProjectType is ProjectType.AC6)
-        {
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Nav_Volumes_Title")}##toggleFilter_NavVolume"))
-            {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.NavVolume);
-                StoreFilterState();
-                View.DelayPicking();
-            }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.NavVolume);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Nav_Volumes_TT"));
+            NavmeshFilterEntry($"MAP_Filters_Navmeshes_Title", "MAP_Filters_Navmeshes_TT");
         }
 
         // Speed Trees
-        if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Speed_Trees_Title")}##toggleFilter_SpeedTree"))
-        {
-            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.SpeedTree);
-            StoreFilterState();
-            View.DelayPicking();
-        }
-        ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.SpeedTree);
-        GUI.ShowActiveStatus(ticked);
-        GUI.Tooltip(LOC.Get("MAP_Filters_Speed_Trees_TT"));
+        ViewportFilterEntry($"MAP_Filters_Speed_Trees_Title", "MAP_Filters_Speed_Trees_TT", RenderFilter.SpeedTree);
 
-        // Invasion Points
         if (View.Project.Descriptor.ProjectType is ProjectType.ER)
         {
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Invasion_Points_Title")}##toggleFilter_InvasionPoint"))
-            {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.AutoInvade);
-                StoreFilterState();
-                View.DelayPicking();
-            }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.AutoInvade);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Invasion_Points_TT"));
+            // Invasion Points
+            ViewportFilterEntry($"MAP_Filters_Invasion_Points_Title", "MAP_Filters_Invasion_Points_TT", RenderFilter.AutoInvade);
 
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Multiplayer_Walls_Title")}##toggleFilter_MultiPlayerWall"))
-            {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.MultiPlayerWall);
-                StoreFilterState();
-                View.DelayPicking();
-            }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.MultiPlayerWall);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Multiplayer_Walls_TT"));
+            // Multi Player Walls
+            ViewportFilterEntry($"MAP_Filters_Multiplayer_Walls_Title", "MAP_Filters_Multiplayer_Walls_TT", RenderFilter.MultiPlayerWall);
         }
 
-        // Mission Area Limits
         if (View.Project.Descriptor.ProjectType is ProjectType.AC6)
         {
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Map_Limits_Title")}##toggleFilter_MapLimit"))
-            {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.MapLimit);
-                StoreFilterState();
-                View.DelayPicking();
-            }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.MapLimit);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Map_Limits_TT"));
+            // Mission Area Limits
+            ViewportFilterEntry($"MAP_Filters_Map_Limits_Title", "MAP_Filters_Map_Limits_TT", RenderFilter.MapLimit);
         }
 
-        // Fog Volumes
         if (View.FogVolumeBank.CanUse())
         {
-            if (ImGui.MenuItem($"{LOC.Get("MAP_Filters_Fog_Volumes_Title")}##toggleFilter_FogVolume"))
-            {
-                View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(RenderFilter.FogVolume);
-                StoreFilterState();
-                View.DelayPicking();
-            }
-            ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(RenderFilter.FogVolume);
-            GUI.ShowActiveStatus(ticked);
-            GUI.Tooltip(LOC.Get("MAP_Filters_Fog_Volumes_TT"));
+            // Fog Volumes
+            ViewportFilterEntry($"MAP_Filters_Fog_Volumes_Title", "MAP_Filters_Fog_Volumes_TT", RenderFilter.FogVolume);
         }
     }
 
+    private void ViewportFilterButton(string icon, string desc, RenderFilter type)
+    {
+        bool ticked = View.ViewportHandler.ActiveViewport.RenderScene.DrawFilter.HasFlag(type);
+
+        if (ticked)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Viewport_Filter_ON_Text_Color);
+        }
+        else
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Viewport_Filter_OFF_Text_Color);
+        }
+
+        if (ImGui.Button(icon, DPI.IconButtonSize))
+        {
+            View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(type);
+        }
+        ImGui.PopStyleColor();
+
+        GUI.Tooltip(LOC.Get(desc));
+    }
+
+    private void NavmeshFilterButton(string icon, string desc)
+    {
+        bool ticked = View.NavigationTool.IsOverlayShown;
+
+        if (ticked)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Viewport_Filter_ON_Text_Color);
+        }
+        else
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Viewport_Filter_OFF_Text_Color);
+        }
+
+        if (ImGui.Button(icon, DPI.IconButtonSize))
+        {
+            View.NavigationTool.SetOverlayShown(!View.NavigationTool.IsOverlayShown);
+        }
+        ImGui.PopStyleColor();
+
+        GUI.Tooltip(LOC.Get(desc));
+    }
+
+    public void DisplayButtonBar()
+    {
+        // Map Pieces
+        ViewportFilterButton($"{Icons.University}##mapPieceFilter", "MAP_Filters_Map_Pieces_TT", RenderFilter.MapPiece);
+
+        // Assets/Objects
+        if (View.Project.Descriptor.ProjectType is ProjectType.ER
+            or ProjectType.AC6
+            or ProjectType.NR
+            or ProjectType.DB_NT
+            or ProjectType.DB)
+        {
+            ViewportFilterButton($"{Icons.Cubes}##assetFilter", "MAP_Filters_Assets_TT", RenderFilter.Object);
+        }
+        else
+        {
+            ViewportFilterButton($"{Icons.Cubes}##objectFilter", "MAP_Filters_Objects_TT", RenderFilter.Object);
+        }
+
+        // Character
+        ViewportFilterButton($"{Icons.Users}##characterFilter", "MAP_Filters_Characters_TT", RenderFilter.Character);
+
+        if (View.Project.Descriptor.ProjectType is not (ProjectType.DS2 or ProjectType.DS2S))
+        {
+            // Dummy Enemy
+            ViewportFilterButton($"{Icons.Child}##dummyCharacterFilter", "MAP_Filters_Dummy_Enemies_TT", RenderFilter.DummyEnemy);
+
+            // Dummy Assets/Objects
+            if (View.Project.Descriptor.ProjectType is ProjectType.ER
+                or ProjectType.AC6
+                or ProjectType.NR
+                or ProjectType.DB_NT
+                or ProjectType.DB)
+            {
+                ViewportFilterButton($"{Icons.Cube}##dummyAssetFilter", "MAP_Filters_Dummy_Assets_TT", RenderFilter.DummyAsset);
+            }
+            else
+            {
+                ViewportFilterButton($"{Icons.Cube}##dummyObjectFilter", "MAP_Filters_Dummy_Objects_TT", RenderFilter.DummyAsset);
+            }
+        }
+
+        // Region
+        ViewportFilterButton($"{Icons.Diaspora}##regionFilter", "MAP_Filters_Regions_TT", RenderFilter.Region);
+
+        // Light
+        ViewportFilterButton($"{Icons.LightbulbO}##lightFilter", "MAP_Filters_Lights_TT", RenderFilter.Light);
+
+        // Collision
+        ViewportFilterButton($"{Icons.Map}##collisionFilter", "MAP_Filters_Collisions_TT", RenderFilter.Collision);
+
+        // Connect Collision
+        ViewportFilterButton($"{Icons.MapO}##connectCollisionFilter", "MAP_Filters_Connect_Collisions_TT", RenderFilter.ConnectCollision);
+
+        // Object / Asset Collision
+        if (View.Project.Descriptor.ProjectType is ProjectType.ER
+            or ProjectType.AC6
+            or ProjectType.NR
+            or ProjectType.DB_NT
+            or ProjectType.DB)
+        {
+            ViewportFilterButton($"{Icons.SocialHome}##assetCollisionFilter", "MAP_Filters_Asset_Collisions_TT", RenderFilter.ObjectCollision);
+        }
+        else
+        {
+            ViewportFilterButton($"{Icons.SocialHome}##objectCollisionFilter", "MAP_Filters_Object_Collisions_TT", RenderFilter.ObjectCollision);
+        }
+
+        // Grass
+        ViewportFilterButton($"{Icons.GoogleWallet}##grassFilter", "MAP_Filters_Grass_TT", RenderFilter.Grass);
+
+        if (View.Project.Descriptor.ProjectType is ProjectType.SDT)
+        {
+            // Edge Points
+            ViewportFilterButton($"{Icons.Hubzilla}##edgeFilter", "MAP_Filters_Edge_Points_TT", RenderFilter.EdgePoint);
+
+            // Wall
+            ViewportFilterButton($"{Icons.Building}##wallFilter", "MAP_Filters_Walls_TT", RenderFilter.Wall);
+        }
+
+        // Navmesh
+        if (View.NavigationTool.CanUse())
+        {
+            NavmeshFilterButton($"{Icons.Blind}##navFilter", "MAP_Filters_Navmeshes_TT");
+        }
+
+        // Speed Trees
+        ViewportFilterButton($"{Icons.Tree}##speedTreeFilter", "MAP_Filters_Speed_Trees_TT", RenderFilter.SpeedTree);
+
+        if (View.Project.Descriptor.ProjectType is ProjectType.ER)
+        {
+            // Invasion Points
+            ViewportFilterButton($"{Icons.Globe}##invasionPointFilter", "MAP_Filters_Invasion_Points_TT", RenderFilter.AutoInvade);
+
+            // Multi Player Walls
+            ViewportFilterButton($"{Icons.MapMarker}##mfrFilter", "MAP_Filters_Multiplayer_Walls_TT", RenderFilter.MultiPlayerWall);
+        }
+
+        if (View.Project.Descriptor.ProjectType is ProjectType.AC6)
+        {
+            // Mission Area Limits
+            ViewportFilterButton($"{Icons.MapMarker}##missionAreaFilter", "MAP_Filters_Map_Limits_TT", RenderFilter.MapLimit);
+        }
+
+        if (View.FogVolumeBank.CanUse())
+        {
+            // Fog Volumes
+            ViewportFilterButton($"{Icons.Cloud}##fogVolumeFilter", "MAP_Filters_Fog_Volumes_TT", RenderFilter.FogVolume);
+        }
+    }
 }

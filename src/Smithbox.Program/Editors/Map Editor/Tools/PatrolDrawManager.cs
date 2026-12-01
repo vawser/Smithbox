@@ -20,6 +20,8 @@ public class PatrolDrawManager
 
     private const float _verticalOffset = 0.8f;
 
+    public bool DisplayRoutes = false;
+
     private MapEditorView View;
 
     /// <summary>
@@ -31,6 +33,16 @@ public class PatrolDrawManager
     public PatrolDrawManager(MapEditorView view)
     {
         View = view;
+    }
+
+    public bool IsSupported()
+    {
+        if (View.Project.Descriptor.ProjectType is ProjectType.DS2S or ProjectType.DS2)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     public void OnShortcut()

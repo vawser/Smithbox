@@ -329,12 +329,12 @@ public class RegionFilters
 
             var name = LOC.Get(locKey);
 
-            if (ImGui.MenuItem(LOC.Get("MAP_Filters_Toggle_Action", name)))
+            ImGui.Checkbox($"{name}##{regionType.Name}", ref visible);
+            if (ImGui.IsItemDeactivatedAfterEdit())
             {
-                SetRegionTypeVisible(regionType, !visible);
+                SetRegionTypeVisible(regionType, visible);
             }
             GUI.Tooltip(LOC.Get("MAP_Filters_Specific_Toggle_TT", name));
-            GUI.ShowActiveStatus(visible);
         }
     }
 

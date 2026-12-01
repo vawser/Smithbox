@@ -34,11 +34,11 @@
     },
     {
       "Key": "MAP_Filters_Dummy_Enemies_Title",
-      "Text": "Dummy Enemies"
+      "Text": "Dummy Characters"
     },
     {
       "Key": "MAP_Filters_Dummy_Enemies_TT",
-      "Text": "Show or hide dummy enemies."
+      "Text": "Show or hide dummy characters."
     },
     {
       "Key": "MAP_Filters_Dummy_Assets_Title",
@@ -150,7 +150,7 @@
     },
     {
       "Key": "MAP_Filters_Speed_Trees_TT",
-      "Text": "Show or hide SpeedTrees."
+      "Text": "Show or hide Speed Tree models."
     },
     {
       "Key": "MAP_Filters_Invasion_Points_Title",
