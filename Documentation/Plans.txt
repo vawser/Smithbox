@@ -7,6 +7,8 @@
 #----------------------------------------------------
 # Project
 #----------------------------------------------------
+- Fix the ImGui window ratios being annoying when resizing the window (the ration should be maintained)
+- ImGui column bar for Map Editor needs ID fix
 
 #----------------------------------------------------
 # Map Editor TODO
@@ -15,6 +17,28 @@
 - Character Port: support porting characters
 - Add option to allow selected map objects to display when selected, even if hidden
 - Snap to Mesh tool: add mode switch between targeting FLVER or collision meshes for position plant
+- Add different light marker types back for Editor mode
+
+- Map Content List: change presentation
+    - Map ID and Name
+    - Filter bar
+    - Category section
+    - Sub-Category section
+    - Content section
+
+- Map Content List: right-click on category title -> Delete All option
+
+- Map Content List: right-click on Part selection -> option to Assign Part Names (fills in all currently filled part names with the user's entry) - Allows for easy collision part switching
+
+- Tool: Light Shell -> create light shell of arbitary size
+
+- Shortcuts to toggle Map-Piece / Asset / Region / Light / Collison / Navmesh visibility (Shift+Num<x>)
+
+- Bugs:
+    - creating a new map object via Model Browser isn't detected as an addition when saving
+    - selection is selecting all in Objects list, when user selects old Assets + new Asset with range select
+    - copy and paste navmesh causes exception
+    - new map objects don't seem to be handled properly (i.e. copy and paste assets into new map, cannot delete or duplicate them)
 
 #----------------------------------------------------
 # Model Editor TODO
@@ -22,6 +46,9 @@
 - Model Editor: Proper model creation workflow
 - GXItem support
 - Character Scale: add support for DES, DS1R
+
+- Bugs:
+    - Creating new collision for assets seems to cause crash
 
 #----------------------------------------------------
 # Param Editor TODO

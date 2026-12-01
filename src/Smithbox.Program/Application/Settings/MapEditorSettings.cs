@@ -39,6 +39,9 @@ public sealed class MapEditorSettings : ICfgSection
     public bool MapEditor_Map_List_Display_Map_Aliases = true;
     public bool MapEditor_Map_List_Enable_Load_on_Double_Click = false;
 
+    public bool MapEditor_Map_List_Display_Chalice_Dungeons = true;
+    public bool MapEditor_Map_List_Display_Asset_Prefabs = true;
+
     // Toggled in the Map List header: a map with several BTL files (_0000, _0001, ...) lights the viewport with the
     // _0000 one only, as the game uses one of them
     public bool MapEditor_Lights_Default_BTL_Variant_Only = true;

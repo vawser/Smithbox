@@ -308,33 +308,17 @@ public class MapTileOutlineTool
         if (!IsSupported)
             return;
 
-        ImGui.SameLine();
-
-        var enabled = CFG.Current.MapEditor.MapEditor_Display_Tile_Outlines;
-
-        if (enabled)
-            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Benefit_Text_Color);
-
-        if (ImGui.Button($"{Icons.Th}##tileOutlineToggle", DPI.IconButtonSize))
+        if (ImGui.BeginMenu($"{LOC.Get("MAP_MapList_GearMenu_TileOutlines")}##tileOutlineMenu"))
         {
-            CFG.Current.MapEditor.MapEditor_Display_Tile_Outlines = !enabled;
-        }
-
-        if (enabled)
-            ImGui.PopStyleColor();
-
-        GUI.Tooltip(LOC.Get(enabled ? "MAP_Tile_Outline_Hide_TT" : "MAP_Tile_Outline_Show_TT"));
-
-        if (ImGui.BeginPopupContextItem("tileOutlineColors"))
-        {
-            ImGui.TextUnformatted(LOC.Get("MAP_Tile_Outline_Colors_Header"));
-            ImGui.Separator();
+            // Toggle Outlines
+            ImGui.Checkbox($"{LOC.Get("MAP_MapList_GearMenu_TileOutlines_Toggle")}##tileOutlineToggle", ref CFG.Current.MapEditor.MapEditor_Display_Tile_Outlines);
+            GUI.Tooltip(LOC.Get(CFG.Current.MapEditor.MapEditor_Display_Tile_Outlines ? "MAP_Tile_Outline_Hide_TT" : "MAP_Tile_Outline_Show_TT"));
 
             ColorEdit("MAP_Tile_Outline_Small_Color", ref CFG.Current.MapEditor.MapEditor_Tile_Outline_Small_Color);
             ColorEdit("MAP_Tile_Outline_Medium_Color", ref CFG.Current.MapEditor.MapEditor_Tile_Outline_Medium_Color);
             ColorEdit("MAP_Tile_Outline_Large_Color", ref CFG.Current.MapEditor.MapEditor_Tile_Outline_Large_Color);
 
-            ImGui.EndPopup();
+            ImGui.EndMenu();
         }
     }
 

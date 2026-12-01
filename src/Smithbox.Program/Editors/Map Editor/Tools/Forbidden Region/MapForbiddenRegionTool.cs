@@ -232,27 +232,25 @@ public class MapForbiddenRegionTool
         if (!IsSupported)
             return;
 
-        ImGui.SameLine();
 
-        var enabled = CFG.Current.MapEditor.MapEditor_Display_Forbidden_Regions;
-
-        if (enabled)
-            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Benefit_Text_Color);
-
-        if (ImGui.Button($"{Icons.Ban}##forbiddenRegionToggle", DPI.IconButtonSize))
+        if (ImGui.BeginMenu($"{LOC.Get("MAP_MapList_GearMenu_ForbiddenRegions")}##forbiddenRegionsSection"))
         {
-            CFG.Current.MapEditor.MapEditor_Display_Forbidden_Regions = !enabled;
-        }
+            // Toggle Forbidden Regions
+            ImGui.Checkbox($"{LOC.Get("MAP_MapList_GearMenu_ForbiddenRegions_Toggle")}##mfrToggle", ref CFG.Current.MapEditor.MapEditor_Display_Forbidden_Regions);
+            GUI.Tooltip(LOC.Get(CFG.Current.MapEditor.MapEditor_Display_Forbidden_Regions ? "MAP_Forbidden_Region_Hide_TT" : "MAP_Forbidden_Region_Show_TT"));
 
-        if (enabled)
-            ImGui.PopStyleColor();
+            ImGui.Checkbox($"##showSave", ref CFG.Current.MapEditor.MapEditor_Forbidden_Region_Show_Save_Limit);
+            ImGui.SameLine();
+            ColorEdit("MAP_Forbidden_Region_Save_Limit", ref CFG.Current.MapEditor.MapEditor_Forbidden_Region_Save_Limit_Color);
 
-        GUI.Tooltip(LOC.Get(enabled ? "MAP_Forbidden_Region_Hide_TT" : "MAP_Forbidden_Region_Show_TT"));
+            ImGui.Checkbox($"##showMultiplay", ref CFG.Current.MapEditor.MapEditor_Forbidden_Region_Show_Multiplay_Limit);
+            ImGui.SameLine();
+            ColorEdit("MAP_Forbidden_Region_Multiplay_Limit", ref CFG.Current.MapEditor.MapEditor_Forbidden_Region_Multiplay_Limit_Color);
 
-        if (ImGui.BeginPopupContextItem("forbiddenRegionOptions"))
-        {
-            DisplayOptions();
-            ImGui.EndPopup();
+            ColorEdit("MAP_Forbidden_Region_Selected", ref CFG.Current.MapEditor.MapEditor_Forbidden_Region_Selected_Color);
+            ColorEdit("MAP_Forbidden_Region_Hovered", ref CFG.Current.MapEditor.MapEditor_Forbidden_Region_Hovered_Color);
+
+            ImGui.EndMenu();
         }
     }
 

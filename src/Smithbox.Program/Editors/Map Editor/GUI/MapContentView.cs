@@ -263,112 +263,168 @@ public class MapContentView
 
         ImGui.BeginChild($"framedListFilter_mapContentTree", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
+        MapContentGeatMenu();
+        ImGui.SameLine();
+
         View.MapContentFilter.DisplaySearch(map);
-        DisplayQuickActionButtons(map);
 
         ImGui.EndChild();
     }
 
-    /// <summary>
-    /// Handles the show all button
-    /// </summary>
-    private void DisplayQuickActionButtons(MapContainer map)
+    private void MapContentGeatMenu()
     {
-        // Action: Show All
-        ImGui.SameLine();
-        if (ImGui.Button($"{Icons.Eye}", DPI.IconButtonSize))
-        {
-            if (map != null)
-            {
-                foreach (var entry in map.Objects)
-                {
-                    entry.EditorVisible = true;
-                }
-            }
-        }
-        GUI.Tooltip(LOC.Get("MAP_Contents_Show_All_Action_TT"));
+        var map = View.Selection.SelectedMapContainer;
 
-        // Action: Hide All
-        ImGui.SameLine();
-        if (ImGui.Button($"{Icons.EyeSlash}", DPI.IconButtonSize))
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            if (map != null)
+            ImGui.OpenPopup("mapContentGearMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"mapContentGearMenu"))
+        {
+            // Contents List
+            if (ImGui.BeginMenu($"{LOC.Get("MAP_Contents_Contents_List")}##contentsListMenu"))
             {
-                foreach (var entry in map.Objects)
+                ImGui.Checkbox($"{LOC.Get("MAP_Contents_Tree_Open_Behavior")}", ref CFG.Current.MapEditor.MapEditor_MapContentList_Auto_Open_Tree);
+                GUI.Tooltip($"{LOC.Get("MAP_Contents_TreeState_TT")}");
+
+                ImGui.EndMenu();
+            }
+
+            // Name Display Type
+            if (ImGui.BeginMenu($"{LOC.Get("MAP_Contents_Name_Display_Menu")}##nameDisplayMenu"))
+            {
+                DisplayNameOptions();
+
+                ImGui.EndMenu();
+            }
+
+            ImGui.Separator();
+
+            // Visibility
+            if (ImGui.BeginMenu($"{LOC.Get("MAP_Contents_Visibility_Menu")}##visMenu"))
+            {
+                // Show All
+                if (ImGui.MenuItem($"{LOC.Get("MAP_Contents_Show_All_Action")}##showAllVisAction"))
                 {
-                    entry.EditorVisible = false;
+                    ToggleEntityVisibility(true);
                 }
+                GUI.Tooltip(LOC.Get("MAP_Contents_Show_All_Action_TT"));
+
+                // Hide All
+                if (ImGui.MenuItem($"{LOC.Get("MAP_Contents_Hide_All_Action")}##hideAllVisAction"))
+                {
+                    ToggleEntityVisibility(false);
+                }
+                GUI.Tooltip(LOC.Get("MAP_Contents_Hide_All_Action_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            if (View.Project.Descriptor.ProjectType is ProjectType.ER or ProjectType.NR)
+            {
+                // Toggle: Tile Outlines
+                View.TileOutlineTool.DisplayHeaderButton();
+
+                // Toggle: MFR Regions
+                View.ForbiddenRegionTool.DisplayHeaderButton();
+            }
+
+            ImGui.EndPopup();
+        }
+    }
+
+    private void ToggleEntityVisibility(bool state)
+    {
+        var map = View.Selection.SelectedMapContainer;
+
+        if (map != null)
+        {
+            foreach (var entry in map.Objects)
+            {
+                entry.EditorVisible = state;
             }
         }
-        GUI.Tooltip(LOC.Get("MAP_Contents_Hide_All_Action_TT"));
+    }
+
+    private void DisplayNameOptions()
+    {
+        var namingInternal = false;
+        var namingCommunity = false;
+        var namingInternalCommunity = false;
+        var namingInternalFmg = false;
+        var namingCommunityFmg = false;
+        var namingInternalCommunityFmg = false;
 
         // Toggle: Name Display Type
         var curNameDisplayType = CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType;
 
-        ImGui.SameLine();
-        if (ImGui.Button($"{Icons.List}", DPI.IconButtonSize))
-        {
-            if (curNameDisplayType is MapObjectNameDisplayType.Internal)
-            {
-                CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Community;
-            }
-            else if (curNameDisplayType is MapObjectNameDisplayType.Community)
-            {
-                CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Internal_Community;
-            }
-            else if (curNameDisplayType is MapObjectNameDisplayType.Internal_Community)
-            {
-                CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Internal_FMG;
-            }
-            else if (curNameDisplayType is MapObjectNameDisplayType.Internal_FMG)
-            {
-                CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Community_FMG;
-            }
-            else if (curNameDisplayType is MapObjectNameDisplayType.Community_FMG)
-            {
-                CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Internal_Community_FMG;
-            }
-            else if (curNameDisplayType is MapObjectNameDisplayType.Internal_Community_FMG)
-            {
-                CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Internal;
-            }
-        }
-
-        var typeTooltip = "";
-
         if (curNameDisplayType is MapObjectNameDisplayType.Internal)
         {
-            typeTooltip = LOC.Get("MAP_Contents_Name_Display_Type_Raw");
+            namingInternal = true;
         }
         else if (curNameDisplayType is MapObjectNameDisplayType.Community)
         {
-            typeTooltip = LOC.Get("MAP_Contents_Name_Display_Type_Community");
+            namingCommunity = true;
         }
         else if (curNameDisplayType is MapObjectNameDisplayType.Internal_Community)
         {
-            typeTooltip = LOC.Get("MAP_Contents_Name_Display_Type_Raw_Community");
+            namingInternalCommunity = true;
         }
         else if (curNameDisplayType is MapObjectNameDisplayType.Internal_FMG)
         {
-            typeTooltip = LOC.Get("MAP_Contents_Name_Display_Type_Raw_FMG");
+            namingInternalFmg = true;
         }
         else if (curNameDisplayType is MapObjectNameDisplayType.Community_FMG)
         {
-            typeTooltip = LOC.Get("MAP_Contents_Name_Display_Type_Community_FMG");
+            namingCommunityFmg = true;
         }
         else if (curNameDisplayType is MapObjectNameDisplayType.Internal_Community_FMG)
         {
-            typeTooltip = LOC.Get("MAP_Contents_Name_Display_Type_Internal_Community_FMG");
+            namingInternalCommunityFmg = true;
         }
 
-        GUI.Tooltip(LOC.Get("MAP_Contents_Name_Display_Type_TT", typeTooltip));
+        // Internal
+        ImGui.Checkbox($"{LOC.Get("MAP_Contents_Name_Display_Type_Raw")}##nameInternal", ref namingInternal);
+        if(ImGui.IsItemDeactivatedAfterEdit())
+        {
+            CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Internal;
+        }
 
-        // Toggle: Tree Auto-Open
-        GUI.DisplayToggleButton("autoTreeOpenToggle", Icons.Tree,
-            ref CFG.Current.MapEditor.MapEditor_MapContentList_Auto_Open_Tree,
-            "MAP_Contents_TreeState_Open",
-            "MAP_Contents_TreeState_Closed",
-            "MAP_Contents_TreeState_TT");
+        // Community
+        ImGui.Checkbox($"{LOC.Get("MAP_Contents_Name_Display_Type_Community")}##nameCommunity", ref namingCommunity);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Community;
+        }
+
+        // Internal, Community
+        ImGui.Checkbox($"{LOC.Get("MAP_Contents_Name_Display_Type_Raw_Community")}##nameInternalCommunity", ref namingInternalCommunity);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Internal_Community;
+        }
+
+        // Internal, FMG
+        ImGui.Checkbox($"{LOC.Get("MAP_Contents_Name_Display_Type_Raw_FMG")}##nameInternalFmg", ref namingInternalFmg);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Internal_FMG;
+        }
+
+        // Community, FMG
+        ImGui.Checkbox($"{LOC.Get("MAP_Contents_Name_Display_Type_Community_FMG")}##nameCommunityFmg", ref namingCommunityFmg);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Community_FMG;
+        }
+
+        // Internal, Community, FMG
+        ImGui.Checkbox($"{LOC.Get("MAP_Contents_Name_Display_Type_Internal_Community_FMG")}##internalCommunityFmg", ref namingInternalCommunityFmg);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            CFG.Current.MapEditor.MapEditor_MapObjectName_DisplayType = MapObjectNameDisplayType.Internal_Community_FMG;
+        }
     }
 
     /// <summary>

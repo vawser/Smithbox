@@ -498,36 +498,6 @@ public class MapEditorScreen : EditorScreen
         {
             ToolSections.ToolsOptionsMenu();
 
-            // Map List
-            if (ImGui.BeginMenu($"{LOC.Get("MAP_Options_Header_MapList")}##mapListHeader"))
-            {
-                // Unload Current
-                // Asks only if the map has unsaved changes, offering to save them
-                if (ImGui.MenuItem($"{LOC.Get("MAP_Options_Action_Unload_Current")}##unloadCurrentAction", "", false,
-                    !string.IsNullOrEmpty(activeView?.Selection.SelectedMapID)))
-                {
-                    activeView.Universe.RequestUnloadMap(activeView.Selection.SelectedMapID);
-                }
-                GUI.Tooltip(LOC.Get("MAP_Options_Action_Unload_Current_TT"));
-
-                // Unload All
-                if (ImGui.MenuItem($"{LOC.Get("MAP_Options_Action_Unload_All")}##unloadAllAction"))
-                {
-                    activeView?.Universe.RequestUnloadAllMaps();
-                }
-                GUI.Tooltip(LOC.Get("MAP_Options_Action_Unload_All_TT"));
-
-                // List Filters
-                if (ImGui.BeginMenu($"{LOC.Get("MAP_Options_Header_List_Filters")}##listFiltersHeader"))
-                {
-                    activeView.MapListFilterTool.DisplayMenu();
-                    ImGui.EndMenu();
-                }
-                GUI.Tooltip(LOC.Get("MAP_Options_Header_List_Filters_TT"));
-
-                ImGui.EndMenu();
-            }
-
             // Content Display
             if (ImGui.BeginMenu($"{LOC.Get("MAP_Options_Header_Content_Display")}##contentDisplayHeader"))
             {

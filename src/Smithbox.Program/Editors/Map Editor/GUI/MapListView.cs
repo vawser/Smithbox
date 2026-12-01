@@ -16,9 +16,6 @@ public class MapListView : IActionEventHandler
 
     public string SearchBarText = "";
 
-    private bool DisplayChaliceDungeons = true;
-    private bool DisplayAssetMsbs = true;
-
     public MapListView(MapEditorView view, ProjectEntry project)
     {
         View = view;
@@ -78,6 +75,9 @@ public class MapListView : IActionEventHandler
     {
         ImGui.BeginChild($"framedListFilter_mapEditor_ListView", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
+        MapListGearMenu();
+        ImGui.SameLine();
+
         EditorFilters.DisplaySearchbar("mapEditor_ListView", ref FileListFilter, ref ExactFileListFilter, "MAP_List_Filter_Exact_Match_TT");
 
         // Filters as you type, like the other lists. The match pass only runs on a change, so a keystroke costs
@@ -105,66 +105,6 @@ public class MapListView : IActionEventHandler
         }
         ImGui.EndDisabled();
         GUI.Tooltip(LOC.Get("MAP_List_Search_Clear_TT"));
-
-        ImGui.SameLine();
-        View.MapListFilterTool.DisplayHeaderButton();
-
-        ImGui.SameLine();
-        if (ImGui.Button($"{(View.ShowMapData ? Icons.Cube : Icons.Table)}##mapDataToggle", DPI.IconButtonSize))
-        {
-            View.ToggleMapData();
-        }
-        GUI.Tooltip(View.ShowMapData
-            ? "Hide the Map Data window and show the viewport."
-            : "Hide the viewport and show the Map Data window, which lists the MSB data of the selected map.");
-
-        ImGui.SameLine();
-        DisplayBtlVariantToggleButton();
-
-        if (View.Project.Descriptor.ProjectType is ProjectType.BB)
-        {
-            ImGui.SameLine();
-            DisplayChaliceToggleButton();
-        }
-
-        if (View.Project.Descriptor.ProjectType is ProjectType.DB or ProjectType.DB_NT)
-        {
-            ImGui.SameLine();
-            DisplayAssetToggleButton();
-        }
-
-        if (View.Project.Descriptor.ProjectType is ProjectType.NR)
-        {
-            ImGui.SameLine();
-            DisplayVariationFilterButton();
-        }
-
-        if (View.Project.Descriptor.ProjectType is ProjectType.ER 
-            or ProjectType.NR)
-        {
-            ImGui.SameLine();
-            if (ImGui.Button($"{Icons.Map}", DPI.IconButtonSize))
-            {
-                View.WorldMapTool.ToggleWindow();
-            }
-            GUI.Tooltip(LOC.Get("MAP_MapInfo_Open_TT", InputManager.GetHint(KeybindID.MapEditor_Toggle_World_Map_Menu)));
-
-            // Tile outlines in the viewport
-            View.TileOutlineTool.DisplayHeaderButton();
-
-            // Forbidden region (.mfr) boxes in the viewport
-            View.ForbiddenRegionTool.DisplayHeaderButton();
-
-            if(FilteredMapList.Count > 0)
-            {
-                ImGui.SameLine();
-                if (ImGui.Button($"{Icons.MapMarker}", DPI.IconButtonSize))
-                {
-                    ClearMapList();
-                }
-                GUI.Tooltip($"Clear the pre-filtered map list set by a World Map click.");
-            }
-        }
 
         // A vanilla-state search is redone every frame: file statuses arrive from background compares
         if (_updateMapList || EditorFilters.HasStatusTerm(FileListFilter))
@@ -199,6 +139,46 @@ public class MapListView : IActionEventHandler
         ImGui.EndChild();
     }
 
+    private void MapListGearMenu()
+    {
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
+        {
+            ImGui.OpenPopup("mapListGearMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"mapListGearMenu"))
+        {
+            // Display Map Information
+            if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapInformation_Toggle")}##mapInformationToggle"))
+            {
+                View.WorldMapTool.ToggleWindow();
+            }
+            GUI.Tooltip(LOC.Get("MAP_MapInfo_Open_TT", InputManager.GetHint(KeybindID.MapEditor_Toggle_World_Map_Menu)));
+
+            // Display Map Data Tables
+            if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle")}##mapDataToggle"))
+            {
+                View.ToggleMapData();
+            }
+            GUI.Tooltip(View.ShowMapData
+                ? LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_OFF")
+                : LOC.Get("MAP_MapList_GearMenu_MapDataView_Toggle_TT_ON"));
+
+            ImGui.Separator();
+
+            // Map List Filters
+            View.MapListFilterTool.DisplayMenuList();
+
+            // Variant Filters
+            if (View.Project.Descriptor.ProjectType is ProjectType.NR)
+            {
+                DisplayVariationFilters();
+            }
+
+            ImGui.EndPopup();
+        }
+    }
+
     private static readonly Regex MapIdDigitRun = new(@"(?<![0-9_])(m?)((?:[0-9]{2}){2,})(?![0-9_])", RegexOptions.IgnoreCase);
 
     /// <summary>
@@ -216,52 +196,6 @@ public class MapListView : IActionEventHandler
             m.Groups[1].Value + Regex.Replace(m.Groups[2].Value, "(?<=^(?:[0-9]{2})+)(?!$)", "_"));
 
         return grouped == filter ? null : grouped;
-    }
-
-    /// <summary>
-    /// Handles the chalice MSB toggle button
-    /// </summary>
-    private void DisplayChaliceToggleButton()
-    {
-        // Highlighted while it hides maps, like the variation filter, so a missing map is easy to explain
-        var hiding = !DisplayChaliceDungeons;
-
-        if (hiding)
-            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Benefit_Text_Color);
-
-        if (ImGui.Button($"{Icons.Adjust}", DPI.IconButtonSize))
-        {
-            DisplayChaliceDungeons = !DisplayChaliceDungeons;
-            _listVersion++;
-        }
-
-        if (hiding)
-            ImGui.PopStyleColor();
-
-        GUI.Tooltip("Toggles the display of chalice dungeon maps within the map list." +
-            (hiding ? "\n\nChalice dungeon maps are currently hidden." : ""));
-    }
-
-    /// <summary>
-    /// Whether a map with several BTL files lights the viewport with its _0000 one only, or with all of them
-    /// (MapLightCollector). Highlighted while on.
-    /// </summary>
-    private void DisplayBtlVariantToggleButton()
-    {
-        var enabled = CFG.Current.MapEditor.MapEditor_Lights_Default_BTL_Variant_Only;
-
-        if (enabled)
-            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Benefit_Text_Color);
-
-        if (ImGui.Button($"{Icons.LightbulbO}##btlVariantToggle", DPI.IconButtonSize))
-        {
-            CFG.Current.MapEditor.MapEditor_Lights_Default_BTL_Variant_Only = !enabled;
-        }
-
-        if (enabled)
-            ImGui.PopStyleColor();
-
-        GUI.Tooltip(LOC.Get(enabled ? "MAP_List_BTL_Variant_All_TT" : "MAP_List_BTL_Variant_Default_TT"));
     }
 
     // NR Shifting Earth variations: the tens digit of an m60 map ID's last segment (the ones digit is the tile
@@ -285,24 +219,11 @@ public class MapListView : IActionEventHandler
     /// <summary>
     /// The variation filter: a popup of checkboxes, one per variation. Highlighted while any is hidden.
     /// </summary>
-    private void DisplayVariationFilterButton()
+    private void DisplayVariationFilters()
     {
         var filtering = _hiddenVariations.Count > 0 || _variationMapsOnly;
 
-        if (filtering)
-            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Benefit_Text_Color);
-
-        if (ImGui.Button($"{Icons.Filter}##mapVariationFilter", DPI.IconButtonSize))
-        {
-            ImGui.OpenPopup("mapVariationFilterPopup");
-        }
-
-        if (filtering)
-            ImGui.PopStyleColor();
-
-        GUI.Tooltip(LOC.Get(filtering ? "MAP_List_Variation_Filter_Active_TT" : "MAP_List_Variation_Filter_TT"));
-
-        if (ImGui.BeginPopup("mapVariationFilterPopup"))
+        if (ImGui.BeginMenu($"{LOC.Get("MAP_List_Variation_Filter")}##mapListVariationFilter"))
         {
             if (ImGui.Checkbox($"{LOC.Get("MAP_List_Variation_Only")}##mapVariationOnly", ref _variationMapsOnly))
             {
@@ -345,8 +266,9 @@ public class MapListView : IActionEventHandler
                 _listVersion++;
             }
 
-            ImGui.EndPopup();
+            ImGui.EndMenu();
         }
+        GUI.Tooltip(LOC.Get(filtering ? "MAP_List_Variation_Filter_Active_TT" : "MAP_List_Variation_Filter_TT"));
     }
 
     /// <summary>
@@ -379,27 +301,6 @@ public class MapListView : IActionEventHandler
 
         variation = lastSegment / 10;
         return true;
-    }
-
-    private void DisplayAssetToggleButton()
-    {
-        // Highlighted while it hides maps
-        var hiding = !DisplayAssetMsbs;
-
-        if (hiding)
-            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Benefit_Text_Color);
-
-        if (ImGui.Button($"{Icons.Adjust}", DPI.IconButtonSize))
-        {
-            DisplayAssetMsbs = !DisplayAssetMsbs;
-            _listVersion++;
-        }
-
-        if (hiding)
-            ImGui.PopStyleColor();
-
-        GUI.Tooltip("Toggles the display of asset MSBs within the map list." +
-            (hiding ? "\n\nAsset MSBs are currently hidden." : ""));
     }
 
     /// <summary>
@@ -850,10 +751,10 @@ public class MapListView : IActionEventHandler
         if (!_cachedSearchMatches.Contains(mapName))
             return false;
 
-        if (!DisplayChaliceDungeons && mapName.Contains("m29_"))
+        if (!CFG.Current.MapEditor.MapEditor_Map_List_Display_Chalice_Dungeons && mapName.Contains("m29_"))
             return false;
 
-        if (!DisplayAssetMsbs && mapName.Contains("aep"))
+        if (!CFG.Current.MapEditor.MapEditor_Map_List_Display_Asset_Prefabs && mapName.Contains("aep"))
             return false;
 
         if (Project.Descriptor.ProjectType is ProjectType.NR && IsHiddenVariation(mapName))
@@ -880,8 +781,8 @@ public class MapListView : IActionEventHandler
     {
         return !string.IsNullOrWhiteSpace(FileListFilter)
             || FilteredMapList.Count > 0
-            || !DisplayChaliceDungeons
-            || !DisplayAssetMsbs
+            || !CFG.Current.MapEditor.MapEditor_Map_List_Display_Chalice_Dungeons
+            || !CFG.Current.MapEditor.MapEditor_Map_List_Display_Asset_Prefabs
             || _hiddenVariations.Count > 0
             || _variationMapsOnly
             || View.MapListFilterTool.CurrentFilter != null;
@@ -976,6 +877,13 @@ public class MapListView : IActionEventHandler
                 {
                     View.Universe.RequestUnloadMaps(loaded.Select(e => e.Name).ToList());
                 }
+
+                // Unload All
+                if (ImGui.MenuItem($"{LOC.Get("MAP_Options_Action_Unload_All")}##unloadAllAction"))
+                {
+                    View?.Universe.RequestUnloadAllMaps();
+                }
+                GUI.Tooltip(LOC.Get("MAP_Options_Action_Unload_All_TT"));
 
                 // How much undo history goes with them: the history is held by the view that loaded each map.
                 // Clicking Unload above unloads them in this same frame, leaving no container, so skip those.

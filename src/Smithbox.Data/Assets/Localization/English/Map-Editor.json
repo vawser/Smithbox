@@ -125,6 +125,10 @@
       "Text": "Select a list filter to narrow the map list to a predefined set of maps."
     },
     {
+      "Key": "MAP_Options_ListFilter_MenuList_Header",
+      "Text": "Map List Filters"
+    },
+    {
       "Key": "MAP_Options_ListFilter_Action_Select",
       "Text": "Select"
     },
@@ -387,6 +391,10 @@
     {
       "Key": "MAP_List_Loading_Batch_TT",
       "Text": "Loading now: {0}\nQueued: {1}\nOnce all are loaded, the map you requested becomes the active map, unless you pick another in the meantime."
+    },
+    {
+      "Key": "MAP_List_Variation_Filter",
+      "Text": "Variation Filter"
     },
     {
       "Key": "MAP_List_Variation_Filter_TT",
@@ -858,6 +866,19 @@
     { "Key": "MAP_Variant_Split_Pair_TT", "Text": "Put the first selected map object on the row and the second on its other half, so exactly one of them appears in each session." },
     { "Key": "MAP_Variant_Split_Needs_Two", "Text": "Select exactly two map objects to split them by a random pair." },
     { "Key": "MAP_Variant_Random_Missing", "Text": "RandomAppearParam has no row {0}." },
-    { "Key": "MAP_Variant_Random_No_Complement", "Text": "No RandomAppearParam row has exactly the slots row {0} doesn't. Make one with Make Complement Row in the Param Editor." }
+    { "Key": "MAP_Variant_Random_No_Complement", "Text": "No RandomAppearParam row has exactly the slots row {0} doesn't. Make one with Make Complement Row in the Param Editor." },
+    { "Key": "MAP_MapList_GearMenu_MapDataView_Toggle", "Text": "Display Map Data" },
+    { "Key": "MAP_MapList_GearMenu_MapDataView_Toggle_TT_OFF", "Text": "Hide the Map Data window and show the viewport." },
+    { "Key": "MAP_MapList_GearMenu_MapDataView_Toggle_TT_ON", "Text": "Hide the viewport and show the Map Data window, which lists the MSB data of the selected map." },
+    { "Key": "MAP_MapList_GearMenu_BtlVariant_Toggle", "Text": "Display BTL Variants" },
+    { "Key": "MAP_MapList_GearMenu_ChaliceDungeon_Toggle", "Text": "Display Chalice Dungeons" },
+    { "Key": "MAP_MapList_GearMenu_ChaliceDungeon_Toggle_TT", "Text": "Toggles the display of chalice dungeon maps within the map list." },
+    { "Key": "MAP_MapList_GearMenu_AssetPrefabs_Toggle", "Text": "Display Asset Prefabs" },
+    { "Key": "MAP_MapList_GearMenu_AssetPrefabs_Toggle_TT", "Text": "Toggles the display of asset MSBs within the map list." },
+    { "Key": "MAP_MapList_GearMenu_MapInformation_Toggle", "Text": "Display Map Information" },
+    { "Key": "MAP_MapList_GearMenu_TileOutlines", "Text": "Tile Outlines" },
+    { "Key": "MAP_MapList_GearMenu_TileOutlines_Toggle", "Text": "Display Tile Outlines" },
+    { "Key": "MAP_MapList_GearMenu_ForbiddenRegions", "Text": "Forbidden Regions" },
+    { "Key": "MAP_MapList_GearMenu_ForbiddenRegions_Toggle", "Text": "Display Forbidden Regions" }
   ]
 }

@@ -27,68 +27,10 @@ public class MapToolWindow
 
     public void DisplayDropdown()
     {
-        if (ImGui.BeginMenu("Tools"))
+        if (View.Editor.Project.Descriptor.ProjectType is ProjectType.AC6)
         {
-            DataTransferTool.DisplayDropdown();
-
-            if (Project.Descriptor.ProjectType is ProjectType.ER 
-                or ProjectType.NR)
+            if (ImGui.BeginMenu("Tools"))
             {
-                if (ImGui.MenuItem($"{LOC.Get("MAP_MapInfo_Window_Title")}##mapInformationWindow"))
-                {
-                    View.WorldMapTool.ToggleWindow();
-                }
-                GUI.Tooltip(LOC.Get("MAP_MapInfo_Open_TT", InputManager.GetHint(KeybindID.MapEditor_Toggle_World_Map_Menu)));
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_MapEditor_MapInformation);
-            }
-
-            if (ImGui.BeginMenu("Miscellaneous"))
-            {
-                View.EditorVisibilityAction.OnToolMenu();
-
-                ///--------------------
-                /// Generate Navigation Data
-                ///--------------------
-                if (View.Editor.Project.Descriptor.ProjectType is ProjectType.DES || View.Editor.Project.Descriptor.ProjectType is ProjectType.DS1 || View.Editor.Project.Descriptor.ProjectType is ProjectType.DS1R)
-                {
-                    if (ImGui.BeginMenu("Navigation Data"))
-                    {
-                        if (ImGui.MenuItem("Generate"))
-                        {
-                            View.ActionHandler.GenerateNavigationData();
-                        }
-
-                        ImGui.EndMenu();
-                    }
-                }
-
-                ///--------------------
-                /// Generate Break Data
-                ///--------------------
-                if (Project.Handler.MapData?.BreakDataGenerator?.CanUse() == true)
-                {
-                    if (ImGui.BeginMenu("Break Data"))
-                    {
-                        if (ImGui.MenuItem("Generate for Loaded Maps"))
-                        {
-                            View.ActionHandler.GenerateBreakData(loadedMapsOnly: true);
-                        }
-                        GUI.Tooltip("Rebuild the break data (BREAKOBJ/BREAKGEOM) of the loaded maps from their saved MSBs.\nObjects unchanged from vanilla keep their vanilla break data; new breakable objects get a copy from a vanilla instance of their model.\nSave the maps first: unsaved changes are not included.");
-
-                        if (ImGui.MenuItem("Generate for All Maps"))
-                        {
-                            View.ActionHandler.GenerateBreakData(loadedMapsOnly: false);
-                        }
-                        GUI.Tooltip("Rebuild the break data of every map in the project. Only files that change are written.");
-
-                        ImGui.EndMenu();
-                    }
-                }
-
-                ///--------------------
-                /// Name Map Objects
-                ///--------------------
-                // Tool for AC6 since its maps come with unnamed Regions and Events
                 if (View.Editor.Project.Descriptor.ProjectType is ProjectType.AC6)
                 {
                     View.EntityRenameAction.OnToolMenu();
@@ -96,8 +38,6 @@ public class MapToolWindow
 
                 ImGui.EndMenu();
             }
-
-            ImGui.EndMenu();
         }
     }
 

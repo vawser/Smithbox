@@ -936,6 +936,9 @@ public class ModelSelectorTool
         MapContainer m;
         m = View.Selection.GetMapContainerFromMapID(ent.MapID);
 
+        if (m == null)
+            return null;
+
         Dictionary<MapContainer, HashSet<MsbEntity>> mapPartEntities = new();
 
         // ER

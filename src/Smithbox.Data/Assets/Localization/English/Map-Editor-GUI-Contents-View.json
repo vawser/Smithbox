@@ -17,12 +17,36 @@
       "Text": "When enabled, a term must equal an object's whole name or alias, and type: its whole category or type name. prop: commands are unaffected."
     },
     {
+      "Key": "MAP_Contents_Contents_List",
+      "Text": "Contents List"
+    },
+    {
+      "Key": "MAP_Contents_Tree_Open_Behavior",
+      "Text": "Open Tree Nodes Automatically"
+    },
+    {
+      "Key": "MAP_Contents_Visibility_Menu",
+      "Text": "Visibility"
+    },
+    {
+      "Key": "MAP_Contents_Show_All_Action",
+      "Text": "Show All"
+    },
+    {
+      "Key": "MAP_Contents_Hide_All_Action",
+      "Text": "Hide All"
+    },
+    {
       "Key": "MAP_Contents_Show_All_Action_TT",
       "Text": "Show all map objects in this map."
     },
     {
       "Key": "MAP_Contents_Hide_All_Action_TT",
       "Text": "Hide all map objects in this map."
+    },
+    {
+      "Key": "MAP_Contents_Name_Display_Menu",
+      "Text": "Name Display"
     },
     {
       "Key": "MAP_Contents_Name_Display_Type_TT",

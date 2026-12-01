@@ -34,30 +34,33 @@ public class MapListFilterTool
         ReadFilterListCollection();
     }
 
-    public void DisplayHeaderButton()
+    public void DisplayMenuList()
     {
-        // Highlighted while a filter is applied, since it hides maps
-        var active = CurrentFilter != null;
-
-        if (active)
-            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Benefit_Text_Color);
-
-        if (ImGui.Button($"{Icons.FileText}", DPI.IconButtonSize))
-        {
-            ImGui.OpenPopup("mapListFiltersContextMenu");
-        }
-
-        if (active)
-            ImGui.PopStyleColor();
-
-        GUI.Tooltip("Display List Filters menu." +
-            (active ? $"\n\nApplied filter: {CurrentFilter.Name}" : ""));
-
-        if (ImGui.BeginPopupContextItem($@"mapListFiltersContextMenu"))
+        if (ImGui.BeginMenu($"{LOC.Get("MAP_Options_ListFilter_MenuList_Header")}##mapListFiltersSection"))
         {
             DisplayMenu();
 
-            ImGui.EndPopup();
+            ImGui.Separator();
+
+            // Toggle: BTL Variants
+            ImGui.Checkbox($"{LOC.Get("MAP_MapList_GearMenu_BtlVariant_Toggle")}##btlVariantToggle", ref CFG.Current.MapEditor.MapEditor_Lights_Default_BTL_Variant_Only);
+            GUI.Tooltip(LOC.Get(CFG.Current.MapEditor.MapEditor_Lights_Default_BTL_Variant_Only ? "MAP_List_BTL_Variant_All_TT" : "MAP_List_BTL_Variant_Default_TT"));
+
+            // Toggle: Chalice Dungeons
+            if (View.Project.Descriptor.ProjectType is ProjectType.BB)
+            {
+                ImGui.Checkbox($"{LOC.Get("MAP_MapList_GearMenu_ChaliceDungeon_Toggle")}##chaliceDungeonToggle", ref CFG.Current.MapEditor.MapEditor_Map_List_Display_Chalice_Dungeons);
+                GUI.Tooltip(LOC.Get("MAP_MapList_GearMenu_ChaliceDungeon_Toggle_TT"));
+            }
+
+            // Toggle: Asset Prefabs
+            if (View.Project.Descriptor.ProjectType is ProjectType.DB or ProjectType.DB_NT)
+            {
+                ImGui.Checkbox($"{LOC.Get("MAP_MapList_GearMenu_AssetPrefabs_Toggle")}##assetPrefabsToggle", ref CFG.Current.MapEditor.MapEditor_Map_List_Display_Asset_Prefabs);
+                GUI.Tooltip(LOC.Get("MAP_MapList_GearMenu_AssetPrefabs_Toggle_TT"));
+            }
+
+            ImGui.EndMenu();
         }
     }
 
