@@ -48,7 +48,7 @@ public class ModelFileList
     {
         ImGui.BeginChild($"framedListFilter_modelEditor_fileList", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        ModelFileGearMenu();
+        CogMenu();
         ImGui.SameLine();
 
         EditorFilters.DisplaySearchbar("modelEditor_fileList", ref FileListFilter, ref ExactFileListFilter);
@@ -56,14 +56,14 @@ public class ModelFileList
         ImGui.EndChild();
     }
 
-    private void ModelFileGearMenu()
+    private void CogMenu()
     {
         if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("modelFileGearMenu");
+            ImGui.OpenPopup("modelFileCogMenu");
         }
 
-        if (ImGui.BeginPopupContextItem($@"modelFileGearMenu"))
+        if (ImGui.BeginPopupContextItem($@"modelFileCogMenu"))
         {
             // File List
             if (ImGui.BeginMenu($"{LOC.Get("MODEL_FileList_Menu_Header")}##fileListMenu"))

@@ -138,7 +138,7 @@ public class ModelContainerList
     {
         ImGui.BeginChild($"framedListFilter_modelEditor_SourceList", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        ModelSourceGearMenu();
+        CogMenu();
         ImGui.SameLine();
 
         EditorFilters.DisplaySearchbar("modelEditor_SourceList", ref ContainerListFilter, ref ExactContainerListFilter);
@@ -251,14 +251,14 @@ public class ModelContainerList
         CachedSearchMatches[CurrentTab] = matches;
     }
 
-    private void ModelSourceGearMenu()
+    private void CogMenu()
     {
         if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("modelSourceGearMenu");
+            ImGui.OpenPopup("modelSourceCogMenu");
         }
 
-        if (ImGui.BeginPopupContextItem($@"modelSourceGearMenu"))
+        if (ImGui.BeginPopupContextItem($@"modelSourceCogMenu"))
         {
             // Load Style
             if(ImGui.BeginMenu($"{LOC.Get("MODEL_SourceList_Toggle_Load_Mode")}##loadStyleMenu"))

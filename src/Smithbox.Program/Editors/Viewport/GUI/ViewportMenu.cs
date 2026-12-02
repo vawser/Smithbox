@@ -31,18 +31,18 @@ public class ViewportMenu
     {
         ImGui.BeginMenuBar();
 
-        ViewportGearMenu();
+        CogMenu();
 
         // Filter Buttons
         ImGui.Separator();
 
         if (Owner is MapUniverse mapUniverse)
         {
-            mapUniverse.View.Editor.FilterButtonBar();
+            mapUniverse.View.Editor.QuickActionBar();
         }
         if (Owner is ModelUniverse modelUniverse)
         {
-            modelUniverse.View.ViewportFilters.DisplayButtonBar();
+            modelUniverse.View.ViewportFilters.QuickActionBar();
         }
         if (Owner is TimeActUniverse timeActUniverse)
         {
@@ -72,19 +72,19 @@ public class ViewportMenu
         // Control Hint Button
         ImGui.Separator();
 
-        ControlHintMenu();
+        ControlsHint();
 
         ImGui.EndMenuBar();
     }
 
-    private void ViewportGearMenu()
+    private void CogMenu()
     {
         if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("viewportGearMenu");
+            ImGui.OpenPopup("viewportCogMenu");
         }
 
-        if (ImGui.BeginPopupContextItem($@"viewportGearMenu"))
+        if (ImGui.BeginPopupContextItem($@"viewportCogMenu"))
         {
             OverlayMenu();
             GizmoMenu();
@@ -114,7 +114,7 @@ public class ViewportMenu
         }
     }
 
-    private void ControlHintMenu()
+    private void ControlsHint()
     {
         if (ImGui.Button($"{Icons.QuestionCircle}", DPI.IconButtonSize))
         {

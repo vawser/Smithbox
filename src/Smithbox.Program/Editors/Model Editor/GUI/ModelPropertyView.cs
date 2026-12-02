@@ -58,7 +58,7 @@ public class ModelPropertyView
     {
         GUI.DisplayHeader("headerSection_ModelEditor");
 
-        ModelPropertyGearMenu();
+        CogMenu();
         ImGui.SameLine();
 
         EditorFilters.DisplaySearchbar("propSearch_ModelEditor", ref PropertyListFilter, ref ExactPropertyListFilter);
@@ -69,7 +69,7 @@ public class ModelPropertyView
 
         ImGui.SameLine();
 
-        ModelPropertyQuickActions();
+        QuickActionBar();
 
         GUI.EndHeader();
     }
@@ -89,14 +89,14 @@ public class ModelPropertyView
         }
     }
 
-    private void ModelPropertyGearMenu()
+    private void CogMenu()
     {
         if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("modelPropertyGearMenu");
+            ImGui.OpenPopup("modelPropertyCogMenu");
         }
 
-        if (ImGui.BeginPopupContextItem($@"modelPropertyGearMenu"))
+        if (ImGui.BeginPopupContextItem($@"modelPropertyCogMenu"))
         {
             // Name Display
             if (ImGui.BeginMenu($"{LOC.Get("MODEL_Properties_List_Name_Display_Menu")}##propertiesListMenu"))
@@ -145,7 +145,7 @@ public class ModelPropertyView
         }
     }
 
-    private void ModelPropertyQuickActions()
+    private void QuickActionBar()
     {
 
     }

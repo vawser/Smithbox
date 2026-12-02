@@ -252,7 +252,7 @@ public class BasicFilters
         GUI.Tooltip(LOC.Get(desc));
     }
 
-    public void DisplayButtonBar()
+    public void QuickActionBar()
     {
         // Map Pieces
         ViewportFilterButton($"{Icons.University}##mapPieceFilter", "MAP_Filters_Map_Pieces_TT", RenderFilter.MapPiece);

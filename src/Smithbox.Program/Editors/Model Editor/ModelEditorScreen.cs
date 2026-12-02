@@ -320,7 +320,7 @@ public class ModelEditorScreen : EditorScreen
         if (activeView == null)
             return;
 
-        activeView?.ViewportFilters.DisplayButtonBar();
+        activeView?.ViewportFilters.QuickActionBar();
     }
     public void OptionsMenu()
     {

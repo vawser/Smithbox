@@ -84,7 +84,7 @@ public class ParamListWindow
     {
         ImGui.BeginChild("ParamFileHeaderSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        ParamEditorGearMenu();
+        CogMenu();
         ImGui.SameLine();
 
         // Collapse / stretch toggle, shared with the other editors' search bars
@@ -132,14 +132,14 @@ public class ParamListWindow
         ImGui.EndChild();
     }
 
-    private void ParamEditorGearMenu()
+    private void CogMenu()
     {
         if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("paramListGearMenu");
+            ImGui.OpenPopup("paramListCogMenu");
         }
 
-        if (ImGui.BeginPopupContextItem($@"paramListGearMenu"))
+        if (ImGui.BeginPopupContextItem($@"paramListCogMenu"))
         {
             // Name Display
             if (ImGui.BeginMenu($"{LOC.Get("PARAM_ParamWindow_ParamList_Name_Display")}##nameDisplayMenu"))

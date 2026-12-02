@@ -340,14 +340,14 @@ public class MapEditorScreen : EditorScreen
         }
     }
 
-    public void FilterButtonBar()
+    public void QuickActionBar()
     {
         var activeView = ViewHandler.ActiveView;
 
         if (activeView == null)
             return;
 
-        activeView?.BasicFilters.DisplayButtonBar();
+        activeView?.BasicFilters.QuickActionBar();
     }
 
     public void FilterMenu()

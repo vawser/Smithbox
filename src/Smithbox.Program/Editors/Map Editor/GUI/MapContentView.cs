@@ -263,28 +263,28 @@ public class MapContentView
 
         ImGui.BeginChild($"framedListFilter_mapContentTree", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        MapContentGearMenu();
+        CogMenu();
         ImGui.SameLine();
 
         View.MapContentFilter.DisplaySearch(map);
 
         ImGui.SameLine();
 
-        MapContentQuickActions();
+        QuickActionBar();
 
         ImGui.EndChild();
     }
 
-    private void MapContentGearMenu()
+    private void CogMenu()
     {
         var map = View.Selection.SelectedMapContainer;
 
         if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("mapContentGearMenu");
+            ImGui.OpenPopup("mapContentCogMenu");
         }
 
-        if (ImGui.BeginPopupContextItem($@"mapContentGearMenu"))
+        if (ImGui.BeginPopupContextItem($@"mapContentCogMenu"))
         {
             // Show All
             if (ImGui.MenuItem($"{LOC.Get("MAP_Contents_Show_All_Action")}##showAllVisAction"))
@@ -387,7 +387,7 @@ public class MapContentView
         }
     }
 
-    private void MapContentQuickActions()
+    private void QuickActionBar()
     {
         // Show All
         if (ImGui.Button($"{Icons.Eye}", DPI.IconButtonSize))

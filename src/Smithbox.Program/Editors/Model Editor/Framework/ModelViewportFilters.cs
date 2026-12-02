@@ -102,7 +102,7 @@ public class ModelViewportFilters
         GUI.Tooltip(LOC.Get(desc));
     }
 
-    public void DisplayButtonBar()
+    public void QuickActionBar()
     {
         // Meshes
         ViewportFilterButton($"{Icons.Cube}", "MODEL_Framework_Filter_Mesh_TT", RenderFilter.Meshes);

@@ -5,10 +5,21 @@
 - Input spike on first selection (likely shader related, wireframe compute?) of a map object
 
 #----------------------------------------------------
+# Workflow
+#----------------------------------------------------
+- Setup Ghidra for MCP usage so RE is more token efficient
+
+#----------------------------------------------------
 # Project
 #----------------------------------------------------
+- Move loading off the main thread where-ever possible, currently loading causes input stalling.
 - Fix the ImGui window ratios being annoying when resizing the window (the ration should be maintained)
-- ImGui column bar for Map Editor needs ID fix
+
+- Tools windows:
+    - Add filter bar that filters the tool list
+    - Include settings gear menu: move the dropdown toggle to it (and then remove the Options element from the topbar)
+
+- Unify alias handling for truncation: add "Alias Display" submen: move the alias toggles to it + add Truncate toggle
 
 #----------------------------------------------------
 # Map Editor TODO
@@ -18,6 +29,7 @@
 - Add option to allow selected map objects to display when selected, even if hidden
 - Snap to Mesh tool: add mode switch between targeting FLVER or collision meshes for position plant
 - Add different light marker types back for Editor mode
+- ImGui column bar for Map Editor properties needs ID fix
 
 - Map List:
     - Add Pinned list
@@ -56,6 +68,7 @@
 
 - Bugs:
     - Creating new collision for assets seems to cause crash
+    - Need to verify the non-compressed physics types are being built properly, very likely cause of the crashing
 
 #----------------------------------------------------
 # Param Editor TODO

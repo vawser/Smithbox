@@ -216,11 +216,11 @@ public class WorldMapTool
 
         if (ImGui.BeginMenuBar())
         {
-            MapInfoGearMenu();
+            CogMenu();
 
             ImGui.Separator();
 
-            ControlHintMenu();
+            ControlsHint();
 
             ImGui.EndMenuBar();
         }
@@ -264,14 +264,14 @@ public class WorldMapTool
         }
     }
 
-    private void MapInfoGearMenu()
+    private void CogMenu()
     {
         if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("mapInfoGearMenu");
+            ImGui.OpenPopup("mapInfoCogMenu");
         }
 
-        if (ImGui.BeginPopupContextItem($@"mapInfoGearMenu"))
+        if (ImGui.BeginPopupContextItem($@"mapInfoCogMenu"))
         {
             // Mode
             if(ImGui.BeginMenu($"{LOC.Get("MAP_MapInfo_Mode")}##modeMenu"))
@@ -405,7 +405,7 @@ public class WorldMapTool
         }
     }
 
-    private void ControlHintMenu()
+    private void ControlsHint()
     {
         if (ImGui.Button($"{Icons.QuestionCircle}", DPI.IconButtonSize))
         {

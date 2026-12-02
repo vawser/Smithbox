@@ -37,26 +37,26 @@ public class MapPropertyView
     {
         ImGui.BeginChild($"framedList_MapProperties", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        MapPropertyGearMenu();
+        CogMenu();
         ImGui.SameLine();
 
         EditorFilters.DisplaySearchbar("MapPropSearch", ref MapPropFilter, ref ExactMapPropFilter);
 
         ImGui.SameLine();
 
-        MapPropertyQuickActions();
+        QuickActionBar();
 
         ImGui.EndChild();
     }
 
-    private void MapPropertyGearMenu()
+    private void CogMenu()
     {
         if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("mapPropertyGearMenu");
+            ImGui.OpenPopup("mapPropertyCogMenu");
         }
 
-        if (ImGui.BeginPopupContextItem($@"mapPropertyGearMenu"))
+        if (ImGui.BeginPopupContextItem($@"mapPropertyCogMenu"))
         {
             // Go to in List
             var target = GetGoToTarget();
@@ -142,7 +142,7 @@ public class MapPropertyView
         }
     }
 
-    private void MapPropertyQuickActions()
+    private void QuickActionBar()
     {
         // Go to in List
         var target = GetGoToTarget();

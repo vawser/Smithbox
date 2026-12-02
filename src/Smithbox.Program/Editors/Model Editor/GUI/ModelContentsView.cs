@@ -97,26 +97,26 @@ public class ModelContentsView : IActionEventHandler
     {
         ImGui.BeginChild($"framedListFilter_modelEditor_ContentTree", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        ModelContentsGearMenu();
+        CogMenu();
         ImGui.SameLine();
 
         EditorFilters.DisplaySearchbar("modelEditor_ContentTree",
             ref ContentTreeFilter, ref ExactContentTreeFilter);
 
         ImGui.SameLine();
-        ModelContentsQuickAction();
+        QuickActionBar();
 
         ImGui.EndChild();
     }
 
-    private void ModelContentsGearMenu()
+    private void CogMenu()
     {
         if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("modelContentsGearMenu");
+            ImGui.OpenPopup("modelContentsCogMenu");
         }
 
-        if (ImGui.BeginPopupContextItem($@"modelContentsGearMenu"))
+        if (ImGui.BeginPopupContextItem($@"modelContentsCogMenu"))
         {
             var wrapper = View.Selection.SelectedModelWrapper;
 
@@ -183,7 +183,7 @@ public class ModelContentsView : IActionEventHandler
         }
     }
 
-    private void ModelContentsQuickAction()
+    private void QuickActionBar()
     {
         var wrapper = View.Selection.SelectedModelWrapper;
 

@@ -76,7 +76,7 @@ public class MapListView : IActionEventHandler
     {
         ImGui.BeginChild($"framedListFilter_mapEditor_ListView", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        MapListGearMenu();
+        CogMenu();
         ImGui.SameLine();
 
         EditorFilters.DisplaySearchbar("mapEditor_ListView", ref FileListFilter, ref ExactFileListFilter, "MAP_List_Filter_Exact_Match_TT");
@@ -109,7 +109,7 @@ public class MapListView : IActionEventHandler
 
         ImGui.SameLine();
 
-        MapListQuickActions();
+        QuickActionBar();
 
         // A vanilla-state search is redone every frame: file statuses arrive from background compares
         if (_updateMapList || EditorFilters.HasStatusTerm(FileListFilter))
@@ -144,14 +144,14 @@ public class MapListView : IActionEventHandler
         ImGui.EndChild();
     }
 
-    private void MapListGearMenu()
+    private void CogMenu()
     {
         if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
         {
-            ImGui.OpenPopup("mapListGearMenu");
+            ImGui.OpenPopup("mapListCogMenu");
         }
 
-        if (ImGui.BeginPopupContextItem($@"mapListGearMenu"))
+        if (ImGui.BeginPopupContextItem($@"mapListCogMenu"))
         {
             // Display Map Information
             if (ImGui.MenuItem($"{LOC.Get("MAP_MapList_GearMenu_MapInformation_Toggle")}##mapInformationToggle"))
@@ -184,7 +184,7 @@ public class MapListView : IActionEventHandler
         }
     }
 
-    private void MapListQuickActions()
+    private void QuickActionBar()
     {
         // Map Information
         if (ImGui.Button($"{Icons.Map}", DPI.IconButtonSize))
