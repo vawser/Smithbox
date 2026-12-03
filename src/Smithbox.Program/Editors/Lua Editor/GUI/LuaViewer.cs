@@ -172,6 +172,7 @@ public class LuaViewer : IDisposable, ILuaScene, ILuaNpc
         Universe.Walker = FirstPerson;
         Interrupts = new LuaInterrupts(this);
         Universe.GizmoTarget = new LuaTargetGizmo(this);
+        Universe.Controls = new LuaViewportControls(editor);
     }
 
     private bool EnsureViewport()
@@ -491,6 +492,12 @@ public class LuaViewer : IDisposable, ILuaScene, ILuaNpc
         if (FramePending)
             TryFrame();
     }
+
+    /// <summary>Frames the character and its target (once their meshes have loaded)</summary>
+    public void Frame() => FramePending = true;
+
+    /// <summary>The viewport has a character or target to frame</summary>
+    public bool CanFrame => Self != null || Target != null;
 
     /// <summary>Frames the characters once their meshes have loaded (their bounds are known only then)</summary>
     private void TryFrame()

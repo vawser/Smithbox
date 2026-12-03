@@ -173,14 +173,38 @@ public class LuaEditorScreen : EditorScreen
             Redo();
     }
 
-    private void Undo()
+    /// <summary>
+    /// Opens the new script dialog for the selection: into the selected script's or map binder's binder when it holds
+    /// several goals, otherwise as a new binder of the selected script's kind
+    /// </summary>
+    public void NewScript()
+    {
+        if (Bank == null)
+            return;
+
+        if (SelectedScript is { } script)
+            Commands.AskCreate(script.Container, script.Kind);
+        else if (SelectedContainer is { HoldsManyGoals: true } container)
+            Commands.AskCreate(container.Kind == LuaBinderKind.Map ? container : null);
+        else
+            Commands.AskCreate(null);
+    }
+
+    /// <summary>The Files window shows the selected binder or script</summary>
+    public void GoToSelection() => FileList.ScrollToSelection = true;
+
+    public bool CanUndo => SelectedScript?.CanUndo == true || ScriptView.HasPendingEdit;
+    public bool CanRedo => SelectedScript?.CanRedo == true;
+    public bool CanSave => (Bank?.GetDirtyFiles().Count ?? 0) > 0 || ScriptView.HasPendingEdit;
+
+    public void Undo()
     {
         ScriptView.CommitPending();
         if (SelectedScript?.CanUndo == true)
             SelectedScript.Undo();
     }
 
-    private void Redo()
+    public void Redo()
     {
         ScriptView.CommitPending();
         if (SelectedScript?.CanRedo == true)
@@ -239,21 +263,7 @@ public class LuaEditorScreen : EditorScreen
                 CFG.Current.Interface.Interface_LuaEditor_ToolWindow = !CFG.Current.Interface.Interface_LuaEditor_ToolWindow;
             GUI.ShowActiveStatus(CFG.Current.Interface.Interface_LuaEditor_ToolWindow);
 
-            ImGui.Separator();
-
-            if (ImGui.MenuItem($"{LOC.Get("LUA_View_Line_Numbers")}##luaLineNumbers"))
-                CFG.Current.LuaEditor.LuaEditor_Show_Line_Numbers = !CFG.Current.LuaEditor.LuaEditor_Show_Line_Numbers;
-            GUI.ShowActiveStatus(CFG.Current.LuaEditor.LuaEditor_Show_Line_Numbers);
-
-            if (ImGui.MenuItem($"{LOC.Get("LUA_View_Users")}##luaUsers"))
-                CFG.Current.LuaEditor.LuaEditor_File_List_Display_Users = !CFG.Current.LuaEditor.LuaEditor_File_List_Display_Users;
-            GUI.Tooltip(LOC.Get("LUA_View_Users_TT"));
-            GUI.ShowActiveStatus(CFG.Current.LuaEditor.LuaEditor_File_List_Display_Users);
-
-            if (ImGui.MenuItem($"{LOC.Get("LUA_View_Readable_Names")}##luaReadableNames"))
-                CFG.Current.LuaEditor.LuaEditor_Readable_Names = !CFG.Current.LuaEditor.LuaEditor_Readable_Names;
-            GUI.Tooltip(LOC.Get("LUA_View_Readable_Names_TT"));
-            GUI.ShowActiveStatus(CFG.Current.LuaEditor.LuaEditor_Readable_Names);
+            // (Line numbers and readable names are in the Script window's cog menu, NpcThinkParam users in the Files window's)
 
             ImGui.EndMenu();
         }

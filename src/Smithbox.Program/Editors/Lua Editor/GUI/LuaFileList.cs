@@ -28,7 +28,13 @@ public class LuaFileList
         GUI.TitleHeader(LOC.Get("LUA_FileList_Header"), LOC.Get("LUA_FileList_Header_TT"));
 
         ImGui.BeginChild("luaFileListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        CogMenu();
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("luaEditor_FileList", ref Filter, ref ExactFilter);
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("luaFileListSearchClear", ref Filter);
+        ImGui.SameLine();
+        QuickActionBar();
         ImGui.EndChild();
 
         ImGui.BeginChild("luaFileList", Vector2.Zero, ImGuiChildFlags.Borders);
@@ -55,6 +61,39 @@ public class LuaFileList
 
         ScrollToSelection = false;
         ImGui.EndChild();
+    }
+
+    private bool HasSelection => Editor.SelectedContainer != null;
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("luaFileListCogMenu"))
+            return;
+
+        // Actions
+        if (EditorQuickBar.MenuItem("LUA_Struct_New", "luaFileListNewMenu", LOC.Get("LUA_FileList_New_TT"), Editor.Bank != null))
+            Editor.NewScript();
+
+        if (EditorQuickBar.MenuItem("LUA_FileList_Go_To_Selection", "luaFileListGoToMenu", LOC.Get("LUA_FileList_Go_To_Selection_TT"), HasSelection))
+            Editor.GoToSelection();
+
+        ImGui.Separator();
+
+        // Direct toggles
+        EditorQuickBar.Checkbox("LUA_View_Users", "luaFileListUsers", ref CFG.Current.LuaEditor.LuaEditor_File_List_Display_Users, "LUA_View_Users_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        if (EditorQuickBar.Button(Icons.Plus, "luaFileListNew", LOC.Get("LUA_FileList_New_TT"), Editor.Bank != null))
+            Editor.NewScript();
+
+        ImGui.SameLine();
+
+        if (EditorQuickBar.Button(Icons.Crosshairs, "luaFileListGoTo", LOC.Get("LUA_FileList_Go_To_Selection_TT"), HasSelection))
+            Editor.GoToSelection();
     }
 
     private void DrawContainer(LuaContainer container)

@@ -8,6 +8,7 @@ using StudioCore.Editors.CutsceneEditor;
 using StudioCore.Editors.FaceGenEditor;
 using StudioCore.Editors.FxEditor;
 using StudioCore.Editors.GparamEditor;
+using StudioCore.Editors.LuaEditor;
 using StudioCore.Editors.MapEditor;
 using StudioCore.Editors.ModelEditor;
 using StudioCore.Editors.ProjectileEditor;
@@ -81,6 +82,10 @@ public class ViewportMenu
         {
             faceGenUniverse.View.ViewportWindow?.QuickActionBar();
         }
+        if (Owner is LuaUniverse luaUniverse)
+        {
+            luaUniverse.Controls?.QuickActionBar();
+        }
 
         // Render Mode Buttons
         ImGui.Separator();
@@ -135,6 +140,12 @@ public class ViewportMenu
             if (Owner is FaceGenUniverse faceGenUniverse)
             {
                 faceGenUniverse.View.ViewportWindow?.DisplayMenu();
+            }
+
+            // Lua Editor: its simulation and first person actions and toggles come first, then its display submenus
+            if (Owner is LuaUniverse luaUniverse)
+            {
+                luaUniverse.Controls?.DisplayMenu();
             }
 
             OverlayMenu();

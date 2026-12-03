@@ -25,6 +25,9 @@ public class LuaUniverse : IUniverse, IViewportWalkerHost
     /// <summary>What the viewport's gizmo moves: the target character</summary>
     public IGizmoTarget GizmoTarget;
 
+    /// <summary>The viewport bar's quick actions and the top of its cog menu, set by the viewer</summary>
+    public LuaViewportControls Controls;
+
     public LuaUniverse(ProjectEntry project)
     {
         Project = project;

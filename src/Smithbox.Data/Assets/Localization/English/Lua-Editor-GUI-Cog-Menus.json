@@ -1,0 +1,15 @@
+{
+  "Entries": [
+    { "Key": "LUA_FileList_New_TT", "Text": "Create a script. With a script selected it goes into that script's map binder (or a new binder of the same kind); with a map binder selected, into that binder; otherwise into a new binder." },
+    { "Key": "LUA_FileList_Go_To_Selection", "Text": "Go to Selection" },
+    { "Key": "LUA_FileList_Go_To_Selection_TT", "Text": "Scroll the list to the selected binder or script." },
+    { "Key": "LUA_Script_Line_Numbers_TT", "Text": "Show line numbers beside the script while reading it." },
+    { "Key": "LUA_Script_Undo_TT", "Text": "Undo the last applied edit ({0})." },
+    { "Key": "LUA_Script_Redo_TT", "Text": "Redo the last undone edit ({0})." },
+    { "Key": "LUA_Script_Go_To_Problem_TT", "Text": "Go to the problem on line {0}. The script can't be saved until it is fixed." },
+    { "Key": "LUA_Viewport_Frame", "Text": "Frame Characters" },
+    { "Key": "LUA_Viewport_Frame_TT", "Text": "Move the camera so the character and its target fill the viewport." },
+    { "Key": "LUA_Viewport_First_Person_Exit_TT", "Text": "Leave First Person Mode and return to the free camera." },
+    { "Key": "LUA_Viewport_Crosshair_TT", "Text": "Show a crosshair in the middle of the viewport while in First Person Mode." }
+  ]
+}

@@ -1,4 +1,6 @@
 using Hexa.NET.ImGui;
+using StudioCore.Editors.Common;
+using StudioCore.Keybinds;
 using System.Numerics;
 
 namespace StudioCore.Editors.LuaEditor;
@@ -69,6 +71,13 @@ public class LuaScriptView
     public void Draw()
     {
         var script = Editor.SelectedScript;
+
+        EditorQuickBar.BeginHeader("luaScriptView");
+        CogMenu(script);
+        ImGui.SameLine();
+        QuickActionBar(script);
+        EditorQuickBar.EndHeader();
+
         if (script == null)
         {
             ImGui.TextDisabled(LOC.Get("LUA_Script_None_Selected"));
@@ -90,6 +99,89 @@ public class LuaScriptView
             DrawReader(script);
     }
 
+    private static bool CanEdit(LuaScript script) => script?.Text != null;
+
+    /// <summary>The line of the script's syntax problem (or of a character Shift-JIS can't hold), if it has one</summary>
+    private static int? ProblemLine(LuaScript script)
+    {
+        if (script?.Text == null)
+            return null;
+        var parse = script.Parse;
+        if (parse != null && !parse.IsValid)
+            return parse.Problems[0].Line;
+        if (LuaLexer.FindUnencodable(script.Text) is { } bad)
+            return bad.Line;
+        return null;
+    }
+
+    private string SaveTooltip => LOC.Get("LUA_Menubar_Save_TT", Editor.Bank?.GetDirtyFiles().Count ?? 0);
+
+    private string EditModeLabelKey => Editing ? "LUA_Script_Button_Read" : "LUA_Script_Button_Edit";
+
+    private void CogMenu(LuaScript script)
+    {
+        if (!EditorQuickBar.CogMenu("luaScriptCogMenu"))
+            return;
+
+        // Actions
+        if (EditorQuickBar.MenuItem(EditModeLabelKey, "luaScriptEditModeMenu", LOC.Get("LUA_Edit_Toggle_Editing_TT"), CanEdit(script)))
+            SetEditing(!Editing);
+
+        if (EditorQuickBar.MenuItem("EDITOR_Menubar_Action_Undo", "luaScriptUndoMenu", null, Editor.CanUndo, InputManager.GetHint(KeybindID.Undo)))
+            Editor.Undo();
+
+        if (EditorQuickBar.MenuItem("EDITOR_Menubar_Action_Redo", "luaScriptRedoMenu", null, Editor.CanRedo, InputManager.GetHint(KeybindID.Redo)))
+            Editor.Redo();
+
+        if (EditorQuickBar.MenuItem("EDITOR_Menubar_Action_Save", "luaScriptSaveMenu", SaveTooltip, Editor.CanSave, InputManager.GetHint(KeybindID.Save)))
+            Editor.Save();
+
+        // New, duplicate, delete
+        if (script != null)
+        {
+            ImGui.Separator();
+            Editor.Commands.ScriptMenuItems(script);
+        }
+
+        ImGui.Separator();
+
+        // Direct toggles
+        EditorQuickBar.Checkbox("LUA_View_Line_Numbers", "luaScriptLineNumbers", ref CFG.Current.LuaEditor.LuaEditor_Show_Line_Numbers, "LUA_Script_Line_Numbers_TT");
+        EditorQuickBar.Checkbox("LUA_View_Readable_Names", "luaScriptReadableNames", ref CFG.Current.LuaEditor.LuaEditor_Readable_Names, "LUA_View_Readable_Names_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar(LuaScript script)
+    {
+        if (EditorQuickBar.Button(Editing ? Icons.Book : Icons.Pencil, "luaScriptEditMode",
+                $"{LOC.Get(EditModeLabelKey)}\n{LOC.Get("LUA_Edit_Toggle_Editing_TT")}", CanEdit(script)))
+            SetEditing(!Editing);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Undo, "luaScriptUndo", LOC.Get("LUA_Script_Undo_TT", InputManager.GetHint(KeybindID.Undo)), Editor.CanUndo))
+            Editor.Undo();
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Repeat, "luaScriptRedo", LOC.Get("LUA_Script_Redo_TT", InputManager.GetHint(KeybindID.Redo)), Editor.CanRedo))
+            Editor.Redo();
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.FloppyO, "luaScriptSave", $"{LOC.Get("EDITOR_Menubar_Action_Save")} ({InputManager.GetHint(KeybindID.Save)})\n{SaveTooltip}", Editor.CanSave))
+            Editor.Save();
+
+        // Only while the script has a problem
+        if (ProblemLine(script) is { } line)
+        {
+            ImGui.SameLine();
+            ImGui.PushStyleColor(ImGuiCol.Text, UI.Current.ImGui_Invalid_Text_Color);
+            var jump = EditorQuickBar.Button(Icons.ExclamationTriangle, "luaScriptProblem", LOC.Get("LUA_Script_Go_To_Problem_TT", line));
+            ImGui.PopStyleColor();
+            if (jump)
+                JumpTo(line);
+        }
+    }
+
     private void DrawHeader(LuaScript script)
     {
         ImGui.Text($"{script.Container.Name} / {script.EntryName}");
@@ -109,12 +201,6 @@ public class LuaScriptView
             ImGui.TextColored(UI.Current.ImGui_Warning_Text_Color, $"{Icons.ExclamationTriangle} {LOC.Get("LUA_Script_State_Incomplete")}");
             GUI.Tooltip(LOC.Get("LUA_Script_State_Incomplete_TT"));
         }
-
-        ImGui.SameLine();
-        var label = Editing ? LOC.Get("LUA_Script_Button_Read") : LOC.Get("LUA_Script_Button_Edit");
-        if (ImGui.SmallButton($"{label}##luaEditToggleButton"))
-            SetEditing(!Editing);
-        GUI.Tooltip(LOC.Get("LUA_Edit_Toggle_Editing_TT"));
 
         // The syntax problem Lua would report (checked on the applied text; it is also why a save is refused)
         var parse = script.Parse;

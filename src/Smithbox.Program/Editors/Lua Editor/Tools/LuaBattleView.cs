@@ -98,6 +98,23 @@ public class LuaBattleView
         return script;
     }
 
+    /// <summary>The selected script has a battle goal the simulation can run</summary>
+    public bool CanPlay => Goal != null && Situation != null;
+
+    /// <summary>Play: run the goal act after act; Stop: back to idle (the Acts section's button, the viewport's quick bar)</summary>
+    public void TogglePlay()
+    {
+        var simulation = Viewer.Simulation;
+        if (simulation.Running)
+            simulation.Stop();
+        else if (!CanPlay)
+            return;
+        else if (Viewer.Self == null)
+            Viewer.Status = LOC.Get("LUA_Viewer_No_Character");
+        else
+            simulation.Start(Goal, Situation);
+    }
+
     private void Draw()
     {
         GUI.TitleHeader(LOC.Get("LUA_Battle_Header"), LOC.Get("LUA_Battle_Header_TT"));
@@ -1092,14 +1109,7 @@ public class LuaBattleView
         var simulation = Viewer.Simulation;
         var running = simulation.Running;
         if (ImGui.Button(running ? $"{Icons.Stop} {LOC.Get("LUA_Simulation_Stop")}##luaSimToggle" : $"{Icons.Play} {LOC.Get("LUA_Simulation_Play")}##luaSimToggle"))
-        {
-            if (running)
-                simulation.Stop();
-            else if (Viewer.Self == null)
-                Viewer.Status = LOC.Get("LUA_Viewer_No_Character");
-            else
-                simulation.Start(Goal, Situation);
-        }
+            TogglePlay();
         GUI.Tooltip(LOC.Get("LUA_Simulation_Toggle_TT"));
         ImGui.SameLine();
         ImGui.Checkbox($"{LOC.Get("LUA_Battle_Hide_Zero")}##luaBattleHideZero", ref HideZero);
