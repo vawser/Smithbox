@@ -556,7 +556,7 @@ public class ParamRowWindow
             var tableGroupID = ParentView.ParamTableWindow.CurrentTableGroupID;
 
             List<Param.Row> displayRows = inTableGroupMode
-                ? rows.Where(r => r.ID == tableGroupID).ToList()
+                ? rows.Where(r => r != null && r.ID == tableGroupID).ToList()
                 : rows;
 
             // The cache version includes the group, since each group gives a different list
@@ -653,7 +653,7 @@ public class ParamRowWindow
         // Go to row: matched by ID
         if (_gotoParamRow != -1)
         {
-            var index = displayRows.FindIndex(r => r.ID == _gotoParamRow);
+            var index = displayRows.FindIndex(r => r != null && r.ID == _gotoParamRow);
             if (index >= 0)
                 indices.Add(index);
         }
@@ -661,7 +661,7 @@ public class ParamRowWindow
         // Jump to selected row: matched by ID
         if (ParentView.JumpToSelectedRow && activeRow != null)
         {
-            var index = displayRows.FindIndex(r => r.ID == activeRow.ID);
+            var index = displayRows.FindIndex(r => r != null && r.ID == activeRow.ID);
             if (index >= 0)
                 indices.Add(index);
         }
@@ -685,6 +685,30 @@ public class ParamRowWindow
         }
 
         return indices;
+    }
+
+    private readonly HashSet<string> _nullRowLogged = new();
+
+    /// <summary>
+    /// Diagnostic for null rows reaching the row list: logs once per param what the list looked like
+    /// </summary>
+    private void LogNullRow(List<Param.Row> rowList, int index, bool isPinned)
+    {
+        var paramName = Context.ActiveParam ?? "(none)";
+
+        if (!_nullRowLogged.Add(paramName))
+            return;
+
+        var nullCount = rowList?.Count(r => r == null) ?? -1;
+        var paramHasNull = Context.CurParam?.Rows.Any(r => r == null) ?? false;
+
+        Smithbox.LogWarning(this.GetType(),
+            $"[Row List] Skipped a null row: param '{paramName}', view {ParentView.ViewIndex}, index {index}, " +
+            $"pinned {isPinned}, list count {rowList?.Count ?? -1}, nulls in list {nullCount}, " +
+            $"param row count {Context.CurParam?.Rows.Count ?? -1}, null in param rows {paramHasNull}, " +
+            $"search '{ParentView.Selection.GetCurrentRowSearchString()}', " +
+            $"line wrapping {CFG.Current.ParamEditor.ParamEditor_Row_List_Enable_Line_Wrapping}, " +
+            $"table group mode {ParentView.ParamTableWindow.IsInTableGroupMode(Context.ActiveParam)}");
     }
 
     private void HandleRowPresentation(bool[] selectionCache, int selectionCacheIndex,

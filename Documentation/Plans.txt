@@ -42,7 +42,7 @@
 
 - Map Content List: change presentation
     - Map ID and Name
-    - Filter bar
+    - Filter bar 
     - Category section
     - Sub-Category section
     - Content section
