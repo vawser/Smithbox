@@ -95,8 +95,6 @@ public class MapEditorScreen : EditorScreen
                 activeView.ToolView.DisplayDropdown();
             }
 
-            OptionsMenu();
-
             if(Smithbox.Instance.CurrentBackend is RenderingBackend.OpenGL)
             {
                 ImGui.Separator();
@@ -503,19 +501,6 @@ public class MapEditorScreen : EditorScreen
             bank.ToggleCollisionType(HavokCollisionType.FallProtection);
         }
         GUI.Tooltip(LOC.Get($"MAP_Collision_Header_Fall_Protection_TT"));
-    }
-
-    public void OptionsMenu()
-    {
-        var activeView = ViewHandler.ActiveView;
-
-        // Options
-        if (ImGui.BeginMenu($"{LOC.Get("MAP_Options_Header_Options")}##optionsHeader"))
-        {
-            ToolSections.ToolsOptionsMenu();
-
-            ImGui.EndMenu();
-        }
     }
 
     public void Draw(GraphicsDevice device, CommandList cl)

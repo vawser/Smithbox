@@ -108,29 +108,8 @@ public class ToolSections
     }
 
     /// <summary>
-    /// The Tools submenu of an editor's Options menu: the Tools window's navigation options.
-    /// </summary>
-    public static void ToolsOptionsMenu()
-    {
-        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Options_Tools_Header")}##toolsOptionsMenu"))
-        {
-            NavigationOptions();
-
-            ImGui.EndMenu();
-        }
-    }
-
-    /// <summary>
-    /// The navigation options, shared by the Options menu and the filter bar's cog menu
-    /// </summary>
-    private static void NavigationOptions()
-    {
-        ImGui.Checkbox($"{LOC.Get("PREF_Interface_Tool_Window_Dropdown_Navigation")}##toolDropdownNavigation", ref CFG.Current.Interface.Interface_Tool_Window_Dropdown_Navigation);
-        GUI.Tooltip(LOC.Get("PREF_Interface_Tool_Window_Dropdown_Navigation_TT"));
-    }
-
-    /// <summary>
-    /// The filter bar above the navigation: a cog menu of the navigation options, then the search over the entries
+    /// The filter bar above the navigation: a cog menu of the navigation options (the only place they are set), then
+    /// the search over the entries
     /// </summary>
     private void DisplayHeader()
     {
@@ -138,7 +117,8 @@ public class ToolSections
 
         if (EditorQuickBar.CogMenu("toolSectionsCogMenu"))
         {
-            NavigationOptions();
+            ImGui.Checkbox($"{LOC.Get("PREF_Interface_Tool_Window_Dropdown_Navigation")}##toolDropdownNavigation", ref CFG.Current.Interface.Interface_Tool_Window_Dropdown_Navigation);
+            GUI.Tooltip(LOC.Get("PREF_Interface_Tool_Window_Dropdown_Navigation_TT"));
 
             ImGui.EndPopup();
         }
@@ -148,20 +128,6 @@ public class ToolSections
         EditorFilters.DisplaySearchbar("toolSections", ref Filter, ref ExactFilter);
 
         EditorQuickBar.EndHeader();
-    }
-
-    /// <summary>
-    /// An Options menu holding only <see cref="ToolsOptionsMenu"/>, for the menubar of an editor that has no
-    /// Options menu of its own.
-    /// </summary>
-    public static void EditorOptionsMenu()
-    {
-        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_Options")}##optionsMenuHeader"))
-        {
-            ToolsOptionsMenu();
-
-            ImGui.EndMenu();
-        }
     }
 
     /// <summary>

@@ -66,8 +66,6 @@ public class ModelEditorScreen : EditorScreen
                 activeView.ToolView.DisplayDropdown();
             }
 
-            OptionsMenu();
-
             if (Smithbox.Instance.CurrentBackend is RenderingBackend.OpenGL)
             {
                 ImGui.Separator();
@@ -324,17 +322,6 @@ public class ModelEditorScreen : EditorScreen
 
         activeView?.ViewportFilters.QuickActionBar();
     }
-    public void OptionsMenu()
-    {
-        // Options
-        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_Options")}##optionsMenuHeader"))
-        {
-            ToolSections.ToolsOptionsMenu();
-
-            ImGui.EndMenu();
-        }
-    }
-
     public void Draw(GraphicsDevice device, CommandList cl)
     {
         if (ViewHandler.ViewToClose == null)

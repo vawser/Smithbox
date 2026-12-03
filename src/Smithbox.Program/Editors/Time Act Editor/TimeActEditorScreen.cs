@@ -72,8 +72,6 @@ public class TimeActEditorScreen : EditorScreen
             EditMenu();
             ViewMenu();
 
-            OptionsMenu();
-
             if (Smithbox.Instance.CurrentBackend is RenderingBackend.OpenGL)
             {
                 ImGui.Separator();
@@ -213,16 +211,6 @@ public class TimeActEditorScreen : EditorScreen
 
             ViewHandler.DisplayMenu();
 
-            ImGui.EndMenu();
-        }
-    }
-
-    public void OptionsMenu()
-    {
-        // Options
-        if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_Options")}##optionsMenuHeader"))
-        {
-            ToolSections.ToolsOptionsMenu();
             ImGui.EndMenu();
         }
     }

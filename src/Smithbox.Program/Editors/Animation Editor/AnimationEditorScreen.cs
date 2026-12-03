@@ -46,8 +46,6 @@ public class AnimationEditorScreen : EditorScreen
             EditMenu();
             ViewMenu();
 
-            ToolSections.EditorOptionsMenu();
-
             ImGui.EndMenuBar();
         }
 

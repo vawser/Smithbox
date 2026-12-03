@@ -57,8 +57,6 @@ public class LuaEditorScreen : EditorScreen
             FileMenu();
             EditMenu();
             ViewMenu();
-            ToolSections.EditorOptionsMenu();
-
             ImGui.EndMenuBar();
         }
 

@@ -58,8 +58,6 @@ public class FaceGenEditorScreen : EditorScreen
             EditMenu();
             ViewMenu();
 
-            ToolSections.EditorOptionsMenu();
-
             ImGui.EndMenuBar();
         }
 

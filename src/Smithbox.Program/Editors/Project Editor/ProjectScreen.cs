@@ -283,8 +283,6 @@ public class ProjectScreen
             ImGui.EndMenu();
         }
 
-        ToolSections.EditorOptionsMenu();
-
         ImGui.EndMenuBar();
     }
 
