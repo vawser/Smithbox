@@ -24,7 +24,7 @@ public class FxTextureLibrary : IResourceEventListener
     private readonly HashSet<string> Requested = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> Missing = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<(string Name, Kind Kind)> Tags = new();
-    private readonly ConcurrentQueue<(string Name, Kind Kind, byte[] Data, List<string> ModelTextures)> Read = new();
+    private readonly ConcurrentQueue<(string Name, Kind Kind, byte[] Data, List<string> ModelTextures, string Binder)> Read = new();
     private readonly Dictionary<(int Id, string Type), string> Names = new();
 
     private int SeenResourceVersion;
@@ -230,7 +230,7 @@ public class FxTextureLibrary : IResourceEventListener
                 textures = MaterialTextures(bytes, Host.Project.Handler.MaterialData?.PrimaryBank);
             else if (!NormalNames.Contains(name))
                 bytes = AsColour(bytes);
-            Read.Enqueue((name, kind, bytes, textures));
+            Read.Enqueue((name, kind, bytes, textures, pending.Binders.FirstOrDefault()?.Path));
             return;
         }
 
@@ -351,7 +351,8 @@ public class FxTextureLibrary : IResourceEventListener
                 var raw = fs.ReadFileOrThrow(path);
                 var unpacked = SoulsFormats.DCX.Is(raw) ? SoulsFormats.DCX.Decompress(raw) : raw;
                 bool bnd3 = unpacked.Length >= 4 && System.Text.Encoding.ASCII.GetString(unpacked.Span[..4]) == "BND3";
-                var reader = bnd3 ? null : new SoulsFormats.BND4Reader(raw);
+                // The binder is decompressed once: BND4Reader would decompress the raw bytes a second time
+                var reader = bnd3 ? null : new SoulsFormats.BND4Reader(unpacked);
                 var bnd3Files = bnd3 ? SoulsFormats.BND3.Read(unpacked).Files : null;
                 foreach (var (name, internalName, kind) in wanted)
                 {
@@ -377,7 +378,7 @@ public class FxTextureLibrary : IResourceEventListener
                         textures = MaterialTextures(bytes, materials);
                     else if (!normals.Contains(name))
                         bytes = AsColour(bytes);
-                    Read.Enqueue((name, kind, bytes, textures));
+                    Read.Enqueue((name, kind, bytes, textures, path));
                 }
             }
             catch (Exception e)
@@ -429,6 +430,17 @@ public class FxTextureLibrary : IResourceEventListener
         return names.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
 
+    /// <summary>
+    /// The name a texture is handed to the pool under: its TPF inside the SFX binder it came from
+    /// (/sfx/sfxbnd_commoneffects.ffxbnd.dcx/s12345_a.tpf). The pool's missing-texture pass replaces an SFX texture
+    /// with its SFX binder's copy unless it came from an .ffxbnd (ResourceFallbacks), and this is that copy already.
+    /// Named only s12345_a.tpf, each texture was replaced by reloading its whole binder (ER's commoneffects is
+    /// ~350 MB), once per texture, which held the main thread for minutes when a host preloaded many effects.
+    /// An unsaved import has no binder copy yet, and must not be replaced by the game's either.
+    /// </summary>
+    private static string TextureContainerName(string binder, string name) =>
+        $"{(string.IsNullOrEmpty(binder) ? "import.ffxbnd" : binder.TrimEnd('/', '\\'))}/{name}.tpf";
+
     /// <summary>Reads waiting binders and hands what was read to the resource pool. Call on the main thread each frame.</summary>
     public void Update()
     {
@@ -468,7 +480,7 @@ public class FxTextureLibrary : IResourceEventListener
             else
             {
                 ResourceManager.DefaultPool.AddListener<TextureResource>(item.Name, this, AccessLevel.AccessGPUOptimizedOnly, tag);
-                ResourceManager.DefaultPool.LoadContainerData($"{item.Name}.tpf", item.Data, new LoadOptions
+                ResourceManager.DefaultPool.LoadContainerData(TextureContainerName(item.Binder, item.Name), item.Data, new LoadOptions
                 {
                     Types = ResourceType.Texture,
                     JobName = $"FX texture {item.Name}",

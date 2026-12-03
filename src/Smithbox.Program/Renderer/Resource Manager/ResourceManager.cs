@@ -337,7 +337,15 @@ public static class ResourceManager
                 int o;
                 ActiveJobProgress.TryRemove(rm, out o);
                 ResourceLoadTracker.Retire(rm);
-                _memoryReleasePending = true;
+
+                // Only a load the user waited on (shown in the load window) is followed by the blocking collection:
+                // background loads (FX textures and models, previews, refreshes) finish one after another while the
+                // user works, and each ending was followed 5 s later by a 0.5 s freeze. What they leave is given back
+                // after the next shown load; until then the GC reuses it.
+                if (!rm.Hidden)
+                {
+                    _memoryReleasePending = true;
+                }
             }
         }
         else
