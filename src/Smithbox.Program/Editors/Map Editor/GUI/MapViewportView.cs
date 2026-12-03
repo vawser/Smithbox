@@ -266,7 +266,7 @@ public class MapViewportView
                     View.FrameAction.OnContext(targetedEnt);
                     View.GotoAction.OnContext();
                     View.PullToCameraAction.OnContext(targetedEnt);
-                    View.SnapToMeshAction.OnContext(targetedEnt);
+                    View.SnapToFloorAction.OnContext(targetedEnt);
                 }
 
                 ImGui.Separator();

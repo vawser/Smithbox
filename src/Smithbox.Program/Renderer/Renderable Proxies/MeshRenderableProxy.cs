@@ -419,6 +419,9 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
     private bool _receivesShadow = true;
     private Pipeline? _shadowPipeline;
 
+    // Depth alone, for depth views such as Snap to Floor: the shadow pipeline, or collision's own
+    private Pipeline? _depthPipeline;
+
     /// <summary>
     ///     Set in the instance's material ID for FlverShader.vert when the mesh receives no shadows. Material IDs
     ///     never reach it: the material buffer has room for far fewer entries.
@@ -1063,6 +1066,26 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
             shadowPipeline = GetPipeline(ref shadowDescription);
         }
 
+        // Collision casts no shadow, but Snap to Floor can land on it: depth alone, from its own shader without the
+        // selection or focus effects, written even while collision is drawn see-through. The colour it outputs has
+        // no attachment and is dropped.
+        Pipeline? depthPipeline = shadowPipeline;
+        if (_renderablesSet.RenderableSystemIndex == 0 && _meshProvider is CollisionSubmeshProvider)
+        {
+            Tuple<Shader, Shader> depthShaders =
+                StaticResourceCache.GetShaders(gd, gd.ResourceFactory, _meshProvider.ShaderName).ToTuple();
+
+            GraphicsPipelineDescription depthDescription = pipelineDescription;
+            depthDescription.BlendState = new BlendStateDescription(RgbaFloat.Black);
+            depthDescription.DepthStencilState = DepthStencilStateDescription.DepthOnlyGreaterEqual;
+            depthDescription.RasterizerState = new RasterizerStateDescription(VkCullModeFlags.None,
+                VkPolygonMode.Fill, _meshProvider.FrontFace, true, false);
+            depthDescription.ShaderSet = new ShaderSetDescription(mainVertexLayouts,
+                new[] { depthShaders.Item1, depthShaders.Item2 }, specializationConstants);
+            depthDescription.Outputs = ShadowCascades.Outputs;
+            depthPipeline = GetPipeline(ref depthDescription);
+        }
+
         // The selection outline's pipeline, deferred during a load as the others are (each material and cull mode
         // has its own, and building one took the render thread up to a second)
         Pipeline? outlinePipeline = null;
@@ -1101,6 +1124,7 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         _pipeline = mainPipeline;
         _pickingPipeline = pickingPipeline;
         _shadowPipeline = shadowPipeline;
+        _depthPipeline = depthPipeline;
 
         // Create draw call arguments
         MeshDrawParametersComponent meshcomp = new();
@@ -1131,7 +1155,7 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         _renderablesSet.cPipelines[_renderable] = _pipeline;
         _renderablesSet.cSelectionPipelines[_renderable] = _pickingPipeline;
         _renderablesSet.cShadowPipelines[_renderable] = _castsShadow && !IsFading ? _shadowPipeline : null;
-        _renderablesSet.cDepthPipelines[_renderable] = _shadowPipeline;
+        _renderablesSet.cDepthPipelines[_renderable] = _depthPipeline;
 
         if (wireframeDescription is GraphicsPipelineDescription wireDescription)
         {

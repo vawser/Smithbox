@@ -88,7 +88,7 @@ public class SceneRenderPipeline
     /// <summary>What the rain reaches, for wet surfaces, or null for a pipeline drawn without shadows</summary>
     public RainOcclusion Rain { get; }
 
-    /// <summary>Where the Map Editor's Snap to Mesh lands the selection, found from the scene's depth, or null for a
+    /// <summary>Where the Map Editor's Snap to Floor lands the selection, found from the scene's depth, or null for a
     /// pipeline drawn without shadows</summary>
     public SnapDepthPass SnapDepth { get; }
 

@@ -29,92 +29,116 @@
       "Text": "Pull to Camera"
     },
     {
-      "Key": "MAP_ToolWindow_Snap_To_Mesh",
-      "Text": "Snap to Mesh"
+      "Key": "MAP_ToolWindow_Snap_To_Floor",
+      "Text": "Snap to Floor"
     },
     {
-      "Key": "MAP_SnapToMesh_Hint",
-      "Text": "Move the selection along an axis until its bounding box meets the nearest drawn model (map piece, asset, character) in that direction. The selection only snaps to what the viewport shows, not to collision or navmeshes."
+      "Key": "MAP_SnapToFloor_Hint",
+      "Text": "Move the selection along an axis until its bounding box meets the nearest surface in that direction: a model the viewport shows (map piece, asset, character), collision, or either, as set by Target. Navmeshes are never targets."
     },
     {
-      "Key": "MAP_SnapToMesh_Unavailable",
-      "Text": "Snap to Mesh needs a map viewport drawn with shadows enabled."
+      "Key": "MAP_SnapToFloor_Unavailable",
+      "Text": "Snap to Floor needs a map viewport drawn with shadows enabled."
     },
     {
-      "Key": "MAP_SnapToMesh_Preview_Waiting",
+      "Key": "MAP_SnapToFloor_Preview_Waiting",
       "Text": "Preview: finding the surface..."
     },
     {
-      "Key": "MAP_SnapToMesh_Preview_Status",
+      "Key": "MAP_SnapToFloor_Preview_Status",
       "Text": "Preview: {0} of {1} selected objects will move, shown by the arrows in the viewport."
     },
     {
-      "Key": "MAP_SnapToMesh_Preview_NoHit",
-      "Text": "Preview: no mesh within range in the snap direction."
+      "Key": "MAP_SnapToFloor_Preview_NoHit",
+      "Text": "Preview: no surface within range in the snap direction."
     },
     {
-      "Key": "MAP_SnapToMesh_Direction_Header",
+      "Key": "MAP_SnapToFloor_Direction_Header",
       "Text": "Direction"
     },
     {
-      "Key": "MAP_SnapToMesh_Direction_Header_TT",
+      "Key": "MAP_SnapToFloor_Direction_Header_TT",
       "Text": "The world axis the selection moves along."
     },
     {
-      "Key": "MAP_SnapToMesh_Direction_TT",
+      "Key": "MAP_SnapToFloor_Direction_TT",
       "Text": "The world axis the selection moves along. Down moves it onto the ground below."
     },
     {
-      "Key": "MAP_SnapToMesh_Offset_Header",
+      "Key": "MAP_SnapToFloor_Target_Header",
+      "Text": "Target"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_Header_TT",
+      "Text": "What the selection can land on."
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_TT",
+      "Text": "What the selection can land on.\nModels: map pieces, assets and characters, as the viewport shows them.\nCollision: the map's collision, even while it is hidden in the viewport. Only collision that is loaded counts."
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_Meshes",
+      "Text": "Models"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_Collision",
+      "Text": "Collision"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_Both",
+      "Text": "Models and Collision"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Offset_Header",
       "Text": "Offset"
     },
     {
-      "Key": "MAP_SnapToMesh_Offset_Header_TT",
+      "Key": "MAP_SnapToFloor_Offset_Header_TT",
       "Text": "How far past the surface the selection is placed."
     },
     {
-      "Key": "MAP_SnapToMesh_Offset_TT",
+      "Key": "MAP_SnapToFloor_Offset_TT",
       "Text": "How far past the surface the selection is placed, along the snap direction.\nPositive values sink the selection into the target; negative values leave a gap."
     },
     {
-      "Key": "MAP_SnapToMesh_MaxDistance_Header",
+      "Key": "MAP_SnapToFloor_MaxDistance_Header",
       "Text": "Max Distance"
     },
     {
-      "Key": "MAP_SnapToMesh_MaxDistance_Header_TT",
-      "Text": "How far the selection may move to reach a mesh."
+      "Key": "MAP_SnapToFloor_MaxDistance_Header_TT",
+      "Text": "How far the selection may move to reach a surface."
     },
     {
-      "Key": "MAP_SnapToMesh_MaxDistance_TT",
-      "Text": "How far the face of the bounding box can move to reach a mesh. Meshes further away are ignored."
+      "Key": "MAP_SnapToFloor_MaxDistance_TT",
+      "Text": "How far the face of the bounding box can move to reach a surface. Surfaces further away are ignored."
     },
     {
-      "Key": "MAP_SnapToMesh_Options_Header",
+      "Key": "MAP_SnapToFloor_Options_Header",
       "Text": "Options"
     },
     {
-      "Key": "MAP_SnapToMesh_Options_Header_TT",
+      "Key": "MAP_SnapToFloor_Options_Header_TT",
       "Text": "How the selection is snapped."
     },
     {
-      "Key": "MAP_SnapToMesh_Individually",
+      "Key": "MAP_SnapToFloor_Individually",
       "Text": "Snap Each Object Separately"
     },
     {
-      "Key": "MAP_SnapToMesh_Individually_TT",
+      "Key": "MAP_SnapToFloor_Individually_TT",
       "Text": "Snap each selected object by its own bounding box, instead of moving the whole selection together by its combined bounding box.\nThe objects share one depth view, so a widely spread selection snaps less precisely."
     },
     {
-      "Key": "MAP_SnapToMesh_Actions_Header",
+      "Key": "MAP_SnapToFloor_Actions_Header",
       "Text": "Actions"
     },
     {
-      "Key": "MAP_SnapToMesh_Apply",
-      "Text": "Snap to Mesh"
+      "Key": "MAP_SnapToFloor_Apply",
+      "Text": "Snap to Floor"
     },
     {
-      "Key": "MAP_SnapToMesh_Apply_TT",
-      "Text": "Move the selection along the snap direction until it meets the nearest mesh."
+      "Key": "MAP_SnapToFloor_Apply_TT",
+      "Text": "Move the selection along the snap direction until it meets the nearest surface."
     },
     {
       "Key": "MAP_AssignCollisionBelow",

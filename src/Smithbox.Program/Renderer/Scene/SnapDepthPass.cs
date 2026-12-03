@@ -24,6 +24,12 @@ public sealed class SnapDepthRequest
     /// <summary>Selectables whose meshes aren't drawn: the selection itself, so it doesn't land on itself</summary>
     public IReadOnlySet<ISelectable> Excluded;
 
+    /// <summary>Whether the models the viewport shows (map pieces, assets, characters) are surfaces to land on</summary>
+    public bool TargetMeshes = true;
+
+    /// <summary>Whether collision is a surface to land on, shown in the viewport or not</summary>
+    public bool TargetCollision;
+
     /// <summary>The caller's own data, handed back with the result</summary>
     public object Tag;
 }
@@ -41,9 +47,9 @@ public sealed class SnapDepthResult
 }
 
 /// <summary>
-///     Finds where the Map Editor's Snap to Mesh lands, for one <see cref="SceneRenderPipeline" />: the scene's depth
+///     Finds where the Map Editor's Snap to Floor lands, for one <see cref="SceneRenderPipeline" />: the scene's depth
 ///     drawn orthographically along the snap direction over the selection's footprint, with the selection left out,
-///     then reduced per group by SnapDepth.comp and read back. See Claude/Documentation/Map Editor.md (Snap to Mesh).
+///     then reduced per group by SnapDepth.comp and read back. See Claude/Documentation/Map Editor.md (Snap to Floor).
 ///     <para>
 ///         As <see cref="RainOcclusion" />, the meshes are drawn with their depth pipelines, and a queue draws what was
 ///         put in it a frame later than it was put there (or in the same frame), so a request puts the meshes in for
@@ -356,8 +362,20 @@ public class SnapDepthPass
     {
         if (SubmitThisFrame && Active != null)
         {
-            renderables.SubmitDepthCasters(Queue, new BoundingFrustum(View * Projection), filter, displayGroup,
-                Active.Excluded);
+            // Models as the viewport shows them; collision whether it is shown or not, as it is often hidden
+            RenderFilter targets = 0;
+
+            if (Active.TargetMeshes)
+                targets |= filter & ~RenderFilter.Collision;
+
+            if (Active.TargetCollision)
+                targets |= RenderFilter.Collision;
+
+            if (targets != 0)
+            {
+                renderables.SubmitDepthCasters(Queue, new BoundingFrustum(View * Projection), targets, displayGroup,
+                    Active.Excluded);
+            }
         }
 
         Queue.SetDrawParameters(renderables.cDrawParameters, renderables.cDepthPipelines);

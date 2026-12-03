@@ -201,7 +201,7 @@ public class MapToolWindow
         ActionSection("MAP_ToolWindow_Translate", "mapTranslateSection", View.TranslateAction.OnToolWindow);
         ActionSection("MAP_ToolWindow_Rotate", "mapRotateSection", View.RotateAction.OnToolWindow);
         ActionSection("MAP_ToolWindow_Pull_To_Camera", "mapPullToCameraSection", View.PullToCameraAction.OnToolWindow);
-        ActionSection("MAP_ToolWindow_Snap_To_Mesh", "mapSnapToMeshSection", View.SnapToMeshAction.OnToolWindow);
+        ActionSection("MAP_ToolWindow_Snap_To_Floor", "mapSnapToFloorSection", View.SnapToFloorAction.OnToolWindow);
         ActionSection("MAP_ToolWindow_Scramble", "mapScrambleSection", View.ScrambleAction.OnToolWindow);
         ActionSection("MAP_ToolWindow_Reset_Transform", "mapResetTransformSection", PropertiesActionTool.DisplayResetTransform);
 

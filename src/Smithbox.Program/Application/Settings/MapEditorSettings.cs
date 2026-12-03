@@ -319,11 +319,12 @@ public sealed class MapEditorSettings : ICfgSection
     // local coordinates in the other map (which in ER and NR is another tile, 256 m away)
     public bool MapEditor_Keep_World_Position_Across_Maps = true;
 
-    // Snap to Mesh
-    public int MapEditor_SnapToMesh_Direction = 0;
-    public float MapEditor_SnapToMesh_Offset = 0.0f;
-    public float MapEditor_SnapToMesh_MaxDistance = 500.0f;
-    public bool MapEditor_SnapToMesh_Individually = false;
+    // Snap to Floor
+    public int MapEditor_SnapToFloor_Direction = 0;
+    public int MapEditor_SnapToFloor_Target = 0; // 0: meshes, 1: collision, 2: both
+    public float MapEditor_SnapToFloor_Offset = 0.0f;
+    public float MapEditor_SnapToFloor_MaxDistance = 500.0f;
+    public bool MapEditor_SnapToFloor_Individually = false;
 
     // Param Properties
     public bool MapEditor_Field_List_Display_Padding = false;

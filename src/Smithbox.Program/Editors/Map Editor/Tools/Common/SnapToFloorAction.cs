@@ -15,25 +15,25 @@ using Veldrid.Utilities;
 namespace StudioCore.Editors.MapEditor;
 
 /// <summary>
-/// Moves the selection along a world axis until its bounding box meets the nearest drawn FLVER mesh in that
-/// direction. The surface is found on the GPU by <see cref="SnapDepthPass" />: the scene's depth, drawn along the
+/// Moves the selection along a world axis until its bounding box meets the nearest drawn FLVER mesh or collision
+/// (as the Target setting picks) in that direction. The surface is found on the GPU by <see cref="SnapDepthPass" />: the scene's depth, drawn along the
 /// direction over the selection's footprint without the selection, looked at from the plane through the centre of
 /// each box, so a selection already sunk into the ground is lifted out onto it.
 /// While the tool's section is open, a wire arrow from the face of each box to where it lands previews the snap,
-/// following the selection a few frames behind. See Claude/Documentation/Map Editor.md (Snap to Mesh).
+/// following the selection a few frames behind. See Claude/Documentation/Map Editor.md (Snap to Floor).
 /// </summary>
-public class SnapToMeshAction
+public class SnapToFloorAction
 {
     public MapEditorView View;
     public ProjectEntry Project;
 
-    public SnapToMeshAction(MapEditorView view, ProjectEntry project)
+    public SnapToFloorAction(MapEditorView view, ProjectEntry project)
     {
         View = view;
         Project = project;
     }
 
-    // Matches MapEditorSettings.MapEditor_SnapToMesh_Direction
+    // Matches MapEditorSettings.MapEditor_SnapToFloor_Direction
     private static readonly (string Name, Vector3 Direction)[] Directions =
     {
         ("Down (-Y)", -Vector3.UnitY),
@@ -45,7 +45,18 @@ public class SnapToMeshAction
     };
 
     private static Vector3 CurrentDirection =>
-        Directions[Math.Clamp(CFG.Current.MapEditor.MapEditor_SnapToMesh_Direction, 0, Directions.Length - 1)].Direction;
+        Directions[Math.Clamp(CFG.Current.MapEditor.MapEditor_SnapToFloor_Direction, 0, Directions.Length - 1)].Direction;
+
+    // Matches MapEditorSettings.MapEditor_SnapToFloor_Target
+    private static readonly (string Key, bool Meshes, bool Collision)[] Targets =
+    {
+        ("MAP_SnapToFloor_Target_Meshes", true, false),
+        ("MAP_SnapToFloor_Target_Collision", false, true),
+        ("MAP_SnapToFloor_Target_Both", true, true),
+    };
+
+    private static int CurrentTargetIndex =>
+        Math.Clamp(CFG.Current.MapEditor.MapEditor_SnapToFloor_Target, 0, Targets.Length - 1);
 
     #region Interface
 
@@ -56,11 +67,11 @@ public class SnapToMeshAction
     {
         if (ent.WrappedObject is IMsbPart or IMsbRegion)
         {
-            if (ImGui.Selectable(LOC.Get("MAP_SnapToMesh_Apply")))
+            if (ImGui.Selectable(LOC.Get("MAP_SnapToFloor_Apply")))
             {
                 ApplySnap();
             }
-            GUI.Tooltip(LOC.Get("MAP_SnapToMesh_Apply_TT"));
+            GUI.Tooltip(LOC.Get("MAP_SnapToFloor_Apply_TT"));
         }
     }
 
@@ -69,11 +80,11 @@ public class SnapToMeshAction
     /// </summary>
     public void OnMenu()
     {
-        if (ImGui.MenuItem(LOC.Get("MAP_SnapToMesh_Apply")))
+        if (ImGui.MenuItem(LOC.Get("MAP_SnapToFloor_Apply")))
         {
             ApplySnap();
         }
-        GUI.Tooltip(LOC.Get("MAP_SnapToMesh_Apply_TT"));
+        GUI.Tooltip(LOC.Get("MAP_SnapToFloor_Apply_TT"));
     }
 
     /// <summary>
@@ -84,7 +95,7 @@ public class SnapToMeshAction
         // The preview is drawn while this section is shown
         ShownFrame = ImGui.GetFrameCount();
 
-        GUI.WrappedText(LOC.Get("MAP_SnapToMesh_Hint"));
+        GUI.WrappedText(LOC.Get("MAP_SnapToFloor_Hint"));
 
         if (!string.IsNullOrEmpty(PreviewStatus))
         {
@@ -93,9 +104,9 @@ public class SnapToMeshAction
 
         // Direction
         GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("MAP_SnapToMesh_Direction_Header"), LOC.Get("MAP_SnapToMesh_Direction_Header_TT"));
+        GUI.SimpleHeader(LOC.Get("MAP_SnapToFloor_Direction_Header"), LOC.Get("MAP_SnapToFloor_Direction_Header_TT"));
 
-        var directionIndex = Math.Clamp(CFG.Current.MapEditor.MapEditor_SnapToMesh_Direction, 0, Directions.Length - 1);
+        var directionIndex = Math.Clamp(CFG.Current.MapEditor.MapEditor_SnapToFloor_Direction, 0, Directions.Length - 1);
 
         ImGui.SetNextItemWidth(-1);
         if (ImGui.BeginCombo("##snapDirection", Directions[directionIndex].Name))
@@ -104,47 +115,68 @@ public class SnapToMeshAction
             {
                 if (ImGui.Selectable(Directions[i].Name, i == directionIndex))
                 {
-                    CFG.Current.MapEditor.MapEditor_SnapToMesh_Direction = i;
+                    CFG.Current.MapEditor.MapEditor_SnapToFloor_Direction = i;
                 }
             }
 
             ImGui.EndCombo();
         }
-        GUI.Tooltip(LOC.Get("MAP_SnapToMesh_Direction_TT"));
+        GUI.Tooltip(LOC.Get("MAP_SnapToFloor_Direction_TT"));
+
+        // Target
+        GUI.Spacer();
+        GUI.SimpleHeader(LOC.Get("MAP_SnapToFloor_Target_Header"), LOC.Get("MAP_SnapToFloor_Target_Header_TT"));
+
+        var targetIndex = CurrentTargetIndex;
+
+        ImGui.SetNextItemWidth(-1);
+        if (ImGui.BeginCombo("##snapTarget", LOC.Get(Targets[targetIndex].Key)))
+        {
+            for (var i = 0; i < Targets.Length; i++)
+            {
+                if (ImGui.Selectable(LOC.Get(Targets[i].Key), i == targetIndex))
+                {
+                    CFG.Current.MapEditor.MapEditor_SnapToFloor_Target = i;
+                }
+            }
+
+            ImGui.EndCombo();
+        }
+        GUI.Tooltip(LOC.Get("MAP_SnapToFloor_Target_TT"));
 
         // Offset
         GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("MAP_SnapToMesh_Offset_Header"), LOC.Get("MAP_SnapToMesh_Offset_Header_TT"));
+        GUI.SimpleHeader(LOC.Get("MAP_SnapToFloor_Offset_Header"), LOC.Get("MAP_SnapToFloor_Offset_Header_TT"));
 
         ImGui.SetNextItemWidth(-1);
-        ImGui.InputFloat("##snapOffset", ref CFG.Current.MapEditor.MapEditor_SnapToMesh_Offset, 0.01f, 0.1f, "%.3f");
-        GUI.Tooltip(LOC.Get("MAP_SnapToMesh_Offset_TT"));
+        ImGui.InputFloat("##snapOffset", ref CFG.Current.MapEditor.MapEditor_SnapToFloor_Offset, 0.01f, 0.1f, "%.3f");
+        GUI.Tooltip(LOC.Get("MAP_SnapToFloor_Offset_TT"));
 
         // Max Distance
         GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("MAP_SnapToMesh_MaxDistance_Header"), LOC.Get("MAP_SnapToMesh_MaxDistance_Header_TT"));
+        GUI.SimpleHeader(LOC.Get("MAP_SnapToFloor_MaxDistance_Header"), LOC.Get("MAP_SnapToFloor_MaxDistance_Header_TT"));
 
         ImGui.SetNextItemWidth(-1);
-        if (ImGui.InputFloat("##snapMaxDistance", ref CFG.Current.MapEditor.MapEditor_SnapToMesh_MaxDistance, 1.0f, 10.0f, "%.1f"))
+        if (ImGui.InputFloat("##snapMaxDistance", ref CFG.Current.MapEditor.MapEditor_SnapToFloor_MaxDistance, 1.0f, 10.0f, "%.1f"))
         {
-            if (CFG.Current.MapEditor.MapEditor_SnapToMesh_MaxDistance < 0.01f)
-                CFG.Current.MapEditor.MapEditor_SnapToMesh_MaxDistance = 0.01f;
+            if (CFG.Current.MapEditor.MapEditor_SnapToFloor_MaxDistance < 0.01f)
+                CFG.Current.MapEditor.MapEditor_SnapToFloor_MaxDistance = 0.01f;
         }
-        GUI.Tooltip(LOC.Get("MAP_SnapToMesh_MaxDistance_TT"));
+        GUI.Tooltip(LOC.Get("MAP_SnapToFloor_MaxDistance_TT"));
 
         // Options
         GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("MAP_SnapToMesh_Options_Header"), LOC.Get("MAP_SnapToMesh_Options_Header_TT"));
+        GUI.SimpleHeader(LOC.Get("MAP_SnapToFloor_Options_Header"), LOC.Get("MAP_SnapToFloor_Options_Header_TT"));
 
-        ImGui.Checkbox($"{LOC.Get("MAP_SnapToMesh_Individually")}##snapIndividually", ref CFG.Current.MapEditor.MapEditor_SnapToMesh_Individually);
-        GUI.Tooltip(LOC.Get("MAP_SnapToMesh_Individually_TT"));
+        ImGui.Checkbox($"{LOC.Get("MAP_SnapToFloor_Individually")}##snapIndividually", ref CFG.Current.MapEditor.MapEditor_SnapToFloor_Individually);
+        GUI.Tooltip(LOC.Get("MAP_SnapToFloor_Individually_TT"));
 
         // Actions
         GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("MAP_SnapToMesh_Actions_Header"), "");
+        GUI.SimpleHeader(LOC.Get("MAP_SnapToFloor_Actions_Header"), "");
 
-        GUI.MultiButtonInput("snapToMeshActions",
-            "applySnap", LOC.Get("MAP_SnapToMesh_Apply"), LOC.Get("MAP_SnapToMesh_Apply_TT"), ApplySnap);
+        GUI.MultiButtonInput("snapToFloorActions",
+            "applySnap", LOC.Get("MAP_SnapToFloor_Apply"), LOC.Get("MAP_SnapToFloor_Apply_TT"), ApplySnap);
     }
 
     #endregion
@@ -213,9 +245,9 @@ public class SnapToMeshAction
 
         if (pass == null)
         {
-            PreviewStatus = LOC.Get("MAP_SnapToMesh_Unavailable");
+            PreviewStatus = LOC.Get("MAP_SnapToFloor_Unavailable");
             ShowArrows(new List<(Vector3, Vector3)>());
-            FailPendingApply("Snap to Mesh needs a viewport drawn with shadows enabled.");
+            FailPendingApply("Snap to Floor needs a viewport drawn with shadows enabled.");
             return;
         }
 
@@ -251,7 +283,7 @@ public class SnapToMeshAction
             }
             else if (frame - PendingApplyFrame > ApplyTimeoutFrames)
             {
-                FailPendingApply("Snap to Mesh timed out waiting for the viewport. Make sure a map viewport is shown.");
+                FailPendingApply("Snap to Floor timed out waiting for the viewport. Make sure a map viewport is shown.");
             }
         }
 
@@ -275,7 +307,7 @@ public class SnapToMeshAction
             return;
 
         PendingApply = false;
-        Smithbox.LogError<SnapToMeshAction>(message);
+        Smithbox.LogError<SnapToFloorAction>(message);
     }
 
     /// <summary>The depth pass of the viewport the snap is found in: the active one</summary>
@@ -294,7 +326,7 @@ public class SnapToMeshAction
 
     private static List<List<Entity>> GetGroups(List<Entity> sels)
     {
-        var groups = CFG.Current.MapEditor.MapEditor_SnapToMesh_Individually
+        var groups = CFG.Current.MapEditor.MapEditor_SnapToFloor_Individually
             ? sels.Select(s => new List<Entity> { s }).ToList()
             : new List<List<Entity>> { sels };
 
@@ -306,9 +338,10 @@ public class SnapToMeshAction
     {
         var hash = new HashCode();
 
-        hash.Add(CFG.Current.MapEditor.MapEditor_SnapToMesh_Direction);
-        hash.Add(CFG.Current.MapEditor.MapEditor_SnapToMesh_MaxDistance);
-        hash.Add(CFG.Current.MapEditor.MapEditor_SnapToMesh_Individually);
+        hash.Add(CFG.Current.MapEditor.MapEditor_SnapToFloor_Direction);
+        hash.Add(CurrentTargetIndex);
+        hash.Add(CFG.Current.MapEditor.MapEditor_SnapToFloor_MaxDistance);
+        hash.Add(CFG.Current.MapEditor.MapEditor_SnapToFloor_Individually);
         hash.Add(sels.Count);
 
         foreach (var sel in sels)
@@ -341,9 +374,11 @@ public class SnapToMeshAction
         pass.Request(new SnapDepthRequest
         {
             Direction = CurrentDirection,
-            MaxDistance = CFG.Current.MapEditor.MapEditor_SnapToMesh_MaxDistance,
+            MaxDistance = CFG.Current.MapEditor.MapEditor_SnapToFloor_MaxDistance,
             Groups = groups.Select(GetGroupBounds).ToList(),
             Excluded = excluded,
+            TargetMeshes = Targets[CurrentTargetIndex].Meshes,
+            TargetCollision = Targets[CurrentTargetIndex].Collision,
             Tag = new RequestState { Pass = pass, GroupKey = groupKey, Signature = signature, Groups = groups }
         });
     }
@@ -370,7 +405,7 @@ public class SnapToMeshAction
         if (group >= result.SurfacePlanes.Length || result.SurfacePlanes[group] is not float plane)
             return null;
 
-        var move = plane - Vector3.Dot(direction, faceCenter) + CFG.Current.MapEditor.MapEditor_SnapToMesh_Offset;
+        var move = plane - Vector3.Dot(direction, faceCenter) + CFG.Current.MapEditor.MapEditor_SnapToFloor_Offset;
         return direction * move;
     }
 
@@ -385,13 +420,13 @@ public class SnapToMeshAction
     {
         if (!View.ViewportSelection.IsSelection() || GetSelection().Count == 0)
         {
-            Smithbox.LogError<SnapToMeshAction>("No object with a transform is selected.");
+            Smithbox.LogError<SnapToFloorAction>("No object with a transform is selected.");
             return;
         }
 
         if (GetPass() == null)
         {
-            Smithbox.LogError<SnapToMeshAction>("Snap to Mesh needs a viewport drawn with shadows enabled.");
+            Smithbox.LogError<SnapToFloorAction>("Snap to Floor needs a viewport drawn with shadows enabled.");
             return;
         }
 
@@ -419,8 +454,8 @@ public class SnapToMeshAction
 
         if (actions.Count == 0)
         {
-            Smithbox.LogError<SnapToMeshAction>(
-                $"No mesh found within {CFG.Current.MapEditor.MapEditor_SnapToMesh_MaxDistance} units in the snap direction.");
+            Smithbox.LogError<SnapToFloorAction>(
+                $"No surface found within {CFG.Current.MapEditor.MapEditor_SnapToFloor_MaxDistance} units in the snap direction.");
             View.DelayPicking();
             return;
         }
@@ -429,7 +464,7 @@ public class SnapToMeshAction
 
         if (snapped < total)
         {
-            Smithbox.Log<SnapToMeshAction>($"Snapped {snapped} of {total} objects; the rest had no mesh in range.");
+            Smithbox.Log<SnapToFloorAction>($"Snapped {snapped} of {total} objects; the rest had no surface in range.");
         }
 
         View.DelayPicking();
@@ -509,7 +544,7 @@ public class SnapToMeshAction
     {
         if (result == null)
         {
-            PreviewStatus = LOC.Get("MAP_SnapToMesh_Preview_Waiting");
+            PreviewStatus = LOC.Get("MAP_SnapToFloor_Preview_Waiting");
             ShowArrows(new List<(Vector3, Vector3)>());
             return;
         }
@@ -530,8 +565,8 @@ public class SnapToMeshAction
         }
 
         PreviewStatus = moved == 0
-            ? LOC.Get("MAP_SnapToMesh_Preview_NoHit")
-            : LOC.Get("MAP_SnapToMesh_Preview_Status", moved, total);
+            ? LOC.Get("MAP_SnapToFloor_Preview_NoHit")
+            : LOC.Get("MAP_SnapToFloor_Preview_Status", moved, total);
 
         ShowArrows(moves);
     }

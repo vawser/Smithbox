@@ -90,7 +90,7 @@ public class MapEditorView : IEditorView
     public GotoAction GotoAction;
     public FrameAction FrameAction;
     public PullToCameraAction PullToCameraAction;
-    public SnapToMeshAction SnapToMeshAction;
+    public SnapToFloorAction SnapToFloorAction;
     public TranslateAction TranslateAction;
     public RotateAction RotateAction;
     public ScrambleAction ScrambleAction;
@@ -212,7 +212,7 @@ public class MapEditorView : IEditorView
         GotoAction = new GotoAction(this, project);
         FrameAction = new FrameAction(this, project);
         PullToCameraAction = new PullToCameraAction(this, project);
-        SnapToMeshAction = new SnapToMeshAction(this, project);
+        SnapToFloorAction = new SnapToFloorAction(this, project);
         TranslateAction = new TranslateAction(this, project);
         RotateAction = new RotateAction(this, project);
         ScrambleAction = new ScrambleAction(this, project);
@@ -332,8 +332,8 @@ public class MapEditorView : IEditorView
         // Group shortcuts, so they work while the Tools window section is hidden
         SelectionGroupsTool.Update();
 
-        // After the Tools window, which marks the frames the Snap to Mesh section is shown
-        SnapToMeshAction.Update();
+        // After the Tools window, which marks the frames the Snap to Floor section is shown
+        SnapToFloorAction.Update();
 
         WorldMapTool.Update();
 

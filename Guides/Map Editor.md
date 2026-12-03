@@ -100,7 +100,7 @@ All of these are in the Tools window unless noted.
   map of the project.
 - **Mass Edit**: change a field on many objects at once.
 - **Create**, **Duplicate**, **Duplicate to Map**, **Replicate**: make new objects or many copies.
-- **Snap to Mesh** and **Pull to Camera**: drop the selection onto the ground, or bring it to the camera.
+- **Snap to Floor** and **Pull to Camera**: drop the selection onto the ground, or bring it to the camera.
 - **Display Groups**: choose which groups of objects the viewport draws, as the game does when you stand in an area.
 - **Selection Groups**: save a selection to pick it again later.
 - **Ruler**: click two points in the viewport to measure the distance between them, in metres.

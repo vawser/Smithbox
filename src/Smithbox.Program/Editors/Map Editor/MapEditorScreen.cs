@@ -266,7 +266,7 @@ public class MapEditorScreen : EditorScreen
                 activeView.GotoAction.OnMenu();
                 activeView.FrameAction.OnMenu();
                 activeView.PullToCameraAction.OnMenu();
-                activeView.SnapToMeshAction.OnMenu();
+                activeView.SnapToFloorAction.OnMenu();
 
                 ImGui.Separator();
 
