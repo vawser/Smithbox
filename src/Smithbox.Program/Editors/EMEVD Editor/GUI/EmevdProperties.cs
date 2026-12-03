@@ -67,11 +67,20 @@ public class EmevdProperties
         ImGui.EndChild();
     }
 
-    /// <summary>The search bar and the column toggles, as the Param Editor's Fields window has them</summary>
+    /// <summary>The cog menu with the column toggles, then the search bar. The window has no quick actions.</summary>
     private void DrawFilterBar()
     {
-        GUI.DisplayHeader("emevdPropertiesFilter");
+        EditorQuickBar.BeginHeader("emevdPropertiesFilter");
 
+        if (EditorQuickBar.CogMenu("emevdPropertiesCogMenu"))
+        {
+            EditorQuickBar.Checkbox("EMEVD_Properties_Show_Type_Column", "emevdShowTypeColumn",
+                ref CFG.Current.EmevdEditor.EmevdEditor_Properties_Display_Type_Column, "EMEVD_Properties_Show_Type_Column_TT");
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
         ImGui.AlignTextToFramePadding();
         EditorFilters.DisplaySearchbarSizeToggle();
 
@@ -80,14 +89,10 @@ public class EmevdProperties
         ImGui.InputTextWithHint("##emevdPropertiesSearch", LOC.Get("EMEVD_Properties_Search_Hint"), ref Search, 255);
         GUI.Tooltip(LOC.Get("EMEVD_Properties_Search_TT"));
 
-        // Toggle: Display Type Column
-        GUI.DisplayToggleButton("emevdTypeColToggle", Icons.Code,
-            ref CFG.Current.EmevdEditor.EmevdEditor_Properties_Display_Type_Column,
-            "EMEVD_Properties_TypeCol_Hidden",
-            "EMEVD_Properties_TypeCol_Visible",
-            "EMEVD_Properties_TypeCol_Hint");
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("emevdPropertiesSearchClear", ref Search);
 
-        GUI.EndHeader();
+        EditorQuickBar.EndHeader();
     }
 
     private bool Matches(string text, string alias = "", string secondary = "")

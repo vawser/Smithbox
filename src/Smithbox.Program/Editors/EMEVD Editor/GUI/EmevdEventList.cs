@@ -36,24 +36,50 @@ public class EmevdEventList
     {
         GUI.TitleHeader(LOC.Get("EMEVD_EventList_Header"), LOC.Get("EMEVD_EventList_Header_TT"));
 
-        ImGui.BeginChild("emevdEventListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("emevdEventListHeader");
+
+        var commands = View.EventCommands;
+        var hasEvent = commands.HasEvent;
+
+        if (EditorQuickBar.CogMenu("emevdEventListCogMenu"))
+        {
+            // New, Duplicate, Change ID, Delete: the same items as the list's context menu
+            commands.MenuItems();
+
+            if (EditorQuickBar.MenuItem("EMEVD_Cog_Jump_To_Selection", "emevdEventJump", LOC.Get("EMEVD_EventList_Jump_TT"), hasEvent))
+                View.Selection.ScrollToEvent = true;
+
+            ImGui.Separator();
+
+            EditorQuickBar.Checkbox("EMEVD_EventList_Show_Counts", "emevdEventShowCounts",
+                ref CFG.Current.EmevdEditor.EmevdEditor_Event_List_Display_Line_Count, "EMEVD_EventList_Show_Counts_TT");
+
+            EditorQuickBar.Checkbox("EMEVD_EventList_Show_Aliases", "emevdEventShowAliases",
+                ref CFG.Current.EmevdEditor.EmevdEditor_Event_List_Display_Aliases, "EMEVD_EventList_Show_Aliases_TT");
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("emevdEditor_EventList", ref Filter, ref ExactFilter);
 
-        // Toggle: line counts
-        GUI.DisplayToggleButton("emevdEventCountToggle", Icons.Hashtag,
-            ref CFG.Current.EmevdEditor.EmevdEditor_Event_List_Display_Line_Count,
-            "EMEVD_EventList_Count_Toggle_Hide",
-            "EMEVD_EventList_Count_Toggle_Show",
-            "EMEVD_EventList_Count_Toggle_TT");
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("emevdEventListSearchClear", ref Filter);
 
-        // Toggle: aliases
-        GUI.DisplayToggleButton("emevdEventAliasToggle", Icons.StickyNote,
-            ref CFG.Current.EmevdEditor.EmevdEditor_Event_List_Display_Aliases,
-            "EMEVD_EventList_Alias_Toggle_Hide",
-            "EMEVD_EventList_Alias_Toggle_Show",
-            "EMEVD_EventList_Alias_Toggle_TT");
+        // Quick action bar. Delete stays in the menus, away from a stray click.
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "emevdEventNewQuick", LOC.Get("EMEVD_Event_New_TT"), commands.HasFile))
+            commands.New();
 
-        ImGui.EndChild();
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Clone, "emevdEventDuplicateQuick", LOC.Get("EMEVD_Event_Duplicate_TT"), hasEvent))
+            commands.Duplicate();
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "emevdEventJumpQuick", LOC.Get("EMEVD_EventList_Jump_TT"), hasEvent))
+            View.Selection.ScrollToEvent = true;
+
+        EditorQuickBar.EndHeader();
 
         ImGui.BeginChild("emevdEventList", Vector2.Zero, ImGuiChildFlags.Borders);
 

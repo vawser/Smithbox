@@ -31,24 +31,38 @@ public class EmevdFileList
     {
         GUI.TitleHeader(LOC.Get("EMEVD_FileList_Header"), LOC.Get("EMEVD_FileList_Header_TT"));
 
-        ImGui.BeginChild("emevdFileListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("emevdFileListHeader");
+
+        var hasSelection = View.Selection.SelectedFile != null;
+
+        if (EditorQuickBar.CogMenu("emevdFileListCogMenu"))
+        {
+            if (EditorQuickBar.MenuItem("EMEVD_Cog_Jump_To_Selection", "emevdFileJump", LOC.Get("EMEVD_FileList_Jump_TT"), hasSelection))
+                ScrollToSelection = true;
+
+            ImGui.Separator();
+
+            EditorQuickBar.Checkbox("EMEVD_FileList_Show_Counts", "emevdFileShowCounts",
+                ref CFG.Current.EmevdEditor.EmevdEditor_File_List_Display_Event_Count, "EMEVD_FileList_Show_Counts_TT");
+
+            EditorQuickBar.Checkbox("EMEVD_FileList_Show_Aliases", "emevdFileShowAliases",
+                ref CFG.Current.EmevdEditor.EmevdEditor_File_List_Display_Aliases, "EMEVD_FileList_Show_Aliases_TT");
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("emevdEditor_FileList", ref Filter, ref ExactFilter);
 
-        // Toggle: event counts
-        GUI.DisplayToggleButton("emevdFileCountToggle", Icons.Hashtag,
-            ref CFG.Current.EmevdEditor.EmevdEditor_File_List_Display_Event_Count,
-            "EMEVD_FileList_Count_Toggle_Hide",
-            "EMEVD_FileList_Count_Toggle_Show",
-            "EMEVD_FileList_Count_Toggle_TT");
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("emevdFileListSearchClear", ref Filter);
 
-        // Toggle: aliases
-        GUI.DisplayToggleButton("emevdFileAliasToggle", Icons.StickyNote,
-            ref CFG.Current.EmevdEditor.EmevdEditor_File_List_Display_Aliases,
-            "EMEVD_FileList_Alias_Toggle_Hide",
-            "EMEVD_FileList_Alias_Toggle_Show",
-            "EMEVD_FileList_Alias_Toggle_TT");
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "emevdFileJumpQuick", LOC.Get("EMEVD_FileList_Jump_TT"), hasSelection))
+            ScrollToSelection = true;
 
-        ImGui.EndChild();
+        EditorQuickBar.EndHeader();
 
         ImGui.BeginChild("emevdFileList", Vector2.Zero, ImGuiChildFlags.Borders);
 

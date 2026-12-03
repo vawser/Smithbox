@@ -273,9 +273,17 @@ public class EmevdBlockView
         _ = CurrentScript;
         Comments?.EnsureLoaded(View.Selection.SelectedFile);
 
-        DrawHeader();
+        GUI.TitleHeader(LOC.Get("EMEVD_Script_Header"), LOC.Get("EMEVD_Script_Header_TT"));
+
         UpdateMatches();
         DrawFilterBar();
+
+        // Back or a view toggle in the bar may have changed the script, so it and its matches are brought up to date
+        _ = CurrentScript;
+        Comments?.EnsureLoaded(View.Selection.SelectedFile);
+        UpdateMatches();
+
+        DrawSummary();
 
         // Scrolls sideways when a narrow window puts the comment column past its right edge
         ImGui.BeginChild("emevdScript", Vector2.Zero, ImGuiChildFlags.Borders, ImGuiWindowFlags.HorizontalScrollbar);
@@ -293,23 +301,14 @@ public class EmevdBlockView
         ImGui.EndChild();
     }
 
-    private void DrawHeader()
+    /// <summary>The line count of the selected event and its warnings, under the bar</summary>
+    private void DrawSummary()
     {
-        GUI.TitleHeader(LOC.Get("EMEVD_Script_Header"), LOC.Get("EMEVD_Script_Header_TT"));
-
         ImGui.BeginChild("emevdScriptHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-
-        var selection = View.Selection;
-
-        ImGui.BeginDisabled(!selection.CanGoBack);
-        if (ImGui.Button($"{Icons.ArrowLeft}##emevdBack"))
-            selection.GoBack();
-        ImGui.EndDisabled();
-        GUI.Tooltip(LOC.Get("EMEVD_Script_Back_TT"));
 
         if (Script != null)
         {
-            ImGui.SameLine();
+            ImGui.AlignTextToFramePadding();
             ImGui.Text(LOC.Get("EMEVD_Script_Summary", Script.Lines.Count, Script.Slots.Count));
 
             if (Script.UndecodedLines > 0)
@@ -340,20 +339,66 @@ public class EmevdBlockView
 
     // ---------------------------------------------------------------- filter
 
+    /// <summary>
+    /// The cog menu, the filter with Go To, then the quick action bar: Back, Collapse All and Expand All
+    /// </summary>
     private void DrawFilterBar()
     {
-        ImGui.BeginChild("emevdScriptFilter", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        var selection = View.Selection;
+        var structured = CFG.Current.EmevdEditor.EmevdEditor_Structured_View && Script != null;
+
+        EditorQuickBar.BeginHeader("emevdScriptFilter");
+
+        if (EditorQuickBar.CogMenu("emevdScriptCogMenu"))
+        {
+            if (EditorQuickBar.MenuItem("EMEVD_Script_Back", "emevdBackMenu", LOC.Get("EMEVD_Script_Back_TT"), selection.CanGoBack))
+                selection.GoBack();
+
+            if (EditorQuickBar.MenuItem("EMEVD_Filter_Go_To", "emevdGoToMenu", LOC.Get("EMEVD_Filter_Go_To_TT"), Filtering && Script != null))
+                GoToNextMatch();
+
+            if (EditorQuickBar.MenuItem("EMEVD_View_Collapse_All", "emevdCollapseAllMenu", LOC.Get("EMEVD_View_Collapse_All_TT"), structured))
+                SetAllCollapsed(true);
+
+            if (EditorQuickBar.MenuItem("EMEVD_View_Expand_All", "emevdExpandAllMenu", LOC.Get("EMEVD_View_Expand_All_TT"), structured))
+                SetAllCollapsed(false);
+
+            ImGui.Separator();
+
+            EditorQuickBar.Checkbox("EMEVD_View_Toggle_Structured", "emevdStructuredCog",
+                ref CFG.Current.EmevdEditor.EmevdEditor_Structured_View, "EMEVD_View_Toggle_Structured_TT");
+
+            EditorQuickBar.Checkbox("EMEVD_View_Toggle_Arg_Names", "emevdArgNamesCog",
+                ref CFG.Current.EmevdEditor.EmevdEditor_Show_Arg_Names, "EMEVD_View_Toggle_Arg_Names_TT");
+
+            EditorQuickBar.Checkbox("EMEVD_Comments_Toggle", "emevdCommentsCog",
+                ref CFG.Current.EmevdEditor.EmevdEditor_Show_Comments, "EMEVD_Comments_Toggle_TT");
+
+            // DS2 / SotFS: MustSub calls shown as the SpEffectMustSub event they run
+            if (View.Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S)
+            {
+                EditorQuickBar.Checkbox("EMEVD_View_Toggle_Inline_MustSub", "emevdInlineMustSubCog",
+                    ref CFG.Current.EmevdEditor.EmevdEditor_Inline_MustSub_Calls, "EMEVD_View_Toggle_Inline_MustSub_TT");
+            }
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
         ImGui.BeginDisabled(Script == null);
 
         ImGui.Checkbox("##emevdScriptFilterExact", ref FilterExact);
         GUI.Tooltip(LOC.Get("EDITOR_List_Filter_Exact_Match_TT"));
 
+        // The filter stretches to leave room for Go To, the match count, Clear and the three quick action buttons
         ImGui.SameLine();
         var goToLabel = $"{LOC.Get("EMEVD_Filter_Go_To")}##emevdScriptFilterGoTo";
         var count = Filtering ? LOC.Get("EMEVD_Filter_Matches", MatchCount) : "";
         var style = ImGui.GetStyle();
+        var iconW = DPI.IconButtonSize.X + style.ItemSpacing.X;
         var rightW = ImGui.CalcTextSize(LOC.Get("EMEVD_Filter_Go_To")).X + style.FramePadding.X * 2 + style.ItemSpacing.X
-            + (count.Length > 0 ? ImGui.CalcTextSize(count).X + style.ItemSpacing.X : 0f);
+            + (count.Length > 0 ? ImGui.CalcTextSize(count).X + style.ItemSpacing.X : 0f)
+            + iconW * 4;
         ImGui.SetNextItemWidth(Math.Max(120f * DPI.UIScale(), ImGui.GetContentRegionAvail().X - rightW));
         ImGui.InputTextWithHint("##emevdScriptFilterText", LOC.Get("EMEVD_Filter_Hint"), ref FilterText, 255);
         GUI.Tooltip(LOC.Get("EMEVD_Filter_TT", EditorFilters.SplitChr, EditorFilters.OR_Chr));
@@ -380,8 +425,25 @@ public class EmevdBlockView
                 ImGui.TextDisabled(count);
         }
 
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("emevdScriptFilterClear", ref FilterText);
+
         ImGui.EndDisabled();
-        ImGui.EndChild();
+
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.ArrowLeft, "emevdBack", LOC.Get("EMEVD_Script_Back_TT"), selection.CanGoBack))
+            selection.GoBack();
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Compress, "emevdCollapseAllQuick", LOC.Get("EMEVD_View_Collapse_All_TT"), structured))
+            SetAllCollapsed(true);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Expand, "emevdExpandAllQuick", LOC.Get("EMEVD_View_Expand_All_TT"), structured))
+            SetAllCollapsed(false);
+
+        EditorQuickBar.EndHeader();
     }
 
     /// <summary>
