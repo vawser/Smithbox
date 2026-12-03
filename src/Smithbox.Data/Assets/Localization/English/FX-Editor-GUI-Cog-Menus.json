@@ -1,0 +1,26 @@
+{
+  "Entries": [
+    { "Key": "FX_Cog_Import", "Text": "Import Effect File..." },
+    { "Key": "FX_Cog_Show_Aliases", "Text": "Show Effect Names" },
+    { "Key": "FX_Cog_Show_Aliases_TT", "Text": "Show each effect's name from the Particles alias list after its ID." },
+    { "Key": "FX_Cog_Group_By_Binder", "Text": "Group by Binder" },
+    { "Key": "FX_Cog_Group_By_Binder_TT", "Text": "Group the effects under the binder files that hold them, instead of one flat list. An effect stored in several binders is listed under each and saves to all of them." },
+
+    { "Key": "FX_Cog_Show_All_Nodes", "Text": "Show All Nodes" },
+    { "Key": "FX_Cog_Hide_All_Nodes", "Text": "Hide All Nodes" },
+    { "Key": "FX_Cog_Highlight_Selected", "Text": "Highlight Selected Node" },
+    { "Key": "FX_Cog_Highlight_Selected_TT", "Text": "Mark the selected node's particles in the viewport." },
+    { "Key": "FX_Cog_Show_Summaries", "Text": "Show Summaries" },
+    { "Key": "FX_Cog_Show_Summaries_TT", "Text": "Show what each node does after its type: its appearance, texture or model, and emitter." },
+    { "Key": "FX_Cog_Show_Checks", "Text": "Show Warnings" },
+    { "Key": "FX_Cog_Show_Checks_TT", "Text": "Show a warning on nodes that look wrong." },
+
+    { "Key": "FX_Cog_Show_Descriptions", "Text": "Show Descriptions" },
+    { "Key": "FX_Cog_Show_Descriptions_TT", "Text": "Show what each action and value does, here and in the Curve Editor." },
+    { "Key": "FX_Cog_Show_Raw", "Text": "Show Raw Values" },
+    { "Key": "FX_Cog_Show_Unknown", "Text": "Show Unknown Values" },
+
+    { "Key": "FX_Cog_Auto_Frame", "Text": "Frame New Effects" },
+    { "Key": "FX_Cog_Effect_Display_Menu", "Text": "Effect Display" }
+  ]
+}

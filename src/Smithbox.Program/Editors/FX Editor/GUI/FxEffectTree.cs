@@ -258,36 +258,58 @@ public partial class FxEffectTree
 
     private void DisplayToolbar(FxEntry entry)
     {
-        ImGui.BeginChild("FxEffectTreeSearchSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-        EditorFilters.DisplaySearchbar("fxEditor_EffectTree", ref Filter, ref ExactFilter);
-
-        GUI.DisplayToggleButton("fxTreeHighlight", Icons.Crosshairs,
-            ref CFG.Current.FxEditor.FxEditor_EffectTree_Highlight_Selected,
-            "FX_EffectTree_Highlight_Off", "FX_EffectTree_Highlight_On", "FX_EffectTree_Highlight_TT");
-
-        GUI.DisplayToggleButton("fxTreeSummaries", Icons.Tag,
-            ref CFG.Current.FxEditor.FxEditor_EffectTree_Show_Summaries,
-            "FX_EffectTree_Summaries_Off", "FX_EffectTree_Summaries_On", "FX_EffectTree_Summaries_TT");
-
-        GUI.DisplayToggleButton("fxTreeChecks", Icons.ExclamationTriangle,
-            ref CFG.Current.FxEditor.FxEditor_EffectTree_Show_Checks,
-            "FX_EffectTree_Checks_Off", "FX_EffectTree_Checks_On", "FX_EffectTree_Checks_TT");
+        EditorQuickBar.BeginHeader("fxEditor_EffectTree");
 
         var root = entry?.Fxr?.Root;
 
+        CogMenu(root);
         ImGui.SameLine();
-        ImGui.BeginDisabled(root == null);
-        if (ImGui.Button($"{Icons.Eye}##fxTreeShowAll", DPI.IconButtonSize))
+
+        EditorFilters.DisplaySearchbar("fxEditor_EffectTree", ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("fxEffectTreeSearchClear", ref Filter);
+
+        ImGui.SameLine();
+        QuickActionBar(root);
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void CogMenu(FxrNode root)
+    {
+        if (!EditorQuickBar.CogMenu("fxEffectTreeCogMenu"))
+            return;
+
+        // Playback visibility: FXR3 only
+        if (EditorQuickBar.MenuItem("FX_Cog_Show_All_Nodes", "fxCogShowAll", LOC.Get("FX_EffectTree_Show_All_TT"), root != null))
             ShowAll(root);
-        GUI.Tooltip(LOC.Get("FX_EffectTree_Show_All_TT"));
+
+        if (EditorQuickBar.MenuItem("FX_Cog_Hide_All_Nodes", "fxCogHideAll", LOC.Get("FX_EffectTree_Hide_All_TT"), root != null))
+            HideAll(root);
+
+        ImGui.Separator();
+
+        EditorQuickBar.Checkbox("FX_Cog_Highlight_Selected", "fxCogHighlight",
+            ref CFG.Current.FxEditor.FxEditor_EffectTree_Highlight_Selected, "FX_Cog_Highlight_Selected_TT");
+
+        EditorQuickBar.Checkbox("FX_Cog_Show_Summaries", "fxCogSummaries",
+            ref CFG.Current.FxEditor.FxEditor_EffectTree_Show_Summaries, "FX_Cog_Show_Summaries_TT");
+
+        EditorQuickBar.Checkbox("FX_Cog_Show_Checks", "fxCogChecks",
+            ref CFG.Current.FxEditor.FxEditor_EffectTree_Show_Checks, "FX_Cog_Show_Checks_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar(FxrNode root)
+    {
+        if (EditorQuickBar.Button(Icons.Eye, "fxTreeShowAll", LOC.Get("FX_EffectTree_Show_All_TT"), root != null))
+            ShowAll(root);
 
         ImGui.SameLine();
-        if (ImGui.Button($"{Icons.EyeSlash}##fxTreeHideAll", DPI.IconButtonSize))
+        if (EditorQuickBar.Button(Icons.EyeSlash, "fxTreeHideAll", LOC.Get("FX_EffectTree_Hide_All_TT"), root != null))
             HideAll(root);
-        GUI.Tooltip(LOC.Get("FX_EffectTree_Hide_All_TT"));
-        ImGui.EndDisabled();
-
-        ImGui.EndChild();
     }
 
     /// <summary>

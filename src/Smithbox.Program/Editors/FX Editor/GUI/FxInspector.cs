@@ -31,6 +31,11 @@ public partial class FxInspector
     {
         GUI.TitleHeader(LOC.Get("FX_Inspector_Header"), LOC.Get("FX_Inspector_Header_TT"));
 
+        // Cog: the inspector's display options (it has no actions, so no quick action bar)
+        EditorQuickBar.BeginHeader("fxEditor_Inspector");
+        CogMenu();
+        EditorQuickBar.EndHeader();
+
         ImGui.BeginChild("FxInspectorSection", ImGuiChildFlags.Borders);
 
         var entry = Editor.Selection.Entry;
@@ -404,6 +409,25 @@ public partial class FxInspector
         }
     }
 
+    // ---------------------------------------------------------------- cog menu
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("fxInspectorCogMenu"))
+            return;
+
+        EditorQuickBar.Checkbox("FX_Cog_Show_Descriptions", "fxCogDescriptions",
+            ref CFG.Current.FxEditor.FxEditor_Inspector_Show_Descriptions, "FX_Cog_Show_Descriptions_TT");
+
+        EditorQuickBar.Checkbox("FX_Cog_Show_Raw", "fxCogShowRaw",
+            ref CFG.Current.FxEditor.FxEditor_Inspector_Show_Raw, "FX_Inspector_Show_Raw_TT");
+
+        EditorQuickBar.Checkbox("FX_Cog_Show_Unknown", "fxCogShowUnknown",
+            ref CFG.Current.FxEditor.FxEditor_Inspector_Show_Unknown, "FX_Inspector_Show_Unknown_TT");
+
+        ImGui.EndPopup();
+    }
+
     // ---------------------------------------------------------------- actions
 
     private void DisplayAction(FxEntry entry, Model.IFxAction action)
@@ -415,13 +439,6 @@ public partial class FxInspector
             GUI.WrappedText(LOC.Get("FX_Inspector_Slot", action.Slot));
         if (action.Description != null && CFG.Current.FxEditor.FxEditor_Inspector_Show_Descriptions)
             GUI.WrappedTextColored(UI.Current.ImGui_Default_Text_Color with { W = 0.75f }, action.Description);
-
-        // Options
-        GUI.Spacer();
-        ImGui.Checkbox($"{LOC.Get("FX_Inspector_Show_Raw")}##fxShowRaw", ref CFG.Current.FxEditor.FxEditor_Inspector_Show_Raw);
-        GUI.Tooltip(LOC.Get("FX_Inspector_Show_Raw_TT"));
-        ImGui.Checkbox($"{LOC.Get("FX_Inspector_Show_Unknown")}##fxShowUnknown", ref CFG.Current.FxEditor.FxEditor_Inspector_Show_Unknown);
-        GUI.Tooltip(LOC.Get("FX_Inspector_Show_Unknown_TT"));
 
         if (!action.IsTyped)
         {

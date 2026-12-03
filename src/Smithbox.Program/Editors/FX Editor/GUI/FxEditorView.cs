@@ -34,6 +34,7 @@ public class FxEditorView : IEditorView
     public ViewportActionManager ViewportActionManager = new();
     public FxUniverse Universe;
     public FxViewportWindow ViewportWindow;
+    public FxViewportControls ViewportControls;
     public FxPlayback Playback = new();
     public FxLiveEdit Live = new();
 
@@ -72,6 +73,7 @@ public class FxEditorView : IEditorView
         RenderScene = Smithbox.Instance._context.Device != null ? new RenderScene() : null;
         Universe = new FxUniverse(this, project);
         ViewportWindow = new FxViewportWindow(this, project);
+        ViewportControls = new FxViewportControls(this);
 
         PreviewTool = new FxPreviewTool(this);
         SearchTool = new FxSearchTool(this);

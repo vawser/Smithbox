@@ -67,6 +67,10 @@ public class ViewportMenu
         {
             gparamUniverse.View.ViewportWindow?.QuickActionBar();
         }
+        if (Owner is FxUniverse fxUniverse)
+        {
+            fxUniverse.View.ViewportControls?.QuickActionBar();
+        }
 
         // Render Mode Buttons
         ImGui.Separator();
@@ -105,6 +109,12 @@ public class ViewportMenu
 
         if (ImGui.BeginPopupContextItem($@"viewportCogMenu"))
         {
+            // FX Editor: its playback actions and preview toggles come first, then its submenus
+            if (Owner is FxUniverse fxUniverse)
+            {
+                fxUniverse.View.ViewportControls?.DisplayMenu();
+            }
+
             OverlayMenu();
             GizmoMenu();
 

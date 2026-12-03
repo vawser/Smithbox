@@ -78,26 +78,23 @@ public partial class FxEffectList
 
         GUI.TitleHeader(LOC.Get("FX_EffectList_Header"), LOC.Get("FX_EffectList_Header_TT"));
 
-        // Search
-        ImGui.BeginChild("FxEffectSearchSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        // Cog, search and the list-wide actions
+        EditorQuickBar.BeginHeader("fxEditor_EffectList");
+
+        CogMenu();
+        ImGui.SameLine();
+
         EditorFilters.DisplaySearchbar("fxEditor_EffectList", ref Filter, ref ExactFilter);
 
-        // Toggle: Aliases
-        GUI.DisplayToggleButton("fxAliasToggle", Icons.StickyNote,
-            ref CFG.Current.FxEditor.FxEditor_EffectList_Display_Aliases,
-            "FX_EffectList_Alias_Toggle_Hide",
-            "FX_EffectList_Alias_Toggle_Show",
-            "FX_EffectList_Alias_Toggle_TT");
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("fxEffectListSearchClear", ref Filter);
 
-        // Toggle: Flat list / grouped by binder
-        GUI.DisplayToggleButton("fxGroupToggle", Icons.FolderOpen,
-            ref CFG.Current.FxEditor.FxEditor_EffectList_Group_By_Binder,
-            "FX_EffectList_Group_Toggle_Flat",
-            "FX_EffectList_Group_Toggle_Grouped",
-            "FX_EffectList_Group_Toggle_TT");
-        ImGui.EndChild();
+        ImGui.SameLine();
+        QuickActionBar();
 
-        // Filters and the list-wide actions
+        EditorQuickBar.EndHeader();
+
+        // Filters
         ImGui.BeginChild("FxEffectFilterSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
         DisplayFilterBar();
         ImGui.EndChild();
@@ -183,30 +180,60 @@ public partial class FxEffectList
             ImGui.InputTextWithHint("##fxListResource", LOC.Get("FX_EffectList_Resource_Hint"), ref ResourceText, 32);
             GUI.Tooltip(LOC.Get("FX_EffectList_Resource_TT"));
         }
+    }
+
+    // ---------------------------------------------------------------- cog menu and quick action bar
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("fxEffectListCogMenu"))
+            return;
 
         // Import an effect file: every format
-        ImGui.SameLine();
-        if (ImGui.Button($"{Icons.Download}##fxImport", DPI.IconButtonSize))
+        if (EditorQuickBar.MenuItem("FX_Cog_Import", "fxCogImport", LOC.Get("FX_EffectList_Import_TT", Ext)))
             RequestImport();
-        GUI.Tooltip(LOC.Get("FX_EffectList_Import_TT", Ext));
 
         // Merge from File: a binder or an effect file, into the Merge tool (FX Merge Plan §7)
-        ImGui.SameLine();
-        if (ImGui.Button($"{Icons.CodeFork}##fxMergeFromFile", DPI.IconButtonSize))
+        if (EditorQuickBar.MenuItem("FX_Merge_From_File_Action", "fxCogMergeFromFile", LOC.Get("FX_Merge_From_File_Action_TT")))
             Editor.MergeTool.MergeFromFile();
-        GUI.Tooltip(LOC.Get("FX_Merge_From_File_Action_TT"));
 
         // Project Check: FXR3 only (its checks read FXR nodes)
         bool structure = Data.CanEditStructure;
-        ImGui.BeginDisabled(!structure);
+        if (EditorQuickBar.MenuItem("FX_EffectList_Project_Check", "fxCogProjectCheck",
+                LOC.Get(!structure ? "FX_Structure_TT" : "FX_EffectList_Project_Check_TT"), structure))
+            RunProjectCheck();
+
+        ImGui.Separator();
+
+        EditorQuickBar.Checkbox("FX_Cog_Show_Aliases", "fxCogShowAliases",
+            ref CFG.Current.FxEditor.FxEditor_EffectList_Display_Aliases, "FX_Cog_Show_Aliases_TT");
+
+        EditorQuickBar.Checkbox("FX_Cog_Group_By_Binder", "fxCogGroupByBinder",
+            ref CFG.Current.FxEditor.FxEditor_EffectList_Group_By_Binder, "FX_Cog_Group_By_Binder_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        if (EditorQuickBar.Button(Icons.Download, "fxImport", LOC.Get("FX_EffectList_Import_TT", Ext)))
+            RequestImport();
+
         ImGui.SameLine();
-        if (ImGui.Button($"{Icons.CheckSquare}##fxProjectCheck", DPI.IconButtonSize))
-        {
-            ProjectCheck.Run();
-            ProjectCheckToOpen = true;
-        }
-        TooltipEvenDisabled(LOC.Get(!structure ? "FX_Structure_TT" : "FX_EffectList_Project_Check_TT"));
-        ImGui.EndDisabled();
+        if (EditorQuickBar.Button(Icons.CodeFork, "fxMergeFromFile", LOC.Get("FX_Merge_From_File_Action_TT")))
+            Editor.MergeTool.MergeFromFile();
+
+        bool structure = Data.CanEditStructure;
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.CheckSquare, "fxProjectCheck",
+                LOC.Get(!structure ? "FX_Structure_TT" : "FX_EffectList_Project_Check_TT"), structure))
+            RunProjectCheck();
+    }
+
+    private void RunProjectCheck()
+    {
+        ProjectCheck.Run();
+        ProjectCheckToOpen = true;
     }
 
     /// <summary>A tooltip that also shows over a disabled item, so it can say why it's disabled.</summary>

@@ -284,23 +284,8 @@ public class FxEditorScreen : EditorScreen
         if (!ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##fxViewMenu"))
             return;
 
-        // Descriptions
-        if (ImGui.MenuItem($"{LOC.Get("FX_View_Toggle_Descriptions")}##fxToggleDescriptions"))
-            CFG.Current.FxEditor.FxEditor_Inspector_Show_Descriptions = !CFG.Current.FxEditor.FxEditor_Inspector_Show_Descriptions;
-        GUI.ShowActiveStatus(CFG.Current.FxEditor.FxEditor_Inspector_Show_Descriptions);
-
-        // Raw values
-        if (ImGui.MenuItem($"{LOC.Get("FX_View_Toggle_Raw")}##fxToggleRaw"))
-            CFG.Current.FxEditor.FxEditor_Inspector_Show_Raw = !CFG.Current.FxEditor.FxEditor_Inspector_Show_Raw;
-        GUI.ShowActiveStatus(CFG.Current.FxEditor.FxEditor_Inspector_Show_Raw);
-
-        // Auto-framing a newly selected effect
-        if (ImGui.MenuItem($"{LOC.Get("FX_PreviewTool_Auto_Frame")}##fxToggleAutoFrame"))
-            CFG.Current.FxEditor.FxEditor_Viewport_Auto_Frame = !CFG.Current.FxEditor.FxEditor_Viewport_Auto_Frame;
-        GUI.Tooltip(LOC.Get("FX_PreviewTool_Auto_Frame_TT"));
-        GUI.ShowActiveStatus(CFG.Current.FxEditor.FxEditor_Viewport_Auto_Frame);
-
-        ImGui.Separator();
+        // The display options are in the windows' cog menus (descriptions and raw values in the Action Inspector's,
+        // auto-framing in the viewport's)
 
         // Curve Editor
         if (ImGui.MenuItem($"{LOC.Get("FX_View_Toggle_Curve_Editor")}##fxToggleCurveEditor"))
