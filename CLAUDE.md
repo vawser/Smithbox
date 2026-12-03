@@ -23,8 +23,16 @@ If you need to use Oodle, the DLL file can be found in Smithbox/Claude
 Create projects in the Smithbox/Claude/Tools folder for temporary tools.
 Place temporary files in the Smithbox/Claude/Tools folder
 
+# Reading (context budget)
+Do not read a file over ~40 KB whole. Grep for the heading, symbol or field first, then Read only that range with offset and limit.
+For C# code, prefer the vs-semantic tools (search_symbols, go_to_definition, find_references) over reading whole files.
+Large generated files (Havok `Autogen/`, `SoulsFmg.Data.cs`, `obj/`) are never read whole; grep them.
+For broad questions that span many files, delegate the search to an Explore agent and keep only its conclusion.
+
 # Plans
 Create planning and analysis markdown (.MD) files in the Smithbox/Claude/Documentation folder.
+Large docs are split: `<Doc>.md` is a short index, and its sections live in the `<Doc>/` folder, one file per `##` section (big sections in parts). Section numbers are unchanged, so citations like `Doc.md §5` still resolve through the index. Read the index, then only the section file you need. Add a new section as a new file in the folder and list it in the index.
+Keep any single doc file under ~40 KB; when one grows past that, split it with `Claude/Tools/DocSplit`.
 
 # Logs
 When creating logs for diagnostics or other reasons, place them in the Smithbox/Claude/Logs folder.
