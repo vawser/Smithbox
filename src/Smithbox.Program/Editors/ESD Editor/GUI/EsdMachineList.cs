@@ -37,31 +37,7 @@ public class EsdMachineList
     {
         GUI.TitleHeader(LOC.Get("ESD_MachineList_Header"), LOC.Get("ESD_MachineList_Header_TT"));
 
-        ImGui.BeginChild("esdMachineListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-        EditorFilters.DisplaySearchbar("esdEditor_MachineList", ref Filter, ref ExactFilter);
-
-        // Toggle: state counts
-        GUI.DisplayToggleButton("esdMachineStateCountToggle", Icons.Hashtag,
-            ref CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_State_Count,
-            "ESD_MachineList_State_Toggle_Hide",
-            "ESD_MachineList_State_Toggle_Show",
-            "ESD_MachineList_State_Toggle_TT");
-
-        // Toggle: call counts
-        GUI.DisplayToggleButton("esdMachineCallCountToggle", Icons.Phone,
-            ref CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_Call_Count,
-            "ESD_MachineList_Call_Toggle_Hide",
-            "ESD_MachineList_Call_Toggle_Show",
-            "ESD_MachineList_Call_Toggle_TT");
-
-        // Toggle: aliases
-        GUI.DisplayToggleButton("esdMachineAliasToggle", Icons.StickyNote,
-            ref CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_Aliases,
-            "ESD_MachineList_Alias_Toggle_Hide",
-            "ESD_MachineList_Alias_Toggle_Show",
-            "ESD_MachineList_Alias_Toggle_TT");
-
-        ImGui.EndChild();
+        DrawHeader();
 
         ImGui.BeginChild("esdMachineList", Vector2.Zero, ImGuiChildFlags.Borders);
 
@@ -104,6 +80,66 @@ public class EsdMachineList
             .OrderBy(id => EsdLayout.IsSubMachine(id) ? 1 : 0)
             .ThenBy(id => EsdLayout.IsSubMachine(id) ? EsdLayout.SubMachineTop - id : id)
             .ToList();
+    }
+
+    /// <summary>
+    /// The cog menu, the search, then the quick action bar: New, Duplicate and Jump to Selection. Delete stays in the
+    /// menus, away from a stray click.
+    /// </summary>
+    private void DrawHeader()
+    {
+        var selection = View.Selection;
+        var commands = View.Commands;
+        var hasFile = selection.SelectedFile?.Esd != null;
+        var selected = hasFile ? selection.SelectedMachine : null;
+
+        EditorQuickBar.BeginHeader("esdMachineListHeader");
+
+        if (EditorQuickBar.CogMenu("esdMachineListCogMenu"))
+        {
+            // New, Duplicate, Delete: the same items as the list's right-click menu
+            if (hasFile)
+                commands.MachineMenu(selected);
+
+            if (EditorQuickBar.MenuItem("ESD_Cog_Jump_To_Selection", "esdMachineJump", LOC.Get("ESD_MachineList_Jump_TT"), selected != null))
+                selection.ScrollToMachine = true;
+
+            ImGui.Separator();
+
+            EditorQuickBar.Checkbox("ESD_MachineList_Show_State_Counts", "esdMachineShowStateCounts",
+                ref CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_State_Count, "ESD_MachineList_Show_State_Counts_TT");
+
+            EditorQuickBar.Checkbox("ESD_MachineList_Show_Call_Counts", "esdMachineShowCallCounts",
+                ref CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_Call_Count, "ESD_MachineList_Show_Call_Counts_TT");
+
+            EditorQuickBar.Checkbox("ESD_MachineList_Show_Aliases", "esdMachineShowAliases",
+                ref CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_Aliases, "ESD_MachineList_Show_Aliases_TT");
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("esdEditor_MachineList", ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("esdMachineListSearchClear", ref Filter);
+
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "esdMachineNewQuick",
+            LOC.Get(commands.IsDes ? "ESD_Edit_New_Machine_Des_TT" : "ESD_Edit_New_Machine_TT"), hasFile))
+            commands.NewMachine();
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Clone, "esdMachineDuplicateQuick", LOC.Get("ESD_Edit_Duplicate_Machine_TT"), selected != null)
+            && selected is long dup)
+            commands.DuplicateMachine(dup);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "esdMachineJumpQuick", LOC.Get("ESD_MachineList_Jump_TT"), selected != null))
+            selection.ScrollToMachine = true;
+
+        EditorQuickBar.EndHeader();
     }
 
     private void DrawMachines(EsdFileWrapper file)

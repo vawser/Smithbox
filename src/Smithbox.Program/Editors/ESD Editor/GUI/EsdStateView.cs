@@ -131,9 +131,8 @@ public class EsdStateView
     {
         Refresh();
         Comments?.EnsureLoaded(View.Selection.SelectedFile);
-        DrawHeader();
         UpdateMatches();
-        DrawFilterBar();
+        DrawHeader();
 
         ImGui.BeginChild("esdStates",Vector2.Zero, ImGuiChildFlags.Borders, ImGuiWindowFlags.HorizontalScrollbar);
 
@@ -154,34 +153,15 @@ public class EsdStateView
     {
         GUI.TitleHeader(LOC.Get("ESD_States_Header"), LOC.Get("ESD_States_Header_TT"));
 
-        ImGui.BeginChild("esdStatesHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        DrawFilterBar();
 
         var selection = View.Selection;
 
-        ImGui.BeginDisabled(!selection.CanGoBack);
-        if (ImGui.Button($"{Icons.ArrowLeft}##esdBack"))
-            selection.GoBack();
-        ImGui.EndDisabled();
-        GUI.Tooltip(LOC.Get("ESD_States_Back_TT"));
-
-        ImGui.SameLine();
-        var code = CFG.Current.EsdEditor.EsdEditor_Code_View;
-        if (ImGui.Checkbox($"{LOC.Get("ESD_Code_Toggle")}##esdCodeView", ref code))
-        {
-            CFG.Current.EsdEditor.EsdEditor_Code_View = code;
-            selection.ScrollToItem = true;
-        }
-        GUI.Tooltip(LOC.Get("ESD_Code_Toggle_TT"));
-
-        ImGui.SameLine();
-        var showComments = CFG.Current.EsdEditor.EsdEditor_Show_Comments;
-        if (ImGui.Checkbox($"{LOC.Get("ESD_Comments_Toggle")}##esdShowComments", ref showComments))
-            CFG.Current.EsdEditor.EsdEditor_Show_Comments = showComments;
-        GUI.Tooltip(LOC.Get("ESD_Comments_Toggle_TT"));
-
+        // The machine's summary, under the bar: information only
         if (selection.Machine is { } machine && selection.SelectedMachine is long id)
         {
-            ImGui.SameLine();
+            ImGui.BeginChild("esdStatesHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+
             ImGui.Text(LOC.Get("ESD_States_Summary", EsdFormat.MachineLabel(selection.SelectedFile, id), machine.Count));
 
             if (CalledBy > 0)
@@ -218,9 +198,9 @@ public class EsdStateView
                 ImGui.TextColored(UI.Current.ImGui_Invalid_Text_Color, LOC.Get("ESD_States_Problems", Problems.Count));
                 GUI.Tooltip(string.Join("\n", Problems.Take(12).Select(ProblemText)) + (Problems.Count > 12 ? "\n…" : ""));
             }
-        }
 
-        ImGui.EndChild();
+            ImGui.EndChild();
+        }
     }
 
     public static string ProblemText(EsdProblem p) => p.Kind switch
@@ -233,20 +213,70 @@ public class EsdStateView
 
     // --- filter ---
 
+    /// <summary>
+    /// The cog menu, the filter with Go To, then the quick action bar: Back, Add State, Duplicate and Jump to
+    /// Selection. Delete stays in the menus, away from a stray click.
+    /// </summary>
     private void DrawFilterBar()
     {
-        ImGui.BeginChild("esdStatesFilter", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-        ImGui.BeginDisabled(View.Selection.Machine == null);
+        var selection = View.Selection;
+        var commands = View.Commands;
+        var machine = selection.Machine;
+        var row = machine != null ? commands.SelectedRow : null;
+        var blockKind = row?.Kind is EsdRowKind.State or EsdRowKind.Command or EsdRowKind.Condition;
+        var canAddState = machine != null && machine.Count > 0;
+
+        EditorQuickBar.BeginHeader("esdStatesFilter");
+
+        if (EditorQuickBar.CogMenu("esdStatesCogMenu"))
+        {
+            if (EditorQuickBar.MenuItem("ESD_States_Back", "esdBackMenu", LOC.Get("ESD_States_Back_TT"), selection.CanGoBack))
+                selection.GoBack();
+
+            if (EditorQuickBar.MenuItem("ESD_Filter_Go_To", "esdGoToMenu", LOC.Get("ESD_Filter_Go_To_TT"), Filtering && machine != null))
+                GoToNextMatch();
+
+            if (EditorQuickBar.MenuItem("ESD_Cog_Jump_To_Selection", "esdStatesJumpMenu", LOC.Get("ESD_States_Jump_TT"), row != null))
+                selection.ScrollToItem = true;
+
+            if (EditorQuickBar.MenuItem("ESD_Edit_Add_State", "esdAddStateMenu", LOC.Get("ESD_Edit_Add_State_TT"), canAddState))
+                commands.AddState(machine.Keys.Max());
+
+            if (EditorQuickBar.MenuItem("ESD_States_Duplicate_Block", "esdDuplicateBlockMenu", LOC.Get("ESD_States_Duplicate_Block_TT"), blockKind))
+                commands.Duplicate();
+
+            // A state some transition still targets (or the start state) can't be deleted: its refusal is the tooltip
+            var deleteRefusal = row?.Kind == EsdRowKind.State ? commands.DeleteStateRefusal(row.StateId) : null;
+            if (EditorQuickBar.MenuItem("ESD_States_Delete_Block", "esdDeleteBlockMenu",
+                string.IsNullOrEmpty(deleteRefusal) ? LOC.Get("ESD_States_Delete_Block_TT") : deleteRefusal,
+                blockKind && deleteRefusal == null))
+                commands.Delete();
+
+            ImGui.Separator();
+
+            if (EditorQuickBar.Checkbox("ESD_Code_Toggle", "esdCodeViewCog", ref CFG.Current.EsdEditor.EsdEditor_Code_View, "ESD_Code_Toggle_TT"))
+                selection.ScrollToItem = true;
+
+            EditorQuickBar.Checkbox("ESD_Comments_Toggle", "esdShowCommentsCog", ref CFG.Current.EsdEditor.EsdEditor_Show_Comments, "ESD_Comments_Toggle_TT");
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+        ImGui.BeginDisabled(machine == null);
 
         ImGui.Checkbox("##esdStatesFilterExact", ref FilterExact);
         GUI.Tooltip(LOC.Get("EDITOR_List_Filter_Exact_Match_TT"));
 
+        // The filter stretches to leave room for Go To, the match count, Clear and the four quick action buttons
         ImGui.SameLine();
         var goToLabel = $"{LOC.Get("ESD_Filter_Go_To")}##esdStatesFilterGoTo";
         var count = Filtering ? LOC.Get("ESD_Filter_Matches", MatchCount) : "";
         var style = ImGui.GetStyle();
+        var iconW = DPI.IconButtonSize.X + style.ItemSpacing.X;
         var rightW = ImGui.CalcTextSize(LOC.Get("ESD_Filter_Go_To")).X + style.FramePadding.X * 2 + style.ItemSpacing.X
-            + (count.Length > 0 ? ImGui.CalcTextSize(count).X + style.ItemSpacing.X : 0f);
+            + (count.Length > 0 ? ImGui.CalcTextSize(count).X + style.ItemSpacing.X : 0f)
+            + iconW * 5;
         ImGui.SetNextItemWidth(Math.Max(120f * DPI.UIScale(), ImGui.GetContentRegionAvail().X - rightW));
         ImGui.InputTextWithHint("##esdStatesFilterText", LOC.Get("ESD_Filter_Hint"), ref FilterText, 255);
         GUI.Tooltip(LOC.Get("ESD_Filter_TT", EditorFilters.SplitChr, EditorFilters.OR_Chr));
@@ -273,8 +303,29 @@ public class EsdStateView
                 ImGui.TextDisabled(count);
         }
 
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("esdStatesFilterClear", ref FilterText);
+
         ImGui.EndDisabled();
-        ImGui.EndChild();
+
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.ArrowLeft, "esdBack", LOC.Get("ESD_States_Back_TT"), selection.CanGoBack))
+            selection.GoBack();
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "esdAddStateQuick", LOC.Get("ESD_Edit_Add_State_TT"), canAddState))
+            commands.AddState(machine.Keys.Max());
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Clone, "esdDuplicateBlockQuick", LOC.Get("ESD_States_Duplicate_Block_TT"), blockKind))
+            commands.Duplicate();
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "esdStatesJumpQuick", LOC.Get("ESD_States_Jump_TT"), row != null))
+            selection.ScrollToItem = true;
+
+        EditorQuickBar.EndHeader();
     }
 
     /// <summary>Recomputes which rows match the filter, when the rows or the filter changed</summary>

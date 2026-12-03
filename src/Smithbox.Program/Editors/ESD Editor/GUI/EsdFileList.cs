@@ -71,24 +71,7 @@ public class EsdFileList
     {
         GUI.TitleHeader(LOC.Get("ESD_FileList_Header"), LOC.Get("ESD_FileList_Header_TT"));
 
-        ImGui.BeginChild("esdFileListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-        EditorFilters.DisplaySearchbar("esdEditor_FileList", ref Filter, ref ExactFilter);
-
-        // Toggle: ESD and machine counts
-        GUI.DisplayToggleButton("esdFileCountToggle", Icons.Hashtag,
-            ref CFG.Current.EsdEditor.EsdEditor_File_List_Display_Counts,
-            "ESD_FileList_Count_Toggle_Hide",
-            "ESD_FileList_Count_Toggle_Show",
-            "ESD_FileList_Count_Toggle_TT");
-
-        // Toggle: aliases
-        GUI.DisplayToggleButton("esdFileAliasToggle", Icons.StickyNote,
-            ref CFG.Current.EsdEditor.EsdEditor_File_List_Display_Aliases,
-            "ESD_FileList_Alias_Toggle_Hide",
-            "ESD_FileList_Alias_Toggle_Show",
-            "ESD_FileList_Alias_Toggle_TT");
-
-        ImGui.EndChild();
+        DrawHeader();
 
         ImGui.BeginChild("esdFileList", Vector2.Zero, ImGuiChildFlags.Borders);
 
@@ -123,6 +106,50 @@ public class EsdFileList
         DrawNamePopup();
 
         ImGui.EndChild();
+    }
+
+    /// <summary>The cog menu, the search, then the quick action bar: Jump to Selection</summary>
+    private void DrawHeader()
+    {
+        var selection = View.Selection;
+        var hasSelection = selection.SelectedContainer != null;
+
+        EditorQuickBar.BeginHeader("esdFileListHeader");
+
+        if (EditorQuickBar.CogMenu("esdFileListCogMenu"))
+        {
+            // The selected item's own right-click items: an ESD in a binder, else its binder or loose file
+            if (selection.SelectedFile is { } file && file.Container.IsBinder)
+                FileMenu(file);
+            else if (selection.SelectedContainer is { } container)
+                ContainerMenu(container);
+
+            if (EditorQuickBar.MenuItem("ESD_Cog_Jump_To_Selection", "esdFileJump", LOC.Get("ESD_FileList_Jump_TT"), hasSelection))
+                ScrollToSelection = true;
+
+            ImGui.Separator();
+
+            EditorQuickBar.Checkbox("ESD_FileList_Show_Counts", "esdFileShowCounts",
+                ref CFG.Current.EsdEditor.EsdEditor_File_List_Display_Counts, "ESD_FileList_Show_Counts_TT");
+
+            EditorQuickBar.Checkbox("ESD_FileList_Show_Aliases", "esdFileShowAliases",
+                ref CFG.Current.EsdEditor.EsdEditor_File_List_Display_Aliases, "ESD_FileList_Show_Aliases_TT");
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("esdEditor_FileList", ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("esdFileListSearchClear", ref Filter);
+
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "esdFileJumpQuick", LOC.Get("ESD_FileList_Jump_TT"), hasSelection))
+            ScrollToSelection = true;
+
+        EditorQuickBar.EndHeader();
     }
 
     /// <summary>The rows drawn this frame, top to bottom: a container (File null) or an ESD of an open binder</summary>
