@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace StudioCore.Renderer;
 
@@ -83,6 +84,21 @@ public static class ResourceLoadTracker
         {
             _sessions.Remove(name);
         }
+    }
+
+    /// <summary>
+    ///     Opens a session for a load whose jobs are already queued, and ends it once they have all finished or failed.
+    ///     For editors that start a model load and don't wait on it: while the session is open the renderer treats
+    ///     it as a load (uploads paced to the frame budget, pipelines built off the render thread, the scene shown
+    ///     once loaded), as for a map load.
+    /// </summary>
+    public static void TrackSession(string name, Task loads)
+    {
+        if (loads == null || loads.IsCompleted)
+            return;
+
+        BeginSession(name);
+        loads.ContinueWith(_ => EndSession(name), TaskScheduler.Default);
     }
 
     /// <summary>

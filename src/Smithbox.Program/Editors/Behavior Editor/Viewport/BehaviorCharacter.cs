@@ -116,6 +116,9 @@ public sealed class BehaviorCharacter : IDisposable
     {
         var jobName = LOC.Get("BHV_Viewer_Load_Job", name);
 
+        // A load session, so the renderer paces the uploads as it does a map's and the UI doesn't hitch
+        ResourceLoadTracker.BeginSession(jobName);
+
         try
         {
             var textures = new List<ResourceDescriptor>();
@@ -157,6 +160,10 @@ public sealed class BehaviorCharacter : IDisposable
         catch (Exception e)
         {
             Smithbox.LogError(typeof(BehaviorCharacter), LOC.Get("BHV_Viewer_Load_Failed", name), e);
+        }
+        finally
+        {
+            ResourceLoadTracker.EndSession(jobName);
         }
     }
 

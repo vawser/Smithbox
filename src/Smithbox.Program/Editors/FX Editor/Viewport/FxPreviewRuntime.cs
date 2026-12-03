@@ -56,7 +56,13 @@ public class FxPreviewRuntime
         // frame picks it up if nothing else changes)
         bool committed = entry != Entry || entry.File != Fxr || editVersion != Edits;
         bool live = liveVersion != LiveEdits && (DateTime.Now - LastBuild).TotalSeconds >= LiveInterval;
-        if (committed || live)
+
+        // Effects its Proxy nodes start, which were still being read when it was built: started again with them
+        bool proxiesArrived = PendingProxies.Count > 0 && !PendingProxies.Any(Editor.Data.Bank.IsReading);
+        if (proxiesArrived)
+            PendingProxies.Clear();
+
+        if (committed || live || proxiesArrived)
         {
             Entry = entry;
             Fxr = entry.File;
@@ -165,15 +171,30 @@ public class FxPreviewRuntime
 
         def = null;
         var bank = Editor.Data.Bank;
-        if (bank.Entries.TryGetValue(id, out var entry) && (entry.IsLoaded || bank.Load(entry)))
+        if (bank.Entries.TryGetValue(id, out var entry))
         {
-            try { def = BuildDef(entry); }
-            catch { def = null; }
+            var state = bank.LoadInBackground(entry);
+
+            // Read on a pool thread: left out until it arrives, when the effect is started again (Update)
+            if (state == FxLoadState.Loading)
+            {
+                PendingProxies.Add(entry);
+                return null;
+            }
+
+            if (state == FxLoadState.Loaded)
+            {
+                try { def = BuildDef(entry); }
+                catch { def = null; }
+            }
         }
 
         ProxyDefs[id] = def;
         return def;
     }
+
+    // The effects Proxy nodes asked for that were still being read (see ResolveProxy)
+    private readonly HashSet<FxEntry> PendingProxies = new(ReferenceEqualityComparer.Instance);
 
     public void Clear()
     {
@@ -184,5 +205,6 @@ public class FxPreviewRuntime
         Context = null;
         Error = null;
         ProxyDefs.Clear();
+        PendingProxies.Clear();
     }
 }

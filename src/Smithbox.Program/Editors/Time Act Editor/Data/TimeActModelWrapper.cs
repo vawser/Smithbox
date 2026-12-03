@@ -35,17 +35,58 @@ public class TimeActModelWrapper
     /// </summary>
     public void Load(TimeActEditorView view)
     {
-        // Keep the unsaved changes instead of replacing them with the stored version
-        if (!IsDirty || FLVER == null)
+        if (view == null)
+            return;
+
+        // Its files are already being read for a load, which the view finishes
+        if (IsReading)
         {
-            LoadFromStorage();
+            view.QueueModelLoad(this, _read);
+            return;
         }
+
+        // Keep the unsaved changes instead of replacing them with the stored version
+        var fromStorage = !IsDirty || FLVER == null;
+
+        // The files are read and parsed on a pool thread, as a map's are: done here, it held the UI thread for as
+        // long as the binder took to read. The view builds the model's objects on the UI thread once it is read
+        // (FinishLoad).
+        _read = fromStorage
+            ? Task.Run(() =>
+            {
+                try
+                {
+                    LoadFromStorage();
+                }
+                catch (Exception e)
+                {
+                    Smithbox.LogError(this, LOC.Get("MODEL_Data_Failed_To_Read_Binder_File", Parent.Path), e);
+                }
+            })
+            : Task.CompletedTask;
+
+        view.QueueModelLoad(this, _read);
+    }
+
+    /// <summary>
+    /// Builds the model's objects in the view once its files are read (see <see cref="Load"/>). On the UI thread.
+    /// </summary>
+    public void FinishLoad(TimeActEditorView view)
+    {
+        if (Container != null || IsReading)
+            return;
 
         if (FLVER != null)
         {
-            view?.Universe.LoadModel(this);
+            view.Universe.LoadModel(this);
         }
     }
+
+    // The read of the model's files for a load, running on a pool thread (see Load)
+    private Task _read;
+
+    /// <summary>Whether the model's files are being read on a pool thread for a load</summary>
+    public bool IsReading => _read is { IsCompleted: false };
 
     private void LoadFromStorage()
     {

@@ -107,6 +107,10 @@ public class ModelEditorView : IEditorView, IActionEventHandler
         ViewportActionManager.AddEventHandler(this);
         ActionManager.AddEventHandler(this);
 
+        // While a model's files are read for a load, edits, undo and redo wait for it, as the Map Editor's do while
+        // a map loads
+        ViewportActionManager.EditLockReason = () => IsLoadingModel ? LOC.Get("MODEL_View_Edit_While_Loading") : null;
+
         Universe = new ModelUniverse(this, project);
 
         ViewportWindow = new(this, project);
@@ -256,12 +260,16 @@ public class ModelEditorView : IEditorView, IActionEventHandler
     /// time, as its objects wrap the FLVER held by the shared model bank.
     /// Returns false if the model is loaded in another view.
     /// </summary>
-    public bool LoadModel(ModelWrapper wrapper)
+    /// <param name="onLoaded">Run once the model's objects are built (a frame or more later, as its files are read
+    /// on a pool thread), unless another model is loaded in the view meanwhile</param>
+    public bool LoadModel(ModelWrapper wrapper, Action onLoaded = null)
     {
         if (wrapper == null)
             return false;
 
-        var ownerView = wrapper.Container?.View;
+        // Being loaded in another view counts as loaded there
+        var ownerView = wrapper.Container?.View ??
+                        Editor?.ViewHandler?.Views.FirstOrDefault(v => v != null && v != this && v.PendingLoad == wrapper);
 
         if (ownerView != null && ownerView != this)
         {
@@ -297,13 +305,17 @@ public class ModelEditorView : IEditorView, IActionEventHandler
 
         if (wrapper.Parked != null)
         {
+            // A load still reading another model is replaced by this one, so its edit lock goes with it
+            QueueModelLoad(null, null, null);
+
             UnparkModel(wrapper);
+            onLoaded?.Invoke();
         }
         else
         {
             ViewportActionManager.Clear();
 
-            wrapper.Load(this);
+            wrapper.Load(this, onLoaded);
         }
 
         EnforceParkLimit();
@@ -318,6 +330,9 @@ public class ModelEditorView : IEditorView, IActionEventHandler
     /// </summary>
     public void RevertModelToVanilla(ModelWrapper wrapper, FLVER2 vanilla)
     {
+        if (RefuseWhileReading(wrapper))
+            return;
+
         // Unloading first, as unloading writes the objects back into the FLVER
         UnloadModel(wrapper);
 
@@ -336,6 +351,9 @@ public class ModelEditorView : IEditorView, IActionEventHandler
     /// </summary>
     public void ReloadModelFromDisk(ModelWrapper wrapper)
     {
+        if (RefuseWhileReading(wrapper))
+            return;
+
         UnloadModel(wrapper);
 
         // A load reads the stored file when the model isn't dirty or has no FLVER
@@ -346,6 +364,67 @@ public class ModelEditorView : IEditorView, IActionEventHandler
 
         Smithbox.Log(this, LOC.Get("MODEL_Root_Reload_Done", wrapper.Name));
     }
+
+    #region Background load
+    /// <summary>
+    /// The model whose files are being read on a pool thread to be loaded in this view, or null. Its objects are
+    /// built by <see cref="ProcessPendingLoad"/> once the read ends.
+    /// </summary>
+    public ModelWrapper PendingLoad { get; private set; }
+
+    private Task _pendingRead;
+    private Action _pendingOnLoaded;
+
+    /// <summary>Whether a model is being loaded in this view (its files are still being read)</summary>
+    public bool IsLoadingModel => PendingLoad != null;
+
+    /// <summary>
+    /// Has the view build the model once its files are read. Called by <see cref="ModelWrapper.Load"/>; a model
+    /// loaded meanwhile replaces it.
+    /// </summary>
+    public void QueueModelLoad(ModelWrapper wrapper, Task read, Action onLoaded)
+    {
+        PendingLoad = wrapper;
+        _pendingRead = read;
+        _pendingOnLoaded = onLoaded;
+    }
+
+    /// <summary>
+    /// Builds the model whose files were read, once the read ends. Called every frame on the UI thread, whichever
+    /// editor is shown (ModelEditorScreen.ProcessLoadQueues), so a load goes on while another editor is open.
+    /// </summary>
+    public void ProcessPendingLoad()
+    {
+        if (PendingLoad == null || _pendingRead is { IsCompleted: false })
+            return;
+
+        var wrapper = PendingLoad;
+        var onLoaded = _pendingOnLoaded;
+
+        PendingLoad = null;
+        _pendingRead = null;
+        _pendingOnLoaded = null;
+
+        // Another model was loaded, or this one unloaded, while it was read
+        if (Selection.SelectedModelWrapper != wrapper)
+            return;
+
+        wrapper.FinishLoad(this);
+
+        if (wrapper.Container != null)
+            onLoaded?.Invoke();
+    }
+
+    /// <summary>Logs and returns true if the model's files are still being read for a load</summary>
+    private bool RefuseWhileReading(ModelWrapper wrapper)
+    {
+        if (wrapper?.IsReading != true)
+            return false;
+
+        Smithbox.LogError(this, LOC.Get("MODEL_View_Wait_For_Load", wrapper.Name));
+        return true;
+    }
+    #endregion
 
     #region Parking
     /// <summary>

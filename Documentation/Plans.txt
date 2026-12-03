@@ -1,7 +1,6 @@
 #----------------------------------------------------
 # Known Bugs
 #----------------------------------------------------
-- Input spike on first selection (likely shader related, wireframe compute?) of a map object
 
 #----------------------------------------------------
 # Workflow
@@ -11,7 +10,6 @@
 #----------------------------------------------------
 # Project
 #----------------------------------------------------
-- Move loading off the main thread where-ever possible, currently loading causes input stalling.
 - Fix the ImGui window ratios being annoying when resizing the window (the ration should be maintained)
 
 - Tools windows:

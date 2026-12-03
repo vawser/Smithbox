@@ -537,8 +537,10 @@ public class CutsceneMapBackdrop
         _ = LoadResources(mapId, pieceAssets, assetAssets, textures);
         if (CharacterAssets.Count > 0)
         {
-            _ = LoadAssets(new HashSet<ResourceDescriptor>(CharacterAssets), LOC.Get("MAP_ResourceManager_Character_Models"),
-                ResourceType.Flver | ResourceType.Texture);
+            // In a session of its own: queued after the map's session started, it can outlast it
+            var characterJob = LOC.Get("MAP_ResourceManager_Character_Models");
+            ResourceLoadTracker.TrackSession(characterJob, LoadAssets(new HashSet<ResourceDescriptor>(CharacterAssets), characterJob,
+                ResourceType.Flver | ResourceType.Texture));
             CharacterAssets.Clear();
         }
 

@@ -361,6 +361,21 @@ public class ModelEditorScreen : EditorScreen
         }
     }
 
+    /// <summary>
+    /// Builds the models whose files have been read for a load in each view. Called every frame on the UI thread by
+    /// the project, whichever editor is shown, as the Map Editor's load queues are.
+    /// </summary>
+    public void ProcessLoadQueues()
+    {
+        if (ViewHandler?.Views == null)
+            return;
+
+        foreach (var view in ViewHandler.Views)
+        {
+            view?.ProcessPendingLoad();
+        }
+    }
+
     public void Update(float dt)
     {
         var activeView = ViewHandler.ActiveView;
@@ -424,6 +439,13 @@ public class ModelEditorScreen : EditorScreen
     /// </summary>
     public void SaveModel(ModelWrapper wrapper, bool autoSave = false, bool skipCheck = false)
     {
+        // Its files are still being read for a load: the save check would read them as they change
+        if (wrapper.IsReading)
+        {
+            Smithbox.LogError(this, LOC.Get("MODEL_Data_Save_While_Loading", wrapper.Name));
+            return;
+        }
+
         // Only a model the save will write is checked
         var willWrite = wrapper.IsDirty || CFG.Current.ModelEditor.ModelEditor_Allow_Unmodified_Save;
 

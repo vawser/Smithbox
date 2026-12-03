@@ -25,6 +25,18 @@
       "Text": "Model '{0}' is already open in View {1}. Unload it there, or close that view, to open it here."
     },
     {
+      "Key": "MODEL_View_Wait_For_Load",
+      "Text": "{0} is still loading. Try again once the load finishes."
+    },
+    {
+      "Key": "MODEL_View_Edit_While_Loading",
+      "Text": "A model is loading, so editing, undo and redo are paused until the load finishes."
+    },
+    {
+      "Key": "MODEL_Data_Save_While_Loading",
+      "Text": "{0} is still loading, so it wasn't saved. Save it once the load finishes."
+    },
+    {
       "Key": "MODEL_FileList_Menu_Header",
       "Text": "File List"
     }

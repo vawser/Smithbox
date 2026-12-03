@@ -510,6 +510,10 @@ public class FaceViewportWindow
 
     private async System.Threading.Tasks.Task LoadCommonTexturesAsync(ResourceDescriptor? common, string? fgbnd)
     {
+        // A load session, so the renderer paces the uploads as it does a map's and the UI doesn't hitch
+        var session = LOC.Get("FACEGEN_Load_Job_Textures");
+        ResourceLoadTracker.BeginSession(session);
+
         try
         {
             var options = new LoadOptions
@@ -530,6 +534,10 @@ public class FaceViewportWindow
         catch (Exception e)
         {
             Smithbox.LogError(this, LOC.Get("FACEGEN_Load_Textures_Failed"), e);
+        }
+        finally
+        {
+            ResourceLoadTracker.EndSession(session);
         }
     }
 

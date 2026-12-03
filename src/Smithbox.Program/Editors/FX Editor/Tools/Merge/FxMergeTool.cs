@@ -600,8 +600,7 @@ public class FxMergeTool
         var entry = item.Mine != null ? Analysis.Mine.EntryOf.GetValueOrDefault((item.Id, item.Mine.Hash)) : null;
         if (entry != null && !Bank.Deleted.Contains(entry))
         {
-            Editor.Selection.SelectEntry(entry);
-            Editor.Selection.FocusEntry = true;
+            Editor.Selection.SelectEntry(entry, focus: true);
         }
     }
 

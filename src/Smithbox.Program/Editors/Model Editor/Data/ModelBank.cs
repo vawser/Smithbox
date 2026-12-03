@@ -655,7 +655,7 @@ public class ModelWrapper
     /// Load the model into a view. Use <see cref="ModelEditorView.LoadModel"/>, which also handles the selection and
     /// the model the view had loaded before.
     /// </summary>
-    public void Load(ModelEditorView view)
+    public void Load(ModelEditorView view, Action onLoaded = null)
     {
         // The objects of a loaded model wrap the FLVER, so it must not be read again underneath them
         if (Container != null)
@@ -664,24 +664,83 @@ public class ModelWrapper
             return;
         }
 
+        // Its files are already being read for a load, which the view finishes
+        if (IsReading)
+        {
+            view.QueueModelLoad(this, _read, onLoaded);
+            return;
+        }
+
         // Keep the unsaved changes instead of replacing them with the stored version
-        if (!IsDirty || FLVER == null)
-        {
-            LoadFromStorage();
+        var fromStorage = !IsDirty || FLVER == null;
 
-            ResetMeshSourceIndices();
-        }
-
-        // Read here rather than with the files, so tools that only edit the files (the mass edit) don't read the MSB
-        if (EdgeInCollisionSpace && EdgePlacements == null)
+        // The files are read and parsed on a pool thread, as a map's are: done here, it held the UI thread for as
+        // long as the binder took to read. The view builds the model's objects on the UI thread once it is read
+        // (FinishLoad).
+        _read = Task.Run(() =>
         {
-            ResolveEdgePlacements();
-        }
+            try
+            {
+                if (fromStorage)
+                {
+                    LoadFromStorage();
+
+                    ResetMeshSourceIndices();
+                }
+
+                // Read here rather than with the files, so tools that only edit the files (the mass edit) don't read
+                // the MSB
+                if (EdgeInCollisionSpace && EdgePlacements == null)
+                {
+                    ResolveEdgePlacements();
+                }
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("MODEL_Data_Failed_To_Read_Binder_File", Parent.Path), e);
+            }
+        });
+
+        view.QueueModelLoad(this, _read, onLoaded);
+    }
+
+    /// <summary>
+    /// Builds the model's objects in the view once its files are read (see <see cref="Load"/>). On the UI thread.
+    /// </summary>
+    public void FinishLoad(ModelEditorView view)
+    {
+        if (Container != null || IsReading)
+            return;
 
         // FLVER
         if (FLVER != null)
         {
             view.Universe.LoadModel(this);
+        }
+    }
+
+    // The read of the model's files for a load, running on a pool thread (see Load)
+    private Task _read;
+
+    /// <summary>
+    /// Whether the model's files are being read on a pool thread for a load. Its FLVER and other files are being
+    /// replaced meanwhile, so it mustn't be saved, edited or loaded for an edit until the read ends.
+    /// </summary>
+    public bool IsReading => _read is { IsCompleted: false };
+
+    /// <summary>
+    /// Waits for a running read of the model's files to end. For tools that edit the files at once (the mass edit),
+    /// which can't wait a frame.
+    /// </summary>
+    public void WaitForRead()
+    {
+        try
+        {
+            _read?.Wait();
+        }
+        catch
+        {
+            // Logged by the read
         }
     }
 
@@ -692,6 +751,9 @@ public class ModelWrapper
     /// </summary>
     public void LoadForEdit()
     {
+        // A load's read would replace the FLVER the edit is made to
+        WaitForRead();
+
         if (Container != null || Parked != null || (IsDirty && FLVER != null))
             return;
 
@@ -1143,6 +1205,13 @@ public class ModelWrapper
     /// </summary>
     public bool Save()
     {
+        // Its files are still being read for a load (see IsReading); a Save All goes on with the other models
+        if (IsReading)
+        {
+            Smithbox.LogError(this, LOC.Get("MODEL_Data_Save_While_Loading", Name));
+            return false;
+        }
+
         if (!CFG.Current.ModelEditor.ModelEditor_Allow_Unmodified_Save && !IsDirty)
         {
             Smithbox.Log(this, LOC.Get("EDITOR_Data_Skip_File_Save", Name));

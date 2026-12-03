@@ -431,14 +431,19 @@ public class ModelQueryRunner
         {
             view.Selection.SelectedModelContainerWrapper = container;
 
-            if (!view.LoadModel(wrapper))
-                return;
-        }
-        else
-        {
-            view.Selection.SelectedModelContainerWrapper = container;
+            // The model's files are read on a pool thread, so the object is selected once it is built
+            view.LoadModel(wrapper, () => SelectMatch(view, wrapper, match));
+            return;
         }
 
+        view.Selection.SelectedModelContainerWrapper = container;
+
+        SelectMatch(view, wrapper, match);
+    }
+
+    /// <summary>Selects the object a match points to in the loaded model, and brings it into view in Contents</summary>
+    private void SelectMatch(ModelEditorView view, ModelWrapper wrapper, ModelQueryMatch match)
+    {
         var target = Resolve(wrapper.Container, match);
 
         if (target == null)

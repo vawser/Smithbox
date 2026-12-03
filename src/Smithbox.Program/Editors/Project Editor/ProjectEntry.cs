@@ -84,8 +84,11 @@ public class ProjectEntry
             activeEditor.Display(Handler, dt, commands);
         }
 
-        // Map loads run in the background: their queue and finished selections are handled whichever editor is shown
+        // Map and model loads run in the background: their queues and finished selections are handled whichever
+        // editor is shown
         Handler?.MapEditor?.ProcessLoadQueues();
+        Handler?.ModelEditor?.ProcessLoadQueues();
+        Handler?.TimeActEditor?.ProcessLoadQueues();
 
         // Auto-Save
         AutomaticSaveInterval = (int)CFG.Current.Project.Project_Automatic_Save_Interval;

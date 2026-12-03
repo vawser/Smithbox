@@ -192,12 +192,16 @@ public class AnimationViewportWindow
                 }
             }
 
-            _ = ResourceManager.DefaultPool.LoadAssets(Project, load, new LoadOptions
+            var jobName = LOC.Get("ANIM_Load_Job", name);
+            var loads = ResourceManager.DefaultPool.LoadAssets(Project, load, new LoadOptions
             {
-                JobName = LOC.Get("ANIM_Load_Job", name),
+                JobName = jobName,
                 Types = ResourceType.Flver | ResourceType.Texture,
                 AccessLevel = AccessLevel.AccessGPUOptimizedOnly
             });
+
+            // A load session, so the renderer paces the uploads as it does a map's and the UI doesn't hitch
+            ResourceLoadTracker.TrackSession(jobName, loads);
 
             Mesh = MeshRenderableProxy.MeshRenderableFromFlverResource(View.RenderScene,
                 ResourceManager.DefaultPool.Find<FlverResource>(descriptor.Name), ModelMarkerType.None, MeshUid, null);

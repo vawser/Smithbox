@@ -481,6 +481,10 @@ public partial class FxBank : IDisposable
         if (_finished.TryDequeue(out var entries))
         {
             Entries = entries;
+
+            // Reads of the old index's entries, which nothing asks for any more
+            _reads.Clear();
+
             Textures = _finishedTextures ?? Textures;
             Models = _finishedModels ?? Models;
             Animations = _finishedAnimations ?? Animations;
@@ -510,54 +514,142 @@ public partial class FxBank : IDisposable
         if (entry.IsLoaded)
             return true;
 
-        var source = entry.Binders.FirstOrDefault();
-        if (source == null)
+        var request = ReadRequest.For(this, entry);
+        if (request == null)
             return false;
 
-        if (entry.Packed != null)
+        var file = request.Read();
+        if (file == null)
+            return false;
+
+        SetLoaded(entry, file);
+        entry.IsDirty = false;
+        return true;
+    }
+
+    // ---------------------------------------------------------------- background load
+
+    // The effects being read on pool threads, by entry; a failed read stays here (null result) so it isn't retried
+    // every frame. Main thread only.
+    private readonly Dictionary<FxEntry, Task<object>> _reads = new(ReferenceEqualityComparer.Instance);
+
+    /// <summary>
+    /// Loads the effect without holding the main thread: the first call starts reading and parsing it on a pool
+    /// thread, as map and model loads do, and a later call (the next frames) puts the result in the entry. Call on
+    /// the main thread, each frame until it is <see cref="FxLoadState.Loaded"/>. A failure is logged once, and stays
+    /// <see cref="FxLoadState.Failed"/> until the entry is reloaded.
+    /// </summary>
+    public FxLoadState LoadInBackground(FxEntry entry)
+    {
+        if (entry.IsLoaded)
+        {
+            _reads.Remove(entry);
+            return FxLoadState.Loaded;
+        }
+
+        if (!_reads.TryGetValue(entry, out var read))
+        {
+            var request = ReadRequest.For(this, entry);
+            if (request == null)
+                return FxLoadState.Failed;
+
+            _reads[entry] = read = Task.Run(request.Read);
+        }
+
+        if (!read.IsCompleted)
+            return FxLoadState.Loading;
+
+        var file = read.Result;
+        if (file == null)
+            return FxLoadState.Failed;
+
+        _reads.Remove(entry);
+        SetLoaded(entry, file);
+        entry.IsDirty = false;
+        return FxLoadState.Loaded;
+    }
+
+    /// <summary>
+    /// Forgets a background read nothing waits for any more (an effect passed over in the list), so its parsed file
+    /// isn't held. A read still running finishes and is dropped.
+    /// </summary>
+    public void ForgetRead(FxEntry entry)
+    {
+        if (entry != null)
+            _reads.Remove(entry);
+    }
+
+    /// <summary>Whether the effect is being read on a pool thread (see <see cref="LoadInBackground"/>)</summary>
+    public bool IsReading(FxEntry entry) => entry != null && _reads.TryGetValue(entry, out var read) && !read.IsCompleted;
+
+    /// <summary>
+    /// What reading one effect needs, taken from the entry on the main thread, so the read itself (a pool thread's,
+    /// for <see cref="LoadInBackground"/>) touches nothing the main thread changes.
+    /// </summary>
+    private sealed class ReadRequest
+    {
+        private FxBank Bank;
+        private string Stem;
+        private byte[] Packed;
+        private int PackedLength;
+        private string BinderPath;
+        private string InternalName;
+
+        public static ReadRequest For(FxBank bank, FxEntry entry)
+        {
+            var source = entry.Binders.FirstOrDefault();
+            if (source == null)
+                return null;
+
+            return new ReadRequest
+            {
+                Bank = bank,
+                Stem = entry.Stem,
+                Packed = entry.Packed,
+                PackedLength = entry.PackedLength,
+                BinderPath = source.Binder.Path,
+                InternalName = source.InternalName,
+            };
+        }
+
+        /// <summary>
+        /// The effect as this game's file object, from the packed copy made while indexing (no binder is read), or,
+        /// without one, from its first binder. Null on failure (logged). Safe off the main thread.
+        /// </summary>
+        public object Read()
         {
             try
             {
-                SetFile(entry, Unpack(entry.Packed, entry.PackedLength));
-                entry.IsDirty = false;
-                return true;
+                if (Packed != null)
+                    return Bank.ReadFile(Unpack(Packed, PackedLength));
+
+                var fs = Bank.FS;
+                var reader = Bank.IsFfx ? OpenBinder(fs.ReadFileOrThrow(BinderPath)) : new BND4Reader(fs.ReadFileOrThrow(BinderPath));
+                var file = reader.Files.FirstOrDefault(f => f.Name == InternalName);
+                if (file == null)
+                {
+                    Smithbox.LogError(Bank, LOC.Get("FX_Data_Failed_Find_Effect", Stem, BinderPath));
+                    return null;
+                }
+
+                return Bank.ReadFile(reader.ReadFile(file));
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, LOC.Get("FX_Data_Failed_Read_Effect", entry.Stem, source.Binder.Path), e);
-                return false;
+                Smithbox.LogError(Bank, LOC.Get("FX_Data_Failed_Read_Effect", Stem, BinderPath), e);
+                return null;
             }
-        }
-
-        try
-        {
-            var reader = IsFfx ? OpenBinder(FS.ReadFileOrThrow(source.Binder.Path)) : new BND4Reader(FS.ReadFileOrThrow(source.Binder.Path));
-            var file = reader.Files.FirstOrDefault(f => f.Name == source.InternalName);
-            if (file == null)
-            {
-                Smithbox.LogError(this, LOC.Get("FX_Data_Failed_Find_Effect", entry.Stem, source.Binder.Path));
-                return false;
-            }
-            SetFile(entry, reader.ReadFile(file));
-            entry.IsDirty = false;
-            return true;
-        }
-        catch (Exception e)
-        {
-            Smithbox.LogError(this, LOC.Get("FX_Data_Failed_Read_Effect", entry.Stem, source.Binder.Path), e);
-            return false;
         }
     }
 
-    /// <summary>Reads the effect's bytes into the entry, as this game's format.</summary>
-    private void SetFile(FxEntry entry, Memory<byte> bytes)
+    /// <summary>Reads an effect's bytes as this game's format (an FXR1, FFXDLSE or FXR). Safe off the main thread.</summary>
+    private object ReadFile(Memory<byte> bytes)
     {
         if (Data.Format == Model.FxFormat.Fxr1)
-            entry.Fxr1 = FXR1.Read(bytes);
-        else if (IsFfx)
-            entry.Ffx = FFXDLSE.Read(bytes);
-        else
-            entry.Fxr = FXR.Read(bytes);
+            return FXR1.Read(bytes);
+        if (IsFfx)
+            return FFXDLSE.Read(bytes);
+        return FXR.Read(bytes);
     }
 
     /// <summary>
@@ -710,6 +802,10 @@ public partial class FxBank : IDisposable
         // A new effect has nothing saved to go back to
         if (entry.IsNew)
             return true;
+
+        // A background read (or its failure) is of the file as it was
+        _reads.Remove(entry);
+
         entry.Fxr = null;
         entry.Ffx = null;
         entry.Fxr1 = null;

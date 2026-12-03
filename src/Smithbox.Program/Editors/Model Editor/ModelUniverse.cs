@@ -146,10 +146,14 @@ public class ModelUniverse : IUniverse
             ReserveLoadCategories();
 
             // Each load keeps its own tasks, so they don't pile up over the life of the view
+            // Copied here, on the UI thread: the model loads start on a pool thread once the textures are in, by
+            // which time another load may have refilled the lists
+            var modelLists = SnapshotModelLists();
+
             var textureTasks = LoadTextures(new List<Task>(), container);
             await Task.WhenAll(textureTasks);
 
-            var modelTasks = LoadModels(new List<Task>(), container);
+            var modelTasks = LoadModels(new List<Task>(), modelLists);
             await Task.WhenAll(modelTasks);
 
             // Textures in containers the load lists can't name, inside the session so they are part of this load.
@@ -523,7 +527,23 @@ public class ModelUniverse : IUniverse
         return tasks;
     }
 
-    public List<Task> LoadModels(List<Task> tasks, ModelContainer container)
+    /// <summary>The model load lists as they are now (see <see cref="LoadModels"/>)</summary>
+    private ModelLoadLists SnapshotModelLists() => new(
+        LoadList_MapPiece_Model.ToList(),
+        LoadList_Character_Model.ToList(),
+        LoadList_Asset_Model.ToList(),
+        LoadList_Part_Model.ToList(),
+        LoadList_Collision.ToList());
+
+    private sealed record ModelLoadLists(
+        List<ResourceDescriptor> MapPieces,
+        List<ResourceDescriptor> Characters,
+        List<ResourceDescriptor> Assets,
+        List<ResourceDescriptor> Parts,
+        List<ResourceDescriptor> Collisions);
+
+    /// <summary>Loads the models of the lists. Runs on a pool thread, so it reads a copy of the lists made beforehand.</summary>
+    private List<Task> LoadModels(List<Task> tasks, ModelLoadLists lists)
     {
         // Model archives can also contain texture packs, so those are loaded along with the models
         var modelTypes = ResourceType.Flver | ResourceType.Texture;
@@ -531,36 +551,31 @@ public class ModelUniverse : IUniverse
         // MapPieces
         if (CFG.Current.ModelEditor.ModelEditor_ModelLoad_MapPieces)
         {
-            task = LoadAssets(LoadList_MapPiece_Model, "Map Pieces", modelTypes);
-            tasks.Add(task);
+            tasks.Add(LoadAssets(lists.MapPieces, "Map Pieces", modelTypes));
         }
 
         // Characters
         if (CFG.Current.ModelEditor.ModelEditor_ModelLoad_Characters)
         {
-            task = LoadAssets(LoadList_Character_Model, "Characters", modelTypes);
-            tasks.Add(task);
+            tasks.Add(LoadAssets(lists.Characters, "Characters", modelTypes));
         }
 
         // Objects
         if (CFG.Current.ModelEditor.ModelEditor_ModelLoad_Objects)
         {
-            task = LoadAssets(LoadList_Asset_Model, "Assets", modelTypes);
-            tasks.Add(task);
+            tasks.Add(LoadAssets(lists.Assets, "Assets", modelTypes));
         }
 
         // Parts
         if (CFG.Current.ModelEditor.ModelEditor_ModelLoad_Parts)
         {
-            task = LoadAssets(LoadList_Part_Model, "Parts", modelTypes);
-            tasks.Add(task);
+            tasks.Add(LoadAssets(lists.Parts, "Parts", modelTypes));
         }
 
         // Collisions: only the collisions that were asked for are loaded from the collision archive
         if (CFG.Current.ModelEditor.ModelEditor_ModelLoad_Collisions)
         {
-            task = LoadAssets(LoadList_Collision, "Collisions", ResourceType.CollisionHKX, onlyListedAssets: true);
-            tasks.Add(task);
+            tasks.Add(LoadAssets(lists.Collisions, "Collisions", ResourceType.CollisionHKX, onlyListedAssets: true));
         }
 
         return tasks;

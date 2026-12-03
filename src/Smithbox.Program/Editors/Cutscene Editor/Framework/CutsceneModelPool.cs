@@ -189,13 +189,16 @@ public sealed class CutsceneModelPool : IDisposable
             return;
         }
 
-        _ = ResourceManager.DefaultPool.LoadContainers(VertexAnimationContainers, new LoadOptions
+        var jobName = LOC.Get("CUTSCENE_Load_Job_Vertex_Animation", file.Name);
+
+        // In a load session, so the renderer paces the uploads as it does a map's and the UI doesn't hitch
+        ResourceLoadTracker.TrackSession(jobName, ResourceManager.DefaultPool.LoadContainers(VertexAnimationContainers, new LoadOptions
         {
-            JobName = LOC.Get("CUTSCENE_Load_Job_Vertex_Animation", file.Name),
+            JobName = jobName,
             Types = ResourceType.Texture,
             AccessLevel = AccessLevel.AccessGPUOptimizedOnly,
             OnlyNames = names
-        });
+        }));
 
         if (CFG.Current.CutsceneEditor.CutsceneEditor_Diagnostics_Log)
             Smithbox.Log(this, $"[Cutscene Editor] {file.Name}: loading {names.Count} vertex animation textures from {string.Join(", ", VertexAnimationContainers)}");

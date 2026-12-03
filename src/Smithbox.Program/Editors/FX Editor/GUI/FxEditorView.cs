@@ -107,6 +107,9 @@ public class FxEditorView : IEditorView
         // A merge analysis that finished on its worker, even with the Tools window closed
         MergeTool.ProcessPending();
 
+        // An effect picked while it was still being read
+        Selection.UpdatePending();
+
         Window($"{LOC.Get("FX_Window_Effect_List")}###fxEditor_EffectList_{ViewIndex}", dockspaceId, EditorFocusContext.FxEditor_EffectList, EffectList.Display);
         Window($"{LOC.Get("FX_Window_Effect_Tree")}###fxEditor_EffectTree_{ViewIndex}", dockspaceId, EditorFocusContext.FxEditor_EffectTree, EffectTree.Display);
         Window($"{LOC.Get("FX_Window_Inspector")}###fxEditor_Inspector_{ViewIndex}", dockspaceId, EditorFocusContext.FxEditor_Inspector, Inspector.Display);
@@ -201,9 +204,10 @@ public class FxEditorView : IEditorView
             return false;
         }
 
-        Selection.SelectEntry(entry);
-        Selection.FocusEntry = Selection.Entry == entry;
-        return Selection.FocusEntry;
+        // The list scrolls to it once it is selected (it may still be read for a frame or two)
+        Selection.FocusEntry = false;
+        Selection.SelectEntry(entry, focus: true);
+        return Selection.Entry == entry || Selection.PendingEntry == entry;
     }
 
     /// <summary>Commits values still being edited in the Inspector and Curve Editor (and takes back their live change).</summary>

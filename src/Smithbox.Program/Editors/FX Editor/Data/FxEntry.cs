@@ -6,6 +6,19 @@ namespace StudioCore.Editors.FxEditor;
 /// <summary>Where an effect is stored: a binder and the FXR's name inside it.</summary>
 public record FxBinderRef(FileDictionaryEntry Binder, string InternalName);
 
+/// <summary>Where an effect's load stands (<see cref="FxBank.LoadInBackground"/>).</summary>
+public enum FxLoadState
+{
+    /// <summary>Read and in the entry.</summary>
+    Loaded,
+
+    /// <summary>Being read on a pool thread.</summary>
+    Loading,
+
+    /// <summary>It couldn't be read (logged).</summary>
+    Failed
+}
+
 /// <summary>How an effect compares with the game's own copy.</summary>
 public enum FxVanillaState
 {

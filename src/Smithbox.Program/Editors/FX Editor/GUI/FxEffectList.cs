@@ -547,9 +547,7 @@ public partial class FxEffectList
 
     private void Select(FxEntry entry)
     {
-        Editor.Selection.SelectEntry(entry);
-        if (Editor.Selection.Entry == entry)
-            Favorites.Visited(entry.Id);
+        Editor.Selection.SelectEntry(entry, onSelected: () => Favorites.Visited(entry.Id));
     }
 
     // ---------------------------------------------------------------- context menu

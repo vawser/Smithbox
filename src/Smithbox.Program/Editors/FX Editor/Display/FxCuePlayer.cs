@@ -50,7 +50,8 @@ public sealed class FxDefCache
         if (bank == null || data.Schema == null || !bank.Entries.TryGetValue(id, out var entry))
             return null;
 
-        if (!entry.IsLoaded && !bank.Load(entry))
+        // Read on a pool thread the first time: null meanwhile, and the callers ask again each frame
+        if (bank.LoadInBackground(entry) != FxLoadState.Loaded)
             return null;
 
         // The FX Editor replaces the entry's file object (reload, revert) or edits it in place (EditVersion)
@@ -93,6 +94,13 @@ public sealed class FxDefCache
 
         def = known.Def;
         return true;
+    }
+
+    /// <summary>Whether the effect is still being read on a pool thread, so <see cref="Get"/> hands back null for now</summary>
+    public bool IsReading(int id)
+    {
+        var bank = GetData()?.Bank;
+        return bank != null && bank.Entries.TryGetValue(id, out var entry) && bank.IsReading(entry);
     }
 
     /// <summary>Whether the bank holds the effect, once it's indexed (null until then).</summary>

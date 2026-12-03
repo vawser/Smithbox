@@ -146,6 +146,45 @@ public class TimeActEditorView : IEditorView
     }
 
     /// <summary>
+    /// The model whose files are being read on a pool thread to be loaded in this view, or null. Its objects are
+    /// built by <see cref="ProcessPendingLoad"/> once the read ends.
+    /// </summary>
+    public TimeActModelWrapper PendingLoad { get; private set; }
+
+    private Task _pendingRead;
+
+    /// <summary>
+    /// Has the view build the model once its files are read. Called by <see cref="TimeActModelWrapper.Load"/>; a
+    /// model loaded meanwhile replaces it.
+    /// </summary>
+    public void QueueModelLoad(TimeActModelWrapper wrapper, Task read)
+    {
+        PendingLoad = wrapper;
+        _pendingRead = read;
+    }
+
+    /// <summary>
+    /// Builds the model whose files were read, once the read ends. Called every frame on the UI thread, whichever
+    /// editor is shown (TimeActEditorScreen.ProcessLoadQueues), so a load goes on while another editor is open.
+    /// </summary>
+    public void ProcessPendingLoad()
+    {
+        if (PendingLoad == null || _pendingRead is { IsCompleted: false })
+            return;
+
+        var wrapper = PendingLoad;
+
+        PendingLoad = null;
+        _pendingRead = null;
+
+        // Another source was opened, or this one released, while it was read
+        if (Selection.SelectedTimeActModelWrapper != wrapper)
+            return;
+
+        wrapper.FinishLoad(this);
+    }
+
+    /// <summary>
     /// Releases the view's viewport (its render pipeline's GPU targets, passes and queues, gizmos and grids), with its
     /// selection and history, once the view has been closed and its source released. Also called when the project
     /// closes. The view must not be displayed or updated afterwards.

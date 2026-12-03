@@ -225,12 +225,30 @@ public class FxTextureLibrary : IResourceEventListener
         if (Host.Data.Bank.PendingResource(kind == Kind.Model ? "model" : "texture", name) is { } pending)
         {
             var bytes = pending.Bytes;
-            List<string> textures = null;
-            if (kind == Kind.Model)
-                textures = MaterialTextures(bytes, Host.Project.Handler.MaterialData?.PrimaryBank);
-            else if (!NormalNames.Contains(name))
-                bytes = AsColour(bytes);
-            Read.Enqueue((name, kind, bytes, textures, pending.Binders.FirstOrDefault()?.Path));
+            var materials = Host.Project.Handler.MaterialData?.PrimaryBank;
+            var normal = NormalNames.Contains(name);
+            var binder = pending.Binders.FirstOrDefault()?.Path;
+
+            // Parsed on a pool thread, as the binders' files are (ReadNextBinder): decompressing and converting a
+            // texture, or reading a FLVER, held the UI thread
+            _ = Task.Run(() =>
+            {
+                try
+                {
+                    var data = bytes;
+                    List<string> textures = null;
+                    if (kind == Kind.Model)
+                        textures = MaterialTextures(data, materials);
+                    else if (!normal)
+                        data = AsColour(data);
+                    Read.Enqueue((name, kind, data, textures, binder));
+                }
+                catch (Exception e)
+                {
+                    Smithbox.LogError(this, $"[FX Editor] Couldn't read the imported {name}: {e.Message}", e);
+                    FailedReads.Enqueue(kind == Kind.Model ? $"{name}.flver" : name);
+                }
+            });
             return;
         }
 

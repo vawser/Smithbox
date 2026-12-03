@@ -213,7 +213,9 @@ public sealed class CutsceneActor : IDisposable
                 AccessLevel = AccessLevel.AccessGPUOptimizedOnly
             };
 
-            _ = ResourceManager.DefaultPool.LoadAssets(project, model.GetLoadList(project), options);
+            // A load session, so the renderer paces the uploads as it does a map's and the UI doesn't hitch
+            ResourceLoadTracker.TrackSession(options.JobName,
+                ResourceManager.DefaultPool.LoadAssets(project, model.GetLoadList(project), options));
 
             // The renderable appears once the resource is loaded
             return MeshRenderableProxy.MeshRenderableFromFlverResource(scene,

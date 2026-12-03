@@ -631,6 +631,7 @@ public static class CharacterComposition
         }
 
         List<MeshProvider> providers = new();
+        List<Task> loads = new();
 
         // With face parts (fg_), the body's head is the skull they sit on: in ER a face part is only the front of the
         // head, and the body's head mesh (mask 3) is the back of it. Without them the head is left out (see HideHead)
@@ -672,10 +673,13 @@ public static class CharacterComposition
             };
 
             if (part.Container != null)
-                _ = ResourceManager.DefaultPool.LoadContainer(part.Container, options);
+                loads.Add(ResourceManager.DefaultPool.LoadContainer(part.Container, options));
             else
-                ResourceManager.DefaultPool.LoadAsset<FlverResource>(project, asset, options);
+                loads.Add(ResourceManager.DefaultPool.LoadAsset<FlverResource>(project, asset, options));
         }
+
+        // A load session while the parts load, so the renderer paces their uploads as it does a map's
+        ResourceLoadTracker.TrackSession(jobName ?? uid, Task.WhenAll(loads));
 
         MeshRenderableProxy mesh = MeshRenderableProxy.FromProvider(scene, new CompositeMeshProvider(providers));
 

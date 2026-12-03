@@ -165,7 +165,17 @@ public sealed class FxPreload
                 if (built && clock.Elapsed.TotalMilliseconds > FrameBudgetMs)
                     return State.Building;
 
-                Collect(effect, Defs.Get(id));
+                var def = Defs.Get(id);
+
+                // Still being read on a pool thread: asked again next frame, rather than taken as an effect with
+                // nothing in it
+                if (def == null && Defs.IsReading(id))
+                {
+                    effect.Built = false;
+                    return State.Loading;
+                }
+
+                Collect(effect, def);
                 built = true;
             }
 

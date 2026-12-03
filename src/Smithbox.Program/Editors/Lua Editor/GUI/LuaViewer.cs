@@ -615,6 +615,9 @@ public class LuaCharacter : IDisposable
             AccessLevel = AccessLevel.AccessGPUOptimizedOnly,
         };
 
+        // A load session, so the renderer paces the uploads as it does a map's and the UI doesn't hitch
+        ResourceLoadTracker.BeginSession(options.JobName);
+
         try
         {
             // A swapped-in character's textures first, then the model's own for anything it hasn't got
@@ -643,6 +646,10 @@ public class LuaCharacter : IDisposable
         catch (Exception e)
         {
             Smithbox.LogError(typeof(LuaCharacter), LOC.Get("LUA_Viewer_Load_Failed", name), e);
+        }
+        finally
+        {
+            ResourceLoadTracker.EndSession(options.JobName);
         }
     }
 

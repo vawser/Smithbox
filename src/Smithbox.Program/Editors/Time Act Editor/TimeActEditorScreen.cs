@@ -253,6 +253,21 @@ public class TimeActEditorScreen : EditorScreen
         }
     }
 
+    /// <summary>
+    /// Builds the models whose files have been read for a load in each view. Called every frame on the UI thread by
+    /// the project, whichever editor is shown, as the Map Editor's load queues are.
+    /// </summary>
+    public void ProcessLoadQueues()
+    {
+        if (ViewHandler?.Views == null)
+            return;
+
+        foreach (var view in ViewHandler.Views)
+        {
+            view?.ProcessPendingLoad();
+        }
+    }
+
     public void Update(float dt)
     {
         var activeView = ViewHandler.ActiveView;

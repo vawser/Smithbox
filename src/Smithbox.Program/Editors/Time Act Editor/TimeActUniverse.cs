@@ -23,7 +23,6 @@ public class TimeActUniverse : IUniverse
 
     public ViewportSelection Selection { get; }
     private Task task;
-    private List<Task> Tasks = new();
 
     private HashSet<ResourceDescriptor> LoadList_Character_Model = new();
     private HashSet<ResourceDescriptor> LoadList_Asset_Model = new();
@@ -101,21 +100,30 @@ public class TimeActUniverse : IUniverse
             {
                 ReserveLoadCategories();
 
-                Tasks = LoadTextures(Tasks, newContainer);
-                await Task.WhenAll(Tasks);
-                Tasks = LoadModels(Tasks, newContainer);
-                await Task.WhenAll(Tasks);
+                // Copied here, on the UI thread: the model loads start on a pool thread once the textures are in, by
+                // which time another load may have refilled the lists
+                var modelLists = (
+                    Characters: LoadList_Character_Model.ToList(),
+                    Assets: LoadList_Asset_Model.ToList(),
+                    Parts: LoadList_Part_Model.ToList());
+
+                // Each load keeps its own tasks: a shared list was added to from two threads and never emptied
+                await Task.WhenAll(LoadTextures(new List<Task>(), newContainer));
+                await Task.WhenAll(LoadModels(new List<Task>(), modelLists.Characters, modelLists.Assets, modelLists.Parts));
 
                 // Inside the session, so the textures found for the model are part of this load
                 await ResourceManager.LoadMissingTexturesAsync();
+            }
+            catch (Exception e)
+            {
+                // This method is async void, so an exception would otherwise end the program
+                Smithbox.LogError(this, LOC.Get("MODEL_Universe_Model_Load_Failed", modelWrapper.Name), e);
             }
             finally
             {
                 ResourceLoadTracker.EndSession(modelWrapper.Name);
             }
         }
-
-        await Task.WhenAll(Tasks);
     }
 
     /// <summary>
@@ -342,7 +350,9 @@ public class TimeActUniverse : IUniverse
         return tasks;
     }
 
-    public List<Task> LoadModels(List<Task> tasks, TimeActContainer container)
+    /// <summary>Loads the models of the lists. Runs on a pool thread, so it is given copies of the load lists.</summary>
+    private List<Task> LoadModels(List<Task> tasks, List<ResourceDescriptor> characters, List<ResourceDescriptor> assets,
+        List<ResourceDescriptor> parts)
     {
         // Model archives can also contain texture packs, so those are loaded along with the models
         var modelTypes = ResourceType.Flver | ResourceType.Texture;
@@ -350,22 +360,19 @@ public class TimeActUniverse : IUniverse
         // Characters
         if (CFG.Current.ModelEditor.ModelEditor_ModelLoad_Characters)
         {
-            task = LoadAssets(LoadList_Character_Model, "Characters", modelTypes);
-            tasks.Add(task);
+            tasks.Add(LoadAssets(characters, "Characters", modelTypes));
         }
 
         // Objects
         if (CFG.Current.ModelEditor.ModelEditor_ModelLoad_Objects)
         {
-            task = LoadAssets(LoadList_Asset_Model, "Assets", modelTypes);
-            tasks.Add(task);
+            tasks.Add(LoadAssets(assets, "Assets", modelTypes));
         }
 
         // Parts
         if (CFG.Current.ModelEditor.ModelEditor_ModelLoad_Parts)
         {
-            task = LoadAssets(LoadList_Part_Model, "Parts", modelTypes);
-            tasks.Add(task);
+            tasks.Add(LoadAssets(parts, "Parts", modelTypes));
         }
 
         return tasks;
