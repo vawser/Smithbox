@@ -808,31 +808,41 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
             }
         }
 
-        if (_renderable != -1)
-        {
-            _renderablesSet.RemoveRenderable(_renderable);
-            _renderable = -1;
-        }
+        // The renderables of the current look are only removed once the new look's pipelines are built, so a mesh
+        // whose look changes (selection, focus) keeps being drawn as it was meanwhile, see deferPipelines below
+        var hadRenderable = _renderable != -1;
 
-        if (_selectionOutlineRenderable != -1)
+        void RemoveRenderables()
         {
-            _renderablesSet.RemoveRenderable(_selectionOutlineRenderable);
-            _selectionOutlineRenderable = -1;
+            if (_renderable != -1)
+            {
+                _renderablesSet.RemoveRenderable(_renderable);
+                _renderable = -1;
+            }
+
+            if (_selectionOutlineRenderable != -1)
+            {
+                _renderablesSet.RemoveRenderable(_selectionOutlineRenderable);
+                _selectionOutlineRenderable = -1;
+            }
         }
 
         if (!_meshProvider.IsAvailable() || !_meshProvider.HasMeshData())
         {
+            RemoveRenderables();
             return;
         }
 
         if (_meshProvider.GeometryBuffer == null)
         {
+            RemoveRenderables();
             return;
         }
 
         if (_meshProvider.GeometryBuffer.AllocStatus !=
             VertexIndexBufferAllocator.VertexIndexBuffer.Status.Resident)
         {
+            RemoveRenderables();
             ScheduleConstructionWhenResident(_meshProvider.GeometryBuffer);
             return;
         }
@@ -840,6 +850,7 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         ResourceFactory? factory = gd.ResourceFactory;
         if (!EnsureWorldBuffer())
         {
+            RemoveRenderables();
             return;
         }
 
@@ -937,9 +948,12 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         // A pipeline not built yet is built on a pool thread during a load, and the mesh constructed again once it
         // is (StaticResourceCache.TryGetPipeline): building one took the render thread up to a second, for the first
         // mesh of each new material, many times a map load. Any running load job counts, as a map's jobs keep
-        // running after its load session ends. Otherwise it is built here as before, so a mesh whose look changes
-        // (selection, filters) doesn't vanish while its new pipeline builds.
-        var deferPipelines = SceneRenderer.IsLoadInProgress || !ResourceManager.ActiveJobProgress.IsEmpty;
+        // running after its load session ends. A mesh that is already drawn (its look changing: selection, focus,
+        // filters) defers too, and keeps its current renderables until the new pipelines are built: building the
+        // _selected variants' main, picking and outline pipelines here hung the viewport for a second or two on
+        // selecting an object of a new material. Otherwise (a mesh's first construction outside a load) it is built
+        // here as before.
+        var deferPipelines = hadRenderable || SceneRenderer.IsLoadInProgress || !ResourceManager.ActiveJobProgress.IsEmpty;
         var pipelinesPending = false;
 
         Pipeline? GetPipeline(ref GraphicsPipelineDescription description)
@@ -968,6 +982,13 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
                 GraphicsPipelineDescription wire = pipelineDescription;
                 wire.ShaderSet = new ShaderSetDescription(mainVertexLayouts, wireShaders, specializationConstants);
                 wireframeDescription = wire;
+
+                // While the wireframe view is shown its pipeline is built on the next frame (BuildWireframePipelines),
+                // on the render thread, and its geometry stage makes it the slowest of them: build it with the others
+                if (deferPipelines && RenderSettings.Viewport.Viewport_Wireframe_Enable)
+                {
+                    GetPipeline(ref wire);
+                }
             }
         }
 
@@ -1031,11 +1052,14 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
             outlinePipeline = GetPipeline(ref pipelineDescription);
         }
 
-        // Constructed again once they are built (the mesh isn't drawn meanwhile, as when its geometry isn't resident)
+        // Constructed again once they are built (meanwhile the mesh is drawn as it was, or not at all when it is new,
+        // as when its geometry isn't resident)
         if (pipelinesPending)
         {
             return;
         }
+
+        RemoveRenderables();
 
         _pipeline = mainPipeline;
         _pickingPipeline = pickingPipeline;
