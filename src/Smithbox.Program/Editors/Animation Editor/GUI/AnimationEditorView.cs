@@ -31,6 +31,9 @@ public class AnimationEditorView
     public AnimationUniverse Universe;
     public AnimationViewportWindow ViewportWindow;
 
+    /// <summary>The viewport menubar's quick action bar and Display menu</summary>
+    public AnimationViewportControls ViewportControls;
+
     public AnimationCharacterListView CharacterList;
     public AnimationClipListView ClipList;
     public AnimationClipView ClipView;
@@ -172,6 +175,7 @@ public class AnimationEditorView
         RenderScene = Smithbox.Instance._context.Device != null ? new RenderScene() : null;
         Universe = new AnimationUniverse(this, project);
         ViewportWindow = new AnimationViewportWindow(this, project);
+        ViewportControls = new AnimationViewportControls(this);
 
         CharacterList = new AnimationCharacterListView(this);
         ClipList = new AnimationClipListView(this);

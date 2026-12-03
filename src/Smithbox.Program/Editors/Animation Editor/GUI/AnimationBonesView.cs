@@ -78,23 +78,7 @@ public class AnimationBonesView
         Group(LOC.Get("ANIM_Bones_Tree_Header"), LOC.Get("ANIM_Bones_Tree_Header_TT"));
         Sets.Display(skeleton);
 
-        // The filter, then Show All / Hide All for the viewport
-        var buttons = DPI.IconButtonSize.X * 2 + ImGui.GetStyle().ItemSpacing.X * 2;
-        ImGui.SetNextItemWidth(-buttons);
-        ImGui.InputTextWithHint("##animationBoneFilter", LOC.Get("ANIM_Filter_Hint"), ref Filter, 64);
-
-        ImGui.SameLine();
-        ImGui.BeginDisabled(!View.AnyBoneHidden);
-        if (ImGui.Button($"{Icons.Eye}##animationBonesShowAll", DPI.IconButtonSize))
-            View.ShowAllBones();
-        ImGui.EndDisabled();
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip(LOC.Get("ANIM_Bones_Show_All_TT"));
-
-        ImGui.SameLine();
-        if (ImGui.Button($"{Icons.EyeSlash}##animationBonesHideAll", DPI.IconButtonSize))
-            View.SetBonesHidden(Enumerable.Range(0, skeleton.BoneCount), true);
-        GUI.Tooltip(LOC.Get("ANIM_Bones_Hide_All_TT"));
+        DisplayTreeHeader(skeleton);
 
         if (!ImGui.BeginChild("animationBoneTree", default, ImGuiChildFlags.Borders))
         {
@@ -126,6 +110,47 @@ public class AnimationBonesView
 
         ImGui.EndChild();
     }
+
+    /// <summary>The tree's header: the cog menu, the filter, then Show All / Hide All for the viewport</summary>
+    private void DisplayTreeHeader(HavokSkeletonData skeleton)
+    {
+        AnimationQuickBar.BeginHeader("animationBoneTree");
+
+        if (AnimationQuickBar.CogMenu("animationBonesCogMenu"))
+        {
+            if (ImGui.MenuItem($"{LOC.Get("ANIM_Bones_Show_All")}##animationBonesShowAllMenu", "", false, View.AnyBoneHidden))
+                View.ShowAllBones();
+            GUI.Tooltip(LOC.Get("ANIM_Bones_Show_All_TT"));
+
+            if (ImGui.MenuItem($"{LOC.Get("ANIM_Bones_Hide_All")}##animationBonesHideAllMenu"))
+                HideAllBones(skeleton);
+            GUI.Tooltip(LOC.Get("ANIM_Bones_Hide_All_TT"));
+
+            ImGui.EndPopup();
+        }
+
+        // The filter takes the room the three buttons after it leave
+        ImGui.SameLine();
+        var buttons = (DPI.IconButtonSize.X + ImGui.GetStyle().ItemSpacing.X) * 3;
+        ImGui.SetNextItemWidth(-buttons);
+        ImGui.InputTextWithHint("##animationBoneFilter", LOC.Get("ANIM_Filter_Hint"), ref Filter, 64);
+
+        ImGui.SameLine();
+        AnimationQuickBar.ClearSearch("animationBoneFilterClear", ref Filter);
+
+        ImGui.SameLine();
+        if (AnimationQuickBar.Button(Icons.Eye, "animationBonesShowAll", LOC.Get("ANIM_Bones_Show_All_TT"), View.AnyBoneHidden))
+            View.ShowAllBones();
+
+        ImGui.SameLine();
+        if (AnimationQuickBar.Button(Icons.EyeSlash, "animationBonesHideAll", LOC.Get("ANIM_Bones_Hide_All_TT")))
+            HideAllBones(skeleton);
+
+        AnimationQuickBar.EndHeader();
+    }
+
+    private void HideAllBones(HavokSkeletonData skeleton) =>
+        View.SetBonesHidden(Enumerable.Range(0, skeleton.BoneCount), true);
 
     private void BuildTree(HavokSkeletonData skeleton)
     {

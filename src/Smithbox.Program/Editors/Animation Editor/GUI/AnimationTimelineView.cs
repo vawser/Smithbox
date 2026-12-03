@@ -164,49 +164,46 @@ public class AnimationTimelineView
 
     private void DisplayTransport(ModelAnimator animator, int frames, int current, EditableClip? clip)
     {
-        var viewport = View.ViewportWindow;
         var keyFrames = SelectedKeyFrames(clip);
+        var cfg = CFG.Current.Interface;
 
-        if (ImGui.Button($"|<##animationTimelineFirst"))
+        AnimationQuickBar.BeginHeader("animationTimelineHeader");
+
+        DisplayCogMenu(animator, frames);
+
+        // Transport
+        ImGui.SameLine();
+        if (AnimationQuickBar.Button(Icons.FastBackward, "animationTimelineFirst", LOC.Get("ANIM_Timeline_First")))
             SeekTo(0);
-        GUI.Tooltip(LOC.Get("ANIM_Timeline_First"));
 
         ImGui.SameLine();
-        ImGui.BeginDisabled(!keyFrames.Any(f => f < current));
-        if (ImGui.Button($"<<##animationTimelinePreviousKey"))
+        if (AnimationQuickBar.Button(Icons.Backward, "animationTimelinePreviousKey", LOC.Get("ANIM_Timeline_Previous_Key"),
+                keyFrames.Any(f => f < current)))
             SeekTo(keyFrames.Where(f => f < current).DefaultIfEmpty(current).Max());
-        ImGui.EndDisabled();
-        GUI.Tooltip(LOC.Get("ANIM_Timeline_Previous_Key"));
 
         ImGui.SameLine();
-        if (ImGui.Button($"<##animationTimelineStepBack"))
+        if (AnimationQuickBar.Button(Icons.StepBackward, "animationTimelineStepBack", LOC.Get("ANIM_Timeline_Step_Back")))
             SeekTo(Math.Max(current - 1, 0));
-        GUI.Tooltip(LOC.Get("ANIM_Timeline_Step_Back"));
 
         ImGui.SameLine();
-        if (ImGui.Button(animator.Playing ? $"{LOC.Get("ANIM_Playback_Pause")}##animationTimelinePlay" : $"{LOC.Get("ANIM_Playback_Play")}##animationTimelinePlay"))
+        if (AnimationQuickBar.Button(animator.Playing ? Icons.Pause : Icons.Play, "animationTimelinePlay", LOC.Get("ANIM_Timeline_Play_TT")))
             TogglePlaying(animator);
-        GUI.Tooltip(LOC.Get("ANIM_Timeline_Play_TT"));
 
         ImGui.SameLine();
-        if (ImGui.Button($">##animationTimelineStepForward"))
+        if (AnimationQuickBar.Button(Icons.StepForward, "animationTimelineStepForward", LOC.Get("ANIM_Timeline_Step_Forward")))
             SeekTo(Math.Min(current + 1, frames - 1));
-        GUI.Tooltip(LOC.Get("ANIM_Timeline_Step_Forward"));
 
         ImGui.SameLine();
-        ImGui.BeginDisabled(!keyFrames.Any(f => f > current));
-        if (ImGui.Button($">>##animationTimelineNextKey"))
+        if (AnimationQuickBar.Button(Icons.Forward, "animationTimelineNextKey", LOC.Get("ANIM_Timeline_Next_Key"),
+                keyFrames.Any(f => f > current)))
             SeekTo(keyFrames.Where(f => f > current).DefaultIfEmpty(current).Min());
-        ImGui.EndDisabled();
-        GUI.Tooltip(LOC.Get("ANIM_Timeline_Next_Key"));
 
         ImGui.SameLine();
-        if (ImGui.Button($">|##animationTimelineLast"))
+        if (AnimationQuickBar.Button(Icons.FastForward, "animationTimelineLast", LOC.Get("ANIM_Timeline_Last")))
             SeekTo(frames - 1);
-        GUI.Tooltip(LOC.Get("ANIM_Timeline_Last"));
 
         ImGui.SameLine();
-        ImGui.Checkbox($"{LOC.Get("ANIM_Playback_Loop")}##animationTimelineLoop", ref animator.Loop);
+        AnimationQuickBar.Toggle(Icons.Repeat, "animationTimelineLoop", ref animator.Loop, LOC.Get("ANIM_Timeline_Loop_TT"));
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(140 * DPI.UIScale());
@@ -215,24 +212,73 @@ public class AnimationTimelineView
 
         // What the Timeline shows under the ruler
         ImGui.SameLine();
-        ImGui.Checkbox($"{LOC.Get("ANIM_Timeline_Show_Events")}##animationTimelineShowEvents",
-            ref CFG.Current.Interface.Interface_AnimationEditor_Timeline_Events);
-        GUI.Tooltip(LOC.Get("ANIM_Timeline_Show_Events_TT"));
+        ImGui.TextDisabled("|");
 
         ImGui.SameLine();
-        ImGui.Checkbox($"{LOC.Get("ANIM_Timeline_Bone_Rows")}##animationTimelineBoneRows",
-            ref CFG.Current.Interface.Interface_AnimationEditor_Timeline_Bone_Rows);
-        GUI.Tooltip(LOC.Get("ANIM_Timeline_Bone_Rows_TT"));
+        AnimationQuickBar.Toggle(Icons.Bolt, "animationTimelineShowEvents",
+            ref cfg.Interface_AnimationEditor_Timeline_Events, LOC.Get("ANIM_Timeline_Show_Events_TT"));
 
         ImGui.SameLine();
-        ImGui.Checkbox($"{LOC.Get("ANIM_Timeline_Curves")}##animationTimelineCurves",
-            ref CFG.Current.Interface.Interface_AnimationEditor_Timeline_Curves);
-        GUI.Tooltip(LOC.Get("ANIM_Timeline_Curves_TT"));
+        AnimationQuickBar.Toggle(Icons.ListUl, "animationTimelineBoneRows",
+            ref cfg.Interface_AnimationEditor_Timeline_Bone_Rows, LOC.Get("ANIM_Timeline_Bone_Rows_TT"));
+
+        ImGui.SameLine();
+        AnimationQuickBar.Toggle(Icons.LineChart, "animationTimelineCurves",
+            ref cfg.Interface_AnimationEditor_Timeline_Curves, LOC.Get("ANIM_Timeline_Curves_TT"));
+
+        ImGui.SameLine();
+        ImGui.TextDisabled("|");
 
         ImGui.SameLine();
         var duration = animator.Duration;
         ImGui.TextDisabled(LOC.Get("ANIM_Timeline_Position", current, frames - 1,
             animator.Time.ToString("F2"), duration.ToString("F2")));
+
+        AnimationQuickBar.EndHeader();
+    }
+
+    /// <summary>The Timeline's cog menu: playback (loop, speed), what is shown under the ruler, and Fit View</summary>
+    private void DisplayCogMenu(ModelAnimator animator, int frames)
+    {
+        if (!AnimationQuickBar.CogMenu("animationTimelineCogMenu"))
+            return;
+
+        var cfg = CFG.Current.Interface;
+
+        if (ImGui.BeginMenu($"{LOC.Get("ANIM_Timeline_Playback_Menu")}##animationTimelinePlaybackMenu"))
+        {
+            AnimationQuickBar.Checkbox("ANIM_Playback_Loop", "animationTimelineLoopMenu", ref animator.Loop, "ANIM_Timeline_Loop_TT");
+
+            ImGui.SetNextItemWidth(160 * DPI.UIScale());
+            ImGui.SliderFloat("##animationTimelineSpeedMenu", ref animator.Speed, 0.05f, 2f, LOC.Get("ANIM_Playback_Speed"));
+            GUI.Tooltip(LOC.Get("ANIM_Timeline_Speed_TT"));
+
+            if (ImGui.MenuItem($"{LOC.Get("ANIM_Timeline_Reset_Speed")}##animationTimelineResetSpeed", "", false, animator.Speed != 1f))
+                animator.Speed = 1f;
+            GUI.Tooltip(LOC.Get("ANIM_Timeline_Reset_Speed_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        if (ImGui.BeginMenu($"{LOC.Get("ANIM_Timeline_Display_Menu")}##animationTimelineDisplayMenu"))
+        {
+            AnimationQuickBar.Checkbox("ANIM_Timeline_Show_Events", "animationTimelineShowEventsMenu",
+                ref cfg.Interface_AnimationEditor_Timeline_Events, "ANIM_Timeline_Show_Events_TT");
+            AnimationQuickBar.Checkbox("ANIM_Timeline_Bone_Rows", "animationTimelineBoneRowsMenu",
+                ref cfg.Interface_AnimationEditor_Timeline_Bone_Rows, "ANIM_Timeline_Bone_Rows_TT");
+            AnimationQuickBar.Checkbox("ANIM_Timeline_Curves", "animationTimelineCurvesMenu",
+                ref cfg.Interface_AnimationEditor_Timeline_Curves, "ANIM_Timeline_Curves_TT");
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.Separator();
+
+        if (ImGui.MenuItem($"{LOC.Get("ANIM_Timeline_Fit")}##animationTimelineFitMenu", "Home"))
+            FitView(Math.Max(frames - 1, 1));
+        GUI.Tooltip(LOC.Get("ANIM_Timeline_Fit_TT"));
+
+        ImGui.EndPopup();
     }
 
     private void TogglePlaying(ModelAnimator animator)

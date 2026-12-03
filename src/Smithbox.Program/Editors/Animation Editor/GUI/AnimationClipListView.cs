@@ -60,16 +60,8 @@ public class AnimationClipListView
 
         GUI.TitleHeader(LOC.Get("ANIM_Window_Clips"), LOC.Get("ANIM_Clips_Header_TT"));
 
-        // The filter, with Used Only beside it in the same frame: the clips the time acts or behaviors use, plus
-        // every clip with work (so it never hides an edit)
-        const string filterId = "animationClipList_Filter";
-        ImGui.BeginChild($"framedListFilter_{filterId}", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-        EditorFilters.DisplaySearchbar(filterId, ref Filter, ref ExactFilter);
-        ImGui.SameLine();
-        ImGui.Checkbox($"{LOC.Get("ANIM_Clips_Used_Only")}##animationClipsUsedOnly", ref CFG.Current.Interface.Interface_AnimationEditor_Clips_Used_Only);
-        GUI.Tooltip(LOC.Get(character.TimeActs == null && character.BehaviorClips == null
-            ? "ANIM_Clips_Used_Only_Unknown" : "ANIM_Clips_Used_Only_TT"));
-        ImGui.EndChild();
+        // A clip deleted from the header is taken out once the list is drawn, as one from a context menu
+        var deleting = DisplayHeader(character);
 
         if (!character.SetName.Equals(character.Name, StringComparison.OrdinalIgnoreCase))
             GUI.WrappedText(LOC.Get("ANIM_Clips_Shared_Set", character.SetName));
@@ -83,6 +75,9 @@ public class AnimationClipListView
         if (!ImGui.BeginChild("animationClipList", default, ImGuiChildFlags.Borders))
         {
             ImGui.EndChild();
+
+            if (deleting != null)
+                Delete(deleting);
             return;
         }
 
@@ -100,9 +95,7 @@ public class AnimationClipListView
         var clipper = new ImGuiListClipper();
         clipper.Begin(shown.Count);
 
-        // Taken from the list after the loop, which a delete would change
-        AnimationClipSource? deleting = null;
-
+        // A clip deleted from its context menu is taken from the list after the loop, which a delete would change
         while (clipper.Step())
         {
             for (var i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
@@ -134,6 +127,94 @@ public class AnimationClipListView
 
         if (deleting != null)
             Delete(deleting);
+    }
+
+    // ---- header
+
+    /// <summary>
+    /// The cog menu, the search and the quick action bar: Duplicate, Rename, Delete and Open in Time Act Editor on the
+    /// selected clip, then the Used Only filter (the clips the time acts or behaviors use, plus every clip with work, so
+    /// it never hides an edit). Returns a clip to delete once the list is drawn.
+    /// </summary>
+    private AnimationClipSource? DisplayHeader(AnimationCharacter character)
+    {
+        const string filterId = "animationClipList_Filter";
+        AnimationClipSource? deleting = null;
+        var selected = View.SelectedClip;
+        var hasEntry = selected != null && HasTimeActEntry(View, selected);
+        var usedOnlyTip = LOC.Get(character.TimeActs == null && character.BehaviorClips == null
+            ? "ANIM_Clips_Used_Only_Unknown" : "ANIM_Clips_Used_Only_TT");
+
+        AnimationQuickBar.BeginHeader(filterId);
+
+        if (AnimationQuickBar.CogMenu("animationClipListCogMenu"))
+        {
+            if (ImGui.MenuItem($"{LOC.Get("ANIM_Clips_Duplicate")}##animationClipCogDuplicate", InputManager.GetHint(KeybindID.Duplicate), false, selected != null))
+                OpenPrompt(NamePromptKind.Duplicate, selected!);
+            GUI.Tooltip(LOC.Get("ANIM_Clips_Duplicate_TT"));
+
+            if (ImGui.MenuItem($"{LOC.Get("ANIM_Clips_Rename")}##animationClipCogRename", "", false, selected != null))
+                OpenPrompt(NamePromptKind.Rename, selected!);
+            GUI.Tooltip(LOC.Get("ANIM_Clips_Rename_TT"));
+
+            if (ImGui.MenuItem($"{LOC.Get("ANIM_Clips_Delete")}##animationClipCogDelete", InputManager.GetHint(KeybindID.Delete), false, selected != null))
+                deleting = selected;
+            GUI.Tooltip(LOC.Get("ANIM_Clips_Delete_TT"));
+
+            if (selected != null)
+            {
+                OpenInTimeActEditor(View, selected, menu: true);
+            }
+            else
+            {
+                ImGui.MenuItem($"{LOC.Get("ANIM_Open_Time_Act")}##animationClipCogOpenTimeAct", "", false, false);
+            }
+
+            ImGui.Separator();
+
+            if (ImGui.BeginMenu($"{LOC.Get("ANIM_Clips_List_Menu")}##animationClipListMenu"))
+            {
+                ImGui.Checkbox($"{LOC.Get("ANIM_Clips_Used_Only")}##animationClipsUsedOnlyMenu", ref CFG.Current.Interface.Interface_AnimationEditor_Clips_Used_Only);
+                GUI.Tooltip(usedOnlyTip);
+
+                ImGui.EndMenu();
+            }
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar(filterId, ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        AnimationQuickBar.ClearSearch("animationClipListSearchClear", ref Filter);
+
+        // Actions on the selected clip
+        ImGui.SameLine();
+        if (AnimationQuickBar.Button(Icons.Clone, "animationClipQuickDuplicate", LOC.Get("ANIM_Clips_Duplicate_TT"), selected != null))
+            OpenPrompt(NamePromptKind.Duplicate, selected!);
+
+        ImGui.SameLine();
+        if (AnimationQuickBar.Button(Icons.Pencil, "animationClipQuickRename", LOC.Get("ANIM_Clips_Rename_TT"), selected != null))
+            OpenPrompt(NamePromptKind.Rename, selected!);
+
+        ImGui.SameLine();
+        if (AnimationQuickBar.Button(Icons.Trash, "animationClipQuickDelete", LOC.Get("ANIM_Clips_Delete_TT"), selected != null))
+            deleting = selected;
+
+        ImGui.SameLine();
+        if (AnimationQuickBar.Button(Icons.ExternalLink, "animationClipQuickOpenTimeAct",
+                LOC.Get(hasEntry ? "ANIM_Open_Time_Act_TT" : "ANIM_Open_Time_Act_No_Entry"), hasEntry))
+            SendOpenTimeAct(View, selected!);
+
+        // The list's filter
+        ImGui.SameLine();
+        AnimationQuickBar.Toggle(Icons.Filter, "animationClipQuickUsedOnly",
+            ref CFG.Current.Interface.Interface_AnimationEditor_Clips_Used_Only, usedOnlyTip);
+
+        AnimationQuickBar.EndHeader();
+
+        return deleting;
     }
 
     // The clip last clicked, where a Shift+click range starts
@@ -237,15 +318,15 @@ public class AnimationClipListView
     /// </summary>
     public static void OpenInTimeActEditor(AnimationEditorView view, AnimationClipSource clip, bool menu)
     {
-        if (view.Bank.Character is not { } character)
+        if (view.Bank.Character == null)
             return;
 
-        var hasEntry = character.TimeActs?.For(clip.AnimationId) != null;
+        var hasEntry = HasTimeActEntry(view, clip);
         var label = $"{LOC.Get("ANIM_Open_Time_Act")}##animationOpenTimeAct";
         var clicked = menu ? ImGui.MenuItem(label, "", false, hasEntry) : Button(label, hasEntry);
 
         if (clicked)
-            EditorCommandQueue.AddCommand($"tae/select/{character.SetName}/{clip.AnimationId}");
+            SendOpenTimeAct(view, clip);
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             ImGui.SetTooltip(LOC.Get(hasEntry ? "ANIM_Open_Time_Act_TT" : "ANIM_Open_Time_Act_No_Entry"));
@@ -257,6 +338,17 @@ public class AnimationClipListView
             ImGui.EndDisabled();
             return pressed;
         }
+    }
+
+    /// <summary>Whether the clip's ID has a time act entry (read already)</summary>
+    private static bool HasTimeActEntry(AnimationEditorView view, AnimationClipSource clip) =>
+        view.Bank.Character?.TimeActs?.For(clip.AnimationId) != null;
+
+    /// <summary>Selects the clip's time act entry in the Time Act Editor</summary>
+    private static void SendOpenTimeAct(AnimationEditorView view, AnimationClipSource clip)
+    {
+        if (view.Bank.Character is { } character)
+            EditorCommandQueue.AddCommand($"tae/select/{character.SetName}/{clip.AnimationId}");
     }
 
     private void OpenPrompt(NamePromptKind kind, AnimationClipSource clip)

@@ -40,7 +40,7 @@ public class AnimationCharacterListView
     public void Display()
     {
         GUI.TitleHeader(LOC.Get("ANIM_Window_Characters"), LOC.Get("ANIM_Characters_Header_TT"));
-        EditorFilters.DisplayFramedListFilter("animationModelList_Filter", ref Filter, ref ExactFilter);
+        DisplayHeader();
 
         if (View.IsLoading)
             GUI.WrappedText(LOC.Get("ANIM_Characters_Loading", View.LoadingName));
@@ -65,6 +65,52 @@ public class AnimationCharacterListView
 
         SelectTab = null;
         ImGui.EndTabBar();
+    }
+
+    // ---- header
+
+    // The open model's row scrolls into view when next drawn (Go to Open Model)
+    private bool ScrollToOpen;
+
+    /// <summary>The cog menu, the search and the quick action bar</summary>
+    private void DisplayHeader()
+    {
+        AnimationQuickBar.BeginHeader("animationModelList_Filter");
+
+        if (AnimationQuickBar.CogMenu("animationModelListCogMenu"))
+        {
+            if (ImGui.MenuItem($"{LOC.Get("ANIM_Characters_Go_To_Open")}##animationModelGoToOpen", "", false, View.Bank.Character != null))
+                GoToOpen();
+            GUI.Tooltip(LOC.Get("ANIM_Characters_Go_To_Open_TT"));
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("animationModelList_Filter", ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        AnimationQuickBar.ClearSearch("animationModelListSearchClear", ref Filter);
+
+        ImGui.SameLine();
+        if (AnimationQuickBar.Button(Icons.Crosshairs, "animationModelGoToOpenButton",
+                LOC.Get("ANIM_Characters_Go_To_Open_TT"), View.Bank.Character != null))
+            GoToOpen();
+
+        AnimationQuickBar.EndHeader();
+    }
+
+    /// <summary>Shows the open model's tab and scrolls the list to it, clearing a search that hides it</summary>
+    private void GoToOpen()
+    {
+        if (View.Bank.Character is not { } character)
+            return;
+
+        if (Filter.Length > 0 && !EditorFilters.IsMatch(Filter, character.Name, ExactFilter, AliasOf(character.Kind, character.Name)))
+            Filter = "";
+
+        SelectTab = character.Kind;
+        ScrollToOpen = true;
     }
 
     private ImGuiTabItemFlags TabFlags(AnimatedModelKind kind) =>
@@ -119,6 +165,12 @@ public class AnimationCharacterListView
             var open = bank.Character is { } character && character.Kind == kind && character.Name == name;
             if (ImGui.Selectable($"{name}##{id}_{name}", open) && !open && !View.IsLoading)
                 RequestOpen(name, kind);
+
+            if (open && ScrollToOpen)
+            {
+                ImGui.SetScrollHereY(0.5f);
+                ScrollToOpen = false;
+            }
 
             GUI.DisplayAlias(alias);
         }

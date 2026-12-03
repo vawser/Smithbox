@@ -1,6 +1,7 @@
 ﻿using Hexa.NET.ImGui;
 using Microsoft.AspNetCore.Mvc.ViewEngines;
 using StudioCore.Application;
+using StudioCore.Editors.AnimationEditor;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.FxEditor;
 using StudioCore.Editors.GparamEditor;
@@ -47,6 +48,10 @@ public class ViewportMenu
         if (Owner is TimeActUniverse timeActUniverse)
         {
             //timeActUniverse.View.ViewportFilters.Display();
+        }
+        if (Owner is AnimationUniverse animationUniverse)
+        {
+            animationUniverse.View.ViewportControls.QuickActionBar();
         }
 
         // Render Mode Buttons
@@ -105,6 +110,12 @@ public class ViewportMenu
             if (Owner is TimeActUniverse timeActUniverse)
             {
                 timeActUniverse.View.ViewportFilters.Display();
+            }
+
+            // Animation Editor
+            if (Owner is AnimationUniverse animationUniverse)
+            {
+                animationUniverse.View.ViewportControls.DisplayMenu();
             }
 
             RenderingMenu();
