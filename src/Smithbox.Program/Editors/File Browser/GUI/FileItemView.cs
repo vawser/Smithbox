@@ -222,8 +222,7 @@ public class FileItemView
                 LOC.Get("FILE_ItemViewer_Binder_File_Header"),
                 LOC.Get("FILE_ItemViewer_Binder_File_Header_TT"));
 
-            EditorFilters.DisplayFramedListFilter("fileBrowser_InternalFileList",
-                ref InternalFileListFilter, ref ExactInternalFileListFilter);
+            DisplayBinderHeader();
 
             ImGui.BeginChild("internalFileSection", sectionSize, ImGuiChildFlags.Borders);
 
@@ -239,8 +238,7 @@ public class FileItemView
                 LOC.Get("FILE_ItemViewer_Texture_File_Header"),
                 LOC.Get("FILE_ItemViewer_Texture_File_Header_TT"));
 
-            EditorFilters.DisplayFramedListFilter("fileBrowser_TextureFileList",
-                ref TextureFileListFilter, ref ExactTextureFileListFilter);
+            DisplayTextureHeader();
 
             ImGui.BeginChild("internalTexFileSection", sectionSize, ImGuiChildFlags.Borders);
 
@@ -280,6 +278,165 @@ public class FileItemView
 
         // Preview of the texture, inner file or file selected above
         Preview.Display();
+    }
+
+    // Binder Entries header: cog menu, search and quick action bar
+
+    private void DisplayBinderHeader()
+    {
+        EditorQuickBar.BeginHeader("fileBrowser_InternalFileList");
+
+        BinderCogMenu();
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar("fileBrowser_InternalFileList", ref InternalFileListFilter, ref ExactInternalFileListFilter);
+        ImGui.SameLine();
+
+        EditorQuickBar.ClearSearch("internalFileSearchClear", ref InternalFileListFilter);
+        ImGui.SameLine();
+
+        BinderQuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void BinderCogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("internalFileCogMenu"))
+            return;
+
+        var exporter = Parent.ToolView.ExtractTool;
+        var selection = Parent.Selection;
+
+        // Actions: on the selected entries or the whole container
+        if (EditorQuickBar.MenuItem("FILE_FileExporter_Export_Internal_File", "internalCogExportEntry",
+            LOC.Get("FILE_FileExporter_Export_Internal_File_TT"), !string.IsNullOrEmpty(selection.SelectedInternalFile)))
+            exporter.ExportInternalFile();
+
+        var selectedCount = selection.SelectedInternalKeys.Count;
+        if (ImGui.MenuItem($"{LOC.Get("FILE_FileExporter_Export_Selected_Internal", selectedCount)}##internalCogExportSelected",
+            "", false, selectedCount > 0))
+            exporter.ExportSelectedInternalFiles();
+        TooltipWhenDisabled(LOC.Get("FILE_FileExporter_Export_Selected_Internal_TT"));
+
+        if (EditorQuickBar.MenuItem("FILE_FileExporter_Export_Unpacked", "internalCogExportUnpacked",
+            LOC.Get("FILE_FileExporter_Export_Unpacked_TT")))
+            exporter.ExportContainerUnpacked();
+
+        ImGui.Separator();
+
+        // Submenus
+        exporter.DisplayOptionsMenu("internalCog");
+
+        ImGui.EndPopup();
+    }
+
+    private void BinderQuickActionBar()
+    {
+        var exporter = Parent.ToolView.ExtractTool;
+        var selectedCount = Parent.Selection.SelectedInternalKeys.Count;
+
+        // Export Selected Entries
+        if (EditorQuickBar.Button(Icons.Download, "internalQuickExportSelected",
+            $"{LOC.Get("FILE_FileExporter_Export_Selected_Internal", selectedCount)}\n{LOC.Get("FILE_FileExporter_Export_Selected_Internal_TT")}",
+            selectedCount > 0))
+            exporter.ExportSelectedInternalFiles();
+        ImGui.SameLine();
+
+        // Export Container Unpacked
+        if (EditorQuickBar.Button(Icons.Archive, "internalQuickExportUnpacked",
+            $"{LOC.Get("FILE_FileExporter_Export_Unpacked")}\n{LOC.Get("FILE_FileExporter_Export_Unpacked_TT")}"))
+            exporter.ExportContainerUnpacked();
+    }
+
+    // Textures header: cog menu, search and quick action bar
+
+    private void DisplayTextureHeader()
+    {
+        EditorQuickBar.BeginHeader("fileBrowser_TextureFileList");
+
+        TextureCogMenu();
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar("fileBrowser_TextureFileList", ref TextureFileListFilter, ref ExactTextureFileListFilter);
+        ImGui.SameLine();
+
+        EditorQuickBar.ClearSearch("textureFileSearchClear", ref TextureFileListFilter);
+        ImGui.SameLine();
+
+        TextureQuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void TextureCogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("textureFileCogMenu"))
+            return;
+
+        var exporter = Parent.ToolView.ExtractTool;
+        var hasTexture = !string.IsNullOrEmpty(Parent.Selection.SelectedInternalTexFile);
+
+        // Actions: on the selected texture
+        if (EditorQuickBar.MenuItem("FILE_FileExporter_Export_Texture_File", "textureCogExport",
+            LOC.Get("FILE_FileExporter_Export_Texture_File_TT"), hasTexture))
+            exporter.ExportTextureFile();
+
+        if (ImGui.MenuItem($"{LOC.Get("FILE_Actions_Open_In_Editor", LOC.Get("FILE_Actions_Editor_Texture"))}##textureCogOpen",
+            "", false, CanOpenTexture()))
+            OpenTexture();
+        TooltipWhenDisabled(LOC.Get("FILE_Cog_Open_Texture_TT"));
+
+        ImGui.Separator();
+
+        // Submenus
+        exporter.DisplayOptionsMenu("textureCog");
+
+        ImGui.EndPopup();
+    }
+
+    private void TextureQuickActionBar()
+    {
+        var exporter = Parent.ToolView.ExtractTool;
+
+        // Export Texture
+        if (EditorQuickBar.Button(Icons.Download, "textureQuickExport",
+            $"{LOC.Get("FILE_FileExporter_Export_Texture_File")}\n{LOC.Get("FILE_FileExporter_Export_Texture_File_TT")}",
+            !string.IsNullOrEmpty(Parent.Selection.SelectedInternalTexFile)))
+            exporter.ExportTextureFile();
+        ImGui.SameLine();
+
+        // Open in Texture Viewer
+        if (EditorQuickBar.Button(Icons.ExternalLink, "textureQuickOpen",
+            $"{LOC.Get("FILE_Actions_Open_In_Editor", LOC.Get("FILE_Actions_Editor_Texture"))}\n{LOC.Get("FILE_Cog_Open_Texture_TT")}",
+            CanOpenTexture()))
+            OpenTexture();
+    }
+
+    /// <summary>
+    /// Whether the selected texture can open in the Texture Viewer: a texture is selected and the Texture Viewer
+    /// takes its file (a texture inside a model or map binder has no Texture Viewer command)
+    /// </summary>
+    private bool CanOpenTexture()
+    {
+        var selection = Parent.Selection;
+
+        if (selection.SelectedVfsFile == null || string.IsNullOrEmpty(selection.SelectedInternalTexFile))
+            return false;
+
+        var command = Parent.Editor.Actions.GetOpenCommand(selection.SelectedVfsFile, selection.SelectedInternalTexFile, out _);
+
+        return command != null && command.StartsWith("texture/");
+    }
+
+    private void OpenTexture() =>
+        Parent.Editor.Actions.OpenInEditor(Parent.Selection.SelectedVfsFile, Parent.Selection.SelectedInternalTexFile);
+
+    /// <summary>A menu item's tooltip, also shown while it is disabled</summary>
+    private static void TooltipWhenDisabled(string tooltip)
+    {
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip(tooltip);
     }
 
 }

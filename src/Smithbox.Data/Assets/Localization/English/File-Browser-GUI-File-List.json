@@ -10,7 +10,31 @@
     },
     {
       "Key": "FILE_FileList_Reveal_TT",
-      "Text": "Scroll the file list to the selected file. Click a folder in the path to select it."
+      "Text": "Scroll the file list to the selected file."
+    },
+    {
+      "Key": "FILE_Cog_Reveal_Selected",
+      "Text": "Reveal Selected"
+    },
+    {
+      "Key": "FILE_Cog_Editor",
+      "Text": "Editor"
+    },
+    {
+      "Key": "FILE_Cog_Bookmark_TT",
+      "Text": "Add the selected file to the bookmarks at the top of the list, or remove it."
+    },
+    {
+      "Key": "FILE_Cog_Export_Options",
+      "Text": "Export Options"
+    },
+    {
+      "Key": "FILE_Cog_Export_Options_TT",
+      "Text": "How files are exported. The same options as in the Tools window."
+    },
+    {
+      "Key": "FILE_Cog_Open_Texture_TT",
+      "Text": "Switch to the Texture Viewer and show the selected texture. Only for texture files (TPF, texture binders)."
     },
     {
       "Key": "FILE_Bookmarks_Header",

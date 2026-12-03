@@ -1,5 +1,6 @@
 ﻿using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.Common;
 using StudioCore.Editors.TextureViewer;
 using StudioCore.Logger;
 using StudioCore.Renderer;
@@ -124,6 +125,46 @@ public class FileExporterTool
             ExportContainerUnpacked);
 
         ImGui.EndChild();
+    }
+
+    /// <summary>
+    /// The export options as a cog menu submenu: the same settings as the Options section above
+    /// </summary>
+    public void DisplayOptionsMenu(string id)
+    {
+        if (!ImGui.BeginMenu($"{LOC.Get("FILE_Cog_Export_Options")}##{id}ExportOptions"))
+        {
+            GUI.Tooltip(LOC.Get("FILE_Cog_Export_Options_TT"));
+            return;
+        }
+
+        EditorQuickBar.Checkbox("FILE_FileExporter_Overwrite", $"{id}ExportOverwrite",
+            ref CFG.Current.FileBrowser.FileBrowser_Export_Overwrite, "FILE_FileExporter_Overwrite_TT");
+
+        EditorQuickBar.Checkbox("FILE_FileExporter_Keep_Container_Path", $"{id}ExportKeepPath",
+            ref CFG.Current.FileBrowser.FileBrowser_Export_Keep_Container_Path, "FILE_FileExporter_Keep_Container_Path_TT");
+
+        EditorQuickBar.Checkbox("FILE_FileExporter_Decompress", $"{id}ExportDecompress",
+            ref CFG.Current.FileBrowser.FileBrowser_Export_Decompress, "FILE_FileExporter_Decompress_TT");
+
+        if (ImGui.BeginMenu($"{LOC.Get("FILE_FileExporter_Texture_Format")}##{id}ExportTextureType"))
+        {
+            var textureType = CFG.Current.FileBrowser.FileBrowser_Export_Texture_Type;
+
+            foreach (TextureExportType type in Enum.GetValues(typeof(TextureExportType)))
+            {
+                if (ImGui.MenuItem($"{LOC.Get(type.GetDisplayName())}##{id}ExportTextureType_{type}", "", type == textureType))
+                    CFG.Current.FileBrowser.FileBrowser_Export_Texture_Type = type;
+            }
+
+            ImGui.EndMenu();
+        }
+        else
+        {
+            GUI.Tooltip(LOC.Get("FILE_FileExporter_Texture_Format_TT"));
+        }
+
+        ImGui.EndMenu();
     }
 
     public void OpenExtractionDirectory()

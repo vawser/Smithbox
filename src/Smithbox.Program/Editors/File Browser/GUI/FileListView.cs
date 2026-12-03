@@ -43,13 +43,8 @@ public class FileListView
 
     private void DisplayVFS()
     {
-        EditorFilters.DisplayFramedListFilter("fileBrowser_FileList",
-            ref FileListFilter, ref ExactFileListFilter);
+        DisplayHeader();
 
-        ImGui.Checkbox($"{LOC.Get("FILE_FileList_Project_Files_Only")}##projectFilesOnly", ref ProjectFilesOnly);
-        GUI.Tooltip(LOC.Get("FILE_FileList_Project_Files_Only_TT"));
-
-        ImGui.SameLine();
         ImGui.TextColored(UI.Current.ImGui_Vanilla_Modified_Text, LOC.Get("FILE_FileList_Legend_Override"));
         GUI.Tooltip(LOC.Get("FILE_FileList_Legend_Override_TT"));
 
@@ -92,6 +87,186 @@ public class FileListView
         // A reveal that wasn't reached (hidden by the filter, say) gives up after a few frames
         if (Parent.Selection.RevealFramesLeft > 0 && --Parent.Selection.RevealFramesLeft == 0)
             Parent.Selection.RevealPath = null;
+    }
+
+    /// <summary>
+    /// The cog menu, search and quick action bar, in the Map Editor's style
+    /// </summary>
+    private void DisplayHeader()
+    {
+        EditorQuickBar.BeginHeader("fileBrowser_FileList");
+
+        CogMenu();
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar("fileBrowser_FileList", ref FileListFilter, ref ExactFileListFilter);
+        ImGui.SameLine();
+
+        EditorQuickBar.ClearSearch("fileListSearchClear", ref FileListFilter);
+        ImGui.SameLine();
+
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("fileListCogMenu"))
+            return;
+
+        var actions = Parent.Editor.Actions;
+        var exporter = Parent.ToolView.ExtractTool;
+        var file = Parent.Selection.SelectedVfsFile;
+        var folder = Parent.Selection.SelectedVfsFolder;
+        var hasFile = file != null;
+        var editorName = "";
+        var openCommand = hasFile ? actions.GetOpenCommand(file, Parent.Selection.SelectedInternalTexFile, out editorName) : null;
+
+        // Actions: on the selected file (or folder, for Export Folder)
+        if (ImGui.MenuItem($"{LOC.Get("FILE_Actions_Open_In_Editor", openCommand != null ? editorName : LOC.Get("FILE_Cog_Editor"))}##fileCogOpenInEditor", "", false, openCommand != null))
+            actions.OpenInEditor(file, Parent.Selection.SelectedInternalTexFile);
+        TooltipWhenDisabled(LOC.Get("FILE_Actions_Open_In_Editor_TT"));
+
+        if (EditorQuickBar.MenuItem("FILE_Actions_Copy_To_Project", "fileCogCopyToProject",
+            LOC.Get("FILE_Actions_Copy_To_Project_TT"), CanCopyToProject(file)))
+            CopyToProject(file);
+
+        if (ImGui.MenuItem($"{LOC.Get("FILE_FileExporter_Export_Selected_Files", Parent.Selection.SelectedPaths.Count)}##fileCogExportSelected",
+            "", false, Parent.Selection.SelectedPaths.Count > 0 && !Parent.Editor.IsFolderExporting))
+            exporter.ExportSelectedFiles();
+        TooltipWhenDisabled(LOC.Get("FILE_FileExporter_Export_Selected_Files_TT"));
+
+        if (EditorQuickBar.MenuItem("FILE_FileExporter_Export_Folder", "fileCogExportFolder",
+            LOC.Get("FILE_FileExporter_Export_Folder_TT"), folder != null && !Parent.Editor.IsFolderExporting))
+            exporter.ExportSelectedFolder();
+
+        if (EditorQuickBar.MenuItem("FILE_Actions_Show_In_Explorer", "fileCogShowInExplorer",
+            LOC.Get("FILE_Actions_Show_In_Explorer_TT"), hasFile && ExistsOnDisk(file)))
+            actions.ShowInExplorer(file.Path, false);
+
+        var bookmarked = hasFile && Parent.Editor.Bookmarks.Contains(file.Path);
+        if (EditorQuickBar.MenuItem(bookmarked ? "FILE_Bookmarks_Remove" : "FILE_Bookmarks_Add", "fileCogBookmark",
+            LOC.Get("FILE_Cog_Bookmark_TT"), hasFile))
+            Parent.Editor.Bookmarks.Toggle(file.Path);
+
+        if (EditorQuickBar.MenuItem("FILE_Actions_Copy_Path", "fileCogCopyPath", null, hasFile))
+            ImGui.SetClipboardText(file.Path);
+
+        if (EditorQuickBar.MenuItem("FILE_Actions_Copy_Name", "fileCogCopyName", null, hasFile))
+            ImGui.SetClipboardText($"{file.Filename}.{file.Extension}");
+
+        if (EditorQuickBar.MenuItem("FILE_Cog_Reveal_Selected", "fileCogReveal",
+            LOC.Get("FILE_FileList_Reveal_TT"), hasFile))
+            Parent.Selection.Reveal(file.Path);
+
+        if (EditorQuickBar.MenuItem("FILE_FileBrowser_Refresh_File_List", "fileCogRefresh",
+            LOC.Get("FILE_FileBrowser_Refresh_File_List_TT"), !Parent.Editor.Tree.IsBuilding))
+            Parent.Editor.Tree.Refresh();
+
+        ImGui.Separator();
+
+        // Toggles
+        EditorQuickBar.Checkbox("FILE_FileList_Project_Files_Only", "fileCogProjectFilesOnly",
+            ref ProjectFilesOnly, "FILE_FileList_Project_Files_Only_TT");
+
+        ImGui.Separator();
+
+        // Submenus
+        exporter.DisplayOptionsMenu("fileCog");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        var actions = Parent.Editor.Actions;
+        var exporter = Parent.ToolView.ExtractTool;
+        var file = Parent.Selection.SelectedVfsFile;
+        var hasFile = file != null;
+
+        // Reveal Selected
+        if (EditorQuickBar.Button(Icons.Crosshairs, "fileQuickReveal", LOC.Get("FILE_FileList_Reveal_TT"), hasFile))
+            Parent.Selection.Reveal(file.Path);
+        ImGui.SameLine();
+
+        // Open in Editor
+        var editorName = "";
+        var openCommand = hasFile ? actions.GetOpenCommand(file, Parent.Selection.SelectedInternalTexFile, out editorName) : null;
+        var openTooltip = openCommand != null
+            ? $"{LOC.Get("FILE_Actions_Open_In_Editor", editorName)}\n{LOC.Get("FILE_Actions_Open_In_Editor_TT")}"
+            : LOC.Get("FILE_Actions_Open_In_Editor_TT");
+
+        if (EditorQuickBar.Button(Icons.ExternalLink, "fileQuickOpenInEditor", openTooltip, openCommand != null))
+            actions.OpenInEditor(file, Parent.Selection.SelectedInternalTexFile);
+        ImGui.SameLine();
+
+        // Copy to Project
+        if (EditorQuickBar.Button(Icons.SignIn, "fileQuickCopyToProject",
+            $"{LOC.Get("FILE_Actions_Copy_To_Project")}\n{LOC.Get("FILE_Actions_Copy_To_Project_TT")}", CanCopyToProject(file)))
+            CopyToProject(file);
+        ImGui.SameLine();
+
+        // Export Selected Files
+        var selectedCount = Parent.Selection.SelectedPaths.Count;
+        if (EditorQuickBar.Button(Icons.Download, "fileQuickExportSelected",
+            $"{LOC.Get("FILE_FileExporter_Export_Selected_Files", selectedCount)}\n{LOC.Get("FILE_FileExporter_Export_Selected_Files_TT")}",
+            selectedCount > 0 && !Parent.Editor.IsFolderExporting))
+            exporter.ExportSelectedFiles();
+        ImGui.SameLine();
+
+        // Show in Explorer
+        if (EditorQuickBar.Button(Icons.FolderOpen, "fileQuickShowInExplorer",
+            $"{LOC.Get("FILE_Actions_Show_In_Explorer")}\n{LOC.Get("FILE_Actions_Show_In_Explorer_TT")}",
+            hasFile && ExistsOnDisk(file)))
+            actions.ShowInExplorer(file.Path, false);
+        ImGui.SameLine();
+
+        // Add / Remove Bookmark
+        var bookmarked = hasFile && Parent.Editor.Bookmarks.Contains(file.Path);
+        if (EditorQuickBar.Button(bookmarked ? Icons.Bookmark : Icons.BookmarkO, "fileQuickBookmark",
+            $"{LOC.Get(bookmarked ? "FILE_Bookmarks_Remove" : "FILE_Bookmarks_Add")}\n{LOC.Get("FILE_Cog_Bookmark_TT")}", hasFile))
+            Parent.Editor.Bookmarks.Toggle(file.Path);
+        ImGui.SameLine();
+
+        // Refresh File List
+        if (EditorQuickBar.Button(Icons.Refresh, "fileQuickRefresh",
+            $"{LOC.Get("FILE_FileBrowser_Refresh_File_List")}\n{LOC.Get("FILE_FileBrowser_Refresh_File_List_TT")}",
+            !Parent.Editor.Tree.IsBuilding))
+            Parent.Editor.Tree.Refresh();
+    }
+
+    /// <summary>A menu item's tooltip, also shown while it is disabled</summary>
+    private static void TooltipWhenDisabled(string tooltip)
+    {
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip(tooltip);
+    }
+
+    /// <summary>Copy to Project is only offered for game files the project doesn't have yet</summary>
+    private bool CanCopyToProject(FileDictionaryEntry file) =>
+        file != null && Parent.Editor.Tree.GetSource(file) is FileSource.Vanilla;
+
+    private void CopyToProject(FileDictionaryEntry file) => Parent.Editor.Actions.CopyToProject(file);
+
+    // Show in Explorer's check touches the disk, so the header checks the selected file once, not every frame. A
+    // Copy to Project bumps the tree version, which checks it again.
+    private string ExistsOnDiskPath = null;
+    private int ExistsOnDiskTreeVersion = -1;
+    private bool ExistsOnDiskResult = false;
+
+    private bool ExistsOnDisk(FileDictionaryEntry file)
+    {
+        var version = Parent.Editor.Tree.Version;
+
+        if (!string.Equals(ExistsOnDiskPath, file.Path, StringComparison.OrdinalIgnoreCase) || ExistsOnDiskTreeVersion != version)
+        {
+            ExistsOnDiskPath = file.Path;
+            ExistsOnDiskTreeVersion = version;
+            ExistsOnDiskResult = Parent.Editor.Actions.ExistsOnDisk(file.Path, false);
+        }
+
+        return ExistsOnDiskResult;
     }
 
     /// <summary>
@@ -167,12 +342,6 @@ public class FileListView
             return;
 
         var parts = (file.Folder ?? "").Split('/', StringSplitOptions.RemoveEmptyEntries);
-
-        if (ImGui.SmallButton($"{Icons.Crosshairs}##revealSelected"))
-            Parent.Selection.Reveal(file.Path);
-        GUI.Tooltip(LOC.Get("FILE_FileList_Reveal_TT"));
-
-        ImGui.SameLine();
 
         if (ImGui.SmallButton("/##crumbRoot"))
             Parent.Selection.SelectedVfsFolder = Parent.Editor.Tree.Root;
