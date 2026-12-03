@@ -1,5 +1,6 @@
 ﻿using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.AnimationEditor;
 using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
 using System;
@@ -434,9 +435,21 @@ public class TimeActGraphWindow
         SoloType = null;
     }
 
+    /// <summary>
+    /// The cog menu, the event filter and the quick action bar, as the Map Editor's lists have them
+    /// </summary>
     private void DisplayEventFilter()
     {
-        ImGui.SetNextItemWidth(-1);
+        AnimationQuickBar.BeginHeader("timeActEditor_Graph_Filter");
+
+        CogMenu();
+        ImGui.SameLine();
+
+        // The filter takes the room the quick action bar leaves
+        const int quickBarButtons = 2;
+        var quickBarWidth = quickBarButtons * (DPI.IconButtonSize.X + ImGui.GetStyle().ItemSpacing.X);
+
+        ImGui.SetNextItemWidth(Math.Max(ImGui.GetContentRegionAvail().X - quickBarWidth, 100 * DPI.UIScale()));
 
         if (ImGui.InputTextWithHint("##graphEventFilter", LOC.Get("TAE_GraphWindow_Event_Filter"), ref EventFilterText, 255))
         {
@@ -444,6 +457,91 @@ public class TimeActGraphWindow
         }
 
         GUI.Tooltip(LOC.Get("TAE_GraphWindow_Event_Filter_TT"));
+
+        ImGui.SameLine();
+        QuickActionBar();
+
+        AnimationQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!AnimationQuickBar.CogMenu("timeActGraphCogMenu"))
+            return;
+
+        var cfg = CFG.Current.TimeActEditor;
+        var playback = View.Playback;
+
+        // Graph
+        if (ImGui.BeginMenu($"{LOC.Get("TAE_GraphWindow_Graph_Menu")}##timeActGraphDisplayMenu"))
+        {
+            AnimationQuickBar.Checkbox("TAE_Editor_Options_Event_Names", "timeActGraphEventNamesMenu",
+                ref cfg.TimeActEditor_Graph_Display_Event_Names, "TAE_Editor_Options_Event_Names_TT");
+
+            AnimationQuickBar.Checkbox("TAE_Editor_Options_Outside_Playback", "timeActGraphOutsidePlaybackMenu",
+                ref cfg.TimeActEditor_Graph_Display_Outside_Playback, "TAE_Editor_Options_Outside_Playback_TT");
+
+            ImGui.EndMenu();
+        }
+
+        // Playback
+        if (ImGui.BeginMenu($"{LOC.Get("TAE_GraphWindow_Playback_Menu")}##timeActGraphPlaybackMenu"))
+        {
+            AnimationQuickBar.Checkbox("TAE_Editor_Options_Auto_Play", "timeActGraphAutoPlayMenu",
+                ref cfg.TimeActEditor_Auto_Play_Animation, "TAE_Editor_Options_Auto_Play_TT");
+
+            AnimationQuickBar.Checkbox("TAE_GraphWindow_Loop", "timeActGraphLoopMenu",
+                ref playback.Loop, "TAE_GraphWindow_Loop_TT");
+
+            AnimationQuickBar.Checkbox("TAE_SimulationTool_Blend_On_Change", "timeActGraphBlendOnChangeMenu",
+                ref cfg.TimeActEditor_Blend_On_Animation_Change, "TAE_SimulationTool_Blend_On_Change_TT");
+
+            AnimationQuickBar.Checkbox("TAE_Editor_Options_Play_Event_Sounds", "timeActGraphEventSoundsMenu",
+                ref cfg.TimeActEditor_Play_Event_Sounds, "TAE_Editor_Options_Play_Event_Sounds_TT");
+
+            ImGui.EndMenu();
+        }
+
+        // View
+        if (ImGui.BeginMenu($"{LOC.Get("TAE_GraphWindow_View_Menu")}##timeActGraphViewMenu"))
+        {
+            if (ImGui.MenuItem($"{LOC.Get("TAE_GraphWindow_Zoom_Fit")}##timeActGraphZoomFitMenu"))
+            {
+                ZoomToFitRequested = true;
+            }
+            GUI.Tooltip(LOC.Get("TAE_GraphWindow_Zoom_Fit_TT"));
+
+            if (ImGui.MenuItem($"{LOC.Get("TAE_GraphWindow_Zoom_Selection")}##timeActGraphZoomSelectionMenu", "", false,
+                View.Selection.SelectedEvents.Count > 0))
+            {
+                ZoomToSelectionRequested = true;
+            }
+            GUI.Tooltip(LOC.Get("TAE_GraphWindow_Zoom_Selection_TT"));
+
+            if (ImGui.MenuItem($"{LOC.Get("TAE_GraphWindow_Show_All_Tracks")}##timeActGraphShowAllMenu", "", false,
+                HiddenTypes.Count > 0 || SoloType != null))
+            {
+                ShowAllTypes();
+            }
+            GUI.Tooltip(LOC.Get("TAE_GraphWindow_Show_All_Types_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        var cfg = CFG.Current.TimeActEditor;
+
+        AnimationQuickBar.Toggle(Icons.Tags, "timeActGraphEventNames",
+            ref cfg.TimeActEditor_Graph_Display_Event_Names, LOC.Get("TAE_Editor_Options_Event_Names_TT"));
+
+        ImGui.SameLine();
+
+        AnimationQuickBar.Toggle(Icons.ArrowsH, "timeActGraphOutsidePlayback",
+            ref cfg.TimeActEditor_Graph_Display_Outside_Playback, LOC.Get("TAE_Editor_Options_Outside_Playback_TT"));
     }
 
     public void DisplayEventGraph()

@@ -47,7 +47,7 @@ public class ViewportMenu
         }
         if (Owner is TimeActUniverse timeActUniverse)
         {
-            //timeActUniverse.View.ViewportFilters.Display();
+            timeActUniverse.View.ViewportFilters.QuickActionBar();
         }
         if (Owner is AnimationUniverse animationUniverse)
         {

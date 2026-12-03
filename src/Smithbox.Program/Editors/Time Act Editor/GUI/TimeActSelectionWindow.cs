@@ -1,5 +1,6 @@
 ﻿using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.AnimationEditor;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MetadataEditor;
 using StudioCore.Keybinds;
@@ -49,14 +50,96 @@ public class TimeActSelectionWindow
             LOC.Get("TAE_SelectionWindow_List_Header"),
             LOC.Get("TAE_SelectionWindow_List_Header_TT"));
 
-        EditorFilters.DisplayFramedListFilter("timeActEditor_SelectionList_Filter",
-            ref TimeActListFilter, ref ExactTimeActFilter);
+        DisplayHeader();
 
         ImGui.BeginChild($"SelectionListSection", new Vector2(0, 0), ImGuiChildFlags.Borders);
 
         DisplaySelectionList();
 
         ImGui.EndChild();
+    }
+
+    /// <summary>
+    /// The cog menu, the search and the quick action bar, as the Map Editor's lists have them
+    /// </summary>
+    private void DisplayHeader()
+    {
+        const string id = "timeActEditor_SelectionList_Filter";
+
+        AnimationQuickBar.BeginHeader(id);
+
+        CogMenu();
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar(id, ref TimeActListFilter, ref ExactTimeActFilter);
+
+        ImGui.SameLine();
+        AnimationQuickBar.ClearSearch("timeActListSearchClear", ref TimeActListFilter);
+
+        ImGui.SameLine();
+        QuickActionBar();
+
+        AnimationQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!AnimationQuickBar.CogMenu("timeActListCogMenu"))
+            return;
+
+        // Scroll to Selected
+        if (ImGui.MenuItem($"{LOC.Get("TAE_Header_Scroll_To_Selected")}##timeActListScrollMenu", "", false,
+            View.Selection.SelectedTimeAct != null))
+        {
+            ScrollTo(View.Selection.SelectedTimeAct);
+        }
+        GUI.Tooltip(LOC.Get("TAE_SelectionWindow_Scroll_To_Selected_TT"));
+
+        ImGui.Separator();
+
+        // Vanilla Markers: the setting the Filters tool has too
+        AnimationQuickBar.Checkbox("TAE_Editor_Options_Vanilla_Markers", "timeActListVanillaMarkers",
+            ref CFG.Current.TimeActEditor.TimeActEditor_Display_Vanilla_Markers, "TAE_Editor_Options_Vanilla_Markers_TT");
+
+        // Alias wrapping: the setting the Model Editor's source list uses too
+        AnimationQuickBar.Checkbox("TAE_SourceWindow_Wrap_Aliases", "timeActListWrapAliases",
+            ref CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor, "TAE_SourceWindow_Wrap_Aliases_TT");
+
+        ImGui.Separator();
+
+        // Export Folder
+        if (ImGui.BeginMenu($"{LOC.Get("TAE_Header_Export_Folder_Menu")}##timeActListExportFolderMenu"))
+        {
+            if (ImGui.MenuItem($"{LOC.Get("TAE_SelectionWindow_Context_Set_Export_Folder")}##timeActListSetExportFolder"))
+            {
+                SelectExportFolder();
+            }
+            GUI.Tooltip(LOC.Get("TAE_SelectionWindow_Context_Set_Export_Folder_TT", GetExportFolderLabel()));
+
+            if (ImGui.MenuItem($"{LOC.Get("TAE_SelectionWindow_Context_Open_Export_Folder")}##timeActListOpenExportFolder", "",
+                false, Directory.Exists(CFG.Current.TimeActEditor.TimeActEditor_Export_Directory)))
+            {
+                StudioCore.Platforms.PlatformServices.Current.OpenFolder(CFG.Current.TimeActEditor.TimeActEditor_Export_Directory);
+            }
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        AnimationQuickBar.Toggle(Icons.Flag, "timeActListVanillaMarkersToggle",
+            ref CFG.Current.TimeActEditor.TimeActEditor_Display_Vanilla_Markers, LOC.Get("TAE_Editor_Options_Vanilla_Markers_TT"));
+
+        ImGui.SameLine();
+
+        if (AnimationQuickBar.Button(Icons.Crosshairs, "timeActListScroll", LOC.Get("TAE_SelectionWindow_Scroll_To_Selected_TT"),
+                View.Selection.SelectedTimeAct != null))
+        {
+            ScrollTo(View.Selection.SelectedTimeAct);
+        }
     }
 
     public void DisplaySelectionList()

@@ -3740,6 +3740,90 @@
     {
       "Key": "TAE_EventDisplay_Magic_No_Bullets",
       "Text": "Magic {0} fires no bullets."
+    },
+    {
+      "Key": "TAE_Header_Scroll_To_Selected",
+      "Text": "Scroll to Selected"
+    },
+    {
+      "Key": "TAE_Header_Export_Folder_Menu",
+      "Text": "Export Folder"
+    },
+    {
+      "Key": "TAE_SourceWindow_Scroll_To_Selected_TT",
+      "Text": "Scroll the list to the open source, switching to its tab."
+    },
+    {
+      "Key": "TAE_SourceWindow_Wrap_Aliases",
+      "Text": "Wrap Aliases"
+    },
+    {
+      "Key": "TAE_SourceWindow_Wrap_Aliases_TT",
+      "Text": "Wrap long aliases onto more lines instead of cutting them off. The Model Editor's source list uses this setting too."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Scroll_To_Selected_TT",
+      "Text": "Scroll the list to the selected time act."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Scroll_To_Selected_TT",
+      "Text": "Scroll the list to the selected animation."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_Menu",
+      "Text": "Aliases"
+    },
+    {
+      "Key": "TAE_GraphWindow_Graph_Menu",
+      "Text": "Graph"
+    },
+    {
+      "Key": "TAE_GraphWindow_Playback_Menu",
+      "Text": "Playback"
+    },
+    {
+      "Key": "TAE_GraphWindow_View_Menu",
+      "Text": "View"
+    },
+    {
+      "Key": "TAE_GraphWindow_Loop_TT",
+      "Text": "Start the animation again when it reaches the end."
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_Fit",
+      "Text": "Zoom to Fit"
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_Selection",
+      "Text": "Zoom to Selection"
+    },
+    {
+      "Key": "TAE_GraphWindow_Show_All_Tracks",
+      "Text": "Show All Tracks"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Names_Menu",
+      "Text": "Parameter Names"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Hide_Obsolete_Fields",
+      "Text": "Hide Obsolete Parameters"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Hide_Obsolete_Fields_TT",
+      "Text": "Hide the parameters the game no longer uses. When shown, they are dimmed."
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Show_Reverse_Links",
+      "Text": "Show Imported By and Identical Events"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Show_Reverse_Links_TT",
+      "Text": "Show the Imported By and Identical Events sections below the animation and event properties."
+    },
+    {
+      "Key": "TAE_Viewport_Display_Menu",
+      "Text": "Display"
     }
   ]
 }

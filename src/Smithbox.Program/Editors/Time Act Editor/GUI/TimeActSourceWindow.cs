@@ -1,4 +1,5 @@
 ﻿using Hexa.NET.ImGui;
+using StudioCore.Editors.AnimationEditor;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.ModelEditor;
 using StudioCore.Keybinds;
@@ -41,8 +42,7 @@ public class TimeActSourceWindow
             LOC.Get("TAE_SourceWindow_List_Header"),
             LOC.Get("TAE_SourceWindow_List_Header_TT"));
 
-        EditorFilters.DisplayFramedListFilter("timeActEditor_SourceList_Filter",
-            ref SourceListFilter, ref ExactSourceListFilter);
+        DisplayHeader();
 
         var bank = Project.Handler.TimeActData.PrimaryBank;
 
@@ -56,6 +56,69 @@ public class TimeActSourceWindow
         DisplaySourceList();
 
         ImGui.EndChild();
+    }
+
+    /// <summary>
+    /// The cog menu, the search and the quick action bar, as the Map Editor's lists have them
+    /// </summary>
+    private void DisplayHeader()
+    {
+        const string id = "timeActEditor_SourceList_Filter";
+
+        AnimationQuickBar.BeginHeader(id);
+
+        CogMenu();
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar(id, ref SourceListFilter, ref ExactSourceListFilter);
+
+        ImGui.SameLine();
+        AnimationQuickBar.ClearSearch("timeActSourceSearchClear", ref SourceListFilter);
+
+        ImGui.SameLine();
+        QuickActionBar();
+
+        AnimationQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!AnimationQuickBar.CogMenu("timeActSourceCogMenu"))
+            return;
+
+        var selected = View.Selection.SelectedTimeActContainerWrapper;
+
+        // Scroll to Selected
+        if (ImGui.MenuItem($"{LOC.Get("TAE_Header_Scroll_To_Selected")}##timeActSourceScrollMenu", "", false, selected != null))
+        {
+            ScrollToSelected();
+        }
+        GUI.Tooltip(LOC.Get("TAE_SourceWindow_Scroll_To_Selected_TT"));
+
+        ImGui.Separator();
+
+        // Alias wrapping: the setting the Model Editor's source list uses too
+        AnimationQuickBar.Checkbox("TAE_SourceWindow_Wrap_Aliases", "timeActSourceWrapAliases",
+            ref CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor, "TAE_SourceWindow_Wrap_Aliases_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        if (AnimationQuickBar.Button(Icons.Crosshairs, "timeActSourceScroll", LOC.Get("TAE_SourceWindow_Scroll_To_Selected_TT"),
+                View.Selection.SelectedTimeActContainerWrapper != null))
+        {
+            ScrollToSelected();
+        }
+    }
+
+    private void ScrollToSelected()
+    {
+        if (View.Selection.SelectedTimeActContainerWrapper is { } source)
+        {
+            ScrollTo(source, source.ListType);
+        }
     }
 
     public void DisplaySourceList()

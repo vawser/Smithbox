@@ -1,5 +1,6 @@
 ﻿using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.AnimationEditor;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MetadataEditor;
 using StudioCore.Editors.ParamEditor;
@@ -128,57 +129,99 @@ public class TimeActPropertiesWindow
     }
 
     /// <summary>
-    /// The filter, with buttons after it for how the parameters are named, and whether unused ones are shown
+    /// The cog menu, the search and the quick action bar, as the Map Editor's lists have them. The quick bar has how
+    /// the parameters are named, whether obsolete ones are shown, and whether the reverse links are.
     /// </summary>
     private void DisplayHeader()
     {
         const string id = "timeActEditor_Properties_Filter";
 
-        ImGui.BeginChild($"framedListFilter_{id}", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        AnimationQuickBar.BeginHeader(id);
+
+        CogMenu();
+        ImGui.SameLine();
 
         EditorFilters.DisplaySearchbar(id, ref PropertiesFilter, ref ExactPropertiesFilter);
 
-        // Field Name Mode
         ImGui.SameLine();
+        QuickActionBar();
 
-        var mode = CFG.Current.TimeActEditor.TimeActEditor_Field_Name_Mode;
+        AnimationQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!AnimationQuickBar.CogMenu("timeActPropertiesCogMenu"))
+            return;
+
+        var cfg = CFG.Current.TimeActEditor;
+
+        // Field Names
+        if (ImGui.BeginMenu($"{LOC.Get("TAE_PropertiesWindow_Field_Names_Menu")}##timeActFieldNamesMenu"))
+        {
+            FieldNameModeOption(TimeActFieldNameMode.Annotation);
+            FieldNameModeOption(TimeActFieldNameMode.Internal);
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.Separator();
+
+        AnimationQuickBar.Checkbox("TAE_PropertiesWindow_Hide_Obsolete_Fields", "timeActHideObsoleteFieldsMenu",
+            ref cfg.TimeActEditor_Hide_Obsolete_Fields, "TAE_PropertiesWindow_Hide_Obsolete_Fields_TT");
+
+        AnimationQuickBar.Checkbox("TAE_PropertiesWindow_Show_Reverse_Links", "timeActDisplayReverseLinksMenu",
+            ref cfg.TimeActEditor_Display_Reverse_Links, "TAE_PropertiesWindow_Show_Reverse_Links_TT");
+
+        ImGui.EndPopup();
+    }
+
+    /// <summary>A checkbox for one way of naming the parameters; ticking it picks that one</summary>
+    private static void FieldNameModeOption(TimeActFieldNameMode mode)
+    {
+        var ticked = CFG.Current.TimeActEditor.TimeActEditor_Field_Name_Mode == mode;
+
+        ImGui.Checkbox($"{GetFieldNameModeName(mode)}##timeActFieldNameMode_{mode}", ref ticked);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            CFG.Current.TimeActEditor.TimeActEditor_Field_Name_Mode = mode;
+        }
+    }
+
+    private void QuickActionBar()
+    {
+        var cfg = CFG.Current.TimeActEditor;
+
+        // Field Name Mode: steps between the two
+        var mode = cfg.TimeActEditor_Field_Name_Mode;
         var next = mode is TimeActFieldNameMode.Annotation ? TimeActFieldNameMode.Internal : TimeActFieldNameMode.Annotation;
 
-        ImGui.AlignTextToFramePadding();
-        if (ImGui.Button($"{(mode is TimeActFieldNameMode.Annotation ? Icons.Book : Icons.Code)}##timeActFieldNameMode"))
+        if (AnimationQuickBar.Button(mode is TimeActFieldNameMode.Annotation ? Icons.Book : Icons.Code, "timeActFieldNameMode",
+                LOC.Get("TAE_PropertiesWindow_Field_Name_Mode_TT", GetFieldNameModeName(mode), GetFieldNameModeName(next))))
         {
-            CFG.Current.TimeActEditor.TimeActEditor_Field_Name_Mode = next;
+            cfg.TimeActEditor_Field_Name_Mode = next;
         }
-        GUI.Tooltip(LOC.Get("TAE_PropertiesWindow_Field_Name_Mode_TT",
-            GetFieldNameModeName(mode), GetFieldNameModeName(next)));
 
-        // Obsolete Fields
+        // Obsolete Fields: on while they are shown
         ImGui.SameLine();
 
-        var hidden = CFG.Current.TimeActEditor.TimeActEditor_Hide_Obsolete_Fields;
+        var hidden = cfg.TimeActEditor_Hide_Obsolete_Fields;
+        var shown = !hidden;
 
-        if (ImGui.Button($"{(hidden ? Icons.EyeSlash : Icons.Eye)}##timeActHideObsoleteFields"))
+        if (AnimationQuickBar.Toggle(hidden ? Icons.EyeSlash : Icons.Eye, "timeActHideObsoleteFields", ref shown,
+                LOC.Get(hidden ? "TAE_PropertiesWindow_Obsolete_Fields_Hidden_TT" : "TAE_PropertiesWindow_Obsolete_Fields_Shown_TT")))
         {
-            CFG.Current.TimeActEditor.TimeActEditor_Hide_Obsolete_Fields = !hidden;
+            cfg.TimeActEditor_Hide_Obsolete_Fields = !shown;
         }
-        GUI.Tooltip(LOC.Get(hidden
-            ? "TAE_PropertiesWindow_Obsolete_Fields_Hidden_TT"
-            : "TAE_PropertiesWindow_Obsolete_Fields_Shown_TT"));
 
         // Reverse Links: the Imported By and Identical Events sections
         ImGui.SameLine();
 
-        var showLinks = CFG.Current.TimeActEditor.TimeActEditor_Display_Reverse_Links;
+        var showLinks = cfg.TimeActEditor_Display_Reverse_Links;
 
-        if (ImGui.Button($"{(showLinks ? Icons.Link : Icons.ChainBroken)}##timeActDisplayReverseLinks"))
-        {
-            CFG.Current.TimeActEditor.TimeActEditor_Display_Reverse_Links = !showLinks;
-        }
-        GUI.Tooltip(LOC.Get(showLinks
-            ? "TAE_PropertiesWindow_Reverse_Links_Shown_TT"
-            : "TAE_PropertiesWindow_Reverse_Links_Hidden_TT"));
-
-        ImGui.EndChild();
+        AnimationQuickBar.Toggle(showLinks ? Icons.Link : Icons.ChainBroken, "timeActDisplayReverseLinks",
+            ref cfg.TimeActEditor_Display_Reverse_Links,
+            LOC.Get(showLinks ? "TAE_PropertiesWindow_Reverse_Links_Shown_TT" : "TAE_PropertiesWindow_Reverse_Links_Hidden_TT"));
     }
 
     /// <summary>

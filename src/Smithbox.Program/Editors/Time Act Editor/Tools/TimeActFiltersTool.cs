@@ -87,8 +87,8 @@ public class TimeActFiltersTool
         GUI.Tooltip(LOC.Get("TAE_Editor_Options_Vanilla_Markers_TT"));
     }
 
-    /// <summary>Why effects may not show, or what the animation's effect events are doing</summary>
-    private void DisplayEffectStatus()
+    /// <summary>Why effects may not show, or what the animation's effect events are doing. Also in the viewport's cog menu.</summary>
+    public void DisplayEffectStatus()
     {
         if (!CFG.Current.TimeActEditor.TimeActEditor_Display_Effects)
             return;

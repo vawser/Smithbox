@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.AnimationEditor;
 using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
 using StudioCore.Utilities;
@@ -57,18 +58,83 @@ public class TimeActAnimationSelectionWindow
     }
 
     /// <summary>
-    /// The filter, with a button after it that steps through the ways aliases are shown
+    /// The cog menu, the search and the quick action bar, as the Map Editor's lists have them. The quick bar's alias
+    /// button steps through the ways aliases are shown.
     /// </summary>
     private void DisplayHeader()
     {
         const string id = "timeActEditor_AnimationList_Filter";
 
-        ImGui.BeginChild($"framedListFilter_{id}", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        AnimationQuickBar.BeginHeader(id);
+
+        CogMenu();
+        ImGui.SameLine();
 
         EditorFilters.DisplaySearchbar(id, ref AnimationListFilter, ref ExactAnimationFilter);
 
         ImGui.SameLine();
+        AnimationQuickBar.ClearSearch("timeActAnimationSearchClear", ref AnimationListFilter);
 
+        ImGui.SameLine();
+        QuickActionBar();
+
+        AnimationQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!AnimationQuickBar.CogMenu("timeActAnimationCogMenu"))
+            return;
+
+        // Scroll to Selected
+        if (ImGui.MenuItem($"{LOC.Get("TAE_Header_Scroll_To_Selected")}##timeActAnimationScrollMenu", "", false,
+            View.Selection.SelectedAnimation != null))
+        {
+            ScrollTo(View.Selection.SelectedAnimation);
+        }
+        GUI.Tooltip(LOC.Get("TAE_AnimationWindow_Scroll_To_Selected_TT"));
+
+        ImGui.Separator();
+
+        // Alias Display
+        if (ImGui.BeginMenu($"{LOC.Get("TAE_AnimationWindow_Alias_Display_Menu")}##timeActAnimationAliasMenu"))
+        {
+            AliasDisplayOption(TimeActAliasDisplayMode.Wrap);
+            AliasDisplayOption(TimeActAliasDisplayMode.Truncate);
+            AliasDisplayOption(TimeActAliasDisplayMode.Hide);
+
+            ImGui.EndMenu();
+        }
+
+        // The actions on the whole list, as right-clicking the space below it has them
+        var source = View.Selection.SelectedTimeActContainerWrapper;
+        var entry = View.Selection.SelectedTimeAct;
+
+        if (source != null && entry?.TimeAct != null)
+        {
+            ImGui.Separator();
+
+            ListActions(source, entry, null);
+        }
+
+        ImGui.EndPopup();
+    }
+
+    /// <summary>A checkbox for one way of showing aliases; ticking it picks that one</summary>
+    private static void AliasDisplayOption(TimeActAliasDisplayMode mode)
+    {
+        var ticked = CFG.Current.TimeActEditor.TimeActEditor_Animation_List_Alias_Display == mode;
+
+        ImGui.Checkbox($"{GetAliasDisplayModeName(mode)}##timeActAnimationAlias_{mode}", ref ticked);
+        if (ImGui.IsItemDeactivatedAfterEdit())
+        {
+            CFG.Current.TimeActEditor.TimeActEditor_Animation_List_Alias_Display = mode;
+        }
+    }
+
+    private void QuickActionBar()
+    {
+        // Alias Display: steps through the ways aliases are shown
         var mode = CFG.Current.TimeActEditor.TimeActEditor_Animation_List_Alias_Display;
         var next = GetNextAliasDisplayMode(mode);
 
@@ -79,15 +145,19 @@ public class TimeActAnimationSelectionWindow
             _ => Icons.Paragraph
         };
 
-        ImGui.AlignTextToFramePadding();
-        if (ImGui.Button($"{icon}##timeActAnimationAliasDisplay"))
+        if (AnimationQuickBar.Button(icon, "timeActAnimationAliasDisplay", LOC.Get("TAE_AnimationWindow_Alias_Display_TT",
+                GetAliasDisplayModeName(mode), GetAliasDisplayModeName(next))))
         {
             CFG.Current.TimeActEditor.TimeActEditor_Animation_List_Alias_Display = next;
         }
-        GUI.Tooltip(LOC.Get("TAE_AnimationWindow_Alias_Display_TT",
-            GetAliasDisplayModeName(mode), GetAliasDisplayModeName(next)));
 
-        ImGui.EndChild();
+        ImGui.SameLine();
+
+        if (AnimationQuickBar.Button(Icons.Crosshairs, "timeActAnimationScroll", LOC.Get("TAE_AnimationWindow_Scroll_To_Selected_TT"),
+                View.Selection.SelectedAnimation != null))
+        {
+            ScrollTo(View.Selection.SelectedAnimation);
+        }
     }
 
     private static TimeActAliasDisplayMode GetNextAliasDisplayMode(TimeActAliasDisplayMode mode) => mode switch
