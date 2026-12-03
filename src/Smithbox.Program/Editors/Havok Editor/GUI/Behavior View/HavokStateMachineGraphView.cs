@@ -205,10 +205,7 @@ public class HavokStateMachineGraphView
         ImGui.EndDisabled();
         GUI.Tooltip(LOC.Get("HAVOK_GraphView_Back_TT"));
 
-        // Quick action bar
-        ImGui.SameLine();
-        EditorQuickBar.Toggle(Icons.Link, "graphFollow", ref FollowSelection, LOC.Get("HAVOK_GraphView_Follow_TT"));
-
+        // Quick action bar (Follow Selection is in the cog menu)
         ImGui.SameLine();
         if (EditorQuickBar.Button(Icons.Sitemap, "graphShowInOutline", LOC.Get("HAVOK_GraphView_Show_In_Outline_TT"), StateMachine != null))
             Owner.OutlineView.Navigate(SelectedState ?? StateMachine);

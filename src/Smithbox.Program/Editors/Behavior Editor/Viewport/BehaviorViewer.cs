@@ -275,6 +275,8 @@ public class BehaviorViewer : IDisposable
 
     private void DisplayAnimationWindow()
     {
+        DisplayAnimationHeader();
+
         // Character
         if (Character == null)
         {
@@ -291,28 +293,6 @@ public class BehaviorViewer : IDisposable
                 else if (Character.IsLoading)
                     GUI.WrappedText(LOC.Get("BHV_Viewer_Animation_Loading"));
             }
-        }
-
-        // Options
-        var playOnSelect = CFG.Current.BehaviorEditor.BehaviorEditor_Viewport_Play_On_Select;
-        if (ImGui.Checkbox($"{LOC.Get("BHV_Viewer_Play_On_Select")}##behaviorViewerPlayOnSelect", ref playOnSelect))
-            CFG.Current.BehaviorEditor.BehaviorEditor_Viewport_Play_On_Select = playOnSelect;
-        GUI.Tooltip(LOC.Get("BHV_Viewer_Play_On_Select_TT"));
-
-        ImGui.SameLine();
-
-        var rootMotion = CFG.Current.BehaviorEditor.BehaviorEditor_Viewport_Root_Motion;
-        if (ImGui.Checkbox($"{LOC.Get("BHV_Viewer_Root_Motion")}##behaviorViewerRootMotion", ref rootMotion))
-            CFG.Current.BehaviorEditor.BehaviorEditor_Viewport_Root_Motion = rootMotion;
-        GUI.Tooltip(LOC.Get("BHV_Viewer_Root_Motion_TT"));
-
-        if (Character != null)
-        {
-            ImGui.SameLine();
-
-            if (ImGui.Button($"{LOC.Get("BHV_Viewer_Frame")}##behaviorViewerFrame"))
-                FramePending = true;
-            GUI.Tooltip(LOC.Get("BHV_Viewer_Frame_TT"));
         }
 
         GUI.Spacer();
@@ -430,24 +410,9 @@ public class BehaviorViewer : IDisposable
     }
     #endregion
 
-    #region Viewport menubar
-    /// <summary>The Behavior Editor's part of the viewport menubar's quick action bar</summary>
-    public void QuickActionBar()
-    {
-        var cfg = CFG.Current.BehaviorEditor;
-
-        if (EditorQuickBar.Button(Icons.Crosshairs, "behaviorViewportFrame", LOC.Get("BHV_Viewer_Frame_TT"), Character != null))
-            FramePending = true;
-
-        EditorQuickBar.Toggle(Icons.PlayCircle, "behaviorViewportPlayOnSelect",
-            ref cfg.BehaviorEditor_Viewport_Play_On_Select, LOC.Get("BHV_Viewer_Play_On_Select_TT"));
-
-        EditorQuickBar.Toggle(Icons.LocationArrow, "behaviorViewportRootMotion",
-            ref cfg.BehaviorEditor_Viewport_Root_Motion, LOC.Get("BHV_Viewer_Root_Motion_TT"));
-
-        if (EditorQuickBar.Button(Icons.UserTimes, "behaviorViewportUnload", LOC.Get("BHV_Viewer_Unload_TT"), Character != null))
-            SetCharacter(null);
-    }
+    #region Viewport menubar and Animation header
+    /// <summary>The Behavior Editor's part of the viewport menubar's quick action bar: actions only</summary>
+    public void QuickActionBar() => QuickActions("Viewport", false);
 
     /// <summary>The viewport cog menu's Behavior menu</summary>
     public void DisplayMenu()
@@ -455,30 +420,66 @@ public class BehaviorViewer : IDisposable
         if (!ImGui.BeginMenu($"{LOC.Get("BHV_Viewport_Menu")}##behaviorViewportMenu"))
             return;
 
+        CogItems("Viewport");
+
+        ImGui.EndMenu();
+    }
+
+    /// <summary>The Animation window's header: the cog (actions, then options), then the quick action bar</summary>
+    private void DisplayAnimationHeader()
+    {
+        EditorQuickBar.BeginHeader("BehaviorAnimationHeader");
+
+        if (EditorQuickBar.CogMenu("behaviorAnimationCogMenu"))
+        {
+            CogItems("Animation");
+            ImGui.EndPopup();
+        }
+
+        QuickActions("Animation", true);
+
+        EditorQuickBar.EndHeader();
+    }
+
+    /// <summary>The icon buttons for the character: frame it, unload it</summary>
+    private void QuickActions(string id, bool sameLine)
+    {
+        if (sameLine)
+            ImGui.SameLine();
+
+        if (EditorQuickBar.Button(Icons.Crosshairs, $"behavior{id}Frame", LOC.Get("BHV_Viewer_Frame_TT"), Character != null))
+            FramePending = true;
+
+        if (sameLine)
+            ImGui.SameLine();
+
+        if (EditorQuickBar.Button(Icons.UserTimes, $"behavior{id}Unload", LOC.Get("BHV_Viewer_Unload_TT"), Character != null))
+            SetCharacter(null);
+    }
+
+    /// <summary>The cog items: the character actions, then the playback options</summary>
+    private void CogItems(string id)
+    {
         var cfg = CFG.Current.BehaviorEditor;
 
-        if (EditorQuickBar.MenuItem("BHV_Viewport_Frame_Character", "behaviorViewportFrameMenu", LOC.Get("BHV_Viewer_Frame_TT"), Character != null))
+        if (EditorQuickBar.MenuItem("BHV_Viewport_Frame_Character", $"behavior{id}FrameMenu", LOC.Get("BHV_Viewer_Frame_TT"), Character != null))
             FramePending = true;
+
+        if (EditorQuickBar.MenuItem("BHV_Viewer_Unload", $"behavior{id}UnloadMenu", LOC.Get("BHV_Viewer_Unload_TT"), Character != null))
+            SetCharacter(null);
 
         ImGui.Separator();
 
-        EditorQuickBar.Checkbox("BHV_Viewer_Play_On_Select", "behaviorViewportPlayOnSelectMenu",
+        EditorQuickBar.Checkbox("BHV_Viewer_Play_On_Select", $"behavior{id}PlayOnSelectMenu",
             ref cfg.BehaviorEditor_Viewport_Play_On_Select, "BHV_Viewer_Play_On_Select_TT");
 
-        EditorQuickBar.Checkbox("BHV_Viewer_Root_Motion", "behaviorViewportRootMotionMenu",
+        EditorQuickBar.Checkbox("BHV_Viewer_Root_Motion", $"behavior{id}RootMotionMenu",
             ref cfg.BehaviorEditor_Viewport_Root_Motion, "BHV_Viewer_Root_Motion_TT");
 
         // Turned on: the selected behbnd's character comes in now
-        if (EditorQuickBar.Checkbox("BHV_Viewer_Auto_Load", "behaviorViewportAutoLoadMenu",
+        if (EditorQuickBar.Checkbox("BHV_Viewer_Auto_Load", $"behavior{id}AutoLoadMenu",
                 ref cfg.BehaviorEditor_Viewport_Auto_Load_Character, "BHV_Viewer_Auto_Load_TT"))
             LastBinder = null;
-
-        ImGui.Separator();
-
-        if (EditorQuickBar.MenuItem("BHV_Viewer_Unload", "behaviorViewportUnloadMenu", LOC.Get("BHV_Viewer_Unload_TT"), Character != null))
-            SetCharacter(null);
-
-        ImGui.EndMenu();
     }
     #endregion
 

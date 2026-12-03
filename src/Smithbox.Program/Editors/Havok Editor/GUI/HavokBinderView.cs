@@ -142,6 +142,20 @@ public class HavokBinderView
 
         var bankDict = View.HavokBank.GetBank(View.Selection.CategoryMode);
 
+        // The selected row may be outside the clipped range, so it's scrolled to by its position in the list
+        if (ScrollToSelection)
+        {
+            ScrollToSelection = false;
+
+            var selectedIndex = FilteredEntries.IndexOf(View.Selection.BinderFileEntry);
+
+            if (selectedIndex >= 0)
+            {
+                var rowHeight = ImGui.GetTextLineHeightWithSpacing();
+                ImGui.SetScrollY(Math.Max(0, selectedIndex * rowHeight - ImGui.GetWindowHeight() / 2));
+            }
+        }
+
         // Only the visible rows are drawn (rows are one line each, which the clipper relies on)
         var clipper = new ImGuiListClipper();
         clipper.Begin(FilteredEntries.Count);
@@ -193,73 +207,69 @@ public class HavokBinderView
         ImGui.EndChild();
     }
 
+    /// <summary>Scroll the list to the selected binder on the next draw</summary>
+    public bool ScrollToSelection = false;
+
+    private static readonly string[] CollisionTypeKeys =
+    {
+        "HAVOK_FileView_FilePath_Collision_Type_Filter_All",
+        "HAVOK_FileView_FilePath_Collision_Type_Filter_Low",
+        "HAVOK_FileView_FilePath_Collision_Type_Filter_High",
+        "HAVOK_FileView_FilePath_Collision_Type_Filter_Fall"
+    };
+
     public void DisplayHeader()
     {
-        ImGui.BeginChild($"framedList_HavokBinderList", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        var cfg = CFG.Current.HavokEditor;
+        var hasSelection = View.Selection.BinderFileEntry != null;
 
-        EditorFilters.DisplaySearchbar("havokBinderSearch", ref BinderFilter, ref ExactBinderFilter);
+        EditorQuickBar.BeginHeader("HavokBinderList");
 
-        // Toggle: Full Paths
-        GUI.DisplayToggleButton("fullPathToggle", Icons.FileText,
-            ref CFG.Current.HavokEditor.HavokEditor_BinderList_Display_Full_Path,
-            "HAVOK_BinderView_BinderPath_Display_Short",
-            "HAVOK_BinderView_BinderPath_Display_Full",
-            "HAVOK_BinderView_BinderPath_Display_TT");
-
-        // Toggle: Aliases
-        GUI.DisplayToggleButton("aliasToggle", Icons.Book,
-            ref CFG.Current.HavokEditor.HavokEditor_BinderList_Display_Aliases,
-            "HAVOK_BinderView_BinderPath_Display_Alias_Hide",
-            "HAVOK_BinderView_BinderPath_Display_Alias_Show",
-            "HAVOK_BinderView_BinderPath_Display_Alias_TT");
-
-        if (View.Selection.CategoryMode is HavokCategoryMode.Map_Collision)
+        if (EditorQuickBar.CogMenu("havokBinderListCogMenu"))
         {
-            // Toggle: Collision Type
-            ImGui.SameLine();
+            if (EditorQuickBar.MenuItem("BHV_Cog_Jump_To_Selection", "binderJumpMenu", LOC.Get("HAVOK_BinderView_Jump_TT"), hasSelection))
+                ScrollToSelection = true;
 
-            if (ImGui.Button($"{Icons.Database}##collisionTypeToggle", DPI.IconButtonSize))
-            {
-                if (CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter == 0)
-                {
-                    CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter = 1;
-                }
-                else if (CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter == 1)
-                {
-                    CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter = 2;
-                }
-                else if (CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter == 2)
-                {
-                    CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter = 3;
-                }
-                else if (CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter == 3)
-                {
-                    CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter = 0;
-                }
-            }
+            ImGui.Separator();
 
-            var toggleMode = "";
-            if (CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter == 0)
+            EditorQuickBar.Checkbox("HAVOK_Cog_Full_Paths", "binderFullPathMenu",
+                ref cfg.HavokEditor_BinderList_Display_Full_Path, "HAVOK_Cog_Full_Paths_TT");
+
+            EditorQuickBar.Checkbox("HAVOK_Cog_Show_Aliases", "binderAliasMenu",
+                ref cfg.HavokEditor_BinderList_Display_Aliases, "HAVOK_Cog_Show_Aliases_TT");
+
+            // Which map collision binders are listed: all, or one type (l / h / f)
+            if (View.Selection.CategoryMode is HavokCategoryMode.Map_Collision)
             {
-                toggleMode = LOC.Get("HAVOK_FileView_FilePath_Collision_Type_Filter_All");
-            }
-            else if (CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter == 1)
-            {
-                toggleMode = LOC.Get("HAVOK_FileView_FilePath_Collision_Type_Filter_Low");
-            }
-            else if (CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter == 2)
-            {
-                toggleMode = LOC.Get("HAVOK_FileView_FilePath_Collision_Type_Filter_High");
-            }
-            else if (CFG.Current.HavokEditor.HavokEditor_FileList_Collision_Type_Filter == 3)
-            {
-                toggleMode = LOC.Get("HAVOK_FileView_FilePath_Collision_Type_Filter_Fall");
+                if (ImGui.BeginMenu($"{LOC.Get("HAVOK_Cog_Collision_Type")}##binderCollisionTypeMenu"))
+                {
+                    for (var i = 0; i < CollisionTypeKeys.Length; i++)
+                    {
+                        if (ImGui.MenuItem($"{LOC.Get(CollisionTypeKeys[i])}##binderCollisionType_{i}", "",
+                                cfg.HavokEditor_FileList_Collision_Type_Filter == i))
+                            cfg.HavokEditor_FileList_Collision_Type_Filter = i;
+                    }
+
+                    ImGui.EndMenu();
+                }
+                GUI.Tooltip(LOC.Get("HAVOK_Cog_Collision_Type_TT"));
             }
 
-            GUI.Tooltip(LOC.Get("HAVOK_FileView_FilePath_Collision_Type_Filter_TT", toggleMode));
+            ImGui.EndPopup();
         }
 
-        ImGui.EndChild();
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("havokBinderSearch", ref BinderFilter, ref ExactBinderFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("havokBinderSearchClear", ref BinderFilter);
+
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "binderJumpQuick", LOC.Get("HAVOK_BinderView_Jump_TT"), hasSelection))
+            ScrollToSelection = true;
+
+        EditorQuickBar.EndHeader();
     }
 
     public void Shortcuts()

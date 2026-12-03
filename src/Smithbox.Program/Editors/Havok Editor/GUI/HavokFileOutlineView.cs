@@ -119,11 +119,14 @@ public class HavokFileOutlineView
     #region Outline
     private void DisplayOutlineHeader()
     {
-        ImGui.BeginChild($"framedList_FileOutlineHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("FileOutlineHeader");
 
         EditorFilters.DisplaySearchbar("havokFileOutlineSearch", ref Filter, ref ExactFilter);
 
-        ImGui.EndChild();
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("havokFileOutlineSearchClear", ref Filter);
+
+        EditorQuickBar.EndHeader();
     }
 
     private void DisplayOutlineTree()

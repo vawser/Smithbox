@@ -25,6 +25,11 @@
     { "Key": "HAVOK_Cog_Full_Paths_TT", "Text": "Show each file's full path instead of its short name." },
     { "Key": "HAVOK_Cog_Aliases", "Text": "Show Character Names" },
     { "Key": "HAVOK_Cog_Aliases_TT", "Text": "Show the character's name after each file." },
+    { "Key": "HAVOK_Cog_Show_Aliases", "Text": "Show Aliases" },
+    { "Key": "HAVOK_Cog_Show_Aliases_TT", "Text": "Show each entry's alias, such as a character or map name, after its name." },
+    { "Key": "HAVOK_Cog_Collision_Type", "Text": "Collision Type" },
+    { "Key": "HAVOK_Cog_Collision_Type_TT", "Text": "List only one type of map collision: low, high or fall protection." },
+    { "Key": "HAVOK_BinderView_Jump_TT", "Text": "Scroll the list to the selected binder." },
 
     { "Key": "HAVOK_Cog_Community_Names", "Text": "Community Field Names" },
     { "Key": "HAVOK_Cog_Community_Names_TT", "Text": "Show the community's names for the fields instead of the internal names." },

@@ -119,7 +119,7 @@ public class HavokAnimationTableView
 
         Owner.DisplayContentsSearch();
 
-        // Quick action bar: sort, only missing, reload
+        // Quick action bar: sort, reload (Only Missing is in the cog menu)
         ImGui.SameLine();
         ImGui.SetNextItemWidth(140f * DPI.UIScale());
 
@@ -134,10 +134,6 @@ public class HavokAnimationTableView
             ImGui.EndCombo();
         }
         GUI.Tooltip(LOC.Get("HAVOK_AnimationTable_Sort_TT"));
-
-        ImGui.SameLine();
-        EditorQuickBar.Toggle(Icons.ExclamationTriangle, "animationTableOnlyMissing", ref OnlyMissingFiles,
-            LOC.Get("HAVOK_AnimationTable_Only_Missing_TT"));
 
         if (animations != null)
         {

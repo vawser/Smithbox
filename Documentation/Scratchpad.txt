@@ -2,4 +2,9 @@
 # TODO 
 #---------------------
 
-4294967295
+Please implement the cog menu and quick action bar concept for the Behavior Editor (see the Map Editor for how the cog menu and quick action bar should look, plus the viewport quick action bar).
+
+Toggles should be placed in the cog menu.
+Quick actions should only be actionable elements, not display toggles.
+
+Present me with your UI arrangement before you implement so I can review it first

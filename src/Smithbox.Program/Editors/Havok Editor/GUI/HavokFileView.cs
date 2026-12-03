@@ -139,7 +139,7 @@ public partial class HavokFileView
 
         var curBinder = bankDict[View.Selection.BinderFileEntry];
 
-        DisplayHeader();
+        DisplayHeader(bankDict);
 
         ImGui.BeginChild("havokFileSection", ImGuiChildFlags.Borders);
 
@@ -216,6 +216,12 @@ public partial class HavokFileView
 
                     var clicked = ImGui.Selectable($"{labelName}##fileEntry_{filepath}", selected);
 
+                    if (ScrollToSelection && filepath == View.Selection.FilePath)
+                    {
+                        ImGui.SetScrollHereY();
+                        ScrollToSelection = false;
+                    }
+
                     VanillaMarkers.PopColour(coloured);
                     if (coloured)
                         VanillaMarkers.Tooltip(vanillaStatus);
@@ -256,6 +262,9 @@ public partial class HavokFileView
                     }
                 }
             }
+
+            // The selected file is filtered out: nothing to scroll to
+            ScrollToSelection = false;
 
             if (hiddenFileCount > 0)
             {
@@ -343,25 +352,71 @@ public partial class HavokFileView
             || path.EndsWith(".hkx.dcx", StringComparison.OrdinalIgnoreCase);
     }
 
-    public void DisplayHeader()
-    {
-        ImGui.BeginChild($"framedList_HavokFileList", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+    // ScrollToSelection (declared in HavokFileView_BehaviorList.cs) is shared: only one of the two lists is drawn
 
+    public void DisplayHeader(Dictionary<FileDictionaryEntry, Dictionary<string, HavokFileWrapper>> bankDict)
+    {
+        var cfg = CFG.Current.HavokEditor;
+        var hasSelection = View.Selection.FilePath != null;
+        var canPaste = ClipboardFileList.Count > 0;
+
+        EditorQuickBar.BeginHeader("HavokFileList");
+
+        if (EditorQuickBar.CogMenu("havokFileListCogMenu"))
+        {
+            if (EditorQuickBar.MenuItem("BHV_Cog_Jump_To_Selection", "fileJumpMenu", LOC.Get("BHV_FileList_Jump_TT"), hasSelection))
+                ScrollToSelection = true;
+
+            ImGui.Separator();
+
+            if (EditorQuickBar.MenuItem("HAVOK_FileView_ContextAction_Copy", "fileCopyMenu",
+                    LOC.Get("HAVOK_FileView_ContextAction_Copy_TT", InputManager.GetHint(KeybindID.Copy)), hasSelection))
+                CopyFile();
+
+            if (EditorQuickBar.MenuItem("HAVOK_FileView_ContextAction_Paste", "filePasteMenu",
+                    LOC.Get("HAVOK_FileView_ContextAction_Paste_TT", InputManager.GetHint(KeybindID.Paste)), canPaste))
+                QueuePaste(bankDict);
+
+            if (EditorQuickBar.MenuItem("HAVOK_FileView_ContextAction_Delete", "fileDeleteMenu",
+                    LOC.Get("HAVOK_FileView_ContextAction_Delete_TT", InputManager.GetHint(KeybindID.Delete)), hasSelection))
+                QueueDelete(bankDict);
+
+            ImGui.Separator();
+
+            EditorQuickBar.Checkbox("HAVOK_Cog_Full_Paths", "fileFullPathMenu",
+                ref cfg.HavokEditor_FileList_Display_Full_Path, "HAVOK_Cog_Full_Paths_TT");
+
+            EditorQuickBar.Checkbox("HAVOK_Cog_Show_Aliases", "fileAliasMenu",
+                ref cfg.HavokEditor_FileList_Display_Aliases, "HAVOK_Cog_Show_Aliases_TT");
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("havokFileSearch", ref FileFilter, ref ExactFileFilter);
 
-        // Toggle: Full Paths
-        GUI.DisplayToggleButton("fullPathToggle", Icons.FileText,
-            ref CFG.Current.HavokEditor.HavokEditor_FileList_Display_Full_Path,
-            "HAVOK_FileView_FilePath_Display_Short",
-            "HAVOK_FileView_FilePath_Display_Full",
-            "HAVOK_FileView_FilePath_Display_TT");
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("havokFileSearchClear", ref FileFilter);
 
-        // Toggle: Aliases
-        GUI.DisplayToggleButton("aliasToggle", Icons.Book,
-            ref CFG.Current.HavokEditor.HavokEditor_FileList_Display_Aliases,
-            "HAVOK_FileView_FilePath_Display_Alias_Hide",
-            "HAVOK_FileView_FilePath_Display_Alias_Show",
-            "HAVOK_FileView_FilePath_Display_Alias_TT");
+        // Quick action bar: jump, copy, paste, delete
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "fileJumpQuick", LOC.Get("BHV_FileList_Jump_TT"), hasSelection))
+            ScrollToSelection = true;
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.FilesO, "fileCopyQuick",
+                LOC.Get("HAVOK_FileView_ContextAction_Copy_TT", InputManager.GetHint(KeybindID.Copy)), hasSelection))
+            CopyFile();
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Clipboard, "filePasteQuick",
+                LOC.Get("HAVOK_FileView_ContextAction_Paste_TT", InputManager.GetHint(KeybindID.Paste)), canPaste))
+            QueuePaste(bankDict);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Trash, "fileDeleteQuick",
+                LOC.Get("HAVOK_FileView_ContextAction_Delete_TT", InputManager.GetHint(KeybindID.Delete)), hasSelection))
+            QueueDelete(bankDict);
 
         // How many files the context actions (Delete, Export, Compress...) will act on
         if (SoftSelectEntries.Count > 1)
@@ -372,7 +427,27 @@ public partial class HavokFileView
             GUI.Tooltip(LOC.Get("HAVOK_FileView_Selection_Count_TT"));
         }
 
-        ImGui.EndChild();
+        EditorQuickBar.EndHeader();
+    }
+
+    /// <summary>
+    /// Queue a delete of the selected files (the multi-selection, or the primary selection)
+    /// </summary>
+    private void QueueDelete(Dictionary<FileDictionaryEntry, Dictionary<string, HavokFileWrapper>> bankDict)
+    {
+        if (View.Selection.BinderFileEntry == null || View.Selection.FilePath == null)
+            return;
+
+        QueuedFileAction = new FileAction
+        {
+            BankDict = bankDict,
+            BinderEntry = View.Selection.BinderFileEntry,
+            FilePath = View.Selection.FilePath,
+            MultipleFilePaths = SoftSelectEntries,
+            ActionType = FileAction.FileActionType.Delete
+        };
+
+        IsFileActionQueued = true;
     }
 
     public void Shortcuts()

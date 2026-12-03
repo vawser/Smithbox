@@ -353,7 +353,7 @@ public class HavokScriptView
         GUI.Tooltip(LOC.Get("HAVOK_Script_Pick_TT"));
 
         // Quick action bar: Edit / Read, Revert (always there, disabled with nothing to revert, so the buttons after
-        // it don't move), Check, Reload, Annotate
+        // it don't move), Check, Reload (Annotate is in the cog menu)
         ImGui.SameLine(0, groupGap);
         toggleEdit |= EditorQuickBar.Button(Editing ? Icons.Eye : Icons.Pencil, "scriptEditToggle",
             $"{LOC.Get(Editing ? "HAVOK_Script_Read" : "HAVOK_Script_Edit")}\n{LOC.Get("HAVOK_Script_Edit_TT")}", canEdit);
@@ -367,10 +367,6 @@ public class HavokScriptView
 
         ImGui.SameLine();
         reload |= EditorQuickBar.Button(Icons.Refresh, "scriptReload", LOC.Get("HAVOK_Script_Reload_TT"));
-
-        ImGui.SameLine();
-        if (EditorQuickBar.Toggle(Icons.Tags, "scriptAnnotate", ref annotate, LOC.Get("HAVOK_Script_Annotate_TT")))
-            reload = true;
 
         // Where it came from: game / project, and how it is shown (decompiled, annotated)
         var source = LOC.Get(Script.FromProject ? "HAVOK_Script_From_Project" : "HAVOK_Script_From_Game");
