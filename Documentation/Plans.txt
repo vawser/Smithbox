@@ -37,8 +37,6 @@
     - Sub-Category section
     - Content section
 
-- Map Content List: right-click on category title -> Delete All option
-
 - Tool: Light Shell -> create light shell of arbitary size
 
 #----------------------------------------------------

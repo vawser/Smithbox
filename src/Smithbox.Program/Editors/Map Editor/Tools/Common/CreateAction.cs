@@ -14,7 +14,7 @@ using Veldrid.Utilities;
 
 namespace StudioCore.Editors.MapEditor;
 
-public class CreateAction
+public partial class CreateAction
 {
     public MapEditorView View;
     public ProjectEntry Project;
@@ -601,14 +601,15 @@ public class CreateAction
     }
 
     private MsbEntity AddNewEntity(Type typ, MsbEntityType etype, MapContainer map, Entity parent = null, Action<object> setup = null,
-        bool select = true, bool placeAtOrb = true)
+        bool select = true, bool placeAtOrb = true, bool supportsName = true)
     {
         var newent = typ.GetConstructor(Type.EmptyTypes).Invoke(new object[0]);
 
         // Set before the entity is made, so the name below is built from it
         setup?.Invoke(newent);
 
-        MsbEntity obj = new(View.Universe, map, newent, etype);
+        // Entries without names of their own (AIP points, MPW panels, BTAB entries…) are shown as at load
+        MsbEntity obj = new(View.Universe, map, newent, etype) { SupportsName = supportsName };
 
         // The type's default name is a placeholder (ER assets are all "AEGxxx_xxx_xxxx"), or empty, so each new
         // object is given one of its own in its list, as name references need. A part is named from its model,
@@ -652,8 +653,19 @@ public class CreateAction
         if (positionProp == null || positionProp.PropertyType != typeof(Vector3) || !positionProp.CanWrite)
             return;
 
+        var local = GetLocalOrbPosition(parent);
+
+        if (local != null)
+            positionProp.SetValue(wrapped, local.Value);
+    }
+
+    /// <summary>
+    /// The placement orb's position in the space of the parent chain, or null without a viewport to place it
+    /// </summary>
+    private Vector3? GetLocalOrbPosition(Entity parent)
+    {
         if (View.ViewportHandler.ActiveViewport?.Viewport is not global::StudioCore.Editors.Viewport.VulkanViewport)
-            return;
+            return null;
 
         var world = View.ViewportWindow.GetPlacementPosition();
 
@@ -663,9 +675,7 @@ public class CreateAction
             root += p.GetLocalTransform();
         }
 
-        var local = Vector3.Transform(world - root.Position, Quaternion.Inverse(root.Rotation));
-
-        positionProp.SetValue(wrapped, local);
+        return Vector3.Transform(world - root.Position, Quaternion.Inverse(root.Rotation));
     }
 
     public void PopulateClassNames()

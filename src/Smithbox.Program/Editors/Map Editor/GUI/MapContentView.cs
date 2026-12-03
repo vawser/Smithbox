@@ -27,9 +27,9 @@ public class MapContentView
     private HashSet<Entity> _treeOpenEntities = new();
     private Entity _pendingGoto;
 
-    // Delete All from a group's context menu: applied at the start of the next frame, as deleting
-    // while the tree is drawn would change the lists it is iterating
-    private List<MsbEntity> _pendingGroupDelete;
+    // Create or Delete All from a group's context menu: applied at the start of the next frame, as adding or
+    // deleting while the tree is drawn would change the lists it is iterating
+    private Action _pendingGroupAction;
 
     public MapContentView(MapEditorView view, ProjectEntry project)
     {
@@ -233,12 +233,12 @@ public class MapContentView
             _pendingGoto = null;
         }
 
-        if (_pendingGroupDelete != null)
+        if (_pendingGroupAction != null)
         {
-            var deletables = _pendingGroupDelete;
-            _pendingGroupDelete = null;
+            var action = _pendingGroupAction;
+            _pendingGroupAction = null;
 
-            View.DeleteAction.DeleteObjects(deletables);
+            action();
             View.DelayPicking();
         }
 
@@ -746,6 +746,16 @@ public class MapContentView
     {
         if (ImGui.BeginPopupContextItem($@"mapobjectcontext_{map.Name}_{imguiID}"))
         {
+            // An MSLD area holds its edges, so new ones are made from it
+            var edgeTarget = View.CreateAction.GetEdgeTarget(ent);
+
+            if (edgeTarget != null)
+            {
+                DrawCreateTarget(map, edgeTarget, "Create Edge");
+
+                ImGui.Separator();
+            }
+
             DisplayMapObjectContextActions(ent);
 
             ImGui.EndPopup();
@@ -808,7 +818,7 @@ public class MapContentView
     /// Context menu for a group node in the tree (a category such as Parts, or a type such as Enemy).
     /// Acts on the group's objects that are listed, so while searching only the matches.
     /// </summary>
-    private void DisplayGroupContextMenu(MapContainer map, string id, IEnumerable<Entity> objects)
+    private void DisplayGroupContextMenu(MapContainer map, string id, IEnumerable<Entity> objects, Func<bool> drawCreate = null)
     {
         if (!ImGui.BeginPopupContextItem($@"mapgroupcontext_{id}"))
             return;
@@ -823,6 +833,11 @@ public class MapContentView
             .Where(e => e.Type is not (MsbEntityType.Models or MsbEntityType.MapRoot or MsbEntityType.Editor)
                 && e.WrappedObject is not NVA)
             .ToList();
+
+        if (drawCreate != null && drawCreate())
+        {
+            ImGui.Separator();
+        }
 
         if (listed.Count == 0)
             ImGui.BeginDisabled();
@@ -848,7 +863,7 @@ public class MapContentView
 
         if (ImGui.Selectable("Delete All"))
         {
-            _pendingGroupDelete = deletable;
+            _pendingGroupAction = () => View.DeleteAction.DeleteObjects(deletable);
         }
         GUI.Tooltip($"Delete the {deletable.Count} map objects in this group.");
 
@@ -856,6 +871,105 @@ public class MapContentView
             ImGui.EndDisabled();
 
         ImGui.EndPopup();
+    }
+
+    /// <summary>
+    /// Create, for a node of one type (e.g. Enemy), or of one file (a BTL under Lights): a new blank entry of that
+    /// type, in that file. A type kept in several files (FVB volumes) gets a submenu of the files.
+    /// Drawn while the menu is open; false if nothing of the kind can be created (navmeshes, a missing file).
+    /// </summary>
+    private Func<bool> CreateTypeItem(MapContainer map, MsbEntityType category, Type type, Entity parent = null)
+    {
+        return () =>
+        {
+            var targets = View.CreateAction.GetCreateTargets(map, category)
+                .Where(t => t.Type == type && (parent == null || t.Parent == parent))
+                .ToList();
+
+            DrawCreateTargets(map, targets, "Create");
+
+            return targets.Count > 0;
+        };
+    }
+
+    /// <summary>
+    /// Create, for a category node (Part, Region, Fog Volume…): a submenu of the types the map has no entries of
+    /// yet, each making a new entry, which adds the type's node to the tree.
+    /// Drawn while the menu is open; false if the category can't be created in (navmeshes, a missing file).
+    /// </summary>
+    private Func<bool> CreateCategoryMenu(MapContainer map, MsbEntityType category, List<(Type Key, List<MsbEntity> Value)> types)
+    {
+        return () =>
+        {
+            var targets = View.CreateAction.GetCreateTargets(map, category);
+
+            if (targets.Count == 0)
+                return false;
+
+            var present = types.Where(t => t.Value.Count > 0).Select(t => t.Key).ToHashSet();
+
+            var missing = targets
+                .Where(t => !present.Contains(t.Type))
+                .OrderBy(t => t.Label)
+                .ToList();
+
+            if (missing.Count == 0)
+            {
+                ImGui.BeginDisabled();
+                ImGui.Selectable("Create");
+                ImGui.EndDisabled();
+                GUI.Tooltip("Every type of this category already has entries in this map. Use Create on a type to add another.");
+                return true;
+            }
+
+            if (ImGui.BeginMenu("Create"))
+            {
+                foreach (var target in missing)
+                {
+                    DrawCreateTarget(map, target, target.Label);
+                }
+
+                ImGui.EndMenu();
+            }
+            GUI.Tooltip("Add a type this map has no entries of, with a new entry.");
+
+            return true;
+        };
+    }
+
+    /// <summary>
+    /// One Create item for a single target, or a submenu of the targets' files when there are several
+    /// </summary>
+    private void DrawCreateTargets(MapContainer map, List<CreateTarget> targets, string label)
+    {
+        if (targets.Count == 1)
+        {
+            DrawCreateTarget(map, targets[0], label);
+        }
+        else if (targets.Count > 1)
+        {
+            if (ImGui.BeginMenu(label))
+            {
+                foreach (var target in targets)
+                {
+                    DrawCreateTarget(map, target, $"{target.Parent?.WrappedObject}");
+                }
+
+                ImGui.EndMenu();
+            }
+            GUI.Tooltip("Pick the file to create the new entry in.");
+        }
+    }
+
+    private void DrawCreateTarget(MapContainer map, CreateTarget target, string label)
+    {
+        if (ImGui.Selectable(label))
+        {
+            _pendingGroupAction = () => View.CreateAction.Create(map, target);
+        }
+
+        var where = target.Parent is { WrappedObject: string file } ? $" in {file}" : " in this map";
+        GUI.Tooltip($"Create a new {target.Type.Name}{where}, at the placement orb where it has a position.");
     }
 
     /// <summary>
@@ -894,7 +1008,8 @@ public class MapContentView
 
                 var categoryOpen = ImGui.TreeNodeEx(SearchLabel(cats.Key.ToString(), categoryCount), treeflags);
 
-                DisplayGroupContextMenu(map, $"cat_{cats.Key}", cats.Value.SelectMany(t => t.Value));
+                DisplayGroupContextMenu(map, $"cat_{cats.Key}", cats.Value.SelectMany(t => t.Value),
+                    CreateCategoryMenu(map, cats.Key, cats.Value));
 
                 if (categoryOpen)
                 {
@@ -942,7 +1057,8 @@ public class MapContentView
                                     var parentOpen = ImGui.TreeNodeEx(SearchLabel($"{typ.Key.Name} {parentName}", searching ? CountForSearch(map, parent.Children) : 0),
                                             treeflags);
 
-                                    DisplayGroupContextMenu(map, $"light_{typ.Key.Name}_{parentName}", parent.Children);
+                                    DisplayGroupContextMenu(map, $"light_{typ.Key.Name}_{parentName}", parent.Children,
+                                        CreateTypeItem(map, cats.Key, typ.Key, parent));
 
                                     if (parentOpen)
                                     {
@@ -985,7 +1101,8 @@ public class MapContentView
                                     var parentOpen = ImGui.TreeNodeEx(SearchLabel($"{typ.Key.Name} {parentName}", searching ? CountForSearch(map, parent.Children) : 0),
                                             treeflags);
 
-                                    DisplayGroupContextMenu(map, $"atlas_{typ.Key.Name}_{parentName}", parent.Children);
+                                    DisplayGroupContextMenu(map, $"atlas_{typ.Key.Name}_{parentName}", parent.Children,
+                                        CreateTypeItem(map, cats.Key, typ.Key, parent));
 
                                     if (parentOpen)
                                     {
@@ -1013,7 +1130,8 @@ public class MapContentView
 
                                 var areaOpen = ImGui.TreeNodeEx(SearchLabel(typ.Key.Name, searching ? CountForSearch(map, typ.Value) : 0), treeflags);
 
-                                DisplayGroupContextMenu(map, $"type_{typ.Key.Name}", typ.Value);
+                                DisplayGroupContextMenu(map, $"type_{typ.Key.Name}", typ.Value,
+                                    CreateTypeItem(map, cats.Key, typ.Key));
 
                                 if (areaOpen)
                                 {
@@ -1046,7 +1164,8 @@ public class MapContentView
                                     var parentOpen = ImGui.TreeNodeEx(SearchLabel($"{typ.Key.Name} {parentName}", searching ? CountForSearch(map, parent.Children) : 0),
                                             treeflags);
 
-                                    DisplayGroupContextMenu(map, $"probe_{typ.Key.Name}_{parentName}", parent.Children);
+                                    DisplayGroupContextMenu(map, $"probe_{typ.Key.Name}_{parentName}", parent.Children,
+                                        CreateTypeItem(map, cats.Key, typ.Key, parent));
 
                                     if (parentOpen)
                                     {
@@ -1072,7 +1191,8 @@ public class MapContentView
 
                                 var typeOpen = OpenTypeNode(typ.Value, SearchLabel(typ.Key.Name, searching ? CountForSearch(map, typ.Value) : 0), treeflags);
 
-                                DisplayGroupContextMenu(map, $"type_{typ.Key.Name}", typ.Value);
+                                DisplayGroupContextMenu(map, $"type_{typ.Key.Name}", typ.Value,
+                                    CreateTypeItem(map, cats.Key, typ.Key));
 
                                 if (typeOpen)
                                 {
@@ -1085,6 +1205,10 @@ public class MapContentView
                         else if (!searching)
                         {
                             ImGui.Text($@"   {typ.Key}");
+
+                            // Empty, but still a type a new entry can be made of
+                            DisplayGroupContextMenu(map, $"type_{typ.Key.Name}", typ.Value,
+                                CreateTypeItem(map, cats.Key, typ.Key));
                         }
                     }
 
@@ -1094,6 +1218,10 @@ public class MapContentView
             else if (!View.MapContentFilter.IsActive)
             {
                 ImGui.Text($@"   {cats.Key.ToString()}");
+
+                // An empty category (an MPW file with no panels…) can be given its first entry
+                DisplayGroupContextMenu(map, $"cat_{cats.Key}", Enumerable.Empty<Entity>(),
+                    CreateCategoryMenu(map, cats.Key, cats.Value));
             }
         }
     }
