@@ -851,7 +851,7 @@ public class MapContentView
 
                                     if (View.MapContentFilter.ContentFilter(map, obj))
                                     {
-                                        MapObjectSelectable(map, obj, true);
+                                        MapObjectSelectable(map, obj, true, group: typ.Value);
                                     }
                                 }
                             }
@@ -878,7 +878,7 @@ public class MapContentView
 
                                             if (View.MapContentFilter.ContentFilter(map, curObj))
                                             {
-                                                MapObjectSelectable(map, curObj, true, i);
+                                                MapObjectSelectable(map, curObj, true, i, group: parent.Children);
                                             }
                                         }
 
@@ -917,7 +917,7 @@ public class MapContentView
 
                                             if (View.MapContentFilter.ContentFilter(map, curObj))
                                             {
-                                                MapObjectSelectable(map, curObj, true, i);
+                                                MapObjectSelectable(map, curObj, true, i, group: parent.Children);
                                             }
                                         }
 
@@ -938,7 +938,7 @@ public class MapContentView
                                     {
                                         if (View.MapContentFilter.ContentFilter(map, obj))
                                         {
-                                            MapObjectSelectable(map, obj, true, index, true);
+                                            MapObjectSelectable(map, obj, true, index, true, typ.Value);
                                         }
 
                                         index++;
@@ -970,7 +970,7 @@ public class MapContentView
 
                                             if (View.MapContentFilter.ContentFilter(map, curObj))
                                             {
-                                                MapObjectSelectable(map, curObj, true, i);
+                                                MapObjectSelectable(map, curObj, true, i, group: parent.Children);
                                             }
                                         }
 
@@ -1041,7 +1041,7 @@ public class MapContentView
             foreach (var (obj, index) in visible)
             {
                 AliasHelper.UpdateEntityAliasName(View.Project, obj);
-                MapObjectSelectable(map, obj, true, index);
+                MapObjectSelectable(map, obj, true, index, group: objects);
             }
 
             return;
@@ -1069,7 +1069,7 @@ public class MapContentView
                 var (obj, index) = visible[i];
 
                 AliasHelper.UpdateEntityAliasName(View.Project, obj);
-                MapObjectSelectable(map, obj, true, index);
+                MapObjectSelectable(map, obj, true, index, group: objects);
             }
         }
 
@@ -1079,7 +1079,8 @@ public class MapContentView
     /// <summary>
     /// Handles the basic selectable entry
     /// </summary>
-    private unsafe void MapObjectSelectable(MapContainer map, Entity e, bool visicon, int index = -1, bool hierarchial = false)
+    private unsafe void MapObjectSelectable(MapContainer map, Entity e, bool visicon, int index = -1, bool hierarchial = false,
+        IReadOnlyList<Entity> group = null)
     {
         var scale = DPI.UIScale();
 
@@ -1363,7 +1364,7 @@ public class MapContentView
         }
 
         // If the visibility icon wasn't clicked, perform the selection
-        MsbUtils.EntitySelectionHandler(View, View.ViewportSelection, e, doSelect, arrowKeySelect,
+        MsbUtils.EntitySelectionHandler(View, View.ViewportSelection, e, doSelect, arrowKeySelect, group,
             isListed: ent => View.MapContentFilter.ContentFilter(map, ent));
 
         // If there's children then draw them
@@ -1385,7 +1386,7 @@ public class MapContentView
         {
             if (obj is Entity e)
             {
-                MapObjectSelectable(map, e, true, -1, true);
+                MapObjectSelectable(map, e, true, -1, true, entity.Children);
             }
         }
     }
@@ -1398,7 +1399,7 @@ public class MapContentView
             {
                 if (View.MapContentFilter.ContentFilter(map, obj))
                 {
-                    MapObjectSelectable(map, e, true);
+                    MapObjectSelectable(map, e, true, group: map.Objects);
                 }
             }
         }

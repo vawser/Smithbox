@@ -14,7 +14,7 @@ namespace StudioCore.Editors.MapEditor;
 public static class MsbUtils
 {
     public static void EntitySelectionHandler(MapEditorView view, ViewportSelection selection, Entity entity,
-        bool itemSelected, bool isItemFocused, List<WeakReference<Entity>> filteredEntityList = null,
+        bool itemSelected, bool isItemFocused, IReadOnlyList<Entity> rangeList = null,
         Func<Entity, bool> isListed = null)
     {
         // Up/Down arrow mass selection
@@ -55,37 +55,27 @@ public static class MsbUtils
             else if (selection.GetSelection().Count > 0
                      && InputManager.HasShiftDown())
             {
-                // Select Range
-                List<Entity> entList;
-                if (filteredEntityList != null)
-                {
-                    entList = new();
-                    foreach (WeakReference<Entity> ent in filteredEntityList)
-                    {
-                        if (ent.TryGetTarget(out Entity e))
-                        {
-                            entList.Add(e);
-                        }
-                    }
-                }
-                else
-                {
-                    entList = entity.Container.Objects;
-                }
+                // Select Range: within the list the entry is shown in (its section of the tree), so a range never
+                // runs into another section; the map's object list has new entries appended at its end
+                IReadOnlyList<Entity> entList = rangeList ?? entity.Container.Objects;
 
+                var i2 = IndexIn(entList, entity);
+
+                // The anchor is the earliest selected entry in the same list
                 var i1 = -1;
 
-                if (entity.GetType() == typeof(MsbEntity))
+                if (i2 != -1)
                 {
-                    i1 = entList.IndexOf(selection.GetFilteredSelection<MsbEntity>()
-                        .FirstOrDefault(fe => fe.Container == entity.Container && fe != entity.Container.RootObject));
-                }
+                    foreach (var selected in selection.GetFilteredSelection<Entity>())
+                    {
+                        if (selected == entity)
+                            continue;
 
-                var i2 = -1;
+                        i1 = IndexIn(entList, selected);
 
-                if (entity.GetType() == typeof(MsbEntity))
-                {
-                    i2 = entList.IndexOf((MsbEntity)entity);
+                        if (i1 != -1)
+                            break;
+                    }
                 }
 
                 if (i1 != -1 && i2 != -1)
@@ -119,6 +109,17 @@ public static class MsbUtils
                 selection.AddSelection(entity);
             }
         }
+    }
+
+    private static int IndexIn(IReadOnlyList<Entity> list, Entity entity)
+    {
+        for (var i = 0; i < list.Count; i++)
+        {
+            if (list[i] == entity)
+                return i;
+        }
+
+        return -1;
     }
 
     /// <summary>
