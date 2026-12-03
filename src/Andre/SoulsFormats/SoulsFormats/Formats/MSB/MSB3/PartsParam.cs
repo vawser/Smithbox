@@ -198,7 +198,7 @@ namespace SoulsFormats
             /// <summary>
             /// A bitmask that determines which ceremonies the part appears in.
             /// </summary>
-            public uint MapStudioLayer { get; set; }
+            public uint MapStudioLayer { get; set; } = 0xFFFFFFFF;
 
             /// <summary>
             /// Unknown.

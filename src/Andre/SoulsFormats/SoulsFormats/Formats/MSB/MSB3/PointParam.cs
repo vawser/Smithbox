@@ -312,7 +312,7 @@ namespace SoulsFormats
             /// <summary>
             /// Controls whether the event is present in different ceremonies. Maybe only used for Messages?
             /// </summary>
-            public uint MapStudioLayer { get; set; }
+            public uint MapStudioLayer { get; set; } = 0xFFFFFFFF;
 
             /// <summary>
             /// Center of the region.

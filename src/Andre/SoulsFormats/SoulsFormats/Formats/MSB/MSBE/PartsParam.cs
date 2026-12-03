@@ -204,7 +204,7 @@ namespace SoulsFormats
             /// <summary>
             /// Very speculative
             /// </summary>
-            public uint MapStudioLayer { get; set; }
+            public uint MapStudioLayer { get; set; } = 0xFFFFFFFF;
 
             /// <summary>
             /// Identifies the part in event scripts.
