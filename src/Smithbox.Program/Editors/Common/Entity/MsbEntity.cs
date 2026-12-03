@@ -62,8 +62,16 @@ public class MsbEntity : Entity
         Type != MsbEntityType.DS2Event &&
         Type != MsbEntityType.MapLimitArea;
 
+    // Follows the containing map, so an object duplicated, pasted or moved into another map is found in that map
+    // (a clone starts with its source's container and is re-parented by AddChild). The stored ID is only a fallback.
+    private string _mapID;
+
     [XmlIgnore]
-    public string MapID { get; set; }
+    public string MapID
+    {
+        get => Container?.Name ?? _mapID;
+        set => _mapID = value;
+    }
 
     // Regions drawn as wireframes (and DS2's event locations, drawn as boxes) become icons while unselected
     public override bool ShowAsIcon =>
