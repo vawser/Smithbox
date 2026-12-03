@@ -37,6 +37,7 @@ public sealed class TextureViewerSettings : ICfgSection
     public bool TextureViewer_File_List_Display_Part_Aliases = true;
 
     public bool TextureViewer_File_List_Display_Particle_Aliases = true;
+    public bool TextureViewer_File_List_Truncate_Aliases = false;
 
     // TextureViewerImport_
     // Texture Import: 0 = keep the replaced texture's format, otherwise the DXGI format to write

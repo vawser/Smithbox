@@ -31,9 +31,11 @@ public sealed class HavokEditorSettings : ICfgSection
 
     public bool HavokEditor_BinderList_Display_Full_Path = false;
     public bool HavokEditor_BinderList_Display_Aliases = true;
+    public bool HavokEditor_BinderList_Truncate_Aliases = false;
 
     public bool HavokEditor_FileList_Display_Full_Path = false;
     public bool HavokEditor_FileList_Display_Aliases = true;
+    public bool HavokEditor_FileList_Truncate_Aliases = false;
     public int HavokEditor_FileList_Collision_Type_Filter = 0;
 
     public bool HavokEditor_EntryList_Display_Aliases = true;

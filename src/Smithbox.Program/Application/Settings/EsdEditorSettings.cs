@@ -36,6 +36,8 @@ public sealed class EsdEditorSettings : ICfgSection
     public bool EsdEditor_Machine_List_Display_Call_Count = true;
     public bool EsdEditor_File_List_Display_Aliases = true;
     public bool EsdEditor_Machine_List_Display_Aliases = true;
+    public bool EsdEditor_File_List_Truncate_Aliases = false;
+    public bool EsdEditor_Machine_List_Truncate_Aliases = false;
     public bool EsdEditor_Properties_Display_Bytecode = true;
 
     // ESD Merge (Tools window > Data): the source kind (EsdMergeSourceType), how conflicts start

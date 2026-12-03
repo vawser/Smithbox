@@ -32,6 +32,8 @@ public sealed class LuaEditorSettings : ICfgSection
     public bool LuaEditor_Readable_Names = true;
     public bool LuaEditor_Show_Line_Numbers = true;
     public bool LuaEditor_File_List_Display_Users = true;
+    public bool LuaEditor_File_List_Display_Aliases = true;
+    public bool LuaEditor_File_List_Truncate_Aliases = false;
 
     // The AI simulation's TAE playback: the effects and bullets its events spawn, and whether every event is logged
     public bool LuaEditor_TimeAct_Effects = true;

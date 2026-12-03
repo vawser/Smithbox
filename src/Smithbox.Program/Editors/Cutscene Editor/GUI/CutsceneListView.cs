@@ -154,6 +154,12 @@ public class CutsceneListView
 
         ImGui.Separator();
 
+        EditorQuickBar.AliasToggles("cutsceneList",
+            ref CFG.Current.CutsceneEditor.CutsceneEditor_List_Display_Aliases,
+            ref CFG.Current.CutsceneEditor.CutsceneEditor_List_Truncate_Aliases);
+
+        ImGui.Separator();
+
         if (ImGui.BeginMenu($"{LOC.Get("CUTSCENE_List_Map")}##cutsceneListCogMap"))
         {
             Editor.ViewportControls.MapItems();
@@ -266,11 +272,9 @@ public class CutsceneListView
 
                 Markers(file);
 
-                if (alias != null)
-                {
-                    ImGui.SameLine();
-                    ImGui.TextColored(UI.Current.ImGui_AliasName_Text, alias);
-                }
+                GUI.DisplaySectionAlias(alias,
+                    CFG.Current.CutsceneEditor.CutsceneEditor_List_Display_Aliases,
+                    CFG.Current.CutsceneEditor.CutsceneEditor_List_Truncate_Aliases);
             }
         }
 

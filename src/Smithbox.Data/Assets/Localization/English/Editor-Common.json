@@ -515,6 +515,22 @@
     {
       "Key": "EDITOR_Vanilla_NoVanilla_TT",
       "Text": "The game's data has no copy of this to compare with."
+    },
+    {
+      "Key": "EDITOR_Alias_Display",
+      "Text": "Show Aliases"
+    },
+    {
+      "Key": "EDITOR_Alias_Display_TT",
+      "Text": "Show each entry's alias after its name in this list."
+    },
+    {
+      "Key": "EDITOR_Alias_Truncate",
+      "Text": "Truncate Aliases"
+    },
+    {
+      "Key": "EDITOR_Alias_Truncate_TT",
+      "Text": "Cut long aliases short at the edge of the window. Hover a shortened alias to see all of it."
     }
   ]
 }

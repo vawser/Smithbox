@@ -101,9 +101,17 @@ public class TimeActSelectionWindow
         AnimationQuickBar.Checkbox("TAE_Editor_Options_Vanilla_Markers", "timeActListVanillaMarkers",
             ref CFG.Current.TimeActEditor.TimeActEditor_Display_Vanilla_Markers, "TAE_Editor_Options_Vanilla_Markers_TT");
 
-        // Alias wrapping: the setting the Model Editor's source list uses too
+        // Aliases: shown, cut short at the window's edge, else wrapped (the setting the Model Editor's source list
+        // uses too)
+        EditorQuickBar.AliasToggles("timeActList",
+            ref CFG.Current.TimeActEditor.TimeActEditor_TimeAct_List_Display_Aliases,
+            ref CFG.Current.TimeActEditor.TimeActEditor_TimeAct_List_Truncate_Aliases);
+
+        ImGui.BeginDisabled(!CFG.Current.TimeActEditor.TimeActEditor_TimeAct_List_Display_Aliases
+            || CFG.Current.TimeActEditor.TimeActEditor_TimeAct_List_Truncate_Aliases);
         AnimationQuickBar.Checkbox("TAE_SourceWindow_Wrap_Aliases", "timeActListWrapAliases",
             ref CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor, "TAE_SourceWindow_Wrap_Aliases_TT");
+        ImGui.EndDisabled();
 
         ImGui.Separator();
 
@@ -227,10 +235,10 @@ public class TimeActSelectionWindow
 
                 ContextMenu(source, entry);
 
-                if (alias != "")
-                {
-                    GUI.DisplayAlias(alias, CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor);
-                }
+                GUI.DisplaySectionAlias(alias,
+                    CFG.Current.TimeActEditor.TimeActEditor_TimeAct_List_Display_Aliases,
+                    CFG.Current.TimeActEditor.TimeActEditor_TimeAct_List_Truncate_Aliases,
+                    CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor);
             }
         }
 

@@ -32,6 +32,14 @@ public sealed class SoundEditorSettings : ICfgSection
     public float SoundEditor_Volume = 0.8f;
     public bool SoundEditor_Loop = false;
     public bool SoundEditor_Play_On_Select = false;
+
+    // The alias toggles of the bank, sound and event lists
+    public bool SoundEditor_Bank_List_Display_Aliases = true;
+    public bool SoundEditor_Bank_List_Truncate_Aliases = false;
+    public bool SoundEditor_Entry_List_Display_Aliases = true;
+    public bool SoundEditor_Entry_List_Truncate_Aliases = false;
+    public bool SoundEditor_Event_List_Display_Aliases = true;
+    public bool SoundEditor_Event_List_Truncate_Aliases = false;
     public string SoundEditor_Export_Folder = "";
     public string SoundEditor_Import_Folder = "";
 }

@@ -37,6 +37,8 @@ public sealed class ModelEditorSettings : ICfgSection
     ///------------------------------------------------------------
     // General
     public bool ModelEditor_Containers_IncludeAliasInSearch = true;
+    public bool ModelEditor_Source_List_Display_Aliases = true;
+    public bool ModelEditor_Source_List_Truncate_Aliases = false;
 
     public bool ModelEditor_Files_AutoLoadFirstEntry = true;
 

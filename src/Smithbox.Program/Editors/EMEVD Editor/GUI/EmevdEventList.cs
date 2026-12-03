@@ -57,6 +57,10 @@ public class EmevdEventList
             EditorQuickBar.Checkbox("EMEVD_EventList_Show_Aliases", "emevdEventShowAliases",
                 ref CFG.Current.EmevdEditor.EmevdEditor_Event_List_Display_Aliases, "EMEVD_EventList_Show_Aliases_TT");
 
+            EditorQuickBar.AliasTruncateToggle("emevdEventList",
+                ref CFG.Current.EmevdEditor.EmevdEditor_Event_List_Truncate_Aliases,
+                CFG.Current.EmevdEditor.EmevdEditor_Event_List_Display_Aliases);
+
             ImGui.EndPopup();
         }
 
@@ -176,17 +180,22 @@ public class EmevdEventList
                     ImGui.EndPopup();
                 }
 
-                var name = CFG.Current.EmevdEditor.EmevdEditor_Event_List_Display_Aliases ? DisplayName(file, ev) : "";
-                if (!string.IsNullOrEmpty(name))
-                {
-                    ImGui.SameLine();
-                    ImGui.TextColored(UI.Current.ImGui_AliasName_Text, name);
-                }
+                var display = CFG.Current.EmevdEditor.EmevdEditor_Event_List_Display_Aliases;
+                var name = display ? DisplayName(file, ev) : "";
 
-                if (CFG.Current.EmevdEditor.EmevdEditor_Event_List_Display_Line_Count)
+                // The line count follows the alias, so a truncated alias leaves room for it
+                var info = CFG.Current.EmevdEditor.EmevdEditor_Event_List_Display_Line_Count
+                    ? LOC.Get("EMEVD_EventList_Event_Info", ev.Instructions.Count)
+                    : null;
+
+                GUI.DisplaySectionAlias(name, display,
+                    CFG.Current.EmevdEditor.EmevdEditor_Event_List_Truncate_Aliases,
+                    reserve: GUI.TrailingTextWidth(info));
+
+                if (info != null)
                 {
                     ImGui.SameLine();
-                    ImGui.TextDisabled(LOC.Get("EMEVD_EventList_Event_Info", ev.Instructions.Count));
+                    ImGui.TextDisabled(info);
                 }
             }
         }

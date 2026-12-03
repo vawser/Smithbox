@@ -171,6 +171,13 @@ public class MapListView : IActionEventHandler
 
             ImGui.Separator();
 
+            // Aliases
+            EditorQuickBar.AliasToggles("mapList",
+                ref CFG.Current.MapEditor.MapEditor_Map_List_Display_Map_Aliases,
+                ref CFG.Current.MapEditor.MapEditor_Map_List_Truncate_Aliases);
+
+            ImGui.Separator();
+
             // Map List Filters
             View.MapListFilterTool.DisplayMenuList();
 
@@ -400,18 +407,20 @@ public class MapListView : IActionEventHandler
                 if (saveError != null)
                 {
                     // A failed save (an autosave, which shows no dialog) stays marked until the map saves
-                    GUI.DisplayColoredAlias(displayedName, UI.Current.ImGui_Invalid_Text_Color, CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor);
+                    GUI.DisplaySectionAlias(displayedName, true, CFG.Current.MapEditor.MapEditor_Map_List_Truncate_Aliases,
+                        CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor, UI.Current.ImGui_Invalid_Text_Color);
                     GUI.Tooltip(LOC.Get("MAP_List_Save_Failed_TT", saveError));
                 }
                 else if (loadType == MapListType.Loaded)
                 {
-                    GUI.DisplayColoredAlias(displayedName, UI.Current.ImGui_AliasName_Text, CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor);
+                    GUI.DisplaySectionAlias(displayedName, true, CFG.Current.MapEditor.MapEditor_Map_List_Truncate_Aliases,
+                        CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor, UI.Current.ImGui_AliasName_Text);
                 }
                 else
                 {
-                    GUI.DisplayColoredAlias(displayedName,
-                        VanillaMarkers.Colour(vanillaStatus) ?? UI.Current.ImGui_Default_Text_Color,
-                        CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor);
+                    GUI.DisplaySectionAlias(displayedName, true, CFG.Current.MapEditor.MapEditor_Map_List_Truncate_Aliases,
+                        CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor,
+                        VanillaMarkers.Colour(vanillaStatus) ?? UI.Current.ImGui_Default_Text_Color);
                     VanillaMarkers.Tooltip(vanillaStatus);
                 }
 

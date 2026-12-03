@@ -28,6 +28,8 @@ public sealed class CutsceneEditorSettings : ICfgSection
 {
     // ---- Cutscene Editor
     public bool CutsceneEditor_Look_Through_Camera = true;
+    public bool CutsceneEditor_List_Display_Aliases = true;
+    public bool CutsceneEditor_List_Truncate_Aliases = false;
 
     // The local axes of a cutscene camera bone that it looks and points up along (CutsceneCameraAxis). Forward -Y was
     // found by eye in the app; up +Z is the axis that lines up with world up (0.96 on average over ER s10_00_0020's

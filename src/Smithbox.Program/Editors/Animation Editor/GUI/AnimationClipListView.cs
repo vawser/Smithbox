@@ -118,7 +118,10 @@ public class AnimationClipListView
                 if (ContextMenu(clip))
                     deleting = clip;
 
-                GUI.DisplayAlias(AliasOf(character, clip));
+                GUI.DisplaySectionAlias(AliasOf(character, clip),
+                    CFG.Current.Interface.Interface_AnimationEditor_Clips_Display_Aliases,
+                    CFG.Current.Interface.Interface_AnimationEditor_Clips_Truncate_Aliases,
+                    CFG.Current.Interface.Interface_Alias_Wordwrap_General);
             }
         }
 
@@ -176,6 +179,12 @@ public class AnimationClipListView
             {
                 ImGui.Checkbox($"{LOC.Get("ANIM_Clips_Used_Only")}##animationClipsUsedOnlyMenu", ref CFG.Current.Interface.Interface_AnimationEditor_Clips_Used_Only);
                 GUI.Tooltip(usedOnlyTip);
+
+                ImGui.Separator();
+
+                EditorQuickBar.AliasToggles("animationClipList",
+                    ref CFG.Current.Interface.Interface_AnimationEditor_Clips_Display_Aliases,
+                    ref CFG.Current.Interface.Interface_AnimationEditor_Clips_Truncate_Aliases);
 
                 ImGui.EndMenu();
             }

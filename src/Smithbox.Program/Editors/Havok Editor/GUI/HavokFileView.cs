@@ -256,10 +256,10 @@ public partial class HavokFileView
                         DisplayContextMenu(bankDict, View.Selection.BinderFileEntry, filepath, displayName);
                     }
 
-                    if (CFG.Current.HavokEditor.HavokEditor_FileList_Display_Aliases && alias != null)
-                    {
-                        GUI.DisplayAlias(alias);
-                    }
+                    GUI.DisplaySectionAlias(alias,
+                        CFG.Current.HavokEditor.HavokEditor_FileList_Display_Aliases,
+                        CFG.Current.HavokEditor.HavokEditor_FileList_Truncate_Aliases,
+                        CFG.Current.Interface.Interface_Alias_Wordwrap_General);
                 }
             }
 
@@ -388,6 +388,9 @@ public partial class HavokFileView
 
             EditorQuickBar.Checkbox("HAVOK_Cog_Show_Aliases", "fileAliasMenu",
                 ref cfg.HavokEditor_FileList_Display_Aliases, "HAVOK_Cog_Show_Aliases_TT");
+
+            EditorQuickBar.AliasTruncateToggle("havokFileList",
+                ref cfg.HavokEditor_FileList_Truncate_Aliases, cfg.HavokEditor_FileList_Display_Aliases);
 
             ImGui.EndPopup();
         }

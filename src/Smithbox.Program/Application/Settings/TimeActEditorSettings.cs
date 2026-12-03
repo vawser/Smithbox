@@ -70,6 +70,10 @@ public sealed class TimeActEditorSettings : ICfgSection
     public bool TimeActEditor_Display_Effects = true;
     public float TimeActEditor_Event_Marker_Size = 1f;
     public TimeActAliasDisplayMode TimeActEditor_Animation_List_Alias_Display = TimeActAliasDisplayMode.Wrap;
+    public bool TimeActEditor_Source_List_Display_Aliases = true;
+    public bool TimeActEditor_Source_List_Truncate_Aliases = false;
+    public bool TimeActEditor_TimeAct_List_Display_Aliases = true;
+    public bool TimeActEditor_TimeAct_List_Truncate_Aliases = false;
     public TimeActFieldNameMode TimeActEditor_Field_Name_Mode = TimeActFieldNameMode.Annotation;
     public bool TimeActEditor_Hide_Obsolete_Fields = false;
 

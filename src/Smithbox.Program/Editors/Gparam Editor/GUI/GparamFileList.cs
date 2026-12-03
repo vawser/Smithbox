@@ -118,6 +118,10 @@ public class GparamFileList
             ref CFG.Current.GparamEditor.GparamEditor_File_List_Display_Aliases,
             "PREF_GparamEditor_File_List_Display_Aliases_TT");
 
+        EditorQuickBar.AliasTruncateToggle("gparamFileList",
+            ref CFG.Current.GparamEditor.GparamEditor_File_List_Truncate_Aliases,
+            CFG.Current.GparamEditor.GparamEditor_File_List_Display_Aliases);
+
         // GPARAMBND files instead of the loose GPARAMs
         if (Project.Descriptor.ProjectType is ProjectType.BB)
         {
@@ -253,10 +257,10 @@ public class GparamFileList
             }
         }
 
-        if (CFG.Current.GparamEditor.GparamEditor_File_List_Display_Aliases)
-        {
-            GUI.DisplayAlias(alias);
-        }
+        GUI.DisplaySectionAlias(alias,
+            CFG.Current.GparamEditor.GparamEditor_File_List_Display_Aliases,
+            CFG.Current.GparamEditor.GparamEditor_File_List_Truncate_Aliases,
+            CFG.Current.Interface.Interface_Alias_Wordwrap_General);
 
         ImGui.EndGroup();
 

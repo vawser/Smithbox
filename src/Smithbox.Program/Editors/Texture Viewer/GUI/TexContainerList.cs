@@ -243,7 +243,9 @@ public class TexContainerList
                     if (ImGui.IsItemVisible())
                     {
                         var alias = AliasHelper.GetTextureContainerAliasName(Project, entry.Key.Filename, displayCategory);
-                        GUI.DisplayAlias(alias);
+                        GUI.DisplaySectionAlias(alias, true,
+                            CFG.Current.TextureViewer.TextureViewer_File_List_Truncate_Aliases,
+                            CFG.Current.Interface.Interface_Alias_Wordwrap_General);
                     }
 
                     ImGui.EndGroup();
@@ -393,6 +395,11 @@ public class TexContainerList
 
             EditorQuickBar.Checkbox("TEXVIEW_Cog_Container_Aliases_Parts", "texContainerCogPartAliases",
                 ref CFG.Current.TextureViewer.TextureViewer_File_List_Display_Part_Aliases, "TEXVIEW_Cog_Container_Aliases_Parts_TT");
+
+            ImGui.Separator();
+
+            EditorQuickBar.AliasTruncateToggle("texContainerList",
+                ref CFG.Current.TextureViewer.TextureViewer_File_List_Truncate_Aliases);
 
             ImGui.EndMenu();
         }

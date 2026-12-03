@@ -115,6 +115,10 @@ public class EsdMachineList
             EditorQuickBar.Checkbox("ESD_MachineList_Show_Aliases", "esdMachineShowAliases",
                 ref CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_Aliases, "ESD_MachineList_Show_Aliases_TT");
 
+            EditorQuickBar.AliasTruncateToggle("esdMachineList",
+                ref CFG.Current.EsdEditor.EsdEditor_Machine_List_Truncate_Aliases,
+                CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_Aliases);
+
             ImGui.EndPopup();
         }
 
@@ -189,14 +193,6 @@ public class EsdMachineList
                     ImGui.EndPopup();
                 }
 
-                ImGui.SameLine();
-
-                if (name.Length > 0 && CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_Aliases)
-                {
-                    ImGui.TextColored(UI.Current.ImGui_AliasName_Text, name);
-                    ImGui.SameLine();
-                }
-
                 var calls = CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_Call_Count && Calls.TryGetValue(id, out var n) ? n : 0;
                 var states = CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_State_Count;
                 var info = (states, calls > 0) switch
@@ -206,6 +202,15 @@ public class EsdMachineList
                     (false, true) => LOC.Get("ESD_MachineList_Info_Called_Only", calls),
                     _ => null
                 };
+
+                // The info follows the alias, so a truncated alias leaves room for it
+                GUI.DisplaySectionAlias(name,
+                    CFG.Current.EsdEditor.EsdEditor_Machine_List_Display_Aliases,
+                    CFG.Current.EsdEditor.EsdEditor_Machine_List_Truncate_Aliases,
+                    reserve: GUI.TrailingTextWidth(info));
+
+                ImGui.SameLine();
+
                 if (info != null)
                     ImGui.TextDisabled(info);
                 else

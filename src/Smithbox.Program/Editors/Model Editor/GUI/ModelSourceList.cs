@@ -292,6 +292,12 @@ public class ModelContainerList
                 ImGui.Checkbox($"{LOC.Get("MODEL_Editor_Container_Include_Alias_in_Search")}", ref CFG.Current.ModelEditor.ModelEditor_Containers_IncludeAliasInSearch);
                 GUI.Tooltip($"{LOC.Get("MODEL_Editor_Container_Include_Alias_in_Search_TT")}");
 
+                ImGui.Separator();
+
+                EditorQuickBar.AliasToggles("modelSourceList",
+                    ref CFG.Current.ModelEditor.ModelEditor_Source_List_Display_Aliases,
+                    ref CFG.Current.ModelEditor.ModelEditor_Source_List_Truncate_Aliases);
+
                 ImGui.EndMenu();
             }
 
@@ -425,10 +431,10 @@ public class ModelContainerList
                     _arrowKeyPressed = false;
                 }
 
-                if (alias != "")
-                {
-                    GUI.DisplayAlias(alias, CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor);
-                }
+                GUI.DisplaySectionAlias(alias,
+                    CFG.Current.ModelEditor.ModelEditor_Source_List_Display_Aliases,
+                    CFG.Current.ModelEditor.ModelEditor_Source_List_Truncate_Aliases,
+                    CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor);
 
                 // Context Menu
                 DisplayContextMenu(fileEntry, modelListType);

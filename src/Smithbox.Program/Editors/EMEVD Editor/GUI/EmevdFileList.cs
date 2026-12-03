@@ -48,6 +48,10 @@ public class EmevdFileList
             EditorQuickBar.Checkbox("EMEVD_FileList_Show_Aliases", "emevdFileShowAliases",
                 ref CFG.Current.EmevdEditor.EmevdEditor_File_List_Display_Aliases, "EMEVD_FileList_Show_Aliases_TT");
 
+            EditorQuickBar.AliasTruncateToggle("emevdFileList",
+                ref CFG.Current.EmevdEditor.EmevdEditor_File_List_Truncate_Aliases,
+                CFG.Current.EmevdEditor.EmevdEditor_File_List_Display_Aliases);
+
             ImGui.EndPopup();
         }
 
@@ -150,22 +154,28 @@ public class EmevdFileList
             ScrollToSelection = false;
         }
 
-        if (CFG.Current.EmevdEditor.EmevdEditor_File_List_Display_Aliases && !string.IsNullOrEmpty(alias))
-        {
-            ImGui.SameLine();
-            ImGui.TextColored(UI.Current.ImGui_AliasName_Text, alias);
-        }
+        // What follows the alias on the line, so a truncated alias leaves room for it
+        var trailing = file.LoadError != null
+            ? Icons.ExclamationTriangle
+            : file.IsLoaded && CFG.Current.EmevdEditor.EmevdEditor_File_List_Display_Event_Count
+                ? LOC.Get("EMEVD_FileList_Event_Count", file.Emevd.Events.Count)
+                : null;
+
+        GUI.DisplaySectionAlias(alias,
+            CFG.Current.EmevdEditor.EmevdEditor_File_List_Display_Aliases,
+            CFG.Current.EmevdEditor.EmevdEditor_File_List_Truncate_Aliases,
+            reserve: GUI.TrailingTextWidth(trailing));
 
         if (file.LoadError != null)
         {
             ImGui.SameLine();
-            ImGui.TextColored(UI.Current.ImGui_Warning_Text_Color, Icons.ExclamationTriangle);
+            ImGui.TextColored(UI.Current.ImGui_Warning_Text_Color, trailing);
             GUI.Tooltip(file.LoadError);
         }
-        else if (file.IsLoaded && CFG.Current.EmevdEditor.EmevdEditor_File_List_Display_Event_Count)
+        else if (trailing != null)
         {
             ImGui.SameLine();
-            ImGui.TextDisabled(LOC.Get("EMEVD_FileList_Event_Count", file.Emevd.Events.Count));
+            ImGui.TextDisabled(trailing);
         }
     }
 }

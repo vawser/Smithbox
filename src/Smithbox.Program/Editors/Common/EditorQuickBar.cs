@@ -74,6 +74,28 @@ public static class EditorQuickBar
         return changed;
     }
 
+    /// <summary>
+    /// The two alias toggles of a list section's cog menu: show the aliases, and cut them short at the window's edge.
+    /// Drawn by <see cref="GUI.DisplaySectionAlias"/>.
+    /// </summary>
+    public static void AliasToggles(string id, ref bool display, ref bool truncate)
+    {
+        Checkbox("EDITOR_Alias_Display", $"{id}AliasDisplay", ref display, "EDITOR_Alias_Display_TT");
+
+        AliasTruncateToggle(id, ref truncate, display);
+    }
+
+    /// <summary>
+    /// The toggle that cuts a section's aliases short at the window's edge, for a section whose cog menu already has its
+    /// own toggle for showing them: greyed out while they are hidden
+    /// </summary>
+    public static void AliasTruncateToggle(string id, ref bool truncate, bool enabled = true)
+    {
+        ImGui.BeginDisabled(!enabled);
+        Checkbox("EDITOR_Alias_Truncate", $"{id}AliasTruncate", ref truncate, "EDITOR_Alias_Truncate_TT");
+        ImGui.EndDisabled();
+    }
+
     /// <summary>A menu item with its tooltip; true when it was clicked</summary>
     public static bool MenuItem(string labelKey, string id, string? tooltip = null, bool enabled = true, string shortcut = "")
     {

@@ -130,9 +130,10 @@ public class SoundEventList
 
         // Alias
         ImGui.TableNextColumn();
-        var alias = ev.Alias;
-        if (!string.IsNullOrEmpty(alias))
-            ImGui.TextColored(UI.Current.ImGui_AliasName_Text, alias);
+        GUI.DisplaySectionAlias(ev.Alias,
+            CFG.Current.SoundEditor.SoundEditor_Event_List_Display_Aliases,
+            CFG.Current.SoundEditor.SoundEditor_Event_List_Truncate_Aliases,
+            sameLine: false);
 
         // Actions
         ImGui.TableNextColumn();
@@ -216,6 +217,10 @@ public class SoundEventList
 
         EditorQuickBar.Checkbox("SOUND_Events_Play_Only", "soundEventCogPlayOnly",
             ref PlayOnly, "SOUND_Events_Play_Only_TT");
+
+        EditorQuickBar.AliasToggles("soundEventList",
+            ref CFG.Current.SoundEditor.SoundEditor_Event_List_Display_Aliases,
+            ref CFG.Current.SoundEditor.SoundEditor_Event_List_Truncate_Aliases);
 
         ImGui.EndPopup();
     }

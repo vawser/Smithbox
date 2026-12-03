@@ -192,7 +192,7 @@ public class TimeActAnimationSelectionWindow
                 ImGui.SameLine();
 
                 var available = ImGui.GetContentRegionAvail().X;
-                var text = TruncateToWidth(alias, available);
+                var text = GUI.TruncateToWidth(alias, available);
 
                 ImGui.TextColored(UI.Current.ImGui_AliasName_Text, text);
 
@@ -203,34 +203,6 @@ public class TimeActAnimationSelectionWindow
                 }
                 break;
         }
-    }
-
-    /// <summary>
-    /// Cuts the text short with an ellipsis so it fits the width, finding the longest start that does
-    /// </summary>
-    private static string TruncateToWidth(string text, float width)
-    {
-        if (ImGui.CalcTextSize(text).X <= width)
-            return text;
-
-        const string ellipsis = "...";
-
-        if (ImGui.CalcTextSize(ellipsis).X > width)
-            return "";
-
-        int low = 0, high = text.Length;
-
-        while (low < high)
-        {
-            var mid = (low + high + 1) / 2;
-
-            if (ImGui.CalcTextSize(text[..mid].TrimEnd() + ellipsis).X <= width)
-                low = mid;
-            else
-                high = mid - 1;
-        }
-
-        return text[..low].TrimEnd() + ellipsis;
     }
 
     public void DisplayAnimationList()

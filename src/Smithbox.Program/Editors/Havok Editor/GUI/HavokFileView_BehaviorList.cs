@@ -165,7 +165,7 @@ public partial class HavokFileView
         if (RowsAliases && !string.IsNullOrEmpty(row.Alias))
         {
             // Not wrapped: a wrapped alias would make the row taller than the clipper expects
-            GUI.DisplayAlias(row.Alias, false);
+            GUI.DisplaySectionAlias(row.Alias, true, CFG.Current.BehaviorEditor.BehaviorEditor_FileList_Truncate_Aliases);
         }
     }
 
@@ -328,6 +328,9 @@ public partial class HavokFileView
 
             EditorQuickBar.Checkbox("HAVOK_Cog_Aliases", "behaviorFileAliasMenu",
                 ref cfg.BehaviorEditor_FileList_Display_Aliases, "HAVOK_Cog_Aliases_TT");
+
+            EditorQuickBar.AliasTruncateToggle("havokBehaviorFileList",
+                ref cfg.BehaviorEditor_FileList_Truncate_Aliases, cfg.BehaviorEditor_FileList_Display_Aliases);
 
             EditorQuickBar.Checkbox("BHV_Havok_Cog_Support_Files", "behaviorFileSupportMenu",
                 ref cfg.BehaviorEditor_FileList_Show_Support_Files, "BHV_Havok_Cog_Support_Files_TT");

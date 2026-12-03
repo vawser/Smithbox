@@ -642,6 +642,79 @@ public static class GUI
         }
     }
 
+    /// <summary>
+    /// Shows an alias as a list section's two alias toggles have it: nothing when display is off; cut short with an
+    /// ellipsis at the window's edge when truncate is on (the whole alias shown on hover); else in full, wrapped onto
+    /// more lines when wrap is on. Drawn on the same line as the last item unless sameLine is off. reserve keeps that
+    /// much width free for what is drawn after the alias on the same line.
+    /// </summary>
+    public static void DisplaySectionAlias(string alias, bool display, bool truncate, bool wrap = false,
+        Vector4? color = null, bool sameLine = true, float reserve = 0)
+    {
+        if (!display || string.IsNullOrEmpty(alias))
+            return;
+
+        var textColor = color ?? UI.Current.ImGui_AliasName_Text;
+
+        if (sameLine)
+            ImGui.SameLine();
+
+        if (truncate)
+        {
+            var text = TruncateToWidth(alias, ImGui.GetContentRegionAvail().X - reserve);
+
+            ImGui.TextColored(textColor, text);
+
+            if (text.Length != alias.Length)
+                Tooltip(alias);
+        }
+        else if (wrap)
+        {
+            ImGui.PushTextWrapPos();
+            ImGui.TextColored(textColor, alias);
+            ImGui.PopTextWrapPos();
+        }
+        else
+        {
+            ImGui.TextColored(textColor, alias);
+        }
+    }
+
+    /// <summary>
+    /// The width a text drawn after an alias on the same line takes, with the gap before it: the reserve to pass to
+    /// <see cref="DisplaySectionAlias"/>
+    /// </summary>
+    public static float TrailingTextWidth(string text) =>
+        string.IsNullOrEmpty(text) ? 0 : ImGui.CalcTextSize(text).X + ImGui.GetStyle().ItemSpacing.X;
+
+    /// <summary>
+    /// Cuts the text short with an ellipsis so it fits the width, finding the longest start that does
+    /// </summary>
+    public static string TruncateToWidth(string text, float width)
+    {
+        if (ImGui.CalcTextSize(text).X <= width)
+            return text;
+
+        const string ellipsis = "...";
+
+        if (ImGui.CalcTextSize(ellipsis).X > width)
+            return "";
+
+        int low = 0, high = text.Length;
+
+        while (low < high)
+        {
+            var mid = (low + high + 1) / 2;
+
+            if (ImGui.CalcTextSize(text[..mid].TrimEnd() + ellipsis).X <= width)
+                low = mid;
+            else
+                high = mid - 1;
+        }
+
+        return text[..low].TrimEnd() + ellipsis;
+    }
+
     public static void DisplayColoredAlias(string aliasName, Vector4 color)
     {
         if (aliasName != "")

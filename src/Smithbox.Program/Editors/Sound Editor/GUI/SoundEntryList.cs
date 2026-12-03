@@ -200,9 +200,10 @@ public class SoundEntryList
 
         // Alias (the project's Sounds alias for the sound ID in the name)
         ImGui.TableNextColumn();
-        var alias = e.Alias;
-        if (!string.IsNullOrEmpty(alias))
-            ImGui.TextColored(UI.Current.ImGui_AliasName_Text, alias);
+        GUI.DisplaySectionAlias(e.Alias,
+            CFG.Current.SoundEditor.SoundEditor_Entry_List_Display_Aliases,
+            CFG.Current.SoundEditor.SoundEditor_Entry_List_Truncate_Aliases,
+            sameLine: false);
 
         // Length
         ImGui.TableNextColumn();
@@ -347,6 +348,10 @@ public class SoundEntryList
 
         EditorQuickBar.Checkbox("SOUND_View_Toggle_Play_On_Select", "soundEntryCogPlayOnSelect",
             ref CFG.Current.SoundEditor.SoundEditor_Play_On_Select, "SOUND_View_Toggle_Play_On_Select_TT");
+
+        EditorQuickBar.AliasToggles("soundEntryList",
+            ref CFG.Current.SoundEditor.SoundEditor_Entry_List_Display_Aliases,
+            ref CFG.Current.SoundEditor.SoundEditor_Entry_List_Truncate_Aliases);
 
         ImGui.EndPopup();
     }

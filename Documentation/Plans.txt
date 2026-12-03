@@ -56,6 +56,7 @@
 # Model Editor TODO
 #----------------------------------------------------
 - Model Editor: Proper model creation workflow
+    - Combo-box selector: Model Editor (current), Model Designer (BSP-style editor, like COD4)
 - GXItem support
 - Character Scale: add support for DES, DS1R
 

@@ -33,6 +33,7 @@ public sealed class GparamEditorSettings : ICfgSection
 
     public bool GparamEditor_File_List_Display_BB_BND_Files = true;
     public bool GparamEditor_File_List_Display_Aliases = true;
+    public bool GparamEditor_File_List_Truncate_Aliases = false;
 
     public bool GparamEditor_Group_List_Display_Descriptions = true;
     public bool GparamEditor_Group_List_Display_Empty_Group = true;

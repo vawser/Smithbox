@@ -57,14 +57,39 @@ public class EsdFileList
         ImGui.Separator();
     }
 
-    /// <summary>An alias after a list item's name, in the alias colour</summary>
-    private static void AliasText(string alias)
+    /// <summary>
+    /// An alias after a list item's name, in the alias colour, as the cog menu's alias toggles have it. reserve is the
+    /// width of what follows it on the line, so a truncated alias leaves room for it.
+    /// </summary>
+    private static void AliasText(string alias, float reserve = 0)
     {
-        if (!CFG.Current.EsdEditor.EsdEditor_File_List_Display_Aliases || string.IsNullOrEmpty(alias))
-            return;
+        GUI.DisplaySectionAlias(alias,
+            CFG.Current.EsdEditor.EsdEditor_File_List_Display_Aliases,
+            CFG.Current.EsdEditor.EsdEditor_File_List_Truncate_Aliases,
+            reserve: reserve);
+    }
 
-        ImGui.SameLine();
-        ImGui.TextColored(UI.Current.ImGui_AliasName_Text, alias);
+    /// <summary>The width the markers after a container's alias take (see Markers)</summary>
+    private static float MarkersWidth(EsdContainer container, EsdFileWrapper file)
+    {
+        string text = null;
+
+        if (container.LoadError != null || file?.LoadError != null)
+            text = Icons.ExclamationTriangle;
+        else if (CFG.Current.EsdEditor.EsdEditor_File_List_Display_Counts)
+        {
+            if (container.IsLoaded && container.IsBinder)
+                text = LOC.Get("ESD_FileList_Esd_Count", container.Files.Count);
+            else if (file?.Esd != null)
+                text = LOC.Get("ESD_FileList_Machine_Count", file.Esd.StateGroups.Count);
+        }
+
+        var width = GUI.TrailingTextWidth(text);
+
+        if (container.PendingRevert)
+            width += GUI.TrailingTextWidth(Icons.Undo);
+
+        return width;
     }
 
     public void Draw()
@@ -134,6 +159,10 @@ public class EsdFileList
 
             EditorQuickBar.Checkbox("ESD_FileList_Show_Aliases", "esdFileShowAliases",
                 ref CFG.Current.EsdEditor.EsdEditor_File_List_Display_Aliases, "ESD_FileList_Show_Aliases_TT");
+
+            EditorQuickBar.AliasTruncateToggle("esdFileList",
+                ref CFG.Current.EsdEditor.EsdEditor_File_List_Truncate_Aliases,
+                CFG.Current.EsdEditor.EsdEditor_File_List_Display_Aliases);
 
             ImGui.EndPopup();
         }
@@ -425,7 +454,7 @@ public class EsdFileList
             }
 
             Scroll(selected);
-            AliasText(Aliases?.ContainerAlias(container));
+            AliasText(Aliases?.ContainerAlias(container), MarkersWidth(container, file));
             Markers(container, file);
             return;
         }
@@ -455,7 +484,7 @@ public class EsdFileList
         }
 
         Scroll(selection.SelectedContainer == container && selection.SelectedFile == null);
-        AliasText(Aliases?.ContainerAlias(container));
+        AliasText(Aliases?.ContainerAlias(container), MarkersWidth(container, null));
         Markers(container, null);
 
         if (!open)
@@ -486,7 +515,11 @@ public class EsdFileList
                 }
 
                 Scroll(selected);
-                AliasText(Aliases?.FileAlias(file));
+                AliasText(Aliases?.FileAlias(file), GUI.TrailingTextWidth(file.LoadError != null
+                    ? Icons.ExclamationTriangle
+                    : CFG.Current.EsdEditor.EsdEditor_File_List_Display_Counts
+                        ? LOC.Get("ESD_FileList_Machine_Count", file.Esd.StateGroups.Count)
+                        : null));
 
                 if (file.LoadError != null)
                 {

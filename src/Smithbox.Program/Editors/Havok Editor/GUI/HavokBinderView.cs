@@ -197,7 +197,7 @@ public class HavokBinderView
                     && View.Selection.BinderAliasCache.TryGetValue(entry.Filename, out var alias))
                 {
                     // Not wrapped: a wrapped alias would make the row taller than the clipper expects
-                    GUI.DisplayAlias(alias, false);
+                    GUI.DisplaySectionAlias(alias, true, CFG.Current.HavokEditor.HavokEditor_BinderList_Truncate_Aliases);
                 }
             }
         }
@@ -237,6 +237,9 @@ public class HavokBinderView
 
             EditorQuickBar.Checkbox("HAVOK_Cog_Show_Aliases", "binderAliasMenu",
                 ref cfg.HavokEditor_BinderList_Display_Aliases, "HAVOK_Cog_Show_Aliases_TT");
+
+            EditorQuickBar.AliasTruncateToggle("havokBinderList",
+                ref cfg.HavokEditor_BinderList_Truncate_Aliases, cfg.HavokEditor_BinderList_Display_Aliases);
 
             // Which map collision binders are listed: all, or one type (l / h / f)
             if (View.Selection.CategoryMode is HavokCategoryMode.Map_Collision)

@@ -208,6 +208,10 @@ public partial class FxEffectList
         EditorQuickBar.Checkbox("FX_Cog_Show_Aliases", "fxCogShowAliases",
             ref CFG.Current.FxEditor.FxEditor_EffectList_Display_Aliases, "FX_Cog_Show_Aliases_TT");
 
+        EditorQuickBar.AliasTruncateToggle("fxEffectList",
+            ref CFG.Current.FxEditor.FxEditor_EffectList_Truncate_Aliases,
+            CFG.Current.FxEditor.FxEditor_EffectList_Display_Aliases);
+
         EditorQuickBar.Checkbox("FX_Cog_Group_By_Binder", "fxCogGroupByBinder",
             ref CFG.Current.FxEditor.FxEditor_EffectList_Group_By_Binder, "FX_Cog_Group_By_Binder_TT");
 
@@ -484,10 +488,10 @@ public partial class FxEffectList
                 ImGui.SetScrollHereY(0.5f);
         }
 
-        if (CFG.Current.FxEditor.FxEditor_EffectList_Display_Aliases && !string.IsNullOrEmpty(entry.Alias))
-        {
-            GUI.DisplayAlias(entry.Alias);
-        }
+        GUI.DisplaySectionAlias(entry.Alias,
+            CFG.Current.FxEditor.FxEditor_EffectList_Display_Aliases,
+            CFG.Current.FxEditor.FxEditor_EffectList_Truncate_Aliases,
+            CFG.Current.Interface.Interface_Alias_Wordwrap_General);
 
         if (ImGui.BeginPopupContextItem($"##fxEffectContext_{entry.Id}"))
         {

@@ -36,8 +36,10 @@ public sealed class EmevdEditorSettings : ICfgSection
     public bool EmevdEditor_Allow_Unmodified_Save = false;
     public bool EmevdEditor_Allow_Automatic_Save = true;
     public bool EmevdEditor_File_List_Display_Aliases = true;
+    public bool EmevdEditor_File_List_Truncate_Aliases = false;
     public bool EmevdEditor_File_List_Display_Event_Count = true;
     public bool EmevdEditor_Event_List_Display_Aliases = true;
+    public bool EmevdEditor_Event_List_Truncate_Aliases = false;
     public bool EmevdEditor_Event_List_Display_Line_Count = true;
     public bool EmevdEditor_Properties_Display_Type_Column = true;
 

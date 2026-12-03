@@ -83,6 +83,12 @@ public class AnimationCharacterListView
                 GoToOpen();
             GUI.Tooltip(LOC.Get("ANIM_Characters_Go_To_Open_TT"));
 
+            ImGui.Separator();
+
+            EditorQuickBar.AliasToggles("animationModelList",
+                ref CFG.Current.Interface.Interface_AnimationEditor_Characters_Display_Aliases,
+                ref CFG.Current.Interface.Interface_AnimationEditor_Characters_Truncate_Aliases);
+
             ImGui.EndPopup();
         }
 
@@ -172,7 +178,10 @@ public class AnimationCharacterListView
                 ScrollToOpen = false;
             }
 
-            GUI.DisplayAlias(alias);
+            GUI.DisplaySectionAlias(alias,
+                CFG.Current.Interface.Interface_AnimationEditor_Characters_Display_Aliases,
+                CFG.Current.Interface.Interface_AnimationEditor_Characters_Truncate_Aliases,
+                CFG.Current.Interface.Interface_Alias_Wordwrap_General);
         }
 
         ImGui.EndChild();

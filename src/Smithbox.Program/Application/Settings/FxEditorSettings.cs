@@ -30,6 +30,7 @@ public sealed class FxEditorSettings : ICfgSection
 
     // Effect List
     public bool FxEditor_EffectList_Display_Aliases = true;
+    public bool FxEditor_EffectList_Truncate_Aliases = false;
     public bool FxEditor_EffectList_Group_By_Binder = false;
 
     // Action Inspector

@@ -97,9 +97,17 @@ public class TimeActSourceWindow
 
         ImGui.Separator();
 
-        // Alias wrapping: the setting the Model Editor's source list uses too
+        // Aliases: shown, cut short at the window's edge, else wrapped (the setting the Model Editor's source list
+        // uses too)
+        EditorQuickBar.AliasToggles("timeActSourceList",
+            ref CFG.Current.TimeActEditor.TimeActEditor_Source_List_Display_Aliases,
+            ref CFG.Current.TimeActEditor.TimeActEditor_Source_List_Truncate_Aliases);
+
+        ImGui.BeginDisabled(!CFG.Current.TimeActEditor.TimeActEditor_Source_List_Display_Aliases
+            || CFG.Current.TimeActEditor.TimeActEditor_Source_List_Truncate_Aliases);
         AnimationQuickBar.Checkbox("TAE_SourceWindow_Wrap_Aliases", "timeActSourceWrapAliases",
             ref CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor, "TAE_SourceWindow_Wrap_Aliases_TT");
+        ImGui.EndDisabled();
 
         ImGui.EndPopup();
     }
@@ -272,10 +280,10 @@ public class TimeActSourceWindow
                     _arrowKeyPressed = false;
                 }
 
-                if (alias != "")
-                {
-                    GUI.DisplayAlias(alias, CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor);
-                }
+                GUI.DisplaySectionAlias(alias,
+                    CFG.Current.TimeActEditor.TimeActEditor_Source_List_Display_Aliases,
+                    CFG.Current.TimeActEditor.TimeActEditor_Source_List_Truncate_Aliases,
+                    CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor);
             }
         }
 

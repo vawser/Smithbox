@@ -45,6 +45,7 @@ public sealed class BehaviorEditorSettings : ICfgSection
     // Havok behaviors: the file list of every behbnd's files
     public bool BehaviorEditor_FileList_Display_Full_Path = false;
     public bool BehaviorEditor_FileList_Display_Aliases = true;
+    public bool BehaviorEditor_FileList_Truncate_Aliases = false;
     public bool BehaviorEditor_FileList_Show_Support_Files = false;
 
     public bool BehaviorEditor_Viewport_Auto_Load_Character = true;

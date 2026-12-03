@@ -82,6 +82,10 @@ public class LuaFileList
         // Direct toggles
         EditorQuickBar.Checkbox("LUA_View_Users", "luaFileListUsers", ref CFG.Current.LuaEditor.LuaEditor_File_List_Display_Users, "LUA_View_Users_TT");
 
+        EditorQuickBar.AliasToggles("luaFileList",
+            ref CFG.Current.LuaEditor.LuaEditor_File_List_Display_Aliases,
+            ref CFG.Current.LuaEditor.LuaEditor_File_List_Truncate_Aliases);
+
         ImGui.EndPopup();
     }
 
@@ -147,7 +151,10 @@ public class LuaFileList
         // A binder of one goal shows its character and users on its own row; a map's binder on each script's
         if (!container.HoldsManyGoals)
         {
-            var hasCharacter = CharacterText(container.CharacterId);
+            var reserve = GUI.TrailingTextWidth(UsersLabel(container.GoalId))
+                + GUI.TrailingTextWidth(container.LoadError != null ? Icons.ExclamationTriangle : null);
+
+            var hasCharacter = CharacterText(container.CharacterId, reserve);
             UsersText(container.GoalId, hasCharacter);
         }
 
@@ -186,7 +193,7 @@ public class LuaFileList
 
                 if (container.HoldsManyGoals)
                 {
-                    var hasCharacter = CharacterText(script.CharacterId);
+                    var hasCharacter = CharacterText(script.CharacterId, GUI.TrailingTextWidth(UsersLabel(script.GoalId)));
                     UsersText(script.GoalId, hasCharacter);
                 }
             }
@@ -204,8 +211,11 @@ public class LuaFileList
         return alias;
     }
 
-    /// <summary>A battle goal's character (from its goal ID) and its alias, after its name; true if one was shown</summary>
-    private bool CharacterText(string chr)
+    /// <summary>
+    /// A battle goal's character (from its goal ID) and its alias, after its name; true if an alias was shown. reserve
+    /// is the width of what follows on the line, so a truncated alias leaves room for it.
+    /// </summary>
+    private bool CharacterText(string chr, float reserve)
     {
         if (chr == null)
             return false;
@@ -214,10 +224,31 @@ public class LuaFileList
         ImGui.SameLine();
         ImGui.TextDisabled(chr);
         GUI.Tooltip(LOC.Get("LUA_FileList_Character_TT", chr));
-        if (alias.Length == 0)
+        if (alias.Length == 0 || !CFG.Current.LuaEditor.LuaEditor_File_List_Display_Aliases)
             return false;
-        GUI.DisplayAlias(alias, CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor);
+        GUI.DisplaySectionAlias(alias, true,
+            CFG.Current.LuaEditor.LuaEditor_File_List_Truncate_Aliases,
+            CFG.Current.Interface.Interface_Alias_Wordwrap_Model_Editor,
+            reserve: reserve);
         return true;
+    }
+
+    /// <summary>The text UsersText shows for the goal ID, or null when it shows none</summary>
+    private string UsersLabel(int? goalId)
+    {
+        if (!CFG.Current.LuaEditor.LuaEditor_File_List_Display_Users || goalId is not { } id)
+            return null;
+
+        var users = Editor.Project.Handler.LuaData?.UsersOf(id);
+        if (users == null || users.Count == 0)
+            return null;
+
+        var first = users.FirstOrDefault(u => !string.IsNullOrEmpty(u.Name));
+        var text = first.Name ?? users[0].Id.ToString();
+        if (users.Count > 1)
+            text += $" (+{users.Count - 1})";
+
+        return text;
     }
 
     /// <summary>

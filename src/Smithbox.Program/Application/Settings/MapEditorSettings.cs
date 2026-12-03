@@ -37,6 +37,7 @@ public sealed class MapEditorSettings : ICfgSection
     public float MapEditor_Display_Contents_Percentage = 0.75f;
 
     public bool MapEditor_Map_List_Display_Map_Aliases = true;
+    public bool MapEditor_Map_List_Truncate_Aliases = false;
     public bool MapEditor_Map_List_Enable_Load_on_Double_Click = false;
 
     public bool MapEditor_Map_List_Display_Chalice_Dungeons = true;
@@ -65,6 +66,7 @@ public sealed class MapEditorSettings : ICfgSection
     public bool MapEditor_Map_Contents_Display_Asset_Aliases = true;
     public bool MapEditor_Map_Contents_Display_Map_Piece_Aliases = true;
     public bool MapEditor_Map_Contents_Display_Treasure_Aliases = true;
+    public bool MapEditor_Map_Contents_Truncate_Aliases = false;
 
     public bool MapEditor_DisplayGroups_Show_Unused = false;
 

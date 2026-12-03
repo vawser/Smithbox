@@ -349,6 +349,12 @@ public class MapContentView
             {
                 DisplayNameOptions();
 
+                // Aliases are shown by the name display types above; Internal alone hides them
+                ImGui.Separator();
+
+                EditorQuickBar.AliasTruncateToggle("mapContents",
+                    ref CFG.Current.MapEditor.MapEditor_Map_Contents_Truncate_Aliases);
+
                 ImGui.EndMenu();
             }
 
@@ -417,6 +423,13 @@ public class MapContentView
                 entry.EditorVisible = state;
             }
         }
+    }
+
+    /// <summary>A map object's alias after its name, cut short at the window's edge if the Name Display menu says so</summary>
+    private static void EntityAlias(string alias)
+    {
+        GUI.DisplaySectionAlias(alias, true, CFG.Current.MapEditor.MapEditor_Map_Contents_Truncate_Aliases,
+            CFG.Current.Interface.Interface_Alias_Wordwrap_General);
     }
 
     private void DisplayNameOptions()
@@ -542,7 +555,8 @@ public class MapContentView
             nodeopen = ImGui.TreeNodeEx(treeNodeName, treeflags, treeNodeNameFormat);
 
             var mapName = AliasHelper.GetMapNameAlias(View.Project, map.Name);
-            GUI.DisplayAlias(mapName, CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor);
+            GUI.DisplaySectionAlias(mapName, true, CFG.Current.MapEditor.MapEditor_Map_Contents_Truncate_Aliases,
+                CFG.Current.Interface.Interface_Alias_Wordwrap_Map_Editor);
         }
 
         ImGui.EndGroup();
@@ -1261,7 +1275,7 @@ public class MapContentView
 
                     if (ImGui.IsItemVisible())
                     {
-                        GUI.DisplayAlias(fmgName);
+                        EntityAlias(fmgName);
                     }
                     break;
 
@@ -1270,7 +1284,7 @@ public class MapContentView
 
                     if (ImGui.IsItemVisible())
                     {
-                        GUI.DisplayAlias(communityName);
+                        EntityAlias(communityName);
                     }
                     break;
 
@@ -1282,11 +1296,11 @@ public class MapContentView
                     {
                         if (fmgName != "")
                         {
-                            GUI.DisplayAlias($"{communityName} [{fmgName}]");
+                            EntityAlias($"{communityName} [{fmgName}]");
                         }
                         else
                         {
-                            GUI.DisplayAlias($"{communityName}");
+                            EntityAlias($"{communityName}");
                         }
                     }
                     break;

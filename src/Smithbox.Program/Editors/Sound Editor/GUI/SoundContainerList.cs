@@ -138,7 +138,9 @@ public class SoundContainerList
 
         ImGui.Separator();
 
-        // No display toggles for the bank list yet
+        EditorQuickBar.AliasToggles("soundBankList",
+            ref CFG.Current.SoundEditor.SoundEditor_Bank_List_Display_Aliases,
+            ref CFG.Current.SoundEditor.SoundEditor_Bank_List_Truncate_Aliases);
 
         ImGui.EndPopup();
     }
@@ -273,21 +275,24 @@ public class SoundContainerList
         }
 
         // File alias: the character / asset / map the bank is for
-        var alias = c.FileAlias;
-        if (!string.IsNullOrEmpty(alias))
-        {
-            ImGui.SameLine();
-            ImGui.TextColored(UI.Current.ImGui_AliasName_Text, alias);
-        }
+        // A truncated alias leaves room for the markers after it
+        var failed = c.State == SoundLoadState.Failed;
+        var affected = View.CanEdit && View.Data.Edits.Affects(c);
 
-        if (c.State == SoundLoadState.Failed)
+        GUI.DisplaySectionAlias(c.FileAlias,
+            CFG.Current.SoundEditor.SoundEditor_Bank_List_Display_Aliases,
+            CFG.Current.SoundEditor.SoundEditor_Bank_List_Truncate_Aliases,
+            reserve: GUI.TrailingTextWidth(failed ? LOC.Get("SOUND_Banks_Failed") : null)
+                + GUI.TrailingTextWidth(affected ? "*" : null));
+
+        if (failed)
         {
             ImGui.SameLine();
             ImGui.TextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("SOUND_Banks_Failed"));
         }
 
         // * = a save will rewrite it (whether the project's copy differs from the game's is the label's colour)
-        if (View.CanEdit && View.Data.Edits.Affects(c))
+        if (affected)
         {
             ImGui.SameLine();
             ImGui.TextColored(UI.Current.ImGui_Benefit_Text_Color, "*");
