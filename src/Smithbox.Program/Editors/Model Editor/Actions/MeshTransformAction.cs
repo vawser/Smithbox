@@ -147,6 +147,9 @@ public class MeshTransformAction : ViewportAction, IModelHistoryItem
         var min = new Vector3(float.MaxValue);
         var max = new Vector3(float.MinValue);
 
+        // The vertices where they are drawn, in model space, which the bounds are measured in
+        var drawnPositions = new List<Vector3>(mesh.Vertices.Count);
+
         foreach (var vertex in mesh.Vertices)
         {
             var node = placement.GetNode(vertex);
@@ -154,10 +157,11 @@ public class MeshTransformAction : ViewportAction, IModelHistoryItem
 
             transform.ApplyTo(vertex);
 
-            // The bounds are in model space, where the vertex is drawn
             var drawn = node >= 0 && node < boneWorlds.Length
                 ? Vector3.Transform(vertex.Position, boneWorlds[node])
                 : vertex.Position;
+
+            drawnPositions.Add(drawn);
 
             min = Vector3.Min(min, drawn);
             max = Vector3.Max(max, drawn);
@@ -168,13 +172,97 @@ public class MeshTransformAction : ViewportAction, IModelHistoryItem
 
         if (mesh.BoundingBox != null)
         {
-            mesh.BoundingBox.Min = min;
-            mesh.BoundingBox.Max = max;
+            if (HasOrientedMeshBox(flver))
+            {
+                FitOrientedBox(mesh.BoundingBox, drawnPositions, move);
+            }
+            else
+            {
+                mesh.BoundingBox.Min = min;
+                mesh.BoundingBox.Max = max;
+            }
         }
 
         // The model's bounds only grow, as the other meshes may still reach as far as before
         flver.Header.BoundingBoxMin = Vector3.Min(flver.Header.BoundingBoxMin, min);
         flver.Header.BoundingBoxMax = Vector3.Max(flver.Header.BoundingBoxMax, max);
+    }
+
+    /// <summary>
+    /// From FLVER version 0x2001A (Sekiro onwards) a mesh's box is an oriented box in model space, not a min and max:
+    /// Min holds the half extents, Max the rotation (radians, applied Z, then X, then Y) and Unk the centre. The game
+    /// culls the mesh by it, so a min and max written there hides the mesh.
+    /// </summary>
+    public static bool HasOrientedMeshBox(FLVER2 flver)
+    {
+        return flver.Header.Version >= 0x2001A;
+    }
+
+    /// <summary>
+    /// The rotation an oriented mesh box stores, as a matrix
+    /// </summary>
+    private static Matrix4x4 OrientedBoxRotation(Vector3 angles)
+    {
+        return Matrix4x4.CreateRotationZ(angles.Z) * Matrix4x4.CreateRotationX(angles.X) * Matrix4x4.CreateRotationY(angles.Y);
+    }
+
+    /// <summary>
+    /// The angles that give a rotation matrix, for an oriented mesh box
+    /// </summary>
+    private static Vector3 OrientedBoxAngles(Matrix4x4 rotation)
+    {
+        var x = MathF.Asin(Math.Clamp(-rotation.M32, -1f, 1f));
+
+        // Looking straight along X: Z and Y turn about the same axis, so Z is left at zero
+        if (MathF.Abs(rotation.M32) > 0.9999f)
+            return new Vector3(x, MathF.Atan2(-rotation.M13, rotation.M11), 0);
+
+        return new Vector3(x, MathF.Atan2(rotation.M31, rotation.M33), MathF.Atan2(rotation.M12, rotation.M22));
+    }
+
+    /// <summary>
+    /// Fits an oriented mesh box around the moved vertices: the box turns with the move, and its centre and extents
+    /// are measured again in its turned frame, so it stays as tight as the game's own boxes
+    /// </summary>
+    private static void FitOrientedBox(FLVER2.Mesh.BoundingBoxes box, List<Vector3> positions, Matrix4x4 move)
+    {
+        var rotation = OrientedBoxRotation(box.Max);
+
+        if (Matrix4x4.Decompose(move, out _, out var turn, out _))
+        {
+            rotation *= Matrix4x4.CreateFromQuaternion(turn);
+        }
+
+        var angles = OrientedBoxAngles(rotation);
+
+        if (!float.IsFinite(angles.X) || !float.IsFinite(angles.Y) || !float.IsFinite(angles.Z))
+            angles = Vector3.Zero;
+
+        // Measured with the rotation the stored angles give, so the box holds every vertex even if the angles
+        // came out a little off
+        var stored = OrientedBoxRotation(angles);
+
+        if (!Matrix4x4.Invert(stored, out var toBox))
+        {
+            angles = Vector3.Zero;
+            stored = Matrix4x4.Identity;
+            toBox = Matrix4x4.Identity;
+        }
+
+        var min = new Vector3(float.MaxValue);
+        var max = new Vector3(float.MinValue);
+
+        foreach (var position in positions)
+        {
+            var local = Vector3.Transform(position, toBox);
+
+            min = Vector3.Min(min, local);
+            max = Vector3.Max(max, local);
+        }
+
+        box.Min = (max - min) / 2;
+        box.Max = angles;
+        box.Unk = Vector3.Transform((min + max) / 2, stored);
     }
 
     /// <summary>
@@ -322,6 +410,7 @@ public class MeshTransformAction : ViewportAction, IModelHistoryItem
 
         private Vector3? MeshMin;
         private Vector3? MeshMax;
+        private Vector3? MeshUnk;
 
         private Vector3 ModelMin;
         private Vector3 ModelMax;
@@ -338,6 +427,7 @@ public class MeshTransformAction : ViewportAction, IModelHistoryItem
                 Bitangents = vertices.Select(v => v.Bitangent).ToArray(),
                 MeshMin = mesh.BoundingBox?.Min,
                 MeshMax = mesh.BoundingBox?.Max,
+                MeshUnk = mesh.BoundingBox?.Unk,
                 ModelMin = flver.Header.BoundingBoxMin,
                 ModelMax = flver.Header.BoundingBoxMax
             };
@@ -364,6 +454,9 @@ public class MeshTransformAction : ViewportAction, IModelHistoryItem
             {
                 mesh.BoundingBox.Min = MeshMin.Value;
                 mesh.BoundingBox.Max = MeshMax.Value;
+
+                if (MeshUnk != null)
+                    mesh.BoundingBox.Unk = MeshUnk.Value;
             }
 
             flver.Header.BoundingBoxMin = ModelMin;
