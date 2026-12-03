@@ -99,7 +99,7 @@ public class MapMsbPropertyView
 
     private void PropEditorParamRow(Entity selection)
     {
-        ImGui.Columns(2);
+        ImGui.Columns(2, "##paramRowColumns", true);
         ImGui.Separator();
         var id = 0;
 
@@ -952,7 +952,7 @@ public class MapMsbPropertyView
         if (MapPropertySections.Header(MapPropertySections.PropertiesKey,
             LOC.Get("MAP_Properties_Header"), LOC.Get("MAP_Properties_Header_TT")))
         {
-            ImGui.Columns(2);
+            ImGui.Columns(2, "##propertiesColumns", true);
 
             PropEditorGeneric(selection, entities, entities.First().WrappedObject, classIndex: classIndex);
 
@@ -978,7 +978,7 @@ public class MapMsbPropertyView
     {
         var first = entities.First();
 
-        ImGui.Columns(2);
+        ImGui.Columns(2, "##summaryColumns", true);
 
         ImGui.AlignTextToFramePadding();
         ImGui.Text("Object Type");

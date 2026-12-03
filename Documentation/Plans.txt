@@ -18,8 +18,6 @@
 
 - Snap to Mesh tool: add mode switch between targeting FLVER or collision meshes for position plant
 - Add different light marker types back for Editor mode
-- ImGui column bar for Map Editor properties needs ID fix
-- Map Object creation should apply default MapStudioLayer (4294967295)
 
 - Map List:
     - Add Pinned list
