@@ -161,6 +161,9 @@ public sealed class MapEditorSettings : ICfgSection
     public bool MapEditor_Vanilla_Highlight = true;
     public bool MapEditor_MapContentList_DisplayVisibilityIcon = true;
 
+    // Map Contents draws a selected object in the viewport even while it is hidden
+    public bool MapEditor_MapContentList_Show_Hidden_Selection = false;
+
     public bool MapEditor_ModelLoad_MapPieces = true;
     public bool MapEditor_ModelLoad_Objects = true;
     public bool MapEditor_ModelLoad_Characters = true;

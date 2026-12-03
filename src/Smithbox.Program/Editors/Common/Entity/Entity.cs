@@ -599,9 +599,25 @@ public class Entity : ISelectable, IDisposable
     }
 
     /// <summary>
-    /// Whether the entity's meshes are drawn: visible to the user and not hidden by a placement preview.
+    /// Whether the entity's meshes are drawn: visible to the user (or revealed by its selection) and not hidden
+    /// by a placement preview.
     /// </summary>
-    private bool IsShown => _EditorVisible && _placement != PlacementPreviewState.Hidden;
+    private bool IsShown => (_EditorVisible || (IsSelected && RevealWhenSelected))
+        && _placement != PlacementPreviewState.Hidden;
+
+    /// <summary>
+    /// Whether this entity is drawn while selected even when hidden. <see cref="EditorVisible"/> is left as it is,
+    /// so the entity is hidden again once deselected.
+    /// </summary>
+    protected virtual bool RevealWhenSelected => false;
+
+    /// <summary>
+    /// Re-applies the visibility of the entity's meshes, e.g. after <see cref="RevealWhenSelected"/> has changed.
+    /// </summary>
+    public void RefreshVisibility()
+    {
+        ApplyVisibility();
+    }
 
     private void ApplyVisibility()
     {
@@ -754,6 +770,11 @@ public class Entity : ISelectable, IDisposable
 
         UpdateRenderModel();
 
+        if (!_EditorVisible)
+        {
+            ApplyVisibility();
+        }
+
         if (RenderSceneMesh != null)
         {
             RenderSceneMesh.RenderSelectionOutline = true;
@@ -783,6 +804,11 @@ public class Entity : ISelectable, IDisposable
         IsSelected = false;
 
         UpdateRenderModel();
+
+        if (!_EditorVisible)
+        {
+            ApplyVisibility();
+        }
 
         if (RenderSceneMesh != null)
         {

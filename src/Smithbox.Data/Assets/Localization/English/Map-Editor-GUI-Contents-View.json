@@ -25,6 +25,14 @@
       "Text": "Open Tree Nodes Automatically"
     },
     {
+      "Key": "MAP_Contents_Show_Hidden_Selection",
+      "Text": "Show Selected Objects Even When Hidden"
+    },
+    {
+      "Key": "MAP_Contents_Show_Hidden_Selection_TT",
+      "Text": "When enabled, a selected object is shown in the viewport even if it is hidden. It is hidden again once it is no longer selected."
+    },
+    {
       "Key": "MAP_Contents_Visibility_Menu",
       "Text": "Visibility"
     },

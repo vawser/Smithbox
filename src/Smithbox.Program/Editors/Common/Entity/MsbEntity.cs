@@ -71,6 +71,11 @@ public class MsbEntity : Entity
         Owner is MapUniverse &&
         Type is MsbEntityType.Region or MsbEntityType.DS2EventLocation;
 
+    // Map Contents option: a hidden map object is drawn while it is selected
+    protected override bool RevealWhenSelected =>
+        CFG.Current.MapEditor.MapEditor_MapContentList_Show_Hidden_Selection &&
+        Owner is MapUniverse;
+
     public MsbEntity(IUniverse owner, ObjectContainer map, object msbo, MsbEntityType type) : base(owner, map, msbo)
     {
         Owner = owner;

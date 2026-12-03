@@ -341,6 +341,17 @@ public class MapContentView
                 ImGui.Checkbox($"{LOC.Get("MAP_Vanilla_Highlight")}", ref CFG.Current.MapEditor.MapEditor_Vanilla_Highlight);
                 GUI.Tooltip($"{LOC.Get("MAP_Vanilla_Highlight_TT")}");
 
+                // Show Hidden Selection
+                if (ImGui.Checkbox($"{LOC.Get("MAP_Contents_Show_Hidden_Selection")}##showHiddenSelection",
+                    ref CFG.Current.MapEditor.MapEditor_MapContentList_Show_Hidden_Selection))
+                {
+                    foreach (var sel in View.ViewportSelection.GetFilteredSelection<Entity>())
+                    {
+                        sel.RefreshVisibility();
+                    }
+                }
+                GUI.Tooltip($"{LOC.Get("MAP_Contents_Show_Hidden_Selection_TT")}");
+
                 ImGui.EndMenu();
             }
 

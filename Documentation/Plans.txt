@@ -9,13 +9,13 @@
 #----------------------------------------------------
 # Project
 #----------------------------------------------------
-- Unify alias handling for truncation: add "Alias Display" submen: move the alias toggles to it + add Truncate toggle
 
 #----------------------------------------------------
 # Map Editor TODO
 #----------------------------------------------------
 - Variant tool: add support for Objects
 - Character Port: support porting characters
+
 - Add option to allow selected map objects to display when selected, even if hidden
 - Snap to Mesh tool: add mode switch between targeting FLVER or collision meshes for position plant
 - Add different light marker types back for Editor mode
