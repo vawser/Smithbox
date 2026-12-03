@@ -25,6 +25,7 @@ public class ProjectileEditorView
     public ViewportActionManager ViewportActionManager = new();
     public ProjectileUniverse Universe;
     public ProjectileViewportWindow ViewportWindow;
+    public ProjectileViewportControls ViewportControls;
 
     public ProjectileSimulator Simulator;
     public ProjectileEffects Effects;
@@ -41,6 +42,7 @@ public class ProjectileEditorView
         RenderScene = Smithbox.Instance._context.Device != null ? new RenderScene() : null;
         Universe = new ProjectileUniverse(this, project);
         ViewportWindow = new ProjectileViewportWindow(this, project);
+        ViewportControls = new ProjectileViewportControls(this);
 
         Simulator = new ProjectileSimulator(project);
         Effects = new ProjectileEffects(this);

@@ -9,6 +9,7 @@ using StudioCore.Editors.FxEditor;
 using StudioCore.Editors.GparamEditor;
 using StudioCore.Editors.MapEditor;
 using StudioCore.Editors.ModelEditor;
+using StudioCore.Editors.ProjectileEditor;
 using StudioCore.Editors.TimeActEditor;
 using StudioCore.Keybinds;
 using StudioCore.Renderer;
@@ -71,6 +72,10 @@ public class ViewportMenu
         {
             fxUniverse.View.ViewportControls?.QuickActionBar();
         }
+        if (Owner is ProjectileUniverse projectileUniverse)
+        {
+            projectileUniverse.View.ViewportControls?.QuickActionBar();
+        }
 
         // Render Mode Buttons
         ImGui.Separator();
@@ -113,6 +118,12 @@ public class ViewportMenu
             if (Owner is FxUniverse fxUniverse)
             {
                 fxUniverse.View.ViewportControls?.DisplayMenu();
+            }
+
+            // Projectile Editor: its playback actions and toggles come first, then its display submenus
+            if (Owner is ProjectileUniverse projectileUniverse)
+            {
+                projectileUniverse.View.ViewportControls?.DisplayMenu();
             }
 
             OverlayMenu();

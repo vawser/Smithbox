@@ -514,7 +514,7 @@
     },
     {
       "Key": "PROJECTILE_Show_Community_Names_TT",
-      "Text": "Show the fields in the Properties window by community name instead of internal name, as set by the Param Editor's field name setting."
+      "Text": "Show the fields in the Properties window by community name instead of internal name. The Param Editor's field name setting decides whether the internal name is shown beside it."
     },
     {
       "Key": "PROJECTILE_List_No_Params",
@@ -699,6 +699,26 @@
     {
       "Key": "PROJECTILE_Playback_Effects_Header_TT",
       "Text": "How many effects the bullets have, how many are currently playing, and how many particles they have."
+    },
+    {
+      "Key": "PROJECTILE_Frame_Simulation",
+      "Text": "Frame Simulation"
+    },
+    {
+      "Key": "PROJECTILE_Play_Pause_TT",
+      "Text": "Shortcut: {0}\n\nPlay or pause the simulation."
+    },
+    {
+      "Key": "PROJECTILE_Stop_TT",
+      "Text": "Stop the simulation and go back to the start."
+    },
+    {
+      "Key": "PROJECTILE_Loop_TT",
+      "Text": "Start the simulation again when it reaches the end."
+    },
+    {
+      "Key": "PROJECTILE_Open_In_Param_Editor_TT",
+      "Text": "Show the selected row in the Param Editor."
     }
   ]
 }

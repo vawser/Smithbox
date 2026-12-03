@@ -101,9 +101,9 @@ public class ProjectileListView
         }
         GUI.Tooltip(LOC.Get("PROJECTILE_List_Param_TT"));
 
-        EditorFilters.DisplayFramedListFilter("projectileFilter", ref Filter, ref ExactFilter);
-
         var param = ProjectileParams.GetParam(project, ParamName!);
+
+        DisplayHeader(param);
 
         if (param == null)
             return;
@@ -120,6 +120,91 @@ public class ProjectileListView
         ImGui.EndChild();
 
         DisplayPasteMenu();
+    }
+
+    // ---- header: cog, search, quick action bar
+
+    private void DisplayHeader(Param? param)
+    {
+        EditorQuickBar.BeginHeader("projectileEditor_List");
+
+        CogMenu(param);
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar("projectileFilter", ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("projectileListSearchClear", ref Filter);
+
+        ImGui.SameLine();
+        QuickActionBar(param);
+
+        EditorQuickBar.EndHeader();
+    }
+
+    // Without GetSelectedRows, which goes through every row of the param: this is asked every frame
+    private bool CanEditSelection(Param? param) =>
+        param != null && ParamEditor != null && (Selected.Count > 0 || ActiveRow != null);
+
+    private bool CanPaste => ParamEditor != null && View.Project.Handler.ParamData.PrimaryBank.ClipboardRows.Any();
+
+    /// <summary>The row the simulation shows, when it is one of this list's param</summary>
+    private Param.Row? ActiveRow => View.Simulator.ParamName == ParamName ? View.Simulator.Row : null;
+
+    private void CogMenu(Param? param)
+    {
+        if (!EditorQuickBar.CogMenu("projectileListCogMenu"))
+            return;
+
+        var canEdit = CanEditSelection(param);
+
+        if (EditorQuickBar.MenuItem("PARAM_RowWindow_Context_Duplicate_Header", "projectileCogDuplicate",
+                LOC.Get("PARAM_RowWindow_Context_DuplicateApply_TT", InputManager.GetHint(KeybindID.Duplicate)), canEdit))
+            DuplicateSelection(param!);
+
+        if (EditorQuickBar.MenuItem("PARAM_RowWindow_Context_Action_Paste", "projectileCogPaste",
+                LOC.Get("PARAM_RowWindow_Context_Action_Paste_TT", InputManager.GetHint(KeybindID.Paste)), CanPaste))
+            OpenPasteMenu = true;
+
+        if (EditorQuickBar.MenuItem("PARAM_RowWindow_Context_Action_Delete", "projectileCogDelete",
+                LOC.Get("PARAM_RowWindow_Context_Action_Delete_TT", InputManager.GetHint(KeybindID.Delete)), canEdit))
+            DeleteSelection(param!);
+
+        if (EditorQuickBar.MenuItem("PROJECTILE_Open_In_Param_Editor", "projectileCogOpenInParamEditor",
+                LOC.Get("PROJECTILE_Open_In_Param_Editor_TT"), ActiveRow != null))
+            OpenActiveInParamEditor();
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar(Param? param)
+    {
+        var canEdit = CanEditSelection(param);
+
+        if (EditorQuickBar.Button(Icons.Clone, "projectileListDuplicate",
+                LOC.Get("PARAM_RowWindow_Context_DuplicateApply_TT", InputManager.GetHint(KeybindID.Duplicate)), canEdit))
+            DuplicateSelection(param!);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Clipboard, "projectileListPaste",
+                LOC.Get("PARAM_RowWindow_Context_Action_Paste_TT", InputManager.GetHint(KeybindID.Paste)), CanPaste))
+            OpenPasteMenu = true;
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Trash, "projectileListDelete",
+                LOC.Get("PARAM_RowWindow_Context_Action_Delete_TT", InputManager.GetHint(KeybindID.Delete)), canEdit))
+            DeleteSelection(param!);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.ExternalLink, "projectileListOpenInParamEditor",
+                LOC.Get("PROJECTILE_Open_In_Param_Editor_TT"), ActiveRow != null))
+            OpenActiveInParamEditor();
+    }
+
+    private void OpenActiveInParamEditor()
+    {
+        if (ActiveRow is { } row)
+            EditorCommandQueue.AddCommand($"param/select/-1/{ParamName}/{row.ID}");
     }
 
     private void UpdateRows(Param param)

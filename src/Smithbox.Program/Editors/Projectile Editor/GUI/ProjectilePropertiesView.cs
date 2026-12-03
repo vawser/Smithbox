@@ -64,7 +64,7 @@ public class ProjectilePropertiesView
             return;
         }
 
-        EditorFilters.DisplayFramedListFilter("projectileFieldFilter", ref FieldFilter, ref ExactFieldFilter);
+        DisplayHeader(paramName, row);
 
         // The tabs are named by param, not by row, so the open tab stays open as other rows are selected
         if (!ImGui.BeginTabBar("projectilePropertiesTabs", ImGuiTabBarFlags.FittingPolicyScroll))
@@ -270,6 +270,49 @@ public class ProjectilePropertiesView
         }
     }
 
+    // ---- header: cog, search, quick action bar
+
+    private void DisplayHeader(string paramName, Param.Row row)
+    {
+        EditorQuickBar.BeginHeader("projectileEditor_Properties");
+
+        CogMenu(paramName, row);
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar("projectileFieldFilter", ref FieldFilter, ref ExactFieldFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("projectilePropertiesSearchClear", ref FieldFilter);
+
+        ImGui.SameLine();
+        QuickActionBar(paramName, row);
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private static void CogMenu(string paramName, Param.Row row)
+    {
+        if (!EditorQuickBar.CogMenu("projectilePropertiesCogMenu"))
+            return;
+
+        if (EditorQuickBar.MenuItem("PROJECTILE_Open_In_Param_Editor", "projectilePropertiesCogOpen",
+                LOC.Get("PROJECTILE_Open_In_Param_Editor_TT")))
+            OpenInParamEditor(paramName, row.ID);
+
+        ImGui.Separator();
+
+        EditorQuickBar.Checkbox("PROJECTILE_Show_Community_Names", "projectilePropertiesCogCommunityNames",
+            ref CFG.Current.ProjectileEditor.ProjectileEditor_Show_Community_Names, "PROJECTILE_Show_Community_Names_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private static void QuickActionBar(string paramName, Param.Row row)
+    {
+        if (EditorQuickBar.Button(Icons.ExternalLink, "projectilePropertiesOpen", LOC.Get("PROJECTILE_Open_In_Param_Editor_TT")))
+            OpenInParamEditor(paramName, row.ID);
+    }
+
     private static void OpenInParamEditor(string paramName, int id) =>
         EditorCommandQueue.AddCommand($"param/select/-1/{paramName}/{id}");
 
@@ -429,8 +472,9 @@ public class ProjectilePropertiesView
     }
 
     /// <summary>
-    /// The field's name: its community name, shown as the Param Editor's field name setting says, if the
-    /// Projectile Editor's community names setting is on
+    /// The field's name: its community name, if the Projectile Editor's community names setting is on. The Param
+    /// Editor's field name setting only picks whether the internal name is shown beside it: its Source (internal
+    /// names only) mode would otherwise make the setting do nothing.
     /// </summary>
     private static string DisplayName(string internalName, ParamAnnotationFieldEntry? annotation)
     {
@@ -441,7 +485,6 @@ public class ProjectilePropertiesView
 
         return CFG.Current.ParamEditor.ParamEditor_FieldNameMode switch
         {
-            ParamFieldNameMode.Source => internalName,
             ParamFieldNameMode.Source_Community => $"{internalName} ({altName})",
             ParamFieldNameMode.Community_Source => $"{altName} ({internalName})",
             _ => altName
