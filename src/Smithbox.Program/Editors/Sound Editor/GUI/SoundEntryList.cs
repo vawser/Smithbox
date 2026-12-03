@@ -77,9 +77,22 @@ public class SoundEntryList
 
     private void DrawSounds(SoundContainer c)
     {
-        ImGui.BeginChild("soundEntryListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        // the header's export of the listed sounds needs this bank's list
+        BuildVisible(c.Entries);
+
+        EditorQuickBar.BeginHeader("soundEntryListHeader");
+
+        CogMenu(c);
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("soundEditor_EntryList", ref Filter, ref ExactFilter);
-        ImGui.EndChild();
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("soundEntrySearchClear", ref Filter);
+
+        QuickActionBar(c);
+
+        EditorQuickBar.EndHeader();
 
         ImGui.BeginChild("soundEntryList", Vector2.Zero, ImGuiChildFlags.Borders);
 
@@ -270,18 +283,98 @@ public class SoundEntryList
             GUI.Tooltip(LOC.Get("SOUND_Export_Wem_TT"));
         }
 
-        // the list as filtered: a whole bank when there is no filter
-        var visible = Visible;
-        var filtered = !string.IsNullOrWhiteSpace(Filter);
-        var label = filtered ? LOC.Get("SOUND_Export_Visible_Wav", visible.Count) : LOC.Get("SOUND_Export_Bank_Wav", visible.Count);
-        if (ImGui.MenuItem($"{label}##exportVisible", "", false, canStart && visible.Count > 0))
-        {
-            var c = e.Container;
-            var name = string.IsNullOrEmpty(c.Language) ? c.Name : $"{c.Name}_{c.Language}";
-            var list = visible.ToList();
-            View.Export(filtered ? $"{name}_filtered" : name, SoundExportFormat.Wav, () => list);
-        }
+        ExportVisibleMenuItem(e.Container, "exportVisible");
+    }
+
+    /// <summary>The list as filtered: a whole bank when there is no filter</summary>
+    private void ExportVisibleMenuItem(SoundContainer c, string id)
+    {
+        var label = !string.IsNullOrWhiteSpace(Filter)
+            ? LOC.Get("SOUND_Export_Visible_Wav", Visible.Count)
+            : LOC.Get("SOUND_Export_Bank_Wav", Visible.Count);
+
+        if (ImGui.MenuItem($"{label}##{id}", "", false, CanExportVisible))
+            ExportVisible(c);
         GUI.Tooltip(LOC.Get("SOUND_Export_Visible_Wav_TT"));
+    }
+
+    private bool CanExportVisible => View.CanStartExport && Visible.Count > 0;
+
+    private void ExportVisible(SoundContainer c)
+    {
+        var filtered = !string.IsNullOrWhiteSpace(Filter);
+        var name = string.IsNullOrEmpty(c.Language) ? c.Name : $"{c.Name}_{c.Language}";
+        var list = Visible.ToList();
+        View.Export(filtered ? $"{name}_filtered" : name, SoundExportFormat.Wav, () => list);
+    }
+
+    /// <summary>The selected sound, when it is in this bank</summary>
+    private SoundEntry Selected(SoundContainer c)
+        => View.SelectedEntry is { } e && e.Container == c ? e : null;
+
+    private bool CanExport(SoundEntry e, SoundExportFormat format)
+        => e != null && View.CanStartExport && SoundExportJob.CanExport(e, format);
+
+    private void CogMenu(SoundContainer c)
+    {
+        if (!EditorQuickBar.CogMenu("soundEntryCogMenu"))
+            return;
+
+        var e = Selected(c);
+
+        if (EditorQuickBar.MenuItem("SOUND_Cog_Play_Sound", "soundEntryCogPlay",
+            LOC.Get("SOUND_Cog_Play_Sound_TT"), e?.CanPlay == true))
+        {
+            View.SelectEntry(e, true);
+        }
+
+        if (EditorQuickBar.MenuItem("SOUND_Cog_Export_Sound_Wav", "soundEntryCogExportWav",
+            LOC.Get("SOUND_Export_Wav_TT"), CanExport(e, SoundExportFormat.Wav)))
+        {
+            View.ExportEntry(e, SoundExportFormat.Wav);
+        }
+
+        if (c.Kind == SoundContainerKind.WwiseBank &&
+            EditorQuickBar.MenuItem("SOUND_Cog_Export_Sound_Wem", "soundEntryCogExportWem",
+            LOC.Get("SOUND_Export_Wem_TT"), CanExport(e, SoundExportFormat.Wem)))
+        {
+            View.ExportEntry(e, SoundExportFormat.Wem);
+        }
+
+        ExportVisibleMenuItem(c, "soundEntryCogExportVisible");
+
+        ImGui.Separator();
+
+        EditorQuickBar.Checkbox("SOUND_View_Toggle_Play_On_Select", "soundEntryCogPlayOnSelect",
+            ref CFG.Current.SoundEditor.SoundEditor_Play_On_Select, "SOUND_View_Toggle_Play_On_Select_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar(SoundContainer c)
+    {
+        var e = Selected(c);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Play, "soundEntryPlayQuick",
+            LOC.Get("SOUND_Cog_Play_Sound_TT"), e?.CanPlay == true))
+        {
+            View.SelectEntry(e, true);
+        }
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Upload, "soundEntryExportWavQuick",
+            LOC.Get("SOUND_Export_Wav_TT"), CanExport(e, SoundExportFormat.Wav)))
+        {
+            View.ExportEntry(e, SoundExportFormat.Wav);
+        }
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.AngleDoubleUp, "soundEntryExportVisibleQuick",
+            LOC.Get("SOUND_Export_Visible_Wav_TT"), CanExportVisible))
+        {
+            ExportVisible(c);
+        }
     }
 
     private void HandleKeys()

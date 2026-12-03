@@ -36,9 +36,19 @@ public class SoundContainerList
         var data = View.Data;
         GUI.TitleHeader(LOC.Get("SOUND_Banks_Header"), LOC.Get(data?.Middleware == SoundMiddleware.Wwise ? "SOUND_Banks_Header_Wwise_TT" : "SOUND_Banks_Header_Fmod_TT"));
 
-        ImGui.BeginChild("soundBankListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("soundBankListHeader");
+
+        CogMenu();
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("soundEditor_BankList", ref Filter, ref ExactFilter);
-        ImGui.EndChild();
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("soundBankSearchClear", ref Filter);
+
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
 
         ImGui.BeginChild("soundBankList", Vector2.Zero, ImGuiChildFlags.Borders);
 
@@ -78,6 +88,108 @@ public class SoundContainerList
         clipper.End();
 
         ImGui.EndChild();
+    }
+
+    /// <summary>The selected bank, when it can be exported (not one that failed to load)</summary>
+    private bool CanExportSelected(out SoundContainer c)
+    {
+        c = View.SelectedContainer;
+        return c != null && c.State != SoundLoadState.Failed && View.CanStartExport;
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("soundBankCogMenu"))
+            return;
+
+        var c = View.SelectedContainer;
+        var canExport = CanExportSelected(out _);
+
+        if (EditorQuickBar.MenuItem("SOUND_Cog_Export_Bank_Wav", "soundBankCogExportWav",
+            LOC.Get("SOUND_Export_Bank_All_Wav_TT"), canExport))
+        {
+            View.ExportContainer(c, SoundExportFormat.Wav);
+        }
+
+        if (View.Data?.Middleware == SoundMiddleware.Wwise &&
+            EditorQuickBar.MenuItem("SOUND_Cog_Export_Bank_Wem", "soundBankCogExportWem",
+            LOC.Get("SOUND_Cog_Export_Bank_Wem_TT"), canExport && c.Kind == SoundContainerKind.WwiseBank))
+        {
+            View.ExportContainer(c, SoundExportFormat.Wem);
+        }
+
+        if (EditorQuickBar.MenuItem("SOUND_Cog_Copy_Bank_Path", "soundBankCogCopyPath",
+            LOC.Get("SOUND_Cog_Copy_Bank_Path_TT"), c != null))
+        {
+            ImGui.SetClipboardText(c.Path);
+        }
+
+        if (EditorQuickBar.MenuItem("SOUND_Cog_Expand_All", "soundBankCogExpandAll",
+            LOC.Get("SOUND_Cog_Expand_All_TT"), Collapsed.Count > 0))
+        {
+            ExpandAll();
+        }
+
+        if (EditorQuickBar.MenuItem("SOUND_Cog_Collapse_All", "soundBankCogCollapseAll",
+            LOC.Get("SOUND_Cog_Collapse_All_TT"), View.Data?.Containers.Count > 0))
+        {
+            CollapseAll();
+        }
+
+        ImGui.Separator();
+
+        // No display toggles for the bank list yet
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        var canExport = CanExportSelected(out var c);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Upload, "soundBankExportWavQuick",
+            LOC.Get("SOUND_Export_Bank_All_Wav_TT"), canExport))
+        {
+            View.ExportContainer(c, SoundExportFormat.Wav);
+        }
+
+        if (View.Data?.Middleware == SoundMiddleware.Wwise)
+        {
+            ImGui.SameLine();
+            if (EditorQuickBar.Button(Icons.FileAudioO, "soundBankExportWemQuick",
+                LOC.Get("SOUND_Cog_Export_Bank_Wem_TT"), canExport && c.Kind == SoundContainerKind.WwiseBank))
+            {
+                View.ExportContainer(c, SoundExportFormat.Wem);
+            }
+        }
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Expand, "soundBankExpandAllQuick",
+            LOC.Get("SOUND_Cog_Expand_All_TT"), Collapsed.Count > 0))
+        {
+            ExpandAll();
+        }
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Compress, "soundBankCollapseAllQuick",
+            LOC.Get("SOUND_Cog_Collapse_All_TT"), View.Data?.Containers.Count > 0))
+        {
+            CollapseAll();
+        }
+    }
+
+    private void ExpandAll()
+    {
+        Collapsed.Clear();
+        CollapseVersion++;
+    }
+
+    private void CollapseAll()
+    {
+        foreach (var container in View.Data.Containers)
+            Collapsed.Add(container.Group);
+        CollapseVersion++;
     }
 
     /// <summary>Up / Down step through the banks shown (group rows are skipped) while the list has focus</summary>

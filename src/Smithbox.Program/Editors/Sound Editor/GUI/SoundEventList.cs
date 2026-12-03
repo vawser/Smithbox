@@ -31,12 +31,19 @@ public class SoundEventList
 
     public void Draw(SoundContainer c)
     {
-        ImGui.BeginChild("soundEventListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-        EditorFilters.DisplaySearchbar("soundEditor_EventList", ref Filter, ref ExactFilter);
-        ImGui.EndChild();
+        EditorQuickBar.BeginHeader("soundEventListHeader");
 
-        ImGui.Checkbox($"{LOC.Get("SOUND_Events_Play_Only")}##soundEventsPlayOnly", ref PlayOnly);
-        GUI.Tooltip(LOC.Get("SOUND_Events_Play_Only_TT"));
+        CogMenu(c);
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("soundEditor_EventList", ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("soundEventSearchClear", ref Filter);
+
+        QuickActionBar(c);
+
+        EditorQuickBar.EndHeader();
 
         ImGui.BeginChild("soundEventList", Vector2.Zero, ImGuiChildFlags.Borders);
 
@@ -167,6 +174,69 @@ public class SoundEventList
         if (ImGui.MenuItem($"{LOC.Get("SOUND_Export_Event_Wav", count)}##exportEvent", "", false, View.CanStartExport && count > 0))
             View.ExportEvent(ev);
         GUI.Tooltip(LOC.Get("SOUND_Export_Event_Wav_TT"));
+    }
+
+    /// <summary>The selected event (selecting a bank clears it, so it is always this bank's)</summary>
+    private SoundEvent Selected(SoundContainer c) => View.SelectedEvent;
+
+    private static bool CanPlay(SoundEvent ev) => ev != null && ev.Entries.Any(e => e.CanPlay);
+
+    private bool CanExport(SoundEvent ev)
+        => ev != null && View.CanStartExport && ev.Entries.Any(e => SoundExportJob.CanExport(e, SoundExportFormat.Wav));
+
+    private void CogMenu(SoundContainer c)
+    {
+        if (!EditorQuickBar.CogMenu("soundEventCogMenu"))
+            return;
+
+        var ev = Selected(c);
+
+        if (EditorQuickBar.MenuItem("SOUND_Cog_Play_Event", "soundEventCogPlay",
+            LOC.Get("SOUND_Cog_Play_Event_TT"), CanPlay(ev)))
+        {
+            View.SelectEvent(ev, true);
+        }
+
+        if (EditorQuickBar.MenuItem("SOUND_Cog_Export_Event_Wav", "soundEventCogExportWav",
+            LOC.Get("SOUND_Export_Event_Wav_TT"), CanExport(ev)))
+        {
+            View.ExportEvent(ev);
+        }
+
+        if (EditorQuickBar.MenuItem("SOUND_Cog_Copy_Event_Name", "soundEventCogCopyName",
+            LOC.Get("SOUND_Cog_Copy_Event_Name_TT"), ev != null))
+        {
+            ImGui.SetClipboardText(ev.DisplayName);
+        }
+
+        ImGui.Separator();
+
+        EditorQuickBar.Checkbox("SOUND_View_Toggle_Play_On_Select", "soundEventCogPlayOnSelect",
+            ref CFG.Current.SoundEditor.SoundEditor_Play_On_Select, "SOUND_View_Toggle_Play_On_Select_TT");
+
+        EditorQuickBar.Checkbox("SOUND_Events_Play_Only", "soundEventCogPlayOnly",
+            ref PlayOnly, "SOUND_Events_Play_Only_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar(SoundContainer c)
+    {
+        var ev = Selected(c);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Play, "soundEventPlayQuick",
+            LOC.Get("SOUND_Cog_Play_Event_TT"), CanPlay(ev)))
+        {
+            View.SelectEvent(ev, true);
+        }
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Upload, "soundEventExportWavQuick",
+            LOC.Get("SOUND_Export_Event_Wav_TT"), CanExport(ev)))
+        {
+            View.ExportEvent(ev);
+        }
     }
 
     private void HandleKeys()
