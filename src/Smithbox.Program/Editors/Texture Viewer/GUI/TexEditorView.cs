@@ -169,8 +169,9 @@ public class TexEditorView : IEditorView
         // Texture Viewport
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_TextureViewerView);
+        // Both modes draw a fixed header; the texture scrolls in its own child under it
         if (ImGui.Begin($@"{(movieMode ? Movie.CanvasTitle : LOC.Get("TEXVIEW_Window_Viewer"))}###textureEditor_Viewer_{viewIndex}",
-            movieMode ? GUI.GetInnerWindowFlags() | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse : GUI.GetTextureViewerFlags()))
+            GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;

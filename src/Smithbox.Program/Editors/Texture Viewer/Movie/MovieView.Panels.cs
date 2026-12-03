@@ -102,6 +102,11 @@ public partial class MovieView
     #region Display list (File List window)
     public string HierarchyTitle => LOC.Get("TEXVIEW_Movie_Window_Display_List");
 
+    private void ShowAllInPreview() => SetPreviewHidden(Scene.HiddenPaths.ToList(), false);
+
+    private void HideAllInPreview() =>
+        SetPreviewHidden(Scene.Roots.Where(r => r.DisplaysSomething).Select(r => r.PathKey).ToList(), true);
+
     public void DisplayHierarchy()
     {
         if (!IsActive)
@@ -119,22 +124,42 @@ public partial class MovieView
         ImGui.TextDisabled(LOC.Get("TEXVIEW_Movie_Stage_Info", $"{stage.Width:0}", $"{stage.Height:0}", $"{Contents.Movie.FramesPerSecond:0.##}",
             MovieScene.FrameCount(Contents.Movie.Tags), Contents.Movie.Version));
 
-        EditorFilters.DisplayFramedListFilter("movieDisplayList", ref TreeFilter, ref TreeFilterExact);
+        // Header: cog, search, clear, then Show All / Hide All (preview only)
+        EditorQuickBar.BeginHeader("movieDisplayList");
 
-        // Show All / Hide All (preview only)
-        if (ImGui.Button($"{Icons.Eye}##movieShowAll", DPI.IconButtonSize))
-            SetPreviewHidden(Scene.HiddenPaths.ToList(), false);
-        GUI.Tooltip(LOC.Get("TEXVIEW_Movie_Show_All_TT"));
+        if (EditorQuickBar.CogMenu("movieDisplayListCogMenu"))
+        {
+            if (EditorQuickBar.MenuItem("TEXVIEW_Cog_Movie_Show_All", "movieCogShowAll", LOC.Get("TEXVIEW_Movie_Show_All_TT")))
+                ShowAllInPreview();
+
+            if (EditorQuickBar.MenuItem("TEXVIEW_Cog_Movie_Hide_All", "movieCogHideAll", LOC.Get("TEXVIEW_Movie_Hide_All_TT")))
+                HideAllInPreview();
+
+            ImGui.EndPopup();
+        }
         ImGui.SameLine();
-        if (ImGui.Button($"{Icons.EyeSlash}##movieHideAll", DPI.IconButtonSize))
-            SetPreviewHidden(Scene.Roots.Where(r => r.DisplaysSomething).Select(r => r.PathKey).ToList(), true);
-        GUI.Tooltip(LOC.Get("TEXVIEW_Movie_Hide_All_TT"));
+
+        EditorFilters.DisplaySearchbar("movieDisplayList", ref TreeFilter, ref TreeFilterExact);
+        ImGui.SameLine();
+
+        EditorQuickBar.ClearSearch("movieDisplayListClear", ref TreeFilter);
+        ImGui.SameLine();
+
+        if (EditorQuickBar.Button(Icons.Eye, "movieShowAll", LOC.Get("TEXVIEW_Movie_Show_All_TT")))
+            ShowAllInPreview();
+        ImGui.SameLine();
+
+        if (EditorQuickBar.Button(Icons.EyeSlash, "movieHideAll", LOC.Get("TEXVIEW_Movie_Hide_All_TT")))
+            HideAllInPreview();
+
         if (Scene.HiddenPaths.Count > 0)
         {
             ImGui.SameLine();
             ImGui.AlignTextToFramePadding();
             ImGui.TextDisabled(LOC.Get("TEXVIEW_Movie_Hidden_Count", Scene.HiddenPaths.Count));
         }
+
+        EditorQuickBar.EndHeader();
 
         ImGui.BeginChild("movieDisplayListTree", new Vector2(0, 0), ImGuiChildFlags.Borders);
 
@@ -296,9 +321,22 @@ public partial class MovieView
 
         GUI.TitleHeader(LOC.Get("TEXVIEW_Movie_Images_Header"), LOC.Get("TEXVIEW_Movie_Images_Header_TT"));
 
-        if (ImGui.Button(LOC.Get("TEXVIEW_Movie_Images_Reload")))
+        // Header: cog, then Reload Images
+        EditorQuickBar.BeginHeader("movieImages");
+
+        if (EditorQuickBar.CogMenu("movieImagesCogMenu"))
+        {
+            if (EditorQuickBar.MenuItem("TEXVIEW_Movie_Images_Reload", "movieCogReloadImages", LOC.Get("TEXVIEW_Movie_Images_Reload_TT")))
+                Bank.Images.Reset();
+
+            ImGui.EndPopup();
+        }
+        ImGui.SameLine();
+
+        if (EditorQuickBar.Button(Icons.Refresh, "movieReloadImages", LOC.Get("TEXVIEW_Movie_Images_Reload_TT")))
             Bank.Images.Reset();
-        GUI.Tooltip(LOC.Get("TEXVIEW_Movie_Images_Reload_TT"));
+
+        EditorQuickBar.EndHeader();
 
         ImGui.BeginChild("movieImageList", new Vector2(0, 0), ImGuiChildFlags.Borders);
 
@@ -352,8 +390,15 @@ public partial class MovieView
 
         GUI.TitleHeader(LOC.Get("TEXVIEW_Movie_Properties_Header"), LOC.Get("TEXVIEW_Movie_Properties_Header_TT"));
 
-        ImGui.Checkbox(LOC.Get("TEXVIEW_Movie_Allow_Rename"), ref AllowRename);
-        GUI.Tooltip(LOC.Get("TEXVIEW_Movie_Allow_Rename_TT"));
+        // Header: the cog only, for the Allow Rename toggle
+        EditorQuickBar.BeginHeader("movieProperties");
+        if (EditorQuickBar.CogMenu("moviePropertiesCogMenu"))
+        {
+            EditorQuickBar.Checkbox("TEXVIEW_Movie_Allow_Rename", "moviePropertiesCogRename", ref AllowRename, "TEXVIEW_Movie_Allow_Rename_TT");
+            ImGui.EndPopup();
+        }
+        EditorQuickBar.EndHeader();
+
         if (AllowRename)
             ImGui.TextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("TEXVIEW_Movie_Allow_Rename_Warning"));
 

@@ -32,7 +32,7 @@ public class TexTextureFileList
             LOC.Get("TEXVIEW_TextureList_Header_Textures"),
             LOC.Get("TEXVIEW_TextureList_Header_Textures_TT"));
 
-        EditorFilters.DisplayFramedListFilter("textureViewer_TextureList", ref TextureFileListFilter, ref ExactTextureFileListFilter);
+        DisplayHeader();
 
         ImGui.BeginChild("TextureList", new Vector2(0, 0), ImGuiChildFlags.Borders);
 
@@ -117,6 +117,110 @@ public class TexTextureFileList
         }
 
         ImGui.EndChild();
+    }
+
+    /// <summary>The list's header: cog, search, clear, then the quick actions for the selected texture</summary>
+    private void DisplayHeader()
+    {
+        EditorQuickBar.BeginHeader("textureViewer_TextureList");
+
+        CogMenu();
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar("textureViewer_TextureList", ref TextureFileListFilter, ref ExactTextureFileListFilter);
+        ImGui.SameLine();
+
+        EditorQuickBar.ClearSearch("texTextureListClear", ref TextureFileListFilter);
+        ImGui.SameLine();
+
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("texTextureListCogMenu"))
+            return;
+
+        var tpf = View.Selection.SelectedTpf;
+        var tex = View.Selection.SelectedTexture;
+        var target = View.GetEditTarget();
+        var canImport = target != null && !View.TextureImport.IsRunning;
+        var canEdit = target != null && tex != null;
+
+        // Actions
+        if (EditorQuickBar.MenuItem("TEXVIEW_InternalFileList_Context_Add_Texture", "texTextureCogAdd",
+            LOC.Get("TEXVIEW_InternalFileList_Context_Add_Texture_TT"), canImport))
+            View.TextureImport.AddFromDialog();
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_TextureList_Context_Action_Replace", "texTextureCogReplace",
+            LOC.Get("TEXVIEW_TextureList_Context_Action_Replace_TT"), canImport && tex != null))
+            View.TextureImport.ReplaceFromDialog(tex);
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_TextureList_Context_Action_Copy", "texTextureCogCopy",
+            LOC.Get("TEXVIEW_TextureList_Context_Action_Copy_TT"), canEdit, InputManager.GetHint(KeybindID.Copy)))
+            View.Commands.CopyTexture(tpf, tex);
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_TextureList_Context_Action_Paste", "texTextureCogPaste",
+            LOC.Get("TEXVIEW_TextureList_Context_Action_Paste_TT"), View.Commands.CanPaste, InputManager.GetHint(KeybindID.Paste)))
+            View.Commands.PasteTextures();
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_TextureList_Context_Action_Duplicate", "texTextureCogDuplicate",
+            LOC.Get("TEXVIEW_TextureList_Context_Action_Duplicate_TT"), canEdit, InputManager.GetHint(KeybindID.Duplicate)))
+            Duplicate(target, tex);
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_TextureList_Context_Action_Delete", "texTextureCogDelete",
+            LOC.Get("TEXVIEW_TextureList_Context_Action_Delete_TT"), canEdit, InputManager.GetHint(KeybindID.Delete)))
+            Delete(target, tex);
+
+        ImGui.Separator();
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_TextureList_Context_Action_Export", "texTextureCogExport",
+            LOC.Get("TEXVIEW_TextureList_Context_Action_Export_TT", CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation),
+            tpf != null && tex != null))
+            _ = View.ToolView.TextureExport.ExportTextureAsync(tpf, tex);
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_TextureList_Context_Action_Copy_Name", "texTextureCogCopyName",
+            LOC.Get("TEXVIEW_TextureList_Context_Action_Copy_Name_TT"), tex != null))
+            ImGui.SetClipboardText(tex.Name);
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        var tpf = View.Selection.SelectedTpf;
+        var tex = View.Selection.SelectedTexture;
+        var target = View.GetEditTarget();
+        var canImport = target != null && !View.TextureImport.IsRunning;
+        var canEdit = target != null && tex != null;
+
+        // Add Textures
+        if (EditorQuickBar.Button(Icons.Plus, "texTextureQuickAdd", LOC.Get("TEXVIEW_InternalFileList_Context_Add_Texture_TT"), canImport))
+            View.TextureImport.AddFromDialog();
+        ImGui.SameLine();
+
+        // Replace
+        if (EditorQuickBar.Button(Icons.Exchange, "texTextureQuickReplace", LOC.Get("TEXVIEW_TextureList_Context_Action_Replace_TT"), canImport && tex != null))
+            View.TextureImport.ReplaceFromDialog(tex);
+        ImGui.SameLine();
+
+        // Duplicate
+        if (EditorQuickBar.Button(Icons.Clone, "texTextureQuickDuplicate", LOC.Get("TEXVIEW_TextureList_Context_Action_Duplicate_TT"), canEdit))
+            Duplicate(target, tex);
+        ImGui.SameLine();
+
+        // Delete
+        if (EditorQuickBar.Button(Icons.Trash, "texTextureQuickDelete", LOC.Get("TEXVIEW_TextureList_Context_Action_Delete_TT"), canEdit))
+            Delete(target, tex);
+        ImGui.SameLine();
+
+        // Export
+        if (EditorQuickBar.Button(Icons.Download, "texTextureQuickExport",
+            LOC.Get("TEXVIEW_TextureList_Context_Action_Export_TT", CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation),
+            tpf != null && tex != null))
+            _ = View.ToolView.TextureExport.ExportTextureAsync(tpf, tex);
     }
 
     private void ContextMenu(TPF.Texture tex, int index)

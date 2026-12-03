@@ -55,6 +55,8 @@ public partial class LayoutEditor
 
         GUI.TitleHeader(LOC.Get("TEXVIEW_Layout_Header"), LOC.Get("TEXVIEW_Layout_Header_TT"));
 
+        DisplayHeader();
+
         if (View.Selection.SelectedTexture == null)
         {
             GUI.WrappedText(LOC.Get("TEXVIEW_Layout_No_Texture"));
@@ -66,7 +68,6 @@ public partial class LayoutEditor
 
         if (Atlas != null)
         {
-            DisplayOptions();
             DisplaySelection();
             DisplayUsedBy();
 
@@ -127,35 +128,86 @@ public partial class LayoutEditor
     }
     #endregion
 
-    #region Options
-    private void DisplayOptions()
+    #region Header
+    /// <summary>
+    /// The window's header: the cog (layout actions, Draw Mode, Snap), then the quick actions. The overlay's display
+    /// toggles (Show Cells, Show Names) are in the Viewer's cog.
+    /// </summary>
+    private void DisplayHeader()
     {
-        // Display
-        GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("TEXVIEW_Layout_Display_Header"), LOC.Get("TEXVIEW_Layout_Display_Header_TT"));
+        EditorQuickBar.BeginHeader("textureViewer_Layout");
 
-        ImGui.Checkbox($"{LOC.Get("TEXVIEW_Layout_Show_Cells")}##layoutShowCells", ref CFG.Current.TextureViewer.TextureViewerLayout_ShowCells);
-        GUI.Tooltip(LOC.Get("TEXVIEW_Layout_Show_Cells_TT"));
+        CogMenu();
+        ImGui.SameLine();
 
-        ImGui.Checkbox($"{LOC.Get("TEXVIEW_Layout_Show_Names")}##layoutShowNames", ref CFG.Current.TextureViewer.TextureViewerLayout_ShowNames);
-        GUI.Tooltip(LOC.Get("TEXVIEW_Layout_Show_Names_TT"));
+        // Add Next Slot
+        if (EditorQuickBar.Button(Icons.Plus, "layoutQuickAddNext", LOC.Get("TEXVIEW_Layout_Add_Next_TT"), CanAddNext))
+            AddNext();
+        ImGui.SameLine();
 
-        if (!IsEditable)
+        // Replace Cell Image
+        if (EditorQuickBar.Button(Icons.Exchange, "layoutQuickReplaceCell", LOC.Get("TEXVIEW_TexImport_Replace_Cell_TT"), CanReplaceCell))
+            View.TextureImport.ReplaceSelectedCellsFromDialog();
+        ImGui.SameLine();
+
+        // Refresh Used By
+        if (EditorQuickBar.Button(Icons.Refresh, "layoutQuickRefreshUsedBy", LOC.Get("TEXVIEW_Layout_Used_By_Refresh_TT"), CanRefreshUsedBy))
+            Usage.Refresh();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("textureLayoutCogMenu"))
             return;
 
-        // Editing
-        GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("TEXVIEW_Layout_Editing_Header"), LOC.Get("TEXVIEW_Layout_Editing_Header_TT"));
+        // Actions
+        if (EditorQuickBar.MenuItem("TEXVIEW_Layout_Create", "layoutCogCreate", LOC.Get("TEXVIEW_Layout_Create_TT"), CanCreateLayout))
+            CreateLayout();
 
-        ImGui.Checkbox($"{LOC.Get("TEXVIEW_Layout_Draw_Mode")}##layoutDrawMode", ref DrawMode);
-        GUI.Tooltip(LOC.Get("TEXVIEW_Layout_Draw_Mode_TT"));
+        if (EditorQuickBar.MenuItem("TEXVIEW_Layout_Add_Next", "layoutCogAddNext", LOC.Get("TEXVIEW_Layout_Add_Next_TT"), CanAddNext))
+            AddNext();
 
-        GUI.WrappedText(LOC.Get("TEXVIEW_Layout_Snap"));
-        ImGui.SetNextItemWidth(-1);
-        ImGui.InputInt("##layoutSnap", ref CFG.Current.TextureViewer.TextureViewerLayout_Snap);
-        CFG.Current.TextureViewer.TextureViewerLayout_Snap = Math.Clamp(CFG.Current.TextureViewer.TextureViewerLayout_Snap, 1, 512);
-        GUI.Tooltip(LOC.Get("TEXVIEW_Layout_Snap_TT"));
+        if (EditorQuickBar.MenuItem("TEXVIEW_Layout_Replace_Cell_Image", "layoutCogReplaceCell", LOC.Get("TEXVIEW_TexImport_Replace_Cell_TT"), CanReplaceCell))
+            View.TextureImport.ReplaceSelectedCellsFromDialog();
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_Cog_Layout_Refresh_Used_By", "layoutCogRefreshUsedBy", LOC.Get("TEXVIEW_Layout_Used_By_Refresh_TT"), CanRefreshUsedBy))
+            Usage.Refresh();
+
+        ImGui.Separator();
+
+        // Toggles
+        ImGui.BeginDisabled(!IsEditable);
+        EditorQuickBar.Checkbox("TEXVIEW_Layout_Draw_Mode", "layoutCogDrawMode", ref DrawMode, "TEXVIEW_Layout_Draw_Mode_TT");
+        ImGui.EndDisabled();
+
+        // Snap
+        if (ImGui.BeginMenu($"{LOC.Get("TEXVIEW_Cog_Layout_Snap")}##layoutCogSnap"))
+        {
+            ImGui.SetNextItemWidth(120 * DPI.UIScale());
+            ImGui.InputInt($"{LOC.Get("TEXVIEW_Layout_Snap")}##layoutSnap", ref CFG.Current.TextureViewer.TextureViewerLayout_Snap);
+            CFG.Current.TextureViewer.TextureViewerLayout_Snap = Math.Clamp(CFG.Current.TextureViewer.TextureViewerLayout_Snap, 1, 512);
+            GUI.Tooltip(LOC.Get("TEXVIEW_Layout_Snap_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
     }
+
+    /// <summary>The selected texture has no layout, and its paired binder has layouts that can be added to</summary>
+    private bool CanCreateLayout => View.Selection.SelectedTexture != null && Atlas == null
+        && Container != null && Container.Layouts.Values.Any(l => !l.IsReadOnly);
+
+    private bool CanAddNext => View.Selection.SelectedTexture != null && IsEditable;
+
+    private bool CanReplaceCell => View.Selection.SelectedTexture != null && Atlas != null && Selected.Count > 0
+        && View.GetEditTarget() != null && !View.TextureImport.IsRunning;
+
+    private bool CanRefreshUsedBy => View.Selection.SelectedTexture != null && Atlas != null && Usage.ParamsAvailable;
+
+    private void AddNext() => Status = AddNextSlot() ? "" : LOC.Get("TEXVIEW_Layout_Status_No_Slot");
     #endregion
 
     #region Selection
@@ -163,7 +215,10 @@ public partial class LayoutEditor
     {
         // Selected Cell
         GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("TEXVIEW_Layout_Selected_Header"), LOC.Get("TEXVIEW_Layout_Selected_Header_TT"));
+        // The editing controls' help, which had its own section before Draw Mode and Snap moved to the cog
+        GUI.SimpleHeader(LOC.Get("TEXVIEW_Layout_Selected_Header"), IsEditable
+            ? $"{LOC.Get("TEXVIEW_Layout_Selected_Header_TT")}\n\n{LOC.Get("TEXVIEW_Layout_Editing_Header_TT")}"
+            : LOC.Get("TEXVIEW_Layout_Selected_Header_TT"));
 
         var cell = Primary;
 

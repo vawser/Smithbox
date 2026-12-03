@@ -1,0 +1,39 @@
+{
+  "Entries": [
+    { "Key": "TEXVIEW_Cog_Container_Copy_As", "Text": "Copy As..." },
+    { "Key": "TEXVIEW_Cog_Container_Export_TPFs", "Text": "Export All TPFs" },
+    { "Key": "TEXVIEW_Cog_Container_Export_Textures", "Text": "Export All Textures" },
+    { "Key": "TEXVIEW_Cog_Container_Show_Low_Detail", "Text": "Show Low Detail Files" },
+    { "Key": "TEXVIEW_Cog_Container_Show_Low_Detail_TT", "Text": "List the low detail versions of files (names with _l) as well." },
+    { "Key": "TEXVIEW_Cog_Container_Aliases", "Text": "Aliases" },
+    { "Key": "TEXVIEW_Cog_Container_Aliases_Characters", "Text": "Characters" },
+    { "Key": "TEXVIEW_Cog_Container_Aliases_Characters_TT", "Text": "Show each character file's name, such as the enemy it belongs to, after it." },
+    { "Key": "TEXVIEW_Cog_Container_Aliases_Assets", "Text": "Assets" },
+    { "Key": "TEXVIEW_Cog_Container_Aliases_Assets_TT", "Text": "Show each asset or object file's name after it." },
+    { "Key": "TEXVIEW_Cog_Container_Aliases_Parts", "Text": "Parts" },
+    { "Key": "TEXVIEW_Cog_Container_Aliases_Parts_TT", "Text": "Show each part file's name, such as the armor or weapon it belongs to, after it." },
+
+    { "Key": "TEXVIEW_Cog_Tpf_Export_TPF", "Text": "Export TPF" },
+    { "Key": "TEXVIEW_Cog_Tpf_Export_Textures", "Text": "Export All Textures" },
+
+    { "Key": "TEXVIEW_Cog_Viewer_Zoom_In", "Text": "Zoom In" },
+    { "Key": "TEXVIEW_Cog_Viewer_Zoom_In_TT", "Text": "Zoom in on the texture. You can also hold Ctrl and scroll the mouse wheel." },
+    { "Key": "TEXVIEW_Cog_Viewer_Zoom_Out", "Text": "Zoom Out" },
+    { "Key": "TEXVIEW_Cog_Viewer_Zoom_Out_TT", "Text": "Zoom out from the texture. You can also hold Ctrl and scroll the mouse wheel." },
+    { "Key": "TEXVIEW_Cog_Viewer_Zoom_Reset", "Text": "Reset Zoom" },
+    { "Key": "TEXVIEW_Cog_Viewer_Zoom_Reset_TT", "Text": "Show the texture at 100%. Shortcut: {0}" },
+    { "Key": "TEXVIEW_Cog_Viewer_Export_TT", "Text": "Export the selected texture to your export folder: {0}" },
+
+    { "Key": "TEXVIEW_Cog_Layout_Refresh_Used_By", "Text": "Refresh Used By" },
+    { "Key": "TEXVIEW_Cog_Layout_Snap", "Text": "Snap" },
+
+    { "Key": "TEXVIEW_Cog_Movie_Actual_Size", "Text": "Actual Size (1:1)" },
+    { "Key": "TEXVIEW_Cog_Movie_Actual_Size_TT", "Text": "Show the stage at 100%, keeping the middle of the view where it is." },
+    { "Key": "TEXVIEW_Cog_Movie_Show_Bounds", "Text": "Show Bounds" },
+    { "Key": "TEXVIEW_Cog_Movie_Show_Bounds_TT", "Text": "Outline every image, shape and text field on the stage." },
+    { "Key": "TEXVIEW_Cog_Movie_Show_Text", "Text": "Show Text" },
+    { "Key": "TEXVIEW_Cog_Movie_Show_Text_TT", "Text": "Draw the movie's text fields on the stage." },
+    { "Key": "TEXVIEW_Cog_Movie_Show_All", "Text": "Show All" },
+    { "Key": "TEXVIEW_Cog_Movie_Hide_All", "Text": "Hide All" }
+  ]
+}

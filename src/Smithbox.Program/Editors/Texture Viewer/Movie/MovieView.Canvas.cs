@@ -1,6 +1,7 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 using StudioCore.Renderer;
 using System;
 using System.Collections.Generic;
@@ -157,8 +158,27 @@ public partial class MovieView
         Keyboard(io);
     }
 
+    /// <summary>The stage's header: cog, Fit and 1:1, then the root frame controls, the zoom and the controls help</summary>
     private void Toolbar()
     {
+        // The canvas is what is left below the header
+        var canvasSize = ImGui.GetContentRegionAvail() - new Vector2(0, EditorFilters.GetHeaderSize().Y + ImGui.GetStyle().ItemSpacing.Y);
+
+        EditorQuickBar.BeginHeader("movieCanvas");
+
+        CanvasCogMenu(canvasSize);
+        ImGui.SameLine();
+
+        // Fit
+        if (EditorQuickBar.Button(Icons.Expand, "movieCanvasFit", LOC.Get("TEXVIEW_Movie_Fit_TT")))
+            FitPending = true;
+        ImGui.SameLine();
+
+        // 1:1
+        if (EditorQuickBar.Button(Icons.Undo, "movieCanvasActualSize", LOC.Get("TEXVIEW_Cog_Movie_Actual_Size_TT")))
+            ActualSize(canvasSize);
+        ImGui.SameLine();
+
         var frames = MovieScene.FrameCount(Contents.Movie.Tags);
         if (frames > 1)
         {
@@ -173,29 +193,44 @@ public partial class MovieView
             ImGui.SameLine();
         }
 
-        if (ImGui.Button(LOC.Get("TEXVIEW_Movie_Fit")))
-            FitPending = true;
-        GUI.Tooltip(LOC.Get("TEXVIEW_Movie_Fit_TT"));
-        ImGui.SameLine();
-        if (ImGui.Button("1:1"))
-        {
-            var centre = ImGui.GetContentRegionAvail() / 2;
-            var world = (centre - Pan) / Zoom;
-            Zoom = 1;
-            Pan = centre - world;
-        }
-        ImGui.SameLine();
+        ImGui.AlignTextToFramePadding();
         ImGui.Text($"{Zoom * 100:0}%");
-        ImGui.SameLine();
-        ImGui.Checkbox(LOC.Get("TEXVIEW_Movie_Show_Bounds"), ref ShowBounds);
-        ImGui.SameLine();
-        ImGui.Checkbox(LOC.Get("TEXVIEW_Movie_Show_Text"), ref ShowText);
-        ImGui.SameLine();
-        ImGui.Checkbox(LOC.Get("TEXVIEW_Movie_Move_Whole_Track"), ref MoveWholeTrack);
-        GUI.Tooltip(LOC.Get("TEXVIEW_Movie_Move_Whole_Track_TT"));
         ImGui.SameLine();
         ImGui.TextDisabled("(?)");
         GUI.Tooltip(LOC.Get("TEXVIEW_Movie_Canvas_Help_TT"));
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void CanvasCogMenu(Vector2 canvasSize)
+    {
+        if (!EditorQuickBar.CogMenu("movieCanvasCogMenu"))
+            return;
+
+        // Actions
+        if (EditorQuickBar.MenuItem("TEXVIEW_Movie_Fit", "movieCogFit", LOC.Get("TEXVIEW_Movie_Fit_TT")))
+            FitPending = true;
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_Cog_Movie_Actual_Size", "movieCogActualSize", LOC.Get("TEXVIEW_Cog_Movie_Actual_Size_TT")))
+            ActualSize(canvasSize);
+
+        ImGui.Separator();
+
+        // Toggles
+        EditorQuickBar.Checkbox("TEXVIEW_Cog_Movie_Show_Bounds", "movieCogBounds", ref ShowBounds, "TEXVIEW_Cog_Movie_Show_Bounds_TT");
+        EditorQuickBar.Checkbox("TEXVIEW_Cog_Movie_Show_Text", "movieCogText", ref ShowText, "TEXVIEW_Cog_Movie_Show_Text_TT");
+        EditorQuickBar.Checkbox("TEXVIEW_Movie_Move_Whole_Track", "movieCogWholeTrack", ref MoveWholeTrack, "TEXVIEW_Movie_Move_Whole_Track_TT");
+
+        ImGui.EndPopup();
+    }
+
+    /// <summary>Zoom to 100%, keeping the stage point at the canvas centre where it is</summary>
+    private void ActualSize(Vector2 canvasSize)
+    {
+        var centre = canvasSize / 2;
+        var world = (centre - Pan) / Zoom;
+        Zoom = 1;
+        Pan = centre - world;
     }
 
     private void Fit(Vector2 size, Vector2 stageMin, Vector2 stageMax)

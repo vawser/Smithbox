@@ -52,8 +52,7 @@ public class TexContainerList
             GUI.Tooltip(LOC.Get("TEXVIEW_Mode_TT"));
         }
 
-        EditorFilters.DisplayFramedListFilter("textureViewer_ContainerList",
-            ref FileListFilter, ref ExactFileListFilter);
+        DisplayHeader();
 
         ImGui.BeginChild("ContainerList", new Vector2(0, 0), ImGuiChildFlags.Borders);
 
@@ -267,7 +266,7 @@ public class TexContainerList
             var bank = Project.Handler.TextureData.PrimaryBank;
 
             // Game data only: a project file is already where the game reads it
-            if (!bank.IsProjectFile(entry.Key))
+            if (CanCopyToProject(entry.Key))
             {
                 if (ImGui.MenuItem($"{LOC.Get("TEXVIEW_ContainerList_Context_Copy_to_Project")}##copyToProjectAction"))
                 {
@@ -277,15 +276,11 @@ public class TexContainerList
             }
 
             // Packed map textures (tpfbhd) are named by their map and can't be copied
-            if (entry.Key.Extension != "tpfbhd")
+            if (CanCopyAs(entry.Key))
             {
                 if (ImGui.MenuItem($"{LOC.Get("TEXVIEW_ContainerList_Context_Copy_As")}##copyAsAction"))
                 {
-                    var source = entry.Key;
-                    View.NamePrompt.Open(LOC.Get("TEXVIEW_ContainerList_Copy_As_Title"),
-                        LOC.Get("TEXVIEW_ContainerList_Copy_As_Hint", source.Path), source.Filename,
-                        s => bank.ValidateCopyAs(source, s),
-                        s => bank.CopyAs(source, s));
+                    CopyAs(entry.Key);
                 }
                 GUI.Tooltip(LOC.Get("TEXVIEW_ContainerList_Context_Copy_As_TT"));
             }
@@ -334,6 +329,111 @@ public class TexContainerList
 
             ImGui.EndPopup();
         }
+    }
+
+    /// <summary>The list's header: cog, search, clear, then the quick actions for the selected container</summary>
+    private void DisplayHeader()
+    {
+        EditorQuickBar.BeginHeader("textureViewer_ContainerList");
+
+        CogMenu();
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar("textureViewer_ContainerList", ref FileListFilter, ref ExactFileListFilter);
+        ImGui.SameLine();
+
+        EditorQuickBar.ClearSearch("texContainerListClear", ref FileListFilter);
+        ImGui.SameLine();
+
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("texContainerListCogMenu"))
+            return;
+
+        var file = View.Selection.SelectedFileEntry;
+        var container = View.Selection.SelectedBinder;
+        var exportFolder = CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation;
+
+        // Actions: on the selected container
+        if (EditorQuickBar.MenuItem("TEXVIEW_ContainerList_Context_Copy_to_Project", "texContainerCogCopyToProject",
+            LOC.Get("TEXVIEW_ContainerList_Context_Copy_to_Project_TT"), CanCopyToProject(file)))
+            Project.Handler.TextureData.PrimaryBank.CopyToProject(file);
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_Cog_Container_Copy_As", "texContainerCogCopyAs",
+            LOC.Get("TEXVIEW_ContainerList_Context_Copy_As_TT"), CanCopyAs(file)))
+            CopyAs(file);
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_Cog_Container_Export_TPFs", "texContainerCogExportTpfs",
+            LOC.Get("TEXVIEW_ContainerList_Context_All_TPFs_TT", exportFolder), container != null))
+            _ = View.ToolView.TextureExport.ExportTPFsFromContainerAsync(container);
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_Cog_Container_Export_Textures", "texContainerCogExportTextures",
+            LOC.Get("TEXVIEW_ContainerList_Context_All_Textures_TT", exportFolder), container != null))
+            _ = View.ToolView.TextureExport.ExportTexturesFromContainerAsync(container);
+
+        ImGui.Separator();
+
+        // Toggles
+        EditorQuickBar.Checkbox("TEXVIEW_Cog_Container_Show_Low_Detail", "texContainerCogLowDetail",
+            ref CFG.Current.TextureViewer.TextureViewer_File_List_Display_Low_Detail_Entries, "TEXVIEW_Cog_Container_Show_Low_Detail_TT");
+
+        // Aliases
+        if (ImGui.BeginMenu($"{LOC.Get("TEXVIEW_Cog_Container_Aliases")}##texContainerCogAliases"))
+        {
+            EditorQuickBar.Checkbox("TEXVIEW_Cog_Container_Aliases_Characters", "texContainerCogCharAliases",
+                ref CFG.Current.TextureViewer.TextureViewer_File_List_Display_Character_Aliases, "TEXVIEW_Cog_Container_Aliases_Characters_TT");
+
+            EditorQuickBar.Checkbox("TEXVIEW_Cog_Container_Aliases_Assets", "texContainerCogAssetAliases",
+                ref CFG.Current.TextureViewer.TextureViewer_File_List_Display_Asset_Aliases, "TEXVIEW_Cog_Container_Aliases_Assets_TT");
+
+            EditorQuickBar.Checkbox("TEXVIEW_Cog_Container_Aliases_Parts", "texContainerCogPartAliases",
+                ref CFG.Current.TextureViewer.TextureViewer_File_List_Display_Part_Aliases, "TEXVIEW_Cog_Container_Aliases_Parts_TT");
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        var file = View.Selection.SelectedFileEntry;
+        var container = View.Selection.SelectedBinder;
+
+        // Copy to Project
+        if (EditorQuickBar.Button(Icons.SignIn, "texContainerQuickCopyToProject",
+            LOC.Get("TEXVIEW_ContainerList_Context_Copy_to_Project_TT"), CanCopyToProject(file)))
+            Project.Handler.TextureData.PrimaryBank.CopyToProject(file);
+        ImGui.SameLine();
+
+        // Export All Textures
+        if (EditorQuickBar.Button(Icons.Download, "texContainerQuickExportTextures",
+            LOC.Get("TEXVIEW_ContainerList_Context_All_Textures_TT", CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation),
+            container != null))
+            _ = View.ToolView.TextureExport.ExportTexturesFromContainerAsync(container);
+    }
+
+    /// <summary>A game data container: a project file is already where the game reads it</summary>
+    private bool CanCopyToProject(FileDictionaryEntry file) =>
+        file != null && !Project.Handler.TextureData.PrimaryBank.IsProjectFile(file);
+
+    /// <summary>Packed map textures (tpfbhd) are named by their map and can't be copied</summary>
+    private static bool CanCopyAs(FileDictionaryEntry file) =>
+        file != null && file.Extension != "tpfbhd";
+
+    private void CopyAs(FileDictionaryEntry source)
+    {
+        var bank = Project.Handler.TextureData.PrimaryBank;
+
+        View.NamePrompt.Open(LOC.Get("TEXVIEW_ContainerList_Copy_As_Title"),
+            LOC.Get("TEXVIEW_ContainerList_Copy_As_Hint", source.Path), source.Filename,
+            s => bank.ValidateCopyAs(source, s),
+            s => bank.CopyAs(source, s));
     }
 
     private static string ModeName(TexEditorView.EditorMode mode)

@@ -1,6 +1,7 @@
 ﻿using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
+using StudioCore.Keybinds;
 using StudioCore.Renderer;
 using System.Numerics;
 
@@ -21,6 +22,93 @@ public class TexDisplayViewport
     /// The main UI for the file container list view
     /// </summary>
     public void Display()
+    {
+        DisplayHeader();
+
+        // The texture scrolls under the header
+        ImGui.BeginChild("TextureViewerImage", new Vector2(0, 0), ImGuiChildFlags.None,
+            ImGuiWindowFlags.AlwaysHorizontalScrollbar | ImGuiWindowFlags.AlwaysVerticalScrollbar);
+
+        DisplayImage();
+
+        ImGui.EndChild();
+    }
+
+    /// <summary>The viewer's header: the cog, then the zoom and export actions, then the zoom level</summary>
+    private void DisplayHeader()
+    {
+        var hasTexture = Parent.Selection.SelectedTexture != null;
+
+        EditorQuickBar.BeginHeader("textureViewer_Viewer");
+
+        CogMenu(hasTexture);
+        ImGui.SameLine();
+
+        // Zoom Out
+        if (EditorQuickBar.Button(Icons.SearchMinus, "texViewerZoomOut", LOC.Get("TEXVIEW_Cog_Viewer_Zoom_Out_TT")))
+            Parent.ZoomState.ZoomOut();
+        ImGui.SameLine();
+
+        // Zoom In
+        if (EditorQuickBar.Button(Icons.SearchPlus, "texViewerZoomIn", LOC.Get("TEXVIEW_Cog_Viewer_Zoom_In_TT")))
+            Parent.ZoomState.ZoomIn();
+        ImGui.SameLine();
+
+        // Reset Zoom
+        if (EditorQuickBar.Button(Icons.Undo, "texViewerZoomReset", ResetZoomTooltip()))
+            Parent.ZoomState.ZoomReset();
+        ImGui.SameLine();
+
+        // Export Texture
+        if (EditorQuickBar.Button(Icons.Download, "texViewerExport", ExportTooltip(), hasTexture))
+            Parent.ToolView.TextureExport.ExportTextureHandler();
+        ImGui.SameLine();
+
+        ImGui.AlignTextToFramePadding();
+        ImGui.Text($"{Parent.ZoomState.GetZoomFactorWidth() * 100:0}%");
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void CogMenu(bool hasTexture)
+    {
+        if (!EditorQuickBar.CogMenu("textureViewerCogMenu"))
+            return;
+
+        // Actions
+        if (EditorQuickBar.MenuItem("TEXVIEW_Cog_Viewer_Zoom_In", "texViewerCogZoomIn", LOC.Get("TEXVIEW_Cog_Viewer_Zoom_In_TT")))
+            Parent.ZoomState.ZoomIn();
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_Cog_Viewer_Zoom_Out", "texViewerCogZoomOut", LOC.Get("TEXVIEW_Cog_Viewer_Zoom_Out_TT")))
+            Parent.ZoomState.ZoomOut();
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_Cog_Viewer_Zoom_Reset", "texViewerCogZoomReset", ResetZoomTooltip(),
+            shortcut: InputManager.GetHint(KeybindID.TextureViewer_Reset_Zoom_Level)))
+            Parent.ZoomState.ZoomReset();
+
+        if (EditorQuickBar.MenuItem("TEXVIEW_Tools_Action_Export_Texture", "texViewerCogExport", ExportTooltip(), hasTexture,
+            InputManager.GetHint(KeybindID.TextureViewer_Export_Texture)))
+            Parent.ToolView.TextureExport.ExportTextureHandler();
+
+        ImGui.Separator();
+
+        // Toggles: the layout overlay
+        EditorQuickBar.Checkbox("TEXVIEW_Layout_Show_Cells", "texViewerCogShowCells",
+            ref CFG.Current.TextureViewer.TextureViewerLayout_ShowCells, "TEXVIEW_Layout_Show_Cells_TT");
+
+        EditorQuickBar.Checkbox("TEXVIEW_Layout_Show_Names", "texViewerCogShowNames",
+            ref CFG.Current.TextureViewer.TextureViewerLayout_ShowNames, "TEXVIEW_Layout_Show_Names_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private static string ResetZoomTooltip() =>
+        LOC.Get("TEXVIEW_Cog_Viewer_Zoom_Reset_TT", InputManager.GetHint(KeybindID.TextureViewer_Reset_Zoom_Level));
+
+    private static string ExportTooltip() =>
+        LOC.Get("TEXVIEW_Cog_Viewer_Export_TT", CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation);
+
+    private void DisplayImage()
     {
         Parent.Selection.TextureViewWindowPosition = ImGui.GetWindowPos();
         Parent.Selection.TextureViewScrollPosition = new Vector2(ImGui.GetScrollX(), ImGui.GetScrollY());
