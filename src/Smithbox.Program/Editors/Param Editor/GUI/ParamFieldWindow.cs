@@ -354,6 +354,9 @@ public class ParamFieldWindow
 
         if (propSearchString != null)
         {
+            CogMenu();
+            ImGui.SameLine();
+
             // Collapse / stretch toggle, shared with the other editors' search bars
             ImGui.AlignTextToFramePadding();
             EditorFilters.DisplaySearchbarSizeToggle();
@@ -393,74 +396,10 @@ public class ParamFieldWindow
                     CacheBank.RemoveCache(Editor);
                 }
             }
-
-            // Toggle Community Field Names
+            
             ImGui.SameLine();
 
-            if (ImGui.Button($"{Icons.Book}"))
-            {
-                if (CFG.Current.ParamEditor.ParamEditor_FieldNameMode is ParamFieldNameMode.Source)
-                {
-                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Community;
-                }
-                else if (CFG.Current.ParamEditor.ParamEditor_FieldNameMode is ParamFieldNameMode.Community)
-                {
-                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Source_Community;
-                }
-                else if (CFG.Current.ParamEditor.ParamEditor_FieldNameMode is ParamFieldNameMode.Source_Community)
-                {
-                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Community_Source;
-                }
-                else if (CFG.Current.ParamEditor.ParamEditor_FieldNameMode is ParamFieldNameMode.Community_Source)
-                {
-                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Source;
-                }
-            }
-
-            GUI.Tooltip(
-                LOC.Get("PARAM_FieldWindow_FieldNameMode_Hint", LOC.Get(CFG.Current.ParamEditor.ParamEditor_FieldNameMode.GetDisplayName())));
-
-            // Toggle: Display Vanilla Columns
-            GUI.DisplayToggleButton("vanillaColToggle", Icons.AddressBook,
-                ref CFG.Current.ParamEditor.Param_ShowVanillaColumn,
-                "PARAM_FieldWindow_VanillaCol_Hidden",
-                "PARAM_FieldWindow_VanillaCol_Visible",
-                "PARAM_FieldWindow_VanillaCol_Hint");
-
-            // Toggle: Display Auxiliary Columns
-            GUI.DisplayToggleButton("auxColToggle", Icons.AddressBookO,
-                ref CFG.Current.ParamEditor.Param_ShowAuxColumn,
-                "PARAM_FieldWindow_AuxCol_Hidden",
-                "PARAM_FieldWindow_AuxCol_Visible",
-                "PARAM_FieldWindow_AuxCol_Hint");
-
-            // Toggle: Display Field Layouts
-            GUI.DisplayToggleButton("fieldLayoutToggle", Icons.Cubes,
-                ref CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layouts,
-                "PARAM_FieldWindow_FieldLayout_Hidden",
-                "PARAM_FieldWindow_FieldLayout_Visible",
-                "PARAM_FieldWindow_FieldLayout_Hint");
-
-            // Toggle: Display Offset Column
-            GUI.DisplayToggleButton("offsetColToggle", Icons.MapSigns,
-                ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Offsets,
-                "PARAM_FieldWindow_FieldOffset_Hidden",
-                "PARAM_FieldWindow_FieldOffset_Visible",
-                "PARAM_FieldWindow_FieldOffset_Hint");
-
-            // Toggle: Display Padding
-            GUI.DisplayToggleButton("paddingToggle", Icons.Hubzilla,
-                ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Padding,
-                "PARAM_FieldWindow_FieldPadding_Hidden",
-                "PARAM_FieldWindow_FieldPadding_Visible",
-                "PARAM_FieldWindow_FieldPadding_Hint");
-
-            // Toggle: Display Modified Background
-            GUI.DisplayToggleButton("modifiedBackgroundToggle", Icons.Bars,
-                ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Modified_Field_Bg,
-                "PARAM_FieldWindow_ModifiedBg_Hidden",
-                "PARAM_FieldWindow_ModifiedBg_Visible",
-                "PARAM_FieldWindow_ModifiedBg_Hint");
+            QuickActionBar();
 
             // Match count while a field search is active (without one, hidden padding would make it misleading)
             if (!string.IsNullOrEmpty(propSearchString) && _shownFieldCount >= 0 && _totalFieldCount >= 0)
@@ -475,6 +414,135 @@ public class ParamFieldWindow
         }
 
         ImGui.EndChild();
+    }
+
+    private void CogMenu()
+    {
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
+        {
+            ImGui.OpenPopup("paramFieldsCogMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"paramFieldsCogMenu"))
+        {
+            // Filter by Modified
+            if (ImGui.MenuItem($"{LOC.Get("PARAM_FieldWindow_CogMenu_Filter_By_Modified")}##filterModifiedAction"))
+            {
+                if (ParentView.Selection.GetCurrentPropSearchString() == "modified")
+                {
+                    ParentView.Selection.SetCurrentPropSearchString("");
+                    CacheBank.RemoveCache(Editor);
+                }
+                else
+                {
+                    ParentView.Selection.SetCurrentPropSearchString("modified");
+                    CacheBank.RemoveCache(Editor);
+                }
+            }
+            GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Filter_By_Modified_TT"));
+
+            ImGui.Separator();
+
+            // Presentation
+            if (ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_CogMenu_Presentation")}##presentationMenu"))
+            {
+                // Display Field Layouts
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Display_Field_Layouts")}", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Enable_Field_Layouts);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Display_Field_Layouts_TT"));
+
+                // Display Field Offset
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Display_Offset")}", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Offsets);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Display_Offset_TT"));
+
+                // Display Padding Fields
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Display_Padding")}", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Padding);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Display_Padding_TT"));
+
+                // Display Modified Background
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Display_Modified_Background")}", ref CFG.Current.ParamEditor.ParamEditor_Field_List_Display_Modified_Field_Bg);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Display_Modified_Background_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            // Name Display
+            if (ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display")}##nameDisplayMenu"))
+            {
+                var internalNaming = CFG.Current.ParamEditor.ParamEditor_FieldNameMode == ParamFieldNameMode.Source;
+                var communityNaming = CFG.Current.ParamEditor.ParamEditor_FieldNameMode == ParamFieldNameMode.Community;
+                var internalCommunityNaming = CFG.Current.ParamEditor.ParamEditor_FieldNameMode == ParamFieldNameMode.Source_Community;
+                var communityInternalNaming = CFG.Current.ParamEditor.ParamEditor_FieldNameMode == ParamFieldNameMode.Community_Source;
+
+                // Internal
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Internal")}##internalToggle", ref internalNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Source;
+                }
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Internal_TT"));
+
+                // Community
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Community")}##communityToggle", ref communityNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Community;
+                }
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Community_TT"));
+
+                // Internal (Community)
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Internal_Community")}##internalCommunityToggle", ref internalCommunityNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Source_Community;
+                }
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Internal_Community_TT"));
+
+                // Community (Internal)
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Community_Internal")}##communityInternalToggle", ref communityInternalNaming);
+                if (ImGui.IsItemDeactivatedAfterEdit())
+                {
+                    CFG.Current.ParamEditor.ParamEditor_FieldNameMode = ParamFieldNameMode.Community_Source;
+                }
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Name_Display_Community_Internal_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            // Column Display
+            if (ImGui.BeginMenu($"{LOC.Get("PARAM_FieldWindow_CogMenu_Column_Display")}##columnDisplayMenu"))
+            {
+                // Display Vanilla Column
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Column_Display_Vanilla")}", ref CFG.Current.ParamEditor.Param_ShowVanillaColumn);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Column_Display_Vanilla_TT"));
+
+                // Display Vanilla Column
+                ImGui.Checkbox($"{LOC.Get("PARAM_FieldWindow_CogMenu_Column_Display_Aux")}", ref CFG.Current.ParamEditor.Param_ShowAuxColumn);
+                GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Column_Display_Aux_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            ImGui.EndPopup();
+        }
+    }
+
+    private void QuickActionBar()
+    {
+        // Filter by Modified
+        if (ImGui.Button($"{Icons.Filter}", DPI.IconButtonSize))
+        {
+            if (ParentView.Selection.GetCurrentPropSearchString() == "modified")
+            {
+                ParentView.Selection.SetCurrentPropSearchString("");
+                CacheBank.RemoveCache(Editor);
+            }
+            else
+            {
+                ParentView.Selection.SetCurrentPropSearchString("modified");
+                CacheBank.RemoveCache(Editor);
+            }
+        }
+        GUI.Tooltip(LOC.Get("PARAM_FieldWindow_CogMenu_Filter_By_Modified_TT"));
     }
 
     /// <summary>

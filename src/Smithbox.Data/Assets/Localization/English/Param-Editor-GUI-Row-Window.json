@@ -439,6 +439,50 @@
     {
       "Key": "PARAM_RowWindow_Context_Row_Selection_Count_TT",
       "Text": "{0} rows selected."
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Row_List",
+      "Text": "Row List"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_GoTo_Action",
+      "Text": "Jump to Row"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_GoTo_Action_TT",
+      "Text": "Jump to the selected row's position in the row list."
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Modified_Action",
+      "Text": "Filter by Modified"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Modified_Action_TT",
+      "Text": "Adds the modified filter to the search bar, or clears it if already present."
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Added_Action",
+      "Text": "Filter by Added"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Added_Action_TT",
+      "Text": "Adds the added filter to the search bar, or clears it if already present."
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Modified_Background",
+      "Text": "Displayed Modified Background"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Modified_Background_TT",
+      "Text": "If enabled, the modified state is represented by a green background rather than green text."
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Text_References",
+      "Text": "Displayed Text References"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Text_References_TT",
+      "Text": "If enabled, FMG text associated with a row's ID is displayed as part of the row name."
     }
   ]
 }

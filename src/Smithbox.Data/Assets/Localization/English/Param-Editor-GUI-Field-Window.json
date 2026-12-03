@@ -252,6 +252,106 @@
       "Key": "PARAM_FieldWindow_Context_Action_Set_Target_Field_TT",
       "Text": "Set the Row Context Menu's target field for the Name Manipulation Inherit actions to this field's internal name."
     },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display",
+      "Text": "Name Display"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Internal",
+      "Text": "Internal"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Internal_TT",
+      "Text": "Display the field names with their internal name."
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Community",
+      "Text": "Community"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Community_TT",
+      "Text": "Display the field names with their community-provided name."
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Internal_Community",
+      "Text": "Internal (Community)"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Internal_Community_TT",
+      "Text": "Display the field names with their internal name, and the community-provided name in braces."
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Community_Internal",
+      "Text": "Community (Internal)"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Community_Internal_TT",
+      "Text": "Display the field names with their community-provied name, and the internal name in braces."
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Column_Display",
+      "Text": "Column Display"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Column_Display_Vanilla",
+      "Text": "Display Vanilla Comparison"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Column_Display_Vanilla_TT",
+      "Text": "If enabled, the vanilla comparison column is displayed, which contains the field values from the vanilla row."
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Column_Display_Aux",
+      "Text": "Display Auxiliary Comparison"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Column_Display_Aux_TT",
+      "Text": "If enabled, the auxiliary comparison column is displayed, which contains the field values from the loaded auxiliary param bank."
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Presentation",
+      "Text": "Presentation"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Field_Layouts",
+      "Text": "Display Categorized Fields"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Field_Layouts_TT",
+      "Text": "If enabled, fields are displayed in a grouped manner, placed within functionality categories."
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Offset",
+      "Text": "Display Field Offset"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Offset_TT",
+      "Text": "If enabled, a field's offset as a separate column."
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Padding",
+      "Text": "Display Padding Fields"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Padding_TT",
+      "Text": "If enabled, fields that are tagged as padding will be displayed."
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Modified_Background",
+      "Text": "Displayed Modified Background"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Modified_Background_TT",
+      "Text": "If enabled, the modified state is represented by a green background rather than green text."
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Filter_By_Modified",
+      "Text": "Filter by Modified"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Filter_By_Modified_TT",
+      "Text": "Adds the modified filter to the search bar, or clears it if already present."
+    },
     { "Key": "PARAM_Notice_Offline_Lottery_Input", "Text": "The game doesn't read this param. It is an input of the map pattern lottery FromSoftware ran before release, whose results ship as LotResultSmallBaseAndSpot, LotResultMapPatternFlag and LotResultPlayArea. Edit those to change the map patterns." },
     { "Key": "PARAM_Notice_Offline_Lottery_Partial", "Text": "Many fields of this param are inputs of the map pattern lottery FromSoftware ran before release, and the game doesn't read them (their descriptions say which). Changing them has no effect unless the LotResult params are changed to match." },
     { "Key": "PARAM_FieldWindow_Section_TT", "Text": "Double-click to show or hide this section." },

@@ -1,6 +1,7 @@
 ﻿using Andre.Formats;
 using Hexa.NET.ImGui;
 using Microsoft.AspNetCore.Components.Forms;
+using Org.BouncyCastle.Crypto;
 using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
@@ -127,6 +128,9 @@ public class ParamListWindow
             }
         }
 
+        ImGui.SameLine();
+        QuickActionBar();
+
         ParamFieldUtils.DisplaySearchError(_paramSearchError);
 
         ImGui.EndChild();
@@ -141,6 +145,22 @@ public class ParamListWindow
 
         if (ImGui.BeginPopupContextItem($@"paramListCogMenu"))
         {
+            // Filter by Modified
+            if (ImGui.MenuItem($"{LOC.Get("PARAM_ParamWindow_CogMenu_Filter_Modified_Action")}##filterModifiedAction"))
+            {
+                if (currentParamSearchString == "modified")
+                {
+                    currentParamSearchString = "";
+                }
+                else
+                {
+                    currentParamSearchString = "modified";
+                }
+            }
+            GUI.Tooltip(LOC.Get("PARAM_ParamWindow_CogMenu_Filter_Modified_Action_TT"));
+
+            ImGui.Separator();
+
             // Name Display
             if (ImGui.BeginMenu($"{LOC.Get("PARAM_ParamWindow_ParamList_Name_Display")}##nameDisplayMenu"))
             {
@@ -196,6 +216,23 @@ public class ParamListWindow
 
             ImGui.EndPopup();
         }
+    }
+
+    private void QuickActionBar()
+    {
+        // Filter by Modified
+        if (ImGui.Button($"{Icons.Filter}", DPI.IconButtonSize))
+        {
+            if (currentParamSearchString == "modified")
+            {
+                currentParamSearchString = "";
+            }
+            else
+            {
+                currentParamSearchString = "modified";
+            }
+        }
+        GUI.Tooltip(LOC.Get("PARAM_ParamWindow_CogMenu_Filter_Modified_Action_TT"));
     }
 
     private int _shownParamCount = -1;

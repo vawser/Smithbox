@@ -167,6 +167,14 @@
     {
       "Key": "PARAM_ParamWindow_ExportParam_Log",
       "Text": "Exported param to {0}"
+    },
+    {
+      "Key": "PARAM_ParamWindow_CogMenu_Filter_Modified_Action",
+      "Text": "Filter by Modified"
+    },
+    {
+      "Key": "PARAM_ParamWindow_CogMenu_Filter_Modified_Action_TT",
+      "Text": "Adds the modified filter to the search bar, or clears it if already present."
     }
   ]
 }

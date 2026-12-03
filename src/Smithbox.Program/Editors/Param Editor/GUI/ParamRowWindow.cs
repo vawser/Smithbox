@@ -1,8 +1,12 @@
 ﻿using Andre.Formats;
 using Hexa.NET.DirectXTex;
 using Hexa.NET.ImGui;
+using Org.BouncyCastle.Crypto;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
+using StudioCore.Editors.MapEditor;
+using StudioCore.Editors.ModelEditor;
+using StudioCore.Editors.TimeActEditor;
 using StudioCore.Keybinds;
 using StudioCore.Utilities;
 using System;
@@ -155,6 +159,9 @@ public class ParamRowWindow
 
         Context.ScrollTo = 0;
 
+        CogMenu();
+        ImGui.SameLine();
+
         // Collapse / stretch toggle, shared with the other editors' search bars
         ImGui.AlignTextToFramePadding();
         EditorFilters.DisplaySearchbarSizeToggle();
@@ -209,60 +216,16 @@ public class ParamRowWindow
 
         ImGui.SameLine();
 
-        // Action: Go to Selected
-        ImGui.AlignTextToFramePadding();
-        if (ImGui.Button($"{Icons.LocationArrow}") ||
-            Context.IsActiveView && InputManager.IsPressed(KeybindID.Jump))
-        {
-            ParentView.JumpToSelectedRow = true;
-        }
-        GUI.Tooltip(LOC.Get("PARAM_RowWindow_Action_Go_To_TT",
-            InputManager.GetHint(KeybindID.Jump),
-            InputManager.GetHint(KeybindID.Find)));
+        QuickActionBar();
 
         ImGui.SameLine();
-
-        // Action: Mass Edit Hint
-        ImGui.AlignTextToFramePadding();
-
-        if (ImGui.Button($"{Icons.QuestionCircle}"))
-        {
-            ImGui.OpenPopup("massEditHint");
-        }
-        GUI.Tooltip(ParamEditorHints.SearchBarHint);
-
-        if (ImGui.BeginPopup("massEditHint"))
-        {
-            ImGui.Text(ParamEditorHints.SearchBarHint);
-
-            ImGui.EndPopup();
-        }
-
-        ImGui.SameLine();
-
-        // Toggle: Display Modified Background
-        GUI.DisplayToggleButton("modifiedBackgroundToggle", Icons.Bars,
-            ref CFG.Current.ParamEditor.ParamEditor_Row_List_Display_Modified_Row_Bg,
-            "PARAM_RowWindow_Toggle_Modified_Background_Hidden",
-            "PARAM_RowWindow_Toggle_Modified_Background_Visible",
-            "PARAM_RowWindow_Toggle_Modified_Background_Hint");
-
-        // Toggle: Display Decorators
-        GUI.DisplayToggleButton("modifiedBackgroundToggle", Icons.PaintBrush,
-            ref CFG.Current.ParamEditor.ParamEditor_Row_List_Display_Decorators,
-            "PARAM_RowWindow_Toggle_Text_Decorator_Hidden",
-            "PARAM_RowWindow_Toggle_Text_Decorator_Visible",
-            "PARAM_RowWindow_Toggle_Text_Decorator_Hint");
-
-        // Quick Export
-        if (CFG.Current.Developer.Developer_Enable_Tools)
-        {
-            ParamDebugTools.DisplayQuickRowNameExport(Editor, Project);
-        }
 
         // Match count, e.g. "312 / 4,120 rows" (from the previous frame's list, which is drawn after this header)
         if (_shownRowCount >= 0 && _totalRowCount >= 0)
         {
+            ImGui.SameLine();
+            ImGui.AlignTextToFramePadding();
+            ImGui.Text("  ");
             ImGui.SameLine();
             ImGui.AlignTextToFramePadding();
             ImGui.TextDisabled(LOC.Get("PARAM_RowWindow_Search_Match_Count",
@@ -272,6 +235,130 @@ public class ParamRowWindow
         ParamFieldUtils.DisplaySearchError(_rowSearchError);
 
         ImGui.EndChild();
+
+        // Jump shortcut
+        if (Context.IsActiveView && InputManager.IsPressed(KeybindID.Jump))
+        {
+            ParentView.JumpToSelectedRow = true;
+        }
+    }
+
+    private void CogMenu()
+    {
+        if (ImGui.Button($"{Icons.Cogs}", DPI.IconButtonSize))
+        {
+            ImGui.OpenPopup("paramRowListCogMenu");
+        }
+
+        if (ImGui.BeginPopupContextItem($@"paramRowListCogMenu"))
+        {
+            // Goto
+            if(ImGui.MenuItem($"{LOC.Get("PARAM_RowWindow_CogMenu_GoTo_Action")}##gotoAction"))
+            {
+                ParentView.JumpToSelectedRow = true;
+            }
+            GUI.Tooltip(LOC.Get("PARAM_RowWindow_CogMenu_GoTo_Action_TT"));
+
+            // Filter by Modified
+            if (ImGui.MenuItem($"{LOC.Get("PARAM_RowWindow_CogMenu_Filter_Modified_Action")}##filterModifiedAction"))
+            {
+                if (ParentView.Selection.GetCurrentRowSearchString() == "modified")
+                {
+                    ParentView.Selection.SetCurrentRowSearchString("");
+                }
+                else
+                {
+                    ParentView.Selection.SetCurrentRowSearchString("modified");
+                }
+            }
+            GUI.Tooltip(LOC.Get("PARAM_RowWindow_CogMenu_Filter_Modified_Action_TT"));
+
+            // Filter by Added
+            if (ImGui.MenuItem($"{LOC.Get("PARAM_RowWindow_CogMenu_Filter_Added_Action")}##filterAddedAction"))
+            {
+                if (ParentView.Selection.GetCurrentRowSearchString() == "added")
+                {
+                    ParentView.Selection.SetCurrentRowSearchString("");
+                }
+                else
+                {
+                    ParentView.Selection.SetCurrentRowSearchString("added");
+                }
+            }
+            GUI.Tooltip(LOC.Get("PARAM_RowWindow_CogMenu_Filter_Added_Action_TT"));
+
+            ImGui.Separator();
+
+            // Row List
+            if (ImGui.BeginMenu($"{LOC.Get("PARAM_RowWindow_CogMenu_Row_List")}##rowListMenu"))
+            {
+                // Display Text References
+                ImGui.Checkbox($"{LOC.Get("PARAM_RowWindow_CogMenu_Display_Text_References")}##fmgRefToggle", ref CFG.Current.ParamEditor.ParamEditor_Row_List_Display_Decorators);
+                GUI.Tooltip(LOC.Get("PARAM_RowWindow_CogMenu_Display_Text_References_TT"));
+
+                // Display Modified Background
+                ImGui.Checkbox($"{LOC.Get("PARAM_RowWindow_CogMenu_Display_Modified_Background")}##modifiedBgToggle", ref CFG.Current.ParamEditor.ParamEditor_Row_List_Display_Modified_Row_Bg);
+                GUI.Tooltip(LOC.Get("PARAM_RowWindow_CogMenu_Display_Modified_Background_TT"));
+
+                ImGui.EndMenu();
+            }
+
+            ImGui.EndPopup();
+        }
+    }
+
+    private void QuickActionBar()
+    {
+        // Jump
+        ImGui.AlignTextToFramePadding();
+        if (ImGui.Button($"{Icons.AngleDoubleLeft}", DPI.IconButtonSize))
+        {
+            ParentView.JumpToSelectedRow = true;
+        }
+        GUI.Tooltip(LOC.Get("PARAM_RowWindow_CogMenu_GoTo_Action_TT",
+            InputManager.GetHint(KeybindID.Jump),
+            InputManager.GetHint(KeybindID.Find)));
+
+        ImGui.SameLine();
+
+        // Filter by Modified
+        if (ImGui.Button($"{Icons.Filter}", DPI.IconButtonSize))
+        {
+            if (ParentView.Selection.GetCurrentRowSearchString() == "modified")
+            {
+                ParentView.Selection.SetCurrentRowSearchString("");
+            }
+            else
+            {
+                ParentView.Selection.SetCurrentRowSearchString("modified");
+            }
+        }
+        GUI.Tooltip(LOC.Get("PARAM_RowWindow_CogMenu_Filter_Modified_Action_TT"));
+
+        ImGui.SameLine();
+
+        // Filter by Added
+        if (ImGui.Button($"{Icons.Plus}", DPI.IconButtonSize))
+        {
+            if (ParentView.Selection.GetCurrentRowSearchString() == "added")
+            {
+                ParentView.Selection.SetCurrentRowSearchString("");
+            }
+            else
+            {
+                ParentView.Selection.SetCurrentRowSearchString("added");
+            }
+        }
+        GUI.Tooltip(LOC.Get("PARAM_RowWindow_CogMenu_Filter_Added_Action_TT"));
+
+        ImGui.SameLine();
+
+        // Quick Export
+        if (CFG.Current.Developer.Developer_Enable_Tools)
+        {
+            ImGui.AlignTextToFramePadding();
+            ParamDebugTools.DisplayQuickRowNameExport(Editor, Project);
+        }
     }
 
     private void ListHeader()
