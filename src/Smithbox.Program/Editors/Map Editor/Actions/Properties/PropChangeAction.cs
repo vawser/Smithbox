@@ -222,6 +222,7 @@ public class PropChangeAction : ViewportAction, IMapHistoryItem
         (TargetEnt as MsbEntity)?.RefreshGrass();
         (TargetEnt as MsbEntity)?.RefreshEdgePoints();
         (TargetEnt as MsbEntity)?.RefreshWalls();
+        (TargetEnt as MsbEntity)?.RefreshLightShape();
     }
 
     public override ActionEvent Undo()

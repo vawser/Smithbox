@@ -49,6 +49,10 @@ public static class RenderableHelper
     private static DbgPrimWireSphere _autoInvadeSphere;
     private static DbgPrimWireSphere _lightProbe;
 
+    // Unit shapes, sized to each light by the proxy's LocalShape
+    private static DbgPrimWireSphere _lightSphere;
+    private static DbgPrimWireLightCone _lightCone;
+
     public static DbgPrimSolidSphere _placementOrb;
 
     public static DbgPrimSolidSphere _edgePoint_Start;
@@ -226,6 +230,14 @@ public static class RenderableHelper
             Transform.Default,
             0.1f,
             Color.Blue);
+
+        // LIGHT
+        _lightSphere = new DbgPrimWireSphere(
+            Transform.Default,
+            1.0f,
+            Color.Yellow);
+
+        _lightCone = new DbgPrimWireLightCone(Color.Yellow);
 
         // LIGHT PROBE
         _lightProbe = new DbgPrimWireSphere(
@@ -562,26 +574,87 @@ public static class RenderableHelper
     }
 
     // LIGHT
+
+    // Directional lights have no range or width, so their cone is a fixed size that only shows the direction
+    private const float DirectionalLightConeLength = 2.0f;
+    private const float DirectionalLightConeHalfAngle = 20.0f;
+
+    // Keeps a cone's base finite: a spot light's FoV can reach 180 degrees
+    private const float MaxLightConeHalfAngle = 85.0f;
+    private const float MinLightConeHalfAngle = 0.5f;
+
+    private const float MinLightRange = 0.1f;
+
+    /// <summary>
+    /// A unit sphere, sized to the light by <see cref="GetLightShape"/>.
+    /// </summary>
     public static DebugPrimitiveRenderableProxy GetPointLightProxy(RenderScene scene)
     {
-        return GetLightMarkerProxy(scene, RenderSettings.Viewport.Viewport_Point_Light_Highlight_Color);
+        return GetLightShapeProxy(scene, _lightSphere, RenderSettings.Viewport.Viewport_Point_Light_Highlight_Color);
     }
 
+    /// <summary>
+    /// A unit cone, sized to the light by <see cref="GetLightShape"/>.
+    /// </summary>
     public static DebugPrimitiveRenderableProxy GetSpotLightProxy(RenderScene scene)
     {
-        return GetLightMarkerProxy(scene, RenderSettings.Viewport.Viewport_Spot_Light_Highlight_Color);
+        return GetLightShapeProxy(scene, _lightCone, RenderSettings.Viewport.Viewport_Spot_Light_Highlight_Color);
     }
 
+    /// <summary>
+    /// A unit cone, sized by <see cref="GetLightShape"/>.
+    /// </summary>
     public static DebugPrimitiveRenderableProxy GetDirectionalLightProxy(RenderScene scene)
     {
-        return GetLightMarkerProxy(scene, RenderSettings.Viewport.Viewport_Directional_Light_Highlight_Color);
+        return GetLightShapeProxy(scene, _lightCone, RenderSettings.Viewport.Viewport_Directional_Light_Highlight_Color);
     }
 
-    private static DebugPrimitiveRenderableProxy GetLightMarkerProxy(RenderScene scene, Vector3 highlightColor)
+    /// <summary>
+    /// The <see cref="DebugPrimitiveRenderableProxy.LocalShape"/> of a light's wireframe:
+    /// a point light is a sphere of its radius;
+    /// a spot light is a cone along its local Z, as long as its radius and as wide as its FoVs (the horizontal one
+    /// across local X, the vertical one across local Y, each the same as the other when 0, as MapLightCollector
+    /// shines it);
+    /// a directional light, which has no range or width, is a fixed size cone along its local Z.
+    /// </summary>
+    public static Matrix4x4 GetLightShape(BTL.Light light)
+    {
+        var range = Math.Max(light.Radius, MinLightRange);
+
+        switch (light.Type)
+        {
+            case BTL.LightType.Spot:
+                var verticalFov = light.VerticalFov != 0.0f ? light.VerticalFov : light.HorizontalFov;
+                var horizontalFov = light.HorizontalFov != 0.0f ? light.HorizontalFov : verticalFov;
+                return GetLightConeShape(range, horizontalFov / 2.0f, verticalFov / 2.0f);
+
+            case BTL.LightType.Directional:
+                return GetLightConeShape(DirectionalLightConeLength, DirectionalLightConeHalfAngle, DirectionalLightConeHalfAngle);
+
+            default:
+                return Matrix4x4.CreateScale(range);
+        }
+    }
+
+    /// <summary>
+    /// Scales the unit cone of <see cref="DbgPrimWireLightCone"/> to a length and half angles in degrees.
+    /// </summary>
+    private static Matrix4x4 GetLightConeShape(float length, float horizontalHalfAngle, float verticalHalfAngle)
+    {
+        static float Spread(float halfAngle)
+        {
+            var clamped = Math.Clamp(Math.Abs(halfAngle), MinLightConeHalfAngle, MaxLightConeHalfAngle);
+            return MathF.Tan(clamped * MathF.PI / 180.0f);
+        }
+
+        return Matrix4x4.CreateScale(length * Spread(horizontalHalfAngle), length * Spread(verticalHalfAngle), length);
+    }
+
+    private static DebugPrimitiveRenderableProxy GetLightShapeProxy(RenderScene scene, IDbgPrim prim, Vector3 highlightColor)
     {
         var transparency = RenderSettings.Graphics.GFX_Renderable_Default_Wireframe_Alpha;
 
-        DebugPrimitiveRenderableProxy r = new(scene.OpaqueRenderables, _regionPoint);
+        DebugPrimitiveRenderableProxy r = new(scene.OpaqueRenderables, prim);
 
         r.BaseColor = ColorHelper.GetTransparencyColor(Color.Yellow, transparency);
         r.HighlightedColor = ColorHelper.GetTransparencyColor(highlightColor, transparency);

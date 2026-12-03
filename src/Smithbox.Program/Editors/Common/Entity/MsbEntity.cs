@@ -1169,6 +1169,10 @@ public class MsbEntity : Entity
                 LOC.Get("REND_Invalid_BTL_LightType", light.Type));
         }
 
+        // The wireframe is the light's shape (sphere or cone), within the light's own transform
+        mesh.LocalShape = RenderableHelper.GetLightShape(light);
+        _lightDrawableType = light.Type;
+
         mesh.World = GetWorldMatrix();
         mesh.SetSelectable(this);
         mesh.DrawFilter = RenderFilter.Light;
@@ -1180,6 +1184,28 @@ public class MsbEntity : Entity
         fill.DrawFilter = RenderFilter.Light;
 
         SelectionFillMesh = fill;
+    }
+
+    // The light type the wireframe was built for: a sphere for point lights, a cone otherwise
+    private BTL.LightType? _lightDrawableType;
+
+    /// <summary>
+    /// Resizes a light's wireframe after its radius, FoVs or type have been edited (or undone),
+    /// which only reach here.
+    /// </summary>
+    public void RefreshLightShape()
+    {
+        if (WrappedObject is not BTL.Light light || RenderSceneMesh is not DebugPrimitiveRenderableProxy mesh)
+            return;
+
+        // The primitive itself changes between a sphere and a cone
+        if (_lightDrawableType != light.Type)
+        {
+            AssignLightDrawable();
+            return;
+        }
+
+        mesh.LocalShape = RenderableHelper.GetLightShape(light);
     }
 
     // DS2
@@ -1782,6 +1808,7 @@ public class MsbEntity : Entity
         RefreshFogVolume();
         RefreshShadowFlags();
         RefreshCollisionHitFilter();
+        RefreshLightShape();
 
         base.UpdateRenderModel();
     }

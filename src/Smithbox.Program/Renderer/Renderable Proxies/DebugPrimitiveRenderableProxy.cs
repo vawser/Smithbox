@@ -77,6 +77,7 @@ public class DebugPrimitiveRenderableProxy : RenderableProxy
         _translucent = clone._translucent;
         _occludedOnly = clone._occludedOnly;
         _beforeTranslucents = clone._beforeTranslucents;
+        _localShape = clone._localShape;
         if (clone._hasColorVariance)
         {
             ColorHelper.ApplyColorVariance(this);
@@ -231,6 +232,30 @@ public class DebugPrimitiveRenderableProxy : RenderableProxy
             ScheduleRenderableUpdate();
         }
     }
+
+    private Matrix4x4 _localShape = Matrix4x4.Identity;
+
+    /// <summary>
+    /// Sizes and orients the primitive within <see cref="World"/>, which stays the transform of the entity it
+    /// belongs to (e.g. a light's cone scaled to its range and widths, without scaling the light itself).
+    /// </summary>
+    public Matrix4x4 LocalShape
+    {
+        get => _localShape;
+        set
+        {
+            if (_localShape == value)
+            {
+                return;
+            }
+
+            _localShape = value;
+            ScheduleRenderableUpdate();
+        }
+    }
+
+    // What the primitive is drawn with: its shape within the entity's transform
+    private Matrix4x4 RenderWorld => _localShape * _world;
 
     /// <summary>
     ///     True once the primitive's geometry is resident and its renderable has been built, so that it will be drawn.
@@ -401,7 +426,7 @@ public class DebugPrimitiveRenderableProxy : RenderableProxy
         if (_debugPrimitive == null)
             return new BoundingBox();
 
-        return BoundingBox.Transform(_debugPrimitive.Bounds, _world);
+        return BoundingBox.Transform(_debugPrimitive.Bounds, RenderWorld);
     }
 
     public override BoundingBox GetLocalBounds()
@@ -409,7 +434,7 @@ public class DebugPrimitiveRenderableProxy : RenderableProxy
         if (_debugPrimitive == null)
             return new BoundingBox();
 
-        return _debugPrimitive.Bounds;
+        return BoundingBox.Transform(_debugPrimitive.Bounds, _localShape);
     }
 
     public override BoundingBox GetFramingBounds()
@@ -417,7 +442,7 @@ public class DebugPrimitiveRenderableProxy : RenderableProxy
         if (_debugPrimitive == null)
             return new BoundingBox();
 
-        return _debugPrimitive.FramingBounds;
+        return BoundingBox.Transform(_debugPrimitive.FramingBounds, _localShape);
     }
 
     public override void UnregisterAndRelease()
@@ -609,7 +634,7 @@ public class DebugPrimitiveRenderableProxy : RenderableProxy
         meshcomp._bufferIndex = geombuffer.BufferIndex;
 
         // Instantiate renderable
-        BoundingBox bounds = BoundingBox.Transform(_debugPrimitive.Bounds, _world);
+        BoundingBox bounds = BoundingBox.Transform(_debugPrimitive.Bounds, RenderWorld);
         _renderable = _renderablesSet.CreateMesh(ref bounds, ref meshcomp);
         // BackToFrontStart sorts after every opaque key and before every back-to-front one, see RenderKey
         var beforeTranslucents = _translucent && _beforeTranslucents;
@@ -624,7 +649,7 @@ public class DebugPrimitiveRenderableProxy : RenderableProxy
 
         // Update instance data
         InstanceData dat = new();
-        dat.WorldMatrix = _world;
+        dat.WorldMatrix = RenderWorld;
         dat.MaterialID = _materialBuffer.AllocationStart / (uint)sizeof(DbgMaterial);
         dat.EntityID = GetPackedEntityID(_renderablesSet.RenderableSystemIndex, _renderable);
         _worldBuffer.FillBuffer(gd, cl, ref dat);
@@ -661,7 +686,7 @@ public class DebugPrimitiveRenderableProxy : RenderableProxy
         }
 
         InstanceData dat = new();
-        dat.WorldMatrix = _world;
+        dat.WorldMatrix = RenderWorld;
         dat.MaterialID = _materialBuffer.AllocationStart / (uint)sizeof(DbgMaterial);
         dat.EntityID = GetPackedEntityID(_renderablesSet.RenderableSystemIndex, _renderable);
         _worldBuffer ??= SceneRenderer.TryAllocateInstance();
@@ -686,7 +711,7 @@ public class DebugPrimitiveRenderableProxy : RenderableProxy
 
         if (_renderable != -1 && _debugPrimitive != null)
         {
-            _renderablesSet.cBounds[_renderable] = BoundingBox.Transform(_debugPrimitive.Bounds, _world);
+            _renderablesSet.cBounds[_renderable] = BoundingBox.Transform(_debugPrimitive.Bounds, RenderWorld);
         }
     }
 

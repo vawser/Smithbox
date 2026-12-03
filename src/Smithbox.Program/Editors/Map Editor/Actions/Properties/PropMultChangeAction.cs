@@ -135,6 +135,7 @@ public class PropMultChangeAction : ViewportAction, IMapHistoryItem
             (e as MsbEntity)?.RefreshGrass();
             (e as MsbEntity)?.RefreshEdgePoints();
             (e as MsbEntity)?.RefreshWalls();
+            (e as MsbEntity)?.RefreshLightShape();
         }
 
         MapContainer.MarkEntitiesDirty(ChangedEnts);
@@ -193,6 +194,7 @@ public class PropMultChangeAction : ViewportAction, IMapHistoryItem
             (e as MsbEntity)?.RefreshGrass();
             (e as MsbEntity)?.RefreshEdgePoints();
             (e as MsbEntity)?.RefreshWalls();
+            (e as MsbEntity)?.RefreshLightShape();
         }
 
         MapContainer.MarkEntitiesDirty(ChangedEnts);
