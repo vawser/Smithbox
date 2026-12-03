@@ -1443,6 +1443,15 @@ public static class SceneRenderer
                     pipeline = _wireframePipelines[o] ?? pipeline;
                 }
 
+                // The renderables were put in the queue before this frame's upload tasks ran, and a construction among
+                // them can free a slot and give it to another renderable. A mesh rebuilt with its selection outline
+                // swaps slots with the outline, which has no shadow or depth pipeline, so a shadow or depth queue can
+                // hold a slot whose pipeline is now null. It is left out for this frame; the next submission is right.
+                if (pipeline == null)
+                {
+                    continue;
+                }
+
                 _drawEncoders[_nextBuffer].AddDraw(ref _drawParameters[o], pipeline);
             }
 
