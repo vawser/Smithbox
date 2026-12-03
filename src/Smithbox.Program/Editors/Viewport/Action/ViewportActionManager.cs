@@ -71,7 +71,51 @@ public class ViewportActionManager
         }
     }
 
+    /// <summary>
+    /// Why edits are paused, or null while they aren't. Set by the Map Editor, whose maps are built on another thread
+    /// while they load: an edit, undo or redo then would race the load. Other editors leave it unset.
+    /// </summary>
+    public Func<string> EditLockReason { get; set; }
+
+    /// <summary>Whether edits, undo and redo are paused (see <see cref="EditLockReason"/>)</summary>
+    public bool IsEditLocked => EditLockReason?.Invoke() != null;
+
+    private long _lastLockLogTicks;
+
+    /// <summary>
+    /// True, saying why in the log (at most every 2 s, so a held shortcut doesn't flood it), if edits are paused
+    /// </summary>
+    private bool RefuseWhileLocked()
+    {
+        var reason = EditLockReason?.Invoke();
+
+        if (reason == null)
+            return false;
+
+        var now = Environment.TickCount64;
+
+        if (now - _lastLockLogTicks > 2000)
+        {
+            _lastLockLogTicks = now;
+            Smithbox.LogError(this, reason);
+        }
+
+        return true;
+    }
+
     public void ExecuteAction(ViewportAction a)
+    {
+        if (RefuseWhileLocked())
+            return;
+
+        _stack.Execute(a);
+    }
+
+    /// <summary>
+    /// Records an action whose change is already applied (a paint stroke shown as it was painted), even while edits
+    /// are paused: refusing it would leave the change in place with no undo and the map not marked as modified.
+    /// </summary>
+    public void ExecuteAppliedAction(ViewportAction a)
     {
         _stack.Execute(a);
     }
@@ -127,25 +171,46 @@ public class ViewportActionManager
 
     public ViewportAction PeekUndoAction() => _stack.PeekUndo();
 
-    public void UndoAction() => _stack.Undo();
+    public void UndoAction()
+    {
+        if (!RefuseWhileLocked())
+            _stack.Undo();
+    }
 
-    public void UndoAllAction() => _stack.UndoAll();
+    public void UndoAllAction()
+    {
+        if (!RefuseWhileLocked())
+            _stack.UndoAll();
+    }
 
-    public void RedoAction() => _stack.Redo();
+    public void RedoAction()
+    {
+        if (!RefuseWhileLocked())
+            _stack.Redo();
+    }
 
     /// <summary>
     /// Undoes the steps after the given one, and then it, so the history is back to before it was made
     /// </summary>
-    public void UndoTo(ViewportAction target) => _stack.UndoTo(target);
+    public void UndoTo(ViewportAction target)
+    {
+        if (!RefuseWhileLocked())
+            _stack.UndoTo(target);
+    }
 
     /// <summary>
     /// Redoes the steps up to and including the given one
     /// </summary>
-    public void RedoTo(ViewportAction target) => _stack.RedoTo(target);
+    public void RedoTo(ViewportAction target)
+    {
+        if (!RefuseWhileLocked())
+            _stack.RedoTo(target);
+    }
 
-    public bool CanUndo() => _stack.CanUndo;
+    // False while edits are paused, so Undo and Redo menu items grey out
+    public bool CanUndo() => _stack.CanUndo && !IsEditLocked;
 
-    public bool CanRedo() => _stack.CanRedo;
+    public bool CanRedo() => _stack.CanRedo && !IsEditLocked;
 
     public void Clear() => _stack.Clear();
 

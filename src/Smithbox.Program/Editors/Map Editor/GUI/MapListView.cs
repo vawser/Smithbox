@@ -873,8 +873,14 @@ public class MapListView : IActionEventHandler
             }
 
             // Loaded maps
+            // A map is listed as loaded while its models still load; it can't be saved or unloaded until that ends
+            var targetsLoading = loaded.Any(e => View.Universe.IsMapLoadingInAnyView(e.Name));
+            var anyLoading = targetsLoading || View.Editor.ViewHandler.Views.Any(v => v != null && v.Universe.IsLoading);
+
             if (loaded.Count > 0)
             {
+                ImGui.BeginDisabled(targetsLoading);
+
                 // Save Map
                 if (ImGui.Selectable(loaded.Count == 1 ? "Save Map" : LOC.Get("MAP_List_Save_Maps", loaded.Count)))
                 {
@@ -899,12 +905,30 @@ public class MapListView : IActionEventHandler
                     View.Universe.RequestUnloadMaps(loaded.Select(e => e.Name).ToList());
                 }
 
+                ImGui.EndDisabled();
+
+                if (targetsLoading && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                {
+                    ImGui.SetTooltip(LOC.Get("MAP_List_Wait_For_Load_TT"));
+                }
+
                 // Unload All
-                if (ImGui.MenuItem($"{LOC.Get("MAP_Options_Action_Unload_All")}##unloadAllAction"))
+                if (ImGui.MenuItem($"{LOC.Get("MAP_Options_Action_Unload_All")}##unloadAllAction", "", false, !anyLoading))
                 {
                     View?.Universe.RequestUnloadAllMaps();
                 }
-                GUI.Tooltip(LOC.Get("MAP_Options_Action_Unload_All_TT"));
+
+                if (anyLoading)
+                {
+                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                    {
+                        ImGui.SetTooltip(LOC.Get("MAP_List_Wait_For_Load_TT"));
+                    }
+                }
+                else
+                {
+                    GUI.Tooltip(LOC.Get("MAP_Options_Action_Unload_All_TT"));
+                }
 
                 // How much undo history goes with them: the history is held by the view that loaded each map.
                 // Clicking Unload above unloads them in this same frame, leaving no container, so skip those.

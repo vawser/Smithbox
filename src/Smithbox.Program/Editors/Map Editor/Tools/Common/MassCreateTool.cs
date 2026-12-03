@@ -417,6 +417,11 @@ public partial class MassCreateTool
             return;
         }
 
+        // Paused while maps load: it adds objects step by step before its action is recorded, which the edit lock
+        // would otherwise refuse once the objects are in (RemoveView refuses while loading, so Finish never waits here)
+        if (View.ViewportActionManager.IsEditLocked)
+            return;
+
         var finished = Active.Action.ExecuteStep(FrameBudget);
 
         ResourceLoadTracker.SetTaskProgress(Active.ProgressName, Active.Action.AddedCount, Active.Action.TotalCount);

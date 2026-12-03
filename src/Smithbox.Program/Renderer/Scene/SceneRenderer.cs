@@ -398,6 +398,15 @@ public static class SceneRenderer
     private static bool _loadInProgress;
 
     /// <summary>
+    ///     Whether a load is in progress (see <see cref="IsLoading" />), as of the last frame. Read on the render thread
+    ///     by work that can be deferred while the scene isn't drawn anyway, such as building pipelines.
+    /// </summary>
+    public static bool IsLoadInProgress => _loadInProgress;
+
+    // Low priority upload tasks run each frame during a load even past the frame's time budget, so the load moves on
+    private const int MinimumUploadsWhileLoading = 2;
+
+    /// <summary>
     ///     Whether a load is in progress: from when a load job starts until its resources have been loaded,
     ///     uploaded and published to the texture pools. While it is, the scene isn't drawn: textures are allocated,
     ///     filled and written into the descriptor tables over many frames, and drawing part way through that has lost
@@ -603,9 +612,13 @@ public static class SceneRenderer
         ctx4 = Profiler.TracyCZoneN(1,
             $@"Perform {Math.Min(1000, LowPriorityBackgroundUploadQueue.Count)} low priority background work items");
         var workdone = 0;
-        // We will aim to complete the background work in 12 miliseconds to try and maintain at least 30-60 FPS when loading,
-        // but we will process a minimum of 500 items per frame to ensure forward progress when loading.
-        while (LowPriorityBackgroundUploadQueue.Count() > 0 && (workdone < 500 || sw.ElapsedMilliseconds <= 12))
+        // We will aim to complete the background work in 12 miliseconds to try and maintain at least 30-60 FPS when loading.
+        // Outside a load a minimum of 500 items a frame keeps up with the features that queue work every frame. During a
+        // load the items are model and texture uploads, hundreds of which took the UI thread for seconds a frame, so only
+        // a few must run: the load takes longer, but the UI (another editor, the map list) stays responsive. The scene
+        // isn't drawn until the queue is empty (IsLoading), so the slower uploads change nothing on screen.
+        var minimumWork = _loadInProgress ? MinimumUploadsWhileLoading : 500;
+        while (LowPriorityBackgroundUploadQueue.Count() > 0 && (workdone < minimumWork || sw.ElapsedMilliseconds <= 12))
         {
             RunWorkItem(LowPriorityBackgroundUploadQueue.Dequeue(), mainCommandList);
             workdone++;

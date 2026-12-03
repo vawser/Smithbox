@@ -146,6 +146,32 @@ public class TextureResource : IResource, IDisposable
             var capturedIndex = TPFIndex;
             Texture = null;
 
+            // The DDS is read and copied into a staging image here, on the loader's thread: done in the upload task,
+            // it held the UI thread for milliseconds a texture, thousands of times a map load. Only creating the GPU
+            // image and recording the copy are left to the render thread.
+            TexturePool.TextureHandle.PreparedTexture prepared = null;
+
+            // Intercept unsupported DDS textures here
+            if (capturedIndex < capturedTexture.Textures.Count && capturedTexture.Textures[capturedIndex] is { } uploadSource)
+            {
+                try
+                {
+                    prepared = GPUTexture.PrepareTPF(SceneRenderer.Device, capturedTexture.Platform, uploadSource, uploadSource.Name);
+                }
+                catch (Exception e)
+                {
+                    Smithbox.LogError(this, LOC.Get("REND_Texture_Load_Error", uploadSource.Name, uploadSource.Format), e);
+                }
+
+                // Its data is in the staging image now, so a pooled texture needn't hold it while the upload waits
+                if (prepared != null && !KeepSourceData)
+                {
+                    prepared.Tpf = null;
+                }
+            }
+
+            capturedTexture = null;
+
             SceneRenderer.AddLowPriorityBackgroundUploadTask((d, cl) =>
             {
                 try
@@ -153,17 +179,11 @@ public class TextureResource : IResource, IDisposable
                     var gpuTexture = GPUTexture;
                     if (gpuTexture == null)
                     {
+                        prepared?.Discard();
                         return;
                     }
 
-                    // Intercept unsupported DDS textures here
-                    if (capturedIndex < capturedTexture.Textures.Count)
-                    {
-                        if (capturedTexture.Textures[capturedIndex] != null)
-                        {
-                            gpuTexture.FillWithTPF(d, cl, capturedTexture.Platform, capturedTexture.Textures[capturedIndex], capturedTexture.Textures[capturedIndex].Name);
-                        }
-                    }
+                    gpuTexture.CommitPrepared(d, cl, prepared);
 
                     OnUploaded(gpuTexture);
                 }

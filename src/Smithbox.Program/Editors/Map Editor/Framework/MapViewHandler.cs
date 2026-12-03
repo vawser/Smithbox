@@ -86,6 +86,15 @@ public class MapViewHandler
             return false;
         }
 
+        // Its loads build their maps on other threads with this view's banks and render scene, which closing it
+        // would dispose under them. Any view's load counts: closing finishes a prefab import or mass create at once,
+        // and those wait while any map loads (the edit lock).
+        if (view.IsAnyMapLoading())
+        {
+            Smithbox.LogError(this, LOC.Get("MAP_Universe_Log_Close_View_While_Loading"));
+            return false;
+        }
+
         // Completed before the prompt below, as finishing them adds objects, so the prompt sees those edits
         view.PrefabTool.FinishImport();
         view.CreateAction.MassCreate.Finish();

@@ -95,13 +95,16 @@ public class ResourceJob
     }
 
     /// <summary>
-    ///     Hands finished resources to their pools. Runs on the main thread.
+    ///     Hands finished resources to their pools. Runs on the main thread, so it stops once the frame's load budget
+    ///     is spent (<paramref name="frameClock"/> past <paramref name="budgetMs"/>), after at least
+    ///     <paramref name="minimum"/> commits so the job keeps moving however slow the frame.
     /// </summary>
-    public int ProcessLoadedResources()
+    public int ProcessLoadedResources(System.Diagnostics.Stopwatch frameClock, double budgetMs, int minimum)
     {
         var committed = 0;
 
         while (committed < MaxResourceCommitsPerFrame &&
+               (committed < minimum || frameClock.Elapsed.TotalMilliseconds < budgetMs) &&
                _processedResources.TryReceive(out ResourceLoadedReply p))
         {
             p.Context.Pool.Register(p.Context, p.Resource, p.AccessLevel);
@@ -112,6 +115,11 @@ public class ResourceJob
         Progress += committed;
         return committed;
     }
+
+    /// <summary>
+    ///     Whether loaded resources are still waiting to be handed to their pools.
+    /// </summary>
+    public bool HasPendingCommits => _processedResources.Count > 0;
 
     public Task Complete()
     {

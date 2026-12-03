@@ -138,6 +138,7 @@ public class ProjectOrchestrator : IDisposable
 
         // A render snapshot run started from the command line, if any
         StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Update();
+
     }
 
     /// <summary>

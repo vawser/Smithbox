@@ -321,12 +321,18 @@ public static class ResourceManager
             // rather than only once every job is done
             SceneRenderer.GeometryBufferAllocator?.FlushIfIdle(GeometryFlushIdleMs);
 
+            // Handing resources to their pools runs their listeners on this thread, so it shares one time budget a
+            // frame across every job, and the UI (another editor, the map list) stays responsive while maps load
+            var commitClock = System.Diagnostics.Stopwatch.StartNew();
+
             HashSet<ResourceJob> toRemove = new();
             foreach (KeyValuePair<ResourceJob, int> job in ActiveJobProgress)
             {
-                int committed = job.Key.ProcessLoadedResources();
+                job.Key.ProcessLoadedResources(commitClock, CommitBudgetMs, MinimumCommitsPerJob);
 
-                if (job.Key.Finished && committed < ResourceJob.MaxResourceCommitsPerFrame)
+                // Finished is read first: once it is set every reply has been posted, so an empty buffer after it
+                // means nothing is left to commit
+                if (job.Key.Finished && !job.Key.HasPendingCommits)
                 {
                     toRemove.Add(job.Key);
                 }
@@ -374,6 +380,11 @@ public static class ResourceManager
 
     // How long the geometry staging buffer has to go without a new allocation before it is uploaded during a load
     private const long GeometryFlushIdleMs = 1000;
+
+    // The main thread's time a frame for handing loaded resources to their pools, across all jobs; each job still
+    // commits a few a frame so none stalls behind another
+    private const double CommitBudgetMs = 4.0;
+    private const int MinimumCommitsPerJob = 2;
 
     // Upload tasks that some features queue again every frame, so a queue this short counts as idle
     private const int IdleUploadQueueLength = 200;

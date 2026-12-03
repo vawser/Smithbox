@@ -713,16 +713,88 @@ public class TexturePool
                 || (dds.dwCaps2 & DDS.DDSCAPS2.VOLUME) > 0;
         }
 
-        public unsafe void FillWithTPF(GraphicsDevice d, CommandList cl, TPF.TPFPlatform platform, TPF.Texture tex,
+        /// <summary>
+        /// A TPF texture read and copied into a staging image, ready for <see cref="CommitPrepared"/>. Staging is null
+        /// when the texture can't be uploaded; its size and source are still given to the handle, as before.
+        /// </summary>
+        public sealed class PreparedTexture
+        {
+            internal TPF.Texture Tpf;
+            internal string Name;
+            internal uint Width, Height, Depth;
+            internal VkFormat? Format;
+            internal Texture Staging;
+            internal Texture Final;
+            internal TextureDescription Desc;
+            internal uint PaddedWidth, PaddedHeight;
+            internal bool IsCubemap;
+            internal int SourceLength;
+
+            /// <summary>Frees the staging image of an upload that won't be committed</summary>
+            public void Discard()
+            {
+                Staging?.Dispose();
+                Staging = null;
+                Final?.Dispose();
+                Final = null;
+            }
+        }
+
+        public void FillWithTPF(GraphicsDevice d, CommandList cl, TPF.TPFPlatform platform, TPF.Texture tex,
             string name)
         {
+            CommitPrepared(d, cl, PrepareTPF(d, platform, tex, name));
+        }
+
+        /// <summary>
+        /// The render thread's part of an upload: records the copy from the staging image to the GPU image and publishes
+        /// it. Cheap, unlike <see cref="PrepareTPF"/>, which reads the texture, copies its data and creates both images.
+        /// </summary>
+        public void CommitPrepared(GraphicsDevice d, CommandList cl, PreparedTexture prepared)
+        {
+            if (prepared == null)
+                return;
+
             if (CFG.Current.Developer.Developer_Enable_Tools)
             {
-                ResourceViewer.ProcessedTextures.Add(name);
-                ResourceViewer.TexConsumptionSize += tex.Bytes.Length;
+                ResourceViewer.ProcessedTextures.Add(prepared.Name);
+                ResourceViewer.TexConsumptionSize += prepared.SourceLength;
             }
 
-            TpfTexture = tex;
+            TpfTexture = prepared.Tpf;
+            Width = prepared.Width;
+            Height = prepared.Height;
+            Depth = prepared.Depth;
+
+            if (prepared.Format is { } preparedFormat)
+            {
+                Format = preparedFormat;
+            }
+
+            if (prepared.Staging == null)
+                return;
+
+            var previousTexture = _texture;
+            _texture = prepared.Final;
+            prepared.Final = null;
+            cl.SetCheckpoint($"Upload texture {prepared.Name} ({prepared.PaddedWidth}x{prepared.PaddedHeight}, {_texture.Format})");
+            cl.CopyTexture(prepared.Staging, _texture);
+
+            prepared.Staging.Dispose();
+            prepared.Staging = null;
+
+            Resident = true;
+            PublishTexture(previousTexture);
+        }
+
+        /// <summary>
+        /// The costly part of an upload, safe on any thread: reads the DDS, copies its mips into a new staging
+        /// image and creates the GPU image (the GPU allocator is thread-safe, as for the geometry staging buffers filled by the loaders).
+        /// Nothing of the handle changes until <see cref="CommitPrepared"/>.
+        /// </summary>
+        public unsafe PreparedTexture PrepareTPF(GraphicsDevice d, TPF.TPFPlatform platform, TPF.Texture tex, string name)
+        {
+            var prepared = new PreparedTexture { Tpf = tex, Name = name, SourceLength = tex.Bytes.Length };
 
             DDS dds;
 
@@ -751,8 +823,8 @@ public class TexturePool
             var width = (uint)dds.dwWidth;
             var height = (uint)dds.dwHeight;
 
-            Width = width;
-            Height = height;
+            prepared.Width = width;
+            prepared.Height = height;
 
             var isVertexAnimation = IsVertexAnimationTexture(tex.Name);
 
@@ -760,7 +832,7 @@ public class TexturePool
             // another. In the 2D pool, e.g. for the texture viewer, only the first slice is uploaded, as before.
             var isVolume = IsDDSVolume(dds) && _pool == SceneRenderer.GlobalVolumeTexturePool;
             var depth = isVolume ? (uint)Math.Max(1, dds.dwDepth) : 1u;
-            Depth = depth;
+            prepared.Depth = depth;
 
             VkFormat format;
 
@@ -772,7 +844,7 @@ public class TexturePool
                     // Reason: DeswizzleDDSBytesPS4RGBA throws index error when processing this DDS format
                     if (dds.header10.dxgiFormat == DDS.DXGI_FORMAT.R16G16B16A16_FLOAT)
                     {
-                        return;
+                        return prepared;
                     }
 
                     format = GetPixelFormatFromDXGI(dds.header10.dxgiFormat);
@@ -812,7 +884,7 @@ public class TexturePool
                     {
                         format = VkFormat.R8G8B8A8Srgb;
                         // 24-bit formats are annoying for now
-                        return;
+                        return prepared;
                     }
                     else
                     {
@@ -833,10 +905,10 @@ public class TexturePool
                 Smithbox.LogError(this,
                     LOC.Get("REND_Texture_Load_Error", tex.Name, tex.Format), e);
 
-                return;
+                return prepared;
             }
 
-            Format = format;
+            prepared.Format = format;
 
             var curProject = Smithbox.Orchestrator.SelectedProject;
 
@@ -880,7 +952,7 @@ public class TexturePool
                 if (checkPow && (!Utils.IsPowerTwo(width) || !Utils.IsPowerTwo(height)) &&
                     FormatHelpers.IsCompressedFormat(format) && (width % 4 != 0 || height % 4 != 0))
                 {
-                    return;
+                    return prepared;
                 }
             }
 
@@ -900,7 +972,7 @@ public class TexturePool
             if (mipCount == 0)
             {
                 Smithbox.LogError(this, $"Texture {name} has less data than its first mip needs, so it is not loaded.");
-                return;
+                return prepared;
             }
 
             TextureDescription desc = new();
@@ -916,18 +988,20 @@ public class TexturePool
             desc.Tiling = VkImageTiling.Linear;
             desc.Format = format;
 
-            _staging = d.ResourceFactory.CreateTexture(desc);
+            var staging = d.ResourceFactory.CreateTexture(desc);
 
             //var paddedWidth = 0;
             //var paddedHeight = 0;
             var paddedSize = 0;
             var copyOffset = dds.DataOffset;
 
+            try
+            {
             for (var slice = 0; slice < arrayCount; slice++)
             {
                 for (uint level = 0; level < mipCount; level++)
                 {
-                    MappedResource map = d.Map(_staging, MapMode.Write,
+                    MappedResource map = d.Map(staging, MapMode.Write,
                         ((uint)slice * mipCount) + level);
                     var mipInfo = GetMipByteSize(format, dds.dwWidth, dds.dwHeight, (int)level);
 
@@ -956,22 +1030,38 @@ public class TexturePool
                     copyOffset += paddedSize;
                 }
             }
+            }
+            catch
+            {
+                staging.Dispose();
+                throw;
+            }
 
-            desc.Usage = VkImageUsageFlags.Sampled;
-            desc.CreateFlags = isCubemap ? VkImageCreateFlags.CubeCompatible : VkImageCreateFlags.None;
-            desc.Tiling = VkImageTiling.Optimal;
-            desc.ArrayLayers = 1;
-            var previousTexture = _texture;
-            _texture = d.ResourceFactory.CreateTexture(desc);
-            _texture.Name = name;
-            cl.SetCheckpoint($"Upload texture {name} ({width}x{height}, {format})");
-            cl.CopyTexture(_staging, _texture);
+            // The GPU image too: creating it can wait on the allocator, which the loaders' staging images keep busy
+            var finalDesc = desc;
+            finalDesc.Usage = VkImageUsageFlags.Sampled;
+            finalDesc.CreateFlags = isCubemap ? VkImageCreateFlags.CubeCompatible : VkImageCreateFlags.None;
+            finalDesc.Tiling = VkImageTiling.Optimal;
+            finalDesc.ArrayLayers = 1;
 
-            _staging.Dispose();
-            _staging = null;
+            try
+            {
+                prepared.Final = d.ResourceFactory.CreateTexture(finalDesc);
+                prepared.Final.Name = name;
+            }
+            catch
+            {
+                staging.Dispose();
+                throw;
+            }
 
-            Resident = true;
-            PublishTexture(previousTexture);
+            prepared.Staging = staging;
+            prepared.Desc = desc;
+            prepared.IsCubemap = isCubemap;
+            prepared.PaddedWidth = width;
+            prepared.PaddedHeight = height;
+
+            return prepared;
         }
 
         /// <summary>

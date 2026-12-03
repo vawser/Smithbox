@@ -1,7 +1,6 @@
 #----------------------------------------------------
 # Known Bugs
 #----------------------------------------------------
-- FX loading seems to create a long lag spike occasionally when a FX load is invoked
 - Input spike on first selection (likely shader related, wireframe compute?) of a map object
 
 #----------------------------------------------------

@@ -216,7 +216,7 @@ public class MaterialOracleTool : IAutomatedCapture
     }
 
     private static bool ResourcesIdle =>
-        ResourceManager.ActiveJobProgress.IsEmpty && !ResourceLoadTracker.HasActiveSession;
+        ResourceManager.ActiveJobProgress.IsEmpty && !ResourceLoadTracker.HasActiveSession && !StaticResourceCache.PipelinesBuilding;
 
     private void UpdateLoading(VulkanViewport viewport)
     {

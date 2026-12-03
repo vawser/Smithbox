@@ -288,6 +288,21 @@ public class MapEditorView : IEditorView
         ResourceListTool = new ResourceListTool();
 
         ViewportActionManager.AddEventHandler(MapListView);
+
+        // A loading map is built on the pool after it is published, so every map edit, undo and redo waits for every
+        // view's loads to end (edits can reach any loaded map, whichever view holds it)
+        ViewportActionManager.EditLockReason = () => IsAnyMapLoading() ? LOC.Get("MAP_Universe_Log_Edit_While_Loading") : null;
+    }
+
+    /// <summary>Whether any view of the Map Editor is loading a map</summary>
+    public bool IsAnyMapLoading()
+    {
+        var views = Editor?.ViewHandler?.Views;
+
+        if (views == null)
+            return Universe?.IsLoading == true;
+
+        return views.Any(v => v?.Universe?.IsLoading == true);
     }
 
     public void Display(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
@@ -302,7 +317,8 @@ public class MapEditorView : IEditorView
             DisplayTabbedPanels(dockspaceId, viewIndex, doFocus, isActiveView);
         }
 
-        Universe.ProcessLoadQueue();
+        // Universe.ProcessLoadQueue runs from MapEditorScreen.ProcessLoadQueues every frame, whichever editor is shown,
+        // so queued loads go on while another editor is open
 
         SyncActiveMapToSelection();
 

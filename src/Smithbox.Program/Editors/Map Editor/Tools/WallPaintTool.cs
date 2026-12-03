@@ -322,7 +322,7 @@ public class WallPaintTool
         StrokeOrder.Clear();
 
         // Already applied, but executing it again marks the map as modified and leaves it on the undo stack
-        View.ViewportActionManager.ExecuteAction(action);
+        View.ViewportActionManager.ExecuteAppliedAction(action);
     }
 
     /// <summary>

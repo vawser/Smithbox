@@ -467,7 +467,9 @@ public class VulkanViewport : IViewport
                 IsViewportSelected = false;
             }
 
-            CanInteract = ImGui.IsWindowFocused();
+            // While edits are paused (maps loading in the Map Editor, whose scene isn't drawn then anyway), the gizmo,
+            // painting and the tools' drags don't start; the camera still moves
+            CanInteract = ImGui.IsWindowFocused() && ActionManager?.IsEditLocked != true;
 
             ClickSelection.Update();
 

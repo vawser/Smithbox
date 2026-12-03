@@ -55,6 +55,24 @@ public class MapUniverse : IUniverse
     /// </summary>
     public bool HasPendingLoads => IsLoading || _loadQueue.Count > 0;
 
+    /// <summary>
+    /// Whether any view is loading the map. A map is published (LoadState Loaded) before its models, textures and
+    /// render models are built on the load's thread, so until the load ends it must not be saved or unloaded: the
+    /// load would go on with disposed entities, or the save would read entities the load is still changing.
+    /// </summary>
+    public bool IsMapLoadingInAnyView(string mapID)
+    {
+        if (mapID == null)
+            return false;
+
+        if (IsMapLoading(mapID))
+            return true;
+
+        var views = View.Editor?.ViewHandler?.Views;
+
+        return views != null && views.Any(v => v != null && v.Universe.IsMapLoading(mapID));
+    }
+
     public string ModelDataMapID { get; set; }
 
 
@@ -578,6 +596,9 @@ public class MapUniverse : IUniverse
     /// </summary>
     public void RequestUnloadMap(string mapID)
     {
+        if (RefuseUnloadWhileLoading(new[] { mapID }))
+            return;
+
         if (!ConfirmUnload(new[] { View.Selection.GetMapContainerFromMapID(mapID) }))
             return;
 
@@ -591,6 +612,9 @@ public class MapUniverse : IUniverse
     public void RequestUnloadMaps(IReadOnlyList<string> mapIDs)
     {
         if (mapIDs.Count == 0)
+            return;
+
+        if (RefuseUnloadWhileLoading(mapIDs))
             return;
 
         if (!ConfirmUnload(mapIDs.Select(id => View.Selection.GetMapContainerFromMapID(id))))
@@ -617,6 +641,9 @@ public class MapUniverse : IUniverse
         if (loaded.Count == 0)
             return;
 
+        if (RefuseUnloadWhileLoading(loaded.Select(m => m.Name)))
+            return;
+
         if (loaded.Any(m => m.HasUnsavedChanges))
         {
             if (!ConfirmUnload(loaded))
@@ -637,8 +664,26 @@ public class MapUniverse : IUniverse
         UnloadAllMaps();
     }
 
+    /// <summary>
+    /// Logs and returns true if any of the maps is still loading, so the unload is refused before any prompt
+    /// </summary>
+    private bool RefuseUnloadWhileLoading(IEnumerable<string> mapIDs)
+    {
+        var loading = mapIDs.Where(IsMapLoadingInAnyView).ToList();
+
+        if (loading.Count == 0)
+            return false;
+
+        Smithbox.LogError(this, LOC.Get("MAP_Universe_Log_Unload_While_Loading", string.Join(", ", loading)));
+        return true;
+    }
+
     public void UnloadMap(string mapID, bool clearFromList = false, bool collectGarbage = true)
     {
+        // The load is still building the map's objects on its own thread (see IsMapLoadingInAnyView)
+        if (RefuseUnloadWhileLoading(new[] { mapID }))
+            return;
+
         // The map's selection, undo history and havok data live in the view that loaded it
         var ownerView = View.Selection.GetMapContainerFromMapID(mapID)?.OwnerView;
         if (ownerView != null && ownerView != View)
@@ -898,6 +943,14 @@ public class MapUniverse : IUniverse
     /// </summary>
     public void SaveMap(MapContainer map)
     {
+        // The load is still changing the map's objects on its own thread (see IsMapLoadingInAnyView); a Save All or
+        // auto-save goes on with the other maps
+        if (IsMapLoadingInAnyView(map.Name))
+        {
+            Smithbox.LogError(this, LOC.Get("MAP_Universe_Log_Save_While_Loading", map.Name));
+            return;
+        }
+
         if (!CFG.Current.MapEditor.MapEditor_Allow_Unmodified_Save && map.DirtyFiles is MapFileType.None)
         {
             Smithbox.Log(this, LOC.Get("EDITOR_Data_Skip_File_Save", map.Name));

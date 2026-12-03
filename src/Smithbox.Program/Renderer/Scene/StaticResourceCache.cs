@@ -1,5 +1,6 @@
 ﻿using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Veldrid;
 using Vortice.Vulkan;
 
@@ -36,12 +37,58 @@ internal static class StaticResourceCache
     {
         if (!s_pipelines.TryGetValue(desc, out Pipeline p))
         {
-            p = factory.CreateGraphicsPipeline(ref desc);
-            p.Name = desc.ShaderSet.Shaders[0].Name;
-            s_pipelines.TryAdd(desc, p);
+            var created = factory.CreateGraphicsPipeline(ref desc);
+            created.Name = desc.ShaderSet.Shaders[0].Name;
+
+            // Pipelines are also built on pool threads (TryGetPipeline), so another may have got there first
+            p = s_pipelines.GetOrAdd(desc, created);
+
+            if (!ReferenceEquals(p, created))
+            {
+                created.Dispose();
+            }
         }
 
         return p;
+    }
+
+    // Pipelines being built on pool threads, by description
+    private static readonly ConcurrentDictionary<GraphicsPipelineDescription, Lazy<Task>> s_pendingPipelines = new();
+
+    /// <summary>Whether a pipeline is being built on a pool thread (a mesh is waiting on it to be constructed)</summary>
+    public static bool PipelinesBuilding => !s_pendingPipelines.IsEmpty;
+
+    /// <summary>
+    /// The pipeline if it is built. Otherwise false: it is built on a pool thread (once, however many ask), and
+    /// <paramref name="onBuilt"/> runs (on that thread) once it is, or fails, so the caller can ask again. Building a
+    /// Vulkan pipeline compiles its shaders, which can take the render thread a second.
+    /// </summary>
+    public static bool TryGetPipeline(ResourceFactory factory, GraphicsPipelineDescription desc, Action onBuilt, out Pipeline p)
+    {
+        if (s_pipelines.TryGetValue(desc, out p))
+            return true;
+
+        var build = s_pendingPipelines.GetOrAdd(desc, d => new Lazy<Task>(() => Task.Run(() =>
+        {
+            try
+            {
+                GetPipeline(factory, ref d);
+            }
+            catch (Exception e)
+            {
+                // Asked for again on the render thread, which builds it there (and reports the failure as before)
+                Smithbox.LogError(typeof(StaticResourceCache), $"Building pipeline {d.ShaderSet.Shaders?[0]?.Name} failed", e);
+            }
+            finally
+            {
+                s_pendingPipelines.TryRemove(d, out _);
+            }
+        })));
+
+        build.Value.ContinueWith(_ => onBuilt(), TaskScheduler.Default);
+
+        p = null;
+        return false;
     }
 
     public static ResourceLayout GetResourceLayout(ResourceFactory factory, ResourceLayoutDescription desc)

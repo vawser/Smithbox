@@ -589,6 +589,26 @@
       "Text": "{0} will load once the current load finishes."
     },
     {
+      "Key": "MAP_Universe_Log_Save_While_Loading",
+      "Text": "{0} is still loading, so it wasn't saved. Save it once the load finishes."
+    },
+    {
+      "Key": "MAP_Universe_Log_Unload_While_Loading",
+      "Text": "{0} is still loading, so it stays loaded. Unload it once the load finishes."
+    },
+    {
+      "Key": "MAP_Universe_Log_Close_View_While_Loading",
+      "Text": "This view is still loading maps, so it stays open. Close it once the loads finish."
+    },
+    {
+      "Key": "MAP_Universe_Log_Edit_While_Loading",
+      "Text": "Maps are loading, so editing, undo and redo are paused until the load finishes."
+    },
+    {
+      "Key": "MAP_List_Wait_For_Load_TT",
+      "Text": "Not available while the map is loading."
+    },
+    {
       "Key": "MAP_Universe_Unload_Save_Incomplete",
       "Text": "{0} still has unsaved changes after saving, so it stays loaded. Check the log for the file that failed."
     },

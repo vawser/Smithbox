@@ -550,6 +550,22 @@ public class MapEditorScreen : EditorScreen
         }
     }
 
+    /// <summary>
+    /// Starts each view's queued map loads and applies the selections finished loads asked for. Called every frame on
+    /// the UI thread by the project, whichever editor is shown, so a load batch carries on while the user works in
+    /// another editor.
+    /// </summary>
+    public void ProcessLoadQueues()
+    {
+        if (ViewHandler?.Views == null)
+            return;
+
+        foreach (var view in ViewHandler.Views)
+        {
+            view?.Universe?.ProcessLoadQueue();
+        }
+    }
+
     public void Update(float dt)
     {
         var activeView = ViewHandler.ActiveView;

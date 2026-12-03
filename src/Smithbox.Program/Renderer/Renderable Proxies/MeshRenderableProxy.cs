@@ -933,7 +933,28 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
             SamplerSet.SamplersLayout, pickingResultLayout, SceneRenderer.BoneBufferAllocator.GetLayout()
         };
         pipelineDescription.Outputs = SceneTarget.OutputsFor(gd, _renderablesSet);
-        _pipeline = StaticResourceCache.GetPipeline(factory, ref pipelineDescription);
+
+        // A pipeline not built yet is built on a pool thread during a load, and the mesh constructed again once it
+        // is (StaticResourceCache.TryGetPipeline): building one took the render thread up to a second, for the first
+        // mesh of each new material, many times a map load. Any running load job counts, as a map's jobs keep
+        // running after its load session ends. Otherwise it is built here as before, so a mesh whose look changes
+        // (selection, filters) doesn't vanish while its new pipeline builds.
+        var deferPipelines = SceneRenderer.IsLoadInProgress || !ResourceManager.ActiveJobProgress.IsEmpty;
+        var pipelinesPending = false;
+
+        Pipeline? GetPipeline(ref GraphicsPipelineDescription description)
+        {
+            if (!deferPipelines)
+                return StaticResourceCache.GetPipeline(factory, ref description);
+
+            if (StaticResourceCache.TryGetPipeline(factory, description, ScheduleRenderableConstruction, out Pipeline? built))
+                return built;
+
+            pipelinesPending = true;
+            return null;
+        }
+
+        Pipeline? mainPipeline = GetPipeline(ref pipelineDescription);
 
         // The wireframe view's pipeline: the same, with the _wire variant of the shaders, whose geometry stage gives
         // the fragment stage the triangles' edges. Only described here; it is built when the view is first shown.
@@ -960,11 +981,11 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         pipelineDescription.ShaderSet = new ShaderSetDescription(
             mainVertexLayouts,
             _shaders, pickingSpecializationConstants);
-        _pickingPipeline = StaticResourceCache.GetPipeline(factory, ref pipelineDescription);
+        Pipeline? pickingPipeline = GetPipeline(ref pipelineDescription);
 
         // Build the shadow map pipeline: depth alone, from the shader without the selection or focus effects. Both
         // faces are drawn, as map pieces are often open on their far side, which would let the sun through.
-        _shadowPipeline = null;
+        Pipeline? shadowPipeline = null;
         if (_renderablesSet.RenderableSystemIndex == 0 && UsesFlverShader && !_meshProvider.IsTransparent)
         {
             Tuple<Shader, Shader> shadowShaders =
@@ -981,8 +1002,44 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
             shadowDescription.ShaderSet = new ShaderSetDescription(mainVertexLayouts,
                 new[] { shadowShaders.Item1, shadowShaders.Item2 }, shadowSpecializationConstants);
             shadowDescription.Outputs = ShadowCascades.Outputs;
-            _shadowPipeline = StaticResourceCache.GetPipeline(factory, ref shadowDescription);
+            shadowPipeline = GetPipeline(ref shadowDescription);
         }
+
+        // The selection outline's pipeline, deferred during a load as the others are (each material and cull mode
+        // has its own, and building one took the render thread up to a second)
+        Pipeline? outlinePipeline = null;
+        if (_renderOutline && RenderSettings.Viewport.Viewport_Enable_Selection_Outline)
+        {
+            pipelineDescription.BlendState = SceneTarget.BlendFor(_renderablesSet, BlendStateDescription.SingleOverrideBlend);
+            pipelineDescription.DepthStencilState = DepthStencilStateDescription.DepthOnlyGreaterEqual;
+            pipelineDescription.RasterizerState = WithDecalBias(new RasterizerStateDescription(
+                _meshProvider.SelectedUseBackface
+                    ? _meshProvider.CullMode == VkCullModeFlags.Front ? VkCullModeFlags.Back : VkCullModeFlags.Front
+                    : _meshProvider.CullMode,
+                _meshProvider.FillMode,
+                _meshProvider.FrontFace,
+                true,
+                false));
+
+            // A mesh that deforms needs its outline to deform with it, which only the flver shader can do
+            var outlineShader = _meshProvider.ShaderName.Contains("_deform") ? @"FlverShader\FlverShader_deform_outline" : "SimpleFlver_Outline";
+            Tuple<Shader, Shader> s = StaticResourceCache.GetShaders(gd, gd.ResourceFactory, outlineShader).ToTuple();
+            _shaders = new[] { s.Item1, s.Item2 };
+            pipelineDescription.ShaderSet = new ShaderSetDescription(
+                mainVertexLayouts,
+                _shaders, specializationConstants);
+            outlinePipeline = GetPipeline(ref pipelineDescription);
+        }
+
+        // Constructed again once they are built (the mesh isn't drawn meanwhile, as when its geometry isn't resident)
+        if (pipelinesPending)
+        {
+            return;
+        }
+
+        _pipeline = mainPipeline;
+        _pickingPipeline = pickingPipeline;
+        _shadowPipeline = shadowPipeline;
 
         // Create draw call arguments
         MeshDrawParametersComponent meshcomp = new();
@@ -1032,27 +1089,9 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         _renderablesSet.cSceneVis[_renderable]._renderFilter = _drawfilter;
         _renderablesSet.cSceneVis[_renderable]._drawGroup = _drawgroups;
 
-        if (_renderOutline && RenderSettings.Viewport.Viewport_Enable_Selection_Outline)
+        if (outlinePipeline != null)
         {
-            pipelineDescription.BlendState = SceneTarget.BlendFor(_renderablesSet, BlendStateDescription.SingleOverrideBlend);
-            pipelineDescription.DepthStencilState = DepthStencilStateDescription.DepthOnlyGreaterEqual;
-            pipelineDescription.RasterizerState = WithDecalBias(new RasterizerStateDescription(
-                _meshProvider.SelectedUseBackface
-                    ? _meshProvider.CullMode == VkCullModeFlags.Front ? VkCullModeFlags.Back : VkCullModeFlags.Front
-                    : _meshProvider.CullMode,
-                _meshProvider.FillMode,
-                _meshProvider.FrontFace,
-                true,
-                false));
-
-            // A mesh that deforms needs its outline to deform with it, which only the flver shader can do
-            var outlineShader = _meshProvider.ShaderName.Contains("_deform") ? @"FlverShader\FlverShader_deform_outline" : "SimpleFlver_Outline";
-            Tuple<Shader, Shader> s = StaticResourceCache.GetShaders(gd, gd.ResourceFactory, outlineShader).ToTuple();
-            _shaders = new[] { s.Item1, s.Item2 };
-            pipelineDescription.ShaderSet = new ShaderSetDescription(
-                mainVertexLayouts,
-                _shaders, specializationConstants);
-            _selectedPipeline = StaticResourceCache.GetPipeline(factory, ref pipelineDescription);
+            _selectedPipeline = outlinePipeline;
 
             _selectionOutlineRenderable = _renderablesSet.CreateMesh(ref bounds, ref meshcomp);
             _renderablesSet.cRenderKeys[_selectionOutlineRenderable] = GetRenderKey(0.0f);

@@ -523,6 +523,12 @@ public class PrefabTool
             return;
         }
 
+        // Paused while maps load: it adds objects step by step before its action is recorded, which the edit lock
+        // would otherwise refuse once the objects are in (RemoveView refuses while loading, so FinishImport never
+        // waits here)
+        if (View.ViewportActionManager.IsEditLocked)
+            return;
+
         // Before the first object goes in: the prefix alone doesn't keep a second import of the same prefab (or one
         // with an empty prefix) apart from what the map already has, so clashing names are numbered on, with the
         // references within the prefab following. Done here on the UI thread, where the map can't change under it.

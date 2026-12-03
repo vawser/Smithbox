@@ -318,7 +318,7 @@ public partial class NavigationTool
         StrokeOrder.Clear();
 
         // Already applied, but executing it again marks the map as modified and leaves it on the undo stack
-        View.ViewportActionManager.ExecuteAction(action);
+        View.ViewportActionManager.ExecuteAppliedAction(action);
     }
 
     /// <summary>After an edit, or its undo: the overlay is drawn again, and the inspector reads the values again.</summary>

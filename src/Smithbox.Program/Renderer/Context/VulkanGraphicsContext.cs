@@ -130,6 +130,7 @@ public class VulkanGraphicsContext : IGraphicsContext
         projectManager.Draw(_gd, mainWindowCommandList);
 
         Fence fence = SceneRenderer.Frame(mainWindowCommandList, false);
+
         mainWindowCommandList.SetFullViewport(0);
         mainWindowCommandList.SetFullScissorRects();
         _imGuiRenderer.Render(_gd, mainWindowCommandList);
@@ -137,6 +138,7 @@ public class VulkanGraphicsContext : IGraphicsContext
         SceneRenderer.SubmitPostDrawCommandLists();
 
         _gd.SwapBuffers();
+
     }
 
     public void Dispose()
