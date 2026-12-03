@@ -145,6 +145,10 @@
       "Text": "Double-click to show or hide the tools in this category."
     },
     {
+      "Key": "EDITOR_ToolSections_Filter_No_Match",
+      "Text": "No tools match the search."
+    },
+    {
       "Key": "EDITOR_ToolCategory_Actions",
       "Text": "Actions"
     },

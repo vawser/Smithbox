@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -9,6 +10,8 @@ namespace StudioCore.Editors;
 /// <summary>
 /// Lays out the tools of a Tools window as a navigation list, grouped by category, beside a pane that shows the
 /// selected tool. When the window is narrow (or the dropdown option is set) the list becomes a combo at the top.
+/// A filter bar above the navigation (a cog menu of the navigation options, then a search) narrows the list to the
+/// tools whose name or category matches.
 /// <para>
 /// Tools draw their headers with <see cref="Header"/>, which returns true only for the selected tool. The window
 /// sets the category of the tools that follow with <see cref="Category"/>. The tools register themselves as they
@@ -40,6 +43,12 @@ public class ToolSections
     // The categories whose entries are hidden in the navigation, toggled by double-clicking the category title
     private HashSet<string> CollapsedCategories = new();
 
+    // The search over the navigation's entries, matched against each tool's name and category
+    private string Filter = "";
+    private bool ExactFilter = false;
+
+    private bool IsFiltering => !string.IsNullOrWhiteSpace(Filter);
+
     // Below this width the navigation is drawn as a combo, so the tool keeps the width it needs
     private const float SideListMinWindowWidth = 420f;
 
@@ -60,6 +69,8 @@ public class ToolSections
             ContentOpen = false;
             return;
         }
+
+        DisplayHeader();
 
         var scale = DPI.UIScale();
         var useDropdown = CFG.Current.Interface.Interface_Tool_Window_Dropdown_Navigation
@@ -103,11 +114,40 @@ public class ToolSections
     {
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Options_Tools_Header")}##toolsOptionsMenu"))
         {
-            ImGui.Checkbox($"{LOC.Get("PREF_Interface_Tool_Window_Dropdown_Navigation")}##toolDropdownNavigation", ref CFG.Current.Interface.Interface_Tool_Window_Dropdown_Navigation);
-            GUI.Tooltip(LOC.Get("PREF_Interface_Tool_Window_Dropdown_Navigation_TT"));
+            NavigationOptions();
 
             ImGui.EndMenu();
         }
+    }
+
+    /// <summary>
+    /// The navigation options, shared by the Options menu and the filter bar's cog menu
+    /// </summary>
+    private static void NavigationOptions()
+    {
+        ImGui.Checkbox($"{LOC.Get("PREF_Interface_Tool_Window_Dropdown_Navigation")}##toolDropdownNavigation", ref CFG.Current.Interface.Interface_Tool_Window_Dropdown_Navigation);
+        GUI.Tooltip(LOC.Get("PREF_Interface_Tool_Window_Dropdown_Navigation_TT"));
+    }
+
+    /// <summary>
+    /// The filter bar above the navigation: a cog menu of the navigation options, then the search over the entries
+    /// </summary>
+    private void DisplayHeader()
+    {
+        EditorQuickBar.BeginHeader("toolSections");
+
+        if (EditorQuickBar.CogMenu("toolSectionsCogMenu"))
+        {
+            NavigationOptions();
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar("toolSections", ref Filter, ref ExactFilter);
+
+        EditorQuickBar.EndHeader();
     }
 
     /// <summary>
@@ -194,11 +234,22 @@ public class ToolSections
     }
 
     /// <summary>
-    /// The tools grouped by category, each category in the order its first tool was drawn
+    /// The tools that match the filter, grouped by category, each category in the order its first tool was drawn
     /// </summary>
-    private IEnumerable<IGrouping<string, Entry>> GetGroups()
+    private List<IGrouping<string, Entry>> GetGroups()
     {
-        return LastEntries.GroupBy(e => e.Category);
+        return LastEntries
+            .Where(e => EditorFilters.IsMatch(Filter, e.Name, ExactFilter, rawSecondaryText: e.Category ?? ""))
+            .GroupBy(e => e.Category)
+            .ToList();
+    }
+
+    /// <summary>
+    /// Shown in place of the entries when the filter matches none
+    /// </summary>
+    private static void DisplayNoMatch()
+    {
+        ImGui.TextDisabled(LOC.Get("EDITOR_ToolSections_Filter_No_Match"));
     }
 
     private void DisplaySideList(float scale)
@@ -216,8 +267,14 @@ public class ToolSections
         ImGui.BeginChild("##toolSectionNavigation", new Vector2(width, 0), ImGuiChildFlags.Borders);
 
         var first = true;
+        var groups = GetGroups();
 
-        foreach (var group in GetGroups())
+        if (groups.Count == 0)
+        {
+            DisplayNoMatch();
+        }
+
+        foreach (var group in groups)
         {
             if (group.Key != null)
             {
@@ -256,7 +313,14 @@ public class ToolSections
 
         if (ImGui.BeginCombo("##toolSectionDropdown", preview, ImGuiComboFlags.HeightLargest))
         {
-            foreach (var group in GetGroups())
+            var groups = GetGroups();
+
+            if (groups.Count == 0)
+            {
+                DisplayNoMatch();
+            }
+
+            foreach (var group in groups)
             {
                 if (group.Key != null && !DisplayCategory(group))
                 {
@@ -280,6 +344,13 @@ public class ToolSections
     /// </summary>
     private bool DisplayCategory(IGrouping<string, Entry> group)
     {
+        // While filtering, every category with a match is shown open, so a hidden category can't hide the matches
+        if (IsFiltering)
+        {
+            ImGui.SeparatorText(group.Key);
+            return true;
+        }
+
         return CategoryHeader(group.Key, group.Key, group.Count(), CollapsedCategories,
             LOC.Get("EDITOR_ToolSections_Category_TT"));
     }
