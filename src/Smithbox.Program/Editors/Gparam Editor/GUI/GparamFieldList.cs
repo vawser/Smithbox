@@ -44,13 +44,96 @@ public class GparamFieldList
             LOC.Get("GPARAM_FieldList_Header"),
             LOC.Get("GPARAM_FieldList_Header_TT"));
 
-        // Search
-        ImGui.BeginChild("GparamFieldSearchSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("GparamFieldSearchSection");
 
+        CogMenu();
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("gparamEditor_FieldList",
             ref FieldListFilter, ref ExactFieldListFilter);
 
-        ImGui.EndChild();
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("gparamFieldListSearchClear", ref FieldListFilter);
+
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    // Set by the quick bar's Add: the add menu is opened from the list, where its popup lives
+    private bool OpenAddPopup = false;
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("gparamFieldListCogMenu"))
+            return;
+
+        var data = View.Selection.GetSelectedGparam();
+        var group = View.Selection.GetSelectedGroup();
+
+        // Add: pick which fields to add
+        if (ImGui.BeginMenu($"{LOC.Get("GPARAM_FieldList_Context_Add_Header")}##gparamFieldCogAdd", CanAddFields()))
+        {
+            AddFieldMenu(data, group);
+
+            ImGui.EndMenu();
+        }
+        GUI.Tooltip(LOC.Get("GPARAM_FieldList_Context_Add_Header_TT"));
+
+        // Add All Missing
+        if (EditorQuickBar.MenuItem("GPARAM_Fields_Add_All_Missing", "gparamFieldCogAddAll",
+            LOC.Get("GPARAM_Fields_Add_All_Missing_TT"), CanAddFields()))
+        {
+            AddFieldsShortcut();
+        }
+
+        // Delete
+        if (EditorQuickBar.MenuItem("GPARAM_Fields_Delete", "gparamFieldCogDelete",
+            LOC.Get("GPARAM_Fields_Delete_TT"), CanDeleteFields(), InputManager.GetHint(KeybindID.Delete)))
+        {
+            DeleteFieldsShortcut();
+        }
+
+        ImGui.Separator();
+
+        // Copy, Paste, Paste Special, Export to File, Import from File
+        View.ToolView.DataTransferTool.Commands.ContextMenuItems(GparamTransferKind.Field);
+
+        ImGui.Separator();
+
+        // Descriptions
+        EditorQuickBar.Checkbox("PREF_GparamEditor_Field_List_Display_Descriptions", "gparamFieldCogDescriptions",
+            ref CFG.Current.GparamEditor.GparamEditor_Field_List_Display_Descriptions,
+            "PREF_GparamEditor_Field_List_Display_Descriptions_TT");
+
+        // Note the fields the viewport reads
+        EditorQuickBar.Checkbox("PREF_GparamEditor_Highlight_Viewport_Fields", "gparamFieldCogViewportFields",
+            ref CFG.Current.GparamEditor.GparamEditor_Highlight_Viewport_Fields,
+            "PREF_GparamEditor_Highlight_Viewport_Fields_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        // Add
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "gparamFieldAddQuick",
+            LOC.Get("GPARAM_FieldList_Context_Add_Header_TT"), CanAddFields()))
+        {
+            OpenAddPopup = true;
+        }
+
+        // Delete
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Trash, "gparamFieldDeleteQuick",
+            LOC.Get("GPARAM_Fields_Delete_TT"), CanDeleteFields()))
+        {
+            DeleteFieldsShortcut();
+        }
+
+        // Copy, Paste
+        View.ToolView.DataTransferTool.Commands.QuickBarButtons(GparamTransferKind.Field, "gparamField");
     }
 
     private void DisplayFieldList()
@@ -83,6 +166,13 @@ public class GparamFieldList
         if (shownCount == 0)
         {
             DisplayDummySelectable(fileEntry, data, group);
+        }
+
+        // Opened here, not in the header, so the popup ID matches the one DisplayAddPopup begins
+        if (OpenAddPopup)
+        {
+            OpenAddPopup = false;
+            ImGui.OpenPopup(AddPopupId);
         }
 
         DisplayAddPopup(data, group);

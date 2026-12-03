@@ -307,6 +307,29 @@ public class GparamTransferCommands
         GUI.Tooltip(LOC.Get("GPARAM_Merge_From_File_Action_TT"));
     }
 
+    /// <summary>
+    /// Copy and Paste icon buttons, for a list's quick action bar. Each is drawn after a SameLine.
+    /// </summary>
+    /// <param name="copyKind">What Copy takes from this list.</param>
+    public void QuickBarButtons(GparamTransferKind copyKind, string id)
+    {
+        // Copy
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.FilesO, $"{id}CopyQuick",
+            LOC.Get($"GPARAM_Transfer_Copy_Action_{copyKind}"), CanCopy(copyKind)))
+        {
+            Copy(copyKind);
+        }
+
+        // Paste
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Clipboard, $"{id}PasteQuick",
+            LOC.Get("GPARAM_Transfer_Paste_Action_TT", DescribeDefaults()), View.Selection.GetSelectedGparam() != null))
+        {
+            Paste();
+        }
+    }
+
     private static string DescribeDefaults()
     {
         var modes = GparamPasteModes.FromConfig();

@@ -63,6 +63,10 @@ public class ViewportMenu
         {
             behaviorUniverse.Viewer?.QuickActionBar();
         }
+        if (Owner is GparamUniverse gparamUniverse)
+        {
+            gparamUniverse.View.ViewportWindow?.QuickActionBar();
+        }
 
         // Render Mode Buttons
         ImGui.Separator();
@@ -103,6 +107,12 @@ public class ViewportMenu
         {
             OverlayMenu();
             GizmoMenu();
+
+            // Gparam Editor
+            if (Owner is GparamUniverse gparamUniverse)
+            {
+                gparamUniverse.View.ViewportWindow?.DisplayMenu();
+            }
 
             // Map Editor
             if (Owner is MapUniverse mapUniverse)

@@ -2,6 +2,8 @@
 using SoulsFormats;
 using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
+using StudioCore.Utilities;
+using System;
 using System.Numerics;
 using static SoulsFormats.GPARAM;
 
@@ -38,28 +40,103 @@ public class GparamValueList
             LOC.Get("GPARAM_ValueList_Header"),
             LOC.Get("GPARAM_ValueList_Header_TT"));
 
-        // Search
-        ImGui.BeginChild("GparamFieldSearchSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("GparamValueSearchSection");
 
+        CogMenu();
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("gparamEditor_ValueList",
             ref ValueListFilter, ref ExactValueListFilter);
 
-        // Toggle: Time of Day Column
-        GUI.DisplayToggleButton("timeOfDayColumnToggle", Icons.CalendarTimesO,
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("gparamValueListSearchClear", ref ValueListFilter);
+
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("gparamValueListCogMenu"))
+            return;
+
+        // Duplicate
+        if (EditorQuickBar.MenuItem("GPARAM_Values_Duplicate", "gparamValueCogDuplicate",
+            LOC.Get("GPARAM_Values_Duplicate_TT"), CanAffectValues(), InputManager.GetHint(KeybindID.Duplicate)))
+        {
+            AddValuesShortcut();
+        }
+
+        // Delete
+        if (EditorQuickBar.MenuItem("GPARAM_Values_Delete", "gparamValueCogDelete",
+            LOC.Get("GPARAM_Values_Delete_TT"), CanAffectValues(), InputManager.GetHint(KeybindID.Delete)))
+        {
+            DeleteValuesShortcut();
+        }
+
+        ImGui.Separator();
+
+        // Copy, Paste, Paste Special, Export to File, Import from File
+        View.ToolView.DataTransferTool.Commands.ContextMenuItems(GparamTransferKind.Values);
+
+        ImGui.Separator();
+
+        // Time of Day Column
+        EditorQuickBar.Checkbox("GPARAM_ValueList_TimeOfDay_Column_Toggle_Show", "gparamValueCogTimeOfDay",
             ref CFG.Current.GparamEditor.GparamEditor_Value_List_Display_Time_Of_Day_Column,
-            "GPARAM_ValueList_TimeOfDay_Column_Toggle_Hide",
-            "GPARAM_ValueList_TimeOfDay_Column_Toggle_Show",
-            "GPARAM_ValueList_TimeOfDay_Column_Toggle_TT");
+            "PREF_GparamEditor_Value_List_Display_Time_Of_Day_Column_TT");
 
-        // Toggle: Information Column
-        GUI.DisplayToggleButton("infoColumnToggle", Icons.Info,
+        // Information Column
+        EditorQuickBar.Checkbox("GPARAM_ValueList_Info_Column_Toggle_Show", "gparamValueCogInfo",
             ref CFG.Current.GparamEditor.GparamEditor_Value_List_Display_Information_Column,
-            "GPARAM_ValueList_Info_Column_Toggle_Hide",
-            "GPARAM_ValueList_Info_Column_Toggle_Show",
-            "GPARAM_ValueList_Info_Column_Toggle_TT");
+            "PREF_GparamEditor_Value_List_Display_Information_Column_TT");
 
-        ImGui.EndChild();
+        // Colour picker on 4-component values
+        EditorQuickBar.Checkbox("PREF_GparamEditor_Value_List_Display_Color_Edit_V4", "gparamValueCogColorV4",
+            ref CFG.Current.GparamEditor.GparamEditor_Value_List_Display_Color_Edit_V4,
+            "PREF_GparamEditor_Value_List_Display_Color_Edit_V4_TT");
 
+        // Colour Edit Mode
+        if (ImGui.BeginMenu($"{LOC.Get("PREF_GparamEditor_Color_Edit_Mode")}##gparamValueCogColorMode"))
+        {
+            var curMode = CFG.Current.GparamEditor.GparamEditor_Color_Edit_Mode;
+
+            foreach (var mode in Enum.GetValues<ColorEditDisplayMode>())
+            {
+                if (ImGui.MenuItem($"{LOC.Get(mode.GetDisplayName())}##gparamValueCogColorMode_{mode}", "", curMode == mode))
+                {
+                    CFG.Current.GparamEditor.GparamEditor_Color_Edit_Mode = mode;
+                }
+            }
+
+            ImGui.EndMenu();
+        }
+        GUI.Tooltip(LOC.Get("PREF_GparamEditor_Color_Edit_Mode_TT"));
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        // Duplicate
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Clone, "gparamValueDuplicateQuick",
+            LOC.Get("GPARAM_Values_Duplicate_TT"), CanAffectValues()))
+        {
+            AddValuesShortcut();
+        }
+
+        // Delete
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Trash, "gparamValueDeleteQuick",
+            LOC.Get("GPARAM_Values_Delete_TT"), CanAffectValues()))
+        {
+            DeleteValuesShortcut();
+        }
+
+        // Copy, Paste
+        View.ToolView.DataTransferTool.Commands.QuickBarButtons(GparamTransferKind.Values, "gparamValue");
     }
     private void DisplayValueTable()
     {

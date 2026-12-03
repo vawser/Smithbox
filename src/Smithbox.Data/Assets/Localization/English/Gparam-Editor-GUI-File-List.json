@@ -33,6 +33,10 @@
       "Text": "Toggle the display of GPARAM files.\n\nCurrent Mode:\n{0}"
     },
     {
+      "Key": "GPARAM_FileList_Cog_Bnd_TT",
+      "Text": "List the GPARAMBND files instead of the loose GPARAM files."
+    },
+    {
       "Key": "GPARAM_FileList_Context_Copy_As_Header",
       "Text": "Copy As"
     },

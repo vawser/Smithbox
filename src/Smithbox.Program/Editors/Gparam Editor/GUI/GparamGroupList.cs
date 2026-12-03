@@ -43,20 +43,95 @@ public class GparamGroupList
             LOC.Get("GPARAM_GroupList_Header"),
             LOC.Get("GPARAM_GroupList_Header_TT"));
 
-        // Search
-        ImGui.BeginChild("GparamGroupSearchSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("GparamGroupSearchSection");
 
+        CogMenu();
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("gparamEditor_GroupList",
             ref GroupListFilter, ref ExactGroupListFilter);
 
-        // Toggle: Display Empty Groups
-        GUI.DisplayToggleButton("emptyGroupToggle", Icons.Book,
-            ref CFG.Current.GparamEditor.GparamEditor_Group_List_Display_Empty_Group,
-            "GPARAM_GroupList_Empty_Groups_Toggle_Hide",
-            "GPARAM_GroupList_Empty_Groups_Toggle_Show",
-            "GPARAM_GroupList_Empty_Groups_Toggle_TT");
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("gparamGroupListSearchClear", ref GroupListFilter);
 
-        ImGui.EndChild();
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    // Set by the quick bar's Add: the add menu is opened from the list, where its popup lives
+    private bool OpenAddPopup = false;
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("gparamGroupListCogMenu"))
+            return;
+
+        var data = View.Selection.GetSelectedGparam();
+
+        // Add: pick which groups to add
+        if (ImGui.BeginMenu($"{LOC.Get("GPARAM_GroupList_Context_Add_Header")}##gparamGroupCogAdd", CanAddGroups()))
+        {
+            AddGroupMenu(data);
+
+            ImGui.EndMenu();
+        }
+        GUI.Tooltip(LOC.Get("GPARAM_GroupList_Context_Add_Header_TT"));
+
+        // Add All Missing
+        if (EditorQuickBar.MenuItem("GPARAM_Groups_Add_All_Missing", "gparamGroupCogAddAll",
+            LOC.Get("GPARAM_Groups_Add_All_Missing_TT"), CanAddGroups()))
+        {
+            AddGroupsShortcut();
+        }
+
+        // Delete
+        if (EditorQuickBar.MenuItem("GPARAM_Groups_Delete", "gparamGroupCogDelete",
+            LOC.Get("GPARAM_Groups_Delete_TT"), CanDeleteGroups(), InputManager.GetHint(KeybindID.Delete)))
+        {
+            DeleteGroupsShortcut();
+        }
+
+        ImGui.Separator();
+
+        // Copy, Paste, Paste Special, Export to File, Import from File
+        View.ToolView.DataTransferTool.Commands.ContextMenuItems(GparamTransferKind.Group);
+
+        ImGui.Separator();
+
+        // Empty Groups
+        EditorQuickBar.Checkbox("GPARAM_GroupList_Empty_Groups_Toggle_Show", "gparamGroupCogEmpty",
+            ref CFG.Current.GparamEditor.GparamEditor_Group_List_Display_Empty_Group,
+            "PREF_GparamEditor_Group_List_Display_Empty_Group_TT");
+
+        // Descriptions
+        EditorQuickBar.Checkbox("PREF_GparamEditor_Group_List_Display_Descriptions", "gparamGroupCogDescriptions",
+            ref CFG.Current.GparamEditor.GparamEditor_Group_List_Display_Descriptions,
+            "PREF_GparamEditor_Group_List_Display_Descriptions_TT");
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        // Add
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "gparamGroupAddQuick",
+            LOC.Get("GPARAM_GroupList_Context_Add_Header_TT"), CanAddGroups()))
+        {
+            OpenAddPopup = true;
+        }
+
+        // Delete
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Trash, "gparamGroupDeleteQuick",
+            LOC.Get("GPARAM_Groups_Delete_TT"), CanDeleteGroups()))
+        {
+            DeleteGroupsShortcut();
+        }
+
+        // Copy, Paste
+        View.ToolView.DataTransferTool.Commands.QuickBarButtons(GparamTransferKind.Group, "gparamGroup");
     }
 
     private void DisplayGroupList()
@@ -87,6 +162,13 @@ public class GparamGroupList
         if (shownCount == 0)
         {
             DisplayDummySelectable(fileEntry, data);
+        }
+
+        // Opened here, not in the header, so the popup ID matches the one DisplayAddPopup begins
+        if (OpenAddPopup)
+        {
+            OpenAddPopup = false;
+            ImGui.OpenPopup(AddPopupId);
         }
 
         DisplayAddPopup(data);

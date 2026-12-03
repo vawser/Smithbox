@@ -145,6 +145,92 @@ public class GparamViewportWindow
         Viewport?.Draw(device, cl);
     }
 
+    /// <summary>
+    /// The map the selected GPARAM belongs to, null if none or maps can't be loaded
+    /// </summary>
+    private string GetSelectedFileMap()
+    {
+        if (!View.Universe.CanLoadMaps())
+            return null;
+
+        return View.Universe.FindMapForFile(GetSelectedFile());
+    }
+
+    private bool CanUnloadMap() => View.Universe.LoadedMapId != null || View.Universe.LoadingMapId != null;
+
+    /// <summary>
+    /// The viewport menu bar's quick actions: load the selected GPARAM's map, frame it, unload it
+    /// </summary>
+    public void QuickActionBar()
+    {
+        var universe = View.Universe;
+        var fileMap = GetSelectedFileMap();
+
+        if (EditorQuickBar.Button(Icons.Map, "gparamViewportLoadFileMapQuick",
+            LOC.Get("GPARAM_ViewportPreview_Load_File_Map_TT"), fileMap != null))
+        {
+            universe.LoadMap(fileMap);
+        }
+
+        if (EditorQuickBar.Button(Icons.Crosshairs, "gparamViewportFrameMapQuick",
+            LOC.Get("GPARAM_ViewportPreview_Frame_Map_TT"), universe.LoadedMapId != null))
+        {
+            universe.FrameMap();
+        }
+
+        if (EditorQuickBar.Button(Icons.Eject, "gparamViewportUnloadMapQuick",
+            LOC.Get("GPARAM_ViewportPreview_Unload_Map_TT"), CanUnloadMap()))
+        {
+            universe.UnloadMap();
+        }
+    }
+
+    /// <summary>
+    /// The viewport cog menu's Graphics Param submenu: the quick actions, then the map loading options
+    /// </summary>
+    public void DisplayMenu()
+    {
+        if (!ImGui.BeginMenu($"{LOC.Get("GPARAM_Viewport_Cog_Header")}##gparamViewportCogMenu"))
+            return;
+
+        var universe = View.Universe;
+        var fileMap = GetSelectedFileMap();
+
+        if (EditorQuickBar.MenuItem("GPARAM_ViewportPreview_Load_File_Map", "gparamViewportCogLoadFileMap",
+            LOC.Get("GPARAM_ViewportPreview_Load_File_Map_TT"), fileMap != null))
+        {
+            universe.LoadMap(fileMap);
+        }
+
+        if (EditorQuickBar.MenuItem("GPARAM_ViewportPreview_Frame_Map", "gparamViewportCogFrameMap",
+            LOC.Get("GPARAM_ViewportPreview_Frame_Map_TT"), universe.LoadedMapId != null))
+        {
+            universe.FrameMap();
+        }
+
+        if (EditorQuickBar.MenuItem("GPARAM_ViewportPreview_Unload_Map", "gparamViewportCogUnloadMap",
+            LOC.Get("GPARAM_ViewportPreview_Unload_Map_TT"), CanUnloadMap()))
+        {
+            universe.UnloadMap();
+        }
+
+        ImGui.Separator();
+
+        EditorQuickBar.Checkbox("GPARAM_ViewportPreview_Auto_Load", "gparamViewportCogAutoLoad",
+            ref CFG.Current.GparamEditor.GparamEditor_Viewport_Auto_Load_Map,
+            "GPARAM_ViewportPreview_Auto_Load_TT");
+
+        EditorQuickBar.Checkbox("GPARAM_ViewportPreview_Load_Assets", "gparamViewportCogLoadAssets",
+            ref CFG.Current.GparamEditor.GparamEditor_Viewport_Load_Assets,
+            "GPARAM_ViewportPreview_Load_Assets_TT");
+
+        EditorQuickBar.Checkbox("GPARAM_ViewportPreview_Follow_Value_Time", "gparamViewportCogFollowTime",
+            ref CFG.Current.GparamEditor.GparamEditor_Viewport_Follow_Value_Time,
+            "GPARAM_ViewportPreview_Follow_Value_Time_TT");
+
+        ImGui.EndMenu();
+    }
+
     public bool InputCaptured()
     {
         return Viewport != null && Viewport.IsViewportSelected;

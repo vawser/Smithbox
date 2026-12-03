@@ -52,31 +52,95 @@ public class GparamFileList
             LOC.Get("GPARAM_FileList_Header"),
             LOC.Get("GPARAM_FileList_Header_TT"));
 
-        // Search
-        ImGui.BeginChild("GparamFileSearchSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("GparamFileSearchSection");
 
+        CogMenu();
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("gparamEditor_FileList",
             ref FileListFilter, ref ExactFileListFilter);
 
-        // Toggle: Aliases
-        GUI.DisplayToggleButton("aliasToggle", Icons.StickyNote,
-            ref CFG.Current.GparamEditor.GparamEditor_File_List_Display_Aliases,
-            "GPARAM_FileList_Alias_Toggle_Hide",
-            "GPARAM_FileList_Alias_Toggle_Show",
-            "GPARAM_FileList_Alias_Toggle_TT");
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("gparamFileListSearchClear", ref FileListFilter);
 
-        // BND File Toggle
-        if (Project.Descriptor.ProjectType is ProjectType.BB)
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    /// <summary>
+    /// The selected file, if it can be deleted
+    /// </summary>
+    private FileDictionaryEntry DeletableSelection()
+    {
+        var entry = View.Selection.SelectedFileEntry;
+
+        return entry != null && IsDeletableGparamFile(entry) ? entry : null;
+    }
+
+    /// <summary>
+    /// Asks to delete the selected file, in the modal the context menu's Delete opens
+    /// </summary>
+    private void RequestDeleteSelection()
+    {
+        var entry = DeletableSelection();
+
+        if (entry == null)
+            return;
+
+        PendingDeleteEntry = entry;
+        OpenDeleteConfirm = true;
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("gparamFileListCogMenu"))
+            return;
+
+        var transfer = View.ToolView.DataTransferTool.Commands;
+
+        // Delete
+        if (EditorQuickBar.MenuItem("GPARAM_FileList_Context_Delete_Action", "gparamFileCogDelete",
+            LOC.Get("GPARAM_FileList_Context_Delete_Action_TT"), DeletableSelection() != null))
         {
-            // Toggle: GPARAMBND
-            GUI.DisplayToggleButton("gparambndToggle", Icons.Database,
-                ref CFG.Current.GparamEditor.GparamEditor_File_List_Display_BB_BND_Files,
-                "GPARAM_FileList_TargetBnd_Toggle_GPARAM",
-                "GPARAM_FileList_TargetBnd_Toggle_GPARAMBND",
-                "GPARAM_FileList_TargetBnd_Toggle_TT");
+            RequestDeleteSelection();
         }
 
-        ImGui.EndChild();
+        ImGui.Separator();
+
+        // Copy, Paste, Paste Special, Export to File, Import from File
+        transfer.ContextMenuItems(GparamTransferKind.Gparam);
+
+        ImGui.Separator();
+
+        // Aliases
+        EditorQuickBar.Checkbox("GPARAM_FileList_Alias_Toggle_Show", "gparamFileCogAliases",
+            ref CFG.Current.GparamEditor.GparamEditor_File_List_Display_Aliases,
+            "PREF_GparamEditor_File_List_Display_Aliases_TT");
+
+        // GPARAMBND files instead of the loose GPARAMs
+        if (Project.Descriptor.ProjectType is ProjectType.BB)
+        {
+            EditorQuickBar.Checkbox("GPARAM_FileList_TargetBnd_Toggle_GPARAMBND", "gparamFileCogBnd",
+                ref CFG.Current.GparamEditor.GparamEditor_File_List_Display_BB_BND_Files,
+                "GPARAM_FileList_Cog_Bnd_TT");
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        // Copy, Paste
+        View.ToolView.DataTransferTool.Commands.QuickBarButtons(GparamTransferKind.Gparam, "gparamFile");
+
+        // Delete
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Trash, "gparamFileDeleteQuick",
+            LOC.Get("GPARAM_FileList_Context_Delete_Action_TT"), DeletableSelection() != null))
+        {
+            RequestDeleteSelection();
+        }
     }
 
     private void DisplayFileList()

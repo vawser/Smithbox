@@ -21,6 +21,10 @@
       "Text": "Couldn't load all the models of {0} for the GPARAM viewport."
     },
     {
+      "Key": "GPARAM_Viewport_Cog_Header",
+      "Text": "Graphics Param"
+    },
+    {
       "Key": "GPARAM_ToolWindow_View_Toggle_ViewportPreview",
       "Text": "Viewport Preview"
     },
