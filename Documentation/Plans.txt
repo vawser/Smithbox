@@ -39,12 +39,7 @@
 
 - Map Content List: right-click on category title -> Delete All option
 
-- Map Content List: right-click on Part selection -> option to Assign Part Names (fills in all currently filled part names with the user's entry) - Allows for easy collision part switching
-
 - Tool: Light Shell -> create light shell of arbitary size
-
-- Bugs:
-    - new map objects don't seem to be handled properly (i.e. copy and paste assets into new map, cannot delete or duplicate them)
 
 #----------------------------------------------------
 # Model Editor TODO

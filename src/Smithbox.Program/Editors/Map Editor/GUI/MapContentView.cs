@@ -27,6 +27,10 @@ public class MapContentView
     private HashSet<Entity> _treeOpenEntities = new();
     private Entity _pendingGoto;
 
+    // Delete All from a group's context menu: applied at the start of the next frame, as deleting
+    // while the tree is drawn would change the lists it is iterating
+    private List<MsbEntity> _pendingGroupDelete;
+
     public MapContentView(MapEditorView view, ProjectEntry project)
     {
         View = view;
@@ -227,6 +231,15 @@ public class MapContentView
             View.ViewportSelection.GotoTreeTarget = _pendingGoto;
 
             _pendingGoto = null;
+        }
+
+        if (_pendingGroupDelete != null)
+        {
+            var deletables = _pendingGroupDelete;
+            _pendingGroupDelete = null;
+
+            View.DeleteAction.DeleteObjects(deletables);
+            View.DelayPicking();
         }
 
         if (_pendingReveal != null)
@@ -792,6 +805,60 @@ public class MapContentView
     }
 
     /// <summary>
+    /// Context menu for a group node in the tree (a category such as Parts, or a type such as Enemy).
+    /// Acts on the group's objects that are listed, so while searching only the matches.
+    /// </summary>
+    private void DisplayGroupContextMenu(MapContainer map, string id, IEnumerable<Entity> objects)
+    {
+        if (!ImGui.BeginPopupContextItem($@"mapgroupcontext_{id}"))
+            return;
+
+        var listed = objects
+            .OfType<MsbEntity>()
+            .Where(e => View.MapContentFilter.ContentFilter(map, e))
+            .ToList();
+
+        // Models and the map's structural nodes can't be deleted on their own
+        var deletable = listed
+            .Where(e => e.Type is not (MsbEntityType.Models or MsbEntityType.MapRoot or MsbEntityType.Editor)
+                && e.WrappedObject is not NVA)
+            .ToList();
+
+        if (listed.Count == 0)
+            ImGui.BeginDisabled();
+
+        if (ImGui.Selectable("Select All"))
+        {
+            View.ViewportSelection.ClearSelection();
+
+            foreach (var ent in listed)
+            {
+                View.ViewportSelection.AddSelection(ent);
+            }
+
+            View.DelayPicking();
+        }
+        GUI.Tooltip($"Select the {listed.Count} map objects in this group.");
+
+        if (listed.Count == 0)
+            ImGui.EndDisabled();
+
+        if (deletable.Count == 0)
+            ImGui.BeginDisabled();
+
+        if (ImGui.Selectable("Delete All"))
+        {
+            _pendingGroupDelete = deletable;
+        }
+        GUI.Tooltip($"Delete the {deletable.Count} map objects in this group.");
+
+        if (deletable.Count == 0)
+            ImGui.EndDisabled();
+
+        ImGui.EndPopup();
+    }
+
+    /// <summary>
     /// Handles the setup for the object type content selectables
     /// </summary>
     private void TypeView(MapContainer map)
@@ -825,7 +892,11 @@ public class MapContentView
                 OpenForSearch();
                 OpenIfRevealing(CategoryHoldsReveal(map, cats.Key, cats.Value));
 
-                if (ImGui.TreeNodeEx(SearchLabel(cats.Key.ToString(), categoryCount), treeflags))
+                var categoryOpen = ImGui.TreeNodeEx(SearchLabel(cats.Key.ToString(), categoryCount), treeflags);
+
+                DisplayGroupContextMenu(map, $"cat_{cats.Key}", cats.Value.SelectMany(t => t.Value));
+
+                if (categoryOpen)
                 {
                     var searching = View.MapContentFilter.IsActive;
 
@@ -868,8 +939,12 @@ public class MapContentView
                                     OpenForSearch();
                                     OpenIfRevealing(_revealTarget?.Parent == parent);
 
-                                    if (ImGui.TreeNodeEx(SearchLabel($"{typ.Key.Name} {parentName}", searching ? CountForSearch(map, parent.Children) : 0),
-                                            treeflags))
+                                    var parentOpen = ImGui.TreeNodeEx(SearchLabel($"{typ.Key.Name} {parentName}", searching ? CountForSearch(map, parent.Children) : 0),
+                                            treeflags);
+
+                                    DisplayGroupContextMenu(map, $"light_{typ.Key.Name}_{parentName}", parent.Children);
+
+                                    if (parentOpen)
                                     {
                                         for (int i = 0; i < parent.Children.Count; i++)
                                         {
@@ -907,8 +982,12 @@ public class MapContentView
                                         OpenIfRevealing(_revealTarget?.Parent == parent);
                                     }
 
-                                    if (ImGui.TreeNodeEx(SearchLabel($"{typ.Key.Name} {parentName}", searching ? CountForSearch(map, parent.Children) : 0),
-                                            treeflags))
+                                    var parentOpen = ImGui.TreeNodeEx(SearchLabel($"{typ.Key.Name} {parentName}", searching ? CountForSearch(map, parent.Children) : 0),
+                                            treeflags);
+
+                                    DisplayGroupContextMenu(map, $"atlas_{typ.Key.Name}_{parentName}", parent.Children);
+
+                                    if (parentOpen)
                                     {
                                         for (int i = 0; i < parent.Children.Count; i++)
                                         {
@@ -932,7 +1011,11 @@ public class MapContentView
                                 OpenForSearch();
                                 OpenIfRevealing(typ.Value.Any(e => e == _revealTarget));
 
-                                if (ImGui.TreeNodeEx(SearchLabel(typ.Key.Name, searching ? CountForSearch(map, typ.Value) : 0), treeflags))
+                                var areaOpen = ImGui.TreeNodeEx(SearchLabel(typ.Key.Name, searching ? CountForSearch(map, typ.Value) : 0), treeflags);
+
+                                DisplayGroupContextMenu(map, $"type_{typ.Key.Name}", typ.Value);
+
+                                if (areaOpen)
                                 {
                                     int index = 0;
                                     foreach (MsbEntity obj in typ.Value)
@@ -960,8 +1043,12 @@ public class MapContentView
                                     OpenForSearch();
                                     OpenIfRevealing(_revealTarget?.Parent == parent);
 
-                                    if (ImGui.TreeNodeEx(SearchLabel($"{typ.Key.Name} {parentName}", searching ? CountForSearch(map, parent.Children) : 0),
-                                            treeflags))
+                                    var parentOpen = ImGui.TreeNodeEx(SearchLabel($"{typ.Key.Name} {parentName}", searching ? CountForSearch(map, parent.Children) : 0),
+                                            treeflags);
+
+                                    DisplayGroupContextMenu(map, $"probe_{typ.Key.Name}_{parentName}", parent.Children);
+
+                                    if (parentOpen)
                                     {
                                         for (int i = 0; i < parent.Children.Count; i++)
                                         {
@@ -983,7 +1070,11 @@ public class MapContentView
                             {
                                 OpenForSearch();
 
-                                if (OpenTypeNode(typ.Value, SearchLabel(typ.Key.Name, searching ? CountForSearch(map, typ.Value) : 0), treeflags))
+                                var typeOpen = OpenTypeNode(typ.Value, SearchLabel(typ.Key.Name, searching ? CountForSearch(map, typ.Value) : 0), treeflags);
+
+                                DisplayGroupContextMenu(map, $"type_{typ.Key.Name}", typ.Value);
+
+                                if (typeOpen)
                                 {
                                     DisplayTypeList(map, typ.Value);
 
