@@ -113,16 +113,18 @@ public class AnimationViewportControls
             AnimationQuickBar.Checkbox("ANIM_Viewport_Show_Joints", "animationViewportJointsMenu",
                 ref cfg.Interface_AnimationEditor_Skeleton_Joints, "ANIM_Viewport_Show_Joints_TT");
 
-            ImGui.SetNextItemWidth(width);
-            ImGui.SliderFloat($"{LOC.Get("ANIM_Viewport_Joint_Size")}##animationViewportJointSize",
-                ref cfg.Interface_AnimationEditor_Joint_Size, 0.25f, 4f, "%.2fx");
-            GUI.Tooltip(LOC.Get("ANIM_Viewport_Joint_Size_TT"));
-
             AnimationQuickBar.Checkbox("ANIM_Bone_Trail", "animationViewportBoneTrailMenu",
                 ref cfg.Interface_AnimationEditor_Bone_Trail, "ANIM_Bone_Trail_TT");
 
             AnimationQuickBar.Checkbox("ANIM_Onion_Skin", "animationViewportOnionSkinMenu",
                 ref cfg.Interface_AnimationEditor_Onion_Skin, "ANIM_Onion_Skin_TT");
+
+            ImGui.Separator();
+
+            ImGui.SetNextItemWidth(width);
+            ImGui.SliderFloat($"{LOC.Get("ANIM_Viewport_Joint_Size")}##animationViewportJointSize",
+                ref cfg.Interface_AnimationEditor_Joint_Size, 0.25f, 4f, "%.2fx");
+            GUI.Tooltip(LOC.Get("ANIM_Viewport_Joint_Size_TT"));
 
             ImGui.BeginDisabled(!cfg.Interface_AnimationEditor_Onion_Skin);
 

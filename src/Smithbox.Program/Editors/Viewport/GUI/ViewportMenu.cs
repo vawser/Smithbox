@@ -345,6 +345,11 @@ public class ViewportMenu
 
     public void SettingsMenu()
     {
+        if (Owner is AnimationUniverse animationUniverse)
+        {
+            return;
+        }
+
         if (ImGui.BeginMenu($"{LOC.Get("VIEWPORT_Menubar_Header_Settings")}##settingsMenuHeader"))
         {
             if (Owner is MapUniverse mapUniverse)
@@ -394,6 +399,8 @@ public class ViewportMenu
             {
                 ModelSettingsMenu(timeActUniverse.View.ViewportWindow.UpdateDisplayNodes);
             }
+
+
 
             ImGui.EndMenu();
         }
