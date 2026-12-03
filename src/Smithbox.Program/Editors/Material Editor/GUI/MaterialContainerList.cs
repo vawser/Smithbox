@@ -30,8 +30,7 @@ public class MaterialContainerList
             LOC.Get("MAT_ContainerList_Header_Containers"),
             LOC.Get("MAT_ContainerList_Header_Containers_TT"));
 
-        EditorFilters.DisplayFramedListFilter("materialEditor_ContainerList",
-            ref ContainerListFilter, ref ExactContainerListFilter);
+        DisplayHeader();
 
         ImGui.BeginChild("ContainerList", new System.Numerics.Vector2(width, height), ImGuiChildFlags.Borders);
 
@@ -81,6 +80,63 @@ public class MaterialContainerList
         ImGui.EndTabBar();
 
         ImGui.EndChild();
+    }
+
+    private void DisplayHeader()
+    {
+        EditorQuickBar.BeginHeader("materialEditor_ContainerList");
+
+        CogMenu();
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("materialEditor_ContainerList",
+            ref ContainerListFilter, ref ExactContainerListFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("materialContainerSearchClear", ref ContainerListFilter);
+
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("materialContainerCogMenu"))
+            return;
+
+        var binder = Parent.Selection.SelectedBinder;
+
+        // Export Modified, for the selected binder
+        if (ImGui.MenuItem($"{LOC.Get("MAT_Transfer_Export_Modified_Binder", binder?.Name ?? "")}##materialContainerCogExportBinder", "", false, binder != null))
+        {
+            MatDataTransfer.ExportModified(Parent, binder);
+        }
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip(LOC.Get("MAT_Transfer_Export_Modified_Binder_TT"));
+
+        // Export Modified, for every binder
+        if (EditorQuickBar.MenuItem("MAT_Transfer_Export_Modified", "materialContainerCogExportAll",
+            LOC.Get("MAT_Transfer_Export_Modified_TT")))
+        {
+            MatDataTransfer.ExportModified(Parent, null);
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        var binder = Parent.Selection.SelectedBinder;
+
+        // Export Modified, for the selected binder
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Upload, "materialContainerExportQuick",
+            $"{LOC.Get("MAT_Transfer_Export_Modified_Binder", binder?.Name ?? "")}\n\n{LOC.Get("MAT_Transfer_Export_Modified_Binder_TT")}",
+            binder != null))
+        {
+            MatDataTransfer.ExportModified(Parent, binder);
+        }
     }
 
     public void DisplayMtdList()

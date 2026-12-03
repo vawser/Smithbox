@@ -71,53 +71,151 @@ public class MaterialFileList
 
     public void DisplayHeader()
     {
-        ImGui.BeginChild("MaterialFileListHeaderSection", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("MaterialFileListHeaderSection");
 
+        CogMenu();
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("materialEditor_FileList",
             ref FileListFilter, ref ExactFileListFilter);
 
-        // Display Path
         ImGui.SameLine();
+        EditorQuickBar.ClearSearch("materialFileSearchClear", ref FileListFilter);
 
-        if (ImGui.Button($"{Icons.Bars}"))
-        {
-            CFG.Current.MaterialEditor.MaterialEditor_FileList_DisplayFullPath = !CFG.Current.MaterialEditor.MaterialEditor_FileList_DisplayFullPath;
-        }
+        QuickActionBar();
 
-        var displayPathMode = LOC.Get("MAT_FileList_DisplayFullPath_Toggle_Hide");
-        if (CFG.Current.MaterialEditor.MaterialEditor_FileList_DisplayFullPath)
-            displayPathMode = LOC.Get("MAT_FileList_DisplayFullPath_Toggle_Show");
-
-        GUI.Tooltip(LOC.Get("MAT_FileList_DisplayFullPath_Toggle_Hint", displayPathMode));
-
-        // Modified Only: hide the materials that are the same as the game's
-        ImGui.SameLine();
-
-        if (ImGui.Button($"{Icons.Filter}##modifiedOnlyToggle"))
-        {
-            CFG.Current.MaterialEditor.MaterialEditor_FileList_Modified_Only = !CFG.Current.MaterialEditor.MaterialEditor_FileList_Modified_Only;
-        }
-
-        GUI.Tooltip(LOC.Get(CFG.Current.MaterialEditor.MaterialEditor_FileList_Modified_Only
-            ? "MAT_FileList_Modified_Only_On_TT"
-            : "MAT_FileList_Modified_Only_Off_TT"));
-
-        // Kinds: show only materials of the ticked kinds
-        ImGui.SameLine();
-        DisplayKindFilter();
-
-        ImGui.EndChild();
+        EditorQuickBar.EndHeader();
     }
 
+    /// <summary>
+    /// The selected material and its binder, for the header's actions; null when none is selected
+    /// </summary>
+    private (IMaterialBinder binder, MaterialFileWrapper file) SelectedMaterial()
+    {
+        var binder = Parent.Selection.SelectedBinder;
+        var file = Parent.Selection.SelectedFileWrapper;
+
+        return binder != null && file != null ? (binder, file) : (null, null);
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu("materialFileCogMenu"))
+            return;
+
+        var (binder, file) = SelectedMaterial();
+        var hasFile = file != null;
+
+        // Actions on the selected material, as its context menu
+        if (EditorQuickBar.MenuItem("MAT_FileList_Action_Duplicate", "materialFileCogDuplicate",
+            LOC.Get("MAT_FileList_Action_Duplicate_TT"), hasFile))
+        {
+            StartOperation(FileOperation.Duplicate, binder, file, UniqueName(file, "_copy"));
+        }
+
+        if (EditorQuickBar.MenuItem("MAT_FileList_Action_Rename", "materialFileCogRename",
+            LOC.Get("MAT_FileList_Action_Rename_TT"), hasFile))
+        {
+            StartOperation(FileOperation.Rename, binder, file, MaterialBank.ShortNameOf(file.Key));
+        }
+
+        if (EditorQuickBar.MenuItem("MAT_Transfer_Copy", "materialFileCogCopy",
+            LOC.Get("MAT_Transfer_Copy_TT"), hasFile))
+        {
+            MatDataTransfer.CopyToClipboard(file);
+        }
+
+        if (EditorQuickBar.MenuItem("MAT_Transfer_Paste", "materialFileCogPaste",
+            LOC.Get("MAT_Transfer_Paste_TT"), hasFile))
+        {
+            DeferredAction = () => MatDataTransfer.PasteOver(Parent, binder, file);
+        }
+
+        if (EditorQuickBar.MenuItem("MAT_Transfer_Export", "materialFileCogExport",
+            LOC.Get("MAT_Transfer_Export_TT"), hasFile))
+        {
+            DeferredAction = () => MatDataTransfer.Export(Project, file);
+        }
+
+        if (EditorQuickBar.MenuItem("MAT_Transfer_Import", "materialFileCogImport",
+            LOC.Get("MAT_Transfer_Import_TT"), hasFile))
+        {
+            DeferredAction = () => MatDataTransfer.ImportNew(Parent, binder, file);
+        }
+
+        if (EditorQuickBar.MenuItem("MAT_FileList_Action_Delete", "materialFileCogDelete",
+            LOC.Get("MAT_FileList_Action_Delete_TT"), hasFile))
+        {
+            StartOperation(FileOperation.Delete, binder, file, "");
+        }
+
+        ImGui.Separator();
+
+        // Display Path
+        EditorQuickBar.Checkbox("MAT_Cog_Full_Paths", "materialFileCogFullPaths",
+            ref CFG.Current.MaterialEditor.MaterialEditor_FileList_DisplayFullPath, "MAT_Cog_Full_Paths_TT");
+
+        // Modified Only: hide the materials that are the same as the game's
+        EditorQuickBar.Checkbox("MAT_Cog_Modified_Only", "materialFileCogModifiedOnly",
+            ref CFG.Current.MaterialEditor.MaterialEditor_FileList_Modified_Only, "MAT_FileList_Modified_Only_Off_TT");
+
+        // Kinds: show only materials of the ticked kinds
+        DisplayKindFilter();
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        var (binder, file) = SelectedMaterial();
+        var hasFile = file != null;
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Clone, "materialFileDuplicateQuick",
+            LOC.Get("MAT_FileList_Action_Duplicate_TT"), hasFile))
+        {
+            StartOperation(FileOperation.Duplicate, binder, file, UniqueName(file, "_copy"));
+        }
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Pencil, "materialFileRenameQuick",
+            LOC.Get("MAT_FileList_Action_Rename_TT"), hasFile))
+        {
+            StartOperation(FileOperation.Rename, binder, file, MaterialBank.ShortNameOf(file.Key));
+        }
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Upload, "materialFileExportQuick",
+            LOC.Get("MAT_Transfer_Export_TT"), hasFile))
+        {
+            DeferredAction = () => MatDataTransfer.Export(Project, file);
+        }
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Download, "materialFileImportQuick",
+            LOC.Get("MAT_Transfer_Import_TT"), hasFile))
+        {
+            DeferredAction = () => MatDataTransfer.ImportNew(Parent, binder, file);
+        }
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Trash, "materialFileDeleteQuick",
+            LOC.Get("MAT_FileList_Action_Delete_TT"), hasFile))
+        {
+            StartOperation(FileOperation.Delete, binder, file, "");
+        }
+    }
+
+    /// <summary>
+    /// The Kinds submenu of the cog: a checkbox per kind. Its label counts the ticked kinds, so a kind filter
+    /// shows without opening it.
+    /// </summary>
     private void DisplayKindFilter()
     {
         var activeCount = MaterialKinds.All.Count(k => KindFilter.HasFlag(k));
-        var label = activeCount > 0 ? $"{Icons.Tags} {activeCount}" : $"{Icons.Tags}";
+        var label = activeCount > 0 ? LOC.Get("MAT_Cog_Kinds_Active", activeCount) : LOC.Get("MAT_Cog_Kinds");
 
-        if (ImGui.Button($"{label}##kindFilterButton"))
-        {
-            ImGui.OpenPopup("##materialKindFilterPopup");
-        }
+        var open = ImGui.BeginMenu($"{label}###materialFileCogKinds");
 
         if (activeCount > 0)
         {
@@ -129,10 +227,8 @@ public class MaterialFileList
             GUI.Tooltip(LOC.Get("MAT_FileList_Kind_Filter_Off_TT"));
         }
 
-        if (!ImGui.BeginPopup("##materialKindFilterPopup"))
+        if (!open)
             return;
-
-        GUI.SimpleHeader(LOC.Get("MAT_FileList_Kind_Filter_Header"), LOC.Get("MAT_FileList_Kind_Filter_Header_TT"));
 
         foreach (var kind in MaterialKinds.All)
         {
@@ -154,7 +250,7 @@ public class MaterialFileList
         }
         ImGui.EndDisabled();
 
-        ImGui.EndPopup();
+        ImGui.EndMenu();
     }
 
     public void DisplayFileList(float width, float height)

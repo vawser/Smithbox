@@ -1,0 +1,18 @@
+{
+  "Entries": [
+    { "Key": "MAT_Cog_Full_Paths", "Text": "Show Full Paths" },
+    { "Key": "MAT_Cog_Full_Paths_TT", "Text": "Show each material's full path in its binder instead of its short name." },
+    { "Key": "MAT_Cog_Modified_Only", "Text": "Modified Only" },
+    { "Key": "MAT_Cog_Kinds", "Text": "Kinds" },
+    { "Key": "MAT_Cog_Kinds_Active", "Text": "Kinds ({0})" },
+
+    { "Key": "MAT_Cog_Community_Names", "Text": "Community Field Names" },
+    { "Key": "MAT_Cog_Community_Names_TT", "Text": "Show the community's names for the fields instead of the internal names." },
+    { "Key": "MAT_Cog_Type_Column", "Text": "Show Type Column" },
+    { "Key": "MAT_Cog_Type_Column_TT", "Text": "Show a column with each field's type." },
+    { "Key": "MAT_Cog_Texture_Previews", "Text": "Show Texture Previews" },
+    { "Key": "MAT_Cog_Texture_Previews_TT", "Text": "Show a preview under each texture path." },
+
+    { "Key": "MAT_Cog_Revert_Not_Modified_TT", "Text": "The selected material is the same as the game's, or the game has no material by this name." }
+  ]
+}

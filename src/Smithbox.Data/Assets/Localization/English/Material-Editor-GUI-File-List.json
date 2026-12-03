@@ -110,7 +110,7 @@
     },
     {
       "Key": "MAT_FileList_Kind_Filter_On_TT",
-      "Text": "Showing only materials that are all of: {0}. Click to change."
+      "Text": "Showing only materials that are all of: {0}."
     },
     {
       "Key": "MAT_FileList_Kind_Filter_Header",

@@ -59,6 +59,27 @@ public class MaterialComparePanel
     }
 
     /// <summary>
+    /// Whether the material differs from the game's, so Revert to Vanilla has something to do
+    /// </summary>
+    public bool CanRevert(IMaterialBinder binder, MaterialFileWrapper file) =>
+        file != null && Vanilla.StateOf(binder, file) == VanillaState.Modified;
+
+    /// <summary>
+    /// Makes the material match the game's, as one undoable action
+    /// </summary>
+    public void Revert(IMaterialBinder binder, MaterialFileWrapper file, object material)
+    {
+        if (material == null || !CanRevert(binder, file))
+            return;
+
+        var vanilla = MaterialVanilla.MaterialOf(Vanilla.FindVanilla(binder, file.Key));
+        if (vanilla == null)
+            return;
+
+        View.ActionManager.ExecuteAction(new MatRevertMaterial(file, material, MaterialVanilla.Copy(vanilla)));
+    }
+
+    /// <summary>
     /// One line on how the material compares with the game's, with Revert to Vanilla when it differs, and the
     /// vanilla entries it no longer has, with Restore
     /// </summary>

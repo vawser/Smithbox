@@ -98,57 +98,122 @@ public class MaterialProperties
 
     public void DisplayHeader()
     {
-        ImGui.BeginChild($"MaterialPropertySectionHeader_{SectionId}", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader($"MaterialPropertySectionHeader_{SectionId}");
 
+        CogMenu();
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar($"materialEditor_PropertyList_{SectionId}",
             ref PropertyListFilter, ref ExactPropertyListFilter);
 
-        // Toggle Community Field Names
         ImGui.SameLine();
+        EditorQuickBar.ClearSearch($"materialPropertySearchClear_{SectionId}", ref PropertyListFilter);
 
-        if (ImGui.Button($"{Icons.Book}", DPI.IconButtonSize))
+        QuickActionBar();
+
+        EditorQuickBar.EndHeader();
+    }
+
+    /// <summary>
+    /// The selected material's object (MTD or MATBIN), for Revert to Vanilla
+    /// </summary>
+    private object SelectedMaterialObject() => View.Selection.SourceType switch
+    {
+        MaterialSourceType.MTD => View.Selection.SelectedMTD,
+        MaterialSourceType.MATBIN => View.Selection.SelectedMATBIN,
+        _ => null
+    };
+
+    private bool CanRevertSelected() =>
+        SelectedMaterialObject() != null &&
+        ComparePanel.CanRevert(View.Selection.SelectedBinder, View.Selection.SelectedFileWrapper);
+
+    private void RevertSelected() =>
+        ComparePanel.Revert(View.Selection.SelectedBinder, View.Selection.SelectedFileWrapper, SelectedMaterialObject());
+
+    private string RevertTooltip() => CanRevertSelected()
+        ? LOC.Get("MAT_Vanilla_Revert_Material_TT")
+        : $"{LOC.Get("MAT_Vanilla_Revert_Material_TT")}\n\n{LOC.Get("MAT_Cog_Revert_Not_Modified_TT")}";
+
+    /// <summary>
+    /// Scan Textures, labelled with the scan's state: Scan, Scan Again, or its progress while it runs
+    /// </summary>
+    private string ScanLabel()
+    {
+        var index = View.Editor.Textures;
+
+        return index.IsScanning
+            ? LOC.Get("MAT_Texture_Scanning", index.Done, index.Total)
+            : index.HasScan ? LOC.Get("MAT_Texture_Rescan") : LOC.Get("MAT_Texture_Scan");
+    }
+
+    private void CogMenu()
+    {
+        if (!EditorQuickBar.CogMenu($"materialPropertyCogMenu_{SectionId}"))
+            return;
+
+        // Actions
+        if (Section == MaterialPropertySection.Parameters)
         {
-            CFG.Current.MaterialEditor.MaterialEditor_Properties_Display_Community_Names = !CFG.Current.MaterialEditor.MaterialEditor_Properties_Display_Community_Names;
+            if (EditorQuickBar.MenuItem("MAT_Vanilla_Revert_Material", "materialPropertyCogRevert",
+                RevertTooltip(), CanRevertSelected()))
+            {
+                RevertSelected();
+            }
+        }
+        else
+        {
+            var index = View.Editor.Textures;
+
+            if (ImGui.MenuItem($"{ScanLabel()}###materialTextureCogScan", "", false, !index.IsScanning))
+            {
+                index.StartScan();
+            }
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                ImGui.SetTooltip(LOC.Get("MAT_Texture_Scan_TT"));
         }
 
-        var communityFieldNameMode = LOC.Get("MAT_Properties_DisplayCommunityNames_Internal");
-        if (CFG.Current.MaterialEditor.MaterialEditor_Properties_Display_Community_Names)
-            communityFieldNameMode = LOC.Get("MAT_Properties_DisplayCommunityNames_Community");
+        ImGui.Separator();
 
-        GUI.Tooltip(LOC.Get("MAT_Properties_DisplayCommunityNames_Hint", communityFieldNameMode));
+        // Toggles
+        EditorQuickBar.Checkbox("MAT_Cog_Community_Names", $"materialPropertyCogCommunity_{SectionId}",
+            ref CFG.Current.MaterialEditor.MaterialEditor_Properties_Display_Community_Names, "MAT_Cog_Community_Names_TT");
 
-        // Type Column
-        ImGui.SameLine();
+        EditorQuickBar.Checkbox("MAT_Cog_Type_Column", $"materialPropertyCogTypeColumn_{SectionId}",
+            ref CFG.Current.MaterialEditor.MaterialEditor_Properties_Display_Type_Column, "MAT_Cog_Type_Column_TT");
 
-        if (ImGui.Button($"{Icons.Calculator}##toggleTypeCol"))
-        {
-            CFG.Current.MaterialEditor.MaterialEditor_Properties_Display_Type_Column = !CFG.Current.MaterialEditor.MaterialEditor_Properties_Display_Type_Column;
-        }
-
-        var typeColumnVis = LOC.Get("MAT_PropertyView_Type_Column_Toggle_Hide");
-        if (CFG.Current.MaterialEditor.MaterialEditor_Properties_Display_Type_Column)
-            typeColumnVis = LOC.Get("MAT_PropertyView_Type_Column_Toggle_Show");
-
-        GUI.Tooltip(LOC.Get("MAT_PropertyView_Type_Column_Toggle_TT", typeColumnVis));
-
-        // Texture Previews
         if (Section == MaterialPropertySection.Textures)
         {
-            ImGui.SameLine();
-
-            if (ImGui.Button($"{Icons.FileImageO}##toggleTexturePreview", DPI.IconButtonSize))
-            {
-                CFG.Current.MaterialEditor.MaterialEditor_Textures_Display_Preview = !CFG.Current.MaterialEditor.MaterialEditor_Textures_Display_Preview;
-            }
-
-            var previewVis = CFG.Current.MaterialEditor.MaterialEditor_Textures_Display_Preview
-                ? LOC.Get("MAT_Texture_Preview_Shown")
-                : LOC.Get("MAT_Texture_Preview_Hidden");
-
-            GUI.Tooltip(LOC.Get("MAT_Texture_Preview_Toggle_TT", previewVis));
+            EditorQuickBar.Checkbox("MAT_Cog_Texture_Previews", "materialTextureCogPreviews",
+                ref CFG.Current.MaterialEditor.MaterialEditor_Textures_Display_Preview, "MAT_Cog_Texture_Previews_TT");
         }
 
-        ImGui.EndChild();
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        ImGui.SameLine();
+
+        if (Section == MaterialPropertySection.Parameters)
+        {
+            // Revert to Vanilla
+            if (EditorQuickBar.Button(Icons.Undo, "materialPropertyRevertQuick", RevertTooltip(), CanRevertSelected()))
+            {
+                RevertSelected();
+            }
+        }
+        else
+        {
+            // Scan Textures
+            var index = View.Editor.Textures;
+
+            if (EditorQuickBar.Button(Icons.Refresh, "materialTextureScanQuick",
+                $"{ScanLabel()}\n\n{LOC.Get("MAT_Texture_Scan_TT")}", !index.IsScanning))
+            {
+                index.StartScan();
+            }
+        }
     }
 
     /// <summary>
