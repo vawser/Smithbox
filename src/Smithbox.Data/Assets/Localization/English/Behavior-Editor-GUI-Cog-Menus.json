@@ -1,0 +1,50 @@
+{
+  "Entries": [
+    { "Key": "EDITOR_Search_Clear_TT", "Text": "Clear the search." },
+
+    { "Key": "BHV_Cog_Jump_To_Selection", "Text": "Jump to Selection" },
+    { "Key": "BHV_Cog_Expand_All", "Text": "Expand All" },
+    { "Key": "BHV_Cog_Collapse_All", "Text": "Collapse All" },
+
+    { "Key": "BHV_FileList_Jump_TT", "Text": "Scroll the list to the selected file." },
+    { "Key": "BHV_FileList_Expand_All_TT", "Text": "Open every character's file list." },
+    { "Key": "BHV_FileList_Collapse_All_TT", "Text": "Close every character's file list." },
+
+    { "Key": "BHV_StateList_Jump_TT", "Text": "Scroll the list to the selected state." },
+
+    { "Key": "BHV_AnimationList_Jump_TT", "Text": "Scroll the list to the selected animation." },
+    { "Key": "BHV_AnimationList_Filter_TT", "Text": "Filter the animations by index or animation ID." },
+
+    { "Key": "BHV_Havok_Cog_Support_Files", "Text": "Show Character and Project Files" },
+    { "Key": "BHV_Havok_Cog_Support_Files_TT", "Text": "List each character's character and project files as well as its behavior files." },
+
+    { "Key": "BHV_Viewport_Menu", "Text": "Behavior" },
+    { "Key": "BHV_Viewport_Frame_Character", "Text": "Frame Character" },
+
+    { "Key": "HAVOK_Cog_Full_Paths", "Text": "Show Full Paths" },
+    { "Key": "HAVOK_Cog_Full_Paths_TT", "Text": "Show each file's full path instead of its short name." },
+    { "Key": "HAVOK_Cog_Aliases", "Text": "Show Character Names" },
+    { "Key": "HAVOK_Cog_Aliases_TT", "Text": "Show the character's name after each file." },
+
+    { "Key": "HAVOK_Cog_Community_Names", "Text": "Community Field Names" },
+    { "Key": "HAVOK_Cog_Community_Names_TT", "Text": "Show the community's names for the fields instead of the internal names." },
+    { "Key": "HAVOK_Cog_Type_Column", "Text": "Show Type Column" },
+    { "Key": "HAVOK_Cog_Type_Column_TT", "Text": "Show a column with each field's type." },
+    { "Key": "HAVOK_Cog_Raw_Data", "Text": "Show Mesh Fields" },
+    { "Key": "HAVOK_Cog_Raw_Data_TT", "Text": "Show the fields that hold mesh data." },
+    { "Key": "HAVOK_Cog_Tree_Auto_Open", "Text": "Open Trees Automatically" },
+    { "Key": "HAVOK_Cog_Tree_Auto_Open_TT", "Text": "Open the property tree's nodes automatically." },
+    { "Key": "HAVOK_Cog_Property_Bags", "Text": "Show Property Bags" },
+    { "Key": "HAVOK_Cog_Property_Bags_TT", "Text": "Show the property bag fields." },
+
+    { "Key": "HAVOK_Cog_No_Selection", "Text": "Nothing is selected." },
+    { "Key": "HAVOK_Cog_Back", "Text": "Back" },
+    { "Key": "HAVOK_Cog_Forward", "Text": "Forward" },
+    { "Key": "HAVOK_Cog_Sort", "Text": "Sort" },
+    { "Key": "HAVOK_Cog_Filter", "Text": "Filter" },
+    { "Key": "HAVOK_Cog_Type_Filter", "Text": "Type" },
+    { "Key": "HAVOK_Cog_Reload_Not_Ready_TT", "Text": "The character's animations are still loading." },
+
+    { "Key": "HAVOK_GraphView_Show_In_Outline_TT", "Text": "Show the selected state, or the state machine, in the Outline." }
+  ]
+}

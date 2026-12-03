@@ -107,6 +107,7 @@ public class CutsceneEditorView : IEditorView
     public CutsceneTimelineView TimelineView;
     public CutscenePropertiesView PropertiesView;
     public CutsceneToolWindow ToolWindow;
+    public CutsceneViewportControls ViewportControls;
 
     /// <summary>The cutscene copied in the list, to paste as a new one under another name (in any view)</summary>
     public CutsceneFile? CopiedFile { get => Editor.CopiedFile; set => Editor.CopiedFile = value; }
@@ -165,6 +166,7 @@ public class CutsceneEditorView : IEditorView
         TimelineView = new CutsceneTimelineView(this);
         PropertiesView = new CutscenePropertiesView(this);
         ToolWindow = new CutsceneToolWindow(this);
+        ViewportControls = new CutsceneViewportControls(this);
     }
 
     public CutsceneData Data => Project.Handler.CutsceneData;

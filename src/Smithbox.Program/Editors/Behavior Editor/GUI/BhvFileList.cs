@@ -27,9 +27,7 @@ public class BhvFileList
     {
         GUI.TitleHeader(LOC.Get("BHV_FileList_Header"), LOC.Get("BHV_FileList_Header_TT"));
 
-        ImGui.BeginChild("bhvFileListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-        EditorFilters.DisplaySearchbar("behaviorEditor_FileList", ref Filter, ref ExactFilter);
-        ImGui.EndChild();
+        DrawHeader();
 
         ImGui.BeginChild("bhvFileList", Vector2.Zero, ImGuiChildFlags.Borders);
 
@@ -44,6 +42,49 @@ public class BhvFileList
         }
 
         ImGui.EndChild();
+
+        OpenState = null;
+    }
+
+    // Set by Expand All / Collapse All for one frame: every behbnd is opened or closed
+    private bool? OpenState;
+
+    private void DrawHeader()
+    {
+        EditorQuickBar.BeginHeader("bhvFileListHeader");
+
+        if (EditorQuickBar.CogMenu("bhvFileListCogMenu"))
+        {
+            if (EditorQuickBar.MenuItem("BHV_Cog_Jump_To_Selection", "bhvFileJump", LOC.Get("BHV_FileList_Jump_TT"), View.Selection.SelectedFile != null))
+                ScrollToSelection = true;
+
+            ImGui.Separator();
+
+            if (EditorQuickBar.MenuItem("BHV_Cog_Expand_All", "bhvFileExpandAll", LOC.Get("BHV_FileList_Expand_All_TT")))
+                OpenState = true;
+
+            if (EditorQuickBar.MenuItem("BHV_Cog_Collapse_All", "bhvFileCollapseAll", LOC.Get("BHV_FileList_Collapse_All_TT")))
+                OpenState = false;
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("behaviorEditor_FileList", ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("bhvFileListSearchClear", ref Filter);
+
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "bhvFileJumpQuick", LOC.Get("BHV_FileList_Jump_TT"), View.Selection.SelectedFile != null))
+            ScrollToSelection = true;
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Compress, "bhvFileCollapseQuick", LOC.Get("BHV_FileList_Collapse_All_TT")))
+            OpenState = false;
+
+        EditorQuickBar.EndHeader();
     }
 
     private void DrawBinder(BhvBinderWrapper binder)
@@ -60,6 +101,8 @@ public class BhvFileList
 
         if (ScrollToSelection && isSelectedBinder)
             ImGui.SetNextItemOpen(true);
+        else if (OpenState is { } openState)
+            ImGui.SetNextItemOpen(openState);
         else if (Filter.Length > 0 && !binderMatches)
             ImGui.SetNextItemOpen(true, ImGuiCond.Always);
 

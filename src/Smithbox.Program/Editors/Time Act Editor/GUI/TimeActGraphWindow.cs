@@ -533,15 +533,6 @@ public class TimeActGraphWindow
 
     private void QuickActionBar()
     {
-        var cfg = CFG.Current.TimeActEditor;
-
-        AnimationQuickBar.Toggle(Icons.Tags, "timeActGraphEventNames",
-            ref cfg.TimeActEditor_Graph_Display_Event_Names, LOC.Get("TAE_Editor_Options_Event_Names_TT"));
-
-        ImGui.SameLine();
-
-        AnimationQuickBar.Toggle(Icons.ArrowsH, "timeActGraphOutsidePlayback",
-            ref cfg.TimeActEditor_Graph_Display_Outside_Playback, LOC.Get("TAE_Editor_Options_Outside_Playback_TT"));
     }
 
     public void DisplayEventGraph()

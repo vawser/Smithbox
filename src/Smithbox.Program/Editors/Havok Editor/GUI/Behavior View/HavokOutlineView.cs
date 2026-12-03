@@ -207,7 +207,27 @@ public class HavokOutlineView
 
     public void DisplayTabHeader()
     {
-        ImGui.BeginChild($"framedList_TabListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        var cfg = CFG.Current.BehaviorEditor;
+
+        EditorQuickBar.BeginHeader("TabListHeader");
+
+        if (Owner.ContentsCogMenu())
+        {
+            if (EditorQuickBar.MenuItem("HAVOK_Cog_Back", "outlineBackMenu", LOC.Get("HAVOK_OutlineView_Back_TT"), CanGoBack))
+                GoBack();
+
+            if (EditorQuickBar.MenuItem("HAVOK_Cog_Forward", "outlineForwardMenu", LOC.Get("HAVOK_OutlineView_Forward_TT"), CanGoForward))
+                GoForward();
+
+            ImGui.Separator();
+
+            EditorQuickBar.Checkbox("HAVOK_OutlineView_Show_Modifiers", "outlineShowModifiersMenu",
+                ref cfg.BehaviorEditor_Outline_Show_Modifiers, "HAVOK_OutlineView_Show_Modifiers_TT");
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
 
         ImGui.BeginDisabled(!CanGoBack);
         if (ImGui.ArrowButton("##outlineBack", ImGuiDir.Left))
@@ -223,17 +243,9 @@ public class HavokOutlineView
         ImGui.EndDisabled();
         GUI.Tooltip(LOC.Get("HAVOK_OutlineView_Forward_TT"));
 
-        ImGui.SameLine();
+        Owner.DisplayContentsSearch();
 
-        // Modifiers under their modifier generators
-        ImGui.Checkbox($"{LOC.Get("HAVOK_OutlineView_Show_Modifiers")}##outlineShowModifiers", ref CFG.Current.BehaviorEditor.BehaviorEditor_Outline_Show_Modifiers);
-        GUI.Tooltip(LOC.Get("HAVOK_OutlineView_Show_Modifiers_TT"));
-
-        ImGui.SameLine();
-
-        EditorFilters.DisplaySearchbar("havokBehaviorTabListSearch", ref Owner.PropFilter, ref Owner.ExactPropFilter);
-
-        ImGui.EndChild();
+        EditorQuickBar.EndHeader();
     }
 
     public void DisplayTabContents()

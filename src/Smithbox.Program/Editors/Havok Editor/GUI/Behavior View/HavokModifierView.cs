@@ -67,13 +67,42 @@ public class HavokModifierView
             return;
 
         // Header
-        ImGui.BeginChild($"framedList_TabListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-        EditorFilters.DisplaySearchbar("havokBehaviorTabListSearch", ref Owner.PropFilter, ref Owner.ExactPropFilter);
-        ImGui.EndChild();
-
         var types = symbols.Modifiers.Select(m => m.GetType()).Distinct().OrderBy(t => t.Name, StringComparer.Ordinal).ToList();
 
-        ImGui.SetNextItemWidth(240f * DPI.UIScale());
+        EditorQuickBar.BeginHeader("TabListHeader");
+
+        if (Owner.ContentsCogMenu())
+        {
+            if (ImGui.BeginMenu($"{LOC.Get("HAVOK_Cog_Type_Filter")}##modifierTypeFilterMenu"))
+            {
+                if (ImGui.MenuItem($"{LOC.Get("HAVOK_Modifiers_All_Types", symbols.Modifiers.Count)}##modifierTypeMenuAll", "", TypeFilter == null))
+                    TypeFilter = null;
+
+                foreach (var type in types)
+                {
+                    if (ImGui.MenuItem($"{type.Name} ({symbols.Modifiers.Count(m => m.GetType() == type)})##modifierTypeMenu_{type.Name}", "", TypeFilter == type))
+                        TypeFilter = type;
+                }
+
+                ImGui.EndMenu();
+            }
+            GUI.Tooltip(LOC.Get("HAVOK_Modifiers_Type_Filter_TT"));
+
+            ImGui.Separator();
+
+            if (Selected != null)
+                Owner.ActionsView.DisplayModifierItems(Selected);
+            else
+                ImGui.TextDisabled(LOC.Get("HAVOK_Cog_No_Selection"));
+
+            ImGui.EndPopup();
+        }
+
+        Owner.DisplayContentsSearch();
+
+        // Quick action bar: the type filter
+        ImGui.SameLine();
+        ImGui.SetNextItemWidth(200f * DPI.UIScale());
 
         if (ImGui.BeginCombo("##modifierTypeFilter", TypeFilter?.Name ?? LOC.Get("HAVOK_Modifiers_All_Types", symbols.Modifiers.Count)))
         {
@@ -90,6 +119,8 @@ public class HavokModifierView
         }
 
         GUI.Tooltip(LOC.Get("HAVOK_Modifiers_Type_Filter_TT"));
+
+        EditorQuickBar.EndHeader();
 
         if (symbols.Modifiers.Count == 0)
         {

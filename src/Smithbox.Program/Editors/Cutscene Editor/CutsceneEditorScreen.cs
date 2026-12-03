@@ -203,45 +203,14 @@ public class CutsceneEditorScreen : EditorScreen
         ImGui.EndMenu();
     }
 
-    private static readonly string[] AxisNames = ["+X", "-X", "+Y", "-Y", "+Z", "-Z"];
-
     private void CameraMenu()
     {
         if (!ImGui.BeginMenu($"{LOC.Get("CUTSCENE_Menu_Camera")}##cutsceneCameraMenu"))
             return;
 
-        if (ImGui.MenuItem(LOC.Get("CUTSCENE_Menu_Look_Through"), "", CFG.Current.CutsceneEditor.CutsceneEditor_Look_Through_Camera))
-            CFG.Current.CutsceneEditor.CutsceneEditor_Look_Through_Camera = !CFG.Current.CutsceneEditor.CutsceneEditor_Look_Through_Camera;
-        GUI.Tooltip(LOC.Get("CUTSCENE_Menu_Look_Through_TT"));
-
-        ImGui.Separator();
-
-        AxisCombo(LOC.Get("CUTSCENE_Menu_Forward_Axis"), "##cutsceneForwardAxis", ref CFG.Current.CutsceneEditor.CutsceneEditor_Camera_Forward_Axis);
-        AxisCombo(LOC.Get("CUTSCENE_Menu_Up_Axis"), "##cutsceneUpAxis", ref CFG.Current.CutsceneEditor.CutsceneEditor_Camera_Up_Axis);
-        GUI.Tooltip(LOC.Get("CUTSCENE_Menu_Axes_TT"));
-
-        if (ImGui.MenuItem(LOC.Get("CUTSCENE_Menu_Fov_Horizontal"), "", CFG.Current.CutsceneEditor.CutsceneEditor_Camera_Fov_Is_Horizontal))
-            CFG.Current.CutsceneEditor.CutsceneEditor_Camera_Fov_Is_Horizontal = !CFG.Current.CutsceneEditor.CutsceneEditor_Camera_Fov_Is_Horizontal;
-        GUI.Tooltip(LOC.Get("CUTSCENE_Menu_Fov_Horizontal_TT"));
+        CutsceneViewportControls.CameraMenuItems();
 
         ImGui.EndMenu();
-    }
-
-    private static void AxisCombo(string label, string id, ref int value)
-    {
-        ImGui.Text(label);
-        ImGui.SameLine();
-        ImGui.SetNextItemWidth(80 * DPI.UIScale());
-        if (ImGui.BeginCombo(id, AxisNames[Math.Clamp(value, 0, 5)]))
-        {
-            for (var i = 0; i < AxisNames.Length; i++)
-            {
-                if (ImGui.Selectable(AxisNames[i], i == value))
-                    value = i;
-            }
-
-            ImGui.EndCombo();
-        }
     }
 
     // ---- viewport

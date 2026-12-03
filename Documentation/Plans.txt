@@ -122,6 +122,8 @@
 - Subtitles:
     - Need timing cuts as some sounds play partial in cut X and then continue in cut Y
     
+- Add 'Record Camera' tool that allows for a user's camera movement to be recorded as a camera path
+
 #----------------------------------------------------
 # FX Editor TODO
 #----------------------------------------------------

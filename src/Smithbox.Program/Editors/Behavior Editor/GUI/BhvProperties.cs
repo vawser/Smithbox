@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.Common;
 using System.Numerics;
 
 namespace StudioCore.Editors.BehaviorEditor;
@@ -32,6 +33,8 @@ public class BhvProperties
 
         var b = file.BHV;
 
+        DrawHeader();
+
         ImGui.BeginChild("bhvProperties", Vector2.Zero, ImGuiChildFlags.Borders);
 
         if (b.Version != 12)
@@ -50,6 +53,33 @@ public class BhvProperties
         }
 
         ImGui.EndChild();
+    }
+
+    private void DrawHeader()
+    {
+        var cfg = CFG.Current.BehaviorEditor;
+
+        EditorQuickBar.BeginHeader("bhvPropertiesHeader");
+
+        if (EditorQuickBar.CogMenu("bhvPropertiesCogMenu"))
+        {
+            EditorQuickBar.Checkbox("BHV_View_Toggle_Hex", "bhvPropertiesHexMenu",
+                ref cfg.BehaviorEditor_Properties_Show_Hex, "BHV_View_Toggle_Hex_TT");
+
+            ImGui.Separator();
+
+            if (EditorQuickBar.MenuItem("BHV_StructureList_File", "bhvPropertiesFileMenu", LOC.Get("BHV_StructureList_File_TT")))
+                Selection.ShowFile();
+
+            ImGui.EndPopup();
+        }
+
+        // Quick action bar
+        ImGui.SameLine();
+        EditorQuickBar.Toggle(Icons.Code, "bhvPropertiesHexQuick",
+            ref cfg.BehaviorEditor_Properties_Show_Hex, LOC.Get("BHV_View_Toggle_Hex_TT"));
+
+        EditorQuickBar.EndHeader();
     }
 
     #region Targets

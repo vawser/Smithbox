@@ -123,11 +123,17 @@ public class HavokStateMachineView
 
     public void DisplayTabHeader()
     {
-        ImGui.BeginChild($"framedList_TabListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("TabListHeader");
 
-        EditorFilters.DisplaySearchbar("havokBehaviorTabListSearch", ref Owner.PropFilter, ref Owner.ExactPropFilter);
+        if (Owner.ContentsCogMenu())
+        {
+            Owner.SelectionCogItems(SelectedStateMachines.FirstOrDefault(), SelectedStateMachines.Cast<object>().ToList());
+            ImGui.EndPopup();
+        }
 
-        ImGui.EndChild();
+        Owner.DisplayContentsSearch();
+
+        EditorQuickBar.EndHeader();
     }
 
     public bool CanDisplayProperties()

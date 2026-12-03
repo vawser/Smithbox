@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.Common;
 using System.Numerics;
 
 namespace StudioCore.Editors.BehaviorEditor;
@@ -34,16 +35,14 @@ public class BhvTransitionView
         var b = file.BHV;
         var stateIndex = View.Selection.StateIndex;
 
+        DrawHeader(file, stateIndex);
+
         ImGui.BeginChild("bhvTransitions", Vector2.Zero, ImGuiChildFlags.Borders);
 
         ImGui.Text(BhvDisplay.StateLabel(b, stateIndex));
 
         // Outgoing
         GUI.SimpleHeader(LOC.Get("BHV_TransitionView_Outgoing", state.Transitions.Count), LOC.Get("BHV_TransitionView_Outgoing_TT"));
-
-        if (ImGui.SmallButton($"{LOC.Get("BHV_Edit_Add_Transition")}##bhvAddTransitionButton"))
-            View.Structure.AddTransition(file, stateIndex);
-        GUI.Tooltip(LOC.Get("BHV_Edit_Add_Transition_TT"));
 
         if (state.Transitions.Count == 0)
             ImGui.TextDisabled(LOC.Get("BHV_TransitionView_No_Outgoing"));
@@ -152,5 +151,36 @@ public class BhvTransitionView
             View.Structure.ConditionItems(file, stateIndex, t, c);
             ImGui.EndPopup();
         }
+    }
+
+    private void DrawHeader(BhvFileWrapper file, int stateIndex)
+    {
+        var cfg = CFG.Current.BehaviorEditor;
+
+        EditorQuickBar.BeginHeader("bhvTransitionHeader");
+
+        if (EditorQuickBar.CogMenu("bhvTransitionCogMenu"))
+        {
+            if (EditorQuickBar.MenuItem("BHV_Edit_Add_Transition", "bhvTransitionAddMenu", LOC.Get("BHV_Edit_Add_Transition_TT")))
+                View.Structure.AddTransition(file, stateIndex);
+
+            ImGui.Separator();
+
+            EditorQuickBar.Checkbox("BHV_View_Toggle_Game_Order", "bhvTransitionGameOrderMenu",
+                ref cfg.BehaviorEditor_Transitions_Game_Order, "BHV_View_Toggle_Game_Order_TT");
+
+            ImGui.EndPopup();
+        }
+
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "bhvTransitionAddQuick", LOC.Get("BHV_Edit_Add_Transition_TT")))
+            View.Structure.AddTransition(file, stateIndex);
+
+        ImGui.SameLine();
+        EditorQuickBar.Toggle(Icons.SortAmountDesc, "bhvTransitionGameOrderQuick",
+            ref cfg.BehaviorEditor_Transitions_Game_Order, LOC.Get("BHV_View_Toggle_Game_Order_TT"));
+
+        EditorQuickBar.EndHeader();
     }
 }

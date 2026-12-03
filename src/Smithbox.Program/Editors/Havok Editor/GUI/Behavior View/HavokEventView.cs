@@ -165,18 +165,56 @@ public partial class HavokEventView
 
     public void DisplayTabHeader()
     {
-        ImGui.BeginChild($"framedList_TabListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-
-        EditorFilters.DisplaySearchbar("havokBehaviorTabListSearch", ref Owner.PropFilter, ref Owner.ExactPropFilter);
-
-        ImGui.EndChild();
-
         var names = Owner.Symbols?.EventNames;
 
         GetUses();
 
-        // Filter
-        ImGui.SetNextItemWidth(160f * DPI.UIScale());
+        if (Filter is EventFilter.Duplicates && DuplicateNames.Count == 0)
+            Filter = EventFilter.All;
+
+        var hasSelection = HavokBehaviorSymbols.GetName(names, SelectedIndex) != null;
+
+        EditorQuickBar.BeginHeader("TabListHeader");
+
+        if (Owner.ContentsCogMenu())
+        {
+            if (ImGui.BeginMenu($"{LOC.Get("HAVOK_Cog_Filter")}##eventFilterMenu"))
+            {
+                foreach (var filter in Enum.GetValues<EventFilter>())
+                {
+                    // Only offered when the file has duplicate names
+                    if (filter is EventFilter.Duplicates && DuplicateNames.Count == 0)
+                        continue;
+
+                    if (ImGui.MenuItem($"{LOC.Get($"HAVOK_EventView_Filter_{filter}")}##eventFilterMenu_{filter}", "", Filter == filter))
+                        Filter = filter;
+
+                    GUI.Tooltip(LOC.Get($"HAVOK_EventView_Filter_{filter}_TT"));
+                }
+
+                ImGui.EndMenu();
+            }
+            GUI.Tooltip(LOC.Get("HAVOK_EventView_Filter_TT"));
+
+            ImGui.Separator();
+
+            if (EditorQuickBar.MenuItem("HAVOK_BehaviorActions_Add_Event", "addEventMenu", LOC.Get("HAVOK_BehaviorActions_Add_Event_TT")))
+                Owner.ActionsView.RequestAddEvent();
+
+            if (EditorQuickBar.MenuItem("HAVOK_BehaviorActions_Delete_Event", "deleteEventMenu", LOC.Get("HAVOK_BehaviorActions_Delete_Event_TT"), hasSelection))
+                Owner.ActionsView.RequestDeleteEvents(GetSelection());
+
+            if (EditorQuickBar.MenuItem("HAVOK_EventView_Copy_Name", "copyEventNameMenu", LOC.Get("HAVOK_EventView_Copy_Name_TT"), hasSelection))
+                CopyNames(GetSelection());
+
+            ImGui.EndPopup();
+        }
+
+        Owner.DisplayContentsSearch();
+
+        // Quick action bar: filter, add, delete, copy name
+        ImGui.SameLine();
+        ImGui.SetNextItemWidth(140f * DPI.UIScale());
 
         if (ImGui.BeginCombo("##eventFilter", LOC.Get($"HAVOK_EventView_Filter_{Filter}")))
         {
@@ -197,31 +235,19 @@ public partial class HavokEventView
 
         GUI.Tooltip(LOC.Get("HAVOK_EventView_Filter_TT"));
 
-        if (Filter is EventFilter.Duplicates && DuplicateNames.Count == 0)
-            Filter = EventFilter.All;
-
         ImGui.SameLine();
-
-        if (ImGui.Button($"{LOC.Get("HAVOK_BehaviorActions_Add_Event")}##addEvent"))
+        if (EditorQuickBar.Button(Icons.Plus, "addEvent", LOC.Get("HAVOK_BehaviorActions_Add_Event_TT")))
             Owner.ActionsView.RequestAddEvent();
 
-        GUI.Tooltip(LOC.Get("HAVOK_BehaviorActions_Add_Event_TT"));
-
-        var hasSelection = HavokBehaviorSymbols.GetName(names, SelectedIndex) != null;
-
-        ImGui.BeginDisabled(!hasSelection);
-
         ImGui.SameLine();
-        if (ImGui.Button($"{LOC.Get("HAVOK_BehaviorActions_Delete_Event")}##deleteEvent"))
+        if (EditorQuickBar.Button(Icons.Trash, "deleteEvent", LOC.Get("HAVOK_BehaviorActions_Delete_Event_TT"), hasSelection))
             Owner.ActionsView.RequestDeleteEvents(GetSelection());
-        GUI.Tooltip(LOC.Get("HAVOK_BehaviorActions_Delete_Event_TT"));
 
         ImGui.SameLine();
-        if (ImGui.Button($"{LOC.Get("HAVOK_EventView_Copy_Name")}##copyEventName"))
+        if (EditorQuickBar.Button(Icons.Clipboard, "copyEventName", LOC.Get("HAVOK_EventView_Copy_Name_TT"), hasSelection))
             CopyNames(GetSelection());
-        GUI.Tooltip(LOC.Get("HAVOK_EventView_Copy_Name_TT"));
 
-        ImGui.EndDisabled();
+        EditorQuickBar.EndHeader();
 
         DisplayScriptStatus();
     }

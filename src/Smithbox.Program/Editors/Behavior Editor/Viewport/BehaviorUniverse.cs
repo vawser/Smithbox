@@ -19,6 +19,9 @@ public class BehaviorUniverse : IUniverse
     /// <summary>The viewport showing this scene, set by the viewer once it has made it</summary>
     public IViewport Viewport;
 
+    /// <summary>The viewer that owns this scene (for the viewport menubar's quick action bar and cog menu)</summary>
+    public BehaviorViewer Viewer;
+
     public BehaviorUniverse(ProjectEntry project)
     {
         Project = project;

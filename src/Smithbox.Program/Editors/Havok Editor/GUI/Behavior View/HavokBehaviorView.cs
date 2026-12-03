@@ -217,6 +217,42 @@ public class HavokBehaviorView
         }
     }
 
+    #region Contents header
+    /// <summary>The Contents window's cog button for the shown category; true while its menu is open (EndPopup owed)</summary>
+    public bool ContentsCogMenu() => EditorQuickBar.CogMenu($"havokBehaviorContentsCogMenu_{ContentsMode}");
+
+    /// <summary>The Contents window's search (shared by its categories) and its clear button, after the cog</summary>
+    public void DisplayContentsSearch()
+    {
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("havokBehaviorTabListSearch", ref PropFilter, ref ExactPropFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("havokBehaviorTabListSearchClear", ref PropFilter);
+    }
+
+    /// <summary>
+    /// A list category's cog menu items: the right-click menu of its selection (the first selected row), or a note that
+    /// nothing is selected
+    /// </summary>
+    public void SelectionCogItems(object first, IReadOnlyList<object> selection, bool bindings = false)
+    {
+        if (first == null)
+        {
+            ImGui.TextDisabled(LOC.Get("HAVOK_Cog_No_Selection"));
+            return;
+        }
+
+        ActionsView.DisplayGeneratorItems(first, HavokBehaviorActionsView.Source.List, selection);
+
+        if (bindings)
+        {
+            ImGui.Separator();
+            ActionsView.DisplayBindingItems(first, HavokBehaviorActionsView.Source.List);
+        }
+    }
+    #endregion
+
     /// <summary>
     /// The Graph window: the state machine of the Contents selection
     /// </summary>

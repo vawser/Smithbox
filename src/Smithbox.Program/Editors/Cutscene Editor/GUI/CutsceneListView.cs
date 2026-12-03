@@ -1,5 +1,6 @@
 #nullable enable
 using Hexa.NET.ImGui;
+using StudioCore.Editors.AnimationEditor;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MetadataEditor;
 using StudioCore.Keybinds;
@@ -109,13 +110,78 @@ public class CutsceneListView
             ImGui.TextDisabled(LOC.Get("CUTSCENE_List_Map_Off"));
     }
 
+    /// <summary>The cog menu, the search and the quick action bar, as the Map Editor's lists have them</summary>
+    private void DisplayHeader()
+    {
+        AnimationQuickBar.BeginHeader("cutsceneList");
+
+        CogMenu();
+        ImGui.SameLine();
+
+        EditorFilters.DisplaySearchbar("cutsceneList", ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        AnimationQuickBar.ClearSearch("cutsceneListSearchClear", ref Filter);
+
+        ImGui.SameLine();
+        QuickActionBar();
+
+        AnimationQuickBar.EndHeader();
+    }
+
+    private void CogMenu()
+    {
+        if (!AnimationQuickBar.CogMenu("cutsceneListCogMenu"))
+            return;
+
+        // The selected cutscene's actions (as its right-click menu), else only the new ones
+        if (Editor.SelectedFile is { } file)
+        {
+            FileMenu(file);
+        }
+        else
+        {
+            var canCreate = Data.Files.Count > 0;
+
+            if (ImGui.MenuItem($"{LOC.Get("CUTSCENE_File_New")}##cutsceneListCogNew", "", false, canCreate))
+                NewFile();
+            GUI.Tooltip(LOC.Get("CUTSCENE_Menu_New_TT"));
+
+            if (ImGui.MenuItem($"{LOC.Get("CUTSCENE_File_New_Starter")}##cutsceneListCogNewStarter", "", false, canCreate))
+                NewStarterFile();
+            GUI.Tooltip(LOC.Get("CUTSCENE_File_New_Starter_TT"));
+        }
+
+        ImGui.Separator();
+
+        if (ImGui.BeginMenu($"{LOC.Get("CUTSCENE_List_Map")}##cutsceneListCogMap"))
+        {
+            Editor.ViewportControls.MapItems();
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        var canCreate = Data.Files.Count > 0;
+
+        if (AnimationQuickBar.Button(Icons.Plus, "cutsceneListNew", LOC.Get("CUTSCENE_Menu_New_TT"), canCreate))
+            NewFile();
+
+        ImGui.SameLine();
+        if (AnimationQuickBar.Button(Icons.Clone, "cutsceneListNewStarter", LOC.Get("CUTSCENE_File_New_Starter_TT"), canCreate))
+            NewStarterFile();
+    }
+
     public void Display()
     {
         var files = Editor.Data?.Files;
         if (files == null)
             return;
 
-        EditorFilters.DisplayFramedListFilter("cutsceneList", ref Filter, ref ExactFilter);
+        DisplayHeader();
 
         var selected = Editor.SelectedFile;
 

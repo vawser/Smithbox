@@ -311,30 +311,40 @@ public partial class HavokFileView
 
     private void DisplayBehaviorHeader()
     {
-        ImGui.BeginChild($"framedList_HavokBehaviorFileList", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        var cfg = CFG.Current.BehaviorEditor;
+        var hasSelection = View.Selection.BinderFileEntry != null && View.Selection.FilePath != null;
 
+        EditorQuickBar.BeginHeader("HavokBehaviorFileList");
+
+        if (EditorQuickBar.CogMenu("havokBehaviorFileListCogMenu"))
+        {
+            if (EditorQuickBar.MenuItem("BHV_Cog_Jump_To_Selection", "behaviorFileJumpMenu", LOC.Get("BHV_FileList_Jump_TT"), hasSelection))
+                ScrollToSelection = true;
+
+            ImGui.Separator();
+
+            EditorQuickBar.Checkbox("HAVOK_Cog_Full_Paths", "behaviorFileFullPathMenu",
+                ref cfg.BehaviorEditor_FileList_Display_Full_Path, "HAVOK_Cog_Full_Paths_TT");
+
+            EditorQuickBar.Checkbox("HAVOK_Cog_Aliases", "behaviorFileAliasMenu",
+                ref cfg.BehaviorEditor_FileList_Display_Aliases, "HAVOK_Cog_Aliases_TT");
+
+            EditorQuickBar.Checkbox("BHV_Havok_Cog_Support_Files", "behaviorFileSupportMenu",
+                ref cfg.BehaviorEditor_FileList_Show_Support_Files, "BHV_Havok_Cog_Support_Files_TT");
+
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("havokBehaviorFileSearch", ref FileFilter, ref ExactFileFilter);
 
-        // Toggle: Full Paths
-        GUI.DisplayToggleButton("fullPathToggle", Icons.FileText,
-            ref CFG.Current.BehaviorEditor.BehaviorEditor_FileList_Display_Full_Path,
-            "HAVOK_FileView_FilePath_Display_Short",
-            "HAVOK_FileView_FilePath_Display_Full",
-            "HAVOK_FileView_FilePath_Display_TT");
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("havokBehaviorFileSearchClear", ref FileFilter);
 
-        // Toggle: Aliases
-        GUI.DisplayToggleButton("aliasToggle", Icons.Book,
-            ref CFG.Current.BehaviorEditor.BehaviorEditor_FileList_Display_Aliases,
-            "HAVOK_FileView_FilePath_Display_Alias_Hide",
-            "HAVOK_FileView_FilePath_Display_Alias_Show",
-            "HAVOK_FileView_FilePath_Display_Alias_TT");
-
-        // Toggle: Character and project files
-        GUI.DisplayToggleButton("supportFileToggle", Icons.FilesO,
-            ref CFG.Current.BehaviorEditor.BehaviorEditor_FileList_Show_Support_Files,
-            "BHV_Havok_Support_Files_Hide",
-            "BHV_Havok_Support_Files_Show",
-            "BHV_Havok_Support_Files_TT");
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "behaviorFileJumpQuick", LOC.Get("BHV_FileList_Jump_TT"), hasSelection))
+            ScrollToSelection = true;
 
         // How many files the context actions (Delete, Export, Compress...) will act on
         if (SoftSelectEntries.Count > 1)

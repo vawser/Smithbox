@@ -241,11 +241,17 @@ public class HavokAnimationClipView
 
     public void DisplayTabHeader()
     {
-        ImGui.BeginChild($"framedList_TabListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        EditorQuickBar.BeginHeader("TabListHeader");
 
-        EditorFilters.DisplaySearchbar("havokBehaviorTabListSearch", ref Owner.PropFilter, ref Owner.ExactPropFilter);
+        if (Owner.ContentsCogMenu())
+        {
+            Owner.SelectionCogItems(SelectedAnimationClips.FirstOrDefault(), SelectedAnimationClips.Cast<object>().ToList(), true);
+            ImGui.EndPopup();
+        }
 
-        ImGui.EndChild();
+        Owner.DisplayContentsSearch();
+
+        EditorQuickBar.EndHeader();
     }
 
     public bool CanDisplayProperties()

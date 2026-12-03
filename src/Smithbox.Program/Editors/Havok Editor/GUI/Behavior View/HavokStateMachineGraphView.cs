@@ -167,35 +167,57 @@ public class HavokStateMachineGraphView
         LayoutDirty = true;
     }
 
+    /// <summary>Back to the state machine this one was opened from</summary>
+    private void GoBack()
+    {
+        StateMachine = OpenedFrom.Pop();
+        SelectedState = null;
+        SelectedTransitions = null;
+        LayoutDirty = true;
+        FollowSelection = false;
+    }
+
     private void DisplayTabHeader()
     {
-        ImGui.BeginChild($"framedList_TabListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        var canGoBack = OpenedFrom.Count > 0;
 
-        ImGui.BeginDisabled(OpenedFrom.Count == 0);
-        if (ImGui.ArrowButton("##graphBack", ImGuiDir.Left))
+        EditorQuickBar.BeginHeader("GraphHeader");
+
+        if (EditorQuickBar.CogMenu("havokGraphCogMenu"))
         {
-            StateMachine = OpenedFrom.Pop();
-            SelectedState = null;
-            SelectedTransitions = null;
-            LayoutDirty = true;
-            FollowSelection = false;
+            if (EditorQuickBar.MenuItem("HAVOK_Cog_Back", "graphBackMenu", LOC.Get("HAVOK_GraphView_Back_TT"), canGoBack))
+                GoBack();
+
+            ImGui.Separator();
+
+            EditorQuickBar.Checkbox("HAVOK_GraphView_Follow", "graphFollowMenu", ref FollowSelection, "HAVOK_GraphView_Follow_TT");
+
+            if (EditorQuickBar.MenuItem("HAVOK_UsedBy_Show_In_Outline", "graphShowInOutlineMenu", LOC.Get("HAVOK_GraphView_Show_In_Outline_TT"), StateMachine != null))
+                Owner.OutlineView.Navigate(SelectedState ?? StateMachine);
+
+            ImGui.EndPopup();
         }
+
+        ImGui.SameLine();
+        ImGui.BeginDisabled(!canGoBack);
+        if (ImGui.ArrowButton("##graphBack", ImGuiDir.Left))
+            GoBack();
         ImGui.EndDisabled();
         GUI.Tooltip(LOC.Get("HAVOK_GraphView_Back_TT"));
+
+        // Quick action bar
+        ImGui.SameLine();
+        EditorQuickBar.Toggle(Icons.Link, "graphFollow", ref FollowSelection, LOC.Get("HAVOK_GraphView_Follow_TT"));
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Sitemap, "graphShowInOutline", LOC.Get("HAVOK_GraphView_Show_In_Outline_TT"), StateMachine != null))
+            Owner.OutlineView.Navigate(SelectedState ?? StateMachine);
 
         ImGui.SameLine();
         ImGui.AlignTextToFramePadding();
         ImGui.Text(StateMachine == null ? LOC.Get("HAVOK_GraphView_No_Machine") : HavokBehaviorSymbols.GetOutlineLabel(StateMachine));
 
-        ImGui.SameLine();
-        ImGui.Checkbox($"{LOC.Get("HAVOK_GraphView_Follow")}##graphFollow", ref FollowSelection);
-        GUI.Tooltip(LOC.Get("HAVOK_GraphView_Follow_TT"));
-
-        ImGui.SameLine();
-        if (ImGui.SmallButton($"{LOC.Get("HAVOK_UsedBy_Show_In_Outline")}##graphShowInOutline") && StateMachine != null)
-            Owner.OutlineView.Navigate(SelectedState ?? StateMachine);
-
-        ImGui.EndChild();
+        EditorQuickBar.EndHeader();
 
         if (StateMachine == null)
             return;

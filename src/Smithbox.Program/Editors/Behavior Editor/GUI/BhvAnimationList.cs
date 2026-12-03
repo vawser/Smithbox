@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.Common;
 using System.Globalization;
 using System.Numerics;
 
@@ -11,6 +12,9 @@ namespace StudioCore.Editors.BehaviorEditor;
 public class BhvAnimationList
 {
     private readonly BhvEditorView View;
+
+    private string Filter = "";
+    private bool ExactFilter = false;
 
     public BhvAnimationList(BhvEditorView view)
     {
@@ -30,6 +34,21 @@ public class BhvAnimationList
 
         var b = file.BHV;
         var hasExtras = b.Version >= 10;
+
+        DrawHeader(file);
+
+        // Filter by index or TAE animation ID
+        var rows = new List<int>();
+        for (int i = 0; i < b.Animations.Count; i++)
+        {
+            var animId = BhvDisplay.AnimationId(b, i);
+            if (Filter.Length == 0
+                || EditorFilters.IsMatch(Filter, i.ToString(), ExactFilter)
+                || (animId >= 0 && EditorFilters.IsMatch(Filter, animId.ToString(), ExactFilter)))
+            {
+                rows.Add(i);
+            }
+        }
         var columns = hasExtras ? 5 : 3;
 
         var flags = ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.ScrollY | ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Resizable;
@@ -48,19 +67,22 @@ public class BhvAnimationList
         ImGui.TableSetupColumn(LOC.Get("BHV_Column_Used_By"));
         ImGui.TableHeadersRow();
 
-        if (View.Selection.ScrollToAnimation && View.Selection.AnimationIndex >= 0)
+        // The scroll target row, found before the clipper skips it
+        var scrollRow = View.Selection.ScrollToAnimation ? rows.IndexOf(View.Selection.AnimationIndex) : -1;
+        if (scrollRow >= 0)
         {
-            ImGui.SetScrollY(View.Selection.AnimationIndex * ImGui.GetTextLineHeightWithSpacing());
+            ImGui.SetScrollY(scrollRow * ImGui.GetTextLineHeightWithSpacing());
             View.Selection.ScrollToAnimation = false;
         }
 
         var clipper = new ImGuiListClipper();
-        clipper.Begin(b.Animations.Count);
+        clipper.Begin(rows.Count);
 
         while (clipper.Step())
         {
-            for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
+            for (int r = clipper.DisplayStart; r < clipper.DisplayEnd; r++)
             {
+                var i = rows[r];
                 var record = b.Animations[i];
 
                 ImGui.TableNextRow();
@@ -107,5 +129,42 @@ public class BhvAnimationList
         }
 
         ImGui.EndTable();
+    }
+
+    private void DrawHeader(BhvFileWrapper file)
+    {
+        var selected = View.Selection.Target is BhvTarget.Animation ? View.Selection.AnimationIndex : -1;
+
+        EditorQuickBar.BeginHeader("bhvAnimationListHeader");
+
+        if (EditorQuickBar.CogMenu("bhvAnimationListCogMenu"))
+        {
+            View.Structure.AnimationItems(file, selected);
+
+            ImGui.Separator();
+
+            if (EditorQuickBar.MenuItem("BHV_Cog_Jump_To_Selection", "bhvAnimationJump", LOC.Get("BHV_AnimationList_Jump_TT"), selected >= 0))
+                View.Selection.ScrollToAnimation = true;
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("behaviorEditor_AnimationList", ref Filter, ref ExactFilter);
+        GUI.Tooltip(LOC.Get("BHV_AnimationList_Filter_TT"));
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("bhvAnimationListSearchClear", ref Filter);
+
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "bhvAnimationAddQuick", LOC.Get("BHV_Edit_Add_Animation_TT")))
+            View.Structure.AddAnimation(file);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "bhvAnimationJumpQuick", LOC.Get("BHV_AnimationList_Jump_TT"), selected >= 0))
+            View.Selection.ScrollToAnimation = true;
+
+        EditorQuickBar.EndHeader();
     }
 }

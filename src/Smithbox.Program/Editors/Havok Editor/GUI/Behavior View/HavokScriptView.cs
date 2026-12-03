@@ -273,20 +273,52 @@ public class HavokScriptView
     /// <summary>False when Reload dropped the scripts this frame</summary>
     private bool DisplayHeader(List<HavokScript> scripts)
     {
-        // Three rows, the child sized to them: the script (what is shown), the actions on it, and finding in it
+        // Two rows, the child sized to them: the script with the actions on it, and finding in it
         ImGui.BeginChild("havokScriptHeader", System.Numerics.Vector2.Zero, ImGuiChildFlags.Borders | ImGuiChildFlags.AutoResizeY);
 
         var groupGap = 16f * DPI.UIScale();
+        var canEdit = Script.IsReady && Script.Error == null;
+        var checking = CheckTask != null && !CheckTask.IsCompleted;
+        var annotate = CFG.Current.BehaviorEditor.BehaviorEditor_Script_Annotate;
 
-        // Row 1: Back, the script, where it came from, unsaved
+        // What the cog menu and the quick action bar asked for, done once both are drawn
+        var toggleEdit = false;
+        var revert = false;
+        var check = false;
+        var reload = false;
+        var back = false;
+
+        if (EditorQuickBar.CogMenu("havokScriptCogMenu"))
+        {
+            back |= EditorQuickBar.MenuItem("HAVOK_Cog_Back", "scriptBackMenu", LOC.Get("HAVOK_Script_Back_TT"), History.Count > 0);
+
+            ImGui.Separator();
+
+            // Editing: Edit / Read, Revert
+            toggleEdit |= EditorQuickBar.MenuItem(Editing ? "HAVOK_Script_Read" : "HAVOK_Script_Edit", "scriptEditMenu",
+                LOC.Get("HAVOK_Script_Edit_TT"), canEdit);
+
+            revert |= EditorQuickBar.MenuItem("HAVOK_Script_Revert", "scriptRevertMenu", LOC.Get("HAVOK_Script_Revert_TT"), Script.IsDirty);
+
+            ImGui.Separator();
+
+            // Check, then reading: Reload, Annotate
+            check |= EditorQuickBar.MenuItem(checking ? "HAVOK_Script_Checking" : "HAVOK_Script_Check", "scriptCheckMenu",
+                LOC.Get("HAVOK_Script_Check_TT"), !checking && canEdit);
+
+            reload |= EditorQuickBar.MenuItem("HAVOK_Script_Reload", "scriptReloadMenu", LOC.Get("HAVOK_Script_Reload_TT"));
+
+            if (EditorQuickBar.Checkbox("HAVOK_Script_Annotate", "scriptAnnotateMenu", ref annotate, "HAVOK_Script_Annotate_TT"))
+                reload = true;
+
+            ImGui.EndPopup();
+        }
+
+        // Back, the script
+        ImGui.SameLine();
         ImGui.BeginDisabled(History.Count == 0);
         if (ImGui.ArrowButton("##scriptBack", ImGuiDir.Left))
-        {
-            var (script, line) = History.Pop();
-            Script = script;
-            HighlightLine = line;
-            ScrollToHighlight = true;
-        }
+            back = true;
         ImGui.EndDisabled();
         GUI.Tooltip(LOC.Get("HAVOK_Script_Back_TT"));
 
@@ -320,6 +352,26 @@ public class HavokScriptView
 
         GUI.Tooltip(LOC.Get("HAVOK_Script_Pick_TT"));
 
+        // Quick action bar: Edit / Read, Revert (always there, disabled with nothing to revert, so the buttons after
+        // it don't move), Check, Reload, Annotate
+        ImGui.SameLine(0, groupGap);
+        toggleEdit |= EditorQuickBar.Button(Editing ? Icons.Eye : Icons.Pencil, "scriptEditToggle",
+            $"{LOC.Get(Editing ? "HAVOK_Script_Read" : "HAVOK_Script_Edit")}\n{LOC.Get("HAVOK_Script_Edit_TT")}", canEdit);
+
+        ImGui.SameLine();
+        revert |= EditorQuickBar.Button(Icons.Undo, "scriptRevert", LOC.Get("HAVOK_Script_Revert_TT"), Script.IsDirty);
+
+        ImGui.SameLine();
+        check |= EditorQuickBar.Button(Icons.CheckCircle, "scriptCheck",
+            checking ? LOC.Get("HAVOK_Script_Checking") : LOC.Get("HAVOK_Script_Check_TT"), !checking && canEdit);
+
+        ImGui.SameLine();
+        reload |= EditorQuickBar.Button(Icons.Refresh, "scriptReload", LOC.Get("HAVOK_Script_Reload_TT"));
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Toggle(Icons.Tags, "scriptAnnotate", ref annotate, LOC.Get("HAVOK_Script_Annotate_TT")))
+            reload = true;
+
         // Where it came from: game / project, and how it is shown (decompiled, annotated)
         var source = LOC.Get(Script.FromProject ? "HAVOK_Script_From_Project" : "HAVOK_Script_From_Game");
 
@@ -338,20 +390,35 @@ public class HavokScriptView
             GUI.Tooltip(LOC.Get("HAVOK_Script_Unsaved_TT"));
         }
 
-        // Row 2: editing (Edit, Revert), then Check, then reading (Reload, Annotate). Revert is always there, disabled
-        // with nothing to revert, so the buttons after it don't move.
+        // Annotate: name the env/act IDs; the scripts are read again (below) to apply it
+        CFG.Current.BehaviorEditor.BehaviorEditor_Script_Annotate = annotate;
+
+        if (reload)
+        {
+            CommitPending();
+            EditScript = null;
+            Owner.Scripts.Reload();
+            Script = null;
+            History.Clear();
+            FindFor = null;
+            ImGui.EndChild();
+            return false;
+        }
+
+        if (back && History.Count > 0)
+        {
+            var (script, line) = History.Pop();
+            Script = script;
+            HighlightLine = line;
+            ScrollToHighlight = true;
+        }
 
         // Edit: a text box over the whole script; the editor's Save writes it
-        ImGui.BeginDisabled(!Script.IsReady || Script.Error != null);
-        if (ImGui.Button($"{LOC.Get(Editing ? "HAVOK_Script_Read" : "HAVOK_Script_Edit")}##scriptEditToggle"))
+        if (toggleEdit)
             SetEditing(!Editing);
-        ImGui.EndDisabled();
-        GUI.Tooltip(LOC.Get("HAVOK_Script_Edit_TT"));
 
         // Revert: back to the text as read or last saved
-        ImGui.SameLine();
-        ImGui.BeginDisabled(!Script.IsDirty);
-        if (ImGui.Button($"{LOC.Get("HAVOK_Script_Revert")}##scriptRevert"))
+        if (revert)
         {
             Script.Revert();
             Owner.Scripts.Changed();
@@ -360,50 +427,14 @@ public class HavokScriptView
             // The box fills again from the reverted text (its deactivation this frame then applies that)
             EditScript = null;
         }
-        ImGui.EndDisabled();
-        GUI.Tooltip(LOC.Get("HAVOK_Script_Revert_TT"));
 
         // Check: load and run the script's top level, as the game does when it loads it
-        ImGui.SameLine(0, groupGap);
-        var checking = CheckTask != null && !CheckTask.IsCompleted;
-        ImGui.BeginDisabled(checking || !Script.IsReady || Script.Error != null);
-        if (ImGui.Button($"{LOC.Get(checking ? "HAVOK_Script_Checking" : "HAVOK_Script_Check")}##scriptCheck"))
+        if (check)
             StartCheck(scripts);
-        ImGui.EndDisabled();
-        GUI.Tooltip(LOC.Get("HAVOK_Script_Check_TT"));
-
-        ImGui.SameLine(0, groupGap);
-        if (ImGui.Button($"{LOC.Get("HAVOK_Script_Reload")}##scriptReload"))
-        {
-            CommitPending();
-            EditScript = null;
-            Owner.Scripts.Reload();
-            Script = null;
-            History.Clear();
-            FindFor = null;
-            ImGui.EndChild();
-            return false;
-        }
-        GUI.Tooltip(LOC.Get("HAVOK_Script_Reload_TT"));
-
-        // Annotate: name the env/act IDs; the scripts are read again to apply it
-        ImGui.SameLine();
-        if (ImGui.Checkbox($"{LOC.Get("HAVOK_Script_Annotate")}##scriptAnnotate", ref CFG.Current.BehaviorEditor.BehaviorEditor_Script_Annotate))
-        {
-            CommitPending();
-            EditScript = null;
-            Owner.Scripts.Reload();
-            Script = null;
-            History.Clear();
-            FindFor = null;
-            ImGui.EndChild();
-            return false;
-        }
-        GUI.Tooltip(LOC.Get("HAVOK_Script_Annotate_TT"));
 
         if (Script.IsReady && Script.Error == null)
         {
-            // Row 3: Functions, Find
+            // Row 2: Functions, Find
             ImGui.SetNextItemWidth(260f * DPI.UIScale());
 
             if (ImGui.BeginCombo("##scriptFunctions", LOC.Get("HAVOK_Script_Functions", Script.Functions.Count), ImGuiComboFlags.HeightLarge))

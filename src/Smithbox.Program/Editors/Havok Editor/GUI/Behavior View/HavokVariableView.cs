@@ -152,33 +152,41 @@ public class HavokVariableView
 
     public void DisplayTabHeader()
     {
-        ImGui.BeginChild($"framedList_TabListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-
-        EditorFilters.DisplaySearchbar("havokBehaviorTabListSearch", ref Owner.PropFilter, ref Owner.ExactPropFilter);
-
-        ImGui.EndChild();
-
-        if (ImGui.Button($"{LOC.Get("HAVOK_BehaviorActions_Add_Variable")}##addVariable"))
-            Owner.ActionsView.RequestAddVariable();
-
-        GUI.Tooltip(LOC.Get("HAVOK_BehaviorActions_Add_Variable_TT"));
-
         // Duplicate / Delete act on the selected variable
         var hasSelection = HavokBehaviorSymbols.GetName(Owner.Symbols?.VariableNames, SelectedIndex) != null;
 
-        ImGui.BeginDisabled(!hasSelection);
+        EditorQuickBar.BeginHeader("TabListHeader");
+
+        if (Owner.ContentsCogMenu())
+        {
+            if (EditorQuickBar.MenuItem("HAVOK_BehaviorActions_Add_Variable", "addVariableMenu", LOC.Get("HAVOK_BehaviorActions_Add_Variable_TT")))
+                Owner.ActionsView.RequestAddVariable();
+
+            if (EditorQuickBar.MenuItem("HAVOK_BehaviorActions_Duplicate_Variable", "duplicateVariableMenu", LOC.Get("HAVOK_BehaviorActions_Duplicate_Variable_TT"), hasSelection))
+                Owner.ActionsView.RequestDuplicateVariable(SelectedIndex);
+
+            if (EditorQuickBar.MenuItem("HAVOK_BehaviorActions_Delete_Variable", "deleteVariableMenu", LOC.Get("HAVOK_BehaviorActions_Delete_Variable_TT"), hasSelection))
+                Owner.ActionsView.RequestDeleteVariable(SelectedIndex);
+
+            ImGui.EndPopup();
+        }
+
+        Owner.DisplayContentsSearch();
+
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "addVariable", LOC.Get("HAVOK_BehaviorActions_Add_Variable_TT")))
+            Owner.ActionsView.RequestAddVariable();
 
         ImGui.SameLine();
-        if (ImGui.Button($"{LOC.Get("HAVOK_BehaviorActions_Duplicate_Variable")}##duplicateVariable"))
+        if (EditorQuickBar.Button(Icons.Clone, "duplicateVariable", LOC.Get("HAVOK_BehaviorActions_Duplicate_Variable_TT"), hasSelection))
             Owner.ActionsView.RequestDuplicateVariable(SelectedIndex);
-        GUI.Tooltip(LOC.Get("HAVOK_BehaviorActions_Duplicate_Variable_TT"));
 
         ImGui.SameLine();
-        if (ImGui.Button($"{LOC.Get("HAVOK_BehaviorActions_Delete_Variable")}##deleteVariable"))
+        if (EditorQuickBar.Button(Icons.Trash, "deleteVariable", LOC.Get("HAVOK_BehaviorActions_Delete_Variable_TT"), hasSelection))
             Owner.ActionsView.RequestDeleteVariable(SelectedIndex);
-        GUI.Tooltip(LOC.Get("HAVOK_BehaviorActions_Delete_Variable_TT"));
 
-        ImGui.EndDisabled();
+        EditorQuickBar.EndHeader();
     }
 
     public bool CanDisplayProperties()

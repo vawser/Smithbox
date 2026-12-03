@@ -124,46 +124,37 @@ public class HavokPropertyView
 
     public void DisplayHeader()
     {
-        GUI.DisplayHeader("headerSection_HavokEditor");
+        var cfg = CFG.Current.HavokEditor;
 
+        EditorQuickBar.BeginHeader("headerSection_HavokEditor");
+
+        if (EditorQuickBar.CogMenu("havokPropertyCogMenu"))
+        {
+            EditorQuickBar.Checkbox("HAVOK_Cog_Community_Names", "havokPropCommunityNamesMenu",
+                ref cfg.HavokEditor_Properties_Display_Community_Names, "HAVOK_Cog_Community_Names_TT");
+
+            EditorQuickBar.Checkbox("HAVOK_Cog_Type_Column", "havokPropTypeColumnMenu",
+                ref cfg.HavokEditor_Properties_Display_Type_Column, "HAVOK_Cog_Type_Column_TT");
+
+            EditorQuickBar.Checkbox("HAVOK_Cog_Raw_Data", "havokPropRawDataMenu",
+                ref cfg.HavokEditor_Properties_Display_Raw_Data_Fields, "HAVOK_Cog_Raw_Data_TT");
+
+            EditorQuickBar.Checkbox("HAVOK_Cog_Tree_Auto_Open", "havokPropTreeAutoOpenMenu",
+                ref cfg.HavokEditor_Properties_Auto_Open_Tree, "HAVOK_Cog_Tree_Auto_Open_TT");
+
+            EditorQuickBar.Checkbox("HAVOK_Cog_Property_Bags", "havokPropPropertyBagsMenu",
+                ref cfg.HavokEditor_Properties_Display_Property_Bags, "HAVOK_Cog_Property_Bags_TT");
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
         EditorFilters.DisplaySearchbar("propSearch_HavokEditor", ref PropFilter, ref ExactPropFilter);
 
-        // Toggle: Community Names
-        GUI.DisplayToggleButton("communityNameToggle", Icons.Book,
-            ref CFG.Current.HavokEditor.HavokEditor_Properties_Display_Community_Names,
-            "HAVOK_PropertyView_Field_Name_Toggle_Internal",
-            "HAVOK_PropertyView_Field_Name_Toggle_Community",
-            "HAVOK_PropertyView_Field_Name_Toggle_TT");
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("propSearchClear_HavokEditor", ref PropFilter);
 
-        // Toggle: Type Column
-        GUI.DisplayToggleButton("typeColToggle", Icons.Calculator,
-            ref CFG.Current.HavokEditor.HavokEditor_Properties_Display_Type_Column,
-            "HAVOK_PropertyView_Type_Column_Toggle_Hide",
-            "HAVOK_PropertyView_Type_Column_Toggle_Show",
-            "HAVOK_PropertyView_Type_Column_Toggle_TT");
-
-        // Toggle: Mesh Data
-        GUI.DisplayToggleButton("meshDataToggle", Icons.Database,
-            ref CFG.Current.HavokEditor.HavokEditor_Properties_Display_Raw_Data_Fields,
-            "HAVOK_PropertyView_Mesh_Data_Toggle_Hide",
-            "HAVOK_PropertyView_Mesh_Data_Toggle_Show",
-            "HAVOK_PropertyView_Mesh_Data_Toggle_TT");
-
-        // Toggle: Tree Auto-Open
-        GUI.DisplayToggleButton("treeAutoOpenToggle", Icons.Tree,
-            ref CFG.Current.HavokEditor.HavokEditor_Properties_Auto_Open_Tree,
-            "HAVOK_PropertyView_TreeState_Open",
-            "HAVOK_PropertyView_TreeState_Closed",
-            "HAVOK_PropertyView_TreeState_TT");
-
-        // Toggle: Property Bags
-        GUI.DisplayToggleButton("propBagToggle", Icons.ShoppingBag,
-            ref CFG.Current.HavokEditor.HavokEditor_Properties_Display_Property_Bags,
-            "HAVOK_PropertyView_PropBag_Hide",
-            "HAVOK_PropertyView_PropBag_Show",
-            "HAVOK_PropertyView_PropBag_TT");
-
-        GUI.EndHeader();
+        EditorQuickBar.EndHeader();
     }
 
     public void Shortcuts()

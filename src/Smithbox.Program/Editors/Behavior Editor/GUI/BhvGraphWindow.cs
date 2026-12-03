@@ -132,14 +132,39 @@ public class BhvGraphWindow
 
     private void DrawHeader(BHV b)
     {
-        ImGui.BeginChild("bhvGraphHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-
-        ImGui.AlignTextToFramePadding();
-        ImGui.Text(LOC.Get("BHV_Graph_Focus"));
-        ImGui.SameLine();
+        EditorQuickBar.BeginHeader("bhvGraphHeader");
 
         string DepthLabel(int d) => d == 0 ? LOC.Get("BHV_Graph_Focus_All", b.States.Count) : LOC.Get("BHV_Graph_Focus_Steps", d);
 
+        if (EditorQuickBar.CogMenu("bhvGraphCogMenu"))
+        {
+            if (ImGui.BeginMenu($"{LOC.Get("BHV_Graph_Focus")}##bhvGraphFocusMenu"))
+            {
+                for (int d = 0; d <= 2; d++)
+                {
+                    var allowed = d > 0 || b.States.Count <= MaxAllStates;
+
+                    if (ImGui.MenuItem($"{DepthLabel(d)}##bhvGraphFocusMenu{d}", "", d == Depth, allowed))
+                    {
+                        Depth = d;
+                        FrameSelected = true;
+                    }
+
+                    if (!allowed && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                        ImGui.SetTooltip(LOC.Get("BHV_Graph_Focus_All_Too_Big", MaxAllStates));
+                }
+
+                ImGui.EndMenu();
+            }
+            GUI.Tooltip(LOC.Get("BHV_Graph_Focus_TT"));
+
+            if (EditorQuickBar.MenuItem("BHV_Graph_Frame", "bhvGraphFrameMenu", LOC.Get("BHV_Graph_Frame_TT")))
+                FrameSelected = true;
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
         ImGui.SetNextItemWidth(160 * DPI.UIScale());
         if (ImGui.BeginCombo("##bhvGraphDepth", DepthLabel(Depth)))
         {
@@ -163,12 +188,13 @@ public class BhvGraphWindow
         }
         GUI.Tooltip(LOC.Get("BHV_Graph_Focus_TT"));
 
+        // Quick action bar
         ImGui.SameLine();
-        if (ImGui.SmallButton($"{LOC.Get("BHV_Graph_Frame")}##bhvGraphFrame"))
+        if (EditorQuickBar.Button(Icons.Crosshairs, "bhvGraphFrameQuick", LOC.Get("BHV_Graph_Frame_TT")))
             FrameSelected = true;
-        GUI.Tooltip(LOC.Get("BHV_Graph_Frame_TT"));
 
         ImGui.SameLine();
+        ImGui.AlignTextToFramePadding();
         ImGui.TextDisabled(LOC.Get("BHV_Graph_Shown", Shown.Count));
         GUI.Tooltip(LOC.Get("BHV_Graph_Shown_TT", LastVertexCount, VertexSoftLimit));
 
@@ -186,7 +212,7 @@ public class BhvGraphWindow
             GUI.Tooltip(LOC.Get("BHV_Graph_Hidden_Links_TT", LinkCap));
         }
 
-        ImGui.EndChild();
+        EditorQuickBar.EndHeader();
     }
 
     private void DrawGraph(BhvFileWrapper file, BHV b, int focus)

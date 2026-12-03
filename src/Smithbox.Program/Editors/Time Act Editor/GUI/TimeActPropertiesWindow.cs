@@ -190,38 +190,6 @@ public class TimeActPropertiesWindow
 
     private void QuickActionBar()
     {
-        var cfg = CFG.Current.TimeActEditor;
-
-        // Field Name Mode: steps between the two
-        var mode = cfg.TimeActEditor_Field_Name_Mode;
-        var next = mode is TimeActFieldNameMode.Annotation ? TimeActFieldNameMode.Internal : TimeActFieldNameMode.Annotation;
-
-        if (AnimationQuickBar.Button(mode is TimeActFieldNameMode.Annotation ? Icons.Book : Icons.Code, "timeActFieldNameMode",
-                LOC.Get("TAE_PropertiesWindow_Field_Name_Mode_TT", GetFieldNameModeName(mode), GetFieldNameModeName(next))))
-        {
-            cfg.TimeActEditor_Field_Name_Mode = next;
-        }
-
-        // Obsolete Fields: on while they are shown
-        ImGui.SameLine();
-
-        var hidden = cfg.TimeActEditor_Hide_Obsolete_Fields;
-        var shown = !hidden;
-
-        if (AnimationQuickBar.Toggle(hidden ? Icons.EyeSlash : Icons.Eye, "timeActHideObsoleteFields", ref shown,
-                LOC.Get(hidden ? "TAE_PropertiesWindow_Obsolete_Fields_Hidden_TT" : "TAE_PropertiesWindow_Obsolete_Fields_Shown_TT")))
-        {
-            cfg.TimeActEditor_Hide_Obsolete_Fields = !shown;
-        }
-
-        // Reverse Links: the Imported By and Identical Events sections
-        ImGui.SameLine();
-
-        var showLinks = cfg.TimeActEditor_Display_Reverse_Links;
-
-        AnimationQuickBar.Toggle(showLinks ? Icons.Link : Icons.ChainBroken, "timeActDisplayReverseLinks",
-            ref cfg.TimeActEditor_Display_Reverse_Links,
-            LOC.Get(showLinks ? "TAE_PropertiesWindow_Reverse_Links_Shown_TT" : "TAE_PropertiesWindow_Reverse_Links_Hidden_TT"));
     }
 
     /// <summary>

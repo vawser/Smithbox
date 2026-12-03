@@ -30,10 +30,7 @@ public class BhvStateList
             return;
         }
 
-        ImGui.BeginChild("bhvStateListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-        EditorFilters.DisplaySearchbar("behaviorEditor_StateList", ref Filter, ref ExactFilter);
-        GUI.Tooltip(LOC.Get("BHV_StateList_Filter_TT"));
-        ImGui.EndChild();
+        DrawHeader(file);
 
         var b = file.BHV;
 
@@ -139,5 +136,47 @@ public class BhvStateList
         }
 
         ImGui.EndTable();
+    }
+
+    private void DrawHeader(BhvFileWrapper file)
+    {
+        // The highlighted row (a transition or condition selection keeps its state highlighted)
+        var selected = View.Selection.StateIndex;
+
+        EditorQuickBar.BeginHeader("bhvStateListHeader");
+
+        if (EditorQuickBar.CogMenu("bhvStateListCogMenu"))
+        {
+            View.Structure.StateItems(file, selected);
+
+            ImGui.Separator();
+
+            if (EditorQuickBar.MenuItem("BHV_Cog_Jump_To_Selection", "bhvStateJump", LOC.Get("BHV_StateList_Jump_TT"), selected >= 0))
+                View.Selection.ScrollToState = true;
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("behaviorEditor_StateList", ref Filter, ref ExactFilter);
+        GUI.Tooltip(LOC.Get("BHV_StateList_Filter_TT"));
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("bhvStateListSearchClear", ref Filter);
+
+        // Quick action bar
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "bhvStateAddQuick", LOC.Get("BHV_Edit_Add_State_TT")))
+            View.Structure.AddState(file);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Clone, "bhvStateDuplicateQuick", LOC.Get("BHV_Edit_Duplicate_State_TT"), selected >= 0))
+            View.Structure.DuplicateState(file, selected);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Crosshairs, "bhvStateJumpQuick", LOC.Get("BHV_StateList_Jump_TT"), selected >= 0))
+            View.Selection.ScrollToState = true;
+
+        EditorQuickBar.EndHeader();
     }
 }

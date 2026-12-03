@@ -1,6 +1,7 @@
 #nullable enable
 using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.AnimationEditor;
 using StudioCore.Editors.Common;
 using System;
 using System.Collections.Generic;
@@ -44,18 +45,66 @@ public class CutscenePropertiesView
 
     private void DisplayHeader()
     {
-        ImGui.BeginChild("##cutscenePropertiesHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        AnimationQuickBar.BeginHeader("cutsceneProperties");
+
+        CogMenu();
+        ImGui.SameLine();
 
         EditorFilters.DisplaySearchbar("cutsceneProperties", ref Filter, ref ExactFilter);
 
         ImGui.SameLine();
-        if (ImGui.Button($"{Icons.Book}##cutscenePropertiesCommunityNames", DPI.IconButtonSize))
-            CFG.Current.CutsceneEditor.CutsceneEditor_Properties_Display_Community_Names = !ShowCommunityNames;
+        AnimationQuickBar.ClearSearch("cutscenePropertiesSearchClear", ref Filter);
 
-        GUI.Tooltip(LOC.Get("CUTSCENE_Properties_Community_Names_TT",
-            LOC.Get(ShowCommunityNames ? "CUTSCENE_Properties_Community_Names_Community" : "CUTSCENE_Properties_Community_Names_Internal")));
+        ImGui.SameLine();
+        QuickActionBar();
 
-        ImGui.EndChild();
+        AnimationQuickBar.EndHeader();
+    }
+
+    /// <summary>Whether an event or placement is selected, which Back / Deselect takes away</summary>
+    private bool HasSelection => Editor.SelectedEvent != null || Editor.SelectedPlacement != null;
+
+    private void Deselect()
+    {
+        Editor.SelectedEvent = null;
+        Editor.SelectedTimeline = -1;
+        Editor.SelectedPlacement = null;
+    }
+
+    private void CogMenu()
+    {
+        if (!AnimationQuickBar.CogMenu("cutscenePropertiesCogMenu"))
+            return;
+
+        if (ImGui.MenuItem($"{LOC.Get("CUTSCENE_Properties_Deselect")}##cutscenePropertiesCogDeselect", "", false, HasSelection))
+            Deselect();
+        GUI.Tooltip(LOC.Get("CUTSCENE_Properties_Deselect_TT"));
+
+        ImGui.Separator();
+
+        if (ImGui.BeginMenu($"{LOC.Get("CUTSCENE_Properties_Name_Display")}##cutscenePropertiesNameDisplayMenu"))
+        {
+            var internalNames = !ShowCommunityNames;
+            var communityNames = ShowCommunityNames;
+
+            if (ImGui.Checkbox($"{LOC.Get("CUTSCENE_Properties_Community_Names_Internal")}##cutscenePropertiesInternalNames", ref internalNames))
+                CFG.Current.CutsceneEditor.CutsceneEditor_Properties_Display_Community_Names = false;
+            GUI.Tooltip(LOC.Get("CUTSCENE_Properties_Name_Display_Internal_TT"));
+
+            if (ImGui.Checkbox($"{LOC.Get("CUTSCENE_Properties_Community_Names_Community")}##cutscenePropertiesCommunityNamesMenu", ref communityNames))
+                CFG.Current.CutsceneEditor.CutsceneEditor_Properties_Display_Community_Names = true;
+            GUI.Tooltip(LOC.Get("CUTSCENE_Properties_Name_Display_Community_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        if (AnimationQuickBar.Button(Icons.AngleDoubleLeft, "cutscenePropertiesDeselect", LOC.Get("CUTSCENE_Properties_Deselect_TT"), HasSelection))
+            Deselect();
     }
 
     public void Display()
@@ -80,14 +129,6 @@ public class CutscenePropertiesView
 
         if (Editor.SelectedEvent is { } e)
         {
-            if (ImGui.Button($"{LOC.Get("CUTSCENE_Properties_Back")}##cutsceneDeselect"))
-            {
-                Editor.SelectedEvent = null;
-                Editor.SelectedTimeline = -1;
-                Editor.SelectedPlacement = null;
-                return;
-            }
-
             DisplayEvent(mqb, scene, e);
         }
         else

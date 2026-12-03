@@ -86,14 +86,42 @@ public class HavokAnimationTableView
 
     public void DisplayTabHeader()
     {
-        ImGui.BeginChild($"framedList_TabListHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
+        var animations = Owner.Animations;
+        var canReload = animations != null && animations.IsReady;
 
-        EditorFilters.DisplaySearchbar("havokBehaviorTabListSearch", ref Owner.PropFilter, ref Owner.ExactPropFilter);
+        EditorQuickBar.BeginHeader("TabListHeader");
 
-        ImGui.EndChild();
+        if (Owner.ContentsCogMenu())
+        {
+            if (EditorQuickBar.MenuItem("HAVOK_AnimationTable_Reload", "animationTableReloadMenu", ReloadTooltip(animations), canReload))
+                ReloadAnimations(animations);
 
-        // Sort and filter
-        ImGui.SetNextItemWidth(160f * DPI.UIScale());
+            ImGui.Separator();
+
+            if (ImGui.BeginMenu($"{LOC.Get("HAVOK_Cog_Sort")}##animationTableSortMenu"))
+            {
+                foreach (var mode in Enum.GetValues<SortMode>())
+                {
+                    if (ImGui.MenuItem($"{LOC.Get($"HAVOK_AnimationTable_Sort_{mode}")}##animationTableSortMenu_{mode}", "", mode == Sort))
+                        Sort = mode;
+                }
+
+                ImGui.EndMenu();
+            }
+            GUI.Tooltip(LOC.Get("HAVOK_AnimationTable_Sort_TT"));
+
+            EditorQuickBar.Checkbox("HAVOK_AnimationTable_Only_Missing", "animationTableOnlyMissingMenu",
+                ref OnlyMissingFiles, "HAVOK_AnimationTable_Only_Missing_TT");
+
+
+            ImGui.EndPopup();
+        }
+
+        Owner.DisplayContentsSearch();
+
+        // Quick action bar: sort, only missing, reload
+        ImGui.SameLine();
+        ImGui.SetNextItemWidth(140f * DPI.UIScale());
 
         if (ImGui.BeginCombo("##animationTableSort", LOC.Get($"HAVOK_AnimationTable_Sort_{Sort}")))
         {
@@ -108,11 +136,8 @@ public class HavokAnimationTableView
         GUI.Tooltip(LOC.Get("HAVOK_AnimationTable_Sort_TT"));
 
         ImGui.SameLine();
-        ImGui.Checkbox($"{LOC.Get("HAVOK_AnimationTable_Only_Missing")}##animationTableOnlyMissing", ref OnlyMissingFiles);
-        GUI.Tooltip(LOC.Get("HAVOK_AnimationTable_Only_Missing_TT"));
-
-        // Animation index state
-        var animations = Owner.Animations;
+        EditorQuickBar.Toggle(Icons.ExclamationTriangle, "animationTableOnlyMissing", ref OnlyMissingFiles,
+            LOC.Get("HAVOK_AnimationTable_Only_Missing_TT"));
 
         if (animations != null)
         {
@@ -120,21 +145,29 @@ public class HavokAnimationTableView
 
             if (!animations.IsReady)
             {
+                ImGui.AlignTextToFramePadding();
                 ImGui.TextDisabled(LOC.Get("HAVOK_AnimationRow_Loading", animations.Character));
             }
-            else
+            else if (EditorQuickBar.Button(Icons.Refresh, "animationTableReload", ReloadTooltip(animations)))
             {
-                if (ImGui.SmallButton($"{LOC.Get("HAVOK_AnimationTable_Reload")}##animationTableReload"))
-                {
-                    HavokAnimationIndex.Invalidate(Project, animations.Character);
-                    Owner.Animations = HavokAnimationIndex.Get(Project, animations.Character);
-                    Rows = null;
-                }
-
-                GUI.Tooltip(LOC.Get("HAVOK_AnimationTable_Reload_TT", animations.Character,
-                    animations.TimeActEntryCount, animations.AnimationFileCount));
+                ReloadAnimations(animations);
             }
         }
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private static string ReloadTooltip(HavokAnimationIndex animations) =>
+        animations is { IsReady: true }
+            ? LOC.Get("HAVOK_AnimationTable_Reload_TT", animations.Character, animations.TimeActEntryCount, animations.AnimationFileCount)
+            : LOC.Get("HAVOK_Cog_Reload_Not_Ready_TT");
+
+    /// <summary>Reads the character's time act entries and animation files again</summary>
+    private void ReloadAnimations(HavokAnimationIndex animations)
+    {
+        HavokAnimationIndex.Invalidate(Project, animations.Character);
+        Owner.Animations = HavokAnimationIndex.Get(Project, animations.Character);
+        Rows = null;
     }
 
     public void DisplayTabContents()

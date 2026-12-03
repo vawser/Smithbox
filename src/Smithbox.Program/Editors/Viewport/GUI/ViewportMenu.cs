@@ -2,7 +2,9 @@
 using Microsoft.AspNetCore.Mvc.ViewEngines;
 using StudioCore.Application;
 using StudioCore.Editors.AnimationEditor;
+using StudioCore.Editors.BehaviorEditor;
 using StudioCore.Editors.Common;
+using StudioCore.Editors.CutsceneEditor;
 using StudioCore.Editors.FxEditor;
 using StudioCore.Editors.GparamEditor;
 using StudioCore.Editors.MapEditor;
@@ -52,6 +54,14 @@ public class ViewportMenu
         if (Owner is AnimationUniverse animationUniverse)
         {
             animationUniverse.View.ViewportControls.QuickActionBar();
+        }
+        if (Owner is CutsceneUniverse cutsceneUniverse)
+        {
+            cutsceneUniverse.View.ViewportControls.QuickActionBar();
+        }
+        if (Owner is BehaviorUniverse behaviorUniverse)
+        {
+            behaviorUniverse.Viewer?.QuickActionBar();
         }
 
         // Render Mode Buttons
@@ -116,6 +126,18 @@ public class ViewportMenu
             if (Owner is AnimationUniverse animationUniverse)
             {
                 animationUniverse.View.ViewportControls.DisplayMenu();
+            }
+
+            // Cutscene Editor
+            if (Owner is CutsceneUniverse cutsceneUniverse)
+            {
+                cutsceneUniverse.View.ViewportControls.DisplayMenu();
+            }
+
+            // Behavior Editor
+            if (Owner is BehaviorUniverse behaviorUniverse)
+            {
+                behaviorUniverse.Viewer?.DisplayMenu();
             }
 
             RenderingMenu();
