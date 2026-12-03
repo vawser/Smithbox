@@ -1,5 +1,6 @@
 ﻿using Hexa.NET.ImGui;
 using StudioCore.Application;
+using StudioCore.Editors.MapEditor;
 using StudioCore.Renderer;
 using StudioCore.Utilities;
 using System;
@@ -621,9 +622,106 @@ public class ViewportPrefs
                     }
                 }
 
-                // Collision opacity is set in the Rendering tool, beside the collision display options
+                // Collision opacity is also set in the Rendering tool, beside the collision display options
+                DrawCollisionHitFilterColors();
             }
         };
+    }
+
+    /// <summary>
+    /// The colour (with opacity) each collision part is drawn in for its hit filter, for the selected project's game,
+    /// listed from the hit filter values its MSB meta names (CollisionHitFilterColors).
+    /// </summary>
+    private static void DrawCollisionHitFilterColors()
+    {
+        GUI.SimpleHeader(
+            LOC.Get("PREF_Viewport_Header_Collision_Hit_Filters"),
+            LOC.Get("PREF_Viewport_Header_Collision_Hit_Filters_TT"));
+
+        if (ImGui.Checkbox($"{LOC.Get("PREF_Viewport_Collision_Color_By_Hit_Filter")}##Viewport_Collision_Color_By_Hit_Filter",
+            ref CFG.Current.Viewport.Viewport_Collision_Color_By_Hit_Filter))
+        {
+            CollisionHitFilterColors.Changed();
+        }
+        GUI.Tooltip(LOC.Get("PREF_Viewport_Collision_Color_By_Hit_Filter_TT"));
+
+        DPI.ApplyInputWidth();
+        ImGui.SliderFloat($"{LOC.Get("PREF_Viewport_Collision_Opacity")}##Viewport_Collision_Opacity",
+            ref CFG.Current.Viewport.Viewport_Collision_Opacity, 0.0f, 1.0f);
+        GUI.Tooltip(LOC.Get("PREF_Viewport_Collision_Opacity_TT"));
+
+        var project = Smithbox.Orchestrator?.SelectedProject;
+        var options = GetHitFilterOptions(project);
+
+        if (options.Count == 0)
+        {
+            GUI.WrappedText(LOC.Get("PREF_Viewport_Collision_Hit_Filter_No_Project"));
+            return;
+        }
+
+        var game = project.Descriptor.ProjectType.ToString();
+
+        ImGui.BeginDisabled(!CFG.Current.Viewport.Viewport_Collision_Color_By_Hit_Filter);
+
+        foreach (var (id, name) in options)
+        {
+            var color = CollisionHitFilterColors.Get(game, id);
+
+            DPI.ApplyInputWidth();
+            if (ImGui.ColorEdit4($"{id}: {name}##Viewport_Collision_Hit_Filter_{id}", ref color,
+                ImGuiColorEditFlags.AlphaBar | ImGuiColorEditFlags.AlphaPreviewHalf))
+            {
+                CollisionHitFilterColors.Set(game, id, color);
+            }
+        }
+
+        if (ImGui.Button($"{LOC.Get("PREF_Viewport_Collision_Hit_Filter_Reset_All")}##Viewport_Collision_Hit_Filter_Reset_All"))
+        {
+            foreach (var (id, _) in options)
+            {
+                CollisionHitFilterColors.Reset(game, id);
+            }
+        }
+        GUI.Tooltip(LOC.Get("PREF_Viewport_Collision_Hit_Filter_Reset_All_TT"));
+
+        ImGui.EndDisabled();
+    }
+
+    /// <summary>
+    /// The hit filter values of the project's game and their names: the enum its collision part meta gives the
+    /// HitFilterID field. DS2's meta has none, so its values come from the format's own enum.
+    /// </summary>
+    private static List<(int ID, string Name)> GetHitFilterOptions(ProjectEntry project)
+    {
+        if (project == null)
+            return new();
+
+        if (project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S)
+        {
+            return Enum.GetValues<SoulsFormats.MSB2.HitFilterType>()
+                .Select(e => ((int)e, e.ToString().Replace('_', ' ')))
+                .OrderBy(e => e.Item1)
+                .ToList();
+        }
+
+        var metas = project.Handler?.MapData?.Meta?._MsbMetas;
+
+        if (metas == null || !metas.TryGetValue("Part_Collision", out var meta))
+            return new();
+
+        var enumName = meta.Fields.TryGetValue("HitFilterID", out var field) ? field.EnumType : null;
+
+        if (enumName == null || !meta.EnumList.TryGetValue(enumName, out var hitFilters))
+            return new();
+
+        var options = new List<(int ID, string Name)>();
+        foreach (var (key, name) in hitFilters.Values)
+        {
+            if (int.TryParse(key, out var id))
+                options.Add((id, name));
+        }
+
+        return options.OrderBy(e => e.ID).ToList();
     }
 
     public static PreferenceItem WireframeColoring()

@@ -16,8 +16,10 @@ public static class CollisionTransparency
     /// <summary>
     ///     Below full opacity the meshes stop writing depth, so that their own hidden faces show through.
     ///     At full opacity they write it again, as otherwise faces would draw over each other in index order.
+    ///     A hit filter colour with an opacity below full (<see cref="CollisionHitFilterColors" />) counts too.
     /// </summary>
-    public static bool IsTransparent => RenderSettings.Viewport.Viewport_Collision_Opacity < 1.0f;
+    public static bool IsTransparent => RenderSettings.Viewport.Viewport_Collision_Opacity < 1.0f ||
+                                        CollisionHitFilterColors.AnyTranslucent();
 
     public static BlendStateDescription BlendState => IsTransparent
         ? BlendStateDescription.SingleAlphaBlend

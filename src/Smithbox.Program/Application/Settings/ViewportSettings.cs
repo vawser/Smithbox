@@ -161,6 +161,12 @@ public sealed class ViewportSettings : ICfgSection
     public Vector3 Viewport_Navmesh_Gate_Color = new Vector3(50, 220, 0);
     public float Viewport_Collision_Opacity = 1.0f;
 
+    // Collision parts drawn in a colour per hit filter (their HitFilterID), see CollisionHitFilterColors. Keyed
+    // "<game>_<hit filter>", as the values mean different things per game; RGBA, 0-1. A hit filter without an entry
+    // takes a default colour, fully opaque.
+    public bool Viewport_Collision_Color_By_Hit_Filter = true;
+    public Dictionary<string, Vector4> Viewport_Collision_Hit_Filter_Colors = new Dictionary<string, Vector4>();
+
     // The Navigation tool's face fills: one colour per face data value, handed out in order of value (slot 1 is
     // usually 0, no flags), wrapping round after the last
     public Vector3 Viewport_Navmesh_Face_Color_1 = new Vector3(89, 191, 115);

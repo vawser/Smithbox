@@ -14,7 +14,9 @@ struct instanceData
 	uvec4 materialID;
 
 	// x: the lighting set the instance is lit by (SceneLighting.glsl), 0 for the view's own
-	// y: how faded the instance is, 1 - opacity, as float bits (0, the default, is fully opaque); zw reserved
+	// y: how faded the instance is, 1 - opacity, as float bits (0, the default, is fully opaque)
+	// zw: a tint, RGBA as half floats (InstanceData.PackTint), both 0 for none: the flver shader multiplies its
+	//     albedo by it, the collision shader draws in it (a part's hit filter colour)
 	uvec4 lighting;
 };
 

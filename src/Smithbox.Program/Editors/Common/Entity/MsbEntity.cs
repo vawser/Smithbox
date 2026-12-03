@@ -191,6 +191,30 @@ public class MsbEntity : Entity
     }
 
     /// <summary>
+    /// Gives the meshes of a collision part its hit filter (HitFilterID), which picks the colour they are drawn in
+    /// (CollisionHitFilterColors). Connect collision and parts without the field keep the colour of their collision type.
+    /// </summary>
+    private void RefreshCollisionHitFilter()
+    {
+        if (!EntityHelper.IsPartCollision(this))
+            return;
+
+        int? hitFilter = GetPropertyValue("HitFilterID") is { } value ? Convert.ToInt32(value) : null;
+
+        if (RenderSceneMesh is MeshRenderableProxy mesh)
+            mesh.HitFilter = hitFilter;
+
+        if (CollisionLayerMeshes != null)
+        {
+            foreach (var layer in CollisionLayerMeshes)
+            {
+                if (layer is MeshRenderableProxy layerMesh)
+                    layerMesh.HitFilter = hitFilter;
+            }
+        }
+    }
+
+    /// <summary>
     /// A shadow flag of the part, which is a bool or a byte depending on the format, or null if it has none. Looked up on
     /// the part and then in its nested structs (Nightreign keeps the flags in EntityData).
     /// </summary>
@@ -1749,6 +1773,7 @@ public class MsbEntity : Entity
         RefreshEdgePoints();
         RefreshFogVolume();
         RefreshShadowFlags();
+        RefreshCollisionHitFilter();
 
         base.UpdateRenderModel();
     }

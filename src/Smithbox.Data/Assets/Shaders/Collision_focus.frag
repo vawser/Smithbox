@@ -111,7 +111,7 @@ void main()
 
 	vec3 diffuse = vec3(clamp(abs(dot(-view, normal)), 0.0, 1.0));
 	vec3 ambient = vec3(1.0, 1.0, 1.0);
-	fsout_color = vec4(FocusGrey(diffuse * color.xyz * 0.8 + ambient * color.xyz * 0.2), sceneparam.collisionOpacity);
+	fsout_color = vec4(FocusGrey(diffuse * color.xyz * 0.8 + ambient * color.xyz * 0.2), color.a * sceneparam.collisionOpacity);
 
 	// In the HDR target the tone map applies the gamma, so this display color is squared to linear light
 	if (c_linearOutput)

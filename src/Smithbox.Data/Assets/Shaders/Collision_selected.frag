@@ -97,7 +97,7 @@ void main()
 	//fsout_color = vec4(diffuse, 1.0);
 	float grid = gridFactor(fsin_barycentric, 0.5);
 	vec3 col = diffuse * color.xyz * 0.8 + ambient * color.xyz * 0.2;
-	fsout_color = vec4(col * grid + (1.0 - grid) * vec3(1.0, 0.5, 0.0), sceneparam.collisionOpacity);
+	fsout_color = vec4(col * grid + (1.0 - grid) * vec3(1.0, 0.5, 0.0), color.a * sceneparam.collisionOpacity);
 
 	// In the HDR target the tone map applies the gamma, so this display color is squared to linear light
 	if (c_linearOutput)

@@ -487,6 +487,42 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         }
     }
 
+    private int? _hitFilter;
+
+    /// <summary>
+    ///     For a map collision part: its hit filter (MSB HitFilterID), which picks the colour and opacity it is drawn in
+    ///     (<see cref="CollisionHitFilterColors" />), written to the tint lanes of its instance. Null, the default,
+    ///     keeps the colour of the collision's type.
+    /// </summary>
+    public int? HitFilter
+    {
+        get => _hitFilter;
+        set
+        {
+            if (_hitFilter == value)
+                return;
+
+            _hitFilter = value;
+            ScheduleRenderableUpdate();
+
+            foreach (MeshRenderableProxy sm in SnapshotSubmeshes())
+            {
+                sm.HitFilter = value;
+            }
+        }
+    }
+
+    /// <summary>Rewrites the instance of this mesh and its submeshes, e.g. after a hit filter colour changed.</summary>
+    internal void ScheduleInstanceUpdate()
+    {
+        ScheduleRenderableUpdate();
+
+        foreach (MeshRenderableProxy sm in SnapshotSubmeshes())
+        {
+            sm.ScheduleInstanceUpdate();
+        }
+    }
+
     /// <summary>
     ///     The lighting set this mesh is lit by: an entry of its view's
     ///     <see cref="SceneRenderPipeline.SceneLightingBuffer" />, 0 for the view's own lighting. Written to
@@ -560,6 +596,7 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
             child.Lightmap = _lightmap;
             child.LightSet = _lightSet;
             child.Tint = _tint;
+            child.HitFilter = _hitFilter;
             child.Opacity = _opacity;
 
             // Children are created once the provider has loaded (async), which can be after the
@@ -1224,7 +1261,11 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         // The lighting set has a lane of its own; only the flver shader reads it
         dat.LightingSet = UsesFlverShader ? _lightSet : 0u;
         dat.Fade = UsesFlverShader ? BitConverter.SingleToUInt32Bits(1 - _opacity) : 0u;
-        (dat.TintRG, dat.TintBA) = InstanceData.PackTint(UsesFlverShader ? _tint : null);
+        // The collision shader takes its hit filter's colour, in place of the collision type's, from the same lanes
+        Vector4? tint = UsesFlverShader ? _tint
+            : _meshProvider is CollisionSubmeshProvider && _hitFilter is int hitFilter ? CollisionHitFilterColors.GetTint(hitFilter)
+            : null;
+        (dat.TintRG, dat.TintBA) = InstanceData.PackTint(tint);
 
         if (_meshProvider.BoneBuffer != null)
         {

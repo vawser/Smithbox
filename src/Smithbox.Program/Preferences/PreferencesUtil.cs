@@ -1,4 +1,5 @@
 ﻿using StudioCore.Application;
+using StudioCore.Renderer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -67,6 +68,9 @@ public static class PreferencesUtil
         CFG.Current.Viewport.Viewport_Navmesh_Color = CFG.Default.Viewport.Viewport_Navmesh_Color;
         CFG.Current.Viewport.Viewport_Navmesh_Gate_Color = CFG.Default.Viewport.Viewport_Navmesh_Gate_Color;
         CFG.Current.Viewport.Viewport_Collision_Opacity = CFG.Default.Viewport.Viewport_Collision_Opacity;
+        CFG.Current.Viewport.Viewport_Collision_Color_By_Hit_Filter = CFG.Default.Viewport.Viewport_Collision_Color_By_Hit_Filter;
+        CFG.Current.Viewport.Viewport_Collision_Hit_Filter_Colors.Clear();
+        CollisionHitFilterColors.Changed();
 
         var defaultFaceColors = CFG.Default.Viewport.Viewport_Navmesh_Face_Colors();
         for (int i = 0; i < defaultFaceColors.Length; i++)

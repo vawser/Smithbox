@@ -132,6 +132,24 @@ public static class MeshProviderCache
         }
     }
 
+    /// <summary>
+    ///     Rewrites the instances of every collision renderable, for a change of their hit filter colours
+    ///     (<see cref="CollisionHitFilterColors" />). Nothing is rebuilt.
+    /// </summary>
+    public static void UpdateCollisionRenderables()
+    {
+        List<MeshProvider> providers;
+        lock (_lock)
+        {
+            providers = _cache.Values.Where(p => p is CollisionMeshProvider).ToList();
+        }
+
+        foreach (MeshProvider provider in providers)
+        {
+            provider.UpdateListeners();
+        }
+    }
+
     private static T GetOrAdd<T>(IResourceHandle handle, string uid, Func<T> create) where T : MeshProvider
     {
         lock (_lock)

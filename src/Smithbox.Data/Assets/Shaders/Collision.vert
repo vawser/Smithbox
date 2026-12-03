@@ -26,6 +26,12 @@ void main()
 	fsin_clipPos = vec3(w * vec4(position, 1));
 	fsin_normal = mat3(w) * vec3((vec3(normal) / 255.0));
 	fsin_color = vec4(color / 255.0);
+
+	// A map collision part's hit filter colour (CollisionHitFilterColors), RGBA as half floats in lighting.zw,
+	// replaces the colour of its collision type; both 0 is none
+	uvec2 tint = idata[gl_InstanceIndex].lighting.zw;
+	if (tint.x != 0u || tint.y != 0u)
+		fsin_color = vec4(unpackHalf2x16(tint.x), unpackHalf2x16(tint.y));
     //fsin_color = vec4(vec3((vec4(tnormal, 1.0) / 255.0) + 0.5), 1.0);
 	fsin_view = VIEW_DIRECTION(vec3(w * vec4(position, 1)));
 	fsin_entityid = idata[gl_InstanceIndex].materialID.w;

@@ -265,6 +265,34 @@
       "Text": "How opaque collision and navmesh faces are. Below 1.0, faces behind them, including their own far side, show through."
     },
     {
+      "Key": "PREF_Viewport_Header_Collision_Hit_Filters",
+      "Text": "Collision Hit Filters"
+    },
+    {
+      "Key": "PREF_Viewport_Header_Collision_Hit_Filters_TT",
+      "Text": "The color each collision part is drawn in, picked by its Hit Filter ID. The colors are kept per game. Lower a color's alpha to make that kind of collision see-through."
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Color_By_Hit_Filter",
+      "Text": "Color Collision by Hit Filter"
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Color_By_Hit_Filter_TT",
+      "Text": "Draw each collision part in the color of its Hit Filter ID, set below. When off, collision is drawn in the colors of its type (low, high, fall protection) set above."
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Hit_Filter_No_Project",
+      "Text": "Load a project with the Map Editor open to set the colors of its hit filters."
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Hit_Filter_Reset_All",
+      "Text": "Reset Hit Filter Colors"
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Hit_Filter_Reset_All_TT",
+      "Text": "Return every hit filter color of this game to its default."
+    },
+    {
       "Key": "PREF_Viewport_Box_Region_Base_Color",
       "Text": "Box Region: Base Color"
     },

@@ -79,6 +79,7 @@ public class BasicFilters
         if(ImGui.IsItemDeactivatedAfterEdit())
         {
             View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(type);
+            StoreFilterState();
         }
 
         GUI.Tooltip(LOC.Get(desc));
@@ -224,6 +225,7 @@ public class BasicFilters
         if (ImGui.Button(icon, DPI.IconButtonSize))
         {
             View.ViewportHandler.ActiveViewport.RenderScene.ToggleDrawFilter(type);
+            StoreFilterState();
         }
         ImGui.PopStyleColor();
 

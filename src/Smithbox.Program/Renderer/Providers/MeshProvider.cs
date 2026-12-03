@@ -168,6 +168,21 @@ public abstract class MeshProvider
         }
     }
 
+    /// <summary>
+    ///     Rewrites the instance data of the proxies drawing this provider (and their submeshes), for a change that
+    ///     only reaches them there, such as a collision hit filter colour.
+    /// </summary>
+    public void UpdateListeners()
+    {
+        foreach (IMeshProviderEventListener l in SnapshotListeners())
+        {
+            if (l is MeshRenderableProxy proxy)
+            {
+                proxy.ScheduleInstanceUpdate();
+            }
+        }
+    }
+
     protected void NotifyAvailable()
     {
         foreach (IMeshProviderEventListener l in SnapshotListeners())
