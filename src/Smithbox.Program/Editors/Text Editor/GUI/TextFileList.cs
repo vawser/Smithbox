@@ -35,23 +35,14 @@ public class TextFileList
 
         ImGui.BeginChild($"textEditor_FileList_Header", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
+        CogMenu();
+        ImGui.SameLine();
+
         EditorFilters.DisplaySearchbar("textEditor_FmgList",
             ref FmgListFilter, ref ExactFmgListFilter);
 
-        // Toggle Display Mode
         ImGui.SameLine();
-
-        if (ImGui.Button($"{Icons.Bars}##toggleDisplayMode"))
-        {
-            CFG.Current.TextEditor.TextEditor_Text_File_List_Grouped_Display = !CFG.Current.TextEditor.TextEditor_Text_File_List_Grouped_Display;
-        }
-
-        var displayMode = LOC.Get("TEXT_FileList_Toggle_Grouped_Display");
-        if (!CFG.Current.TextEditor.TextEditor_Text_File_List_Grouped_Display)
-            displayMode = LOC.Get("TEXT_FileList_Toggle_Individual_Display");
-
-        GUI.Tooltip(
-            LOC.Get("TEXT_FileList_Toggle_Display_Type_TT", displayMode));
+        QuickActionBar();
 
         ImGui.EndChild();
 
@@ -60,6 +51,39 @@ public class TextFileList
         DisplayFmgList();
 
         ImGui.EndChild();
+    }
+
+    private void CogMenu()
+    {
+        if (!TextCogMenu.Begin("textFileCogMenu"))
+            return;
+
+        TextCogMenu.FilterModifiedItem(ref FmgListFilter);
+
+        ImGui.Separator();
+
+        TextCogMenu.NameDisplayMenu(ref CFG.Current.TextEditor.TextEditor_Text_File_List_Display_Community_Names);
+
+        // File List
+        if (ImGui.BeginMenu($"{LOC.Get("TEXT_CogMenu_File_List")}##fileListMenu"))
+        {
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Text_File_List_Grouped_Display")}##groupedDisplayToggle",
+                ref CFG.Current.TextEditor.TextEditor_Text_File_List_Grouped_Display);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Text_File_List_Grouped_Display_TT"));
+
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Text_File_List_Display_ID")}##displayIdToggle",
+                ref CFG.Current.TextEditor.TextEditor_Text_File_List_Display_ID);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Text_File_List_Display_ID_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        TextCogMenu.FilterModifiedButton("textFileList", ref FmgListFilter);
     }
 
     public void DisplayFmgList()

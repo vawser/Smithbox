@@ -31,49 +31,41 @@ public class TextContents
     private static bool ShowReference => CFG.Current.TextEditor.TextEditor_Contents_Show_Reference;
 
     /// <summary>
-    /// The bordered header strip under the title, as in the File List and Text Entries panels,
-    /// holding the panel's toggles (they used to sit at the top of the contents area)
+    /// The bordered header strip under the title, as in the other panels. The panel has no actions,
+    /// so its header holds only the cog menu (its toggles live there)
     /// </summary>
     private void DisplayHeader()
     {
         ImGui.BeginChild("textEditor_Contents_Section_Header", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
-        // Preview toggle
-        var previewIcon = CFG.Current.TextEditor.TextEditor_Contents_Show_Text_Preview ? Icons.Eye : Icons.EyeSlash;
-        if (ImGui.Button($"{previewIcon}##toggleTextPreview", DPI.IconButtonSize))
-        {
-            CFG.Current.TextEditor.TextEditor_Contents_Show_Text_Preview = !CFG.Current.TextEditor.TextEditor_Contents_Show_Text_Preview;
-        }
-        GUI.Tooltip(LOC.Get("TEXT_Contents_Preview_Toggle_TT",
-            LOC.Get(CFG.Current.TextEditor.TextEditor_Contents_Show_Text_Preview ? "TEXT_Contents_Preview_Shown" : "TEXT_Contents_Preview_Hidden")));
-
-        DisplayReferenceControls();
+        CogMenu();
 
         ImGui.EndChild();
     }
 
-    /// <summary>
-    /// Reference toggle and source picker, beside the preview toggle
-    /// </summary>
-    private void DisplayReferenceControls()
+    private void CogMenu()
     {
-        ImGui.SameLine();
-
-        if (ImGui.Button($"{Icons.Columns}##toggleReference", DPI.IconButtonSize))
-        {
-            CFG.Current.TextEditor.TextEditor_Contents_Show_Reference = !CFG.Current.TextEditor.TextEditor_Contents_Show_Reference;
-        }
-        GUI.Tooltip(LOC.Get("TEXT_Reference_Toggle_TT"));
-
-        if (!ShowReference)
+        if (!TextCogMenu.Begin("textContentsCogMenu"))
             return;
 
-        ImGui.SameLine();
-
-        DPI.ApplyInputWidth(180f);
-        if (ImGui.BeginCombo("##referenceSource", ReferenceLookup.SourceLabel()))
+        // Contents
+        if (ImGui.BeginMenu($"{LOC.Get("TEXT_CogMenu_Contents")}##contentsMenu"))
         {
-            if (ImGui.Selectable($"{LOC.Get("TEXT_Reference_Source_Vanilla")}##refVanilla",
+            ImGui.Checkbox($"{LOC.Get("TEXT_CogMenu_Show_Text_Preview")}##textPreviewToggle",
+                ref CFG.Current.TextEditor.TextEditor_Contents_Show_Text_Preview);
+            GUI.Tooltip(LOC.Get("TEXT_CogMenu_Show_Text_Preview_TT"));
+
+            ImGui.Checkbox($"{LOC.Get("TEXT_CogMenu_Show_Reference")}##referenceToggle",
+                ref CFG.Current.TextEditor.TextEditor_Contents_Show_Reference);
+            GUI.Tooltip(LOC.Get("TEXT_Reference_Toggle_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        // Reference Source
+        if (ImGui.BeginMenu($"{LOC.Get("TEXT_CogMenu_Reference_Source")}##referenceSourceMenu"))
+        {
+            if (ImGui.MenuItem($"{LOC.Get("TEXT_Reference_Source_Vanilla")}##refVanilla", "",
                 CFG.Current.TextEditor.TextEditor_Contents_Reference_Use_Vanilla))
             {
                 CFG.Current.TextEditor.TextEditor_Contents_Reference_Use_Vanilla = true;
@@ -85,16 +77,18 @@ public class TextContents
                 var isCurrent = !CFG.Current.TextEditor.TextEditor_Contents_Reference_Use_Vanilla &&
                     CFG.Current.TextEditor.TextEditor_Contents_Reference_Category == language;
 
-                if (ImGui.Selectable($"{LOC.Get(language.GetDisplayName())}##ref{language}", isCurrent))
+                if (ImGui.MenuItem($"{LOC.Get(language.GetDisplayName())}##ref{language}", "", isCurrent))
                 {
                     CFG.Current.TextEditor.TextEditor_Contents_Reference_Use_Vanilla = false;
                     CFG.Current.TextEditor.TextEditor_Contents_Reference_Category = language;
                 }
             }
 
-            ImGui.EndCombo();
+            ImGui.EndMenu();
         }
         GUI.Tooltip(LOC.Get("TEXT_Reference_Source_TT"));
+
+        ImGui.EndPopup();
     }
 
     private int ColumnCount => ShowReference ? 3 : 2;

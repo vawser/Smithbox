@@ -1,0 +1,100 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_CogMenu_TT",
+      "Text": "Options for this panel."
+    },
+    {
+      "Key": "TEXT_CogMenu_Filter_Modified",
+      "Text": "Filter by Modified"
+    },
+    {
+      "Key": "TEXT_CogMenu_Filter_Modified_TT",
+      "Text": "Show only items that differ from vanilla. Click again to clear the filter."
+    },
+    {
+      "Key": "TEXT_CogMenu_Filter_Added",
+      "Text": "Filter by Added"
+    },
+    {
+      "Key": "TEXT_CogMenu_Filter_Added_TT",
+      "Text": "Show only entries that exist only in this project. Click again to clear the filter."
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Deleted",
+      "Text": "Show Deleted Entries"
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Deleted_TT",
+      "Text": "List the vanilla entries this project no longer has, so you can restore them. Click again to return to the normal list."
+    },
+    {
+      "Key": "TEXT_CogMenu_Focus_Selection",
+      "Text": "Focus Selection"
+    },
+    {
+      "Key": "TEXT_CogMenu_Select_All",
+      "Text": "Select All"
+    },
+    {
+      "Key": "TEXT_CogMenu_Name_Display",
+      "Text": "Name Display"
+    },
+    {
+      "Key": "TEXT_CogMenu_Name_Display_Internal",
+      "Text": "Internal"
+    },
+    {
+      "Key": "TEXT_CogMenu_Name_Display_Internal_TT",
+      "Text": "Show the game's own file names."
+    },
+    {
+      "Key": "TEXT_CogMenu_Name_Display_Community",
+      "Text": "Community"
+    },
+    {
+      "Key": "TEXT_CogMenu_Name_Display_Community_TT",
+      "Text": "Show readable names chosen by the community."
+    },
+    {
+      "Key": "TEXT_CogMenu_Container_List",
+      "Text": "Container List"
+    },
+    {
+      "Key": "TEXT_CogMenu_File_List",
+      "Text": "File List"
+    },
+    {
+      "Key": "TEXT_CogMenu_Entry_List",
+      "Text": "Entry List"
+    },
+    {
+      "Key": "TEXT_CogMenu_Display_Null_Entries",
+      "Text": "Display Null Entries"
+    },
+    {
+      "Key": "TEXT_CogMenu_Display_Null_Entries_TT",
+      "Text": "Show entries that have no text."
+    },
+    {
+      "Key": "TEXT_CogMenu_Contents",
+      "Text": "Contents"
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Text_Preview",
+      "Text": "Show Text Preview"
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Text_Preview_TT",
+      "Text": "Show a wrapped preview under each text box, with markup tags dimmed and <font color> text in its colour. The text boxes themselves can't wrap."
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Reference",
+      "Text": "Show Reference Column"
+    },
+    {
+      "Key": "TEXT_CogMenu_Reference_Source",
+      "Text": "Reference Source"
+    }
+  ]
+}

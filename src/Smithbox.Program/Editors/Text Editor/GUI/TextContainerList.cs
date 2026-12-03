@@ -37,22 +37,14 @@ public class TextContainerList
 
         ImGui.BeginChild($"textEditor_ContainerList_Header", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
+        CogMenu();
+        ImGui.SameLine();
+
         EditorFilters.DisplaySearchbar("textEditor_ContainerList",
             ref ContainerListFilter, ref ExactContainerListFilter);
 
-        // Toggle Primary Display Only
         ImGui.SameLine();
-
-        if (ImGui.Button($"{Icons.Bars}##displayPrimaryCategoryOnlyToggle"))
-        {
-            CFG.Current.TextEditor.TextEditor_Container_List_Display_Primary_Category_Only = !CFG.Current.TextEditor.TextEditor_Container_List_Display_Primary_Category_Only;
-        }
-
-        var categoryMode = LOC.Get("TEXT_ContainerList_Category_Mode_Primary_Only");
-        if (!CFG.Current.TextEditor.TextEditor_Container_List_Display_Primary_Category_Only)
-            categoryMode = LOC.Get("TEXT_ContainerList_Category_Mode_All");
-
-        GUI.Tooltip(LOC.Get("TEXT_ContainerList_Category_Mode_TT", categoryMode));
+        QuickActionBar();
 
         ImGui.EndChild();
 
@@ -81,6 +73,43 @@ public class TextContainerList
         }
 
         ImGui.EndChild();
+    }
+
+    private void CogMenu()
+    {
+        if (!TextCogMenu.Begin("textContainerCogMenu"))
+            return;
+
+        TextCogMenu.FilterModifiedItem(ref ContainerListFilter);
+
+        ImGui.Separator();
+
+        TextCogMenu.NameDisplayMenu(ref CFG.Current.TextEditor.TextEditor_Container_List_Display_Community_Names);
+
+        // Container List
+        if (ImGui.BeginMenu($"{LOC.Get("TEXT_CogMenu_Container_List")}##containerListMenu"))
+        {
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Container_List_Display_Primary_Category_Only")}##primaryOnlyToggle",
+                ref CFG.Current.TextEditor.TextEditor_Container_List_Display_Primary_Category_Only);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Container_List_Display_Primary_Category_Only_TT"));
+
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Container_List_Hide_Unused_Containers")}##hideUnusedToggle",
+                ref CFG.Current.TextEditor.TextEditor_Container_List_Hide_Unused_Containers);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Container_List_Hide_Unused_Containers_TT"));
+
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Container_List_Display_Source_Path")}##sourcePathToggle",
+                ref CFG.Current.TextEditor.TextEditor_Container_List_Display_Source_Path);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Container_List_Display_Source_Path_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        TextCogMenu.FilterModifiedButton("textContainerList", ref ContainerListFilter);
     }
 
     /// <summary>

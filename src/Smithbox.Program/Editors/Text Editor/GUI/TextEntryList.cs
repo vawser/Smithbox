@@ -61,6 +61,9 @@ public class TextEntryList
     {
         ImGui.BeginChild($"textEditor_EntryList_Section_Header", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
 
+        CogMenu();
+        ImGui.SameLine();
+
         if (InputManager.IsPressed(KeybindID.TextEditor_Focus_Searchbar))
         {
             ImGui.SetKeyboardFocusHere();
@@ -87,33 +90,94 @@ public class TextEntryList
         }
 
         ImGui.SameLine();
+        QuickActionBar();
 
-        if (ImGui.Button($"{Icons.LocationArrow}##fmgFocusSelection", DPI.IconButtonSize))
+        ImGui.EndChild();
+    }
+
+    private void CogMenu()
+    {
+        if (!TextCogMenu.Begin("textEntryCogMenu"))
+            return;
+
+        // Filters (each switches the search between its term and empty)
+        TextCogMenu.FilterModifiedItem(ref EntryListFilter);
+
+        if (ImGui.MenuItem($"{LOC.Get("TEXT_CogMenu_Filter_Added")}##filterAddedAction"))
+        {
+            TextCogMenu.ToggleSearchTerm(ref EntryListFilter, EditorFilters.AddedTerm);
+        }
+        GUI.Tooltip(LOC.Get("TEXT_CogMenu_Filter_Added_TT"));
+
+        if (ImGui.MenuItem($"{LOC.Get("TEXT_CogMenu_Show_Deleted")}##showDeletedAction"))
+        {
+            TextCogMenu.ToggleSearchTerm(ref EntryListFilter, "deleted");
+        }
+        GUI.Tooltip(LOC.Get("TEXT_CogMenu_Show_Deleted_TT"));
+
+        // Focus Selection
+        if (ImGui.MenuItem($"{LOC.Get("TEXT_CogMenu_Focus_Selection")}##focusSelectionAction"))
         {
             FocusSelection = true;
         }
-        GUI.Tooltip(
-            LOC.Get("TEXT_EntryList_Focus_Selection_TT", 
+        GUI.Tooltip(LOC.Get("TEXT_EntryList_Focus_Selection_TT",
             InputManager.GetHint(KeybindID.Jump),
             InputManager.GetHint(KeybindID.Find)));
 
-        // Toggle: Null Entries
-        GUI.DisplayToggleButton("nullEntryToggle", Icons.Tag,
-            ref CFG.Current.TextEditor.TextEditor_Text_Entry_List_Display_Null_Entries,
-            "TEXT_EntryList_NullEntries_Hidden",
-            "TEXT_EntryList_NullEntries_Visible",
-            "TEXT_EntryList_NullEntries_Hint");
-
-        ImGui.SameLine();
-
-        // Action: Select All
-        if (ImGui.Button($"{Icons.Bars}##selectAllButton", DPI.IconButtonSize))
+        // Select All
+        if (ImGui.MenuItem($"{LOC.Get("TEXT_CogMenu_Select_All")}##selectAllAction"))
         {
             Parent.Editor.Shortcuts.HandleSelectAll();
         }
         GUI.Tooltip(LOC.Get("TEXT_EntryList_Select_All_TT"));
 
-        ImGui.EndChild();
+        ImGui.Separator();
+
+        // Entry List
+        if (ImGui.BeginMenu($"{LOC.Get("TEXT_CogMenu_Entry_List")}##entryListMenu"))
+        {
+            ImGui.Checkbox($"{LOC.Get("TEXT_CogMenu_Display_Null_Entries")}##nullEntriesToggle",
+                ref CFG.Current.TextEditor.TextEditor_Text_Entry_List_Display_Null_Entries);
+            GUI.Tooltip(LOC.Get("TEXT_CogMenu_Display_Null_Entries_TT"));
+
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Text_Entry_List_Display_Null_Text")}##nullTextToggle",
+                ref CFG.Current.TextEditor.TextEditor_Text_Entry_List_Display_Null_Text);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Text_Entry_List_Display_Null_Text_TT"));
+
+            ImGui.Checkbox($"{LOC.Get("PREF_TextEditor_Text_Entry_List_Truncate_Name")}##truncateNameToggle",
+                ref CFG.Current.TextEditor.TextEditor_Text_Entry_List_Truncate_Name);
+            GUI.Tooltip(LOC.Get("PREF_TextEditor_Text_Entry_List_Truncate_Name_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndPopup();
+    }
+
+    private void QuickActionBar()
+    {
+        TextCogMenu.FilterModifiedButton("textEntryList", ref EntryListFilter);
+
+        ImGui.SameLine();
+
+        // Focus Selection
+        if (ImGui.Button($"{Icons.LocationArrow}##fmgFocusSelection", DPI.IconButtonSize))
+        {
+            FocusSelection = true;
+        }
+        GUI.Tooltip(
+            LOC.Get("TEXT_EntryList_Focus_Selection_TT",
+            InputManager.GetHint(KeybindID.Jump),
+            InputManager.GetHint(KeybindID.Find)));
+
+        ImGui.SameLine();
+
+        // Select All
+        if (ImGui.Button($"{Icons.Bars}##selectAllButton", DPI.IconButtonSize))
+        {
+            Parent.Editor.Shortcuts.HandleSelectAll();
+        }
+        GUI.Tooltip(LOC.Get("TEXT_EntryList_Select_All_TT"));
     }
 
     private void ListHeader()

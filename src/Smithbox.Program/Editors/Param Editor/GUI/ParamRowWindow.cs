@@ -690,6 +690,14 @@ public class ParamRowWindow
     private void HandleRowPresentation(bool[] selectionCache, int selectionCacheIndex,
         List<Param.Row> rowList, Param.Row row, bool isPinned)
     {
+        // A null row in the list used to throw in DisplayRowID (user report, 3.0.0). Nothing found that should
+        // put one there, so skip it and log the circumstances once per param to find the source.
+        if (row == null)
+        {
+            LogNullRow(rowList, selectionCacheIndex, isPinned);
+            return;
+        }
+
         if (CFG.Current.ParamEditor.ParamEditor_Enable_Compact_Mode)
         {
             ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(5.0f, 2.0f));
