@@ -54,6 +54,8 @@
 
 - Tool: Light Shell -> create light shell of arbitary size
 
+- Collision: add coloring based on Hit Filters (in-game debug view does this)
+
 - Bugs:
     - creating a new map object via Model Browser isn't detected as an addition when saving
     - selection is selecting all in Objects list, when user selects old Assets + new Asset with range select
