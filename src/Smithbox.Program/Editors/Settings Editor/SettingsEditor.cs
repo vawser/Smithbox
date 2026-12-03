@@ -34,6 +34,7 @@ public class SettingsEditor
 
             BuildDefaultLayout(dockspaceId);
 
+            GUI.KeepDockRatios(dockspaceId);
             ImGui.DockSpace(dockspaceId, Vector2.Zero, ImGuiDockNodeFlags.None, ref GUI.DockGroup_SettingsEditor);
         }
 

@@ -134,6 +134,7 @@ public class EmevdViewHandler
             }
 
             var dsid = ImGui.GetID($"DockSpace_EmevdEditor_View{view.ViewIndex}");
+            GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_EmevdEditorView);
 
             view.Display(dsid);

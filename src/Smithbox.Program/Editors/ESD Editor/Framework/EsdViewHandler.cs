@@ -134,6 +134,7 @@ public class EsdViewHandler
             }
 
             var dsid = ImGui.GetID($"DockSpace_EsdEditor_View{view.ViewIndex}");
+            GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_EsdEditorView);
 
             view.Display(dsid);

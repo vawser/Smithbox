@@ -60,6 +60,7 @@ public class SoundEditorScreen : EditorScreen, IDisposable
         }
 
         var dsid = ImGui.GetID("DockSpace_SoundEditor");
+        GUI.KeepDockRatios(dsid);
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_SoundEditor);
 
         ViewHandler.HandleViews(dsid);

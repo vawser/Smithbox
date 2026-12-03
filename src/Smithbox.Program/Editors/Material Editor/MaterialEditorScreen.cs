@@ -80,6 +80,7 @@ public class MaterialEditorScreen : EditorScreen
         }
 
         var dsid = ImGui.GetID("DockSpace_MaterialEditor");
+        GUI.KeepDockRatios(dsid);
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_MaterialEditor);
 
         ViewHandler.HandleViews(dsid);

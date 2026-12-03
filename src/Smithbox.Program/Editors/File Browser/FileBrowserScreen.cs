@@ -69,6 +69,7 @@ public class FileBrowserScreen : EditorScreen
         }
 
         var dsid = ImGui.GetID("DockSpace_FileBrowser");
+        GUI.KeepDockRatios(dsid);
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_FileBrowser);
 
         ViewHandler.HandleViews(dsid);

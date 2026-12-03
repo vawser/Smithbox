@@ -147,6 +147,7 @@ public class CutsceneViewHandler
             }
 
             var dsid = ImGui.GetID($"DockSpace_CutsceneEditor_View{view.ViewIndex}");
+            GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_CutsceneEditorView);
 
             view.Display(dsid);

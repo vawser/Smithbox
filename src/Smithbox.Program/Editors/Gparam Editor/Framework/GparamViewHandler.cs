@@ -177,6 +177,7 @@ public class GparamViewHandler
             }
 
             var dsid = ImGui.GetID($"DockSpace_GparamEditor_View{view.ViewIndex}");
+            GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_GparamEditorView);
 
             view.Display(dsid, view.ViewIndex, Editor.CommandQueue.DoFocus && view == activeView, view == activeView);

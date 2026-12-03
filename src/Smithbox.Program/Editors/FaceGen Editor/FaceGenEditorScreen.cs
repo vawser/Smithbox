@@ -66,6 +66,7 @@ public class FaceGenEditorScreen : EditorScreen
         // A new ID with the viewport (Phase 3), so a layout saved without it is made again
         var dsid = ImGui.GetID("DockSpace_FaceGenEditor_Viewport");
         BuildDefaultLayout(dsid);
+        GUI.KeepDockRatios(dsid);
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_FaceGenEditor);
 
         View.Display(dsid);

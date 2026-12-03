@@ -249,6 +249,7 @@ public class HavokEditorScreen : EditorScreen
         }
 
         var dsid = ImGui.GetID(BehaviorMode ? "DockSpace_BehaviorHavokEditor" : "DockSpace_HavokEditor");
+        GUI.KeepDockRatios(dsid);
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref EditorDockGroup);
 
         ViewHandler.HandleViews(dsid);

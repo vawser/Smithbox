@@ -54,6 +54,7 @@ public class AnimationEditorScreen : EditorScreen
         // A new ID with each change of windows (Bones, Timeline, Tools), so a layout saved before it is made again
         var dsid = ImGui.GetID("DockSpace_AnimationEditor_Tools");
         BuildDefaultLayout(dsid);
+        GUI.KeepDockRatios(dsid);
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_AnimationEditor);
 
         View.Display(dsid);

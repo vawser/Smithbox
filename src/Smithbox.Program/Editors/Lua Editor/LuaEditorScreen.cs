@@ -63,6 +63,7 @@ public class LuaEditorScreen : EditorScreen
         }
 
         var dsid = ImGui.GetID("DockSpace_LuaEditor");
+        GUI.KeepDockRatios(dsid);
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_LuaEditor);
 
         if (Bank == null)

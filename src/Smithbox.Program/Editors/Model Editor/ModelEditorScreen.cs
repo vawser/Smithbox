@@ -79,6 +79,7 @@ public class ModelEditorScreen : EditorScreen
         }
 
         var dsid = ImGui.GetID("DockSpace_ModelEdit");
+        GUI.KeepDockRatios(dsid);
         ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_ModelEditor);
 
         ViewHandler.HandleViews(dsid);

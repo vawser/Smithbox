@@ -863,6 +863,7 @@ public class Smithbox
 
         uint dockspaceID = ImGui.GetID("MainDockspace");
 
+        GUI.KeepDockRatios(dockspaceID);
         ImGui.DockSpace(dockspaceID, Vector2.Zero, dockFlags, ref GUI.DockGroup_EditorView);
 
         ImGui.PopStyleVar(1);

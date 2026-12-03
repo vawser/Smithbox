@@ -341,6 +341,56 @@ public static class GUI
         return ImGui.IsItemDeactivatedAfterEdit() && !ImGui.IsKeyPressed(ImGuiKey.Escape, false);
     }
 
+    private static readonly Dictionary<uint, Vector2> DockSpaceSizes = new();
+
+    /// <summary>
+    /// Call right before ImGui.DockSpace (with a zero size). When the dockspace changes size, scales each docked
+    /// panel by the same ratio, so the layout keeps its proportions. Without this, ImGui keeps the side panels at
+    /// their pixel size and gives the whole change to the central node.
+    /// </summary>
+    public static unsafe void KeepDockRatios(uint dockspaceId)
+    {
+        var size = ImGui.GetContentRegionAvail();
+
+        // Minimised or collapsed: keep the last real size, so the layout comes back as it was
+        if (size.X < 64 || size.Y < 64)
+            return;
+
+        var node = ImGuiP.DockBuilderGetNode(dockspaceId);
+        if (node.Handle == null)
+        {
+            DockSpaceSizes.Remove(dockspaceId);
+            return;
+        }
+
+        // First sight of this dockspace: compare with the size it was saved at, so ratios also survive a restart
+        if (!DockSpaceSizes.TryGetValue(dockspaceId, out var last))
+            last = node.Handle->Size;
+
+        if (last.X > 0 && last.Y > 0 && last != size)
+            ScaleDockChildren(node.Handle, size / last);
+
+        DockSpaceSizes[dockspaceId] = size;
+    }
+
+    private static unsafe void ScaleDockChildren(ImGuiDockNode* node, Vector2 scale)
+    {
+        var children = &node->ChildNodes_0;
+        for (int i = 0; i < 2; i++)
+        {
+            var child = children[i];
+            if (child == null)
+                continue;
+
+            var reference = child->SizeRef;
+            if (reference.X <= 0) reference.X = child->Size.X;
+            if (reference.Y <= 0) reference.Y = child->Size.Y;
+            child->SizeRef = reference * scale;
+
+            ScaleDockChildren(child, scale);
+        }
+    }
+
     /// <summary>
     /// True when the last item lies wholly inside the current window's visible area (vertically). Lets a list scroll
     /// to its selection only when needed, so stepping with the arrow keys doesn't recentre it every press.

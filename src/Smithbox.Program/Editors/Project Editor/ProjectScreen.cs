@@ -240,6 +240,7 @@ public class ProjectScreen
 
             dockspaceId = ImGui.GetID("DockSpace_ProjectEditor");
 
+            GUI.KeepDockRatios(dockspaceId);
             ImGui.DockSpace(dockspaceId, Vector2.Zero, ImGuiDockNodeFlags.None, ref GUI.DockGroup_ProjectEditor);
         }
 

@@ -147,6 +147,7 @@ public class FxViewHandler
             }
 
             var dsid = ImGui.GetID($"DockSpace_FxEditor_View{view.ViewIndex}");
+            GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_FxEditorView);
 
             view.Display(dsid);
