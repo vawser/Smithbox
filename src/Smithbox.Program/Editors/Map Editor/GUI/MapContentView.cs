@@ -776,6 +776,7 @@ public class MapContentView
 
         View.SelectAllAction.OnContext(ent);
         View.SelectCollisionRefAction.OnContext(ent);
+        View.AssignCollisionBelowAction.OnContext(ent);
 
         ImGui.Separator();
 

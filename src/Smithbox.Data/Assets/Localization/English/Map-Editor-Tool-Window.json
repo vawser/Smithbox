@@ -117,6 +117,14 @@
       "Text": "Move the selection along the snap direction until it meets the nearest mesh."
     },
     {
+      "Key": "MAP_AssignCollisionBelow",
+      "Text": "Assign Collision Below to Part Names"
+    },
+    {
+      "Key": "MAP_AssignCollisionBelow_TT",
+      "Text": "Set Part Names [2] and [4] of the selected parts to the collision directly below each of them."
+    },
+    {
       "Key": "MAP_ToolWindow_Scramble",
       "Text": "Scramble"
     },

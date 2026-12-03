@@ -107,6 +107,7 @@ public class MapEditorView : IEditorView
     public EntityIdCheckAction EntityIdCheckAction;
     public EntityRenameAction EntityRenameAction;
     public SelectCollisionRefAction SelectCollisionRefAction;
+    public AssignCollisionBelowAction AssignCollisionBelowAction;
     public ViewportFiltersAction ViewportFiltersAction;
     public BoxSelectionAction BoxSelectionAction;
 
@@ -228,6 +229,7 @@ public class MapEditorView : IEditorView
         EntityIdCheckAction = new EntityIdCheckAction(this, project);
         EntityRenameAction = new EntityRenameAction(this, project);
         SelectCollisionRefAction = new SelectCollisionRefAction(this, project);
+        AssignCollisionBelowAction = new AssignCollisionBelowAction(this, project);
         ViewportFiltersAction = new ViewportFiltersAction(this, project);
         BoxSelectionAction = new BoxSelectionAction(this, project);
 
