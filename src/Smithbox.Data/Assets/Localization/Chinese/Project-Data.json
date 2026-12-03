@@ -34,11 +34,11 @@
     },
     {
       "Key": "PROJECT_Data_Setup_Map_Data_PASS",
-      "Text": "[Visual Map Editor] 安装地图数据库。"
+      "Text": "[Map Editor] 安装地图数据库。"
     },
     {
       "Key": "PROJECT_Data_Setup_Map_Data_FAIL",
-      "Text": "[Visual Map Editor] 安装地图数据库失败。"
+      "Text": "[Map Editor] 安装地图数据库失败。"
     },
     {
       "Key": "PROJECT_Data_Setup_Model_Data_PASS",

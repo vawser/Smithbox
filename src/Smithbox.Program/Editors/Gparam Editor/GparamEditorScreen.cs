@@ -43,7 +43,7 @@ public class GparamEditorScreen : EditorScreen
         CommandQueue = new GparamCommandQueue(this, Project);
     }
 
-    public string EditorName => "Gparam Editor";
+    public string EditorName => "Graphics Param Editor";
     public string CommandEndpoint => "gparam";
     public string SaveType => "Gparam";
     public string WindowName => "";

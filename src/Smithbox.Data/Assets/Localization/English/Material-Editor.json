@@ -22,7 +22,7 @@
     },
     {
       "Key": "MAT_Texture_Loaded_TT",
-      "Text": "{0}\nLoaded from {1}. Right-click to open it in the Texture Viewer."
+      "Text": "{0}\nLoaded from {1}. Right-click to open it in the Texture Editor."
     },
     {
       "Key": "MAT_Texture_Not_Loaded_TT",
@@ -30,7 +30,7 @@
     },
     {
       "Key": "MAT_Texture_Open_In_Viewer",
-      "Text": "Open in Texture Viewer"
+      "Text": "Open in Texture Editor"
     },
     {
       "Key": "MAT_Texture_Copy_Name",

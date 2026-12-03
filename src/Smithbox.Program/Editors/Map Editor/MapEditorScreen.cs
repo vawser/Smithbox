@@ -69,7 +69,7 @@ public class MapEditorScreen : EditorScreen
     /// </summary>
     public MapVanillaCompare VanillaCompare;
 
-    public string EditorName => "Visual Map Editor";
+    public string EditorName => "Map Editor";
     public string CommandEndpoint => "map";
     public string SaveType => "Maps";
     public string WindowName => "";

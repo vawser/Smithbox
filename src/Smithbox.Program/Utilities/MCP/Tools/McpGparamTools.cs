@@ -17,7 +17,7 @@ using static StudioCore.Utilities.MCP.McpTools;
 namespace StudioCore.Utilities.MCP.Tools;
 
 /// <summary>
-/// MCP tools for the Gparam Editor (graphics params: lighting, fog, colour grading). A file is read when first used,
+/// MCP tools for the Graphics Param Editor (graphics params: lighting, fog, colour grading). A file is read when first used,
 /// as selecting it in the editor does. Edits are the editor's own EditValueActions on the active view's ActionManager,
 /// so they show in its History, can be undone and mark the file modified.
 /// </summary>
@@ -168,7 +168,7 @@ public static class McpGparamTools
     }
 
     [McpServerTool(Name = "select_gparam", Title = "Show a graphics param", ReadOnly = true, Idempotent = true, OpenWorld = false)]
-    [Description("Selects a graphics param file (and optionally a group and field) in the Gparam Editor, to show it to " +
+    [Description("Selects a graphics param file (and optionally a group and field) in the Graphics Param Editor, to show it to " +
                  "the user. Changes no data.")]
     public static Task<string> SelectGparam(
         [Description("File name from list_gparams.")] string file,
@@ -199,7 +199,7 @@ public static class McpGparamTools
                 }
             }
 
-            return ToJson(new { selected = shown, note = "Shown in the Gparam Editor." });
+            return ToJson(new { selected = shown, note = "Shown in the Graphics Param Editor." });
         }, cancellationToken);
     }
     #endregion
@@ -211,10 +211,10 @@ public static class McpGparamTools
         var bank = project.Handler?.GparamData?.PrimaryBank;
 
         if (editor == null || bank?.Entries == null)
-            throw Error("The Gparam Editor is not enabled for this project.");
+            throw Error("The Graphics Param Editor is not enabled for this project.");
 
         var view = editor.ViewHandler?.ActiveView
-            ?? throw Error("The Gparam Editor has no open view.");
+            ?? throw Error("The Graphics Param Editor has no open view.");
 
         return (editor, bank, view);
     }

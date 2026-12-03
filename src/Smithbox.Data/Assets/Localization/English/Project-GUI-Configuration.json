@@ -66,11 +66,11 @@
     },
     {
       "Key": "PROJECT_Configuration_Checkbox_Visual_Map_Editor",
-      "Text": "Visual Map Editor"
+      "Text": "Map Editor"
     },
     {
       "Key": "PROJECT_Configuration_Checkbox_Visual_Map_Editor_TT",
-      "Text": "Initialize the Visual Map Editor and its data for this project."
+      "Text": "Initialize the Map Editor and its data for this project."
     },
     {
       "Key": "PROJECT_Configuration_Checkbox_Map_Data_Editor",
@@ -214,7 +214,7 @@
     },
     {
       "Key": "PROJECT_Configuration_Checkbox_Gparam_Editor_TT",
-      "Text": "Initialize the Gparam Editor and its data for this project."
+      "Text": "Initialize the Graphics Param Editor and its data for this project."
     },
     {
       "Key": "PROJECT_Configuration_Checkbox_Material_Editor",

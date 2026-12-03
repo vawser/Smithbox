@@ -22,7 +22,7 @@
     { "Key": "GPARAM_Reloader_Push", "Text": "Push Selected GPARAM" },
     { "Key": "GPARAM_Reloader_Push_TT", "Text": "Replace the game's copy of the selected GPARAM with the editor's copy." },
     { "Key": "GPARAM_Reloader_Running", "Text": "Pushing..." },
-    { "Key": "GPARAM_Reloader_Write_Failed", "Text": "[Gparam Editor] Couldn't write {0} to push it to the game." },
+    { "Key": "GPARAM_Reloader_Write_Failed", "Text": "[Graphics Param Editor] Couldn't write {0} to push it to the game." },
 
     { "Key": "GPARAM_Reloader_Loaded_Header", "Text": "Loaded in game" },
     { "Key": "GPARAM_Reloader_Loaded_Header_TT", "Text": "The GPARAMs the game has loaded. Click one to select it in the editor." },
@@ -35,7 +35,7 @@
     { "Key": "GPARAM_Reloader_State_Not_Loaded", "Text": "The game hasn't loaded any GPARAMs yet." },
     { "Key": "GPARAM_Reloader_State_Bad_Map", "Text": "The game's GPARAM list doesn't look valid ({0} buckets)." },
 
-    { "Key": "GPARAM_Reloader_Busy", "Text": "[Gparam Editor] A push is already running. {0} wasn't sent." },
+    { "Key": "GPARAM_Reloader_Busy", "Text": "[Graphics Param Editor] A push is already running. {0} wasn't sent." },
     { "Key": "GPARAM_Reloader_Not_Found", "Text": "{0} isn't loaded in the game." },
     { "Key": "GPARAM_Reloader_No_Handle", "Text": "{0} is loaded, but the game has no data for it (a previous push may have failed). Leave the area and return." },
     { "Key": "GPARAM_Reloader_Compressed", "Text": "{0} was written compressed, but the game needs it uncompressed. Nothing was sent." },
@@ -63,6 +63,6 @@
     { "Key": "GPARAM_Reloader_Live_Not_Active", "Text": "{0} isn't the filter in use: none of the game's values match it. Go to an area that uses it." },
     { "Key": "GPARAM_Reloader_Live_Nothing_Written", "Text": "Nothing written for {0}: {1} changed value(s), {2} in exposed fields, but none for the filter ID in use (or the game is blending between IDs)." },
     { "Key": "GPARAM_Reloader_Live_Done", "Text": "Pushed {0}: {1} value(s) written. {2} changed value(s) are in fields the game doesn't expose." },
-    { "Key": "GPARAM_Data_Deserialize_Reloader_Offsets_FAIL", "Text": "[Gparam Editor] Failed to read the Gparam Reloader offsets: {0}" }
+    { "Key": "GPARAM_Data_Deserialize_Reloader_Offsets_FAIL", "Text": "[Graphics Param Editor] Failed to read the Gparam Reloader offsets: {0}" }
   ]
 }

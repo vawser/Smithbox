@@ -34,7 +34,7 @@
     },
     {
       "Key": "FILE_Cog_Open_Texture_TT",
-      "Text": "Switch to the Texture Viewer and show the selected texture. Only for texture files (TPF, texture binders)."
+      "Text": "Switch to the Texture Editor and show the selected texture. Only for texture files (TPF, texture binders)."
     },
     {
       "Key": "FILE_Bookmarks_Header",
@@ -106,11 +106,11 @@
     },
     {
       "Key": "FILE_Actions_Editor_Texture",
-      "Text": "Texture Viewer"
+      "Text": "Texture Editor"
     },
     {
       "Key": "FILE_Actions_Editor_Gparam",
-      "Text": "Gparam Editor"
+      "Text": "Graphics Param Editor"
     },
     {
       "Key": "FILE_Actions_Editor_Sound",

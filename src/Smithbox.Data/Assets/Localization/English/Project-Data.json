@@ -34,11 +34,11 @@
     },
     {
       "Key": "PROJECT_Data_Setup_Map_Data_PASS",
-      "Text": "[Visual Map Editor] Set up the map data banks."
+      "Text": "[Map Editor] Set up the map data banks."
     },
     {
       "Key": "PROJECT_Data_Setup_Map_Data_FAIL",
-      "Text": "[Visual Map Editor] Failed to set up the map data banks."
+      "Text": "[Map Editor] Failed to set up the map data banks."
     },
     {
       "Key": "PROJECT_Data_Setup_Model_Data_PASS",
@@ -82,11 +82,11 @@
     },
     {
       "Key": "PROJECT_Data_Setup_Gparam_Data_PASS",
-      "Text": "[Gparam Editor] Set up the GPARAM banks."
+      "Text": "[Graphics Param Editor] Set up the GPARAM banks."
     },
     {
       "Key": "PROJECT_Data_Setup_Gparam_Data_FAIL",
-      "Text": "[Gparam Editor] Failed to set up the GPARAM banks."
+      "Text": "[Graphics Param Editor] Failed to set up the GPARAM banks."
     },
     {
       "Key": "PROJECT_Data_Setup_Texture_Data_PASS",

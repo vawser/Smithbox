@@ -11,10 +11,9 @@ weapons use) and meshes, and see the result in a 3D view.
 - **Model Masks** is not available in Dark Souls II or Dark Souls II: Scholar of the First Sin.
 
 ## Opening it
-Click **Model Editor** in the Assets group of the editor rail. If it isn't there, turn it on under **Available Editors**
-in the project's settings.
+Click **Model Editor** in the Assets group of the editor rail. If it isn't there, tick **Model Editor** under **Editors** in the Project Editor's **Overview** tab and click **Update Project**.
 
-Models only show their textures if **Material Data** is also ticked under **Available Editors**.
+Models only show their textures if **Material Data** is also ticked in the same list.
 
 ## The window
 - **Source List**: the models in the game, in tabs: **Characters**, **Objects** (called **Assets** in Elden Ring,

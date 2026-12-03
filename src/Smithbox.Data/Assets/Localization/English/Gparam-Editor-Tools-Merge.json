@@ -197,7 +197,7 @@
     },
     {
       "Key": "GPARAM_Merge_Problem_Not_Transfer",
-      "Text": "{0} isn't a Gparam Editor export. {1}"
+      "Text": "{0} isn't a Graphics Param Editor export. {1}"
     },
     {
       "Key": "GPARAM_Merge_Problem_Other_Game",

@@ -32,6 +32,8 @@ Smithbox reads the game's files directly, so you don't need to unpack the game f
 ## Usage
 Start **Smithbox.Vulkan.exe** for the full version of Smithbox.
 
+New to Smithbox? The [Guides](Guides/README.md) explain how each editor works, starting with [Getting Started](Guides/Getting%20Started.md).
+
 If Smithbox closes straight away or your graphics card is old, start **Smithbox.OpenGL.exe** instead. It has the same editors, but without the 3D view.
 
 ## Requirements

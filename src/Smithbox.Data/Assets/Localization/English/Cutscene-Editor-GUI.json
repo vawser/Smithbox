@@ -467,7 +467,7 @@
     { "Key": "CUTSCENE_Link_Gparam_No_Id", "Text": "{0}.gparam {1} has no ID {2}" },
     { "Key": "CUTSCENE_Link_Gparam_No_Group", "Text": "{0}.gparam has no group for {1}" },
     { "Key": "CUTSCENE_Link_Gparam_No_File", "Text": "The project has no {0}.gparam" },
-    { "Key": "CUTSCENE_Link_Gparam_No_Data", "Text": "Turn on the Gparam Editor to see what {0}.gparam holds" },
+    { "Key": "CUTSCENE_Link_Gparam_No_Data", "Text": "Turn on the Graphics Param Editor to see what {0}.gparam holds" },
     { "Key": "CUTSCENE_Link_Gparam_Bank_Unknown", "Text": "Bank {0}: not a known GPARAM (0 is the cutscene's own, 1 its map's)" },
     { "Key": "CUTSCENE_Link_Go_Gparam_Value", "Text": "Go to {0}.gparam, {1}, ID {2}" },
     { "Key": "CUTSCENE_Link_Go_Gparam", "Text": "Go to {0}.gparam {1}" },

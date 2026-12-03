@@ -341,7 +341,7 @@ public class GparamLiveReloader
             catch (Exception e)
             {
                 LastReload = new(gameName, ReloadOutcome.Failed, e.Message, DateTime.Now);
-                Smithbox.LogError(typeof(GparamLiveReloader), $"[Gparam Editor] Live push of {gameName} failed.", e);
+                Smithbox.LogError(typeof(GparamLiveReloader), $"[Graphics Param Editor] Live push of {gameName} failed.", e);
             }
             finally
             {

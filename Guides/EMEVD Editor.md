@@ -12,9 +12,7 @@ regulation file.
 
 ## Opening it
 
-The editor is off for a new project. Tick **EMEVD Editor** under **Available Editors** when you create the project, or
-under **Editors** in the project's overview (then click **Update**). It then appears in the Scripting group of the
-editor rail.
+Click **EMEVD Editor** in the Scripting group of the editor rail. If it isn't there, tick **EMEVD Editor** under **Editors** in the Project Editor's **Overview** tab and click **Update Project**.
 
 A few words you will see everywhere:
 

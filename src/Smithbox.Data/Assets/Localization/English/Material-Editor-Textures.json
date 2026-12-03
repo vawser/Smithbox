@@ -6,7 +6,7 @@
     },
     {
       "Key": "MAT_Texture_Indexed_TT",
-      "Text": "{0} is in:\n{1}\nIt isn't loaded in a viewport, so the preview reads it from there. Right-click to open it in the Texture Viewer or pick another."
+      "Text": "{0} is in:\n{1}\nIt isn't loaded in a viewport, so the preview reads it from there. Right-click to open it in the Texture Editor or pick another."
     },
     {
       "Key": "MAT_Texture_Not_Found_TT",
@@ -122,7 +122,7 @@
     },
     {
       "Key": "MAT_Texture_Preview_Loaded_TT",
-      "Text": "{0}, read for this preview from:\n{1}\nRight-click to open it in the Texture Viewer, pick another, or reload the preview after editing the texture."
+      "Text": "{0}, read for this preview from:\n{1}\nRight-click to open it in the Texture Editor, pick another, or reload the preview after editing the texture."
     },
     {
       "Key": "MAT_Texture_Preview_Failed",

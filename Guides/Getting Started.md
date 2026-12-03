@@ -38,7 +38,7 @@ Click a button to show that editor. Only one editor is shown at a time, but the 
 
 - Hover a button to see the editor's name (unless the rail already shows names beside its icons).
 - A dot on a button means that editor has unsaved changes. Hover it to see how many files.
-- An editor appears only if your game supports it. You can also turn editors off for a project, in the Project Editor's **Overview** tab, to make loading faster. Changes there take effect when the project is reloaded.
+- An editor appears only if your game supports it. You can also turn editors off for a project, in the Project Editor's **Overview** tab, to make loading faster. Click **Update Project** to apply the change: it reloads the project.
 
 ## Inside an editor
 Most editors follow the same pattern:

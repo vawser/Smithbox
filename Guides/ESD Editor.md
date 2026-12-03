@@ -10,9 +10,7 @@ scripts.
 
 ## Opening it
 
-The editor is off for a new project. Tick **ESD Editor** under **Available Editors** when you create the project, or
-under **Editors** in the project's overview (then click **Update**). It then appears in the Scripting group of the
-editor rail.
+Click **ESD Editor** in the Scripting group of the editor rail. If it isn't there, tick **ESD Editor** under **Editors** in the Project Editor's **Overview** tab and click **Update Project**.
 
 The scripts are built from a few simple parts:
 

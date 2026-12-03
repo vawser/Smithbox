@@ -165,7 +165,7 @@ public class GparamReloader
         Problem = null;
 
         Smithbox.Log(typeof(GparamReloader),
-            $"[Gparam Editor] Gparam Reloader: {Link.ExeName} offsets {Group.exeVersion}, repository ptr 0x{Addr.RepositoryPointer:X}, " +
+            $"[Graphics Param Editor] Gparam Reloader: {Link.ExeName} offsets {Group.exeVersion}, repository ptr 0x{Addr.RepositoryPointer:X}, " +
             $"Find 0x{Addr.Find:X}, Init 0x{Addr.Init:X}, Activate 0x{Addr.Activate:X}, Deactivate 0x{Addr.Deactivate:X}, " +
             $"Release 0x{Addr.Release:X}, GetAllocator 0x{Addr.GetAllocator:X}, gx 0x{Addr.GxGlobal:X}");
 
@@ -209,7 +209,7 @@ public class GparamReloader
             Group = group;
 
             if (group.exeVersion != version)
-                Smithbox.Log(typeof(GparamReloader), $"[Gparam Editor] No Gparam Reloader offsets for {Link.ExeName} {version}; the {group.exeVersion} offsets resolved.");
+                Smithbox.Log(typeof(GparamReloader), $"[Graphics Param Editor] No Gparam Reloader offsets for {Link.ExeName} {version}; the {group.exeVersion} offsets resolved.");
 
             return true;
         }
@@ -472,7 +472,7 @@ public class GparamReloader
             catch (Exception e)
             {
                 LastReload = new(gameName, ReloadOutcome.Failed, e.Message, DateTime.Now);
-                Smithbox.LogError(typeof(GparamReloader), $"[Gparam Editor] In-game reload of {gameName} failed.", e);
+                Smithbox.LogError(typeof(GparamReloader), $"[Graphics Param Editor] In-game reload of {gameName} failed.", e);
             }
             finally
             {

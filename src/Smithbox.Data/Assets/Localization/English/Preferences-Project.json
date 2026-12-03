@@ -118,7 +118,7 @@
     },
     {
       "Key": "PREF_Project_Automatic_Save_Include_Gparam_Editor_TT",
-      "Text": "Include the Gparam Editor in automatic saves."
+      "Text": "Include the Graphics Param Editor in automatic saves."
     },
     {
       "Key": "PREF_Project_Automatic_Save_Include_Material_Editor",

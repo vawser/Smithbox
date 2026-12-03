@@ -18,7 +18,7 @@
     },
     {
       "Key": "GPARAM_Data_Save_Failed",
-      "Text": "[Gparam Editor] The save stopped because of an error. Changes that weren't saved are still in the editor."
+      "Text": "[Graphics Param Editor] The save stopped because of an error. Changes that weren't saved are still in the editor."
     },
     {
       "Key": "GPARAM_Data_Setup_Primary_Bank_PASS",
