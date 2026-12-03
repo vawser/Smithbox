@@ -72,6 +72,31 @@ public class EmevdEditorView
         ActionManager.ExecuteAction(action);
     }
 
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Files over the Events on the left, the Script in the
+    /// middle with the Properties beside it, and the Tools window on the right. Once the layout exists it is left
+    /// alone. Call right before ImGui.DockSpace. The windows are named "&lt;label&gt;###&lt;id&gt;_&lt;view&gt;"
+    /// (see Window), so they dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.18f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.26f, out var leftId, out var middleId);
+        DockLayout.Split(leftId, ImGuiDir.Up, 0.23f, out var filesId, out var eventsId);
+        DockLayout.Split(middleId, ImGuiDir.Right, 0.39f, out var propertiesId, out var scriptId);
+
+        DockLayout.Dock($"###emevdEditor_Files_{ViewIndex}", filesId);
+        DockLayout.Dock($"###emevdEditor_Events_{ViewIndex}", eventsId);
+        DockLayout.Dock($"###emevdEditor_Script_{ViewIndex}", scriptId);
+        DockLayout.Dock($"###emevdEditor_Properties_{ViewIndex}", propertiesId);
+        DockLayout.Dock($"###emevdEditor_Tools_{ViewIndex}", toolsId);
+
+        DockLayout.Finish(dockspaceId);
+    }
+
     public void Display(uint dockspaceId)
     {
         if (Project.Handler.EmevdData?.PrimaryBank == null)

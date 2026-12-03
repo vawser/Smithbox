@@ -113,7 +113,6 @@ public class Smithbox
             DeveloperKit = new();
         }
 
-        GUI.RestoreImguiIfMissing();
         // Hack to make sure dialogs work before the main window is created
         PlatformUtils.InitializeWindows(null);
 

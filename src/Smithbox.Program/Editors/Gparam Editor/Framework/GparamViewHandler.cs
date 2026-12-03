@@ -20,6 +20,10 @@ public class GparamViewHandler
     public GparamEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("GparamEditorView");
+
     public GparamEditorView ViewToClose = null;
 
     public GparamViewHandler(GparamEditorScreen editor, ProjectEntry project)
@@ -74,6 +78,7 @@ public class GparamViewHandler
             TexViews.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -146,7 +151,7 @@ public class GparamViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_GparamEditor);
             // No background, as the viewport is drawn behind the windows
             if (ImGui.Begin($@"{displayTitle}###GparamEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
@@ -176,7 +181,10 @@ public class GparamViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_GparamEditor_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_GparamEditorView);
 

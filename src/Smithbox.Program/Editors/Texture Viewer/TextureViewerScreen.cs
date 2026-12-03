@@ -73,6 +73,7 @@ public class TextureViewerScreen : EditorScreen, IResourceEventListener
 
         var dsid = ImGui.GetID("DockSpace_TextureViewer");
         GUI.KeepDockRatios(dsid);
+        ViewHandler.Docking.Apply(dsid, ViewHandler.TexViews.Where(e => e != null).Select(e => e.ViewIndex));
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_TextureViewer);
 
         ViewHandler.HandleViews(dsid);

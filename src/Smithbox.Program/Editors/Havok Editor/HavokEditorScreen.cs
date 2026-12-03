@@ -250,6 +250,7 @@ public class HavokEditorScreen : EditorScreen
 
         var dsid = ImGui.GetID(BehaviorMode ? "DockSpace_BehaviorHavokEditor" : "DockSpace_HavokEditor");
         GUI.KeepDockRatios(dsid);
+        ViewHandler.Docking.Apply(dsid, ViewHandler.Views.Where(e => e != null).Select(e => e.ViewIndex));
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref EditorDockGroup);
 
         ViewHandler.HandleViews(dsid);
@@ -547,7 +548,7 @@ public class HavokEditorScreen : EditorScreen
 
         foreach (var view in ViewHandler?.Views ?? new())
         {
-            if (view.PropertyView?.BehaviorView?.ScriptView?.PendingScript is { } pending)
+            if (view?.PropertyView?.BehaviorView?.ScriptView?.PendingScript is { } pending)
                 scripts.Add(pending);
         }
 

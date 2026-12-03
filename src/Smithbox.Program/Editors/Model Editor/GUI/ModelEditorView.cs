@@ -676,11 +676,75 @@ public class ModelEditorView : IEditorView, IActionEventHandler
     }
 
 
+    // The window names, shared by ImGui.Begin and the default layout, which docks windows by name
+    private static string SourceListWindowName(int viewIndex) => $@"{LOC.Get("MODEL_Window_Source_List")}##modelEditor_SourceList_{viewIndex}";
+    private static string FileListWindowName(int viewIndex) => $@"{LOC.Get("MODEL_Window_File_List")}##modelEditor_FileList_{viewIndex}";
+    private static string ContentsWindowName(int viewIndex) => $@"{LOC.Get("MODEL_Window_Model_Contents")}##modelEditor_Contents_{viewIndex}";
+    private static string ToolWindowName(int viewIndex) => $@"{LOC.Get("MODEL_Window_Tools")}##modelEditor_ToolWindow_{viewIndex}";
+    private static string PropertiesWindowName(int viewIndex) => $@"{LOC.Get("MODEL_Window_Properties")}##modelEditor_Properties_{viewIndex}";
+    private static string LeftPanelWindowName(int viewIndex) => $@"{LOC.Get("EDITOR_Window_LeftPanel")}##modelEditor_LeftPanel_{viewIndex}";
+    private static string RightPanelWindowName(int viewIndex) => $@"{LOC.Get("EDITOR_Window_RightPanel")}##modelEditor_RightPanel_{viewIndex}";
+
+    // VulkanViewport and NullViewport name their window "<label>###<ID>", with the ID ModelViewportView gives
+    private static string ViewportWindowName(int viewIndex) => $"###ModelViewport_{viewIndex}";
+
+    // The display type the view's layout was last seen with this session; null until the first frame
+    private EditorDisplayType? _layoutDisplayType;
+
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Source List over the File List over the Model Contents on
+    /// the left, the Properties and Tools windows as tabs on the right, and the viewport between them (in Tabbed
+    /// Panels mode, the left and right panels). Once the layout exists it is left alone, until the display type is
+    /// changed, which shows a different set of windows: then it is built again. Call right before ImGui.DockSpace.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        var displayType = CFG.Current.Interface.Interface_ModelEditor_EditorDisplayType;
+
+        if (_layoutDisplayType is { } last && last != displayType)
+            DockLayout.Reset(dockspaceId);
+
+        _layoutDisplayType = displayType;
+
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        var tabbed = displayType is EditorDisplayType.TabbedPanels;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Left, 0.18f, out var leftId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Right, 0.26f, out var rightId, out var centerId);
+
+        if (tabbed)
+        {
+            DockLayout.Dock(LeftPanelWindowName(viewIndex), leftId);
+            DockLayout.Dock(RightPanelWindowName(viewIndex), rightId);
+        }
+        else
+        {
+            DockLayout.Split(leftId, ImGuiDir.Up, 0.3f, out var sourceListId, out var leftRestId);
+            DockLayout.Split(leftRestId, ImGuiDir.Up, 0.3f, out var fileListId, out var contentsId);
+
+            DockLayout.Dock(SourceListWindowName(viewIndex), sourceListId);
+            DockLayout.Dock(FileListWindowName(viewIndex), fileListId);
+            DockLayout.Dock(ContentsWindowName(viewIndex), contentsId);
+            DockLayout.Dock(PropertiesWindowName(viewIndex), rightId);
+            DockLayout.Dock(ToolWindowName(viewIndex), rightId);
+        }
+
+        DockLayout.Dock(ViewportWindowName(viewIndex), centerId);
+
+        DockLayout.Finish(dockspaceId);
+
+        // The tab shown first, where windows share a node
+        if (!tabbed)
+            DockLayout.Select(PropertiesWindowName(viewIndex), rightId);
+    }
+
     private void DisplayWindows(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_ModelEditorView);
-        if (ImGui.Begin($@"{LOC.Get("MODEL_Window_Source_List")}##modelEditor_SourceList_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(SourceListWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -699,7 +763,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
         // File List
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_ModelEditorView);
-        if (ImGui.Begin($@"{LOC.Get("MODEL_Window_File_List")}##modelEditor_FileList_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(FileListWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -718,7 +782,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
         // Contents
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_ModelEditorView);
-        if (ImGui.Begin($@"{LOC.Get("MODEL_Window_Model_Contents")}##modelEditor_Contents_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(ContentsWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -739,7 +803,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
             // Tools
             ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_ModelEditorView);
-            if (ImGui.Begin($@"{LOC.Get("MODEL_Window_Tools")}##modelEditor_ToolWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
+            if (ImGui.Begin(ToolWindowName(viewIndex), GUI.GetInnerWindowFlags()))
             {
                 var width = ImGui.GetContentRegionAvail().X;
                 var height = ImGui.GetContentRegionAvail().Y;
@@ -762,7 +826,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
         // Properties
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_ModelEditorView);
-        if (ImGui.Begin($@"{LOC.Get("MODEL_Window_Properties")}##modelEditor_Properties_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(PropertiesWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -785,7 +849,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
         // Left Panel
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_ModelEditorView);
-        if (ImGui.Begin($@"{LOC.Get("EDITOR_Window_LeftPanel")}##modelEditor_LeftPanel_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(LeftPanelWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -833,7 +897,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
         // Right Panel
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_ModelEditorView);
-        if (ImGui.Begin($@"{LOC.Get("EDITOR_Window_RightPanel")}##modelEditor_RightPanel_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(RightPanelWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;

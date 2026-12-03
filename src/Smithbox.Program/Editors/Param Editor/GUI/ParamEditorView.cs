@@ -58,6 +58,32 @@ public class ParamEditorView : IEditorView
         ToolMenu = new ParamToolMenu(this, project);
     }
 
+    /// <summary>
+    /// The first time this view's dockspace is shown: Params, Tables, Rows and Fields as columns left to right
+    /// (Tables only takes room for params shown as table groups; Stay Param fields share the Fields column), and
+    /// the Tools window on the right. Once the layout exists it is left alone. Call right before ImGui.DockSpace.
+    /// The windows are named "&lt;label&gt;###paramEditor_...", so they dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.22f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.2f, out var paramsId, out var tablesRowsFieldsId);
+        DockLayout.Split(tablesRowsFieldsId, ImGuiDir.Left, 0.45f, out var tablesRowsId, out var fieldsId);
+        DockLayout.Split(tablesRowsId, ImGuiDir.Left, 0.5f, out var tablesId, out var rowsId);
+
+        DockLayout.Dock($"###paramEditor_ParamList_{viewIndex}", paramsId);
+        DockLayout.Dock($"###paramEditor_TableList_{viewIndex}", tablesId);
+        DockLayout.Dock($"###paramEditor_RowList_{viewIndex}", rowsId);
+        DockLayout.Dock($"###paramEditor_FieldList_{viewIndex}", fieldsId);
+        DockLayout.Dock($"###paramEditor_StayParam_FieldList_{viewIndex}", fieldsId);
+        DockLayout.Dock($"###paramEditor_ToolWindow_{viewIndex}", toolsId);
+
+        DockLayout.Finish(dockspaceId);
+    }
+
     public void Display(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         var scrollTo = 0f;

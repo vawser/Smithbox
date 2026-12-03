@@ -10,8 +10,6 @@
 #----------------------------------------------------
 # Project
 #----------------------------------------------------
-- Fix the ImGui window ratios being annoying when resizing the window (the ration should be maintained)
-
 - Tools windows:
     - Add filter bar that filters the tool list
     - Include cog menu: move the dropdown toggle to it (and then remove the Options element from the topbar)

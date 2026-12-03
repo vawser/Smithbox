@@ -109,6 +109,7 @@ public class MapEditorScreen : EditorScreen
 
         var dsid = ImGui.GetID("DockSpace_MapEdit");
         GUI.KeepDockRatios(dsid);
+        ViewHandler.Docking.Apply(dsid, ViewHandler.Views.Where(e => e != null).Select(e => e.ViewIndex));
         ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_MapEditor);
 
         ViewHandler.HandleViews(dsid);

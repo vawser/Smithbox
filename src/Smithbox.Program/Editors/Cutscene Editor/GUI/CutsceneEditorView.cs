@@ -511,6 +511,33 @@ public class CutsceneEditorView : IEditorView
 
     // ---- windows
 
+    /// <summary>
+    /// The first time this view's dockspace is shown: the cutscene list on the left, the viewport over the timeline in
+    /// the middle, the Properties beside them, and the Tools window on the right. Once the layout exists it is left
+    /// alone. Call right before ImGui.DockSpace. The windows are named "&lt;label&gt;###cutsceneEditor_...", so they
+    /// dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.24f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.15f, out var listId, out var middleId);
+        DockLayout.Split(middleId, ImGuiDir.Right, 0.25f, out var propertiesId, out var centerId);
+        DockLayout.Split(centerId, ImGuiDir.Down, 0.28f, out var timelineId, out var viewportId);
+
+        DockLayout.Dock($"###cutsceneEditor_List_{ViewIndex}", listId);
+        DockLayout.Dock($"###cutsceneEditor_Timeline_{ViewIndex}", timelineId);
+        DockLayout.Dock($"###cutsceneEditor_Properties_{ViewIndex}", propertiesId);
+        DockLayout.Dock($"###cutsceneEditor_Tools_{ViewIndex}", toolsId);
+
+        // VulkanViewport and NullViewport name their window "<label>###<ID>", with the ID CutsceneViewportWindow gives
+        DockLayout.Dock($"###CutsceneViewport_{ViewIndex}", viewportId);
+
+        DockLayout.Finish(dockspaceId);
+    }
+
     public void Display(uint dockspaceId)
     {
         Window($"{LOC.Get("CUTSCENE_Window_List")}###cutsceneEditor_List_{ViewIndex}", dockspaceId, EditorFocusContext.CutsceneEditor_List, ListView.Display);

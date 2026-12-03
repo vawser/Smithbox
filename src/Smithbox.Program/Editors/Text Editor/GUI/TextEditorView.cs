@@ -112,6 +112,31 @@ public class TextEditorView : IEditorView
             Selection.RevealTarget(target);
     }
 
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Container List over the File List on the left, then the
+    /// Text Entries and the Text Content as columns, and the Tools window on the right. Once the layout exists it is
+    /// left alone. Call right before ImGui.DockSpace. The windows are named "&lt;label&gt;###textEditor_...", so they
+    /// dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.25f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.22f, out var leftId, out var entriesContentsId);
+        DockLayout.Split(leftId, ImGuiDir.Up, 0.5f, out var containersId, out var filesId);
+        DockLayout.Split(entriesContentsId, ImGuiDir.Left, 0.6f, out var entriesId, out var contentsId);
+
+        DockLayout.Dock($"###textEditor_ContainerList_{viewIndex}", containersId);
+        DockLayout.Dock($"###textEditor_FileList_{viewIndex}", filesId);
+        DockLayout.Dock($"###textEditor_TextEntryList_{viewIndex}", entriesId);
+        DockLayout.Dock($"###textEditor_TextContents_{viewIndex}", contentsId);
+        DockLayout.Dock($"###textEditor_ToolWindow_{viewIndex}", toolsId);
+
+        DockLayout.Finish(dockspaceId);
+    }
+
     public void Display(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         // Text Merge builds its plan on a worker; the result is applied here, on the UI thread

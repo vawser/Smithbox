@@ -63,6 +63,7 @@ public class LuaEditorScreen : EditorScreen
         }
 
         var dsid = ImGui.GetID("DockSpace_LuaEditor");
+        BuildDefaultLayout(dsid);
         GUI.KeepDockRatios(dsid);
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_LuaEditor);
 
@@ -84,6 +85,28 @@ public class LuaEditorScreen : EditorScreen
 
         // The create / duplicate / delete script dialogs
         Commands.Draw();
+    }
+
+    /// <summary>
+    /// The first time the editor's dockspace is shown: Files over the Script on the left, the AI simulation's viewport
+    /// in the middle, and the Tools window on the right. Once the layout exists it is left alone. Call right before
+    /// ImGui.DockSpace. The windows are named "&lt;label&gt;###luaEditor_...", so they dock by the part from ###.
+    /// </summary>
+    private void BuildDefaultLayout(uint dockspaceId)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.31f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.34f, out var leftId, out var viewportId);
+        DockLayout.Split(leftId, ImGuiDir.Up, 0.5f, out var filesId, out var scriptId);
+
+        DockLayout.Dock("###luaEditor_Files", filesId);
+        DockLayout.Dock("###luaEditor_Script", scriptId);
+        DockLayout.Dock("###LuaEditorViewport", viewportId);
+        DockLayout.Dock("###luaEditor_Tools", toolsId);
+
+        DockLayout.Finish(dockspaceId);
     }
 
     private void Window(string titleKey, string id, EditorFocusContext focus, uint dockspaceId, Action draw, ImGuiWindowFlags? flags = null)

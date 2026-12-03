@@ -50,6 +50,31 @@ public class MaterialEditorView : IEditorView
         TextureProperties.SetFilter(text);
     }
 
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Container List over the File List on the left, the
+    /// Parameters in the middle with the Textures beside them, and the Tools window on the right. Once the layout
+    /// exists it is left alone. Call right before ImGui.DockSpace. The windows are named
+    /// "&lt;label&gt;###materialEditor_...", so they dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.25f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.25f, out var leftId, out var middleId);
+        DockLayout.Split(leftId, ImGuiDir.Up, 0.35f, out var containersId, out var filesId);
+        DockLayout.Split(middleId, ImGuiDir.Right, 0.4f, out var texturesId, out var propertiesId);
+
+        DockLayout.Dock($"###materialEditor_ContainerList_{viewIndex}", containersId);
+        DockLayout.Dock($"###materialEditor_FileList_{viewIndex}", filesId);
+        DockLayout.Dock($"###materialEditor_Properties_{viewIndex}", propertiesId);
+        DockLayout.Dock($"###materialEditor_Textures_{viewIndex}", texturesId);
+        DockLayout.Dock($"###materialEditor_ToolWindow_{viewIndex}", toolsId);
+
+        DockLayout.Finish(dockspaceId);
+    }
+
     public void Display(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         if (Project.Handler.MaterialData.PrimaryBank == null)

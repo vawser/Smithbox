@@ -1,3 +1,4 @@
+using StudioCore.Application;
 using Hexa.NET.ImGui;
 using System.Numerics;
 
@@ -15,6 +16,10 @@ public class CutsceneViewHandler
     public CutsceneEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("CutsceneEditorView");
+
     public CutsceneEditorView ViewToClose = null;
 
     public CutsceneViewHandler(CutsceneEditorScreen editor, ProjectEntry project)
@@ -67,6 +72,7 @@ public class CutsceneViewHandler
         else
             Views.Add(view);
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -123,7 +129,7 @@ public class CutsceneViewHandler
             if (CountViews() == 1)
                 displayTitle = LOC.Get("EDITOR_Active_View");
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_CutsceneEditor);
             if (ImGui.Begin($@"{displayTitle}###CutsceneEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
             {
@@ -146,7 +152,10 @@ public class CutsceneViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_CutsceneEditor_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_CutsceneEditorView);
 

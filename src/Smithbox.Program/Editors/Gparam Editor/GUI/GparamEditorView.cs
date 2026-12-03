@@ -98,6 +98,38 @@ public class GparamEditorView : IEditorView
         (ViewportWindow?.Viewport as VulkanViewport)?.Dispose();
     }
 
+    // The Tools window's name, shared by ImGui.Begin and the default layout, which docks windows by name. The list
+    // windows are named "<label>###gparamEditor_...", so they dock by the part from ###.
+    private static string ToolWindowName(int viewIndex) => $@"{LOC.Get("GPARAM_Editor_Tools")}##gparamEditor_ToolWindow_{viewIndex}";
+
+    /// <summary>
+    /// The first time this view's dockspace is shown: the File, Group and Field lists as columns on the left, the
+    /// Value list in the middle, and the viewport over the Tools window on the right. Once the layout exists it is
+    /// left alone. Call right before ImGui.DockSpace.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.3f, out var rightId, out var restId);
+        DockLayout.Split(rightId, ImGuiDir.Up, 0.5f, out var viewportId, out var toolsId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.55f, out var listsId, out var valuesId);
+        DockLayout.Split(listsId, ImGuiDir.Left, 0.33f, out var filesId, out var groupsFieldsId);
+        DockLayout.Split(groupsFieldsId, ImGuiDir.Left, 0.5f, out var groupsId, out var fieldsId);
+
+        DockLayout.Dock($"###gparamEditor_FileList_{viewIndex}", filesId);
+        DockLayout.Dock($"###gparamEditor_GroupList_{viewIndex}", groupsId);
+        DockLayout.Dock($"###gparamEditor_FieldList_{viewIndex}", fieldsId);
+        DockLayout.Dock($"###gparamEditor_FieldValueList_{viewIndex}", valuesId);
+
+        // VulkanViewport and NullViewport name their window "<label>###<ID>", with the ID GparamViewportWindow gives
+        DockLayout.Dock($"###GparamViewport_{viewIndex}", viewportId);
+        DockLayout.Dock(ToolWindowName(viewIndex), toolsId);
+
+        DockLayout.Finish(dockspaceId);
+    }
+
     public void Display(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         // Re-find the selection's indices from its keys before anything draws. Done every frame rather than on this
@@ -188,7 +220,7 @@ public class GparamEditorView : IEditorView
             // Tools
             ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_GparamEditorView);
-            if (ImGui.Begin($@"{LOC.Get("GPARAM_Editor_Tools")}##gparamEditor_ToolWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
+            if (ImGui.Begin(ToolWindowName(viewIndex), GUI.GetInnerWindowFlags()))
             {
                 var width = ImGui.GetContentRegionAvail().X;
                 var height = ImGui.GetContentRegionAvail().Y;

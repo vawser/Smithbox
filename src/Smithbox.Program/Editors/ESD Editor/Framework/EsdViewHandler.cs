@@ -1,3 +1,4 @@
+using StudioCore.Application;
 using Hexa.NET.ImGui;
 using System.Numerics;
 
@@ -15,6 +16,10 @@ public class EsdViewHandler
     public EsdEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("EsdEditorView");
+
     public EsdEditorView ViewToClose = null;
 
     public EsdViewHandler(EsdEditorScreen editor, ProjectEntry project)
@@ -66,6 +71,7 @@ public class EsdViewHandler
         else
             Views.Add(view);
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -110,7 +116,7 @@ public class EsdViewHandler
             if (CountViews() == 1)
                 displayTitle = LOC.Get("EDITOR_Active_View");
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_EsdEditor);
             if (ImGui.Begin($@"{displayTitle}###EsdEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
             {
@@ -133,7 +139,10 @@ public class EsdViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_EsdEditor_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_EsdEditorView);
 

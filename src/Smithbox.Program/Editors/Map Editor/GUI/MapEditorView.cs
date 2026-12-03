@@ -351,12 +351,90 @@ public class MapEditorView : IEditorView
         ViewportSelection.ClearGotoTarget();
     }
 
+    // The window names, shared by ImGui.Begin and the default layout, which docks windows by name
+    private static string MapListWindowName(int viewIndex) => $@"{LOC.Get("MAP_Window_Map_List")}##mapEditor_MapList_{viewIndex}";
+    private static string MapContentsWindowName(int viewIndex) => $@"{LOC.Get("MAP_Window_Map_Contents")}##mapEditor_MapContents_{viewIndex}";
+    private static string PropertiesWindowName(int viewIndex) => $@"{LOC.Get("MAP_Window_Properties")}##mapEditor_Properties_{viewIndex}";
+    private static string ToolWindowName(int viewIndex) => $@"{LOC.Get("MAP_Window_Tools")}##mapEditor_ToolWindow_{viewIndex}";
+    private static string LeftPanelWindowName(int viewIndex) => $@"{LOC.Get("MAP_Window_Left_Panel")}##mapEditor_LeftPanel_{viewIndex}";
+    private static string RightPanelWindowName(int viewIndex) => $@"{LOC.Get("MAP_Window_Right_Panel")}##mapEditor_RightPanel_{viewIndex}";
+    private static string MapDataWindowName(int viewIndex) => $@"{LOC.Get("MAP_Window_Map_Data")}##mapEditor_MapData_{viewIndex}";
+
+    // The display type the view's layout was last seen with this session; null until the first frame
+    private EditorDisplayType? _layoutDisplayType;
+
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Map List and Map Contents side by side on the left, the
+    /// Properties and Tools windows as tabs on the right, and the viewport between them (in Tabbed Panels mode, the
+    /// left and right panels). Once the layout exists it is left alone, until the display type is changed, which
+    /// shows a different set of windows: then it is built again. Call right before ImGui.DockSpace.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        var displayType = CFG.Current.Interface.Interface_MapEditor_EditorDisplayType;
+
+        if (_layoutDisplayType is { } last && last != displayType)
+            DockLayout.Reset(dockspaceId);
+
+        _layoutDisplayType = displayType;
+
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        var tabbed = displayType is EditorDisplayType.TabbedPanels;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Left, tabbed ? 0.17f : 0.27f, out var leftId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Right, tabbed ? 0.33f : 0.25f, out var rightId, out var centerId);
+
+        if (tabbed)
+        {
+            DockLayout.Dock(LeftPanelWindowName(viewIndex), leftId);
+            DockLayout.Dock(RightPanelWindowName(viewIndex), rightId);
+        }
+        else
+        {
+            DockLayout.Split(leftId, ImGuiDir.Left, 0.5f, out var listId, out var contentsId);
+
+            DockLayout.Dock(MapListWindowName(viewIndex), listId);
+            DockLayout.Dock(MapContentsWindowName(viewIndex), contentsId);
+            DockLayout.Dock(PropertiesWindowName(viewIndex), rightId);
+            DockLayout.Dock(ToolWindowName(viewIndex), rightId);
+        }
+
+        // VulkanViewport and NullViewport name their window "<label>###<ID>", with the ID ViewportWrapper.Setup gives
+        string firstViewport = null;
+
+        foreach (var viewport in ViewportHandler.Viewports)
+        {
+            if (viewport == null)
+                continue;
+
+            var name = $"###MapViewport_{viewIndex}_{viewport.ID}";
+            firstViewport ??= name;
+
+            DockLayout.Dock(name, centerId);
+        }
+
+        // Shown in place of the viewport, or beside it
+        DockLayout.Dock(MapDataWindowName(viewIndex), centerId);
+        DockLayout.Dock(WorldMapTool.WindowName(viewIndex), centerId);
+
+        DockLayout.Finish(dockspaceId);
+
+        // The tabs shown first, where windows share a node
+        if (firstViewport != null)
+            DockLayout.Select(firstViewport, centerId);
+
+        if (!tabbed)
+            DockLayout.Select(PropertiesWindowName(viewIndex), rightId);
+    }
+
     private void DisplayWindows(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         // Map List
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
-        if (ImGui.Begin($@"{LOC.Get("MAP_Window_Map_List")}##mapEditor_MapList_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(MapListWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -383,7 +461,7 @@ public class MapEditorView : IEditorView
             FocusMapContents = false;
         }
 
-        if (ImGui.Begin($@"{LOC.Get("MAP_Window_Map_Contents")}##mapEditor_MapContents_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(MapContentsWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -405,7 +483,7 @@ public class MapEditorView : IEditorView
         // Properties
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
-        if (ImGui.Begin($@"{LOC.Get("MAP_Window_Properties")}##mapEditor_Properties_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(PropertiesWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -426,7 +504,7 @@ public class MapEditorView : IEditorView
             // Tools
             ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
-            if (ImGui.Begin($@"{LOC.Get("MAP_Window_Tools")}##mapEditor_ToolWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
+            if (ImGui.Begin(ToolWindowName(viewIndex), GUI.GetInnerWindowFlags()))
             {
                 var width = ImGui.GetContentRegionAvail().X;
                 var height = ImGui.GetContentRegionAvail().Y;
@@ -453,7 +531,7 @@ public class MapEditorView : IEditorView
         // Left Panel
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
-        if (ImGui.Begin($@"{LOC.Get("MAP_Window_Left_Panel")}##mapEditor_LeftPanel_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(LeftPanelWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -503,7 +581,7 @@ public class MapEditorView : IEditorView
         // Right Panel
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
-        if (ImGui.Begin($@"{LOC.Get("MAP_Window_Right_Panel")}##mapEditor_RightPanel_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(RightPanelWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -626,7 +704,7 @@ public class MapEditorView : IEditorView
         }
 
         ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
-        if (ImGui.Begin($@"{LOC.Get("MAP_Window_Map_Data")}##mapEditor_MapData_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(MapDataWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
             {

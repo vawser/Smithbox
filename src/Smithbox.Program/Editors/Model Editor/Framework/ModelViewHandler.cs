@@ -19,6 +19,10 @@ public class ModelViewHandler
     public ModelEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("ModelEditorView");
+
     public ModelEditorView ViewToClose = null;
 
     public ModelViewHandler(ModelEditorScreen editor, ProjectEntry project)
@@ -73,6 +77,7 @@ public class ModelViewHandler
             Views.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -145,7 +150,7 @@ public class ModelViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_ModelEditor);
             if (ImGui.Begin($@"{displayTitle}###ModelEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
             {
@@ -174,7 +179,10 @@ public class ModelViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_ModelEdit_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_ModelEditorView);
 

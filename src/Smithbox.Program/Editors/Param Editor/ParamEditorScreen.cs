@@ -129,6 +129,7 @@ public class ParamEditorScreen : EditorScreen
         // Views
         var dsid = ImGui.GetID("DockSpace_ParamView");
         GUI.KeepDockRatios(dsid);
+        ViewHandler.Docking.Apply(dsid, ViewHandler.ParamEditorViews.Where(e => e != null).Select(e => e.ViewIndex));
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_ParamEditor);
 
         ViewHandler.HandleViews(dsid);

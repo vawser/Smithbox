@@ -19,6 +19,10 @@ public class TextViewHandler
     public TextEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("TextEditorView");
+
     public TextEditorView ViewToClose = null;
 
     public TextViewHandler(TextEditorScreen editor, ProjectEntry project)
@@ -70,6 +74,7 @@ public class TextViewHandler
             TexViews.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -124,7 +129,7 @@ public class TextViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_TextEditor);
             if (ImGui.Begin($@"{displayTitle}###TextEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
             {
@@ -154,7 +159,10 @@ public class TextViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_TextEditor_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_TextEditorView);
 

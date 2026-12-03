@@ -63,6 +63,7 @@ public class BehaviorEditorScreen : EditorScreen
         }
 
         var dsid = ImGui.GetID("DockSpace_BehaviorEditor");
+        View.BuildDefaultLayout(dsid);
         GUI.KeepDockRatios(dsid);
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_BehaviorEditor);
 

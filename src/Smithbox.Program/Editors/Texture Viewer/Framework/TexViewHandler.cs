@@ -20,6 +20,10 @@ public class TexViewHandler
     public TexEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("TextureEditorView");
+
     public TexEditorView ViewToClose = null;
 
     public TexViewHandler(TextureViewerScreen editor, ProjectEntry project)
@@ -74,6 +78,7 @@ public class TexViewHandler
             TexViews.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -130,7 +135,7 @@ public class TexViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_TextureViewer);
             if (ImGui.Begin($@"{displayTitle}###TextureEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
             {
@@ -159,7 +164,10 @@ public class TexViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_TextureViewer_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_TextureViewerView);
 

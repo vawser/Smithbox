@@ -1,3 +1,4 @@
+using StudioCore.Application;
 using Hexa.NET.ImGui;
 using System.Numerics;
 
@@ -15,6 +16,10 @@ public class SoundViewHandler
     public SoundEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("SoundEditorView");
+
     public SoundEditorView ViewToClose = null;
 
     public SoundViewHandler(SoundEditorScreen editor, ProjectEntry project)
@@ -66,6 +71,7 @@ public class SoundViewHandler
         else
             Views.Add(view);
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -110,7 +116,7 @@ public class SoundViewHandler
             if (CountViews() == 1)
                 displayTitle = LOC.Get("EDITOR_Active_View");
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_SoundEditor);
             if (ImGui.Begin($@"{displayTitle}###SoundEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
             {
@@ -133,7 +139,10 @@ public class SoundViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_SoundEditor_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_SoundEditorView);
 

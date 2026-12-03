@@ -20,12 +20,6 @@
 
   <!-- Every platform -->
   <ItemGroup>
-    <Content Include="imgui.ini">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="imgui.default">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
     <!-- Managed assembly -->
     <Content Include="Veldrid.ImGui.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

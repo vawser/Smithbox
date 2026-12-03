@@ -291,18 +291,6 @@ public static class GUI
         ImGui.PopStyleVar(17);
     }
 
-    public static void RestoreImguiIfMissing()
-    {
-        var curImgui = Path.Join(AppContext.BaseDirectory, "imgui.ini");
-        var defaultImgui = Path.Join(AppContext.BaseDirectory, "imgui.default");
-
-        if (!File.Exists(curImgui) && File.Exists(defaultImgui))
-        {
-            var bytes = File.ReadAllBytes(defaultImgui);
-            File.WriteAllBytes(curImgui, bytes);
-        }
-    }
-
     public static void ShowMenuIcon(string iconStr)
     {
         ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(0, ImGui.GetStyle().ItemSpacing.Y));

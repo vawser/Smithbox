@@ -1,4 +1,5 @@
-﻿using Hexa.NET.ImGui;
+﻿using StudioCore.Application;
+using Hexa.NET.ImGui;
 using StudioCore.Editors.ModelEditor;
 using System;
 using System.Collections.Generic;
@@ -16,6 +17,10 @@ public class TimeActEditorViewHandler
     public TimeActEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("TimeActEditorView");
+
     public TimeActEditorView ViewToClose = null;
 
     public TimeActEditorViewHandler(TimeActEditorScreen editor, ProjectEntry project)
@@ -70,6 +75,7 @@ public class TimeActEditorViewHandler
             Views.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -162,7 +168,7 @@ public class TimeActEditorViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_TimeActEditor);
 
             if (view.RequestFocus)
@@ -199,7 +205,10 @@ public class TimeActEditorViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_TimeActEdit_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_TimeActEditorView);
 

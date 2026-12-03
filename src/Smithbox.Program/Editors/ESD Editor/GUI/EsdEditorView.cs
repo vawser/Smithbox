@@ -50,6 +50,31 @@ public class EsdEditorView
     // The selected ESD's machines as last drawn: a merge (or its undo) swaps them, so a selected item may be gone
     private object LastStateGroups;
 
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Files over the Machines on the left, the States in the
+    /// middle, the Properties beside them, and the Tools window on the right. Once the layout exists it is left alone.
+    /// Call right before ImGui.DockSpace. The windows are named "&lt;label&gt;###&lt;id&gt;_&lt;view&gt;" (see
+    /// Window), so they dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.23f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Right, 0.26f, out var propertiesId, out var middleId);
+        DockLayout.Split(middleId, ImGuiDir.Left, 0.35f, out var leftId, out var statesId);
+        DockLayout.Split(leftId, ImGuiDir.Up, 0.3f, out var filesId, out var machinesId);
+
+        DockLayout.Dock($"###esdEditor_Files_{ViewIndex}", filesId);
+        DockLayout.Dock($"###esdEditor_Machines_{ViewIndex}", machinesId);
+        DockLayout.Dock($"###esdEditor_States_{ViewIndex}", statesId);
+        DockLayout.Dock($"###esdEditor_Properties_{ViewIndex}", propertiesId);
+        DockLayout.Dock($"###esdEditor_Tools_{ViewIndex}", toolsId);
+
+        DockLayout.Finish(dockspaceId);
+    }
+
     public void Display(uint dockspaceId)
     {
         if (Project.Handler.EsdData?.PrimaryBank == null)

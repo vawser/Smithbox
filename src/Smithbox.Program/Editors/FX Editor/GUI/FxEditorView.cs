@@ -102,6 +102,39 @@ public class FxEditorView : IEditorView
 
     // ---------------------------------------------------------------- windows
 
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Effect List over the Effect Tree on the left, the viewport
+    /// in the middle, the Inspector and Curve Editor as tabs beside it, and the Tools window on the right. Once the
+    /// layout exists it is left alone. Call right before ImGui.DockSpace. The windows are named
+    /// "&lt;label&gt;###fxEditor_...", so they dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.28f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.21f, out var leftId, out var middleId);
+        DockLayout.Split(leftId, ImGuiDir.Up, 0.5f, out var effectListId, out var effectTreeId);
+        DockLayout.Split(middleId, ImGuiDir.Right, 0.3f, out var inspectorId, out var viewportId);
+
+        var inspector = $"###fxEditor_Inspector_{ViewIndex}";
+
+        DockLayout.Dock($"###fxEditor_EffectList_{ViewIndex}", effectListId);
+        DockLayout.Dock($"###fxEditor_EffectTree_{ViewIndex}", effectTreeId);
+        DockLayout.Dock(inspector, inspectorId);
+        DockLayout.Dock($"###fxEditor_CurveEditor_{ViewIndex}", inspectorId);
+
+        // VulkanViewport and NullViewport name their window "<label>###<ID>", with the ID FxViewportWindow gives
+        DockLayout.Dock($"###FxViewport_{ViewIndex}", viewportId);
+        DockLayout.Dock($"###fxEditor_Tools_{ViewIndex}", toolsId);
+
+        DockLayout.Finish(dockspaceId);
+
+        // The tab shown first, where windows share a node
+        DockLayout.Select(inspector, inspectorId);
+    }
+
     public void Display(uint dockspaceId)
     {
         // A merge analysis that finished on its worker, even with the Tools window closed

@@ -310,6 +310,31 @@ public class SoundEditorView : IDisposable
                cur.CacheKey == entry.Source.CacheKey && cur.Subsong == entry.Source.Subsong;
     }
 
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Banks and Sounds lists as columns on the left, the Player
+    /// over the Properties beside them, and the Tools window on the right. Once the layout exists it is left alone.
+    /// Call right before ImGui.DockSpace. The windows are named "&lt;label&gt;###&lt;id&gt;_&lt;view&gt;" (see
+    /// Window and SoundToolWindow.WindowId), so they dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.21f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Right, 0.38f, out var playerPropertiesId, out var listsId);
+        DockLayout.Split(listsId, ImGuiDir.Left, 0.39f, out var banksId, out var soundsId);
+        DockLayout.Split(playerPropertiesId, ImGuiDir.Up, 0.09f, out var playerId, out var propertiesId);
+
+        DockLayout.Dock($"###soundEditor_Banks_{ViewIndex}", banksId);
+        DockLayout.Dock($"###soundEditor_Sounds_{ViewIndex}", soundsId);
+        DockLayout.Dock($"###soundEditor_Player_{ViewIndex}", playerId);
+        DockLayout.Dock($"###soundEditor_Properties_{ViewIndex}", propertiesId);
+        DockLayout.Dock(ToolWindow.WindowId, toolsId);
+
+        DockLayout.Finish(dockspaceId);
+    }
+
     public void Display(uint dockspaceId)
     {
         if (Data == null)

@@ -229,12 +229,51 @@ public class TimeActEditorView : IEditorView
         ViewportSelection.ClearGotoTarget();
     }
 
+    // The window names, shared by ImGui.Begin and the default layout, which docks windows by name
+    private static string SourceWindowName(int viewIndex) => $@"{LOC.Get("TAE_Editor_Source_Window")}##timeActEditor_SourceWindow_{viewIndex}";
+    private static string SelectionWindowName(int viewIndex) => $@"{LOC.Get("TAE_Editor_Selection_Window")}##timeActEditor_SelectionWindow_{viewIndex}";
+    private static string AnimationSelectionWindowName(int viewIndex) => $@"{LOC.Get("TAE_Editor_Animation_Selection_Window")}##timeActEditor_AnimationSelectionWindow_{viewIndex}";
+    private static string GraphWindowName(int viewIndex) => $@"{LOC.Get("TAE_Editor_Graph_Window")}##timeActEditor_GraphWindow_{viewIndex}";
+    private static string PropertiesWindowName(int viewIndex) => $@"{LOC.Get("TAE_Editor_Properties_Window")}##timeActEditor_PropertiesWindow_{viewIndex}";
+    private static string ToolWindowName(int viewIndex) => $@"{LOC.Get("TAE_Editor_Tool_Window")}##timeActEditor_ToolWindow_{viewIndex}";
+
+    // VulkanViewport and NullViewport name their window "<label>###<ID>", with the ID TimeActViewportWindow gives
+    private static string ViewportWindowName(int viewIndex) => $"###TimeActViewport_{viewIndex}";
+
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Source window over the Selection window in a narrow left
+    /// column, then the Animation Selection and the Graph as columns, the viewport over the Properties window, and the
+    /// Tools window on the right. Once the layout exists it is left alone. Call right before ImGui.DockSpace.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.22f, out var toolsId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.14f, out var leftId, out var middleId);
+        DockLayout.Split(leftId, ImGuiDir.Up, 0.42f, out var sourceId, out var selectionId);
+        DockLayout.Split(middleId, ImGuiDir.Right, 0.42f, out var viewportPropertiesId, out var animationsGraphId);
+        DockLayout.Split(viewportPropertiesId, ImGuiDir.Up, 0.5f, out var viewportId, out var propertiesId);
+        DockLayout.Split(animationsGraphId, ImGuiDir.Left, 0.3f, out var animationsId, out var graphId);
+
+        DockLayout.Dock(SourceWindowName(viewIndex), sourceId);
+        DockLayout.Dock(SelectionWindowName(viewIndex), selectionId);
+        DockLayout.Dock(AnimationSelectionWindowName(viewIndex), animationsId);
+        DockLayout.Dock(GraphWindowName(viewIndex), graphId);
+        DockLayout.Dock(ViewportWindowName(viewIndex), viewportId);
+        DockLayout.Dock(PropertiesWindowName(viewIndex), propertiesId);
+        DockLayout.Dock(ToolWindowName(viewIndex), toolsId);
+
+        DockLayout.Finish(dockspaceId);
+    }
+
     private void DisplayWindows(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         // Source Window
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_TimeActEditorView);
-        if (ImGui.Begin($@"{LOC.Get("TAE_Editor_Source_Window")}##timeActEditor_SourceWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(SourceWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -253,7 +292,7 @@ public class TimeActEditorView : IEditorView
         // Selection Window
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_TimeActEditorView);
-        if (ImGui.Begin($@"{LOC.Get("TAE_Editor_Selection_Window")}##timeActEditor_SelectionWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(SelectionWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -272,7 +311,7 @@ public class TimeActEditorView : IEditorView
         // Animation Selection Window
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_TimeActEditorView);
-        if (ImGui.Begin($@"{LOC.Get("TAE_Editor_Animation_Selection_Window")}##timeActEditor_AnimationSelectionWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(AnimationSelectionWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -291,7 +330,7 @@ public class TimeActEditorView : IEditorView
         // Graph Window
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_TimeActEditorView);
-        if (ImGui.Begin($@"{LOC.Get("TAE_Editor_Graph_Window")}##timeActEditor_GraphWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(GraphWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -313,7 +352,7 @@ public class TimeActEditorView : IEditorView
         // Properties Window
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_TimeActEditorView);
-        if (ImGui.Begin($@"{LOC.Get("TAE_Editor_Properties_Window")}##timeActEditor_PropertiesWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(PropertiesWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -334,7 +373,7 @@ public class TimeActEditorView : IEditorView
             // Tool Window
             ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_TimeActEditorView);
-            if (ImGui.Begin($@"{LOC.Get("TAE_Editor_Tool_Window")}##timeActEditor_ToolWindow_{viewIndex}", GUI.GetInnerWindowFlags()))
+            if (ImGui.Begin(ToolWindowName(viewIndex), GUI.GetInnerWindowFlags()))
             {
                 var width = ImGui.GetContentRegionAvail().X;
                 var height = ImGui.GetContentRegionAvail().Y;

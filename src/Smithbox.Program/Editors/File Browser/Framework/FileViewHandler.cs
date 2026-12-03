@@ -19,6 +19,10 @@ public class FileViewHandler
     public FileEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("FileBrowserView");
+
     public FileEditorView ViewToClose = null;
 
     public FileViewHandler(FileBrowserScreen editor, ProjectEntry project)
@@ -73,6 +77,7 @@ public class FileViewHandler
             FileViews.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -127,7 +132,7 @@ public class FileViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_FileBrowser);
             if (ImGui.Begin($@"{displayTitle}###FileBrowserView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
             {
@@ -156,7 +161,10 @@ public class FileViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_fileBrowser_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_FileBrowserView);
 

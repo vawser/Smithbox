@@ -1,4 +1,5 @@
-﻿using Hexa.NET.ImGui;
+﻿using StudioCore.Application;
+using Hexa.NET.ImGui;
 using System.Numerics;
 
 namespace StudioCore.Editors.HavokEditor;
@@ -12,12 +13,18 @@ public class HavokViewHandler
     public HavokEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace; the window ID follows the editor's mode
+    public readonly ViewDocking Docking;
+
     public HavokEditorView ViewToClose = null;
 
     public HavokViewHandler(HavokEditorScreen editor, ProjectEntry project)
     {
         Editor = editor;
         Project = project;
+
+        Docking = new(() => Editor.BehaviorMode ? "BehaviorHavokView" : "HavokEditorView");
 
         var initialView = new HavokEditorView(Editor, Project, 0);
 
@@ -66,6 +73,7 @@ public class HavokViewHandler
             Views.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -123,7 +131,7 @@ public class HavokViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref Editor.EditorDockGroup);
             if (ImGui.Begin($@"{displayTitle}###{(Editor.BehaviorMode ? "BehaviorHavokView" : "HavokEditorView")}##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
             {
@@ -152,7 +160,10 @@ public class HavokViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_HavokEdit_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref Editor.ViewDockGroup);
 

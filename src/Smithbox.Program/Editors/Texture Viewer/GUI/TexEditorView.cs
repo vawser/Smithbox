@@ -95,6 +95,37 @@ public class TexEditorView : IEditorView
         ActionManager.ActionPerformed += () => Smithbox.TextureManager?.IconManager?.NotifyEdited();
     }
 
+    /// <summary>
+    /// The first time this view's dockspace is shown: the Container, File and Texture lists stacked on the left, the
+    /// Viewer in the middle with the Properties beside it, and the Layout and Tools windows as tabs on the right.
+    /// Once the layout exists it is left alone. Call right before ImGui.DockSpace. The windows are named
+    /// "&lt;label&gt;###textureEditor_...", so they dock by the part from ###.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, 0.22f, out var rightId, out var restId);
+        DockLayout.Split(restId, ImGuiDir.Left, 0.28f, out var leftId, out var middleId);
+        DockLayout.Split(leftId, ImGuiDir.Up, 0.4f, out var containersId, out var filesTexturesId);
+        DockLayout.Split(filesTexturesId, ImGuiDir.Up, 0.25f, out var filesId, out var texturesId);
+        DockLayout.Split(middleId, ImGuiDir.Right, 0.33f, out var propertiesId, out var viewerId);
+
+        DockLayout.Dock($"###textureEditor_ContainerList_{viewIndex}", containersId);
+        DockLayout.Dock($"###textureEditor_FileList_{viewIndex}", filesId);
+        DockLayout.Dock($"###textureEditor_TextureList_{viewIndex}", texturesId);
+        DockLayout.Dock($"###textureEditor_Viewer_{viewIndex}", viewerId);
+        DockLayout.Dock($"###textureEditor_Properties_{viewIndex}", propertiesId);
+        DockLayout.Dock($"###textureEditor_Layout_{viewIndex}", rightId);
+        DockLayout.Dock($"###textureEditor_ToolWindow_{viewIndex}", rightId);
+
+        DockLayout.Finish(dockspaceId);
+
+        // The tab shown first, where windows share a node
+        DockLayout.Select($"###textureEditor_ToolWindow_{viewIndex}", rightId);
+    }
+
     public void Display(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         // Container List

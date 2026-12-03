@@ -100,6 +100,7 @@ public class FxEditorScreen : EditorScreen
 
         var dsid = ImGui.GetID("DockSpace_FxEditor");
         GUI.KeepDockRatios(dsid);
+        ViewHandler.Docking.Apply(dsid, ViewHandler.Views.Where(e => e != null).Select(e => e.ViewIndex));
         ImGui.DockSpace(dsid, new Vector2(0, 0), ImGuiDockNodeFlags.None, ref GUI.DockGroup_FxEditor);
 
         ViewHandler.HandleViews(dsid);

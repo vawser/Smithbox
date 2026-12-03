@@ -186,6 +186,83 @@ public class HavokEditorView : IEditorView
         }
     }
 
+    // The window names, shared by ImGui.Begin and the default layout, which docks windows by name
+    private string CategoryListWindowName(int viewIndex) => $@"{LOC.Get("HAVOK_Window_Category_List")}##{Editor.IdPrefix}_CategoryList_{viewIndex}";
+    private string BinderListWindowName(int viewIndex) => $@"{LOC.Get("HAVOK_Window_Binder_List")}##{Editor.IdPrefix}_BinderList_{viewIndex}";
+    private string FileListWindowName(int viewIndex) => $@"{LOC.Get("HAVOK_Window_File_List")}##{Editor.IdPrefix}_FileList_{viewIndex}";
+    private string CategoriesWindowName(int viewIndex) => $@"{LOC.Get("HAVOK_Window_Categories")}###{Editor.IdPrefix}_BehaviorCategories_{viewIndex}";
+    private string ContentsWindowName(int viewIndex) => $@"{LOC.Get("HAVOK_Window_Contents")}##{Editor.IdPrefix}_Contents_{viewIndex}";
+    private string GraphWindowName(int viewIndex) => $@"{LOC.Get("HAVOK_Window_Graph")}##{Editor.IdPrefix}_Graph_{viewIndex}";
+    private string ScriptWindowName(int viewIndex) => $@"{LOC.Get("HAVOK_Window_Script")}##{Editor.IdPrefix}_Script_{viewIndex}";
+    private string PropertiesWindowName(int viewIndex) => $@"{LOC.Get("HAVOK_Window_Properties")}##{Editor.IdPrefix}_Properties_{viewIndex}";
+    private string ToolsWindowName(int viewIndex) => $@"{LOC.Get("HAVOK_Window_Tools")}##{Editor.IdPrefix}_Tools_{viewIndex}";
+
+    /// <summary>
+    /// The first time this view's dockspace is shown: a list column on the left (the Category, Binder and File lists;
+    /// in the Behavior Editor, which has no Category or Binder list, the File list over the Categories), then the
+    /// Contents with the Script as a tab (and the Categories above them in the Havok Editor), the Graph over the
+    /// Properties, and the Tools window on the right. In the Behavior Editor the first view, which holds the character
+    /// viewport, also gets a column with the Viewport over the Animation window, beside the Tools. Once the layout
+    /// exists it is left alone. Call right before ImGui.DockSpace.
+    /// </summary>
+    public void BuildDefaultLayout(uint dockspaceId, int viewIndex)
+    {
+        if (!DockLayout.TryBegin(dockspaceId))
+            return;
+
+        // The viewport and its Animation window are shown in the first open view only: docking them into another
+        // view's layout would move them out of the first view
+        var hasViewer = Editor.BehaviorMode
+            && Editor.ViewHandler.Views.FirstOrDefault(v => v != null)?.ViewIndex == viewIndex;
+
+        DockLayout.Split(dockspaceId, ImGuiDir.Right, hasViewer ? 0.2f : 0.3f, out var toolsId, out var restId);
+
+        if (hasViewer)
+        {
+            DockLayout.Split(restId, ImGuiDir.Right, 0.33f, out var viewerId, out var viewerRestId);
+            restId = viewerRestId;
+            DockLayout.Split(viewerId, ImGuiDir.Up, 0.42f, out var viewportId, out var animationId);
+
+            DockLayout.Dock("###BehaviorEditorViewport", viewportId);
+            DockLayout.Dock($"###{Editor.IdPrefix}_Animation", animationId);
+        }
+
+        DockLayout.Split(restId, ImGuiDir.Left, 0.15f, out var leftId, out var middleId);
+        DockLayout.Split(middleId, ImGuiDir.Right, 0.5f, out var graphPropertiesId, out var contentsId);
+        DockLayout.Split(graphPropertiesId, ImGuiDir.Up, 0.4f, out var graphId, out var propertiesId);
+
+        if (Editor.BehaviorMode)
+        {
+            DockLayout.Split(leftId, ImGuiDir.Up, 0.34f, out var fileListId, out var categoriesId);
+
+            DockLayout.Dock(FileListWindowName(viewIndex), fileListId);
+            DockLayout.Dock(CategoriesWindowName(viewIndex), categoriesId);
+        }
+        else
+        {
+            DockLayout.Split(leftId, ImGuiDir.Up, 0.26f, out var categoryListId, out var bindersFilesId);
+            DockLayout.Split(bindersFilesId, ImGuiDir.Up, 0.5f, out var binderListId, out var fileListId);
+            DockLayout.Split(contentsId, ImGuiDir.Up, 0.13f, out var categoriesId, out var contentsRestId);
+            contentsId = contentsRestId;
+
+            DockLayout.Dock(CategoryListWindowName(viewIndex), categoryListId);
+            DockLayout.Dock(BinderListWindowName(viewIndex), binderListId);
+            DockLayout.Dock(FileListWindowName(viewIndex), fileListId);
+            DockLayout.Dock(CategoriesWindowName(viewIndex), categoriesId);
+        }
+
+        DockLayout.Dock(ContentsWindowName(viewIndex), contentsId);
+        DockLayout.Dock(ScriptWindowName(viewIndex), contentsId);
+        DockLayout.Dock(GraphWindowName(viewIndex), graphId);
+        DockLayout.Dock(PropertiesWindowName(viewIndex), propertiesId);
+        DockLayout.Dock(ToolsWindowName(viewIndex), toolsId);
+
+        DockLayout.Finish(dockspaceId);
+
+        // The tab shown first, where windows share a node
+        DockLayout.Select(ContentsWindowName(viewIndex), contentsId);
+    }
+
     public void Display(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         HandleStructureChange();
@@ -204,7 +281,7 @@ public class HavokEditorView : IEditorView
 
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref Editor.ViewDockGroup);
-        if (ImGui.Begin($@"{LOC.Get("HAVOK_Window_Category_List")}##{Editor.IdPrefix}_CategoryList_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(CategoryListWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -225,7 +302,7 @@ public class HavokEditorView : IEditorView
 
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref Editor.ViewDockGroup);
-        if (ImGui.Begin($@"{LOC.Get("HAVOK_Window_Binder_List")}##{Editor.IdPrefix}_BinderList_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(BinderListWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -249,7 +326,7 @@ public class HavokEditorView : IEditorView
 
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref Editor.ViewDockGroup);
-        if (ImGui.Begin($@"{LOC.Get("HAVOK_Window_File_List")}##{Editor.IdPrefix}_FileList_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(FileListWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -287,7 +364,7 @@ public class HavokEditorView : IEditorView
 
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref Editor.ViewDockGroup);
-        if (ImGui.Begin($@"{LOC.Get("HAVOK_Window_Categories")}###{Editor.IdPrefix}_BehaviorCategories_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(CategoriesWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
             {
@@ -308,7 +385,7 @@ public class HavokEditorView : IEditorView
 
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref Editor.ViewDockGroup);
-        if (ImGui.Begin($@"{LOC.Get("HAVOK_Window_Contents")}##{Editor.IdPrefix}_Contents_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(ContentsWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
             {
@@ -340,7 +417,7 @@ public class HavokEditorView : IEditorView
         {
             ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
             ImGui.SetNextWindowClass(ref Editor.ViewDockGroup);
-            if (ImGui.Begin($@"{LOC.Get("HAVOK_Window_Graph")}##{Editor.IdPrefix}_Graph_{viewIndex}", GUI.GetInnerWindowFlags()))
+            if (ImGui.Begin(GraphWindowName(viewIndex), GUI.GetInnerWindowFlags()))
             {
                 if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
                 {
@@ -370,7 +447,7 @@ public class HavokEditorView : IEditorView
                 behaviorView.ScriptView.FocusRequested = false;
             }
 
-            if (ImGui.Begin($@"{LOC.Get("HAVOK_Window_Script")}##{Editor.IdPrefix}_Script_{viewIndex}", GUI.GetInnerWindowFlags()))
+            if (ImGui.Begin(ScriptWindowName(viewIndex), GUI.GetInnerWindowFlags()))
             {
                 if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
                     Editor.ViewHandler.ActiveView = this;
@@ -386,7 +463,7 @@ public class HavokEditorView : IEditorView
 
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref Editor.ViewDockGroup);
-        if (ImGui.Begin($@"{LOC.Get("HAVOK_Window_Properties")}##{Editor.IdPrefix}_Properties_{viewIndex}", GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(PropertiesWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
             var width = ImGui.GetContentRegionAvail().X;
             var height = ImGui.GetContentRegionAvail().Y;
@@ -407,7 +484,7 @@ public class HavokEditorView : IEditorView
         {
             ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
             ImGui.SetNextWindowClass(ref Editor.ViewDockGroup);
-            if (ImGui.Begin($@"{LOC.Get("HAVOK_Window_Tools")}##{Editor.IdPrefix}_Tools_{viewIndex}", GUI.GetInnerWindowFlags()))
+            if (ImGui.Begin(ToolsWindowName(viewIndex), GUI.GetInnerWindowFlags()))
             {
                 var width = ImGui.GetContentRegionAvail().X;
                 var height = ImGui.GetContentRegionAvail().Y;

@@ -183,6 +183,9 @@ public class WorldMapTool
         }
     }
 
+    /// <summary>The Map Information window's name, shared with the Map Editor's default layout</summary>
+    public static string WindowName(int viewIndex) => $"{LOC.Get("MAP_MapInfo_Window_Title")}##mapEditor_MapInformation_{viewIndex}";
+
     /// <summary>
     /// The window, as one of the view's Map Editor windows: in the view's dockspace, so it can be docked beside
     /// the viewport. It first docks into the viewport's node, as a tab next to it.
@@ -197,7 +200,7 @@ public class WorldMapTool
         ImGui.SetNextWindowDockID(viewportDockId != 0 ? viewportDockId : dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
 
-        if (ImGui.Begin($"{LOC.Get("MAP_MapInfo_Window_Title")}##mapEditor_MapInformation_{viewIndex}", GUI.GetMainWindowFlags()))
+        if (ImGui.Begin(WindowName(viewIndex), GUI.GetMainWindowFlags()))
         {
             DisplayContents();
         }

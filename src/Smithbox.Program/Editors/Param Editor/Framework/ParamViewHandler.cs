@@ -19,6 +19,10 @@ public class ParamViewHandler
     public ParamEditorView ActiveView;
 
     public bool AddNewView = false;
+
+    // Docks the view windows into the editor's dockspace
+    public readonly ViewDocking Docking = new("ParamEditorView");
+
     public ParamEditorView ViewToClose = null;
 
     /// <summary>
@@ -99,6 +103,7 @@ public class ParamViewHandler
             ParamEditorViews.Add(view);
         }
 
+        Docking.ViewAdded(index, ActiveView?.ViewIndex);
         ActiveView = view;
 
         return view;
@@ -162,7 +167,7 @@ public class ParamViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
             }
 
-            ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
+            Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
             ImGui.SetNextWindowClass(ref GUI.DockGroup_ParamEditor);
             if (ImGui.Begin($@"{displayTitle}###ParamEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
             {
@@ -191,7 +196,10 @@ public class ParamViewHandler
                 }
             }
 
+            Docking.ViewShown(view.ViewIndex);
+
             var dsid = ImGui.GetID($"DockSpace_ParamEditor_View{view.ViewIndex}");
+            view.BuildDefaultLayout(dsid, view.ViewIndex);
             GUI.KeepDockRatios(dsid);
             ImGui.DockSpace(dsid, new Vector2(0, 0), ref GUI.DockGroup_ParamEditorView);
 
