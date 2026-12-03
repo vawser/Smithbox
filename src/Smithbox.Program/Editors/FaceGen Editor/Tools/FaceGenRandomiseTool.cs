@@ -144,6 +144,35 @@ public class FaceGenRandomiseTool
 
     private void NewSeed() => Seed = Random.Shared.Next(0, 0x10000);
 
+    /// <summary>
+    /// The rows Randomise acts on: the selected faces when there are several, else the shown face (empty with no face
+    /// or no Param Editor)
+    /// </summary>
+    public List<Andre.Formats.Param.Row> RandomiseTargets()
+    {
+        if (View.Editor.ParamEditor == null || View.ActiveParam == null || View.ActiveRow is not { } row || View.ParamName == null)
+            return new List<Andre.Formats.Param.Row>();
+
+        var selected = View.ListView.GetSelectedRows();
+        return selected.Count > 1 ? selected : new List<Andre.Formats.Param.Row> { row };
+    }
+
+    /// <summary>The label of the Randomise action for these rows</summary>
+    public static string RandomiseLabel(int count) =>
+        count > 1 ? LOC.Get("FACEGEN_Randomise_Selected", count) : LOC.Get("FACEGEN_Randomise_Face");
+
+    /// <summary>Randomises the shown face (or the selected faces) with this tool's current options and seed</summary>
+    public void RandomiseTargetsNow()
+    {
+        var targets = RandomiseTargets();
+
+        if (targets.Count == 0 || View.Editor.ParamEditor is not { } editor || View.ActiveParam is not { } param ||
+            View.ParamName is not { } paramName)
+            return;
+
+        Randomise(editor, paramName, param, targets, FaceGenLayout.Build(View.Project, param));
+    }
+
     /// <summary>A different random face on each row, in one undo step</summary>
     private void Randomise(ParamEditorScreen editor, string paramName, Andre.Formats.Param param,
         IReadOnlyList<Andre.Formats.Param.Row> rows, List<FaceFieldGroup> groups)

@@ -108,6 +108,101 @@ public class FaceViewportWindow
             nullViewport.Display();
     }
 
+    // ---- the viewport bar: the quick action bar and the top of the cog menu
+
+    private static string AngleIcon(CameraAngle angle) => angle switch
+    {
+        CameraAngle.ThreeQuarter => Icons.LocationArrow,
+        CameraAngle.Profile => Icons.ArrowCircleRight,
+        CameraAngle.Back => Icons.ArrowCircleDown,
+        _ => Icons.ArrowCircleUp
+    };
+
+    private static string AngleTooltip(CameraAngle angle) =>
+        LOC.Get("FACEGEN_Viewport_Camera_Angle_TT", LOC.Get($"FACEGEN_Camera_{angle}"));
+
+    /// <summary>The viewport bar's quick actions: framing and the preset camera angles</summary>
+    public void QuickActionBar()
+    {
+        if (EditorQuickBar.Button(Icons.User, "faceGenViewportFrameFace", LOC.Get("FACEGEN_Viewport_Frame_Face_TT")))
+            FrameFace();
+
+        if (EditorQuickBar.Button(Icons.Male, "faceGenViewportFrameBody", LOC.Get("FACEGEN_Viewport_Frame_Body_TT")))
+            FrameBody();
+
+        foreach (var angle in Enum.GetValues<CameraAngle>())
+        {
+            if (EditorQuickBar.Button(AngleIcon(angle), $"faceGenViewportCamera{angle}", AngleTooltip(angle)))
+                SetCameraAngle(angle);
+        }
+    }
+
+    /// <summary>
+    /// The top of the viewport's cog menu: actions, then the direct toggles, then the submenus (the shared Overlay,
+    /// Gizmos, Rendering and Settings submenus follow)
+    /// </summary>
+    public void DisplayMenu()
+    {
+        var cfg = CFG.Current.FaceGenEditor;
+
+        // Actions
+        if (EditorQuickBar.MenuItem("FACEGEN_Menu_Frame_Face", "faceGenViewportFrameFaceMenu", LOC.Get("FACEGEN_Viewport_Frame_Face_TT")))
+            FrameFace();
+
+        if (EditorQuickBar.MenuItem("FACEGEN_Menu_Frame_Body", "faceGenViewportFrameBodyMenu", LOC.Get("FACEGEN_Viewport_Frame_Body_TT")))
+            FrameBody();
+
+        if (ImGui.BeginMenu($"{LOC.Get("FACEGEN_Camera_Angle")}##faceGenViewportCameraAngleMenu"))
+        {
+            foreach (var angle in Enum.GetValues<CameraAngle>())
+            {
+                if (EditorQuickBar.MenuItem($"FACEGEN_Camera_{angle}", $"faceGenViewportCamera{angle}Menu", AngleTooltip(angle)))
+                    SetCameraAngle(angle);
+            }
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.Separator();
+
+        // Direct toggles
+        EditorQuickBar.Checkbox("FACEGEN_Camera_Turntable", "faceGenViewportTurntable", ref Turntable, "FACEGEN_Camera_Turntable_TT");
+
+        EditorQuickBar.Checkbox("FACEGEN_Menu_Apply_Shape", "faceGenViewportApplyShape", ref cfg.FaceGenEditor_Apply_Shape,
+            "FACEGEN_Menu_Apply_Shape_TT");
+
+        ImGui.Separator();
+
+        // Submenus
+        if (ImGui.BeginMenu($"{LOC.Get("FACEGEN_Camera_Turntable")}##faceGenViewportTurntableMenu"))
+        {
+            ImGui.SetNextItemWidth(200f * DPI.UIScale());
+            ImGui.SliderFloat("##faceGenViewportTurntableSpeed", ref TurntableSpeed, 5f, 90f,
+                LOC.Get("FACEGEN_Camera_Turntable_Speed"));
+            GUI.Tooltip(LOC.Get("FACEGEN_Viewport_Turntable_Speed_TT"));
+
+            ImGui.EndMenu();
+        }
+
+        if (ImGui.BeginMenu($"{LOC.Get("FACEGEN_Menu_Body")}##faceGenViewportBodyMenu"))
+        {
+            BodyItem("FACEGEN_Menu_Body_Wearer", 0);
+            BodyItem("FACEGEN_Menu_Body_Male", 1);
+            BodyItem("FACEGEN_Menu_Body_Female", 2);
+
+            ImGui.EndMenu();
+        }
+        GUI.Tooltip(LOC.Get("FACEGEN_Menu_Body_TT"));
+    }
+
+    private static void BodyItem(string locKey, int value)
+    {
+        if (ImGui.MenuItem($"{LOC.Get(locKey)}##faceGenViewport{locKey}", "", CFG.Current.FaceGenEditor.FaceGenEditor_Body == value))
+            CFG.Current.FaceGenEditor.FaceGenEditor_Body = value;
+
+        GUI.Tooltip(LOC.Get($"{locKey}_TT"));
+    }
+
     /// <summary>Whether the body is the female one: as the Viewport Filters tool says, or as the first character wearing the face is</summary>
     public bool IsFemale()
     {

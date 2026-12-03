@@ -124,29 +124,10 @@ public class FaceListView
             GUI.Tooltip(LOC.Get("FACEGEN_List_Param_TT"));
         }
 
-        EditorFilters.DisplayFramedListFilter("faceGenFilter", ref Filter, ref ExactFilter);
-
         var isReferenced = ParamName == FaceGenParams.GetReferencedFaceParam(project);
-
-        // Which faces the characters use is only known for the param they point at
-        if (isReferenced)
-        {
-            ImGui.SetNextItemWidth(-1);
-
-            if (ImGui.BeginCombo("##faceGenUsage", UsageLabel(Usage)))
-            {
-                foreach (var usage in Enum.GetValues<UsageFilter>())
-                {
-                    if (ImGui.Selectable($"{UsageLabel(usage)}##faceGenUsage{usage}", usage == Usage))
-                        Usage = usage;
-                }
-
-                ImGui.EndCombo();
-            }
-            GUI.Tooltip(LOC.Get("FACEGEN_List_Usage_TT"));
-        }
-
         var param = View.ActiveParam;
+
+        DisplayHeader(param, isReferenced);
 
         if (param == null)
             return;
@@ -155,11 +136,13 @@ public class FaceListView
 
         UpdateRows(param, users);
 
-        if (ImGui.Button($"{LOC.Get("FACEGEN_List_New_Face")}##faceGenNewFace", new System.Numerics.Vector2(-1, 0)))
-            NewFace(param);
-        GUI.Tooltip(LOC.Get("FACEGEN_List_New_Face_TT"));
+        // The usage filter is in the cog menu, so the count says when it hides faces
+        var count = LOC.Get("FACEGEN_List_Count", Rows.Count, param.Rows.Count);
 
-        ImGui.TextDisabled(LOC.Get("FACEGEN_List_Count", Rows.Count, param.Rows.Count));
+        if (isReferenced && Usage != UsageFilter.All)
+            count = $"{count} - {UsageLabel(Usage)}";
+
+        ImGui.TextDisabled(count);
 
         if (ImGui.BeginChild("faceGenRows", default, ImGuiChildFlags.Borders))
         {
@@ -171,6 +154,97 @@ public class FaceListView
         DisplayPasteMenu();
         AssignDialog.Display();
     }
+
+    // ---- header: the cog menu, the search and the quick action bar
+
+    private void DisplayHeader(Param? param, bool isReferenced)
+    {
+        var editor = ParamEditor;
+        var hasEditor = editor != null && param != null;
+        var hasSelection = hasEditor && GetSelectedRows(param!).Count > 0;
+        var activeRow = View.ActiveRow;
+
+        // Only the face param characters point at can be worn
+        var canAssign = hasEditor && isReferenced && activeRow != null;
+        var assignTooltip = LOC.Get(isReferenced ? "FACEGEN_Assign_Menu_TT" : "FACEGEN_Assign_Menu_Other_Param_TT");
+
+        var newTooltip = LOC.Get("FACEGEN_List_New_Face_TT");
+        var duplicateTooltip = LOC.Get("FACEGEN_List_Duplicate_TT", InputManager.GetHint(KeybindID.Duplicate));
+        var deleteTooltip = LOC.Get("FACEGEN_List_Delete_TT", InputManager.GetHint(KeybindID.Delete));
+        var openTooltip = LOC.Get("FACEGEN_Open_In_Param_Editor_TT");
+
+        EditorQuickBar.BeginHeader("faceGenListHeader");
+
+        if (EditorQuickBar.CogMenu("faceGenListCogMenu"))
+        {
+            // Actions
+            if (EditorQuickBar.MenuItem("FACEGEN_List_New_Face", "faceGenListNewMenu", newTooltip, hasEditor))
+                NewFace(param!);
+
+            if (EditorQuickBar.MenuItem("FACEGEN_List_Duplicate", "faceGenListDuplicateMenu", duplicateTooltip, hasSelection,
+                    InputManager.GetHint(KeybindID.Duplicate)))
+                DuplicateSelection(param!);
+
+            if (EditorQuickBar.MenuItem("FACEGEN_List_Delete", "faceGenListDeleteMenu", deleteTooltip, hasSelection,
+                    InputManager.GetHint(KeybindID.Delete)))
+                DeleteSelection(param!);
+
+            if (EditorQuickBar.MenuItem("FACEGEN_Assign_Menu", "faceGenListAssignMenu", assignTooltip, canAssign))
+                AssignDialog.Open(activeRow!.ID);
+
+            if (EditorQuickBar.MenuItem("FACEGEN_Open_In_Param_Editor", "faceGenListOpenMenu", openTooltip, activeRow != null))
+                OpenInParamEditor(activeRow!);
+
+            ImGui.Separator();
+
+            // Submenus: which faces the characters use is only known for the param they point at
+            if (ImGui.BeginMenu($"{LOC.Get("FACEGEN_List_Usage")}##faceGenListUsageMenu", isReferenced))
+            {
+                foreach (var usage in Enum.GetValues<UsageFilter>())
+                {
+                    if (ImGui.MenuItem($"{UsageLabel(usage)}##faceGenUsage{usage}", "", usage == Usage))
+                        Usage = usage;
+                }
+
+                ImGui.EndMenu();
+            }
+            GUI.Tooltip(LOC.Get("FACEGEN_List_Usage_TT"));
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("faceGenFilter", ref Filter, ref ExactFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("faceGenListSearchClear", ref Filter);
+
+        // Quick actions
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Plus, "faceGenListNewQuick", newTooltip, hasEditor))
+            NewFace(param!);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Clone, "faceGenListDuplicateQuick", duplicateTooltip, hasSelection))
+            DuplicateSelection(param!);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Trash, "faceGenListDeleteQuick", deleteTooltip, hasSelection))
+            DeleteSelection(param!);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.UserPlus, "faceGenListAssignQuick", assignTooltip, canAssign))
+            AssignDialog.Open(activeRow!.ID);
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.ExternalLink, "faceGenListOpenQuick", openTooltip, activeRow != null))
+            OpenInParamEditor(activeRow!);
+
+        EditorQuickBar.EndHeader();
+    }
+
+    private void OpenInParamEditor(Param.Row row) =>
+        EditorCommandQueue.AddCommand($"param/select/-1/{ParamName}/{row.ID}");
 
     private static string UsageLabel(UsageFilter usage) => usage switch
     {

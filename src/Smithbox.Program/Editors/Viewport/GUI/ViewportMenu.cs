@@ -5,6 +5,7 @@ using StudioCore.Editors.AnimationEditor;
 using StudioCore.Editors.BehaviorEditor;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.CutsceneEditor;
+using StudioCore.Editors.FaceGenEditor;
 using StudioCore.Editors.FxEditor;
 using StudioCore.Editors.GparamEditor;
 using StudioCore.Editors.MapEditor;
@@ -76,6 +77,10 @@ public class ViewportMenu
         {
             projectileUniverse.View.ViewportControls?.QuickActionBar();
         }
+        if (Owner is FaceGenUniverse faceGenUniverse)
+        {
+            faceGenUniverse.View.ViewportWindow?.QuickActionBar();
+        }
 
         // Render Mode Buttons
         ImGui.Separator();
@@ -124,6 +129,12 @@ public class ViewportMenu
             if (Owner is ProjectileUniverse projectileUniverse)
             {
                 projectileUniverse.View.ViewportControls?.DisplayMenu();
+            }
+
+            // FaceGen Editor: its camera actions and toggles come first, then its turntable and body submenus
+            if (Owner is FaceGenUniverse faceGenUniverse)
+            {
+                faceGenUniverse.View.ViewportWindow?.DisplayMenu();
             }
 
             OverlayMenu();

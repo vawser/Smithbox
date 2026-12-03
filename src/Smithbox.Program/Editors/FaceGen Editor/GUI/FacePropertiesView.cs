@@ -97,17 +97,7 @@ public class FacePropertiesView
 
         DisplayHeader(editor, paramName, param, row);
 
-        ImGui.BeginChild("faceGenPropertiesHeader", EditorFilters.GetHeaderSize(), ImGuiChildFlags.Borders);
-        EditorFilters.DisplaySearchbar("faceGenFieldFilter", ref FieldFilter, ref ExactFieldFilter);
-
-        // Toggle: internal names
-        GUI.DisplayToggleButton("faceGenInternalNamesToggle", Icons.Book,
-            ref CFG.Current.FaceGenEditor.FaceGenEditor_Show_Internal_Names,
-            "FACEGEN_Properties_Names_Toggle_Display",
-            "FACEGEN_Properties_Names_Toggle_Internal",
-            "FACEGEN_Properties_Names_Toggle_TT");
-
-        ImGui.EndChild();
+        DisplaySearchHeader(editor, paramName, row);
 
         if (ImGui.BeginChild("faceGenProperties"))
         {
@@ -138,6 +128,59 @@ public class FacePropertiesView
         }
 
         ImGui.EndChild();
+    }
+
+    // ---- header: the cog menu, the field search and the quick action bar
+
+    private void DisplaySearchHeader(ParamEditorScreen editor, string paramName, Param.Row row)
+    {
+        var randomiseTool = View.ToolWindow.RandomiseTool;
+        var randomiseTargets = randomiseTool.RandomiseTargets().Count;
+        var randomiseLabel = FaceGenRandomiseTool.RandomiseLabel(randomiseTargets);
+        var randomiseTooltip = LOC.Get("FACEGEN_Properties_Randomise_TT", randomiseLabel);
+
+        // A face added by the project has no vanilla values to go back to
+        var canRevert = VanillaRow != null;
+        var revertTooltip = LOC.Get(canRevert ? "FACEGEN_Properties_Revert_TT" : "FACEGEN_Properties_Revert_No_Vanilla_TT");
+
+        EditorQuickBar.BeginHeader("faceGenPropertiesHeader");
+
+        if (EditorQuickBar.CogMenu("faceGenPropertiesCogMenu"))
+        {
+            // Actions
+            if (ImGui.MenuItem($"{randomiseLabel}##faceGenPropertiesRandomiseMenu", "", false, randomiseTargets > 0))
+                randomiseTool.RandomiseTargetsNow();
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                ImGui.SetTooltip(randomiseTooltip);
+
+            if (EditorQuickBar.MenuItem("FACEGEN_Properties_Revert", "faceGenPropertiesRevertMenu", revertTooltip, canRevert))
+                ParamRowOperations.SetRowToDefault(editor, paramName, new[] { row });
+
+            ImGui.Separator();
+
+            // Direct toggles
+            EditorQuickBar.Checkbox("FACEGEN_Properties_Show_Internal_Names", "faceGenPropertiesInternalNames",
+                ref CFG.Current.FaceGenEditor.FaceGenEditor_Show_Internal_Names, "FACEGEN_Properties_Show_Internal_Names_TT");
+
+            ImGui.EndPopup();
+        }
+
+        ImGui.SameLine();
+        EditorFilters.DisplaySearchbar("faceGenFieldFilter", ref FieldFilter, ref ExactFieldFilter);
+
+        ImGui.SameLine();
+        EditorQuickBar.ClearSearch("faceGenPropertiesSearchClear", ref FieldFilter);
+
+        // Quick actions
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Random, "faceGenPropertiesRandomiseQuick", randomiseTooltip, randomiseTargets > 0))
+            randomiseTool.RandomiseTargetsNow();
+
+        ImGui.SameLine();
+        if (EditorQuickBar.Button(Icons.Undo, "faceGenPropertiesRevertQuick", revertTooltip, canRevert))
+            ParamRowOperations.SetRowToDefault(editor, paramName, new[] { row });
+
+        EditorQuickBar.EndHeader();
     }
 
     /// <summary>
