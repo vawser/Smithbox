@@ -434,9 +434,11 @@ public class MapListView : IActionEventHandler
         if (loadType == MapListType.Loaded)
             ImGui.Separator();
 
-        if (loadType == MapListType.Pinned)
+        if (loadType == MapListType.Pinned && filteredEntries.Count > 0)
             ImGui.Separator();
     }
+
+    private PinnedMapStore Pins => PinnedMapStore.For(Project);
 
     // The maps selected in the list, by ID. The active map (View.Selection.SelectedMapID) is separate: it is one
     // loaded map, and follows the last loaded map clicked here.
@@ -532,7 +534,7 @@ public class MapListView : IActionEventHandler
     }
 
     /// <summary>
-    /// Selects the maps from one to the other, in the order shown (loaded maps, then unloaded maps). False if
+    /// Selects the maps from one to the other, in the order shown (loaded, pinned, then unloaded maps). False if
     /// either is no longer in the list.
     /// </summary>
     private bool SelectRange(string from, string to, bool add)
@@ -577,6 +579,7 @@ public class MapListView : IActionEventHandler
     private List<MapWrapper> GetVisibleMaps()
     {
         var visible = new List<MapWrapper>(GetFilteredEntries(MapListType.Loaded));
+        visible.AddRange(GetFilteredEntries(MapListType.Pinned));
         visible.AddRange(GetFilteredEntries(MapListType.Unloaded));
         return visible;
     }
@@ -682,12 +685,12 @@ public class MapListView : IActionEventHandler
     }
 
     /// <summary>
-    /// The entries of the list, rebuilt only when the search, the filters, the toggles or the set of loaded maps
-    /// change. Running every filter pattern over every map was otherwise done twice a frame.
+    /// The entries of the list, rebuilt only when the search, the filters, the toggles, the pins or the set of
+    /// loaded maps change. Running every filter pattern over every map was otherwise done twice a frame.
     /// </summary>
     private List<MapWrapper> GetFilteredEntries(MapListType loadType)
     {
-        var key = HashCode.Combine(_listVersion, View.MapListFilterTool.FilterVersion, GetLoadedMapsSignature());
+        var key = HashCode.Combine(_listVersion, View.MapListFilterTool.FilterVersion, GetLoadedMapsSignature(), Pins.Version);
 
         if (_filteredEntries.TryGetValue(loadType, out var cached) &&
             _filteredEntriesKey.TryGetValue(loadType, out var cachedKey) && cachedKey == key)
@@ -750,6 +753,21 @@ public class MapListView : IActionEventHandler
             }
 
             if (!isUnloaded)
+                continue;
+
+            // A pinned map that isn't loaded is listed under Pinned instead of Unloaded. Like a loaded map, it is
+            // never hidden by the search or a filter, so a pin is always within reach.
+            var isPinned = Pins.IsPinned(wrapper.Name);
+
+            if (loadType is MapListType.Pinned)
+            {
+                if (isPinned)
+                    filteredEntries.Add(wrapper);
+
+                continue;
+            }
+
+            if (isPinned)
                 continue;
 
             unloadedTotal++;
@@ -991,6 +1009,35 @@ public class MapListView : IActionEventHandler
             {
                 DisplayLoadAdjacentMenu(targets);
             }
+
+            ImGui.Separator();
+
+            // Pins: a pinned map that isn't loaded is listed under Pinned, above the unloaded maps
+            var toPin = targets.Where(e => !Pins.IsPinned(e.Name)).ToList();
+            var toUnpin = targets.Where(e => Pins.IsPinned(e.Name)).ToList();
+
+            if (toPin.Count > 0)
+            {
+                if (ImGui.Selectable(toPin.Count == 1 ? LOC.Get("MAP_List_Pin") : LOC.Get("MAP_List_Pin_Maps", toPin.Count)))
+                {
+                    Pins.Pin(toPin.Select(e => e.Name));
+                }
+                GUI.Tooltip(LOC.Get("MAP_List_Pin_TT"));
+            }
+
+            if (toUnpin.Count > 0)
+            {
+                if (ImGui.Selectable(toUnpin.Count == 1 ? LOC.Get("MAP_List_Unpin") : LOC.Get("MAP_List_Unpin_Maps", toUnpin.Count)))
+                {
+                    Pins.Unpin(toUnpin.Select(e => e.Name));
+                }
+            }
+
+            if (ImGui.MenuItem(LOC.Get("MAP_List_Clear_Pins"), "", false, Pins.Count > 0))
+            {
+                Pins.Clear();
+            }
+            GUI.Tooltip(LOC.Get("MAP_List_Clear_Pins_TT"));
 
             ImGui.Separator();
 

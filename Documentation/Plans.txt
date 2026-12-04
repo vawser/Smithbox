@@ -16,16 +16,10 @@
 - Variant tool: add support for Objects
 - Character Port: support porting characters
 
-- Map List:
-    - Add Pinned list
-    - Add Pin, Unpin and Clear actions
-
 - Map Additional Views:
     - Make Map Data its own window like Map Information, instead of taking over the viewport
     - Split World Map and Map Information window into two windows
     - Update the cog menu for Map List for this new arrangement
-
-- Tool: Light Shell -> create light shell of arbitary size
 
 #----------------------------------------------------
 # Model Editor TODO

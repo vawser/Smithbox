@@ -42,6 +42,9 @@ namespace StudioCore.Editors.MapEditor;
 [JsonSerializable(typeof(DisplayGroupPresetList))]
 [JsonSerializable(typeof(DisplayGroupPreset))]
 
+// Pinned Maps
+[JsonSerializable(typeof(PinnedMapList))]
+
 internal partial class MapEditorJsonSerializerContext : JsonSerializerContext
 {
 }

@@ -585,6 +585,42 @@
       "Text": "Copy Map Names ({0})"
     },
     {
+      "Key": "MAP_List_Pin",
+      "Text": "Pin"
+    },
+    {
+      "Key": "MAP_List_Pin_Maps",
+      "Text": "Pin ({0})"
+    },
+    {
+      "Key": "MAP_List_Pin_TT",
+      "Text": "Keep this map in the Pinned section, above the unloaded maps, while it isn't loaded."
+    },
+    {
+      "Key": "MAP_List_Unpin",
+      "Text": "Unpin"
+    },
+    {
+      "Key": "MAP_List_Unpin_Maps",
+      "Text": "Unpin ({0})"
+    },
+    {
+      "Key": "MAP_List_Clear_Pins",
+      "Text": "Clear Pins"
+    },
+    {
+      "Key": "MAP_List_Clear_Pins_TT",
+      "Text": "Unpin every map."
+    },
+    {
+      "Key": "MAP_List_Pins_Read_Failed",
+      "Text": "Couldn't read the pinned maps from {0}."
+    },
+    {
+      "Key": "MAP_List_Pins_Write_Failed",
+      "Text": "Couldn't save the pinned maps to {0}."
+    },
+    {
       "Key": "MAP_Universe_Log_Map_Load_Queued",
       "Text": "{0} will load once the current load finishes."
     },
