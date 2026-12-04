@@ -130,6 +130,15 @@ public class DisplayGroupTool
         return resolved ?? (null, null);
     }
 
+    /// <summary>
+    /// Whether the viewport hides a map object with no groups instead of always drawing it: in the Replaced and No
+    /// Alternate previews, for the parts the loader handles (a character by the collision it takes its groups from).
+    /// </summary>
+    public bool ZeroGroupsHidden(Entity ent)
+    {
+        return DisplayGroupFields.ZeroGroupsHidden((ent.RenderGroupOwner ?? ent).WrappedObject, LoaderMode);
+    }
+
     private void SetLoaderMode(DisplayGroupLoaderMode mode)
     {
         if (mode == LoaderMode)
@@ -220,8 +229,9 @@ public class DisplayGroupTool
             }
             else if (_editSet == DisplayGroupEditSet.ConnectTarget)
             {
-                // Only connects: collisions also have a DisplayGroupStruct, whose use isn't known
-                target.EditFirst = ent.WrappedObject is MSBE.Part.ConnectCollision connect ? connect.DisplayGroupStruct?.DispGroups : null;
+                // Only connects (a collision's struct is its own group, the Main set's Display column): the Condition
+                // bit and DispGroups as one array, written back by the edit action
+                target.EditFirst = EntityHelper.IsPartConnectCollision(ent) ? DisplayGroupFields.StructGroups(ent.WrappedObject) : null;
             }
             else
             {
@@ -323,11 +333,15 @@ public class DisplayGroupTool
 
             if (IsAllZero(draw))
             {
-                alwaysDrawnCount++;
+                // Never drawn in the loader previews where the game keeps zero groups as they are
+                if (ent.RenderZeroGroupsHidden)
+                    hiddenCount++;
+                else
+                    alwaysDrawnCount++;
             }
             else
             {
-                if (!IsShown(draw, dg))
+                if (!IsShown(draw, MaskFor(dg, ent)))
                     hiddenCount++;
 
                 foreach (int flat in SetBits(draw))
@@ -338,9 +352,10 @@ public class DisplayGroupTool
             }
 
             // Only a collision's display groups are known to drive what is shown (while standing on it)
-            if (EntityHelper.IsPartCollision(ent) && display != null)
+            var ground = EntityHelper.IsPartCollision(ent) ? DisplayGroupFields.GroundMask(ent.RenderGroupOwner?.WrappedObject ?? ent.WrappedObject, draw, display) : null;
+            if (ground != null)
             {
-                foreach (int flat in SetBits(display))
+                foreach (int flat in SetBits(ground))
                 {
                     if (flat < bitCount)
                         displayCounts[flat]++;
@@ -356,15 +371,25 @@ public class DisplayGroupTool
         _alwaysDrawnCount = alwaysDrawnCount;
     }
 
-    private static bool IsShown(uint[] draw, DrawGroup dg)
+    private static bool IsShown(uint[] draw, uint[] mask)
     {
-        for (int g = 0; g < draw.Length && g < dg.RenderGroups.Length; g++)
+        for (int g = 0; g < draw.Length && g < mask.Length; g++)
         {
-            if ((draw[g] & dg.RenderGroups[g]) != 0)
+            if ((draw[g] & mask[g]) != 0)
                 return true;
         }
 
         return false;
+    }
+
+    /// <summary>The mask a map object is tested against: its map's override (View From Collision), or the view's.</summary>
+    private static uint[] MaskFor(DrawGroup dg, Entity ent)
+    {
+        if (ent.Container != null && dg.ScopeOverrides != null && dg.ScopeOverrides.TryGetValue(ent.Container, out var scoped)
+            && scoped.RenderGroups != null)
+            return scoped.RenderGroups;
+
+        return dg.RenderGroups;
     }
 
     private static string FormatGroups(IEnumerable<int> groups)
@@ -775,7 +800,7 @@ public class DisplayGroupTool
             {
                 if (ImGui.Selectable($"{EditSetName(set)}##editSet_{set}", set == _editSet))
                     _editSet = set;
-                GUI.Tooltip(LOC.Get($"MAP_DisplayGroups_EditSet_{set}_TT"));
+                GUI.Tooltip(LOC.Get(RoleKey($"MAP_DisplayGroups_EditSet_{set}_TT", set == DisplayGroupEditSet.Main)));
             }
 
             ImGui.EndCombo();
@@ -957,11 +982,11 @@ public class DisplayGroupTool
     private void DisplayCopyActions()
     {
         GUI.MultiButtonInput("dispGroupEditActions",
-            "copyToDraw", LOC.Get("MAP_DisplayGroups_Copy_To_Draw"),
-            $"{LOC.Get("MAP_DisplayGroups_Copy_To_Draw_TT")}\n{InputManager.GetHint(KeybindID.MapEditor_Apply_Draw_Group)}", CopyViewToDrawGroups,
+            "copyToDraw", LOC.Get(RoleKey("MAP_DisplayGroups_Copy_To_Draw")),
+            $"{LOC.Get(RoleKey("MAP_DisplayGroups_Copy_To_Draw_TT"))}\n{InputManager.GetHint(KeybindID.MapEditor_Apply_Draw_Group)}", CopyViewToDrawGroups,
 
-            "copyToDisplay", LOC.Get("MAP_DisplayGroups_Copy_To_Display"),
-            $"{LOC.Get("MAP_DisplayGroups_Copy_To_Display_TT")}\n{InputManager.GetHint(KeybindID.MapEditor_Apply_Display_Group)}", CopyViewToDisplayGroups);
+            "copyToDisplay", LOC.Get(RoleKey("MAP_DisplayGroups_Copy_To_Display")),
+            $"{LOC.Get(RoleKey("MAP_DisplayGroups_Copy_To_Display_TT"))}\n{InputManager.GetHint(KeybindID.MapEditor_Apply_Display_Group)}", CopyViewToDisplayGroups);
     }
 
     private List<DisplayGroupEditSet> AvailableEditSets()
@@ -972,6 +997,7 @@ public class DisplayGroupTool
         {
             sets.Add(DisplayGroupEditSet.Alternate);
             sets.Add(DisplayGroupEditSet.AlternateMask);
+            sets.Add(DisplayGroupEditSet.StandingDraw);
         }
 
         if (HasBackreadGroups)
@@ -990,7 +1016,13 @@ public class DisplayGroupTool
         return sets;
     }
 
-    private static string EditSetName(DisplayGroupEditSet set) => LOC.Get($"MAP_DisplayGroups_EditSet_{set}");
+    private string EditSetName(DisplayGroupEditSet set) => LOC.Get(RoleKey($"MAP_DisplayGroups_EditSet_{set}", set == DisplayGroupEditSet.Main));
+
+    /// <summary>
+    /// A label key, or its ER-layout version where the main columns are a part's Display Groups and (on collisions)
+    /// its own group (DisplayGroupFields.GroupArrays) rather than its Draw and Display Groups.
+    /// </summary>
+    private string RoleKey(string key, bool mainRoles = true) => mainRoles && HasLoaderModes ? $"{key}_ErLayout" : key;
 
     /// <summary>
     /// The list's column titles for the current edit set; the second is null for single-array sets.
@@ -999,25 +1031,27 @@ public class DisplayGroupTool
     {
         DisplayGroupEditSet.Alternate => (LOC.Get("MAP_DisplayGroups_Column_Alt_Draw"), LOC.Get("MAP_DisplayGroups_Column_Alt_Display")),
         DisplayGroupEditSet.AlternateMask => (LOC.Get("MAP_DisplayGroups_Column_Draw_Mask"), LOC.Get("MAP_DisplayGroups_Column_Display_Mask")),
+        DisplayGroupEditSet.StandingDraw => (LOC.Get("MAP_DisplayGroups_Column_Standing_Draw"), null),
         DisplayGroupEditSet.Backread => (LOC.Get("MAP_DisplayGroups_Column_Backread"), null),
         DisplayGroupEditSet.Navmesh => (LOC.Get("MAP_DisplayGroups_Column_Navmesh"), null),
         DisplayGroupEditSet.ConnectTarget => (LOC.Get("MAP_DisplayGroups_Column_Connect_Target"), null),
-        _ =>(LOC.Get("MAP_DisplayGroups_Column_Target_Draw"), LOC.Get("MAP_DisplayGroups_Column_Target_Display"))
+        _ => (LOC.Get(RoleKey("MAP_DisplayGroups_Column_Target_Draw")), LOC.Get(RoleKey("MAP_DisplayGroups_Column_Target_Display")))
     };
 
     #endregion
 
     #region Viewport Actions
 
-    // View From Connect: the connect whose groups the target map shows, and that map
+    // View From Collision (ER layout) and View From Connect: the collision the player stands on, and the connect the
+    // view was started from (null when started from the collision)
+    private Entity _collisionView;
     private Entity _connectView;
-    private MapContainer _connectViewTarget;
 
     public bool IsConnectViewActive => _connectView != null;
 
     /// <summary>
-    /// ER: shows what the player sees standing on a connect collision's collision: the collision's display groups for
-    /// every map, and for the connect's target map the connect's own groups (DisplayGroupStruct: the Condition bit and
+    /// ER: shows what the player sees standing on a connect collision's collision (<see cref="ViewFromCollision"/>),
+    /// so the connect's target map shows the connect's own groups (DisplayGroupStruct: the Condition bit and
     /// DispGroups), as the game ORs them into that map's draw mask.
     /// </summary>
     public void ViewFromConnect(Entity connectEnt)
@@ -1039,59 +1073,83 @@ public class DisplayGroupTool
             return;
         }
 
-        ClearConnectView();
+        var collision = map.Objects.FirstOrDefault(e => EntityHelper.IsPartCollision(e) && e.Name == connect.CollisionName);
 
-        // The rest of the world as from the linked collision
-        var collision = map.Objects.FirstOrDefault(e => e.WrappedObject is MSBE.Part.Collision && e.Name == connect.CollisionName);
-        var display = collision != null ? collision.RenderDisplayGroups ?? collision.DisplayGroups : null;
-
-        if (display != null)
+        if (collision == null)
         {
-            for (var i = 0; i < _dispGroupCount; i++)
-                dg.RenderGroups[i] = i < display.Length ? display[i] : 0;
+            Smithbox.LogWarning<DisplayGroupTool>(LOC.Get("MAP_DisplayGroups_Warning_Connect_No_Collision", connectEnt.Name, connect.CollisionName ?? "-"));
+            return;
         }
 
+        StartCollisionView(collision, dg);
         _connectView = connectEnt;
-        _connectViewTarget = target;
+    }
+
+    /// <summary>
+    /// ER: the view as from standing on a collision. Its map shows its ground mask (the view's groups, so the grid
+    /// still edits it); each loaded map that one of its connect collisions targets shows that connect's groups;
+    /// every other loaded map shows no groups, as the game's per-map masks are empty there
+    /// (`Claude/Documentation/Draw Groups (ER) Analysis.md` §3.3). Map objects with no groups stay drawn.
+    /// </summary>
+    private void StartCollisionView(Entity collision, DrawGroup dg)
+    {
+        ClearConnectView();
+
+        var ground = DisplayGroupFields.GroundMask(collision.WrappedObject,
+            collision.RenderDrawGroups ?? collision.DrawGroups, collision.RenderDisplayGroups ?? collision.DisplayGroups);
+
+        for (var i = 0; i < _dispGroupCount; i++)
+            dg.RenderGroups[i] = ground != null && i < ground.Length ? ground[i] : 0;
+
+        _collisionView = collision;
         UpdateConnectView(dg);
     }
 
-    /// <summary>The target map's override, rebuilt from the connect's current groups (they may have been edited)</summary>
+    /// <summary>The other maps' overrides, rebuilt from the current connects (they may have been edited or loaded)</summary>
     private void UpdateConnectView(DrawGroup dg)
     {
-        if (_connectView == null)
+        if (_collisionView == null)
             return;
 
         // Gone: deleted, or a map unloaded
-        if (_connectView.WrappedObject is not MSBE.Part.ConnectCollision connect
-            || _connectView.Container is not MapContainer { LoadState: MapListType.Loaded } map
-            || !map.Objects.Contains(_connectView)
-            || _connectViewTarget.LoadState is not MapListType.Loaded)
+        if (_collisionView.Container is not MapContainer { LoadState: MapListType.Loaded } map
+            || !map.Objects.Contains(_collisionView)
+            || (_connectView != null && !map.Objects.Contains(_connectView)))
         {
             ClearConnectView();
             return;
         }
 
-        var groups = new uint[_dispGroupCount];
-        var source = connect.DisplayGroupStruct;
+        var overrides = new Dictionary<object, DrawGroup>();
 
-        if (source != null)
+        foreach (MapWrapper wrapper in Project.Handler.MapData.PrimaryBank.Maps.Values)
         {
-            for (var i = 0; i < groups.Length && i < source.DispGroups.Length; i++)
-                groups[i] = source.DispGroups[i];
-
-            if (source.Condition >= 0 && source.Condition < groups.Length * BitsPerWord)
-                groups[source.Condition / BitsPerWord] |= 1u << (source.Condition % BitsPerWord);
+            if (wrapper.MapContainer is { } other && other != map && other.OwnerView == View && other.LoadState is MapListType.Loaded)
+                overrides[other] = new DrawGroup(new uint[_dispGroupCount]);
         }
 
-        dg.ScopeOverrides ??= new Dictionary<object, DrawGroup>();
-        dg.ScopeOverrides[_connectViewTarget] = new DrawGroup(groups);
+        foreach (var ent in map.Objects)
+        {
+            if (ent.WrappedObject is not MSBE.Part.ConnectCollision connect || connect.CollisionName != _collisionView.Name)
+                continue;
+
+            var targetName = ConnectCollisions.TargetName(connect.MapID);
+            var target = targetName != null ? View.Selection.GetMapContainerFromMapID(targetName) : null;
+
+            if (target == null || !overrides.TryGetValue(target, out var targetGroups) || DisplayGroupFields.StructGroups(connect) is not { } groups)
+                continue;
+
+            for (var i = 0; i < targetGroups.RenderGroups.Length && i < groups.Length; i++)
+                targetGroups.RenderGroups[i] |= groups[i];
+        }
+
+        dg.ScopeOverrides = overrides;
     }
 
     public void ClearConnectView()
     {
+        _collisionView = null;
         _connectView = null;
-        _connectViewTarget = null;
 
         var scene = View.ViewportHandler.ActiveViewport?.RenderScene;
         if (scene?.DisplayGroup != null)
@@ -1104,13 +1162,16 @@ public class DisplayGroupTool
         return View.ViewportSelection.GetFilteredSelection<Entity>(e => e.WrappedObject is MSBE.Part.ConnectCollision).FirstOrDefault();
     }
 
-    /// <summary>While View From Connect is on: what it shows, and Stop</summary>
+    /// <summary>While View From Collision (ER) or View From Connect is on: what it shows, and Stop</summary>
     private void DisplayConnectViewStatus()
     {
-        if (_connectView == null)
+        if (_collisionView == null)
             return;
 
-        GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Connect_View_Status", _connectViewTarget.Name, _connectView.Name));
+        if (_connectView?.WrappedObject is MSBE.Part.ConnectCollision connect)
+            GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Connect_View_Status", ConnectCollisions.TargetName(connect.MapID) ?? "-", _connectView.Name));
+        else
+            GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Collision_View_Status", _collisionView.Name));
 
         if (GUI.ExplainedButton(LOC.Get("MAP_DisplayGroups_Connect_View_Stop"), LOC.Get("MAP_DisplayGroups_Connect_View_Stop_TT"), true))
             ClearConnectView();
@@ -1145,7 +1206,9 @@ public class DisplayGroupTool
     }
 
     /// <summary>
-    /// Shows what the player sees standing on the first target: its collision's display groups.
+    /// Shows what the player sees standing on the first target: its collision's display groups. In ER's layout the
+    /// collision's own group (DisplayGroupStruct) when set, else its DisplayGroups, in its own map only (plus its
+    /// connects' target maps): <see cref="StartCollisionView"/>.
     /// </summary>
     public void ViewFromCollision()
     {
@@ -1163,6 +1226,11 @@ public class DisplayGroupTool
         if (!EntityHelper.IsPartCollision(target.Owner))
         {
             Smithbox.LogWarning<DisplayGroupTool>(string.Format(LOC.Get("MAP_DisplayGroups_Warning_Not_Collision"), target.OwnerName));
+        }
+        else if (DisplayGroupFields.GroupsInDisplayArray(target.Owner.WrappedObject))
+        {
+            StartCollisionView(target.Owner, dg);
+            return;
         }
 
         for (var i = 0; i < _dispGroupCount; i++)
@@ -1264,7 +1332,8 @@ public class DisplayGroupTool
     {
         var members = GetLoadedGroupEntities()
             .Where(e => display
-                ? EntityHelper.IsPartCollision(e) && HasBit(e.RenderDisplayGroups ?? e.DisplayGroups, flat)
+                ? EntityHelper.IsPartCollision(e) && HasBit(DisplayGroupFields.GroundMask((e.RenderGroupOwner ?? e).WrappedObject,
+                    e.RenderDrawGroups ?? e.DrawGroups, e.RenderDisplayGroups ?? e.DisplayGroups), flat)
                 : HasBit(e.RenderDrawGroups ?? e.DrawGroups, flat))
             .Cast<ISelectable>()
             .ToList();
@@ -1393,6 +1462,12 @@ public class DisplayGroupTool
     private DateTime _autoStarted;
     private List<string> _autoResult = new();
 
+    /// <summary>Rebuild: the in-scope characters' own non-zero group arrays, cleared with the result.</summary>
+    private List<(Entity Owner, uint[] Groups)> _autoCharacterGroups = new();
+
+    /// <summary>Whether the running job writes the alternate groups too (the option when it started).</summary>
+    private bool _autoRunAlternate;
+
     /// <summary>The ids of the maps this view has loaded, in order.</summary>
     private List<string> LoadedMapIds()
     {
@@ -1475,6 +1550,12 @@ public class DisplayGroupTool
 
         ImGui.Checkbox($"{LOC.Get("MAP_DisplayGroups_Auto_Neighbours")}##displayGroupsAutoNeighbours", ref _autoSettings.IncludeNeighbours);
         GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Neighbours_TT"));
+
+        if (HasLoaderModes)
+        {
+            ImGui.Checkbox($"{LOC.Get("MAP_DisplayGroups_Auto_Alternate")}##displayGroupsAutoAlternate", ref _autoSettings.AlternateGroups);
+            GUI.Tooltip(LOC.Get("MAP_DisplayGroups_Auto_Alternate_TT"));
+        }
 
         // Shared with First Person mode: both use its collision world, which is read again when this changes
         ImGui.Checkbox($"{LOC.Get("MAP_DisplayGroups_Auto_Asset_Collision")}##displayGroupsAutoAssets", ref CFG.Current.MapEditor.MapEditor_FirstPerson_Assets);
@@ -1597,6 +1678,87 @@ public class DisplayGroupTool
             && !EntityHelper.IsPartDummyAsset(ent);
     }
 
+    /// <summary>
+    /// Whether a part is a character placement (Player, Enemy, Dummy Enemy). With no groups of their own, characters
+    /// are drawn in the groups of the collision they stand on (retail DS3: 123 of 136 Player parts, 2842 of 2947
+    /// Enemy parts). Rebuild gives every group a new meaning, so groups of their own would point at unrelated
+    /// collisions and hide them: they're cleared.
+    /// </summary>
+    private static bool IsCharacterPart(Entity ent)
+    {
+        return EntityHelper.IsPartPlayer(ent) || EntityHelper.IsPartEnemy(ent) || EntityHelper.IsPartDummyEnemy(ent);
+    }
+
+    /// <summary>
+    /// A part's own draw and display arrays (not those inherited through Collision Name) that hold groups, and with
+    /// <paramref name="alternate"/> its alternate draw and display arrays.
+    /// </summary>
+    private static IEnumerable<uint[]> OwnGroupArrays(Entity ent, bool alternate)
+    {
+        var draw = PropFinderUtil.FindProperty("DrawGroups", ent.WrappedObject);
+        var display = PropFinderUtil.FindProperty("DisplayGroups", ent.WrappedObject)
+            ?? PropFinderUtil.FindProperty("DispGroups", ent.WrappedObject);
+
+        var arrays = new List<uint[]>();
+        foreach (var prop in new[] { draw, display })
+        {
+            if (prop != null)
+                arrays.Add(PropFinderUtil.FindPropertyValue(prop, ent.WrappedObject) as uint[]);
+        }
+
+        if (alternate)
+        {
+            arrays.Add(DisplayGroupFields.GetArray(ent.WrappedObject, "AltDrawGroups"));
+            arrays.Add(DisplayGroupFields.GetArray(ent.WrappedObject, "AltDisplayGroups"));
+        }
+
+        foreach (var array in arrays)
+        {
+            if (array != null && !DisplayGroupAutoAssign.IsZero(array) && !array.All(w => w == 0xFFFFFFFF))
+                yield return array;
+        }
+    }
+
+    /// <summary>
+    /// The alternate groups for one main array Auto Assign changed (<paramref name="main"/>, the live array, whichever
+    /// field it is): the same groups, with the mask cleared (every bit from the alternate groups, as retail does). The
+    /// loader then gives the generated groups whether it merges the alternate groups in, replaces the display groups
+    /// with them, or ignores them.
+    /// </summary>
+    private static void AddAlternateChanges(List<DisplayGroupEditAction.Change> changes, Entity ent, uint[] main, uint[] values)
+    {
+        if (main == null || values == null)
+            return;
+
+        var (alternate, mask) = DisplayGroupFields.AlternateOf(ent.WrappedObject, main);
+
+        if (alternate != null)
+            AddChange(changes, alternate, values, ent);
+
+        if (mask != null)
+            AddChange(changes, mask, new uint[mask.Length], ent);
+    }
+
+    /// <summary>Whether a part has alternate groups the game merges in or swaps in on load (UseAltGroups set).</summary>
+    private static bool UsesAlternateGroups(Entity ent)
+    {
+        return DisplayGroupFields.Get(ent.WrappedObject, "UseAltGroups") is byte useAlt && useAlt != 0;
+    }
+
+    /// <summary>Whether a collision part is one the player collides with (as the First Person world reads it).</summary>
+    private bool IsPlayerCollision(Entity ent)
+    {
+        try
+        {
+            var value = PropFinderUtil.FindPropertyValue("HitFilterID", ent.WrappedObject);
+            return value == null || FirstPersonCollisionReader.IsPlayerHitFilter(Project.Descriptor.ProjectType.ToString(), Convert.ToInt32(value));
+        }
+        catch
+        {
+            return true;
+        }
+    }
+
     /// <summary>A fall protection mesh (an invisible wall): it mustn't block sight.</summary>
     private static bool IsFallMesh(FirstPersonMesh mesh)
     {
@@ -1625,6 +1787,8 @@ public class DisplayGroupTool
         }
 
         var targets = new List<DisplayGroupAutoAssign.Target>();
+        var characterGroups = new List<(Entity Owner, uint[] Groups)>();
+        bool alternate = HasLoaderModes && _autoSettings.AlternateGroups;
 
         foreach (var entry in Project.Handler.MapData.PrimaryBank.Maps)
         {
@@ -1637,12 +1801,29 @@ public class DisplayGroupTool
 
             foreach (Entity ent in container.Objects)
             {
+                if (inScope && _autoSettings.Mode == DisplayGroupAutoMode.Rebuild && IsCharacterPart(ent))
+                {
+                    foreach (var array in OwnGroupArrays(ent, alternate))
+                        characterGroups.Add((ent, array));
+                }
+
                 if (!IsAutoTarget(ent))
                     continue;
 
                 bool isCollision = EntityHelper.IsPartCollision(ent);
                 var display = isCollision ? ent.DisplayGroups : null;
                 var bounds = DisplayGroupNeighbours.BoundsOf(ent);
+
+                // With alternate groups: the groups as the game loads them by default (merged), not the stored ones
+                var drawCopy = (uint[])ent.DrawGroups.Clone();
+                var displayCopy = (uint[])display?.Clone();
+                var loaded = alternate ? DisplayGroupFields.ApplyLoader(ent, ent.DrawGroups, display, DisplayGroupLoaderMode.Merged) : null;
+                if (loaded.HasValue)
+                {
+                    drawCopy = loaded.Value.draw;
+                    if (display != null)
+                        displayCopy = loaded.Value.display;
+                }
 
                 targets.Add(new DisplayGroupAutoAssign.Target
                 {
@@ -1652,11 +1833,12 @@ public class DisplayGroupTool
                     Min = bounds.Min,
                     Max = bounds.Max,
                     IsCollision = isCollision,
+                    IsPlayerCollision = isCollision && IsPlayerCollision(ent),
                     InScope = inScope,
                     Draw = ent.DrawGroups,
                     Display = display,
-                    DrawCopy = (uint[])ent.DrawGroups.Clone(),
-                    DisplayCopy = (uint[])display?.Clone(),
+                    DrawCopy = drawCopy,
+                    DisplayCopy = displayCopy,
                     Floor = isCollision ? floors.GetValueOrDefault((mapId, ent.Name)) : null
                 });
             }
@@ -1684,6 +1866,8 @@ public class DisplayGroupTool
 
         _autoCancel = cancel;
         _autoProgress = progress;
+        _autoCharacterGroups = characterGroups;
+        _autoRunAlternate = alternate;
         _autoTask = Task.Run(() => DisplayGroupAutoAssign.Compute(targets, occluders, words, settings, progress, cancel.Token));
         _autoState = AutoAssignState.Running;
     }
@@ -1713,6 +1897,9 @@ public class DisplayGroupTool
         var result = task.Result;
         var changes = new List<DisplayGroupEditAction.Change>();
 
+        // Parts changed in their main groups only, whose alternate groups the game merges in on load
+        int alternateIgnored = 0;
+
         foreach (var a in result.Assignments)
         {
             // Deleted, or given other arrays, while the job ran
@@ -1724,7 +1911,30 @@ public class DisplayGroupTool
 
             if (a.Display != null && a.Target.Display != null)
                 AddChange(changes, a.Target.Display, a.Display, ent);
+
+            if (_autoRunAlternate)
+            {
+                AddAlternateChanges(changes, ent, a.Target.Draw, a.Draw);
+                AddAlternateChanges(changes, ent, a.Target.Display, a.Display);
+            }
+            else if (UsesAlternateGroups(ent))
+                alternateIgnored++;
         }
+
+        // Rebuild: characters' own groups would now mean unrelated collisions; cleared, they use the collision under them
+        var characters = new HashSet<Entity>();
+        foreach (var (owner, array) in _autoCharacterGroups)
+        {
+            if (owner.Container == null)
+                continue;
+
+            int before = changes.Count;
+            AddChange(changes, array, new uint[array.Length], owner);
+            if (changes.Count > before)
+                characters.Add(owner);
+        }
+
+        _autoCharacterGroups = new();
 
         var lines = new List<string>();
 
@@ -1749,6 +1959,15 @@ public class DisplayGroupTool
         if (result.NoFloor > 0)
             lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_No_Floor"), result.NoFloor));
 
+        if (result.Borrowed > 0)
+            lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Borrowed"), result.Borrowed));
+
+        if (characters.Count > 0)
+            lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Characters"), characters.Count));
+
+        if (alternateIgnored > 0)
+            lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Alternate_Ignored"), alternateIgnored));
+
         lines.Add(changes.Any()
             ? string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Changes"), changes.Count, $"{(DateTime.UtcNow - _autoStarted).TotalSeconds:0.#}")
             : LOC.Get("MAP_DisplayGroups_Auto_Result_Unchanged"));
@@ -1757,6 +1976,73 @@ public class DisplayGroupTool
 
         if (changes.Any())
             View.ViewportActionManager.ExecuteAction(new DisplayGroupEditAction(changes, AfterGroupEdit));
+
+        WriteAutoAssignDiagnostics(result, characters);
+    }
+
+    // TEMPORARY diagnostics (Auto Assign player visibility): remove once confirmed in game.
+    /// <summary>
+    /// Writes each in-scope collision's groups after Auto Assign, and the characters cleared, to
+    /// Claude/Logs/dg_autoassign_diag.txt (found by walking up from the executable). A player collision whose draw
+    /// groups miss its display groups, or which shows none, is marked "!!".
+    /// </summary>
+    private static void WriteAutoAssignDiagnostics(DisplayGroupAutoAssign.Result result, HashSet<Entity> characters)
+    {
+        try
+        {
+            var dir = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
+            while (dir != null && !System.IO.Directory.Exists(System.IO.Path.Combine(dir.FullName, "Claude", "Logs")))
+                dir = dir.Parent;
+
+            if (dir == null)
+                return;
+
+            static string Hex(uint[] a) => a == null ? "-" : string.Join(" ", a.Select(w => w.ToString("X8")));
+            static bool Meets(uint[] a, uint[] b) => a != null && b != null && a.Zip(b).Any(z => (z.First & z.Second) != 0);
+
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"Auto Assign {DateTime.Now:yyyy-MM-dd HH:mm:ss}: samplers {result.Samplers}, groups {result.Groups}, merged {result.Merged}, no floor {result.NoFloor}, borrowed {result.Borrowed}, grouped {result.Grouped}, unseen {result.Unseen}");
+            sb.AppendLine();
+            sb.AppendLine("Collisions (player / floor, then new display and draw):");
+
+            // Map objects' groups as the game loads them by default, from the live arrays after the edit
+            var objects = result.Assignments.Where(a => !a.Target.IsCollision && a.Target.Owner is Entity)
+                .Select(a => (Entity)a.Target.Owner)
+                .Select(e => DisplayGroupFields.ApplyLoader(e, e.DrawGroups, null, DisplayGroupLoaderMode.Merged)?.draw ?? e.DrawGroups)
+                .ToList();
+
+            foreach (var a in result.Assignments.Where(a => a.Target.IsCollision))
+            {
+                if (a.Target.Owner is not Entity ent)
+                    continue;
+
+                var part = ent.WrappedObject;
+                var merged = DisplayGroupFields.ApplyLoader(ent, ent.DrawGroups, ent.DisplayGroups, DisplayGroupLoaderMode.Merged);
+                var replaced = DisplayGroupFields.ApplyLoader(ent, ent.DrawGroups, ent.DisplayGroups, DisplayGroupLoaderMode.Replaced);
+                var display = DisplayGroupFields.GroundMask(part, merged?.draw ?? ent.DrawGroups, merged?.display ?? ent.DisplayGroups);
+                var draw = merged?.draw ?? ent.DrawGroups;
+                int seen = objects.Count(o => Meets(o, display));
+
+                bool bad = a.Target.IsPlayerCollision && (DisplayGroupAutoAssign.IsZero(display) || !Meets(draw, display));
+                sb.AppendLine($"{(bad ? "!! " : "   ")}{a.Target.MapId} {a.Target.Name}: player {a.Target.IsPlayerCollision}, floor {a.Target.Floor != null}, " +
+                    $"useAlt {DisplayGroupFields.Get(part, "UseAltGroups") ?? "-"}, noMerge {DisplayGroupFields.Get(part, "NoAltGroupMerge") ?? "-"}, map objects drawn here {seen}/{objects.Count}");
+                sb.AppendLine($"      stored display {Hex(ent.DisplayGroups)} | alt {Hex(DisplayGroupFields.GetArray(part, "AltDisplayGroups"))} | mask {Hex(DisplayGroupFields.GetArray(part, "AltDisplayGroupsMask"))}");
+                sb.AppendLine($"      stored draw    {Hex(ent.DrawGroups)} | alt {Hex(DisplayGroupFields.GetArray(part, "AltDrawGroups"))} | mask {Hex(DisplayGroupFields.GetArray(part, "AltDrawGroupsMask"))}");
+                sb.AppendLine($"      loaded display {Hex(display)} (replaced {Hex(replaced?.display)})");
+                sb.AppendLine($"      loaded draw    {Hex(draw)} (replaced {Hex(replaced?.draw)})");
+            }
+
+            sb.AppendLine();
+            sb.AppendLine($"Characters whose own groups were cleared: {characters.Count}");
+            foreach (var c in characters)
+                sb.AppendLine($"   {c.Container?.Name} {c.Name}");
+
+            System.IO.File.WriteAllText(System.IO.Path.Combine(dir.FullName, "Claude", "Logs", "dg_autoassign_diag.txt"), sb.ToString());
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError<DisplayGroupTool>("Auto Assign diagnostics failed", e);
+        }
     }
 
     #endregion

@@ -265,8 +265,10 @@ public static class PropInfo_Part_ConnectCollision
         // A start for this connect's own target groups: what the picked collision shows of its map
         if (ReciprocalPick != null)
         {
-            var pickGroups = ReciprocalPick.DisplayGroups;
-            var own = connect.DisplayGroupStruct?.DispGroups;
+            // What the player sees standing on the picked collision: its own group (DisplayGroupStruct), or its
+            // DisplayGroups when that is empty. Written to the connect's Condition bit and DispGroups as one array.
+            var pickGroups = DisplayGroupFields.GroundMask(ReciprocalPick.WrappedObject, ReciprocalPick.DrawGroups, ReciprocalPick.DisplayGroups);
+            var own = DisplayGroupFields.StructGroups(connect);
             var usable = pickGroups != null && own != null && pickGroups.Any(w => w != 0);
             var copyReason = usable ? null : LOC.Get("MAP_ConnectCollision_Copy_Groups_None", ReciprocalPick.Name);
 

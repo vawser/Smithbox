@@ -24,6 +24,12 @@ public class DrawGroup
     public object Scope { get; set; }
 
     /// <summary>
+    /// On an object's groups: no groups means never drawn, instead of always drawn (ER's loader states other than the
+    /// default, where the game leaves zero groups as they are).
+    /// </summary>
+    public bool ZeroGroupsHidden { get; set; }
+
+    /// <summary>
     /// On a scene's display groups: other display groups for objects of a scope, such as a connect collision's groups
     /// for its target map (Display Groups tool, View From Connect). Null when nothing is overridden.
     /// </summary>
@@ -58,7 +64,7 @@ public class DrawGroup
 
         if (isAllZero)
         {
-            return true;
+            return !ZeroGroupsHidden;
         }
 
         return false;

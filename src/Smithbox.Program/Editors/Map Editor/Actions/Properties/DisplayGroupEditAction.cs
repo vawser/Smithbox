@@ -78,6 +78,9 @@ public class DisplayGroupEditAction : ViewportAction, IMapHistoryItem
             change.Target[i] = values[i];
         }
 
+        // An ER DisplayGroupStruct's groups are a combined copy (Condition bit + DispGroups): write it back
+        DisplayGroupFields.StoreStructGroups(change.Target);
+
         MapContainer.MarkEntityDirty(change.Owner);
     }
 }

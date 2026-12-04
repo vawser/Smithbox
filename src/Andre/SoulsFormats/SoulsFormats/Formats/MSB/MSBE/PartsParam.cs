@@ -888,7 +888,8 @@ namespace SoulsFormats
             public class DisplayGroupStruct
             {
                 /// <summary>
-                /// Unknown. The game reads it both as an int and as separate bytes 0, 1 and 2.
+                /// A group bit added to DispGroups when the game reads the struct as a mask; negative for none. On a collision,
+                /// its own group. The game also reads it as separate bytes 0, 1 and 2 elsewhere.
                 /// </summary>
                 public int Condition { get; set; }
 
@@ -912,6 +913,8 @@ namespace SoulsFormats
                 /// </summary>
                 public DisplayGroupStruct()
                 {
+                    // No group: the game reads Condition as a group bit only when it isn't negative, so 0 would be group 0
+                    Condition = -1;
                     DispGroups = new uint[8];
                 }
 

@@ -1888,6 +1888,12 @@ public class Entity : ISelectable, IDisposable
     [XmlIgnore] public uint[] RenderDisplayGroups { get; private set; }
 
     /// <summary>
+    /// Whether no groups in RenderDrawGroups means never drawn (the loader previews where the game doesn't turn zero
+    /// groups into all groups) rather than always drawn.
+    /// </summary>
+    [XmlIgnore] public bool RenderZeroGroupsHidden { get; private set; }
+
+    /// <summary>
     /// Re-resolves the render groups and hands them to the meshes, without the rest of UpdateRenderModel.
     /// </summary>
     public void RefreshRenderGroups()
@@ -1909,12 +1915,14 @@ public class Entity : ISelectable, IDisposable
 
         RenderDrawGroups = DrawGroups;
         RenderDisplayGroups = DisplayGroups;
+        RenderZeroGroupsHidden = false;
 
         if (DrawGroups != null && Owner is MapUniverse universe && universe.View?.DisplayGroupTool != null)
         {
             var (draw, display) = universe.View.DisplayGroupTool.ResolveRenderGroups(this);
             RenderDrawGroups = draw ?? DrawGroups;
             RenderDisplayGroups = display ?? DisplayGroups;
+            RenderZeroGroupsHidden = universe.View.DisplayGroupTool.ZeroGroupsHidden(this);
         }
     }
 
@@ -1961,17 +1969,12 @@ public class Entity : ISelectable, IDisposable
                     {
                         RenderGroupOwner = colNameEnt;
 
-                        // Get DrawGroups from CollisionName reference
-                        var colNamePropDraw = PropFinderUtil.FindProperty("DrawGroups", colNameEnt.WrappedObject);
-                        
-                        var colNamePropDisp = PropFinderUtil.FindProperty("DisplayGroups", colNameEnt.WrappedObject);
-                        colNamePropDisp ??= PropFinderUtil.FindProperty("DispGroups", colNameEnt.WrappedObject);
-
+                        // The collision's groups by role: in ER's layout a character is drawn in the DisplayGroups
+                        // of the collision it stands on, whatever its own arrays (Draw Groups (ER) Analysis §3.4)
                         var colNamePropColMask = PropFinderUtil.FindProperty("CollisionMask", colNameEnt.WrappedObject);
 
-                        DrawGroups = (uint[])PropFinderUtil.FindPropertyValue(colNamePropDraw, colNameEnt.WrappedObject);
-
-                        DisplayGroups = (uint[])PropFinderUtil.FindPropertyValue(colNamePropDisp, colNameEnt.WrappedObject);
+                        (DrawGroups, DisplayGroups) = StudioCore.Editors.MapEditor.DisplayGroupFields.GroupArrays(
+                            colNameEnt.WrappedObject, EntityHelper.IsPartCollision(colNameEnt.WrappedObject));
 
                         if (colNamePropColMask != null)
                         {
@@ -2005,6 +2008,14 @@ public class Entity : ISelectable, IDisposable
             // Found Drawgroups, but no CollisionName reference
             DrawGroups = (uint[])PropFinderUtil.FindPropertyValue(myDrawProp, WrappedObject);
             DisplayGroups = (uint[])PropFinderUtil.FindPropertyValue(myDispProp, WrappedObject);
+
+            // ER layout: a part is drawn in its DisplayGroups; a collision shows its DisplayGroupStruct groups (or its
+            // DisplayGroups when that is empty) while the player stands on it. DrawGroups only keeps characters active.
+            if (DisplayGroups != null && StudioCore.Editors.MapEditor.DisplayGroupFields.GroupsInDisplayArray(WrappedObject))
+            {
+                (DrawGroups, DisplayGroups) = StudioCore.Editors.MapEditor.DisplayGroupFields.GroupArrays(
+                    WrappedObject, EntityHelper.IsPartCollision(WrappedObject));
+            }
 
             if (myColMaskProp != null)
             {
@@ -2199,6 +2210,7 @@ public class Entity : ISelectable, IDisposable
         {
             proxy.DrawGroups.AlwaysVisible = false;
             proxy.DrawGroups.RenderGroups = RenderDrawGroups ?? DrawGroups;
+            proxy.DrawGroups.ZeroGroupsHidden = RenderZeroGroupsHidden;
             proxy.DrawGroups.Scope = Container;
         }
     }

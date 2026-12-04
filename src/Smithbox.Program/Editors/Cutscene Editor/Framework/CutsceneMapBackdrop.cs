@@ -219,10 +219,8 @@ public class CutsceneMapBackdrop
     /// <summary>A part's draw and display groups, as the game loads them (alternate groups merged in where it has them)</summary>
     private static (uint[]? Draw, uint[]? Display) GroupsOf(object part)
     {
-        var draw = DisplayGroupFields.GetArray(part, "DrawGroups");
-
-        // DisplayGroups before DispGroups: in SDT/ER/NR "DispGroups" also names an unrelated nested struct's array
-        var display = DisplayGroupFields.GetArray(part, "DisplayGroups") ?? DisplayGroupFields.GetArray(part, "DispGroups");
+        // By role: an ER-layout map object's own groups are its DisplayGroups (DisplayGroupFields.GroupsInDisplayArray)
+        var (draw, display) = DisplayGroupFields.GroupArrays(part, EntityHelper.IsPartCollision(part));
 
         var resolved = DisplayGroupFields.ApplyLoader(part, EntityHelper.IsPartCollision(part), draw, display, LoaderMode);
         return resolved is { } r ? (r.draw, r.display) : (draw, display);
@@ -294,8 +292,10 @@ public class CutsceneMapBackdrop
                 Tree = new FirstPersonTriangleTree(FirstPersonCollisionReader.Place(local, world))
             });
 
-            if (GroupsOf(part).Display is { } groups)
-                display[part.Name] = groups;
+            // What is shown while standing on it: in ER's layout its own group (DisplayGroupStruct), else its DisplayGroups
+            var (draw, shown) = GroupsOf(part);
+            if (DisplayGroupFields.GroundMask(part, draw, shown) is { } groups)
+                display[part.Name] = (uint[])groups.Clone();
         }
 
         return set;

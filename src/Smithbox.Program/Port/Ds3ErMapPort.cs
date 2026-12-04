@@ -643,7 +643,7 @@ public sealed class Ds3ErMapPort : MapPort
             }
             else if (prop.GetValue(part) is MSBE.Part.DisplayGroupStruct displayGroup)
             {
-                displayGroup.Condition = 0;
+                displayGroup.Condition = -1; // none: 0 would be group 0
                 if (displayGroup.DispGroups != null) Array.Clear(displayGroup.DispGroups);
             }
         }

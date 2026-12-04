@@ -179,12 +179,14 @@ public class PropertiesActionTool
 
     public void ClearDisplayGroups()
     {
-        ClearGroupArrays(sel => sel.DisplayGroups);
+        // The stored fields by name: in ER's layout the entity's arrays are roles (DisplayGroupFields.GroupArrays), and a
+        // collision's display role is a copy of its DisplayGroupStruct
+        ClearGroupArrays(sel => DisplayGroupFields.FieldArray((sel.RenderGroupOwner ?? sel).WrappedObject, true) ?? sel.DisplayGroups);
     }
 
     public void ClearDrawGroups()
     {
-        ClearGroupArrays(sel => sel.DrawGroups);
+        ClearGroupArrays(sel => DisplayGroupFields.FieldArray((sel.RenderGroupOwner ?? sel).WrappedObject, false) ?? sel.DrawGroups);
     }
 
     public void ClearCollisionMasks()

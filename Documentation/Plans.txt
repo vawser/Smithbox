@@ -16,8 +16,6 @@
 - Variant tool: add support for Objects
 - Character Port: support porting characters
 
-- Assign Display Groups doesn't work correctly: player is hidden (display/draw groups not handled together?)
-
 #----------------------------------------------------
 # Model Editor TODO
 #----------------------------------------------------
@@ -25,10 +23,6 @@
     - Combo-box selector: Model Editor (current), Model Designer (BSP-style editor, like COD4)
 - GXItem support
 - Character Scale: add support for DES, DS1R
-
-- Bugs:
-    - Creating new collision for assets seems to cause crash
-    - Need to verify the non-compressed physics types are being built properly, very likely cause of the crashing
 
 #----------------------------------------------------
 # Param Editor TODO

@@ -36,6 +36,13 @@ public sealed class DisplayGroupAutoSettings
 
     /// <summary>Map objects farther than this from every sample point aren't seen; 0 for no limit.</summary>
     public float MaxDistance;
+
+    /// <summary>
+    /// ER, NR, DB_NT, DB: work on the groups as the game loads them by default (alternate groups merged in), and
+    /// write the result to the alternate groups and masks too, so every loader state ends with the same groups.
+    /// Read and written by the tool; the computation itself doesn't use it.
+    /// </summary>
+    public bool AlternateGroups = true;
 }
 
 /// <summary>
@@ -78,6 +85,9 @@ public static class DisplayGroupAutoAssign
         public Vector3 Max;
 
         public bool IsCollision;
+
+        /// <summary>A collision the player stands on (its hit filter is the player's), sampled or not.</summary>
+        public bool IsPlayerCollision;
 
         /// <summary>Its groups may be changed (it is in the chosen maps).</summary>
         public bool InScope;
@@ -138,6 +148,12 @@ public static class DisplayGroupAutoAssign
 
         /// <summary>Fill: new collisions given display groups.</summary>
         public int NewCollisions;
+
+        /// <summary>
+        /// Player collisions with no sample points (no floor, or no collision data) given the groups of the nearest
+        /// collision that has them: the player standing on one must still show groups, and be drawn in them.
+        /// </summary>
+        public int Borrowed;
     }
 
     /// <summary>
@@ -290,6 +306,25 @@ public static class DisplayGroupAutoAssign
         return spread;
     }
 
+    /// <summary>The sampler whose box is nearest the target's, or -1 when there are none.</summary>
+    private static int NearestSampler(List<Target> targets, List<int> samplers, Target target)
+    {
+        int best = -1;
+        float bestGap = float.MaxValue;
+
+        for (var s = 0; s < samplers.Count; s++)
+        {
+            var gap = BoxDistance(target, targets[samplers[s]]);
+            if (gap < bestGap)
+            {
+                bestGap = gap;
+                best = s;
+            }
+        }
+
+        return best;
+    }
+
     /// <summary>A seed from a name that is the same in every run (string.GetHashCode is randomised per process).</summary>
     private static int StableSeed(string name, int fallback)
     {
@@ -358,10 +393,21 @@ public static class DisplayGroupAutoAssign
             {
                 display = new uint[words];
 
+                // Its own group; a player collision with no sample points borrows the nearest sampled collision's
+                int k = -1;
                 if (samplerOf.TryGetValue(t, out var s))
+                    k = clusterOf[s];
+                else if (target.IsPlayerCollision && (s = NearestSampler(targets, samplers, target)) >= 0)
                 {
-                    SetBit(display, bitOrder[clusterOf[s]]);
-                    SetBit(draw, bitOrder[clusterOf[s]]);
+                    k = clusterOf[s];
+                    result.Borrowed++;
+                }
+
+                // The player is drawn in the groups of the collision under them: those must include what it shows
+                if (k >= 0)
+                {
+                    SetBit(display, bitOrder[k]);
+                    SetBit(draw, bitOrder[k]);
                 }
             }
 
@@ -546,7 +592,23 @@ public static class DisplayGroupAutoAssign
             if (!target.InScope)
                 continue;
 
-            bool newCollision = target.IsCollision && target.Display != null && IsZero(target.DisplayCopy) && samplerOf.ContainsKey(t);
+            // The sampler whose groups a new collision shows: its own, or for a player collision with no sample
+            // points, the nearest one's (the player standing on it must still show groups)
+            int showsOf = -1;
+            if (target.IsCollision && target.Display != null && IsZero(target.DisplayCopy))
+            {
+                if (samplerOf.TryGetValue(t, out var own))
+                    showsOf = own;
+                else if (target.IsPlayerCollision && (showsOf = NearestSampler(targets, samplers, target)) >= 0)
+                {
+                    if (IsZero(shows[showsOf]))
+                        showsOf = -1;
+                    else
+                        result.Borrowed++;
+                }
+            }
+
+            bool newCollision = showsOf >= 0;
             bool ungrouped = IsZero(target.DrawCopy);
 
             if (!ungrouped && !newCollision)
@@ -575,7 +637,7 @@ public static class DisplayGroupAutoAssign
 
             if (newCollision)
             {
-                display = (uint[])shows[samplerOf[t]].Clone();
+                display = (uint[])shows[showsOf].Clone();
 
                 // A collision draws in the groups it shows
                 draw ??= (uint[])target.DrawCopy.Clone();
