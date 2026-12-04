@@ -59,7 +59,7 @@ mistake in it (a syntax error) is not saved: the Script window shows the problem
 - **Global Search**: find text or a number in every Lua script, including your unsaved edits.
 - **Battle Simulation**: pick the enemy and its target, set the situation, see each act's chance, and play acts or
   the whole goal in the viewport. **Interrupts** lets you trigger the enemy's reactions to things like being attacked.
-- **First Person Mode**: become the target and fight the enemy yourself on flat ground, to see how it reacts.
+- **First Person**: become the target and fight the enemy yourself on flat ground, to see how it reacts.
 - **Viewport Filters**: choose which effects, bullet lines and characters the viewport shows.
 
 ## Shortcuts

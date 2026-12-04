@@ -69,7 +69,7 @@ the game files.
   both, in the selected event, the selected file or **Every file**.
 - **Mass Edit**: replace a value in many instructions at once, for example to move a block of flags. **Preview**
   lists every change first; **Apply** makes them as one undo step.
-- **Called By**: list the events that start the selected event.
+- **Used By**: list the events that start the selected event.
 - **Palette**: every instruction the game has, by group, to insert into an event.
 - **Templates**: ready-made event patterns taken from the game, with fields to fill in. You can save your own from a
   selection or a whole event.
@@ -99,7 +99,7 @@ These work in the Script window.
 ## Tips
 
 - A new event does nothing until something starts it. Use an Initialize Event instruction in another event (or check
-  **Called By** to see how existing events are started).
+  **Used By** to see how existing events are started).
 - Some edits are refused if they would break the event's jumps, for example deleting the label a jump goes to. The log
   says why.
 - Values shown as yellow pills come from the event that starts this one. To change them, edit the starting

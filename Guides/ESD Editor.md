@@ -65,7 +65,7 @@ Comments you add to blocks are your own notes. They are kept with the project, n
 
 - **Search**: find every use of a value, such as an event flag or a param row, in this script or in **Every file**.
   **Search EMEVD Too** looks for the same flag in the event scripts.
-- **Called By**: list the places in this file that call the selected machine.
+- **Used By**: list the places in this file that call the selected machine.
 - **Palette**: commands, functions, operators and values to drag into the States window.
 - **Merge**: bring another mod's talk, character and menu changes into your project without losing yours. Also under
   **File** > **Merge from File...**.

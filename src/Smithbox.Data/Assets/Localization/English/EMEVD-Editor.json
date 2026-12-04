@@ -8,7 +8,7 @@
     { "Key": "EMEVD_Window_Properties", "Text": "Properties" },
     { "Key": "EMEVD_Window_Tools", "Text": "Tools" },
     { "Key": "EMEVD_View_Toggle_Tools", "Text": "Tools Window" },
-    { "Key": "EMEVD_View_Toggle_Tools_TT", "Text": "Show the Tools window: Search, Called By, Palette and Problems." },
+    { "Key": "EMEVD_View_Toggle_Tools_TT", "Text": "Show the Tools window: Search, Used By, Palette and Problems." },
 
     { "Key": "EMEVD_Event_Menu", "Text": "Event" },
     { "Key": "EMEVD_Event_New", "Text": "New Event" },
@@ -20,7 +20,7 @@
     { "Key": "EMEVD_Event_Change_Id", "Text": "Change Event ID" },
     { "Key": "EMEVD_Event_Change_Id_TT", "Text": "Renumber the selected event and, optionally, the Initialize Event calls in the same file that start it." },
     { "Key": "EMEVD_Event_Change_Id_Hint", "Text": "Renumber event {0} in {1}." },
-    { "Key": "EMEVD_Event_Change_Id_Common", "Text": "This is a common file: other files can also start this event, and their calls aren't changed. Use Called By to find them." },
+    { "Key": "EMEVD_Event_Change_Id_Common", "Text": "This is a common file: other files can also start this event, and their calls aren't changed. Use the Used By tool to find them." },
     { "Key": "EMEVD_Event_Delete", "Text": "Delete Event" },
     { "Key": "EMEVD_Event_Delete_TT", "Text": "Remove the selected event (Ctrl+Z restores it). Calls to it are left as they are and reported in the log." },
     { "Key": "EMEVD_Event_Deleted_Called", "Text": "EMEVD Editor: deleted event {0}. {1} Initialize Event calls in this file still start it." },
@@ -51,7 +51,7 @@
     { "Key": "EMEVD_Scan_Hit_Event", "Text": "{0}: event {1}" },
     { "Key": "EMEVD_Scan_Hit_TT", "Text": "Click to go there. Press Backspace in the Script window to return." },
 
-    { "Key": "EMEVD_CalledByTool_Header", "Text": "Called By" },
+    { "Key": "EMEVD_CalledByTool_Header", "Text": "Used By" },
     { "Key": "EMEVD_CalledByTool_Hint", "Text": "The Initialize Event calls that start the selected event. The game looks for the event in the calling file first, then common_func, then common. So a map event can only be started from its own file, and a common event from any file." },
     { "Key": "EMEVD_CalledByTool_No_Event", "Text": "Select an event." },
     { "Key": "EMEVD_CalledByTool_Event_Header", "Text": "Event" },

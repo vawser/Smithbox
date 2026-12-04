@@ -33,7 +33,7 @@ This replaces a texture with your own image.
 4. Check the result in the **Viewer**.
 5. Press **Ctrl+S** (or **File** > **Save**).
 
-The options under **Texture Import** in the **Tools** window (format, mip maps, size) apply to every import. The
+The options under **Import** in the **Tools** window (format, mip maps, size) apply to every import. The
 defaults keep the replaced texture's format and size, which is what the game expects.
 
 ## Saving
@@ -44,10 +44,10 @@ You don't need **Copy to Project** to edit a file: saving always writes edited f
 
 ## Useful tools
 In the **Tools** window:
-- **Texture Import**: replace the selected texture, add new textures, or replace every texture that has a matching
+- **Import**: replace the selected texture, add new textures, or replace every texture that has a matching
   image in a folder. For menu sheets, also replace single icons (**Replace Selected Cells**) or add new ones
   (**Insert Images as New Cells**) without touching the rest of the sheet.
-- **Data Export**: export the texture you are viewing. Choose the file type (DDS, PNG and others) and the output
+- **Export**: export the texture you are viewing. Choose the file type (DDS, PNG and others) and the output
   folder here; the type also applies to the right-click export actions.
 - **Scaleform Configuration**, **Scaleform Reloader** and **Item Icon Injector**: tools for the menu screens, shown
   only when the game has them.

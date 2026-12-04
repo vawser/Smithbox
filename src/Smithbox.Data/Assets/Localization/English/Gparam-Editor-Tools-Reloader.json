@@ -1,6 +1,6 @@
 {
   "Entries": [
-    { "Key": "GPARAM_Reloader_Header", "Text": "Gparam Reloader" },
+    { "Key": "GPARAM_Reloader_Header", "Text": "Reloader" },
     { "Key": "GPARAM_Reloader_Game_Not_Supported", "Text": "The Gparam Reloader isn't available for this game." },
     { "Key": "GPARAM_Reloader_Hint", "Text": "Replace a GPARAM in the running game with the editor's copy, so lighting and post-process edits show without a restart. The game must be running." },
 

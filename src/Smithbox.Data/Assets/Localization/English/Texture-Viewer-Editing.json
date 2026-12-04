@@ -10,7 +10,7 @@
     },
     {
       "Key": "TEXVIEW_TexImport_Header",
-      "Text": "Texture Import"
+      "Text": "Import"
     },
     {
       "Key": "TEXVIEW_TexImport_Hint",
@@ -198,7 +198,7 @@
     },
     {
       "Key": "TEXVIEW_TextureList_Context_Action_Replace_TT",
-      "Text": "Replace this texture's image with an image file, using the Texture Import options."
+      "Text": "Replace this texture's image with an image file, using the Import tool's options."
     },
     {
       "Key": "TEXVIEW_TextureList_Context_Action_Duplicate",

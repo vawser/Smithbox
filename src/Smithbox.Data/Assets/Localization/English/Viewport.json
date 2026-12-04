@@ -2330,7 +2330,7 @@
     },
     {
       "Key": "VIEWPORT_Rendering_Gparam_Source_TT",
-      "Text": "The Graphics Param Editor lights its map with the GPARAM selected in its file list, including unsaved edits. Pick the map in the Viewport Preview section. The weather and time of day are the Map Editor's, so both editors light a map the same way."
+      "Text": "The Graphics Param Editor lights its map with the GPARAM selected in its file list, including unsaved edits. Pick the map in the Gparam Editor's Preview tool. The weather and time of day are the Map Editor's, so both editors light a map the same way."
     },
     {
       "Key": "VIEWPORT_Rendering_Gparam_File",

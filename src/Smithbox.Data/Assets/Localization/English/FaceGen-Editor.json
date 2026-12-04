@@ -150,7 +150,7 @@
     { "Key": "FACEGEN_Action_Randomise", "Text": "Randomise face {0}" },
     { "Key": "FACEGEN_Action_Randomise_Rows", "Text": "Randomise {0} faces" },
 
-    { "Key": "FACEGEN_Tool_Face_Check", "Text": "Face Check" },
+    { "Key": "FACEGEN_Tool_Face_Check", "Text": "Problems" },
     { "Key": "FACEGEN_Check_Hint", "Text": "Check the project's faces, and the characters that wear them, for problems that stop the game showing them as intended." },
     { "Key": "FACEGEN_Check_Run", "Text": "Check Faces" },
     { "Key": "FACEGEN_Check_Clean", "Text": "Nothing found." },

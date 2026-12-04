@@ -14,7 +14,7 @@
     },
     {
       "Key": "PARAM_Tools_ItemGib_Header",
-      "Text": "Item Gib"
+      "Text": "Give Item"
     },
     {
       "Key": "PARAM_Tools_ItemGib_Hint",
@@ -198,7 +198,7 @@
     },
     {
       "Key": "PARAM_Tools_SpEffectGib_Header",
-      "Text": "SpEffect Gib"
+      "Text": "Apply SpEffect"
     },
     {
       "Key": "PARAM_Tools_SpEffectGib_Hint",
@@ -262,7 +262,7 @@
     },
     {
       "Key": "PARAM_Tools_Reloader_Header",
-      "Text": "Param Reloader"
+      "Text": "Reloader"
     },
     {
       "Key": "PARAM_Tools_Reloader_Hint",

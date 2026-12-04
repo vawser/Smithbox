@@ -26,7 +26,7 @@ Click **Time Act Editor** in the Animation group of the editor rail. If it isn't
   end. Drag a bar to move it, or drag its ends to change when it starts or stops. Right-click for copy, duplicate,
   delete and paste. **Add Event** adds a new one at the playhead.
 - **Viewport**: the character playing the animation. Attack hit areas, effects and the path the character travels
-  can be shown here (see **Time Act Filters** below). For camera controls, see
+  can be shown here (see **Filters** below). For camera controls, see
   [Viewport camera](Map%20Editor.md#viewport-camera) in the Map Editor guide; the controls are the same.
 - **Time Act Event Properties**: the values of what you selected: the time act, the animation, or an event. For an
   event, this includes its **Start Time** and **End Time** and its own settings (for example which attack or which
@@ -41,7 +41,7 @@ The bar at the top of **Time Act Events** controls playback:
 - **-** and **+** zoom the timeline. Ctrl+scroll over the timeline also zooms.
 
 Some events change how the preview plays, as they would in game (for example an event that slows the animation
-down). You can turn each of these off in the **Time Act Simulation** tool.
+down). You can turn each of these off in the **Simulation** tool.
 
 ## Your first edit
 This makes an attack hit a few frames later.
@@ -63,7 +63,7 @@ In Elden Ring, **File** > **Save KRAK as Deflate** saves faster, at the cost of 
 
 ## Useful tools
 In the **Tools** window:
-- **Time Act Filters**: what the editor shows and plays, such as **Show Attack and Bullet Capsules**, **Display
+- **Filters**: what the editor shows and plays, such as **Show Attack and Bullet Capsules**, **Display
   Effects**, **Play Event Sounds**, **Apply Root Motion** and **Vanilla Markers** (colours what differs from the game).
 - **Edit History**: every edit you made, oldest first. Click one to go back to it. Also under **Edit** > **History**.
 - **Local Search** and **Global Search**: find animations and events in the open source, or in every source.
@@ -71,7 +71,7 @@ In the **Tools** window:
 - **Merge**: bring another mod's time act changes into your project without losing yours. Also under **File** >
   **Merge from File...**.
 - **Combo Builder**: play several animations one after another, to see what a combo looks like.
-- **Time Act Simulation**: turn the in-game effects of events on the preview on and off.
+- **Simulation**: turn the in-game effects of events on the preview on and off.
 
 ## Shortcuts
 With the mouse over the timeline:

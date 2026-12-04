@@ -85,7 +85,7 @@
     { "Key": "TEXT_Coverage_Missing_Header", "Text": "Missing or empty:" },
     { "Key": "TEXT_Coverage_Identical_Header", "Text": "Same as the source:" },
 
-    { "Key": "TEXT_Tools_Undo_History", "Text": "Undo History" },
+    { "Key": "TEXT_Tools_Undo_History", "Text": "Edit History" },
     { "Key": "TEXT_History_Empty", "Text": "Nothing to undo or redo yet." },
     { "Key": "TEXT_History_Hint", "Text": "Click a step to undo (or redo) everything up to and including it. Undo covers every file in this view." },
     { "Key": "TEXT_History_Undo_Header", "Text": "Undo ({0})" },

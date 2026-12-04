@@ -542,7 +542,7 @@
     },
     {
       "Key": "KEY_LuaEditor_FirstPerson_Roll_TT",
-      "Text": "While walking as the target in the Lua Editor's First Person Mode, roll in the direction you're moving. The AI sees the roll as the First Person Mode tool sets it."
+      "Text": "While walking as the target in the Lua Editor's First Person Mode, roll in the direction you're moving. The AI sees the roll as the First Person tool sets it."
     },
     {
       "Key": "KEY_LuaEditor_FirstPerson_Estus",
@@ -550,7 +550,7 @@
     },
     {
       "Key": "KEY_LuaEditor_FirstPerson_Estus_TT",
-      "Text": "While walking as the target in the Lua Editor's First Person Mode, drink an estus flask. The AI sees it as the First Person Mode tool sets it (UseItem by default)."
+      "Text": "While walking as the target in the Lua Editor's First Person Mode, drink an estus flask. The AI sees it as the First Person tool sets it (UseItem by default)."
     },
     {
       "Key": "KEY_MapEditor_Rotate_X_Axis",

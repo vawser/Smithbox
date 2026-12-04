@@ -41,7 +41,14 @@ public class FileToolView
     {
         Sections.Begin();
 
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Files"));
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
+
+        if (ToolSections.Header($"{LOC.Get("FILE_Tools_Binder_Search_Header")}##binderSearch"))
+        {
+            BinderSearchTool.Display();
+        }
+
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
         if (ToolSections.Header($"{LOC.Get("FILE_Tools_File_Unpacker_Header")}##fileUnpacker"))
         {
@@ -51,11 +58,6 @@ public class FileToolView
         if (ToolSections.Header($"{LOC.Get("FILE_Tools_File_Exporter_Header")}##fileExporter"))
         {
             ExtractTool.Display();
-        }
-
-        if (ToolSections.Header($"{LOC.Get("FILE_Tools_Binder_Search_Header")}##binderSearch"))
-        {
-            BinderSearchTool.Display();
         }
 
         Sections.End();

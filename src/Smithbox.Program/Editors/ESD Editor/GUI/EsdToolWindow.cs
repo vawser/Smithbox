@@ -4,7 +4,7 @@ using StudioCore.Editors.Common;
 namespace StudioCore.Editors.EsdEditor;
 
 /// <summary>
-/// The ESD Editor's Tools window: Search, Called By, Palette and Event Flags (see Claude/Documentation/UI.md (Tools window conventions))
+/// The ESD Editor's Tools window: Search, Used By, Palette, Merge and Event Flags (see Claude/Documentation/UI.md (Tools window conventions))
 /// </summary>
 public class EsdToolWindow
 {
@@ -42,26 +42,26 @@ public class EsdToolWindow
         // Browse
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Browse"));
 
-        // Called By
+        // Used By
         CalledByTool.OnToolWindow();
 
-        // Editing
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Editing"));
+        // Authoring
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
 
         // Palette
         PaletteTool.OnToolWindow();
-
-        // Game Memory
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));
-
-        // Event Flags
-        EventFlagTool.OnToolWindow();
 
         // Data
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
         // Merge (Claude/Documentation/ESD Merge Plan.md §8)
         MergeTool.OnToolWindow();
+
+        // Game Memory
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));
+
+        // Event Flags
+        EventFlagTool.OnToolWindow();
 
         Sections.End();
     }

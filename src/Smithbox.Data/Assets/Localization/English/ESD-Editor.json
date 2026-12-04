@@ -335,7 +335,7 @@
     { "Key": "ESD_SearchTool_Done", "Text": "{0} uses in {1} files." },
     { "Key": "ESD_SearchTool_Hit_Call", "Text": "call to this machine" },
     { "Key": "ESD_SearchTool_Hit_Test", "Text": "in a test" },
-    { "Key": "ESD_CalledByTool_Header", "Text": "Called By" },
+    { "Key": "ESD_CalledByTool_Header", "Text": "Used By" },
     { "Key": "ESD_CalledByTool_Hint", "Text": "Every call block in this file that starts the selected machine. Calls never cross files, so this is the full list." },
     { "Key": "ESD_CalledByTool_Callers_Header", "Text": "Calls to {0}: {1}" },
     { "Key": "ESD_CalledByTool_Callers_Header_TT", "Text": "The machine and state each call block is in. Click to select it." },

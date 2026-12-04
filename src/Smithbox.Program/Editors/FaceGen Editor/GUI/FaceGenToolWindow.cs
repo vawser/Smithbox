@@ -6,8 +6,8 @@ namespace StudioCore.Editors.FaceGenEditor;
 
 /// <summary>
 /// The FaceGen Editor's Tools window (see Claude/Documentation/UI.md (Tools window conventions)):
-/// General → Viewport Filters; Editing → Randomise; Validation → Face Check; Preview → Character Preview,
-/// Animation Browser.
+/// General → Viewport Filters; Authoring → Randomise; Preview → Character Preview, Animation Browser;
+/// Data → Face Library; Validation → Problems.
 /// </summary>
 public class FaceGenToolWindow
 {
@@ -38,26 +38,11 @@ public class FaceGenToolWindow
         if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_ViewportFilters)
             ViewportFiltersTool.OnToolWindow();
 
-        // Editing
+        // Authoring
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
+
         if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_Randomise)
-        {
-            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Editing"));
             RandomiseTool.OnToolWindow();
-        }
-
-        // Data Transfer
-        if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_FaceLibrary)
-        {
-            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data_Transfer"));
-            LibraryTool.OnToolWindow();
-        }
-
-        // Validation
-        if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_FaceCheck)
-        {
-            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
-            CheckTool.OnToolWindow();
-        }
 
         // Preview
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
@@ -67,6 +52,18 @@ public class FaceGenToolWindow
 
         if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_AnimationBrowser)
             View.AnimationTool.OnToolWindow();
+
+        // Data
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
+
+        if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_FaceLibrary)
+            LibraryTool.OnToolWindow();
+
+        // Validation
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
+
+        if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_FaceCheck)
+            CheckTool.OnToolWindow();
 
         Sections.End();
     }

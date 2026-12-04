@@ -63,7 +63,23 @@ public class MapToolWindow
 
         ActionSection("MAP_ToolWindow_Low_Detail", "mapLowDetailSection", View.LowDetailVisibilityAction.OnToolWindow);
 
+        ActionSection("MAP_ToolWindow_Editor_Visibility", "mapEditorVisibilitySection", View.EditorVisibilityAction.OnToolWindow);
+
+        ActionSection("MAP_DisplayGroups_Header", "mapDisplayGroupsSection", View.DisplayGroupTool.OnToolWindow);
+
         ActionSection(View.SessionPreviewTool.CanUse, "MAP_ToolWindow_Session_Preview", "mapSessionPreviewSection", View.SessionPreviewTool.OnToolWindow);
+
+        //*****************************
+        // Search & Edit
+        //*****************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
+
+        // Each draws its own header and section
+        View.LocalSearchTool.OnToolWindow();
+
+        View.GlobalSearchTool.OnToolWindow();
+
+        View.MassEditTool.OnToolWindow();
 
         //*****************************
         // Authoring
@@ -163,28 +179,9 @@ public class MapToolWindow
             }
         }
 
-        //*****************************
-        // Preview
-        //*****************************
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
+        ActionSection(View.ConnectionsTool.CanUse(), "MAP_Connections_Header", "mapConnectionsSection", View.ConnectionsTool.OnToolWindow);
 
-        if (ToolSections.Header($"{LOC.Get("MAP_AnimationBrowser_Header")}##animationBrowserHeader"))
-        {
-            View.MapAnimationTool.OnToolWindow();
-        }
-
-        if (ToolSections.Header($"{LOC.Get("MAP_ModelBrowser_Header")}##modelBrowserHeader"))
-        {
-            View.ModelBrowserTool.OnToolWindow();
-        }
-
-        if (View.FirstPersonTool.CanUse())
-        {
-            if (ToolSections.Header($"{LOC.Get("MAP_FirstPerson_Header")}##firstPersonToolHeader"))
-            {
-                View.FirstPersonTool.OnToolWindow();
-            }
-        }
+        ActionSection("MAP_ToolWindow_Property_Actions", "mapPropertyActionsSection", PropertiesActionTool.Display);
 
         //*****************************
         // Creation
@@ -213,14 +210,6 @@ public class MapToolWindow
         ActionSection("MAP_ToolWindow_Scramble", "mapScrambleSection", View.ScrambleAction.OnToolWindow);
         ActionSection("MAP_ToolWindow_Reset_Transform", "mapResetTransformSection", PropertiesActionTool.DisplayResetTransform);
 
-        ActionSection("MAP_ToolWindow_Editor_Visibility", "mapEditorVisibilitySection", View.EditorVisibilityAction.OnToolWindow);
-
-        ActionSection("MAP_DisplayGroups_Header", "mapDisplayGroupsSection", View.DisplayGroupTool.OnToolWindow);
-
-        ActionSection(View.ConnectionsTool.CanUse(), "MAP_Connections_Header", "mapConnectionsSection", View.ConnectionsTool.OnToolWindow);
-
-        ActionSection("MAP_ToolWindow_Property_Actions", "mapPropertyActionsSection", PropertiesActionTool.Display);
-
         //*****************************
         // Selection
         //*****************************
@@ -232,16 +221,33 @@ public class MapToolWindow
         View.SelectionGroupsTool.OnToolWindow();
 
         //*****************************
-        // Search & Edit
+        // Preview
         //*****************************
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
 
-        // Each draws its own header and section
-        View.LocalSearchTool.OnToolWindow();
+        if (ToolSections.Header($"{LOC.Get("MAP_AnimationBrowser_Header")}##animationBrowserHeader"))
+        {
+            View.MapAnimationTool.OnToolWindow();
+        }
 
-        View.GlobalSearchTool.OnToolWindow();
+        if (ToolSections.Header($"{LOC.Get("MAP_ModelBrowser_Header")}##modelBrowserHeader"))
+        {
+            View.ModelBrowserTool.OnToolWindow();
+        }
 
-        View.MassEditTool.OnToolWindow();
+        if (View.FirstPersonTool.CanUse())
+        {
+            if (ToolSections.Header($"{LOC.Get("MAP_FirstPerson_Header")}##firstPersonToolHeader"))
+            {
+                View.FirstPersonTool.OnToolWindow();
+            }
+        }
+
+        // A viewport overlay, so it is listed with the previews rather than the checks
+        if (ToolSections.Header($"{LOC.Get("MAP_AI_Visualization_Header")}##aiVisToolHeader"))
+        {
+            View.EnemyAIVisualizationTool.OnToolWindow();
+        }
 
         //*****************************
         // Data
@@ -281,11 +287,6 @@ public class MapToolWindow
 
         ActionSection(!(View.Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S),
             "MAP_ToolWindow_Entity_Ids", "mapEntityIdsSection", View.EntityIdentifierTool.OnToolWindow);
-
-        if (ToolSections.Header($"{LOC.Get("MAP_AI_Visualization_Header")}##aiVisToolHeader"))
-        {
-            View.EnemyAIVisualizationTool.OnToolWindow();
-        }
 
         //if (View.IrradianceVolumeBank.CanUse())
         //{

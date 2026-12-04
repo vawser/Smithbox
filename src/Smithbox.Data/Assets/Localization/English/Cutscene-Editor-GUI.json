@@ -23,7 +23,7 @@
     { "Key": "CUTSCENE_Properties_Chara_Init", "Text": "CharaInitParam" },
     { "Key": "CUTSCENE_Properties_Player", "Text": "The player (dressed by the Character Preview)" },
     { "Key": "CUTSCENE_Properties_No_Map_Part", "Text": "None found (no masks applied)" },
-    { "Key": "CUTSCENE_FiltersTool_Header", "Text": "Cutscene Filters" },
+    { "Key": "CUTSCENE_FiltersTool_Header", "Text": "Filters" },
     { "Key": "CUTSCENE_FiltersTool_Hint", "Text": "What the cut shows in the viewport, and what it plays during playback." },
     { "Key": "CUTSCENE_FiltersTool_Scene_Header", "Text": "Scene" },
     { "Key": "CUTSCENE_FiltersTool_Scene_Header_TT", "Text": "What is loaded into the viewport: the map behind the cut, and the actors' models." },

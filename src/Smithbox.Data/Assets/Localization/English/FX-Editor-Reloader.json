@@ -1,6 +1,6 @@
 {
   "Entries": [
-    { "Key": "FX_Reloader_Header", "Text": "FX Reloader" },
+    { "Key": "FX_Reloader_Header", "Text": "Reloader" },
     { "Key": "FX_Reloader_Game_Not_Supported", "Text": "The FX Reloader works with Dark Souls III, Sekiro, Elden Ring, Armored Core VI and Elden Ring Nightreign." },
     { "Key": "FX_Reloader_Hint", "Text": "Connect to the running game to reload the selected effect from this editor's copy and list the effects the game has loaded. The game must run offline with EAC disabled." },
     { "Key": "FX_Reloader_Offsets_Read_Failed", "Text": "Couldn't read the FX Reloader offsets file {0}." },

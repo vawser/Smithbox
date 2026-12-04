@@ -3,7 +3,7 @@
 The Param Editor lets you change the numbers behind almost everything in the game: weapon stats, armor, spells,
 enemy health and attacks, item drops, shop stock and much more.
 
-**Games:** All supported games. The **Param Upgrader** works for Elden Ring, Armored Core VI and Elden Ring:
+**Games:** All supported games. The **Upgrader** works for Elden Ring, Armored Core VI and Elden Ring:
 Nightreign only.
 
 ## What params are
@@ -120,11 +120,11 @@ All of these are in the **Tools** window.
   anything. Its **Command Palette** tab takes short commands, for example
   `param EquipParamWeapon: name Dagger.*: weight: * 2;` doubles the weight of every weapon whose name starts with
   "Dagger". **Preview** shows what would change first, and a mass edit can be undone like any other edit.
-- **Data Finders**: search every param at once for a field name, a value, a row name or a row ID.
-- **Param Upgrader**: after a game update, brings your project's params up to the new game version. Fields you
+- **Search**: search every param at once for a field name, a value, a row name or a row ID.
+- **Upgrader**: after a game update, brings your project's params up to the new game version. Fields you
   changed keep your values; fields you didn't change take the update's values. Click **Check for Conflicts** to see
   where your changes and the update disagree, then **Apply Upgrade**. Elden Ring, Armored Core VI and Nightreign only.
-- **Param Merge**: combine other mods' params with yours. Add regulation files or other Smithbox projects as sources,
+- **Merge**: combine other mods' params with yours. Add regulation files or other Smithbox projects as sources,
   click **Analyze Sources**, settle any conflicts, then import the result into this project, save it as a delta, or
   build a new regulation file. Regulation files can be used for Elden Ring, Armored Core VI, Nightreign and Dark
   Souls III; other games use project sources.

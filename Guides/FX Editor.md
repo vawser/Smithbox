@@ -4,7 +4,7 @@ The FX Editor lets you change the game's visual effects: sparks, fire, magic, bl
 effect's colours, sizes, timings and textures, build new effects from copies of old ones, and play them in a 3D view.
 
 **Games:** All supported games. The FX Editor plays effects in its own viewport in every game. Effects playing inside
-other editors (such as the Map Editor), and the **FX Reloader** tool, are only in Dark Souls III, Sekiro: Shadows Die
+other editors (such as the Map Editor), and the **Reloader** tool, are only in Dark Souls III, Sekiro: Shadows Die
 Twice, Elden Ring, Armored Core VI: Fires of Rubicon and Elden Ring: Nightreign.
 
 ## Opening it
@@ -48,13 +48,13 @@ when you save.
 
 ## Useful tools
 In the **Tools** window:
-- **Effect Preview**: **Play**, **Restart** and **Frame Effect**, the playback speed and length, and how the effect
+- **Preview**: **Play**, **Restart** and **Frame Effect**, the playback speed and length, and how the effect
   moves while it plays. **Live Editing** shows a value in the viewport while you drag or type it.
 - **Search**: find actions across every effect by type, by a value, or by the texture or model they use.
 - **References**: what uses the selected effect (other effects, params, time acts and maps), and what it starts.
 - **Resources**: the textures and models the selected effect uses.
 - **Merge**: bring another mod's effect changes into your project without losing yours.
-- **FX Reloader**: connect to the running game and reload the selected effect in it. The game must run offline with
+- **Reloader**: connect to the running game and reload the selected effect in it. The game must run offline with
   EAC disabled.
 
 ## Shortcuts

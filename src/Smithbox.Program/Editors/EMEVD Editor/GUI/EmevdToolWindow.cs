@@ -4,7 +4,7 @@ using StudioCore.Editors.Common;
 namespace StudioCore.Editors.EmevdEditor;
 
 /// <summary>
-/// The EMEVD Editor's Tools window: Search, Mass Edit, Called By, Palette, Templates, Problems, Merge and Event Flags (see Claude/Documentation/UI.md (Tools window conventions))
+/// The EMEVD Editor's Tools window: Search, Mass Edit, Used By, Palette, Templates, Merge, Problems and Event Flags (see Claude/Documentation/UI.md (Tools window conventions))
 /// </summary>
 public class EmevdToolWindow
 {
@@ -52,11 +52,11 @@ public class EmevdToolWindow
         // Browse
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Browse"));
 
-        // Called By
+        // Used By
         CalledByTool.OnToolWindow();
 
-        // Editing
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Editing"));
+        // Authoring
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
 
         // Palette
         PaletteTool.OnToolWindow();
@@ -64,17 +64,17 @@ public class EmevdToolWindow
         // Templates
         TemplatesTool.OnToolWindow();
 
-        // Validation
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
-
-        // Problems
-        ProblemsTool.OnToolWindow();
-
         // Data
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
         // Merge
         MergeTool.OnToolWindow();
+
+        // Validation
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
+
+        // Problems
+        ProblemsTool.OnToolWindow();
 
         // Game Memory
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));

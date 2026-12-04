@@ -51,8 +51,8 @@ are written to your project folder, never to the game folder.
   Paste Special...** lets you choose how they are pasted. You can also export to a file and import from one.
 - **Merge**: bring another mod's graphics changes into your project. Each file is compared with the game's copy, so
   your own changes are kept.
-- **Viewport Preview**: pick which map the viewport shows, and load the map the selected file belongs to.
-- **Gparam Reloader** (some games only): send the selected file to the running game, so you see the change without
+- **Preview**: pick which map the viewport shows, and load the map the selected file belongs to.
+- **Reloader** (some games only): send the selected file to the running game, so you see the change without
   restarting. The game must be running.
 
 ## Shortcuts

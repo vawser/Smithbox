@@ -263,7 +263,7 @@
     { "Key": "LUA_Tool_Act_Outline", "Text": "Act Outline" },
     { "Key": "LUA_Tool_Battle_Simulation", "Text": "Battle Simulation" },
     { "Key": "LUA_Tool_Viewport_Filters", "Text": "Viewport Filters" },
-    { "Key": "LUA_Tool_First_Person", "Text": "First Person Mode" },
+    { "Key": "LUA_Tool_First_Person", "Text": "First Person" },
     { "Key": "LUA_FirstPerson_Hint", "Text": "Become the target and fight the character yourself in first person. The battle goal reads your distance and facing just as it does for a target moved with the gizmo, and your actions reach it as set below." },
     { "Key": "LUA_FirstPerson_Walk_Header", "Text": "Walk" },
     { "Key": "LUA_FirstPerson_Walk_Header_TT", "Text": "Walk on the flat ground the characters stand on, using the viewport movement keys and the Map Editor's first person keys. The target is placed at your feet, facing where you look, and hidden while you walk as it." },

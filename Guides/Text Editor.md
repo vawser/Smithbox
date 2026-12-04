@@ -63,16 +63,16 @@ All of these are in the **Tools** window, except **Edit Selection...**.
 
 - **Edit Selection...** (Edit menu, or right-click): change all selected entries at once: **Set Text**, **Add Prefix**,
   **Add Suffix** or **Find & Replace**.
-- **Text Search**: search the text of every file.
-- **Text Replacement**: find and replace across every file. Click **Preview Edit** to see what will change, untick any
+- **Global Search**: search the text of every file.
+- **Mass Edit**: find and replace across every file. Click **Preview Edit** to see what will change, untick any
   entries you want to keep, then **Apply Replacement**.
 - **Language Sync**: copy your changes in one language (the **Source Language**) to all the other languages at once.
 - **Translation Coverage**: for each language, list entries that are missing or still match the source language.
-- **Text Merge**: combine another mod's text with yours. Choose **Merge From** (**Project**, **Mod Folder** or **Text
+- **Merge**: combine another mod's text with yours. Choose **Merge From** (**Project**, **Mod Folder** or **Text
   Export**), click **Analyse**, review the added, updated and conflicting entries, then click **Apply**. Choose what
   happens when both of you changed the same entry: **Keep Mine**, **Take Theirs** or **Ask Each**.
 - **Data Transfer**: export text to a file and import it again.
-- **Undo History**: every change so far; click a step to go back to it.
+- **Edit History**: every change so far; click a step to go back to it.
 
 ## Shortcuts
 

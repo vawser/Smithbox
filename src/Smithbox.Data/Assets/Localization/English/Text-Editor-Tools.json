@@ -2,7 +2,7 @@
   "Entries": [
     {
       "Key": "TEXT_Tools_Header_Text_Entry_Creator",
-      "Text": "Text Entry Creator"
+      "Text": "Entry Creator"
     },
     {
       "Key": "TEXT_Tools_Header_Data_Transfer",
@@ -14,15 +14,15 @@
     },
     {
       "Key": "TEXT_Tools_Text_Search",
-      "Text": "Text Search"
+      "Text": "Global Search"
     },
     {
       "Key": "TEXT_Tools_Text_Replacement",
-      "Text": "Text Replacement"
+      "Text": "Mass Edit"
     },
     {
       "Key": "TEXT_Tools_Text_Merge",
-      "Text": "Text Merge"
+      "Text": "Merge"
     },
     {
       "Key": "TEXT_Tools_Menu_Header_View",

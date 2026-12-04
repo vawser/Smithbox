@@ -517,7 +517,7 @@
     { "Key": "FX_ToolWindow_View_Toggle_Grid", "Text": "Grid Configuration" },
     { "Key": "FX_ToolWindow_View_Toggle_Rendering", "Text": "Viewport Rendering" },
 
-    { "Key": "FX_PreviewTool_Header", "Text": "Effect Preview" },
+    { "Key": "FX_PreviewTool_Header", "Text": "Preview" },
     { "Key": "FX_PreviewTool_Hint", "Text": "Play the selected effect in the viewport." },
     { "Key": "FX_PreviewTool_Display_Billboards", "Text": "Billboards" },
     { "Key": "FX_PreviewTool_Display_Screen_Effects", "Text": "Distortion and Radial Blur" },

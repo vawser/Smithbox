@@ -52,7 +52,7 @@ changed. Files are written to your project folder, never to the game folder.
 - **Cut Placement** (Tools): move the whole cut so the player starts at a chosen spot, typed in, taken from the map, or
   picked in the viewport with **Pick in Viewport**.
 - **Actors** (Tools): see which characters are in the cut, remove them, or add one from the map.
-- **Cutscene Filters** (Tools): choose what the viewport shows (map, characters, camera path, subtitles, effects) and
+- **Filters** (Tools): choose what the viewport shows (map, characters, camera path, subtitles, effects) and
   what plays (voices, sound events).
 - **Character Preview** (Tools): choose what the player wears in the viewport.
 - Links in **Properties**: right-click a param row, text entry, effect or sound to go to it in its own editor.

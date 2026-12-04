@@ -6,7 +6,7 @@ namespace StudioCore.Editors.AnimationEditor;
 
 /// <summary>
 /// The Animation Editor's Tools window (see Claude/Documentation/UI.md (Tools window conventions)):
-/// Animation → Clip, Root Motion, Batch, Retarget; Transform → Bones; Data → FBX; Viewport → Configuration, Weapon Assignment,
+/// Animation → Clip, Root Motion, Batch, Retarget; Transform → Layers, Bones, Constraints, Pose Library; Preview → Configuration, Weapon Assignment; Data → FBX; Viewport →
 /// Grid Configuration (the shared ViewportGridTool, saved in InterfaceSettings.Interface_AnimationEditor_Grids).
 /// </summary>
 public class AnimationToolWindow
@@ -69,29 +69,26 @@ public class AnimationToolWindow
                 View.PoseLibraryTool.OnToolWindow();
         }
 
+        // Preview: how the character is shown and dressed
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
+
+        if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Configuration)
+            View.ConfigurationTool.OnToolWindow();
+
+        if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Weapon_Assignment)
+            View.WeaponAssignmentTool.OnToolWindow();
+
         // Data: the clip to and from other tools' files
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
+
         if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Fbx)
-        {
-            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
             View.FbxTool.OnToolWindow();
-        }
 
-        // Viewport: how the character is shown
-        if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Configuration ||
-            CFG.Current.Interface.Interface_AnimationEditor_Tool_Weapon_Assignment ||
-            CFG.Current.Interface.Interface_AnimationEditor_Tool_Grid)
-        {
-            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Viewport"));
+        // Viewport
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Viewport"));
 
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Configuration)
-                View.ConfigurationTool.OnToolWindow();
-
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Weapon_Assignment)
-                View.WeaponAssignmentTool.OnToolWindow();
-
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Grid)
-                View.GridTool.OnToolWindow();
-        }
+        if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Grid)
+            View.GridTool.OnToolWindow();
 
         Sections.End();
     }

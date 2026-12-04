@@ -1,6 +1,6 @@
 {
   "Entries": [
-    { "Key": "MODEL_InstanceFinder_Header", "Text": "Model Instance Finder" },
+    { "Key": "MODEL_InstanceFinder_Header", "Text": "Used By" },
     { "Key": "MODEL_InstanceFinder_Hint", "Text": "List every map part that uses a model, grouped by map. Click a part to load its map in the Map Editor and select it. The maps are read once in the background into an index; the maps themselves aren't kept." },
     { "Key": "MODEL_InstanceFinder_Model_Name_Header", "Text": "Model Name" },
     { "Key": "MODEL_InstanceFinder_Model_Name_Header_TT", "Text": "The model name used by map parts: c4100, AEG099_090, or for map pieces the MSB's name (m001000 in Elden Ring, not the file name). Use Loaded Model works this out for you." },

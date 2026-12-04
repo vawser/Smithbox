@@ -19,22 +19,22 @@ public class FxToolWindow
     {
         Sections.Begin();
 
-        // Preview
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
-
-        Editor.PreviewTool.OnToolWindow();
-
         // Search & Edit
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
 
         Editor.SearchTool.OnToolWindow();
 
+        // Browse: what uses the effect, and what it uses
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Browse"));
+
         Editor.ReferencesTool.OnToolWindow();
 
-        // Assets
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Assets"));
-
         Editor.ResourcesTool.OnToolWindow();
+
+        // Preview
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
+
+        Editor.PreviewTool.OnToolWindow();
 
         // Data: FX Merge (FX Merge Plan D2)
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));

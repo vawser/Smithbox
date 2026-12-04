@@ -1,9 +1,9 @@
 {
   "Entries": [
-    { "Key": "MAT_Merge_Header", "Text": "Material Merge" },
+    { "Key": "MAT_Merge_Header", "Text": "Merge" },
     { "Key": "MAT_Merge_Hint", "Text": "Bring materials from another project, a material file or a JSON export into this project. Each material is compared with the game's own, so only what the source changed is taken, and your own edits are kept. Review the plan, then Apply it as one undo step. Nothing is saved until you save." },
-    { "Key": "MAT_Merge_Menu", "Text": "Material Merge" },
-    { "Key": "MAT_Merge_Menu_TT", "Text": "Opens Material Merge in the Tools window." },
+    { "Key": "MAT_Merge_Menu", "Text": "Merge" },
+    { "Key": "MAT_Merge_Menu_TT", "Text": "Opens Merge in the Tools window." },
 
     { "Key": "MAT_Merge_Source_Header", "Text": "Source" },
     { "Key": "MAT_Merge_Source_Header_TT", "Text": "Where the materials to merge come from." },

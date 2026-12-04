@@ -45,6 +45,25 @@ public class ModelToolWindow
         View.HistoryTool.OnToolWindow();
 
         //********************************
+        // Search & Edit
+        //********************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
+
+        View.LocalSearchTool.OnToolWindow();
+
+        View.GlobalSearchTool.OnToolWindow();
+
+        View.MassEditTool.OnToolWindow();
+
+        //********************************
+        // Browse
+        //********************************
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Browse"));
+
+        // Used By: the map parts that use the model
+        View.ModelInstanceFinder.OnToolWindow();
+
+        //********************************
         // Authoring
         //********************************
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
@@ -82,19 +101,6 @@ public class ModelToolWindow
         View.ModelCharacterPreview.OnToolWindow();
 
         View.ModelMaskToggler.OnToolWindow();
-
-        //********************************
-        // Search & Edit
-        //********************************
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
-
-        View.LocalSearchTool.OnToolWindow();
-
-        View.GlobalSearchTool.OnToolWindow();
-
-        View.MassEditTool.OnToolWindow();
-
-        View.ModelInstanceFinder.OnToolWindow();
 
         //********************************
         // Data

@@ -2,11 +2,11 @@
   "Entries": [
     {
       "Key": "PARAM_Upgrader_Header",
-      "Text": "Param Upgrader"
+      "Text": "Upgrader"
     },
     {
       "Key": "PARAM_Upgrader_Version_Mismatch_Hint",
-      "Text": "The project's primary bank version is older than the current game version: {0} < {1}. Open the Param Upgrader tool in the Tools window."
+      "Text": "The project's primary bank version is older than the current game version: {0} < {1}. Open the Upgrader in the Tools window."
     },
     {
       "Key": "PARAM_Upgrader_Hint",

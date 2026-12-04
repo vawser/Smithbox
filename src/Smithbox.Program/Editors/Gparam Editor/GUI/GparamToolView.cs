@@ -48,6 +48,12 @@ public class GparamToolView
         // Mass Edit
         MassEditTool.OnToolWindow();
 
+        // Preview
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
+
+        // Preview: the map the gparam is shown on
+        View.ViewportPreviewTool.OnToolWindow();
+
         // Data
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
@@ -57,23 +63,20 @@ public class GparamToolView
         // Merge
         MergeTool.OnToolWindow();
 
+        // Game Memory
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));
+
+        // Reloader
+        ReloaderTool.OnToolWindow();
+
         // Viewport
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Viewport"));
-
-        // Viewport Preview
-        View.ViewportPreviewTool.OnToolWindow();
 
         // Grid Configuration
         View.GridTool.OnToolWindow();
 
-        // Rendering: sets its own category, so it comes after the Viewport tools
+        // Rendering: sets its own category, so it comes last
         View.RenderingTool.OnToolWindow();
-
-        // Game Memory
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));
-
-        // Gparam Reloader
-        ReloaderTool.OnToolWindow();
 
         Sections.End();
     }

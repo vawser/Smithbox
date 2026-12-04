@@ -4,8 +4,8 @@ using StudioCore.Editors.Common;
 namespace StudioCore.Editors.CutsceneEditor;
 
 /// <summary>
-/// The Cutscene Editor's Tools window (see Claude/Documentation/UI.md (Tools window conventions)): General → Cutscene
-/// Filters; Transform → Cut Placement, Actors; Preview → Character Preview.
+/// The Cutscene Editor's Tools window (see Claude/Documentation/UI.md (Tools window conventions)): General → Filters;
+/// Transform → Cut Placement, Actors; Preview → Character Preview.
 /// </summary>
 public class CutsceneToolWindow
 {

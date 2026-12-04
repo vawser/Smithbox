@@ -35,17 +35,15 @@ public class TexToolView
     {
         Sections.Begin();
 
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Editing"));
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
-        // Import Texture
+        // Import
         View.TextureImport.OnToolWindow();
 
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data_Transfer"));
-
-        // Export Texture
+        // Export
         TextureExport.Display();
 
-        // GFX: the GFx mode's tools, for projects with menu movies
+        // Menus: the GFx mode's tools, for projects with menu movies
         if (ScaleformConfiguration.IsAvailable)
         {
             ToolSections.Category(LOC.Get("TEXVIEW_ToolCategory_GFX"));

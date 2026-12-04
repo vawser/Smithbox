@@ -34,7 +34,7 @@
     },
     {
       "Key": "MAT_Transfer_Export_Modified_TT",
-      "Text": "Write every material that differs from the game's, changed or added, to one JSON file. Material Merge can bring the file into another project, each material back into its own binder."
+      "Text": "Write every material that differs from the game's, changed or added, to one JSON file. Merge can bring the file into another project, each material back into its own binder."
     },
     {
       "Key": "MAT_Transfer_Export_Modified_Binder",

@@ -10,7 +10,7 @@
     },
     {
       "Key": "PROJECT_Tools_Project_Merge",
-      "Text": "Project Merge"
+      "Text": "Merge Project"
     },
     {
       "Key": "PROJECT_Tools_No_Selected_Project",
@@ -22,7 +22,7 @@
     },
     {
       "Key": "PROJECT_Tools_Project_Merge_Requires_Param_Editor",
-      "Text": "Project Merge needs the Param Editor, which isn't enabled for this project."
+      "Text": "Merge Project needs the Param Editor, which isn't enabled for this project."
     }
   ]
 }

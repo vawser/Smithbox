@@ -410,7 +410,7 @@
     },
     {
       "Key": "PARAM_AutoMerge_Error_ParamUpgrader_No_Data",
-      "Text": "Smithbox has no Param Upgrader data from {0} to the game's version: no upgrade data reaches {1}. Make it with Generate Upgrade Data in the Param Upgrader, or upgrade this regulation manually first."
+      "Text": "Smithbox has no Param Upgrader data from {0} to the game's version: no upgrade data reaches {1}. Make it with Generate Upgrade Data in the Param Editor's Upgrader tool, or upgrade this regulation manually first."
     },
     {
       "Key": "PARAM_AutoMerge_Warning_Auto_Upgrade_Conflicts",

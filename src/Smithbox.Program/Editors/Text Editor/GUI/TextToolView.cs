@@ -48,23 +48,32 @@ public class TextToolView
 
         Sections.Begin();
 
+        // General
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_General"));
+
+        // Edit History
+        if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Undo_History")}##undoHistorySection"))
+        {
+            UndoHistory.Display();
+        }
+
         // Search & Edit
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
 
-        // Global Text Search
+        // Global Search
         if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Text_Search")}##globalTextSearchSection"))
         {
             TextSearch.Display();
         }
 
-        // Global Text Replacement
+        // Mass Edit (global text replacement)
         if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Text_Replacement")}##globalTextReplacementSection"))
         {
             TextReplace.Display();
         }
 
-        // Editing
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Editing"));
+        // Authoring
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
 
         // Entry Creator
         if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Header_Text_Entry_Creator")}##textEntryCreatorSection"))
@@ -78,12 +87,6 @@ public class TextToolView
             LanguageSyncTool.Display();
         }
 
-        // Undo History
-        if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Undo_History")}##undoHistorySection"))
-        {
-            UndoHistory.Display();
-        }
-
         // Data
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
@@ -93,11 +96,14 @@ public class TextToolView
             DataTransferTool.Display();
         }
 
-        // Text Merge
+        // Merge
         if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Text_Merge")}##textMergeSection"))
         {
             TextMerge.Display();
         }
+
+        // Validation
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
 
         // Translation Coverage
         if (ToolSections.Header($"{LOC.Get("TEXT_Tools_Translation_Coverage")}##translationCoverageSection"))
@@ -108,7 +114,7 @@ public class TextToolView
         // Game Memory
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));
 
-        // FMG Reloader
+        // Reloader
         FmgReloader.OnToolWindow();
 
         Sections.End();

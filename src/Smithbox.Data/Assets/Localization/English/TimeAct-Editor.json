@@ -550,7 +550,7 @@
     },
     {
       "Key": "TAE_FiltersTool_Header",
-      "Text": "Time Act Filters"
+      "Text": "Filters"
     },
     {
       "Key": "TAE_FiltersTool_Hint",
@@ -3343,11 +3343,11 @@
     },
     {
       "Key": "TAE_GraphWindow_Event_Speed_TT",
-      "Text": "The {0} event at the current time changes the animation's playback speed, multiplying the speed set next to this. Turn off Speed Events in Time Act Simulation to play at the set speed only."
+      "Text": "The {0} event at the current time changes the animation's playback speed, multiplying the speed set next to this. Turn off Speed Events in the Simulation tool to play at the set speed only."
     },
     {
       "Key": "TAE_SimulationTool_Header",
-      "Text": "Time Act Simulation"
+      "Text": "Simulation"
     },
     {
       "Key": "TAE_SimulationTool_Hint",
@@ -3419,7 +3419,7 @@
     },
     {
       "Key": "TAE_SimulationTool_Root_Motion_Off",
-      "Text": "Apply Root Motion is off in Time Act Filters, so only the path changes."
+      "Text": "Apply Root Motion is off in Filters, so only the path changes."
     },
     {
       "Key": "TAE_SimulationTool_States_Header",

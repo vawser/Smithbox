@@ -8,7 +8,7 @@ weapons use) and meshes, and see the result in a 3D view.
 - **Make Variant...** (a recoloured copy of an asset): Elden Ring, Elden Ring: Nightreign and Armored Core VI: Fires of Rubicon.
 - **Scale Character...**: Dark Souls III, Bloodborne, Sekiro: Shadows Die Twice, Elden Ring, Armored Core VI and Nightreign.
 - **Grass**: Sekiro, Elden Ring, Armored Core VI and Nightreign. **Edges** (grapple points and ledges): Sekiro only.
-- **Model Masks** is not available in Dark Souls II or Dark Souls II: Scholar of the First Sin.
+- The **Masks** tool is not available in Dark Souls II or Dark Souls II: Scholar of the First Sin.
 
 ## Opening it
 Click **Model Editor** in the Assets group of the editor rail. If it isn't there, tick **Model Editor** under **Editors** in the Project Editor's **Overview** tab and click **Update Project**.
@@ -66,9 +66,9 @@ All in the **Tools** window:
 - **Local Search** and **Global Search**: find dummies, materials, bones and meshes in the loaded model, or in every
   model in the project.
 - **Mass Edit**: find items with a filter and edit or delete every match at once.
-- **Model Instance Finder**: list every place in the maps that uses a model. Click one to open it in the Map Editor.
+- **Used By**: list every place in the maps that uses a model. Click one to open it in the Map Editor.
 - **Data Transfer**: copy dummies and materials from another model, or export and import them as a file.
-- **Model Export**: export a model as an OBJ file.
+- **Export**: export a model as an OBJ file.
 - **Vanilla Comparison**: see how the loaded model differs from the game's own, and revert changes.
 
 ## Shortcuts

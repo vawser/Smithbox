@@ -4,7 +4,7 @@ The Material Editor lets you change the game's materials: the settings that tell
 use, which textures to read and how it looks (colour, shine, glow, transparency, scrolling and so on).
 
 **Games:** All supported games. Elden Ring, Elden Ring: Nightreign and Armored Core VI: Fires of Rubicon also have a
-**MATBIN** tab for their newer kind of material. The **Material Reloader** tool works only in Elden Ring, Nightreign
+**MATBIN** tab for their newer kind of material. The **Reloader** tool works only in Elden Ring, Nightreign
 and Armored Core VI.
 
 ## Opening it
@@ -38,21 +38,21 @@ This changes a material's colour value.
 ## Saving
 **Save** writes every material with unsaved changes, to your project folder, never to the game folder.
 
-Materials with errors (values that can't be saved) are not saved: the log says which, and the **Material Check** tool
+Materials with errors (values that can't be saved) are not saved: the log says which, and the **Problems** tool
 lists the problems. Materials with only warnings are saved, and the log tells you how many warnings there were.
 
 ## Useful tools
 All in the **Tools** window:
-- **Material Search**: find materials, params and textures by name, shader, value or texture path, then change the
+- **Search**: find materials, params and textures by name, shader, value or texture path, then change the
   values of every result at once.
 - **Used By**: find which models use the selected material. The first scan reads every model, which takes a while; the
   result is kept for later.
 - **Shader Information**: what the material's shader does with each texture and param. **Add Missing** adds the params
   and textures that every other material with this shader has.
-- **Material Merge**: bring materials from another project, a material file or a JSON export into this project,
+- **Merge**: bring materials from another project, a material file or a JSON export into this project,
   keeping your own edits.
-- **Material Check**: find materials that can't be saved, or that differ from how the game's own are made.
-- **Material Reloader**: connect to the running game and reload a material in it from the editor. The game must run
+- **Problems**: find materials that can't be saved, or that differ from how the game's own are made.
+- **Reloader**: connect to the running game and reload a material in it from the editor. The game must run
   offline with EAC disabled.
 
 ## Shortcuts

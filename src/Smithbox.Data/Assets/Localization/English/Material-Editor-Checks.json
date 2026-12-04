@@ -54,15 +54,15 @@
     },
     {
       "Key": "MAT_Check_Save_Blocked",
-      "Text": "Not saved: {0} has materials with errors ({1}). Fix them, or see the Material Check tool."
+      "Text": "Not saved: {0} has materials with errors ({1}). Fix them, or see Problems in the Tools window."
     },
     {
       "Key": "MAT_Check_Save_Warnings",
-      "Text": "Saved with {0} warnings in modified materials. See the Material Check tool."
+      "Text": "Saved with {0} warnings in modified materials. See Problems in the Tools window."
     },
     {
       "Key": "MAT_CheckTool_Header",
-      "Text": "Material Check"
+      "Text": "Problems"
     },
     {
       "Key": "MAT_CheckTool_Hint",

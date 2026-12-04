@@ -4,10 +4,11 @@ using StudioCore.Editors.Viewport;
 namespace StudioCore.Editors.LuaEditor;
 
 /// <summary>
-/// The Lua Editor's Tools window, laid out as the other editors' (ToolSections categories and headers). Browse: the
-/// Act Outline, the selected script's definitions, and the Global Search, a string or value in every script. Simulation: the Battle Simulation, the selected battle goal run on
-/// its character in the viewport, and First Person Mode, walking as its target. Viewport: the Viewport Filters (what the viewport shows of the simulation: effects,
-/// bullet lines, the target), and the shared Grid Configuration tool, for the simulation viewport's grids (saved in
+/// The Lua Editor's Tools window, laid out as the other editors' (ToolSections categories and headers). General: the
+/// Viewport Filters (what the viewport shows of the simulation: effects, bullet lines, the target). Search &amp; Edit: the
+/// Global Search, a string or value in every script. Browse: the Act Outline, the selected script's definitions.
+/// Simulation: the Battle Simulation, the selected battle goal run on its character in the viewport, and First Person,
+/// walking as its target. Viewport: the shared Grid Configuration tool, for the simulation viewport's grids (saved in
 /// LuaEditorSettings.LuaEditor_Grids).
 /// </summary>
 public class LuaToolWindow
@@ -34,10 +35,17 @@ public class LuaToolWindow
     {
         Sections.Begin();
 
+        // General
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_General"));
+        FiltersTool.OnToolWindow();
+
+        // Search & Edit
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
+        GlobalSearch.OnToolWindow();
+
         // Browse
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Browse"));
         ActOutline.OnToolWindow();
-        GlobalSearch.OnToolWindow();
 
         // Simulation
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Simulation"));
@@ -46,7 +54,6 @@ public class LuaToolWindow
 
         // Viewport
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Viewport"));
-        FiltersTool.OnToolWindow();
         GridTool.OnToolWindow();
 
         Sections.End();

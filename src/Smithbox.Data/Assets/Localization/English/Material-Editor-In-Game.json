@@ -6,7 +6,7 @@
     },
     {
       "Key": "MAT_InGameTool_Header",
-      "Text": "Material Reloader"
+      "Text": "Reloader"
     },
     {
       "Key": "MAT_InGameTool_Game_Not_Supported",
@@ -290,7 +290,7 @@
     },
     {
       "Key": "MAT_InGameTool_Reload_Has_Errors",
-      "Text": "{0} has errors (see Material Check), so it wasn't sent to the game."
+      "Text": "{0} has errors (see Problems), so it wasn't sent to the game."
     },
     {
       "Key": "MAT_InGameTool_Reload_Write_Failed",

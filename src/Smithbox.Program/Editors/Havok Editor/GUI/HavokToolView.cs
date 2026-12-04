@@ -55,20 +55,6 @@ public class HavokToolView
             if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Mass_Edit)
                 BehaviorMassEdit.OnToolWindow();
 
-            // Actions
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates || CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment)
-            {
-                ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Actions"));
-
-                // Templates
-                if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates)
-                    BehaviorTemplates.OnToolWindow();
-
-                // Variable Assignment
-                if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment)
-                    VariableAssignment.OnToolWindow();
-            }
-
             // Browse
             ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Browse"));
 
@@ -76,26 +62,25 @@ public class HavokToolView
             if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Changes)
                 BehaviorChanges.OnToolWindow();
 
-            // Merge
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Merge)
-                BehaviorMerge.OnToolWindow();
-
             // Bookmarks
             if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Bookmarks)
                 BehaviorBookmarks.OnToolWindow();
 
-            // Validation
-            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
+            // Authoring
+            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
 
-            // Problems
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Problems)
-                BehaviorProblems.OnToolWindow();
+            // Templates
+            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates)
+                BehaviorTemplates.OnToolWindow();
 
-            // Viewport
-            if (View.Editor.Viewer != null &&
-                (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Selector || CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Preview))
+            // Variable Assignment
+            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment)
+                VariableAssignment.OnToolWindow();
+
+            // Preview
+            if (View.Editor.Viewer != null)
             {
-                ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Viewport"));
+                ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
 
                 // Character Selector
                 if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Selector)
@@ -105,6 +90,20 @@ public class HavokToolView
                 if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Preview)
                     View.Editor.Viewer.DisplayCharacterPreview();
             }
+
+            // Data
+            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
+
+            // Merge
+            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Merge)
+                BehaviorMerge.OnToolWindow();
+
+            // Validation
+            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
+
+            // Problems
+            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Problems)
+                BehaviorProblems.OnToolWindow();
         }
 
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));

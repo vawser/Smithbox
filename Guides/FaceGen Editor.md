@@ -56,7 +56,7 @@ as saving in the Param Editor, and writes into your project folder. Undo and red
   several **Variations** of a face for crowds of NPCs.
 - **Face Library**: save a face to a file and import it again, in this project, another project or another game.
   Faces from another game are fitted to this game's sliders; parts aren't carried over between games.
-- **Face Check**: finds characters that point at a face that doesn't exist, and parts with no model.
+- **Problems**: finds characters that point at a face that doesn't exist, and parts with no model.
 - **Character Preview**: dresses the face's character in an outfit in the viewport.
 - **Animation Browser**: plays animations on the character, in games where that is available.
 - **Assign to Characters...** (in the **Faces** window, and in a face's right-click menu): choose which character
