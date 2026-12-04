@@ -1894,6 +1894,13 @@ public class Entity : ISelectable, IDisposable
     [XmlIgnore] public bool RenderZeroGroupsHidden { get; private set; }
 
     /// <summary>
+    /// Whether this is a character placement (Player, Enemy, Dummy Enemy): drawn by the draw mask of a collision view
+    /// where map pieces and objects use a wider one (DS1R, `Draw Groups (DS1R, DS3) Analysis` §4.11).
+    /// </summary>
+    [XmlIgnore] public bool IsCharacterPart => WrappedObject != null
+        && (EntityHelper.IsPartPlayer(this) || EntityHelper.IsPartEnemy(this) || EntityHelper.IsPartDummyEnemy(this));
+
+    /// <summary>
     /// Re-resolves the render groups and hands them to the meshes, without the rest of UpdateRenderModel.
     /// </summary>
     public void RefreshRenderGroups()
@@ -1924,6 +1931,12 @@ public class Entity : ISelectable, IDisposable
             RenderDisplayGroups = display ?? DisplayGroups;
             RenderZeroGroupsHidden = universe.View.DisplayGroupTool.ZeroGroupsHidden(this);
         }
+
+        // DS1R / DS3: a collision with zero groups loads as group 0 (outside some hit filters); a character on it
+        // takes that (`Draw Groups (DS1R, DS3) Analysis` §4.1, §4.7)
+        var groupOwner = (RenderGroupOwner ?? this).WrappedObject;
+        RenderDrawGroups = StudioCore.Editors.MapEditor.DisplayGroupFields.CollisionZeroRule(groupOwner, RenderDrawGroups);
+        RenderDisplayGroups = StudioCore.Editors.MapEditor.DisplayGroupFields.CollisionZeroRule(groupOwner, RenderDisplayGroups);
     }
 
     /// <summary>
@@ -1951,8 +1964,11 @@ public class Entity : ISelectable, IDisposable
         PropertyInfo myCollisionNameProp = PropFinderUtil.FindProperty("CollisionName", WrappedObject);
         myCollisionNameProp ??= PropFinderUtil.FindProperty("CollisionPartName", WrappedObject);
 
+        // A connect collision's own groups are those of the map(s) it names, not its collision's (DS1R / DS3 have no
+        // NoRenderGroupInheritence on it: `Draw Groups (DS1R, DS3) Analysis` §5 C4)
         if (myDrawProp != null && myCollisionNameProp != null
-            && myCollisionNameProp.GetCustomAttribute<NoRenderGroupInheritence>() == null)
+            && myCollisionNameProp.GetCustomAttribute<NoRenderGroupInheritence>() == null
+            && !EntityHelper.IsPartConnectCollision(this))
         {
             // Found DrawGroups and CollisionName
             string collisionNameValue = (string)PropFinderUtil.FindPropertyValue(myCollisionNameProp, WrappedObject);
@@ -2212,6 +2228,7 @@ public class Entity : ISelectable, IDisposable
             proxy.DrawGroups.RenderGroups = RenderDrawGroups ?? DrawGroups;
             proxy.DrawGroups.ZeroGroupsHidden = RenderZeroGroupsHidden;
             proxy.DrawGroups.Scope = Container;
+            proxy.DrawGroups.IsCharacter = IsCharacterPart;
         }
     }
 

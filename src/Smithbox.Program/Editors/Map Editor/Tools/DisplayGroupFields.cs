@@ -113,6 +113,103 @@ public static class DisplayGroupFields
         return part != null && part.GetType().Name != "ConnectCollision" && Has(part, "AltDisplayGroups");
     }
 
+    /// <summary>Whether a part is a connect collision (any MSB format)</summary>
+    public static bool IsConnectCollision(object part)
+    {
+        return part?.GetType().Name == "ConnectCollision";
+    }
+
+    /// <summary>
+    /// The groups a connect collision ORs into the mask of the map(s) it names, while the player stands on its
+    /// collision: ER's DisplayGroupStruct (Condition bit + DispGroups), otherwise its own DispGroups field (DS1R, DS3:
+    /// `Draw Groups (DS1R, DS3) Analysis` §4.3, §4.9). Null when it has neither.
+    /// </summary>
+    public static uint[] ConnectGroups(object part)
+    {
+        if (!IsConnectCollision(part))
+            return null;
+
+        if (Has(part, "DisplayGroupStruct"))
+            return StructGroups(part);
+
+        return IsLegacyLayout(part) ? FieldArray(part, true) : null;
+    }
+
+    /// <summary>A connect collision's MapID as bytes (some formats store sbytes), or null</summary>
+    public static byte[] ConnectMapId(object part)
+    {
+        return Get(part, "MapID") switch
+        {
+            byte[] b => b,
+            sbyte[] s => Array.ConvertAll(s, v => unchecked((byte)v)),
+            _ => null
+        };
+    }
+
+    /// <summary>
+    /// Whether a connect's MapID bytes of 255 (-1) match any map number, as in DS1R and DS3 (`12_00_*_*` names both
+    /// m12_00_00_00 and m12_00_00_01). ER reads them as 0 (<see cref="ConnectCollisions.TargetName" />); its
+    /// connects carry a DisplayGroupStruct, so the layout tells them apart.
+    /// </summary>
+    public static bool ConnectUsesWildcards(object part)
+    {
+        return IsConnectCollision(part) && !Has(part, "DisplayGroupStruct");
+    }
+
+    /// <summary>
+    /// Whether the part has the layout DS1R and DS3 use: DrawGroups and DispGroups fields, without ER's alternate
+    /// arrays or a DisplayGroupStruct (MSB1 / MSBD / MSB3 / MSBB; DS2's MSB2 is left out by <see cref="IsMsb2Layout"/>).
+    /// </summary>
+    public static bool IsLegacyLayout(object part)
+    {
+        return part != null && Has(part, "DrawGroups") && Has(part, "DispGroups")
+            && !Has(part, "AltDisplayGroups") && !Has(part, "DisplayGroupStruct") && !IsMsb2Layout(part);
+    }
+
+    /// <summary>DS2's layout: NvmGroups on every part (MSB2), whose rules weren't traced</summary>
+    private static bool IsMsb2Layout(object part)
+    {
+        var prop = part.GetType().GetProperty("NvmGroups", BindingFlags.Public | BindingFlags.Instance);
+        return prop != null && prop.DeclaringType?.Name == "Part";
+    }
+
+    /// <summary>
+    /// Whether a collision or navmesh carries NvmGroups that DS1R's back mask reads (MSB1 / MSBD: declared on those
+    /// part types, not on every part as in DS2).
+    /// </summary>
+    public static bool HasBackMaskNvmGroups(object part)
+    {
+        if (part == null || IsMsb2Layout(part))
+            return false;
+
+        return part.GetType().GetProperty("NvmGroups", BindingFlags.Public | BindingFlags.Instance) != null;
+    }
+
+    /// <summary>
+    /// Hit filters whose collisions keep zero groups (DS1R 9, 11–16, 18–23; DS3 9, 11–16, 18–25; DS1R has no 24 or 25:
+    /// `Draw Groups (DS1R, DS3) Analysis` §4.1, §4.7, §8).
+    /// </summary>
+    private const ulong ZeroGroupHitFilters = 0x3FDFA00UL;
+
+    /// <summary>
+    /// A legacy-layout collision's group array as the game loads it: zero becomes group 0, except for the hit filters
+    /// in <see cref="ZeroGroupHitFilters"/>. Returns the array itself when the rule doesn't change it.
+    /// </summary>
+    public static uint[] CollisionZeroRule(object part, uint[] groups)
+    {
+        if (groups == null || !EntityHelper.IsPartCollision(part) || !IsLegacyLayout(part)
+            || !Array.TrueForAll(groups, w => w == 0))
+            return groups;
+
+        if (Get(part, "HitFilterID") is byte hf && hf < 64 && ((ZeroGroupHitFilters >> hf) & 1) != 0)
+            return groups;
+
+        var result = new uint[groups.Length];
+        if (result.Length > 0)
+            result[0] = 1;
+        return result;
+    }
+
     /// <summary>
     /// The part types whose alternate groups the ER loader merges or swaps in (bit set 0x2023, §3.1). The others
     /// (characters, dummies, connect collisions) keep their stored arrays.

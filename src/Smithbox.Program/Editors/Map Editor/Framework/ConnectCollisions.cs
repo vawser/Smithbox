@@ -41,6 +41,35 @@ public static class ConnectCollisions
     }
 
     /// <summary>
+    /// Whether a connect's MapID names a map. With <paramref name="wildcards" /> (DS1R, DS3) a byte of 255 (-1) matches
+    /// any number, as the game compares it with each loaded block (`Draw Groups (DS1R, DS3) Analysis` §4.3): retail
+    /// DS1R `12_00_*_*` names both m12_00_00_00 and m12_00_00_01. Without, the map <see cref="TargetName" /> gives.
+    /// </summary>
+    public static bool Matches(byte[] mapId, string mapName, bool wildcards)
+    {
+        if (mapId == null || mapId.Length < 4 || mapName == null)
+            return false;
+
+        if (!wildcards)
+            return string.Equals(TargetName(mapId), mapName, StringComparison.OrdinalIgnoreCase);
+
+        var parts = mapName.TrimStart('m', 'M').Split('_');
+        if (parts.Length < 4)
+            return false;
+
+        for (int i = 0; i < 4; i++)
+        {
+            if (mapId[i] == 0xFF)
+                continue;
+
+            if (!int.TryParse(parts[i], out var number) || number != mapId[i])
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
     /// The MapID for a map name, written as vanilla does: 255 for a last number of 0. Null if the name isn't mAA_BB_CC_DD.
     /// </summary>
     public static byte[] MapIdFor(string mapName)

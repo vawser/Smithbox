@@ -223,7 +223,11 @@ public class CutsceneMapBackdrop
         var (draw, display) = DisplayGroupFields.GroupArrays(part, EntityHelper.IsPartCollision(part));
 
         var resolved = DisplayGroupFields.ApplyLoader(part, EntityHelper.IsPartCollision(part), draw, display, LoaderMode);
-        return resolved is { } r ? (r.draw, r.display) : (draw, display);
+        if (resolved is { } r)
+            (draw, display) = (r.draw, r.display);
+
+        // DS1R / DS3: a collision with zero groups loads as group 0, outside some hit filters
+        return (DisplayGroupFields.CollisionZeroRule(part, draw), DisplayGroupFields.CollisionZeroRule(part, display));
     }
 
     /// <summary>

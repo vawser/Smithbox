@@ -231,7 +231,7 @@ public class DisplayGroupTool
             {
                 // Only connects (a collision's struct is its own group, the Main set's Display column): the Condition
                 // bit and DispGroups as one array, written back by the edit action
-                target.EditFirst = EntityHelper.IsPartConnectCollision(ent) ? DisplayGroupFields.StructGroups(ent.WrappedObject) : null;
+                target.EditFirst = DisplayGroupFields.ConnectGroups(ent.WrappedObject);
             }
             else
             {
@@ -331,17 +331,20 @@ public class DisplayGroupTool
             uint[] draw = ent.RenderDrawGroups ?? ent.DrawGroups;
             uint[] display = ent.RenderDisplayGroups ?? ent.DisplayGroups;
 
+            // DS1R: a map whose draw mask is empty in a collision view draws nothing
+            bool switchedOff = ScopedFor(dg, ent)?.IsSwitchedOff == true;
+
             if (IsAllZero(draw))
             {
                 // Never drawn in the loader previews where the game keeps zero groups as they are
-                if (ent.RenderZeroGroupsHidden)
+                if (ent.RenderZeroGroupsHidden || switchedOff)
                     hiddenCount++;
                 else
                     alwaysDrawnCount++;
             }
             else
             {
-                if (!IsShown(draw, MaskFor(dg, ent)))
+                if (switchedOff || !IsShown(draw, MaskFor(dg, ent)))
                     hiddenCount++;
 
                 foreach (int flat in SetBits(draw))
@@ -382,14 +385,23 @@ public class DisplayGroupTool
         return false;
     }
 
-    /// <summary>The mask a map object is tested against: its map's override (View From Collision), or the view's.</summary>
+    /// <summary>
+    /// The mask a map object is tested against: its map's override (View From Collision), or the view's. A character
+    /// uses the override's draw mask where it has one (DS1R).
+    /// </summary>
     private static uint[] MaskFor(DrawGroup dg, Entity ent)
     {
-        if (ent.Container != null && dg.ScopeOverrides != null && dg.ScopeOverrides.TryGetValue(ent.Container, out var scoped)
-            && scoped.RenderGroups != null)
-            return scoped.RenderGroups;
+        if (ScopedFor(dg, ent) is { RenderGroups: not null } scoped)
+            return scoped.MaskFor(ent.IsCharacterPart);
 
         return dg.RenderGroups;
+    }
+
+    /// <summary>The override for a map object's map, or null</summary>
+    private static DrawGroup ScopedFor(DrawGroup dg, Entity ent)
+    {
+        return ent.Container != null && dg.ScopeOverrides != null && dg.ScopeOverrides.TryGetValue(ent.Container, out var scoped)
+            ? scoped : null;
     }
 
     private static string FormatGroups(IEnumerable<int> groups)
@@ -775,8 +787,8 @@ public class DisplayGroupTool
             "showSelectionGroups", LOC.Get("MAP_DisplayGroups_Show_Selection"),
             LOC.Get("MAP_DisplayGroups_Show_Selection_TT"), ShowSelectionGroups, hasTargets);
 
-        // ER: a connect collision shows its own groups of its target map
-        if (View.Project.Descriptor.ProjectType is ProjectType.ER && SelectedConnect() is { } connect)
+        // A connect collision shows its own groups in the map(s) it names (ER, DS1R, DS3)
+        if (SelectedConnect() is { } connect)
         {
             if (GUI.ExplainedButton(LOC.Get("MAP_DisplayGroups_View_From_Connect"), LOC.Get("MAP_DisplayGroups_View_From_Connect_TT"), true))
             {
@@ -1006,7 +1018,8 @@ public class DisplayGroupTool
         if (HasNavmeshGroups)
             sets.Add(DisplayGroupEditSet.Navmesh);
 
-        if (View.Project.Descriptor.ProjectType is ProjectType.ER)
+        // Games whose connect collisions carry groups of their own (ER's struct, DS1R / DS3's DispGroups)
+        if (HasConnectGroups())
             sets.Add(DisplayGroupEditSet.ConnectTarget);
 
         // A project switch can leave a set behind that this game doesn't have
@@ -1054,30 +1067,50 @@ public class DisplayGroupTool
     /// so the connect's target map shows the connect's own groups (DisplayGroupStruct: the Condition bit and
     /// DispGroups), as the game ORs them into that map's draw mask.
     /// </summary>
+    // DS1R back mask: the collisions it added and the navmeshes it used, for the status line
+    private readonly List<Entity> _backMaskCollisions = new();
+    private int _backMaskNavmeshes;
+    private int _backMaskUnplaced;
+    private readonly List<string> _viewShownMaps = new();
+
+    /// <summary>
+    /// How near the chosen collision a navmesh counts as near the player for DS1R's back mask: the game's list takes
+    /// navmeshes within 20 m (`Draw Groups (DS1R, DS3) Analysis` §4.10). The collision has no single standing point,
+    /// so its whole box counts.
+    /// </summary>
+    private const float BackMaskRadius = 20f;
+
+    /// <summary>
+    /// Shows what the player sees standing on a connect collision's collision (<see cref="ViewFromCollision"/>), so the
+    /// map(s) the connect names show its groups, as the game ORs them into those maps' draw masks.
+    /// </summary>
     public void ViewFromConnect(Entity connectEnt)
     {
         DrawGroup dg = GetDisplayGroup();
 
-        if (dg == null || connectEnt?.WrappedObject is not MSBE.Part.ConnectCollision connect || connectEnt.Container is not MapContainer map)
+        if (dg == null || connectEnt == null || !DisplayGroupFields.IsConnectCollision(connectEnt.WrappedObject)
+            || connectEnt.Container is not MapContainer map)
         {
             Smithbox.LogError<DisplayGroupTool>(LOC.Get("MAP_DisplayGroups_Error_No_Connect"));
             return;
         }
 
-        var targetName = ConnectCollisions.TargetName(connect.MapID);
-        var target = targetName != null ? View.Selection.GetMapContainerFromMapID(targetName) : null;
+        var part = connectEnt.WrappedObject;
+        var mapId = DisplayGroupFields.ConnectMapId(part);
+        bool wildcards = DisplayGroupFields.ConnectUsesWildcards(part);
 
-        if (target == null || target.LoadState is not MapListType.Loaded)
+        if (!LoadedMaps().Any(m => m != map && ConnectCollisions.Matches(mapId, m.Name, wildcards)))
         {
-            Smithbox.LogWarning<DisplayGroupTool>(LOC.Get("MAP_DisplayGroups_Warning_Connect_Target_Not_Loaded", targetName ?? "-"));
+            Smithbox.LogWarning<DisplayGroupTool>(LOC.Get("MAP_DisplayGroups_Warning_Connect_Target_Not_Loaded", TargetLabel(mapId, wildcards)));
             return;
         }
 
-        var collision = map.Objects.FirstOrDefault(e => EntityHelper.IsPartCollision(e) && e.Name == connect.CollisionName);
+        var collisionName = DisplayGroupFields.Get(part, "CollisionName") as string;
+        var collision = map.Objects.FirstOrDefault(e => EntityHelper.IsPartCollision(e) && e.Name == collisionName);
 
         if (collision == null)
         {
-            Smithbox.LogWarning<DisplayGroupTool>(LOC.Get("MAP_DisplayGroups_Warning_Connect_No_Collision", connectEnt.Name, connect.CollisionName ?? "-"));
+            Smithbox.LogWarning<DisplayGroupTool>(LOC.Get("MAP_DisplayGroups_Warning_Connect_No_Collision", connectEnt.Name, collisionName ?? "-"));
             return;
         }
 
@@ -1085,11 +1118,33 @@ public class DisplayGroupTool
         _connectView = connectEnt;
     }
 
+    /// <summary>The maps this view has loaded</summary>
+    private IEnumerable<MapContainer> LoadedMaps()
+    {
+        foreach (MapWrapper wrapper in Project.Handler.MapData.PrimaryBank.Maps.Values)
+        {
+            if (wrapper.MapContainer is { } map && map.OwnerView == View && map.LoadState is MapListType.Loaded)
+                yield return map;
+        }
+    }
+
+    /// <summary>A connect's MapID for messages: the map it names, or the pattern with * for any (DS1R, DS3)</summary>
+    private static string TargetLabel(byte[] mapId, bool wildcards)
+    {
+        if (mapId == null || mapId.Length < 4)
+            return "-";
+
+        if (!wildcards)
+            return ConnectCollisions.TargetName(mapId) ?? "-";
+
+        return "m" + string.Join("_", mapId.Take(4).Select(b => b == 0xFF ? "*" : b.ToString("D2")));
+    }
+
     /// <summary>
-    /// ER: the view as from standing on a collision. Its map shows its ground mask (the view's groups, so the grid
-    /// still edits it); each loaded map that one of its connect collisions targets shows that connect's groups;
-    /// every other loaded map shows no groups, as the game's per-map masks are empty there
-    /// (`Claude/Documentation/Draw Groups (ER) Analysis.md` §3.3). Map objects with no groups stay drawn.
+    /// The view as from standing on a collision, map by map as the game builds its per-block masks: the collision's
+    /// map shows its ground mask (the view's groups, so the grid still edits it); each loaded map that one of its
+    /// connect collisions names shows that connect's groups; every other loaded map shows no groups
+    /// (`Draw Groups (ER) Analysis.md` §3.3, `Draw Groups (DS1R, DS3) Analysis.md` §7).
     /// </summary>
     private void StartCollisionView(Entity collision, DrawGroup dg)
     {
@@ -1105,7 +1160,11 @@ public class DisplayGroupTool
         UpdateConnectView(dg);
     }
 
-    /// <summary>The other maps' overrides, rebuilt from the current connects (they may have been edited or loaded)</summary>
+    /// <summary>
+    /// The per-map overrides, rebuilt from the current connects (they may have been edited or loaded). With DS1R's
+    /// NvmGroups, each map also gets its back mask: map pieces and objects are tested against it, characters against
+    /// the draw mask, and a map whose draw mask is empty draws nothing (`Draw Groups (DS1R, DS3) Analysis` §4.8–4.11).
+    /// </summary>
     private void UpdateConnectView(DrawGroup dg)
     {
         if (_collisionView == null)
@@ -1120,58 +1179,283 @@ public class DisplayGroupTool
             return;
         }
 
-        var overrides = new Dictionary<object, DrawGroup>();
-
-        foreach (MapWrapper wrapper in Project.Handler.MapData.PrimaryBank.Maps.Values)
+        var maps = LoadedMaps().ToList();
+        var draw = new Dictionary<MapContainer, uint[]>();
+        foreach (var other in maps)
         {
-            if (wrapper.MapContainer is { } other && other != map && other.OwnerView == View && other.LoadState is MapListType.Loaded)
-                overrides[other] = new DrawGroup(new uint[_dispGroupCount]);
+            if (other != map)
+                draw[other] = new uint[_dispGroupCount];
         }
 
-        foreach (var ent in map.Objects)
+        // The connects on the collision: their groups go to every other loaded map they name
+        void AddConnects(MapContainer from, string collisionName, Dictionary<MapContainer, uint[]> into)
         {
-            if (ent.WrappedObject is not MSBE.Part.ConnectCollision connect || connect.CollisionName != _collisionView.Name)
-                continue;
+            foreach (var ent in from.Objects)
+            {
+                var part = ent.WrappedObject;
+                if (!DisplayGroupFields.IsConnectCollision(part) || DisplayGroupFields.Get(part, "CollisionName") as string != collisionName
+                    || DisplayGroupFields.ConnectGroups(part) is not { } groups)
+                    continue;
 
-            var targetName = ConnectCollisions.TargetName(connect.MapID);
-            var target = targetName != null ? View.Selection.GetMapContainerFromMapID(targetName) : null;
+                var mapId = DisplayGroupFields.ConnectMapId(part);
+                bool wildcards = DisplayGroupFields.ConnectUsesWildcards(part);
 
-            if (target == null || !overrides.TryGetValue(target, out var targetGroups) || DisplayGroupFields.StructGroups(connect) is not { } groups)
-                continue;
+                foreach (var (target, mask) in into)
+                {
+                    if (target != from && ConnectCollisions.Matches(mapId, target.Name, wildcards))
+                        Or(mask, groups);
+                }
+            }
+        }
 
-            for (var i = 0; i < targetGroups.RenderGroups.Length && i < groups.Length; i++)
-                targetGroups.RenderGroups[i] |= groups[i];
+        AddConnects(map, _collisionView.Name, draw);
+
+        _viewShownMaps.Clear();
+        _viewShownMaps.Add(map.Name);
+        _viewShownMaps.AddRange(draw.Where(p => !IsAllZero(p.Value)).Select(p => p.Key.Name).OrderBy(n => n));
+
+        var overrides = new Dictionary<object, DrawGroup>();
+
+        if (DisplayGroupFields.HasBackMaskNvmGroups(_collisionView.WrappedObject))
+        {
+            // DS1R: back mask = draw mask + the collisions tied by NvmGroups to the navmeshes near the collision
+            var back = new Dictionary<MapContainer, uint[]> { [map] = (uint[])dg.RenderGroups.Clone() };
+            foreach (var (other, mask) in draw)
+                back[other] = (uint[])mask.Clone();
+
+            AddBackMask(back);
+
+            overrides[map] = new DrawGroup(back[map]) { CharacterGroups = dg.RenderGroups, HidesAllWhenEmpty = true };
+            foreach (var (other, mask) in draw)
+                overrides[other] = new DrawGroup(back[other]) { CharacterGroups = mask, HidesAllWhenEmpty = true };
+        }
+        else
+        {
+            _backMaskCollisions.Clear();
+            _backMaskNavmeshes = 0;
+            _backMaskUnplaced = 0;
+
+            foreach (var (other, mask) in draw)
+                overrides[other] = new DrawGroup(mask);
         }
 
         dg.ScopeOverrides = overrides;
+    }
+
+    /// <summary>
+    /// Adds DS1R's back mask to each map's mask: for every navmesh whose bounds come within <see cref="BackMaskRadius"/>
+    /// of the viewed collision's, the collisions of the navmesh's map whose NvmGroups overlap it add their ground mask
+    /// there, and their connects' groups to the maps those name (`1403D61F0`, `1403EC660`).
+    /// </summary>
+    private void AddBackMask(Dictionary<MapContainer, uint[]> back)
+    {
+        _backMaskCollisions.Clear();
+        _backMaskNavmeshes = 0;
+        _backMaskUnplaced = 0;
+
+        var origin = _collisionView.GetBounds();
+        if (!HasBounds(origin))
+        {
+            _backMaskUnplaced++;
+            return;
+        }
+
+        foreach (var map in back.Keys.ToList())
+        {
+            var near = new uint[_dispGroupCount];
+
+            foreach (var ent in map.Objects)
+            {
+                if (!EntityHelper.IsPartNavmesh(ent) || DisplayGroupFields.GetArray(ent.WrappedObject, "NvmGroups") is not { } nvm)
+                    continue;
+
+                var bounds = ent.GetBounds();
+                if (!HasBounds(bounds))
+                {
+                    _backMaskUnplaced++;
+                    continue;
+                }
+
+                if (BoxDistance(origin, bounds) > BackMaskRadius)
+                    continue;
+
+                _backMaskNavmeshes++;
+                Or(near, nvm);
+            }
+
+            if (IsAllZero(near))
+                continue;
+
+            // The map's connects by the collision they belong to
+            var connectsByCollision = new Dictionary<string, List<object>>();
+            foreach (var ent in map.Objects)
+            {
+                if (DisplayGroupFields.IsConnectCollision(ent.WrappedObject)
+                    && DisplayGroupFields.Get(ent.WrappedObject, "CollisionName") is string name)
+                {
+                    if (!connectsByCollision.TryGetValue(name, out var list))
+                        connectsByCollision[name] = list = new List<object>();
+                    list.Add(ent.WrappedObject);
+                }
+            }
+
+            foreach (var ent in map.Objects)
+            {
+                if (!EntityHelper.IsPartCollision(ent) || DisplayGroupFields.GetArray(ent.WrappedObject, "NvmGroups") is not { } nvm
+                    || !IsShown(nvm, near))
+                    continue;
+
+                var ground = DisplayGroupFields.GroundMask(ent.WrappedObject, ent.RenderDrawGroups ?? ent.DrawGroups,
+                    ent.RenderDisplayGroups ?? ent.DisplayGroups);
+                if (ground == null)
+                    continue;
+
+                if (ent != _collisionView && !Contains(back[map], ground))
+                    _backMaskCollisions.Add(ent);
+
+                Or(back[map], ground);
+
+                // Its connects into the maps they name
+                if (!connectsByCollision.TryGetValue(ent.Name ?? "", out var connects))
+                    continue;
+
+                foreach (var part in connects)
+                {
+                    if (DisplayGroupFields.ConnectGroups(part) is not { } groups)
+                        continue;
+
+                    var mapId = DisplayGroupFields.ConnectMapId(part);
+                    bool wildcards = DisplayGroupFields.ConnectUsesWildcards(part);
+
+                    foreach (var (target, mask) in back)
+                    {
+                        if (target != map && ConnectCollisions.Matches(mapId, target.Name, wildcards))
+                            Or(mask, groups);
+                    }
+                }
+            }
+        }
+    }
+
+    private static bool HasBounds(Veldrid.Utilities.BoundingBox box) => box.Min != box.Max;
+
+    /// <summary>The gap between two boxes, 0 when they touch or overlap</summary>
+    private static float BoxDistance(Veldrid.Utilities.BoundingBox a, Veldrid.Utilities.BoundingBox b)
+    {
+        var gap = Vector3.Max(Vector3.Zero, Vector3.Max(a.Min - b.Max, b.Min - a.Max));
+        return gap.Length();
+    }
+
+    private static void Or(uint[] into, uint[] groups)
+    {
+        for (var i = 0; i < into.Length && i < groups.Length; i++)
+            into[i] |= groups[i];
+    }
+
+    private static bool Contains(uint[] big, uint[] small)
+    {
+        for (var i = 0; i < small.Length; i++)
+        {
+            if ((small[i] & ~(i < big.Length ? big[i] : 0)) != 0)
+                return false;
+        }
+
+        return true;
     }
 
     public void ClearConnectView()
     {
         _collisionView = null;
         _connectView = null;
+        _backMaskCollisions.Clear();
+        _viewShownMaps.Clear();
 
         var scene = View.ViewportHandler.ActiveViewport?.RenderScene;
         if (scene?.DisplayGroup != null)
             scene.DisplayGroup.ScopeOverrides = null;
     }
 
-    /// <summary>The selected connect collision, if one is selected</summary>
+    /// <summary>The selected connect collision with groups of its own, if one is selected</summary>
     private Entity SelectedConnect()
     {
-        return View.ViewportSelection.GetFilteredSelection<Entity>(e => e.WrappedObject is MSBE.Part.ConnectCollision).FirstOrDefault();
+        return View.ViewportSelection.GetFilteredSelection<Entity>(e => DisplayGroupFields.ConnectGroups(e.WrappedObject) != null).FirstOrDefault();
     }
 
-    /// <summary>While View From Collision (ER) or View From Connect is on: what it shows, and Stop</summary>
+    /// <summary>
+    /// The connect collisions (as "map: name") in other loaded maps whose groups show a map Rebuild renumbered: the
+    /// one map <paramref name="rebuiltMap" />, or every loaded map when it is null.
+    /// </summary>
+    private List<string> StaleConnects(string rebuiltMap)
+    {
+        var maps = LoadedMaps().ToList();
+        var rebuilt = maps.Where(m => rebuiltMap == null || string.Equals(m.Name, rebuiltMap, StringComparison.OrdinalIgnoreCase)).ToList();
+        var stale = new List<string>();
+
+        foreach (var map in maps)
+        {
+            foreach (var ent in map.Objects)
+            {
+                var part = ent.WrappedObject;
+                if (DisplayGroupFields.ConnectGroups(part) is not { } groups || IsAllZero(groups))
+                    continue;
+
+                var mapId = DisplayGroupFields.ConnectMapId(part);
+                bool wildcards = DisplayGroupFields.ConnectUsesWildcards(part);
+
+                if (rebuilt.Any(r => r != map && ConnectCollisions.Matches(mapId, r.Name, wildcards)))
+                    stale.Add($"{map.Name}: {ent.Name}");
+            }
+        }
+
+        return stale;
+    }
+
+    /// <summary>Whether a loaded map has a connect collision with groups of its own (checked by its first connect)</summary>
+    private bool HasConnectGroups()
+    {
+        foreach (var map in LoadedMaps())
+        {
+            var connect = map.Objects.FirstOrDefault(e => DisplayGroupFields.IsConnectCollision(e.WrappedObject));
+            if (connect != null)
+                return DisplayGroupFields.ConnectGroups(connect.WrappedObject) != null;
+        }
+
+        return false;
+    }
+
+    /// <summary>While View From Collision or View From Connect is on: what it shows, and Stop</summary>
     private void DisplayConnectViewStatus()
     {
         if (_collisionView == null)
             return;
 
-        if (_connectView?.WrappedObject is MSBE.Part.ConnectCollision connect)
-            GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Connect_View_Status", ConnectCollisions.TargetName(connect.MapID) ?? "-", _connectView.Name));
+        if (_connectView != null && DisplayGroupFields.IsConnectCollision(_connectView.WrappedObject))
+        {
+            var part = _connectView.WrappedObject;
+            GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Connect_View_Status",
+                TargetLabel(DisplayGroupFields.ConnectMapId(part), DisplayGroupFields.ConnectUsesWildcards(part)), _connectView.Name));
+        }
         else
+        {
             GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Collision_View_Status", _collisionView.Name));
+        }
+
+        GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Collision_View_Maps", string.Join(", ", _viewShownMaps)));
+
+        if (DisplayGroupFields.HasBackMaskNvmGroups(_collisionView.WrappedObject))
+        {
+            GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Back_Mask_Status", _backMaskNavmeshes, _backMaskCollisions.Count));
+
+            if (_backMaskCollisions.Count > 0
+                && GUI.ExplainedButton(LOC.Get("MAP_DisplayGroups_Back_Mask_Select"), LOC.Get("MAP_DisplayGroups_Back_Mask_Select_TT"), true))
+            {
+                View.ViewportSelection.ClearSelection();
+                View.ViewportSelection.AddSelection(_backMaskCollisions.Cast<ISelectable>().ToList());
+            }
+
+            if (_backMaskUnplaced > 0)
+                GUI.WrappedText(LOC.Get("MAP_DisplayGroups_Back_Mask_Unplaced", _backMaskUnplaced));
+        }
 
         if (GUI.ExplainedButton(LOC.Get("MAP_DisplayGroups_Connect_View_Stop"), LOC.Get("MAP_DisplayGroups_Connect_View_Stop_TT"), true))
             ClearConnectView();
@@ -1206,9 +1490,10 @@ public class DisplayGroupTool
     }
 
     /// <summary>
-    /// Shows what the player sees standing on the first target: its collision's display groups. In ER's layout the
-    /// collision's own group (DisplayGroupStruct) when set, else its DisplayGroups, in its own map only (plus its
-    /// connects' target maps): <see cref="StartCollisionView"/>.
+    /// Shows what the player sees standing on the first target: its collision's ground mask (ER: the
+    /// DisplayGroupStruct when set, else DisplayGroups; DS1R / DS3: DispGroups) in its own map, its connects' groups in
+    /// the maps they name, and nothing elsewhere: <see cref="StartCollisionView"/>. A target that isn't a collision
+    /// shows its display groups everywhere, as before.
     /// </summary>
     public void ViewFromCollision()
     {
@@ -1227,7 +1512,7 @@ public class DisplayGroupTool
         {
             Smithbox.LogWarning<DisplayGroupTool>(string.Format(LOC.Get("MAP_DisplayGroups_Warning_Not_Collision"), target.OwnerName));
         }
-        else if (DisplayGroupFields.GroupsInDisplayArray(target.Owner.WrappedObject))
+        else
         {
             StartCollisionView(target.Owner, dg);
             return;
@@ -1967,6 +2252,15 @@ public class DisplayGroupTool
 
         if (alternateIgnored > 0)
             lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Alternate_Ignored"), alternateIgnored));
+
+        // Rebuild gives the rebuilt maps' groups new meanings: connects that show groups of those maps now name others
+        if (_autoSettings.Mode == DisplayGroupAutoMode.Rebuild && changes.Any())
+        {
+            var stale = StaleConnects(_autoMap);
+            if (stale.Count > 0)
+                lines.Add(string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Stale_Connects"), stale.Count,
+                    string.Join(", ", stale.Take(5)) + (stale.Count > 5 ? ", …" : "")));
+        }
 
         lines.Add(changes.Any()
             ? string.Format(LOC.Get("MAP_DisplayGroups_Auto_Result_Changes"), changes.Count, $"{(DateTime.UtcNow - _autoStarted).TotalSeconds:0.#}")
