@@ -1148,17 +1148,22 @@ public class MsbEntity : Entity
 
         DebugPrimitiveRenderableProxy mesh = null;
 
-        if (light.Type is BTL.LightType.Directional)
+        var gameMode = RenderMode.IsGame;
+
+        if (gameMode)
+        {
+            // Game mode draws the lighting itself, so the light is only marked with a diamond
+            mesh = RenderableHelper.GetLightMarkerProxy(scene, light.Type);
+        }
+        else if (light.Type is BTL.LightType.Directional)
         {
             mesh = RenderableHelper.GetDirectionalLightProxy(scene);
         }
-
-        if (light.Type is BTL.LightType.Point)
+        else if (light.Type is BTL.LightType.Point)
         {
             mesh = RenderableHelper.GetPointLightProxy(scene);
         }
-
-        if (light.Type is BTL.LightType.Spot)
+        else if (light.Type is BTL.LightType.Spot)
         {
             mesh = RenderableHelper.GetSpotLightProxy(scene);
         }
@@ -1169,9 +1174,12 @@ public class MsbEntity : Entity
                 LOC.Get("REND_Invalid_BTL_LightType", light.Type));
         }
 
-        // The wireframe is the light's shape (sphere or cone), within the light's own transform
-        mesh.LocalShape = RenderableHelper.GetLightShape(light);
+        // In Editor mode the wireframe is the light's shape (sphere or cone), within the light's own transform
+        if (!gameMode)
+            mesh.LocalShape = RenderableHelper.GetLightShape(light);
+
         _lightDrawableType = light.Type;
+        _lightDrawableGameMode = gameMode;
 
         mesh.World = GetWorldMatrix();
         mesh.SetSelectable(this);
@@ -1189,21 +1197,27 @@ public class MsbEntity : Entity
     // The light type the wireframe was built for: a sphere for point lights, a cone otherwise
     private BTL.LightType? _lightDrawableType;
 
+    // Whether the wireframe was built for Game mode, which draws a diamond marker in place of the shape
+    private bool _lightDrawableGameMode;
+
     /// <summary>
     /// Resizes a light's wireframe after its radius, FoVs or type have been edited (or undone),
-    /// which only reach here.
+    /// which only reach here, and swaps it between shape and marker when the render mode has changed.
     /// </summary>
     public void RefreshLightShape()
     {
         if (WrappedObject is not BTL.Light light || RenderSceneMesh is not DebugPrimitiveRenderableProxy mesh)
             return;
 
-        // The primitive itself changes between a sphere and a cone
-        if (_lightDrawableType != light.Type)
+        // The primitive itself changes between a sphere, a cone and the Game mode marker
+        if (_lightDrawableType != light.Type || _lightDrawableGameMode != RenderMode.IsGame)
         {
             AssignLightDrawable();
             return;
         }
+
+        if (_lightDrawableGameMode)
+            return;
 
         mesh.LocalShape = RenderableHelper.GetLightShape(light);
     }

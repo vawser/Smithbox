@@ -50,6 +50,8 @@ public class MapLightCollector
         if (table == null)
             return;
 
+        RefreshLightMarkers();
+
         // Editor mode draws fullbright and gives the shaders no map lights (SceneRenderPipeline), so none are looked for
         if (!RenderMode.IsGame)
         {
@@ -261,6 +263,37 @@ public class MapLightCollector
         return mapLighting != null
             ? mapLighting.Exposure * CFG.Current.Viewport.Viewport_Map_Lighting_Exposure_Scale
             : CFG.Current.Viewport.Viewport_Light_Intensity_Scale;
+    }
+
+    // The render mode the light wireframes were last built for
+    private bool? LastGameMode;
+
+    /// <summary>
+    /// Game mode marks lights with a diamond, Editor mode draws their shape: on a switch, every loaded light's
+    /// wireframe is rebuilt (lights loaded later are built for the mode they load in).
+    /// </summary>
+    private void RefreshLightMarkers()
+    {
+        var gameMode = RenderMode.IsGame;
+
+        if (LastGameMode == gameMode)
+            return;
+
+        LastGameMode = gameMode;
+
+        foreach (var wrapper in View.Project.Handler.MapData.PrimaryBank.Maps.Values)
+        {
+            var map = wrapper.MapContainer;
+
+            if (map == null || map.LoadState != MapListType.Loaded)
+                continue;
+
+            foreach (var entity in map.Objects)
+            {
+                if (entity is MsbEntity { Type: MsbEntityType.Light } light)
+                    light.RefreshLightShape();
+            }
+        }
     }
 
     private List<MsbEntity> GetLights(MapContainer map)

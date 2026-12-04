@@ -610,6 +610,22 @@ public static class RenderableHelper
     }
 
     /// <summary>
+    /// A plain diamond marker for any light type, used in Game mode where the light itself is drawn, so its shape
+    /// would only hide it.
+    /// </summary>
+    public static DebugPrimitiveRenderableProxy GetLightMarkerProxy(RenderScene scene, BTL.LightType type)
+    {
+        var highlightColor = type switch
+        {
+            BTL.LightType.Spot => RenderSettings.Viewport.Viewport_Spot_Light_Highlight_Color,
+            BTL.LightType.Directional => RenderSettings.Viewport.Viewport_Directional_Light_Highlight_Color,
+            _ => RenderSettings.Viewport.Viewport_Point_Light_Highlight_Color
+        };
+
+        return GetLightShapeProxy(scene, _regionPoint, highlightColor);
+    }
+
+    /// <summary>
     /// The <see cref="DebugPrimitiveRenderableProxy.LocalShape"/> of a light's wireframe:
     /// a point light is a sphere of its radius;
     /// a spot light is a cone along its local Z, as long as its radius and as wide as its FoVs (the horizontal one
