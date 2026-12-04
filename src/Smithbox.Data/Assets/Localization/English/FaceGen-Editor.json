@@ -7,7 +7,6 @@
     { "Key": "FACEGEN_Window_Tools", "Text": "Tools" },
 
     { "Key": "FACEGEN_Tool_Viewport_Filters", "Text": "Viewport Filters" },
-    { "Key": "FACEGEN_Tool_Character_Preview", "Text": "Character Preview" },
     { "Key": "FACEGEN_CharacterPreview_No_Face", "Text": "Select a face to dress its character." },
     { "Key": "FACEGEN_CharacterPreview_Sex_Note", "Text": "The body's sex matches the face's, chosen in Viewport Filters." },
     { "Key": "FACEGEN_Tool_Animation_Browser", "Text": "Animation Browser" },

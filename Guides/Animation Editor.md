@@ -23,7 +23,7 @@ Click **Animation Editor** in the Animation group of the editor rail. If it isn'
   Your changes (keys) show as marks you can drag, copy or delete. The animation's time act events are shown under
   them, read-only.
 - **Tools**: the editing tools, one section each. The two you use most are **Clip** (changes to the whole animation)
-  and **Bones** (changes to one bone). Show or hide each tool from the **View** menu.
+  and **Bones** (changes to one bone).
 
 ## How an edit works
 You don't redraw an animation frame by frame. You select a bone, go to a frame, and move or turn the bone there. That

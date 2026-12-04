@@ -422,8 +422,6 @@
     { "Key": "BHV_Viewer_Unload_TT", "Text": "Remove the character from the viewport." },
     { "Key": "BHV_Viewer_Character_Filter", "Text": "Filter..." },
     { "Key": "BHV_Viewer_Preview_No_Target", "Text": "Load {0} to choose what it wears." },
-    { "Key": "BHV_Viewer_View_Toggle_Character_Selector", "Text": "Character Selector" },
-    { "Key": "BHV_Viewer_View_Toggle_Character_Preview", "Text": "Character Preview" },
     { "Key": "BHV_Viewer_View_Toggle_Viewport", "Text": "Viewport" },
     { "Key": "BHV_Viewer_View_Toggle_Viewport_TT", "Text": "Show the viewport and its Animation window, which play the behavior selection's clips on a character." }
   ]

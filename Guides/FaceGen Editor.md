@@ -32,7 +32,7 @@ choose **Jump** > **Open in FaceGen Editor**.
   **Skin & Makeup**, **Accessories & Decals**, **Body** and **Other**. Sliders, colour pickers and part lists edit them.
   Values changed from the unmodified game are marked.
 - **References**: the character rows that wear this face. Click one to show it in the Param Editor.
-- **Tools**: see below. Show or hide each window and tool from the **View** menu, which also has **Frame Face**,
+- **Tools**: see below. Show or hide each window from the **View** menu, which also has **Frame Face**,
   **Frame Body**, **Camera Angle** and **Turntable**.
 
 ## Your first edit

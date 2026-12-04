@@ -352,81 +352,9 @@ public class HavokEditorScreen : EditorScreen
             }
             GUI.ShowActiveStatus(ShowToolWindow);
 
-            // The Behavior Editor's tools
+            // The Behavior Editor's viewport
             if (BehaviorMode)
             {
-                ImGui.Separator();
-
-                // Search
-                if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Search")}##behaviorSearchToolToggle"))
-                {
-                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Search = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Search;
-                }
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Search);
-
-                // Mass Edit
-                if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Mass_Edit")}##behaviorMassEditToolToggle"))
-                {
-                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Mass_Edit = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Mass_Edit;
-                }
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Mass_Edit);
-
-                // Templates
-                if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Templates")}##behaviorTemplatesToolToggle"))
-                {
-                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates;
-                }
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates);
-
-                // Variable Assignment
-                if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Variable_Assignment")}##behaviorVariableAssignmentToolToggle"))
-                {
-                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment;
-                }
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment);
-
-                // Changes
-                if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Changes")}##behaviorChangesToolToggle"))
-                {
-                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Changes = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Changes;
-                }
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Changes);
-
-                // Merge
-                if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Merge")}##behaviorMergeToolToggle"))
-                {
-                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Merge = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Merge;
-                }
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Merge);
-
-                // Bookmarks
-                if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Bookmarks")}##behaviorBookmarksToolToggle"))
-                {
-                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Bookmarks = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Bookmarks;
-                }
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Bookmarks);
-
-                // Problems
-                if (ImGui.MenuItem($"{LOC.Get("HAVOK_ToolWindow_View_Toggle_Problems")}##behaviorProblemsToolToggle"))
-                {
-                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Problems = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Problems;
-                }
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Problems);
-
-                // Character Selector
-                if (ImGui.MenuItem($"{LOC.Get("BHV_Viewer_View_Toggle_Character_Selector")}##behaviorCharacterSelectorToggle"))
-                {
-                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Selector = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Selector;
-                }
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Selector);
-
-                // Character Preview
-                if (ImGui.MenuItem($"{LOC.Get("BHV_Viewer_View_Toggle_Character_Preview")}##behaviorCharacterPreviewToggle"))
-                {
-                    CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Preview = !CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Preview;
-                }
-                GUI.ShowActiveStatus(CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Preview);
-
                 ImGui.Separator();
 
                 // Viewport (and its Animation window)

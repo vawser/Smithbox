@@ -48,34 +48,28 @@ public class HavokToolView
             ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
 
             // Search
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Search)
-                BehaviorSearch.OnToolWindow();
+            BehaviorSearch.OnToolWindow();
 
             // Mass Edit
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Mass_Edit)
-                BehaviorMassEdit.OnToolWindow();
+            BehaviorMassEdit.OnToolWindow();
 
             // Browse
             ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Browse"));
 
             // Changes
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Changes)
-                BehaviorChanges.OnToolWindow();
+            BehaviorChanges.OnToolWindow();
 
             // Bookmarks
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Bookmarks)
-                BehaviorBookmarks.OnToolWindow();
+            BehaviorBookmarks.OnToolWindow();
 
             // Authoring
             ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
 
             // Templates
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Templates)
-                BehaviorTemplates.OnToolWindow();
+            BehaviorTemplates.OnToolWindow();
 
             // Variable Assignment
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Variable_Assignment)
-                VariableAssignment.OnToolWindow();
+            VariableAssignment.OnToolWindow();
 
             // Preview
             if (View.Editor.Viewer != null)
@@ -83,27 +77,23 @@ public class HavokToolView
                 ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
 
                 // Character Selector
-                if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Selector)
-                    View.Editor.Viewer.DisplayCharacterSelector();
+                View.Editor.Viewer.DisplayCharacterSelector();
 
                 // Character Preview
-                if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Character_Preview)
-                    View.Editor.Viewer.DisplayCharacterPreview();
+                View.Editor.Viewer.DisplayCharacterPreview();
             }
 
             // Data
             ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
             // Merge
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Merge)
-                BehaviorMerge.OnToolWindow();
+            BehaviorMerge.OnToolWindow();
 
             // Validation
             ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
 
             // Problems
-            if (CFG.Current.Interface.Interface_BehaviorEditor_Tool_Problems)
-                BehaviorProblems.OnToolWindow();
+            BehaviorProblems.OnToolWindow();
         }
 
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Game_Memory"));

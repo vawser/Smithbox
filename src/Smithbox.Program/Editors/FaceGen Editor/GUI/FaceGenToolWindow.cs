@@ -35,35 +35,29 @@ public class FaceGenToolWindow
         // General
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_General"));
 
-        if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_ViewportFilters)
-            ViewportFiltersTool.OnToolWindow();
+        ViewportFiltersTool.OnToolWindow();
 
         // Authoring
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Authoring"));
 
-        if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_Randomise)
-            RandomiseTool.OnToolWindow();
+        RandomiseTool.OnToolWindow();
 
         // Preview
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
 
-        if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_CharacterPreview)
-            View.CharacterPreview.OnToolWindow();
+        View.CharacterPreview.OnToolWindow();
 
-        if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_AnimationBrowser)
-            View.AnimationTool.OnToolWindow();
+        View.AnimationTool.OnToolWindow();
 
         // Data
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
-        if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_FaceLibrary)
-            LibraryTool.OnToolWindow();
+        LibraryTool.OnToolWindow();
 
         // Validation
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Validation"));
 
-        if (CFG.Current.Interface.Interface_FaceGenEditor_Tool_FaceCheck)
-            CheckTool.OnToolWindow();
+        CheckTool.OnToolWindow();
 
         Sections.End();
     }

@@ -28,11 +28,9 @@ public class ProjectileToolWindow
         // General
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_General"));
 
-        if (CFG.Current.Interface.Interface_ProjectileEditor_Tool_Playback)
-            PlaybackTool.OnToolWindow();
+        PlaybackTool.OnToolWindow();
 
-        if (CFG.Current.Interface.Interface_ProjectileEditor_Tool_SimulationFilters)
-            SimulationFiltersTool.OnToolWindow();
+        SimulationFiltersTool.OnToolWindow();
 
         Sections.End();
     }

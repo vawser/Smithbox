@@ -24,72 +24,39 @@ public class AnimationToolWindow
         Sections.Begin();
 
         // Animation: the clip as a whole
-        if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Clip ||
-            CFG.Current.Interface.Interface_AnimationEditor_Tool_Root_Motion ||
-            CFG.Current.Interface.Interface_AnimationEditor_Tool_Batch ||
-            CFG.Current.Interface.Interface_AnimationEditor_Tool_Retarget ||
-            CFG.Current.Interface.Interface_AnimationEditor_Tool_Transition)
-        {
-            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Animation"));
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Animation"));
 
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Clip)
-                View.ClipView.OnToolWindow();
-
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Root_Motion)
-                View.RootMotionTool.OnToolWindow();
-
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Batch)
-                View.BatchTool.OnToolWindow();
-
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Retarget)
-                View.RetargetTool.OnToolWindow();
-
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Transition)
-                View.TransitionTool.OnToolWindow();
-        }
+        View.ClipView.OnToolWindow();
+        View.RootMotionTool.OnToolWindow();
+        View.BatchTool.OnToolWindow();
+        View.RetargetTool.OnToolWindow();
+        View.TransitionTool.OnToolWindow();
 
         // Transform: moving and turning bones, on the layers of offset keys
-        if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Layers ||
-            CFG.Current.Interface.Interface_AnimationEditor_Tool_Bones ||
-            CFG.Current.Interface.Interface_AnimationEditor_Tool_Poses ||
-            CFG.Current.Interface.Interface_AnimationEditor_Tool_Constraints)
-        {
-            ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Transform"));
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Transform"));
 
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Layers)
-                View.LayersTool.OnToolWindow();
-
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Bones)
-                View.BonesView.OnToolWindow();
-
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Constraints)
-                View.ConstraintsTool.OnToolWindow();
-
-            if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Poses)
-                View.PoseLibraryTool.OnToolWindow();
-        }
+        View.LayersTool.OnToolWindow();
+        View.BonesView.OnToolWindow();
+        View.ConstraintsTool.OnToolWindow();
+        View.PoseLibraryTool.OnToolWindow();
 
         // Preview: how the character is shown and dressed
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
 
         // Character Preview: how the character is drawn, and the weapons it holds
         ToolSections.TabbedTool(LOC.Get("ANIM_Tool_Character_Preview"), "animationCharacterPreviewTool",
-            new ToolTab(LOC.Get("ANIM_Tool_Configuration"), View.ConfigurationTool.Display,
-                CFG.Current.Interface.Interface_AnimationEditor_Tool_Configuration),
-            new ToolTab(LOC.Get("ANIM_Tool_Weapon_Assignment"), View.WeaponAssignmentTool.Display,
-                CFG.Current.Interface.Interface_AnimationEditor_Tool_Weapon_Assignment));
+            new ToolTab(LOC.Get("ANIM_Tool_Configuration"), View.ConfigurationTool.Display),
+            new ToolTab(LOC.Get("ANIM_Tool_Weapon_Assignment"), View.WeaponAssignmentTool.Display));
 
         // Data: the clip to and from other tools' files
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
-        if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Fbx)
-            View.FbxTool.OnToolWindow();
+        View.FbxTool.OnToolWindow();
 
         // Viewport
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Viewport"));
 
-        if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Grid)
-            View.GridTool.OnToolWindow();
+        View.GridTool.OnToolWindow();
 
         Sections.End();
     }
