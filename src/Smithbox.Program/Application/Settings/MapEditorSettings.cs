@@ -305,6 +305,15 @@ public sealed class MapEditorSettings : ICfgSection
     public float MapEditor_CollisionEditor_User_Point_Size = 0.15f;
     public bool MapEditor_CollisionEditor_User_Show_Points = true;
     public bool MapEditor_CollisionEditor_User_Show_Preview = true;
+
+    // Light Shell tool (Tools/Light Shell)
+    public CollisionUserDefinedPlacement MapEditor_LightShell_Placement = CollisionUserDefinedPlacement.Raycast;
+    public float MapEditor_LightShell_Spawn_Spacing = 10.0f;
+    public float MapEditor_LightShell_Height = 20.0f;
+    public float MapEditor_LightShell_Point_Size = 0.5f;
+    public bool MapEditor_LightShell_Show_Points = true;
+    public bool MapEditor_LightShell_Show_Preview = true;
+    public bool MapEditor_LightShell_Help_Seen = false;
     public bool MapEditor_BasicFilter_Navmesh = true;
     public bool MapEditor_BasicFilter_NavVolume = false;
     public bool MapEditor_BasicFilter_SpeedTree = true;

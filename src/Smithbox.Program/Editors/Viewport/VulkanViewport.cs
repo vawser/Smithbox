@@ -1,4 +1,4 @@
-﻿using Hexa.NET.ImGui;
+using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.CutsceneEditor;
 using StudioCore.Editors.FxEditor;
@@ -546,6 +546,13 @@ public class VulkanViewport : IViewport
         // Dragging a collision vertex takes the clicks too
         if (Owner is MapUniverse collisionUniverse &&
             collisionUniverse.View.CollisionEditorTool.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
+        // So does placing or picking a point of the Light Shell tool's shape
+        if (Owner is MapUniverse lightShellUniverse &&
+            lightShellUniverse.View.LightShellTool.HandleViewportInput(this, ray, canPick))
         {
             painting = true;
         }
@@ -1369,6 +1376,13 @@ public class VulkanViewport : IViewport
         if (Owner is MapUniverse collisionUniverse && collisionUniverse.View.CollisionEditorTool.PointGizmoTarget.HasTarget)
         {
             Gizmos.Target = collisionUniverse.View.CollisionEditorTool.PointGizmoTarget;
+            return;
+        }
+
+        // A picked point of the Light Shell tool's shape
+        if (Owner is MapUniverse lightShellGizmoUniverse && lightShellGizmoUniverse.View.LightShellTool.GizmoTarget.HasTarget)
+        {
+            Gizmos.Target = lightShellGizmoUniverse.View.LightShellTool.GizmoTarget;
             return;
         }
 

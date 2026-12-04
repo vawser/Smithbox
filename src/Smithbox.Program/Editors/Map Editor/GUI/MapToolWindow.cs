@@ -1,4 +1,4 @@
-﻿using Hexa.NET.ImGui;
+using Hexa.NET.ImGui;
 using StudioCore.Editors.Viewport;
 using StudioCore.Keybinds;
 
@@ -83,6 +83,14 @@ public class MapToolWindow
             if (ToolSections.Header($"{LOC.Get("MAP_Navigation_Header")}##navigationToolHeader"))
             {
                 View.NavigationTool.OnToolWindow();
+            }
+        }
+
+        if (View.LightShellTool.CanUse())
+        {
+            if (ToolSections.Header($"{LOC.Get("MAP_LightShell_Header")}##lightShellToolHeader"))
+            {
+                View.LightShellTool.OnToolWindow();
             }
         }
 

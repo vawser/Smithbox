@@ -127,7 +127,7 @@ public class CollisionEditorCreate
         Tool = tool;
         MaterialPicker = new CollisionMaterialPicker(project);
         FallProtection = new CollisionEditorFallProtection(view, project, tool);
-        UserDefined = new CollisionEditorUserDefined(view, tool);
+        UserDefined = new CollisionEditorUserDefined(view, () => tool.CurrentFrame, new CollisionUserDefinedSettings());
     }
 
     #region Collision Types

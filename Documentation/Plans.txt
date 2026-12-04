@@ -16,8 +16,6 @@
 - Variant tool: add support for Objects
 - Character Port: support porting characters
 
-- Add different light marker types back for Editor mode
-
 - Map List:
     - Add Pinned list
     - Add Pin, Unpin and Clear actions
@@ -26,13 +24,6 @@
     - Make Map Data its own window like Map Information, instead of taking over the viewport
     - Split World Map and Map Information window into two windows
     - Update the cog menu for Map List for this new arrangement
-
-- Map Content List: change presentation
-    - Map ID and Name
-    - Filter bar 
-    - Category section
-    - Sub-Category section
-    - Content section
 
 - Tool: Light Shell -> create light shell of arbitary size
 

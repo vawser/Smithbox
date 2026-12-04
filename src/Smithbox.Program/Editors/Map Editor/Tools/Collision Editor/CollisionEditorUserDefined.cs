@@ -52,7 +52,8 @@ public enum CollisionUserDefinedPlacement
 public class CollisionEditorUserDefined
 {
     private readonly MapEditorView View;
-    private readonly CollisionEditorTool Tool;
+    private readonly Func<int> CurrentFrame;
+    private readonly IUserDefinedShapeSettings Settings;
 
     /// <summary>The placed points, in the world, in the order they join.</summary>
     public List<Vector3> Points { get; } = new();
@@ -98,20 +99,21 @@ public class CollisionEditorUserDefined
     private const float MinSpacing = 0.001f;
     private const float MinHeight = 0.01f;
 
-    public CollisionEditorUserDefined(MapEditorView view, CollisionEditorTool tool)
+    public CollisionEditorUserDefined(MapEditorView view, Func<int> currentFrame, IUserDefinedShapeSettings settings)
     {
         View = view;
-        Tool = tool;
+        CurrentFrame = currentFrame;
+        Settings = settings;
         GizmoTarget = new CollisionPointGizmoTarget(this);
     }
 
     /// <summary>Whether the Create tab showed this shape last frame (the tab is drawn after the viewport).</summary>
-    public bool IsShown => Tool.CurrentFrame - LastShownFrame <= 1;
+    public bool IsShown => CurrentFrame() - LastShownFrame <= 1;
 
-    /// <summary>Called by the Create tab each frame it shows this shape.</summary>
+    /// <summary>Called by the owning tool each frame it shows this shape.</summary>
     public void MarkShown()
     {
-        LastShownFrame = Tool.CurrentFrame;
+        LastShownFrame = CurrentFrame();
     }
 
     public void SetPoint(int index, Vector3 position)
@@ -303,7 +305,7 @@ public class CollisionEditorUserDefined
 
     #region Drawing
 
-    private static float PointRadius => Math.Max(CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Point_Size, 0.01f);
+    private float PointRadius => Math.Max(Settings.PointSize, 0.01f);
 
     private static Color PointColor => ToColor(CFG.Current.MapEditor.MapEditor_CollisionEditor_Cursor_Color);
 
@@ -377,8 +379,8 @@ public class CollisionEditorUserDefined
                 segments.Add((Points[i], Points[i + 1]));
         }
 
-        var closed = CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Mode is not CollisionUserDefinedMode.Line
-            || CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Closed;
+        var closed = Settings.Mode is not CollisionUserDefinedMode.Line
+            || Settings.Closed;
 
         if (closed && Points.Count > 2 && Vector3.DistanceSquared(Points[^1], Points[0]) > 1e-10f)
             segments.Add((Points[^1], Points[0]));
@@ -392,7 +394,7 @@ public class CollisionEditorUserDefined
     /// </summary>
     private void UpdatePreviewMesh(Func<string> previewKey, Func<(List<Vector3> Vertices, List<int> Indices)?> buildPreview)
     {
-        var shown = !Placing && !AwaitingPick && CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Show_Preview;
+        var shown = !Placing && !AwaitingPick && Settings.ShowPreview;
 
         if (!shown)
         {
@@ -412,12 +414,12 @@ public class CollisionEditorUserDefined
             if (buildPreview() is not { } geometry)
                 return;
 
-            var color = CFG.Current.Viewport.Viewport_Collision_Color;
+            var color = Settings.PreviewColor;
             var provider = RawMeshProvider.FromTriangles(geometry.Vertices, geometry.Indices,
                 Color.FromArgb(255, (int)color.X, (int)color.Y, (int)color.Z));
 
             PreviewMesh = MeshRenderableProxy.FromProvider(Scene, provider);
-            PreviewMesh.DrawFilter = RenderFilter.Collision;
+            PreviewMesh.DrawFilter = Settings.PreviewFilter;
             PreviewMesh.World = Matrix4x4.Identity;
         }
 
@@ -518,45 +520,51 @@ public class CollisionEditorUserDefined
     /// </summary>
     public void DisplayShapeOptions()
     {
-        var mode = CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Mode;
+        if (Settings.FixedMode is { } fixedMode)
+            Settings.Mode = fixedMode;
 
-        // Mode
-        ImGui.SetNextItemWidth(-1);
-        if (ImGui.BeginCombo("##collisionUserMode", LOC.Get(mode.GetDisplayName())))
+        var mode = Settings.Mode;
+
+        // Mode (hidden when the owning tool has only one)
+        if (Settings.FixedMode == null)
         {
-            foreach (var value in Enum.GetValues<CollisionUserDefinedMode>())
+            ImGui.SetNextItemWidth(-1);
+            if (ImGui.BeginCombo("##collisionUserMode", LOC.Get(mode.GetDisplayName())))
             {
-                if (ImGui.Selectable($"{LOC.Get(value.GetDisplayName())}##collisionUserMode{value}", value == mode))
+                foreach (var value in Enum.GetValues<CollisionUserDefinedMode>())
                 {
-                    CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Mode = value;
-                    DrawingDirty = true;
+                    if (ImGui.Selectable($"{LOC.Get(value.GetDisplayName())}##collisionUserMode{value}", value == mode))
+                    {
+                        Settings.Mode = value;
+                        DrawingDirty = true;
+                    }
+                    GUI.Tooltip(LOC.Get($"MAP_CollisionEditor_User_Mode_{value}_TT"));
                 }
-                GUI.Tooltip(LOC.Get($"MAP_CollisionEditor_User_Mode_{value}_TT"));
+
+                ImGui.EndCombo();
             }
-
-            ImGui.EndCombo();
+            GUI.Tooltip(LOC.Get("MAP_CollisionEditor_User_Mode_Input_TT"));
         }
-        GUI.Tooltip(LOC.Get("MAP_CollisionEditor_User_Mode_Input_TT"));
 
-        mode = CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Mode;
+        mode = Settings.Mode;
 
         if (mode is CollisionUserDefinedMode.Line or CollisionUserDefinedMode.Box)
         {
-            var height = CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Height;
+            var height = Settings.Height;
             if (ImGui.InputFloat($"{LOC.Get("MAP_CollisionEditor_User_Height")}##collisionUserHeight", ref height, 0.5f, 1.0f, "%.2f"))
-                CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Height = MathF.Max(height, MinHeight);
+                Settings.Height = MathF.Max(height, MinHeight);
             GUI.Tooltip(LOC.Get(mode is CollisionUserDefinedMode.Line
                 ? "MAP_CollisionEditor_User_Height_Line_TT"
-                : "MAP_CollisionEditor_User_Height_Box_TT"));
+                : Settings.BoxHeightTooltipKey));
         }
 
         if (mode is CollisionUserDefinedMode.Line)
         {
-            if (ImGui.Checkbox($"{LOC.Get("MAP_CollisionEditor_User_Closed")}##collisionUserClosed", ref CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Closed))
+            if (ImGui.Checkbox($"{LOC.Get("MAP_CollisionEditor_User_Closed")}##collisionUserClosed", ref Settings.Closed))
                 DrawingDirty = true;
             GUI.Tooltip(LOC.Get("MAP_CollisionEditor_User_Closed_TT"));
 
-            ImGui.Checkbox($"{LOC.Get("MAP_CollisionEditor_User_Flip")}##collisionUserFlip", ref CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Flip);
+            ImGui.Checkbox($"{LOC.Get("MAP_CollisionEditor_User_Flip")}##collisionUserFlip", ref Settings.Flip);
             GUI.Tooltip(LOC.Get("MAP_CollisionEditor_User_Flip_TT"));
         }
     }
@@ -567,14 +575,14 @@ public class CollisionEditorUserDefined
     /// </summary>
     public void DisplayPoints(string problem)
     {
-        var mode = CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Mode;
+        var mode = Settings.Mode;
 
         // Points
         GUI.Spacer();
         GUI.SimpleHeader(LOC.Get("MAP_CollisionEditor_User_Points_Header"), LOC.Get("MAP_CollisionEditor_User_Points_Header_TT"));
 
         // Placement
-        var placement = CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Placement;
+        var placement = Settings.Placement;
 
         ImGui.SetNextItemWidth(-1);
         if (ImGui.BeginCombo("##collisionUserPlacement", LOC.Get(placement.GetDisplayName())))
@@ -583,7 +591,7 @@ public class CollisionEditorUserDefined
             {
                 if (ImGui.Selectable($"{LOC.Get(value.GetDisplayName())}##collisionUserPlacement{value}", value == placement))
                 {
-                    CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Placement = value;
+                    Settings.Placement = value;
 
                     // Clicks only place points with a raycast
                     if (value is not CollisionUserDefinedPlacement.Raycast)
@@ -598,13 +606,13 @@ public class CollisionEditorUserDefined
         }
         GUI.Tooltip(LOC.Get("MAP_CollisionEditor_User_Placement_Input_TT"));
 
-        placement = CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Placement;
+        placement = Settings.Placement;
 
         if (placement is CollisionUserDefinedPlacement.Gizmo)
         {
             ImGui.SetNextItemWidth(-1);
-            if (ImGui.InputFloat("##collisionUserSpawnSpacing", ref CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Spawn_Spacing, 0.5f, 1.0f, "%.2f m"))
-                CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Spawn_Spacing = MathF.Max(CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Spawn_Spacing, 0f);
+            if (ImGui.InputFloat("##collisionUserSpawnSpacing", ref Settings.SpawnSpacing, 0.5f, 1.0f, "%.2f m"))
+                Settings.SpawnSpacing = MathF.Max(Settings.SpawnSpacing, 0f);
             GUI.Tooltip(LOC.Get("MAP_CollisionEditor_User_Spawn_Spacing_TT"));
         }
 
@@ -652,9 +660,9 @@ public class CollisionEditorUserDefined
         GUI.Spacer();
         GUI.ConditionalHeader(LOC.Get("MAP_CollisionEditor_User_Point_List_Header"),
             LOC.Get("MAP_CollisionEditor_User_Point_List_Header_TT"),
-            ref CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Show_Points);
+            ref Settings.ShowPoints);
 
-        if (CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Show_Points && Points.Count > 0)
+        if (Settings.ShowPoints && Points.Count > 0)
         {
             ImGui.BeginChild("collisionUserPointList", new Vector2(0, 150 * DPI.UIScale()), ImGuiChildFlags.Borders);
 
@@ -692,12 +700,12 @@ public class CollisionEditorUserDefined
         GUI.SimpleHeader(LOC.Get("MAP_CollisionEditor_User_Display_Header"), LOC.Get("MAP_CollisionEditor_User_Display_Header_TT"));
 
         ImGui.SetNextItemWidth(-1);
-        if (ImGui.SliderFloat("##collisionUserPointSize", ref CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Point_Size, 0.02f, 2.0f, "%.2f m"))
+        if (ImGui.SliderFloat("##collisionUserPointSize", ref Settings.PointSize, 0.02f, 2.0f, "%.2f m"))
             DrawingDirty = true;
         GUI.Tooltip(LOC.Get("MAP_CollisionEditor_User_Point_Size_TT"));
 
-        ImGui.Checkbox($"{LOC.Get("MAP_CollisionEditor_User_Show_Preview")}##collisionUserShowPreview", ref CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Show_Preview);
-        GUI.Tooltip(LOC.Get("MAP_CollisionEditor_User_Show_Preview_TT"));
+        ImGui.Checkbox($"{LOC.Get("MAP_CollisionEditor_User_Show_Preview")}##collisionUserShowPreview", ref Settings.ShowPreview);
+        GUI.Tooltip(LOC.Get(Settings.ShowPreviewTooltipKey));
     }
 
     /// <summary>
@@ -740,7 +748,7 @@ public class CollisionEditorUserDefined
         {
             var after = Selected >= 0 && Selected < Points.Count ? Selected : Points.Count - 1;
 
-            position = Points[after] + new Vector3(CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Spawn_Spacing, 0, 0);
+            position = Points[after] + new Vector3(Settings.SpawnSpacing, 0, 0);
             index = after + 1;
         }
 
@@ -786,12 +794,11 @@ public class CollisionEditorUserDefined
     public string GetKey(bool facingUp)
     {
         var key = new StringBuilder();
-        var cfg = CFG.Current;
 
-        key.Append(cfg.MapEditor.MapEditor_CollisionEditor_User_Mode).Append('/')
-            .Append(cfg.MapEditor.MapEditor_CollisionEditor_User_Height.ToString(CultureInfo.InvariantCulture)).Append('/')
-            .Append(cfg.MapEditor.MapEditor_CollisionEditor_User_Closed).Append('/')
-            .Append(cfg.MapEditor.MapEditor_CollisionEditor_User_Flip).Append('/')
+        key.Append(Settings.Mode).Append('/')
+            .Append(Settings.Height.ToString(CultureInfo.InvariantCulture)).Append('/')
+            .Append(Settings.Closed).Append('/')
+            .Append(Settings.Flip).Append('/')
             .Append(facingUp).Append('/')
             .Append(Version);
 
@@ -812,8 +819,8 @@ public class CollisionEditorUserDefined
         vertices = new List<Vector3>();
         indices = new List<int>();
 
-        var mode = CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Mode;
-        var height = MathF.Max(CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Height, MinHeight);
+        var mode = Settings.Mode;
+        var height = MathF.Max(Settings.Height, MinHeight);
 
         if (Points.Count < GetMinimumPoints(mode))
             return LOC.Get("MAP_CollisionEditor_User_Too_Few_Points", GetMinimumPoints(mode));
@@ -833,7 +840,7 @@ public class CollisionEditorUserDefined
     private string BuildLine(float height, List<Vector3> vertices, List<int> indices)
     {
         var points = WithoutRepeats(Points, closed: false);
-        var closed = CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Closed && points.Count > 2;
+        var closed = Settings.Closed && points.Count > 2;
 
         if (closed && HorizontalDistance(points[^1], points[0]) < MinSpacing)
             points.RemoveAt(points.Count - 1);
@@ -849,7 +856,7 @@ public class CollisionEditorUserDefined
             vertices.Add(point + up);
         }
 
-        var flip = CFG.Current.MapEditor.MapEditor_CollisionEditor_User_Flip;
+        var flip = Settings.Flip;
         var count = closed ? points.Count : points.Count - 1;
 
         for (var i = 0; i < count; i++)

@@ -1,4 +1,4 @@
-﻿using Hexa.NET.ImGui;
+using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.Viewport;
@@ -143,6 +143,7 @@ public class MapEditorView : IEditorView
     public CollisionEditorTool CollisionEditorTool;
     public NavigationTool NavigationTool;
     public MapRulerTool RulerTool;
+    public LightShellTool LightShellTool;
     public RegionIconTool RegionIconTool;
     public MapTileOutlineTool TileOutlineTool;
     public MapForbiddenRegionTool ForbiddenRegionTool;
@@ -267,6 +268,7 @@ public class MapEditorView : IEditorView
         CollisionEditorTool = new CollisionEditorTool(this, project);
         NavigationTool = new NavigationTool(this, project);
         RulerTool = new MapRulerTool(this, project);
+        LightShellTool = new LightShellTool(this, project);
         RegionIconTool = new RegionIconTool(this, project);
         TileOutlineTool = new MapTileOutlineTool(this, project);
         ForbiddenRegionTool = new MapForbiddenRegionTool(this, project);
