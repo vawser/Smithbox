@@ -509,7 +509,8 @@ public class MapEditorScreen : EditorScreen
         {
             foreach (var view in ViewHandler.Views)
             {
-                if (view == null || view.ShowMapData)
+                // A viewport behind another tab of its dock node (Map Data) isn't Visible, so isn't drawn
+                if (view == null)
                     continue;
 
                 foreach(var viewport in view.ViewportHandler.Viewports)

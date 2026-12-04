@@ -83,8 +83,9 @@ public class MapViewportView
         LightCollector.Update();
         View.EnemyAIVisualizationTool.Update();
 
-        // The viewport keeps its last focus and bounds whilst hidden, so it must not respond to input
-        if (View.ShowMapData)
+        // The viewport keeps its last focus and bounds whilst hidden (behind another tab of its dock node,
+        // such as Map Data), so it must not respond to input
+        if (View.IsViewportHidden)
         {
             ViewportUsingKeyboard = false;
             return;
@@ -125,7 +126,7 @@ public class MapViewportView
 
     public bool InputCaptured()
     {
-        if (View.ShowMapData)
+        if (View.IsViewportHidden)
             return false;
 
         var activeViewport = View.ViewportHandler.ActiveViewport;

@@ -65,16 +65,22 @@ public class MapEditorView : IEditorView
     public MapDataView MapDataView;
 
     /// <summary>
-    /// When true, the Map Data window is displayed in place of the viewport.
+    /// When true, the Map Data window is open: its own window, docked with the viewport by default.
     /// </summary>
     public bool ShowMapData { get; private set; } = false;
+
+    /// <summary>
+    /// True when the active viewport's window isn't shown this frame, as when another tab of its dock node
+    /// (Map Data, Map Information) is in front of it.
+    /// </summary>
+    public bool IsViewportHidden => GetCurrentViewport() is { Visible: false };
 
     /// <summary>
     /// Set by Go To: the Map Contents window (or tab) is brought forward on the next frame
     /// </summary>
     public bool FocusMapContents;
 
-    private bool _focusCenterWindow = false;
+    private bool _focusMapData = false;
 
     public BasicFilters BasicFilters;
     public RegionFilters RegionFilters;
@@ -419,7 +425,7 @@ public class MapEditorView : IEditorView
             DockLayout.Dock(name, centerId);
         }
 
-        // Shown in place of the viewport, or beside it
+        // Tabs beside the viewport
         DockLayout.Dock(MapDataWindowName(viewIndex), centerId);
         DockLayout.Dock(WorldMapTool.WindowName(viewIndex), centerId);
 
@@ -481,7 +487,7 @@ public class MapEditorView : IEditorView
 
         ImGui.End();
 
-        // Viewport or Map Data
+        // Viewport, and Map Data when open
         DisplayCenterWindow(dockspaceId, viewIndex);
 
         // Properties
@@ -579,7 +585,7 @@ public class MapEditorView : IEditorView
 
         ImGui.End();
 
-        // Viewport or Map Data
+        // Viewport, and Map Data when open
         DisplayCenterWindow(dockspaceId, viewIndex);
 
         // Right Panel
@@ -677,38 +683,34 @@ public class MapEditorView : IEditorView
     public void ToggleMapData()
     {
         ShowMapData = !ShowMapData;
-        _focusCenterWindow = true;
+        _focusMapData = ShowMapData;
     }
 
+    /// <summary>
+    /// The viewport, and the Map Data window when it is open. Map Data is its own window: the first time it is
+    /// shown it docks as a tab beside the viewport, and after that it stays wherever the user puts it.
+    /// </summary>
     private void DisplayCenterWindow(uint dockspaceId, int viewIndex)
     {
-        // Bring the newly shown window to the front of its dock node
-        if (_focusCenterWindow)
+        ViewportWindow.Display(dockspaceId);
+
+        if (!ShowMapData)
+            return;
+
+        var viewportDockId = GetCurrentViewport()?.LastDockId ?? 0;
+        ImGui.SetNextWindowDockID(viewportDockId != 0 ? viewportDockId : dockspaceId, ImGuiCond.FirstUseEver);
+        ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
+
+        // Brought to the front of its dock node when opened
+        if (_focusMapData)
         {
-            _focusCenterWindow = false;
+            _focusMapData = false;
             ImGui.SetNextWindowFocus();
         }
 
-        if (!ShowMapData)
-        {
-            ViewportWindow.Display(dockspaceId);
-            return;
-        }
+        var open = true;
 
-        // Follow the viewport into its dock node, so the two windows swap in place
-        var viewportDockId = GetCurrentViewport()?.LastDockId ?? 0;
-
-        if (viewportDockId != 0)
-        {
-            ImGui.SetNextWindowDockID(viewportDockId, ImGuiCond.Appearing);
-        }
-        else
-        {
-            ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
-        }
-
-        ImGui.SetNextWindowClass(ref GUI.DockGroup_MapEditorView);
-        if (ImGui.Begin(MapDataWindowName(viewIndex), GUI.GetInnerWindowFlags()))
+        if (ImGui.Begin(MapDataWindowName(viewIndex), ref open, GUI.GetInnerWindowFlags()))
         {
             if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
             {
@@ -720,6 +722,10 @@ public class MapEditorView : IEditorView
         }
 
         ImGui.End();
+
+        // Closed with the tab's close button
+        if (!open)
+            ShowMapData = false;
     }
 
     public VulkanViewport GetCurrentViewport()
