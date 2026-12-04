@@ -1,16 +1,20 @@
-﻿using System.Numerics;
+#nullable disable
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Numerics;
 
-namespace StudioCore.Port;
+namespace Havok.Builders;
 
 /// <summary>
-/// The convex hull of a point set, as the polygons an hknp convex polytope stores (Game Port.md §5.3): its corner
+/// The convex hull of a point set, as the polygons an hknp convex polytope stores (Game Port.md §5.3; moved from the port; Collision Shape Types Plan.md P1): its corner
 /// vertices, and faces counter-clockwise seen from outside (as ER's own polytopes wind them: aeg099_200's box faces).
 /// An incremental hull in double precision over the de-duplicated points gives a closed triangle mesh; neighbouring
 /// triangles within a degree of each other are then merged into one face, walked round its outer edges, so faces still
 /// meet edge to edge. Plane-by-plane hulls with a snapping tolerance left DS1R's convex vertex shapes (near-coplanar,
 /// near-duplicate points) open or poking out. Inputs over 96 points are thinned to the 96 most spread first.
 /// </summary>
-public static class PortHull
+public static class ConvexHullBuilder
 {
     public sealed class Hull
     {
@@ -287,5 +291,163 @@ public static class PortHull
         var axes = Quaternion.Normalize(Quaternion.CreateFromRotationMatrix(rotation));
         if (axes.W < 0) axes = -axes;
         return (new Vector3((float)a[0, 0], (float)a[1, 1], (float)a[2, 2]), axes);
+    }
+
+    /// <summary>
+    /// Whether a hull is a box: six four-sided faces whose normals are three opposite pairs at right angles. Gives its
+    /// centre, right-handed unit axes and half extents.
+    /// </summary>
+    public static bool TryBox(Hull hull, out Vector3 centre, out Vector3[] axes, out float[] half)
+    {
+        centre = default;
+        axes = null;
+        half = null;
+        if (hull == null || hull.Vertices.Count != 8 || hull.Faces.Count != 6 || hull.Faces.Any(f => f.Face.Count != 4)) return false;
+        var normals = hull.Faces.Select(f => Vector3.Normalize(f.Normal)).ToList();
+        var picked = new List<Vector3>();
+        foreach (var n in normals)
+        {
+            if (picked.Any(p => Vector3.Dot(p, n) < -0.9999f)) continue;
+            if (!normals.Any(o => Vector3.Dot(o, n) < -0.9999f)) return false;
+            picked.Add(n);
+        }
+        if (picked.Count != 3) return false;
+        for (int i = 0; i < 3; i++)
+            for (int j = i + 1; j < 3; j++)
+                if (MathF.Abs(Vector3.Dot(picked[i], picked[j])) > 1e-3f) return false;
+        if (Vector3.Dot(Vector3.Cross(picked[0], picked[1]), picked[2]) < 0) picked[2] = -picked[2];
+
+        var c = hull.Vertices.Aggregate(Vector3.Zero, (s, v) => s + v) / 8;
+        centre = c;
+        axes = picked.ToArray();
+        half = axes.Select(a => hull.Vertices.Max(v => MathF.Abs(Vector3.Dot(v - c, a)))).ToArray();
+        return half.All(h => h > 1e-5f);
+    }
+
+    /// <summary>
+    /// The box around a hull, oriented by the hull's principal axes of inertia (uniform density): its centre, right-
+    /// handed unit axes and half extents (each at least 1 mm). False when the hull has no volume. A first fit, not the
+    /// smallest box (Collision Shape Types Plan.md P3 checks it against the games' boxes).
+    /// </summary>
+    public static bool FitBox(Hull hull, out Vector3 centre, out Vector3[] axes, out float[] half)
+    {
+        centre = default;
+        axes = null;
+        half = null;
+        if (hull == null || hull.Vertices.Count < 4) return false;
+
+        var (volume, _, inertia) = Mass(hull, 1);
+        if (!(volume > 0)) return false;
+        var (_, rotation) = Principal(inertia);
+        var x = Vector3.Transform(Vector3.UnitX, rotation);
+        var y = Vector3.Transform(Vector3.UnitY, rotation);
+        var z = Vector3.Cross(x, y);
+        Vector3[] unit = [x, y, z];
+        axes = unit;
+
+        var min = new float[3];
+        var max = new float[3];
+        for (int k = 0; k < 3; k++)
+        {
+            var axis = unit[k];
+            min[k] = hull.Vertices.Min(v => Vector3.Dot(v, axis));
+            max[k] = hull.Vertices.Max(v => Vector3.Dot(v, axis));
+        }
+        centre = unit[0] * (min[0] + max[0]) / 2 + unit[1] * (min[1] + max[1]) / 2 + unit[2] * (min[2] + max[2]) / 2;
+        half = Enumerable.Range(0, 3).Select(k => MathF.Max((max[k] - min[k]) / 2, 0.001f)).ToArray();
+        return true;
+    }
+
+    /// <summary>
+    /// A face's smallest half angle to its neighbours over its edges, as a byte where 45 degrees is 127 (an ER box's
+    /// faces all hold 127): 255 x half angle / 90 degrees, at most 127, as every ER polytope's (PortHarness polycheck:
+    /// 121 ER polytopes, max 127; 173 came out for sharp edges).
+    /// </summary>
+    public static byte MinHalfAngle(Hull hull, Vector3 normal, List<int> face)
+    {
+        var min = MathF.PI / 2;
+        for (int e = 0; e < face.Count; e++)
+        {
+            int a = face[e], b = face[(e + 1) % face.Count];
+            foreach (var (other, _, of) in hull.Faces)
+            {
+                if (other == normal) continue;
+                var k = of.IndexOf(b);
+                if (k < 0 || of[(k + 1) % of.Count] != a) continue;
+                var halfAngle = MathF.Acos(Math.Clamp(Vector3.Dot(normal, other), -1, 1)) / 2;
+                min = MathF.Min(min, halfAngle);
+            }
+        }
+        return (byte)Math.Clamp((int)MathF.Floor(min / (MathF.PI / 2) * 255), 0, 127);
+    }
+
+    /// <summary>
+    /// ER's polytopes: penetration / inscribed radius has a median of 0.33 (Ds3ErPortSurvey erpolytopes; boxes with a
+    /// convex radius come out at (inscribed + convex radius) / 3, e.g. 0.065 + 0.01 -> 0.0248). Inscribed radius: the
+    /// centroid's distance to its nearest plane.
+    /// </summary>
+    public static float MaxAllowedPenetration(IList<Vector4> vertices, IList<Vector4> planes, float convexRadius)
+    {
+        // ER (radius-0 shapes): pen / largest inscribed sphere has median 0.331 over 2,727 boxes and polytopes
+        var centre = vertices.Aggregate(Vector3.Zero, (a, v) => a + new Vector3(v.X, v.Y, v.Z)) / Math.Max(1, vertices.Count);
+        var min = vertices.Aggregate(new Vector3(float.MaxValue), (a, v) => Vector3.Min(a, new Vector3(v.X, v.Y, v.Z)));
+        var max = vertices.Aggregate(new Vector3(float.MinValue), (a, v) => Vector3.Max(a, new Vector3(v.X, v.Y, v.Z)));
+        var inner = LargestInscribedRadius(planes, centre, (max - min).Length());
+        if (inner <= 0)
+            inner = MathF.Min(max.X - min.X, MathF.Min(max.Y - min.Y, max.Z - min.Z)) / 2;
+        return (inner + convexRadius) / 3;
+    }
+
+    /// <summary>
+    /// The radius of the largest sphere inside the planes (n·x + d ≤ 0, unit normals): the Chebyshev centre, found by
+    /// moving from the start point away from its nearest planes with a shrinking step. size: the shape's diagonal.
+    /// </summary>
+    public static float LargestInscribedRadius(IList<Vector4> planes, Vector3 start, float size)
+    {
+        if (planes.Count == 0) return 0;
+        float Depth(Vector3 x) => planes.Min(p => -(p.X * x.X + p.Y * x.Y + p.Z * x.Z + p.W));
+
+        var x = start;
+        var best = Depth(x);
+        var step = size * 0.1f;
+        for (int i = 0; i < 4000 && step > size * 1e-7f; i++)
+        {
+            // The planes within a hair of the nearest: step away from all of them
+            var depth = Depth(x);
+            var near = planes.Where(p => -(p.X * x.X + p.Y * x.Y + p.Z * x.Z + p.W) < depth + step * 0.05f).ToList();
+            var away = near.Aggregate(Vector3.Zero, (a, p) => a - new Vector3(p.X, p.Y, p.Z));
+            if (away.LengthSquared() < 1e-12f) break;
+            var next = x + Vector3.Normalize(away) * step;
+            var nextDepth = Depth(next);
+            if (nextDepth > best)
+            {
+                x = next;
+                best = nextDepth;
+            }
+            else
+            {
+                step *= 0.7f;
+            }
+        }
+        return best;
+    }
+
+    /// <summary>A plane scaled to a unit normal (a zero one is left as it is).</summary>
+    public static Vector4 UnitPlane(Vector4 p)
+    {
+        var length = new Vector3(p.X, p.Y, p.Z).Length();
+        return length > 1e-6f ? p / length : p;
+    }
+
+    /// <summary>A polytope's hull from its stored vertices, planes, faces and byte indices.</summary>
+    public static Hull FromPolytope(IList<Vector4> vertices, IList<Vector4> planes, IList<(ushort First, byte Count)> faces, IList<byte> indices)
+    {
+        return new Hull
+        {
+            Vertices = vertices.Select(v => new Vector3(v.X, v.Y, v.Z)).ToList(),
+            Faces = faces.Select((f, i) => (Normal: i < planes.Count ? new Vector3(planes[i].X, planes[i].Y, planes[i].Z) : Vector3.Zero,
+                D: i < planes.Count ? planes[i].W : 0f,
+                Face: Enumerable.Range(f.First, f.Count).Select(k => (int)indices[k]).ToList())).ToList()
+        };
     }
 }

@@ -41,6 +41,7 @@ public partial class ModelCollisionTool
         CreateModel = null;
         CreateMeshes = [];
         CreateBodyIndex.Clear();
+        DisposeCreatePreview();
     }
 
     private void DisplayCreateTab(ModelWrapper wrapper)
@@ -120,7 +121,11 @@ public partial class ModelCollisionTool
 
             if (files.Get(type) is { } layerFile)
                 DisplayBodyChoice(layerFile, type);
+
+            DisplayShapeChoice(files, type);
         }
+
+        DisplayCreatePreview(files);
 
         // Build
         GUI.Spacer();
@@ -302,6 +307,146 @@ public partial class ModelCollisionTool
         GUI.Tooltip(LOC.Get("MODEL_CollisionTool_Create_Body_TT"));
     }
 
+
+    /// <summary>
+    /// The body whose shape a layer's new shape replaces, and its file's objects: the layer file's chosen body, or for
+    /// a layer that gets a new file, the other layer's body it is based on. Null if there is none.
+    /// </summary>
+    private Havok.Shared.IHavokBody GetCreateShapeBody(ModelCollisionFiles files, HavokCollisionType type, out IEnumerable<object> objects)
+    {
+        objects = [];
+
+        if (files.Get(type) is { } file)
+        {
+            objects = file.Document.Objects;
+            return GetCreateBody(file, type);
+        }
+
+        if (!files.UsesLayerBinders)
+            return null;
+
+        var other = type is HavokCollisionType.High ? HavokCollisionType.Low : HavokCollisionType.High;
+
+        if (files.Get(other) is not { } otherFile)
+            return null;
+
+        objects = otherFile.Document.Objects;
+        return CollisionEditorShapes.GetReplaceableBody(otherFile.Document);
+    }
+
+    private static ref int CreateShapeSetting(HavokCollisionType type)
+    {
+        return ref type is HavokCollisionType.High
+            ? ref CFG.Current.ModelEditor.ModelEditor_CollisionTool_Create_Shape_High
+            : ref CFG.Current.ModelEditor.ModelEditor_CollisionTool_Create_Shape_Low;
+    }
+
+    /// <summary>
+    /// The kinds a body can get: those its class set builds, less Compressed Mesh for a dynamic body when another kind
+    /// can be built and meshes aren't allowed on dynamic bodies.
+    /// </summary>
+    private static List<CollisionEditorShapes.ShapeKind> GetAllowedKinds(Havok.Shared.IHavokBody body, IEnumerable<object> objects, out bool meshBlocked)
+    {
+        var kinds = CollisionEditorShapes.GetBuildableKinds(body?.Shape).ToList();
+
+        meshBlocked = kinds.Count > 1 && !CFG.Current.ModelEditor.ModelEditor_CollisionTool_Create_Allow_Dynamic_Mesh
+            && CollisionEditorShapes.IsDynamicBody(body, objects);
+
+        if (meshBlocked)
+            kinds.Remove(CollisionEditorShapes.ShapeKind.CompressedMesh);
+
+        return kinds;
+    }
+
+    /// <summary>
+    /// The kind Create builds for a layer: the one chosen, if the body can get it, else the kind the body has now, else
+    /// the first it can get.
+    /// </summary>
+    private static CollisionEditorShapes.ShapeKind GetCreateKind(HavokCollisionType type, Havok.Shared.IHavokBody body, IEnumerable<object> objects)
+    {
+        var allowed = GetAllowedKinds(body, objects, out _);
+
+        if (allowed.Count == 0)
+            return CollisionEditorShapes.ShapeKind.CompressedMesh;
+
+        var chosen = CreateShapeSetting(type);
+
+        if (chosen >= 0 && allowed.Contains((CollisionEditorShapes.ShapeKind)chosen))
+            return (CollisionEditorShapes.ShapeKind)chosen;
+
+        var current = CollisionEditorShapes.GetShapeKind(body?.Shape);
+
+        return allowed.Contains(current) ? current : allowed[0];
+    }
+
+    private static string GetKindName(CollisionEditorShapes.ShapeKind kind)
+    {
+        return LOC.Get($"MODEL_CollisionTool_Create_Shape_{kind}");
+    }
+
+    /// <summary>The Shape combo for a layer: what its body's shape is replaced with, and what that means.</summary>
+    private void DisplayShapeChoice(ModelCollisionFiles files, HavokCollisionType type)
+    {
+        var body = GetCreateShapeBody(files, type, out var objects);
+
+        if (body == null)
+            return;
+
+        var allowed = GetAllowedKinds(body, objects, out var meshBlocked);
+        var buildable = CollisionEditorShapes.GetBuildableKinds(body.Shape);
+        var kind = GetCreateKind(type, body, objects);
+
+        ImGui.SetNextItemWidth(-1);
+        if (ImGui.BeginCombo($"##modelCollisionCreateShape{type}", LOC.Get("MODEL_CollisionTool_Create_Shape", GetKindName(kind))))
+        {
+            foreach (var option in buildable)
+            {
+                ImGui.BeginDisabled(!allowed.Contains(option));
+
+                if (ImGui.Selectable($"{GetKindName(option)}##modelCollisionCreateShape{type}{option}", option == kind))
+                    CreateShapeSetting(type) = (int)option;
+
+                ImGui.EndDisabled();
+
+                if (!allowed.Contains(option))
+                    GUI.Tooltip(LOC.Get("MODEL_CollisionTool_Create_Shape_Mesh_Dynamic_TT"));
+            }
+
+            ImGui.EndCombo();
+        }
+        GUI.Tooltip(LOC.Get("MODEL_CollisionTool_Create_Shape_TT"));
+
+        if (buildable.Count < 2)
+            return;
+
+        if (kind != CollisionEditorShapes.ShapeKind.CompressedMesh)
+            GUI.WrappedText(LOC.Get($"MODEL_CollisionTool_Create_Shape_{kind}_Note"));
+
+        if (meshBlocked || CFG.Current.ModelEditor.ModelEditor_CollisionTool_Create_Allow_Dynamic_Mesh
+            && CollisionEditorShapes.IsDynamicBody(body, objects))
+        {
+            ImGui.Checkbox($"{LOC.Get("MODEL_CollisionTool_Create_Allow_Dynamic_Mesh")}##modelCollisionCreateAllowMesh{type}",
+                ref CFG.Current.ModelEditor.ModelEditor_CollisionTool_Create_Allow_Dynamic_Mesh);
+            GUI.Tooltip(LOC.Get("MODEL_CollisionTool_Create_Allow_Dynamic_Mesh_TT"));
+
+            if (kind == CollisionEditorShapes.ShapeKind.CompressedMesh)
+                GUI.WrappedTextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("MODEL_CollisionTool_Create_Shape_Mesh_Dynamic_Warning"));
+        }
+    }
+
+    /// <summary>
+    /// A layer body's new shape of the kind Create builds for it, from triangles in the body's space: a mesh as
+    /// before, or a box or convex hull with the body's mass. Null if it can't be built.
+    /// </summary>
+    private static CollisionEditorShapes.BuiltShape BuildCreateShape(HavokCollisionType type, Havok.Shared.IHavokBody body, IEnumerable<object> objects,
+        List<Vector3> local, List<int> indices, List<uint> materials)
+    {
+        var kind = GetCreateKind(type, body, objects);
+
+        return kind == CollisionEditorShapes.ShapeKind.CompressedMesh
+            ? CollisionEditorShapes.BuildShape(body.Shape, local, indices, materials)
+            : CollisionEditorShapes.BuildShape(body.Shape, kind, local, indices, materials, CollisionEditorShapes.GetBodyMass(body, objects));
+    }
     /// <summary>What Create does to a layer: replaces its file's mesh, makes a new file, or can't.</summary>
     private string DescribeCreateTarget(ModelCollisionFiles files, HavokCollisionType type)
     {
@@ -374,7 +519,7 @@ public partial class ModelCollisionTool
 
                     if (!needsTemplate)
                     {
-                        built = CollisionEditorShapes.BuildShape(body.Shape, local, indices, materials);
+                        built = BuildCreateShape(type, body, file.Document.Objects, local, indices, materials);
                     }
                     else
                     {
@@ -393,7 +538,10 @@ public partial class ModelCollisionTool
 
                     if (built == null)
                     {
-                        ReportFailure(LOC.Get("MAP_CollisionEditor_Create_Build_Failed", entry));
+                        var kind = GetCreateKind(type, body, file.Document.Objects);
+                        ReportFailure(kind == CollisionEditorShapes.ShapeKind.CompressedMesh || needsTemplate
+                            ? LOC.Get("MAP_CollisionEditor_Create_Build_Failed", entry)
+                            : LOC.Get("MODEL_CollisionTool_Create_Shape_Failed", entry, GetKindName(kind)));
                         return;
                     }
 
@@ -408,7 +556,7 @@ public partial class ModelCollisionTool
                     // settings (any replaceable shape: a convex one too)
                     var templateBody = document == null ? null : CollisionEditorShapes.GetReplaceableBody(document);
                     var templateBuilt = templateBody == null ? null
-                        : CollisionEditorShapes.BuildShape(templateBody.Shape, ToBodySpace(templateBody, vertices), indices, materials);
+                        : BuildCreateShape(type, templateBody, document.Objects, ToBodySpace(templateBody, vertices), indices, materials);
 
                     if (templateBuilt == null || !CollisionEditorShapes.SetShape(templateBody, templateBuilt.Shape))
                     {

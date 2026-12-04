@@ -1566,11 +1566,6 @@
       <Member Name="npWorld" Offset="80" Type="11" Flags="33" />
     </Members>
   </HavokType>
-  <HavokType Id="2062" Name="hknpShapeMassProperties" Parent="5" Optionals="45" Format="7" SubType="0" Size="48" Alignment="4" Flags="0" Version="1" Hash="3910735656">
-    <Members>
-      <Member Name="compressedMassProperties" Offset="12" Type="716" Flags="32" />
-    </Members>
-  </HavokType>
   <HavokType Id="2064" Name="hknpSphereShape" Parent="1958" Optionals="45" Format="7" SubType="0" Size="48" Alignment="8" Flags="0" Version="1" Hash="1948160018" />
   <HavokType Id="2065" Name="hknpStaticCompoundShape" Parent="1970" Optionals="45" Format="7" SubType="0" Size="176" Alignment="16" Flags="0" Version="1" Hash="1176555804">
     <Members>

@@ -1012,7 +1012,9 @@ public sealed class HavokPackfileSerializer
             if (value is not System.Collections.IList { Count: > 0 } list) continue;
 
             HavokType element = field.Type.SubType!;
-            _data.Pad(Math.Max(1, element.Alignment));
+            // Each array's data starts on 16 bytes, as DS3's polytopes' faces and indices do (ModelCollisionSurvey
+            // rebuild14: aligned to the element only, 205 of 243 DS3 polytope files wrote back smaller)
+            _data.Pad(Math.Max(16, element.Alignment));
             long dataStart = _data.Position;
             foreach (object? e in list) WriteValue(element, e, _data.Position);
             long end = _data.Position;

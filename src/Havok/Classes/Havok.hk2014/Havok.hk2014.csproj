@@ -21,6 +21,7 @@
     </PropertyGroup>
     <ItemGroup>
         <Compile Include="..\Shared\NavMeshEdit.cs" Link="Manual\NavMeshEdit.cs" />
+        <Compile Include="..\Shared\ConvexShapeBuilder2014.cs" Link="Builders\ConvexShapeBuilder2014.cs" />
     </ItemGroup>
 
     <ItemGroup>

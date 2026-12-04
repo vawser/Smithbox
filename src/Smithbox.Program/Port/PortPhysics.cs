@@ -1,3 +1,4 @@
+using Havok.Builders;
 using Havok.Shared;
 using SoulsFormats;
 using StudioCore.Editors.MapEditor;
@@ -155,7 +156,7 @@ public sealed partial class PortPhysics
 
             // A box (DS3 and BB store theirs as polytopes): ER's box shape, as ER builds 608 of its 662 moving fragments
             if (shape is H18.hknpConvexPolytopeShape polytope && polytope is not H18.hknpBoxShape
-                && TryBox(PortHull.Build(polytope.m_vertices.Select(v => new Vector3(v.X, v.Y, v.Z))), out var boxCentre, out var boxAxes, out var boxHalf))
+                && TryBox(ConvexHullBuilder.Build(polytope.m_vertices.Select(v => new Vector3(v.X, v.Y, v.Z))), out var boxCentre, out var boxAxes, out var boxHalf))
                 shape = BoxShape(boxCentre, boxAxes, boxHalf, 1);
             if (shape == null)
             {
@@ -380,17 +381,7 @@ public sealed partial class PortPhysics
     /// centroid's distance to its nearest plane.
     /// </summary>
     private static float MaxAllowedPenetration(List<Vector4> vertices, List<Vector4> planes, float convexRadius)
-    {
-        var centre = vertices.Aggregate(Vector3.Zero, (a, v) => a + new Vector3(v.X, v.Y, v.Z)) / Math.Max(1, vertices.Count);
-        var inner = planes.Count == 0 ? 0 : planes.Min(p => -(p.X * centre.X + p.Y * centre.Y + p.Z * centre.Z + p.W));
-        if (inner <= 0)
-        {
-            var min = vertices.Aggregate(new Vector3(float.MaxValue), (a, v) => Vector3.Min(a, new Vector3(v.X, v.Y, v.Z)));
-            var max = vertices.Aggregate(new Vector3(float.MinValue), (a, v) => Vector3.Max(a, new Vector3(v.X, v.Y, v.Z)));
-            inner = MathF.Min(max.X - min.X, MathF.Min(max.Y - min.Y, max.Z - min.Z)) / 2;
-        }
-        return (inner + convexRadius) / 3;
-    }
+        => ConvexHullBuilder.MaxAllowedPenetration(vertices, planes, convexRadius);
 
     /// <summary>The flag set by name: hk2018 renumbered the bits above USE_SMALL_FACE_INDICES.</summary>
     private static H18.hknpShape.FlagsEnum Flags(H14.hknpShape.FlagsEnum flags)
@@ -462,47 +453,6 @@ public sealed partial class PortPhysics
 
     /// <summary>A shallow copy of a template object (its nested settings objects are shared, as Havok allows).</summary>
     private static T Clone<T>(T o) => (T)MemberwiseCloneMethod.Invoke(o, null);
-}
-
-/// <summary>
-/// An hk2018 polytope's connectivity from its faces: for each face edge (face f, edge e: index e to e+1), the face and
-/// edge on the other side; for each vertex, a face edge that starts at it. Vertices no face uses (the padding to a
-/// multiple of 4) take the edge of the vertex at the same position, as ER's own files do. Checked against ER's stored
-/// connectivity (Ds3ErPortSurvey erpolytopes: face links equal in every file).
-/// </summary>
-public static class PolytopeConnectivity
-{
-    public static (List<(ushort Face, byte Edge)> VertexEdges, List<(ushort Face, byte Edge)> FaceLinks) Build(
-        List<(ushort First, byte Count)> faces, IList<byte> indices, List<Vector3> vertices)
-    {
-        var byEdge = new Dictionary<(int, int), (ushort, byte)>();
-        for (int f = 0; f < faces.Count; f++)
-            for (int e = 0; e < faces[f].Count; e++)
-                byEdge[(indices[faces[f].First + e], indices[faces[f].First + (e + 1) % faces[f].Count])] = ((ushort)f, (byte)e);
-
-        var links = new List<(ushort, byte)>();
-        for (int f = 0; f < faces.Count; f++)
-            for (int e = 0; e < faces[f].Count; e++)
-            {
-                int a = indices[faces[f].First + e], b = indices[faces[f].First + (e + 1) % faces[f].Count];
-                links.Add(byEdge.TryGetValue((b, a), out var other) ? other : ((ushort)f, (byte)e));
-            }
-
-        var vertexEdges = new (ushort, byte)?[vertices.Count];
-        for (int f = 0; f < faces.Count; f++)
-            for (int e = 0; e < faces[f].Count; e++)
-            {
-                int a = indices[faces[f].First + e];
-                if (a < vertices.Count && vertexEdges[a] == null) vertexEdges[a] = ((ushort)f, (byte)e);
-            }
-        for (int i = 0; i < vertices.Count; i++)
-            if (vertexEdges[i] == null)
-            {
-                var twin = Enumerable.Range(0, vertices.Count).FirstOrDefault(j => vertexEdges[j] != null && vertices[j] == vertices[i], -1);
-                vertexEdges[i] = twin >= 0 ? vertexEdges[twin] : ((ushort)0, (byte)0);
-            }
-        return (vertexEdges.Select(v => v.Value).ToList(), links);
-    }
 }
 
 /// <summary>Counts for the objects stage's report.</summary>

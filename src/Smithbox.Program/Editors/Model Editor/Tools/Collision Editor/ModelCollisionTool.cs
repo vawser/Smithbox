@@ -394,6 +394,7 @@ public partial class ModelCollisionTool
         DisposeHoverFace();
         DisposeSelectedFaceMesh();
         DisposeCursor();
+        DisposeCreatePreview();
 
         ShowDrawnMesh();
     }
@@ -514,6 +515,8 @@ public partial class ModelCollisionTool
         // The tool is drawn after the viewport, so it is open if it was drawn last frame
         if (!ToolOpen || scene == null)
         {
+            DisposeCreatePreview();
+
             if (Layers.Count > 0 || HiddenMesh != null || MaterialOverlay.IsShown)
             {
                 StopModes();
@@ -546,6 +549,7 @@ public partial class ModelCollisionTool
 
         UpdatePreview(scene, layer);
         UpdateMaterialOverlay(scene, layer);
+        UpdateCreatePreview(scene);
 
         return EditActive || MaterialActive;
     }

@@ -1,4 +1,6 @@
+using Havok.Builders;
 using Havok.Shared;
+using Havok.hk2018.Builders;
 using StudioCore.Editors.MapEditor;
 using StudioCore.Utilities;
 using System.Numerics;
@@ -77,7 +79,7 @@ public sealed partial class PortPhysics
                 var points = new List<Vector3>();
                 var pieces = 0;
                 CollectPoints(b.m_collidable.m_shape, Matrix4x4.Identity, points, ref pieces, kinds);
-                var hull = PortHull.Build(points) ?? (points.Count >= 3 ? PortHull.Build(Thicken(points, 0.005f)) : null);
+                var hull = ConvexHullBuilder.Build(points) ?? (points.Count >= 3 ? ConvexHullBuilder.Build(Thicken(points, 0.005f)) : null);
                 if (hull == null) { Log.Warn($"{label}: body '{b.m_name}' gives no volume; left out of the intact mesh"); continue; }
                 var surface = HitConfig.Map(0, out _);
                 foreach (var (_, _, face) in hull.Faces)
@@ -111,14 +113,14 @@ public sealed partial class PortPhysics
             var pieces = 0;
             var what = new HashSet<string>();
             CollectPoints(b.m_collidable.m_shape, Matrix4x4.Identity, points, ref pieces, what);
-            var hull = PortHull.Build(points);
+            var hull = ConvexHullBuilder.Build(points);
             // Over 96 points the hull is built from the most spread ones, so it needn't hold the others exactly
             var simplified = points.Count > 96;
 
             // A flat shape (a DS1R fragment box with a zero half extent): given a thickness of 1 cm
             if (hull == null && points.Count >= 3)
             {
-                hull = PortHull.Build(Thicken(points, 0.005f));
+                hull = ConvexHullBuilder.Build(Thicken(points, 0.005f));
                 if (hull != null) stats.Note("physics body: flat shape given 1 cm thickness");
             }
 
@@ -126,7 +128,7 @@ public sealed partial class PortPhysics
             // so its faces fit the polytope's small face indices
             if (hull != null && (hull.Vertices.Count > MaxPolytopeVertices || hull.Faces.Count > MaxPolytopeFaces))
             {
-                var simpler = PortHull.Build(PortHull.Spread(hull.Vertices, 48));
+                var simpler = ConvexHullBuilder.Build(ConvexHullBuilder.Spread(hull.Vertices, 48));
                 if (simpler != null && simpler.Faces.Count <= MaxPolytopeFaces)
                 {
                     stats.Note($"physics body: hull simplified to 48 corners");
@@ -172,7 +174,7 @@ public sealed partial class PortPhysics
             var reach = hull == null ? 1 : hull.Vertices.Max(p => p.Length()) + 1e-3f;
             // (within the hull's coarsest snapping tolerance, 1/60 of its size)
             var outside = simplified || hull == null ? 0 : points.Count(p => hull.Faces.Any(f => Vector3.Dot(f.Normal, p) + f.D > reach * 0.02f));
-            Log.Check(hull == null || outside == 0 && PortHull.IsClosed(hull),
+            Log.Check(hull == null || outside == 0 && ConvexHullBuilder.IsClosed(hull),
                 $"{label}: body '{b.m_name}' hull holds its {points.Count} points ({outside} outside) and is closed");
 
             var motionType = MotionType(b);
@@ -347,211 +349,19 @@ public sealed partial class PortPhysics
     private static readonly Vector3[] SphereDirections = Enumerable.Range(0, 27).Where(i => i != 13)
         .Select(i => Vector3.Normalize(new Vector3(i % 3 - 1, i / 3 % 3 - 1, i / 9 - 1))).ToArray();
 
-    /// <summary>
-    /// A hull as an ER convex polytope: the template's flags, type and dispatch; vertices padded to a multiple of four
-    /// (W 0x3F000000 | index), a plane and face per hull face, connectivity, the penetration margin as DS3's are given
-    /// it, a convex radius of 0 (the hull is the shape), and mass properties for this mass.
-    /// </summary>
-    private static H18.hknpConvexPolytopeShape HullPolytope(PortHull.Hull hull, H18.hknpConvexPolytopeShape template, H18.hkRefCountedProperties.Entry massKey, float mass)
-    {
-        var vertices = hull.Vertices.ToList();
-        while (vertices.Count % 4 != 0) vertices.Add(vertices[^1]);
+    // The convex shape builders live in the Havok library now (Collision Shape Types Plan.md P1): these keep the port's
+    // names. A hull polytope takes the template's flags without USE_NORMAL_TO_FIND_SUPPORT_PLANE, as before.
+    private static H18.hknpConvexPolytopeShape HullPolytope(ConvexHullBuilder.Hull hull, H18.hknpConvexPolytopeShape template, H18.hkRefCountedProperties.Entry massKey, float mass)
+        => ConvexShapeBuilder.BuildPolytope(hull, mass, template.m_flags);
 
-        // A plain polytope, as aeg099_200's intact body is: the template body (the pot's broken state) is an
-        // hknpBoxShape, whose BOX type and USE_NORMAL_TO_FIND_SUPPORT_PLANE flag on a polytope without the box's m_obb
-        // crashed ER (2026-11-29)
-        var shape = new H18.hknpConvexPolytopeShape
-        {
-            m_flags = template.m_flags & ~H18.hknpShape.FlagsEnum.USE_NORMAL_TO_FIND_SUPPORT_PLANE,
-            m_type = H18.hknpShapeType.Enum.CONVEX_POLYTOPE,
-            m_numShapeKeyBits = 0,
-            m_dispatchType = H18.hknpCollisionDispatchType.Enum.CONVEX,
-            m_convexRadius = 0,
-            m_userData = 0,
-            m_vertices = vertices.Select((v, i) => new Vector4(v, BitConverter.Int32BitsToSingle(0x3F000000 | i))).ToList(),
-            m_planes = hull.Faces.Select(f => new Vector4(f.Normal, f.D)).ToList()
-        };
+    private static bool TryBox(ConvexHullBuilder.Hull hull, out Vector3 centre, out Vector3[] axes, out float[] half)
+        => ConvexHullBuilder.TryBox(hull, out centre, out axes, out half);
 
-        foreach (var (normal, _, face) in hull.Faces)
-        {
-            shape.m_faces.Add(new H18.hknpConvexPolytopeShape.Face { m_firstIndex = (ushort)shape.m_indices.Count, m_numIndices = (byte)face.Count, m_minHalfAngle = MinHalfAngle(hull, normal, face) });
-            shape.m_indices.AddRange(face.Select(i => (byte)i));
-        }
-
-        var faces = shape.m_faces.Select(f => (f.m_firstIndex, f.m_numIndices)).ToList();
-        var (vertexEdges, faceLinks) = PolytopeConnectivity.Build(faces, shape.m_indices, vertices);
-        shape.m_connectivity = new H18.hknpConvexPolytopeShape.Connectivity
-        {
-            m_vertexEdges = vertexEdges.Select(e => new H18.hknpConvexPolytopeShape.Connectivity.Edge { m_faceIndex = e.Face, m_edgeIndex = e.Edge }).ToList(),
-            m_faceLinks = faceLinks.Select(e => new H18.hknpConvexPolytopeShape.Connectivity.Edge { m_faceIndex = e.Face, m_edgeIndex = e.Edge }).ToList()
-        };
-        shape.m_maxAllowedPenetration = MaxAllowedPenetration(shape.m_vertices, shape.m_planes, 0);
-        SetMassProperties(shape, mass, hull);
-        return shape;
-    }
-
-    /// <summary>
-    /// Whether a hull is a box: six four-sided faces whose normals are three opposite pairs at right angles. Gives its
-    /// centre, right-handed unit axes and half extents.
-    /// </summary>
-    private static bool TryBox(PortHull.Hull hull, out Vector3 centre, out Vector3[] axes, out float[] half)
-    {
-        centre = default;
-        axes = null;
-        half = null;
-        if (hull == null || hull.Vertices.Count != 8 || hull.Faces.Count != 6 || hull.Faces.Any(f => f.Face.Count != 4)) return false;
-        var normals = hull.Faces.Select(f => Vector3.Normalize(f.Normal)).ToList();
-        var picked = new List<Vector3>();
-        foreach (var n in normals)
-        {
-            if (picked.Any(p => Vector3.Dot(p, n) < -0.9999f)) continue;
-            if (!normals.Any(o => Vector3.Dot(o, n) < -0.9999f)) return false;
-            picked.Add(n);
-        }
-        if (picked.Count != 3) return false;
-        for (int i = 0; i < 3; i++)
-            for (int j = i + 1; j < 3; j++)
-                if (MathF.Abs(Vector3.Dot(picked[i], picked[j])) > 1e-3f) return false;
-        if (Vector3.Dot(Vector3.Cross(picked[0], picked[1]), picked[2]) < 0) picked[2] = -picked[2];
-
-        var c = hull.Vertices.Aggregate(Vector3.Zero, (s, v) => s + v) / 8;
-        centre = c;
-        axes = picked.ToArray();
-        half = axes.Select(a => hull.Vertices.Max(v => MathF.Abs(Vector3.Dot(v - c, a)))).ToArray();
-        return half.All(h => h > 1e-5f);
-    }
-
-    /// <summary>ER's box faces (aeg099_200): +A, -A, +B, -B, +C, -C; vertex bit 0/1/2 set is the minus side of A/B/C.</summary>
-    private static readonly int[][] BoxFaces = [[2, 6, 4, 0], [1, 5, 7, 3], [1, 0, 4, 5], [7, 6, 2, 3], [3, 2, 0, 1], [7, 5, 4, 6]];
-
-    /// <summary>
-    /// An ER box shape (hknpBoxShape), as ER builds 608 of its 662 moving fragments (PortHarness physcheck), in the layout
-    /// read from aeg099_200 (PortHarness obb): m_obb rows 1-3 the unit axes with their half extent in column 4, row 4
-    /// the centre and 0.5; vertices centre ± hA·A ± hB·B ± hC·C (W 0x3F000000 | index), the fixed face and plane order,
-    /// box flags and type, convex radius 0, every face's half angle 127; mass properties for this mass.
-    /// </summary>
     private static H18.hknpBoxShape BoxShape(Vector3 centre, Vector3[] axes, float[] half, float mass)
-    {
-        var vertices = Enumerable.Range(0, 8).Select(i => centre
-            + axes[0] * half[0] * ((i & 1) == 0 ? 1 : -1)
-            + axes[1] * half[1] * ((i & 2) == 0 ? 1 : -1)
-            + axes[2] * half[2] * ((i & 4) == 0 ? 1 : -1)).ToList();
-        var normals = new[] { axes[0], -axes[0], axes[1], -axes[1], axes[2], -axes[2] };
-        var box = new H18.hknpBoxShape
-        {
-            m_flags = H18.hknpShape.FlagsEnum.IS_CONVEX_SHAPE | H18.hknpShape.FlagsEnum.IS_CONVEX_POLYTOPE_SHAPE | H18.hknpShape.FlagsEnum.SUPPORTS_COLLISIONS_WITH_INTERIOR_TRIANGLES
-                | H18.hknpShape.FlagsEnum.USE_NORMAL_TO_FIND_SUPPORT_PLANE | H18.hknpShape.FlagsEnum.USE_SMALL_FACE_INDICES | H18.hknpShape.FlagsEnum.IS_SDF_EDGE_COLLISION_ENABLED,
-            m_type = H18.hknpShapeType.Enum.BOX,
-            m_numShapeKeyBits = 0,
-            m_dispatchType = H18.hknpCollisionDispatchType.Enum.CONVEX,
-            m_convexRadius = 0,
-            m_userData = 0,
-            m_vertices = vertices.Select((v, i) => new Vector4(v, BitConverter.Int32BitsToSingle(0x3F000000 | i))).ToList(),
-            m_planes = normals.Select((n, k) => new Vector4(n, -(Vector3.Dot(n, centre) + half[k / 2]))).ToList(),
-            m_obb = new Matrix4x4(
-                axes[0].X, axes[0].Y, axes[0].Z, half[0],
-                axes[1].X, axes[1].Y, axes[1].Z, half[1],
-                axes[2].X, axes[2].Y, axes[2].Z, half[2],
-                centre.X, centre.Y, centre.Z, 0.5f)
-        };
-        foreach (var face in BoxFaces)
-        {
-            box.m_faces.Add(new H18.hknpConvexPolytopeShape.Face { m_firstIndex = (ushort)box.m_indices.Count, m_numIndices = 4, m_minHalfAngle = 127 });
-            box.m_indices.AddRange(face.Select(i => (byte)i));
-        }
-        var (vertexEdges, faceLinks) = PolytopeConnectivity.Build(box.m_faces.Select(f => (f.m_firstIndex, f.m_numIndices)).ToList(), box.m_indices, vertices);
-        box.m_connectivity = new H18.hknpConvexPolytopeShape.Connectivity
-        {
-            m_vertexEdges = vertexEdges.Select(e => new H18.hknpConvexPolytopeShape.Connectivity.Edge { m_faceIndex = e.Face, m_edgeIndex = e.Edge }).ToList(),
-            m_faceLinks = faceLinks.Select(e => new H18.hknpConvexPolytopeShape.Connectivity.Edge { m_faceIndex = e.Face, m_edgeIndex = e.Edge }).ToList()
-        };
-        box.m_maxAllowedPenetration = MaxAllowedPenetration(box.m_vertices, box.m_planes, 0);
-        SetMassProperties(box, mass);
-        return box;
-    }
+        => ConvexShapeBuilder.BuildBox(centre, axes, half, mass);
 
-    /// <summary>A plane scaled to a unit normal (a zero one is left as it is).</summary>
-    private static Vector4 UnitPlane(Vector4 p)
-    {
-        var length = new Vector3(p.X, p.Y, p.Z).Length();
-        return length > 1e-6f ? p / length : p;
-    }
+    private static Vector4 UnitPlane(Vector4 p) => ConvexHullBuilder.UnitPlane(p);
 
-    /// <summary>The ER mass properties key (hkRefCountedProperties entry key of hknpShapeMassProperties, aeg099_200).</summary>
-    private const ushort MassPropertiesKey = 0xF100;
-
-    /// <summary>
-    /// A shape's mass properties computed from its geometry for this mass, replacing any it has: a polytope's from its
-    /// faces (or the given hull), a sphere's from its radius. Principal moments, the axes' rotation (hkPackedUnitVector:
-    /// 0x8000 + 30000 x component, read from aeg099_200), the centre of mass, volume and mass. Other shapes (meshes)
-    /// are left as they are.
-    /// </summary>
-    private static void SetMassProperties(H18.hknpShape shape, float mass, PortHull.Hull hull = null)
-    {
-        float volume;
-        Vector3 centre, moments;
-        Quaternion axes;
-        if (shape is H18.hknpConvexPolytopeShape cp)
-        {
-            hull ??= new PortHull.Hull
-            {
-                Vertices = cp.m_vertices.Select(v => new Vector3(v.X, v.Y, v.Z)).ToList(),
-                Faces = cp.m_faces.Select((f, i) => (Normal: i < cp.m_planes.Count ? new Vector3(cp.m_planes[i].X, cp.m_planes[i].Y, cp.m_planes[i].Z) : Vector3.Zero,
-                    D: i < cp.m_planes.Count ? cp.m_planes[i].W : 0f,
-                    Face: Enumerable.Range(f.m_firstIndex, f.m_numIndices).Select(k => (int)cp.m_indices[k]).ToList())).ToList()
-            };
-            (volume, centre, var inertia) = PortHull.Mass(hull, mass);
-            if (!(volume > 0)) return;
-            (moments, axes) = PortHull.Principal(inertia);
-        }
-        else if (shape is H18.hknpSphereShape sphere && sphere.m_vertices.Count > 0)
-        {
-            var r = sphere.m_convexRadius;
-            volume = 4f / 3 * MathF.PI * r * r * r;
-            centre = new Vector3(sphere.m_vertices[0].X, sphere.m_vertices[0].Y, sphere.m_vertices[0].Z);
-            moments = new Vector3(0.4f * mass * r * r);
-            axes = Quaternion.Identity;
-            if (!(volume > 0)) return;
-        }
-        else return;
-
-        // ER stores the moments 1.5 times the solid's (Havok's MassConfig inertia factor): PortHarness masscheck, 294
-        // ER polytopes and boxes, ratio 1.5 at the median, centres and volumes equal
-        moments *= 1.5f;
-        var properties = new H18.hknpShapeMassProperties();
-        var c = properties.m_compressedMassProperties;
-        HavokFieldScale.Pack(c.m_centerOfMass.m_values, centre);
-        HavokFieldScale.Pack(c.m_inertia.m_values, moments);
-        float[] q = [axes.X, axes.Y, axes.Z, axes.W];
-        for (int i = 0; i < 4; i++)
-            c.m_majorAxisSpace[i] = unchecked((short)(ushort)Math.Clamp((int)MathF.Round(q[i] * 30000) + 0x8000, 0, 0xFFFF));
-        c.m_mass = mass;
-        c.m_volume = volume;
-        shape.m_properties = new H18.hkRefCountedProperties();
-        shape.m_properties.m_entries.Add(new H18.hkRefCountedProperties.Entry { m_object = properties, m_key = MassPropertiesKey, m_flags = 0 });
-    }
-
-    /// <summary>
-    /// A face's smallest half angle to its neighbours over its edges, as a byte where 45 degrees is 127 (an ER box's
-    /// faces all hold 127): 255 x half angle / 90 degrees.
-    /// </summary>
-    private static byte MinHalfAngle(PortHull.Hull hull, Vector3 normal, List<int> face)
-    {
-        var min = MathF.PI / 2;
-        for (int e = 0; e < face.Count; e++)
-        {
-            int a = face[e], b = face[(e + 1) % face.Count];
-            foreach (var (other, _, of) in hull.Faces)
-            {
-                if (other == normal) continue;
-                var k = of.IndexOf(b);
-                if (k < 0 || of[(k + 1) % of.Count] != a) continue;
-                var half = MathF.Acos(Math.Clamp(Vector3.Dot(normal, other), -1, 1)) / 2;
-                min = MathF.Min(min, half);
-            }
-        }
-        // At most 127, as every ER polytope's (PortHarness polycheck: 121 ER polytopes, max 127; 173 came out here
-        // for sharp edges)
-        return (byte)Math.Clamp((int)MathF.Floor(min / (MathF.PI / 2) * 255), 0, 127);
-    }
+    private static void SetMassProperties(H18.hknpShape shape, float mass, ConvexHullBuilder.Hull hull = null)
+        => ConvexShapeBuilder.SetMassProperties(shape, mass, hull);
 }

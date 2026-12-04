@@ -35,11 +35,14 @@ public sealed record HavokLayoutRules(string Name, bool ReuseBaseTailPadding)
     /// <summary>
     /// Itanium, with what BB's (PS4, hk_2014) files show of their own: hknpShape's members stay at DS3's offsets
     /// (flags@16, not 12), proven by the bytes of BB's capsule shapes and their rel arrays' self-relative offsets.
+    /// hknpShapeMassProperties too (compressed mass properties @16, as DS3): read @12, every BB polytope's mass
+    /// properties came out four bytes early, the axes' last bytes as the mass and the mass as the volume
+    /// (ModelCollisionSurvey rebuild14, Collision Shape Types Plan.md §9).
     /// </summary>
     public static readonly HavokLayoutRules ItaniumBB = new("Itanium (BB)", true)
     {
         SourceOnlyGaps = new HashSet<string> { "hknpExternMeshShape" },
-        NoBaseTailReuse = new HashSet<string> { "hknpShape" }
+        NoBaseTailReuse = new HashSet<string> { "hknpShape", "hknpShapeMassProperties" }
     };
 }
 

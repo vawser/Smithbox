@@ -205,26 +205,7 @@ public static class HavokFieldScale
     ///     Packs a vector as Havok does: a power-of-two scale that fits the largest component in a short, each
     ///     component rounded to it. A zero vector keeps its scale short.
     /// </summary>
-    public static void Pack(short[] values, Vector3 v)
-    {
-        var max = MathF.Max(MathF.Abs(v.X), MathF.Max(MathF.Abs(v.Y), MathF.Abs(v.Z)));
-        if (max == 0 || !float.IsFinite(max))
-        {
-            values[0] = values[1] = values[2] = 0;
-            return;
-        }
-
-        // The smallest power of two e with max / 2^e ≤ 32767 (0.409 → 2^-16, as the game's files have it)
-        var e = (int)MathF.Ceiling(MathF.Log2(max / 32767f));
-        while (max / MathF.Pow(2, e) > 32767f) e++;
-        var step = MathF.Pow(2, e);
-
-        // Short 3 is the high half of 2^(e - 16): sign 0, exponent e - 16 + 127, mantissa 0
-        values[3] = (short)((e - 16 + 127) << 7);
-        values[0] = (short)Math.Clamp(MathF.Round(v.X / step), short.MinValue, short.MaxValue);
-        values[1] = (short)Math.Clamp(MathF.Round(v.Y / step), short.MinValue, short.MaxValue);
-        values[2] = (short)Math.Clamp(MathF.Round(v.Z / step), short.MinValue, short.MaxValue);
-    }
+    public static void Pack(short[] values, Vector3 v) => Havok.Builders.MassPropertiesBuilder.PackVector3(values, v);
 
     /// <summary>v × s, leaving values that are not lengths (NaN, infinities, FLT_MAX-style placeholders)</summary>
     public static float Mul(float v, float s) => float.IsFinite(v) && MathF.Abs(v) < 1e30f ? v * s : v;

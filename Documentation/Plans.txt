@@ -16,10 +16,7 @@
 - Variant tool: add support for Objects
 - Character Port: support porting characters
 
-- Map Additional Views:
-    - Make Map Data its own window like Map Information, instead of taking over the viewport
-    - Split World Map and Map Information window into two windows
-    - Update the cog menu for Map List for this new arrangement
+- Assign Display Groups doesn't work correctly: player is hidden (display/draw groups not handled together?)
 
 #----------------------------------------------------
 # Model Editor TODO

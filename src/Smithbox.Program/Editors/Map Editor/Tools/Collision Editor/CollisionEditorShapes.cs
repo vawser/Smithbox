@@ -223,8 +223,8 @@ public static class CollisionEditorShapes
 
     /// <summary>
     /// A new compressed mesh of the triangles, in the class set of the shape it replaces, keeping that shape's convex
-    /// radius (and DS3's flags), user data and properties, with the key each triangle got. Null if the shape isn't
-    /// supported.
+    /// radius (and DS3's flags), and a replaced mesh's user data and properties, with the key each triangle got.
+    /// Null if the shape isn't supported.
     /// </summary>
     public static BuiltShape BuildShape(object oldShape, List<Vector3> vertices, List<int> indices, List<uint> materials)
     {
@@ -257,6 +257,10 @@ public static class CollisionEditorShapes
 
         object shape;
 
+        // A mesh keeps the user data and properties of a mesh it replaces. A box's or convex shape's properties hold
+        // its own mass properties, which no game's mesh has (ER: none of 27,600), and a mesh with them crashed ER
+        var fromMesh = IsDecodableMeshShape(oldShape);
+
         // By the old shape's class set: a FromSoftware mesh, a plain one, or a convex or box shape it replaces
         switch (oldShape)
         {
@@ -267,32 +271,32 @@ public static class CollisionEditorShapes
                 var built = IsDecodableMeshShape(old)
                     ? HavokCompressedMeshGenerator_hk2014.ToShape(build, old.m_flags)
                     : HavokCompressedMeshGenerator_hk2014.ToShape(build, GetVariant2014(old).Flags);
-                built.m_userData = old.m_userData;
-                built.m_properties = old.m_properties;
+                if (fromMesh) built.m_userData = old.m_userData;
+                if (fromMesh) built.m_properties = old.m_properties;
                 shape = built;
                 break;
             }
             case Havok.hk2016.hknpShape old:
             {
                 var built = Havok.hk2016.Builders.CollisionShapeBuilder.ToShape(build);
-                built.m_userData = old.m_userData;
-                built.m_properties = old.m_properties;
+                if (fromMesh) built.m_userData = old.m_userData;
+                if (fromMesh) built.m_properties = old.m_properties;
                 shape = built;
                 break;
             }
             case Havok.hk2018.hknpShape old:
             {
                 var built = Havok.hk2018.Builders.CollisionShapeBuilder.ToShape(build);
-                built.m_userData = old.m_userData;
-                built.m_properties = old.m_properties;
+                if (fromMesh) built.m_userData = old.m_userData;
+                if (fromMesh) built.m_properties = old.m_properties;
                 shape = built;
                 break;
             }
             case Havok.hk2019.hknpShape old:
             {
                 var built = Havok.hk2019.Builders.CollisionShapeBuilder.ToShape(build);
-                built.m_userData = old.m_userData;
-                built.m_properties = old.m_properties;
+                if (fromMesh) built.m_userData = old.m_userData;
+                if (fromMesh) built.m_properties = old.m_properties;
                 shape = built;
                 break;
             }
@@ -301,6 +305,229 @@ public static class CollisionEditorShapes
         }
 
         return new BuiltShape(shape, keys);
+    }
+
+    /// <summary>The kinds of shape Create can build in place of a body's shape (Collision Shape Types Plan.md).</summary>
+    public enum ShapeKind
+    {
+        /// <summary>A FromSoftware compressed mesh (hknp), or a MOPP mesh (hkp)</summary>
+        CompressedMesh,
+        /// <summary>One box around the triangles</summary>
+        Box,
+        /// <summary>The convex hull of the triangles</summary>
+        ConvexHull,
+        /// <summary>Several pieces in one shape</summary>
+        Compound
+    }
+
+    /// <summary>
+    /// The kinds each game uses on its own object bodies (ModelCollisionSurvey census, Collision Shape Types Plan.md
+    /// §7.3). Planned, not all built: see GetBuildableKinds.
+    /// </summary>
+    public static IReadOnlyList<ShapeKind> GetPlannedKinds(string game)
+    {
+        return game switch
+        {
+            "DS2S" or "DB_NT" => [ShapeKind.CompressedMesh, ShapeKind.Box, ShapeKind.ConvexHull, ShapeKind.Compound],
+            "DES" or "DS1" or "DS1R" or "DS3" or "BB" or "SDT" or "ER" or "NR" or "AC6"
+                => [ShapeKind.CompressedMesh, ShapeKind.Box, ShapeKind.ConvexHull],
+            _ => [ShapeKind.CompressedMesh]
+        };
+    }
+
+    /// <summary>
+    /// The kinds this class set can build now, in place of a shape of it. Box and Convex Hull: hk2014 (DS3, BB; a box is a
+    /// polytope there), hk2016 (SDT), hk2018 (ER, NR, DB_NT) and hk2019 (AC6; a hull is an hknpConvexShape), whose builders
+    /// rebuild those games' own boxes and polytopes (Collision Shape Types Plan.md §9); the Create tab doesn't offer
+    /// them until P7.
+    /// </summary>
+    public static IReadOnlyList<ShapeKind> GetBuildableKinds(object oldShape)
+    {
+        return oldShape is Havok.hk2014.hknpShape or Havok.hk2016.hknpShape or Havok.hk2018.hknpShape or Havok.hk2019.hknpShape
+            ? [ShapeKind.CompressedMesh, ShapeKind.Box, ShapeKind.ConvexHull]
+            : [ShapeKind.CompressedMesh];
+    }
+
+    /// <summary>
+    /// The kind a body's shape is now, as the Create tab's default: a mesh is Compressed Mesh, a box Box (hk2014: a
+    /// polytope with the box flag, as DS3's and BB's boxes are), any other convex shape Convex Hull. Anything else
+    /// (spheres, capsules, compounds, hkp shapes) is Compressed Mesh, which replaces any of them.
+    /// </summary>
+    public static ShapeKind GetShapeKind(object shape)
+    {
+        return shape switch
+        {
+            Havok.hk2016.hknpBoxShape or Havok.hk2018.hknpBoxShape or Havok.hk2019.hknpBoxShape => ShapeKind.Box,
+            Havok.hk2014.hknpConvexPolytopeShape p => p.m_flags.HasFlag(Havok.hk2014.hknpShape.FlagsEnum.USE_NORMAL_TO_FIND_SUPPORT_PLANE)
+                && p.m_faces.Count == 6 ? ShapeKind.Box : ShapeKind.ConvexHull,
+            Havok.hk2016.hknpConvexPolytopeShape or Havok.hk2018.hknpConvexPolytopeShape => ShapeKind.ConvexHull,
+            _ when shape?.GetType() == typeof(Havok.hk2019.hknpConvexShape) => ShapeKind.ConvexHull,
+            _ => ShapeKind.CompressedMesh
+        };
+    }
+
+    /// <summary>
+    /// Whether a body is dynamic (moved by physics, not only by scripts or animation): an hk2016+ body's motion type, an
+    /// hk2014 body's motion in its system (dynamic if it has an inverse mass), an hkp rigid body's motion type.
+    /// </summary>
+    public static bool IsDynamicBody(IHavokBody body, IEnumerable<object> objects)
+    {
+        return GetBodyMotionInfo(body, objects).Dynamic;
+    }
+
+    /// <summary>
+    /// The mass a new convex shape of a body gets: a dynamic body's (its shape's mass properties, else its motion's
+    /// inverse mass), else 1, as the games' static and keyframed convex shapes have.
+    /// </summary>
+    public static float GetBodyMass(IHavokBody body, IEnumerable<object> objects)
+    {
+        var (dynamic, inverseMass) = GetBodyMotionInfo(body, objects);
+
+        if (!dynamic)
+            return 1;
+
+        var shapeMass = GetShapeMass(body.Shape);
+
+        if (shapeMass > 0)
+            return shapeMass;
+
+        return inverseMass > 0 ? 1 / inverseMass : 1;
+    }
+
+    /// <summary>The mass in a shape's mass properties (any hknp class set), or 0 if it has none.</summary>
+    private static float GetShapeMass(object shape)
+    {
+        var properties = shape?.GetType().GetField("m_properties")?.GetValue(shape);
+
+        if (properties?.GetType().GetField("m_entries")?.GetValue(properties) is not System.Collections.IList entries)
+            return 0;
+
+        foreach (var entry in entries)
+        {
+            var value = entry?.GetType().GetField("m_object")?.GetValue(entry);
+            var compressed = value?.GetType().GetField("m_compressedMassProperties")?.GetValue(value);
+
+            if (compressed?.GetType().GetField("m_mass")?.GetValue(compressed) is float mass && float.IsFinite(mass))
+                return mass;
+        }
+
+        return 0;
+    }
+
+    private static (bool Dynamic, float InverseMass) GetBodyMotionInfo(IHavokBody body, IEnumerable<object> objects)
+    {
+        if (body == null)
+            return (false, 0);
+
+        var type = body.GetType();
+
+        // hk2016+: 0 static, 1 keyframed, 2 dynamic
+        if (type.GetField("m_motionType")?.GetValue(body) is byte motionType)
+            return (motionType == 2, FindInverseMass(body, objects));
+
+        // hk2014: the motion the body's system gives it; none (out of range) is static
+        if (type.GetField("m_motionId")?.GetValue(body) is uint)
+        {
+            var inverseMass = FindInverseMass(body, objects);
+            return (inverseMass > 0, inverseMass);
+        }
+
+        // hkp: the rigid body's motion (hk2015 stores the enum as a number: 4 keyframed, 5 fixed)
+        var motion = type.GetField("m_motion")?.GetValue(body);
+        var hkpType = motion?.GetType().GetField("m_type")?.GetValue(motion)?.ToString();
+
+        if (hkpType == null)
+            return (false, 0);
+
+        var dynamic = !(hkpType.Contains("FIXED") || hkpType.Contains("KEYFRAMED") || hkpType is "4" or "5");
+        return (dynamic, 0);
+    }
+
+    // The inverse mass of an hknp body's motion in its physics system, or 0
+    private static float FindInverseMass(IHavokBody body, IEnumerable<object> objects)
+    {
+        if (body.GetType().GetField("m_motionId")?.GetValue(body) is not uint motionId)
+            return 0;
+
+        foreach (var system in objects.Where(o => o.GetType().GetField("m_motionCinfos") != null && o.GetType().GetField("m_bodyCinfos") != null))
+        {
+            if (system.GetType().GetField("m_bodyCinfos")!.GetValue(system) is not System.Collections.IList bodies || !bodies.Contains(body))
+                continue;
+
+            if (system.GetType().GetField("m_motionCinfos")!.GetValue(system) is not System.Collections.IList motions || motionId >= motions.Count)
+                return 0;
+
+            var m = motions[(int)motionId];
+            return m?.GetType().GetField("m_inverseMass")?.GetValue(m) is float inverse ? inverse : 0;
+        }
+
+        return 0;
+    }
+
+    /// <summary>
+    /// A new shape of a kind from triangles, in the class set of the shape it replaces. Compressed Mesh: BuildShape.
+    /// Box and Convex Hull (hk2014, hk2016, hk2018, hk2019): the hull of the vertices (as a box when it is one, for Box), with mass
+    /// properties for this mass (a static body's: 1, as ER's); no per-triangle materials, no keys. Null if the kind
+    /// can't be built for this class set or the vertices span no volume.
+    /// </summary>
+    public static BuiltShape BuildShape(object oldShape, ShapeKind kind, List<Vector3> vertices, List<int> indices, List<uint> materials, float mass = 1)
+    {
+        if (kind == ShapeKind.CompressedMesh)
+            return BuildShape(oldShape, vertices, indices, materials);
+
+        if (!GetBuildableKinds(oldShape).Contains(kind))
+            return null;
+
+        var used = indices.Distinct().Select(i => vertices[i]).ToList();
+        var hull = ConvexHullBuilder.Build(used);
+        if (hull == null)
+            return null;
+
+        Vector3 centre = default;
+        float[] half = null;
+        Vector3[] axes = null;
+        if (kind == ShapeKind.Box && !ConvexHullBuilder.TryBox(hull, out centre, out axes, out half) && !ConvexHullBuilder.FitBox(hull, out centre, out axes, out half))
+            return null;
+        if (kind == ShapeKind.ConvexHull && hull.Vertices.Count > 255)
+            return null;
+
+        switch (oldShape)
+        {
+            case Havok.hk2014.hknpShape old:
+            {
+                var shape = kind == ShapeKind.Box
+                    ? Havok.hk2014.Builders.ConvexShapeBuilder2014.BuildBox(centre, axes, half, mass)
+                    : Havok.hk2014.Builders.ConvexShapeBuilder2014.BuildPolytope(hull, mass);
+                shape.m_userData = old.m_userData;
+                return new BuiltShape(shape, []);
+            }
+            case Havok.hk2016.hknpShape old:
+            {
+                Havok.hk2016.hknpShape shape = kind == ShapeKind.Box
+                    ? Havok.hk2016.Builders.ConvexShapeBuilder.BuildBox(centre, axes, half, mass)
+                    : Havok.hk2016.Builders.ConvexShapeBuilder.BuildPolytope(hull, mass);
+                shape.m_userData = old.m_userData;
+                return new BuiltShape(shape, []);
+            }
+            case Havok.hk2018.hknpShape old:
+            {
+                Havok.hk2018.hknpShape shape = kind == ShapeKind.Box
+                    ? Havok.hk2018.Builders.ConvexShapeBuilder.BuildBox(centre, axes, half, mass)
+                    : Havok.hk2018.Builders.ConvexShapeBuilder.BuildPolytope(hull, mass);
+                shape.m_userData = old.m_userData;
+                return new BuiltShape(shape, []);
+            }
+            case Havok.hk2019.hknpShape old:
+            {
+                Havok.hk2019.hknpConvexShape shape = kind == ShapeKind.Box
+                    ? Havok.hk2019.Builders.ConvexShapeBuilder2019.BuildBox(centre, axes, half, mass)
+                    : Havok.hk2019.Builders.ConvexShapeBuilder2019.BuildConvex(hull, mass);
+                shape.m_userData = old.m_userData;
+                return new BuiltShape(shape, []);
+            }
+        }
+
+        return null;
     }
 
     /// <summary>The hk2014 mesh settings for a shape's platform: DS3's when it has the SPU flag, else BB's.</summary>

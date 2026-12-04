@@ -32,6 +32,15 @@ public sealed class ModelEditorSettings : ICfgSection
     public bool ModelEditor_CollisionTool_Create_High = true;
     public bool ModelEditor_CollisionTool_Create_Low = true;
 
+    // The shape Create builds per layer (a CollisionEditorShapes.ShapeKind; -1: the kind the body has now), and
+    // whether a mesh may replace a dynamic body's shape (games rarely do: such a body doesn't rest on the ground)
+    public int ModelEditor_CollisionTool_Create_Shape_High = -1;
+    public int ModelEditor_CollisionTool_Create_Shape_Low = -1;
+    public bool ModelEditor_CollisionTool_Create_Allow_Dynamic_Mesh = false;
+
+    // Whether the Create tab draws the box or convex hull the chosen layers would get
+    public bool ModelEditor_CollisionTool_Create_Preview = true;
+
     ///------------------------------------------------------------
     /// Model Editor
     ///------------------------------------------------------------
