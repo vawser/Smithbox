@@ -92,10 +92,6 @@
       "Key": "PARAM_Tools_View_Row_Name_Manipulation",
       "Text": "Row Name Manipulation"
     },
-    {
-      "Key": "PARAM_Tools_Header_Row_Name_Manipulation",
-      "Text": "Row Name Manipulation"
-    },
     { "Key": "PARAM_MapPattern_Header", "Text": "Map Pattern" },
     { "Key": "PARAM_MapPattern_None", "Text": "No lot result row has a pattern ID." },
     { "Key": "PARAM_MapPattern_Pattern_Header", "Text": "Pattern" },

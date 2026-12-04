@@ -37,11 +37,13 @@ public class TexToolView
 
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
-        // Import
-        View.TextureImport.OnToolWindow();
+        // Data Transfer: Import and Export as tabs
+        ToolSections.TabbedTool(LOC.Get("TEXVIEW_Tool_Data_Transfer"), "textureDataTransferTool",
+            new ToolTab(LOC.Get("TEXVIEW_TexImport_Header"), View.TextureImport.Display),
+            new ToolTab(LOC.Get("TEXVIEW_TexExport_Header_Data_Export"), TextureExport.DisplayContent));
 
-        // Export
-        TextureExport.Display();
+        // The export confirmation, whichever tool is shown
+        TextureExport.DrawModals();
 
         // Menus: the GFx mode's tools, for projects with menu movies
         if (ScaleformConfiguration.IsAvailable)

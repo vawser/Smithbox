@@ -95,6 +95,17 @@ public class ModelDataTransferTool
                 ImGui.EndTabItem();
             }
 
+            // OBJ: meshes out to an OBJ file (the former Model Export tool)
+            if (ImGui.BeginTabItem($"{LOC.Get("MODEL_Transfer_Tab_Obj")}##modelTransferTabObj"))
+            {
+                GUI.Spacer();
+                GUI.WrappedText(LOC.Get("MODEL_ModelExport_Hint"));
+                GUI.Spacer();
+
+                View.ModelExportTool.Display();
+                ImGui.EndTabItem();
+            }
+
             ImGui.EndTabBar();
         }
 

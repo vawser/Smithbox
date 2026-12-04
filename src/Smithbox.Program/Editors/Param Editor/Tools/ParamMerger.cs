@@ -24,19 +24,15 @@ public class ParamMerger
         Project = project;
     }
 
-    public void Display()
+    /// <summary>
+    /// The merge of regulations and projects, drawn as the Mods page of the Tools window's Merge tool
+    /// </summary>
+    public void DisplayContent()
     {
-        if (!ToolSections.Header($"{LOC.Get("PARAM_Merger_Header")}##paramMergerHeader"))
-            return;
-
-        ImGui.BeginChild("ParamMergerToolSection", ImGuiChildFlags.Borders);
-
         GUI.WrappedText(LOC.Get("PARAM_Merger_Hint"));
 
         GUI.Spacer();
         View.ToolMenu.DeltaPatcher.AutoMergeTool.DisplayConflictPolicy();
         View.ToolMenu.DeltaPatcher.AutoMergeTool.DisplayDirectRegulationMerge();
-
-        ImGui.EndChild();
     }
 }

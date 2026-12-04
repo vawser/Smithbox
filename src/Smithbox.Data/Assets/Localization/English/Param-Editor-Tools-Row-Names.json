@@ -5,6 +5,14 @@
       "Text": "Row Names"
     },
     {
+      "Key": "PARAM_RowNames_Tab_Edit",
+      "Text": "Edit"
+    },
+    {
+      "Key": "PARAM_RowNames_Tab_Generate",
+      "Text": "Generate"
+    },
+    {
       "Key": "PARAM_RowNames_Tab_Import",
       "Text": "Import"
     },

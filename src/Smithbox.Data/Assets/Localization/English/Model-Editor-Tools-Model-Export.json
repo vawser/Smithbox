@@ -1,10 +1,6 @@
 {
   "Entries": [
     {
-      "Key": "MODEL_ModelExport_Header",
-      "Text": "Export"
-    },
-    {
       "Key": "MODEL_ModelExport_Hint",
       "Text": "Export FLVER models as OBJ."
     },

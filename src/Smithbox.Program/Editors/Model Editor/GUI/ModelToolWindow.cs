@@ -49,9 +49,10 @@ public class ModelToolWindow
         //********************************
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
 
-        View.LocalSearchTool.OnToolWindow();
-
-        View.GlobalSearchTool.OnToolWindow();
+        // Search: Local (what is open) and Global (the whole project) as tabs
+        ToolSections.TabbedTool(LOC.Get("EDITOR_Tool_Search"), "modelSearchTool",
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Local"), View.LocalSearchTool.Display),
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Global"), View.GlobalSearchTool.Display));
 
         View.MassEditTool.OnToolWindow();
 
@@ -98,18 +99,18 @@ public class ModelToolWindow
             View.AssetBrowserTool.Display();
         }
 
-        View.ModelCharacterPreview.OnToolWindow();
-
-        View.ModelMaskToggler.OnToolWindow();
+        // Character Preview: what a player character wears, and which model masks show
+        ToolSections.TabbedTool(LOC.Get("MODEL_CharacterPreview_Header"), "modelCharacterPreviewTool",
+            new ToolTab(LOC.Get("MODEL_CharacterPreview_Tab_Equipment"), View.ModelCharacterPreview.DisplayContent),
+            new ToolTab(LOC.Get("MODEL_MaskToggler_Header"), View.ModelMaskToggler.DisplayContent));
 
         //********************************
         // Data
         //********************************
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
+        // Data Transfer, with the OBJ export as its last tab
         DataTransferTool.OnToolWindow();
-
-        View.ModelExportTool.OnToolWindow();
 
         //********************************
         // Validation
@@ -131,7 +132,9 @@ public class ModelToolWindow
 
         View.GridTool.OnToolWindow();
 
-        View.ResourceListTool.Display("modelEditor", View.Universe);
+        // Resource Monitor: a developer tool, for the renderer's loaded resources
+        if (CFG.Current.Developer.Developer_Enable_Tools)
+            View.ResourceListTool.Display("modelEditor", View.Universe);
 
         //********************************
         // Rendering

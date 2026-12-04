@@ -1,6 +1,5 @@
 {
   "Entries": [
-    { "Key": "MAP_PartTransfer_Header", "Text": "Part Transfer" },
     { "Key": "MAP_ToolWindow_View_Toggle_Part_Transfer", "Text": "Part Transfer" },
     { "Key": "MAP_PartTransfer_Description", "Text": "Copy map pieces and objects from another loaded map into the selected map. Map pieces belong to their map, so each map piece model is ported into the selected map under a new ID, and the map textures the parts need are copied into the selected map's area." },
     { "Key": "MAP_PartTransfer_No_Map", "Text": "Load a map and select it in the map list. This is the map the parts are copied into." },

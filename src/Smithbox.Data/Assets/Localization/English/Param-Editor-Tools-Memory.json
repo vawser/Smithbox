@@ -13,8 +13,16 @@
       "Text": "{0} ID"
     },
     {
-      "Key": "PARAM_Tools_ItemGib_Header",
-      "Text": "Give Item"
+      "Key": "PARAM_Tools_Give_Header",
+      "Text": "Give to Player"
+    },
+    {
+      "Key": "PARAM_Tools_Give_Tab_Items",
+      "Text": "Items"
+    },
+    {
+      "Key": "PARAM_Tools_Give_Tab_SpEffects",
+      "Text": "SpEffects"
     },
     {
       "Key": "PARAM_Tools_ItemGib_Hint",
@@ -195,10 +203,6 @@
     {
       "Key": "PARAM_Tools_ItemGib_No_Game_Offset",
       "Text": "No game offset exists for Item Gib."
-    },
-    {
-      "Key": "PARAM_Tools_SpEffectGib_Header",
-      "Text": "Apply SpEffect"
     },
     {
       "Key": "PARAM_Tools_SpEffectGib_Hint",

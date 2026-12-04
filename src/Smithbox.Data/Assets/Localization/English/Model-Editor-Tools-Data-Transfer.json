@@ -7,6 +7,7 @@
     { "Key": "MODEL_Transfer_Tab_From_Model", "Text": "From Model" },
     { "Key": "MODEL_Transfer_Tab_Export", "Text": "Export" },
     { "Key": "MODEL_Transfer_Tab_Import", "Text": "Import" },
+    { "Key": "MODEL_Transfer_Tab_Obj", "Text": "OBJ" },
     { "Key": "MODEL_Transfer_No_Target", "Text": "Load the model to copy into." },
 
     { "Key": "MODEL_Transfer_Source_Header", "Text": "Source Model" },

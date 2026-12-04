@@ -74,19 +74,10 @@ public class TextureImport
     public bool IsRunning => Running != null && !Running.IsCompleted;
 
     #region Tool Window
-    public void OnToolWindow()
-    {
-        if (!ToolSections.Header($"{LOC.Get("TEXVIEW_TexImport_Header")}##textureImportHeader"))
-            return;
-
-        ImGui.BeginChild("TextureImportToolSection", ImGuiChildFlags.Borders);
-
-        Display();
-
-        ImGui.EndChild();
-    }
-
-    private void Display()
+    /// <summary>
+    /// The tool's content, drawn as a page of the Tools window's Data Transfer tool
+    /// </summary>
+    public void Display()
     {
         GUI.WrappedText(LOC.Get("TEXVIEW_TexImport_Hint"));
 

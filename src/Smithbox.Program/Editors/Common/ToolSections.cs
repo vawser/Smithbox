@@ -1,6 +1,7 @@
 using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -164,6 +165,56 @@ public class ToolSections
         }
 
         return Current.Register(label);
+    }
+
+    /// <summary>
+    /// Registers one tool made of several pages, and while it is the selected tool, draws it in a bordered child with
+    /// a tab per page. Pages that aren't <see cref="ToolTab.Visible"/> are left out; with one page left there is no tab
+    /// bar, and with none the tool isn't listed. A page with <see cref="ToolTab.Select"/> set brings the tool forward
+    /// and opens that page.
+    /// </summary>
+    /// <param name="label">The tool's displayed name, already through LOC</param>
+    /// <param name="id">Unique within the Tools window</param>
+    public static void TabbedTool(string label, string id, params ToolTab[] tabs)
+    {
+        var visible = tabs.Where(t => t.Visible).ToArray();
+
+        if (visible.Length == 0)
+            return;
+
+        if (visible.Any(t => t.Select))
+            Focus();
+
+        if (!Header($"{label}##{id}"))
+            return;
+
+        ImGui.BeginChild($"{id}_section", ImGuiChildFlags.Borders);
+
+        if (visible.Length == 1)
+        {
+            visible[0].Draw();
+        }
+        // Many pages scroll, with a list button, rather than shrinking every label
+        else if (ImGui.BeginTabBar($"{id}_tabs", visible.Length > 3
+            ? ImGuiTabBarFlags.FittingPolicyScroll | ImGuiTabBarFlags.ListPopupButton
+            : ImGuiTabBarFlags.None))
+        {
+            for (int i = 0; i < visible.Length; i++)
+            {
+                var tab = visible[i];
+                var flags = tab.Select ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
+
+                if (ImGui.BeginTabItem($"{tab.Label}##{id}_tab{i}", flags))
+                {
+                    tab.Draw();
+                    ImGui.EndTabItem();
+                }
+            }
+
+            ImGui.EndTabBar();
+        }
+
+        ImGui.EndChild();
     }
 
     private bool Register(string label)
@@ -377,3 +428,9 @@ public class ToolSections
         }
     }
 }
+
+/// <summary>
+/// One page of a <see cref="ToolSections.TabbedTool"/>: its tab's label (through LOC), what it draws, whether it is
+/// shown, and whether to bring the tool forward on this page this frame.
+/// </summary>
+public readonly record struct ToolTab(string Label, Action Draw, bool Visible = true, bool Select = false);

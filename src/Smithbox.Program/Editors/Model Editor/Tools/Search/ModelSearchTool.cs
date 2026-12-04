@@ -94,21 +94,10 @@ public class ModelSearchTool
         Runner = new ModelQueryRunner(view, project);
     }
 
-    public void OnToolWindow()
-    {
-        var headerKey = Mode is ModelSearchMode.Local ? "MODEL_SearchTool_Local_Header" : "MODEL_SearchTool_Global_Header";
-
-        if (!ToolSections.Header($"{LOC.Get(headerKey)}##modelSearchToolHeader_{Id}"))
-            return;
-
-        ImGui.BeginChild($"ModelSearchToolSection_{Id}", ImGuiChildFlags.Borders);
-
-        Display();
-
-        ImGui.EndChild();
-    }
-
-    private void Display()
+    /// <summary>
+    /// The search, drawn as a page of the Tools window's Search tool (its Local and Global tabs)
+    /// </summary>
+    public void Display()
     {
         GUI.WrappedText(LOC.Get(Mode is ModelSearchMode.Local ? "MODEL_SearchTool_Local_Hint" : "MODEL_SearchTool_Global_Hint"));
 

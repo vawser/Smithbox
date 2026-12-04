@@ -72,11 +72,12 @@ public class AnimationToolWindow
         // Preview: how the character is shown and dressed
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
 
-        if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Configuration)
-            View.ConfigurationTool.OnToolWindow();
-
-        if (CFG.Current.Interface.Interface_AnimationEditor_Tool_Weapon_Assignment)
-            View.WeaponAssignmentTool.OnToolWindow();
+        // Character Preview: how the character is drawn, and the weapons it holds
+        ToolSections.TabbedTool(LOC.Get("ANIM_Tool_Character_Preview"), "animationCharacterPreviewTool",
+            new ToolTab(LOC.Get("ANIM_Tool_Configuration"), View.ConfigurationTool.Display,
+                CFG.Current.Interface.Interface_AnimationEditor_Tool_Configuration),
+            new ToolTab(LOC.Get("ANIM_Tool_Weapon_Assignment"), View.WeaponAssignmentTool.Display,
+                CFG.Current.Interface.Interface_AnimationEditor_Tool_Weapon_Assignment));
 
         // Data: the clip to and from other tools' files
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));

@@ -1,6 +1,5 @@
 {
   "Entries": [
-    { "Key": "MAP_TextureTransfer_Header", "Text": "Texture Transfer" },
     { "Key": "MAP_ToolWindow_View_Toggle_Texture_Transfer", "Text": "Texture Transfer" },
     { "Key": "MAP_TextureTransfer_Description", "Text": "Find the map textures that the selected map's map pieces and objects use but its map texture binders don't hold, and copy them in from the binders that do. Useful after bringing map pieces or objects from another area." },
     { "Key": "MAP_TextureTransfer_No_Map", "Text": "Load a map and select it in the map list." },

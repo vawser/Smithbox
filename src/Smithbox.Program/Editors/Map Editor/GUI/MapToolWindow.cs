@@ -59,13 +59,12 @@ public class MapToolWindow
 
         View.HistoryTool.OnToolWindow();
 
-        ActionSection("MAP_ToolWindow_Viewport_Filters", "mapViewportFiltersSection", View.ViewportFiltersAction.OnToolWindow);
-
-        ActionSection("MAP_ToolWindow_Low_Detail", "mapLowDetailSection", View.LowDetailVisibilityAction.OnToolWindow);
-
-        ActionSection("MAP_ToolWindow_Editor_Visibility", "mapEditorVisibilitySection", View.EditorVisibilityAction.OnToolWindow);
-
-        ActionSection("MAP_DisplayGroups_Header", "mapDisplayGroupsSection", View.DisplayGroupTool.OnToolWindow);
+        // Visibility: what the viewport shows
+        ToolSections.TabbedTool(LOC.Get("MAP_ToolWindow_Visibility"), "mapVisibilityTool",
+            new ToolTab(LOC.Get("MAP_ToolWindow_Viewport_Filters"), View.ViewportFiltersAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Low_Detail"), View.LowDetailVisibilityAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Editor_Visibility"), View.EditorVisibilityAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_DisplayGroups_Header"), View.DisplayGroupTool.OnToolWindow));
 
         ActionSection(View.SessionPreviewTool.CanUse, "MAP_ToolWindow_Session_Preview", "mapSessionPreviewSection", View.SessionPreviewTool.OnToolWindow);
 
@@ -74,10 +73,10 @@ public class MapToolWindow
         //*****************************
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
 
-        // Each draws its own header and section
-        View.LocalSearchTool.OnToolWindow();
-
-        View.GlobalSearchTool.OnToolWindow();
+        // Search: Local (what is open) and Global (the whole project) as tabs
+        ToolSections.TabbedTool(LOC.Get("EDITOR_Tool_Search"), "mapSearchTool",
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Local"), View.LocalSearchTool.Display, Select: View.LocalSearchTool.TakeFocusRequest()),
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Global"), View.GlobalSearchTool.Display, Select: View.GlobalSearchTool.TakeFocusRequest()));
 
         View.MassEditTool.OnToolWindow();
 
@@ -142,26 +141,11 @@ public class MapToolWindow
             }
         }
 
-        if (View.EntryFileListTool.CanUse())
-        {
-            if (ToolSections.Header($"{LOC.Get("MAP_EntryFileLists_Header")}##entryFileListsHeader"))
-            {
-                View.EntryFileListTool.OnToolWindow();
-            }
-        }
-
-        if (ToolSections.Header($"{LOC.Get("MAP_LoadLists_Header")}##loadListsHeader"))
-        {
-            View.LoadListTool.OnToolWindow();
-        }
-
-        if (View.PartsTokenIdListTool.CanUse())
-        {
-            if (ToolSections.Header($"{LOC.Get("MAP_PartTokenLists_Header")}##partTokenListsHeader"))
-            {
-                View.PartsTokenIdListTool.OnToolWindow();
-            }
-        }
+        // Map Lists: the small per-map list files
+        ToolSections.TabbedTool(LOC.Get("MAP_ToolWindow_Map_Lists"), "mapListsTool",
+            new ToolTab(LOC.Get("MAP_LoadLists_Header"), View.LoadListTool.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_EntryFileLists_Header"), View.EntryFileListTool.OnToolWindow, View.EntryFileListTool.CanUse()),
+            new ToolTab(LOC.Get("MAP_PartTokenLists_Header"), View.PartsTokenIdListTool.OnToolWindow, View.PartsTokenIdListTool.CanUse()));
 
         if (View.AiThreadInfoTool.CanUse())
         {
@@ -184,31 +168,31 @@ public class MapToolWindow
         ActionSection("MAP_ToolWindow_Property_Actions", "mapPropertyActionsSection", PropertiesActionTool.Display);
 
         //*****************************
-        // Creation
+        // Placement: adding objects and moving them
         //*****************************
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Creation"));
+        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Placement"));
 
         ActionSection("MAP_ToolWindow_Create", "mapCreateSection", View.CreateAction.OnToolWindow);
-        ActionSection("MAP_ToolWindow_Duplicate", "mapDuplicateSection", View.DuplicateAction.OnToolWindow);
-        ActionSection("MAP_ToolWindow_Duplicate_To_Map", "mapDuplicateToMapSection", View.DuplicateToMapAction.OnToolWindow);
-        ActionSection("MAP_ToolWindow_Replicate", "mapReplicateSection", View.ReplicateAction.OnToolWindow);
+
+        // Duplicate: in place, into another map, or as a pattern of copies
+        ToolSections.TabbedTool(LOC.Get("MAP_ToolWindow_Duplicate"), "mapDuplicateTool",
+            new ToolTab(LOC.Get("MAP_ToolWindow_Tab_Here"), View.DuplicateAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Tab_To_Map"), View.DuplicateToMapAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Replicate"), View.ReplicateAction.OnToolWindow));
 
         if (ToolSections.Header($"{LOC.Get("MAP_Prefabs_Header")}##prefabsToolHeader"))
         {
             View.PrefabTool.OnToolWindow();
         }
 
-        //*****************************
-        // Transform
-        //*****************************
-        ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Transform"));
-
-        ActionSection("MAP_ToolWindow_Translate", "mapTranslateSection", View.TranslateAction.OnToolWindow);
-        ActionSection("MAP_ToolWindow_Rotate", "mapRotateSection", View.RotateAction.OnToolWindow);
-        ActionSection("MAP_ToolWindow_Pull_To_Camera", "mapPullToCameraSection", View.PullToCameraAction.OnToolWindow);
-        ActionSection("MAP_ToolWindow_Snap_To_Floor", "mapSnapToFloorSection", View.SnapToFloorAction.OnToolWindow);
-        ActionSection("MAP_ToolWindow_Scramble", "mapScrambleSection", View.ScrambleAction.OnToolWindow);
-        ActionSection("MAP_ToolWindow_Reset_Transform", "mapResetTransformSection", PropertiesActionTool.DisplayResetTransform);
+        // Transform: every way of moving or turning the selection, one tab each
+        ToolSections.TabbedTool(LOC.Get("MAP_ToolWindow_Transform"), "mapTransformTool",
+            new ToolTab(LOC.Get("MAP_ToolWindow_Translate"), View.TranslateAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Rotate"), View.RotateAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Pull_To_Camera"), View.PullToCameraAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Snap_To_Floor"), View.SnapToFloorAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Scramble"), View.ScrambleAction.OnToolWindow),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Reset_Transform"), PropertiesActionTool.DisplayResetTransform));
 
         //*****************************
         // Selection
@@ -257,17 +241,10 @@ public class MapToolWindow
         // Draws its own header and section
         View.MapExtractionTool.OnToolWindow();
 
-        // Draws its own header and section
-        if (View.PartTransferTool.CanUse())
-        {
-            View.PartTransferTool.OnToolWindow();
-        }
-
-        // Draws its own header and section
-        if (View.TextureTransferTool.CanUse())
-        {
-            View.TextureTransferTool.OnToolWindow();
-        }
+        // Transfer: parts and textures from another project
+        ToolSections.TabbedTool(LOC.Get("MAP_ToolWindow_Transfer"), "mapTransferTool",
+            new ToolTab(LOC.Get("MAP_ToolWindow_Tab_Parts"), View.PartTransferTool.Display, View.PartTransferTool.CanUse()),
+            new ToolTab(LOC.Get("MAP_ToolWindow_Tab_Textures"), View.TextureTransferTool.Display, View.TextureTransferTool.CanUse()));
 
         // Draws its own header and section
         if (View.MapPortTool.CanUse())
@@ -316,7 +293,9 @@ public class MapToolWindow
 
         View.GridTool.OnToolWindow();
 
-        View.ResourceListTool.Display("mapEditor", View.Universe);
+        // Resource Monitor: a developer tool, for the renderer's loaded resources
+        if (CFG.Current.Developer.Developer_Enable_Tools)
+            View.ResourceListTool.Display("mapEditor", View.Universe);
 
         //*****************************
         // Rendering

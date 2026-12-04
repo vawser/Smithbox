@@ -28,88 +28,88 @@ public class TextureExport
         ExportModal = new TextureExportModal(this);
     }
 
-    public void Display()
+    /// <summary>
+    /// The export options and actions, drawn as the Export page of the Tools window's Data Transfer tool
+    /// </summary>
+    public void DisplayContent()
     {
-        var windowWidth = ImGui.GetWindowWidth();
+        GUI.WrappedText(LOC.Get("TEXVIEW_TexExport_Header_Data_Export_Hint"));
 
-        if (ToolSections.Header($"{LOC.Get("TEXVIEW_TexExport_Header_Data_Export")}##dataExportHeader"))
+        GUI.Spacer();
+        GUI.SimpleHeader(
+            LOC.Get("TEXVIEW_TexExport_Header_Export_Directory"),
+            LOC.Get("TEXVIEW_TexExport_Header_Export_Directory_TT"));
+
+        GUI.SinglelineTextInput("exportDestinationInput", ref CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation);
+
+        GUI.Spacer();
+        GUI.SimpleHeader(
+            LOC.Get("TEXVIEW_TexExport_Header_Export_File_Type"),
+            LOC.Get("TEXVIEW_TexExport_Header_Export_File_Type_TT"));
+
+        var previewName = LOC.Get(
+            CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureType.GetDisplayName());
+
+        DPI.ApplyInputWidth();
+        if (ImGui.BeginCombo("##ExportType", previewName))
         {
-            ImGui.BeginChild("TextureExportToolSection", ImGuiChildFlags.Borders);
-
-            GUI.WrappedText(LOC.Get("TEXVIEW_TexExport_Header_Data_Export_Hint"));
-
-            GUI.Spacer();
-            GUI.SimpleHeader(
-                LOC.Get("TEXVIEW_TexExport_Header_Export_Directory"),
-                LOC.Get("TEXVIEW_TexExport_Header_Export_Directory_TT"));
-
-            GUI.SinglelineTextInput("exportDestinationInput", ref CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureLocation);
-
-            GUI.Spacer();
-            GUI.SimpleHeader(
-                LOC.Get("TEXVIEW_TexExport_Header_Export_File_Type"),
-                LOC.Get("TEXVIEW_TexExport_Header_Export_File_Type_TT"));
-
-            var previewName = LOC.Get(
-                CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureType.GetDisplayName());
-
-            DPI.ApplyInputWidth();
-            if (ImGui.BeginCombo("##ExportType", previewName))
+            foreach (var entry in Enum.GetValues(typeof(TextureExportType)))
             {
-                foreach (var entry in Enum.GetValues(typeof(TextureExportType)))
+                var type = (TextureExportType)entry;
+
+                var displayName = LOC.Get(type.GetDisplayName());
+
+                if (ImGui.Selectable(displayName))
                 {
-                    var type = (TextureExportType)entry;
-
-                    var displayName = LOC.Get(type.GetDisplayName());
-
-                    if (ImGui.Selectable(displayName))
-                    {
-                        CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureType = type;
-                    }
+                    CFG.Current.TextureViewer.TextureViewerToolbar_ExportTextureType = type;
                 }
-                ImGui.EndCombo();
             }
-            GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Export_Type_Select_TT"));
-
-            GUI.Spacer();
-            GUI.SimpleHeader(
-                LOC.Get("TEXVIEW_TexExport_Header_Options"),
-                LOC.Get("TEXVIEW_TexExport_Header_Options_TT"));
-
-            ImGui.Checkbox(
-                $"{LOC.Get("TEXVIEW_TexExport_Checkbox_Include_Container_Folder")}##includeContainerFolderToggle", 
-                ref CFG.Current.TextureViewer.TextureViewerToolbar_ExportTexture_IncludeFolder);
-            GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Checkbox_Include_Container_Folder_TT"));
-
-            ImGui.Checkbox(
-                $"{LOC.Get("TEXVIEW_TexExport_Checkbox_Display_Export_Confirm")}##exportConfirmToggle", 
-                ref CFG.Current.TextureViewer.TextureViewerToolbar_ExportTexture_DisplayConfirm);
-            GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Checkbox_Display_Export_Confirm_TT"));
-
-            GUI.Spacer();
-            GUI.SimpleHeader(
-                LOC.Get("TEXVIEW_TexExport_Header_Actions"),
-                LOC.Get("TEXVIEW_TexExport_Header_Actions_TT"));
-
-            GUI.MultiButtonInput("exportDestinationActions",
-                "selectExportDest", 
-                LOC.Get("TEXVIEW_TexExport_Action_Select_Export_Folder"),
-                LOC.Get("TEXVIEW_TexExport_Action_Select_Export_Folder_TT"),
-                SelectExportDestination,
-
-                "openExportDest", 
-                LOC.Get("TEXVIEW_TexExport_Action_Open_Export_Folder"),
-                LOC.Get("TEXVIEW_TexExport_Action_Open_Export_Folder_TT"),
-                OpenExportFolder,
-
-                "export", 
-                LOC.Get("TEXVIEW_TexExport_Action_Export_Texture"),
-                LOC.Get("TEXVIEW_TexExport_Action_Export_Texture_TT"),
-                ExportTextureHandler);
-
-            ImGui.EndChild();
+            ImGui.EndCombo();
         }
+        GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Export_Type_Select_TT"));
 
+        GUI.Spacer();
+        GUI.SimpleHeader(
+            LOC.Get("TEXVIEW_TexExport_Header_Options"),
+            LOC.Get("TEXVIEW_TexExport_Header_Options_TT"));
+
+        ImGui.Checkbox(
+            $"{LOC.Get("TEXVIEW_TexExport_Checkbox_Include_Container_Folder")}##includeContainerFolderToggle", 
+            ref CFG.Current.TextureViewer.TextureViewerToolbar_ExportTexture_IncludeFolder);
+        GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Checkbox_Include_Container_Folder_TT"));
+
+        ImGui.Checkbox(
+            $"{LOC.Get("TEXVIEW_TexExport_Checkbox_Display_Export_Confirm")}##exportConfirmToggle", 
+            ref CFG.Current.TextureViewer.TextureViewerToolbar_ExportTexture_DisplayConfirm);
+        GUI.Tooltip(LOC.Get("TEXVIEW_TexExport_Checkbox_Display_Export_Confirm_TT"));
+
+        GUI.Spacer();
+        GUI.SimpleHeader(
+            LOC.Get("TEXVIEW_TexExport_Header_Actions"),
+            LOC.Get("TEXVIEW_TexExport_Header_Actions_TT"));
+
+        GUI.MultiButtonInput("exportDestinationActions",
+            "selectExportDest", 
+            LOC.Get("TEXVIEW_TexExport_Action_Select_Export_Folder"),
+            LOC.Get("TEXVIEW_TexExport_Action_Select_Export_Folder_TT"),
+            SelectExportDestination,
+
+            "openExportDest", 
+            LOC.Get("TEXVIEW_TexExport_Action_Open_Export_Folder"),
+            LOC.Get("TEXVIEW_TexExport_Action_Open_Export_Folder_TT"),
+            OpenExportFolder,
+
+            "export", 
+            LOC.Get("TEXVIEW_TexExport_Action_Export_Texture"),
+            LOC.Get("TEXVIEW_TexExport_Action_Export_Texture_TT"),
+            ExportTextureHandler);
+    }
+
+    /// <summary>
+    /// The export confirmation, drawn every frame whichever tool is shown
+    /// </summary>
+    public void DrawModals()
+    {
         ExportModal.Draw();
     }
 

@@ -127,10 +127,11 @@ All of these are in the **Tools** window.
 - **Merge**: combine other mods' params with yours. Add regulation files or other Smithbox projects as sources,
   click **Analyze Sources**, settle any conflicts, then import the result into this project, save it as a delta, or
   build a new regulation file. Regulation files can be used for Elden Ring, Armored Core VI, Nightreign and Dark
-  Souls III; other games use project sources.
+  Souls III; other games use project sources. These are on the **Mods** tab; the **Patches** tab merges delta
+  patches.
 - **Row Names**: import the row names that come with Smithbox (or from a file) so rows are easier to recognise, or
-  export your own.
-- **Generate Row Names**: name rows from what they link to, useful for mods that come without row names.
+  export your own. Its **Edit** tab changes many row names at once, and its **Generate** tab names rows from what
+  they link to, useful for mods that come without row names.
 
 ## Shortcuts
 

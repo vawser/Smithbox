@@ -82,23 +82,23 @@ public class ParamDeltaPatcher
                     ImGui.EndTabItem();
                 }
 
-                // Auto Merge
-                if (ImGui.BeginTabItem($"{LOC.Get("PARAM_DeltaPatcher_Tab_Merge")}##autoMergeTab"))
-                {
-                    GUI.WrappedText(LOC.Get("PARAM_DeltaMerge_Hint"));
-
-                    GUI.Spacer();
-                    AutoMergeTool.DisplayConflictPolicy();
-                    AutoMergeTool.DisplayDeltaPatchMerge();
-
-                    ImGui.EndTabItem();
-                }
-
                 ImGui.EndTabBar();
             }
 
             ImGui.EndChild();
         }
+    }
+
+    /// <summary>
+    /// The merge of delta patches, drawn as the Patches page of the Tools window's Merge tool
+    /// </summary>
+    public void DisplayMergeContent()
+    {
+        GUI.WrappedText(LOC.Get("PARAM_DeltaMerge_Hint"));
+
+        GUI.Spacer();
+        AutoMergeTool.DisplayConflictPolicy();
+        AutoMergeTool.DisplayDeltaPatchMerge();
     }
 
     public void DisplayImportTab()

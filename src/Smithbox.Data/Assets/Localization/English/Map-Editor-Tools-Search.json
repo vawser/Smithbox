@@ -1,7 +1,5 @@
 {
   "Entries": [
-    { "Key": "MAP_SearchTool_Local_Header", "Text": "Local Search" },
-    { "Key": "MAP_SearchTool_Global_Header", "Text": "Global Search" },
     { "Key": "MAP_SearchTool_Local_Hint", "Text": "Find map objects in the loaded maps by type, name, fields and values." },
     { "Key": "MAP_SearchTool_Global_Hint", "Text": "Find map objects in every map in the project by type, name, fields and values. Maps that aren't loaded are read for the search without being loaded." },
     { "Key": "MAP_SearchTool_Unsupported", "Text": "The maps of this project can't be read." },

@@ -37,21 +37,37 @@ public class ParamRowNameTool
         DisplayExportMenu();
     }
 
-    public void Display()
+    /// <summary>
+    /// The Tools window's Row Names tool: the Import and Export tabs, then the pages the other row name tools give it
+    /// (Edit, Generate), all in one tab bar
+    /// </summary>
+    public void Display(params ToolTab[] otherTabs)
     {
-        if (ToolSections.Header($"{LOC.Get("PARAM_RowNames_Header")}##rowNamesHeader"))
+        if (!ToolSections.Header($"{LOC.Get("PARAM_RowNames_Header")}##rowNamesHeader"))
+            return;
+
+        ImGui.BeginChild("RowNameSection", ImGuiChildFlags.Borders);
+
+        if (ImGui.BeginTabBar("rowNameTabs"))
         {
-            ImGui.BeginChild("RowNameSection", ImGuiChildFlags.Borders);
-
-            ImGui.BeginTabBar("rowNameTabs");
-
             RowNameImportTab();
             RowNameExportTab();
 
-            ImGui.EndTabBar();
+            for (int i = 0; i < otherTabs.Length; i++)
+            {
+                var tab = otherTabs[i];
 
-            ImGui.EndChild();
+                if (tab.Visible && ImGui.BeginTabItem($"{tab.Label}##rowNameOtherTab{i}"))
+                {
+                    tab.Draw();
+                    ImGui.EndTabItem();
+                }
+            }
+
+            ImGui.EndTabBar();
         }
+
+        ImGui.EndChild();
     }
 
     public void RowNameImportTab()

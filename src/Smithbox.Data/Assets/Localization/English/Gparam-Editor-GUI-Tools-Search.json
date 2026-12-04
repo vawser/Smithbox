@@ -1,14 +1,6 @@
 {
   "Entries": [
     {
-      "Key": "GPARAM_SearchTool_Local_Header",
-      "Text": "Local Search"
-    },
-    {
-      "Key": "GPARAM_SearchTool_Global_Header",
-      "Text": "Global Search"
-    },
-    {
       "Key": "GPARAM_SearchTool_Local_Hint",
       "Text": "Find groups, fields and values in the selected file by name and value. Fill in any of the inputs: empty inputs are ignored, and the rest must all match. The deepest input filled in decides what is found: groups, fields or field values. Click a result to jump to it."
     },

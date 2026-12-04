@@ -45,7 +45,7 @@ are written to your project folder, never to the game folder.
 
 ## Useful tools
 
-- **Local Search** and **Global Search**: find groups, fields or values in the selected file or in every file.
+- **Search**: find groups, fields or values in the selected file (**Local** tab) or in every file (**Global** tab).
 - **Mass Edit**: change, delete or duplicate many values at once. It shows every change before you apply it.
 - **Data Transfer**: copy a whole file, a group, a field or some values, and paste them into another file. **Edit >
   Paste Special...** lets you choose how they are pasted. You can also export to a file and import from one.

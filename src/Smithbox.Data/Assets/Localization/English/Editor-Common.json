@@ -201,12 +201,24 @@
       "Text": "General"
     },
     {
-      "Key": "EDITOR_ToolCategory_Authoring",
-      "Text": "Authoring"
+      "Key": "EDITOR_ToolCategory_Placement",
+      "Text": "Placement"
     },
     {
-      "Key": "EDITOR_ToolCategory_Creation",
-      "Text": "Creation"
+      "Key": "EDITOR_Tool_Search",
+      "Text": "Search"
+    },
+    {
+      "Key": "EDITOR_Search_Tab_Local",
+      "Text": "Local"
+    },
+    {
+      "Key": "EDITOR_Search_Tab_Global",
+      "Text": "Global"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Authoring",
+      "Text": "Authoring"
     },
     {
       "Key": "EDITOR_ToolCategory_Transform",

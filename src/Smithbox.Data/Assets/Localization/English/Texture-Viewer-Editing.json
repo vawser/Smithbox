@@ -13,6 +13,10 @@
       "Text": "Import"
     },
     {
+      "Key": "TEXVIEW_Tool_Data_Transfer",
+      "Text": "Data Transfer"
+    },
+    {
       "Key": "TEXVIEW_TexImport_Hint",
       "Text": "Replace a texture's image, add textures, or replace every texture in the selected TPF that has a matching image in a folder. You can import DDS, PNG, TGA, TIFF, BMP, JPEG and WEBP files. You can undo every import."
     },

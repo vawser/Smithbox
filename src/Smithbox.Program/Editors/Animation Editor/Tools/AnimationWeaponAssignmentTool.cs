@@ -44,17 +44,10 @@ public class AnimationWeaponAssignmentTool
     }
 
     /// <summary>As a tool of the Tools window</summary>
-    public void OnToolWindow()
-    {
-        if (!ToolSections.Header($"{LOC.Get("ANIM_Tool_Weapon_Assignment")}##animationWeaponAssignmentToolHeader"))
-            return;
-
-        ImGui.BeginChild("AnimationWeaponAssignmentToolSection", ImGuiChildFlags.Borders);
-        Display();
-        ImGui.EndChild();
-    }
-
-    private void Display()
+    /// <summary>
+    /// The tool's content, drawn as a page of the Tools window's Character Preview tool
+    /// </summary>
+    public void Display()
     {
         GUI.WrappedText(LOC.Get("ANIM_Weapons_Menu_TT"));
 

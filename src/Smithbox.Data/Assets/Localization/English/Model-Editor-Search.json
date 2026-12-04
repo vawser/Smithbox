@@ -1,7 +1,5 @@
 {
   "Entries": [
-    { "Key": "MODEL_SearchTool_Local_Header", "Text": "Local Search" },
-    { "Key": "MODEL_SearchTool_Global_Header", "Text": "Global Search" },
     { "Key": "MODEL_SearchTool_Local_Hint", "Text": "Find the loaded model's header, dummies, materials, bones and meshes by name, field and value. Fill in any of the inputs: empty inputs are ignored, and the rest must all match. Click a result to select it." },
     { "Key": "MODEL_SearchTool_Global_Hint", "Text": "Find models, and the dummies, materials, bones and meshes in them, across every model in the project. Fill in any of the inputs: empty inputs are ignored, and the rest must all match. Models with unsaved edits are searched as they are in the editor. Click a result to load its model and select it." },
     { "Key": "MODEL_SearchTool_No_Model", "Text": "Load a model to search it." },

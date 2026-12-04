@@ -80,19 +80,10 @@ public class MapPartTransferTool
     private bool CanPortMapPieces => MapPiecePort.IsSupported(Type);
     private bool CanCopyTextures => MapTextureTransferProfile.IsSupported(Type);
 
-    public void OnToolWindow()
-    {
-        if (!ToolSections.Header($"{LOC.Get("MAP_PartTransfer_Header")}##mapPartTransferToolHeader"))
-            return;
-
-        ImGui.BeginChild("MapPartTransferToolSection", ImGuiChildFlags.Borders);
-
-        Display();
-
-        ImGui.EndChild();
-    }
-
-    private void Display()
+    /// <summary>
+    /// The tool's content, drawn as a page of the Tools window's Transfer tool
+    /// </summary>
+    public void Display()
     {
         while (MainThreadQueue.TryDequeue(out var action))
             action();

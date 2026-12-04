@@ -21,17 +21,10 @@ public class AnimationConfigurationTool
     }
 
     /// <summary>As a tool of the Tools window</summary>
-    public void OnToolWindow()
-    {
-        if (!ToolSections.Header($"{LOC.Get("ANIM_Tool_Configuration")}##animationConfigurationToolHeader"))
-            return;
-
-        ImGui.BeginChild("AnimationConfigurationToolSection", ImGuiChildFlags.Borders);
-        Display();
-        ImGui.EndChild();
-    }
-
-    private void Display()
+    /// <summary>
+    /// The tool's content, drawn as a page of the Tools window's Character Preview tool
+    /// </summary>
+    public void Display()
     {
         var cfg = CFG.Current.Interface;
 

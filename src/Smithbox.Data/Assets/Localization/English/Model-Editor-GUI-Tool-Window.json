@@ -29,6 +29,10 @@
       "Text": "Character Preview"
     },
     {
+      "Key": "MODEL_CharacterPreview_Tab_Equipment",
+      "Text": "Equipment"
+    },
+    {
       "Key": "MODEL_Animation_Header",
       "Text": "Animation Browser"
     },

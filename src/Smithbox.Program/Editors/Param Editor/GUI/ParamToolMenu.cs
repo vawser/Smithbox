@@ -160,18 +160,11 @@ public class ParamToolMenu
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Rows"));
 
         SortTool.Display();
-        RowNameTool.Display();
 
-        if (ToolSections.Header($"{LOC.Get("PARAM_Tools_Header_Row_Name_Manipulation")}##rowNameManipMenuHeader"))
-        {
-            ImGui.BeginChild("RowNameManipToolSection", ImGuiChildFlags.Borders);
-
-            RowNameManipulationTool.Display();
-
-            ImGui.EndChild();
-        }
-
-        RowNameGenerator.Display();
+        // Row Names: Import, Export, Edit (the row name manipulation) and Generate in one tab bar
+        RowNameTool.Display(
+            new ToolTab(LOC.Get("PARAM_RowNames_Tab_Edit"), RowNameManipulationTool.Display),
+            new ToolTab(LOC.Get("PARAM_RowNames_Tab_Generate"), RowNameGenerator.DisplayContent));
 
         WeaponGenerator.Display();
 
@@ -185,8 +178,12 @@ public class ParamToolMenu
 
         ParamUpgrader.Display();
 
-        ParamMerger.Display();
+        // Merge: a regulation or project, or delta patches, as tabs
+        ToolSections.TabbedTool(LOC.Get("PARAM_Merger_Header"), "paramMergeTool",
+            new ToolTab(LOC.Get("PARAM_Merge_Tab_Mods"), ParamMerger.DisplayContent),
+            new ToolTab(LOC.Get("PARAM_Merge_Tab_Patches"), DeltaPatcher.DisplayMergeContent));
 
+        // Patches: import and export delta patches
         DeltaPatcher.Display();
 
         // NR map patterns (shown when a lot result param has a patternId)
@@ -211,9 +208,10 @@ public class ParamToolMenu
 
         ParamReloader.Display();
 
-        ItemGib.Display();
-
-        SpEffectGib.Display();
+        // Give to Player: items and SpEffects into the running game, for games with their offsets
+        ToolSections.TabbedTool(LOC.Get("PARAM_Tools_Give_Header"), "paramGiveTool",
+            new ToolTab(LOC.Get("PARAM_Tools_Give_Tab_Items"), ItemGib.DisplayContent, ItemGib.CanUse()),
+            new ToolTab(LOC.Get("PARAM_Tools_Give_Tab_SpEffects"), SpEffectGib.DisplayContent, SpEffectGib.CanUse()));
 
         EventFlagTool.OnToolWindow();
 

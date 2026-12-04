@@ -23,25 +23,9 @@ public class ModelExportTool
         SelectionMenu = new(view, project);
     }
 
-    public void OnToolWindow()
-    {
-        var windowWidth = ImGui.GetWindowWidth();
-
-        if (ToolSections.Header($"{LOC.Get("MODEL_ModelExport_Header")}##modelExportHeader"))
-        {
-            ImGui.BeginChild("ModelExportOverallSection", ImGuiChildFlags.Borders);
-
-            GUI.WrappedText(LOC.Get("MODEL_ModelExport_Hint"));
-            GUI.Spacer();
-
-            ImGui.BeginChild("ModelExportSection");
-            Display();
-            ImGui.EndChild();
-
-            ImGui.EndChild();
-        }
-    }
-
+    /// <summary>
+    /// The export, drawn as the OBJ page of the Model Editor's Data Transfer tool
+    /// </summary>
     public void Display()
     {
         GUI.MultiButtonInput("flverActions",

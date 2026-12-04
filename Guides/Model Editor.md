@@ -8,7 +8,7 @@ weapons use) and meshes, and see the result in a 3D view.
 - **Make Variant...** (a recoloured copy of an asset): Elden Ring, Elden Ring: Nightreign and Armored Core VI: Fires of Rubicon.
 - **Scale Character...**: Dark Souls III, Bloodborne, Sekiro: Shadows Die Twice, Elden Ring, Armored Core VI and Nightreign.
 - **Grass**: Sekiro, Elden Ring, Armored Core VI and Nightreign. **Edges** (grapple points and ledges): Sekiro only.
-- The **Masks** tool is not available in Dark Souls II or Dark Souls II: Scholar of the First Sin.
+- The Character Preview's **Masks** tab is not available in Dark Souls II or Dark Souls II: Scholar of the First Sin.
 
 ## Opening it
 Click **Model Editor** in the Assets group of the editor rail. If it isn't there, tick **Model Editor** under **Editors** in the Project Editor's **Overview** tab and click **Update Project**.
@@ -61,14 +61,15 @@ All in the **Tools** window:
   model's meshes.
 - **Variant**: change the colours of a model made with **Make Variant...**.
 - **Display Carousel**: turn the model in the viewport to look at it from other angles. This doesn't change the model.
-- **Animation Browser** and **Character Preview**: play animations on the loaded model and preview characters.
+- **Animation Browser** and **Character Preview**: play animations on the loaded model and preview characters. The
+  Character Preview's **Masks** tab shows and hides the model's masked parts.
 - **Model Browser**: browse models as a list or as a grid of 3D previews.
-- **Local Search** and **Global Search**: find dummies, materials, bones and meshes in the loaded model, or in every
-  model in the project.
+- **Search**: find dummies, materials, bones and meshes in the loaded model (**Local** tab), or in every
+  model in the project (**Global** tab).
 - **Mass Edit**: find items with a filter and edit or delete every match at once.
 - **Used By**: list every place in the maps that uses a model. Click one to open it in the Map Editor.
-- **Data Transfer**: copy dummies and materials from another model, or export and import them as a file.
-- **Export**: export a model as an OBJ file.
+- **Data Transfer**: copy dummies and materials from another model, or export and import them as a file. Its **OBJ**
+  tab exports a model as an OBJ file.
 - **Vanilla Comparison**: see how the loaded model differs from the game's own, and revert changes.
 
 ## Shortcuts

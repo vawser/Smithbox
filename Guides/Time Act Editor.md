@@ -66,7 +66,7 @@ In the **Tools** window:
 - **Filters**: what the editor shows and plays, such as **Show Attack and Bullet Capsules**, **Display
   Effects**, **Play Event Sounds**, **Apply Root Motion** and **Vanilla Markers** (colours what differs from the game).
 - **Edit History**: every edit you made, oldest first. Click one to go back to it. Also under **Edit** > **History**.
-- **Local Search** and **Global Search**: find animations and events in the open source, or in every source.
+- **Search**: find animations and events in the open source (**Local** tab), or in every source (**Global** tab).
 - **Mass Edit**: change many events or animations at once.
 - **Merge**: bring another mod's time act changes into your project without losing yours. Also under **File** >
   **Merge from File...**.

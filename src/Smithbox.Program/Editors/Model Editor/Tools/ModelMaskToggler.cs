@@ -31,22 +31,19 @@ public class ModelMaskToggler
         _getTarget = getTarget;
     }
 
-    public void OnToolWindow()
+    /// <summary>
+    /// The mask toggles, drawn as the Masks page of a Tools window's Character Preview tool
+    /// </summary>
+    public void DisplayContent()
     {
-        var windowWidth = ImGui.GetWindowWidth();
+        GUI.WrappedText(LOC.Get("MODEL_MaskToggler_Hint"));
+        GUI.Spacer();
 
-        // Model Mask Toggler
-        if (ToolSections.Header($"{LOC.Get("MODEL_MaskToggler_Header")}##modelMaskTogglerHeader"))
-        {
-            GUI.WrappedText(LOC.Get("MODEL_MaskToggler_Hint"));
-            GUI.Spacer();
+        ImGui.Separator();
 
-            ImGui.Separator();
-
-            ImGui.BeginChild("ModelMaskToolSection");
-            Display();
-            ImGui.EndChild();
-        }
+        ImGui.BeginChild("ModelMaskToolSection");
+        Display();
+        ImGui.EndChild();
     }
 
     public void Display()

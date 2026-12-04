@@ -1,10 +1,6 @@
 {
   "Entries": [
     {
-      "Key": "PARAM_RowNameGen_Header",
-      "Text": "Generate Row Names"
-    },
-    {
       "Key": "PARAM_RowNameGen_Hint",
       "Text": "Name rows after what they are linked to: their own text entry, the rows that use them, the rows and text they point at, and project aliases. Useful for modded regulations that come without row names. Generate shows a preview; nothing changes until you press Apply."
     },

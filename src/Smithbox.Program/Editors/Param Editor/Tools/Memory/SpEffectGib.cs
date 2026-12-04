@@ -32,7 +32,18 @@ public class SpEffectGib
         return offsets?.Bases.Select(b => b.SpEffectGive).FirstOrDefault(s => s != null);
     }
 
-    public void Display()
+    /// <summary>
+    /// Whether the game's offsets can apply SpEffects, so the SpEffects page is listed
+    /// </summary>
+    public bool CanUse()
+    {
+        return GetSpEffectGive(out _) != null;
+    }
+
+    /// <summary>
+    /// The SpEffect giving, drawn as the SpEffects page of the Tools window's Give to Player tool
+    /// </summary>
+    public void DisplayContent()
     {
         var give = GetSpEffectGive(out _);
         if (give == null)
@@ -40,16 +51,7 @@ public class SpEffectGib
             return;
         }
 
-        if (!ToolSections.Header($"{LOC.Get("PARAM_Tools_SpEffectGib_Header")}##spEffectGibHeader"))
-        {
-            return;
-        }
-
-        ImGui.BeginChild("SpEffectGibSection", ImGuiChildFlags.Borders);
-
         DisplayContents(give);
-
-        ImGui.EndChild();
     }
 
     private void DisplayContents(SpEffectGive give)

@@ -55,19 +55,10 @@ public class MapTextureTransferTool
 
     public bool CanUse() => MapTextureTransferProfile.IsSupported(Project.Descriptor.ProjectType);
 
-    public void OnToolWindow()
-    {
-        if (!ToolSections.Header($"{LOC.Get("MAP_TextureTransfer_Header")}##mapTextureTransferToolHeader"))
-            return;
-
-        ImGui.BeginChild("MapTextureTransferToolSection", ImGuiChildFlags.Borders);
-
-        Display();
-
-        ImGui.EndChild();
-    }
-
-    private void Display()
+    /// <summary>
+    /// The tool's content, drawn as a page of the Tools window's Transfer tool
+    /// </summary>
+    public void Display()
     {
         // Results and completions of the background work
         while (MainThreadQueue.TryDequeue(out var action))

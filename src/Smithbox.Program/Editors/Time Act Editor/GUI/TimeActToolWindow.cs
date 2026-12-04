@@ -38,9 +38,10 @@ public class TimeActToolWindow
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
 
 
-        View.LocalSearchTool.OnToolWindow();
-
-        View.GlobalSearchTool.OnToolWindow();
+        // Search: Local (what is open) and Global (the whole project) as tabs
+        ToolSections.TabbedTool(LOC.Get("EDITOR_Tool_Search"), "timeActSearchTool",
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Local"), View.LocalSearchTool.Display),
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Global"), View.GlobalSearchTool.Display));
 
         View.MassEditTool.OnToolWindow();
 
@@ -58,13 +59,12 @@ public class TimeActToolWindow
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
 
 
-        View.CharacterPreview.OnToolWindow();
-
-        // Player characters are dressed by the Character Preview, as their masks come from what they wear
-        if (!CharacterComposition.IsComposite(View.Selection.SelectedTimeActModelWrapper?.Name))
-        {
-            View.MaskToggler.OnToolWindow();
-        }
+        // Character Preview: what a player character wears, and which model masks show. Player characters have no
+        // Masks page, as their masks come from what they wear
+        ToolSections.TabbedTool(LOC.Get("MODEL_CharacterPreview_Header"), "timeActCharacterPreviewTool",
+            new ToolTab(LOC.Get("MODEL_CharacterPreview_Tab_Equipment"), View.CharacterPreview.DisplayContent),
+            new ToolTab(LOC.Get("MODEL_MaskToggler_Header"), View.MaskToggler.DisplayContent,
+                !CharacterComposition.IsComposite(View.Selection.SelectedTimeActModelWrapper?.Name)));
 
         // Data
 
@@ -86,7 +86,9 @@ public class TimeActToolWindow
 
         View.GridTool.OnToolWindow();
 
-        View.ResourceListTool.Display("timeActEditor", View.Universe);
+        // Resource Monitor: a developer tool, for the renderer's loaded resources
+        if (CFG.Current.Developer.Developer_Enable_Tools)
+            View.ResourceListTool.Display("timeActEditor", View.Universe);
 
         // Rendering: sets its own category, so it comes last
         View.RenderingTool.OnToolWindow();

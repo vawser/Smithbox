@@ -5,6 +5,14 @@
       "Text": "Merge"
     },
     {
+      "Key": "PARAM_Merge_Tab_Mods",
+      "Text": "Mods"
+    },
+    {
+      "Key": "PARAM_Merge_Tab_Patches",
+      "Text": "Patches"
+    },
+    {
       "Key": "PARAM_Merger_Hint",
       "Text": "Merge regulation files and other Smithbox projects. Smithbox takes each source's changes from vanilla, merges them automatically and lists any clashes as conflicts to resolve. Import the result into this project, save it as a delta patch, or build a new regulation file.\nTo merge a mod that isn't a regulation file, create a Smithbox project for it first; it then appears as a Project source."
     }

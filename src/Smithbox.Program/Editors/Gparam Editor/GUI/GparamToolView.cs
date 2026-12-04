@@ -39,11 +39,10 @@ public class GparamToolView
         // Search & Edit
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Search"));
 
-        // Local Search
-        LocalSearchTool.OnToolWindow();
-
-        // Global Search
-        GlobalSearchTool.OnToolWindow();
+        // Search: Local (what is open) and Global (the whole project) as tabs
+        ToolSections.TabbedTool(LOC.Get("EDITOR_Tool_Search"), "gparamSearchTool",
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Local"), LocalSearchTool.Display),
+            new ToolTab(LOC.Get("EDITOR_Search_Tab_Global"), GlobalSearchTool.Display));
 
         // Mass Edit
         MassEditTool.OnToolWindow();

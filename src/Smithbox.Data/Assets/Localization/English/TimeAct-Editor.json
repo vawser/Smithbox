@@ -1173,14 +1173,6 @@
       "Text": "Global Search"
     },
     {
-      "Key": "TAE_SearchTool_Local_Header",
-      "Text": "Local Search"
-    },
-    {
-      "Key": "TAE_SearchTool_Global_Header",
-      "Text": "Global Search"
-    },
-    {
       "Key": "TAE_SearchTool_Local_Hint",
       "Text": "Find animations and events in the selected source by name, property, field and value. Fill in any of the inputs: empty inputs are ignored, and the rest must all match. Click a result to jump to it."
     },

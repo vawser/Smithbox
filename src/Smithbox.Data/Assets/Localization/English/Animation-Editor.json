@@ -9,6 +9,7 @@
     { "Key": "ANIM_Tool_Clip", "Text": "Clip" },
     { "Key": "ANIM_Tool_Root_Motion", "Text": "Root Motion" },
     { "Key": "ANIM_Tool_Batch", "Text": "Batch" },
+    { "Key": "ANIM_Tool_Character_Preview", "Text": "Character Preview" },
     { "Key": "ANIM_Tool_Configuration", "Text": "Configuration" },
     { "Key": "ANIM_Tool_Weapon_Assignment", "Text": "Weapon Assignment" },
     { "Key": "ANIM_Config_Mesh_Header", "Text": "Mesh" },

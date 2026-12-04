@@ -85,21 +85,10 @@ public class TimeActSearchTool
         Runner = new TimeActQueryRunner(view, project);
     }
 
-    public void OnToolWindow()
-    {
-        var headerKey = Mode is TimeActSearchMode.Local ? "TAE_SearchTool_Local_Header" : "TAE_SearchTool_Global_Header";
-
-        if (!ToolSections.Header($"{LOC.Get(headerKey)}##timeActSearchToolHeader_{Id}"))
-            return;
-
-        ImGui.BeginChild($"TimeActSearchToolSection_{Id}", ImGuiChildFlags.Borders);
-
-        Display();
-
-        ImGui.EndChild();
-    }
-
-    private void Display()
+    /// <summary>
+    /// The search, drawn as a page of the Tools window's Search tool (its Local and Global tabs)
+    /// </summary>
+    public void Display()
     {
         GUI.WrappedText(LOC.Get(Mode is TimeActSearchMode.Local ? "TAE_SearchTool_Local_Hint" : "TAE_SearchTool_Global_Hint"));
 

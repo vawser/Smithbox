@@ -5,6 +5,38 @@
       "Text": "Create"
     },
     {
+      "Key": "MAP_ToolWindow_Visibility",
+      "Text": "Visibility"
+    },
+    {
+      "Key": "MAP_ToolWindow_Map_Lists",
+      "Text": "Map Lists"
+    },
+    {
+      "Key": "MAP_ToolWindow_Tab_Here",
+      "Text": "In Place"
+    },
+    {
+      "Key": "MAP_ToolWindow_Tab_To_Map",
+      "Text": "To Map"
+    },
+    {
+      "Key": "MAP_ToolWindow_Transfer",
+      "Text": "Transfer"
+    },
+    {
+      "Key": "MAP_ToolWindow_Tab_Parts",
+      "Text": "Parts"
+    },
+    {
+      "Key": "MAP_ToolWindow_Tab_Textures",
+      "Text": "Textures"
+    },
+    {
+      "Key": "MAP_ToolWindow_Transform",
+      "Text": "Transform"
+    },
+    {
       "Key": "MAP_ToolWindow_Duplicate",
       "Text": "Duplicate"
     },

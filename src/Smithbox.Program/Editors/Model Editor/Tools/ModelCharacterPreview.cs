@@ -128,6 +128,12 @@ public class ModelCharacterPreview
         }
     }
 
+    /// <summary>
+    /// The preview's content, drawn as the Equipment page of a Tools window's Character Preview tool (which adds the
+    /// model masks as a second page)
+    /// </summary>
+    public void DisplayContent() => Display();
+
     private void Display()
     {
         CharacterPreviewTarget target = _getTarget();

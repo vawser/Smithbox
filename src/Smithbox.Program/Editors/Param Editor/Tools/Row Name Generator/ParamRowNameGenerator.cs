@@ -40,13 +40,11 @@ public class ParamRowNameGenerator
     }
 
     #region Tool Window
-    public void Display()
+    /// <summary>
+    /// The generator, drawn as the Generate page of the Tools window's Row Names tool
+    /// </summary>
+    public void DisplayContent()
     {
-        if (!ToolSections.Header($"{LOC.Get("PARAM_RowNameGen_Header")}##rowNameGenHeader"))
-            return;
-
-        ImGui.BeginChild("RowNameGenSection", ImGuiChildFlags.Borders);
-
         GUI.WrappedText(LOC.Get("PARAM_RowNameGen_Hint"));
 
         // Sources
@@ -93,8 +91,6 @@ public class ParamRowNameGenerator
         DisplayProgress();
 
         DisplayPreview();
-
-        ImGui.EndChild();
     }
 
     private void DisplaySourceOptions()

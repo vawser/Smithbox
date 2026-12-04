@@ -96,12 +96,15 @@ When you unload a map with unsaved changes, Smithbox asks whether to save them f
 
 All of these are in the Tools window unless noted.
 
-- **Local Search** and **Global Search**: find objects by type, name, field and value, in the loaded maps or in every
-  map of the project.
+- **Search**: find objects by type, name, field and value, in the loaded maps (**Local** tab) or in every
+  map of the project (**Global** tab).
 - **Mass Edit**: change a field on many objects at once.
-- **Create**, **Duplicate**, **Duplicate to Map**, **Replicate**: make new objects or many copies.
-- **Snap to Floor** and **Pull to Camera**: drop the selection onto the ground, or bring it to the camera.
-- **Display Groups**: choose which groups of objects the viewport draws, as the game does when you stand in an area.
+- **Create** and **Duplicate**: make new objects, or copies in place, in another map (**To Map**) or in a pattern
+  (**Replicate**).
+- **Transform**: move, turn, scramble or reset the selection, drop it onto the ground (**Snap to Floor**) or bring it
+  to the camera (**Pull to Camera**). Each is a tab.
+- **Visibility**: what the viewport shows. Its **Display Groups** tab chooses which groups of objects the viewport
+  draws, as the game does when you stand in an area.
 - **Selection Groups**: save a selection to pick it again later.
 - **Ruler**: click two points in the viewport to measure the distance between them, in metres.
 - **Vanilla Comparison**: see what you changed compared with the game's own map.

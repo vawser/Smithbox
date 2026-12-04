@@ -89,6 +89,16 @@ public class MsbSearchTool
     /// </summary>
     public bool FocusRequested;
 
+    /// <summary>
+    /// Whether the tool was asked to come forward since the last call; clears the request
+    /// </summary>
+    public bool TakeFocusRequest()
+    {
+        var requested = FocusRequested;
+        FocusRequested = false;
+        return requested;
+    }
+
     public MsbSearchTool(MapEditorView view, ProjectEntry project, MsbSearchMode mode)
     {
         View = view;
@@ -100,27 +110,10 @@ public class MsbSearchTool
         FieldPicker = new MsbFieldPicker(view, project);
     }
 
-    public void OnToolWindow()
-    {
-        var headerKey = Mode is MsbSearchMode.Local ? "MAP_SearchTool_Local_Header" : "MAP_SearchTool_Global_Header";
-
-        if (FocusRequested)
-        {
-            FocusRequested = false;
-            ToolSections.Focus();
-        }
-
-        if (!ToolSections.Header($"{LOC.Get(headerKey)}##msbSearchToolHeader_{Id}"))
-            return;
-
-        ImGui.BeginChild($"MsbSearchToolSection_{Id}", ImGuiChildFlags.Borders);
-
-        Display();
-
-        ImGui.EndChild();
-    }
-
-    private void Display()
+    /// <summary>
+    /// The search, drawn as a page of the Tools window's Search tool (its Local and Global tabs)
+    /// </summary>
+    public void Display()
     {
         GUI.WrappedText(LOC.Get(Mode is MsbSearchMode.Local ? "MAP_SearchTool_Local_Hint" : "MAP_SearchTool_Global_Hint"));
 

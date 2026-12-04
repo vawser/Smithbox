@@ -69,9 +69,19 @@ public class ItemGib
         return itemGiveBase?.ItemGivePrepares.FirstOrDefault(p => p.Param == paramType && p.HasSlots);
     }
 
-    public void Display()
+    /// <summary>
+    /// Whether the game's offsets can give items at all, so the Items page is listed
+    /// </summary>
+    public bool CanUse()
     {
-        // The tool is listed for games whose offsets can give items at all.
+        return GetGameOffsets()?.Bases.Any(b => b.SupportsItemGive) == true;
+    }
+
+    /// <summary>
+    /// The item giving, drawn as the Items page of the Tools window's Give to Player tool
+    /// </summary>
+    public void DisplayContent()
+    {
         var offsets = GetGameOffsets();
         var gameBases = offsets?.Bases.Where(b => b.SupportsItemGive).ToList();
         if (gameBases == null || !gameBases.Any())
@@ -79,16 +89,7 @@ public class ItemGib
             return;
         }
 
-        if (!ToolSections.Header($"{LOC.Get("PARAM_Tools_ItemGib_Header")}##itemGibHeader"))
-        {
-            return;
-        }
-
-        ImGui.BeginChild("ItemGibSection", ImGuiChildFlags.Borders);
-
         DisplayContents(offsets, gameBases);
-
-        ImGui.EndChild();
     }
 
     private void DisplayContents(GameOffsetsEntry offsets, List<GameOffsetBaseEntry> gameBases)
