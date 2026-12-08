@@ -86,6 +86,30 @@ Armored Core VI keeps its behaviors in FromSoftware's own format, so the editor 
 New states and animations are added at the end of the list. Ctrl+D duplicates and Delete removes the selected entry.
 Save works as above.
 
+## Bloodborne
+Bloodborne has no behbnd files: each character's behavior is inside its animation binder, `chr/cXXXX.anibnd.dcx`
+(the player is `c0000`). The **File List** shows these binders, and opening one lists only its behavior files
+(`Behaviors/`, `Characters/` and the `cXXXX.hkx` next to them). The clips and time acts in the same binder stay with
+the Animation Editor and the Time Act Editor, and **Save** writes the binder back with them untouched. Binders with a
+suffix, such as `c0000_a00_hi`, hold clips only and aren't listed. **Register in Behavior** isn't available for
+Bloodborne: use **Add Animation...** as below.
+
+### Example: own animations for one weapon
+Most of the player's weapons share one set of animations, category 0 (the `a000_` clips). A weapon's
+`wepmotionOneHandId` in `EquipParamWeapon` picks the category (two-handed: `wepmotionBothHandId`). To give one weapon
+its own animations and leave every other weapon as it is:
+1. Pick a category no weapon uses, for example 35.
+2. Add your clips as `a035_` plus the number of the animation they replace, for example `a035_003000` for the forward
+   walk.
+3. Add a time act `a35` (a copy of `a00` works).
+4. Here, for each animation you added: in **Outline**, right-click its selector (the forward walk's is
+   `WalkFront Normal Light [anim 3000]`), choose **Add Animation...**, set the category to 35 and click **Apply**.
+   The dialog warns while the clip or the time act entry is missing. A selector can appear twice in the Outline when
+   its parent is shared: both are the same node. Save.
+5. In the Param Editor, set the weapon's `wepmotionOneHandId` to 35.
+
+Animations you don't add for category 35 fall back to the shared category 0 ones, so add only the ones you change.
+
 ## Tips
 - Entries that differ from the game's copy are coloured, so you can see what you changed.
 - Renaming an event can break scripts that use the old name. The editor warns you.

@@ -679,6 +679,13 @@ public class ProjectFileLocator : IDisposable
                 havokBehaviorFiles.Add(entry);
             }
 
+            // Bloodborne has no behbnds: each character's graph (Behaviors/, Characters/, Export/) is in its own
+            // chr/cNNNN.anibnd; the suffixed anibnds (c0000_a00_hi, c0000_dlc...) hold clips only
+            if (Project.Descriptor.ProjectType is ProjectType.BB && IsBloodborneBehaviorBinder(entry) && !isSd)
+            {
+                havokBehaviorFiles.Add(entry);
+            }
+
             // Character: the chrbnds, or DS2's and DS2S's model/chr/cNNNN.bnd (ragdolls and character physics)
             if (ShouldAddToChrFiles(entry, profile, isSd))
             {
@@ -823,6 +830,15 @@ public class ProjectFileLocator : IDisposable
             return entry.Extension == "bnd" && entry.Folder.StartsWith("/model/chr");
 
         return entry.Extension == "chrbnd" && !isSd;
+    }
+
+    /// <summary>
+    /// A Bloodborne character anibnd that can hold a behavior graph: chr/cNNNN.anibnd, no suffix. Of the 194 in the game,
+    /// 175 hold one; the other 19 list no behavior files.
+    /// </summary>
+    public static bool IsBloodborneBehaviorBinder(FileDictionaryEntry entry)
+    {
+        return entry.Extension == "anibnd" && entry.Folder == "/chr" && !entry.Filename.Contains('_');
     }
 
     /// <summary>

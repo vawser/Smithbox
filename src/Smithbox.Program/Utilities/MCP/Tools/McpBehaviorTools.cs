@@ -35,7 +35,8 @@ public static class McpBehaviorTools
 
     #region Files
     [McpServerTool(Name = "list_behavior_files", Title = "List behavior binders", ReadOnly = true, Idempotent = true, OpenWorld = false)]
-    [Description("Lists the project's behavior binders (*.behbnd, e.g. c0000, c2010) and whether they have unsaved " +
+    [Description("Lists the project's behavior binders (*.behbnd, e.g. c0000, c2010; in Bloodborne chr/cNNNN.anibnd, " +
+                 "which also hold the clips: saving writes the graph files back into the anibnd) and whether they have unsaved " +
                  "changes. Not for AC6, whose behaviors use FromSoftware's .bhv format.")]
     public static Task<string> ListBehaviorFiles(
         [Description("Optional: only binders whose name contains this text.")] string filter = null,

@@ -247,10 +247,18 @@ public class HavokBank : IDisposable
     }
 
     /// <summary>
-    /// Find the category of a binder in the bank. False if it isn't in the bank.
+    /// Find the category of a binder in the bank. False if it isn't in the bank. A binder can be in two banks (a
+    /// Bloodborne anibnd is in Animation and Behavior): the preferred category wins when it holds the binder.
     /// </summary>
-    public bool FindBinder(FileDictionaryEntry binderEntry, out HavokCategoryMode category)
+    public bool FindBinder(FileDictionaryEntry binderEntry, out HavokCategoryMode category,
+        HavokCategoryMode preferred = HavokCategoryMode.None)
     {
+        if (preferred != HavokCategoryMode.None && GetBank(preferred) is { } preferredBank && preferredBank.ContainsKey(binderEntry))
+        {
+            category = preferred;
+            return true;
+        }
+
         foreach (var curCategory in Enum.GetValues<HavokCategoryMode>())
         {
             var bankDict = GetBank(curCategory);
@@ -315,7 +323,20 @@ public class HavokBank : IDisposable
 
     public void PopulateBehaviorBank(FileDictionaryEntry entry, bool clearCache = false)
     {
-        PopulateFiles(BehaviorBank, entry, false, clearCache);
+        // A Bloodborne anibnd also holds its clips (hkx/aNNN/*.hkx) and TAEs: list only its graph files
+        Func<string, bool> include = entry.Extension == "anibnd" ? IsAnibndGraphFile : null;
+        PopulateFiles(BehaviorBank, entry, false, clearCache, include);
+    }
+
+    /// <summary>
+    /// A graph file of a Bloodborne anibnd: Export/Behaviors/*.hkx, Export/Characters/*.hkx or Export/cNNNN.hkx,
+    /// not a clip (chr/cNNNN/hkx/aNNN/*.hkx) or a TAE
+    /// </summary>
+    public static bool IsAnibndGraphFile(string path)
+    {
+        var name = "/" + path.Replace('\\', '/');
+        return name.EndsWith(".hkx", StringComparison.OrdinalIgnoreCase)
+            && !name.Contains("/hkx/", StringComparison.OrdinalIgnoreCase);
     }
 
     public void PopulateCharacterBank(FileDictionaryEntry entry, bool clearCache = false)
@@ -940,7 +961,8 @@ public class HavokBank : IDisposable
         Dictionary<FileDictionaryEntry, Dictionary<string, HavokFileWrapper>> bankDict,
         FileDictionaryEntry fileEntry,
         bool isCombined,
-        bool clearCache = false)
+        bool clearCache = false,
+        Func<string, bool> include = null)
     {
         var pinned = GetPinnedWrappers?.Invoke() ?? new HashSet<HavokFileWrapper>();
         var pinnedBinders = GetPinnedBinders?.Invoke() ?? new HashSet<FileDictionaryEntry>();
@@ -984,7 +1006,7 @@ public class HavokBank : IDisposable
 
             foreach (var file in binder.Files)
             {
-                if (files.ContainsKey(file.Name))
+                if (files.ContainsKey(file.Name) || (include != null && !include(file.Name)))
                     continue;
 
                 HavokFileWrapper fileWrapper = null;
