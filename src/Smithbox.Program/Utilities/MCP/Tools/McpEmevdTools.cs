@@ -209,7 +209,361 @@ public static class McpEmevdTools
             return ToJson(new { file = wrapper.Name, eventId = ev.ID, instructionIndex, changed = changes.Count, changes });
         }, cancellationToken);
     }
+    #endregion
 
+    #region Structure edits
+    [McpServerTool(Name = "insert_emevd_instruction", Title = "Insert an instruction", Destructive = true, Idempotent = false, OpenWorld = false)]
+    [Description("Inserts one instruction into an event, as one undoable edit: either a new one from the game's instruction " +
+                 "layouts ('instruction': its name or bank[id], required args at their defaults), or a copy of an existing " +
+                 "instruction ('copyFromIndex', from this event or another event or file). 'args' then sets its values by " +
+                 "name or position, as set_emevd_args does. It goes after the instruction at 'afterIndex' (-1: the top of " +
+                 "the event); when that instruction heads a block (a skip or goto with the lines it covers) it goes after " +
+                 "the whole block. Skip counts and parameters of the other lines are kept right. A copy keeps the " +
+                 "parameters that fill its args only within the same event. Refused when the edit would add a problem " +
+                 "the event didn't have (as the editor's Problems tool sees it).")]
+    public static Task<string> InsertEmevdInstruction(
+        [Description("File name from list_emevd_files.")] string file,
+        [Description("Event ID from list_emevd_events.")] long eventId,
+        [Description("Insert after this instruction index (from get_emevd_event); -1 for the top of the event.")] int afterIndex,
+        [Description("For a new instruction: its name or bank[id], e.g. 2003[66] or 'Set Event Flag'. Leave out when copying.")] string instruction = null,
+        [Description("For a copy: the index of the instruction to copy. Leave out (-1) for a new instruction.")] int copyFromIndex = -1,
+        [Description("For a copy from another event: its ID. Default: this event.")] long? copyFromEventId = null,
+        [Description("For a copy from another file: its name. Default: this file.")] string copyFromFile = null,
+        [Description("Optional: arg name (or position) to value for the new instruction, e.g. {\"Target Event Flag ID\": \"1042360002\"}.")] Dictionary<string, string> args = null,
+        CancellationToken cancellationToken = default)
+    {
+        return McpMainThread.Run(() =>
+        {
+            RequireEditsAllowed();
+            var (_, data, view) = RequireEmevdEditor(RequireProject());
+            var catalog = data.Catalog;
+            var wrapper = RequireFile(data.PrimaryBank, file);
+            var ev = RequireEvent(wrapper, eventId);
+
+            if (afterIndex < -1 || afterIndex >= ev.Instructions.Count)
+                throw Error($"Event {ev.ID} has {ev.Instructions.Count} instructions; afterIndex must be -1 to {ev.Instructions.Count - 1}.");
+
+            var isNew = !string.IsNullOrWhiteSpace(instruction);
+            var isCopy = copyFromIndex >= 0;
+
+            if (isNew == isCopy)
+                throw Error("Give either 'instruction' (a new instruction) or 'copyFromIndex' (a copy of one), not both.");
+
+            EmevdClipLine clip;
+            string source;
+            var droppedParams = 0;
+
+            if (isNew)
+            {
+                var (bank, id) = RequireInstructionKey(catalog, instruction);
+                var def = catalog?.Find(bank, id)
+                    ?? throw Error($"{bank}[{id}] has no layout for this game, so it can't be made new; copy an existing one with copyFromIndex instead.");
+
+                clip = EmevdStructureEdit.NewInstruction(def);
+                source = $"new {bank}[{id}]";
+            }
+            else
+            {
+                var srcFile = string.IsNullOrWhiteSpace(copyFromFile) ? wrapper : RequireFile(data.PrimaryBank, copyFromFile);
+                var srcEvent = ReferenceEquals(srcFile, wrapper) && copyFromEventId == null
+                    ? ev
+                    : RequireEvent(srcFile, copyFromEventId ?? eventId);
+
+                if (copyFromIndex >= srcEvent.Instructions.Count)
+                    throw Error($"Event {srcEvent.ID} has {srcEvent.Instructions.Count} instructions; copyFromIndex must be 0 to {srcEvent.Instructions.Count - 1}.");
+
+                var instr = srcEvent.Instructions[copyFromIndex];
+                clip = new EmevdClipLine
+                {
+                    Bank = instr.Bank,
+                    ID = instr.ID,
+                    Args = (byte[])(instr.ArgData ?? Array.Empty<byte>()).Clone(),
+                    Layer = instr.Layer
+                };
+
+                var srcParams = srcEvent.Parameters.Where(p => p.InstructionIndex == copyFromIndex).ToList();
+
+                // Parameters read the event's own parameter slots: they only mean the same thing within that event
+                if (ReferenceEquals(srcEvent, ev))
+                {
+                    foreach (var p in srcParams)
+                        clip.Params.Add((p.TargetStartByte, p.SourceStartByte, p.ByteCount, p.UnkID));
+                }
+                else
+                {
+                    droppedParams = srcParams.Count;
+                }
+
+                source = $"copy of {srcFile.Name} / {srcEvent.ID} [{copyFromIndex}] ({instr.Bank}[{instr.ID}])";
+            }
+
+            // Arg values, written into the new instruction before it goes in (so the whole insert is one undo step)
+            var changes = new List<object>();
+
+            if (args != null && args.Count > 0)
+            {
+                var def = catalog?.Find(clip.Bank, clip.ID);
+                var decoded = EmevdDecoded.Decode(def, clip.Make());
+
+                if (!decoded.Fits)
+                    throw Error($"{clip.Bank}[{clip.ID}] doesn't fit a known layout ({decoded.Problem}), so its args can't be set by name.");
+
+                foreach (var (key, text) in args)
+                {
+                    var arg = RequireArg(decoded, key);
+                    Encode(catalog, arg, text).CopyTo(clip.Args, arg.Offset);
+                    changes.Add(new
+                    {
+                        arg = EmevdFormat.ArgName(arg),
+                        value = text.Trim(),
+                        note = clip.Params.Any(p => p.Target == arg.Offset)
+                            ? "This arg is filled from the event's parameters at run time; only its default changed."
+                            : null
+                    });
+                }
+            }
+
+            var lines = new List<EmevdClipLine> { clip };
+
+            var (newLines, warnings) = CommitStructure(data, view, wrapper, ev, "insert the instruction", (script, tree) =>
+            {
+                var nodes = new List<EmevdNode> { new EmevdNode { Kind = EmevdNodeKind.Line, Line = script.Lines.Count } };
+
+                if (afterIndex < 0)
+                {
+                    tree.InsertRange(0, nodes);
+                    return lines;
+                }
+
+                var unit = EmevdStructureEdit.UnitOf(script, tree, afterIndex);
+                if (unit.List == null)
+                    return null;
+
+                unit.List.InsertRange(unit.Index + unit.Count, nodes);
+                return lines;
+            });
+
+            return ToJson(new
+            {
+                file = wrapper.Name,
+                eventId = ev.ID,
+                inserted = source,
+                instructionIndex = newLines.Count > 0 ? newLines[0] : -1,
+                instructionCount = ev.Instructions.Count,
+                args = changes.Count > 0 ? changes : null,
+                note = droppedParams > 0
+                    ? $"The source instruction had {droppedParams} parameter(s) from its own event; they weren't copied, so the copy uses its stored values."
+                    : null,
+                warnings = warnings.Count > 0 ? warnings : null
+            });
+        }, cancellationToken);
+    }
+
+    [McpServerTool(Name = "delete_emevd_instruction", Title = "Delete an instruction", Destructive = true, Idempotent = false, OpenWorld = false)]
+    [Description("Deletes one instruction from an event, as one undoable edit. When it heads a block (a skip or goto with " +
+                 "the lines it covers, or a condition of one) the whole block goes, as in the editor. Skip counts and " +
+                 "parameters of the other lines are kept right; the instruction's own parameters go with it. Refused when " +
+                 "the edit would add a problem the event didn't have (e.g. a goto losing its label).")]
+    public static Task<string> DeleteEmevdInstruction(
+        [Description("File name from list_emevd_files.")] string file,
+        [Description("Event ID from list_emevd_events.")] long eventId,
+        [Description("Instruction index from get_emevd_event.")] int instructionIndex,
+        CancellationToken cancellationToken = default)
+    {
+        return McpMainThread.Run(() =>
+        {
+            RequireEditsAllowed();
+            var (_, data, view) = RequireEmevdEditor(RequireProject());
+            var wrapper = RequireFile(data.PrimaryBank, file);
+            var ev = RequireEvent(wrapper, eventId);
+
+            if (instructionIndex < 0 || instructionIndex >= ev.Instructions.Count)
+                throw Error($"Event {ev.ID} has {ev.Instructions.Count} instructions; instructionIndex must be 0 to {ev.Instructions.Count - 1}.");
+
+            var oldCount = ev.Instructions.Count;
+            var instr = ev.Instructions[instructionIndex];
+
+            var (_, warnings) = CommitStructure(data, view, wrapper, ev, "delete the instruction", (script, tree) =>
+                EmevdStructureEdit.DeleteMany(script, tree, EmevdStructureEdit.UnitLeads(script, tree, new[] { instructionIndex }))
+                    ? new List<EmevdClipLine>()
+                    : null);
+
+            return ToJson(new
+            {
+                file = wrapper.Name,
+                eventId = ev.ID,
+                deleted = $"{instr.Bank}[{instr.ID}] at {instructionIndex}",
+                instructionsRemoved = oldCount - ev.Instructions.Count,
+                instructionCount = ev.Instructions.Count,
+                warnings = warnings.Count > 0 ? warnings : null
+            });
+        }, cancellationToken);
+    }
+
+    [McpServerTool(Name = "add_emevd_event", Title = "Add an event", Destructive = false, Idempotent = false, OpenWorld = false)]
+    [Description("Adds an event to a file, as one undoable edit: an empty one, or a copy of an existing event (its " +
+                 "instructions and parameters) from this file or another. It is placed in ID order. A new event does " +
+                 "nothing until something starts it: add an Initialize Event instruction (2000[0]) to event 0 or 50 " +
+                 "with insert_emevd_instruction.")]
+    public static Task<string> AddEmevdEvent(
+        [Description("File name from list_emevd_files.")] string file,
+        [Description("ID for the new event. Must not be in use in the file.")] long eventId,
+        [Description("Optional: ID of an event to copy.")] long? copyFromEventId = null,
+        [Description("Optional: file to copy from. Default: this file.")] string copyFromFile = null,
+        [Description("For an empty event: 'Default', 'Restart' or 'End' (what it does when the player rests). Default 'Default'.")] string restBehavior = null,
+        CancellationToken cancellationToken = default)
+    {
+        return McpMainThread.Run(() =>
+        {
+            RequireEditsAllowed();
+            var (_, data, view) = RequireEmevdEditor(RequireProject());
+            var wrapper = RequireFile(data.PrimaryBank, file);
+
+            if (eventId < 0)
+                throw Error("eventId must be 0 or more.");
+
+            if (wrapper.FindEvent(eventId) != null)
+                throw Error($"{wrapper.Name} already has event {eventId}. Next free ID from there: {EmevdEventOps.NextFreeId(wrapper.Emevd.Events, eventId)}.");
+
+            EMEVD.Event ev;
+            string source;
+
+            if (copyFromEventId != null)
+            {
+                var srcFile = string.IsNullOrWhiteSpace(copyFromFile) ? wrapper : RequireFile(data.PrimaryBank, copyFromFile);
+                var src = RequireEvent(srcFile, copyFromEventId.Value);
+                ev = EmevdEventOps.Copy(src, eventId);
+                source = $"copy of {srcFile.Name} / {src.ID}";
+            }
+            else
+            {
+                var rest = EMEVD.Event.RestBehaviorType.Default;
+
+                if (!string.IsNullOrWhiteSpace(restBehavior)
+                    && !Enum.TryParse(restBehavior.Trim(), true, out rest))
+                    throw Error($"'{restBehavior}' is not a rest behaviour; use Default, Restart or End.");
+
+                ev = new EMEVD.Event(eventId, rest);
+                source = "empty";
+            }
+
+            var events = wrapper.Emevd.Events;
+            var index = events.FindIndex(e => e.ID > eventId);
+            view.Edit(EmevdEventListChange.Insert(wrapper, ev, index < 0 ? events.Count : index));
+
+            return ToJson(new
+            {
+                file = wrapper.Name,
+                eventId = ev.ID,
+                added = source,
+                rest = ev.RestBehavior.ToString(),
+                instructionCount = ev.Instructions.Count
+            });
+        }, cancellationToken);
+    }
+
+    [McpServerTool(Name = "delete_emevd_event", Title = "Delete an event", Destructive = true, Idempotent = false, OpenWorld = false)]
+    [Description("Deletes an event from a file, as one undoable edit. Instructions in the file that start it are left in " +
+                 "place, and counted in the result.")]
+    public static Task<string> DeleteEmevdEvent(
+        [Description("File name from list_emevd_files.")] string file,
+        [Description("Event ID from list_emevd_events.")] long eventId,
+        CancellationToken cancellationToken = default)
+    {
+        return McpMainThread.Run(() =>
+        {
+            RequireEditsAllowed();
+            var (_, data, view) = RequireEmevdEditor(RequireProject());
+            var wrapper = RequireFile(data.PrimaryBank, file);
+            var ev = RequireEvent(wrapper, eventId);
+
+            var events = wrapper.Emevd.Events;
+            var index = events.IndexOf(ev);
+            var calls = events.Sum(e => EmevdEventOps.CallLines(EmevdScript.Build(data.Catalog, e), ev.ID).Count);
+
+            view.Edit(EmevdEventListChange.Remove(wrapper, ev));
+
+            if (ReferenceEquals(view.Selection.SelectedEvent, ev))
+                view.Selection.SelectEvent(events.Count > 0 ? events[Math.Min(index, events.Count - 1)] : null);
+
+            return ToJson(new
+            {
+                file = wrapper.Name,
+                deletedEventId = eventId,
+                callsLeft = calls,
+                note = calls > 0 ? $"{calls} instruction(s) in {wrapper.Name} still start event {eventId}; remove them with delete_emevd_instruction if they're no longer wanted." : null
+            });
+        }, cancellationToken);
+    }
+
+    /// <summary>
+    /// A structural edit the way the editor's own commands make it (EmevdStructureEditor.Commit): the edit runs on a copy
+    /// of the structured tree, EmevdStructureEdit.Apply works out the new event, and it's refused when a skip overflows or
+    /// the event gets a problem its old lines didn't have. Then it goes through the view's undo stack. Returns the indices
+    /// of the new lines and the problems found on them (new lines are the caller's work, so they warn rather than refuse).
+    /// </summary>
+    private static (List<int> NewLines, List<string> Warnings) CommitStructure(EmevdData data, EmevdEditorView view,
+        EmevdFileWrapper wrapper, EMEVD.Event ev, string what, Func<EmevdScript, List<EmevdNode>, List<EmevdClipLine>> edit)
+    {
+        var catalog = data.Catalog;
+        var script = EmevdScript.Build(catalog, ev);
+        var tree = EmevdStructureEdit.CopyTree(EmevdStructure.Decompile(script));
+
+        var added = edit(script, tree)
+            ?? throw Error($"Couldn't {what}: the line isn't part of the event's structure.");
+
+        var result = EmevdStructureEdit.Apply(catalog, script, tree, added);
+
+        if (result.Overflows.Count > 0)
+        {
+            var (line, count) = result.Overflows[0];
+            throw Error($"Couldn't {what}: the skip at line {line} would need to skip {count} lines, more than its count arg can hold.");
+        }
+
+        var bank = data.PrimaryBank;
+        EMEVD.Event Find(long id) => bank?.ResolveEvent(wrapper, id).ev;
+
+        var old = ev.Instructions.ToHashSet(ReferenceEqualityComparer.Instance);
+        var newLines = Enumerable.Range(0, result.Instructions.Count).Where(i => !old.Contains(result.Instructions[i])).ToList();
+        var newSet = newLines.ToHashSet();
+
+        var before = EmevdChecks.Run(script, Find).GroupBy(p => p.Kind).ToDictionary(g => g.Key, g => g.Count());
+        var after = EmevdChecks.Run(EmevdScript.Build(catalog, Preview(ev, result)), Find);
+
+        var worse = after.Where(p => !newSet.Contains(p.Line)).GroupBy(p => p.Kind)
+            .Where(g => g.Count() > before.GetValueOrDefault(g.Key))
+            .Select(g => $"{g.Key}: {string.Join("; ", g.Select(p => $"line {p.Line} {p.Detail}"))}")
+            .ToList();
+
+        if (worse.Count > 0)
+            throw Error($"Couldn't {what}: it would add problems to event {ev.ID}: {string.Join(" | ", worse)}.");
+
+        var warnings = after.Where(p => newSet.Contains(p.Line)).Select(p => $"{p.Kind} at line {p.Line}: {p.Detail}").ToList();
+
+        view.Edit(new EmevdStructureChange(wrapper, ev, result));
+
+        return (newLines, warnings);
+    }
+
+    /// <summary>The edited event on cloned instructions, for checking without changing anything (as EmevdStructureEditor.Preview)</summary>
+    private static EMEVD.Event Preview(EMEVD.Event ev, EmevdEditResult result)
+    {
+        var clones = new Dictionary<EMEVD.Instruction, EMEVD.Instruction>(ReferenceEqualityComparer.Instance);
+        foreach (var i in result.Instructions)
+            clones[i] = new EMEVD.Instruction(i.Bank, i.ID, (byte[])(i.ArgData ?? Array.Empty<byte>()).Clone()) { Layer = i.Layer };
+
+        foreach (var (instr, offset, bytes) in result.Patches)
+            bytes.CopyTo(clones[instr].ArgData, offset);
+
+        return new EMEVD.Event(ev.ID, ev.RestBehavior)
+        {
+            Instructions = result.Instructions.Select(i => clones[i]).ToList(),
+            Parameters = result.Parameters,
+        };
+    }
+    #endregion
+
+    #region Selection
     [McpServerTool(Name = "select_emevd_event", Title = "Show an event", ReadOnly = true, Idempotent = true, OpenWorld = false)]
     [Description("Selects an event (and optionally an instruction) in the EMEVD Editor, to show it to the user. Changes no data.")]
     public static Task<string> SelectEmevdEvent(
