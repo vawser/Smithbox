@@ -74,8 +74,9 @@ another project is selected, the tab says so and gives you a **Load** or **Switc
 - Changes to these two sections aren't applied until you click **Update Project**. If the project is loaded, this
   reloads it. **Revert** throws the changes away.
 - **Mod Engine 3** (Dark Souls III, Sekiro, Elden Ring, Armored Core VI and Elden Ring: Nightreign only):
-  **Create Profile** writes a Mod Engine 3 profile for the project, and **Launch Mod** starts the game with it. Set
-  **ME3 Profile Directory** in Settings first.
+  **Create Profile** writes a Mod Engine 3 profile for the project, and **Launch Mod** starts the game with it by
+  running `me3 launch` on that profile. Set **ME3 Profile Directory** in Settings first. me3 is found on PATH or in its
+  installer's default folder; if yours is elsewhere, set **ME3 Executable** in Settings.
 - **Maintenance**: backup cleanup (see Saving and backups) and **Remove Project**. Removing a project only removes it
   from Smithbox's list; the files in your project folder aren't touched.
 

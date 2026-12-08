@@ -35,6 +35,14 @@
     {
       "Key": "PROJECT_Util_ME3_Launch_FAIL",
       "Text": "[ME3] Failed to launch the ME3 profile: {0}"
+    },
+    {
+      "Key": "PROJECT_Util_ME3_Exe_Missing",
+      "Text": "[ME3] Couldn't find me3. Install it from https://github.com/garyttierney/me3, or set ME3 Executable in Settings (Project tab)."
+    },
+    {
+      "Key": "PROJECT_Util_ME3_Exe_Setting_Missing",
+      "Text": "[ME3] The ME3 Executable set in Settings (Project tab) doesn't exist: {0}"
     }
   ]
 }

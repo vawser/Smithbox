@@ -135,6 +135,14 @@
     {
       "Key": "PREF_Project_ME3_Profile_Directory_TT",
       "Text": "The folder to put generated ME3 profiles in."
+    },
+    {
+      "Key": "PREF_Project_ME3_Executable_Path",
+      "Text": "ME3 Executable"
+    },
+    {
+      "Key": "PREF_Project_ME3_Executable_Path_TT",
+      "Text": "The me3 executable (me3.exe) that Launch Mod runs. Leave empty to find it on PATH or in me3's default install folder."
     }
   ]
 }

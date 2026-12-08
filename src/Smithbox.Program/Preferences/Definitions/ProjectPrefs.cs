@@ -406,6 +406,39 @@ public class ProjectPrefs
             }
         };
     }
+
+    public static PreferenceItem Project_ME3_Executable_Path()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 1,
+            Category = PreferenceCategory.Project,
+            Spacer = true,
+            InlineName = false,
+
+            Section = SectionCategory.ModEngine3,
+
+            Title = "PREF_Project_ME3_Executable_Path",
+            Description = "PREF_Project_ME3_Executable_Path_TT",
+
+            Draw = () => {
+                DPI.ApplyInputWidth();
+                ImGui.InputText("##inputValue", ref CFG.Current.Project.Project_ME3_Executable_Path, 255);
+
+                ImGui.SameLine();
+
+                if (ImGui.Button($"{LOC.Get("DIALOG_Select")}##me3ExecutablePath", DPI.SelectorButtonSize))
+                {
+                    IReadOnlyList<string> filters = OperatingSystem.IsWindows() ? ["exe"] : [];
+
+                    if (PlatformUtils.Instance.OpenFileDialog(LOC.Get("DIALOG_Select"), filters, out var path))
+                    {
+                        CFG.Current.Project.Project_ME3_Executable_Path = path;
+                    }
+                }
+            }
+        };
+    }
     #endregion
 
 

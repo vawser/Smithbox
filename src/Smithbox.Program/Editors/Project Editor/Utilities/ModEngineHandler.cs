@@ -131,6 +131,52 @@ public static class ModEngineHandler
         return _cachedProfileExists;
     }
 
+    /// <summary>
+    /// The me3 executable: on Smithbox's PATH, else on the user's or machine's PATH as saved now (the me3 installer
+    /// adds itself to the user PATH, which a Smithbox started before the install doesn't see), else in the
+    /// installer's default folder.
+    /// </summary>
+    /// <returns>The executable's path, or null if it isn't found.</returns>
+    public static string FindME3Executable()
+    {
+        var exeName = OperatingSystem.IsWindows() ? "me3.exe" : "me3";
+
+        var paths = new List<string> { Environment.GetEnvironmentVariable("PATH") };
+
+        if (OperatingSystem.IsWindows())
+        {
+            paths.Add(Environment.GetEnvironmentVariable("PATH", EnvironmentVariableTarget.User));
+            paths.Add(Environment.GetEnvironmentVariable("PATH", EnvironmentVariableTarget.Machine));
+        }
+
+        foreach (var dir in paths.Where(p => !string.IsNullOrEmpty(p))
+                     .SelectMany(p => p.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)))
+        {
+            try
+            {
+                var candidate = Path.Combine(Environment.ExpandEnvironmentVariables(dir.Trim().Trim('"')), exeName);
+
+                if (File.Exists(candidate))
+                    return candidate;
+            }
+            catch (ArgumentException)
+            {
+                // A PATH entry that isn't a valid path
+            }
+        }
+
+        if (OperatingSystem.IsWindows())
+        {
+            var installed = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Programs", "garyttierney", "me3", "bin", exeName);
+
+            if (File.Exists(installed))
+                return installed;
+        }
+
+        return null;
+    }
+
     public static void LaunchME3Mod(ProjectEntry curProject)
     {
         if (CFG.Current.Project.Project_ME3_Profile_Directory == "")
@@ -143,17 +189,48 @@ public static class ModEngineHandler
 
         if (targetFile != null)
         {
+            string me3;
+            var setPath = CFG.Current.Project.Project_ME3_Executable_Path?.Trim().Trim('"');
+
+            if (!string.IsNullOrEmpty(setPath))
+            {
+                // The one set in the settings is used as given: a wrong path is reported, not replaced by another me3
+                if (!File.Exists(setPath))
+                {
+                    Smithbox.Log(typeof(ModEngineHandler), LOC.Get("PROJECT_Util_ME3_Exe_Setting_Missing", setPath),
+                        Microsoft.Extensions.Logging.LogLevel.Warning);
+                    return;
+                }
+
+                me3 = setPath;
+            }
+            else
+            {
+                me3 = FindME3Executable();
+
+                if (me3 == null)
+                {
+                    Smithbox.Log(typeof(ModEngineHandler), LOC.Get("PROJECT_Util_ME3_Exe_Missing"),
+                        Microsoft.Extensions.Logging.LogLevel.Warning);
+                    return;
+                }
+            }
+
+            // me3 is started directly with its launch command, rather than opening the .me3 file (cmd /c <profile>.me3):
+            // that runs whatever Windows associates with .me3, passing only the path ("me3.exe <path>" isn't a me3
+            // command), and with no association Windows asks which app to use. Either way nothing was launched.
             // Output isn't redirected: nothing reads it, and a full pipe would stall ME3
             var startInfo = new ProcessStartInfo
             {
-                FileName = "cmd.exe",
+                FileName = me3,
                 WorkingDirectory = CFG.Current.Project.Project_ME3_Profile_Directory,
                 UseShellExecute = false,
                 CreateNoWindow = true
             };
 
-            startInfo.ArgumentList.Add("/c");
-            startInfo.ArgumentList.Add(Path.GetFileName(targetFile));
+            startInfo.ArgumentList.Add("launch");
+            startInfo.ArgumentList.Add("--profile");
+            startInfo.ArgumentList.Add(Path.GetFullPath(targetFile));
 
             try
             {
