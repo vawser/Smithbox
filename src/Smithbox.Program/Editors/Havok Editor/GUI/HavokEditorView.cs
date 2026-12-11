@@ -115,7 +115,7 @@ public class HavokEditorView : IEditorView
         {
             binderEntry = binderAction.BinderEntry;
 
-            if (!HavokBank.FindBinder(binderEntry, out category))
+            if (!HavokBank.FindBinder(binderEntry, out category, Selection.CategoryMode))
                 return;
         }
         else
