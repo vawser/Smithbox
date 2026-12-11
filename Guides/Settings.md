@@ -42,6 +42,8 @@ Options worth knowing about early:
   editors you tick below them.
 - **ME3 Profile Directory** (**Project**): where Mod Engine 3 profiles go, used by the Project Editor's **Mod Engine 3**
   buttons.
+- **ME3 Executable** (**Project**): the `me3.exe` that **Launch Mod** runs. Leave it empty and Smithbox finds me3 on
+  PATH or in the installer's default folder; set it for an install it can't find.
 - **Interface Scale** and **Font Size** (**Interface**): make everything bigger or smaller.
 
 ## Changing a shortcut

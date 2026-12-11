@@ -43,6 +43,7 @@ public sealed class ProjectSettings : ICfgSection
     public string Project_Default_Mod_Directory = "";
     public string Project_Default_Data_Directory = "";
     public string Project_ME3_Profile_Directory = "";
+    public string Project_ME3_Executable_Path = "";
 
     public bool Project_Scan_Directory_For_Additions = true;
     public bool Project_Scan_Directory_Strict_Mode = false;
