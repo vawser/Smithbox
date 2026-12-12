@@ -266,7 +266,12 @@ public class GparamBank : IDisposable
         // Binder Files
         foreach (var curFile in binder.Files)
         {
-            HandleBinderFile(fileEntry, wrapper, binder, curFile);
+            // A GPARAM that failed to serialize would leave the old bytes in the binder: don't write it or clear
+            // the dirty state, so the edits stay listed as unsaved (HandleBinderFile has logged the error)
+            if (!HandleBinderFile(fileEntry, wrapper, binder, curFile))
+            {
+                return false;
+            }
         }
 
         // Save Binder
@@ -289,12 +294,13 @@ public class GparamBank : IDisposable
         return true;
     }
 
-    private void HandleBinderFile(FileDictionaryEntry fileEntry, GparamWrapper wrapper, BND4 binder, BinderFile file)
+    /// <returns>False if the GPARAM failed to serialize</returns>
+    private bool HandleBinderFile(FileDictionaryEntry fileEntry, GparamWrapper wrapper, BND4 binder, BinderFile file)
     {
         var filename = Path.GetFileNameWithoutExtension(file.Name);
 
         if (filename != fileEntry.Filename)
-            return;
+            return true;
 
         // Internal File
         try
@@ -304,8 +310,10 @@ public class GparamBank : IDisposable
         catch (Exception ex)
         {
             Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_File", file.Name), ex);
-            return;
+            return false;
         }
+
+        return true;
     }
 
     private bool HandleExternalFile(FileDictionaryEntry fileEntry, GparamWrapper wrapper)

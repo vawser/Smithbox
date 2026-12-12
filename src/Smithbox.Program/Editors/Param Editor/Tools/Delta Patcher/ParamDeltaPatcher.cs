@@ -349,15 +349,14 @@ public class ParamDeltaPatcher
                     {
                         entry.Delta.Tag = Selection.Edit_FileTag;
 
-                        WriteDeltaPatch(entry.Delta, Selection.Edit_Name);
+                        // Remove the old file only when the patch was renamed and the new file was written:
+                        // with the same name it is the file just saved, and a failed write must keep the original
+                        var renamed = !string.Equals(Selection.Edit_Name, Selection.Edit_OriginalName,
+                            StringComparison.OrdinalIgnoreCase);
 
-                        // Delete old
-                        var writeDir = ProjectUtils.GetParamDeltaFolder();
-                        var writePath = Path.Combine(writeDir, $"{Selection.Edit_OriginalName}.json");
-
-                        if(File.Exists(writePath))
+                        if (WriteDeltaPatch(entry.Delta, Selection.Edit_Name) && renamed)
                         {
-                            File.Delete(writePath);
+                            DeleteDeltaPatch(Selection.Edit_OriginalName);
                         }
 
                         Selection.QueueImportListRefresh = true;
@@ -545,36 +544,52 @@ public class ParamDeltaPatcher
         return deltaPatch;
     }
 
-    public void WriteDeltaPatch(ParamDeltaPatch patch, string name)
+    /// <returns>True if the patch file was written</returns>
+    public bool WriteDeltaPatch(ParamDeltaPatch patch, string name)
     {
         if(name == "" || name == null)
         {
             Smithbox.LogError(this, LOC.Get("PARAM_DeltaPatcher_Write_Missing_Filename", name));
-            return;
+            return false;
         }
 
         var writeDir = ProjectUtils.GetParamDeltaFolder();
 
         var writePath = Path.Combine(writeDir, $"{name}.json");
-
-        if (!Directory.Exists(writeDir))
-        {
-            Directory.CreateDirectory(writeDir);
-        }
+        var tempPath = writePath + ".temp";
 
         try
         {
+            if (!Directory.Exists(writeDir))
+            {
+                Directory.CreateDirectory(writeDir);
+            }
+
             string jsonString = JsonSerializer.Serialize(patch, ParamEditorJsonSerializerContext.Default.ParamDeltaPatch);
 
-            var fs = new FileStream(writePath, FileMode.Create);
-            var data = Encoding.ASCII.GetBytes(jsonString);
-            fs.Write(data, 0, data.Length);
-            fs.Flush();
-            fs.Dispose();
+            // Written to a temp file first, so a failed write can't truncate an existing patch of the same name
+            File.WriteAllBytes(tempPath, Encoding.ASCII.GetBytes(jsonString));
+            File.Move(tempPath, writePath, true);
+
+            return true;
         }
         catch (Exception ex)
         {
             Smithbox.LogError(this, LOC.Get("PARAM_DeltaPatcher_Write_Patch_FAIL", writePath), ex);
+
+            try
+            {
+                if (File.Exists(tempPath))
+                {
+                    File.Delete(tempPath);
+                }
+            }
+            catch
+            {
+                // The temp file is only left behind
+            }
+
+            return false;
         }
     }
     #endregion

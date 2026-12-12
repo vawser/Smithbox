@@ -82,6 +82,7 @@
 # FX Editor TODO
 #----------------------------------------------------
 - Add conversion tool to convert between FX types
+- Assets/Resouces tool section doesn't work for DS2
 
 #----------------------------------------------------
 # EMEVD Editor TODO

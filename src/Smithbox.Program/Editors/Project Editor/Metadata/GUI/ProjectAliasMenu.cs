@@ -1065,9 +1065,8 @@ public class ProjectAliasMenu
 
             string path = Path.Combine(targetPath, $"{aliasType}.json");
 
-            if (!aliases.Any()) 
-                continue;
-
+            // An empty list is still written (as SaveIndividualAlias does): skipping it left the old file on disk,
+            // so deleted aliases came back on reload while the type was reported as saved
             aliases.Sort();
 
             var options = new JsonSerializerOptions

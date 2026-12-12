@@ -28,7 +28,27 @@ public class ParamBank : IDisposable
     public bool _pendingUpgrade;
     private Dictionary<string, HashSet<Param.Row>> _primaryDiffCache; //If param != primaryparam
 
-    private Dictionary<string, string> _usedTentativeParamTypes;
+    private Dictionary<string, string> _usedTentativeParamTypes = new();
+
+    /// <summary>Set by <see cref="WriteParamFile"/> when a write in the current save failed</summary>
+    private bool _paramWriteFailed;
+
+    /// <summary>
+    /// Writes a param file through <see cref="ProjectUtils.WriteWithBackup"/> and records a failure, so
+    /// <see cref="Save"/> doesn't report success or clear the dirty state when a file wasn't written
+    /// </summary>
+    private bool WriteParamFile<T>(VirtualFileSystem vanillaFs, VirtualFileSystem toFs, string assetPath, T item,
+        ProjectType gameType = ProjectType.Undefined) where T : SoulsFile<T>, new()
+    {
+        var written = ProjectUtils.WriteWithBackup(Project, vanillaFs, toFs, assetPath, item, gameType);
+
+        if (!written)
+        {
+            _paramWriteFailed = true;
+        }
+
+        return written;
+    }
 
     private Dictionary<string, HashSet<Param.Row>> _vanillaDiffCache; //If param != vanillaparam
 
@@ -142,6 +162,7 @@ public class ParamBank : IDisposable
             .ToList();
 
         var successfulSave = false;
+        _paramWriteFailed = false;
 
         // Row names are stripped for the whole write and put back in the finally, so a failed write or an early
         // return can't leave the rows nameless (the next save would then store the empty names as the backup)
@@ -176,6 +197,13 @@ public class ParamBank : IDisposable
             case ProjectType.DB:
                 successfulSave = SaveParameters_DB(); break;
             default: break;
+        }
+
+        // A file write that failed (locked, read-only, disk full) keeps the params dirty, so the unsaved-changes
+        // prompt still offers them. WriteWithBackup has already logged the error.
+        if (_paramWriteFailed)
+        {
+            successfulSave = false;
         }
 
         if (successfulSave)
@@ -382,7 +410,6 @@ public class ParamBank : IDisposable
             // AC6/SDT - Tentative ParamTypes
             if (Project.Descriptor.ProjectType is ProjectType.AC6 or ProjectType.SDT or ProjectType.DS3)
             {
-                _usedTentativeParamTypes = new Dictionary<string, string>();
                 curParam = Param.ReadIgnoreCompression(f.Bytes);
 
                 // Missing paramtype
@@ -392,7 +419,7 @@ public class ParamBank : IDisposable
                     {
                         if (Project.Handler.ParamData.ParamTypeInfo.Mapping.TryGetValue(paramName, out var newParamType))
                         {
-                            _usedTentativeParamTypes.Add(paramName, curParam.ParamType);
+                            _usedTentativeParamTypes[paramName] = curParam.ParamType;
                             curParam.ParamType = newParamType;
                         }
                         else
@@ -407,7 +434,7 @@ public class ParamBank : IDisposable
                 {
                     if (Project.Handler.ParamData.ParamTypeInfo.Mapping.TryGetValue(paramName, out var newParamType))
                     {
-                        _usedTentativeParamTypes.Add(paramName, curParam.ParamType);
+                        _usedTentativeParamTypes[paramName] = curParam.ParamType;
 
                         curParam.ParamType = newParamType;
                     }
@@ -611,20 +638,20 @@ public class ParamBank : IDisposable
 
             if (fs.FileExists(naParamPath))
             {
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, naParamPath, paramBnd);
+                WriteParamFile(fs, toFs, naParamPath, paramBnd);
             }
 
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
+            WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
 
             // Decompressed
             paramBnd.Compression = DCX.Type.None;
             naParamPath = Path.Join("param", "gameparam", "gameparamna.parambnd");
             if (fs.FileExists(naParamPath))
             {
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, naParamPath, paramBnd);
+                WriteParamFile(fs, toFs, naParamPath, paramBnd);
             }
 
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd"), paramBnd);
+            WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd"), paramBnd);
         }
 
         // Drawparam
@@ -651,7 +678,7 @@ public class ParamBank : IDisposable
                     }
                 }
 
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "drawparam", Path.GetFileName(bnd)), drawParamBnd);
+                WriteParamFile(fs, toFs, Path.Join("param", "drawparam", Path.GetFileName(bnd)), drawParamBnd);
             }
         }
 
@@ -784,7 +811,7 @@ public class ParamBank : IDisposable
                 }
             }
 
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "GameParam", "GameParam.parambnd"), paramBnd);
+            WriteParamFile(fs, toFs, Path.Join("param", "GameParam", "GameParam.parambnd"), paramBnd);
         }
 
         if (fs.DirectoryExists(Path.Join("param", "DrawParam")))
@@ -804,7 +831,7 @@ public class ParamBank : IDisposable
                     }
                 }
 
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "DrawParam", Path.GetFileName(bnd)), drawParamBnd);
+                WriteParamFile(fs, toFs, Path.Join("param", "DrawParam", Path.GetFileName(bnd)), drawParamBnd);
             }
         }
 
@@ -915,7 +942,7 @@ public class ParamBank : IDisposable
                     p.Bytes = Params[Path.GetFileNameWithoutExtension(p.Name)].Write();
                 }
             }
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "GameParam", "GameParam.parambnd.dcx"), paramBnd);
+            WriteParamFile(fs, toFs, Path.Join("param", "GameParam", "GameParam.parambnd.dcx"), paramBnd);
         }
 
         //DrawParam
@@ -936,7 +963,7 @@ public class ParamBank : IDisposable
                     }
                 }
 
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "DrawParam", Path.GetFileName(bnd)), drawParamBnd);
+                WriteParamFile(fs, toFs, Path.Join("param", "DrawParam", Path.GetFileName(bnd)), drawParamBnd);
             }
         }
 
@@ -1302,7 +1329,7 @@ public class ParamBank : IDisposable
                     // Regulation does not contain this param, write param loosely.
                     if (ShouldWriteLooseParam(p.Key))
                     {
-                        ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("Param", $"{p.Key}.param"), p.Value);
+                        WriteParamFile(fs, toFs, Path.Join("Param", $"{p.Key}.param"), p.Value);
                     }
                 }
             }
@@ -1328,7 +1355,7 @@ public class ParamBank : IDisposable
             {
                 if (ShouldWriteLooseParam(p.Key))
                 {
-                    ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("Param", $"{p.Key}.param"), p.Value);
+                    WriteParamFile(fs, toFs, Path.Join("Param", $"{p.Key}.param"), p.Value);
                 }
             }
         }
@@ -1336,7 +1363,7 @@ public class ParamBank : IDisposable
         // In loose mode the regulation has its params stripped, which only needs writing once something has changed
         if (writeRegulation)
         {
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, @"enc_regulation.bnd.dcx", paramBnd);
+            WriteParamFile(fs, toFs, @"enc_regulation.bnd.dcx", paramBnd);
         }
 
         paramBnd.Dispose();
@@ -1491,7 +1518,7 @@ public class ParamBank : IDisposable
         {
             if (ShouldWriteBinder(paramBnd))
             {
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, @"Data0.bdt", paramBnd, ProjectType.DS3);
+                WriteParamFile(fs, toFs, @"Data0.bdt", paramBnd, ProjectType.DS3);
             }
         }
         else
@@ -1512,7 +1539,7 @@ public class ParamBank : IDisposable
 
             if (ShouldWriteBinder(paramBND))
             {
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam_dlc2.parambnd.dcx"), paramBND);
+                WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam_dlc2.parambnd.dcx"), paramBND);
             }
 
             // Flush stay params to Data0.bdt
@@ -1520,7 +1547,7 @@ public class ParamBank : IDisposable
 
             if (StayParams.Count > 0 && isStayParamsDirty)
             {
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, @"Data0.bdt", paramBnd, ProjectType.DS3);
+                WriteParamFile(fs, toFs, @"Data0.bdt", paramBnd, ProjectType.DS3);
             }
         }
 
@@ -1595,7 +1622,7 @@ public class ParamBank : IDisposable
                 }
             }
 
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
+            WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
         }
 
 
@@ -1728,7 +1755,7 @@ public class ParamBank : IDisposable
                 }
             }
 
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
+            WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
         }
 
         // Far model params are written back to their loose map files
@@ -1739,7 +1766,7 @@ public class ParamBank : IDisposable
                 continue;
             }
 
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, paramPath, farModelParam);
+            WriteParamFile(fs, toFs, paramPath, farModelParam);
         }
 
 
@@ -1855,7 +1882,7 @@ public class ParamBank : IDisposable
         {
             OverwriteParamsER(regParams);
 
-            ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, @"regulation.bin", regParams, ProjectType.ER);
+            WriteParamFile(sourceFs, writeFs, @"regulation.bin", regParams, ProjectType.ER);
         }
 
         var sysParam = Path.Join("param", "systemparam", "systemparam.parambnd.dcx");
@@ -1875,7 +1902,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteSecondaryBinder(sysParams, () => ParamUtils.IsSystemParamTouched(Project, this)))
             {
                 OverwriteParamsER(sysParams);
-                ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
+                WriteParamFile(sourceFs, writeFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
             }
         }
 
@@ -2058,7 +2085,7 @@ public class ParamBank : IDisposable
         if (ShouldWriteBinder(regParams))
         {
             OverwriteParamsAC6(regParams);
-            ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, @"regulation.bin", regParams, ProjectType.AC6);
+            WriteParamFile(sourceFs, writeFs, @"regulation.bin", regParams, ProjectType.AC6);
         }
 
         var sysParam = Path.Join("param", "systemparam", "systemparam.parambnd.dcx");
@@ -2078,7 +2105,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteSecondaryBinder(sysParams, () => ParamUtils.IsSystemParamTouched(Project, this)))
             {
                 OverwriteParamsAC6(sysParams);
-                ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, sysParam, sysParams);
+                WriteParamFile(sourceFs, writeFs, sysParam, sysParams);
             }
         }
 
@@ -2099,7 +2126,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteSecondaryBinder(graphicsParams, () => ParamUtils.IsGraphicsParamTouched(Project, this)))
             {
                 OverwriteParamsAC6(graphicsParams);
-                ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, graphicsParam, graphicsParams);
+                WriteParamFile(sourceFs, writeFs, graphicsParam, graphicsParams);
             }
         }
 
@@ -2120,7 +2147,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteSecondaryBinder(eventParams, () => ParamUtils.IsEventParamTouched(Project, this)))
             {
                 OverwriteParamsAC6(eventParams);
-                ProjectUtils.WriteWithBackup(Project, sourceFs, writeFs, eventParam, eventParams);
+                WriteParamFile(sourceFs, writeFs, eventParam, eventParams);
             }
         }
 
@@ -2262,7 +2289,7 @@ public class ParamBank : IDisposable
         {
             OverwriteParamsNR(regParams);
 
-            ProjectUtils.WriteWithBackup(Project, fs, toFs, @"regulation.bin", regParams, ProjectType.NR);
+            WriteParamFile(fs, toFs, @"regulation.bin", regParams, ProjectType.NR);
         }
 
         // System Param
@@ -2283,7 +2310,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteSecondaryBinder(sysParams, () => ParamUtils.IsSystemParamTouched(Project, this)))
             {
                 OverwriteParamsNR(sysParams);
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
             }
         }
 
@@ -2303,7 +2330,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteSecondaryBinder(eventParams, () => ParamUtils.IsEventParamTouched(Project, this)))
             {
                 OverwriteParamsNR(eventParams);
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, eventParam, eventParams);
+                WriteParamFile(fs, toFs, eventParam, eventParams);
             }
         }
 
@@ -2455,7 +2482,7 @@ public class ParamBank : IDisposable
 
         //OverwriteParamsNR(regParams);
 
-        //ProjectUtils.WriteWithBackup(Project, fs, toFs, @"regulation.bin", regParams, ProjectType.NR);
+        //WriteParamFile(fs, toFs, @"regulation.bin", regParams, ProjectType.NR);
 
         // Game Param
         var gameParamPath = Path.Join("param", "gameparam", "gameparam_nt.parambnd.dcx");
@@ -2475,7 +2502,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteBinder(gameParams))
             {
                 OverwriteParamsDB_NT(gameParams);
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam_nt.parambnd.dcx"), gameParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam_nt.parambnd.dcx"), gameParams);
             }
         }
 
@@ -2497,7 +2524,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteSecondaryBinder(sysParams, () => ParamUtils.IsSystemParamTouched(Project, this)))
             {
                 OverwriteParamsDB_NT(sysParams);
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
             }
         }
 
@@ -2519,7 +2546,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteSecondaryBinder(graphicsParams, () => ParamUtils.IsGraphicsParamTouched(Project, this)))
             {
                 OverwriteParamsDB_NT(graphicsParams);
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx"), graphicsParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx"), graphicsParams);
             }
         }
 
@@ -2672,7 +2699,7 @@ public class ParamBank : IDisposable
 
         //OverwriteParamsNR(regParams);
 
-        //ProjectUtils.WriteWithBackup(Project, fs, toFs, @"regulation.bin", regParams, ProjectType.NR);
+        //WriteParamFile(fs, toFs, @"regulation.bin", regParams, ProjectType.NR);
 
         // Game Param
         var gameParamPath = Path.Join("param", "gameparam", "gameparam.parambnd.dcx");
@@ -2692,7 +2719,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteBinder(gameParams))
             {
                 OverwriteParamsDB(gameParams);
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "gameparam", "gameparam_nt.parambnd.dcx"), gameParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam_nt.parambnd.dcx"), gameParams);
             }
         }
 
@@ -2714,7 +2741,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteSecondaryBinder(sysParams, () => ParamUtils.IsSystemParamTouched(Project, this)))
             {
                 OverwriteParamsDB(sysParams);
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "systemparam", "systemparam.parambnd.dcx"), sysParams);
             }
         }
 
@@ -2736,7 +2763,7 @@ public class ParamBank : IDisposable
             if (ShouldWriteSecondaryBinder(graphicsParams, () => ParamUtils.IsGraphicsParamTouched(Project, this)))
             {
                 OverwriteParamsDB(graphicsParams);
-                ProjectUtils.WriteWithBackup(Project, fs, toFs, Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx"), graphicsParams);
+                WriteParamFile(fs, toFs, Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx"), graphicsParams);
             }
         }
 
