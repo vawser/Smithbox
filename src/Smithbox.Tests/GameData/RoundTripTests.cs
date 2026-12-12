@@ -37,7 +37,7 @@ public class RoundTripTests
     public static IEnumerable<object[]> Cases() =>
         FormatsByGame.SelectMany(g => g.Value.Select(f => new object[] { g.Key, f }));
 
-    [Theory]
+    [GameDataTheory]
     [MemberData(nameof(Cases))]
     public void GameFile_SavesWithoutChange(string game, string format)
     {

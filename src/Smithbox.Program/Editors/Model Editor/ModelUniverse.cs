@@ -58,6 +58,20 @@ public class ModelUniverse : IUniverse
     /// <param name="modelName"></param>
     public async void LoadModel(ModelWrapper modelWrapper)
     {
+        // async void: an exception, even before the first await, would end the program rather than reach the
+        // editor's fault guard (a damaged FLVER throws in ModelContainer.Load)
+        try
+        {
+            await LoadModelCore(modelWrapper);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("MODEL_Universe_Model_Open_Failed", modelWrapper?.Name), e);
+        }
+    }
+
+    private async Task LoadModelCore(ModelWrapper modelWrapper)
+    {
         if (modelWrapper.Container != null)
         {
             Smithbox.LogError(this,
@@ -108,6 +122,19 @@ public class ModelUniverse : IUniverse
     /// load released them meanwhile. Nothing is read from the model file.
     /// </summary>
     public async void RestoreParkedModel(ModelWrapper modelWrapper, ModelContainer container)
+    {
+        // As LoadModel: async void, so nothing may escape
+        try
+        {
+            await RestoreParkedModelCore(modelWrapper, container);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("MODEL_Universe_Model_Open_Failed", modelWrapper?.Name), e);
+        }
+    }
+
+    private async Task RestoreParkedModelCore(ModelWrapper modelWrapper, ModelContainer container)
     {
         container.Unpark();
 

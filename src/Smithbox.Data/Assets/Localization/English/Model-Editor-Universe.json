@@ -5,6 +5,10 @@
       "Text": "Model '{0}' is already loaded."
     },
     {
+      "Key": "MODEL_Universe_Model_Open_Failed",
+      "Text": "Failed to open model '{0}'."
+    },
+    {
       "Key": "MODEL_Universe_Model_Load_Failed",
       "Text": "Failed to load the resources of model '{0}'."
     }

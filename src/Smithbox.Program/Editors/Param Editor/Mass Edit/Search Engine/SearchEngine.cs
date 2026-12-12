@@ -282,7 +282,7 @@ public static class SearchErrors
 /// the UI thread over every row and freeze Smithbox; with a timeout it throws RegexMatchTimeoutException instead,
 /// which the search reports like any other bad condition.
 /// </summary>
-internal static class SearchRegex
+public static class SearchRegex
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromMilliseconds(250);
 

@@ -854,7 +854,9 @@ public class MapListView : IActionEventHandler
             try
             {
                 // Ignoring case, like the search beside it
-                regex = new Regex(pattern, RegexOptions.IgnoreCase);
+                // With a timeout: the pattern is typed by the user and runs every frame, so one that backtracks
+                // badly would freeze Smithbox
+                regex = new Regex(pattern, RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(50));
             }
             catch (ArgumentException e)
             {
@@ -865,7 +867,17 @@ public class MapListView : IActionEventHandler
             _filterRegexCache[pattern] = regex;
         }
 
-        return regex != null && regex.IsMatch(mapName);
+        try
+        {
+            return regex != null && regex.IsMatch(mapName);
+        }
+        catch (RegexMatchTimeoutException)
+        {
+            // Dropped from the cache as unusable, so it is reported once rather than timing out every frame
+            _filterRegexCache[pattern] = null;
+            Smithbox.LogError<MapListView>($"The map list filter pattern \"{pattern}\" took too long to match and was ignored.");
+            return false;
+        }
     }
 
     /// <summary>

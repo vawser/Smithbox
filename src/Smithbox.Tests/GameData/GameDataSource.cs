@@ -12,6 +12,20 @@ namespace SmithboxTests.GameData;
 /// <c>SMITHBOX_GAME_DATA</c> to a game-locations file (lines like <c>ER: "F:\...\ELDEN RING\Game"</c>, the format of
 /// Claude/game_data.txt; a relative path is taken from the repository root). Without it, the tests return at once.
 /// </summary>
+/// <summary>
+/// A theory that needs game data. Without <see cref="GameDataSource.EnvironmentVariable"/> set it is reported as
+/// skipped: the tests used to return early, which showed as passed, so a run without game data looked green while
+/// checking nothing.
+/// </summary>
+public sealed class GameDataTheoryAttribute : TheoryAttribute
+{
+    public GameDataTheoryAttribute()
+    {
+        if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(GameDataSource.EnvironmentVariable)))
+            Skip = $"Game data isn't configured: set {GameDataSource.EnvironmentVariable} to a game locations file";
+    }
+}
+
 internal static class GameDataSource
 {
     public const string EnvironmentVariable = "SMITHBOX_GAME_DATA";

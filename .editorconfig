@@ -256,6 +256,14 @@ dotnet_diagnostic.CA1816.severity = warning
 dotnet_diagnostic.CA1065.severity = warning
 dotnet_diagnostic.CA2208.severity = warning
 
+# Ignored results (TryParse, Win32 calls, objects created and dropped) and undisposed IDisposables: IDE suggestions,
+# not build warnings. Measured 2026-12-12 (Claude/Documentation/Code Quality Review.md §7): CA1806 found 21 sites,
+# all but one deliberate TryParse-to-default or Win32 waits (the real one, ParamMeta blank fields, is fixed);
+# CA2000 found 89, nearly all ownership hand-offs (binder readers and banks kept by their caller). As warnings they
+# would bury new findings; as suggestions they show in the editor for code being changed.
+dotnet_diagnostic.CA1806.severity = suggestion
+dotnet_diagnostic.CA2000.severity = suggestion
+
 # Where the disposal rules can't see how lifetimes work, they are IDE suggestions instead of build warnings
 # (reviewed 2026-11-28, Claude/Documentation/Release Readiness.md B8). Everywhere else they stay warnings.
 

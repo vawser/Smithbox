@@ -110,7 +110,8 @@ public class ParamMeta
         {
             foreach (PARAMDEF.Field f in def.Fields)
             {
-                new ParamFieldMeta(this, f);
+                // Kept: it used to be created and dropped, so a param with no meta file had no field metadata
+                Fields[f] = new ParamFieldMeta(this, f);
             }
 
             // Blank Metadata
