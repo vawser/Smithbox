@@ -666,8 +666,13 @@ public class MapEditorView : IEditorView
     /// pipelines (GPU targets, passes and queues), the placement orb, its patrol routes, selection and history.
     /// The view must not be displayed or updated afterwards.
     /// </summary>
+    /// <summary>Set by <see cref="Dispose"/>. A map load still running for this view stops publishing when set.</summary>
+    public volatile bool IsDisposed;
+
     public void Dispose()
     {
+        IsDisposed = true;
+
         ViewportSelection.ClearSelection();
         ViewportActionManager.Clear();
 
@@ -676,6 +681,8 @@ public class MapEditorView : IEditorView
 
         ViewportWindow.PlacementOrb?.Dispose();
         ViewportWindow.PlacementOrb = null;
+
+        WorldMapTool?.Dispose();
 
         ViewportHandler.Dispose();
     }

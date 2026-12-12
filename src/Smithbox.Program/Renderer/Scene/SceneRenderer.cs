@@ -43,6 +43,11 @@ public static class SceneRenderer
     private static Queue<Action<GraphicsDevice, CommandList>> LowPriorityBackgroundUploadQueue = new();
     private static Queue<Action<GraphicsDevice, CommandList>> LowPriorityBackgroundUploadQueueBackfill = new();
 
+    // Guards the backfill queue and the swap of the two low-priority queues. A fixed object: the queues themselves
+    // are swapped, so locking on one of them let a producer that was waiting on the old object enqueue into a queue
+    // another thread was using (Code Quality Review §5.1)
+    private static readonly object LowPriorityQueueLock = new();
+
     private static Fence _readbackFence;
     private static Queue<(DeviceBuffer, DeviceBuffer, Action<GraphicsDevice>)> _readbackQueue = new();
     private static Queue<(DeviceBuffer, DeviceBuffer, Action<GraphicsDevice>)> _readbackPendingQueue = new();
@@ -229,7 +234,7 @@ public static class SceneRenderer
             BackgroundUploadQueue.Clear();
         }
 
-        lock (LowPriorityBackgroundUploadQueueBackfill)
+        lock (LowPriorityQueueLock)
         {
             LowPriorityBackgroundUploadQueue.Clear();
             LowPriorityBackgroundUploadQueueBackfill.Clear();
@@ -250,6 +255,7 @@ public static class SceneRenderer
 
         lock (PendingQueueRemovals)
         {
+            PendingQueueAdds.Clear();
             PendingQueueRemovals.Clear();
         }
 
@@ -280,11 +286,19 @@ public static class SceneRenderer
         if (!_acceptsWork)
             return;
 
-        RenderQueues.Add(queue);
+        // Added at the start of the frame's queue loop (ApplyQueueChanges), not here: viewports are created with
+        // their editors, which can run on a pool thread during a project load while Frame iterates RenderQueues
+        lock (PendingQueueRemovals)
+        {
+            PendingQueueAdds.Add(queue);
+        }
     }
 
+    // Queues to start running, added to RenderQueues at the start of the next frame's queue loop
+    private static readonly List<RenderQueue> PendingQueueAdds = new();
+
     // Queues to stop running, taken out of RenderQueues at the start of the next frame's queue loop rather than
-    // while it may be iterating
+    // while it may be iterating. Its lock also guards PendingQueueAdds.
     private static readonly List<RenderQueue> PendingQueueRemovals = new();
 
     /// <summary>
@@ -302,10 +316,17 @@ public static class SceneRenderer
         }
     }
 
-    private static void ApplyQueueRemovals()
+    private static void ApplyQueueChanges()
     {
         lock (PendingQueueRemovals)
         {
+            // Adds first, so a queue registered and unregistered before this frame is removed again
+            if (PendingQueueAdds.Count > 0)
+            {
+                RenderQueues.AddRange(PendingQueueAdds);
+                PendingQueueAdds.Clear();
+            }
+
             if (PendingQueueRemovals.Count == 0)
                 return;
 
@@ -471,7 +492,7 @@ public static class SceneRenderer
         }
 
         int low;
-        lock (LowPriorityBackgroundUploadQueueBackfill)
+        lock (LowPriorityQueueLock)
         {
             low = LowPriorityBackgroundUploadQueue.Count + LowPriorityBackgroundUploadQueueBackfill.Count;
         }
@@ -497,7 +518,7 @@ public static class SceneRenderer
         if (!_acceptsWork)
             return;
 
-        lock (LowPriorityBackgroundUploadQueueBackfill)
+        lock (LowPriorityQueueLock)
         {
             LowPriorityBackgroundUploadQueueBackfill.Enqueue(action);
         }
@@ -599,10 +620,11 @@ public static class SceneRenderer
 
 
         // If there's no work swap to the backfill queue to try and find work
-        if (LowPriorityBackgroundUploadQueue.Count == 0 ||
-            LowPriorityBackgroundUploadQueueBackfill.Count > LowPriorityBackgroundUploadQueue.Count)
+        // Checked under the lock too: the backfill queue's count is changed by the producers
+        lock (LowPriorityQueueLock)
         {
-            lock (LowPriorityBackgroundUploadQueueBackfill)
+            if (LowPriorityBackgroundUploadQueue.Count == 0 ||
+                LowPriorityBackgroundUploadQueueBackfill.Count > LowPriorityBackgroundUploadQueue.Count)
             {
                 (LowPriorityBackgroundUploadQueue, LowPriorityBackgroundUploadQueueBackfill) = (
                     LowPriorityBackgroundUploadQueueBackfill, LowPriorityBackgroundUploadQueue);
@@ -711,8 +733,8 @@ public static class SceneRenderer
 
         SuspendSceneDraws = IsLoading();
 
-        // The queues of pipelines disposed since the last frame
-        ApplyQueueRemovals();
+        // The queues of pipelines created or disposed since the last frame
+        ApplyQueueChanges();
 
         for (int i = 0; i < RenderQueues.Count; i++)
         {

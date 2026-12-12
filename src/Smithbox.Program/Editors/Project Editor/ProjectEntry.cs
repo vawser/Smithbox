@@ -142,7 +142,26 @@ public class ProjectEntry
         return false;
     }
 
+    // One initialization at a time: a second one (Param Compare picked twice, a compare and a merge on the same
+    // project, Load clicked during a compare load) disposed and replaced VFS/Handler under the first, which then
+    // filled the new handler or read a disposed file system. The second now waits for the first, then runs.
+    private readonly SemaphoreSlim _initGate = new(1, 1);
+
     public async Task<bool> Init(Action<ProjectLoadProgress> reportProgress, bool silent = false, ProjectInitType initType = ProjectInitType.ProjectDefined)
+    {
+        await _initGate.WaitAsync();
+
+        try
+        {
+            return await InitCore(reportProgress, silent, initType);
+        }
+        finally
+        {
+            _initGate.Release();
+        }
+    }
+
+    private async Task<bool> InitCore(Action<ProjectLoadProgress> reportProgress, bool silent, ProjectInitType initType)
     {
         if (!ValidateForInit())
             return false;

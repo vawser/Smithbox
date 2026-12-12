@@ -227,6 +227,13 @@ public class MapUniverse : IUniverse
 
         MapContainer newMap = null;
 
+        // The project's parts when the load started. A reload replaces the handler (and its map bank), and closing
+        // the project or the view disposes the view, while this load keeps running on a pool thread. It must not
+        // then publish its map (tied to the old view and scene) into the new bank, or keep building it.
+        var startHandler = Project.Handler;
+        var mapBank = startHandler?.MapData?.PrimaryBank;
+        bool IsStale() => View.IsDisposed || mapBank == null || Project.Handler != startHandler;
+
         ResourceLoadTracker.BeginSession(mapid);
 
         try
@@ -245,6 +252,9 @@ public class MapUniverse : IUniverse
             Profiler.TracyFiberLeave();
             await resourceHandler.ReadMap(mapid);
             Profiler.TracyFiberEnter("loadMapAsync");
+
+            if (IsStale())
+                return false;
 
             if (resourceHandler.Msb != null)
             {
@@ -327,7 +337,11 @@ public class MapUniverse : IUniverse
                     LoadDS2Generators(resourceHandler.AdjustedMapID, newMap);
                 }
 
-                Project.Handler.MapData.PrimaryBank.Maps[fileEntry].MapContainer = newMap;
+                // Last check before the map becomes visible to the UI (see startHandler)
+                if (IsStale())
+                    return false;
+
+                mapBank.Maps[fileEntry].MapContainer = newMap;
                 newMap.LoadState = MapListType.Loaded;
 
                 if (Smithbox.Instance.CurrentBackend is RenderingBackend.Vulkan && CFG.Current.Viewport.Viewport_Enable_Rendering)
@@ -365,6 +379,10 @@ public class MapUniverse : IUniverse
                 Profiler.TracyFiberLeave();
                 await Task.WhenAll(tasks);
                 Profiler.TracyFiberEnter("loadMapAsync");
+
+                // Closed or reloaded while the models and textures loaded: the map went with the old project
+                if (IsStale())
+                    return false;
 
                 // Only the last of the loads running at once says loading is over
                 if (Volatile.Read(ref _activeLoads) <= 1)
@@ -419,8 +437,8 @@ public class MapUniverse : IUniverse
             Smithbox.LogError(this, LOC.Get("MAP_Universe_Map_Load_Failed"), e);
 
             // A map that never got published should not linger in the model insight tool
-            if (newMap != null && fileEntry != null &&
-                Project.Handler.MapData.PrimaryBank.Maps[fileEntry].MapContainer != newMap)
+            if (newMap != null && fileEntry != null && !IsStale() &&
+                mapBank.Maps[fileEntry].MapContainer != newMap)
             {
                 View.ModelInsightTool.ClearEntry(newMap);
             }

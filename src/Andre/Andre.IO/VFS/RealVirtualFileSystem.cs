@@ -190,8 +190,30 @@ namespace Andre.IO.VFS
 
             public override IMemoryOwner<byte> MemoryMapData()
             {
-                var mmf = MemoryMappedFile.CreateFromFile(path, FileMode.Open);
-                return mmf.CreateMemoryAccessor(access: MemoryMappedFileAccess.Read);
+                // Mapped read-only: the default asked for write access, which fails on a read-only install and
+                // stops anything else from writing the file while it is mapped
+                var mmf = MemoryMappedFile.CreateFromFile(path, FileMode.Open, null, 0, MemoryMappedFileAccess.Read);
+                try
+                {
+                    return new MappedFileMemory(mmf, mmf.CreateMemoryAccessor(access: MemoryMappedFileAccess.Read));
+                }
+                catch
+                {
+                    mmf.Dispose();
+                    throw;
+                }
+            }
+
+            /// <summary>The mapped memory, closing the mapping (and so the file) with it</summary>
+            private sealed class MappedFileMemory(MemoryMappedFile file, IMemoryOwner<byte> accessor) : IMemoryOwner<byte>
+            {
+                public Memory<byte> Memory => accessor.Memory;
+
+                public void Dispose()
+                {
+                    accessor.Dispose();
+                    file.Dispose();
+                }
             }
 
             public override void WriteData(byte[] data)

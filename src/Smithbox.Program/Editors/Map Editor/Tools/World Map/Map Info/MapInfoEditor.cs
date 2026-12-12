@@ -541,6 +541,15 @@ public class MapInfoEditor
 
     private readonly Dictionary<string, TileTexture> Textures = new();
 
+    /// <summary>Releases the tile textures' slots in the texture pool, for the map view closing</summary>
+    public void Dispose()
+    {
+        foreach (var entry in Textures.Values)
+            entry.Handle?.Dispose();
+
+        Textures.Clear();
+    }
+
     /// <summary>Bumped when the layer, palette, selection or display settings change, to rebuild the textures</summary>
     private int LutVersion;
 

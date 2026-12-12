@@ -107,10 +107,10 @@ public class WorldMapTool
             GameTiles = new WorldMapTileSet(project);
 
         MapZoomFactor = GetDefaultZoomLevel();
-        DPI.UIScaleChanged += (_, _) =>
-        {
-            ResetView();
-        };
+
+        // A named handler, so Dispose can remove it: the event is static, and a lambda kept every closed view
+        // (and its project) alive
+        DPI.UIScaleChanged += OnUIScaleChanged;
 
         // ER and NR draw the game's own map tiles (GameTiles), read from the project's menu folder
         if (View.Project.Descriptor.ProjectType is ProjectType.ER)
@@ -840,6 +840,21 @@ public class WorldMapTool
     }
 
     /// <summary>Back to the default zoom, with the map centred in the canvas</summary>
+    private void OnUIScaleChanged(object sender, EventArgs e) => ResetView();
+
+    /// <summary>
+    ///     Releases the game's map tiles (the memory-mapped ~1.2 GB 71_maptile.tpfbdt and its texture slots), the
+    ///     Map Information tile textures and the UI scale subscription, for the map view closing. Without it the
+    ///     archive stayed mapped and locked, and every closed view stayed in memory.
+    /// </summary>
+    public void Dispose()
+    {
+        DPI.UIScaleChanged -= OnUIScaleChanged;
+
+        GameTiles?.Dispose();
+        MapInfo?.Dispose();
+    }
+
     private void ResetView()
     {
         MapZoomFactor = GetDefaultZoomLevel();
