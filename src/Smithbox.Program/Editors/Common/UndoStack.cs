@@ -70,7 +70,21 @@ public sealed class UndoStack<TAction> where TAction : class
         if (IsRefused?.Invoke(action) == true)
             return false;
 
-        Changed(_execute(action));
+        ActionEvent evt;
+
+        try
+        {
+            evt = _execute(action);
+        }
+        catch
+        {
+            // Not recorded (it didn't complete), but whatever it changed before throwing is still announced, so
+            // caches and lists built from the data are rebuilt rather than left stale
+            Failed();
+            throw;
+        }
+
+        Changed(evt);
         _undo.Push(action);
         _redo.Clear();
         AfterChange?.Invoke();
@@ -97,8 +111,23 @@ public sealed class UndoStack<TAction> where TAction : class
         if (_undo.Count == 0 || IsRefused?.Invoke(_undo.Peek()) == true)
             return false;
 
-        var action = _undo.Pop();
-        Changed(_undoAction(action));
+        // Taken off the stack only once it has run: an undo that throws stays an undo step (it used to be lost
+        // from both stacks), so the user can try again
+        var action = _undo.Peek();
+        ActionEvent evt;
+
+        try
+        {
+            evt = _undoAction(action);
+        }
+        catch
+        {
+            Failed();
+            throw;
+        }
+
+        _undo.Pop();
+        Changed(evt);
         _redo.Push(action);
         AfterChange?.Invoke();
 
@@ -111,8 +140,22 @@ public sealed class UndoStack<TAction> where TAction : class
         if (_redo.Count == 0 || IsRefused?.Invoke(_redo.Peek()) == true)
             return false;
 
-        var action = _redo.Pop();
-        Changed(_redoAction(action));
+        // As Undo: taken off the stack only once it has run
+        var action = _redo.Peek();
+        ActionEvent evt;
+
+        try
+        {
+            evt = _redoAction(action);
+        }
+        catch
+        {
+            Failed();
+            throw;
+        }
+
+        _redo.Pop();
+        Changed(evt);
         _undo.Push(action);
         AfterChange?.Invoke();
 
@@ -224,6 +267,25 @@ public sealed class UndoStack<TAction> where TAction : class
 
         Version++;
         ActionPerformed?.Invoke();
+    }
+
+    /// <summary>
+    ///     An action threw part-way: the stacks are left as they were, but the data may have changed, so the same
+    ///     notifications as a change are raised (no event to the handlers, as what changed is unknown). Exceptions
+    ///     from the notifications are dropped, so the action's own exception is the one reported.
+    /// </summary>
+    private void Failed()
+    {
+        try
+        {
+            Version++;
+            ActionPerformed?.Invoke();
+            AfterChange?.Invoke();
+        }
+        catch
+        {
+            // The action's exception is rethrown by the caller
+        }
     }
 
     /// <param name="pushOrder">Bottom of the stack first</param>

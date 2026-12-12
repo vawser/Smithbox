@@ -172,10 +172,10 @@ public class TexDisplayViewport
 
         var success = false;
 
-        float Xmin = float.Parse(entry.X);
-        float Xmax = (Xmin + float.Parse(entry.Width));
-        float Ymin = float.Parse(entry.Y);
-        float Ymax = (Ymin + float.Parse(entry.Height));
+        float Xmin = float.Parse(entry.X, System.Globalization.CultureInfo.InvariantCulture);
+        float Xmax = (Xmin + float.Parse(entry.Width, System.Globalization.CultureInfo.InvariantCulture));
+        float Ymin = float.Parse(entry.Y, System.Globalization.CultureInfo.InvariantCulture);
+        float Ymax = (Ymin + float.Parse(entry.Height, System.Globalization.CultureInfo.InvariantCulture));
 
         if (cursorPos.X > Xmin && cursorPos.X < Xmax && cursorPos.Y > Ymin && cursorPos.Y < Ymax)
         {

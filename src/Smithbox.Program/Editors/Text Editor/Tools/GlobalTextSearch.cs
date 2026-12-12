@@ -202,17 +202,8 @@ public class GlobalTextSearch
             return;
         }
 
-        // Check the regex before entering GetGlobalTextResult
-        try
-        {
-            var match = Regex.Match("example", searchTerm);
-        }
-        catch (Exception ex)
-        {
-            Smithbox.LogError<GlobalTextReplacement>(LOC.Get("TEXT_TextSearch_Invalid_Regex"), ex);
-            return;
-        }
-
+        // The search is plain text (TextFinder matches with Contains), so the term isn't checked as a regex: that
+        // check rejected ordinary searches such as "Ring (" or "[Boss"
 
         hasAlreadySearched = true;
         searchResults = TextFinder.GetGlobalTextResult(View, searchTerm, filterType, matchType, ignoreCase);

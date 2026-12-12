@@ -605,10 +605,10 @@ public class IconManager
         var scale = CFG.Current.ParamEditor.ParamEditor_Field_List_Icon_Preview_Scale;
 
         // Get crop bounds
-        float Xmin = float.Parse(cachedTexture.SubTexture.X);
-        float Xmax = Xmin + float.Parse(cachedTexture.SubTexture.Width);
-        float Ymin = float.Parse(cachedTexture.SubTexture.Y);
-        float Ymax = Ymin + float.Parse(cachedTexture.SubTexture.Height);
+        float Xmin = float.Parse(cachedTexture.SubTexture.X, System.Globalization.CultureInfo.InvariantCulture);
+        float Xmax = Xmin + float.Parse(cachedTexture.SubTexture.Width, System.Globalization.CultureInfo.InvariantCulture);
+        float Ymin = float.Parse(cachedTexture.SubTexture.Y, System.Globalization.CultureInfo.InvariantCulture);
+        float Ymax = Ymin + float.Parse(cachedTexture.SubTexture.Height, System.Globalization.CultureInfo.InvariantCulture);
 
         // Image size should be based on cropped image
         Vector2 size = new Vector2(Xmax - Xmin, Ymax - Ymin) * scale;

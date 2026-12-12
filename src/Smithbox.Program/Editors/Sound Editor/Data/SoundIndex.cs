@@ -154,7 +154,11 @@ public class SoundIndex
                     if (fev != null)
                         foreach (var name in FevEventNames(fev.Bytes.ToArray())) Add(name, c);
                 }
-                catch { }
+                catch (Exception e)
+                {
+                    // Its events are missing from the list: say which binder, rather than dropping them silently
+                    Smithbox.LogError(this, LOC.Get("SOUND_Index_Fev_Unreadable", c.Path, e.Message), e);
+                }
             }
         }
 

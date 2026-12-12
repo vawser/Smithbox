@@ -553,6 +553,13 @@ public class ParamDeltaPatcher
             return false;
         }
 
+        // The patch name becomes the file name: a path in it (C:\x, ..\x) would write outside the delta folder
+        if (!StudioCore.Editors.Common.FilePathUtils.IsSafeFileName(name))
+        {
+            Smithbox.LogError(this, LOC.Get("EDITOR_Invalid_File_Name", name));
+            return false;
+        }
+
         var writeDir = ProjectUtils.GetParamDeltaFolder();
 
         var writePath = Path.Combine(writeDir, $"{name}.json");

@@ -27,6 +27,9 @@ namespace SoulsFormats
                 {
                     long compLen = OodleLZ_Compress(compressor, ptr, source.Length, compBuf, level, pOptions,
                         IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, 0);
+                    // Oodle returns 0 or less on failure: resizing to that wrote an empty DCX payload
+                    if (compLen <= 0)
+                        throw new InvalidOperationException($"Oodle compression failed (result {compLen}, {source.Length} bytes in).");
                     Array.Resize(ref compBuf, (int)compLen);
                     return compBuf;
                 }
@@ -44,6 +47,9 @@ namespace SoulsFormats
             fixed (byte* ptr = source)
             {
                 long rawLen = OodleLZ_Decompress(ptr, source.Length, rawBuf, uncompressedSize);
+                // Oodle returns 0 or less on failure: an empty result surfaced later as an unrelated "end of stream" error
+                if (rawLen <= 0 && uncompressedSize > 0)
+                    throw new System.IO.InvalidDataException($"Oodle decompression failed (result {rawLen}, expected {uncompressedSize} bytes). The file may be damaged.");
                 return new Memory<byte>(rawBuf, 0, (int)rawLen);
             }
         }

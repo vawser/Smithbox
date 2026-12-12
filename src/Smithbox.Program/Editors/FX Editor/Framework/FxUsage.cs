@@ -60,8 +60,16 @@ public class FxUsage
             var starts = new Dictionary<int, List<int>>();
             var resources = new Dictionary<int, HashSet<string>>();
             var examples = new Dictionary<int, (FxrAction, int)>();
+
+            // An effect that can't be read is left out (and named in the log) rather than ending the scan, and the
+            // scan always finishes: an exception here used to leave IsScanning set, so Used By never filled and
+            // the scan never ran again
+            try
+            {
             foreach (var entry in entries)
             {
+              try
+              {
                 var fxr = Bank.ReadCopy(entry);
                 // the older games (DLSE, FXR1 / v2; FX.md, FFX §21.9): through the model
                 if (fxr == null && ModelCopy(entry) is { } model)
@@ -79,11 +87,24 @@ public class FxUsage
                             if (a.Type != 0 && !examples.ContainsKey(a.Type))
                                 examples[a.Type] = (FxClone.Action(a), entry.Id);
                 }
+              }
+              catch (Exception e)
+              {
+                  Smithbox.LogError(this, LOC.Get("FX_Usage_Scan_Entry_Failed", entry.Id, e.Message), e);
+              }
                 ScanDone++;
             }
-            FinishedExamples = examples;
-            Finished = (starts, resources);
-            HasFinished = true;
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("FX_Usage_Scan_Entry_Failed", "-", e.Message), e);
+            }
+            finally
+            {
+                FinishedExamples = examples;
+                Finished = (starts, resources);
+                HasFinished = true;
+            }
         });
     }
 

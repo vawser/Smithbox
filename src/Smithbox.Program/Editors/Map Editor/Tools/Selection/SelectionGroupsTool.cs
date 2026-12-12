@@ -603,11 +603,8 @@ public class SelectionGroupsTool
 
         try
         {
-            var fs = new FileStream(projectFile, FileMode.Create);
-            var data = Encoding.ASCII.GetBytes(jsonString);
-            fs.Write(data, 0, data.Length);
-            fs.Flush();
-            fs.Dispose();
+            // Temp file + move; the stream is never left open if the write fails
+            StudioCore.Application.ConfigFiles.Write(projectFile, jsonString);
         }
         catch (Exception ex)
         {

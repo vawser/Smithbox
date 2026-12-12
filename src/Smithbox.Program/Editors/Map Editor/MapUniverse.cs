@@ -434,7 +434,7 @@ public class MapUniverse : IUniverse
         }
         catch (Exception e)
         {
-            Smithbox.LogError(this, LOC.Get("MAP_Universe_Map_Load_Failed"), e);
+            Smithbox.LogError(this, LOC.Get("MAP_Universe_Map_Load_Failed", mapid), e);
 
             // A map that never got published should not linger in the model insight tool
             if (newMap != null && fileEntry != null && !IsStale() &&

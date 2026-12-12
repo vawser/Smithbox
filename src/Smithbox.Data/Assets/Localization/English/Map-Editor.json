@@ -326,7 +326,7 @@
     },
     {
       "Key": "MAP_Universe_Map_Load_Failed",
-      "Text": "Map load failed (debug build)"
+      "Text": "Map load failed: {0}"
     },
     {
       "Key": "MAP_Universe_DuplicateCheck_Hit",

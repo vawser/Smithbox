@@ -537,12 +537,14 @@ public class ParamPinGroups
 
     public void WritePinGroup(string filename, string jsonString, string basePath, string groupName)
     {
-        var writePath = Path.Combine($"{basePath}", $"{filename}");
-
-        if (!Directory.Exists($"{basePath}"))
+        // The group name becomes the file name: a path in it (C:\x, ..\x) would write outside the groups folder
+        if (!StudioCore.Editors.Common.FilePathUtils.IsSafeFileName(filename))
         {
-            Directory.CreateDirectory($"{basePath}");
+            Smithbox.LogError<ParamPinGroup>(LOC.Get("EDITOR_Invalid_File_Name", Path.GetFileNameWithoutExtension(filename)));
+            return;
         }
+
+        var writePath = Path.Combine($"{basePath}", $"{filename}");
 
         var proceed = true;
 
@@ -563,11 +565,8 @@ public class ParamPinGroups
         {
             try
             {
-                var fs = new FileStream(writePath, System.IO.FileMode.Create);
-                var data = Encoding.ASCII.GetBytes(jsonString);
-                fs.Write(data, 0, data.Length);
-                fs.Flush();
-                fs.Dispose();
+                // Creates the folder, writes through a temp file, and never leaves the file open on failure
+                ConfigFiles.Write(writePath, jsonString);
 
                 Smithbox.Log<ParamPinGroup>(
                     LOC.Get("PARAM_PinGroups_Save_Pin_Group_PASS", filename, writePath));

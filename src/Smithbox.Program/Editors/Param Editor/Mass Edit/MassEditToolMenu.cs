@@ -1,4 +1,5 @@
 ﻿using Hexa.NET.ImGui;
+using StudioCore.Application;
 using StudioCore.Editors.Common;
 using System.Diagnostics;
 using System.Numerics;
@@ -408,6 +409,13 @@ public class MassEditToolMenu
             return;
         }
 
+        // The name becomes the file name: a path in it (C:\x, ..\x) would write outside the scripts folder
+        if (!FilePathUtils.IsSafeFileName(NewScriptName))
+        {
+            Smithbox.LogError(this, LOC.Get("EDITOR_Invalid_File_Name", NewScriptName));
+            return;
+        }
+
         var scriptPath = Path.Combine(Parent.Editor.Project.Descriptor.ProjectPath, ".smithbox", "Assets", "Scripts", $"{NewScriptName}.txt");
 
         // Check both so the name is unique everywhere
@@ -417,11 +425,9 @@ public class MassEditToolMenu
 
             try
             {
-                var fs = new FileStream(scriptPath, FileMode.Create);
-                var data = Encoding.ASCII.GetBytes(NewScriptContents);
-                fs.Write(data, 0, data.Length);
-                fs.Flush();
-                fs.Dispose();
+                // UTF-8 (ASCII turned any non-English text in the script, such as row names, into '?'), through a
+                // temp file, and the stream is never left open if the write fails
+                ConfigFiles.Write(scriptPath, NewScriptContents);
 
                 Smithbox.Log(this, LOC.Get("PARAM_MassEdit_Log_Saved_Template", filename, scriptPath));
             }

@@ -276,3 +276,17 @@ public static class SearchErrors
         }
     }
 }
+
+/// <summary>
+/// Regexes built from search text typed by the user. A pattern that backtracks badly (such as (a+)+$) used to run on
+/// the UI thread over every row and freeze Smithbox; with a timeout it throws RegexMatchTimeoutException instead,
+/// which the search reports like any other bad condition.
+/// </summary>
+internal static class SearchRegex
+{
+    private static readonly TimeSpan Timeout = TimeSpan.FromMilliseconds(250);
+
+    public static System.Text.RegularExpressions.Regex Create(string pattern,
+        System.Text.RegularExpressions.RegexOptions options = System.Text.RegularExpressions.RegexOptions.None)
+        => new(pattern, options, Timeout);
+}

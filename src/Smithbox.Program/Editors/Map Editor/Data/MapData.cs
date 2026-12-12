@@ -616,11 +616,8 @@ public class MapData : IDisposable
 
             try
             {
-                var fs = new FileStream(projectFile, FileMode.Create);
-                var data = Encoding.ASCII.GetBytes(template);
-                await fs.WriteAsync(data, 0, data.Length);
-                await fs.FlushAsync();
-                await fs.DisposeAsync();
+                // Temp file + move; the stream is never left open if the write fails
+                StudioCore.Application.ConfigFiles.Write(projectFile, template);
             }
             catch (Exception ex)
             {

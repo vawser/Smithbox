@@ -148,7 +148,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             LOC.Get("PARAM_RSE_ID_Hint"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0].ToLower()) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0].ToLower()) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(row => rx.IsMatch(row.ID.ToString()));
             }));
 
@@ -168,7 +168,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             LOC.Get("PARAM_RSE_Name_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(row => rx.IsMatch(row.Name == null ? "" : row.Name));
             }));
 
@@ -178,7 +178,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             LOC.Get("PARAM_RSE_Prop_Hint_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[1], RegexOptions.IgnoreCase) : new Regex($@"^{args[1]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[1], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[1]}$");
                 var field = args[0];
                 return noContext(row =>
                 {
@@ -264,7 +264,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             LOC.Get("PARAM_RSE_PropRef_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[1], RegexOptions.IgnoreCase) : new Regex($@"^{args[1]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[1], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[1]}$");
                 var field = args[0];
                 return context =>
                 {
@@ -334,7 +334,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             LOC.Get("PARAM_RSE_Fmg_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return context =>
                 {
                     var paramName = context.Item1.GetKeyForParam(context.Item2);
@@ -367,7 +367,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             LOC.Get("PARAM_RSE_VanillaProp_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[1], RegexOptions.IgnoreCase) : new Regex($@"^{args[1]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[1], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[1]}$");
                 var field = args[0];
                 return param =>
                 {
@@ -436,7 +436,7 @@ public class RowSearchEngine : SearchEngine<(ParamBank, Param), Param.Row>
             LOC.Get("PARAM_RSE_AuxProp_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[2], RegexOptions.IgnoreCase) : new Regex($@"^{args[2]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[2], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[2]}$");
                 var field = args[1];
                 ParamBank bank;
                 if (!auxBanks.TryGetValue(args[0], out bank))

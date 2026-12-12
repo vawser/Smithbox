@@ -44,7 +44,7 @@ public class CellSearchEngine : SearchEngine<(string, Param.Row), (ParamEditorPs
             {
                 var matchID = args[0] == "ID";
                 var matchName = args[0] == "Name";
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(cell =>
                 {
                     if (matchID && cell.Item1 == ParamEditorPseudoColumn.ID)

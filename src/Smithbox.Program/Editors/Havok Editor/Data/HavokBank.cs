@@ -1209,8 +1209,10 @@ public class HavokBank : IDisposable
                 .Where(HavokBehaviorScan.IsBehaviorGraphPath)
                 .ToList();
         }
-        catch
+        catch (Exception e)
         {
+            // Said, so an empty list isn't mistaken for a file with no behavior graphs
+            Smithbox.LogError(typeof(HavokBank), LOC.Get("HAVOK_Data_Failed_to_List_External_Behaviors", path, e.Message), e);
             return new List<string>();
         }
     }

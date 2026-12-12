@@ -128,7 +128,9 @@ public class ProjectData : IDisposable
                 string text = await File.ReadAllTextAsync(sourceFile);
                 try
                 {
-                    var entries = JsonSerializer.Deserialize(text, ProjectJsonSerializerContext.Default.ListAliasEntry);
+                    // A file holding "null" gave a null list, which made the sort below throw and stop every alias
+                    // from loading
+                    var entries = JsonSerializer.Deserialize(text, ProjectJsonSerializerContext.Default.ListAliasEntry) ?? new();
                     if (!Aliases.ContainsKey(type))
                     {
                         Aliases.TryAdd(type, entries);
@@ -140,6 +142,10 @@ public class ProjectData : IDisposable
                 {
                     Smithbox.LogError(this,
                         LOC.Get("PROJECT_Data_Deseralize_Alias_FAIL", sourceFile), e);
+
+                    // The next alias save would write the aliases that did load over this file, losing the user's
+                    // own: a copy is kept as .bak (or, if that fails, the file isn't saved over this session)
+                    StudioCore.Application.ConfigFiles.KeepUnreadable(sourceFile, typeof(ProjectData));
                 }
             }
             catch (Exception e)

@@ -46,7 +46,7 @@ public class ParamSearchEngine : SearchEngine<bool, (ParamBank, Param)>
             LOC.Get("PARAM_PSE_Param_TT"),
             (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(param =>
                     param.Item1 != bank
                         ? false
@@ -64,7 +64,7 @@ public class ParamSearchEngine : SearchEngine<bool, (ParamBank, Param)>
                 var auxBanks = CurrentView.GetParamData().AuxBanks;
 
                 ParamBank auxBank = auxBanks[args[0]];
-                Regex rx = lenient ? new Regex(args[1], RegexOptions.IgnoreCase) : new Regex($@"^{args[1]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[1], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[1]}$");
                 return noContext(param =>
                     param.Item1 != auxBank
                         ? false
@@ -77,7 +77,7 @@ public class ParamSearchEngine : SearchEngine<bool, (ParamBank, Param)>
             LOC.Get("PARAM_PSE_ParamType_Hint_1")},
             LOC.Get("PARAM_PSE_ParamType_TT"), (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(param =>
                     param.Item1 != bank
                         ? false
@@ -90,7 +90,7 @@ public class ParamSearchEngine : SearchEngine<bool, (ParamBank, Param)>
             LOC.Get("PARAM_PSE_Default_Hint_1")},
             LOC.Get("PARAM_PSE_Default_TT"), (args, lenient) =>
             {
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(param =>
                     param.Item1 != bank
                         ? false

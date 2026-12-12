@@ -305,6 +305,10 @@
       "Text": "The {0} stopped because of an error and shows an error panel until Retry. Crash log: {1}"
     },
     {
+      "Key": "EDITOR_Invalid_File_Name",
+      "Text": "\"{0}\" can't be used as a file name. Remove characters such as \\ / : * ? < > | and try again."
+    },
+    {
       "Key": "EDITOR_Fault_Log_Recovered",
       "Text": "The {0} hit an error and recovered without closing. The action that caused it may not have finished. Crash log: {1}"
     },

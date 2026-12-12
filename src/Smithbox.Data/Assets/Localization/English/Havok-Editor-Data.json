@@ -1,6 +1,10 @@
 {
   "Entries": [
     {
+      "Key": "HAVOK_Data_Failed_to_List_External_Behaviors",
+      "Text": "Couldn't read the behavior files in {0}: {1}"
+    },
+    {
       "Key": "HAVOK_Data_Failed_to_Read_Animation_HKX",
       "Text": "Failed to read animation HKX: {0}"
     },

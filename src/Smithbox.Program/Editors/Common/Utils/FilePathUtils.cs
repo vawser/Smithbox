@@ -31,6 +31,38 @@ public static class FilePathUtils
     }
 
 
+    private static readonly string[] ReservedDeviceNames =
+    [
+        "CON", "PRN", "AUX", "NUL",
+        "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+        "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"
+    ];
+
+    /// <summary>
+    /// Whether a name typed by the user can be used as a file name inside a folder: not empty, no character Windows
+    /// forbids (which includes \ and /, so it can't reach another folder), not "." or "..", not a device name such as
+    /// CON, and not ending in a space or dot. Unlike <see cref="IsValidFileName"/>, non-ASCII letters are allowed.
+    /// </summary>
+    public static bool IsSafeFileName(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            return false;
+
+        if (name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+            return false;
+
+        // Also forbidden on Windows, but not in GetInvalidFileNameChars on other platforms
+        if (name.IndexOfAny(['\\', '/', ':', '*', '?', '"', '<', '>', '|']) >= 0)
+            return false;
+
+        if (name is "." or ".." || name.EndsWith(' ') || name.EndsWith('.'))
+            return false;
+
+        var stem = name.Split('.')[0];
+
+        return Array.FindIndex(ReservedDeviceNames, d => d.Equals(stem, StringComparison.OrdinalIgnoreCase)) < 0;
+    }
+
     public static string GetPureFilename(string path)
     {
         if(path.Contains(".dcx"))

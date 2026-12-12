@@ -33,7 +33,7 @@ public class VarSearchEngine : SearchEngine<bool, string>
                     args[0] = args[0].Substring(1);
                 }
 
-                Regex rx = lenient ? new Regex(args[0], RegexOptions.IgnoreCase) : new Regex($@"^{args[0]}$");
+                Regex rx = lenient ? SearchRegex.Create(args[0], RegexOptions.IgnoreCase) : SearchRegex.Create($@"^{args[0]}$");
                 return noContext(name => rx.IsMatch(name));
             }));
     }

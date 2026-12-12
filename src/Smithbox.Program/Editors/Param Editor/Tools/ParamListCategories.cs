@@ -417,11 +417,8 @@ public class ParamListCategories
         try
         {
             string jsonString = JsonSerializer.Serialize(Project.Handler.ParamData.ParamCategories, typeof(ParamCategories), ParamEditorJsonSerializerContext.Default);
-            var fs = new FileStream(modResourcePath, System.IO.FileMode.Create);
-            var data = Encoding.ASCII.GetBytes(jsonString);
-            fs.Write(data, 0, data.Length);
-            fs.Flush();
-            fs.Dispose();
+            // Temp file + move; the stream is never left open if the write fails
+            StudioCore.Application.ConfigFiles.Write(modResourcePath, jsonString);
         }
         catch (Exception ex)
         {

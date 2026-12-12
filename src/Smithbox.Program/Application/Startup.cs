@@ -57,6 +57,17 @@ public class Startup
             {
                 //Smithbox.LogError<Startup>("Startup configuration failed to load, default configuration has been restored.", e);
 
+                // There is no logger yet, so it can't say so, but the unreadable file is kept as .bak before the
+                // defaults are saved over it (as CFG does with ConfigFiles.KeepUnreadable)
+                try
+                {
+                    File.Copy(startupFile, startupFile + ".bak", true);
+                }
+                catch
+                {
+                    // The defaults are still used; only the copy is missing
+                }
+
                 Current = new Startup();
                 TrySave();
             }

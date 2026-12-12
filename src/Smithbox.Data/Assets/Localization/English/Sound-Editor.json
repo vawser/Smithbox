@@ -167,6 +167,7 @@
     { "Key": "SOUND_Edits_Save_Bank_Failed", "Text": "Sound Editor: couldn't rewrite {0}: {1}. The replacements stay unsaved." },
     { "Key": "SOUND_MediaMap_Progress", "Text": "Finding the banks of the replaced sounds: {0} / {1}" },
     { "Key": "SOUND_MediaMap_Failed", "Text": "Sound Editor: couldn't find which banks hold each sound: {0}" },
+    { "Key": "SOUND_Index_Fev_Unreadable", "Text": "Sound Editor: couldn't read the events in {0}, so they are missing from the list: {1}" },
     { "Key": "SOUND_MediaMap_Bank_Unreadable", "Text": "Sound Editor: couldn't read the bank {0}, so replaced sounds can't be written into it: {1}" },
     { "Key": "SOUND_Edits_Save_Unreadable_Banks", "Text": "Sound Editor: {0} bank(s) couldn't be read and weren't changed. If they use a replaced sound, they still play the old one: {1}" },
     { "Key": "SOUND_Import_Unknown_Wem_Codec", "Text": "Sound Editor: {0} is a .wem with a codec the game's banks don't use, so it wasn't used." },
