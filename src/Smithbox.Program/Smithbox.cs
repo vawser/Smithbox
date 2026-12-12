@@ -874,6 +874,9 @@ public class Smithbox
 
         TaskManager.ThrowTaskExceptions();
 
+        // A shaped Text Editor box being edited reports text input like ImGui's own text boxes
+        StudioCore.Editors.TextEditor.RtlTextInput.UpdateFrameState();
+
         // MCP tool calls run here, between frames, so they never race the editors or their actions
         StudioCore.Utilities.MCP.McpMainThread.Drain();
 

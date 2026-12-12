@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Numerics;
 using System.Text;
 using Hexa.NET.ImGui;
@@ -9,34 +10,48 @@ namespace StudioCore.Editors.TextEditor;
 /// <summary>
 /// A multiline text box that can show and edit Arabic-script text.
 ///
-/// ImGui's InputText draws codepoints left to right with no shaping, so Persian text there reads
-/// as isolated letters in reverse order, and that cannot be fixed from outside the widget. This
-/// one keeps the logical string as its text (so what is written to the FMG never changes) and does
-/// its own layout: each line is shaped by TextShaper into visual order, then wrapped and drawn with
-/// the window draw list. The caret, the selection, mouse picking and the arrow keys all translate
-/// between the logical text and that visual layout.
+/// Text without Arabic script is edited in ImGui's own InputTextMultiline, so it keeps every
+/// editing key ImGui offers. Only when the text holds Arabic script (or the first such character
+/// is typed) does this box take over: ImGui's InputText draws codepoints left to right with no
+/// shaping, so Persian text there reads as isolated letters in reverse order, and that cannot be
+/// fixed from outside the widget.
 ///
-/// Only what the text editor needs is implemented: typing, Backspace/Delete, Enter, arrows,
-/// Home/End, selection with the mouse or Shift, copy/cut/paste and a small undo stack.
+/// The shaped box keeps the logical string as its text (so what is written to the FMG never
+/// changes) and does its own layout: each line is shaped by TextShaper into visual order, then
+/// wrapped and drawn with the window draw list. The caret, the selection, mouse picking and the
+/// arrow keys all translate between the logical text and that visual layout.
 /// </summary>
 public static class RtlTextInput
 {
     /// <summary>
     /// Draws the box and returns true when the text changed this frame. The caller commits on
-    /// <see cref="Deactivated"/>, which fires on the frame the box is left after an edit.
+    /// <see cref="Deactivated"/>, which fires on the frame the box is left.
     /// </summary>
     public static bool Draw(string id, ref string text, Vector2 size)
     {
         var state = GetState(id);
+        var frame = ImGui.GetFrameCount();
         var requested = state.PendingCommit;
 
         state.PendingCommit = false;
         state.Deactivated = false;
         state.Hovered = false;
         state.Changed = false;
-        state.LastDrawFrame = ImGui.GetFrameCount();
+
+        // A box that stopped being drawn while in use (the editor was switched by a key) drops its
+        // edit, as ImGui does for its own text boxes: the entry it was editing may no longer be shown.
+        if (state.Active && frame - state.LastDrawFrame > 1)
+        {
+            state.Active = false;
+        }
+
+        state.LastDrawFrame = frame;
 
         var incoming = text ?? "";
+
+        // Text without Arabic script keeps ImGui's own text box
+        if (!state.Active && !requested && !TextShaper.ContainsRtl(incoming))
+            return DrawPlain(id, state, ref text, size);
 
         // Another entry was selected: adopt its text while the box isn't in use
         if (!state.Active && !requested && state.Text != incoming)
@@ -48,9 +63,11 @@ public static class RtlTextInput
 
         var width = size.X > 0 ? size.X : ImGui.GetContentRegionAvail().X;
 
-        ImGui.BeginChild($"##{id}", new Vector2(width, size.Y), ImGuiChildFlags.Borders);
+        // NoNavInputs: the arrow keys move the caret, not ImGui's keyboard navigation
+        ImGui.BeginChild($"##{id}", new Vector2(width, size.Y), ImGuiChildFlags.Borders, ImGuiWindowFlags.NoNavInputs);
 
-        state.Hovered = ImGui.IsWindowHovered();
+        // Anywhere over the box, its scrollbar included (even while that is being dragged)
+        state.Hovered = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem);
 
         DrawContents(state);
 
@@ -66,7 +83,7 @@ public static class RtlTextInput
         return state.Changed;
     }
 
-    /// <summary>True on the frame the box is left after an edit; the caller commits then.</summary>
+    /// <summary>True on the frame the box is left; the caller commits then.</summary>
     public static bool Deactivated(string id)
     {
         var state = GetState(id);
@@ -85,7 +102,7 @@ public static class RtlTextInput
         return GetState(id).Hovered;
     }
 
-    /// <summary>Whether any box is being edited, so editor shortcuts leave the keys to it.</summary>
+    /// <summary>Whether a shaped box is being edited, so editor shortcuts leave the keys to it.</summary>
     public static bool AnyActive
     {
         get
@@ -103,6 +120,17 @@ public static class RtlTextInput
     }
 
     /// <summary>
+    /// Called once a frame, after ImGui's NewFrame. While a shaped box is being edited, report text
+    /// input as ImGui does for its own text boxes, so every shortcut that checks WantTextInput
+    /// leaves the keys to the box.
+    /// </summary>
+    public static void UpdateFrameState()
+    {
+        if (AnyActive)
+            ImGui.GetIO().WantTextInput = true;
+    }
+
+    /// <summary>
     /// Leaves the box being edited without a mouse click (the Save keybind), so its edit is
     /// committed by the frame that follows.
     /// </summary>
@@ -114,7 +142,6 @@ public static class RtlTextInput
                 continue;
 
             state.Active = false;
-            state.Dragging = false;
             state.PendingCommit = true;
         }
     }
@@ -125,6 +152,7 @@ public static class RtlTextInput
     {
         public string Text = "";
         public string Original = "";
+        public string PlainPrevious = "";
         public int Cursor;
         public int Anchor;
         public bool Active;
@@ -132,11 +160,17 @@ public static class RtlTextInput
         public bool Changed;
         public bool Deactivated;
         public bool PendingCommit;
-        public int LastDrawFrame;
-        public bool Dragging;
+        public int LastDrawFrame = -10;
+        public bool WordSelect;
+        public int ScrolledCaret = -1;
         public double CaretTime;
         public readonly List<(string Text, int Cursor, int Anchor)> Undo = new();
         public readonly List<(string Text, int Cursor, int Anchor)> Redo = new();
+
+        public Layout Layout;
+        public string LayoutText;
+        public float LayoutWidth;
+        public float LayoutFontSize;
     }
 
     private static readonly Dictionary<string, State> States = new();
@@ -150,6 +184,84 @@ public static class RtlTextInput
         }
 
         return state;
+    }
+
+    #endregion
+
+    #region Plain text box
+
+    /// <summary>
+    /// ImGui's own text box, for text without Arabic script. When the first Arabic-script
+    /// character is typed, the edit carries on in the shaped box.
+    /// </summary>
+    private static bool DrawPlain(string id, State state, ref string text, Vector2 size)
+    {
+        var before = text ?? "";
+        var value = before;
+
+        var changed = ImGui.InputTextMultiline($"##{id}", ref value, TextContents.GetEditBufferSize(value), size);
+        var active = ImGui.IsItemActive();
+
+        if (ImGui.IsItemActivated())
+        {
+            state.Original = before;
+            state.PlainPrevious = before;
+        }
+
+        state.Hovered = ImGui.IsItemHovered();
+        state.Deactivated = GUI.InputCommitted();
+        state.Text = value;
+
+        if (!changed)
+        {
+            if (active)
+                state.PlainPrevious = value;
+
+            return false;
+        }
+
+        text = value;
+        state.Changed = true;
+
+        if (active && TextShaper.ContainsRtl(value))
+        {
+            // Carry on in the shaped box, with the caret where the edit happened. Original stays the
+            // text from before the edit, so Escape still goes back to it.
+            var previous = state.PlainPrevious;
+            var caret = EditEnd(previous, value);
+
+            ImGuiP.ClearActiveID();
+
+            state.Active = true;
+            state.Cursor = caret;
+            state.Anchor = caret;
+            state.CaretTime = ImGui.GetTime();
+            state.ScrolledCaret = -1;
+            state.Undo.Clear();
+            state.Redo.Clear();
+            state.Undo.Add((previous, Math.Min(caret, previous.Length), Math.Min(caret, previous.Length)));
+        }
+
+        state.PlainPrevious = value;
+
+        return true;
+    }
+
+    /// <summary>Where an edit ended: the end of what differs between the two texts.</summary>
+    private static int EditEnd(string previous, string current)
+    {
+        var prefix = 0;
+
+        while (prefix < previous.Length && prefix < current.Length && previous[prefix] == current[prefix])
+            prefix++;
+
+        var suffix = 0;
+
+        while (suffix < previous.Length - prefix && suffix < current.Length - prefix &&
+               previous[previous.Length - 1 - suffix] == current[current.Length - 1 - suffix])
+            suffix++;
+
+        return current.Length - suffix;
     }
 
     #endregion
@@ -264,6 +376,25 @@ public static class RtlTextInput
         }
     }
 
+    /// <summary>The layout of the box's text, rebuilt only when the text, width or font size changes.</summary>
+    private static Layout GetLayout(State state, float width)
+    {
+        var fontSize = ImGui.GetFontSize();
+
+        if (state.Layout != null && state.LayoutWidth == width && state.LayoutFontSize == fontSize &&
+            string.Equals(state.LayoutText, state.Text, StringComparison.Ordinal))
+        {
+            return state.Layout;
+        }
+
+        state.Layout = BuildLayout(state.Text, width);
+        state.LayoutText = state.Text;
+        state.LayoutWidth = width;
+        state.LayoutFontSize = fontSize;
+
+        return state.Layout;
+    }
+
     private static Layout BuildLayout(string text, float width)
     {
         var layout = new Layout
@@ -308,7 +439,7 @@ public static class RtlTextInput
     /// <summary>
     /// Split one logical line into the rows it needs, and return the top of the next line.
     /// A right-to-left line starts at the right, so its rows are cut from the end of the visual
-    /// string: reading top to bottom is reading the text.
+    /// string: reading top to bottom is reading the text. Surrogate pairs are never split.
     /// </summary>
     private static float WrapLine(Layout layout, LineInfo line, float width, float top)
     {
@@ -327,7 +458,7 @@ public static class RtlTextInput
 
                 while (end < visual.Length)
                 {
-                    var charWidth = CharWidth(visual[end]);
+                    var charWidth = WidthAt(visual, end);
 
                     if (end > start && rowWidth + charWidth > width)
                         break;
@@ -337,14 +468,14 @@ public static class RtlTextInput
                     if (visual[end] == ' ')
                         lastSpace = end;
 
-                    end++;
+                    end += UnitForward(visual, end);
                 }
 
                 if (end < visual.Length && lastSpace >= start)
                     end = lastSpace + 1;
 
                 if (end <= start)
-                    end = start + 1;
+                    end = start + UnitForward(visual, start);
 
                 chunks.Add((start, end));
                 start = end;
@@ -362,13 +493,14 @@ public static class RtlTextInput
 
                 while (start > 0)
                 {
-                    var charWidth = CharWidth(visual[start - 1]);
+                    var unit = UnitBackward(visual, start);
+                    var charWidth = WidthAt(visual, start - unit);
 
                     if (start < end && rowWidth + charWidth > width)
                         break;
 
                     rowWidth += charWidth;
-                    start--;
+                    start -= unit;
 
                     if (visual[start] == ' ')
                         lastSpace = start;
@@ -378,7 +510,7 @@ public static class RtlTextInput
                     start = lastSpace;
 
                 if (start >= end)
-                    start = end - 1;
+                    start = end - UnitBackward(visual, end);
 
                 chunks.Add((start, end));
                 end = start;
@@ -397,7 +529,7 @@ public static class RtlTextInput
 
             for (int v = start; v < end; v++)
             {
-                rowWidth += CharWidth(visual[v]);
+                rowWidth += WidthAt(visual, v);
             }
 
             layout.Rows.Add(new Row
@@ -415,10 +547,49 @@ public static class RtlTextInput
         return top;
     }
 
-    private static readonly Dictionary<char, float> WidthCache = new();
+    private static bool IsPairStart(string s, int i)
+    {
+        return i + 1 < s.Length && char.IsHighSurrogate(s[i]) && char.IsLowSurrogate(s[i + 1]);
+    }
+
+    private static bool IsInsidePair(string s, int i)
+    {
+        return i > 0 && i < s.Length && char.IsLowSurrogate(s[i]) && char.IsHighSurrogate(s[i - 1]);
+    }
+
+    /// <summary>The length of the character that starts at <paramref name="i"/>.</summary>
+    private static int UnitForward(string s, int i)
+    {
+        return IsPairStart(s, i) ? 2 : 1;
+    }
+
+    /// <summary>The length of the character that ends just before <paramref name="i"/>.</summary>
+    private static int UnitBackward(string s, int i)
+    {
+        return i >= 2 && IsPairStart(s, i - 2) ? 2 : 1;
+    }
+
+    private static readonly Dictionary<int, float> WidthCache = new();
     private static float _widthFontSize = -1f;
 
-    private static float CharWidth(char c)
+    /// <summary>
+    /// The width of the character at <paramref name="i"/>. A surrogate pair is measured as one
+    /// character: its first half carries the width and its second half is zero.
+    /// </summary>
+    private static float WidthAt(string s, int i)
+    {
+        var c = s[i];
+
+        if (IsPairStart(s, i))
+            return CodepointWidth(char.ConvertToUtf32(c, s[i + 1]));
+
+        if (IsInsidePair(s, i))
+            return 0f;
+
+        return CodepointWidth(c);
+    }
+
+    private static float CodepointWidth(int codepoint)
     {
         var size = ImGui.GetFontSize();
 
@@ -428,11 +599,21 @@ public static class RtlTextInput
             _widthFontSize = size;
         }
 
-        if (WidthCache.TryGetValue(c, out var width))
+        if (WidthCache.TryGetValue(codepoint, out var width))
             return width;
 
-        width = c == '\r' ? 0f : ImGui.CalcTextSize(c.ToString()).X;
-        WidthCache[c] = width;
+        if (codepoint == '\r')
+        {
+            width = 0f;
+        }
+        else
+        {
+            // A lone surrogate has no codepoint of its own: ImGui draws it as the replacement character
+            var shown = codepoint is >= 0xD800 and <= 0xDFFF ? "�" : char.ConvertFromUtf32(codepoint);
+            width = ImGui.CalcTextSize(shown).X;
+        }
+
+        WidthCache[codepoint] = width;
 
         return width;
     }
@@ -443,7 +624,7 @@ public static class RtlTextInput
 
         for (int v = from; v < to && v < line.Visual.Length; v++)
         {
-            width += CharWidth(line.Visual[v]);
+            width += WidthAt(line.Visual, v);
         }
 
         return width;
@@ -464,7 +645,7 @@ public static class RtlTextInput
     {
         var width = Math.Max(40f, ImGui.GetContentRegionAvail().X);
         var viewHeight = Math.Max(1f, ImGui.GetContentRegionAvail().Y);
-        var layout = BuildLayout(state.Text, width);
+        var layout = GetLayout(state, width);
 
         var caret = Math.Clamp(state.Cursor, 0, state.Text.Length);
         var lineIndex = layout.LineAt(caret);
@@ -474,23 +655,34 @@ public static class RtlTextInput
         var caretRow = layout.RowForVisual(line, caretVisual);
         var caretX = CaretX(layout, caretRow, caretVisual);
 
-        // Keep the caret in view
-        var scrollY = ImGui.GetScrollY();
-        var caretTop = caretRow.Top;
-        var caretBottom = caretTop + layout.LineHeight;
+        // Keep the caret in view when it moves, but leave the mouse wheel free otherwise
+        if (state.Active && state.ScrolledCaret != caret)
+        {
+            var scrollY = ImGui.GetScrollY();
+            var caretTop = caretRow.Top;
+            var caretBottom = caretTop + layout.LineHeight;
 
-        if (caretTop < scrollY)
-            ImGui.SetScrollY(caretTop);
-        else if (caretBottom > scrollY + viewHeight - 4f)
-            ImGui.SetScrollY(caretBottom - viewHeight + 8f);
+            if (caretTop < scrollY)
+                ImGui.SetScrollY(caretTop);
+            else if (caretBottom > scrollY + viewHeight - 4f)
+                ImGui.SetScrollY(caretBottom - viewHeight + 8f);
 
-        // Reserve the content so the scrollbar appears
-        var contentHeight = layout.Rows[^1].Top + layout.LineHeight;
-        ImGui.Dummy(new Vector2(1f, contentHeight + 4f));
+            state.ScrolledCaret = caret;
+        }
+
+        // An item over the whole text: it reserves the content (so the scrollbar appears) and takes
+        // the mouse, so a drag selects text instead of moving the window (a popup, say).
+        var contentHeight = layout.Rows[^1].Top + layout.LineHeight + 4f;
+
+        ImGui.PushItemFlag(ImGuiItemFlags.NoNav, true);
+        ImGui.InvisibleButton("##textArea", new Vector2(width, Math.Max(contentHeight, viewHeight)));
+        ImGui.PopItemFlag();
+
+        var pressed = ImGui.IsItemActivated();
+        var held = ImGui.IsItemActive();
+        var origin = ImGui.GetItemRectMin();
 
         var draw = ImGui.GetWindowDrawList();
-        var pad = ImGui.GetStyle().WindowPadding;
-        var origin = ImGui.GetWindowPos() + new Vector2(pad.X, pad.Y - ImGui.GetScrollY());
         var textColor = ImGui.GetColorU32(ImGuiCol.Text);
         var selectColor = ImGui.GetColorU32(ImGuiCol.TextSelectedBg);
 
@@ -519,7 +711,7 @@ public static class RtlTextInput
             draw.AddRectFilled(new Vector2(x, y), new Vector2(x + 1f, y + layout.LineHeight), textColor);
         }
 
-        HandleInput(state, layout, origin);
+        HandleInput(state, layout, origin, pressed, held, viewHeight);
     }
 
     private static void DrawSelection(ImDrawListPtr draw, Row row, int selStart, int selEnd, float baseX,
@@ -560,47 +752,46 @@ public static class RtlTextInput
 
     #region Input
 
-    private static void HandleInput(State state, Layout layout, Vector2 origin)
+    private static void HandleInput(State state, Layout layout, Vector2 origin, bool pressed, bool held,
+        float viewHeight)
     {
         var io = ImGui.GetIO();
         var mouse = ImGui.GetMousePos();
-        var clicked = ImGui.IsMouseClicked(ImGuiMouseButton.Left);
+        var shift = io.KeyShift;
 
-        if (clicked)
+        if (pressed)
         {
-            if (state.Hovered)
-            {
-                if (!state.Active)
-                    Activate(state);
+            var wasActive = state.Active;
 
-                state.Cursor = HitTest(layout, origin, mouse);
-                state.Anchor = state.Cursor;
-                state.Dragging = true;
-                state.CaretTime = ImGui.GetTime();
-            }
-            else if (state.Active)
-            {
-                Deactivate(state);
-                return;
-            }
-        }
+            if (!state.Active)
+                Activate(state);
 
-        if (state.Dragging)
-        {
-            if (ImGui.IsMouseDown(ImGuiMouseButton.Left))
-            {
-                var position = HitTest(layout, origin, mouse);
+            var position = HitTest(layout, origin, mouse);
 
-                if (position != state.Cursor)
-                {
-                    state.Cursor = position;
-                    state.CaretTime = ImGui.GetTime();
-                }
+            state.WordSelect = ImGui.IsMouseDoubleClicked(ImGuiMouseButton.Left);
+
+            if (state.WordSelect)
+            {
+                SelectWord(state, position);
             }
             else
             {
-                state.Dragging = false;
+                // Shift+click extends the selection of a box already in use
+                SetCursor(state, position, shift && wasActive);
             }
+        }
+        else if (held && state.Active && !state.WordSelect)
+        {
+            var position = HitTest(layout, origin, mouse);
+
+            if (position != state.Cursor)
+                SetCursor(state, position, true);
+        }
+        else if (state.Active && ImGui.IsMouseClicked(ImGuiMouseButton.Left) && !state.Hovered)
+        {
+            // A click anywhere else leaves the box (a click on its own scrollbar doesn't)
+            Deactivate(state);
+            return;
         }
 
         if (!state.Active)
@@ -623,36 +814,10 @@ public static class RtlTextInput
             return;
         }
 
-        var shift = io.KeyShift;
-
-        if (io.KeyCtrl)
+        // Ctrl without Alt: AltGr arrives as Ctrl+Alt, and it types characters (@, {, €, ...)
+        if (io.KeyCtrl && !io.KeyAlt)
         {
-            if (ImGui.IsKeyPressed(ImGuiKey.A))
-            {
-                state.Anchor = 0;
-                state.Cursor = state.Text.Length;
-            }
-            else if (ImGui.IsKeyPressed(ImGuiKey.C))
-            {
-                Copy(state, false);
-            }
-            else if (ImGui.IsKeyPressed(ImGuiKey.X))
-            {
-                Copy(state, true);
-            }
-            else if (ImGui.IsKeyPressed(ImGuiKey.V))
-            {
-                Paste(state);
-            }
-            else if (ImGui.IsKeyPressed(ImGuiKey.Z))
-            {
-                Undo(state);
-            }
-            else if (ImGui.IsKeyPressed(ImGuiKey.Y))
-            {
-                Redo(state);
-            }
-
+            HandleShortcuts(state, layout, shift);
             return;
         }
 
@@ -665,7 +830,13 @@ public static class RtlTextInput
 
             for (int i = 0; i < queue.Size; i++)
             {
-                typed.Append(char.ConvertFromUtf32((int)queue[i]));
+                var codepoint = (int)queue[i];
+
+                // A lone surrogate can't be converted on its own
+                if (codepoint is >= 0xD800 and <= 0xDFFF)
+                    typed.Append((char)codepoint);
+                else
+                    typed.Append(char.ConvertFromUtf32(codepoint));
             }
 
             queue.Clear();
@@ -686,7 +857,7 @@ public static class RtlTextInput
             DeleteForward(state);
         }
 
-        if (ImGui.IsKeyPressed(ImGuiKey.Enter, true))
+        if (ImGui.IsKeyPressed(ImGuiKey.Enter, true) || ImGui.IsKeyPressed(ImGuiKey.KeypadEnter, true))
         {
             Insert(state, "\n");
         }
@@ -711,6 +882,18 @@ public static class RtlTextInput
             MoveVertical(state, layout, 1, shift);
         }
 
+        var pageRows = Math.Max(1, (int)(viewHeight / Math.Max(1f, layout.LineHeight)) - 1);
+
+        if (ImGui.IsKeyPressed(ImGuiKey.PageUp, true))
+        {
+            MoveVertical(state, layout, -pageRows, shift);
+        }
+
+        if (ImGui.IsKeyPressed(ImGuiKey.PageDown, true))
+        {
+            MoveVertical(state, layout, pageRows, shift);
+        }
+
         if (ImGui.IsKeyPressed(ImGuiKey.Home))
         {
             var atLine = layout.Lines[layout.LineAt(state.Cursor)];
@@ -724,11 +907,84 @@ public static class RtlTextInput
         }
     }
 
+    private static void HandleShortcuts(State state, Layout layout, bool shift)
+    {
+        if (ImGui.IsKeyPressed(ImGuiKey.A))
+        {
+            state.Anchor = 0;
+            state.Cursor = state.Text.Length;
+        }
+        else if (ImGui.IsKeyPressed(ImGuiKey.C))
+        {
+            Copy(state, false);
+        }
+        else if (ImGui.IsKeyPressed(ImGuiKey.X))
+        {
+            Copy(state, true);
+        }
+        else if (ImGui.IsKeyPressed(ImGuiKey.V))
+        {
+            Paste(state);
+        }
+        else if (ImGui.IsKeyPressed(ImGuiKey.Z))
+        {
+            if (shift)
+                Redo(state);
+            else
+                Undo(state);
+        }
+        else if (ImGui.IsKeyPressed(ImGuiKey.Y))
+        {
+            Redo(state);
+        }
+
+        if (ImGui.IsKeyPressed(ImGuiKey.Backspace, true))
+        {
+            if (state.Cursor != state.Anchor)
+                DeleteBackward(state);
+            else
+                Replace(state, PreviousWordStart(state.Text, state.Cursor), state.Cursor, "");
+        }
+
+        if (ImGui.IsKeyPressed(ImGuiKey.Delete, true))
+        {
+            if (state.Cursor != state.Anchor)
+                DeleteForward(state);
+            else
+                Replace(state, state.Cursor, NextWordEnd(state.Text, state.Cursor), "");
+        }
+
+        if (ImGui.IsKeyPressed(ImGuiKey.LeftArrow, true))
+        {
+            MoveWord(state, layout, -1, shift);
+        }
+
+        if (ImGui.IsKeyPressed(ImGuiKey.RightArrow, true))
+        {
+            MoveWord(state, layout, 1, shift);
+        }
+
+        if (ImGui.IsKeyPressed(ImGuiKey.Home))
+        {
+            SetCursor(state, 0, shift);
+        }
+
+        if (ImGui.IsKeyPressed(ImGuiKey.End))
+        {
+            SetCursor(state, state.Text.Length, shift);
+        }
+    }
+
     private static void Activate(State state)
     {
         state.Active = true;
         state.Original = state.Text;
         state.CaretTime = ImGui.GetTime();
+        state.ScrolledCaret = -1;
+
+        // The undo steps belong to the text that was being edited, which may be another entry's
+        state.Undo.Clear();
+        state.Redo.Clear();
 
         // Drop characters typed while the box wasn't focused
         ImGui.GetIO().InputQueueCharacters.Clear();
@@ -737,7 +993,7 @@ public static class RtlTextInput
     private static void Deactivate(State state)
     {
         state.Active = false;
-        state.Dragging = false;
+        state.WordSelect = false;
         state.Deactivated = true;
     }
 
@@ -754,6 +1010,10 @@ public static class RtlTextInput
 
         for (int v = row.VisStart; v <= row.VisEnd; v++)
         {
+            // Not between the halves of a surrogate pair
+            if (v < row.VisEnd && IsInsidePair(row.Line.Visual, v))
+                continue;
+
             var position = WidthRange(row.Line, row.VisStart, v);
             var distance = MathF.Abs(position - x);
 
@@ -767,9 +1027,18 @@ public static class RtlTextInput
         return row.Line.Start + layout.LogicalIndexForVisual(row.Line, best);
     }
 
-    private static void SetCursor(State state, int position, bool extend)
+    /// <summary>
+    /// Moves the caret, keeping the selection anchor when <paramref name="extend"/> is set. A
+    /// position between the halves of a surrogate pair moves past the pair in the direction given.
+    /// </summary>
+    private static void SetCursor(State state, int position, bool extend, int direction = -1)
     {
-        state.Cursor = Math.Clamp(position, 0, state.Text.Length);
+        position = Math.Clamp(position, 0, state.Text.Length);
+
+        if (IsInsidePair(state.Text, position))
+            position += direction > 0 ? 1 : -1;
+
+        state.Cursor = position;
 
         if (!extend)
             state.Anchor = state.Cursor;
@@ -786,10 +1055,25 @@ public static class RtlTextInput
 
         var target = Math.Clamp(visual + direction, 0, line.Visual.Length);
 
-        SetCursor(state, line.Start + layout.LogicalIndexForVisual(line, target), extend);
+        SetCursor(state, line.Start + layout.LogicalIndexForVisual(line, target), extend, direction);
     }
 
-    private static void MoveVertical(State state, Layout layout, int direction, bool extend)
+    /// <summary>
+    /// Ctrl+Left/Right: to the next word in the direction pressed. On a right-to-left line the
+    /// text runs leftwards, so Left goes forward in the text.
+    /// </summary>
+    private static void MoveWord(State state, Layout layout, int direction, bool extend)
+    {
+        var index = Math.Clamp(state.Cursor, 0, state.Text.Length);
+        var line = layout.Lines[layout.LineAt(index)];
+        var forward = (direction > 0) != line.Rtl;
+
+        var target = forward ? NextWordEnd(state.Text, index) : PreviousWordStart(state.Text, index);
+
+        SetCursor(state, target, extend, forward ? 1 : -1);
+    }
+
+    private static void MoveVertical(State state, Layout layout, int rows, bool extend)
     {
         var index = Math.Clamp(state.Cursor, 0, state.Text.Length);
         var lineIndex = layout.LineAt(index);
@@ -797,7 +1081,7 @@ public static class RtlTextInput
         var visual = layout.VisualIndexForLogical(line, index - line.Start);
         var row = layout.RowForVisual(line, visual);
         var rowIndex = layout.Rows.IndexOf(row);
-        var target = layout.Rows[Math.Clamp(rowIndex + direction, 0, layout.Rows.Count - 1)];
+        var target = layout.Rows[Math.Clamp(rowIndex + rows, 0, layout.Rows.Count - 1)];
 
         var x = CaretX(layout, row, visual);
         var best = target.VisStart;
@@ -815,6 +1099,60 @@ public static class RtlTextInput
         }
 
         SetCursor(state, target.Line.Start + layout.LogicalIndexForVisual(target.Line, best), extend);
+    }
+
+    /// <summary>Double-click: select the word under the mouse.</summary>
+    private static void SelectWord(State state, int position)
+    {
+        var text = state.Text;
+        var start = Math.Clamp(position, 0, text.Length);
+        var end = start;
+
+        while (start > 0 && IsWordChar(text[start - 1]))
+            start--;
+
+        while (end < text.Length && IsWordChar(text[end]))
+            end++;
+
+        state.Anchor = start;
+        state.Cursor = end;
+        state.CaretTime = ImGui.GetTime();
+    }
+
+    /// <summary>
+    /// Letters, digits and the marks and joiners inside Arabic-script words, so a word with
+    /// harakat or a ZWNJ is still one word.
+    /// </summary>
+    private static bool IsWordChar(char c)
+    {
+        if (char.IsLetterOrDigit(c) || c == '_' || c == '‌' || c == '‍' || char.IsSurrogate(c))
+            return true;
+
+        var category = char.GetUnicodeCategory(c);
+
+        return category is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark;
+    }
+
+    private static int NextWordEnd(string text, int index)
+    {
+        while (index < text.Length && !IsWordChar(text[index]))
+            index++;
+
+        while (index < text.Length && IsWordChar(text[index]))
+            index++;
+
+        return index;
+    }
+
+    private static int PreviousWordStart(string text, int index)
+    {
+        while (index > 0 && !IsWordChar(text[index - 1]))
+            index--;
+
+        while (index > 0 && IsWordChar(text[index - 1]))
+            index--;
+
+        return index;
     }
 
     #endregion
@@ -872,6 +1210,9 @@ public static class RtlTextInput
     {
         start = Math.Clamp(start, 0, state.Text.Length);
         end = Math.Clamp(end, start, state.Text.Length);
+
+        if (start == end && insert.Length == 0)
+            return;
 
         PushUndo(state);
 

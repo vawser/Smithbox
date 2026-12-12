@@ -424,6 +424,15 @@ public static class TextShaper
         {
             for (int i = start + length - 1; i >= start; i--)
             {
+                // A surrogate pair (an emoji, say) stays in its own order, or it would no longer draw
+                if (i > start && char.IsLowSurrogate(chars[i]) && char.IsHighSurrogate(chars[i - 1]))
+                {
+                    outChars[position] = chars[i - 1];
+                    outSources[position] = sources[i - 1];
+                    position++;
+                    i--;
+                }
+
                 outChars[position] = chars[i];
                 outSources[position] = sources[i];
                 position++;
