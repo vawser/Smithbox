@@ -823,23 +823,18 @@ public static class MapEditorActionHelper
 
         if (map.GetObjectByName(newName) is not null)
         {
-            try
+            // A postfix that isn't a number (or none) counts from 0: int.Parse used to throw here and the copy kept the
+            // duplicate name, which breaks references made by name
+            int.TryParse(postfixId, out var postId);
+
+            int count = postId;
+            do
             {
-                var postId = int.Parse(postfixId);
+                newName = $"{baseName}_{PadID(count)}";
 
-                int count = postId;
-                do
-                {
-                    newName = $"{baseName}_{PadID(count)}";
-
-                    count += 1;
-                }
-                while (map.GetObjectByName(newName) is not null || entities.Any(ent => ent.Name == newName));
+                count += 1;
             }
-            catch
-            {
-
-            }
+            while (map.GetObjectByName(newName) is not null || entities.Any(ent => ent.Name == newName));
         }
 
         if (target.WrappedObject is not BTL.Light)

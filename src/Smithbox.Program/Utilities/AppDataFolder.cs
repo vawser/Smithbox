@@ -68,6 +68,7 @@ public static class AppDataFolder
             }
             catch (Exception)
             {
+                // No logger yet; a folder that can't be made shows up when it is first written to
             }
         }
 

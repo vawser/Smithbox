@@ -506,6 +506,7 @@ public class GparamLiveReloader
             }
             catch (Exception)
             {
+                // A GPARAM that can't be read is skipped; the other bank (project or vanilla) is still tried
             }
 
             if (gparam != null)

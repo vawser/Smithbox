@@ -84,6 +84,7 @@ public class AOBScanner
                     }
                     catch
                     {
+                        // A region that can't be read is skipped; the scan goes on with the next one
                     }
                 }
             }
@@ -112,6 +113,7 @@ public class AOBScanner
         }
         catch
         {
+            // Memory that can't be read: null is returned below
         }
         return (byte[])null;
     }

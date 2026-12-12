@@ -209,7 +209,7 @@ internal class Prefab<T> : Prefab
 
             var options = new JsonSerializerOptions { WriteIndented = true };
             string json = JsonSerializer.Serialize(this, options);
-            File.WriteAllText(path, json);
+            StudioCore.Application.ConfigFiles.Write(path, json);
             return true;
         }
         catch (Exception e)

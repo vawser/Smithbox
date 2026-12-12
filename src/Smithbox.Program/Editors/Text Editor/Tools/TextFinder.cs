@@ -225,7 +225,10 @@ public static class TextFinder
                                     results.Add(result);
                                 }
                             }
-                            catch { }
+                            catch
+                            {
+                                // A search too large for an ID matches no ID; the text match above still applies
+                            }
                         }
                     }
                 }

@@ -660,7 +660,7 @@ public class ParamModifiedFilter
             }
 
             var json = JsonSerializer.Serialize(Store, ModifiedFilterSerializationContext.Default.ModifiedFilterStore);
-            File.WriteAllText(FilterPath, json);
+            StudioCore.Application.ConfigFiles.Write(FilterPath, json);
         }
         catch (Exception e)
         {

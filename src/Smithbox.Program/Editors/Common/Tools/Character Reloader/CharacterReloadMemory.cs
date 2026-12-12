@@ -137,6 +137,7 @@ public static class CharacterReloadMemory
                 }
                 catch
                 {
+                    // Closing on shutdown: nothing to do if the handle is already gone
                 }
             }
 

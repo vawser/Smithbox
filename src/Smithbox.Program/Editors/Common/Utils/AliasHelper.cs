@@ -504,7 +504,10 @@ public static class AliasHelper
                 }
             }
         }
-        catch { }
+        catch
+        {
+            // No alias: the ID is shown without a name
+        }
 
         return aliasName;
     }
@@ -527,7 +530,10 @@ public static class AliasHelper
                 aliasName = $"{row.Name}";
             }
         }
-        catch { }
+        catch
+        {
+            // No alias: the ID is shown without a name
+        }
 
         return aliasName;
     }
@@ -581,7 +587,10 @@ public static class AliasHelper
                 }
             }
         }
-        catch { }
+        catch
+        {
+            // No alias: the ID is shown without a name
+        }
 
         return aliasName;
     }

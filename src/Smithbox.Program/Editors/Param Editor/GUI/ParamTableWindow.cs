@@ -1604,7 +1604,7 @@ public class ParamTableWindow
             };
             var json = JsonSerializer.Serialize(group, typeof(TableGroupParamEntry), options);
 
-            File.WriteAllText(filePath, json);
+            StudioCore.Application.ConfigFiles.Write(filePath, json);
         }
     }
 }

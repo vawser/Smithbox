@@ -307,7 +307,7 @@ public static class AnimationWorkStore
             }).ToList()
         };
 
-        File.WriteAllText(Path.Join(folder, name + KeysSuffix), JsonSerializer.Serialize(keys, JsonOptions));
+        StudioCore.Application.ConfigFiles.Write(Path.Join(folder, name + KeysSuffix), JsonSerializer.Serialize(keys, JsonOptions));
     }
 
     private static string BoneName(EditableClip clip, HavokSkeletonData skeleton, int track)
@@ -385,7 +385,7 @@ public static class AnimationWorkStore
             Deleted = deleted.ToList()
         };
 
-        File.WriteAllText(Path.Join(folder, ManifestName), JsonSerializer.Serialize(manifest, JsonOptions));
+        StudioCore.Application.ConfigFiles.Write(Path.Join(folder, ManifestName), JsonSerializer.Serialize(manifest, JsonOptions));
     }
 
     // ---- helpers

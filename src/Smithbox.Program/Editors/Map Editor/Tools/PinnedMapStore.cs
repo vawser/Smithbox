@@ -108,7 +108,7 @@ public class PinnedMapStore
             var data = new PinnedMapList { Maps = Maps.OrderBy(e => e, StringComparer.Ordinal).ToList() };
             var text = JsonSerializer.Serialize(data, MapEditorJsonSerializerContext.Default.PinnedMapList);
 
-            File.WriteAllText(path, text);
+            StudioCore.Application.ConfigFiles.Write(path, text);
         }
         catch (Exception e)
         {

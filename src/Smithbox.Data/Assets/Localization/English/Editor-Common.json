@@ -309,6 +309,18 @@
       "Text": "\"{0}\" can't be used as a file name. Remove characters such as \\ / : * ? < > | and try again."
     },
     {
+      "Key": "DEV_Tool_Failed",
+      "Text": "Developer tool: {0} failed: {1}"
+    },
+    {
+      "Key": "EDITOR_List_Value_Not_Applied",
+      "Text": "A value picked from a list couldn't be applied. Its type may not match the field's type."
+    },
+    {
+      "Key": "EDITOR_Field_Input_Failed",
+      "Text": "A field's value couldn't be shown or edited. Its type may not match the field's definition."
+    },
+    {
       "Key": "EDITOR_Fault_Log_Recovered",
       "Text": "The {0} hit an error and recovered without closing. The action that caused it may not have finished. Crash log: {1}"
     },

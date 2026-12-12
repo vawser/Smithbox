@@ -169,6 +169,7 @@ public sealed class ModelSidecarIndex
         }
         catch
         {
+            // Not a BND4: tried as a BND3 next
         }
 
         try
@@ -178,6 +179,7 @@ public sealed class ModelSidecarIndex
         }
         catch
         {
+            // Not a binder either: no names (returned below)
         }
 
         return new List<string>();

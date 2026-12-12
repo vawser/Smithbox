@@ -142,9 +142,9 @@ public static class ParamDefHelper
                 var outputPath = Path.Join(outputDir, $"{filename}.xml");
                 File.WriteAllText(outputPath, fileText.ToString());
             }
-            catch(Exception)
+            catch (Exception e)
             {
-
+                Smithbox.LogError(typeof(ParamDefHelper), LOC.Get("DEV_Tool_Failed", "Paramdef export", e.Message), e);
             }
         }
     }

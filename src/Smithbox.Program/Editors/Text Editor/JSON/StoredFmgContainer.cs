@@ -36,7 +36,7 @@ public static class StoredFmgJson
     public static string Write(string path, StoredFmgContainer container)
     {
         var json = Serialize(container);
-        File.WriteAllText(path, json, new UTF8Encoding(false));
+        StudioCore.Application.ConfigFiles.Write(path, json); // UTF-8 without a BOM, as before
         return json;
     }
 }

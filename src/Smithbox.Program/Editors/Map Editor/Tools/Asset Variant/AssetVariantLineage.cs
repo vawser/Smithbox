@@ -93,7 +93,7 @@ public static class AssetVariantLineage
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
-            System.IO.File.WriteAllText(path, JsonSerializer.Serialize(Load(project), new JsonSerializerOptions { WriteIndented = true }));
+            StudioCore.Application.ConfigFiles.Write(path, JsonSerializer.Serialize(Load(project), new JsonSerializerOptions { WriteIndented = true }));
         }
         catch (Exception e)
         {

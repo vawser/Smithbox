@@ -88,6 +88,7 @@ public class ScaleformReloader
             }
             catch
             {
+                // The process's module can't be read (no access): its version is left unknown
             }
 
             var match = offsets.FirstOrDefault(o => o.ExeName.Equals(exe, StringComparison.OrdinalIgnoreCase) && o.ExeVersion == version);

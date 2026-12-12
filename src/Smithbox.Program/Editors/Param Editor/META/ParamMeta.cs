@@ -133,6 +133,7 @@ public class ParamMeta
             }
             catch
             {
+                // Building a blank document doesn't fail in practice; without it this meta just isn't saved
             }
         }
         // Filled

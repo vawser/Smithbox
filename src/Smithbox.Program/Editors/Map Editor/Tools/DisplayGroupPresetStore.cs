@@ -101,7 +101,7 @@ public class DisplayGroupPresetStore
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             var text = JsonSerializer.Serialize(Data, MapEditorJsonSerializerContext.Default.DisplayGroupPresetList);
-            File.WriteAllText(path, text);
+            StudioCore.Application.ConfigFiles.Write(path, text);
         }
         catch (Exception e)
         {

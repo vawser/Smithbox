@@ -62,7 +62,7 @@ public class FxFavorites
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(Ids.OrderBy(i => i).ToList()));
+            StudioCore.Application.ConfigFiles.Write(FilePath, JsonSerializer.Serialize(Ids.OrderBy(i => i).ToList()));
         }
         catch (Exception e)
         {

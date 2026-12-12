@@ -637,7 +637,10 @@ public static class RowNameHelper
 
                         mapping.Add(realID, name);
                     }
-                    catch { }
+                    catch
+                    {
+                        // A line whose ID isn't a number, or repeats one already read, is skipped
+                    }
                 }
             }
 

@@ -69,7 +69,7 @@ public class MovieConfiguration
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(new FileData { Placeholders = Placeholders }, Json));
+            StudioCore.Application.ConfigFiles.Write(FilePath, JsonSerializer.Serialize(new FileData { Placeholders = Placeholders }, Json));
         }
         catch (Exception e)
         {

@@ -135,8 +135,10 @@ public static class ProjectEnumHelper
                     }
                 }
             }
-            catch
+            catch (Exception e)
             {
+                // Usually a list value that doesn't fit the field's type (bad metadata): said once, rather than the pick doing nothing
+                EditorFaults.LogOnce(typeof(ProjectEnumHelper), LOC.Get("EDITOR_List_Value_Not_Applied"), e);
             }
         }
 

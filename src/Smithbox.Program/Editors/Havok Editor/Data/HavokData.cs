@@ -196,7 +196,7 @@ public class HavokData : IDisposable
 
                 var jsonString = JsonSerializer.Serialize(fileEntry, typeof(HavokAliasFileEntry), options);
 
-                File.WriteAllText(targetFile, jsonString);
+                StudioCore.Application.ConfigFiles.Write(targetFile, jsonString);
             }
         }
     }

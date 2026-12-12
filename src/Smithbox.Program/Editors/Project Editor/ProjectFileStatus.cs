@@ -281,6 +281,7 @@ public sealed class ProjectFileStatus : IDisposable
         }
         catch
         {
+            // Shutting down: the worker was cancelled, and one that doesn't stop in time is left to end on its own
         }
 
         Queue.Dispose();

@@ -145,7 +145,7 @@ public class FxExternalReferences
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(CachePath));
-            File.WriteAllText(CachePath, JsonSerializer.Serialize(finished));
+            StudioCore.Application.ConfigFiles.Write(CachePath, JsonSerializer.Serialize(finished));
         }
         catch (Exception e)
         {

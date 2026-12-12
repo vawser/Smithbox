@@ -126,6 +126,21 @@ public static class EditorFaults
         }
     }
 
+    // Errors already reported by LogOnce
+    private static readonly HashSet<string> LoggedOnce = new();
+
+    /// <summary>
+    ///     Logs an error caught inside per-frame drawing once per session, so a catch in a list drawn every frame
+    ///     says what went wrong without filling the log. Call on the main thread.
+    /// </summary>
+    public static void LogOnce(Type owner, string message, Exception exception)
+    {
+        var key = $"{owner?.FullName}|{exception?.GetType().FullName}|{exception?.Message}|{exception?.TargetSite}";
+
+        if (LoggedOnce.Add(key))
+            Smithbox.LogError(owner ?? typeof(EditorFaults), message, exception);
+    }
+
     /// <summary>Lets the editor draw again. If the error happens again, it is stopped again.</summary>
     public static void Clear(EditorScreen screen)
     {

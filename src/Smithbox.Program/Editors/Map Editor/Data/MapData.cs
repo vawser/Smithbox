@@ -509,7 +509,7 @@ public class MapData : IDisposable
 
                 var jsonString = JsonSerializer.Serialize(mapEntry, typeof(MapObjectNameMapEntry), options);
 
-                File.WriteAllText(targetFile, jsonString);
+                StudioCore.Application.ConfigFiles.Write(targetFile, jsonString);
             }
         }
     }

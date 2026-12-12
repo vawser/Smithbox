@@ -74,7 +74,7 @@ public class FileBookmarks
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
-            File.WriteAllLines(FilePath, Paths);
+            StudioCore.Application.ConfigFiles.WriteLines(FilePath, Paths);
         }
         catch (Exception e)
         {

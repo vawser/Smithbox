@@ -500,7 +500,10 @@ public class FileUnpackerTool
             foreach (var folder in folders)
             {
                 try { Directory.CreateDirectory(folder); }
-                catch { }
+                catch
+                {
+                    // A folder that can't be made fails its files, which are reported
+                }
             }
 
             // Archive order: each .bdt is read front to back instead of seeking around it at random.
@@ -701,7 +704,10 @@ public class FileUnpackerTool
             {
                 // We created this file a moment ago, so removing it never touches anything that was already there
                 try { File.Delete(item.AbsPath); }
-                catch { }
+                catch
+                {
+                    // Best effort: the error that ended the write is the one reported
+                }
             }
         }
     }

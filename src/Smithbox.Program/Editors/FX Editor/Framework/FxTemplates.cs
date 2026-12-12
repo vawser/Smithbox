@@ -75,7 +75,7 @@ public class FxTemplates
 
             Directory.CreateDirectory(Folder);
             var path = Path.Join(Folder, $"{clean}.fxr");
-            File.WriteAllBytes(path, fxr.Write());
+            StudioCore.Application.ConfigFiles.WriteBytes(path, fxr.Write());
             Refresh();
             if (!quiet)
                 Smithbox.Log(this, LOC.Get("FX_Template_Saved", clean, path));

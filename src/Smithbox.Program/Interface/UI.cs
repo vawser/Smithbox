@@ -311,14 +311,14 @@ public class UI
             {
                 var json = JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.UI);
 
-                File.WriteAllText(file, json);
+                StudioCore.Application.ConfigFiles.Write(file, json);
             }
         }
         else if (name != "" && FilePathUtils.IsValidFileName(name))
         {
             var json = JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.UI);
 
-            File.WriteAllText(file, json);
+            StudioCore.Application.ConfigFiles.Write(file, json);
         }
         else
         {

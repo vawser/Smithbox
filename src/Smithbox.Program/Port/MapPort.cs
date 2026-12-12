@@ -299,7 +299,7 @@ public abstract class MapPort
         {
             Log.Line();
             Log.Line($"{Log.Failures} failed checks, {Log.Warnings} warnings");
-            File.WriteAllLines(ReportPath, Log.Snapshot());
+            StudioCore.Application.ConfigFiles.WriteLines(ReportPath, Log.Snapshot());
         }
         catch (Exception e)
         {
@@ -314,7 +314,7 @@ public abstract class MapPort
             if (Manifest != null && ManifestPath != null)
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(ManifestPath));
-                File.WriteAllText(ManifestPath, JsonSerializer.Serialize(Manifest, PortJsonContext.Default.PortManifest));
+                StudioCore.Application.ConfigFiles.Write(ManifestPath, JsonSerializer.Serialize(Manifest, PortJsonContext.Default.PortManifest));
             }
 
             if (Request?.Output != null && Directory.Exists(Request.Output.ProjectPath))
@@ -324,7 +324,7 @@ public abstract class MapPort
                 ReportPath = Path.Combine(folder, $"{Request.Pair.Id} {Request.SourceMap} to {Request.TargetMap} {DateTime.Now:yyyy-MM-dd HH-mm}.txt");
                 Log.Line();
                 Log.Line($"{Log.Failures} failed checks, {Log.Warnings} warnings");
-                File.WriteAllLines(ReportPath, Log.Snapshot());
+                StudioCore.Application.ConfigFiles.WriteLines(ReportPath, Log.Snapshot());
             }
         }
         catch (Exception e)

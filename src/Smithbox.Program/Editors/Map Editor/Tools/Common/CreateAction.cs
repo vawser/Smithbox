@@ -757,7 +757,10 @@ public partial class CreateAction
         {
             probe = Activator.CreateInstance(msbclass) as IMsb;
         }
-        catch { }
+        catch
+        {
+            // No probe MSB: everything is offered, as below
+        }
 
         // Without a probe MSB nothing can be checked, so everything is offered as before
         if (probe == null)
@@ -779,7 +782,10 @@ public partial class CreateAction
                     result.Add((type.Name, type));
                 }
             }
-            catch { }
+            catch
+            {
+                // This type can't be added to the probe MSB, so it isn't offered
+            }
         }
 
         return result;

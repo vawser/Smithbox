@@ -497,7 +497,7 @@ public class MapListFilterTool
 
             var jsonString = JsonSerializer.Serialize(stub, (System.Text.Json.Serialization.Metadata.JsonTypeInfo<MapListFilterCollection>)MapEditorJsonSerializerContext.Default.MapListFilterCollection);
 
-            File.WriteAllText(filterFile, jsonString);
+            StudioCore.Application.ConfigFiles.Write(filterFile, jsonString);
 
             QuickFilterCollection = stub;
         }
@@ -515,7 +515,7 @@ public class MapListFilterTool
 
         var jsonString = JsonSerializer.Serialize(QuickFilterCollection, MapEditorJsonSerializerContext.Default.MapListFilterCollection);
 
-        File.WriteAllText(filterFile, jsonString);
+        StudioCore.Application.ConfigFiles.Write(filterFile, jsonString);
     }
 }
 

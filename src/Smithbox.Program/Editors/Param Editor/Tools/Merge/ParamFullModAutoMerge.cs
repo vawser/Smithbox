@@ -689,7 +689,7 @@ public sealed class ParamFullModAutoMerge
                 if (!string.IsNullOrWhiteSpace(directory))
                     Directory.CreateDirectory(directory);
 
-                File.WriteAllBytes(outputPath, merged);
+                StudioCore.Application.ConfigFiles.WriteBytes(outputPath, merged);
             }
 
             return true;
@@ -841,7 +841,7 @@ public sealed class ParamFullModAutoMerge
                 if (!string.IsNullOrWhiteSpace(directory))
                     Directory.CreateDirectory(directory);
 
-                File.WriteAllBytes(outputPath, merged);
+                StudioCore.Application.ConfigFiles.WriteBytes(outputPath, merged);
             }
 
             return true;
@@ -925,7 +925,7 @@ public sealed class ParamFullModAutoMerge
                 if (!string.IsNullOrWhiteSpace(directory))
                     Directory.CreateDirectory(directory);
 
-                File.WriteAllBytes(outputPath, merged);
+                StudioCore.Application.ConfigFiles.WriteBytes(outputPath, merged);
             }
 
             return true;
@@ -2144,7 +2144,7 @@ public sealed class ParamFullModAutoMerge
             }
         }
 
-        File.WriteAllText(path, builder.ToString());
+        StudioCore.Application.ConfigFiles.Write(path, builder.ToString());
     }
 
     private sealed class BinderDocument : IDisposable

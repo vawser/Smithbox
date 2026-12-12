@@ -1428,7 +1428,7 @@ public class ParamWeaponGenerator
                 Directory.CreateDirectory(dir);
 
             var json = JsonSerializer.Serialize(Store, WeaponGeneratorSerializationContext.Default.WeaponGeneratorStore);
-            File.WriteAllText(StorePath, json);
+            StudioCore.Application.ConfigFiles.Write(StorePath, json);
         }
         catch (Exception e)
         {

@@ -104,7 +104,7 @@ public static class ModEngineHandler
 
         try
         {
-            File.WriteAllText(writePath, profileString);
+            StudioCore.Application.ConfigFiles.Write(writePath, profileString);
         }
         catch (Exception e)
         {

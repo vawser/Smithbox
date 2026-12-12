@@ -76,8 +76,10 @@ public class ParamFieldInput
                 ImGui.SetNextItemWidth(-1);
             }
         }
-        catch
+        catch (Exception e)
         {
+            // The bool checkbox is skipped and the plain input below is still drawn; said once, not every frame
+            EditorFaults.LogOnce(typeof(ParamFieldInput), LOC.Get("EDITOR_Field_Input_Failed"), e);
         }
 
         if (typ == typeof(long))

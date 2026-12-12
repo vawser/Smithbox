@@ -357,7 +357,7 @@ public class AnimationPoseLibraryTool
         try
         {
             Directory.CreateDirectory(folder);
-            File.WriteAllText(path, JsonSerializer.Serialize(new FileDto { Poses = (Poses ?? new()).Select(ToDto).ToList() }, JsonOptions));
+            StudioCore.Application.ConfigFiles.Write(path, JsonSerializer.Serialize(new FileDto { Poses = (Poses ?? new()).Select(ToDto).ToList() }, JsonOptions));
         }
         catch (Exception e)
         {

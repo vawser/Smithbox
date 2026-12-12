@@ -22,7 +22,15 @@ public static class ConfigFiles
     /// Writes the file, through a temporary file so that a crash or a full disk during the write can't leave it
     /// half-written. Throws on failure. A file protected by <see cref="KeepUnreadable"/> is skipped.
     /// </summary>
-    public static void Write(string file, string content)
+    public static void Write(string file, string content) => WriteThroughTemp(file, temp => File.WriteAllText(temp, content));
+
+    /// <summary><see cref="Write(string, string)"/> for binary content.</summary>
+    public static void WriteBytes(string file, byte[] content) => WriteThroughTemp(file, temp => File.WriteAllBytes(temp, content));
+
+    /// <summary><see cref="Write(string, string)"/> for lines, as <see cref="File.WriteAllLines(string, IEnumerable{string})"/>.</summary>
+    public static void WriteLines(string file, IEnumerable<string> lines) => WriteThroughTemp(file, temp => File.WriteAllLines(temp, lines));
+
+    private static void WriteThroughTemp(string file, Action<string> writeTemp)
     {
         lock (Lock)
         {
@@ -37,7 +45,7 @@ public static class ConfigFiles
         var temp = file + ".tmp";
         try
         {
-            File.WriteAllText(temp, content);
+            writeTemp(temp);
             File.Move(temp, file, true);
         }
         catch

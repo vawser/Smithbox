@@ -210,7 +210,10 @@ public static class GparamUtils
 
                 slot = number + 1;
             }
-            catch { }
+            catch
+            {
+                // A name with no number suffix starts from slot 1
+            }
 
             if (slot >= 100 && slot < 999)
             {

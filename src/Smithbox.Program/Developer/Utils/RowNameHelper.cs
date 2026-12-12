@@ -69,8 +69,9 @@ public static class RowNameHelper
 
                 File.WriteAllText(Path.Combine(outputFolder, $"{filename}.json"), json);
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                Smithbox.LogError(typeof(RowNameHelper), LOC.Get("DEV_Tool_Failed", "Row name export", e.Message), e);
             }
         }
     }

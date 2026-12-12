@@ -594,7 +594,10 @@ public class PrefabTool
             {
                 Directory.CreateDirectory(prefabDir);
             }
-            catch { }
+            catch
+            {
+                // Checked just below: without the folder there are no prefabs to list
+            }
         }
 
         if (Directory.Exists(prefabDir))

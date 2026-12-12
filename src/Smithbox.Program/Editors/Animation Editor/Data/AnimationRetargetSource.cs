@@ -314,7 +314,7 @@ public sealed class AnimationRetargetPreset
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, JsonSerializer.Serialize(this, Options));
+            StudioCore.Application.ConfigFiles.Write(path, JsonSerializer.Serialize(this, Options));
         }
         catch (Exception e)
         {

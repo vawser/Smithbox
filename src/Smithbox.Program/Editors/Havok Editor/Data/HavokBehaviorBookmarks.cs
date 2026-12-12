@@ -111,7 +111,7 @@ public class HavokBehaviorBookmarks
             // Tabs and line breaks can't appear in a field (names don't have them; labels are cleaned)
             static string Clean(string s) => (s ?? "").Replace('\t', ' ').Replace('\n', ' ').Replace('\r', ' ');
 
-            File.WriteAllLines(FilePath, Items.Select(b =>
+            StudioCore.Application.ConfigFiles.WriteLines(FilePath, Items.Select(b =>
                 string.Join('\t', Clean(b.Binder), Clean(b.File), Clean(b.TypeName), Clean(b.Name), b.Ordinal.ToString(), Clean(b.Label))));
         }
         catch (Exception e)

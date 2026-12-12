@@ -86,6 +86,7 @@ public class Startup
         }
         catch (Exception)
         {
+            // Runs before there is a logger or window; the defaults are already in memory, so Smithbox still starts
         }
     }
     public static void Save()
@@ -100,7 +101,7 @@ public class Startup
 
         var json = JsonSerializer.Serialize(Current, ProjectJsonSerializerContext.Default.Startup);
 
-        File.WriteAllText(startupFile, json);
+        StudioCore.Application.ConfigFiles.Write(startupFile, json);
     }
 
     #endregion

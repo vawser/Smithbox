@@ -203,7 +203,7 @@ public class ShoeboxLayoutContainer
                 {
                     var path = GetProjectPath(layout);
                     Directory.CreateDirectory(Path.GetDirectoryName(path));
-                    File.WriteAllBytes(path, layout.ToBytes());
+                    StudioCore.Application.ConfigFiles.WriteBytes(path, layout.ToBytes());
                 }
             }
 

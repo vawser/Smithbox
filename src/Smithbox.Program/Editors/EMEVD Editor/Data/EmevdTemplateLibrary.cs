@@ -107,7 +107,7 @@ public class EmevdTemplateLibrary
         {
             Directory.CreateDirectory(Folder);
             var path = Path.Join(Folder, $"{clean}.json");
-            File.WriteAllText(path, EmevdTemplates.Write(template));
+            StudioCore.Application.ConfigFiles.Write(path, EmevdTemplates.Write(template));
             Refresh();
             Smithbox.Log(this, LOC.Get("EMEVD_Templates_Saved", template.Name, path));
             return true;

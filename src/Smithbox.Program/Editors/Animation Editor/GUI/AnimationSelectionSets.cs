@@ -231,7 +231,7 @@ public class AnimationSelectionSets
         try
         {
             Directory.CreateDirectory(folder);
-            File.WriteAllText(path, JsonSerializer.Serialize(new FileDto { Sets = Sets ?? new() }, JsonOptions));
+            StudioCore.Application.ConfigFiles.Write(path, JsonSerializer.Serialize(new FileDto { Sets = Sets ?? new() }, JsonOptions));
         }
         catch (Exception e)
         {

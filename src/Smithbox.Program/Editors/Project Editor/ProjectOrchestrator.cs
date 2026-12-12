@@ -825,7 +825,7 @@ public class ProjectOrchestrator : IDisposable
 
                 var json = JsonSerializer.Serialize(legacyProjectJson, ProjectJsonSerializerContext.Default.LegacyProjectDescriptor);
 
-                File.WriteAllText(jsonPath, json);
+                StudioCore.Application.ConfigFiles.Write(jsonPath, json);
             }
         }
     }

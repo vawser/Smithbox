@@ -193,7 +193,7 @@ public sealed class RegulationHistory
     {
         Directory.CreateDirectory(UserDiffDir);
         var path = Path.Join(UserDiffDir, $"{diff.FromVersion}-{diff.ToVersion}.json");
-        File.WriteAllText(path, RegulationDiffIO.Serialize(diff));
+        StudioCore.Application.ConfigFiles.Write(path, RegulationDiffIO.Serialize(diff));
         return path;
     }
 
@@ -224,7 +224,7 @@ public sealed class RegulationHistory
         }
 
         Directory.CreateDirectory(dir);
-        File.WriteAllBytes(path, data);
+        StudioCore.Application.ConfigFiles.WriteBytes(path, data);
         return path;
     }
 }

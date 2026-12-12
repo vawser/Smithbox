@@ -275,6 +275,7 @@ public class FileBinderSearchTool
             }
             catch
             {
+                // A nested file that isn't a readable container is searched by name only, not inside
             }
         }
     }
