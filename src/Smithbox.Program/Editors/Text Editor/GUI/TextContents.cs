@@ -225,9 +225,9 @@ public class TextContents
     /// <summary>
     /// Hover readout of the text length; the byte count is what the input buffer limits.
     /// </summary>
-    private static void ShowLengthTooltip(string text)
+    private static void ShowLengthTooltip(string id, string text)
     {
-        if (!ImGui.IsItemHovered())
+        if (!RtlTextInput.IsHovered(id))
             return;
 
         text ??= "";
@@ -410,13 +410,16 @@ public class TextContents
                     ? CapBoxHeight(Math.Max(32f * DPI.UIScale(), ImGui.CalcTextSize(curText).Y + 16f * DPI.UIScale()))
                     : CapBoxHeight(100 * DPI.UIScale() + ImGui.CalcTextSize(curText).Y);
 
-                if (ImGui.InputTextMultiline($"##fmgTextInput_Slot{i}", ref curText, GetEditBufferSize(curText), new Vector2(-1, height)))
+                // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
+                var textId = $"fmgTextInput_Slot{i}";
+
+                if (RtlTextInput.Draw(textId, ref curText, new Vector2(-1, height)))
                 {
                     _textCache = curText;
                 }
 
-                var textCommit = GUI.InputCommitted();
-                ShowLengthTooltip(curText);
+                var textCommit = RtlTextInput.Deactivated(textId);
+                ShowLengthTooltip(textId, curText);
                 ShowPreview($"slot{i}", curText);
                 ReferenceCell(slot.Entry);
 
@@ -485,13 +488,16 @@ public class TextContents
 
             ImGui.TableSetColumnIndex(1);
 
-            if (ImGui.InputTextMultiline($"##fmgTextInputBasic", ref curText, GetEditBufferSize(curText), new Vector2(-1, height)))
+            // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
+            const string textId = "fmgTextInputBasic";
+
+            if (RtlTextInput.Draw(textId, ref curText, new Vector2(-1, height)))
             {
                 _textCache = curText;
             }
 
-            var textCommit = GUI.InputCommitted();
-            ShowLengthTooltip(curText);
+            var textCommit = RtlTextInput.Deactivated(textId);
+            ShowLengthTooltip(textId, curText);
             ShowPreview("basic", curText);
             ReferenceCell(entry);
 

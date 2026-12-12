@@ -268,6 +268,9 @@ public sealed class InterfaceSettings : ICfgSection
     // English_
     public string English_Font = Path.Join("Assets","Fonts","RobotoMono-Light.ttf");
 
+    // Arabic_
+    public string Arabic_Font = Path.Join("Assets","Fonts","Vazirmatn-Regular.ttf");
+
     // Additional_
     public string Additional_Font_1 = Path.Join("Assets","Fonts","NotoSansCJKtc-Light.otf");
     public string Additional_Font_2 = "";

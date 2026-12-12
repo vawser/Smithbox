@@ -470,6 +470,9 @@ public class Smithbox
             fonts.AddFontDefault(cfg);
         }
 
+        // Added before the additional fonts so it wins for the Arabic codepoints they don't cover
+        AddArabicFont(fonts, cfg, CFG.Current.Interface.Arabic_Font, scale);
+
         if (includeAdditional)
         {
             AddAdditionaFont(fonts, cfg, CFG.Current.Interface.Additional_Font_1, scale);
@@ -580,6 +583,56 @@ public class Smithbox
             glyphRanges.Destroy();
         }
     }
+
+    /// <summary>
+    /// The Arabic-script font. ImGui does no shaping, so TextShaper rewrites the text into the
+    /// presentation forms (U+FB50-FDFF, U+FE70-FEFF) that this font provides; the digit and
+    /// punctuation ranges are included so Persian text doesn't fall back to the monospaced font.
+    /// </summary>
+    private unsafe void AddArabicFont(ImFontAtlasPtr fonts, ImFontConfigPtr cfg, string fontPath, float scale)
+    {
+        var arabicFontData = TryReadFontFile(fontPath);
+
+        if (arabicFontData == null)
+            return;
+
+        var arabicFontPtr = ImGui.MemAlloc((uint)arabicFontData.Length);
+        Marshal.Copy(arabicFontData, 0, (nint)arabicFontPtr, arabicFontData.Length);
+
+        cfg.MergeMode = true;
+
+        // No minimum advance: Arabic is proportional, and a fixed advance breaks the joins
+        cfg.GlyphMinAdvanceX = 0.0f;
+        SetOversample(cfg, 2, 2);
+
+        ImFontGlyphRangesBuilderPtr glyphRanges = ImGui.ImFontGlyphRangesBuilder();
+
+        foreach (var (start, end) in ArabicGlyphRanges)
+        {
+            for (int c = start; c <= end; c++)
+            {
+                glyphRanges.AddChar((char)c);
+            }
+        }
+
+        ImVector<uint> outGlyphRanges;
+        glyphRanges.BuildRanges(&outGlyphRanges);
+
+        fonts.AddFontFromMemoryTTF(arabicFontPtr, arabicFontData.Length, scale, cfg, outGlyphRanges.Data);
+
+        glyphRanges.Destroy();
+    }
+
+    // Arabic, Arabic Supplement, Arabic Extended-A, presentation forms A and B, ZWNJ/ZWJ
+    private static readonly (int Start, int End)[] ArabicGlyphRanges =
+    [
+        (0x0600, 0x06FF),
+        (0x0750, 0x077F),
+        (0x08A0, 0x08FF),
+        (0xFB50, 0xFDFF),
+        (0xFE70, 0xFEFF),
+        (0x200C, 0x200F),
+    ];
 
     private unsafe void AddIconFont(ImFontAtlasPtr fonts, ImFontConfigPtr cfg, float scale)
     {
@@ -820,6 +873,9 @@ public class Smithbox
         }
 
         TaskManager.ThrowTaskExceptions();
+
+        // A shaped Text Editor box being edited reports text input like ImGui's own text boxes
+        StudioCore.Editors.TextEditor.RtlTextInput.UpdateFrameState();
 
         // MCP tool calls run here, between frames, so they never race the editors or their actions
         StudioCore.Utilities.MCP.McpMainThread.Drain();

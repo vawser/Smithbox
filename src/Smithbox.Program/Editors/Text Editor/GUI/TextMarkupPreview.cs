@@ -187,55 +187,12 @@ public static class TextMarkupPreview
     /// <summary>
     /// Lay the segments out word by word, starting a new line when the next word doesn't fit.
     /// Each piece is drawn with its own colour and joined with SameLine(0, 0).
+    /// Arabic-script lines are drawn from the right and shaped first, since ImGui itself does
+    /// neither: see TextShaper.
     /// </summary>
     private static void DrawWrapped(List<Segment> segments)
     {
-        var maxWidth = Math.Max(1f, ImGui.GetContentRegionAvail().X);
-        var lineWidth = 0f;
-        var lineHasContent = false;
-
-        void NewLine()
-        {
-            if (!lineHasContent)
-            {
-                // An empty line still needs its height
-                ImGui.TextUnformatted(" ");
-            }
-
-            lineWidth = 0f;
-            lineHasContent = false;
-        }
-
-        void DrawPiece(string piece, Vector4 color)
-        {
-            if (piece.Length == 0)
-                return;
-
-            var width = ImGui.CalcTextSize(piece).X;
-
-            // Wrap before a piece that doesn't fit (unless it starts the line)
-            if (lineHasContent && lineWidth + width > maxWidth)
-            {
-                lineWidth = 0f;
-                lineHasContent = false;
-
-                // A space that caused the wrap isn't drawn at the start of the next line
-                if (string.IsNullOrWhiteSpace(piece))
-                    return;
-            }
-
-            if (lineHasContent)
-                ImGui.SameLine(0f, 0f);
-
-            // TextUnformatted, not TextColored: the latter treats the text as a printf
-            // format, so a '%' in game text would be misread
-            ImGui.PushStyleColor(ImGuiCol.Text, color);
-            ImGui.TextUnformatted(piece);
-            ImGui.PopStyleColor();
-
-            lineWidth += width;
-            lineHasContent = true;
-        }
+        var linePieces = new List<(string Text, Vector4 Color)>();
 
         foreach (var segment in segments)
         {
@@ -244,14 +201,104 @@ public static class TextMarkupPreview
             for (int l = 0; l < lines.Length; l++)
             {
                 if (l > 0)
-                    NewLine();
+                {
+                    DrawLine(linePieces);
+                    linePieces.Clear();
+                }
 
                 // Split into words and the spaces between them, keeping both
                 foreach (var piece in Regex.Split(lines[l], @"(\s+)"))
                 {
-                    DrawPiece(piece, segment.Color);
+                    if (piece.Length > 0)
+                    {
+                        linePieces.Add((piece, segment.Color));
+                    }
                 }
             }
+        }
+
+        DrawLine(linePieces);
+    }
+
+    private static void DrawLine(List<(string Text, Vector4 Color)> pieces)
+    {
+        var lineStartX = ImGui.GetCursorPosX();
+        var maxWidth = Math.Max(1f, ImGui.GetContentRegionAvail().X);
+
+        if (pieces.Count == 0)
+        {
+            // An empty line still needs its height
+            ImGui.TextUnformatted(" ");
+            return;
+        }
+
+        var isRtl = false;
+
+        foreach (var (text, _) in pieces)
+        {
+            if (TextShaper.ContainsRtl(text))
+            {
+                isRtl = true;
+                break;
+            }
+        }
+
+        // A right-to-left line reads from the right edge: its pieces run backwards, and each one
+        // is shaped into the joined presentation forms the font provides.
+        var ordered = pieces;
+
+        if (isRtl)
+        {
+            ordered = new List<(string, Vector4)>(pieces);
+            ordered.Reverse();
+        }
+
+        var shownPieces = new List<(string Text, Vector4 Color)>(ordered.Count);
+        var totalWidth = 0f;
+
+        foreach (var (text, color) in ordered)
+        {
+            var shown = TextShaper.Shape(text);
+            shownPieces.Add((shown, color));
+            totalWidth += ImGui.CalcTextSize(shown).X;
+        }
+
+        // A line that fits is moved to the right edge, as the paragraph direction asks for
+        if (isRtl && totalWidth <= maxWidth)
+        {
+            ImGui.SetCursorPosX(lineStartX + (maxWidth - totalWidth));
+        }
+
+        var availableWidth = Math.Max(1f, ImGui.GetContentRegionAvail().X);
+        var lineWidth = 0f;
+        var lineHasContent = false;
+
+        foreach (var (text, color) in shownPieces)
+        {
+            var width = ImGui.CalcTextSize(text).X;
+
+            // Wrap before a piece that doesn't fit (unless it starts the line)
+            if (lineHasContent && lineWidth + width > availableWidth)
+            {
+                lineWidth = 0f;
+                lineHasContent = false;
+
+                // A space that caused the wrap isn't drawn at the start of the next line
+                if (string.IsNullOrWhiteSpace(text))
+                    continue;
+            }
+
+            if (lineHasContent)
+                ImGui.SameLine(0f, 0f);
+
+            // TextUnformatted, not TextColored: the latter treats the text as a printf
+            // format, so a '%' in game text would be misread
+            ImGui.PushStyleColor(ImGuiCol.Text, color);
+            ImGui.TextUnformatted(text);
+            ImGui.PopStyleColor();
+
+            lineWidth += width;
+            lineHasContent = true;
         }
     }
 }

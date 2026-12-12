@@ -81,7 +81,9 @@ public class TextBulkEditPopup
         {
             case BulkEditMode.SetText:
                 ImGui.Text(LOC.Get("TEXT_BulkEdit_Label_Text"));
-                ImGui.InputTextMultiline("##bulkEditValue", ref ValueText, TextContents.GetEditBufferSize(ValueText),
+
+                // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
+                RtlTextInput.Draw("bulkEditValueRtl", ref ValueText,
                     new Vector2(400f * DPI.UIScale(), 100f * DPI.UIScale()));
                 break;
 

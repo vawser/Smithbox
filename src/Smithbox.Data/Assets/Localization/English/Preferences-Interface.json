@@ -129,6 +129,14 @@
       "Text": "Set Font"
     },
     {
+      "Key": "PREF_Arabic_Font",
+      "Text": "Arabic Font"
+    },
+    {
+      "Key": "PREF_Arabic_Font_TT",
+      "Text": "The font for Arabic, Persian and other Arabic-script characters (.ttf or .otf). Its glyphs are merged in only for those scripts."
+    },
+    {
       "Key": "PREF_Select_Font",
       "Text": "Select Font"
     },

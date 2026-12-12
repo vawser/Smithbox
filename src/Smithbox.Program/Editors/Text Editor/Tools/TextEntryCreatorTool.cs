@@ -236,8 +236,9 @@ public class TextEntryCreatorTool
                     GUI.Tooltip(LOC.Get("TEXT_Creator_Checkbox_Create_Slot_TT", slot.Label));
 
                     var height = textboxHeight * DPI.UIScale() + ImGui.CalcTextSize(NewEntry_SlotText[i]).Y;
-                    ImGui.InputTextMultiline($"##newEntryText_Slot{i}", ref NewEntry_SlotText[i],
-                        TextContents.GetEditBufferSize(NewEntry_SlotText[i]), new Vector2(-1, height));
+
+                    // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
+                    RtlTextInput.Draw($"newEntryText_Slot{i}", ref NewEntry_SlotText[i], new Vector2(-1, height));
                 }
             }
             else
@@ -248,9 +249,9 @@ public class TextEntryCreatorTool
                         LOC.Get("TEXT_Creator_Header_Basic_TT"));
 
                 var height = textboxHeight * DPI.UIScale() + ImGui.CalcTextSize(NewEntry_BasicText).Y;
-                if (ImGui.InputTextMultiline($"##newEntryText_BasicText", ref NewEntry_BasicText, TextContents.GetEditBufferSize(NewEntry_BasicText), new Vector2(-1, height)))
-                {
-                }
+
+                // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
+                RtlTextInput.Draw("newEntryText_BasicText", ref NewEntry_BasicText, new Vector2(-1, height));
             }
         }
 

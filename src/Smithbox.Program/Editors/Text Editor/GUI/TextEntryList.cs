@@ -425,7 +425,8 @@ public class TextEntryList
 
     public void DisplayEntryRowName(FMG.Entry entry, int id, string contents, int index)
     {
-        var displayedText = FormatDisplayName(contents);
+        // Shaped for display only: ImGui has no Arabic shaping, and the entry's own text stays as it is
+        var displayedText = TextShaper.Shape(FormatDisplayName(contents));
         var isSelected = Parent.Selection.IsFmgEntrySelected(index);
 
         // Unique (added) and modified rows take the shared vanilla colours
@@ -448,7 +449,7 @@ public class TextEntryList
             !Parent.DifferenceManager.IsUniqueToProject(entry) &&
             Parent.DifferenceManager.TryGetVanillaText(entry, out var vanillaText))
         {
-            GUI.Tooltip(LOC.Get("TEXT_Vanilla_Tooltip", vanillaText ?? "<null>"));
+            GUI.Tooltip(LOC.Get("TEXT_Vanilla_Tooltip", TextShaper.Shape(vanillaText ?? "<null>")));
         }
 
         // Arrow Selection

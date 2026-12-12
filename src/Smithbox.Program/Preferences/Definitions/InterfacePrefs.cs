@@ -459,11 +459,44 @@ public class InterfacePrefs
         };
     }
 
-    public static PreferenceItem Interface_Additional_Font_1()
+    public static PreferenceItem Interface_Arabic_Font()
     {
         return new PreferenceItem
         {
             OrderID = 1,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+            InlineName = false,
+
+            Section = SectionCategory.Fonts,
+
+            Title = "PREF_Arabic_Font",
+            Description = "PREF_Arabic_Font_TT",
+
+            Draw = () => {
+                DPI.ApplyInputWidth();
+                ImGui.InputText("##inputValue", ref CFG.Current.Interface.Arabic_Font, 255);
+
+                ImGui.SameLine();
+
+                if (ImGui.Button($"{LOC.Get("PREF_Set_Font")}##setFontAction", DPI.SelectorButtonSize))
+                {
+                    PlatformUtils.Instance.OpenFileDialog(LOC.Get("PREF_Select_Font"), ["*"], out string path);
+                    if (File.Exists(path))
+                    {
+                        CFG.Current.Interface.Arabic_Font = path;
+                        Smithbox.FontRebuildRequest = true;
+                    }
+                }
+            }
+        };
+    }
+
+    public static PreferenceItem Interface_Additional_Font_1()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 2,
             Category = PreferenceCategory.Interface,
             Spacer = true,
             InlineName = false,
@@ -496,7 +529,7 @@ public class InterfacePrefs
     {
         return new PreferenceItem
         {
-            OrderID = 2,
+            OrderID = 3,
             Category = PreferenceCategory.Interface,
             Spacer = true,
             InlineName = false,
@@ -529,7 +562,7 @@ public class InterfacePrefs
     {
         return new PreferenceItem
         {
-            OrderID = 3,
+            OrderID = 4,
             Category = PreferenceCategory.Interface,
             Spacer = true,
             InlineName = false,
@@ -562,7 +595,7 @@ public class InterfacePrefs
     {
         return new PreferenceItem
         {
-            OrderID = 4,
+            OrderID = 5,
             Category = PreferenceCategory.Interface,
             Spacer = true,
             InlineName = false,
@@ -595,7 +628,7 @@ public class InterfacePrefs
     {
         return new PreferenceItem
         {
-            OrderID = 5,
+            OrderID = 6,
             Category = PreferenceCategory.Interface,
             Spacer = true,
             InlineName = false,

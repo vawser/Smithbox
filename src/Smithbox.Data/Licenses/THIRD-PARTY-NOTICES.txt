@@ -167,6 +167,8 @@ Noto Sans CJK TC (NotoSansCJKtc-Light.otf, NotoSansCJKtc-Medium.otf)  OFL-1.1  C
 Noto Sans Mono CJK TC (NotoSansMonoCJKtc-Regular.otf)  OFL-1.1  Copyright 2014, 2015 Adobe Systems Incorporated
 Noto Serif SC (NotoSerifSC-Regular.ttf)  OFL-1.1  Copyright (c) 2017-2024 Adobe
 Noto Sans Thai (NotoSansThai-Regular.ttf)  OFL-1.1  Copyright 2022 The Noto Project Authors
+Vazirmatn (Vazirmatn-Regular.ttf)  OFL-1.1  Copyright 2015 The Vazirmatn Project Authors. https://github.com/rastikerdar/vazirmatn
+  OFL-1.1 full text: Licenses/Fonts/OFL.txt; the font's copy with its copyright header: Licenses/Fonts/Vazirmatn-OFL.txt
 Fork Awesome (forkawesome-webfont.ttf)  OFL-1.1  Fork Awesome contributors, based on Font Awesome 4.7.0 by Dave Gandy
   OFL-1.1 full text for all of the above: Licenses/Fonts/OFL.txt
 OpenFontIcons (OpenFontIcons.ttf)  MIT  Copyright (c) 2013-2017 Cole Bemis (Feather icons). https://github.com/feathericons/feather

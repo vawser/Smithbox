@@ -32,12 +32,13 @@ public class TextShortcuts
         // Global Replace, Language Sync and Import change many containers at once.
         if (InputManager.IsPressed(KeybindID.Save))
         {
-            if (ImGui.GetIO().WantTextInput)
+            if (ImGui.GetIO().WantTextInput || RtlTextInput.AnyActive)
             {
                 // A text box is being edited. Its edit is only applied when the box is left,
                 // so saving now wrote the file without it (and the edit then landed unsaved).
                 // Leave the box so it commits, and save once the commit has run.
                 ImGuiP.ClearActiveID();
+                RtlTextInput.DeactivateAll();
                 PendingSaveFrames = 2;
             }
             else
@@ -65,7 +66,7 @@ public class TextShortcuts
         // While a text box has keyboard focus (search bar, entry text, ID input),
         // its keys belong to the text box: Delete, Ctrl+Z, Ctrl+D and Insert
         // must not also act on the entry list.
-        if (ImGui.GetIO().WantTextInput)
+        if (ImGui.GetIO().WantTextInput || RtlTextInput.AnyActive)
             return;
 
         if (activeView != null)
