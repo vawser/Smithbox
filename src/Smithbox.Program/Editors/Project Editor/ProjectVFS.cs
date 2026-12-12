@@ -74,8 +74,16 @@ public class ProjectVFS : IDisposable
             {
                 if (!Project.Descriptor.ProjectType.IsLooseGame())
                 {
-                    VanillaBinderFS = ArchiveBinderVirtualFileSystem.FromGameFolder(Project.Descriptor.DataPath, andreGame.Value);
+                    // An archive that can't be opened is skipped (and named in the log), so the others still load
+                    var archiveFailures = new List<(string Path, Exception Error)>();
+
+                    VanillaBinderFS = ArchiveBinderVirtualFileSystem.FromGameFolder(Project.Descriptor.DataPath, andreGame.Value, archiveFailures);
                     fileSystems.Add(VanillaBinderFS);
+
+                    foreach (var (path, error) in archiveFailures)
+                    {
+                        Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Archive_Skipped", path), LogPriority.High, error);
+                    }
                 }
 
                 VanillaFS = new CompundVirtualFileSystem([VanillaBinderFS, VanillaRealFS]);

@@ -106,10 +106,13 @@ public class ProjectOrchestrator : IDisposable
 
         EditorRail.Display(this, activeEditor);
 
+        // Neither is drawn through EditorStub, so they get its error guard here: an exception in their drawing or
+        // a click handler (a theme folder that is missing, a project folder that can't be written) is logged and
+        // recovered from instead of closing Smithbox
         if (showSettings)
-            SettingsEditor.OnGUI();
+            EditorFaults.Guard(LOC.Get("SETTINGS_Editor_Title"), SettingsEditor.OnGUI);
         else if (activeEditor == null)
-            ProjectEditor.OnGUI(mainDockspaceID);
+            EditorFaults.Guard(LOC.Get("PROJECT_Editor_Title"), () => ProjectEditor.OnGUI(mainDockspaceID));
 
         SettingsEditor.Update(showSettings);
 
@@ -737,16 +740,10 @@ public class ProjectOrchestrator : IDisposable
         if (!targetProject.Initialized)
             targetProject.IsAuxiliary = true;
 
-        if (reloadProject)
+        // False when the project failed to initialize (for example, its file system couldn't be set up)
+        if (reloadProject || !targetProject.Initialized)
         {
-            await targetProject.Init(ReportProgress, true, initType);
-        }
-        else
-        {
-            if (!targetProject.Initialized)
-            {
-                await targetProject.Init(ReportProgress, true, initType);
-            }
+            return await targetProject.Init(ReportProgress, true, initType);
         }
 
         return true;

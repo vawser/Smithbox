@@ -31,7 +31,9 @@ public static class TaskManager
     /// <summary>
     ///     Number of non-passive tasks that are currently running.
     /// </summary>
-    public static int ActiveTaskNum { get; private set; }
+    public static int ActiveTaskNum => Volatile.Read(ref _activeTaskNum);
+
+    private static int _activeTaskNum;
 
     public static void Run(LiveTask liveTask)
     {
@@ -77,16 +79,21 @@ public static class TaskManager
         return _liveTasks;
     }
 
+    /// <summary>
+    ///     Called every frame. Task failures are logged inside the task (see <see cref="LiveTask"/>), so a failed
+    ///     background task (a game process that can't be attached to, a report that can't be written) only fails
+    ///     that task. This used to rethrow the failure here, on the main thread, which closed Smithbox.
+    ///     Anything left in a task's exception is logged once and the task is dropped.
+    /// </summary>
     public static void ThrowTaskExceptions()
     {
-        // Allows exceptions in tasks to be caught by crash handler.
         foreach (KeyValuePair<string, LiveTask> task in _liveTasks)
         {
-            AggregateException ex = task.Value.Task.Exception;
-            if (ex != null)
+            AggregateException ex = task.Value.Task?.Exception;
+            if (ex != null && _liveTasks.TryRemove(task.Key, out _))
             {
-                // Use this for XML errors to see the file before the file with the bad syntax
-                throw ex;
+                Smithbox.Log(typeof(TaskManager), $"Background task \"{task.Key}\" failed.",
+                    LogLevel.Error, LogPriority.High, ex.InnerException ?? ex);
             }
         }
     }
@@ -178,7 +185,7 @@ public static class TaskManager
 
             if (!PassiveTask)
             {
-                ActiveTaskNum++;
+                Interlocked.Increment(ref _activeTaskNum);
             }
 
             _liveTasks[TaskId] = this;
@@ -215,25 +222,32 @@ public static class TaskManager
                 }
                 catch (Exception e)
                 {
-                    if (SilentFail)
+                    // A failed task is always logged, never rethrown: rethrowing reached the main thread through
+                    // ThrowTaskExceptions and closed Smithbox. SilentFail tasks log at their own priority, the
+                    // others at high priority so the failure is seen.
+                    if (e.InnerException != null)
                     {
-                        if (e.InnerException != null)
-                        {
-                            e = e.InnerException;
-                        }
+                        e = e.InnerException;
+                    }
 
-                        if (TaskName != "")
-                        {
-                            Smithbox.Log(this, $"{TaskName} {TaskFailedMessage}",
-                            LogLevel.Error, LogPriority, e);
-                        }
+                    var name = string.IsNullOrEmpty(TaskName) ? $"Background task \"{TaskId}\"" : TaskName;
+                    var message = string.IsNullOrEmpty(TaskFailedMessage) ? "failed." : TaskFailedMessage;
+
+                    if (SilentFail && string.IsNullOrEmpty(TaskName))
+                    {
+                        // Silent tasks without a name were never logged before; keep them quiet in the log
+                        // window but still record them
+                        Smithbox.Log(this, $"{name} {message}", LogLevel.Debug, LogPriority, e);
                     }
                     else
                     {
-                        throw;
+                        Smithbox.Log(this, $"{name} {message}",
+                            LogLevel.Error, SilentFail ? LogPriority : LogPriority.High, e);
                     }
                 }
 
+                // Always runs, so a failed task doesn't stay registered (which blocked its ID for good) or keep
+                // the active count up
                 if (HasScheduledRequeue)
                 {
                     HasScheduledRequeue = false;
@@ -244,7 +258,7 @@ public static class TaskManager
                 {
                     if (!PassiveTask)
                     {
-                        ActiveTaskNum--;
+                        Interlocked.Decrement(ref _activeTaskNum);
                     }
 
                     _liveTasks.TryRemove(TaskId, out _);

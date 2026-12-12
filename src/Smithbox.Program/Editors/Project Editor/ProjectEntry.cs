@@ -189,7 +189,13 @@ public class ProjectEntry
         }
         catch (Exception e)
         {
+            // Without a file system every later stage fails and the editors open empty, so the load is reported as
+            // failed (the caller shows the failure popup) instead of carrying on
             Smithbox.LogError(this, LOC.Get("PROJECT_Setup_Failed_Init_Failed_VFS_Setup"), e);
+            LoadTrace.Write($"{traceName}: VFS threw {e.GetType().Name}: {e.Message}");
+
+            IsInitializing = false;
+            return false;
         }
 
         if (!silent)

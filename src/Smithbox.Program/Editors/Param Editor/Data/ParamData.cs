@@ -359,7 +359,11 @@ public class ParamData : IDisposable
 
     public async Task<bool> SetupAuxBank(ProjectEntry targetProject, bool reloadProject)
     {
-        await Smithbox.Orchestrator.LoadAuxiliaryProject(targetProject, ProjectInitType.ParamEditorOnly, reloadProject);
+        if (!await Smithbox.Orchestrator.LoadAuxiliaryProject(targetProject, ProjectInitType.ParamEditorOnly, reloadProject))
+        {
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Setup_AuxBank_FAIL", targetProject.Descriptor.ProjectName));
+            return false;
+        }
 
         // Pass in the target project's filesystem,
         // so we fill it with the param data from that project

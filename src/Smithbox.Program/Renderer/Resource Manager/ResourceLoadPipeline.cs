@@ -114,6 +114,14 @@ public class ResourceLoadPipeline<T> : IResourceLoadPipeline where T : class, IR
                     LOC.Get("REND_Resource_Pipeline_Load_Error_File_Data",
                     r.Context.QualifiedName, r.AccessLevel), e3);
             }
+            // Anything else is logged too: an exception leaving the block faults it, and every later request of the
+            // job is dropped
+            catch (Exception e4)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("REND_Resource_Pipeline_Load_Error_File_Data",
+                    r.Context.QualifiedName, r.AccessLevel), e4);
+            }
         }, options);
 
     }
@@ -157,7 +165,7 @@ public class TextureLoadPipeline : IResourceLoadPipeline
                     res.ReleaseBudget();
                 }
             }
-            catch
+            catch (Exception ex)
             {
                 if (res != null)
                 {
@@ -168,7 +176,10 @@ public class TextureLoadPipeline : IResourceLoadPipeline
                     LoadMemoryBudget.Release(r.BudgetBytes);
                 }
 
-                throw;
+                // Logged, not rethrown: a rethrow faults the block, which drops every later texture of the job
+                // and leaves the job's load progress stuck
+                Smithbox.LogError(this,
+                    LOC.Get("REND_Resource_Pipeline_Load_Error_Texture", r.Context.QualifiedName, r.AccessLevel), ex);
             }
         }, options);
     }

@@ -137,6 +137,14 @@
       "Text": "Job: {0} - Finished"
     },
     {
+      "Key": "REND_Job_Stage_Failed",
+      "Text": "Job: {0} - a load stage failed, so some of its resources are missing."
+    },
+    {
+      "Key": "REND_Resource_Pipeline_Load_Error_Texture",
+      "Text": "Couldn't load texture {0} (access level {1})."
+    },
+    {
       "Key": "REND_Resource_Pipeline_Load_Error_File_Path",
       "Text": "Resource pipeline load error:\nFile path request\nValue: {0}\nVirtual Path: {1}\nAccess Level: {2}"
     },

@@ -148,7 +148,7 @@ public class SoundEdits
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, LOC.Get("SOUND_Edits_Save_Failed", e.Message));
+                Smithbox.LogError(this, LOC.Get("SOUND_Edits_Save_Failed", e.Message), e);
             }
             finally
             {
@@ -199,6 +199,16 @@ public class SoundEdits
 
         if (failed > 0)
             return false;
+
+        // Banks of the edited languages that couldn't be read when the media map was built: whether they use a
+        // replaced sound is unknown, so they weren't rewritten and may still play the old one
+        var languages = edits.Keys.Select(k => k.Language).ToHashSet();
+        var unreadable = Data.MediaMap.UnreadableBanks.Where(c => languages.Contains(c.Language ?? "")).ToList();
+        if (unreadable.Count > 0)
+        {
+            Smithbox.Log(this, LOC.Get("SOUND_Edits_Save_Unreadable_Banks", unreadable.Count,
+                string.Join(", ", unreadable.Select(c => c.Path))), Microsoft.Extensions.Logging.LogLevel.Warning);
+        }
 
         // applied on the main thread (the lists read the edits and banks every frame)
         _saved = (edits, byBank.Keys.ToList());

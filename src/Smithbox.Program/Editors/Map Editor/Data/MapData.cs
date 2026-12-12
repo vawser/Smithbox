@@ -225,7 +225,11 @@ public class MapData : IDisposable
 
     public async Task<bool> SetupAuxBank(ProjectEntry targetProject, bool reloadProject)
     {
-        await Smithbox.Orchestrator.LoadAuxiliaryProject(targetProject, ProjectInitType.MapEditorOnly, reloadProject);
+        if (!await Smithbox.Orchestrator.LoadAuxiliaryProject(targetProject, ProjectInitType.MapEditorOnly, reloadProject))
+        {
+            Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Aux_Bank_FAIL", targetProject.Descriptor.ProjectName));
+            return false;
+        }
 
         var newAuxBank = new MapBank(targetProject.Descriptor.ProjectName, Project, targetProject.VFS.FS);
 

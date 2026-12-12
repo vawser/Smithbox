@@ -22,6 +22,12 @@ public class SoundMediaMap
     public bool IsBuilt { get; private set; }
     public string Error { get; private set; }
 
+    /// <summary>
+    /// Banks that couldn't be read while building. A replaced sound can't be written into them, so a save warns
+    /// that they may still hold the old sound.
+    /// </summary>
+    public IReadOnlyList<SoundContainer> UnreadableBanks { get; private set; } = Array.Empty<SoundContainer>();
+
     /// <summary>Banks read so far / to read, for a progress line.</summary>
     public int Progress, Total;
 
@@ -48,6 +54,7 @@ public class SoundMediaMap
             var banks = Data.Containers.Where(c => c.Kind == SoundContainerKind.WwiseBank).ToList();
             Total = banks.Count;
             var map = new Dictionary<SoundMediaKey, List<SoundContainer>>();
+            var unreadable = new List<SoundContainer>();
 
             Parallel.ForEach(banks, new ParallelOptions { MaxDegreeOfParallelism = 4 }, c =>
             {
@@ -62,7 +69,13 @@ public class SoundMediaMap
                         foreach (var s in b.Sounds) if (!s.IsGenerated) ids.Add(s.SourceId);
                     }
                 }
-                catch { }
+                catch (Exception e)
+                {
+                    // Left out of the map, so a save can't write into it: recorded and named, not silently skipped
+                    lock (unreadable)
+                        unreadable.Add(c);
+                    Smithbox.LogError(this, LOC.Get("SOUND_MediaMap_Bank_Unreadable", c.Path, e.Message), e);
+                }
 
                 lock (map)
                     foreach (var id in ids)
@@ -76,6 +89,7 @@ public class SoundMediaMap
             foreach (var l in map.Values)
                 l.Sort((a, b) => string.Compare(a.Path, b.Path, StringComparison.OrdinalIgnoreCase));
             _banks = map;
+            UnreadableBanks = unreadable;
             IsBuilt = true;
         }
         catch (Exception e)

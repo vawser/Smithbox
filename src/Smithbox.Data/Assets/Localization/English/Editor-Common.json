@@ -305,6 +305,10 @@
       "Text": "The {0} stopped because of an error and shows an error panel until Retry. Crash log: {1}"
     },
     {
+      "Key": "EDITOR_Fault_Log_Recovered",
+      "Text": "The {0} hit an error and recovered without closing. The action that caused it may not have finished. Crash log: {1}"
+    },
+    {
       "Key": "EDITOR_Menubar_Manual_Save_Output_TT",
       "Text": "Choose which files a manual save writes."
     },

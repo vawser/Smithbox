@@ -675,20 +675,22 @@ public class InterfacePrefs
             Description = "PREF_Theme_Selection_TT",
 
             Draw = () => {
-                var folder = ProjectUtils.GetThemeFolder();
-
-                var files = Directory.EnumerateFiles(folder);
-
-                var themeFiles = new List<string>();
-                foreach (var file in files)
-                {
-                    var filename = Path.GetFileNameWithoutExtension(file);
-                    themeFiles.Add(filename);
-                }
-
                 DPI.ApplyInputWidth();
                 if (ImGui.BeginCombo("##themeSelect", PreferencesUtil.CurrentThemeName))
                 {
+                    // Listed only while the list is open (it read the folder every frame), and a missing themes
+                    // folder gives an empty list rather than an exception
+                    var folder = ProjectUtils.GetThemeFolder();
+
+                    var themeFiles = new List<string>();
+                    if (Directory.Exists(folder))
+                    {
+                        foreach (var file in Directory.EnumerateFiles(folder))
+                        {
+                            themeFiles.Add(Path.GetFileNameWithoutExtension(file));
+                        }
+                    }
+
                     foreach (var entry in themeFiles)
                     {
                         if (ImGui.Selectable(entry, entry == PreferencesUtil.CurrentThemeName))

@@ -121,12 +121,39 @@ namespace Andre.IO.VFS
         /// <param name="dictionaryFolder">See <see cref="GetDictionaryForGame"/>; null for the default</param>
         /// <returns></returns>
         public static ArchiveBinderVirtualFileSystem FromGameFolder(string folder, Game game, string? dictionaryFolder = null)
+            => FromGameFolder(folder, game, null, dictionaryFolder);
+
+        /// <summary>
+        /// As <see cref="FromGameFolder(string, Game, string?)"/>. With <paramref name="failures"/> given, an archive
+        /// that can't be opened (a damaged or modded .bhd, a missing .bdt, a failed decrypt) is skipped and added to
+        /// it, so the other archives are still mounted. Without it, the first failure throws.
+        /// </summary>
+        public static ArchiveBinderVirtualFileSystem FromGameFolder(string folder, Game game,
+            List<(string Path, Exception Error)>? failures, string? dictionaryFolder = null)
         {
             BhdDictionary dictionary = GetDictionaryForGame(game, dictionaryFolder);
-            var binders = BinderArchive.FindBHDs(folder, game)
-                .Select(s => new BinderArchive(s, s.Replace(".bhd5", ".bdt").Replace(".bhd", ".bdt"), game))
-                .ToArray();
-            return new(binders, dictionary);
+            var binders = new List<BinderArchive>();
+
+            foreach (var bhdPath in BinderArchive.FindBHDs(folder, game))
+            {
+                try
+                {
+                    binders.Add(new BinderArchive(bhdPath, bhdPath.Replace(".bhd5", ".bdt").Replace(".bhd", ".bdt"), game));
+                }
+                catch (Exception e) when (failures != null)
+                {
+                    failures.Add((bhdPath, e));
+                }
+                catch
+                {
+                    // Release the archives already opened, so their files aren't left locked
+                    foreach (var opened in binders)
+                        opened.Dispose();
+                    throw;
+                }
+            }
+
+            return new(binders.ToArray(), dictionary);
         }
 
         public override bool TryGetFile(VirtualFileSystem.VFSPath path, [MaybeNullWhen(false)] out VirtualFile file)

@@ -112,7 +112,11 @@ public class TextData : IDisposable
 
     public async Task<bool> LoadAuxBank(ProjectEntry targetProject, bool reloadProject)
     {
-        await Smithbox.Orchestrator.LoadAuxiliaryProject(targetProject, ProjectInitType.TextEditorOnly, reloadProject);
+        if (!await Smithbox.Orchestrator.LoadAuxiliaryProject(targetProject, ProjectInitType.TextEditorOnly, reloadProject))
+        {
+            Smithbox.LogError(this, LOC.Get("TEXT_Data_Aux_Bank_Setup_FAIL", targetProject.Descriptor.ProjectName));
+            return false;
+        }
 
         // Enumerate the auxiliary project's own text files (it used the main project's list,
         // so files only present in the auxiliary project were never loaded)

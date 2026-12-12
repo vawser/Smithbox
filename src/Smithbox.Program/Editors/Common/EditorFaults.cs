@@ -88,6 +88,44 @@ public static class EditorFaults
         Smithbox.LogError(typeof(EditorFaults), LOC.Get("EDITOR_Fault_Log", editorName, fault.CrashLogPath ?? "-"), exception);
     }
 
+    // Errors already reported by Guard, so one that repeats every frame is logged (and crash-logged) once
+    private static readonly HashSet<string> GuardedErrorsSeen = new();
+
+    /// <summary>
+    ///     Draws a screen that isn't drawn through <see cref="EditorStub"/> (the Project Editor, the Settings
+    ///     Editor), so an exception in its drawing or its click handlers is logged with a crash log and ImGui is
+    ///     recovered, instead of closing the program. There is no error panel: the screen is simply drawn again on
+    ///     the next frame. The same error is only reported once per session.
+    /// </summary>
+    public static void Guard(string screenName, Action draw)
+    {
+        var recovery = new ImGuiErrorRecoveryState();
+        ImGuiP.ErrorRecoveryStoreState(ref recovery);
+
+        try
+        {
+            draw();
+        }
+        catch (Exception exception)
+        {
+            Recover(ref recovery);
+
+            var key = $"{screenName}|{exception.GetType().FullName}|{exception.Message}|{exception.TargetSite}";
+
+            if (!GuardedErrorsSeen.Add(key))
+                return;
+
+            var crashLog = CrashLogFile.Write(new List<string>
+            {
+                $"Smithbox - Version {Smithbox.Instance?._version}\n",
+                $"Editor error, recovered without closing: {screenName}\n",
+                exception.ToString()
+            });
+
+            Smithbox.LogError(typeof(EditorFaults), LOC.Get("EDITOR_Fault_Log_Recovered", screenName, crashLog ?? "-"), exception);
+        }
+    }
+
     /// <summary>Lets the editor draw again. If the error happens again, it is stopped again.</summary>
     public static void Clear(EditorScreen screen)
     {

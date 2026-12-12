@@ -125,40 +125,72 @@ public class ResourceJob
     {
         return ResourceManager.JobTaskFactory.StartNew(() =>
         {
-            // All containers have been read and their entries posted to the pipelines
-            _loadContainers.Complete();
-            _loadContainers.Completion.Wait();
+            // A block that faulted throws from its Completion.Wait(). Each wait is caught on its own, so the other
+            // blocks are still waited for, and the job is always marked finished (otherwise it is never retired and
+            // its load progress stays on screen)
+            var failed = false;
 
-            FlverLoadPipeline.LoadByteResourceBlock.Complete();
-            FlverLoadPipeline.LoadFileResourceRequest.Complete();
+            void WaitFor(IDataflowBlock block)
+            {
+                try
+                {
+                    block.Completion.Wait();
+                }
+                catch (Exception e)
+                {
+                    failed = true;
+                    Smithbox.LogError(this, LOC.Get("REND_Job_Stage_Failed", Name), e);
+                }
+            }
 
-            HavokCollisionLoadPipeline.LoadByteResourceBlock.Complete();
-            HavokCollisionLoadPipeline.LoadFileResourceRequest.Complete();
+            try
+            {
+                // All containers have been read and their entries posted to the pipelines
+                _loadContainers.Complete();
+                WaitFor(_loadContainers);
 
-            HavokNavmeshLoadPipeline.LoadByteResourceBlock.Complete();
-            HavokNavmeshLoadPipeline.LoadFileResourceRequest.Complete();
+                FlverLoadPipeline.LoadByteResourceBlock.Complete();
+                FlverLoadPipeline.LoadFileResourceRequest.Complete();
 
-            NVMNavmeshLoadPipeline.LoadByteResourceBlock.Complete();
-            NVMNavmeshLoadPipeline.LoadFileResourceRequest.Complete();
+                HavokCollisionLoadPipeline.LoadByteResourceBlock.Complete();
+                HavokCollisionLoadPipeline.LoadFileResourceRequest.Complete();
 
-            TPFTextureLoadPipeline.LoadTPFTextureResourceRequest.Complete();
+                HavokNavmeshLoadPipeline.LoadByteResourceBlock.Complete();
+                HavokNavmeshLoadPipeline.LoadFileResourceRequest.Complete();
 
-            FlverLoadPipeline.LoadByteResourceBlock.Completion.Wait();
-            FlverLoadPipeline.LoadFileResourceRequest.Completion.Wait();
+                NVMNavmeshLoadPipeline.LoadByteResourceBlock.Complete();
+                NVMNavmeshLoadPipeline.LoadFileResourceRequest.Complete();
 
-            HavokCollisionLoadPipeline.LoadByteResourceBlock.Completion.Wait();
-            HavokCollisionLoadPipeline.LoadFileResourceRequest.Completion.Wait();
+                TPFTextureLoadPipeline.LoadTPFTextureResourceRequest.Complete();
 
-            HavokNavmeshLoadPipeline.LoadByteResourceBlock.Completion.Wait();
-            HavokNavmeshLoadPipeline.LoadFileResourceRequest.Completion.Wait();
+                WaitFor(FlverLoadPipeline.LoadByteResourceBlock);
+                WaitFor(FlverLoadPipeline.LoadFileResourceRequest);
 
-            NVMNavmeshLoadPipeline.LoadByteResourceBlock.Completion.Wait();
-            NVMNavmeshLoadPipeline.LoadFileResourceRequest.Completion.Wait();
+                WaitFor(HavokCollisionLoadPipeline.LoadByteResourceBlock);
+                WaitFor(HavokCollisionLoadPipeline.LoadFileResourceRequest);
 
-            TPFTextureLoadPipeline.LoadTPFTextureResourceRequest.Completion.Wait();
+                WaitFor(HavokNavmeshLoadPipeline.LoadByteResourceBlock);
+                WaitFor(HavokNavmeshLoadPipeline.LoadFileResourceRequest);
 
-            Smithbox.Log(this, LOC.Get("REND_Job_Finished", Name));
-            Finished = true;
+                WaitFor(NVMNavmeshLoadPipeline.LoadByteResourceBlock);
+                WaitFor(NVMNavmeshLoadPipeline.LoadFileResourceRequest);
+
+                WaitFor(TPFTextureLoadPipeline.LoadTPFTextureResourceRequest);
+            }
+            catch (Exception e)
+            {
+                failed = true;
+                Smithbox.LogError(this, LOC.Get("REND_Job_Stage_Failed", Name), e);
+            }
+            finally
+            {
+                if (!failed)
+                {
+                    Smithbox.Log(this, LOC.Get("REND_Job_Finished", Name));
+                }
+
+                Finished = true;
+            }
         });
     }
 }

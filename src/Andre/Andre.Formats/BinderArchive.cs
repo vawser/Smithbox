@@ -215,11 +215,20 @@ namespace Andre.Formats
             else
             {
                 bhd = BHD5.Read(accessor.Memory, bhdGame);
-                BhdWasEncrypted = true;
+                BhdWasEncrypted = false;
             }
             BdtStream = File.OpenRead(bdtPath);
-            BdtMmf = MemoryMappedFile.CreateFromFile(BdtStream, null, 0, MemoryMappedFileAccess.Read,
-                HandleInheritability.None, true);
+            try
+            {
+                BdtMmf = MemoryMappedFile.CreateFromFile(BdtStream, null, 0, MemoryMappedFileAccess.Read,
+                    HandleInheritability.None, true);
+            }
+            catch
+            {
+                // An empty or unreadable .bdt: don't leave it open when the archive is skipped
+                BdtStream.Dispose();
+                throw;
+            }
         }
         
         public BHD5.FileHeader? TryGetFileFromHash(ulong hash)

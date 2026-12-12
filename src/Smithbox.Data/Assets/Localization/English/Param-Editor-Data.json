@@ -37,6 +37,10 @@
       "Text": "Couldn't apply the ParamDef for {0} in {1}."
     },
     {
+      "Key": "PARAM_Data_Failed_Read_Param",
+      "Text": "Couldn't read param {0} in {1}. It was skipped, and its file is left unchanged when you save."
+    },
+    {
       "Key": "PARAM_Data_Failed_to_Find_Param_Path",
       "Text": "Failed to find {0} for {1}"
     },

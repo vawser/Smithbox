@@ -410,7 +410,9 @@ public class ParamBank : IDisposable
             // AC6/SDT - Tentative ParamTypes
             if (Project.Descriptor.ProjectType is ProjectType.AC6 or ProjectType.SDT or ProjectType.DS3)
             {
-                curParam = Param.ReadIgnoreCompression(f.Bytes);
+                curParam = TryReadParam(f, paramName);
+                if (curParam == null)
+                    continue;
 
                 // Missing paramtype
                 if (!string.IsNullOrEmpty(curParam.ParamType))
@@ -449,7 +451,9 @@ public class ParamBank : IDisposable
             // Normal
             else
             {
-                curParam = Param.ReadIgnoreCompression(f.Bytes);
+                curParam = TryReadParam(f, paramName);
+                if (curParam == null)
+                    continue;
 
                 //Smithbox.Log(this, $"{paramName}: {curParam.ParamdefDataVersion} - {curParam.ParamdefFormatVersion}");
 
@@ -463,12 +467,12 @@ public class ParamBank : IDisposable
                 }
             }
 
-            ApplyParamFixups(curParam);
-
             if (curParam.ParamType == null)
             {
                 Smithbox.LogError(this,
                     LOC.Get("PARAM_Data_Failed_Regulation_Load"));
+
+                continue;
             }
 
             // Skip these for DS1 so the param load is not slowed down by the catching
@@ -482,10 +486,19 @@ public class ParamBank : IDisposable
                 }
             }
 
-            PARAMDEF def = Project.Handler.ParamData.ParamDefs[curParam.ParamType];
+            // A tentative ParamType can name a type with no paramdef
+            if (!Project.Handler.ParamData.ParamDefs.TryGetValue(curParam.ParamType, out PARAMDEF def))
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Missing_ParamDef_ParamType", paramName, curParam.ParamType));
 
+                continue;
+            }
+
+            // One param that fails here is skipped; the rest still load. Params that didn't load keep their
+            // original bytes on save, since only loaded params are written back into the binder.
             try
             {
+                ApplyParamFixups(curParam);
                 curParam.ApplyParamdef(def, version, paramName);
                 paramBank.Add(paramName, curParam);
             }
@@ -495,6 +508,21 @@ public class ParamBank : IDisposable
                 Smithbox.LogError(this,
                     LOC.Get("PARAM_Data_Failed_to_Apply_ParamDef_Bank", name, Name), e);
             }
+        }
+    }
+
+    /// <summary>Reads a param from its binder entry, or logs the param's name and returns null if it can't be read</summary>
+    private Param TryReadParam(BinderFile f, string paramName)
+    {
+        try
+        {
+            return Param.ReadIgnoreCompression(f.Bytes);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("PARAM_Data_Failed_Read_Param", paramName, Name), e);
+
+            return null;
         }
     }
 
@@ -1058,8 +1086,19 @@ public class ParamBank : IDisposable
         foreach (var p in looseParams)
         {
             var name = Path.GetFileNameWithoutExtension(p);
-            var paramData = TargetFS.GetFile(p).GetData();
-            var lp = Param.Read(paramData);
+            Param lp;
+
+            // One unreadable loose param is skipped (and left unchanged on save); the rest still load
+            try
+            {
+                lp = Param.Read(TargetFS.GetFile(p).GetData());
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Failed_Read_Param", name, Name), e);
+                continue;
+            }
+
             var fname = lp.ParamType;
 
             if (fname is "GENERATOR_DBG_LOCATION_PARAM")
@@ -1194,8 +1233,19 @@ public class ParamBank : IDisposable
         foreach (var p in looseParams)
         {
             var name = Path.GetFileNameWithoutExtension(p);
-            var paramData = TargetFS.GetFile(p).GetData();
-            var lp = Param.Read(paramData);
+            Param lp;
+
+            // One unreadable loose param is skipped (and left unchanged on save); the rest still load
+            try
+            {
+                lp = Param.Read(TargetFS.GetFile(p).GetData());
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Failed_Read_Param", name, Name), e);
+                continue;
+            }
+
             var fname = lp.ParamType;
 
             if (fname is "GENERATOR_DBG_LOCATION_PARAM")

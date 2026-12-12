@@ -21,6 +21,10 @@
       "Text": "Failed to setup VFS"
     },
     {
+      "Key": "PROJECT_Setup_Archive_Skipped",
+      "Text": "Couldn't open the game archive {0}, so its files are missing from this project. Check the game files (for example, verify them in Steam)."
+    },
+    {
       "Key": "PROJECT_Setup_Failed_Init_Failed_Editor_Stub_Setup",
       "Text": "Failed to set up the editor stubs."
     },
