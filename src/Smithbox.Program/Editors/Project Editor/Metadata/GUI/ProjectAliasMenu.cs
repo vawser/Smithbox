@@ -1,4 +1,5 @@
 ﻿using Hexa.NET.ImGui;
+using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Keybinds;
@@ -109,7 +110,7 @@ public class ProjectAliasMenu
         };
         var json = JsonSerializer.Serialize(aliases, typeof(List<AliasEntry>), options);
 
-        File.WriteAllText(path, json);
+        ConfigFiles.Write(path, json);
     }
 
     /// <summary>
@@ -1077,7 +1078,7 @@ public class ProjectAliasMenu
             };
             var json = JsonSerializer.Serialize(aliases, typeof(List<AliasEntry>), options);
 
-            File.WriteAllText(path, json);
+            ConfigFiles.Write(path, json);
 
             Smithbox.Log<ProjectAliasMenu>(saveMessage);
         }
@@ -1124,7 +1125,7 @@ public class ProjectAliasMenu
             };
             var json = JsonSerializer.Serialize(aliases, typeof(List<AliasEntry>), options);
 
-            File.WriteAllText(path, json);
+            ConfigFiles.Write(path, json);
 
             Smithbox.Log<ProjectAliasMenu>(LOC.Get("META_AliasMenu_Saved_Project_Aliases"));
         }

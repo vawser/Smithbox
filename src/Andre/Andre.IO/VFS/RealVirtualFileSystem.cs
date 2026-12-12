@@ -197,7 +197,20 @@ namespace Andre.IO.VFS
             public override void WriteData(byte[] data)
             {
                 if (isReadOnly) throw ThrowWriteNotSupported();
-                File.WriteAllBytes(path, data);
+
+                // Written to a temporary file and then moved over the target, so a crash, a kill or a full disk
+                // during the write can't leave the user's file truncated: either the old or the new file is there
+                var temp = path + ".tmp";
+                try
+                {
+                    File.WriteAllBytes(temp, data);
+                    File.Move(temp, path, true);
+                }
+                catch
+                {
+                    try { File.Delete(temp); } catch { }
+                    throw;
+                }
             }
 
             public override void Delete()

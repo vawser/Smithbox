@@ -260,19 +260,44 @@ public class ProjectOrchestrator : IDisposable
         }
     }
 
-    public void SaveProject(ProjectEntry curProject, bool firstCreated = false)
+    /// <summary>
+    /// Saves the project's descriptor (and, when first created, the legacy project.json). Logs and returns false on
+    /// failure instead of throwing: it runs on close for every project and from Project Editor clicks, where an
+    /// exception would close Smithbox and skip the remaining saves.
+    /// </summary>
+    public bool SaveProject(ProjectEntry curProject, bool firstCreated = false)
     {
-        if (curProject != null)
+        if (curProject == null)
+            return false;
+
+        // Update the legacy project.json. It's only for other tools, so a mod folder that can't be written
+        // (read-only drive) doesn't stop the descriptor from being saved.
+        try
         {
-            var folder = ProjectUtils.GetProjectsFolder();
-            var file = Path.Combine(folder, $"{curProject.Descriptor.ProjectGUID}.json");
-
-            // Update the legacy project.json
             CreateLegacyProjectJSON(curProject, firstCreated);
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_File",
+                Path.Combine(curProject.Descriptor.ProjectPath ?? "", "project.json")), e);
+        }
 
+        var file = Path.Combine(ProjectUtils.GetProjectsFolder(), $"{curProject.Descriptor.ProjectGUID}.json");
+
+        try
+        {
             var json = JsonSerializer.Serialize(curProject.Descriptor, ProjectJsonSerializerContext.Default.ProjectDescriptor);
 
-            File.WriteAllText(file, json);
+            // Temp file + move, so an interrupted write can't truncate the descriptor (the project would drop out
+            // of the list on the next launch)
+            ConfigFiles.Write(file, json);
+
+            return true;
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_File", file), e);
+            return false;
         }
     }
 

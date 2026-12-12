@@ -110,7 +110,7 @@ public sealed class FaceFile
     public void Save(string path)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        File.WriteAllText(path, JsonSerializer.Serialize(this, JsonOptions));
+        ConfigFiles.Write(path, JsonSerializer.Serialize(this, JsonOptions));
     }
 
     /// <summary>A face file, or null with the reason if it can't be read or isn't one</summary>

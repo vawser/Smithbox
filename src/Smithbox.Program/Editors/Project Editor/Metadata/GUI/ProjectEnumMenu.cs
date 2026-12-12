@@ -1,4 +1,5 @@
 ﻿using Hexa.NET.ImGui;
+using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Keybinds;
@@ -907,7 +908,7 @@ public class ProjectEnumMenu
 
             var json = JsonSerializer.Serialize(entry, typeof(ParamEnumEntry), options);
 
-            File.WriteAllText(filePath, json);
+            ConfigFiles.Write(filePath, json);
 
             Smithbox.Log<ProjectEnumMenu>(saveMessage);
         }

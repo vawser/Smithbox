@@ -1,3 +1,4 @@
+using StudioCore.Application;
 using SoulsFormats;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -258,7 +259,7 @@ public class EsdComments
             }
 
             Directory.CreateDirectory(Folder);
-            File.WriteAllText(path, JsonSerializer.Serialize(map, new JsonSerializerOptions { WriteIndented = true }));
+            ConfigFiles.Write(path, JsonSerializer.Serialize(map, new JsonSerializerOptions { WriteIndented = true }));
             return true;
         }
         catch (Exception e)

@@ -1,4 +1,5 @@
 #nullable enable
+using StudioCore.Application;
 using StudioCore.Renderer;
 using StudioCore.Utilities;
 using System;
@@ -415,7 +416,7 @@ public sealed class CutsceneCameraKeyStore
         };
 
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        File.WriteAllText(path, JsonSerializer.Serialize(dto, new JsonSerializerOptions { WriteIndented = true }));
+        ConfigFiles.Write(path, JsonSerializer.Serialize(dto, new JsonSerializerOptions { WriteIndented = true }));
     }
 
     private static Vector3 V(float[]? a) => a is { Length: >= 3 } ? new Vector3(a[0], a[1], a[2]) : Vector3.Zero;
