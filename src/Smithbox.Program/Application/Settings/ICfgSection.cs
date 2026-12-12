@@ -1,3 +1,4 @@
+#nullable enable
 namespace StudioCore.Application;
 
 /// <summary>

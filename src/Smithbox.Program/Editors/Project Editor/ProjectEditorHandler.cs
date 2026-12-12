@@ -1,4 +1,5 @@
-﻿using StudioCore.Editors.Common;
+﻿#nullable enable
+using StudioCore.Editors.Common;
 using StudioCore.Editors.FileBrowser;
 using StudioCore.Editors.GparamEditor;
 using StudioCore.Editors.BehaviorEditor;
@@ -28,62 +29,65 @@ public class ProjectEditorHandler : IDisposable
 {
     public ProjectEntry Project;
 
-    public EditorScreen FocusedEditor;
+    public EditorScreen? FocusedEditor;
+
+    // The data and editor fields below are made in InitializeData / InitializeEditors, and stay null for an editor
+    // the project has turned off (callers check for that)
 
     // Common Data
-    public CommonData CommonData;
+    public CommonData CommonData = null!;
 
     // The connection to the running game, shared by the live tools (Material Reloader, World Reloader)
-    private GameLink _gameLink;
+    private GameLink? _gameLink;
     public GameLink GameLink => _gameLink ??= new GameLink(Project);
 
     // The running game's event flags (ER), shared by the Event Flags tool of the EMEVD, ESD and Param editors
-    private EventFlagMonitor _eventFlagMonitor;
+    private EventFlagMonitor? _eventFlagMonitor;
     public EventFlagMonitor EventFlagMonitor => _eventFlagMonitor ??= new EventFlagMonitor(Project);
 
     // Project Data
-    public ProjectData ProjectData;
-    public TextureData TextureData;
+    public ProjectData ProjectData = null!;
+    public TextureData TextureData = null!;
 
     // File Browser
-    public FileBrowserScreen FileBrowser;
+    public FileBrowserScreen FileBrowser = null!;
 
     // Map Editor
-    public MapData MapData;
-    public MapEditorScreen MapEditor;
+    public MapData MapData = null!;
+    public MapEditorScreen MapEditor = null!;
 
     // Model Editor
-    public ModelData ModelData;
-    public ModelEditorScreen ModelEditor;
+    public ModelData ModelData = null!;
+    public ModelEditorScreen ModelEditor = null!;
 
     // TimeAct Editor
-    public TimeActData TimeActData;
-    public TimeActEditorScreen TimeActEditor;
+    public TimeActData TimeActData = null!;
+    public TimeActEditorScreen TimeActEditor = null!;
 
     // Param Editor
-    public ParamData ParamData;
-    public ParamEditorScreen ParamEditor;
+    public ParamData ParamData = null!;
+    public ParamEditorScreen ParamEditor = null!;
 
     // Text Editor
-    public TextData TextData;
-    public TextEditorScreen TextEditor;
+    public TextData TextData = null!;
+    public TextEditorScreen TextEditor = null!;
 
     // Graphics Param Editor
-    public GparamData GparamData;
-    public GparamEditorScreen GparamEditor;
+    public GparamData GparamData = null!;
+    public GparamEditorScreen GparamEditor = null!;
 
     // Material Editor
-    public MaterialData MaterialData;
-    public MaterialEditorScreen MaterialEditor;
+    public MaterialData MaterialData = null!;
+    public MaterialEditorScreen MaterialEditor = null!;
 
     // Texture Viewer
-    public TextureViewerScreen TextureViewer;
+    public TextureViewerScreen TextureViewer = null!;
 
     // Map Param Editor
 
     // Havok Editor
-    public HavokData HavokData;
-    public HavokEditorScreen HavokEditor;
+    public HavokData HavokData = null!;
+    public HavokEditorScreen HavokEditor = null!;
 
     /// <summary>
     /// Whether the Behavior Editor is enabled and edits Havok behavior graphs (every Havok game but AC6, whose
@@ -99,69 +103,69 @@ public class ProjectEditorHandler : IDisposable
     }
 
     // FX Editor
-    public FxData FxData;
-    public FxEditorScreen FxEditor;
+    public FxData FxData = null!;
+    public FxEditorScreen FxEditor = null!;
 
     // Cutscene Editor
-    public CutsceneData CutsceneData;
-    public CutsceneEditorScreen CutsceneEditor;
+    public CutsceneData CutsceneData = null!;
+    public CutsceneEditorScreen CutsceneEditor = null!;
 
     // Animation Editor (reads character anibnds when a character is opened, so it has no data set up front)
-    public StudioCore.Editors.AnimationEditor.AnimationEditorScreen AnimationEditor;
+    public StudioCore.Editors.AnimationEditor.AnimationEditorScreen AnimationEditor = null!;
 
     // Projectile Editor (reads and edits the Param Editor's params)
-    public ProjectileEditorScreen ProjectileEditor;
+    public ProjectileEditorScreen ProjectileEditor = null!;
 
     // FaceGen Editor (reads and edits the Param Editor's face params)
-    public StudioCore.Editors.FaceGenEditor.FaceGenEditorScreen FaceGenEditor;
+    public StudioCore.Editors.FaceGenEditor.FaceGenEditorScreen FaceGenEditor = null!;
 
     // Behavior Editor (AC6 .bhv)
-    public BhvData BehaviorData;
-    public BehaviorEditorScreen BehaviorEditor;
+    public BhvData BehaviorData = null!;
+    public BehaviorEditorScreen BehaviorEditor = null!;
 
     // EMEVD Editor (event scripts)
-    public EmevdData EmevdData;
-    public EmevdEditorScreen EmevdEditor;
+    public EmevdData EmevdData = null!;
+    public EmevdEditorScreen EmevdEditor = null!;
 
     // ESD Editor (EzState machines)
-    public EsdData EsdData;
-    public EsdEditorScreen EsdEditor;
+    public EsdData EsdData = null!;
+    public EsdEditorScreen EsdEditor = null!;
 
     // Lua Editor (AI scripts in .luabnd)
-    public LuaData LuaData;
-    public LuaEditorScreen LuaEditor;
+    public LuaData LuaData = null!;
+    public LuaEditorScreen LuaEditor = null!;
 
     // Sound Editor (FMOD / Wwise)
-    public SoundData SoundData;
-    public SoundEditorScreen SoundEditor;
+    public SoundData SoundData = null!;
+    public SoundEditorScreen SoundEditor = null!;
 
     // The lighting the Model and Time Act Editors' viewports borrow from a map, made when a viewport first asks
-    private ViewportEnvironment _viewportEnvironment;
+    private ViewportEnvironment? _viewportEnvironment;
 
     public ViewportEnvironment ViewportEnvironment => _viewportEnvironment ??= new ViewportEnvironment(Project);
 
     /// <summary>The viewport environment if one has been made, for clearing its caches without making one</summary>
-    public ViewportEnvironment ExistingViewportEnvironment => _viewportEnvironment;
+    public ViewportEnvironment? ExistingViewportEnvironment => _viewportEnvironment;
 
     // Data tasks
-    private Task<bool> _commonDataTask;
-    private Task<bool> _projectDataTask;
-    private Task<bool> _mapDataTask;
-    private Task<bool> _modelDataTask;
-    private Task<bool> _paramDataTask;
-    private Task<bool> _textDataTask;
-    private Task<bool> _gparamDataTask;
-    private Task<bool> _materialDataTask;
-    private Task<bool> _textureDataTask;
-    private Task<bool> _havokDataTask;
-    private Task<bool> _fxDataTask;
-    private Task<bool> _cutsceneDataTask;
-    private Task<bool> _behaviorDataTask;
-    private Task<bool> _emevdDataTask;
-    private Task<bool> _esdDataTask;
-    private Task<bool> _luaDataTask;
-    private Task<bool> _soundDataTask;
-    private Task<bool> _timeActDataTask;
+    private Task<bool>? _commonDataTask;
+    private Task<bool>? _projectDataTask;
+    private Task<bool>? _mapDataTask;
+    private Task<bool>? _modelDataTask;
+    private Task<bool>? _paramDataTask;
+    private Task<bool>? _textDataTask;
+    private Task<bool>? _gparamDataTask;
+    private Task<bool>? _materialDataTask;
+    private Task<bool>? _textureDataTask;
+    private Task<bool>? _havokDataTask;
+    private Task<bool>? _fxDataTask;
+    private Task<bool>? _cutsceneDataTask;
+    private Task<bool>? _behaviorDataTask;
+    private Task<bool>? _emevdDataTask;
+    private Task<bool>? _esdDataTask;
+    private Task<bool>? _luaDataTask;
+    private Task<bool>? _soundDataTask;
+    private Task<bool>? _timeActDataTask;
 
     public ProjectEditorHandler(ProjectEntry project)
     {
@@ -383,7 +387,7 @@ public class ProjectEditorHandler : IDisposable
     /// <summary>
     /// Logs a data task's outcome, as an error if it failed. Tasks that weren't started are skipped.
     /// </summary>
-    private void LogDataResult(Task<bool> task, string passKey, string failKey)
+    private void LogDataResult(Task<bool>? task, string passKey, string failKey)
     {
         if (task == null)
             return;
@@ -396,7 +400,7 @@ public class ProjectEditorHandler : IDisposable
 
     public void InitializeEditors(ProjectInitType initType)
     {
-        EditorScreen firstEditor = null;
+        EditorScreen? firstEditor = null;
 
         if (Project.Descriptor.EnableFileBrowser &&
             initType is ProjectInitType.ProjectDefined)

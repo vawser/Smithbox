@@ -1,4 +1,5 @@
-﻿using Hexa.NET.ImGui;
+﻿#nullable enable
+using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.ParamEditor;
@@ -33,7 +34,7 @@ public class ProjectAliasMenu
     // The alias types the undo stack holds edits of, and the project they belong to. The stack is cleared when
     // another project is selected, so the set is reset with it.
     private readonly HashSet<ProjectAliasType> _editedTypes = new();
-    private ProjectEntry _editedProject;
+    private ProjectEntry? _editedProject;
 
     /// <summary>
     /// Runs an edit of the selected alias type, noting the type so undoing it later marks the right one unsaved
@@ -76,7 +77,7 @@ public class ProjectAliasMenu
     {
         var aliases = project?.Handler?.ProjectData?.Aliases;
 
-        if (aliases == null)
+        if (project == null || aliases == null)
             return;
 
         var projectFolder = Path.Join(project.Descriptor.ProjectPath, ".smithbox", "Assets", "Aliases");
@@ -148,7 +149,7 @@ public class ProjectAliasMenu
                 SaveLocalAliases();
             }
 
-            var saveFolder = Path.Join(Smithbox.Orchestrator.SelectedProject.Descriptor.ProjectPath, ".smithbox", "Assets", "Aliases");
+            var saveFolder = Path.Join(Smithbox.Orchestrator.SelectedProject?.Descriptor.ProjectPath, ".smithbox", "Assets", "Aliases");
             GUI.Tooltip(LOC.Get("META_AliasMenu_Menu_Save_Local_Aliases_TT", saveFolder));
 
             // Save Base Aliases
@@ -167,6 +168,9 @@ public class ProjectAliasMenu
     public void SourceMenu()
     {
         var curProject = Smithbox.Orchestrator.SelectedProject;
+
+        if (curProject == null)
+            return;
 
         // Data Source
         if (ImGui.BeginMenu($"{LOC.Get("META_AliasMenu_Menu_Data_Source")}##dataSourceMenuHeader"))
@@ -198,6 +202,9 @@ public class ProjectAliasMenu
     public void OptionsMenu()
     {
         var curProject = Smithbox.Orchestrator.SelectedProject;
+
+        if (curProject == null)
+            return;
 
         // Options
         if (ImGui.BeginMenu($"{LOC.Get("META_AliasMenu_Menu_Options")}##optionsMenuHeader"))
@@ -1015,7 +1022,12 @@ public class ProjectAliasMenu
 
     public void SaveLocalAliases()
     {
-        var projectFolder = Path.Join(Smithbox.Orchestrator.SelectedProject.Descriptor.ProjectPath, ".smithbox", "Assets", "Aliases");
+        var curProject = Smithbox.Orchestrator.SelectedProject;
+
+        if (curProject == null)
+            return;
+
+        var projectFolder = Path.Join(curProject.Descriptor.ProjectPath, ".smithbox", "Assets", "Aliases");
 
         if (!Directory.Exists(projectFolder))
             Directory.CreateDirectory(projectFolder);
@@ -1027,6 +1039,9 @@ public class ProjectAliasMenu
     public void SaveBaseAliases()
     {
         var curProject = Smithbox.Orchestrator.SelectedProject;
+
+        if (curProject == null)
+            return;
 
         var repo = ParamDebugTools.PickSmithboxRepo();
         if (repo == null)
@@ -1102,7 +1117,7 @@ public class ProjectAliasMenu
         if (curProject.Handler.ProjectData.Aliases == null)
             return;
 
-        var projectFolder = Path.Join(Smithbox.Orchestrator.SelectedProject.Descriptor.ProjectPath, ".smithbox", "Assets", "Aliases");
+        var projectFolder = Path.Join(curProject.Descriptor.ProjectPath, ".smithbox", "Assets", "Aliases");
 
         if (!Directory.Exists(projectFolder))
             Directory.CreateDirectory(projectFolder);

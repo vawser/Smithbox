@@ -1,4 +1,5 @@
-﻿using Andre.Core;
+﻿#nullable enable
+using Andre.Core;
 using SoulsFormats;
 using System.ComponentModel.DataAnnotations;
 

@@ -1,4 +1,5 @@
-﻿using StudioCore.Editors.Common;
+﻿#nullable enable
+using StudioCore.Editors.Common;
 using StudioCore.Editors.ParamEditor;
 using System.Linq;
 
@@ -29,9 +30,8 @@ public class ChangeEnumOptionField : EditorAction
             case ProjectEnumOptionFieldType.Name:
                 var curLang = CFG.Current.ParamEditor.ParamEditor_Annotation_Language;
 
-                if (OptionEntry.Names.Any(e => e.Language == curLang))
+                if (OptionEntry.Names.FirstOrDefault(e => e.Language == curLang) is { } nameEntry)
                 {
-                    var nameEntry = OptionEntry.Names.FirstOrDefault(e => e.Language == curLang);
                     nameEntry.Text = $"{NewValue}";
                 }
                 break;
@@ -53,9 +53,8 @@ public class ChangeEnumOptionField : EditorAction
             case ProjectEnumOptionFieldType.Name:
                 var curLang = CFG.Current.ParamEditor.ParamEditor_Annotation_Language;
 
-                if (OptionEntry.Names.Any(e => e.Language == curLang))
+                if (OptionEntry.Names.FirstOrDefault(e => e.Language == curLang) is { } nameEntry)
                 {
-                    var nameEntry = OptionEntry.Names.FirstOrDefault(e => e.Language == curLang);
                     nameEntry.Text = $"{OldValue}";
                 }
                 break;

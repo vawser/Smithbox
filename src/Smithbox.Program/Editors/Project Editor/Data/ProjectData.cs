@@ -1,4 +1,5 @@
-﻿using StudioCore.Editors.MetadataEditor;
+﻿#nullable enable
+using StudioCore.Editors.MetadataEditor;
 using System.Text.Json;
 
 namespace StudioCore.Editors.Common;
@@ -7,9 +8,10 @@ public class ProjectData : IDisposable
 {
     public ProjectEntry Project;
 
-    public AliasStore Aliases;
+    // Empty until SetupAliases has run, so callers never see null
+    public AliasStore Aliases = new();
 
-    private ErEventFlagAllocation eventFlags;
+    private ErEventFlagAllocation? eventFlags;
     private bool eventFlagsBuilt;
 
     public ProjectData(ProjectEntry project)
@@ -21,7 +23,7 @@ public class ProjectData : IDisposable
     /// The event flags the game stores (ER only; null for other games or when the data can't be read).
     /// Built on first use from the project's eventflagalloclist files.
     /// </summary>
-    public ErEventFlagAllocation EventFlags
+    public ErEventFlagAllocation? EventFlags
     {
         get
         {
@@ -166,7 +168,8 @@ public class ProjectData : IDisposable
     #region Dispose
     public void Dispose()
     {
-        Aliases = null;
+        // Swapped for an empty store rather than null: editors may still read it after the project closes
+        Aliases = new();
         eventFlags = null;
         GC.SuppressFinalize(this);
     }

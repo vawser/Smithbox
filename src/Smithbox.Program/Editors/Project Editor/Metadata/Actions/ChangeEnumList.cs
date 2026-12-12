@@ -1,4 +1,5 @@
-﻿using StudioCore.Editors.Common;
+﻿#nullable enable
+using StudioCore.Editors.Common;
 using StudioCore.Editors.ParamEditor;
 
 namespace StudioCore.Editors.MetadataEditor;
@@ -7,12 +8,12 @@ public class ChangeEnumList : EditorAction
 {
     private readonly ParamEnumEntry EnumSource;
     private readonly ParamEnumOption CurrentEntry;
-    private readonly ParamEnumOption NewEntry;
+    private readonly ParamEnumOption? NewEntry;
     private readonly ParamEnumOption StoredEntry;
     private readonly ProjectEnumListOperation ChangeType;
     private readonly int Index;
 
-    public ChangeEnumList(ParamEnumEntry enumSource, ParamEnumOption curEntry, ParamEnumOption newEntry, ProjectEnumListOperation changeType, int index = 0)
+    public ChangeEnumList(ParamEnumEntry enumSource, ParamEnumOption curEntry, ParamEnumOption? newEntry, ProjectEnumListOperation changeType, int index = 0)
     {
         EnumSource = enumSource;
         CurrentEntry = curEntry;
@@ -30,7 +31,7 @@ public class ChangeEnumList : EditorAction
         switch (ChangeType)
         {
             case ProjectEnumListOperation.Add:
-                EnumSource.Options.Insert(Index, NewEntry);
+                EnumSource.Options.Insert(Index, NewEntry!); // only Remove passes no new entry
                 break;
             case ProjectEnumListOperation.Remove:
                 EnumSource.Options.RemoveAt(Index);

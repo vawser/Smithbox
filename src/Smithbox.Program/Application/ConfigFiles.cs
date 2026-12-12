@@ -1,3 +1,4 @@
+#nullable enable
 using StudioCore.Interface;
 using StudioCore.Keybinds;
 using System;
@@ -108,7 +109,7 @@ public static class ConfigFiles
     /// <paramref name="lastSaved"/>, which is then updated. It's updated even when the write fails, so a file that
     /// can't be written isn't retried (and warned about) every check, only after the next change.
     /// </summary>
-    public static void WriteIfChanged(string file, Func<string> serialize, ref string lastSaved, Type owner)
+    public static void WriteIfChanged(string file, Func<string> serialize, ref string? lastSaved, Type owner)
     {
         string content;
         try

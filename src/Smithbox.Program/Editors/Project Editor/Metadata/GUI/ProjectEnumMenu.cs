@@ -1,4 +1,5 @@
-﻿using Hexa.NET.ImGui;
+﻿#nullable enable
+using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.ParamEditor;
@@ -13,7 +14,7 @@ public class ProjectEnumMenu
 {
     public ActionManager ActionManager;
 
-    private ParamEnumEntry CurrentEnum;
+    private ParamEnumEntry? CurrentEnum;
 
     private string EnumEntryFilter = "";
     private string OptionEntryFilter = "";
@@ -234,7 +235,7 @@ public class ProjectEnumMenu
         // The enums are param data; the Project Editor explains how to enable the Param Editor when it is off
         var project = Smithbox.Orchestrator.SelectedProject;
 
-        if (project.Handler?.ParamData == null)
+        if (project?.Handler?.ParamData == null)
             return;
 
         DisplayEditorTable();
@@ -604,6 +605,9 @@ public class ProjectEnumMenu
     #region Actions
     private void HandleSelection(int currentIndex, int newIndex, ParamEnumOption entry)
     {
+        if (CurrentEnum == null)
+            return;
+
         var source = CurrentEnum.Options;
 
         // Multi-Select: Range Select
@@ -676,6 +680,9 @@ public class ProjectEnumMenu
 
     private void AddEnumOption()
     {
+        if (CurrentEnum == null)
+            return;
+
         var source = CurrentEnum.Options;
 
         var newOption = new ParamEnumOption
@@ -709,6 +716,10 @@ public class ProjectEnumMenu
 
     public void DuplicateEnumOptions()
     {
+        // The Duplicate and Delete shortcuts reach here with no enum selected
+        if (CurrentEnum == null)
+            return;
+
         var source = CurrentEnum.Options;
 
         var actions = new List<EditorAction>();
@@ -751,6 +762,9 @@ public class ProjectEnumMenu
 
     public void DeleteEnumOptions()
     {
+        if (CurrentEnum == null)
+            return;
+
         var source = CurrentEnum.Options;
 
         var actions = new List<EditorAction>();
@@ -778,7 +792,7 @@ public class ProjectEnumMenu
 
     private void ReorderEnumOption(int sourceIndex, int targetIndex)
     {
-        if (sourceIndex < 0 || sourceIndex == targetIndex)
+        if (CurrentEnum == null || sourceIndex < 0 || sourceIndex == targetIndex)
             return;
 
         var source = CurrentEnum.Options;
@@ -842,7 +856,12 @@ public class ProjectEnumMenu
 
     public void SaveLocalEnums()
     {
-        var projectFolder = GetLocalEnumFolder(Smithbox.Orchestrator.SelectedProject);
+        var curProject = Smithbox.Orchestrator.SelectedProject;
+
+        if (curProject == null)
+            return;
+
+        var projectFolder = GetLocalEnumFolder(curProject);
 
         if (!Directory.Exists(projectFolder))
             Directory.CreateDirectory(projectFolder);
@@ -853,6 +872,9 @@ public class ProjectEnumMenu
     public void SaveBaseEnums()
     {
         var curProject = Smithbox.Orchestrator.SelectedProject;
+
+        if (curProject == null)
+            return;
 
         var repo = ParamDebugTools.PickSmithboxRepo();
         if (repo == null)
@@ -873,7 +895,7 @@ public class ProjectEnumMenu
         SaveEnums(Smithbox.Orchestrator.SelectedProject, targetPath, saveMessage);
     }
 
-    private void SaveEnums(ProjectEntry curProject, string targetPath, string saveMessage)
+    private void SaveEnums(ProjectEntry? curProject, string targetPath, string saveMessage)
     {
         if (curProject == null)
             return;

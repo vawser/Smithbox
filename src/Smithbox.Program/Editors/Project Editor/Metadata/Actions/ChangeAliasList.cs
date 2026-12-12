@@ -1,4 +1,5 @@
-﻿using StudioCore.Editors.Common;
+﻿#nullable enable
+using StudioCore.Editors.Common;
 using System.Collections.Generic;
 
 namespace StudioCore.Editors.MetadataEditor;
@@ -7,12 +8,12 @@ public class ChangeAliasList : EditorAction
 {
     private readonly List<AliasEntry> AliasSource;
     private readonly AliasEntry CurrentEntry;
-    private readonly AliasEntry NewEntry;
+    private readonly AliasEntry? NewEntry;
     private readonly AliasEntry StoredEntry;
     private readonly ProjectAliasListOperation ChangeType;
     private readonly int Index;
 
-    public ChangeAliasList(List<AliasEntry> aliasSource, AliasEntry curEntry, AliasEntry newEntry, ProjectAliasListOperation changeType, int index = 0)
+    public ChangeAliasList(List<AliasEntry> aliasSource, AliasEntry curEntry, AliasEntry? newEntry, ProjectAliasListOperation changeType, int index = 0)
     {
         AliasSource = aliasSource;
         CurrentEntry = curEntry;
@@ -23,6 +24,8 @@ public class ChangeAliasList : EditorAction
         StoredEntry = new AliasEntry();
         StoredEntry.ID = curEntry.ID;
         StoredEntry.Name = curEntry.Name;
+        // Copied too, so undoing a delete brings the alias back with its description
+        StoredEntry.Description = curEntry.Description;
         StoredEntry.Tags = curEntry.Tags;
     }
 
@@ -31,7 +34,7 @@ public class ChangeAliasList : EditorAction
         switch (ChangeType)
         {
             case ProjectAliasListOperation.Add:
-                AliasSource.Insert(Index, NewEntry);
+                AliasSource.Insert(Index, NewEntry!); // only Remove passes no new entry
                 break;
             case ProjectAliasListOperation.Remove:
                 AliasSource.RemoveAt(Index);

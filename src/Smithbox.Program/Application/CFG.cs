@@ -1,3 +1,4 @@
+#nullable enable
 using StudioCore.Renderer;
 using StudioCore.Utilities;
 using System.Drawing;
@@ -211,13 +212,14 @@ public class CFG
 
     // JsonExtensionData stores info in config file not present in class in order to retain settings between versions.
 #pragma warning disable IDE0051
-    [JsonExtensionData] public IDictionary<string, JsonElement> AdditionalData;
+    [JsonExtensionData] public IDictionary<string, JsonElement>? AdditionalData;
 #pragma warning restore IDE0051
 
     ///------------------------------------------------------------
     /// CFG
     ///------------------------------------------------------------
-    public static CFG Current { get; set; }
+    // Set by Load at startup, before anything reads it
+    public static CFG Current { get; set; } = null!;
     public static CFG Default { get; } = new();
 
     public static void Setup()
@@ -260,12 +262,8 @@ public class CFG
             try
             {
                 var filestring = File.ReadAllText(file);
-                Current = FromJson(filestring);
-
-                if (Current == null)
-                {
-                    throw new Exception($"{LOC.Get("SYS_CFG_Failed_To_Deserialize", file)}");
-                }
+                Current = FromJson(filestring)
+                    ?? throw new Exception($"{LOC.Get("SYS_CFG_Failed_To_Deserialize", file)}");
 
                 MigrateGridSettings(filestring);
                 ClampInterfaceScale();
@@ -304,7 +302,7 @@ public class CFG
     }
 
     // Configuration.json's content as last read or written (see ConfigFiles.SaveChanged)
-    private static string _lastSavedJson;
+    private static string? _lastSavedJson;
 
     /// <summary>Saves Configuration.json if a setting has changed since it was last saved</summary>
     public static void SaveIfChanged()
@@ -368,7 +366,7 @@ public class CFG
     /// A configuration read from Configuration.json's text, or null if the text holds none. CFG and each section read
     /// the same flat object, each taking its own keys.
     /// </summary>
-    public static CFG FromJson(string json)
+    public static CFG? FromJson(string json)
     {
         var config = JsonSerializer.Deserialize(json, ProjectJsonSerializerContext.Default.CFG);
 
@@ -399,7 +397,7 @@ public class RenderFilterPreset
         Filters = filters;
     }
 
-    public string Name { get; set; }
+    public string? Name { get; set; }
     public RenderFilter Filters { get; set; }
 }
 
@@ -419,8 +417,12 @@ public static class CFGHelpers
     /// Copies the settings from one configuration (or section) to another of the same type. Sections are copied into,
     /// not replaced, so each configuration keeps its own section objects.
     /// </summary>
-    public static void CopyMembers(object source, object target)
+    public static void CopyMembers(object? source, object? target)
     {
+        // A section missing from either side (null in Configuration.json) is left as it is rather than throwing
+        if (source == null || target == null)
+            return;
+
         var type = source.GetType();
 
         foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.Public))
@@ -451,7 +453,7 @@ public static class CFGHelpers
         }
     }
 
-    private static object CloneIfNeeded(object value)
+    private static object? CloneIfNeeded(object? value)
     {
         if (value == null)
             return null;
@@ -481,8 +483,11 @@ public static class CFGHelpers
         return ResetMemberToDefault(CFG.Default, CFG.Current, memberName);
     }
 
-    private static bool ResetMemberToDefault(object defaults, object target, string memberName)
+    private static bool ResetMemberToDefault(object? defaults, object? target, string memberName)
     {
+        if (defaults == null || target == null)
+            return false;
+
         var type = target.GetType();
 
         var field = type.GetField(memberName, BindingFlags.Instance | BindingFlags.Public);

@@ -1,4 +1,5 @@
-﻿using Hexa.NET.ImGui;
+﻿#nullable enable
+using Hexa.NET.ImGui;
 using Microsoft.AspNetCore.Components.Forms;
 using StudioCore.Editors;
 using StudioCore.Editors.ParamEditor;

@@ -1,4 +1,5 @@
-﻿using StudioCore.Keybinds;
+﻿#nullable enable
+using StudioCore.Keybinds;
 using System.Text.Json.Serialization;
 using static StudioCore.Keybinds.InputManager;
 

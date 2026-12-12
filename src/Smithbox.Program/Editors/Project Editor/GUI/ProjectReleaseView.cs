@@ -1,3 +1,4 @@
+#nullable enable
 using Hexa.NET.ImGui;
 using StudioCore.Utilities;
 using System.Numerics;
@@ -12,7 +13,7 @@ public class ProjectReleaseView
 {
     public ProjectScreen Editor;
 
-    private ProjectEntry _project;
+    private ProjectEntry? _project;
     private ProjectReleaseSettings _settings = new();
 
     // The edit buffers of the text fields; applied to the settings when a field is left
@@ -22,15 +23,15 @@ public class ProjectReleaseView
     private string _patterns = "";
 
     // Scan
-    private volatile ReleaseScanResult _scan;
+    private volatile ReleaseScanResult? _scan;
     private volatile bool _isScanning;
-    private CancellationTokenSource _scanToken;
+    private CancellationTokenSource? _scanToken;
 
     // Build
     private volatile bool _isBuilding;
     private int _buildWritten;
     private int _buildTotal;
-    private CancellationTokenSource _buildToken;
+    private CancellationTokenSource? _buildToken;
 
     // The outcome of the last build, shown under the button
     private string _lastResult = "";
@@ -91,6 +92,9 @@ public class ProjectReleaseView
 
     private void SaveSettings()
     {
+        if (_project == null)
+            return;
+
         _settings.OutputFolder = _outputFolder.Trim();
         _settings.ArchiveName = _archiveName.Trim();
         _settings.RootFolder = _rootFolder.Trim();
@@ -362,6 +366,9 @@ public class ProjectReleaseView
 
     private void SelectOutputFolder()
     {
+        if (_project == null)
+            return;
+
         var start = ProjectReleaseBuilder.GetOutputFolder(_project, _settings);
 
         if (PlatformUtils.Instance.OpenFolderDialog(LOC.Get("PROJECT_Release_Dialog_Select_Output_Folder"),

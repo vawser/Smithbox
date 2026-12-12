@@ -1,4 +1,5 @@
-﻿namespace StudioCore.Application;
+﻿#nullable enable
+namespace StudioCore.Application;
 
 /// <summary>
 ///     Class of feature flags, which can be used to enable/disable experimental

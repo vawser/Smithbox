@@ -1,3 +1,4 @@
+#nullable enable
 using Hexa.NET.ImGui;
 using StudioCore.Editors;
 using StudioCore.Editors.Common;

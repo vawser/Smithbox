@@ -1,3 +1,4 @@
+#nullable enable
 using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
 using StudioCore.Utilities;
@@ -111,7 +112,7 @@ public class ProjectOverviewView
             ImGui.TextColored(UI.Current.ImGui_Invalid_Text_Color, string.IsNullOrWhiteSpace(path) ? "-" : path);
     }
 
-    private static string GetUnsavedMetadata(ProjectEntry project)
+    private static string? GetUnsavedMetadata(ProjectEntry project)
     {
         var parts = new List<string>();
 

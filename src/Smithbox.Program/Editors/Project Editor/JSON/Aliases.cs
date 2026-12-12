@@ -1,4 +1,5 @@
-﻿using StudioCore.Editors.MetadataEditor;
+﻿#nullable enable
+using StudioCore.Editors.MetadataEditor;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,12 +12,12 @@ public class AliasStore : Dictionary<ProjectAliasType, List<AliasEntry>>;
 
 public class AliasEntry : IComparable<AliasEntry>
 {
-    public string ID { get; set; }
-    public string Name { get; set; }
+    public string ID { get; set; } = "";
+    public string Name { get; set; } = "";
     public string Description { get; set; } = "";
-    public List<string> Tags { get; set; }
+    public List<string> Tags { get; set; } = new();
 
-    public int CompareTo(AliasEntry other)
+    public int CompareTo(AliasEntry? other)
     {
         if (other == null) 
             return 1;

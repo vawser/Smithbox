@@ -1,4 +1,5 @@
-﻿using Hexa.NET.ImGui;
+﻿#nullable enable
+using Hexa.NET.ImGui;
 using Microsoft.Extensions.Logging;
 using SoulsFormats;
 using StudioCore.Editors.Common;
@@ -24,7 +25,7 @@ public class ProjectOrchestrator : IDisposable
 {
     public List<ProjectEntry> Projects = new();
 
-    public ProjectEntry SelectedProject;
+    public ProjectEntry? SelectedProject;
 
     public bool IsProjectLoading = false;
 
@@ -32,7 +33,7 @@ public class ProjectOrchestrator : IDisposable
     /// The project being started or reloaded, if any. Read by the crash recovery to stop a project that crashed
     /// while loading from being loaded automatically again.
     /// </summary>
-    public volatile ProjectEntry LoadingProject;
+    public volatile ProjectEntry? LoadingProject;
 
     private readonly ConcurrentQueue<Action> _mainThreadActions = new();
     public bool FinishedProjectLoad = false;
@@ -91,7 +92,7 @@ public class ProjectOrchestrator : IDisposable
         var projectReady = SelectedProject is { Initialized: true };
 
         // An editor command switches to the editor it is for, which is then the one drawn and given it
-        string[] commands = null;
+        string[]? commands = null;
 
         if (projectReady)
         {
@@ -154,7 +155,7 @@ public class ProjectOrchestrator : IDisposable
     /// <summary>
     /// The editor the editor host shows for the selected project, or null when the Project Editor is shown.
     /// </summary>
-    public EditorEntry ResolveActiveEditor()
+    public EditorEntry? ResolveActiveEditor()
     {
         if (ActiveEditorId is EditorRegistry.ProjectEditorId or EditorRegistry.SettingsEditorId)
             return null;
@@ -475,7 +476,7 @@ public class ProjectOrchestrator : IDisposable
     /// <param name="onLoaded">Run on the main thread once the project is selected.</param>
     /// <param name="focus">What to bring to the front once it has loaded.</param>
     /// <returns>Whether the project loaded.</returns>
-    public Task<bool> StartupProject(ProjectEntry curProject, Action onLoaded = null, LoadFocus focus = LoadFocus.ProjectEditor)
+    public Task<bool> StartupProject(ProjectEntry curProject, Action? onLoaded = null, LoadFocus focus = LoadFocus.ProjectEditor)
     {
         return LoadProject(curProject, CFG.Current.Project.Project_Enable_Automatic_Auto_Load_Assignment, onLoaded, focus);
     }
@@ -505,7 +506,7 @@ public class ProjectOrchestrator : IDisposable
     /// selection every frame. So only the loading runs off the main thread: selecting the project is queued and
     /// applied at the start of the next <see cref="Update"/>.
     /// </remarks>
-    private async Task<bool> LoadProject(ProjectEntry curProject, bool assignAutoLoad, Action onLoaded, LoadFocus focus)
+    private async Task<bool> LoadProject(ProjectEntry curProject, bool assignAutoLoad, Action? onLoaded, LoadFocus focus)
     {
         // Checked before the open project is disposed, so a project that can't load leaves the open one in place
         if (!curProject.ValidateForInit(out var invalidReason))
@@ -667,7 +668,7 @@ public class ProjectOrchestrator : IDisposable
     }
 
     // Set on the main thread; shown in a popup until dismissed
-    private string _loadFailureMessage;
+    private string? _loadFailureMessage;
 
     /// <summary>
     /// Shows why a project failed to load in a popup, as well as the log.
@@ -829,9 +830,9 @@ public class ProjectOrchestrator : IDisposable
             }
         }
     }
-    public ProjectEntry CreateProjectFromLegacyJson(string path)
+    public ProjectEntry? CreateProjectFromLegacyJson(string path)
     {
-        ProjectDescriptor newProjectDescriptor = null;
+        ProjectDescriptor? newProjectDescriptor = null;
 
         // Unfortunately the PinnedRows/PinnedFields have been saved as both List and Dictionary,
         // so we need to fallback to the incorrect form if the correct form fails deserialization.
@@ -842,13 +843,15 @@ public class ProjectOrchestrator : IDisposable
 
             try
             {
-                var legacyDescriptor = JsonSerializer.Deserialize(jsonText, ProjectJsonSerializerContext.Default.LegacyProjectDescriptor);
+                var legacyDescriptor = JsonSerializer.Deserialize(jsonText, ProjectJsonSerializerContext.Default.LegacyProjectDescriptor)
+                    ?? throw new JsonException("The project file holds no descriptor");
 
                 newProjectDescriptor = new ProjectDescriptor(legacyDescriptor, path);
             }
             catch (Exception)
             {
-                var legacyDescriptor = JsonSerializer.Deserialize(jsonText, ProjectJsonSerializerContext.Default.LegacyProjectDescriptorAlt);
+                var legacyDescriptor = JsonSerializer.Deserialize(jsonText, ProjectJsonSerializerContext.Default.LegacyProjectDescriptorAlt)
+                    ?? throw new JsonException("The project file holds no descriptor");
 
                 newProjectDescriptor = new ProjectDescriptor(legacyDescriptor, path);
             }

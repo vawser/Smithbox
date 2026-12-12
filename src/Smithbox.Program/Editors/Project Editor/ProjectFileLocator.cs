@@ -1,4 +1,5 @@
-﻿using DotNext;
+﻿#nullable enable
+using DotNext;
 using DotNext.Collections.Generic;
 using SoulsFormats;
 using System;
@@ -110,7 +111,7 @@ public class ProjectFileLocator : IDisposable
     }
 
     #region Init
-    public async Task Initialize(Action<ProjectLoadProgress> reportProgress, bool silent = false)
+    public async Task Initialize(Action<ProjectLoadProgress>? reportProgress, bool silent = false)
     {
         var projectLocalFolder = Path.Combine(Project.Descriptor.ProjectPath, ".smithbox");
 
@@ -145,7 +146,8 @@ public class ProjectFileLocator : IDisposable
 
                 try
                 {
-                    jsonFileDictionary = JsonSerializer.Deserialize(filestring, ProjectJsonSerializerContext.Default.FileDictionary);
+                    jsonFileDictionary = JsonSerializer.Deserialize(filestring, ProjectJsonSerializerContext.Default.FileDictionary)
+                        ?? new FileDictionary(); // a file holding "null" would otherwise fail the project load below
                 }
                 catch (Exception e)
                 {
@@ -300,7 +302,7 @@ public class ProjectFileLocator : IDisposable
             var normalizedDir = NormalizePath(dir);
 
             var relativePath = "/" + Path.GetRelativePath(projectPath, filePath).Replace('\\', '/');
-            var relativeFolder = Path.GetDirectoryName(relativePath).Replace('\\', '/');
+            var relativeFolder = Path.GetDirectoryName(relativePath)!.Replace('\\', '/');
 
             var add = false;
 
@@ -356,7 +358,7 @@ public class ProjectFileLocator : IDisposable
                 {
                     Archive = archiveName,
                     Path = relativePath,
-                    Folder = Path.GetDirectoryName(relativePath)?.Replace('\\', '/'),
+                    Folder = Path.GetDirectoryName(relativePath)?.Replace('\\', '/') ?? "",
                     Filename = fileName,
                     Extension = ext
                 });
@@ -375,7 +377,7 @@ public class ProjectFileLocator : IDisposable
         var seenPaths = new HashSet<string>(
             first.Entries
                  .Select(e => NormalizePath(e.Path))
-                 .Where(p => p != null),
+                 .OfType<string>(),
             StringComparer.OrdinalIgnoreCase);
 
         combined.Entries.AddAll(first.Entries);
@@ -394,7 +396,7 @@ public class ProjectFileLocator : IDisposable
         return combined;
     }
 
-    public static string NormalizePath(string path)
+    public static string? NormalizePath(string? path)
     {
         return string.IsNullOrWhiteSpace(path)
             ? null
@@ -965,40 +967,41 @@ public class ProjectFileLocator : IDisposable
     #region Dispose
     public void Dispose()
     {
-        FileDictionary = null;
-        MapFiles = null;
-        LightFiles = null;
-        DS2_LightFiles = null;
-        NavmeshFiles = null;
-        NavVolumeFiles = null;
-        MapLimitFiles = null;
-        MultiPlayerWallFiles = null;
-        FogVolumeFiles = null;
-        IrradianceVolumeFiles = null;
-        EnvMapTextureFiles = null;
-        BreakFiles = null;
-        CollisionFiles = null;
-        AutoInvadeFiles = null;
-        LightAtlasFiles = null;
-        LightProbeFiles = null;
-        GparamFiles = null;
-        SfxFiles = null;
-        LoadListFiles = null;
-        PartsTokenIdListFiles = null;
-        AiThreadInfoFiles = null;
-        TextFiles = null;
-        MTD_Files = null;
-        MATBIN_Files = null;
-        MapPieceFiles = null;
-        ChrFiles = null;
-        AssetFiles = null;
-        PartFiles = null;
-        CollisionFiles = null;
-        MapFiles = null;
-        TextureFiles = null;
-        TexturePackedFiles = null;
-        ShoeboxFiles = null;
-        MovieFiles = null;
+        // Released for the GC; the locator is not used after Dispose
+        FileDictionary = null!;
+        MapFiles = null!;
+        LightFiles = null!;
+        DS2_LightFiles = null!;
+        NavmeshFiles = null!;
+        NavVolumeFiles = null!;
+        MapLimitFiles = null!;
+        MultiPlayerWallFiles = null!;
+        FogVolumeFiles = null!;
+        IrradianceVolumeFiles = null!;
+        EnvMapTextureFiles = null!;
+        BreakFiles = null!;
+        CollisionFiles = null!;
+        AutoInvadeFiles = null!;
+        LightAtlasFiles = null!;
+        LightProbeFiles = null!;
+        GparamFiles = null!;
+        SfxFiles = null!;
+        LoadListFiles = null!;
+        PartsTokenIdListFiles = null!;
+        AiThreadInfoFiles = null!;
+        TextFiles = null!;
+        MTD_Files = null!;
+        MATBIN_Files = null!;
+        MapPieceFiles = null!;
+        ChrFiles = null!;
+        AssetFiles = null!;
+        PartFiles = null!;
+        CollisionFiles = null!;
+        MapFiles = null!;
+        TextureFiles = null!;
+        TexturePackedFiles = null!;
+        ShoeboxFiles = null!;
+        MovieFiles = null!;
         GC.SuppressFinalize(this);
     }
     #endregion

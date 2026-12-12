@@ -373,10 +373,11 @@ public class FlverResource : IResource, IDisposable
         if (!dest.TextureResourceFilled[(int)textureType])
         {
             var selectedProject = Smithbox.Orchestrator.SelectedProject;
-            var handler = selectedProject.Handler;
+            // Null when the project was deselected (e.g. reloaded) while this model was still loading
+            var handler = selectedProject?.Handler;
 
             // Used to allow for association of models and textures
-            if (handler.FocusedEditor is MapEditorScreen)
+            if (handler?.FocusedEditor is MapEditorScreen)
             {
                 var mapEditor = (MapEditorScreen)handler.FocusedEditor;
 
@@ -1217,7 +1218,7 @@ public class FlverResource : IResource, IDisposable
         }
 
         List<SpecializationConstant> specConstants = new();
-        specConstants.Add(new SpecializationConstant(0, (uint)curProject.Descriptor.ProjectType));
+        specConstants.Add(new SpecializationConstant(0, (uint)curProject!.Descriptor.ProjectType)); // models load for the selected project
         if (layers.IsBlended)
         {
             specConstants.Add(new SpecializationConstant(1, layers.BlendNormal));
@@ -1905,7 +1906,7 @@ public class FlverResource : IResource, IDisposable
 
         if (RenderProfile.Of(curProject).DesMaterials)
         {
-            RequestDesTextureContainers(curProject, mat);
+            RequestDesTextureContainers(curProject!, mat);
             LookupDesLightmap(dest, mat, layers);
         }
 

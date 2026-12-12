@@ -1,4 +1,5 @@
-﻿using Andre.IO.VFS;
+﻿#nullable enable
+using Andre.IO.VFS;
 using SoulsFormats;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Logger;
@@ -96,7 +97,7 @@ public class ProjectUtils
         return looseParams;
     }
 
-    public static string NormalizePath(string path)
+    public static string? NormalizePath(string? path)
     {
         return string.IsNullOrWhiteSpace(path)
             ? null
@@ -122,7 +123,7 @@ public class ProjectUtils
     /// <summary>
     /// Whether <paramref name="path"/> is <paramref name="directory"/> or somewhere inside it.
     /// </summary>
-    public static bool IsSameOrInsideDirectory(string path, string directory)
+    public static bool IsSameOrInsideDirectory(string? path, string? directory)
     {
         if (string.IsNullOrWhiteSpace(path) || string.IsNullOrWhiteSpace(directory))
             return false;

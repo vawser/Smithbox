@@ -1,3 +1,4 @@
+#nullable enable
 using System.IO.Compression;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -34,8 +35,8 @@ public enum ReleaseExclusionReason
 public class ReleaseEntry
 {
     /// <summary>Relative to the project folder, with '/' separators</summary>
-    public string RelativePath;
-    public string FullPath;
+    public string RelativePath = "";
+    public string FullPath = "";
     public bool IsFolder;
     public int FileCount = 1;
     public long Size;
@@ -154,7 +155,7 @@ public static class ProjectReleaseBuilder
 
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             StudioCore.Application.ConfigFiles.Write(path, JsonSerializer.Serialize(settings, new JsonSerializerOptions { WriteIndented = true }));
         }
         catch (Exception e)
@@ -221,7 +222,7 @@ public static class ProjectReleaseBuilder
         var patterns = userPatterns
             .Select(p => p?.Trim())
             .Where(p => !string.IsNullOrEmpty(p) && !p.StartsWith('#'))
-            .Select(p => (Text: p, Regex: PatternToRegex(p)))
+            .Select(p => (Text: p!, Regex: PatternToRegex(p!)))
             .ToList();
 
         ScanFolder(root, "", patterns, result, token);
@@ -251,7 +252,7 @@ public static class ProjectReleaseBuilder
             return;
         }
 
-        var siblingNames = new HashSet<string>(files.Select(Path.GetFileName), StringComparer.OrdinalIgnoreCase);
+        var siblingNames = new HashSet<string>(files.Select(f => Path.GetFileName(f)), StringComparer.OrdinalIgnoreCase);
 
         foreach (var file in files)
         {
@@ -534,7 +535,7 @@ public static class ProjectReleaseBuilder
 
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(zipPath));
+            Directory.CreateDirectory(Path.GetDirectoryName(zipPath)!);
 
             using (var stream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None))
             using (var zip = new ZipArchive(stream, ZipArchiveMode.Create))

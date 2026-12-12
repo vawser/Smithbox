@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿#nullable enable
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,7 +11,8 @@ namespace StudioCore.Application;
 // CFG but before anything has occured.
 public class Startup
 {
-    public static Startup Current { get; set; }
+    // Set by Load before anything reads it
+    public static Startup Current { get; set; } = null!;
     public static Startup Default { get; } = new();
 
     #region Parameters
@@ -45,13 +47,9 @@ public class Startup
             try
             {
                 var filestring = File.ReadAllText(startupFile);
-                Current = JsonSerializer.Deserialize(filestring, ProjectJsonSerializerContext.Default.Startup);
-
                 // A file holding just "null" deserializes without an error
-                if (Current == null)
-                {
-                    throw new JsonException("Startup.json deserialized to null.");
-                }
+                Current = JsonSerializer.Deserialize(filestring, ProjectJsonSerializerContext.Default.Startup)
+                    ?? throw new JsonException("Startup.json deserialized to null.");
             }
             catch (Exception)
             {

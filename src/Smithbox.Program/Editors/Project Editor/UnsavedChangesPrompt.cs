@@ -1,3 +1,4 @@
+#nullable enable
 using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
 using System.Numerics;
@@ -46,7 +47,7 @@ public class UnsavedChangesPrompt
 
     private UnsavedChangesAction _action;
     private List<ProjectEntry> _projects = new();
-    private Action _onProceed;
+    private Action? _onProceed;
 
     private List<(ProjectEntry Project, List<UnsavedEditor> Editors)> _unsaved = new();
 

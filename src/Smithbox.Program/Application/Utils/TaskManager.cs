@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿#nullable enable
+using Microsoft.Extensions.Logging;
 using StudioCore.Logger;
 using StudioCore.Utilities;
 using System;
@@ -52,7 +53,7 @@ public static class TaskManager
         {
             IEnumerator<LiveTask> e = GetActiveTasks().GetEnumerator();
             e.MoveNext();
-            e.Current.Task.Wait();
+            e.Current.Task?.Wait();
         }
     }
 
@@ -89,7 +90,7 @@ public static class TaskManager
     {
         foreach (KeyValuePair<string, LiveTask> task in _liveTasks)
         {
-            AggregateException ex = task.Value.Task?.Exception;
+            AggregateException? ex = task.Value.Task?.Exception;
             if (ex != null && _liveTasks.TryRemove(task.Key, out _))
             {
                 Smithbox.Log(typeof(TaskManager), $"Background task \"{task.Key}\" failed.",
@@ -134,7 +135,12 @@ public static class TaskManager
         /// </summary>
         public bool PassiveTask;
 
-        public LiveTask() { }
+        // Unused by Smithbox; an empty task that does nothing
+        public LiveTask()
+        {
+            TaskId = TaskName = TaskCompletedMessage = TaskFailedMessage = "";
+            TaskAction = () => { };
+        }
 
         public LiveTask(string taskId, string taskName, string taskCompletedMessage, string taskFailedMessage, RequeueType requeueType, bool silentFail, Action act)
         {
@@ -162,15 +168,17 @@ public static class TaskManager
             TaskAction = act;
         }
 
-        public Task Task { get; private set; }
+        // Null until Run starts it
+        public Task? Task { get; private set; }
 
         public void Run()
         {
-            if (_liveTasks.TryGetValue(TaskId, out LiveTask oldLiveTask))
+            if (_liveTasks.TryGetValue(TaskId, out LiveTask? oldLiveTask))
             {
                 if (oldLiveTask.RequeueBehavior == RequeueType.WaitThenRequeue)
                 {
-                    oldLiveTask.Task.Wait();
+                    // Null if the earlier task was queued but never started
+                    oldLiveTask.Task?.Wait();
                 }
                 else if (oldLiveTask.RequeueBehavior == RequeueType.Repeat)
                 {
@@ -188,15 +196,15 @@ public static class TaskManager
                 Interlocked.Increment(ref _activeTaskNum);
             }
 
+            // Created before it is registered, so anything waiting on the live tasks never finds one without a task
+            var task = CreateTask();
             _liveTasks[TaskId] = this;
-
-            CreateTask();
-            Task.Start();
+            task.Start();
         }
 
-        private void CreateTask()
+        private Task CreateTask()
         {
-            Task = new Task(() =>
+            return Task = new Task(() =>
             {
                 if (PassiveTask)
                 {
@@ -251,8 +259,7 @@ public static class TaskManager
                 if (HasScheduledRequeue)
                 {
                     HasScheduledRequeue = false;
-                    CreateTask();
-                    Task.Start();
+                    CreateTask().Start();
                 }
                 else
                 {

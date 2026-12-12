@@ -1,4 +1,5 @@
-﻿using StudioCore.Utilities;
+﻿#nullable enable
+using StudioCore.Utilities;
 using System.Diagnostics;
 using System.IO;
 
@@ -40,7 +41,7 @@ public static class ModEngineHandler
     /// the project was renamed is still found.
     /// </summary>
     /// <returns>The profile's path, or null if there is none.</returns>
-    public static string FindME3Profile(ProjectEntry curProject)
+    public static string? FindME3Profile(ProjectEntry curProject)
     {
         var profileDir = CFG.Current.Project.Project_ME3_Profile_Directory;
 
@@ -137,11 +138,11 @@ public static class ModEngineHandler
     /// installer's default folder.
     /// </summary>
     /// <returns>The executable's path, or null if it isn't found.</returns>
-    public static string FindME3Executable()
+    public static string? FindME3Executable()
     {
         var exeName = OperatingSystem.IsWindows() ? "me3.exe" : "me3";
 
-        var paths = new List<string> { Environment.GetEnvironmentVariable("PATH") };
+        var paths = new List<string?> { Environment.GetEnvironmentVariable("PATH") };
 
         if (OperatingSystem.IsWindows())
         {
@@ -150,7 +151,7 @@ public static class ModEngineHandler
         }
 
         foreach (var dir in paths.Where(p => !string.IsNullOrEmpty(p))
-                     .SelectMany(p => p.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)))
+                     .SelectMany(p => p!.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)))
         {
             try
             {
@@ -189,7 +190,7 @@ public static class ModEngineHandler
 
         if (targetFile != null)
         {
-            string me3;
+            string? me3;
             var setPath = CFG.Current.Project.Project_ME3_Executable_Path?.Trim().Trim('"');
 
             if (!string.IsNullOrEmpty(setPath))

@@ -1,4 +1,5 @@
-﻿using Hexa.NET.ImGui;
+﻿#nullable enable
+using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
 using StudioCore.Utilities;
 using System.Collections.Generic;
@@ -21,15 +22,15 @@ public class ProjectConfigureMenu
     public ProjectEntry Project = new();
     public ProjectDescriptor Descriptor = new();
 
-    private string SteamExecutable_DS1 = "";
-    private string SteamExecutable_DS1R = "";
-    private string SteamExecutable_DS2 = "";
-    private string SteamExecutable_DS2S = "";
-    private string SteamExecutable_DS3 = "";
-    private string SteamExecutable_SDT = "";
-    private string SteamExecutable_ER = "";
-    private string SteamExecutable_AC6 = "";
-    private string SteamExecutable_NR = "";
+    private string? SteamExecutable_DS1 = "";
+    private string? SteamExecutable_DS1R = "";
+    private string? SteamExecutable_DS2 = "";
+    private string? SteamExecutable_DS2S = "";
+    private string? SteamExecutable_DS3 = "";
+    private string? SteamExecutable_SDT = "";
+    private string? SteamExecutable_ER = "";
+    private string? SteamExecutable_AC6 = "";
+    private string? SteamExecutable_NR = "";
     private bool SteamPathsInitialized = false;
 
     public ProjectConfigureMenu(ProjectScreen editor)
@@ -153,7 +154,7 @@ public class ProjectConfigureMenu
     /// <summary>
     /// The game's Steam install directory, if one was found.
     /// </summary>
-    private string GetSteamDataPath(ProjectType type)
+    private string? GetSteamDataPath(ProjectType type)
     {
         EnsureSteamPaths();
 
@@ -227,14 +228,14 @@ public class ProjectConfigureMenu
         return "";
     }
 
-    public string GetTypeIssue()
+    public string? GetTypeIssue()
     {
         return Descriptor.ProjectType is ProjectType.Undefined
             ? LOC.Get("PROJECT_Field_Type_Missing")
             : null;
     }
 
-    public string GetDataPathIssue()
+    public string? GetDataPathIssue()
     {
         if (string.IsNullOrWhiteSpace(Descriptor.DataPath))
             return LOC.Get("PROJECT_Field_Data_Path_Missing");
@@ -245,7 +246,7 @@ public class ProjectConfigureMenu
         return null;
     }
 
-    public string GetProjectPathIssue()
+    public string? GetProjectPathIssue()
     {
         if (string.IsNullOrWhiteSpace(Descriptor.ProjectPath))
             return LOC.Get("PROJECT_Field_Project_Path_Missing");
@@ -256,7 +257,7 @@ public class ProjectConfigureMenu
         return null;
     }
 
-    public string GetNameIssue()
+    public string? GetNameIssue()
     {
         // In Edit mode the name is required; when creating, the folder name stands in for an empty one
         if (EditorMode is ProjectEditorMode.Edit)
@@ -272,7 +273,7 @@ public class ProjectConfigureMenu
     /// <summary>
     /// The first problem that stops the form being applied, or null if there is none.
     /// </summary>
-    public string GetFirstIssue()
+    public string? GetFirstIssue()
     {
         return GetTypeIssue() ?? GetDataPathIssue() ?? GetNameIssue() ?? GetProjectPathIssue();
     }
@@ -299,7 +300,7 @@ public class ProjectConfigureMenu
     };
 
     // The warnings touch the disk, so they are only rebuilt when the inputs change
-    private string _warningsKey;
+    private string? _warningsKey;
     private List<string> _dataPathWarnings = new();
     private List<string> _projectPathWarnings = new();
 
@@ -406,7 +407,7 @@ public class ProjectConfigureMenu
     /// <summary>
     /// The field's problem in the invalid colour, then its warnings, under its input.
     /// </summary>
-    private static void FieldMessages(string issue, List<string> warnings)
+    private static void FieldMessages(string? issue, List<string>? warnings)
     {
         if (issue != null)
             GUI.WrappedTextColored(UI.Current.ImGui_Invalid_Text_Color, issue);
@@ -418,7 +419,7 @@ public class ProjectConfigureMenu
         }
     }
 
-    private static FieldStatus GetStatus(string issue, List<string> warnings = null)
+    private static FieldStatus GetStatus(string? issue, List<string>? warnings = null)
     {
         if (issue != null)
             return FieldStatus.Invalid;
@@ -564,7 +565,7 @@ public class ProjectConfigureMenu
     /// A folder named after the project in the default mod directory, or null if there is no default directory or
     /// no name yet.
     /// </summary>
-    private string GetNewProjectFolder()
+    private string? GetNewProjectFolder()
     {
         var root = CFG.Current.Project.Project_Default_Mod_Directory;
         var name = Descriptor.ProjectName?.Trim() ?? "";
@@ -854,7 +855,7 @@ public class ProjectConfigureMenu
     /// Opens a directory in the platform's file manager. Does nothing for an empty or missing path, rather than
     /// opening a default location.
     /// </summary>
-    public static void OpenDirectory(string path)
+    public static void OpenDirectory(string? path)
     {
         if (string.IsNullOrWhiteSpace(path) || !Directory.Exists(path))
             return;

@@ -62,9 +62,10 @@ internal sealed class ContainerLoadAction
 
         try
         {
-            _project = Smithbox.Orchestrator.SelectedProject;
-            if (_project != null)
+            var project = Smithbox.Orchestrator.SelectedProject;
+            if (project != null)
             {
+                _project = project;
                 success = LoadRoot();
             }
         }

@@ -76,7 +76,7 @@ internal static class GameDataSource
         })).Value;
 
     /// <summary>Oodle isn't shipped: copied from the game folder next to the tests, as OodleSetup does for the app</summary>
-    private static void CopyOodle(string folder)
+    public static void CopyOodle(string folder)
     {
         foreach (var dll in Directory.EnumerateFiles(folder, "oo2core_*_win64.dll"))
         {

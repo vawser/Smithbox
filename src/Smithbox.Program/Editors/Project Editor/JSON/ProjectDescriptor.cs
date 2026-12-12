@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable enable
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -96,7 +97,7 @@ public class ProjectDescriptor
     {
         ProjectGUID = Guid.NewGuid();
         ProjectName = legacyDescriptor.ProjectName;
-        ProjectPath = Path.GetDirectoryName(projectPath);
+        ProjectPath = Path.GetDirectoryName(projectPath) ?? "";
         DataPath = legacyDescriptor.GameRoot;
         ProjectType = legacyDescriptor.GameType;
 
@@ -126,7 +127,7 @@ public class ProjectDescriptor
     {
         ProjectGUID = Guid.NewGuid();
         ProjectName = legacyDescriptor.ProjectName;
-        ProjectPath = Path.GetDirectoryName(projectPath);
+        ProjectPath = Path.GetDirectoryName(projectPath) ?? "";
         DataPath = legacyDescriptor.GameRoot;
         ProjectType = legacyDescriptor.GameType;
 
@@ -297,17 +298,17 @@ public class ProjectDescriptor
 
 public class LegacyProjectDescriptor
 {
-    public string ProjectName { get; set; }
-    public string GameRoot { get; set; }
+    public string ProjectName { get; set; } = "";
+    public string GameRoot { get; set; } = "";
     public ProjectType GameType { get; set; }
 
-    public List<string> PinnedParams { get; set; }
-    public Dictionary<string, List<int>> PinnedRows { get; set; }
-    public Dictionary<string, List<string>> PinnedFields { get; set; }
+    public List<string>? PinnedParams { get; set; }
+    public Dictionary<string, List<int>>? PinnedRows { get; set; }
+    public Dictionary<string, List<string>>? PinnedFields { get; set; }
 
     public bool UseLooseParams { get; set; }
     public bool PartialParams { get; set; }
-    public string LastFmgLanguageUsed { get; set; }
+    public string LastFmgLanguageUsed { get; set; } = "";
 
     public LegacyProjectDescriptor() { }
 
@@ -343,17 +344,17 @@ public class LegacyProjectDescriptor
 
 public class LegacyProjectDescriptorAlt
 {
-    public string ProjectName { get; set; }
-    public string GameRoot { get; set; }
+    public string ProjectName { get; set; } = "";
+    public string GameRoot { get; set; } = "";
     public ProjectType GameType { get; set; }
 
-    public List<string> PinnedParams { get; set; }
-    public List<int> PinnedRows { get; set; }
-    public List<string> PinnedFields { get; set; }
+    public List<string>? PinnedParams { get; set; }
+    public List<int>? PinnedRows { get; set; }
+    public List<string>? PinnedFields { get; set; }
 
     public bool UseLooseParams { get; set; }
     public bool PartialParams { get; set; }
-    public string LastFmgLanguageUsed { get; set; }
+    public string LastFmgLanguageUsed { get; set; } = "";
 
     public LegacyProjectDescriptorAlt() { }
 

@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable enable
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,9 +14,9 @@ public class ProjectEnumResource
 
 public class ProjectEnumEntry
 {
-    public string DisplayName { get; set; }
-    public string Name { get; set; }
-    public string Description { get; set; }
+    public string DisplayName { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Description { get; set; } = "";
 
     public List<ProjectEnumOption> Options { get; set; } = new();
 
@@ -40,9 +41,9 @@ public class ProjectEnumEntry
 
 public class ProjectEnumOption : IComparable
 {
-    public string ID { get; set; }
-    public string Name { get; set; }
-    public string Description { get; set; }
+    public string ID { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Description { get; set; } = "";
 
     public ProjectEnumOption()
     {
@@ -61,9 +62,11 @@ public class ProjectEnumOption : IComparable
         return (ProjectEnumOption)entry.MemberwiseClone();
     }
 
-    public int CompareTo(object obj)
+    public int CompareTo(object? obj)
     {
-        ProjectEnumOption option = obj as ProjectEnumOption;
+        // Null or a foreign type used to throw from the catch block below; sort it first instead
+        if (obj is not ProjectEnumOption option)
+            return 1;
 
         try
         {

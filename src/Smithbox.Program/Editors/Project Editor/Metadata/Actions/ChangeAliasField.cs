@@ -1,4 +1,5 @@
-﻿using StudioCore.Application;
+﻿#nullable enable
+using StudioCore.Application;
 using StudioCore.Editors.Common;
 using System.Collections.Generic;
 

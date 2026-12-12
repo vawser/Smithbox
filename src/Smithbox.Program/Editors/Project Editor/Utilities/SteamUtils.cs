@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable enable
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Microsoft.Win32;
@@ -12,7 +13,7 @@ namespace StudioCore.Application;
 /// </summary>
 public static class SteamGameLocator
 {
-    public static string GetSteamInstallPath()
+    public static string? GetSteamInstallPath()
     {
         if (OperatingSystem.IsWindows())
         {
@@ -76,7 +77,7 @@ public static class SteamGameLocator
         return folders;
     }
 
-    public static string GetGameInstallDir(string libraryPath, int appId)
+    public static string? GetGameInstallDir(string libraryPath, int appId)
     {
         string acfPath = Path.Combine(libraryPath, "steamapps", $"appmanifest_{appId}.acf");
         if (!File.Exists(acfPath))
@@ -97,9 +98,9 @@ public static class SteamGameLocator
         return null;
     }
 
-    public static string FindGameExecutable(int appId, string executableRelativePath)
+    public static string? FindGameExecutable(int appId, string executableRelativePath)
     {
-        string steamPath = GetSteamInstallPath();
+        string? steamPath = GetSteamInstallPath();
         if (steamPath == null)
         {
             return null;
@@ -108,7 +109,7 @@ public static class SteamGameLocator
         var libraries = GetSteamLibraryFolders(steamPath);
         foreach (var library in libraries)
         {
-            string installdir = GetGameInstallDir(library, appId);
+            string? installdir = GetGameInstallDir(library, appId);
             if (installdir != null)
             {
                 string gameFolder = Path.Combine(library, "steamapps", "common", installdir);
@@ -129,7 +130,7 @@ public static class SteamGameLocator
     /// A game's data directory (where its executable is) if Steam has it installed, else null. The one table of Steam
     /// app IDs, for the project creator and editors that read a vanilla game (the Animation Editor's Retarget source).
     /// </summary>
-    public static string FindGameDataPath(ProjectType type) => type switch
+    public static string? FindGameDataPath(ProjectType type) => type switch
     {
         ProjectType.DS1 => FindGameExecutable(211420, "DATA\\DARKSOULS.exe"),
         ProjectType.DS1R => FindGameExecutable(570940, "DarkSoulsRemastered.exe"),

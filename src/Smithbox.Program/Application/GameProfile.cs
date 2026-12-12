@@ -1,3 +1,4 @@
+#nullable enable
 using System.Collections.Generic;
 
 namespace StudioCore.Application;
@@ -64,7 +65,7 @@ public sealed class GameProfile
     /// <summary>
     ///     The name of the game's file dictionary in Assets/File Dictionaries, or null if it has none
     /// </summary>
-    public string FileDictionaryName { get; private init; }
+    public string? FileDictionaryName { get; private init; }
 
     /// <summary>
     ///     DS2's file layout: models, textures and collision in BHD/BDT binders under model/ (model/map, model/chr,

@@ -1,4 +1,5 @@
-﻿using StudioCore.Editors.Common;
+﻿#nullable enable
+using StudioCore.Editors.Common;
 using StudioCore.Editors.GparamEditor;
 using StudioCore.Editors.BehaviorEditor;
 using StudioCore.Editors.EmevdEditor;
@@ -21,14 +22,16 @@ namespace StudioCore.Application;
 
 public class ProjectEntry
 {
-    public ProjectDescriptor Descriptor;
+    // Filled when the project is created or loaded, before any use
+    public ProjectDescriptor Descriptor = null!;
 
     /// <summary>What sets the project's game apart (its file layout and so on)</summary>
     public GameProfile Profile => GameProfile.For(Descriptor.ProjectType);
 
-    public ProjectVFS VFS;
-    public ProjectFileLocator Locator;
-    public ProjectEditorHandler Handler;
+    // Created by project initialization; null before it and after Dispose (callers check Initialized)
+    public ProjectVFS VFS = null!;
+    public ProjectFileLocator Locator = null!;
+    public ProjectEditorHandler Handler = null!;
 
     // State
     public bool Initialized = false;
@@ -76,7 +79,7 @@ public class ProjectEntry
 
     /// <param name="activeEditor">The editor the editor host shows, or null when the Project Editor is shown</param>
     /// <param name="commands">This frame's editor command, already used to pick <paramref name="activeEditor"/></param>
-    public void Update(float dt, EditorEntry activeEditor, string[] commands)
+    public void Update(float dt, EditorEntry? activeEditor, string[]? commands)
     {
         // Only the shown editor is drawn, as only the selected tab was when the editors were docked tabs
         if (Handler != null && activeEditor != null)
@@ -123,7 +126,7 @@ public class ProjectEntry
     }
 
     /// <param name="reason">Why the project can't be initialized, or null if it can.</param>
-    public bool ValidateForInit(out string reason)
+    public bool ValidateForInit([System.Diagnostics.CodeAnalysis.NotNullWhen(false)] out string? reason)
     {
         reason = null;
 
@@ -584,9 +587,9 @@ public class ProjectEntry
         Locator?.Dispose();
         VFS?.Dispose();
 
-        Handler = null;
-        Locator = null;
-        VFS = null;
+        Handler = null!;
+        Locator = null!;
+        VFS = null!;
 
         Initialized = false;
         IsInitializing = false;

@@ -1,3 +1,4 @@
+#nullable enable
 using StudioCore.Utilities;
 using System.Drawing;
 using System.Numerics;

@@ -1,4 +1,5 @@
-﻿using Hexa.NET.ImGui;
+﻿#nullable enable
+using Hexa.NET.ImGui;
 using StudioCore.Editors;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MetadataEditor;
@@ -52,7 +53,7 @@ public class ProjectScreen
     /// The project shown in the detail pane. It may not be loaded; the loaded one the editors show is
     /// <see cref="ProjectOrchestrator.SelectedProject"/>.
     /// </summary>
-    public ProjectEntry SelectedEntry = null;
+    public ProjectEntry? SelectedEntry = null;
 
     /// <summary>
     /// The detail pane shows the Create Project form.

@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable enable
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,16 +14,20 @@ public class FileDictionary
 
 public class FileDictionaryEntry : IComparable
 {
-    public string Archive { get; set; }
-    public string Path { get; set; }
-    public string Folder { get; set; }
-    public string Filename { get; set; }
-    public string Extension { get; set; }
+    public string Archive { get; set; } = "";
+    public string Path { get; set; } = "";
+    public string Folder { get; set; } = "";
+    public string Filename { get; set; } = "";
+    public string Extension { get; set; } = "";
 
     public bool Validated { get; set; }
 
-    public int CompareTo(object obj)
+    public int CompareTo(object? obj)
     {
+        // IComparable convention: null sorts before any entry
+        if (obj == null)
+            return 1;
+
         var compare = (FileDictionaryEntry)obj;
         return Filename.CompareTo(compare.Filename);
     }
@@ -32,7 +37,7 @@ public class FileDictionaryEntry : IComparable
         return (FileDictionaryEntry)this.MemberwiseClone();
     }
 
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
         if (obj is not FileDictionaryEntry other) return false;
         return string.Equals(Archive, other.Archive, StringComparison.OrdinalIgnoreCase)
