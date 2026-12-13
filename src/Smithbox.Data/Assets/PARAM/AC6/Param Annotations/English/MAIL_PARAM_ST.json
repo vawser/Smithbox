@@ -2,7 +2,7 @@
   "Param": "MAIL_PARAM_ST",
   "Type": "MAIL_PARAM_ST",
   "Name": "MAIL_PARAM_ST",
-  "Description": "Determines the parameters used to display Archive and Mail messages in-game.",
+  "Description": "Archive entries (ArchiveParam): the row ID is also the Archive Text title entry, and each row holds up to three pages of text and images. MailParam uses the same layout but appears unused by the game.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -27,7 +27,7 @@
     {
       "Field": "senderTextID",
       "Name": "Sender Name: Text ID",
-      "Description": "Text ID of the sender name, from the menu text."
+      "Description": "Menu Text entry for the sender name. -1: none. Retail ArchiveParam rows leave it at -1; only MailParam rows set it."
     },
     {
       "Field": "reserved1",
@@ -37,7 +37,7 @@
     {
       "Field": "backImageID",
       "Name": "Background Image ID",
-      "Description": "The image ID to use for the background."
+      "Description": "Background image ID for the entry, loaded together with the page images. 0: no background image. Retail ArchiveParam rows use 0."
     },
     {
       "Field": "attachedFile_reserved",
@@ -47,27 +47,27 @@
     {
       "Field": "attachedFile_type",
       "Name": "Attachment Category",
-      "Description": "The attachment type to use for the 'attached file' element."
+      "Description": "Appears unused by the game. Retail MailParam test rows suggest 1: weapon, 2: armor, 3: FCS, 4: generator, 5: booster."
     },
     {
       "Field": "attachedFile_ID",
       "Name": "Attachment ID",
-      "Description": "The attachment ID to use for the 'attached file' element data."
+      "Description": "Appears unused by the game. Meant as the ID of the attached item for the attachment category."
     },
     {
       "Field": "page0_textID",
       "Name": "Page 1: Text ID",
-      "Description": "The text ID to use for the page 1 text element."
+      "Description": "Archive Text (description) entry shown as the page's body text. The page exists only if this is not 0 and the text entry is not empty; later pages are reachable only through it."
     },
     {
       "Field": "page0_imageID",
       "Name": "Page 1: Image ID",
-      "Description": "The image ID to use for the page 1 image element."
+      "Description": "Image shown in the page's image area. 0: no image. Retail ArchiveParam rows mostly use the row ID."
     },
     {
       "Field": "page0_layout",
       "Name": "Page 1: Layout",
-      "Description": "The position of the page 1 elements."
+      "Description": "Layout variant the menu uses for this page. 0 is treated as 1. Retail ArchiveParam rows use 0."
     },
     {
       "Field": "page0_reserved1",
@@ -76,18 +76,18 @@
     },
     {
       "Field": "page0_blockEffect_0",
-      "Name": "Page 1: Block Load ID 1",
-      "Description": "Load effect for block 1 of page 1."
+      "Name": "Page 1: SpEffect on Display",
+      "Description": "SpEffect passed to the player when this page is shown; its curse build-up value is added. 0: none."
     },
     {
       "Field": "page0_blockEffect_1",
-      "Name": "Page 1: Block Load ID 2",
-      "Description": "Load effect for block 2 of page 1."
+      "Name": "Page 1: Block Effect 2",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "page0_blockEffect_2",
-      "Name": "Page 1: Block Load ID 3",
-      "Description": "Load effect for block 3 of page 1."
+      "Name": "Page 1: Block Effect 3",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "page0_reserved2",
@@ -97,17 +97,17 @@
     {
       "Field": "page1_textID",
       "Name": "Page 2: Text ID",
-      "Description": "The text ID to use for the page 2 text element."
+      "Description": "Archive Text (description) entry shown as the page's body text. The page exists only if this is not 0 and the text entry is not empty; page 3 is reachable only through it."
     },
     {
       "Field": "page1_imageID",
       "Name": "Page 2: Image ID",
-      "Description": "The image ID to use for the page 2 image element."
+      "Description": "Image shown in the page's image area. 0: no image."
     },
     {
       "Field": "page1_layout",
       "Name": "Page 2: Layout",
-      "Description": "The position of the page 2 elements."
+      "Description": "Layout variant the menu uses for this page. 0 is treated as 1."
     },
     {
       "Field": "page1_reserved1",
@@ -116,18 +116,18 @@
     },
     {
       "Field": "page1_blockEffect_0",
-      "Name": "Page 2: Block Load ID 1",
-      "Description": "Load effect for block 1 of page 2."
+      "Name": "Page 2: SpEffect on Display",
+      "Description": "SpEffect passed to the player when this page is shown; its curse build-up value is added. 0: none. Retail: only the MailParam test row 100100 sets it (a nerve-load effect)."
     },
     {
       "Field": "page1_blockEffect_1",
-      "Name": "Page 2: Block Load ID 2",
-      "Description": "Load effect for block 2 of page 2."
+      "Name": "Page 2: Block Effect 2",
+      "Description": "Appears unused by the game. Retail: only the MailParam test row 100100 sets it."
     },
     {
       "Field": "page1_blockEffect_2",
-      "Name": "Page 2: Block Load ID 3",
-      "Description": "Load effect for block 3 of page 2."
+      "Name": "Page 2: Block Effect 3",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "page1_reserved2",
@@ -137,17 +137,17 @@
     {
       "Field": "page2_textID",
       "Name": "Page 3: Text ID",
-      "Description": "The text ID to use for the page 3 text element."
+      "Description": "Archive Text (description) entry shown as the page's body text. The page exists only if this is not 0, the text entry is not empty and page 2 exists."
     },
     {
       "Field": "page2_imageID",
       "Name": "Page 3: Image ID",
-      "Description": "The image ID to use for the page 3 image element."
+      "Description": "Image shown in the page's image area. 0: no image."
     },
     {
       "Field": "page2_layout",
       "Name": "Page 3: Layout",
-      "Description": "The position of the page 3 elements."
+      "Description": "Layout variant the menu uses for this page. 0 is treated as 1."
     },
     {
       "Field": "page2_reserved1",
@@ -156,18 +156,18 @@
     },
     {
       "Field": "page2_blockEffect_0",
-      "Name": "Page 3: Block Load ID 1",
-      "Description": "Load effect for block 1 of page 3."
+      "Name": "Page 3: SpEffect on Display",
+      "Description": "SpEffect passed to the player when this page is shown; its curse build-up value is added. 0: none. Retail: only the MailParam test row 100100 sets it (a nerve-load effect)."
     },
     {
       "Field": "page2_blockEffect_1",
-      "Name": "Page 3: Block Load ID 2",
-      "Description": "Load effect for block 2 of page 3."
+      "Name": "Page 3: Block Effect 2",
+      "Description": "Appears unused by the game. Retail: only the MailParam test row 100100 sets it."
     },
     {
       "Field": "page2_blockEffect_2",
-      "Name": "Page 3: Block Load ID 3",
-      "Description": "Load effect for block 3 of page 3."
+      "Name": "Page 3: Block Effect 3",
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "page2_reserved2",

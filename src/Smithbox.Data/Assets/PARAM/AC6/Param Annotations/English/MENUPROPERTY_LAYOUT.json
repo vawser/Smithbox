@@ -2,17 +2,17 @@
   "Param": "MENUPROPERTY_LAYOUT",
   "Type": "MENUPROPERTY_LAYOUT",
   "Name": "MENUPROPERTY_LAYOUT",
-  "Description": "Determines layout parameters relating to menu elements.",
+  "Description": "Entries of menu stat panels. A panel starts at a fixed row ID and runs through the following rows until one has an empty Layout Path; each row places one property in a named layout element.",
   "Fields": [
     {
       "Field": "LayoutPath",
       "Name": "Layout Path",
-      "Description": "Name of the menu element in the layout that shows this entry."
+      "Description": "Name of the layout element that shows this entry. Empty: ends the panel's list of entries."
     },
     {
       "Field": "PropertyID",
       "Name": "Menu Property ID",
-      "Description": "The menu property to link to this element."
+      "Description": "Property shown in this element. 0: the row is skipped."
     },
     {
       "Field": "CaptionTextID",
@@ -27,7 +27,7 @@
     {
       "Field": "DisplayCondition",
       "Name": "Display Conditions",
-      "Description": "The display conditions for this element."
+      "Description": "When the entry is shown. 0: always. 1000 to 1999: only when the panel's current context matches the value minus 1000 (retail 1023: booster-only entries)."
     },
     {
       "Field": "reserved",

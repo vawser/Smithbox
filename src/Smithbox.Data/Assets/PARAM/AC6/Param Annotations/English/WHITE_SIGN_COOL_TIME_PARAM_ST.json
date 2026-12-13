@@ -2,7 +2,7 @@
   "Param": "WHITE_SIGN_COOL_TIME_PARAM_ST",
   "Type": "WHITE_SIGN_COOL_TIME_PARAM_ST",
   "Name": "WHITE_SIGN_COOL_TIME_PARAM_ST",
-  "Description": "Defines the cooldown times for summon signs. Unused in AC6.",
+  "Description": "Appears unused by the game: nothing in the game reads its rows. Defines the cooldown times for summon signs.",
   "Fields": [
     {
       "Field": "limitationTime_Normal",

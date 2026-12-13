@@ -2,7 +2,7 @@
   "Param": "SHIELD_PARAM_ST",
   "Type": "SHIELD_PARAM_ST",
   "Name": "SHIELD_PARAM_ST",
-  "Description": "Defines certain shield or PA-related values for players and NPCs.",
+  "Description": "Shield and guard direction settings. Row ID = the weapon's Shield ID; ShieldParam_Pc is used for player weapons and ShieldParam_Npc for NPC weapons.",
   "Fields": [
     {
       "Field": "shieldGuardBaseDmyId",

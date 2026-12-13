@@ -12,7 +12,7 @@
     {
       "Field": "emblemImageID",
       "Name": "Emblem Decal ID",
-      "Description": "ID of the emblem image. Refers to the menu decal thumbnails (SB_DecalThumbnails.layout)."
+      "Description": "ID of the emblem image shown for this character (menu decal thumbnails). Only the low 16 bits are used (0 to 65535)."
     },
     {
       "Field": "reserved",

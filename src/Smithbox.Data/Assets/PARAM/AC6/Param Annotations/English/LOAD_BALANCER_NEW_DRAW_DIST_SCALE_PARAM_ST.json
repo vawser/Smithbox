@@ -2,7 +2,7 @@
   "Param": "LOAD_BALANCER_NEW_DRAW_DIST_SCALE_PARAM_ST",
   "Type": "LOAD_BALANCER_NEW_DRAW_DIST_SCALE_PARAM_ST",
   "Name": "LOAD_BALANCER_NEW_DRAW_DIST_SCALE_PARAM_ST",
-  "Description": "Draw distance and shadow draw distance scales by load level, used by the load balancer. Below the start level the scale is Scale: Start; between the start and end levels it moves towards Scale: End; from the end level up it is Scale: End.",
+  "Description": "Draw distance and shadow draw distance scales by load level, used by the load balancer. Rows 0 to 47 are read; the row ID is the draw distance scale ID other params refer to. Below the start level the scale is Scale: Start; between the start and end levels it moves linearly towards Scale: End; from the end level up (or when start and end are equal) it is Scale: End. Start and end levels of 21 or more keep Scale: Start at every level.",
   "Fields": [
     {
       "Field": "DrawDist_LvBegin",

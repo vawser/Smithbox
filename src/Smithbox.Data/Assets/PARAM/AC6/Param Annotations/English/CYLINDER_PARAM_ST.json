@@ -2,17 +2,17 @@
   "Param": "CYLINDER_PARAM_ST",
   "Type": "CYLINDER_PARAM_ST",
   "Name": "CYLINDER_PARAM_ST",
-  "Description": "Determines parameters related to joint capsules.",
+  "Description": "Piston-style bone constraints for models (hydraulic cylinders on legs, gun mounts): each row ties a bone to a dummy poly. A model's rows have IDs (category × 10000 + model number) × 1000 + 0, 1, 2…; the game reads them in order and stops at the first missing ID.",
   "Fields": [
     {
       "Field": "strCtrlBoneName",
       "Name": "Control Bone Name",
-      "Description": "Bone name to apply (valid only when the setting method is skeleton)"
+      "Description": "Bone this row controls, looked up by name in the model's skeleton. The row is skipped if the bone is not found."
     },
     {
       "Field": "dmyPolyId",
       "Name": "Target Dummy Polygon ID",
-      "Description": "Dummy poly ID to apply (valid only when the setting method is Dummy Polygon)"
+      "Description": "Dummy poly this row's bone is tied to."
     },
     {
       "Field": "pad0",

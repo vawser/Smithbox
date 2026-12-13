@@ -2,7 +2,7 @@
   "Param": "CS_GRAPHICS_CONFIG_PARAM_ST",
   "Type": "CS_GRAPHICS_CONFIG_PARAM_ST",
   "Name": "CS_GRAPHICS_CONFIG_PARAM_ST",
-  "Description": "Determines the default graphics configuration levels.",
+  "Description": "Graphics quality presets: each row sets the level (0 Off to 4 Maximum) of every graphics option, and each level picks one row of the matching GraphicsConfig quality param. Loaded from the GraphicsConfig param file, not regulation.bin. On PC the Low, Medium, High and Maximum presets use rows 1 to 4 (retail Win Low, Win Middle, Win High, Win Ultra) and the default settings normally use row 3; the other rows (Default and console presets) are not read on PC. A missing row sets every option to 3, except ray tracing (Off).",
   "Fields": [
     {
       "Field": "textureFilterQuality",
@@ -72,17 +72,17 @@
     {
       "Field": "raytracingQuality",
       "Name": "Raytracing Quality",
-      "Description": "The raytracing quality (RT) to default to."
+      "Description": "Not applied: the presets always set ray tracing to Off, whatever this value is."
     },
     {
       "Field": "giDataQuality",
       "Name": "Global Illumination Quality",
-      "Description": "The global illumination (GI) quality to default to."
+      "Description": "Global illumination data level for the preset. Only taken from the PC preset rows (1 to 4); not used for the default settings."
     },
     {
       "Field": "pad1",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     }
   ]
 }

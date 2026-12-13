@@ -2,167 +2,167 @@
   "Param": "ATK_NPC_OPERATION_PARTS_PARAM_ST",
   "Type": "ATK_NPC_OPERATION_PARTS_PARAM_ST",
   "Name": "ATK_NPC_OPERATION_PARTS_PARAM_ST",
-  "Description": "Weapon enable settings for NPC attacks: each row sets an enable type for each of the NPC's weapons 0 to 31.",
+  "Description": "Weapon slot interactions for NPCs. Row ID = the NPC's Operation Permission Type Offset × 10000 + the weapon's Operation Permission Type ID; the row applies to that weapon slot. Each field puts one of the NPC's weapon slots 0–31 into a set (Not possible, Interruption, Simultaneous) that behaviour conditions test while this weapon is in use.",
   "Fields": [
     {
       "Field": "parts0",
       "Name": "Weapon Enable Type [00]",
-      "Description": "Enable type of weapon 0 for this NPC attack."
+      "Description": "Set that weapon slot 0 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts1",
       "Name": "Weapon Enable Type [01]",
-      "Description": "Enable type of weapon 1 for this NPC attack."
+      "Description": "Set that weapon slot 1 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts2",
       "Name": "Weapon Enable Type [02]",
-      "Description": "Enable type of weapon 2 for this NPC attack."
+      "Description": "Set that weapon slot 2 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts3",
       "Name": "Weapon Enable Type [03]",
-      "Description": "Enable type of weapon 3 for this NPC attack."
+      "Description": "Set that weapon slot 3 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts4",
       "Name": "Weapon Enable Type [04]",
-      "Description": "Enable type of weapon 4 for this NPC attack."
+      "Description": "Set that weapon slot 4 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts5",
       "Name": "Weapon Enable Type [05]",
-      "Description": "Enable type of weapon 5 for this NPC attack."
+      "Description": "Set that weapon slot 5 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts6",
       "Name": "Weapon Enable Type [06]",
-      "Description": "Enable type of weapon 6 for this NPC attack."
+      "Description": "Set that weapon slot 6 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts7",
       "Name": "Weapon Enable Type [07]",
-      "Description": "Enable type of weapon 7 for this NPC attack."
+      "Description": "Set that weapon slot 7 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts8",
       "Name": "Weapon Enable Type [08]",
-      "Description": "Enable type of weapon 8 for this NPC attack."
+      "Description": "Set that weapon slot 8 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts9",
       "Name": "Weapon Enable Type [09]",
-      "Description": "Enable type of weapon 9 for this NPC attack."
+      "Description": "Set that weapon slot 9 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts10",
       "Name": "Weapon Enable Type [10]",
-      "Description": "Enable type of weapon 10 for this NPC attack."
+      "Description": "Set that weapon slot 10 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts11",
       "Name": "Weapon Enable Type [11]",
-      "Description": "Enable type of weapon 11 for this NPC attack."
+      "Description": "Set that weapon slot 11 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts12",
       "Name": "Weapon Enable Type [12]",
-      "Description": "Enable type of weapon 12 for this NPC attack."
+      "Description": "Set that weapon slot 12 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts13",
       "Name": "Weapon Enable Type [13]",
-      "Description": "Enable type of weapon 13 for this NPC attack."
+      "Description": "Set that weapon slot 13 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts14",
       "Name": "Weapon Enable Type [14]",
-      "Description": "Enable type of weapon 14 for this NPC attack."
+      "Description": "Set that weapon slot 14 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts15",
       "Name": "Weapon Enable Type [15]",
-      "Description": "Enable type of weapon 15 for this NPC attack."
+      "Description": "Set that weapon slot 15 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts16",
       "Name": "Weapon Enable Type [16]",
-      "Description": "Enable type of weapon 16 for this NPC attack."
+      "Description": "Set that weapon slot 16 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts17",
       "Name": "Weapon Enable Type [17]",
-      "Description": "Enable type of weapon 17 for this NPC attack."
+      "Description": "Set that weapon slot 17 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts18",
       "Name": "Weapon Enable Type [18]",
-      "Description": "Enable type of weapon 18 for this NPC attack."
+      "Description": "Set that weapon slot 18 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts19",
       "Name": "Weapon Enable Type [19]",
-      "Description": "Enable type of weapon 19 for this NPC attack."
+      "Description": "Set that weapon slot 19 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts20",
       "Name": "Weapon Enable Type [20]",
-      "Description": "Enable type of weapon 20 for this NPC attack."
+      "Description": "Set that weapon slot 20 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts21",
       "Name": "Weapon Enable Type [21]",
-      "Description": "Enable type of weapon 21 for this NPC attack."
+      "Description": "Set that weapon slot 21 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts22",
       "Name": "Weapon Enable Type [22]",
-      "Description": "Enable type of weapon 22 for this NPC attack."
+      "Description": "Set that weapon slot 22 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts23",
       "Name": "Weapon Enable Type [23]",
-      "Description": "Enable type of weapon 23 for this NPC attack."
+      "Description": "Set that weapon slot 23 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts24",
       "Name": "Weapon Enable Type [24]",
-      "Description": "Enable type of weapon 24 for this NPC attack."
+      "Description": "Set that weapon slot 24 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts25",
       "Name": "Weapon Enable Type [25]",
-      "Description": "Enable type of weapon 25 for this NPC attack."
+      "Description": "Set that weapon slot 25 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts26",
       "Name": "Weapon Enable Type [26]",
-      "Description": "Enable type of weapon 26 for this NPC attack."
+      "Description": "Set that weapon slot 26 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts27",
       "Name": "Weapon Enable Type [27]",
-      "Description": "Enable type of weapon 27 for this NPC attack."
+      "Description": "Set that weapon slot 27 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts28",
       "Name": "Weapon Enable Type [28]",
-      "Description": "Enable type of weapon 28 for this NPC attack."
+      "Description": "Set that weapon slot 28 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts29",
       "Name": "Weapon Enable Type [29]",
-      "Description": "Enable type of weapon 29 for this NPC attack."
+      "Description": "Set that weapon slot 29 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts30",
       "Name": "Weapon Enable Type [30]",
-      "Description": "Enable type of weapon 30 for this NPC attack."
+      "Description": "Set that weapon slot 30 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     },
     {
       "Field": "parts31",
       "Name": "Weapon Enable Type [31]",
-      "Description": "Enable type of weapon 31 for this NPC attack."
+      "Description": "Set that weapon slot 31 joins for the weapon using this row; behaviour conditions test these sets. 0: none. 1: Not possible. 2: Interruption. 3: Simultaneous."
     }
   ]
 }

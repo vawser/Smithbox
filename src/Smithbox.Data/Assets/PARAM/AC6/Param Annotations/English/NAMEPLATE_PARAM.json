@@ -7,12 +7,12 @@
     {
       "Field": "catalogTextID",
       "Name": "Display Text ID",
-      "Description": "Menu text ID of the name shown in the shop."
+      "Description": "Menu text ID of the plate's name. 0: a default name is shown (retail uses 0 everywhere)."
     },
     {
       "Field": "price",
       "Name": "Price",
-      "Description": "Shop price of this nameplate. In Arena points."
+      "Description": "Shop price of this nameplate. 0: not listed in the shop."
     },
     {
       "Field": "unk08",

@@ -2,7 +2,7 @@
   "Param": "GRAPHICS_CONFIG_CS_DECAL_QUALITY_DETAIL",
   "Type": "GRAPHICS_CONFIG_CS_DECAL_QUALITY_DETAIL",
   "Name": "GRAPHICS_CONFIG_CS_DECAL_QUALITY_DETAIL",
-  "Description": "Determines the parameters of each decal quality level.",
+  "Description": "Decal settings for each level of the Decal Quality option. Loaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin. The first 5 rows in file order are the levels Off, Low, Medium, High and Maximum (retail rows Disable, Low, Middle, High, Ultra); row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "enabled",
@@ -12,7 +12,7 @@
     {
       "Field": "pad1",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     }
   ]
 }

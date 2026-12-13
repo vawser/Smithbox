@@ -2,7 +2,7 @@
   "Param": "WORLD_MAP_LEGACY_CONV_PARAM_ST",
   "Type": "WORLD_MAP_LEGACY_CONV_PARAM_ST",
   "Name": "WORLD_MAP_LEGACY_CONV_PARAM_ST",
-  "Description": "Connection points between maps for the world map: each row links a source map to a destination map by one matching point, so positions in the source map can be converted to the destination map. Unused in AC6.",
+  "Description": "Appears unused by the game: nothing in the game reads its rows. Connection points between maps for the world map: each row links a source map to a destination map by one matching point, so positions in the source map can be converted to the destination map.",
   "Fields": [
     {
       "Field": "srcAreaNo",

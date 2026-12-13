@@ -2,12 +2,12 @@
   "Param": "KEY_ASSIGN_PARAM_ST",
   "Type": "KEY_ASSIGN_PARAM_ST",
   "Name": "KEY_ASSIGN_PARAM_ST",
-  "Description": "Default control bindings. Each row is a game action and holds its default keyboard key and mouse button, each with an optional modifier key.",
+  "Description": "Default control bindings. DefaultKeyAssignParam, DefaultKeyAssignParam01 and DefaultKeyAssignParam02 hold the three binding presets. The row ID is the action (0 to 83); each row holds the action's default controller button, keyboard key and mouse button, each key with an optional modifier key. Rows outside 0 to 83 are ignored.",
   "Fields": [
     {
       "Field": "padKeyId",
       "Name": "Pad: Key ID",
-      "Description": "A key on a controller."
+      "Description": "Default controller button for the action. 2900 and 2901 stand for the platform's confirm and cancel buttons, which are swapped on systems that use the other confirm button."
     },
     {
       "Field": "keyboardModifyKey",
@@ -32,7 +32,7 @@
     {
       "Field": "reserved",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     }
   ]
 }

@@ -17,22 +17,22 @@
     {
       "Field": "TextID_1st",
       "Name": "Text ID: 1",
-      "Description": "The first text ID to display. -1 for no text."
+      "Description": "First Event Text ID to display. 0 or below: no text."
     },
     {
       "Field": "SeID",
       "Name": "Sound ID",
-      "Description": "Sound effect ID of the voice to play. -1: no sound."
+      "Description": "Sound played with the effect. 0 or below: no sound."
     },
     {
       "Field": "TextID_2nd",
       "Name": "Text ID: 2",
-      "Description": "The second text ID to display. -1 for no text."
+      "Description": "Second Event Text ID to display. 0 or below: no text."
     },
     {
       "Field": "TextID_3rd",
       "Name": "Text ID: 3",
-      "Description": "The third text ID to display. -1 for no text."
+      "Description": "Third Event Text ID to display. 0 or below: no text."
     },
     {
       "Field": "DispSlot",
@@ -62,7 +62,7 @@
     {
       "Field": "TextID_4th",
       "Name": "Text ID: 4",
-      "Description": "The fourth text ID to display. -1 for no text."
+      "Description": "Fourth Event Text ID to display. 0 or below: no text."
     }
   ]
 }

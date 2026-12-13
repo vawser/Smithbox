@@ -2,7 +2,7 @@
   "Param": "TANK_WHEEL_PARAM",
   "Type": "TANK_WHEEL_PARAM",
   "Name": "TANK_WHEEL_PARAM",
-  "Description": "Defines the wheels and suspension of tank legs.",
+  "Description": "Tank leg wheels and suspension. Every row whose ID is the leg's TankBaseParam row ID is one wheel; its position among those rows (from 0) is the wheel index used by TankArmourParam, TankWheelModelParam and the TankBaseParam back wheel indices.",
   "Fields": [
     {
       "Field": "AttachPos_X",

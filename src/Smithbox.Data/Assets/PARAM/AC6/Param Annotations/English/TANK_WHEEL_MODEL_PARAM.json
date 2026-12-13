@@ -2,12 +2,12 @@
   "Param": "TANK_WHEEL_MODEL_PARAM",
   "Type": "TANK_WHEEL_MODEL_PARAM",
   "Name": "TANK_WHEEL_MODEL_PARAM",
-  "Description": "Tank leg wheel model settings: the wheel joint each row moves and which wheel raycasts it follows.",
+  "Description": "Tank leg wheel model settings. Every row whose ID is the leg's TankBaseParam row ID moves one wheel model joint up and down with the suspension of two wheels.",
   "Fields": [
     {
       "Field": "baseBoneName",
       "Name": "Base Bone Name",
-      "Description": "Name of the wheel model joint."
+      "Description": "Wheel model joint moved by this row. The name is appended to the leg model's joint prefix."
     },
     {
       "Field": "refSusAIndex_0",
@@ -22,7 +22,7 @@
     {
       "Field": "BoneAxis",
       "Name": "Bone Axis For Vertical Movement",
-      "Description": "Axis along which the wheel model joint moves up and down."
+      "Description": "Axis along which the wheel model joint moves up and down. 0: X. 1: Y. 2: Z."
     },
     {
       "Field": "pad1",

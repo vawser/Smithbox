@@ -2,37 +2,37 @@
   "Param": "RUNTIME_SOUND_EXPRESSION_PARAM_ST",
   "Type": "RUNTIME_SOUND_EXPRESSION_PARAM_ST",
   "Name": "RUNTIME_SOUND_EXPRESSION_PARAM_ST",
-  "Description": "Defines runtime sound expressions: conditions evaluated during play, combined with brackets or logical operators, that can drive a sound RTPC value.",
+  "Description": "Runtime sound conditions evaluated during play. All rows sharing one ID form one expression; the rows are combined with brackets and AND/OR operators, and a row can also drive a sound RTPC from its measured value. RuntimeSoundExpressionParam_Pc is used for the player, _Npc for other characters.",
   "Fields": [
     {
       "Field": "Expression",
       "Name": "Expression Operator",
-      "Description": "Bracket or logical operator (OR, AND) used to combine this row with the other expression rows."
+      "Description": "Bit flags: 4 opens a bracket before this row, 8 closes one after it, 1 and 2 are the AND/OR operators that join this row to the next. Retail uses 0, 1, 2, 4, 5, 8, 13 and 14."
     },
     {
       "Field": "RTPC_OnOff",
       "Name": "RTPC Calculation",
-      "Description": "Enables RTPC calculation for this expression."
+      "Description": "1: the value this row measures also sets the sound's RTPC, mapped onto 0-100 between RTPC Minimum Value and RTPC Maximum Value."
     },
     {
       "Field": "dmy3",
       "Name": "Reserved",
-      "Description": ""
+      "Description": "Padding."
     },
     {
       "Field": "Eval01_Condition",
       "Name": "Evaluation 1: Condition",
-      "Description": "The condition checked by evaluation 1."
+      "Description": "What to measure and how to test it. Codes come in groups of five per measurement: +1 passes when the value is at least the Minimum, +2 when it is at most the Maximum, +3 when it is between them, +4 when it is outside them. Some measurements use Dummy Poly A and B; angles are in degrees."
     },
     {
       "Field": "Eval01_MinValue",
       "Name": "Evaluation 1: Minimum Value",
-      "Description": "Minimum value for evaluation 1."
+      "Description": "Lower bound for the condition test (see Condition)."
     },
     {
       "Field": "Eval01_MaxValue",
       "Name": "Evaluation 1: Maximum Value",
-      "Description": "Maximum value for evaluation 1."
+      "Description": "Upper bound for the condition test (see Condition)."
     },
     {
       "Field": "Eval01_Dmypoly_A",
@@ -47,12 +47,12 @@
     {
       "Field": "RTPC_MinValue",
       "Name": "RTPC Minimum Value",
-      "Description": "Minimum RTPC value. Values from the RTPC minimum to the RTPC maximum are mapped to 0-100."
+      "Description": "Measured value that maps to RTPC 0. Values beyond the range are clamped; a minimum above the maximum inverts the mapping."
     },
     {
       "Field": "RTPC_MaxValue",
       "Name": "RTPC Maximum Value",
-      "Description": "Maximum RTPC value. Values from the RTPC minimum to the RTPC maximum are mapped to 0-100."
+      "Description": "Measured value that maps to RTPC 100. Values beyond the range are clamped."
     },
     {
       "Field": "ConditionID",
@@ -62,7 +62,7 @@
     {
       "Field": "dmy4",
       "Name": "Reserved",
-      "Description": ""
+      "Description": "Padding."
     }
   ]
 }

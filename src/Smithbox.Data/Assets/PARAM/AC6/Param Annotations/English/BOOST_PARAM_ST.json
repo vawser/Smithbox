@@ -2,7 +2,7 @@
   "Param": "BOOST_PARAM_ST",
   "Type": "BOOST_PARAM_ST",
   "Name": "BOOST_PARAM_ST",
-  "Description": "Booster settings: the counter boost particle effects and where they play, and the booster direction interpolation rates.",
+  "Description": "Booster settings: the counter boost particle effects and where they play, the booster effect size and the booster direction interpolation rates. The game only reads row 9999.",
   "Fields": [
     {
       "Field": "sfxId0",
@@ -47,7 +47,7 @@
     {
       "Field": "sfxScale",
       "Name": "Particle Size Scale",
-      "Description": "Size multiplier for the particle effects. 1.0: as is; 0.5: half size."
+      "Description": "Size multiplier for the booster flame effects played on the booster dummy polys. 1: as is. Used as 1 when the row is missing."
     },
     {
       "Field": "counterBoostActiveAngleDeg",
@@ -57,12 +57,12 @@
     {
       "Field": "boostDirLerpRate",
       "Name": "Boost Direction Interpolation Rate",
-      "Description": "Interpolation rate of the booster's direction change during a normal boost. Rate per frame."
+      "Description": "How fast the booster direction follows a normal boost: fraction of the remaining turn per 1/30 s, scaled by frame time and capped at 1. Used as 0.1 when the row is missing."
     },
     {
       "Field": "counterBoostDirLerpRate",
       "Name": "Counter Boost Direction Interpolation Rate",
-      "Description": "Interpolation rate of the booster's direction change during a counter boost. Rate per frame."
+      "Description": "How fast the booster direction follows a counter boost: fraction of the remaining turn per 1/30 s, scaled by frame time and capped at 1. Used as 0.1667 when the row is missing."
     },
     {
       "Field": "tailPadding",

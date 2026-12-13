@@ -2,27 +2,27 @@
   "Param": "JIGGLER_BEHAVIOR_TARGET_BONE_RATE_PARAM_ST",
   "Type": "JIGGLER_BEHAVIOR_TARGET_BONE_RATE_PARAM_ST",
   "Name": "JIGGLER_BEHAVIOR_TARGET_BONE_RATE_PARAM_ST",
-  "Description": "Determines the target rate for a jiggle bone.",
+  "Description": "Makes a jiggle bone follow a share of another bone's rotation, per axis. Picked by Jiggler Base Param.",
   "Fields": [
     {
       "Field": "strTargetBoneName",
       "Name": "Target Bone Name",
-      "Description": "The bone name to target."
+      "Description": "Bone whose rotation the jiggle bone follows, looked up by name in the character's skeleton."
     },
     {
       "Field": "selfRotRateX",
       "Name": "Rotation %: X-Axis",
-      "Description": "Share of this bone's own rotation kept on the X axis. 0: the bone takes the target bone's orientation."
+      "Description": "Share of the target bone's X rotation the jiggle bone follows. 1: all of it. 0: the target bone's X rotation is cancelled out."
     },
     {
       "Field": "selfRotRateY",
       "Name": "Rotation %: Y-Axis",
-      "Description": "Share of this bone's own rotation kept on the Y axis. 0: the bone takes the target bone's orientation."
+      "Description": "Share of the target bone's Y rotation the jiggle bone follows. 1: all of it. 0: the target bone's Y rotation is cancelled out."
     },
     {
       "Field": "selfRotRateZ",
       "Name": "Rotation %: Z-Axis",
-      "Description": "Share of this bone's own rotation kept on the Z axis. 0: the bone takes the target bone's orientation."
+      "Description": "Share of the target bone's Z rotation the jiggle bone follows. 1: all of it. 0: the target bone's Z rotation is cancelled out."
     },
     {
       "Field": "pad_end",

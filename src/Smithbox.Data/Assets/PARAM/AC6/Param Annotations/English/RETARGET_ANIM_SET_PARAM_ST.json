@@ -2,7 +2,7 @@
   "Param": "RETARGET_ANIM_SET_PARAM_ST",
   "Type": "RETARGET_ANIM_SET_PARAM_ST",
   "Name": "RETARGET_ANIM_SET_PARAM_ST",
-  "Description": "Animation retargeting sets: each row names a base animation and the animations retargeted from it.",
+  "Description": "Animation retargeting sets. Several rows can share one ID: all rows with the ID are used together, each naming a base animation and the animations retargeted from it.",
   "Fields": [
     {
       "Field": "BaseAnimId",
@@ -12,37 +12,37 @@
     {
       "Field": "ReTargetAnimId_begin",
       "Name": "Retarget Animation ID Beginning",
-      "Description": "Animation retargeted from the base animation (first of the range)."
+      "Description": "Animation retargeted from the base animation (first slot). -1: slot unused."
     },
     {
       "Field": "ReTargetAnimId_01",
       "Name": "Retarget Animation ID [1]",
-      "Description": "Animation retargeted from the base animation."
+      "Description": "Animation retargeted from the base animation. -1: slot unused."
     },
     {
       "Field": "ReTargetAnimId_02",
       "Name": "Retarget Animation ID [2]",
-      "Description": "Animation retargeted from the base animation."
+      "Description": "Animation retargeted from the base animation. -1: slot unused."
     },
     {
       "Field": "ReTargetAnimId_03",
       "Name": "Retarget Animation ID [3]",
-      "Description": "Animation retargeted from the base animation."
+      "Description": "Animation retargeted from the base animation. -1: slot unused."
     },
     {
       "Field": "ReTargetAnimId_04",
       "Name": "Retarget Animation ID [4]",
-      "Description": "Animation retargeted from the base animation."
+      "Description": "Animation retargeted from the base animation. -1: slot unused."
     },
     {
       "Field": "ReTargetAnimId_05",
       "Name": "Retarget Animation ID [5]",
-      "Description": "Animation retargeted from the base animation."
+      "Description": "Animation retargeted from the base animation. -1: slot unused."
     },
     {
       "Field": "ReTargetAnimId_06",
       "Name": "Retarget Animation ID [6]",
-      "Description": "Animation retargeted from the base animation."
+      "Description": "Animation retargeted from the base animation. -1: slot unused."
     },
     {
       "Field": "ReTargetAnimId_end",

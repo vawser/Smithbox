@@ -2,27 +2,27 @@
   "Param": "JIGGLER_BEHAVIOR_PARAM_ST",
   "Type": "JIGGLER_BEHAVIOR_PARAM_ST",
   "Name": "JIGGLER_BEHAVIOR_PARAM_ST",
-  "Description": "Determines the rotational behavior of a jiggle bone.",
+  "Description": "Swing (rotation) behaviour of a jiggle bone, picked by Jiggler Base Param. The swing builds up from the speed and acceleration of the bone's base between the minimum and maximum values below.",
   "Fields": [
     {
       "Field": "minAccelMPSS",
       "Name": "Minimum Acceleration for Rotation",
-      "Description": "The minimum acceleration at which the bone starts to rotate. In metres per second squared."
+      "Description": "Acceleration at which the swing starts to build up; below it acceleration adds no swing. In metres per second squared."
     },
     {
       "Field": "maxAccelMPSS",
       "Name": "Acceleration for Maximum Rotation",
-      "Description": "The acceleration at which the rotational force reaches its maximum value. In metres per second squared."
+      "Description": "Acceleration at which the swing reaches full strength; between the minimum and this value it scales linearly. In metres per second squared."
     },
     {
       "Field": "minSpeedKMH",
       "Name": "Minimum Velocity for Rotation",
-      "Description": "The minimum velocity to start the rotation of the bone. In kilometres per hour."
+      "Description": "Movement speed at which the swing starts to build up; below it speed adds no swing. In kilometres per hour."
     },
     {
       "Field": "maxSpeedKMH",
       "Name": "Velocity for Maximum Rotation",
-      "Description": "The velocity at which the rotational force reaches its maximum value. In kilometres per hour."
+      "Description": "Movement speed at which the swing reaches full strength; between the minimum and this value it scales linearly. In kilometres per hour."
     },
     {
       "Field": "rotAccelScaleX",
@@ -47,22 +47,22 @@
     {
       "Field": "limitMinAngReflecRateX",
       "Name": "Bounce Rate at Minimum Angle: X-Axis",
-      "Description": "Bounce rate when the X-axis rotation reaches its minimum limit angle."
+      "Description": "When the X swing reaches its minimum angle (Jiggler Base Param limit), its speed is reversed and scaled by this. 0: stops at the limit. 1: bounces back at full speed."
     },
     {
       "Field": "limitMaxAngReflecRateX",
       "Name": "Bounce Rate at Maximum Angle: X-Axis",
-      "Description": "Bounce rate when the X-axis rotation reaches its maximum limit angle."
+      "Description": "When the X swing reaches its maximum angle (Jiggler Base Param limit), its speed is reversed and scaled by this. 0: stops at the limit. 1: bounces back at full speed."
     },
     {
       "Field": "limitMinAngReflecRateY",
       "Name": "Bounce Rate at Minimum Angle: Y-Axis",
-      "Description": "Bounce rate when the Y-axis rotation reaches its minimum limit angle."
+      "Description": "When the Y swing reaches its minimum angle (Jiggler Base Param limit), its speed is reversed and scaled by this. 0: stops at the limit. 1: bounces back at full speed."
     },
     {
       "Field": "limitMaxAngReflecRateY",
       "Name": "Bounce Rate at Maximum Angle: Y-Axis",
-      "Description": "Bounce rate when the Y-axis rotation reaches its maximum limit angle."
+      "Description": "When the Y swing reaches its maximum angle (Jiggler Base Param limit), its speed is reversed and scaled by this. 0: stops at the limit. 1: bounces back at full speed."
     },
     {
       "Field": "reserved3",

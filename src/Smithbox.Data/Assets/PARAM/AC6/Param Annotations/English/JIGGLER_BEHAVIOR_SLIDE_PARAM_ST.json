@@ -2,27 +2,27 @@
   "Param": "JIGGLER_BEHAVIOR_SLIDE_PARAM_ST",
   "Type": "JIGGLER_BEHAVIOR_SLIDE_PARAM_ST",
   "Name": "JIGGLER_BEHAVIOR_SLIDE_PARAM_ST",
-  "Description": "Determines the movement behavior of a jiggle bone.",
+  "Description": "Slide (movement) behaviour of a jiggle bone, picked by Jiggler Base Param. The bone's offset builds up from the speed and acceleration of its base between the minimum and maximum values below, and is limited by Jiggler Base Param's offset limits.",
   "Fields": [
     {
       "Field": "minAccelMPSS",
       "Name": "Minimum Acceleration for Movement",
-      "Description": "The minimum acceleration to start the movement of the bone. In metres per second ^ 2."
+      "Description": "Acceleration at which the slide starts to build up; below it acceleration adds no movement. In metres per second squared."
     },
     {
       "Field": "maxAccelMPSS",
       "Name": "Acceleration for Maximum Movement",
-      "Description": "The acceleration at which the movement force reaches its maximum value. In metres per second ^ 2."
+      "Description": "Acceleration at which the slide reaches full strength; between the minimum and this value it scales linearly. In metres per second squared."
     },
     {
       "Field": "minSpeedKMH",
       "Name": "Minimum Velocity for Movement",
-      "Description": "The minimum velocity to start the movement of the bone. In kilometres per hour."
+      "Description": "Movement speed at which the slide starts to build up; below it speed adds no movement. In kilometres per hour."
     },
     {
       "Field": "maxSpeedKMH",
       "Name": "Velocity for Maximum Movement",
-      "Description": "The velocity at which the movement force reaches its maximum value. In kilometres per hour."
+      "Description": "Movement speed at which the slide reaches full strength; between the minimum and this value it scales linearly. In kilometres per hour."
     },
     {
       "Field": "moveAccelScaleX",
@@ -57,32 +57,32 @@
     {
       "Field": "limitMinAngReflecRateX",
       "Name": "Reflection Rate at Minimum Position: X-Axis",
-      "Description": "The reflection rate when the X-axis position reaches its minimum limit."
+      "Description": "When the X offset reaches its minimum limit (Jiggler Base Param), its speed is reversed and scaled by this. 0: stops at the limit. 1: bounces back at full speed."
     },
     {
       "Field": "limitMaxAngReflecRateX",
       "Name": "Reflection Rate at Maximum Position: X-Axis",
-      "Description": "The reflection rate when the X-axis position reaches its maximum limit."
+      "Description": "When the X offset reaches its maximum limit (Jiggler Base Param), its speed is reversed and scaled by this. 0: stops at the limit. 1: bounces back at full speed."
     },
     {
       "Field": "limitMinAngReflecRateY",
       "Name": "Reflection Rate at Minimum Position: Y-Axis",
-      "Description": "The reflection rate when the Y-axis position reaches its minimum limit."
+      "Description": "When the Y offset reaches its minimum limit (Jiggler Base Param), its speed is reversed and scaled by this. 0: stops at the limit. 1: bounces back at full speed."
     },
     {
       "Field": "limitMaxAngReflecRateY",
       "Name": "Reflection Rate at Maximum Position: Y-Axis",
-      "Description": "The reflection rate when the Y-axis position reaches its maximum limit."
+      "Description": "When the Y offset reaches its maximum limit (Jiggler Base Param), its speed is reversed and scaled by this. 0: stops at the limit. 1: bounces back at full speed."
     },
     {
       "Field": "limitMinAngReflecRateZ",
       "Name": "Reflection Rate at Minimum Position: Z-Axis",
-      "Description": "The reflection rate when the Z-axis position reaches its minimum limit."
+      "Description": "When the Z offset reaches its minimum limit (Jiggler Base Param), its speed is reversed and scaled by this. 0: stops at the limit. 1: bounces back at full speed."
     },
     {
       "Field": "limitMaxAngReflecRateZ",
       "Name": "Reflection Rate at Maximum Position: Z-Axis",
-      "Description": "The reflection rate when the Z-axis position reaches its maximum limit."
+      "Description": "When the Z offset reaches its maximum limit (Jiggler Base Param), its speed is reversed and scaled by this. 0: stops at the limit. 1: bounces back at full speed."
     },
     {
       "Field": "reserved3",

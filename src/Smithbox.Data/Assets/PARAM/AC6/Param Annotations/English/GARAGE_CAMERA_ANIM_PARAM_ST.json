@@ -2,7 +2,7 @@
   "Param": "GARAGE_CAMERA_ANIM_PARAM_ST",
   "Type": "GARAGE_CAMERA_ANIM_PARAM_ST",
   "Name": "GARAGE_CAMERA_ANIM_PARAM_ST",
-  "Description": "Garage camera animations. Each row holds 16 sets (0 to 15) of start and end camera animations with their fade, blur and lane camera settings.",
+  "Description": "Garage camera animations. The row ID is the garage map ID written as one number (map m100_00_01_00 is row 100000100); the game also uses the row IDs to tell whether the current map is a garage. Each row holds 16 sets (0 to 15), one per garage camera situation, each with start and end camera animations, fade, blur and lane camera settings.",
   "Fields": [
     {
       "Field": "disableParam_NT",

@@ -2,7 +2,7 @@
   "Param": "MAP_PARTS_PARAM_ST",
   "Type": "MAP_PARTS_PARAM_ST",
   "Name": "MAP_PARTS_PARAM_ST",
-  "Description": "Determines the parameters that relate to map parts.",
+  "Description": "Appears unused by the game: a row is looked up from a map part name, but the result is discarded and neither field is ever read. Determines the parameters that relate to map parts.",
   "Fields": [
     {
       "Field": "camDitherFadeMinDist",

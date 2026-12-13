@@ -12,12 +12,12 @@
     {
       "Field": "actionFailedMsgId",
       "Name": "Action Failed - Message ID",
-      "Description": "Text shown when the action is attempted and fails."
+      "Description": "Text shown when the action is attempted and the special conditions fail."
     },
     {
       "Field": "spQualifiedPassEventFlag",
       "Name": "Condition Bypass Flag",
-      "Description": "While this event flag is on, the special conditions are skipped and the action always passes them."
+      "Description": "While this event flag is on, the special conditions pass. Only checked when Qualified ID Type [1] is not 0. 0 or -1: none."
     },
     {
       "Field": "playerAnimId",
@@ -62,22 +62,22 @@
     {
       "Field": "validPlayerAngle",
       "Name": "Valid Player Angle",
-      "Description": "Angle within which the player can use the action: the allowed difference between the player's facing and the direction to the object."
+      "Description": "Angle within which the player can use the action: the allowed difference between the player's facing and the direction to the object. In degrees."
     },
     {
       "Field": "spQualifiedType",
       "Name": "Qualified ID Type [1]",
-      "Description": "Condition type for Conditional Qualified ID [1]."
+      "Description": "Type of special condition 1. 0: none, the action is always allowed. 1: the player owns the goods item (other characters fail). 2: the SpEffect is active on the character. The action is allowed if condition 1 or condition 2 passes."
     },
     {
       "Field": "spQualifiedType2",
       "Name": "Qualified ID Type [2]",
-      "Description": "Condition type for Conditional Qualified ID [2]."
+      "Description": "Type of special condition 2, checked when condition 1 fails. 0: none, condition 1 decides. 1: the player owns the goods item. 2: the SpEffect is active on the character."
     },
     {
       "Field": "validObjAngle",
       "Name": "Valid Object Angle",
-      "Description": "Angle within which the object accepts the action: the allowed difference between the object's action direction and the character's direction."
+      "Description": "Angle within which the object accepts the action: the allowed difference between the object's action direction and the character's direction. In degrees."
     },
     {
       "Field": "chrSorbType",
@@ -97,7 +97,7 @@
     {
       "Field": "actionButtonParamId",
       "Name": "Action Button Param ID",
-      "Description": "ActionButtonParam row used for the action prompt."
+      "Description": "ActionButtonParam row used for the action prompt. -1: no prompt is registered."
     },
     {
       "Field": "pad2",

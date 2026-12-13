@@ -122,7 +122,7 @@
     {
       "Field": "isDisableIV",
       "Name": "Is Irradiance Volume Disabled",
-      "Description": "When enabled, the effect on irradiance volume shooting is disabled."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "reserve_7",

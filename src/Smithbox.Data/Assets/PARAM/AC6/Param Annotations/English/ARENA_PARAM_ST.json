@@ -12,7 +12,7 @@
     {
       "Field": "category",
       "Name": "Display Category",
-      "Description": "Arena menu tab this entry is listed under."
+      "Description": "Arena list this opponent appears in, which also picks the list's header text. 0: Arena. 10: Simulator (retail rows 200 to 211)."
     },
     {
       "Field": "reserved",
@@ -22,7 +22,7 @@
     {
       "Field": "rewardTokenID",
       "Name": "Reward Token ID",
-      "Description": "ID of reward parts token"
+      "Description": "PartsTokenParam ID granted the first time this opponent is defeated, and shown as the reward in the arena menu. 0: none (retail uses 0 everywhere)."
     },
     {
       "Field": "rankTextID",
@@ -42,22 +42,22 @@
     {
       "Field": "ranker_npcParamID",
       "Name": "NPC Param ID",
-      "Description": "NpcParam row ID; opponent's stats."
+      "Description": "Appears unused by the game. Retail repeats the Character Init Param ID here."
     },
     {
       "Field": "ranker_thinkParamID",
       "Name": "NPC Think Param ID",
-      "Description": "NpcThinkParam row ID; opponent's AI."
+      "Description": "Appears unused by the game. Retail repeats the Character Init Param ID here."
     },
     {
       "Field": "firstReward_cash",
       "Name": "Initial COAM Reward",
-      "Description": "Money granted on first completion."
+      "Description": "Money paid and shown as the reward for the first win against this opponent."
     },
     {
       "Field": "firstReward_osExp",
       "Name": "Initial OST Reward",
-      "Description": "OS Tuning reward granted on first completion."
+      "Description": "Appears unused by the game. Retail always 0."
     },
     {
       "Field": "firstReward_reserved",
@@ -67,12 +67,12 @@
     {
       "Field": "rematchReward_cash",
       "Name": "Repeat COAM Reward",
-      "Description": "Money granted on repeat completions."
+      "Description": "Money paid and shown as the reward for later wins against this opponent."
     },
     {
       "Field": "rematchReward_osExp",
       "Name": "Repeat OST Reward",
-      "Description": "OS Tuning reward granted on repeat completions."
+      "Description": "Appears unused by the game. Retail always 0."
     },
     {
       "Field": "rematchReward_reserved",

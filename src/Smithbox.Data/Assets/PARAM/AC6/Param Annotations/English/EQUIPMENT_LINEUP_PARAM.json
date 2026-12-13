@@ -17,12 +17,12 @@
     {
       "Field": "eventFlag_forRelease",
       "Name": "Unlock Flag",
-      "Description": "Event flag that unlocks this part for sale in the shop."
+      "Description": "Event flag that puts the part on sale. 0: never on sale. Parts the player already owns count as released regardless."
     },
     {
       "Field": "equipType",
       "Name": "Part Category",
-      "Description": "The category this part appears under in the Parts menu."
+      "Description": "Kind of part Part ID refers to. 0: weapon. 1: frame part. 4: booster. 5: FCS. 6: generator. Other values: the row gives no part."
     },
     {
       "Field": "pad_0",
@@ -37,7 +37,7 @@
     {
       "Field": "rewardCondition",
       "Name": "Reward Condition",
-      "Description": "The reward condition to unlock this part with. Used for log hunter and mission rewards."
+      "Description": "UnlockParam_Equipment row ID whose condition grants this part as a reward. 0: not a reward part. Reward parts are never put on sale."
     },
     {
       "Field": "pad_1",

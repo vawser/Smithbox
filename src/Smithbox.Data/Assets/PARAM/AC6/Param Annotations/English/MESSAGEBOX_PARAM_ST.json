@@ -2,12 +2,12 @@
   "Param": "MESSAGEBOX_PARAM_ST",
   "Type": "MESSAGEBOX_PARAM_ST",
   "Name": "MESSAGEBOX_PARAM_ST",
-  "Description": "Determines the configuration for message boxes.",
+  "Description": "Settings for message boxes. The row ID is the message ID; several rows may share an ID, one per message category.",
   "Fields": [
     {
       "Field": "msgCategory",
       "Name": "Category Type",
-      "Description": "The message tool category this message box uses."
+      "Description": "Message category this row applies to; the row is used when the message box's category matches."
     },
     {
       "Field": "requestPause",

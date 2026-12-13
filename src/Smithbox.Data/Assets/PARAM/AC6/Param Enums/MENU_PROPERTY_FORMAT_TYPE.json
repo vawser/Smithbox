@@ -39,7 +39,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Display (1.0-magnification)x100 as an integer"
+          "Text": "(1 - value) x 1000 as a whole number"
         }
       ]
     },
@@ -98,6 +98,15 @@
       ]
     },
     {
+      "Key": "13",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Whole number with digit grouping"
+        }
+      ]
+    },
+    {
       "Key": "20",
       "Names": [
         {
@@ -125,11 +134,20 @@
       ]
     },
     {
+      "Key": "30",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Part spec text, or none when negative"
+        }
+      ]
+    },
+    {
       "Key": "33",
       "Names": [
         {
           "Language": "English",
-          "Text": "?"
+          "Text": "Value table rows from this ID"
         }
       ]
     },
@@ -165,7 +183,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "?"
+          "Text": "Value table rows from this ID"
         }
       ]
     },
@@ -174,7 +192,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "?"
+          "Text": "Value table rows from this ID"
         }
       ]
     }

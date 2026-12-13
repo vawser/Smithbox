@@ -2,7 +2,7 @@
   "Param": "MENUPROPERTY_SPEC",
   "Type": "MENUPROPERTY_SPEC",
   "Name": "MENUPROPERTY_SPEC",
-  "Description": "Properties shown in menu stat panels. The row ID is the property ID; the row sets its caption, icon, help text, comparison and number format, and how its value is read from params.",
+  "Description": "Properties shown in menu stat panels and option menus. The row ID is the property ID; the row sets the caption, icon, help text, comparison, number format, edit control and how the value is read from params.",
   "Fields": [
     {
       "Field": "CaptionTextID",
@@ -17,47 +17,47 @@
     {
       "Field": "RequiredPropertyID",
       "Name": "Requirement Property ID",
-      "Description": "Likely makes this value a requirement checked against the value of the given property, as in Elden Ring. 0: not a requirement."
+      "Description": "When set, this value is a requirement checked against the current value of the given property (not met when this value is higher), instead of being compared between items. 0: normal comparison. Unused in retail."
     },
     {
       "Field": "CompareType",
       "Name": "Compare Type",
-      "Description": "How the value is judged when two items are compared. 1: higher is better. 2: lower is better. 0: not compared. Better values are shown in blue, worse in red."
+      "Description": "How the value is judged when two items are compared. 0: not compared. 1: higher is better. 2: lower is better. Ignored when Requirement Property ID is set."
     },
     {
       "Field": "FormatType",
       "Name": "Format Type",
-      "Description": "Number format used to display the value."
+      "Description": "How the value is written. 0: by value type (1 decimal for decimals, whole number otherwise). 1: no decimals, + sign when 0 or above. 2: placeholder text when 0 or below. 3: (1 - value) x 1000 as a whole number. 4: placeholder text when below 0. 8, 13: whole number with digit grouping. 9: no decimals. 10/11/12: 1/2/3 decimals. 20/21/22: (1 - value) x 100 with 1/2/3 decimals. 30: part spec text picked by the value (none text when below 0). 80: screen resolution. 81: value x 100 + 500. Any other value: Menu Value Table Param rows starting at this ID turn values into texts."
     },
     {
       "Field": "AdhocCaption",
-      "Name": "Placeholder Caption",
-      "Description": "Temporary caption text used as the label before a Caption Text ID is set."
+      "Name": "Fallback Caption",
+      "Description": "Caption text written directly in the row; shown when Caption Text ID is 0 or less."
     },
     {
       "Field": "HelpTextID",
       "Name": "Description Text ID",
-      "Description": "One-line help text shown for this property."
+      "Description": "Help text for this property. Above 0: menu text entry. Below 0: entry with the same number from a second text set. 0: the caption is shown instead."
     },
     {
       "Field": "EditType",
-      "Name": "Edit Type",
-      "Description": "The edit type for this element."
+      "Name": "Edit Control",
+      "Description": "How the property is edited in option menus. 0: display only. 1: list of choices (from the Menu Value Table Param rows given by Format Type). 2: slider using the Slider fields. 3: button that opens its own screen or dialog."
     },
     {
       "Field": "EditParamBool",
-      "Name": "Slider: Is Looped",
-      "Description": "If ON, the slider will loop around."
+      "Name": "Slider: Wrap Around",
+      "Description": "If ON, the slider likely wraps from one end to the other (retail: Tilt -180 to 180 and Hue 0 to 360)."
     },
     {
       "Field": "IndexRefParamID",
-      "Name": "Index Reference Parameter ID",
-      "Description": "The index reference parameter for this element."
+      "Name": "Part Menu Display Value Index",
+      "Description": "Reads the value from the part's Menu Display - Value fields at this index (weapons 0 to 31; FCS 0 to 15). -1: not used. Used only when the X/Y extraction gives no value."
     },
     {
       "Field": "ExtractedParamOperaion",
       "Name": "Overall Operation Type",
-      "Description": "The operation to apply after the two extractions. X being extraction value 0, and Y being extraction value 1."
+      "Description": "How the X and Y values are combined. 0: X only. 1: X x Y. 2: X / Y (no value when Y is 0). 3: X + Y. 4: X - Y. If Y gives no value, the property has no value."
     },
     {
       "Field": "reserved1",
@@ -67,47 +67,47 @@
     {
       "Field": "EditParam2",
       "Name": "Slider: Adjustment Value",
-      "Description": "The amount the slider will adjust per tick."
+      "Description": "Amount the slider changes per step. Values below 1 count as 1."
     },
     {
       "Field": "EditParam0",
       "Name": "Slider: Minimum Value",
-      "Description": "The minimum value for the slider. Unused by other edit types."
+      "Description": "Lowest value of the slider (Edit Control 2)."
     },
     {
       "Field": "EditParam1",
       "Name": "Slider: Maximum Value",
-      "Description": "The maximum value for the slider. Unused by other edit types."
+      "Description": "Highest value of the slider (Edit Control 2). Above 0 it also caps the value shown for this property, e.g. in stat gauges."
     },
     {
       "Field": "extract0_Target",
       "Name": "X: Target Type",
-      "Description": "Param the X value is read from."
+      "Description": "Param the X value is read from. 0: none. 1: weapon. 2: frame part. 3: booster (for legs with a built-in booster, the legs' booster). 4: FCS. 5: generator. 6: weapon Behavior Param. 7: weapon Atk Param. 8: weapon Bullet Param. 100: its hit bullet. 101: the hit bullet's Atk Param. 110: the hit bullet's own hit bullet. 111: that bullet's Atk Param."
     },
     {
       "Field": "extract0_MemberType",
       "Name": "X: Primitive Type",
-      "Description": "Data type of the field read for X. Normally filled in automatically together with the Parameter Offset; do not edit by hand."
+      "Description": "Data type of the field read for X. 1: s8. 2: u8. 3: s16. 4: u16. 5: s32. 6: u32. 7: f32. 0: no value. Normally filled in automatically with the Parameter Offset."
     },
     {
       "Field": "extract0_Operation",
       "Name": "X: Operation Type",
-      "Description": "The operation to apply to the extracted parameter value."
+      "Description": "Adjustment applied to the X value. 0: none. 1: value x Constant 0 + Constant 1. 2: Constant 0 / value + Constant 1."
     },
     {
       "Field": "extract0_MemberTailOffset",
       "Name": "X: Parameter Offset",
-      "Description": "Field read for X from the Target Type param, stored as the position just past the end of the field (field start plus the Primitive Type's size). Normally filled in automatically; do not edit by hand."
+      "Description": "Field read for X from the Target Type param, given as the byte position just past the end of the field (field start plus its type size). -1: no value. Normally filled in automatically."
     },
     {
       "Field": "extract0_Constant0",
       "Name": "X: Constant 0",
-      "Description": "First constant used by the X Operation Type to adjust the extracted value."
+      "Description": "Multiplier (Operation 1) or numerator (Operation 2) for the X value."
     },
     {
       "Field": "extract0_Constant1",
       "Name": "X: Constant 1",
-      "Description": "Second constant used by the X Operation Type to adjust the extracted value."
+      "Description": "Amount added to the X value after Operation 1 or 2."
     },
     {
       "Field": "extract0_reserved",
@@ -117,32 +117,32 @@
     {
       "Field": "extract1_Target",
       "Name": "Y: Target Type",
-      "Description": "Param the Y value is read from."
+      "Description": "Param the Y value is read from; same values as X: Target Type. 0: no Y value."
     },
     {
       "Field": "extract1_MemberType",
       "Name": "Y: Primitive Type",
-      "Description": "Data type of the field read for Y. Normally filled in automatically together with the Parameter Offset; do not edit by hand."
+      "Description": "Data type of the field read for Y. 1: s8. 2: u8. 3: s16. 4: u16. 5: s32. 6: u32. 7: f32. 0: no value. Normally filled in automatically with the Parameter Offset."
     },
     {
       "Field": "extract1_Operation",
       "Name": "Y: Operation Type",
-      "Description": "The operation to apply to the extracted parameter value."
+      "Description": "Adjustment applied to the Y value. 0: none. 1: value x Constant 0 + Constant 1. 2: Constant 0 / value + Constant 1."
     },
     {
       "Field": "extract1_MemberTailOffset",
       "Name": "Y: Parameter Offset",
-      "Description": "Field read for Y from the Target Type param, stored as the position just past the end of the field (field start plus the Primitive Type's size). Normally filled in automatically; do not edit by hand."
+      "Description": "Field read for Y from the Target Type param, given as the byte position just past the end of the field (field start plus its type size). -1: no value. Normally filled in automatically."
     },
     {
       "Field": "extract1_Constant0",
       "Name": "Y: Constant 0",
-      "Description": "First constant used by the Y Operation Type to adjust the extracted value."
+      "Description": "Multiplier (Operation 1) or numerator (Operation 2) for the Y value."
     },
     {
       "Field": "extract1_Constant1",
       "Name": "Y: Constant 1",
-      "Description": "Second constant used by the Y Operation Type to adjust the extracted value."
+      "Description": "Amount added to the Y value after Operation 1 or 2."
     },
     {
       "Field": "extract1_reserved",

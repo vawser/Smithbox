@@ -2,7 +2,7 @@
   "Param": "COOL_TIME_PARAM_ST",
   "Type": "COOL_TIME_PARAM_ST",
   "Name": "COOL_TIME_PARAM_ST",
-  "Description": "Multiplayer cooldown times. Each row holds a limitation time and an observation time for each number of co-op clients (0 to 3).",
+  "Description": "Appears unused by the game: nothing in the game reads its rows. Multiplayer cooldown times. Each row holds a limitation time and an observation time for each number of co-op clients (0 to 3).",
   "Fields": [
     {
       "Field": "coop0_limitationTime",

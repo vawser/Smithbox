@@ -2,37 +2,37 @@
   "Param": "THRUSTERS_LOCOMOTION_PARAM_PC_ST",
   "Type": "THRUSTERS_LOCOMOTION_PARAM_PC_ST",
   "Name": "THRUSTERS_LOCOMOTION_PARAM_PC_ST",
-  "Description": "Thruster movement settings: for each movement state (boosting, Quick Boost, hovering, braking and so on), how far and in which direction the thruster turns to follow the movement direction.",
+  "Description": "Thruster turning for each movement state. Every row with the part's ID is one thruster: its joint turns toward (or away from) the movement direction, up to the limits of the current state. Each state has a block of three fields (limit X, limit Y, type) in the order of the movement states.",
   "Fields": [
     {
       "Field": "RotationBoneName",
       "Name": "Rotation Joint Name",
-      "Description": "The name of the joint that is rotated within the part."
+      "Description": "Joint turned by this row. Rows with no joint name are not turned."
     },
     {
       "Field": "AttachDummyID",
       "Name": "Attachment Dummy Polygon ID",
-      "Description": "Dummy poly that connects the thruster to the part."
+      "Description": "Thruster dummy poly this row belongs to; the thruster effects find their row by it."
     },
     {
       "Field": "LocomotionRefDummyID",
       "Name": "Locomotion Dummy Polygon ID",
-      "Description": "Dummy poly referenced by the locomotion."
+      "Description": "Dummy poly that gives the thruster's reference direction. The row is not turned if the part has no such dummy poly."
     },
     {
       "Field": "main_TurnMoveDirLimitX",
       "Name": "[Main] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "main_TurnMoveDirLimitY",
       "Name": "[Main] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "main_TurnMoveDirType",
       "Name": "[Main] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "main_pad",
@@ -42,17 +42,17 @@
     {
       "Field": "subFront_TurnMoveDirLimitX",
       "Name": "[Forward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "subFront_TurnMoveDirLimitY",
       "Name": "[Forward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "subFront_TurnMoveDirType",
       "Name": "[Forward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "subFront_pad",
@@ -62,17 +62,17 @@
     {
       "Field": "subBack_TurnMoveDirLimitX",
       "Name": "[Backward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "subBack_TurnMoveDirLimitY",
       "Name": "[Backward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "subBack_TurnMoveDirType",
       "Name": "[Backward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "subBack_pad",
@@ -82,17 +82,17 @@
     {
       "Field": "subLeft_TurnMoveDirLimitX",
       "Name": "[Left] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "subLeft_TurnMoveDirLimitY",
       "Name": "[Left] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "subLeft_TurnMoveDirType",
       "Name": "[Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "subLeft_pad",
@@ -102,17 +102,17 @@
     {
       "Field": "subRight_TurnMoveDirLimitX",
       "Name": "[Right] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "subRight_TurnMoveDirLimitY",
       "Name": "[Right] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "subRight_TurnMoveDirType",
       "Name": "[Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "subRight_pad",
@@ -122,17 +122,17 @@
     {
       "Field": "qbFront_TurnMoveDirLimitX",
       "Name": "[Quick Boost: Forward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "qbFront_TurnMoveDirLimitY",
       "Name": "[Quick Boost: Forward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "qbFront_TurnMoveDirType",
       "Name": "[Quick Boost: Forward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "qbFront_pad",
@@ -142,17 +142,17 @@
     {
       "Field": "qbBack_TurnMoveDirLimitX",
       "Name": "[Quick Boost: Backward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "qbBack_TurnMoveDirLimitY",
       "Name": "[Quick Boost: Backward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "qbBack_TurnMoveDirType",
       "Name": "[Quick Boost: Backward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "qbBack_pad",
@@ -162,17 +162,17 @@
     {
       "Field": "qbLeft_TurnMoveDirLimitX",
       "Name": "[Quick Boost: Left] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "qbLeft_TurnMoveDirLimitY",
       "Name": "[Quick Boost: Left] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "qbLeft_TurnMoveDirType",
       "Name": "[Quick Boost: Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "qbLeft_pad",
@@ -182,17 +182,17 @@
     {
       "Field": "qbRight_TurnMoveDirLimitX",
       "Name": "[Quick Boost: Right] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "qbRight_TurnMoveDirLimitY",
       "Name": "[Quick Boost: Right] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "qbRight_TurnMoveDirType",
       "Name": "[Quick Boost: Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "qbRight_pad",
@@ -202,17 +202,17 @@
     {
       "Field": "lift_TurnMoveDirLimitX",
       "Name": "[Lift] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "lift_TurnMoveDirLimitY",
       "Name": "[Lift] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "lift_TurnMoveDirType",
       "Name": "[Lift] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "lift_pad",
@@ -222,17 +222,17 @@
     {
       "Field": "tankFront_TurnMoveDirLimitX",
       "Name": "[Tank: Forward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankFront_TurnMoveDirLimitY",
       "Name": "[Tank: Forward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankFront_TurnMoveDirType",
       "Name": "[Tank: Forward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "tankFront_pad",
@@ -242,17 +242,17 @@
     {
       "Field": "tankBack_TurnMoveDirLimitX",
       "Name": "[Tank: Backward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankBack_TurnMoveDirLimitY",
       "Name": "[Tank: Backward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankBack_TurnMoveDirType",
       "Name": "[Tank: Backward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "tankBack_pad",
@@ -262,17 +262,17 @@
     {
       "Field": "tankDriftLeft_TurnMoveDirLimitX",
       "Name": "[Tank Drift: Left] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankDriftLeft_TurnMoveDirLimitY",
       "Name": "[Tank Drift: Left] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankDriftLeft_TurnMoveDirType",
       "Name": "[Tank Drift: Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "tankDriftLeft_pad",
@@ -282,17 +282,17 @@
     {
       "Field": "tankDriftRight_TurnMoveDirLimitX",
       "Name": "[Tank Drift: Right] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankDriftRight_TurnMoveDirLimitY",
       "Name": "[Tank Drift: Right] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankDriftRight_TurnMoveDirType",
       "Name": "[Tank Drift: Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "tankDriftRight_pad",
@@ -302,17 +302,17 @@
     {
       "Field": "quickTurnLeft_TurnMoveDirLimitX",
       "Name": "[Quick Turn: Left] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "quickTurnLeft_TurnMoveDirLimitY",
       "Name": "[Quick Turn: Left] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "quickTurnLeft_TurnMoveDirType",
       "Name": "[Quick Turn: Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "quickTurnLeft_pad",
@@ -322,17 +322,17 @@
     {
       "Field": "quickTurnRight_TurnMoveDirLimitX",
       "Name": "[Quick Turn: Right] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "quickTurnRight_TurnMoveDirLimitY",
       "Name": "[Quick Turn: Right] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "quickTurnRight_TurnMoveDirType",
       "Name": "[Quick Turn: Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "quickTurnRight_pad",
@@ -342,17 +342,17 @@
     {
       "Field": "assaultBoost_TurnMoveDirLimitX",
       "Name": "[Assault Boost] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "assaultBoost_TurnMoveDirLimitY",
       "Name": "[Assault Boost] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "assaultBoost_TurnMoveDirType",
       "Name": "[Assault Boost] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "assaultBoost_pad",
@@ -362,17 +362,17 @@
     {
       "Field": "hoveringStart_TurnMoveDirLimitX",
       "Name": "[Hover: Start] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringStart_TurnMoveDirLimitY",
       "Name": "[Hover: Start] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringStart_TurnMoveDirType",
       "Name": "[Hover: Start] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hoveringStart_pad",
@@ -382,17 +382,17 @@
     {
       "Field": "hoveringStay_TurnMoveDirLimitX",
       "Name": "[Hover: Idle] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringStay_TurnMoveDirLimitY",
       "Name": "[Hover: Idle] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringStay_TurnMoveDirType",
       "Name": "[Hover: Idle] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hoveringStay_pad",
@@ -402,17 +402,17 @@
     {
       "Field": "hoveringFront_TurnMoveDirLimitX",
       "Name": "[Hover: Forward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringFront_TurnMoveDirLimitY",
       "Name": "[Hover: Forward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringFront_TurnMoveDirType",
       "Name": "[Hover: Forward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hoveringFront_pad",
@@ -422,17 +422,17 @@
     {
       "Field": "hoveringBack_TurnMoveDirLimitX",
       "Name": "[Hover: Backward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringBack_TurnMoveDirLimitY",
       "Name": "[Hover: Backward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringBack_TurnMoveDirType",
       "Name": "[Hover: Backward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hoveringBack_pad",
@@ -442,17 +442,17 @@
     {
       "Field": "hoveringLeft_TurnMoveDirLimitX",
       "Name": "[Hover: Left] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringLeft_TurnMoveDirLimitY",
       "Name": "[Hover: Left] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringLeft_TurnMoveDirType",
       "Name": "[Hover: Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hoveringLeft_pad",
@@ -462,17 +462,17 @@
     {
       "Field": "hoveringRight_TurnMoveDirLimitX",
       "Name": "[Hover: Right] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringRight_TurnMoveDirLimitY",
       "Name": "[Hover: Right] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hoveringRight_TurnMoveDirType",
       "Name": "[Hover: Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hoveringRight_pad",
@@ -482,17 +482,17 @@
     {
       "Field": "turnLeft_TurnMoveDirLimitX",
       "Name": "[Turn: Left] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "turnLeft_TurnMoveDirLimitY",
       "Name": "[Turn: Left] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "turnLeft_TurnMoveDirType",
       "Name": "[Turn: Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "turnLeft_pad",
@@ -502,17 +502,17 @@
     {
       "Field": "turnRight_TurnMoveDirLimitX",
       "Name": "[Turn: Right] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "turnRight_TurnMoveDirLimitY",
       "Name": "[Turn: Right] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "turnRight_TurnMoveDirType",
       "Name": "[Turn: Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "turnRight_pad",
@@ -522,17 +522,17 @@
     {
       "Field": "mainStart_TurnMoveDirLimitX",
       "Name": "[Main: Start] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "mainStart_TurnMoveDirLimitY",
       "Name": "[Main: Start] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "mainStart_TurnMoveDirType",
       "Name": "[Main: Start] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "mainStart_pad",
@@ -542,17 +542,17 @@
     {
       "Field": "assaultBoostFinish_TurnMoveDirLimitX",
       "Name": "[Assault Boost Finish] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "assaultBoostFinish_TurnMoveDirLimitY",
       "Name": "[Assault Boost Finish] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "assaultBoostFinish_TurnMoveDirType",
       "Name": "[Assault Boost Finish] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "assaultBoostFinish_pad",
@@ -562,17 +562,17 @@
     {
       "Field": "falling_TurnMoveDirLimitX",
       "Name": "[Falling] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "falling_TurnMoveDirLimitY",
       "Name": "[Falling] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "falling_TurnMoveDirType",
       "Name": "[Falling] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "falling_pad",
@@ -582,17 +582,17 @@
     {
       "Field": "boostExhaustFront_TurnMoveDirLimitX",
       "Name": "[Boost Exhaust: Forward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "boostExhaustFront_TurnMoveDirLimitY",
       "Name": "[Boost Exhaust: Forward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "boostExhaustFront_TurnMoveDirType",
       "Name": "[Boost Exhaust: Forward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "boostExhaustFront_pad",
@@ -602,17 +602,17 @@
     {
       "Field": "boostExhaustBack_TurnMoveDirLimitX",
       "Name": "[Boost Exhaust: Backward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "boostExhaustBack_TurnMoveDirLimitY",
       "Name": "[Boost Exhaust: Backward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "boostExhaustBack_TurnMoveDirType",
       "Name": "[Boost Exhaust: Backward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "boostExhaustBack_pad",
@@ -622,17 +622,17 @@
     {
       "Field": "boostExhaustLeft_TurnMoveDirLimitX",
       "Name": "[Boost Exhaust: Left] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "boostExhaustLeft_TurnMoveDirLimitY",
       "Name": "[Boost Exhaust: Left] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "boostExhaustLeft_TurnMoveDirType",
       "Name": "[Boost Exhaust: Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "boostExhaustLeft_pad",
@@ -642,17 +642,17 @@
     {
       "Field": "boostExhaustRight_TurnMoveDirLimitX",
       "Name": "[Boost Exhaust: Right] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "boostExhaustRight_TurnMoveDirLimitY",
       "Name": "[Boost Exhaust: Right] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "boostExhaustRight_TurnMoveDirType",
       "Name": "[Boost Exhaust: Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "boostExhaustRight_pad",
@@ -662,17 +662,17 @@
     {
       "Field": "boostExhaustFalling_TurnMoveDirLimitX",
       "Name": "[Boost Exhaust: Falling] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "boostExhaustFalling_TurnMoveDirLimitY",
       "Name": "[Boost Exhaust: Falling] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "boostExhaustFalling_TurnMoveDirType",
       "Name": "[Boost Exhaust: Falling] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "boostExhaustFalling_pad",
@@ -682,17 +682,17 @@
     {
       "Field": "brakeFront_TurnMoveDirLimitX",
       "Name": "[Brake - Forward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "brakeFront_TurnMoveDirLimitY",
       "Name": "[Brake - Forward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "brakeFront_TurnMoveDirType",
       "Name": "[Brake - Forward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "brakeFront_pad",
@@ -702,17 +702,17 @@
     {
       "Field": "brakeBack_TurnMoveDirLimitX",
       "Name": "[Brake - Backward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "brakeBack_TurnMoveDirLimitY",
       "Name": "[Brake - Backward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "brakeBack_TurnMoveDirType",
       "Name": "[Brake - Backward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "brakeBack_pad",
@@ -722,17 +722,17 @@
     {
       "Field": "brakeLeft_TurnMoveDirLimitX",
       "Name": "[Brake - Left] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "brakeLeft_TurnMoveDirLimitY",
       "Name": "[Brake - Left] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "brakeLeft_TurnMoveDirType",
       "Name": "[Brake - Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "brakeLeft_pad",
@@ -742,17 +742,17 @@
     {
       "Field": "brakeRight_TurnMoveDirLimitX",
       "Name": "[Brake - Right] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "brakeRight_TurnMoveDirLimitY",
       "Name": "[Brake - Right] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "brakeRight_TurnMoveDirType",
       "Name": "[Brake - Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "brakeRight_pad",
@@ -762,17 +762,17 @@
     {
       "Field": "brakeFalling_TurnMoveDirLimitX",
       "Name": "[Brake - Falling] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "brakeFalling_TurnMoveDirLimitY",
       "Name": "[Brake - Falling] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "brakeFalling_TurnMoveDirType",
       "Name": "[Brake - Falling] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "brakeFalling_pad",
@@ -782,17 +782,17 @@
     {
       "Field": "assaultBoostLoop_TurnMoveDirLimitX",
       "Name": "[Assault Boost Loop] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "assaultBoostLoop_TurnMoveDirLimitY",
       "Name": "[Assault Boost Loop] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "assaultBoostLoop_TurnMoveDirType",
       "Name": "[Assault Boost Loop] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "assaultBoostLoop_pad",
@@ -802,17 +802,17 @@
     {
       "Field": "hover2LegsWalkFront_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Walk - Forward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkFront_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Walk - Forward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkFront_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Forward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsWalkFront_pad",
@@ -822,17 +822,17 @@
     {
       "Field": "hover2LegsWalkBack_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Walk - Backward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkBack_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Walk - Backward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkBack_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Backward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsWalkBack_pad",
@@ -842,17 +842,17 @@
     {
       "Field": "hover2LegsWalkLeft_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Walk - Left] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkLeft_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Walk - Left] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkLeft_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsWalkLeft_pad",
@@ -862,17 +862,17 @@
     {
       "Field": "hover2LegsWalkRight_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Walk - Right] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkRight_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Walk - Right] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkRight_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsWalkRight_pad",
@@ -882,17 +882,17 @@
     {
       "Field": "hover2LegsWalkLeftTurn_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Walk - Left Turn] Correction Limit: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkLeftTurn_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Walk - Left Turn] Correction Limit: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkLeftTurn_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Left Turn] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsWalkLeftTurn_pad",
@@ -902,17 +902,17 @@
     {
       "Field": "hover2LegsWalkRightTurn_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Walk - Right Turn] Correction Limit: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkRightTurn_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Walk - Right Turn] Correction Limit: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsWalkRightTurn_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Right Turn] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsWalkRightTurn_pad",
@@ -922,17 +922,17 @@
     {
       "Field": "hover2LegsRunFront_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Run - Forward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunFront_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Run - Forward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunFront_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Forward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsRunFront_pad",
@@ -942,17 +942,17 @@
     {
       "Field": "hover2LegsRunBack_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Run - Backward] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunBack_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Run - Backward] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunBack_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Backward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsRunBack_pad",
@@ -962,17 +962,17 @@
     {
       "Field": "hover2LegsRunLeft_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Run - Left] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunLeft_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Run - Left] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunLeft_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsRunLeft_pad",
@@ -982,17 +982,17 @@
     {
       "Field": "hover2LegsRunRight_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Run - Right] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunRight_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Run - Right] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunRight_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsRunRight_pad",
@@ -1002,17 +1002,17 @@
     {
       "Field": "hover2LegsRunLeftTurn_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Run - Left Turn] Correction Limit: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunLeftTurn_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Run - Left Turn] Correction Limit: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunLeftTurn_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Left Turn] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsRunLeftTurn_pad",
@@ -1022,17 +1022,17 @@
     {
       "Field": "hover2LegsRunRightTurn_TurnMoveDirLimitX",
       "Name": "[Tetrapod: Run - Right Turn] Correction Limit: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunRightTurn_TurnMoveDirLimitY",
       "Name": "[Tetrapod: Run - Right Turn] Correction Limit: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hover2LegsRunRightTurn_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Right Turn] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hover2LegsRunRightTurn_pad",
@@ -1042,17 +1042,17 @@
     {
       "Field": "tankQbFront_TurnMoveDirLimitX",
       "Name": "[Tank: Quick Boost - Forward] Correction Limit: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankQbFront_TurnMoveDirLimitY",
       "Name": "[Tank: Quick Boost - Forward] Correction Limit: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankQbFront_TurnMoveDirType",
       "Name": "[Tank: Quick Boost - Forward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "tankQbFront_pad",
@@ -1062,17 +1062,17 @@
     {
       "Field": "tankQbBack_TurnMoveDirLimitX",
       "Name": "[Tank: Quick Boost - Backward] Correction Limit: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankQbBack_TurnMoveDirLimitY",
       "Name": "[Tank: Quick Boost - Backward] Correction Limit: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankQbBack_TurnMoveDirType",
       "Name": "[Tank: Quick Boost - Backward] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "tankQbBack_pad",
@@ -1082,17 +1082,17 @@
     {
       "Field": "tankQbLeft_TurnMoveDirLimitX",
       "Name": "[Tank: Quick Boost - Left] Correction Limit: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankQbLeft_TurnMoveDirLimitY",
       "Name": "[Tank: Quick Boost - Left] Correction Limit: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankQbLeft_TurnMoveDirType",
       "Name": "[Tank: Quick Boost - Left] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "tankQbLeft_pad",
@@ -1102,17 +1102,17 @@
     {
       "Field": "tankQbRight_TurnMoveDirLimitX",
       "Name": "[Tank: Quick Boost - Right] Correction Limit: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankQbRight_TurnMoveDirLimitY",
       "Name": "[Tank: Quick Boost - Right] Correction Limit: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "tankQbRight_TurnMoveDirType",
       "Name": "[Tank: Quick Boost - Right] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "tankQbRight_pad",
@@ -1122,17 +1122,17 @@
     {
       "Field": "hovertTankGround_TurnMoveDirLimitX",
       "Name": "[Tank: Hover - Ground] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hovertTankGround_TurnMoveDirLimitY",
       "Name": "[Tank: Hover - Ground] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hovertTankGround_TurnMoveDirType",
       "Name": "[Tank: Hover - Ground] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hovertTankGround_pad",
@@ -1142,17 +1142,17 @@
     {
       "Field": "hovertTankGroundWater_TurnMoveDirLimitX",
       "Name": "[Tank: Hover - Water] Correction Limit Angle: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hovertTankGroundWater_TurnMoveDirLimitY",
       "Name": "[Tank: Hover - Water] Correction Limit Angle: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hovertTankGroundWater_TurnMoveDirType",
       "Name": "[Tank: Hover - Water] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hovertTankGroundWater_pad",
@@ -1162,17 +1162,17 @@
     {
       "Field": "hovertTankGroundWaterShallow_TurnMoveDirLimitX",
       "Name": "[Tank: Hover - Shallow Water] Correction Limit: X",
-      "Description": "Maximum angle (X) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (X) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hovertTankGroundWaterShallow_TurnMoveDirLimitY",
       "Name": "[Tank: Hover - Shallow Water] Correction Limit: Y",
-      "Description": "Maximum angle (Y) when correcting in the direction of movement."
+      "Description": "Maximum turn angle (Y) of the thruster toward the movement direction in this state. In degrees."
     },
     {
       "Field": "hovertTankGroundWaterShallow_TurnMoveDirType",
       "Name": "[Tank: Hover - Shallow Water] Movement Correction Type",
-      "Description": "If you want the booster to point to the right when the character moves to the left, set it to the opposite direction."
+      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
     },
     {
       "Field": "hovertTankGroundWaterShallow_pad",

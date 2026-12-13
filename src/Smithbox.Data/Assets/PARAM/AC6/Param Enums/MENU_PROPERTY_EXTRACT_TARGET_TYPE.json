@@ -30,7 +30,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Armor"
+          "Text": "Frame Part"
         }
       ]
     },
@@ -66,7 +66,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Behavior Paramter"
+          "Text": "Weapon Behavior Parameter"
         }
       ]
     },
@@ -75,7 +75,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Attack Parameter"
+          "Text": "Weapon Attack Parameter"
         }
       ]
     },
@@ -84,7 +84,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Bullet Parameter"
+          "Text": "Weapon Bullet Parameter"
         }
       ]
     },
@@ -93,7 +93,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Child Bullet Parameter"
+          "Text": "Hit Bullet Parameter"
         }
       ]
     },
@@ -102,7 +102,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Child Bullet Attack Parameter"
+          "Text": "Hit Bullet Attack Parameter"
         }
       ]
     },
@@ -111,7 +111,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Parent Bullet Parameter"
+          "Text": "Hit Bullet's Hit Bullet Parameter"
         }
       ]
     },
@@ -120,7 +120,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Parent Bullet Attack Parameter"
+          "Text": "Hit Bullet's Hit Bullet Attack Parameter"
         }
       ]
     }

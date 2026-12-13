@@ -2,7 +2,7 @@
   "Param": "NPC_AI_ACTION_PARAM_ST",
   "Type": "NPC_AI_ACTION_PARAM_ST",
   "Name": "NPC_AI_ACTION_PARAM_ST",
-  "Description": "Virtual pad inputs for one AI action. The row ID is the action ID that AI Lua scripts use (the NPC_ATK enum); while the action runs, the character presses the keys below and holds the move direction.",
+  "Description": "Appears unused by the game. Virtual pad inputs for one AI action. The row ID is the action ID that AI Lua scripts use (the NPC_ATK enum); while the action runs, the character presses the keys below and holds the move direction.",
   "Fields": [
     {
       "Field": "disableParam_NT",

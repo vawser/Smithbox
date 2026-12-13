@@ -2,7 +2,7 @@
   "Param": "RUNTIME_SOUND_GLOBAL_PARAM_ST",
   "Type": "RUNTIME_SOUND_GLOBAL_PARAM_ST",
   "Name": "RUNTIME_SOUND_GLOBAL_PARAM_ST",
-  "Description": "Global Wwise sound parameters set at runtime: each row names an RTPC and the value range that is mapped onto it.",
+  "Description": "Wwise RTPCs set from a character's movement. All rows with the same ID form one set, chosen by an ID taken from the character. Each row measures one value (Type), maps it from RTPC Minimum Value to RTPC Maximum Value onto 0-100 and sets the RTPC named by RTPC ID.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -26,13 +26,13 @@
     },
     {
       "Field": "ParamType",
-      "Name": "Type",
-      "Description": "Type of the parameter."
+      "Name": "Measured Value",
+      "Description": "Value fed to the RTPC. 100: acceleration (retail rows, RTPC acceleration). 200: speed. 201: horizontal speed. 202: vertical speed. Other values give 0."
     },
     {
       "Field": "dmy",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     },
     {
       "Field": "RTPC_ID",
@@ -42,12 +42,12 @@
     {
       "Field": "RTPC_MinValue",
       "Name": "RTPC Minimum Value",
-      "Description": "Minimum value of the RTPC. Values from the minimum to the maximum are mapped onto 0-100."
+      "Description": "Measured value that maps to RTPC 0. Values beyond the range are clamped; a minimum above the maximum inverts the mapping."
     },
     {
       "Field": "RTPC_MaxValue",
       "Name": "RTPC Maximum Value",
-      "Description": "Maximum value of the RTPC. Values from the minimum to the maximum are mapped onto 0-100."
+      "Description": "Measured value that maps to RTPC 100. Values beyond the range are clamped."
     }
   ]
 }

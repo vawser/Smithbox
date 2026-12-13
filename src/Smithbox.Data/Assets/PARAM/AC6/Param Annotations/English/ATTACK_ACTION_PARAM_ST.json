@@ -2,7 +2,7 @@
   "Param": "ATTACK_ACTION_PARAM_ST",
   "Type": "ATTACK_ACTION_PARAM_ST",
   "Name": "ATTACK_ACTION_PARAM_ST",
-  "Description": "Attack action settings for weapons and enemies: the ChrBehavior trigger action types, LookAt and bullet direction, secondary lock, blade homing and HUD alerts.",
+  "Description": "Attack action settings per weapon slot: trigger behaviour, LookAt and bullet direction, enemy lock, blade homing and HUD shot alerts. Player-weapon rows are picked by the weapon's Attack Action Param ID; enemy rows by the NPC's per-slot Attack Action Param IDs.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -27,17 +27,17 @@
     {
       "Field": "atkStateId",
       "Name": "Attack State ID",
-      "Description": "ID of the attack state."
+      "Description": "Attack state this weapon slot uses: the game looks this ID up in the character's attack-state list when the slot is set up."
     },
     {
       "Field": "behaviorJudgeId",
       "Name": "Default Behavior Judgement ID",
-      "Description": "Behaviour judgement ID used for shooting when the shot does not have 'Use behaviour judgement ID' set."
+      "Description": "Behaviour judge ID sent to the character's behaviour when this weapon fires, unless the AI's shot request gives its own. Only read from AttackActionParam_NPC rows; on player-weapon rows the weapon param's setting is used instead."
     },
     {
       "Field": "connectPartsSlotIndex",
       "Name": "Connected Part Slot Index",
-      "Description": "When used by an enemy, the part number linked to this equipment."
+      "Description": "Enemy part (index in the enemy's parts list) linked to this weapon slot; the slot's LookAt is applied through that part. -1: not linked to a part."
     },
     {
       "Field": "pad_01",
@@ -47,17 +47,17 @@
     {
       "Field": "lookAtParamId",
       "Name": "LookAt ID",
-      "Description": "LookAt param row to use."
+      "Description": "LookAtParam_Npc row used to aim this weapon. Rows from this ID up to ID + 23 are loaded when they exist. -1: no LookAt."
     },
     {
       "Field": "lookAtDirType",
       "Name": "LookAt Direction Type",
-      "Description": "Direction the LookAt turns towards."
+      "Description": "What the LookAt aims at: 0 = the target, 1 = upward, 2 = the camera direction. Retail: 0 on every row."
     },
     {
       "Field": "bulletShootDirType",
       "Name": "Bullet Shoot Direction Type",
-      "Description": "Direction bullets are fired in."
+      "Description": "How bullets are aimed: 0 = from the dummy poly toward the target, 1 = upward (retail: shoulder missile launchers), 2 = along the dummy poly, ignoring the target (retail: some boss and large-enemy weapons)."
     },
     {
       "Field": "pad_02",
@@ -67,197 +67,197 @@
     {
       "Field": "triggerActionType_00",
       "Name": "Trigger Action Type [00]",
-      "Description": "Condition type that ChrBehavior checks for trigger 0."
+      "Description": "How this weapon reacts to trigger 0: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 1 to 7 on player-weapon rows (the only trigger they set); 0 to 3 on enemy rows."
     },
     {
       "Field": "triggerActionType_01",
       "Name": "Trigger Action Type [01]",
-      "Description": "Condition type that ChrBehavior checks for trigger 1."
+      "Description": "How this weapon reacts to trigger 1: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_02",
       "Name": "Trigger Action Type [02]",
-      "Description": "Condition type that ChrBehavior checks for trigger 2."
+      "Description": "How this weapon reacts to trigger 2: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_03",
       "Name": "Trigger Action Type [03]",
-      "Description": "Condition type that ChrBehavior checks for trigger 3."
+      "Description": "How this weapon reacts to trigger 3: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_04",
       "Name": "Trigger Action Type [04]",
-      "Description": "Condition type that ChrBehavior checks for trigger 4."
+      "Description": "How this weapon reacts to trigger 4: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_05",
       "Name": "Trigger Action Type [05]",
-      "Description": "Condition type that ChrBehavior checks for trigger 5."
+      "Description": "How this weapon reacts to trigger 5: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_06",
       "Name": "Trigger Action Type [06]",
-      "Description": "Condition type that ChrBehavior checks for trigger 6."
+      "Description": "How this weapon reacts to trigger 6: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_07",
       "Name": "Trigger Action Type [07]",
-      "Description": "Condition type that ChrBehavior checks for trigger 7."
+      "Description": "How this weapon reacts to trigger 7: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_08",
       "Name": "Trigger Action Type [08]",
-      "Description": "Condition type that ChrBehavior checks for trigger 8."
+      "Description": "How this weapon reacts to trigger 8: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_09",
       "Name": "Trigger Action Type [09]",
-      "Description": "Condition type that ChrBehavior checks for trigger 9."
+      "Description": "How this weapon reacts to trigger 9: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_10",
       "Name": "Trigger Action Type [10]",
-      "Description": "Condition type that ChrBehavior checks for trigger 10."
+      "Description": "How this weapon reacts to trigger 10: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_11",
       "Name": "Trigger Action Type [11]",
-      "Description": "Condition type that ChrBehavior checks for trigger 11."
+      "Description": "How this weapon reacts to trigger 11: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_12",
       "Name": "Trigger Action Type [12]",
-      "Description": "Condition type that ChrBehavior checks for trigger 12."
+      "Description": "How this weapon reacts to trigger 12: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_13",
       "Name": "Trigger Action Type [13]",
-      "Description": "Condition type that ChrBehavior checks for trigger 13."
+      "Description": "How this weapon reacts to trigger 13: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_14",
       "Name": "Trigger Action Type [14]",
-      "Description": "Condition type that ChrBehavior checks for trigger 14."
+      "Description": "How this weapon reacts to trigger 14: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_15",
       "Name": "Trigger Action Type [15]",
-      "Description": "Condition type that ChrBehavior checks for trigger 15."
+      "Description": "How this weapon reacts to trigger 15: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_16",
       "Name": "Trigger Action Type [16]",
-      "Description": "Condition type that ChrBehavior checks for trigger 16."
+      "Description": "How this weapon reacts to trigger 16: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_17",
       "Name": "Trigger Action Type [17]",
-      "Description": "Condition type that ChrBehavior checks for trigger 17."
+      "Description": "How this weapon reacts to trigger 17: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_18",
       "Name": "Trigger Action Type [18]",
-      "Description": "Condition type that ChrBehavior checks for trigger 18."
+      "Description": "How this weapon reacts to trigger 18: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_19",
       "Name": "Trigger Action Type [19]",
-      "Description": "Condition type that ChrBehavior checks for trigger 19."
+      "Description": "How this weapon reacts to trigger 19: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_20",
       "Name": "Trigger Action Type [20]",
-      "Description": "Condition type that ChrBehavior checks for trigger 20."
+      "Description": "How this weapon reacts to trigger 20: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_21",
       "Name": "Trigger Action Type [21]",
-      "Description": "Condition type that ChrBehavior checks for trigger 21."
+      "Description": "How this weapon reacts to trigger 21: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_22",
       "Name": "Trigger Action Type [22]",
-      "Description": "Condition type that ChrBehavior checks for trigger 22."
+      "Description": "How this weapon reacts to trigger 22: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_23",
       "Name": "Trigger Action Type [23]",
-      "Description": "Condition type that ChrBehavior checks for trigger 23."
+      "Description": "How this weapon reacts to trigger 23: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_24",
       "Name": "Trigger Action Type [24]",
-      "Description": "Condition type that ChrBehavior checks for trigger 24."
+      "Description": "How this weapon reacts to trigger 24: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_25",
       "Name": "Trigger Action Type [25]",
-      "Description": "Condition type that ChrBehavior checks for trigger 25."
+      "Description": "How this weapon reacts to trigger 25: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_26",
       "Name": "Trigger Action Type [26]",
-      "Description": "Condition type that ChrBehavior checks for trigger 26."
+      "Description": "How this weapon reacts to trigger 26: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_27",
       "Name": "Trigger Action Type [27]",
-      "Description": "Condition type that ChrBehavior checks for trigger 27."
+      "Description": "How this weapon reacts to trigger 27: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_28",
       "Name": "Trigger Action Type [28]",
-      "Description": "Condition type that ChrBehavior checks for trigger 28."
+      "Description": "How this weapon reacts to trigger 28: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_29",
       "Name": "Trigger Action Type [29]",
-      "Description": "Condition type that ChrBehavior checks for trigger 29."
+      "Description": "How this weapon reacts to trigger 29: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_30",
       "Name": "Trigger Action Type [30]",
-      "Description": "Condition type that ChrBehavior checks for trigger 30."
+      "Description": "How this weapon reacts to trigger 30: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "triggerActionType_31",
       "Name": "Trigger Action Type [31]",
-      "Description": "Condition type that ChrBehavior checks for trigger 31."
+      "Description": "How this weapon reacts to trigger 31: 0 = none, 1 = single attack, 2 = continuous attack, 3 = guard, 4 = melee, 5 = charged melee, 6 = charged shot, 7 = fast single attack. Retail: 0 to 3 on enemy rows; player-weapon rows set only trigger 0."
     },
     {
       "Field": "bladeHomingParamId",
       "Name": "Blade Homing Param ID",
-      "Description": "BladeHomingParam row to use."
+      "Description": "Base BladeHomingParam row for this weapon's melee lunges; the animation event's offset is added to it. -1: use the character's default homing."
     },
     {
       "Field": "isTaeShootTimingOnly",
       "Name": "Only Fire Bullet via TAE Request",
-      "Description": "If ON, bullets are only actually fired when a shooting request comes from TAE."
+      "Description": "If ON, pulling the trigger only readies the shot; bullets come out at the animation's shoot event. Retail: ON only for Assault Armor."
     },
     {
       "Field": "alertShowType",
       "Name": "HUD: Alert Display Type",
-      "Description": "How the HUD alert for this attack is displayed."
+      "Description": "0: show this attack's HUD alert and strong-shot warning when it fires. Any other value (retail 2, on some MT enemies): show neither."
     },
     {
       "Field": "alertLevel",
       "Name": "HUD: Alert Level",
-      "Description": "Alert classification of this attack on the HUD."
+      "Description": "Size of the HUD alert when this attack is fired: 0 = small, 1 = large. Retail: 1 on bazookas, grenade launchers, shoulder cannons and Assault Armor."
     },
     {
       "Field": "isDeadShootEnable",
       "Name": "Can Shoot when Dead",
-      "Description": "If ON, the character can still shoot after it dies."
+      "Description": "If ON, the weapon can still fire after its user is dead. Retail: OFF on every row."
     },
     {
       "Field": "lockRange",
       "Name": "Lock Distance",
-      "Description": "Secondary lock distance (currently valid only for NPCs). In metres."
+      "Description": "Distance to the target within which an enemy weapon builds its lock, in metres. Enemy weapons only: player weapons use the weapon param's lock range. Retail: 99999 on most rows."
     },
     {
       "Field": "lockTimeSec",
       "Name": "Lock Time",
-      "Description": "Time until secondary lock (currently valid only for NPCs). In seconds."
+      "Description": "Seconds an enemy weapon needs within Lock Distance to complete its lock; 0 locks at once. Enemy weapons only. Retail: 3 on the PCA Heavy Cavalry, 0 elsewhere."
     },
     {
       "Field": "pad_04",
@@ -267,7 +267,7 @@
     {
       "Field": "shootIndicationType",
       "Name": "HUD: Incoming Shot Warning",
-      "Description": "Incoming shot warning shown on the HUD for this attack."
+      "Description": "1: show the strong-shot warning on the HUD when this attack fires (needs Alert Display Type 0). 0: none. Retail: 1 on bazookas, grenade launchers and shoulder cannons."
     },
     {
       "Field": "isReloadInputExcludeTrigger",
@@ -282,7 +282,7 @@
     {
       "Field": "shootIndicationDmypolyId",
       "Name": "HUD: Incoming Shot Warning - Dummy Polygon ID",
-      "Description": "Dummy poly where the HUD incoming shot warning is shown."
+      "Description": "Dummy poly where the HUD strong-shot warning is placed. -1: the weapon's default dummy poly."
     },
     {
       "Field": "pad_end",

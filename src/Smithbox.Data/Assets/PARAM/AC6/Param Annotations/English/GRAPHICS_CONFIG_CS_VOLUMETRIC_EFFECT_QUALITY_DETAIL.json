@@ -2,7 +2,7 @@
   "Param": "GRAPHICS_CONFIG_CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
   "Type": "GRAPHICS_CONFIG_CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
   "Name": "GRAPHICS_CONFIG_CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
-  "Description": "Volumetric effect settings (volumetric fog and placeable fog volumes) for each graphics quality level.",
+  "Description": "Volumetric effect settings (volumetric fog and placeable fog volumes) for each level of the Volumetric Effect Quality option. Loaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin. The first 5 rows in file order are the levels Off, Low, Medium, High and Maximum (retail rows Disable, Low, Middle, High, Ultra); row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "fogEnabled",
@@ -92,7 +92,7 @@
     {
       "Field": "pad2",
       "Name": "",
-      "Description": ""
+      "Description": "Padding."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "Param": "TUTORIAL_ACTJUDGE_PARAM_ST",
   "Type": "TUTORIAL_ACTJUDGE_PARAM_ST",
   "Name": "TUTORIAL_ACTJUDGE_PARAM_ST",
-  "Description": "Conditions for judging whether the player has performed a tutorial's action: up to two slot and action type pairs, plus an extended check.",
+  "Description": "Conditions for judging whether the player has performed a tutorial's action: up to two slot and action type pairs, plus an extended check. Rows are referenced by the four Key Guide ActJudge IDs of TutorialParam, so row IDs are 0 to 255.",
   "Fields": [
     {
       "Field": "State0_ActionSlot",

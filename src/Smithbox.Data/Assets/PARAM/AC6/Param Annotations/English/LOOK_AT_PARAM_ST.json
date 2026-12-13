@@ -2,112 +2,112 @@
   "Param": "LOOK_AT_PARAM_ST",
   "Type": "LOOK_AT_PARAM_ST",
   "Name": "LOOK_AT_PARAM_ST",
-  "Description": "Look-at control: turns a bone (for example a head or turret) towards the target, with per-axis limits, turning speeds, aim correction and target follow modes.",
+  "Description": "Turns weapon or body bones towards the target, with per-axis limits, turning speeds, aim corrections and lead. A LookAt ID (from an attack or an equipped part) selects a set of consecutive rows: row ID+k drives the k-th bone of the set, up to 24 rows. LookAtParam serves the player's AC and other AC-type characters and reads rows until the first missing ID; LookAtParam_Npc serves other enemies and checks all 24 IDs.",
   "Fields": [
     {
       "Field": "strCtrlBoneName",
       "Name": "Control Bone Name",
-      "Description": "Name of the bone the look-at controls."
+      "Description": "Name of the bone this row turns, looked up in the character's model. If no bone has this name (\"-\" in most retail rows), the row applies only to a bone that the character's own data assigns to its slot in the set."
     },
     {
       "Field": "bRotEnableX",
       "Name": "Enable Rotation on X-Axis",
-      "Description": "If ON, the controlled bone can rotate on the X axis (up/down)."
+      "Description": "If ON, the bone turns up and down (X axis). OFF: it is not turned on this axis."
     },
     {
       "Field": "bRotEnableY",
       "Name": "Enable Rotation on Y-Axis",
-      "Description": "If ON, the controlled bone can rotate on the Y axis (left/right)."
+      "Description": "If ON, the bone turns left and right (Y axis). OFF: it is not turned on this axis."
     },
     {
       "Field": "bRotInverse",
       "Name": "Flip Rotation",
-      "Description": "If ON, the bone's front is flipped by 180 degrees when rotating."
+      "Description": "If ON, the bone's front is treated as facing backwards: the aim direction is reversed and the up and down limits swap. ON in nearly all retail rows."
     },
     {
       "Field": "bDirPosShootOffsetEnable",
       "Name": "Adjust Look-At Direction with Muzzle Position",
-      "Description": "If ON, the look-at direction is corrected for the offset between the rotation axis and the muzzle position."
+      "Description": "If ON, the aim is corrected for the offset between the bone's pivot and the muzzle (see Offset Reference Dummy Poly ID), so shots line up with the target."
     },
     {
       "Field": "upLimitAngleDeg",
       "Name": "Upwards Limit Angle",
-      "Description": "Upward rotation limit of the look-at, in degrees."
+      "Description": "How far the bone can turn up, in degrees. If the up and down limits are both 180, up/down turning is unlimited; otherwise the angle is clamped between them."
     },
     {
       "Field": "downLimitAngleDeg",
       "Name": "Downwards Limit Angle",
-      "Description": "Downward rotation limit of the look-at, in degrees."
+      "Description": "How far the bone can turn down, in degrees. If the up and down limits are both 180, up/down turning is unlimited; otherwise the angle is clamped between them."
     },
     {
       "Field": "maxRotSpeedDegPerSecX",
       "Name": "Maximum Rotation Speed per Second (X-Axis)",
-      "Description": "The maximum rotation velocity to apply per second on the X-axis. In degrees."
+      "Description": "Top up/down turning speed, in degrees per second, scaled by the bone's X-axis Rotation %. 0: the bone does not turn up or down."
     },
     {
       "Field": "turnAccelDPSS_X",
       "Name": "Angular Acceleration (X-Axis)",
-      "Description": "The angular acceleration on the X-axis to apply. In degrees per second ^ 2."
+      "Description": "Up/down angular acceleration, in degrees per second squared. 0: no acceleration phase; the bone turns at top speed at once."
     },
     {
       "Field": "offsetBaseDmyPolyId",
       "Name": "Offset Reference Dummy Poly ID",
-      "Description": "Dummy poly used when correcting the look-at direction for the offset between the rotation axis and the muzzle. -1: the weapon's firing dummy poly."
+      "Description": "Dummy poly on the weapon used as the muzzle for the aim correction (Adjust Look-At Direction with Muzzle Position). -1: the weapon's firing dummy poly."
     },
     {
       "Field": "leftLimitAngleDeg",
       "Name": "Left Limit Angle",
-      "Description": "Leftward rotation limit of the look-at, in degrees."
+      "Description": "How far the bone can turn left, in degrees. If the left and right limits are both 180, left/right turning is unlimited; otherwise the angle is clamped between them."
     },
     {
       "Field": "rightLimitAngleDeg",
       "Name": "Right Limit Angle",
-      "Description": "Rightward rotation limit of the look-at, in degrees."
+      "Description": "How far the bone can turn right, in degrees. If the left and right limits are both 180, left/right turning is unlimited; otherwise the angle is clamped between them."
     },
     {
       "Field": "maxRotSpeedDegPerSecY",
       "Name": "Maximum Rotation Speed per Second (Y-Axis)",
-      "Description": "The maximum rotation velocity to apply per second on the Y-axis. In degrees."
+      "Description": "Top left/right turning speed, in degrees per second, scaled by the bone's Y-axis Rotation %. 0: the bone does not turn left or right."
     },
     {
       "Field": "turnAccelDPSS_Y",
       "Name": "Angular Acceleration (Y-Axis)",
-      "Description": "The angular acceleration on the Y-axis to apply. In degrees per second ^ 2."
+      "Description": "Left/right angular acceleration, in degrees per second squared. 0: no acceleration phase; the bone turns at top speed at once."
     },
     {
       "Field": "lookAheadSecond_Y",
-      "Name": "Target Prediction: Minimum Time",
-      "Description": "The look-at aims at the target's position at least this many seconds ahead. Disabled; planned for removal."
+      "Name": "Target Prediction: Look-Ahead Time",
+      "Description": "When Lead Shooting Type is 0, aims at where the target will be after this many seconds at its current velocity. 0: aims at the target's current position."
     },
     {
       "Field": "basePosOffsetY",
       "Name": "Reference Position Height Offset",
-      "Description": "Shifts the reference position used for the direction calculation from the rotation axis by this value on the Y axis."
+      "Description": "Raises the point the aim is measured from by this many metres above the bone's pivot (negative lowers it)."
     },
     {
       "Field": "predictionShootObserveTime",
       "Name": "Target Prediction: Speed Observation Time",
-      "Description": "Time over which the target's speed is observed for target prediction, in seconds. Disabled; planned for removal."
+      "Description": "Appears unused by the game. Set in some retail rows."
     },
     {
       "Field": "predictionBulletId",
       "Name": "Target Prediction: Bullet ID",
-      "Description": "Bullet used for target prediction. Planned for removal."
+      "Description": "Appears unused by the game: lead aiming uses the bullet of the weapon slot's attack. Set in most retail rows."
     },
     {
       "Field": "predictionMaxTime",
       "Name": "Target Prediction: Maximum Duration",
-      "Description": "The look-at aims at the target's position at most this many seconds ahead. Disabled; planned for removal."
+      "Description": "Appears unused by the game. Set in a few retail rows."
     },
     {
       "Field": "predictionWepSlotIndex",
-      "Name": "Target Prediction: Weapon Slot Number",
-      "Description": "Equipment slot of the weapon (attack action) used for target prediction. -1: default."
+      "Name": "Weapon Slot Number",
+      "Description": "Weapon slot (0-31) whose muzzle and bullet this row aims with, for characters with several weapons. -1: the slot of the attack that started the LookAt."
     },
     {
       "Field": "bFollowOrbitMode",
       "Name": "Player Orbit Control Mode",
-      "Description": "If ON, uses the control mode for an orbit that follows the player."
+      "Description": "If ON, the bone belongs to an orbit (drone) that follows the character: the aim is worked out from the orbit's own position, and Fade-Out Duration does not apply. ON in the Exceed Orbit rows."
     },
     {
       "Field": "pad01",
@@ -117,67 +117,67 @@
     {
       "Field": "fadeOutTime",
       "Name": "Fade-Out Duration",
-      "Description": "Fade-out time when the look-at is disabled, in seconds."
+      "Description": "When the LookAt ends, the bone eases back to its rest angle over this many seconds. 0: no fade; it returns at its normal turning speed."
     },
     {
       "Field": "deflectType",
       "Name": "Lead Shooting Type",
-      "Description": "Lead (deflection) shooting type. The bullet param also has a setting for this."
+      "Description": "Lead aiming. 0: aims at the target itself (see Look-Ahead Time). 1 (Simple) or 2 (Detailed): aims ahead of a moving target using the speed of the weapon slot's bullet."
     },
     {
       "Field": "bLookAtPosFollowTargetMode",
       "Name": "Follow Look-At Position",
-      "Description": "If ON, the look-at target position follows the target using velocity and acceleration."
+      "Description": "If ON in the last row of the set, the bones aim at a point that chases the target, starting from the base dummy poly, with the acceleration, brake and top speed below. Only when the attack's LookAt direction type is Target."
     },
     {
       "Field": "bWorldFixRotX",
       "Name": "Fix the X-Axis Rotation relative to World",
-      "Description": "If ON, the X-axis rotation is fixed relative to the world."
+      "Description": "If ON, the bone ignores the target's height and holds a fixed up/down angle against the world horizontal (World Fix X offset)."
     },
     {
       "Field": "bWorldFixRotY",
       "Name": "Fix the Y-Axis Rotation relative to World",
-      "Description": "If ON, the Y-axis rotation is fixed relative to the world (the character's facing)."
+      "Description": "If ON, the bone ignores the target's direction and holds a fixed left/right angle relative to the character's facing (World Fix Y offset)."
     },
     {
       "Field": "worldFixRotOffsetAngleDegX",
       "Name": "World Fix: Fixed Rotation Offset (X-Axis)",
-      "Description": "Offset angle used when the X-axis rotation is fixed relative to the world, in degrees."
+      "Description": "Up/down angle held when the X rotation is fixed to the world, in degrees."
     },
     {
       "Field": "worldFixRotOffsetAngleDegY",
       "Name": "World Fix: Fixed Rotation Offset (Y-Axis)",
-      "Description": "Offset angle used when the Y-axis rotation is fixed relative to the world, in degrees."
+      "Description": "Left/right angle held when the Y rotation is fixed to the character's facing, in degrees."
     },
     {
       "Field": "lookAtPosFollowTarget_BaseDmyId",
       "Name": "Track Target Position: Base Dummy Polygon ID",
-      "Description": "The reference dummy polygon ID to use for the track target position mode."
+      "Description": "Dummy poly on the character where the chasing aim point starts. -1 or not found: the bone's own position."
     },
     {
       "Field": "lookAtPosFollowTarget_AcellMPSS",
       "Name": "Track Target Position: Acceleration",
-      "Description": "The acceleration towards the target in track target position mode. In metres per second ^ 2."
+      "Description": "How fast the chasing aim point speeds up towards the target, in metres per second squared."
     },
     {
       "Field": "lookAtPosFollowTarget_BrakeMPSS",
       "Name": "Track Target Position: Deceleration",
-      "Description": "The deceleration in directions other than the target in track target position mode. In metres per second ^ 2."
+      "Description": "How fast the chasing aim point sheds speed in other directions, in metres per second squared."
     },
     {
       "Field": "lookAtPosFollowTarget_MaxSpeedKMH",
       "Name": "Track Target Position: Maximum Velocity",
-      "Description": "The maximum velocity in track target position mode. In kilometres per hour."
+      "Description": "Top speed of the chasing aim point, in km/h."
     },
     {
       "Field": "rotRate_X",
       "Name": "Rotation %: X-Axis",
-      "Description": "Share of the X-axis rotation applied to this bone. 1: faces the target direction. Accumulates from the parent joint."
+      "Description": "Share of the up/down aim angle this bone turns, added to the rows before it in the set (total capped at 1); also scales its turning speed. Below 1 spreads the turn over several bones."
     },
     {
       "Field": "rotRate_Y",
       "Name": "Rotation %: Y-Axis",
-      "Description": "Share of the Y-axis rotation applied to this bone. 1: faces the target direction. Accumulates from the parent joint."
+      "Description": "Share of the left/right aim angle this bone turns, added to the rows before it in the set (total capped at 1); also scales its turning speed. Below 1 spreads the turn over several bones."
     },
     {
       "Field": "pad_end",

@@ -2,22 +2,22 @@
   "Param": "MENU_ERRORHANDLING_PARAM",
   "Type": "MENU_ERRORHANDLING_PARAM",
   "Name": "MENU_ERRORHANDLING_PARAM",
-  "Description": "Determines the error handling for actions in the menu.",
+  "Description": "Messages shown when an online request fails. The row ID is the request type (login, matchmaking, room, UGC and so on); several rows may share an ID, one per error code.",
   "Fields": [
     {
       "Field": "ErrorCode",
       "Name": "Error Code",
-      "Description": "The error code for this error message."
+      "Description": "Error code this row handles for its request type. -1: any error code (fallback)."
     },
     {
       "Field": "MsgID",
       "Name": "Error Message ID",
-      "Description": "The text ID to display for this error message."
+      "Description": "Text ID of the message, taken from the text file set by Message Category. 0 or below: no text, a default message is shown."
     },
     {
       "Field": "MsgCategory",
       "Name": "Error Message Category",
-      "Description": "The category this error message belongs to."
+      "Description": "Message category, which picks the text file Message ID is read from."
     },
     {
       "Field": "reserved",

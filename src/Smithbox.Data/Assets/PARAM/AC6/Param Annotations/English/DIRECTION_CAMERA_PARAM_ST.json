@@ -2,7 +2,7 @@
   "Param": "DIRECTION_CAMERA_PARAM_ST",
   "Type": "DIRECTION_CAMERA_PARAM_ST",
   "Name": "DIRECTION_CAMERA_PARAM_ST",
-  "Description": "Settings for direction cameras (scripted camera effects that steer the view at set moments), looked up by the camera effect's ID.",
+  "Description": "Appears unused by the game: nothing in the game reads its rows. Settings for direction cameras (scripted camera effects that steer the view at set moments), looked up by the camera effect's ID.",
   "Fields": [
     {
       "Field": "disableParam_NT",

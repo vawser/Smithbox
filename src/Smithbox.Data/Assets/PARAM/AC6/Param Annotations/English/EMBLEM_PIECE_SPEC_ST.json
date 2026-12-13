@@ -2,17 +2,17 @@
   "Param": "EMBLEM_PIECE_SPEC_ST",
   "Type": "EMBLEM_PIECE_SPEC_ST",
   "Name": "EMBLEM_PIECE_SPEC_ST",
-  "Description": "Emblem editor pieces: the texture and menu category of each piece that can be used in emblems.",
+  "Description": "Emblem editor images. EmblemPieceSpec lists the pieces that can be placed in an emblem; PresetEmblemSpec lists the preset emblems and decals, which stay hidden until unlocked (UnlockParam_DecalImage). Each row gives the image ID and the menu tab it is listed under.",
   "Fields": [
     {
       "Field": "PieceID",
       "Name": "Decal Texture ID",
-      "Description": "Piece identification ID. Used for texture file name MENU_EmblemPiece_xxxxxxxx"
+      "Description": "Image ID of the piece (texture MENU_EmblemPiece_xxxxxxxx). At most 16383."
     },
     {
       "Field": "CategoryID",
       "Name": "Category ID",
-      "Description": "Which tab in menu emblem will appear in. Menu uses text 212110 + offset"
+      "Description": "Menu tab the image is listed under (tab names: menu text 212110 + value). Pieces above 99 are not listed (retail 100: gradation pieces)."
     },
     {
       "Field": "reserved_",

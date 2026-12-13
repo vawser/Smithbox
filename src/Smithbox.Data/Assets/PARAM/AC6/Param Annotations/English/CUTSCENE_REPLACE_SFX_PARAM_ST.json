@@ -2,12 +2,12 @@
   "Param": "CUTSCENE_REPLACE_SFX_PARAM_ST",
   "Type": "CUTSCENE_REPLACE_SFX_PARAM_ST",
   "Name": "CUTSCENE_REPLACE_SFX_PARAM_ST",
-  "Description": "Determines particle replacement parameters for a cutscene.",
+  "Description": "Swaps SFX during cutscenes: when an SFX whose ID equals a row ID is spawned, the row's Replacement SFX ID is spawned instead.",
   "Fields": [
     {
       "Field": "sfxId",
-      "Name": "SFX ID",
-      "Description": "ID of SFX to be replaced during cutscene"
+      "Name": "Replacement SFX ID",
+      "Description": "SFX spawned in place of the SFX whose ID is this row's ID."
     }
   ]
 }

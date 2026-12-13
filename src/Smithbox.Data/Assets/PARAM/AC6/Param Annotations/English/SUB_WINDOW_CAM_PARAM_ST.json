@@ -2,27 +2,27 @@
   "Param": "SUB_WINDOW_CAM_PARAM_ST",
   "Type": "SUB_WINDOW_CAM_PARAM_ST",
   "Name": "SUB_WINDOW_CAM_PARAM_ST",
-  "Description": "Camera parameters for sub-windows.",
+  "Description": "Cameras for the small sub-window that shows a character (retail: 0 default, 9000 strong enemy). A missing row uses a 45 degree field of view at 50 distance.",
   "Fields": [
     {
       "Field": "camFov",
       "Name": "Field of View",
-      "Description": "Field of view of the camera. In degrees."
+      "Description": "Field of view of the camera, in degrees."
     },
     {
       "Field": "camTargetDmyPolyId",
       "Name": "Camera Target Dummy Poly",
-      "Description": "Dummy poly ID that the camera locks onto"
+      "Description": "Dummy poly on the character that the camera aims at. -1: none."
     },
     {
       "Field": "camTargetDist",
       "Name": "Camera Distance From Target",
-      "Description": "Camera distance from the locked point of interest"
+      "Description": "Distance from the camera to the target point."
     },
     {
       "Field": "camRotationType",
       "Name": "Camera Angle Setting Method",
-      "Description": "How the camera angle is specified. Always 0."
+      "Description": "Appears unused by the game. Retail always 0."
     },
     {
       "Field": "reserve",
@@ -32,17 +32,17 @@
     {
       "Field": "Target_RotationX",
       "Name": "X-Axis Target Rotation",
-      "Description": "X-axis rotation angle relative to the character's front view, in degrees"
+      "Description": "Camera angle around the X axis, relative to the character's front, in degrees."
     },
     {
       "Field": "Target_RotationY",
       "Name": "Y-Axis Target Rotation",
-      "Description": "Y-axis rotation angle relative to the character's front view, in degrees"
+      "Description": "Camera angle around the Y axis, relative to the character's front, in degrees."
     },
     {
       "Field": "Target_RotationZ",
       "Name": "Z-Axis Target Rotation",
-      "Description": "Z-axis rotation angle relative to the character's front view, in degrees"
+      "Description": "Camera angle around the Z axis, relative to the character's front, in degrees."
     },
     {
       "Field": "reserve100",

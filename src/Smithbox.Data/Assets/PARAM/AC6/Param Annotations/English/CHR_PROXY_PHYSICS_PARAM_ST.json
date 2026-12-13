@@ -2,7 +2,7 @@
   "Param": "CHR_PROXY_PHYSICS_PARAM_ST",
   "Type": "CHR_PROXY_PHYSICS_PARAM_ST",
   "Name": "CHR_PROXY_PHYSICS_PARAM_ST",
-  "Description": "Havok character proxy collision settings. A row can override the default values for a specific map, collision hit or asset (see Map ID and the part name fields).",
+  "Description": "Havok character proxy collision settings. Several rows can share one ID: the row whose Map ID and part names are all -1 gives the character's defaults, the others override them on a matching map, collision hit or asset.",
   "Fields": [
     {
       "Field": "penetrationRecoverySpeed",
