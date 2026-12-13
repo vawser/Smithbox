@@ -2,506 +2,506 @@
   "Param": "AI_ODDS_PARAM",
   "Type": "AI_ODDS_PARAM",
   "Name": "AI_ODDS_PARAM",
-  "Description": "",
+  "Description": "AI action odds tables: per-action weights for an AI's action choice. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "act0",
-      "Name": "",
+      "Name": "Action 0",
       "Description": ""
     },
     {
       "Field": "act1",
-      "Name": "",
+      "Name": "Action 1",
       "Description": ""
     },
     {
       "Field": "act2",
-      "Name": "",
+      "Name": "Action 2",
       "Description": ""
     },
     {
       "Field": "act3",
-      "Name": "",
+      "Name": "Action 3",
       "Description": ""
     },
     {
       "Field": "act4",
-      "Name": "",
+      "Name": "Action 4",
       "Description": ""
     },
     {
       "Field": "act5",
-      "Name": "",
+      "Name": "Action 5",
       "Description": ""
     },
     {
       "Field": "act6",
-      "Name": "",
+      "Name": "Action 6",
       "Description": ""
     },
     {
       "Field": "act7",
-      "Name": "",
+      "Name": "Action 7",
       "Description": ""
     },
     {
       "Field": "act8",
-      "Name": "",
+      "Name": "Action 8",
       "Description": ""
     },
     {
       "Field": "act9",
-      "Name": "",
+      "Name": "Action 9",
       "Description": ""
     },
     {
       "Field": "act10",
-      "Name": "",
+      "Name": "Action 10",
       "Description": ""
     },
     {
       "Field": "act11",
-      "Name": "",
+      "Name": "Action 11",
       "Description": ""
     },
     {
       "Field": "act12",
-      "Name": "",
+      "Name": "Action 12",
       "Description": ""
     },
     {
       "Field": "act13",
-      "Name": "",
+      "Name": "Action 13",
       "Description": ""
     },
     {
       "Field": "act14",
-      "Name": "",
+      "Name": "Action 14",
       "Description": ""
     },
     {
       "Field": "act15",
-      "Name": "",
+      "Name": "Action 15",
       "Description": ""
     },
     {
       "Field": "act16",
-      "Name": "",
+      "Name": "Action 16",
       "Description": ""
     },
     {
       "Field": "act17",
-      "Name": "",
+      "Name": "Action 17",
       "Description": ""
     },
     {
       "Field": "act18",
-      "Name": "",
+      "Name": "Action 18",
       "Description": ""
     },
     {
       "Field": "act19",
-      "Name": "",
+      "Name": "Action 19",
       "Description": ""
     },
     {
       "Field": "act20",
-      "Name": "",
+      "Name": "Action 20",
       "Description": ""
     },
     {
       "Field": "act21",
-      "Name": "",
+      "Name": "Action 21",
       "Description": ""
     },
     {
       "Field": "act22",
-      "Name": "",
+      "Name": "Action 22",
       "Description": ""
     },
     {
       "Field": "act23",
-      "Name": "",
+      "Name": "Action 23",
       "Description": ""
     },
     {
       "Field": "act24",
-      "Name": "",
+      "Name": "Action 24",
       "Description": ""
     },
     {
       "Field": "act25",
-      "Name": "",
+      "Name": "Action 25",
       "Description": ""
     },
     {
       "Field": "act26",
-      "Name": "",
+      "Name": "Action 26",
       "Description": ""
     },
     {
       "Field": "act27",
-      "Name": "",
+      "Name": "Action 27",
       "Description": ""
     },
     {
       "Field": "act28",
-      "Name": "",
+      "Name": "Action 28",
       "Description": ""
     },
     {
       "Field": "act29",
-      "Name": "",
+      "Name": "Action 29",
       "Description": ""
     },
     {
       "Field": "act30",
-      "Name": "",
+      "Name": "Action 30",
       "Description": ""
     },
     {
       "Field": "act31",
-      "Name": "",
+      "Name": "Action 31",
       "Description": ""
     },
     {
       "Field": "act32",
-      "Name": "",
+      "Name": "Action 32",
       "Description": ""
     },
     {
       "Field": "act33",
-      "Name": "",
+      "Name": "Action 33",
       "Description": ""
     },
     {
       "Field": "act34",
-      "Name": "",
+      "Name": "Action 34",
       "Description": ""
     },
     {
       "Field": "act35",
-      "Name": "",
+      "Name": "Action 35",
       "Description": ""
     },
     {
       "Field": "act36",
-      "Name": "",
+      "Name": "Action 36",
       "Description": ""
     },
     {
       "Field": "act37",
-      "Name": "",
+      "Name": "Action 37",
       "Description": ""
     },
     {
       "Field": "act38",
-      "Name": "",
+      "Name": "Action 38",
       "Description": ""
     },
     {
       "Field": "act39",
-      "Name": "",
+      "Name": "Action 39",
       "Description": ""
     },
     {
       "Field": "act40",
-      "Name": "",
+      "Name": "Action 40",
       "Description": ""
     },
     {
       "Field": "act41",
-      "Name": "",
+      "Name": "Action 41",
       "Description": ""
     },
     {
       "Field": "act42",
-      "Name": "",
+      "Name": "Action 42",
       "Description": ""
     },
     {
       "Field": "act43",
-      "Name": "",
+      "Name": "Action 43",
       "Description": ""
     },
     {
       "Field": "act44",
-      "Name": "",
+      "Name": "Action 44",
       "Description": ""
     },
     {
       "Field": "act45",
-      "Name": "",
+      "Name": "Action 45",
       "Description": ""
     },
     {
       "Field": "act46",
-      "Name": "",
+      "Name": "Action 46",
       "Description": ""
     },
     {
       "Field": "act47",
-      "Name": "",
+      "Name": "Action 47",
       "Description": ""
     },
     {
       "Field": "act48",
-      "Name": "",
+      "Name": "Action 48",
       "Description": ""
     },
     {
       "Field": "act49",
-      "Name": "",
+      "Name": "Action 49",
       "Description": ""
     },
     {
       "Field": "act50",
-      "Name": "",
+      "Name": "Action 50",
       "Description": ""
     },
     {
       "Field": "act51",
-      "Name": "",
+      "Name": "Action 51",
       "Description": ""
     },
     {
       "Field": "act52",
-      "Name": "",
+      "Name": "Action 52",
       "Description": ""
     },
     {
       "Field": "act53",
-      "Name": "",
+      "Name": "Action 53",
       "Description": ""
     },
     {
       "Field": "act54",
-      "Name": "",
+      "Name": "Action 54",
       "Description": ""
     },
     {
       "Field": "act55",
-      "Name": "",
+      "Name": "Action 55",
       "Description": ""
     },
     {
       "Field": "act56",
-      "Name": "",
+      "Name": "Action 56",
       "Description": ""
     },
     {
       "Field": "act57",
-      "Name": "",
+      "Name": "Action 57",
       "Description": ""
     },
     {
       "Field": "act58",
-      "Name": "",
+      "Name": "Action 58",
       "Description": ""
     },
     {
       "Field": "act59",
-      "Name": "",
+      "Name": "Action 59",
       "Description": ""
     },
     {
       "Field": "act60",
-      "Name": "",
+      "Name": "Action 60",
       "Description": ""
     },
     {
       "Field": "act61",
-      "Name": "",
+      "Name": "Action 61",
       "Description": ""
     },
     {
       "Field": "act62",
-      "Name": "",
+      "Name": "Action 62",
       "Description": ""
     },
     {
       "Field": "act63",
-      "Name": "",
+      "Name": "Action 63",
       "Description": ""
     },
     {
       "Field": "act64",
-      "Name": "",
+      "Name": "Action 64",
       "Description": ""
     },
     {
       "Field": "act65",
-      "Name": "",
+      "Name": "Action 65",
       "Description": ""
     },
     {
       "Field": "act66",
-      "Name": "",
+      "Name": "Action 66",
       "Description": ""
     },
     {
       "Field": "act67",
-      "Name": "",
+      "Name": "Action 67",
       "Description": ""
     },
     {
       "Field": "act68",
-      "Name": "",
+      "Name": "Action 68",
       "Description": ""
     },
     {
       "Field": "act69",
-      "Name": "",
+      "Name": "Action 69",
       "Description": ""
     },
     {
       "Field": "act70",
-      "Name": "",
+      "Name": "Action 70",
       "Description": ""
     },
     {
       "Field": "act71",
-      "Name": "",
+      "Name": "Action 71",
       "Description": ""
     },
     {
       "Field": "act72",
-      "Name": "",
+      "Name": "Action 72",
       "Description": ""
     },
     {
       "Field": "act73",
-      "Name": "",
+      "Name": "Action 73",
       "Description": ""
     },
     {
       "Field": "act74",
-      "Name": "",
+      "Name": "Action 74",
       "Description": ""
     },
     {
       "Field": "act75",
-      "Name": "",
+      "Name": "Action 75",
       "Description": ""
     },
     {
       "Field": "act76",
-      "Name": "",
+      "Name": "Action 76",
       "Description": ""
     },
     {
       "Field": "act77",
-      "Name": "",
+      "Name": "Action 77",
       "Description": ""
     },
     {
       "Field": "act78",
-      "Name": "",
+      "Name": "Action 78",
       "Description": ""
     },
     {
       "Field": "act79",
-      "Name": "",
+      "Name": "Action 79",
       "Description": ""
     },
     {
       "Field": "act80",
-      "Name": "",
+      "Name": "Action 80",
       "Description": ""
     },
     {
       "Field": "act81",
-      "Name": "",
+      "Name": "Action 81",
       "Description": ""
     },
     {
       "Field": "act82",
-      "Name": "",
+      "Name": "Action 82",
       "Description": ""
     },
     {
       "Field": "act83",
-      "Name": "",
+      "Name": "Action 83",
       "Description": ""
     },
     {
       "Field": "act84",
-      "Name": "",
+      "Name": "Action 84",
       "Description": ""
     },
     {
       "Field": "act85",
-      "Name": "",
+      "Name": "Action 85",
       "Description": ""
     },
     {
       "Field": "act86",
-      "Name": "",
+      "Name": "Action 86",
       "Description": ""
     },
     {
       "Field": "act87",
-      "Name": "",
+      "Name": "Action 87",
       "Description": ""
     },
     {
       "Field": "act88",
-      "Name": "",
+      "Name": "Action 88",
       "Description": ""
     },
     {
       "Field": "act89",
-      "Name": "",
+      "Name": "Action 89",
       "Description": ""
     },
     {
       "Field": "act90",
-      "Name": "",
+      "Name": "Action 90",
       "Description": ""
     },
     {
       "Field": "act91",
-      "Name": "",
+      "Name": "Action 91",
       "Description": ""
     },
     {
       "Field": "act92",
-      "Name": "",
+      "Name": "Action 92",
       "Description": ""
     },
     {
       "Field": "act93",
-      "Name": "",
+      "Name": "Action 93",
       "Description": ""
     },
     {
       "Field": "act94",
-      "Name": "",
+      "Name": "Action 94",
       "Description": ""
     },
     {
       "Field": "act95",
-      "Name": "",
+      "Name": "Action 95",
       "Description": ""
     },
     {
       "Field": "act96",
-      "Name": "",
+      "Name": "Action 96",
       "Description": ""
     },
     {
       "Field": "act97",
-      "Name": "",
+      "Name": "Action 97",
       "Description": ""
     },
     {
       "Field": "act98",
-      "Name": "",
+      "Name": "Action 98",
       "Description": ""
     },
     {
       "Field": "act99",
-      "Name": "",
+      "Name": "Action 99",
       "Description": ""
     },
     {

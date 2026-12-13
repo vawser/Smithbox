@@ -2,7 +2,7 @@
   "Param": "POINT_LIGHT_BANK",
   "Type": "POINT_LIGHT_BANK",
   "Name": "POINT_LIGHT_BANK",
-  "Description": "",
+  "Description": "Point light settings from the older draw-param system: attenuation distances, colour and shadow intensity. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "dwindleBegin",
@@ -36,7 +36,7 @@
     },
     {
       "Field": "shadowIntensity",
-      "Name": "",
+      "Name": "Shadow Intensity",
       "Description": ""
     }
   ]

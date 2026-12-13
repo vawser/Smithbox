@@ -2,16 +2,16 @@
   "Param": "ENEMY_STANDARD_INFO_BANK",
   "Type": "ENEMY_STANDARD_INFO_BANK",
   "Name": "ENEMY_STANDARD_INFO_BANK",
-  "Description": null,
+  "Description": "Basic settings for simple enemies: behaviour ID, HP, attack power, collision capsule size, weight, friction, initial states and movement.",
   "Fields": [
     {
       "Field": "EnemyBehaviorID",
       "Name": "Behavior ID",
-      "Description": "Enemy behavior ID"
+      "Description": "The enemy's behaviour ID."
     },
     {
       "Field": "HP",
-      "Name": "",
+      "Name": "HP",
       "Description": "The HP this enemy has."
     },
     {
@@ -27,17 +27,17 @@
     {
       "Field": "HitHeight",
       "Name": "Hit Height",
-      "Description": "Size of capsule"
+      "Description": "Height of the collision capsule, in metres. Set it to at least the diameter."
     },
     {
       "Field": "HitRadius",
       "Name": "Hit Radius",
-      "Description": "Size of capsule"
+      "Description": "Radius of the collision capsule, in metres."
     },
     {
       "Field": "Weight",
-      "Name": "",
-      "Description": "The weight of this enemy (for physics)."
+      "Name": "Weight",
+      "Description": "The enemy's weight, in kg (for physics)."
     },
     {
       "Field": "DynamicFriction",

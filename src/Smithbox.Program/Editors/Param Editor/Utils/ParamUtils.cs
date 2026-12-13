@@ -52,6 +52,12 @@ public static class ParamUtils
         "GraphicsConfig"
     };
 
+    public static readonly List<string> GraphicsParamPrefixes_SDT = new List<string>()
+    {
+        "GraphicsConfig",
+        "Gconfig_"
+    };
+
     public static readonly List<string> EventParamPrefixes_AC6 = new List<string>()
     {
         "EFID"
@@ -173,6 +179,15 @@ public static class ParamUtils
         foreach (var param in bank.Params)
         {
             var key = param.Key;
+
+            if (project.Descriptor.ProjectType is ProjectType.SDT)
+            {
+                foreach (var entry in ParamUtils.GraphicsParamPrefixes_SDT)
+                {
+                    if (key.Contains(entry) && bank.VanillaDiffCache.GetValueOrDefault(key, null) is { } primary && primary.Any())
+                        return true;
+                }
+            }
 
             if (project.Descriptor.ProjectType is ProjectType.AC6)
             {

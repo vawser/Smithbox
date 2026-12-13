@@ -2,7 +2,7 @@
   "Param": "WHITE_SIGN_COOL_TIME_PARAM_ST",
   "Type": "WHITE_SIGN_COOL_TIME_PARAM_ST",
   "Name": "WHITE_SIGN_COOL_TIME_PARAM_ST",
-  "Description": null,
+  "Description": "Cooldowns on placing a new co-op summon sign after a co-op phantom leaves. Carried over from earlier games: Sekiro has no online play.",
   "Fields": [
     {
       "Field": "limitationTime_Normal",

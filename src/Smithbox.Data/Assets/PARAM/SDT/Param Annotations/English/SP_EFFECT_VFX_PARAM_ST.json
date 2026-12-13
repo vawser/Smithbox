@@ -137,17 +137,17 @@
     {
       "Field": "isMidstFullbody",
       "Name": "Is Midst SFX Full Body",
-      "Description": "Do you use full body dummy poly for equipping SFX during the effect? At 1, play SFX from torso: 190, head: 191, hands: 192, legs: 193"
+      "Description": "Play the effect-active particle effect from the full-body equipment dummy polys. When ON, it plays from torso 190, head 191, hands 192 and legs 193."
     },
     {
       "Field": "isInitFullbody",
       "Name": "Is Start SFX Full Body",
-      "Description": "Do you use full body dummy poly for equipping SFX during the effect? At 1, play SFX from torso: 190, head: 191, hands: 192, legs: 193"
+      "Description": "Play the start particle effect from the full-body equipment dummy polys. When ON, it plays from torso 190, head 191, hands 192 and legs 193."
     },
     {
       "Field": "isFinishFullbody",
       "Name": "Is End SFX Full Body",
-      "Description": "Do you use full body dummy poly for equipping SFX during the effect? At 1, play SFX from torso: 190, head: 191, hands: 192, legs: 193"
+      "Description": "Play the end particle effect from the full-body equipment dummy polys. When ON, it plays from torso 190, head 191, hands 192 and legs 193."
     },
     {
       "Field": "isVisibleDeadChr",
@@ -167,12 +167,12 @@
     {
       "Field": "decalId1",
       "Name": "Decal ID [0]",
-      "Description": "Applies Decal entry"
+      "Description": "First decal applied by the effect. -1: none."
     },
     {
       "Field": "decalId2",
       "Name": "Decal ID [1]",
-      "Description": "Applies Decal entry"
+      "Description": "Second decal applied by the effect. -1: none."
     },
     {
       "Field": "footEffectPriority",
@@ -291,8 +291,8 @@
     },
     {
       "Field": "staminaFeExpressionType",
-      "Name": "",
-      "Description": "Applies effect to the posture bar on screen"
+      "Name": "Posture Recovery Slowdown Display",
+      "Description": "Effect shown on the Posture gauge to indicate slowed Posture recovery."
     },
     {
       "Field": "phantomParamOverwriteId",
@@ -301,13 +301,13 @@
     },
     {
       "Field": "emissiveIntensity",
-      "Name": "",
-      "Description": ""
+      "Name": "Material Emissive Intensity",
+      "Description": "Overrides the material's emissive intensity. -1: no change."
     },
     {
       "Field": "emissiveFadeTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Material Emissive Fade Time",
+      "Description": "Time taken to fade gradually to the emissive intensity target value."
     },
     {
       "Field": "footDecalMaterialOffsetOverwriteId",
@@ -321,13 +321,13 @@
     },
     {
       "Field": "cinderIntensityScale",
-      "Name": "",
-      "Description": "Rewrite the material's CinderIntensityScale."
+      "Name": "Cinder Intensity Scale",
+      "Description": "Overrides the material's cinder intensity scale. -1: no change."
     },
     {
       "Field": "ninsatuVisible",
-      "Name": "",
-      "Description": ""
+      "Name": "FE to Display",
+      "Description": "Which FE (on-screen marker effect) to display. Formerly the Deathblow FE display setting, renamed for general use."
     },
     {
       "Field": "pad5",
@@ -336,18 +336,18 @@
     },
     {
       "Field": "ninsatuDmyId",
-      "Name": "",
-      "Description": ""
+      "Name": "FE Dummy Poly ID",
+      "Description": "Dummy poly the FE is displayed at. -1: model root. Formerly the Deathblow FE dummy poly."
     },
     {
       "Field": "footSfxMaterialOffsetOverwriteId",
-      "Name": "",
-      "Description": ""
+      "Name": "Foot SFX Material Offset Override ID",
+      "Description": "Forces the floor material ID used by foot particle effects and other material-dependent particle effects. -1: unused."
     },
     {
       "Field": "footSeMaterialOffsetOverwriteId",
-      "Name": "",
-      "Description": ""
+      "Name": "Foot SE Material Offset Override ID",
+      "Description": "Forces the floor material ID used by foot sound effects. -1: unused."
     },
     {
       "Field": "materialParamId",

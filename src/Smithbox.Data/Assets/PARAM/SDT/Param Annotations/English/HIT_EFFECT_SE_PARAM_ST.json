@@ -2,17 +2,17 @@
   "Param": "HIT_EFFECT_SE_PARAM_ST",
   "Type": "HIT_EFFECT_SE_PARAM_ST",
   "Name": "HIT_EFFECT_SE_PARAM_ST",
-  "Description": null,
+  "Description": "Hit sounds. The row ID is the struck sound (SE) material; each field is the hit sound ID for one attacker material, attack type (slash, thrust, strike) and size (small, large, giant).",
   "Fields": [
     {
       "Field": "Iron_Slash_S",
       "Name": "Iron - Slash - Small",
-      "Description": ""
+      "Description": "Hit sound ID for a slash (small) by an iron-material attack against the SE material in the row ID."
     },
     {
       "Field": "Iron_Slash_L",
       "Name": "Iron - Slash - Large",
-      "Description": ""
+      "Description": "Hit sound ID for a slash (large) by an iron-material attack against the SE material in the row ID."
     },
     {
       "Field": "Iron_Slash_LL",
@@ -157,12 +157,12 @@
     {
       "Field": "Body_Thrust_S",
       "Name": "Flesh - Thrust - Small",
-      "Description": "Meat - Stab - Small"
+      "Description": "Hit sound ID for a thrust (small) by a flesh-material attack against the SE material in the row ID."
     },
     {
       "Field": "Body_Thrust_L",
       "Name": "Flesh - Thrust - Large",
-      "Description": "Meat - Stab - Large"
+      "Description": "Hit sound ID for a thrust (large) by a flesh-material attack against the SE material in the row ID."
     },
     {
       "Field": "Body_Thrust_LL",
@@ -187,7 +187,7 @@
     {
       "Field": "Eclipse_Slash_S",
       "Name": "Corrosion - Slash - Small",
-      "Description": ""
+      "Description": "Hit sound ID for a slash (small) by a corrosion-material attack against the SE material in the row ID."
     },
     {
       "Field": "Eclipse_Slash_L",
@@ -232,12 +232,12 @@
     {
       "Field": "Energy_Slash_S",
       "Name": "Energy - Slash - Small",
-      "Description": ""
+      "Description": "Hit sound ID for a slash (small) by an energy-material attack against the SE material in the row ID."
     },
     {
       "Field": "Energy_Slash_L",
       "Name": "Energy - Slash - Large",
-      "Description": ""
+      "Description": "Hit sound ID for a slash (large) by an energy-material attack against the SE material in the row ID."
     },
     {
       "Field": "Energy_Slash_LL",
@@ -277,12 +277,12 @@
     {
       "Field": "None_Slash_S",
       "Name": "None - Slash - Small",
-      "Description": ""
+      "Description": "Hit sound ID for a slash (small) by an attack with no material against the SE material in the row ID."
     },
     {
       "Field": "None_Slash_L",
       "Name": "None - Slash - Large",
-      "Description": ""
+      "Description": "Hit sound ID for a slash (large) by an attack with no material against the SE material in the row ID."
     },
     {
       "Field": "None_Slash_LL",
@@ -322,12 +322,12 @@
     {
       "Field": "Dmy1_Slash_S",
       "Name": "Dummy 1 - Slash - Small",
-      "Description": "Dmy1 - Slash - Small"
+      "Description": "Hit sound ID for a slash (small) by the reserved Dummy 1 attack material against the SE material in the row ID."
     },
     {
       "Field": "Dmy1_Slash_L",
       "Name": "Dummy 1 - Slash - Large",
-      "Description": "Dmy1 - Slash - Large"
+      "Description": "Hit sound ID for a slash (large) by the reserved Dummy 1 attack material against the SE material in the row ID."
     },
     {
       "Field": "Dmy1_Slash_LL",
@@ -337,12 +337,12 @@
     {
       "Field": "Dmy1_Thrust_S",
       "Name": "Dummy 1 - Thrust - Small",
-      "Description": "Dmy1 - Stab - Small"
+      "Description": "Hit sound ID for a thrust (small) by the reserved Dummy 1 attack material against the SE material in the row ID."
     },
     {
       "Field": "Dmy1_Thrust_L",
       "Name": "Dummy 1 - Thrust - Large",
-      "Description": "Dmy1 - Stab - Large"
+      "Description": "Hit sound ID for a thrust (large) by the reserved Dummy 1 attack material against the SE material in the row ID."
     },
     {
       "Field": "Dmy1_Thrust_LL",
@@ -367,12 +367,12 @@
     {
       "Field": "Dmy2_Slash_S",
       "Name": "Dummy 2 - Slash - Small",
-      "Description": "Dmy2 - Slash - Small"
+      "Description": "Hit sound ID for a slash (small) by the reserved Dummy 2 attack material against the SE material in the row ID."
     },
     {
       "Field": "Dmy2_Slash_L",
       "Name": "Dummy 2 - Slash - Large",
-      "Description": "Dmy2 - Slash - Large"
+      "Description": "Hit sound ID for a slash (large) by the reserved Dummy 2 attack material against the SE material in the row ID."
     },
     {
       "Field": "Dmy2_Slash_LL",
@@ -412,12 +412,12 @@
     {
       "Field": "Dmy3_Slash_S",
       "Name": "Dummy 3 - Slash - Small",
-      "Description": "Dmy3 - Slash - Small"
+      "Description": "Hit sound ID for a slash (small) by the reserved Dummy 3 attack material against the SE material in the row ID."
     },
     {
       "Field": "Dmy3_Slash_L",
       "Name": "Dummy 3 - Slash - Large",
-      "Description": "Dmy3 - Slash - Large"
+      "Description": "Hit sound ID for a slash (large) by the reserved Dummy 3 attack material against the SE material in the row ID."
     },
     {
       "Field": "Dmy3_Slash_LL",
@@ -457,12 +457,12 @@
     {
       "Field": "Maggot_Slash_S",
       "Name": "Maggot - Slash - Small",
-      "Description": "Uji - Slash - Small"
+      "Description": "Hit sound ID for a slash (small) by a maggot-material attack against the SE material in the row ID."
     },
     {
       "Field": "Maggot_Slash_L",
       "Name": "Maggot - Slash - Large",
-      "Description": "Uji - Slash - Large"
+      "Description": "Hit sound ID for a slash (large) by a maggot-material attack against the SE material in the row ID."
     },
     {
       "Field": "Maggot_Slash_LL",
@@ -472,12 +472,12 @@
     {
       "Field": "Maggot_Thrust_S",
       "Name": "Maggot - Thrust - Small",
-      "Description": "Uji - Stab - Small"
+      "Description": "Hit sound ID for a thrust (small) by a maggot-material attack against the SE material in the row ID."
     },
     {
       "Field": "Maggot_Thrust_L",
       "Name": "Maggot - Thrust - Large",
-      "Description": "Uji - Stab - Large"
+      "Description": "Hit sound ID for a thrust (large) by a maggot-material attack against the SE material in the row ID."
     },
     {
       "Field": "Maggot_Thrust_LL",
@@ -502,12 +502,12 @@
     {
       "Field": "Wax_Slash_S",
       "Name": "Wax - Slash - Small",
-      "Description": ""
+      "Description": "Hit sound ID for a slash (small) by a wax-material attack against the SE material in the row ID."
     },
     {
       "Field": "Wax_Slash_L",
       "Name": "Wax - Slash - Large",
-      "Description": ""
+      "Description": "Hit sound ID for a slash (large) by a wax-material attack against the SE material in the row ID."
     },
     {
       "Field": "Wax_Slash_LL",
@@ -592,12 +592,12 @@
     {
       "Field": "EclipseGas_Slash_S",
       "Name": "Corrosion Gas - Slash - Small",
-      "Description": "Corrosion - Gas - Slash - Small"
+      "Description": "Hit sound ID for a slash (small) by a corrosion gas attack against the SE material in the row ID."
     },
     {
       "Field": "EclipseGas_Slash_L",
       "Name": "Corrosion Gas - Slash - Large",
-      "Description": "Corrosion - Gas - Slash - Large"
+      "Description": "Hit sound ID for a slash (large) by a corrosion gas attack against the SE material in the row ID."
     },
     {
       "Field": "EclipseGas_Slash_LL",
@@ -637,12 +637,12 @@
     {
       "Field": "EnergyStrong_Slash_S",
       "Name": "Strong Energy - Slash - Small",
-      "Description": "Energy (strong) - Slash - Small"
+      "Description": "Hit sound ID for a slash (small) by a strong energy attack against the SE material in the row ID."
     },
     {
       "Field": "EnergyStrong_Slash_L",
       "Name": "Strong Energy - Slash - Large",
-      "Description": "Energy (strong) - Slash - Large"
+      "Description": "Hit sound ID for a slash (large) by a strong energy attack against the SE material in the row ID."
     },
     {
       "Field": "EnergyStrong_Slash_LL",

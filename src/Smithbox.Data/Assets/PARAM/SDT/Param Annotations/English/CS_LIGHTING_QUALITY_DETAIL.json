@@ -2,7 +2,7 @@
   "Param": "CS_LIGHTING_QUALITY_DETAIL",
   "Type": "CS_LIGHTING_QUALITY_DETAIL",
   "Name": "CS_LIGHTING_QUALITY_DETAIL",
-  "Description": "",
+  "Description": "Local light settings for each level of the Lighting Quality graphics option: light draw distance, local light shadows and forward pass lighting.",
   "Fields": [
     {
       "Field": "localLightDistFactor",

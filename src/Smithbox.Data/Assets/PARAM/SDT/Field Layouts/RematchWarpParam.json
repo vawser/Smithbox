@@ -15,7 +15,7 @@
         }
       ],
       "Fields": [
-        "EvdFileOffset",
+        "bossChrId",
         "MapFile",
         "WarpPointId",
         "EnemyNameAndImage"
@@ -72,12 +72,10 @@
         }
       ],
       "Fields": [
-        "LocalPlayerWeaponStruct1",
-        "LocalPlayerWeaponStruct2",
-        "LocalPlayerWeaponStruct3",
-        "LocalPlayerWeaponStruct4",
-        "LocalPlayerWeaponStruct5",
-        "LocalPlayerWeaponStruct6"
+        "memoryGoodsId",
+        "remnantGoodsId",
+        "unlockGoodsId",
+        "isMemoryCheckTarget"
       ]
     },
     {
@@ -89,8 +87,16 @@
         }
       ],
       "Fields": [
-        "WeaponStructFlag1",
-        "WeaponStructFlag2"
+        "displayEventFlagId",
+        "groupMember0",
+        "groupMember1",
+        "groupMember2",
+        "groupMember3",
+        "sortKey0",
+        "sortKey1",
+        "sortKey2",
+        "sortKey3",
+        "lendMortalBlade"
       ]
     }
   ]

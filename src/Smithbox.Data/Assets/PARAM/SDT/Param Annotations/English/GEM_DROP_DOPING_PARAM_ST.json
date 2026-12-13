@@ -2,97 +2,97 @@
   "Param": "GEM_DROP_DOPING_PARAM_ST",
   "Type": "GEM_DROP_DOPING_PARAM_ST",
   "Name": "GEM_DROP_DOPING_PARAM_ST",
-  "Description": null,
+  "Description": "Gem drop adjustment: a rank range, a normal distribution, and appearance rates per slot type and per directional type.",
   "Fields": [
     {
       "Field": "rankMin",
       "Name": "Rank: Lower Limit",
-      "Description": ""
+      "Description": "Lower limit of the rank range."
     },
     {
       "Field": "rankMax",
       "Name": "Rank: Upper Limit",
-      "Description": ""
+      "Description": "Upper limit of the rank range."
     },
     {
       "Field": "normalDistributionAve",
       "Name": "Normal Distribution: Mean Value",
-      "Description": ""
+      "Description": "Mean of the normal distribution."
     },
     {
       "Field": "normalDistributionSigma",
       "Name": "Normal Distribution: Standard Deviation",
-      "Description": ""
+      "Description": "Standard deviation of the normal distribution."
     },
     {
       "Field": "slotTypeRateA",
       "Name": "Slot Type A: Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of slot type A."
     },
     {
       "Field": "slotTypeRateB",
       "Name": "Slot Type B: Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of slot type B."
     },
     {
       "Field": "slotTypeRateC",
       "Name": "Slot Type C: Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of slot type C."
     },
     {
       "Field": "slotTypeRateD",
       "Name": "Slot Type D: Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of slot type D."
     },
     {
       "Field": "slotTypeRateE",
       "Name": "Slot Type E: Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of slot type E."
     },
     {
       "Field": "slotTypeRateF",
       "Name": "Slot Type F: Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of slot type F."
     },
     {
       "Field": "directionalIdRate_0",
       "Name": "Directional Appearance Rate [0]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 0."
     },
     {
       "Field": "directionalIdRate_1",
       "Name": "Directional Appearance Rate [1]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 1."
     },
     {
       "Field": "directionalIdRate_2",
       "Name": "Directional Appearance Rate [2]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 2."
     },
     {
       "Field": "directionalIdRate_3",
       "Name": "Directional Appearance Rate [3]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 3."
     },
     {
       "Field": "directionalIdRate_4",
       "Name": "Directional Appearance Rate [4]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 4."
     },
     {
       "Field": "directionalIdRate_5",
       "Name": "Directional Appearance Rate [5]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 5."
     },
     {
       "Field": "directionalIdRate_6",
       "Name": "Directional Appearance Rate [6]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 6."
     },
     {
       "Field": "directionalIdRate_7",
       "Name": "Directional Appearance Rate [7]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 7."
     }
   ]
 }

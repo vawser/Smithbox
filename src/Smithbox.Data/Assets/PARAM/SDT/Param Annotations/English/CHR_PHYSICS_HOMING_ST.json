@@ -2,52 +2,52 @@
   "Param": "CHR_PHYSICS_HOMING_ST",
   "Type": "CHR_PHYSICS_HOMING_ST",
   "Name": "CHR_PHYSICS_HOMING_ST",
-  "Description": null,
+  "Description": "Homing settings for character physics movement: the target point a moving character aims for, and how its initial and falling velocity are corrected to reach it.",
   "Fields": [
     {
       "Field": "targetOffsetX",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Point Offset X",
+      "Description": "The target point is offset left or right from the base position by this amount. In metres."
     },
     {
       "Field": "targetOffsetY",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Point Offset Y",
+      "Description": "The target point is offset up or down from the base position by this amount. In metres."
     },
     {
       "Field": "targetOffsetZ",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Point Offset Z",
+      "Description": "The target point is offset forwards or backwards from the base position by this amount. In metres."
     },
     {
       "Field": "targetBaseDmyPolyId",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Point Base Dummy Poly",
+      "Description": "Dummy poly on the target character used as the base position of the target point. Only used when homing on a character. -1: the character's origin."
     },
     {
       "Field": "fallCorrectionChase",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Correction: Chase",
+      "Description": "If ON, the velocity while falling is corrected so the character chases a moving target point."
     },
     {
       "Field": "fallCorrectionTurn",
-      "Name": "",
-      "Description": ""
+      "Name": "Homing Target as System Turn Target",
+      "Description": "If ON, from the velocity change until the homing target becomes invalid, the system turn target is overridden with the homing target. If OFF, the character turns towards the locked-on character or enemy target as usual."
     },
     {
       "Field": "fallCorrectionChaseMaxAcceleration",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Correction: Chase Max Acceleration",
+      "Description": "Upper limit of the acceleration applied by the chase fall correction. Affects how well a moving target point is followed. In m/s^2."
     },
     {
       "Field": "initialVelocityCorrection",
-      "Name": "",
-      "Description": ""
+      "Name": "Initial Velocity Correction",
+      "Description": "Whether to apply an initial velocity that reaches the target point instead of the velocity change param's values. If not corrected, or the correction is not possible (depending on the calculation method), the velocity changes as the velocity change param sets."
     },
     {
       "Field": "fallCorrectionGuaranteeArrival",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Correction: Guarantee Arrival",
+      "Description": "Whether to correct the velocity while falling to absorb the gap between the landing point and the target point."
     },
     {
       "Field": "pad0",
@@ -56,8 +56,8 @@
     },
     {
       "Field": "fallCorrectionChaseMaxVelocityRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Correction: Chase Max Speed Rate",
+      "Description": "The horizontal speed at the start of homing multiplied by this rate is the highest speed the chase fall correction can accelerate to."
     },
     {
       "Field": "pad1",

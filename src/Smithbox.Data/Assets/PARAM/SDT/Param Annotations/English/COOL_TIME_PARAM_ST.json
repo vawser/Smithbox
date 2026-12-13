@@ -2,7 +2,7 @@
   "Param": "COOL_TIME_PARAM_ST",
   "Type": "COOL_TIME_PARAM_ST",
   "Name": "COOL_TIME_PARAM_ST",
-  "Description": null,
+  "Description": "Block and watch times, one pair per number of co-op phantoms, that limit repeat visits to a player's world in earlier games' online play.",
   "Fields": [
     {
       "Field": "limitationTime_0",

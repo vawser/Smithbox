@@ -2,11 +2,11 @@
   "Param": "PLAY_REGION_PARAM_ST",
   "Type": "PLAY_REGION_PARAM_ST",
   "Name": "PLAY_REGION_PARAM_ST",
-  "Description": null,
+  "Description": "Rules for an area of a map. The row is the Play Region ID of the collision the player stands on, or of an MSB Play Region they are inside. Holds warp item permissions, the fall return point, position saving and online-play settings carried over from earlier games.",
   "Fields": [
     {
       "Field": "multiPlayZoneId",
-      "Name": "",
+      "Name": "Multiplayer Zone ID",
       "Description": "Multiplayer section ID"
     },
     {
@@ -26,7 +26,7 @@
     },
     {
       "Field": "multiPlayHostLimitEventFlagId",
-      "Name": "",
+      "Name": "Multiplayer Host Limit - Event Flag ID",
       "Description": "Multiplayer host restriction event flag: When this flag is turned ON, multiplayer is prohibited as a host. Expected to include block clear flag. 0: No limit"
     },
     {
@@ -42,12 +42,12 @@
     {
       "Field": "bYellowCostumeRegion",
       "Name": "Is Yellow Monk Region",
-      "Description": "Is it the yellow-robed old man's signature area?"
+      "Description": "ON: this region is a Yellow Monk sign area."
     },
     {
       "Field": "isSummonPosStartForRed",
-      "Name": "",
-      "Description": "Is the dark spirit invading the starting direction?"
+      "Name": "Dark Spirit Invades from Start Direction",
+      "Description": "ON: dark spirits invade from the start direction."
     },
     {
       "Field": "pad",
@@ -56,28 +56,28 @@
     },
     {
       "Field": "warpItemUsePermitBonfireId_1",
-      "Name": "",
-      "Description": "Entity ID 1 of the bonfire used to determine whether to allow the use of warp items"
+      "Name": "Warp Item Permitted - Idol Entity ID [1]",
+      "Description": "Entity ID 1 of the rest point (Sculptor's Idol) used to decide whether warp items may be used here."
     },
     {
       "Field": "warpItemUsePermitBonfireId_2",
-      "Name": "",
-      "Description": "Entity ID 2 of the bonfire used to determine whether to allow the use of warp items"
+      "Name": "Warp Item Permitted - Idol Entity ID [2]",
+      "Description": "Entity ID 2 of the rest point (Sculptor's Idol) used to decide whether warp items may be used here."
     },
     {
       "Field": "warpItemUsePermitBonfireId_3",
-      "Name": "",
-      "Description": "Entity ID 3 of the bonfire used to determine whether to allow the use of warp items"
+      "Name": "Warp Item Permitted - Idol Entity ID [3]",
+      "Description": "Entity ID 3 of the rest point (Sculptor's Idol) used to decide whether warp items may be used here."
     },
     {
       "Field": "warpItemUsePermitBonfireId_4",
-      "Name": "",
-      "Description": "Entity ID 4 of the bonfire used to determine whether to allow the use of warp items"
+      "Name": "Warp Item Permitted - Idol Entity ID [4]",
+      "Description": "Entity ID 4 of the rest point (Sculptor's Idol) used to decide whether warp items may be used here."
     },
     {
       "Field": "warpItemUsePermitBonfireId_5",
-      "Name": "",
-      "Description": "Entity ID 5 of the bonfire used to determine whether to allow the use of warp items"
+      "Name": "Warp Item Permitted - Idol Entity ID [5]",
+      "Description": "Entity ID 5 of the rest point (Sculptor's Idol) used to decide whether warp items may be used here."
     },
     {
       "Field": "warpItemProhibitionEventFlagId_1",
@@ -136,7 +136,7 @@
     },
     {
       "Field": "returnPointEntityId",
-      "Name": "",
+      "Name": "Fall Return Point Entity ID",
       "Description": "Return position when the PC falls. Set the entity ID of the MapStudio point type 'warp point'. If it is -1, it will return to the save position."
     },
     {

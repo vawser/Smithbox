@@ -2,7 +2,7 @@
   "Param": "LIGHT_SCATTERING_BANK",
   "Type": "LIGHT_SCATTERING_BANK",
   "Name": "LIGHT_SCATTERING_BANK",
-  "Description": "",
+  "Description": "Light scattering settings: light source direction and colour, Rayleigh and Mie scattering coefficients and reflected light colour. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "sunRotX",

@@ -536,8 +536,8 @@
       <UnkC0>NET_BLOOD_MESSAGE_PARAM</UnkC0>
       <UnkC8>血文字</UnkC8>
     </Field>
-    <Field Def="f32 downloadEvaluationSpan">
-      <DisplayName>血文字評価数ダウンロード間隔</DisplayName>
+    <Field Def="f32 bloodMessageAdjacentExcludeDist">
+      <DisplayName>隣接血文字除外範囲[m]</DisplayName>
       <EditFlags>None</EditFlags>
       <Minimum>0</Minimum>
       <Maximum>10000</Maximum>
@@ -547,11 +547,12 @@
       <UnkC0>NET_BLOOD_MESSAGE_PARAM</UnkC0>
       <UnkC8>血文字</UnkC8>
     </Field>
-    <Field Def="dummy8 pad_2[4] = 1">
-      <DisplayName>予約</DisplayName>
-      <Minimum>1</Minimum>
-      <Maximum>1800</Maximum>
-      <Increment>1</Increment>
+    <Field Def="f32 bloodMessageDisableDist = 35">
+      <DisplayName>血文字無効化距離[m]</DisplayName>
+      <EditFlags>None</EditFlags>
+      <Minimum>0</Minimum>
+      <Maximum>10000</Maximum>
+      <Increment>0.1</Increment>
       <SortID>319</SortID>
       <UnkB8>bloodMessage</UnkB8>
       <UnkC0>NET_BLOOD_MESSAGE_PARAM</UnkC0>

@@ -2,92 +2,92 @@
   "Param": "THROW_KIND_PARAM_ST",
   "Type": "THROW_KIND_PARAM_ST",
   "Name": "THROW_KIND_PARAM_ST",
-  "Description": null,
+  "Description": "Throw kinds: the conditions checked to decide whether each kind of throw can start, such as the triggering situation, button, character states, required unlocks and check priority.",
   "Fields": [
     {
       "Field": "throwTypeId",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Type ID",
+      "Description": "Used when Throw Check Situation is a throw-transition damage hit. This throw kind is only checked when this matches the throw type ID of the attack param; otherwise the kind is skipped."
     },
     {
       "Field": "noThrowInputSpecialEffect_forDef",
-      "Name": "",
-      "Description": ""
+      "Name": "Target SpEffect While Awaiting Input",
+      "Description": "SpEffect applied to the target when the throw is triggered by input and all other conditions are met but the button has not been pressed. Used to show the throw-ready UI."
     },
     {
       "Field": "derivationSourceThrowKind",
-      "Name": "",
-      "Description": ""
+      "Name": "Derivation Source Throw Kind",
+      "Description": "Used when Character State Check Method is Derivation. This throw kind is only checked while both the thrower and the target are in a throw of this kind."
     },
     {
       "Field": "throwChangeId",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Change ID",
+      "Description": "This throw kind is only checked when this matches the throw change ID set on the thrower by a SpEffect. 0: always checked, regardless of SpEffects. When kinds of the same priority have 0 and non-zero values, the non-zero ones are checked first."
     },
     {
       "Field": "throwCheckSituation",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Check Situation",
+      "Description": "The in-game situation that triggers the check for this throw kind."
     },
     {
       "Field": "acceptableButton",
-      "Name": "",
-      "Description": ""
+      "Name": "Accepted Button",
+      "Description": "Used when Throw Check Situation is throw input. This throw kind is only checked while this button input (action request) is being accepted; otherwise the kind is skipped."
     },
     {
       "Field": "throwKindCheckMethod",
-      "Name": "",
-      "Description": ""
+      "Name": "Character State Check Method",
+      "Description": "How the thrower's and target's states are checked. Normal: checks both characters' throwable states. Derivation: checks that both are in a throw of the Derivation Source Throw Kind; throwable states are not checked."
     },
     {
       "Field": "throwKindCategory",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Kind Category",
+      "Description": "Used when Character State Check Method is Normal. The category this kind belongs to in the throwable-state table."
     },
     {
       "Field": "checkPriority",
-      "Name": "",
-      "Description": ""
+      "Name": "Check Priority",
+      "Description": "Throw kinds with lower values are checked first."
     },
     {
       "Field": "doesSkipWeaponCategoryCheck",
-      "Name": "",
-      "Description": ""
+      "Name": "Skip Weapon Category Check",
+      "Description": "If ON, this kind is always checked, whatever weapon category is equipped."
     },
     {
       "Field": "doesCheckNormalFallOrbit",
-      "Name": "",
-      "Description": ""
+      "Name": "Check Fall Trajectory",
+      "Description": "If ON, the thrower's future trajectory is predicted from its current fall speed, and the target must also be within a set range of that trajectory."
     },
     {
       "Field": "isThrowBeginning",
-      "Name": "",
-      "Description": ""
+      "Name": "Thrower Animation Only",
+      "Description": "If ON, only the thrower is asked to play an animation when the throw executes; the target's throw animation is not played. Used for throw starters."
     },
     {
       "Field": "defAliveCheck",
-      "Name": "",
-      "Description": ""
+      "Name": "Check Target Alive",
+      "Description": "Whether the target's alive or dead state is checked. 0: the kind is checked whether the target is alive or not."
     },
     {
       "Field": "checkAction_ActionUnlock_0",
-      "Name": "",
-      "Description": ""
+      "Name": "Required Action Unlock [0]",
+      "Description": "This throw kind is only checked while this action unlock flag is set; otherwise the kind is skipped. -1: checked regardless of action unlocks."
     },
     {
       "Field": "checkAction_ActionUnlock_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Required Action Unlock [1]",
+      "Description": "This throw kind is only checked while this action unlock flag is set; otherwise the kind is skipped. -1: checked regardless of action unlocks."
     },
     {
       "Field": "throwSkillId",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Skill ID",
+      "Description": "This throw kind is only checked while this throw skill is equipped and active; otherwise the kind is skipped. -1: checked regardless of throw skills."
     },
     {
       "Field": "checkAction_ActionUnlock_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Required Action Unlock [2]",
+      "Description": "This throw kind is only checked while this action unlock flag is set; otherwise the kind is skipped. -1: checked regardless of action unlocks."
     },
     {
       "Field": "pad0",

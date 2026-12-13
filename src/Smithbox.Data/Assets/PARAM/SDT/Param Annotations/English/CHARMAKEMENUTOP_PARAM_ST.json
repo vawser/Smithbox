@@ -2,22 +2,22 @@
   "Param": "CHARMAKEMENUTOP_PARAM_ST",
   "Type": "CHARMAKEMENUTOP_PARAM_ST",
   "Name": "CHARMAKEMENUTOP_PARAM_ST",
-  "Description": null,
+  "Description": "Entries of the character creation menu: each row is one menu item, with its item type, caption text, the face data it applies and the preview mode.",
   "Fields": [
     {
       "Field": "CommandID",
       "Name": "Command ID",
-      "Description": ""
+      "Description": "Item type of this menu entry."
     },
     {
       "Field": "CaptionID",
       "Name": "Caption ID",
-      "Description": ""
+      "Description": "Menu text ID of the entry's caption."
     },
     {
       "Field": "FaceParamID",
-      "Name": "Caption ID",
-      "Description": ""
+      "Name": "Face Param ID",
+      "Description": "ID of the face param used by this entry."
     },
     {
       "Field": "TableID",
@@ -32,7 +32,7 @@
     {
       "Field": "PreviewMode",
       "Name": "Preview Mode",
-      "Description": ""
+      "Description": "Preview mode used for the character model while this entry is shown."
     },
     {
       "Field": "reserved",

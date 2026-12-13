@@ -2,7 +2,7 @@
   "Param": "CHR_PHYSICS_VELOCITY_CHANGE_ST",
   "Type": "CHR_PHYSICS_VELOCITY_CHANGE_ST",
   "Name": "CHR_PHYSICS_VELOCITY_CHANGE_ST",
-  "Description": null,
+  "Description": "Velocity changes for character physics: each row scales and adds to a character's horizontal and vertical velocity, and can set the fall type and homing used afterwards.",
   "Fields": [
     {
       "Field": "horizontalVelocityScale",
@@ -36,13 +36,13 @@
     },
     {
       "Field": "fallType",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Type After Velocity Change",
+      "Description": "Once this velocity change is applied, falling is controlled with this fall type. The fall type affects the fall speed and whether stick input can fine-tune the fall."
     },
     {
       "Field": "homingTargetType",
-      "Name": "",
-      "Description": ""
+      "Name": "Homing Target Type",
+      "Description": "If a target of this type is active, character physics homing moves the character to reach it. None: no homing."
     },
     {
       "Field": "pad0",
@@ -51,8 +51,8 @@
     },
     {
       "Field": "homingId",
-      "Name": "",
-      "Description": ""
+      "Name": "Homing ID",
+      "Description": "ChrPhysicsHomingParam row (character physics homing settings)."
     },
     {
       "Field": "pad1",

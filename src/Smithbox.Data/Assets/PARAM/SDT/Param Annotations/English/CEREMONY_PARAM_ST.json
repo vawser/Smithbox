@@ -2,7 +2,7 @@
   "Param": "CEREMONY_PARAM_ST",
   "Type": "CEREMONY_PARAM_ST",
   "Name": "CEREMONY_PARAM_ST",
-  "Description": null,
+  "Description": "Ceremonies: alternate states of a map. A row sets the event and MapStudio layers of a ceremony, and the Gparam, point cloud, GI texture and dynamic light group applied with it.",
   "Fields": [
     {
       "Field": "eventLayerId",
@@ -16,33 +16,33 @@
     },
     {
       "Field": "gparamId",
-      "Name": "",
-      "Description": ""
+      "Name": "Gparam ID",
+      "Description": "Gparam ID applied to the layer."
     },
     {
       "Field": "overrideGparamId",
-      "Name": "",
-      "Description": ""
+      "Name": "Override Gparam ID",
+      "Description": "Override Gparam ID applied to the layer."
     },
     {
       "Field": "pointCloudId",
-      "Name": "",
-      "Description": ""
+      "Name": "Point Cloud ID",
+      "Description": "Point cloud ID applied to the layer."
     },
     {
       "Field": "giTextureId",
-      "Name": "",
-      "Description": ""
+      "Name": "GI Texture ID",
+      "Description": "GI texture ID applied to the layer."
     },
     {
       "Field": "bakeToolLightId",
-      "Name": "",
-      "Description": ""
+      "Name": "Dynamic Light Group ID",
+      "Description": "Light group ID of the dynamic lights placed in the map."
     },
     {
       "Field": "isReload",
-      "Name": "",
-      "Description": ""
+      "Name": "Reload Map",
+      "Description": "If ON, the map is reloaded when switching layers."
     },
     {
       "Field": "pad1",
@@ -51,8 +51,8 @@
     },
     {
       "Field": "playRegionOffset",
-      "Name": "",
-      "Description": ""
+      "Name": "Play Region Offset",
+      "Description": "The Y digit of the play region ID AABYPP."
     },
     {
       "Field": "pad2",

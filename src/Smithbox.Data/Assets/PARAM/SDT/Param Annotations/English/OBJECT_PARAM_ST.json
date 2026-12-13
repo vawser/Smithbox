@@ -17,7 +17,7 @@
     {
       "Field": "extRefTexId",
       "Name": "External Texture ID",
-      "Description": "mAA / mAA_ ????. Tpf (-1 None) (AA Area number)"
+      "Description": "External texture file mAA/mAA_????.tpf, where AA is the area number. -1: none."
     },
     {
       "Field": "materialId",
@@ -27,27 +27,27 @@
     {
       "Field": "animBreakIdMax",
       "Name": "Destruction Animation ID",
-      "Description": "What is the animation destruction ID from 0 to what?"
+      "Description": "Highest animation break ID: animation break IDs run from 0 to this value."
     },
     {
       "Field": "isSaveBreakState",
-      "Name": "",
-      "Description": "Whether to save the destruction state in save data"
+      "Name": "Save Destruction State",
+      "Description": "Saves the destruction state in the save data."
     },
     {
       "Field": "isBreakByPlayerCollide",
       "Name": "Is Broken by Player Collision",
-      "Description": "Will the object break by coming into contact with the player?"
+      "Description": "The object breaks when the player touches it."
     },
     {
       "Field": "isAnimBreak",
       "Name": "Is Animated Destruction",
-      "Description": "Is it animation destruction (0 physical destruction, 1 animation destruction)"
+      "Description": "ON: animation destruction. OFF: physics destruction."
     },
     {
       "Field": "isPenetrationBulletHit",
       "Name": "Is Hit by Penetrating Bullets",
-      "Description": "Will the penetrating bullet hit?"
+      "Description": "Penetrating bullets hit this object."
     },
     {
       "Field": "pad8",
@@ -62,12 +62,12 @@
     {
       "Field": "isDisableBreakForFirstAppear",
       "Name": "Is Disable Destruction on First Appearance",
-      "Description": "Broken at the initial appearance of the player?"
+      "Description": "ON: the object is not broken by the player's initial appearance."
     },
     {
       "Field": "isLadder",
       "Name": "Is Ladder",
-      "Description": "Is it a ladder?"
+      "Description": "Marks the object as a ladder."
     },
     {
       "Field": "isAnimPauseOnRemoPlay",
@@ -82,12 +82,12 @@
     {
       "Field": "isMoveObj",
       "Name": "Is Moving Object",
-      "Description": "Is it a moving object? "
+      "Description": "Marks the object as a moving object."
     },
     {
       "Field": "isRopeBridge",
       "Name": "Is Rope Bridge",
-      "Description": "Is it a suspension bridge object?"
+      "Description": "Marks the object as a rope (suspension) bridge."
     },
     {
       "Field": "isAddRigidImpulse_ByDamage",
@@ -97,12 +97,12 @@
     {
       "Field": "isBreak_ByChrRide",
       "Name": "Is Destroyed by Riding Character",
-      "Description": "Will it break if a character rides it?"
+      "Description": "The object breaks when a character stands on it."
     },
     {
       "Field": "isBurn",
       "Name": "Is Flammable",
-      "Description": "Will the object burn?"
+      "Description": "The object can burn."
     },
     {
       "Field": "isBreakByEnemyCollide",
@@ -232,7 +232,7 @@
     {
       "Field": "collisionType",
       "Name": "Collision Detection Type",
-      "Description": "Collision detection type"
+      "Description": "Sets what the object's collision blocks, such as the camera, lock-on, damage and bullets."
     },
     {
       "Field": "burnBulletDelayTime",
@@ -322,16 +322,16 @@
     {
       "Field": "isDamageCover",
       "Name": "Is Damage blocked after Passing Through",
-      "Description": "Whether or not to pass the damage to the opposite side when receiving damage (0: Pass, 1: Do not pass)"
+      "Description": "ON: damage the object receives does not pass through to the other side. OFF: it passes through."
     },
     {
       "Field": "isUserPhysicForChrCollide",
-      "Name": "",
-      "Description": "After collision destruction, is it possible to perform Havok processing and re-destruction with the same shape?"
+      "Name": "Re-breakable After Collision Break",
+      "Description": "After a collision break, the object keeps its shape under Havok physics and can be broken again."
     },
     {
       "Field": "paintDecalTargetTextureSize",
-      "Name": "",
+      "Name": "Paint Decal Target Size",
       "Description": "Paint decal target size (0 to 4096, only powers of 2 allowed)"
     },
     {
@@ -356,58 +356,58 @@
     },
     {
       "Field": "extHitSfx_S",
-      "Name": "",
-      "Description": "ID of the SFX issued at the same time as the landing SFX. Information other than attack strength [SFX] (such as material) is not considered. (-1: No SFX)"
+      "Name": "Extra Hit Particle ID: Small",
+      "Description": "Particle effect played together with the hit particle effect for small attack strength. Only the attack strength is considered, not the material. -1: none."
     },
     {
       "Field": "extHitSfx_M",
-      "Name": "",
-      "Description": "ID of the SFX issued at the same time as the landing SFX. Information other than attack strength [SFX] (such as material) is not considered. (-1: No SFX)"
+      "Name": "Extra Hit Particle ID: Medium",
+      "Description": "Particle effect played together with the hit particle effect for medium attack strength. Only the attack strength is considered, not the material. -1: none."
     },
     {
       "Field": "extHitSfx_L",
-      "Name": "",
-      "Description": "ID of the SFX issued at the same time as the landing SFX. Information other than attack strength [SFX] (such as material) is not considered. (-1: No SFX)"
+      "Name": "Extra Hit Particle ID: Large",
+      "Description": "Particle effect played together with the hit particle effect for large attack strength. Only the attack strength is considered, not the material. -1: none."
     },
     {
       "Field": "extHitSfx_LL",
-      "Name": "",
-      "Description": "ID of the SFX issued at the same time as the landing SFX. Information other than attack strength [SFX] (such as material) is not considered. (-1: No SFX)"
+      "Name": "Extra Hit Particle ID: Extra Large",
+      "Description": "Particle effect played together with the hit particle effect for extra large attack strength. Only the attack strength is considered, not the material. -1: none."
     },
     {
       "Field": "extHitSfx_LLL",
-      "Name": "",
-      "Description": "ID of the SFX issued at the same time as the landing SFX. Information other than attack strength [SFX] (such as material) is not considered. (-1: No SFX)"
+      "Name": "Extra Hit Particle ID: Huge",
+      "Description": "Particle effect played together with the hit particle effect for the largest attack strength. Only the attack strength is considered, not the material. -1: none."
     },
     {
       "Field": "breakSfxOffsetX",
-      "Name": "",
-      "Description": "Coordinates to offset for 'SFX dummy poly ID at destruction'"
+      "Name": "Destruction Particle Offset X",
+      "Description": "X offset from the destruction particle dummy poly."
     },
     {
       "Field": "breakSfxOffsetY",
-      "Name": "",
-      "Description": "Coordinates to offset for 'SFX dummy poly ID at destruction'"
+      "Name": "Destruction Particle Offset Y",
+      "Description": "Y offset from the destruction particle dummy poly."
     },
     {
       "Field": "breakSfxOffsetZ",
-      "Name": "",
-      "Description": "Coordinates to offset for 'SFX dummy poly ID at destruction'"
+      "Name": "Destruction Particle Offset Z",
+      "Description": "Z offset from the destruction particle dummy poly."
     },
     {
       "Field": "isEnableWallJump",
-      "Name": "",
-      "Description": "Can the player wall jump off this object?"
+      "Name": "Allows Wall Jump",
+      "Description": "ON: wall jumps are possible off this object. Checked by the behaviour script."
     },
     {
       "Field": "doesStopPlayerDockedMove",
-      "Name": "",
-      "Description": "Whether to stop when it comes into contact with a PC that is docked and moving"
+      "Name": "Stops Player Docked Movement",
+      "Description": "ON: the object stops when it touches the player during docked movement."
     },
     {
       "Field": "isDisableEnvMapCapture",
-      "Name": "",
-      "Description": "Do not shoot when shooting an environment map"
+      "Name": "Exclude From Environment Map Capture",
+      "Description": "The object is left out when environment maps are captured."
     },
     {
       "Field": "pad_5",
@@ -416,18 +416,18 @@
     },
     {
       "Field": "autoDrawGroupPassPixel",
-      "Name": "",
-      "Description": "When generating an automatic drawing group, if more than this number of pixels are visible, a drawing group flag will be set. (-1: Default value. Defined in game.properties Draw.AutoDrawGroup.PassPixelNum)"
+      "Name": "Auto Draw Group Pass Pixels",
+      "Description": "When auto draw groups are generated, the draw group flag is set if more than this many pixels are visible. -1: default value."
     },
     {
       "Field": "autoDrawGroupDisableDepthWrite",
-      "Name": "",
-      "Description": "Set it on the door etc."
+      "Name": "Auto Draw Group: No Occlusion",
+      "Description": "The object does not occlude when auto draw groups are generated. Set on doors and similar objects."
     },
     {
       "Field": "useExpandVolume",
-      "Name": "",
-      "Description": "Use when you want to widen the visibility judgment in automatic drawing groups. Even though the 'visible judgment' is expanded, the occlusion by this model remains the same"
+      "Name": "Auto Draw Group: Use Expanded Box",
+      "Description": "Widens the visibility check of auto draw groups with an expanded bounding box. The object's own occlusion stays the same."
     },
     {
       "Field": "pad_6",
@@ -436,48 +436,48 @@
     },
     {
       "Field": "SpecialEffectId_InsideHit",
-      "Name": "",
-      "Description": "Special effect ID to be applied to the character within the hit. Valid only if the collision detection type is 'No camera, lock, or damage, Only damage, or Only damage, but no bullets.'"
+      "Name": "SpEffect for Characters Inside Hit",
+      "Description": "SpEffect applied to characters inside the object's collision. Only valid when the collision detection type lets no camera, lock-on or damage hit, lets only damage hit, or lets only damage but no bullets hit."
     },
     {
       "Field": "expandVolumeX_plus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the expansion distance in the +X direction and the expansion distance in the -X direction separately."
+      "Name": "Auto Draw Group: Expanded Box +X",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box in the +X direction. +X and -X are set separately."
     },
     {
       "Field": "expandVolumeX_minus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the expansion distance in the +X direction and the expansion distance in the -X direction separately."
+      "Name": "Auto Draw Group: Expanded Box -X",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box in the -X direction. +X and -X are set separately."
     },
     {
       "Field": "expandVolumeY_plus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the upward expansion distance and downward expansion distance separately"
+      "Name": "Auto Draw Group: Expanded Box +Y",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box upwards. Up and down are set separately."
     },
     {
       "Field": "expandVolumeY_minus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the upward expansion distance and downward expansion distance separately"
+      "Name": "Auto Draw Group: Expanded Box -Y",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box downwards. Up and down are set separately."
     },
     {
       "Field": "expandVolumeZ_plus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the expansion distance in the +Z direction and the expansion distance in the -Z direction separately."
+      "Name": "Auto Draw Group: Expanded Box +Z",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box in the +Z direction. +Z and -Z are set separately."
     },
     {
       "Field": "expandVolumeZ_minus",
-      "Name": "",
-      "Description": "In the automatic drawing group, extend the visibility judgment area from the model bounding box. Specify the expansion distance in the +Z direction and the expansion distance in the -Z direction separately."
+      "Name": "Auto Draw Group: Expanded Box -Z",
+      "Description": "Extends the auto draw group visibility area beyond the model bounding box in the -Z direction. +Z and -Z are set separately."
     },
     {
       "Field": "camDitherFadeMinDist",
-      "Name": "",
-      "Description": "Camera dither fade minimum distance. Setting both 'Camera dither fade minimum distance' and 'Camera dither fade maximum distance' to '0.0' disables camera dither fade."
+      "Name": "Camera Dither Fade Min Distance",
+      "Description": "Minimum distance of the camera dither fade. In metres. Setting both the minimum and maximum distance to 0 disables the camera dither fade."
     },
     {
       "Field": "camDitherFadeMaxDist",
-      "Name": "",
-      "Description": "Maximum camera dither fade distance. Setting both 'Camera dither fade minimum distance' and 'Camera dither fade maximum distance' to '0.0' disables camera dither fade."
+      "Name": "Camera Dither Fade Max Distance",
+      "Description": "Maximum distance of the camera dither fade. In metres. Setting both the minimum and maximum distance to 0 disables the camera dither fade."
     },
     {
       "Field": "pad_7",

@@ -2,216 +2,216 @@
   "Param": "AI_ATTACK_PARAM_ST",
   "Type": "AI_ATTACK_PARAM_ST",
   "Name": "AI_ATTACK_PARAM_ST",
-  "Description": "",
+  "Description": "Per-attack AI selection data: distances, angles, selection rates and follow-up attacks for each enemy attack. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "attackTableId",
-      "Name": "",
+      "Name": "Reference ID",
       "Description": ""
     },
     {
       "Field": "attackId",
-      "Name": "",
+      "Name": "Attack ID",
       "Description": ""
     },
     {
       "Field": "successDistance",
-      "Name": "",
+      "Name": "Success Check Distance",
       "Description": ""
     },
     {
       "Field": "turnTimeBeforeAttack",
-      "Name": "",
+      "Name": "Turn Time Before Attack",
       "Description": ""
     },
     {
       "Field": "frontAngleRange",
-      "Name": "",
+      "Name": "Front Check Angle",
       "Description": ""
     },
     {
       "Field": "upAngleThreshold",
-      "Name": "",
+      "Name": "Upward Execution Threshold",
       "Description": ""
     },
     {
       "Field": "downAngleThershold",
-      "Name": "",
+      "Name": "Downward Execution Threshold",
       "Description": ""
     },
     {
       "Field": "isFirstAttack",
-      "Name": "",
+      "Name": "Is Opening Attack",
       "Description": ""
     },
     {
       "Field": "doesSelectOnOutRange",
-      "Name": "",
+      "Name": "Select Outside Optimal Distance",
       "Description": ""
     },
     {
       "Field": "minOptimalDistance",
-      "Name": "",
+      "Name": "Optimal Distance: Min",
       "Description": ""
     },
     {
       "Field": "maxOptimalDistance",
-      "Name": "",
+      "Name": "Optimal Distance: Max",
       "Description": ""
     },
     {
       "Field": "baseDirectionForOptimalAngle1",
-      "Name": "",
+      "Name": "Optimal Angle 1: Base Direction",
       "Description": ""
     },
     {
       "Field": "optimalAttackAngleRange1",
-      "Name": "",
+      "Name": "Optimal Angle 1: Range",
       "Description": ""
     },
     {
       "Field": "baseDirectionForOptimalAngle2",
-      "Name": "",
+      "Name": "Optimal Angle 2: Base Direction",
       "Description": ""
     },
     {
       "Field": "optimalAttackAngleRange2",
-      "Name": "",
+      "Name": "Optimal Angle 2: Range",
       "Description": ""
     },
     {
       "Field": "intervalForExec",
-      "Name": "",
+      "Name": "Execution Interval",
       "Description": ""
     },
     {
       "Field": "selectionTendency",
-      "Name": "",
+      "Name": "Selection Rate",
       "Description": ""
     },
     {
       "Field": "shortRangeTendency",
-      "Name": "",
+      "Name": "Selection Rate: Short Range",
       "Description": ""
     },
     {
       "Field": "middleRangeTendency",
-      "Name": "",
+      "Name": "Selection Rate: Middle Range",
       "Description": ""
     },
     {
       "Field": "farRangeTendency",
-      "Name": "",
+      "Name": "Selection Rate: Far Range",
       "Description": ""
     },
     {
       "Field": "outRangeTendency",
-      "Name": "",
+      "Name": "Selection Rate: Out of Range",
       "Description": ""
     },
     {
       "Field": "deriveAttackId1",
-      "Name": "",
+      "Name": "Follow-up Attack 1",
       "Description": ""
     },
     {
       "Field": "deriveAttackId2",
-      "Name": "",
+      "Name": "Follow-up Attack 2",
       "Description": ""
     },
     {
       "Field": "deriveAttackId3",
-      "Name": "",
+      "Name": "Follow-up Attack 3",
       "Description": ""
     },
     {
       "Field": "deriveAttackId4",
-      "Name": "",
+      "Name": "Follow-up Attack 4",
       "Description": ""
     },
     {
       "Field": "deriveAttackId5",
-      "Name": "",
+      "Name": "Follow-up Attack 5",
       "Description": ""
     },
     {
       "Field": "deriveAttackId6",
-      "Name": "",
+      "Name": "Follow-up Attack 6",
       "Description": ""
     },
     {
       "Field": "deriveAttackId7",
-      "Name": "",
+      "Name": "Follow-up Attack 7",
       "Description": ""
     },
     {
       "Field": "deriveAttackId8",
-      "Name": "",
+      "Name": "Follow-up Attack 8",
       "Description": ""
     },
     {
       "Field": "deriveAttackId9",
-      "Name": "",
+      "Name": "Follow-up Attack 9",
       "Description": ""
     },
     {
       "Field": "deriveAttackId10",
-      "Name": "",
+      "Name": "Follow-up Attack 10",
       "Description": ""
     },
     {
       "Field": "deriveAttackId11",
-      "Name": "",
+      "Name": "Follow-up Attack 11",
       "Description": ""
     },
     {
       "Field": "deriveAttackId12",
-      "Name": "",
+      "Name": "Follow-up Attack 12",
       "Description": ""
     },
     {
       "Field": "deriveAttackId13",
-      "Name": "",
+      "Name": "Follow-up Attack 13",
       "Description": ""
     },
     {
       "Field": "deriveAttackId14",
-      "Name": "",
+      "Name": "Follow-up Attack 14",
       "Description": ""
     },
     {
       "Field": "deriveAttackId15",
-      "Name": "",
+      "Name": "Follow-up Attack 15",
       "Description": ""
     },
     {
       "Field": "deriveAttackId16",
-      "Name": "",
+      "Name": "Follow-up Attack 16",
       "Description": ""
     },
     {
       "Field": "goalLifeMin",
-      "Name": "",
+      "Name": "Goal Lifetime: Min",
       "Description": ""
     },
     {
       "Field": "goalLifeMax",
-      "Name": "",
+      "Name": "Goal Lifetime: Max",
       "Description": ""
     },
     {
       "Field": "doesSelectOnInnerRange",
-      "Name": "",
+      "Name": "Select Within Optimal Distance",
       "Description": ""
     },
     {
       "Field": "enableAttackOnBattleStart",
-      "Name": "",
+      "Name": "Use as First Strike",
       "Description": ""
     },
     {
       "Field": "doesSelectOnTargetDown",
-      "Name": "",
+      "Name": "Select When Target Is Down",
       "Description": ""
     },
     {
@@ -221,22 +221,22 @@
     },
     {
       "Field": "minArriveDistance",
-      "Name": "",
+      "Name": "Arrival Check Distance: Min",
       "Description": ""
     },
     {
       "Field": "maxArriveDistance",
-      "Name": "",
+      "Name": "Arrival Check Distance: Max",
       "Description": ""
     },
     {
       "Field": "comboExecDistance",
-      "Name": "",
+      "Name": "Combo Execution Distance",
       "Description": ""
     },
     {
       "Field": "comboExecRange",
-      "Name": "",
+      "Name": "Combo Execution Angle",
       "Description": ""
     }
   ]

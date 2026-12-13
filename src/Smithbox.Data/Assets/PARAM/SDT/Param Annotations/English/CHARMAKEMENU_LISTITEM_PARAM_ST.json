@@ -2,22 +2,22 @@
   "Param": "CHARMAKEMENU_LISTITEM_PARAM_ST",
   "Type": "CHARMAKEMENU_LISTITEM_PARAM_ST",
   "Name": "CHARMAKEMENU_LISTITEM_PARAM_ST",
-  "Description": null,
+  "Description": "Choices of the character-making menu's lists. Each row is one choice, with the value it sets, its caption text and its icon.",
   "Fields": [
     {
       "Field": "Value",
-      "Name": "",
-      "Description": ""
+      "Name": "Value",
+      "Description": "Value set when this choice is picked."
     },
     {
       "Field": "CaptionID",
       "Name": "Caption ID",
-      "Description": ""
+      "Description": "Menu text ID of the choice's caption."
     },
     {
       "Field": "IconID",
       "Name": "Icon ID",
-      "Description": ""
+      "Description": "Icon ID of the choice."
     },
     {
       "Field": "reserved",

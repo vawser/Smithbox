@@ -497,12 +497,20 @@
       <Maximum>100</Maximum>
       <SortID>63</SortID>
     </Field>
-    <Field Def="s16 Reserved50">
-      <DisplayName>予約</DisplayName>
+    <Field Def="u8 rematchAttackPower">
+      <DisplayName>rematchAttackPower</DisplayName>
       <EditFlags>None</EditFlags>
       <Minimum>0</Minimum>
-      <Maximum>0</Maximum>
-      <Increment>0</Increment>
+      <Maximum>255</Maximum>
+      <Increment>1</Increment>
+      <SortID>64</SortID>
+    </Field>
+    <Field Def="u8 rematchAttackPowerAlt">
+      <DisplayName>rematchAttackPowerAlt</DisplayName>
+      <EditFlags>None</EditFlags>
+      <Minimum>0</Minimum>
+      <Maximum>255</Maximum>
+      <Increment>1</Increment>
       <SortID>64</SortID>
     </Field>
     <Field Def="s32 Reserved51">

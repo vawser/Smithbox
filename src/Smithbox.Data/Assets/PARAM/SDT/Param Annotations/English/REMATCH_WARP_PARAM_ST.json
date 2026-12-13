@@ -5,179 +5,194 @@
   "Description": "Refelctions and Gauntlets of Strength",
   "Fields": [
     {
-      "Field": "EvdFileOffset",
-      "Name": "",
-      "Description": "Offset from the default EMEVD file"
+      "Field": "bossChrId",
+      "Name": "Boss Character ID",
+      "Description": "Character ID of the boss this row lets you fight again (5080 = c5080, Gyoubu Oniwa)."
     },
     {
       "Field": "MapFile",
-      "Name": "",
+      "Name": "Map ID",
       "Description": "Map Id the boss is located in"
     },
     {
       "Field": "WarpPointId",
-      "Name": "",
+      "Name": "Warp Region ID",
       "Description": "Region to teleport the player to"
     },
     {
       "Field": "EnemyNameAndImage",
-      "Name": "",
+      "Name": "Boss Name and Image",
       "Description": "Visual and Text display for the boss in the menu"
     },
     {
-      "Field": "LocalPlayerWeaponStruct1",
-      "Name": "",
-      "Description": ""
+      "Field": "memoryGoodsId",
+      "Name": "Memory Item",
+      "Description": "Goods ID of this boss's Memory item (Memory: <boss>)."
     },
     {
-      "Field": "LocalPlayerWeaponStruct2",
-      "Name": "",
-      "Description": ""
+      "Field": "remnantGoodsId",
+      "Name": "Remnant Item",
+      "Description": "Goods ID of this boss's Remnant item (Remnant: <boss>)."
     },
     {
-      "Field": "LocalPlayerWeaponStruct3",
-      "Name": "",
-      "Description": ""
+      "Field": "groupMember0",
+      "Name": "Group [0] Member",
+      "Description": "Marks this rematch as part of group 0. The menu checks whether the player holds the Memory or Remnant of every rematch in a group."
     },
     {
-      "Field": "LocalPlayerWeaponStruct4",
-      "Name": "",
-      "Description": ""
+      "Field": "groupMember1",
+      "Name": "Group [1] Member",
+      "Description": "Marks this rematch as part of group 1. The menu checks whether the player holds the Memory or Remnant of every rematch in a group."
     },
     {
-      "Field": "LocalPlayerWeaponStruct5",
-      "Name": "",
-      "Description": ""
+      "Field": "groupMember2",
+      "Name": "Group [2] Member",
+      "Description": "Marks this rematch as part of group 2. The menu checks whether the player holds the Memory or Remnant of every rematch in a group."
     },
     {
-      "Field": "LocalPlayerWeaponStruct6",
-      "Name": "",
-      "Description": ""
+      "Field": "groupMember3",
+      "Name": "Group [3] Member",
+      "Description": "Marks this rematch as part of group 3. The menu checks whether the player holds the Memory or Remnant of every rematch in a group."
     },
     {
-      "Field": "Unk01",
-      "Name": "",
-      "Description": ""
+      "Field": "displayEventFlagId",
+      "Name": "Menu Display Event Flag",
+      "Description": "The rematch appears in the Reflection of Strength menu once this event flag is set."
     },
     {
-      "Field": "Unk02",
-      "Name": "",
-      "Description": ""
+      "Field": "sortKey0",
+      "Name": "Sort Key [0]",
+      "Description": "Sort value for sort mode 0 of the Reflection of Strength menu: rematches are ordered by this value."
     },
     {
-      "Field": "Unk03",
-      "Name": "",
-      "Description": ""
+      "Field": "sortKey1",
+      "Name": "Sort Key [1]",
+      "Description": "Sort value for sort mode 1 of the Reflection of Strength menu: rematches are ordered by this value."
+    },
+    {
+      "Field": "sortKey2",
+      "Name": "Sort Key [2]",
+      "Description": "Sort value for sort mode 2 of the Reflection of Strength menu: rematches are ordered by this value."
+    },
+    {
+      "Field": "sortKey3",
+      "Name": "Sort Key [3]",
+      "Description": "Sort value for sort mode 3 of the Reflection of Strength menu: rematches are ordered by this value."
+    },
+    {
+      "Field": "unlockGoodsId",
+      "Name": "Unlock Item",
+      "Description": "Goods ID of the hidden key item that unlocks this rematch. Only the three Inner boss rows set it (Boss Rematch: Unlock Inner Genichiro, Inner Father, Inner Isshin). 0: no item needed."
     },
     {
       "Field": "EventFlagId1",
-      "Name": "",
+      "Name": "Event Flag ID 1",
       "Description": "Temporarily changes the event flag state for the duration of the fight"
     },
     {
       "Field": "EventFlagId2",
-      "Name": "",
+      "Name": "Event Flag ID 2",
       "Description": "Temporarily changes the event flag state for the duration of the fight"
     },
     {
       "Field": "EventFlagId3",
-      "Name": "",
+      "Name": "Event Flag ID 3",
       "Description": "Temporarily changes the event flag state for the duration of the fight"
     },
     {
       "Field": "EventFlagId4",
-      "Name": "",
+      "Name": "Event Flag ID 4",
       "Description": "Temporarily changes the event flag state for the duration of the fight"
     },
     {
       "Field": "EventFlagId5",
-      "Name": "",
+      "Name": "Event Flag ID 5",
       "Description": "Temporarily changes the event flag state for the duration of the fight"
     },
     {
       "Field": "EventFlagId6",
-      "Name": "",
+      "Name": "Event Flag ID 6",
       "Description": "Temporarily changes the event flag state for the duration of the fight"
     },
     {
       "Field": "EventFlagId7",
-      "Name": "",
+      "Name": "Event Flag ID 7",
       "Description": "Temporarily changes the event flag state for the duration of the fight"
     },
     {
       "Field": "EventFlagId8",
-      "Name": "",
+      "Name": "Event Flag ID 8",
       "Description": "Temporarily changes the event flag state for the duration of the fight"
     },
     {
       "Field": "EventFlagId9",
-      "Name": "",
+      "Name": "Event Flag ID 9",
       "Description": "Temporarily changes the event flag state for the duration of the fight"
     },
     {
       "Field": "EventFlagId10",
-      "Name": "",
+      "Name": "Event Flag ID 10",
       "Description": "Temporarily changes the event flag state for the duration of the fight"
     },
     {
       "Field": "EventFlagManByte1",
-      "Name": "",
+      "Name": "Event Flag 1 State",
       "Description": "Determines whether EventFlagId1 is on or off"
     },
     {
       "Field": "EventFlagManByte2",
-      "Name": "",
+      "Name": "Event Flag 2 State",
       "Description": "Determines whether EventFlagId2 is on or off"
     },
     {
       "Field": "EventFlagManByte3",
-      "Name": "",
+      "Name": "Event Flag 3 State",
       "Description": "Determines whether EventFlagId3 is on or off"
     },
     {
       "Field": "EventFlagManByte4",
-      "Name": "",
+      "Name": "Event Flag 4 State",
       "Description": "Determines whether EventFlagId4 is on or off"
     },
     {
       "Field": "EventFlagManByte5",
-      "Name": "",
+      "Name": "Event Flag 5 State",
       "Description": "Determines whether EventFlagId5 is on or off"
     },
     {
       "Field": "EventFlagManByte6",
-      "Name": "",
+      "Name": "Event Flag 6 State",
       "Description": "Determines whether EventFlagId6 is on or off"
     },
     {
       "Field": "EventFlagManByte7",
-      "Name": "",
+      "Name": "Event Flag 7 State",
       "Description": "Determines whether EventFlagId7 is on or off"
     },
     {
       "Field": "EventFlagManByte8",
-      "Name": "",
+      "Name": "Event Flag 8 State",
       "Description": "Determines whether EventFlagId8 is on or off"
     },
     {
       "Field": "EventFlagManByte9",
-      "Name": "",
+      "Name": "Event Flag 9 State",
       "Description": "Determines whether EventFlagId9 is on or off"
     },
     {
       "Field": "EventFlagManByte10",
-      "Name": "",
+      "Name": "Event Flag 10 State",
       "Description": "Determines whether EventFlagId10 is on or off"
     },
     {
-      "Field": "WeaponStructFlag1",
-      "Name": "",
-      "Description": ""
+      "Field": "isMemoryCheckTarget",
+      "Name": "Memory Check Target",
+      "Description": "When on, holding this rematch's Memory or Remnant also counts toward the menu's group check. Set on the two Isshin rows."
     },
     {
-      "Field": "WeaponStructFlag2",
-      "Name": "",
-      "Description": ""
+      "Field": "lendMortalBlade",
+      "Name": "Lend Mortal Blade",
+      "Description": "When on, a player who does not hold the Mortal Blade is lent it for this rematch, and Wolf's outfit switches to the version carrying it. The outfit switches back on return."
     },
     {
       "Field": "pad",

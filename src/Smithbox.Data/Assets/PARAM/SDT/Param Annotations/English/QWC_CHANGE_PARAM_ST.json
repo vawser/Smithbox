@@ -2,7 +2,7 @@
   "Param": "QWC_CHANGE_PARAM_ST",
   "Type": "QWC_CHANGE_PARAM_ST",
   "Name": "QWC_CHANGE_PARAM_ST",
-  "Description": "",
+  "Description": "World tendency (QWC) change values for the player and the area. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "pcAttrB",

@@ -2,22 +2,22 @@
   "Param": "WET_ASPECT_PARAM_ST",
   "Type": "WET_ASPECT_PARAM_ST",
   "Name": "WET_ASPECT_PARAM_ST",
-  "Description": null,
+  "Description": "Wet look of a character: the diffuse colour, reflectance colour and shininess applied to its materials while it is wet.",
   "Fields": [
     {
       "Field": "diffColorR",
-      "Name": "",
-      "Description": ""
+      "Name": "Diffuse Color: R",
+      "Description": "Red component of the wet diffuse colour."
     },
     {
       "Field": "diffColorG",
-      "Name": "",
-      "Description": ""
+      "Name": "Diffuse Color: G",
+      "Description": "Green component of the wet diffuse colour."
     },
     {
       "Field": "diffColorB",
-      "Name": "",
-      "Description": ""
+      "Name": "Diffuse Color: B",
+      "Description": "Blue component of the wet diffuse colour."
     },
     {
       "Field": "reserve_0",
@@ -26,23 +26,23 @@
     },
     {
       "Field": "diffColorA",
-      "Name": "",
-      "Description": ""
+      "Name": "Diffuse Color: A",
+      "Description": "Alpha of the wet diffuse colour."
     },
     {
       "Field": "refColorR",
-      "Name": "",
-      "Description": ""
+      "Name": "Reflectance Color: R",
+      "Description": "Red component of the wet reflectance colour."
     },
     {
       "Field": "refColorG",
-      "Name": "",
-      "Description": ""
+      "Name": "Reflectance Color: G",
+      "Description": "Green component of the wet reflectance colour."
     },
     {
       "Field": "refColorB",
-      "Name": "",
-      "Description": ""
+      "Name": "Reflectance Color: B",
+      "Description": "Blue component of the wet reflectance colour."
     },
     {
       "Field": "reserve_1",
@@ -51,8 +51,8 @@
     },
     {
       "Field": "refColorA",
-      "Name": "",
-      "Description": ""
+      "Name": "Reflectance Color: A",
+      "Description": "Alpha of the wet reflectance colour."
     },
     {
       "Field": "shininessRate",

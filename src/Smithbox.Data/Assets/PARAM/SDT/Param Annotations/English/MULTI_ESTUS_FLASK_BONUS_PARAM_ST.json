@@ -2,7 +2,7 @@
   "Param": "MULTI_ESTUS_FLASK_BONUS_PARAM_ST",
   "Type": "MULTI_ESTUS_FLASK_BONUS_PARAM_ST",
   "Name": "MULTI_ESTUS_FLASK_BONUS_PARAM_ST",
-  "Description": null,
+  "Description": "Healing Gourd charges restored when another player in an online session is defeated. The row is picked by the receiving player's role and the column by the defeated player's role. Sekiro has no online play, so this param likely has no effect.",
   "Fields": [
     {
       "Field": "host",
@@ -41,17 +41,17 @@
     },
     {
       "Field": "BlackGhost_None_Invade",
-      "Name": "Flask Recovery - Black Phantom - None - Invasion",
+      "Name": "Flask Recovery - Invader - None",
       "Description": "Flask charges restored when the defeated player is an invader who invaded."
     },
     {
       "Field": "BlackGhost_Umbasa_Invade",
-      "Name": "Flask Recovery - Black Phantom - Gold - Invasion",
+      "Name": "Flask Recovery - Invader - Gold",
       "Description": "Flask charges restored when the defeated player is a gold (Umbasa join type) invader who invaded."
     },
     {
       "Field": "BlackGhost_Berserker_Invade",
-      "Name": "Flask Recovery - Black Phantom - Berserker - Invasion",
+      "Name": "Flask Recovery - Invader - Berserker",
       "Description": "Flask charges restored when the defeated player is a Berserker join type invader who invaded."
     },
     {

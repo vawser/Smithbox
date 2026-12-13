@@ -2,7 +2,7 @@
   "Param": "MENU_VALUE_TABLE_SPEC",
   "Type": "MENU_VALUE_TABLE_SPEC",
   "Name": "MENU_VALUE_TABLE_SPEC",
-  "Description": null,
+  "Description": "Value-to-text tables for menus: each row compares a value and gives the text shown when the comparison matches.",
   "Fields": [
     {
       "Field": "value",

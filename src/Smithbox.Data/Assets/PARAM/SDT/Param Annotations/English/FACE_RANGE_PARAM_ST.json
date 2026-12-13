@@ -2,7 +2,7 @@
   "Param": "FACE_RANGE_PARAM_ST",
   "Type": "FACE_RANGE_PARAM_ST",
   "Name": "FACE_RANGE_PARAM_ST",
-  "Description": null,
+  "Description": "Value ranges for FaceParam's bytes. Row 1 gives the value at byte 0 and row 2 the value at byte 255; bytes in between are interpolated linearly.",
   "Fields": [
     {
       "Field": "facePartsId",
@@ -641,8 +641,8 @@
     },
     {
       "Field": "faceTexData17",
-      "Name": "Face Texture - Eyebrows Underneath Inner Lightness Fix Light/Dark",
-      "Description": "Range of texture control 17 (\"Eyebrows - Underneath Inner Lightness Fix Light / Dark\"). The game doesn't apply that control, so this has no effect."
+      "Name": "Face Texture - Inner Under-Brow Light/Dark",
+      "Description": "Range of texture control 17 (\"Eyebrows - Underneath Inner Lightness Fix Light / Dark\")."
     },
     {
       "Field": "faceTexData18",

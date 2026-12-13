@@ -2,7 +2,7 @@
   "Param": "GRASS_LOD_RANGE_PARAM_ST",
   "Type": "GRASS_LOD_RANGE_PARAM_ST",
   "Name": "GRASS_LOD_RANGE_PARAM_ST",
-  "Description": null,
+  "Description": "Distances of the three grass LOD levels, picked by GrassTypeParam's LOD range ID. Each level runs out to its Distance and then fades over its Play distance, plus the distance up to which the grass casts shadows. Distances are in metres.",
   "Fields": [
     {
       "Field": "LOD0_range",
@@ -36,8 +36,8 @@
     },
     {
       "Field": "shadow_range",
-      "Name": "",
-      "Description": ""
+      "Name": "Shadow Draw Distance",
+      "Description": "Distance up to which shadows are drawn for this grass. In metres."
     }
   ]
 }

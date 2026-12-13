@@ -6,47 +6,47 @@
   "Fields": [
     {
       "Field": "actionDistanceNear",
-      "Name": "",
+      "Name": "Grapple Distance: Minimum",
       "Description": "Minimum distance for wire action"
     },
     {
       "Field": "actionDistanceFar",
-      "Name": "",
+      "Name": "Grapple Distance: Maximum",
       "Description": "Maximum distance for wire action"
     },
     {
       "Field": "findDistanceFar",
-      "Name": "",
-      "Description": "Wire action is not possible, but the distance where the point can be seen"
+      "Name": "Visible Distance",
+      "Description": "Distance at which a grapple point is shown but cannot yet be grappled."
     },
     {
       "Field": "filteringDistanceHeightUpper",
-      "Name": "",
+      "Name": "View Filter Height: Upper",
       "Description": "Upper height when filtering by rectangle"
     },
     {
       "Field": "filteringDistanceHeightLower",
-      "Name": "",
+      "Name": "View Filter Height: Lower",
       "Description": "Bottom height when filtering by rectangle"
     },
     {
       "Field": "filteringDistanceWidth",
-      "Name": "",
+      "Name": "View Filter Width",
       "Description": "Width when filtering by rectangle"
     },
     {
       "Field": "softlockDistanceHeightUpper",
-      "Name": "",
+      "Name": "Soft Lock Range Height: Upper",
       "Description": "Height of the screen range that soft locks the target once captured (top)"
     },
     {
       "Field": "softlockDistanceHeightLower",
-      "Name": "",
+      "Name": "Soft Lock Range Height: Lower",
       "Description": "Height of the screen range that soft locks the target once captured (bottom)"
     },
     {
       "Field": "softlockDistanceWidth",
-      "Name": "",
+      "Name": "Soft Lock Range Width",
       "Description": "Width of the screen range that soft locks the target once captured"
     },
     {

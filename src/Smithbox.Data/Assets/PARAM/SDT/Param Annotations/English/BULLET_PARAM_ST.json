@@ -57,7 +57,7 @@
     {
       "Field": "initVellocity",
       "Name": "Initial Velocity",
-      "Description": "Base Velocity"
+      "Description": "Starting speed of the bullet. In metres per second."
     },
     {
       "Field": "accelInRange",
@@ -87,7 +87,7 @@
     {
       "Field": "homingBeginDist",
       "Name": "Homing Start Distance",
-      "Description": "How many meters ahead do you want to start homing?"
+      "Description": "Distance the bullet travels before homing starts. In metres."
     },
     {
       "Field": "hitRadius",
@@ -232,7 +232,7 @@
     {
       "Field": "isPenetrate",
       "Name": "Can Penetrate",
-      "Description": "Can the bullet travel through characters and objects?"
+      "Description": "ON: the bullet is not removed when it hits the player, an NPC or an object, and lasts until its duration ends."
     },
     {
       "Field": "prevVelocityDirRate",
@@ -256,13 +256,13 @@
     },
     {
       "Field": "Material_AttackMaterial_forSfx",
-      "Name": "",
-      "Description": ""
+      "Name": "Attack Material (Particle Effect)",
+      "Description": "Attack material used to choose the hit particle effect."
     },
     {
       "Field": "Material_Size",
       "Name": "Material Size",
-      "Description": "'Size' of attack."
+      "Description": "Attack size used for the hit particle effect and sound. Reserved; default 0."
     },
     {
       "Field": "launchConditionType",
@@ -292,12 +292,12 @@
     {
       "Field": "isPenetrateMap",
       "Name": "Is Penetrate Map",
-      "Description": "Can the bullet travel through the map?"
+      "Description": "ON: the bullet passes through the map."
     },
     {
       "Field": "isHitBothTeam",
       "Name": "Is Hit Both Teams",
-      "Description": "Will it hit both enemies and allies? (Does not hit wandering ghosts)"
+      "Description": "ON: the bullet hits both enemies and allies."
     },
     {
       "Field": "isUseSharedHitList",
@@ -307,17 +307,17 @@
     {
       "Field": "isUseMultiDmyPolyIfPlace",
       "Name": "Use Multiple Dummy Polys for Placement",
-      "Description": "Do you use the same Damipoly ID more than once when placing bullets?"
+      "Description": "ON: the same dummy poly ID is used more than once when placing bullets."
     },
     {
       "Field": "isSendShootInterrupt",
-      "Name": "",
-      "Description": "Whether to send an interrupt notification to AI (INTERUPT_FLAG_Shoot)"
+      "Name": "Send Shoot Interrupt to AI",
+      "Description": "ON: notifies AI of the shot with a shoot interrupt (INTERUPT_FLAG_Shoot)."
     },
     {
       "Field": "isHowitzer",
       "Name": "Apply Curvature Correction",
-      "Description": "Apply curvature correction"
+      "Description": "ON: applies the curved-trajectory (lobbed shot) correction when aiming."
     },
     {
       "Field": "isHitForceMagic",
@@ -366,7 +366,7 @@
     },
     {
       "Field": "darkDamageDamp",
-      "Name": "Damage Falloff %: Holy",
+      "Name": "Damage Falloff %: Dark",
       "Description": "Reduces dark damage of the bullet when the bullet travels past the attenuation distance"
     },
     {
@@ -431,8 +431,8 @@
     },
     {
       "Field": "guardRangeType",
-      "Name": "",
-      "Description": "When guarding a bullet, where to take the guard success judgment position"
+      "Name": "Guard Check Position",
+      "Description": "When the bullet is guarded, which position the guard success check is made against."
     },
     {
       "Field": "isInheritSpeedToChild",
@@ -461,8 +461,8 @@
     },
     {
       "Field": "isUseParentAngForlockShootLimitAng",
-      "Name": "",
-      "Description": ""
+      "Name": "Use Parent Bullet Direction for Limit Angle",
+      "Description": "ON: the limit angle for turning toward the lock-on direction is measured from the parent bullet's direction."
     },
     {
       "Field": "isNonDependenceMagicForFunnleNum",
@@ -481,8 +481,8 @@
     },
     {
       "Field": "generateObjId",
-      "Name": "",
-      "Description": "Creates the specified object when the bullet is shot"
+      "Name": "Spawned Object ID",
+      "Description": "Object created by the bullet, given as an object ID made of the area number and the object number. When it is created is set by Object Spawn Timing. -1: none."
     },
     {
       "Field": "lifeRandomRange",
@@ -491,13 +491,13 @@
     },
     {
       "Field": "Material_AttackMaterial_forSe",
-      "Name": "",
-      "Description": ""
+      "Name": "Attack Material (Sound)",
+      "Description": "Attack material used to choose the hit sound."
     },
     {
       "Field": "staminaPhysicsAttribute",
-      "Name": "",
-      "Description": "Posture damage type"
+      "Name": "Posture Damage Attribute",
+      "Description": "Which of the defender's posture damage rates applies. For example, Slash uses the defender's slash posture damage rate."
     },
     {
       "Field": "attachEffectType",
@@ -506,8 +506,8 @@
     },
     {
       "Field": "objGenerateTiming",
-      "Name": "",
-      "Description": ""
+      "Name": "Object Spawn Timing",
+      "Description": "When the object set in Spawned Object ID is created."
     },
     {
       "Field": "sfxId_ForceErase",
@@ -531,13 +531,13 @@
     },
     {
       "Field": "shootYOffsetRange",
-      "Name": "",
-      "Description": ""
+      "Name": "Launch Height Offset",
+      "Description": "Offsets the launch height. In metres. Only works when Emitter Source Type is the vertical offset from the dummy poly."
     },
     {
       "Field": "generationMaxDistWhenOwner",
-      "Name": "",
-      "Description": "If the bullet's spawn point is more than this distance away from the owner's position, it will not be fired"
+      "Name": "Max Spawn Distance from Owner",
+      "Description": "The bullet is not fired if its spawn point is this far or farther from the owner. In metres. 0: no limit."
     },
     {
       "Field": "elevationMinAngle",
@@ -576,13 +576,13 @@
     },
     {
       "Field": "EmittePosType",
-      "Name": "",
-      "Description": ""
+      "Name": "Emitter Source Type",
+      "Description": "Where the bullet is created. Normally the shooter's dummy poly."
     },
     {
       "Field": "disappearDistanceToTarget",
-      "Name": "",
-      "Description": "When the bullet approaches the specified value (m) from the guidance target, the bullet disappears"
+      "Name": "Vanish Distance to Target",
+      "Description": "The bullet is removed once it gets this close to its homing target. In metres. 0: disabled."
     },
     {
       "Field": "pad6",

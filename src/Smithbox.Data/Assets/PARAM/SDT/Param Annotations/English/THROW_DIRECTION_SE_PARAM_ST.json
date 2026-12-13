@@ -2,457 +2,457 @@
   "Param": "THROW_DIRECTION_SE_PARAM_ST",
   "Type": "THROW_DIRECTION_SE_PARAM_ST",
   "Name": "THROW_DIRECTION_SE_PARAM_ST",
-  "Description": null,
+  "Description": "Sound effects for throw presentation: up to 90 sound effect IDs per row, one per slot.",
   "Fields": [
     {
       "Field": "seId_00",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [00]",
+      "Description": "ID of the sound effect to use in slot 00."
     },
     {
       "Field": "seId_01",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [01]",
+      "Description": "ID of the sound effect to use in slot 01."
     },
     {
       "Field": "seId_02",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [02]",
+      "Description": "ID of the sound effect to use in slot 02."
     },
     {
       "Field": "seId_03",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [03]",
+      "Description": "ID of the sound effect to use in slot 03."
     },
     {
       "Field": "seId_04",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [04]",
+      "Description": "ID of the sound effect to use in slot 04."
     },
     {
       "Field": "seId_05",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [05]",
+      "Description": "ID of the sound effect to use in slot 05."
     },
     {
       "Field": "seId_06",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [06]",
+      "Description": "ID of the sound effect to use in slot 06."
     },
     {
       "Field": "seId_07",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [07]",
+      "Description": "ID of the sound effect to use in slot 07."
     },
     {
       "Field": "seId_08",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [08]",
+      "Description": "ID of the sound effect to use in slot 08."
     },
     {
       "Field": "seId_09",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [09]",
+      "Description": "ID of the sound effect to use in slot 09."
     },
     {
       "Field": "seId_10",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [10]",
+      "Description": "ID of the sound effect to use in slot 10."
     },
     {
       "Field": "seId_11",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [11]",
+      "Description": "ID of the sound effect to use in slot 11."
     },
     {
       "Field": "seId_12",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [12]",
+      "Description": "ID of the sound effect to use in slot 12."
     },
     {
       "Field": "seId_13",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [13]",
+      "Description": "ID of the sound effect to use in slot 13."
     },
     {
       "Field": "seId_14",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [14]",
+      "Description": "ID of the sound effect to use in slot 14."
     },
     {
       "Field": "seId_15",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [15]",
+      "Description": "ID of the sound effect to use in slot 15."
     },
     {
       "Field": "seId_16",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [16]",
+      "Description": "ID of the sound effect to use in slot 16."
     },
     {
       "Field": "seId_17",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [17]",
+      "Description": "ID of the sound effect to use in slot 17."
     },
     {
       "Field": "seId_18",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [18]",
+      "Description": "ID of the sound effect to use in slot 18."
     },
     {
       "Field": "seId_19",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [19]",
+      "Description": "ID of the sound effect to use in slot 19."
     },
     {
       "Field": "seId_20",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [20]",
+      "Description": "ID of the sound effect to use in slot 20."
     },
     {
       "Field": "seId_21",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [21]",
+      "Description": "ID of the sound effect to use in slot 21."
     },
     {
       "Field": "seId_22",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [22]",
+      "Description": "ID of the sound effect to use in slot 22."
     },
     {
       "Field": "seId_23",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [23]",
+      "Description": "ID of the sound effect to use in slot 23."
     },
     {
       "Field": "seId_24",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [24]",
+      "Description": "ID of the sound effect to use in slot 24."
     },
     {
       "Field": "seId_25",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [25]",
+      "Description": "ID of the sound effect to use in slot 25."
     },
     {
       "Field": "seId_26",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [26]",
+      "Description": "ID of the sound effect to use in slot 26."
     },
     {
       "Field": "seId_27",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [27]",
+      "Description": "ID of the sound effect to use in slot 27."
     },
     {
       "Field": "seId_28",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [28]",
+      "Description": "ID of the sound effect to use in slot 28."
     },
     {
       "Field": "seId_29",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [29]",
+      "Description": "ID of the sound effect to use in slot 29."
     },
     {
       "Field": "seId_30",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [30]",
+      "Description": "ID of the sound effect to use in slot 30."
     },
     {
       "Field": "seId_31",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [31]",
+      "Description": "ID of the sound effect to use in slot 31."
     },
     {
       "Field": "seId_32",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [32]",
+      "Description": "ID of the sound effect to use in slot 32."
     },
     {
       "Field": "seId_33",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [33]",
+      "Description": "ID of the sound effect to use in slot 33."
     },
     {
       "Field": "seId_34",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [34]",
+      "Description": "ID of the sound effect to use in slot 34."
     },
     {
       "Field": "seId_35",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [35]",
+      "Description": "ID of the sound effect to use in slot 35."
     },
     {
       "Field": "seId_36",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [36]",
+      "Description": "ID of the sound effect to use in slot 36."
     },
     {
       "Field": "seId_37",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [37]",
+      "Description": "ID of the sound effect to use in slot 37."
     },
     {
       "Field": "seId_38",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [38]",
+      "Description": "ID of the sound effect to use in slot 38."
     },
     {
       "Field": "seId_39",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [39]",
+      "Description": "ID of the sound effect to use in slot 39."
     },
     {
       "Field": "seId_40",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [40]",
+      "Description": "ID of the sound effect to use in slot 40."
     },
     {
       "Field": "seId_41",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [41]",
+      "Description": "ID of the sound effect to use in slot 41."
     },
     {
       "Field": "seId_42",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [42]",
+      "Description": "ID of the sound effect to use in slot 42."
     },
     {
       "Field": "seId_43",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [43]",
+      "Description": "ID of the sound effect to use in slot 43."
     },
     {
       "Field": "seId_44",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [44]",
+      "Description": "ID of the sound effect to use in slot 44."
     },
     {
       "Field": "seId_45",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [45]",
+      "Description": "ID of the sound effect to use in slot 45."
     },
     {
       "Field": "seId_46",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [46]",
+      "Description": "ID of the sound effect to use in slot 46."
     },
     {
       "Field": "seId_47",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [47]",
+      "Description": "ID of the sound effect to use in slot 47."
     },
     {
       "Field": "seId_48",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [48]",
+      "Description": "ID of the sound effect to use in slot 48."
     },
     {
       "Field": "seId_49",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [49]",
+      "Description": "ID of the sound effect to use in slot 49."
     },
     {
       "Field": "seId_50",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [50]",
+      "Description": "ID of the sound effect to use in slot 50."
     },
     {
       "Field": "seId_51",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [51]",
+      "Description": "ID of the sound effect to use in slot 51."
     },
     {
       "Field": "seId_52",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [52]",
+      "Description": "ID of the sound effect to use in slot 52."
     },
     {
       "Field": "seId_53",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [53]",
+      "Description": "ID of the sound effect to use in slot 53."
     },
     {
       "Field": "seId_54",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [54]",
+      "Description": "ID of the sound effect to use in slot 54."
     },
     {
       "Field": "seId_55",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [55]",
+      "Description": "ID of the sound effect to use in slot 55."
     },
     {
       "Field": "seId_56",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [56]",
+      "Description": "ID of the sound effect to use in slot 56."
     },
     {
       "Field": "seId_57",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [57]",
+      "Description": "ID of the sound effect to use in slot 57."
     },
     {
       "Field": "seId_58",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [58]",
+      "Description": "ID of the sound effect to use in slot 58."
     },
     {
       "Field": "seId_59",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [59]",
+      "Description": "ID of the sound effect to use in slot 59."
     },
     {
       "Field": "seId_60",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [60]",
+      "Description": "ID of the sound effect to use in slot 60."
     },
     {
       "Field": "seId_61",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [61]",
+      "Description": "ID of the sound effect to use in slot 61."
     },
     {
       "Field": "seId_62",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [62]",
+      "Description": "ID of the sound effect to use in slot 62."
     },
     {
       "Field": "seId_63",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [63]",
+      "Description": "ID of the sound effect to use in slot 63."
     },
     {
       "Field": "seId_64",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [64]",
+      "Description": "ID of the sound effect to use in slot 64."
     },
     {
       "Field": "seId_65",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [65]",
+      "Description": "ID of the sound effect to use in slot 65."
     },
     {
       "Field": "seId_66",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [66]",
+      "Description": "ID of the sound effect to use in slot 66."
     },
     {
       "Field": "seId_67",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [67]",
+      "Description": "ID of the sound effect to use in slot 67."
     },
     {
       "Field": "seId_68",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [68]",
+      "Description": "ID of the sound effect to use in slot 68."
     },
     {
       "Field": "seId_69",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [69]",
+      "Description": "ID of the sound effect to use in slot 69."
     },
     {
       "Field": "seId_70",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [70]",
+      "Description": "ID of the sound effect to use in slot 70."
     },
     {
       "Field": "seId_71",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [71]",
+      "Description": "ID of the sound effect to use in slot 71."
     },
     {
       "Field": "seId_72",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [72]",
+      "Description": "ID of the sound effect to use in slot 72."
     },
     {
       "Field": "seId_73",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [73]",
+      "Description": "ID of the sound effect to use in slot 73."
     },
     {
       "Field": "seId_74",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [74]",
+      "Description": "ID of the sound effect to use in slot 74."
     },
     {
       "Field": "seId_75",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [75]",
+      "Description": "ID of the sound effect to use in slot 75."
     },
     {
       "Field": "seId_76",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [76]",
+      "Description": "ID of the sound effect to use in slot 76."
     },
     {
       "Field": "seId_77",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [77]",
+      "Description": "ID of the sound effect to use in slot 77."
     },
     {
       "Field": "seId_78",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [78]",
+      "Description": "ID of the sound effect to use in slot 78."
     },
     {
       "Field": "seId_79",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [79]",
+      "Description": "ID of the sound effect to use in slot 79."
     },
     {
       "Field": "seId_80",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [80]",
+      "Description": "ID of the sound effect to use in slot 80."
     },
     {
       "Field": "seId_81",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [81]",
+      "Description": "ID of the sound effect to use in slot 81."
     },
     {
       "Field": "seId_82",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [82]",
+      "Description": "ID of the sound effect to use in slot 82."
     },
     {
       "Field": "seId_83",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [83]",
+      "Description": "ID of the sound effect to use in slot 83."
     },
     {
       "Field": "seId_84",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [84]",
+      "Description": "ID of the sound effect to use in slot 84."
     },
     {
       "Field": "seId_85",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [85]",
+      "Description": "ID of the sound effect to use in slot 85."
     },
     {
       "Field": "seId_86",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [86]",
+      "Description": "ID of the sound effect to use in slot 86."
     },
     {
       "Field": "seId_87",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [87]",
+      "Description": "ID of the sound effect to use in slot 87."
     },
     {
       "Field": "seId_88",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [88]",
+      "Description": "ID of the sound effect to use in slot 88."
     },
     {
       "Field": "seId_89",
-      "Name": "",
-      "Description": ""
+      "Name": "Sound Effect ID [89]",
+      "Description": "ID of the sound effect to use in slot 89."
     }
   ]
 }

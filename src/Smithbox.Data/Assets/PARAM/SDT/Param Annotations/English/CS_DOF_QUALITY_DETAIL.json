@@ -2,7 +2,7 @@
   "Param": "CS_DOF_QUALITY_DETAIL",
   "Type": "CS_DOF_QUALITY_DETAIL",
   "Name": "CS_DOF_QUALITY_DETAIL",
-  "Description": "",
+  "Description": "Depth of field settings for each level of the Depth of Field graphics option, one row per level.",
   "Fields": [
     {
       "Field": "enabled",

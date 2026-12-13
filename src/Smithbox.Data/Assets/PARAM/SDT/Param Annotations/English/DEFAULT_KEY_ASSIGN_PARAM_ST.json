@@ -2,12 +2,12 @@
   "Param": "DEFAULT_KEY_ASSIGN_PARAM_ST",
   "Type": "DEFAULT_KEY_ASSIGN_PARAM_ST",
   "Name": "DEFAULT_KEY_ASSIGN_PARAM_ST",
-  "Description": null,
+  "Description": "Default keyboard and mouse bindings for the PC version. Each row assigns a physical key and mouse button to one game action.",
   "Fields": [
     {
       "Field": "gameAction",
-      "Name": "",
-      "Description": ""
+      "Name": "Game Action",
+      "Description": "The game action this row binds."
     },
     {
       "Field": "padKeyId",
@@ -16,23 +16,23 @@
     },
     {
       "Field": "keyboardKeyId",
-      "Name": "",
-      "Description": ""
+      "Name": "Keyboard Key",
+      "Description": "Physical keyboard key bound to the action."
     },
     {
       "Field": "keyboardModifyKey",
-      "Name": "",
-      "Description": ""
+      "Name": "Keyboard Modifier Key",
+      "Description": "Keyboard modifier key that must be held with the key."
     },
     {
       "Field": "mouseKeyId",
-      "Name": "",
-      "Description": ""
+      "Name": "Mouse Button",
+      "Description": "Physical mouse button bound to the action."
     },
     {
       "Field": "mouseModifyKey",
-      "Name": "",
-      "Description": ""
+      "Name": "Mouse Modifier Key",
+      "Description": "Modifier key that must be held with the mouse button."
     }
   ]
 }

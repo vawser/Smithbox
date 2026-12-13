@@ -2,7 +2,7 @@
   "Param": "GAME_INFO_PARAM",
   "Type": "GAME_INFO_PARAM",
   "Name": "GAME_INFO_PARAM",
-  "Description": "",
+  "Description": "Game information entries: a title and body message, a price, a sort order and an availability event. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "titleMsgId",

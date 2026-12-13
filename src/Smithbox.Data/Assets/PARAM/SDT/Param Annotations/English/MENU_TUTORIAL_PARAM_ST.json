@@ -6,33 +6,33 @@
   "Fields": [
     {
       "Field": "viewType",
-      "Name": "",
+      "Name": "Display Timing",
       "Description": "Determines what part of the menu the tutorial appears in"
     },
     {
       "Field": "beginEventFlagId",
-      "Name": "",
-      "Description": "Event Flag to fire"
+      "Name": "Start Event Flag ID",
+      "Description": "Event flag that starts this tutorial. -1: none."
     },
     {
       "Field": "endEventFlagId",
-      "Name": "",
-      "Description": "Event Flag to end"
+      "Name": "End Event Flag ID",
+      "Description": "Event flag that ends this tutorial. -1: none."
     },
     {
       "Field": "titleMessageId",
-      "Name": "",
+      "Name": "Title Text ID",
       "Description": "Text for the tutorial title"
     },
     {
       "Field": "descMessageId",
-      "Name": "",
+      "Name": "Description Text ID",
       "Description": "Text for the tutorial description"
     },
     {
       "Field": "textureId",
-      "Name": "",
-      "Description": ""
+      "Name": "Texture ID",
+      "Description": "ID of the texture shown with the tutorial. -1: none."
     },
     {
       "Field": "pad",

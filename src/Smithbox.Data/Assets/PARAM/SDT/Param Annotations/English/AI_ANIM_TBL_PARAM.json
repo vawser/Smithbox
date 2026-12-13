@@ -2,606 +2,606 @@
   "Param": "AI_ANIM_TBL_PARAM",
   "Type": "AI_ANIM_TBL_PARAM",
   "Name": "AI_ANIM_TBL_PARAM",
-  "Description": "",
+  "Description": "AI attack animation table: for each of 30 attacks, the EzState animation number, the minimum and maximum range and the hit distance type. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "atk0_EzStateId",
-      "Name": "",
+      "Name": "Attack 1: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk1_EzStateId",
-      "Name": "",
+      "Name": "Attack 2: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk2_EzStateId",
-      "Name": "",
+      "Name": "Attack 3: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk3_EzStateId",
-      "Name": "",
+      "Name": "Attack 4: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk4_EzStateId",
-      "Name": "",
+      "Name": "Attack 5: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk5_EzStateId",
-      "Name": "",
+      "Name": "Attack 6: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk6_EzStateId",
-      "Name": "",
+      "Name": "Attack 7: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk7_EzStateId",
-      "Name": "",
+      "Name": "Attack 8: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk8_EzStateId",
-      "Name": "",
+      "Name": "Attack 9: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk9_EzStateId",
-      "Name": "",
+      "Name": "Attack 10: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk10_EzStateId",
-      "Name": "",
+      "Name": "Attack 11: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk11_EzStateId",
-      "Name": "",
+      "Name": "Attack 12: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk12_EzStateId",
-      "Name": "",
+      "Name": "Attack 13: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk13_EzStateId",
-      "Name": "",
+      "Name": "Attack 14: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk14_EzStateId",
-      "Name": "",
+      "Name": "Attack 15: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk15_EzStateId",
-      "Name": "",
+      "Name": "Attack 16: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk16_EzStateId",
-      "Name": "",
+      "Name": "Attack 17: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk17_EzStateId",
-      "Name": "",
+      "Name": "Attack 18: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk18_EzStateId",
-      "Name": "",
+      "Name": "Attack 19: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk19_EzStateId",
-      "Name": "",
+      "Name": "Attack 20: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk20_EzStateId",
-      "Name": "",
+      "Name": "Attack 21: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk21_EzStateId",
-      "Name": "",
+      "Name": "Attack 22: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk22_EzStateId",
-      "Name": "",
+      "Name": "Attack 23: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk23_EzStateId",
-      "Name": "",
+      "Name": "Attack 24: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk24_EzStateId",
-      "Name": "",
+      "Name": "Attack 25: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk25_EzStateId",
-      "Name": "",
+      "Name": "Attack 26: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk26_EzStateId",
-      "Name": "",
+      "Name": "Attack 27: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk27_EzStateId",
-      "Name": "",
+      "Name": "Attack 28: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk28_EzStateId",
-      "Name": "",
+      "Name": "Attack 29: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk29_EzStateId",
-      "Name": "",
+      "Name": "Attack 30: EzState Animation ID",
       "Description": ""
     },
     {
       "Field": "atk0_MinDist",
-      "Name": "",
+      "Name": "Attack 1: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk1_MinDist",
-      "Name": "",
+      "Name": "Attack 2: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk2_MinDist",
-      "Name": "",
+      "Name": "Attack 3: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk3_MinDist",
-      "Name": "",
+      "Name": "Attack 4: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk4_MinDist",
-      "Name": "",
+      "Name": "Attack 5: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk5_MinDist",
-      "Name": "",
+      "Name": "Attack 6: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk6_MinDist",
-      "Name": "",
+      "Name": "Attack 7: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk7_MinDist",
-      "Name": "",
+      "Name": "Attack 8: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk8_MinDist",
-      "Name": "",
+      "Name": "Attack 9: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk9_MinDist",
-      "Name": "",
+      "Name": "Attack 10: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk10_MinDist",
-      "Name": "",
+      "Name": "Attack 11: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk11_MinDist",
-      "Name": "",
+      "Name": "Attack 12: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk12_MinDist",
-      "Name": "",
+      "Name": "Attack 13: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk13_MinDist",
-      "Name": "",
+      "Name": "Attack 14: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk14_MinDist",
-      "Name": "",
+      "Name": "Attack 15: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk15_MinDist",
-      "Name": "",
+      "Name": "Attack 16: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk16_MinDist",
-      "Name": "",
+      "Name": "Attack 17: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk17_MinDist",
-      "Name": "",
+      "Name": "Attack 18: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk18_MinDist",
-      "Name": "",
+      "Name": "Attack 19: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk19_MinDist",
-      "Name": "",
+      "Name": "Attack 20: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk20_MinDist",
-      "Name": "",
+      "Name": "Attack 21: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk21_MinDist",
-      "Name": "",
+      "Name": "Attack 22: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk22_MinDist",
-      "Name": "",
+      "Name": "Attack 23: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk23_MinDist",
-      "Name": "",
+      "Name": "Attack 24: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk24_MinDist",
-      "Name": "",
+      "Name": "Attack 25: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk25_MinDist",
-      "Name": "",
+      "Name": "Attack 26: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk26_MinDist",
-      "Name": "",
+      "Name": "Attack 27: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk27_MinDist",
-      "Name": "",
+      "Name": "Attack 28: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk28_MinDist",
-      "Name": "",
+      "Name": "Attack 29: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk29_MinDist",
-      "Name": "",
+      "Name": "Attack 30: Minimum Range",
       "Description": ""
     },
     {
       "Field": "atk0_MaxDist",
-      "Name": "",
+      "Name": "Attack 1: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk1_MaxDist",
-      "Name": "",
+      "Name": "Attack 2: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk2_MaxDist",
-      "Name": "",
+      "Name": "Attack 3: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk3_MaxDist",
-      "Name": "",
+      "Name": "Attack 4: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk4_MaxDist",
-      "Name": "",
+      "Name": "Attack 5: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk5_MaxDist",
-      "Name": "",
+      "Name": "Attack 6: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk6_MaxDist",
-      "Name": "",
+      "Name": "Attack 7: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk7_MaxDist",
-      "Name": "",
+      "Name": "Attack 8: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk8_MaxDist",
-      "Name": "",
+      "Name": "Attack 9: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk9_MaxDist",
-      "Name": "",
+      "Name": "Attack 10: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk10_MaxDist",
-      "Name": "",
+      "Name": "Attack 11: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk11_MaxDist",
-      "Name": "",
+      "Name": "Attack 12: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk12_MaxDist",
-      "Name": "",
+      "Name": "Attack 13: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk13_MaxDist",
-      "Name": "",
+      "Name": "Attack 14: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk14_MaxDist",
-      "Name": "",
+      "Name": "Attack 15: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk15_MaxDist",
-      "Name": "",
+      "Name": "Attack 16: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk16_MaxDist",
-      "Name": "",
+      "Name": "Attack 17: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk17_MaxDist",
-      "Name": "",
+      "Name": "Attack 18: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk18_MaxDist",
-      "Name": "",
+      "Name": "Attack 19: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk19_MaxDist",
-      "Name": "",
+      "Name": "Attack 20: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk20_MaxDist",
-      "Name": "",
+      "Name": "Attack 21: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk21_MaxDist",
-      "Name": "",
+      "Name": "Attack 22: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk22_MaxDist",
-      "Name": "",
+      "Name": "Attack 23: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk23_MaxDist",
-      "Name": "",
+      "Name": "Attack 24: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk24_MaxDist",
-      "Name": "",
+      "Name": "Attack 25: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk25_MaxDist",
-      "Name": "",
+      "Name": "Attack 26: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk26_MaxDist",
-      "Name": "",
+      "Name": "Attack 27: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk27_MaxDist",
-      "Name": "",
+      "Name": "Attack 28: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk28_MaxDist",
-      "Name": "",
+      "Name": "Attack 29: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk29_MaxDist",
-      "Name": "",
+      "Name": "Attack 30: Maximum Range",
       "Description": ""
     },
     {
       "Field": "atk0_AtkDistType",
-      "Name": "",
+      "Name": "Attack 1: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk1_AtkDistType",
-      "Name": "",
+      "Name": "Attack 2: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk2_AtkDistType",
-      "Name": "",
+      "Name": "Attack 3: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk3_AtkDistType",
-      "Name": "",
+      "Name": "Attack 4: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk4_AtkDistType",
-      "Name": "",
+      "Name": "Attack 5: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk5_AtkDistType",
-      "Name": "",
+      "Name": "Attack 6: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk6_AtkDistType",
-      "Name": "",
+      "Name": "Attack 7: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk7_AtkDistType",
-      "Name": "",
+      "Name": "Attack 8: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk8_AtkDistType",
-      "Name": "",
+      "Name": "Attack 9: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk9_AtkDistType",
-      "Name": "",
+      "Name": "Attack 10: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk10_AtkDistType",
-      "Name": "",
+      "Name": "Attack 11: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk11_AtkDistType",
-      "Name": "",
+      "Name": "Attack 12: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk12_AtkDistType",
-      "Name": "",
+      "Name": "Attack 13: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk13_AtkDistType",
-      "Name": "",
+      "Name": "Attack 14: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk14_AtkDistType",
-      "Name": "",
+      "Name": "Attack 15: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk15_AtkDistType",
-      "Name": "",
+      "Name": "Attack 16: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk16_AtkDistType",
-      "Name": "",
+      "Name": "Attack 17: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk17_AtkDistType",
-      "Name": "",
+      "Name": "Attack 18: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk18_AtkDistType",
-      "Name": "",
+      "Name": "Attack 19: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk19_AtkDistType",
-      "Name": "",
+      "Name": "Attack 20: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk20_AtkDistType",
-      "Name": "",
+      "Name": "Attack 21: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk21_AtkDistType",
-      "Name": "",
+      "Name": "Attack 22: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk22_AtkDistType",
-      "Name": "",
+      "Name": "Attack 23: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk23_AtkDistType",
-      "Name": "",
+      "Name": "Attack 24: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk24_AtkDistType",
-      "Name": "",
+      "Name": "Attack 25: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk25_AtkDistType",
-      "Name": "",
+      "Name": "Attack 26: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk26_AtkDistType",
-      "Name": "",
+      "Name": "Attack 27: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk27_AtkDistType",
-      "Name": "",
+      "Name": "Attack 28: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk28_AtkDistType",
-      "Name": "",
+      "Name": "Attack 29: Hit Distance Type",
       "Description": ""
     },
     {
       "Field": "atk29_AtkDistType",
-      "Name": "",
+      "Name": "Attack 30: Hit Distance Type",
       "Description": ""
     },
     {

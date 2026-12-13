@@ -2,12 +2,12 @@
   "Param": "CUTSCENE_PARAM_ST",
   "Type": "CUTSCENE_PARAM_ST",
   "Name": "CUTSCENE_PARAM_ST",
-  "Description": null,
+  "Description": "Per-cutscene settings: whether the music playing before the cutscene is paused, and how the music fades out and in around it.",
   "Fields": [
     {
       "Field": "doPausePrevCutsceneBgm",
-      "Name": "",
-      "Description": ""
+      "Name": "Pause Music Before Cutscene",
+      "Description": "If ON, the music playing before the cutscene is paused."
     },
     {
       "Field": "pad0",
@@ -16,13 +16,13 @@
     },
     {
       "Field": "bgmFadeoutTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Music Fade Out Time",
+      "Description": "Time over which the music fades out. In seconds."
     },
     {
       "Field": "bgmFadeinTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Music Fade In Time",
+      "Description": "Time over which the music fades in. In seconds."
     }
   ]
 }

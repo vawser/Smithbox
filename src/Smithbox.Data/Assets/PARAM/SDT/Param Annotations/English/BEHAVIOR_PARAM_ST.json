@@ -26,8 +26,8 @@
     },
     {
       "Field": "wepCost",
-      "Name": "",
-      "Description": "Determines whether or not this behavior will consume spirit emblems"
+      "Name": "Consume Weapon Cost",
+      "Description": "Set to ON to consume the cost set for each weapon when this behaviour runs."
     },
     {
       "Field": "pad0",

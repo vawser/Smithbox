@@ -2,17 +2,17 @@
   "Param": "CS_HIT_MATERIAL_SPECIAL_SETTING_PARAM_ST",
   "Type": "CS_HIT_MATERIAL_SPECIAL_SETTING_PARAM_ST",
   "Name": "CS_HIT_MATERIAL_SPECIAL_SETTING_PARAM_ST",
-  "Description": null,
+  "Description": "Special settings for hit materials: a ground material type paired with a SpEffect.",
   "Fields": [
     {
       "Field": "GroundMaterialType",
-      "Name": "",
+      "Name": "Ground Material Type",
       "Description": ""
     },
     {
-      "Field": "Unk1",
-      "Name": "",
-      "Description": ""
+      "Field": "isValidHit",
+      "Name": "Contacts Count as Hits",
+      "Description": "When off, collision contacts on this ground material are ignored by the game's contact checks, as if nothing was hit. Off on rows 2 and 5 in Sekiro."
     },
     {
       "Field": "pad1",
@@ -21,7 +21,7 @@
     },
     {
       "Field": "SpEffectId",
-      "Name": "",
+      "Name": "SpEffect ID",
       "Description": ""
     }
   ]

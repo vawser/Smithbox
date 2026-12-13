@@ -2,17 +2,17 @@
   "Param": "GEM_CATEGORY_PARAM_ST",
   "Type": "GEM_CATEGORY_PARAM_ST",
   "Name": "GEM_CATEGORY_PARAM_ST",
-  "Description": null,
+  "Description": "Magic stone (gem) effect categories used by gem generation (GemGenParam): appearance rate per category, which slot types a category can appear in, and compatibility multipliers with other categories.",
   "Fields": [
     {
       "Field": "sortNo",
       "Name": "Sort ID",
-      "Description": ""
+      "Description": "Display sort order."
     },
     {
       "Field": "manifestRate",
       "Name": "Appearance Rate by Category",
-      "Description": ""
+      "Description": "Appearance rate of this category."
     },
     {
       "Field": "directionalId",
@@ -22,7 +22,7 @@
     {
       "Field": "cateGroupId",
       "Name": "Category Group ID",
-      "Description": ""
+      "Description": "Category group this category belongs to."
     },
     {
       "Field": "excludeGroupId",
@@ -32,77 +32,77 @@
     {
       "Field": "isNegative",
       "Name": "Is Negative Effect",
-      "Description": ""
+      "Description": "Set to ON if this category is a negative effect."
     },
     {
       "Field": "enableSlotTypeA",
       "Name": "Enable Slot Type A",
-      "Description": ""
+      "Description": "Set to ON to let this category appear in slot type A."
     },
     {
       "Field": "enableSlotTypeB",
       "Name": "Enable Slot Type B",
-      "Description": ""
+      "Description": "Set to ON to let this category appear in slot type B."
     },
     {
       "Field": "enableSlotTypeC",
       "Name": "Enable Slot Type C",
-      "Description": ""
+      "Description": "Set to ON to let this category appear in slot type C."
     },
     {
       "Field": "enableSlotTypeD",
       "Name": "Enable Slot Type D",
-      "Description": ""
+      "Description": "Set to ON to let this category appear in slot type D."
     },
     {
       "Field": "enableSlotTypeE",
       "Name": "Enable Slot Type E",
-      "Description": ""
+      "Description": "Set to ON to let this category appear in slot type E."
     },
     {
       "Field": "enableSlotTypeF",
       "Name": "Enable Slot Type F",
-      "Description": ""
+      "Description": "Set to ON to let this category appear in slot type F."
     },
     {
       "Field": "affinityCateId_0",
       "Name": "Compatibility Category Group ID [0]",
-      "Description": ""
+      "Description": "Category ID for compatibility entry [0]. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_0",
-      "Name": "Compatibility Correction % [0]",
-      "Description": ""
+      "Name": "Compatibility Correction Multiplier [0]",
+      "Description": "Correction multiplier for compatibility with the category in entry [0]."
     },
     {
       "Field": "affinityCateId_1",
       "Name": "Compatibility Category Group ID [1]",
-      "Description": ""
+      "Description": "Category ID for compatibility entry [1]. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_1",
-      "Name": "Compatibility Correction % [1]",
-      "Description": ""
+      "Name": "Compatibility Correction Multiplier [1]",
+      "Description": "Correction multiplier for compatibility with the category in entry [1]."
     },
     {
       "Field": "affinityCateId_2",
       "Name": "Compatibility Category Group ID [2]",
-      "Description": ""
+      "Description": "Category ID for compatibility entry [2]. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_2",
-      "Name": "Compatibility Correction % [2]",
-      "Description": ""
+      "Name": "Compatibility Correction Multiplier [2]",
+      "Description": "Correction multiplier for compatibility with the category in entry [2]."
     },
     {
       "Field": "affinityCateId_3",
       "Name": "Compatibility Category Group ID [3]",
-      "Description": ""
+      "Description": "Category ID for compatibility entry [3]. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_3",
-      "Name": "Compatibility Correction % [3]",
-      "Description": ""
+      "Name": "Compatibility Correction Multiplier [3]",
+      "Description": "Correction multiplier for compatibility with the category in entry [3]."
     }
   ]
 }

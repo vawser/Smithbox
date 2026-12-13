@@ -2,7 +2,7 @@
   "Param": "DOF_BANK",
   "Type": "DOF_BANK",
   "Name": "DOF_BANK",
-  "Description": "",
+  "Description": "Depth of field presets: near and far blur start and end distances and strengths. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "farDofBegin",

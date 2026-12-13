@@ -16,12 +16,12 @@
     },
     {
       "Field": "refStatus",
-      "Name": "",
-      "Description": ""
+      "Name": "Reference Status",
+      "Description": "Which type of arts points this art uses."
     },
     {
       "Field": "feType",
-      "Name": "",
+      "Name": "FE Display Setting",
       "Description": ""
     },
     {

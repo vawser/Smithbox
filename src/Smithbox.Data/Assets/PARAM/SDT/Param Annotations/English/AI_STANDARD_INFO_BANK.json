@@ -2,7 +2,7 @@
   "Param": "AI_STANDARD_INFO_BANK",
   "Type": "AI_STANDARD_INFO_BANK",
   "Name": "AI_STANDARD_INFO_BANK",
-  "Description": null,
+  "Description": "Basic AI settings for simple enemies: recognition range and angles, territory size, and up to four attacks with their distance, rate, action and delay.",
   "Fields": [
     {
       "Field": "RadarRange",
@@ -52,7 +52,7 @@
     {
       "Field": "Attack1_Rate",
       "Name": "Attack 1: Frequency",
-      "Description": "Frequency of attacks"
+      "Description": "How often attack 1 is chosen, from 0 to 100."
     },
     {
       "Field": "Attack1_ActionID",
@@ -92,7 +92,7 @@
     {
       "Field": "Attack2_Rate",
       "Name": "Attack 2: Frequency",
-      "Description": "Frequency of attacks"
+      "Description": "How often attack 2 is chosen, from 0 to 100."
     },
     {
       "Field": "Attack2_ActionID",
@@ -132,7 +132,7 @@
     {
       "Field": "Attack3_Rate",
       "Name": "Attack 3: Frequency",
-      "Description": "Frequency of attacks"
+      "Description": "How often attack 3 is chosen, from 0 to 100."
     },
     {
       "Field": "Attack3_ActionID",
@@ -172,7 +172,7 @@
     {
       "Field": "Attack4_Rate",
       "Name": "Attack 4: Frequency",
-      "Description": "Frequency of attacks"
+      "Description": "How often attack 4 is chosen, from 0 to 100."
     },
     {
       "Field": "Attack4_ActionID",

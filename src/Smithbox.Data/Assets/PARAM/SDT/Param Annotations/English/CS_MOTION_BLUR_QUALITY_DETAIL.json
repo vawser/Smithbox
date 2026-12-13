@@ -2,7 +2,7 @@
   "Param": "CS_MOTION_BLUR_QUALITY_DETAIL",
   "Type": "CS_MOTION_BLUR_QUALITY_DETAIL",
   "Name": "CS_MOTION_BLUR_QUALITY_DETAIL",
-  "Description": "",
+  "Description": "Motion blur settings for each level of the Motion Blur graphics option. Loaded from the graphics config params.",
   "Fields": [
     {
       "Field": "enabled",

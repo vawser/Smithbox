@@ -2,72 +2,72 @@
   "Param": "LOD_BANK_ST",
   "Type": "LOD_BANK_ST",
   "Name": "LOD_BANK_ST",
-  "Description": null,
+  "Description": "Level-of-detail settings: the distances at which a model switches between LOD levels, stops being drawn, stops casting shadows and stops getting motion blur, plus texture LOD and LOD cross-fading. Each switch distance has a play distance around it so models don't flicker at the boundary.",
   "Fields": [
     {
       "Field": "lv01_BorderDist",
-      "Name": "",
-      "Description": ""
+      "Name": "LOD 0-1 Switch Distance",
+      "Description": "Distance at the centre of the switch between LOD 0 and LOD 1. In metres. Negative: never switches to LOD 1 or LOD 2."
     },
     {
       "Field": "lv01_PlayDist",
-      "Name": "",
-      "Description": ""
+      "Name": "LOD 0-1 Play Distance",
+      "Description": "Margin applied either side of the LOD 0-1 switch distance. In metres."
     },
     {
       "Field": "lv12_BorderDist",
-      "Name": "",
-      "Description": ""
+      "Name": "LOD 1-2 Switch Distance",
+      "Description": "Distance at the centre of the switch between LOD 1 and LOD 2. In metres. Negative: never switches to LOD 2."
     },
     {
       "Field": "lv12_PlayDist",
-      "Name": "",
-      "Description": ""
+      "Name": "LOD 1-2 Play Distance",
+      "Description": "Margin applied either side of the LOD 1-2 switch distance. In metres."
     },
     {
       "Field": "textureLod",
-      "Name": "",
-      "Description": ""
+      "Name": "Texture LOD",
+      "Description": "Enables texture LOD. 0: disabled, 1: enabled."
     },
     {
       "Field": "draw_BorderDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Draw Distance",
+      "Description": "Distance at the centre of the switch where the model stops being drawn. In metres. Negative: always drawn."
     },
     {
       "Field": "draw_PlayDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Draw Play Distance",
+      "Description": "Margin applied either side of the draw distance. In metres."
     },
     {
       "Field": "shadowDraw_BorderDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Shadow Draw Distance",
+      "Description": "Distance at the centre of the switch where the shadow stops being drawn. In metres. Negative: always drawn."
     },
     {
       "Field": "shadowDraw_PlayDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Shadow Draw Play Distance",
+      "Description": "Margin applied either side of the shadow draw distance. In metres."
     },
     {
       "Field": "motionBlur_BorderDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Motion Blur Distance",
+      "Description": "Distance at which motion blur stops being drawn. In metres. Negative: always drawn."
     },
     {
       "Field": "motionBlur_PlayDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Motion Blur Play Distance",
+      "Description": "Margin applied either side of the motion blur distance. In metres."
     },
     {
       "Field": "type",
-      "Name": "",
+      "Name": "Type",
       "Description": ""
     },
     {
       "Field": "lodCrossFadeEnable",
-      "Name": "",
-      "Description": ""
+      "Name": "LOD Cross-Fade Enabled",
+      "Description": "Cross-fades between LOD levels. 1: enabled, 0: disabled."
     },
     {
       "Field": "dummy",
@@ -76,8 +76,8 @@
     },
     {
       "Field": "lodCrossFadeTime",
-      "Name": "",
-      "Description": ""
+      "Name": "LOD Cross-Fade Time",
+      "Description": "Length of the cross-fade between LOD levels when LOD Cross-Fade Enabled is on. In seconds. 0: cross-fades by distance instead of time."
     },
     {
       "Field": "reserve",

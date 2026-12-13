@@ -16,48 +16,48 @@
     },
     {
       "Field": "eye_dist_perceive",
-      "Name": "",
+      "Name": "Vision - Distance (Recognition)",
       "Description": "Visual search range (recognition)"
     },
     {
       "Field": "eye_ang_upper_perceive",
-      "Name": "",
+      "Name": "Vision - Upper Angle (Recognition)",
       "Description": "View range upward angle (deg) (recognition)"
     },
     {
       "Field": "eye_ang_bottom_perceive",
-      "Name": "",
+      "Name": "Vision - Lower Angle (Recognition)",
       "Description": "View range downward angle (deg) (recognition)"
     },
     {
       "Field": "eye_ang_left_perceive",
-      "Name": "",
+      "Name": "Vision - Left Angle (Recognition)",
       "Description": "View range left angle (deg) (recognition)"
     },
     {
       "Field": "eye_ang_right_perceive",
-      "Name": "",
+      "Name": "Vision - Right Angle (Recognition)",
       "Description": "View range right angle (deg) (recognition)"
     },
     {
       "Field": "eye_BackOffsetDist_perceive",
-      "Name": "",
-      "Description": "This distance behind the center of the character is the viewing angle start position (recognition)"
+      "Name": "Vision - Origin Back Offset (Recognition)",
+      "Description": "The view cone starts this far behind the character's centre. In metres."
     },
     {
       "Field": "eye_BeginDist_perceive",
-      "Name": "",
-      "Description": "Do not recognize this distance from the visual angle generation position (recognition)"
+      "Name": "Vision - Cut Distance (Recognition)",
+      "Description": "Targets within this distance of the view cone's origin are not seen. In metres."
     },
     {
       "Field": "corpse_eye_dist_rate",
-      "Name": "",
-      "Description": "Search range when searching for corpses. Multiples eye_dist_normal"
+      "Name": "Vision - Corpse Search Distance Rate",
+      "Description": "Sight range when searching for corpses, as a percentage of Vision - Distance (Normal)."
     },
     {
       "Field": "CorpseTargetForgetTime",
-      "Name": "",
-      "Description": "Time to forget the corpse target."
+      "Name": "Corpse - Search Forget Time",
+      "Description": "Seconds before a corpse target is forgotten."
     },
     {
       "Field": "BackHomeLife_OnHitEneWal",
@@ -91,7 +91,7 @@
     },
     {
       "Field": "eye_dist_normal",
-      "Name": "",
+      "Name": "Vision - Distance (Normal)",
       "Description": "Visual search range (normal)"
     },
     {
@@ -142,7 +142,7 @@
     {
       "Field": "SoundTargetForgetTime",
       "Name": "Listen - Search Forget Time",
-      "Description": "Time to forget the sound target."
+      "Description": "Seconds before a heard sound target is forgotten."
     },
     {
       "Field": "BattleStartDist",
@@ -171,8 +171,8 @@
     },
     {
       "Field": "useWanderedOffPathInterrupt",
-      "Name": "",
-      "Description": ""
+      "Name": "Use Off-Path Interrupt",
+      "Description": "ON: raises an interrupt in the AI script when the NPC leaves its path and re-paths more than a set number of times within a set period."
     },
     {
       "Field": "pad8",
@@ -182,11 +182,11 @@
     {
       "Field": "disableDark",
       "Name": "Disable Darkness Modifier",
-      "Description": "Sight and Battle start disatnce will not be affected by darkness?"
+      "Description": "ON: sight range and battle start distance are not affected by darkness."
     },
     {
       "Field": "goalAction_ToCautionIndicationTarget",
-      "Name": "",
+      "Name": "Goal Action - To Caution (Presence)",
       "Description": "Goal action: The target became alert due to the detection of the presence position."
     },
     {
@@ -202,7 +202,7 @@
     {
       "Field": "callHelp_ForgetTimeByArrival",
       "Name": "Call Help - Forget Time by Arrival",
-      "Description": "Time to respond"
+      "Description": "Seconds after answering a call for help before the NPC forgets it."
     },
     {
       "Field": "callHelp_MinWaitTime",
@@ -232,12 +232,12 @@
     {
       "Field": "disablePathMove",
       "Name": "Disable Path Move",
-      "Description": "Ignore navmesh, even if one is present?"
+      "Description": "ON: when ordered to move along a path, the NPC moves straight toward its destination instead of following the path."
     },
     {
       "Field": "skipArrivalVisibleCheck",
       "Name": "Skip Arrival Visibility Check",
-      "Description": "Do you want to skip arrival determination by line of sight? When set to On, arrival judgment is performed even if the line of sight is not passing."
+      "Description": "ON: arrival is judged even without line of sight to the destination."
     },
     {
       "Field": "thinkAttr_doAdmirer",
@@ -276,8 +276,8 @@
     },
     {
       "Field": "enableNaviFlg_Underfloor",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Underfloor",
+      "Description": "ON: the NPC can pass navmesh nodes flagged Underfloor. Default: OFF."
     },
     {
       "Field": "enableNaviFlg_Edge_Ordinary",
@@ -286,8 +286,8 @@
     },
     {
       "Field": "enableNaviFlg_Jump",
-      "Name": "",
-      "Description": ""
+      "Name": "Navigation - Jump",
+      "Description": "ON: the NPC can pass navmesh nodes flagged Jump. Default: OFF."
     },
     {
       "Field": "enableNaviFlg_pad",
@@ -301,27 +301,27 @@
     },
     {
       "Field": "eye_ang_upper_normal",
-      "Name": "",
+      "Name": "Vision - Upper Angle (Normal)",
       "Description": "View range upward angle (deg) (normal)"
     },
     {
       "Field": "eye_ang_bottom_normal",
-      "Name": "",
+      "Name": "Vision - Lower Angle (Normal)",
       "Description": "View range downward angle (deg) (normal)"
     },
     {
       "Field": "eye_ang_left_normal",
-      "Name": "",
+      "Name": "Vision - Left Angle (Normal)",
       "Description": "View range left angle (deg) (normal)"
     },
     {
       "Field": "eye_ang_right_normal",
-      "Name": "",
+      "Name": "Vision - Right Angle (Normal)",
       "Description": "View range right angle (deg) (normal)"
     },
     {
       "Field": "aroundTargetIncrementPoint",
-      "Name": "",
+      "Name": "Discovery Points per Second (Peripheral)",
       "Description": "The amount of discovery points incremented every second when you are in the peripheral vision cone"
     },
     {
@@ -336,53 +336,53 @@
     },
     {
       "Field": "eye_dist_around",
-      "Name": "",
+      "Name": "Vision - Distance (Peripheral)",
       "Description": "Visual search range (peripheral)"
     },
     {
       "Field": "eye_ang_upper_around",
-      "Name": "",
+      "Name": "Vision - Upper Angle (Peripheral)",
       "Description": "View range upward angle (deg) (peripheral)"
     },
     {
       "Field": "eye_ang_bottom_around",
-      "Name": "",
+      "Name": "Vision - Lower Angle (Peripheral)",
       "Description": "View range downward angle (deg) (peripheral)"
     },
     {
       "Field": "eye_ang_left_around",
-      "Name": "",
+      "Name": "Vision - Left Angle (Peripheral)",
       "Description": "View range left angle (deg) (peripheral)"
     },
     {
       "Field": "eye_ang_right_around",
-      "Name": "",
+      "Name": "Vision - Right Angle (Peripheral)",
       "Description": "View range right angle (deg) (peripheral)"
     },
     {
       "Field": "eye_BackOffsetDist_around",
-      "Name": "",
-      "Description": "This distance behind the center of the character is the viewing angle start position (peripheral)"
+      "Name": "Vision - Origin Back Offset (Peripheral)",
+      "Description": "The view cone starts this far behind the character's centre. In metres."
     },
     {
       "Field": "eye_BeginDist_around",
-      "Name": "",
-      "Description": "Do not recognize this distance from the visual angle generation position (peripheral)"
+      "Name": "Vision - Cut Distance (Peripheral)",
+      "Description": "Targets within this distance of the view cone's origin are not seen. In metres."
     },
     {
       "Field": "ignoreStealthTime",
-      "Name": "",
+      "Name": "Vision - Forced Target Recognition Time",
       "Description": "Disable the target's stealth function (line-of-sight raycast check, visual cut) until you lose sight of the enemy continuously for the set time. [sec]"
     },
     {
       "Field": "IndicationTargetForgetTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Presence - Search Forget Time",
+      "Description": "Seconds before a sensed presence position is forgotten."
     },
     {
       "Field": "IndicationTargetIncrementPoint",
-      "Name": "",
-      "Description": ""
+      "Name": "Presence - Discovery Points per Second",
+      "Description": "Discovery points gained per second from a sensed presence position."
     },
     {
       "Field": "pad4",
@@ -391,13 +391,13 @@
     },
     {
       "Field": "eye_BackOffsetDist_normal",
-      "Name": "",
-      "Description": "This distance behind the center of the character is the viewing angle start position (normal)"
+      "Name": "Vision - Origin Back Offset (Normal)",
+      "Description": "The view cone starts this far behind the character's centre. In metres."
     },
     {
       "Field": "eye_BeginDist_normal",
-      "Name": "",
-      "Description": "Do not recognize this distance from the visual angle generation position (normal)"
+      "Name": "Vision - Cut Distance (Normal)",
+      "Description": "Targets within this distance of the view cone's origin are not seen. In metres."
     },
     {
       "Field": "actTypeOnFailedPath",
@@ -421,8 +421,8 @@
     },
     {
       "Field": "skipRaycastWhenAroundSearch",
-      "Name": "",
-      "Description": ""
+      "Name": "Vision - Skip Raycast (Peripheral)",
+      "Description": "ON: peripheral vision search does not use a line-of-sight raycast."
     },
     {
       "Field": "pad7",
@@ -431,7 +431,7 @@
     },
     {
       "Field": "goalAction_ToCautionCorpseTarget",
-      "Name": "",
+      "Name": "Goal Action - To Caution (Corpse)",
       "Description": "Goal Action: Target is put on alert due to the discovery of a dead body"
     },
     {
@@ -442,7 +442,7 @@
     {
       "Field": "goalAction_ToDisappear",
       "Name": "Goal Action - Target Lost",
-      "Description": "Goal Action: Lost Target"
+      "Description": "What the AI does when the NPC loses sight of its target."
     },
     {
       "Field": "changeStateAction_ToNormal",

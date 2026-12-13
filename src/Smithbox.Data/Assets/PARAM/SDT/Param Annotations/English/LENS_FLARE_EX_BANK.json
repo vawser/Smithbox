@@ -2,7 +2,7 @@
   "Param": "LENS_FLARE_EX_BANK",
   "Type": "LENS_FLARE_EX_BANK",
   "Name": "LENS_FLARE_EX_BANK",
-  "Description": "",
+  "Description": "Extended lens flare light settings: light direction, colour and distance. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "lightDegRotX",

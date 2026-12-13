@@ -2,7 +2,7 @@
   "Param": "SHADOW_BANK",
   "Type": "SHADOW_BANK",
   "Name": "SHADOW_BANK",
-  "Description": "",
+  "Description": "Shadow settings from earlier games' draw params: light direction, shadow colour and density, shadow map distances and depth biases. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "lightDegRotX",
@@ -36,42 +36,42 @@
     },
     {
       "Field": "fNear",
-      "Name": "",
+      "Name": "Near Distance",
       "Description": ""
     },
     {
       "Field": "fFarFadeStart",
-      "Name": "",
+      "Name": "Far Fade Start",
       "Description": ""
     },
     {
       "Field": "fFarFadeDist",
-      "Name": "",
+      "Name": "Far Fade Distance",
       "Description": ""
     },
     {
       "Field": "fCascadeSwitchDist_0_1",
-      "Name": "",
+      "Name": "Cascade Switch Distance 0 to 1",
       "Description": ""
     },
     {
       "Field": "fCascadeSwitchDist_1_2",
-      "Name": "",
+      "Name": "Cascade Switch Distance 1 to 2",
       "Description": ""
     },
     {
       "Field": "fCascadeSwitchDist_2_3",
-      "Name": "",
+      "Name": "Cascade Switch Distance 2 to 3",
       "Description": ""
     },
     {
       "Field": "Mode",
-      "Name": "",
+      "Name": "Shadow Map Mode",
       "Description": ""
     },
     {
       "Field": "bShadowModelCullFlip",
-      "Name": "",
+      "Name": "Shadow Model Cull Flip",
       "Description": ""
     },
     {
@@ -81,37 +81,37 @@
     },
     {
       "Field": "fDepthOffset",
-      "Name": "",
+      "Name": "Depth Offset",
       "Description": ""
     },
     {
       "Field": "fPersedDepthOffset",
-      "Name": "",
+      "Name": "Depth Offset (PSM)",
       "Description": ""
     },
     {
       "Field": "fCalibulateFarRate",
-      "Name": "",
+      "Name": "Far Calibration Rate (PSM)",
       "Description": ""
     },
     {
       "Field": "fGradFactor",
-      "Name": "",
+      "Name": "Gradient Factor (PSM)",
       "Description": ""
     },
     {
       "Field": "fVolumeDepth",
-      "Name": "",
+      "Name": "Volume Depth",
       "Description": ""
     },
     {
       "Field": "fDepthSmoothCompare",
-      "Name": "",
+      "Name": "Depth Smooth Compare",
       "Description": ""
     },
     {
       "Field": "fSlopeScaledDepthBias",
-      "Name": "",
+      "Name": "Slope Scaled Depth Bias",
       "Description": ""
     },
     {

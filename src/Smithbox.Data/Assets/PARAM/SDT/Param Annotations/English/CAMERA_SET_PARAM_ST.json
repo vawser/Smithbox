@@ -2,907 +2,907 @@
   "Param": "CAMERA_SET_PARAM_ST",
   "Type": "CAMERA_SET_PARAM_ST",
   "Name": "CAMERA_SET_PARAM_ST",
-  "Description": null,
+  "Description": "Camera sets. Each row has 45 slots (identifiers 0 to 44), each pairing a LockCamParam row with a CameraParam row, plus the blend times used when that camera set starts and ends.",
   "Fields": [
     {
       "Field": "lockParamId0",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 0 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 0 of this camera set."
     },
     {
       "Field": "camParamId0",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 0 - Camera Param ID",
+      "Description": "CameraParam row used by slot 0 of this camera set."
     },
     {
       "Field": "beginTime0",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 0 - Reserved 1",
+      "Description": "Reserved."
     },
     {
       "Field": "endTime0",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 0 - Reserved 2",
+      "Description": "Reserved."
     },
     {
       "Field": "lockParamId1",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 1 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 1 of this camera set."
     },
     {
       "Field": "camParamId1",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 1 - Camera Param ID",
+      "Description": "CameraParam row used by slot 1 of this camera set."
     },
     {
       "Field": "beginTime1",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 1 - Start Blend Time",
+      "Description": "Blend time when slot 1 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime1",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 1 - End Blend Time",
+      "Description": "Blend time when slot 1 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId2",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 2 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 2 of this camera set."
     },
     {
       "Field": "camParamId2",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 2 - Camera Param ID",
+      "Description": "CameraParam row used by slot 2 of this camera set."
     },
     {
       "Field": "beginTime2",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 2 - Start Blend Time",
+      "Description": "Blend time when slot 2 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime2",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 2 - End Blend Time",
+      "Description": "Blend time when slot 2 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId3",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 3 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 3 of this camera set."
     },
     {
       "Field": "camParamId3",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 3 - Camera Param ID",
+      "Description": "CameraParam row used by slot 3 of this camera set."
     },
     {
       "Field": "beginTime3",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 3 - Start Blend Time",
+      "Description": "Blend time when slot 3 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime3",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 3 - End Blend Time",
+      "Description": "Blend time when slot 3 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId4",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 4 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 4 of this camera set."
     },
     {
       "Field": "camParamId4",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 4 - Camera Param ID",
+      "Description": "CameraParam row used by slot 4 of this camera set."
     },
     {
       "Field": "beginTime4",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 4 - Start Blend Time",
+      "Description": "Blend time when slot 4 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime4",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 4 - End Blend Time",
+      "Description": "Blend time when slot 4 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId5",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 5 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 5 of this camera set."
     },
     {
       "Field": "camParamId5",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 5 - Camera Param ID",
+      "Description": "CameraParam row used by slot 5 of this camera set."
     },
     {
       "Field": "beginTime5",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 5 - Start Blend Time",
+      "Description": "Blend time when slot 5 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime5",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 5 - End Blend Time",
+      "Description": "Blend time when slot 5 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId6",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 6 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 6 of this camera set."
     },
     {
       "Field": "camParamId6",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 6 - Camera Param ID",
+      "Description": "CameraParam row used by slot 6 of this camera set."
     },
     {
       "Field": "beginTime6",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 6 - Start Blend Time",
+      "Description": "Blend time when slot 6 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime6",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 6 - End Blend Time",
+      "Description": "Blend time when slot 6 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId7",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 7 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 7 of this camera set."
     },
     {
       "Field": "camParamId7",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 7 - Camera Param ID",
+      "Description": "CameraParam row used by slot 7 of this camera set."
     },
     {
       "Field": "beginTime7",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 7 - Start Blend Time",
+      "Description": "Blend time when slot 7 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime7",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 7 - End Blend Time",
+      "Description": "Blend time when slot 7 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId8",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 8 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 8 of this camera set."
     },
     {
       "Field": "camParamId8",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 8 - Camera Param ID",
+      "Description": "CameraParam row used by slot 8 of this camera set."
     },
     {
       "Field": "beginTime8",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 8 - Start Blend Time",
+      "Description": "Blend time when slot 8 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime8",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 8 - End Blend Time",
+      "Description": "Blend time when slot 8 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId9",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 9 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 9 of this camera set."
     },
     {
       "Field": "camParamId9",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 9 - Camera Param ID",
+      "Description": "CameraParam row used by slot 9 of this camera set."
     },
     {
       "Field": "beginTime9",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 9 - Start Blend Time",
+      "Description": "Blend time when slot 9 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime9",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 9 - End Blend Time",
+      "Description": "Blend time when slot 9 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId10",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 10 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 10 of this camera set."
     },
     {
       "Field": "camParamId10",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 10 - Camera Param ID",
+      "Description": "CameraParam row used by slot 10 of this camera set."
     },
     {
       "Field": "beginTime10",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 10 - Start Blend Time",
+      "Description": "Blend time when slot 10 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime10",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 10 - End Blend Time",
+      "Description": "Blend time when slot 10 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId11",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 11 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 11 of this camera set."
     },
     {
       "Field": "camParamId11",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 11 - Camera Param ID",
+      "Description": "CameraParam row used by slot 11 of this camera set."
     },
     {
       "Field": "beginTime11",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 11 - Start Blend Time",
+      "Description": "Blend time when slot 11 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime11",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 11 - End Blend Time",
+      "Description": "Blend time when slot 11 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId12",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 12 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 12 of this camera set."
     },
     {
       "Field": "camParamId12",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 12 - Camera Param ID",
+      "Description": "CameraParam row used by slot 12 of this camera set."
     },
     {
       "Field": "beginTime12",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 12 - Start Blend Time",
+      "Description": "Blend time when slot 12 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime12",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 12 - End Blend Time",
+      "Description": "Blend time when slot 12 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId13",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 13 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 13 of this camera set."
     },
     {
       "Field": "camParamId13",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 13 - Camera Param ID",
+      "Description": "CameraParam row used by slot 13 of this camera set."
     },
     {
       "Field": "beginTime13",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 13 - Start Blend Time",
+      "Description": "Blend time when slot 13 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime13",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 13 - End Blend Time",
+      "Description": "Blend time when slot 13 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId14",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 14 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 14 of this camera set."
     },
     {
       "Field": "camParamId14",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 14 - Camera Param ID",
+      "Description": "CameraParam row used by slot 14 of this camera set."
     },
     {
       "Field": "beginTime14",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 14 - Start Blend Time",
+      "Description": "Blend time when slot 14 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime14",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 14 - End Blend Time",
+      "Description": "Blend time when slot 14 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId15",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 15 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 15 of this camera set."
     },
     {
       "Field": "camParamId15",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 15 - Camera Param ID",
+      "Description": "CameraParam row used by slot 15 of this camera set."
     },
     {
       "Field": "beginTime15",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 15 - Start Blend Time",
+      "Description": "Blend time when slot 15 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime15",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 15 - End Blend Time",
+      "Description": "Blend time when slot 15 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId16",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 16 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 16 of this camera set."
     },
     {
       "Field": "camParamId16",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 16 - Camera Param ID",
+      "Description": "CameraParam row used by slot 16 of this camera set."
     },
     {
       "Field": "beginTime16",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 16 - Start Blend Time",
+      "Description": "Blend time when slot 16 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime16",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 16 - End Blend Time",
+      "Description": "Blend time when slot 16 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId17",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 17 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 17 of this camera set."
     },
     {
       "Field": "camParamId17",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 17 - Camera Param ID",
+      "Description": "CameraParam row used by slot 17 of this camera set."
     },
     {
       "Field": "beginTime17",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 17 - Start Blend Time",
+      "Description": "Blend time when slot 17 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime17",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 17 - End Blend Time",
+      "Description": "Blend time when slot 17 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId18",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 18 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 18 of this camera set."
     },
     {
       "Field": "camParamId18",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 18 - Camera Param ID",
+      "Description": "CameraParam row used by slot 18 of this camera set."
     },
     {
       "Field": "beginTime18",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 18 - Start Blend Time",
+      "Description": "Blend time when slot 18 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime18",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 18 - End Blend Time",
+      "Description": "Blend time when slot 18 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId19",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 19 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 19 of this camera set."
     },
     {
       "Field": "camParamId19",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 19 - Camera Param ID",
+      "Description": "CameraParam row used by slot 19 of this camera set."
     },
     {
       "Field": "beginTime19",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 19 - Start Blend Time",
+      "Description": "Blend time when slot 19 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime19",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 19 - End Blend Time",
+      "Description": "Blend time when slot 19 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId20",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 20 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 20 of this camera set."
     },
     {
       "Field": "camParamId20",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 20 - Camera Param ID",
+      "Description": "CameraParam row used by slot 20 of this camera set."
     },
     {
       "Field": "beginTime20",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 20 - Start Blend Time",
+      "Description": "Blend time when slot 20 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime20",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 20 - End Blend Time",
+      "Description": "Blend time when slot 20 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId21",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 21 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 21 of this camera set."
     },
     {
       "Field": "camParamId21",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 21 - Camera Param ID",
+      "Description": "CameraParam row used by slot 21 of this camera set."
     },
     {
       "Field": "beginTime21",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 21 - Start Blend Time",
+      "Description": "Blend time when slot 21 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime21",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 21 - End Blend Time",
+      "Description": "Blend time when slot 21 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId22",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 22 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 22 of this camera set."
     },
     {
       "Field": "camParamId22",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 22 - Camera Param ID",
+      "Description": "CameraParam row used by slot 22 of this camera set."
     },
     {
       "Field": "beginTime22",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 22 - Start Blend Time",
+      "Description": "Blend time when slot 22 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime22",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 22 - End Blend Time",
+      "Description": "Blend time when slot 22 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId23",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 23 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 23 of this camera set."
     },
     {
       "Field": "camParamId23",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 23 - Camera Param ID",
+      "Description": "CameraParam row used by slot 23 of this camera set."
     },
     {
       "Field": "beginTime23",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 23 - Start Blend Time",
+      "Description": "Blend time when slot 23 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime23",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 23 - End Blend Time",
+      "Description": "Blend time when slot 23 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId24",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 24 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 24 of this camera set."
     },
     {
       "Field": "camParamId24",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 24 - Camera Param ID",
+      "Description": "CameraParam row used by slot 24 of this camera set."
     },
     {
       "Field": "beginTime24",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 24 - Start Blend Time",
+      "Description": "Blend time when slot 24 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime24",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 24 - End Blend Time",
+      "Description": "Blend time when slot 24 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId25",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 25 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 25 of this camera set."
     },
     {
       "Field": "camParamId25",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 25 - Camera Param ID",
+      "Description": "CameraParam row used by slot 25 of this camera set."
     },
     {
       "Field": "beginTime25",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 25 - Start Blend Time",
+      "Description": "Blend time when slot 25 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime25",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 25 - End Blend Time",
+      "Description": "Blend time when slot 25 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId26",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 26 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 26 of this camera set."
     },
     {
       "Field": "camParamId26",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 26 - Camera Param ID",
+      "Description": "CameraParam row used by slot 26 of this camera set."
     },
     {
       "Field": "beginTime26",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 26 - Start Blend Time",
+      "Description": "Blend time when slot 26 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime26",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 26 - End Blend Time",
+      "Description": "Blend time when slot 26 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId27",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 27 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 27 of this camera set."
     },
     {
       "Field": "camParamId27",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 27 - Camera Param ID",
+      "Description": "CameraParam row used by slot 27 of this camera set."
     },
     {
       "Field": "beginTime27",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 27 - Start Blend Time",
+      "Description": "Blend time when slot 27 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime27",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 27 - End Blend Time",
+      "Description": "Blend time when slot 27 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId28",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 28 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 28 of this camera set."
     },
     {
       "Field": "camParamId28",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 28 - Camera Param ID",
+      "Description": "CameraParam row used by slot 28 of this camera set."
     },
     {
       "Field": "beginTime28",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 28 - Start Blend Time",
+      "Description": "Blend time when slot 28 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime28",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 28 - End Blend Time",
+      "Description": "Blend time when slot 28 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId29",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 29 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 29 of this camera set."
     },
     {
       "Field": "camParamId29",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 29 - Camera Param ID",
+      "Description": "CameraParam row used by slot 29 of this camera set."
     },
     {
       "Field": "beginTime29",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 29 - Start Blend Time",
+      "Description": "Blend time when slot 29 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime29",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 29 - End Blend Time",
+      "Description": "Blend time when slot 29 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId30",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 30 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 30 of this camera set."
     },
     {
       "Field": "camParamId30",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 30 - Camera Param ID",
+      "Description": "CameraParam row used by slot 30 of this camera set."
     },
     {
       "Field": "beginTime30",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 30 - Start Blend Time",
+      "Description": "Blend time when slot 30 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime30",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 30 - End Blend Time",
+      "Description": "Blend time when slot 30 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId31",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 31 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 31 of this camera set."
     },
     {
       "Field": "camParamId31",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 31 - Camera Param ID",
+      "Description": "CameraParam row used by slot 31 of this camera set."
     },
     {
       "Field": "beginTime31",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 31 - Start Blend Time",
+      "Description": "Blend time when slot 31 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime31",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 31 - End Blend Time",
+      "Description": "Blend time when slot 31 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId32",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 32 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 32 of this camera set."
     },
     {
       "Field": "camParamId32",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 32 - Camera Param ID",
+      "Description": "CameraParam row used by slot 32 of this camera set."
     },
     {
       "Field": "beginTime32",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 32 - Start Blend Time",
+      "Description": "Blend time when slot 32 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime32",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 32 - End Blend Time",
+      "Description": "Blend time when slot 32 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId33",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 33 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 33 of this camera set."
     },
     {
       "Field": "camParamId33",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 33 - Camera Param ID",
+      "Description": "CameraParam row used by slot 33 of this camera set."
     },
     {
       "Field": "beginTime33",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 33 - Start Blend Time",
+      "Description": "Blend time when slot 33 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime33",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 33 - End Blend Time",
+      "Description": "Blend time when slot 33 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId34",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 34 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 34 of this camera set."
     },
     {
       "Field": "camParamId34",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 34 - Camera Param ID",
+      "Description": "CameraParam row used by slot 34 of this camera set."
     },
     {
       "Field": "beginTime34",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 34 - Start Blend Time",
+      "Description": "Blend time when slot 34 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime34",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 34 - End Blend Time",
+      "Description": "Blend time when slot 34 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId35",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 35 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 35 of this camera set."
     },
     {
       "Field": "camParamId35",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 35 - Camera Param ID",
+      "Description": "CameraParam row used by slot 35 of this camera set."
     },
     {
       "Field": "beginTime35",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 35 - Start Blend Time",
+      "Description": "Blend time when slot 35 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime35",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 35 - End Blend Time",
+      "Description": "Blend time when slot 35 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId36",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 36 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 36 of this camera set."
     },
     {
       "Field": "camParamId36",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 36 - Camera Param ID",
+      "Description": "CameraParam row used by slot 36 of this camera set."
     },
     {
       "Field": "beginTime36",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 36 - Start Blend Time",
+      "Description": "Blend time when slot 36 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime36",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 36 - End Blend Time",
+      "Description": "Blend time when slot 36 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId37",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 37 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 37 of this camera set."
     },
     {
       "Field": "camParamId37",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 37 - Camera Param ID",
+      "Description": "CameraParam row used by slot 37 of this camera set."
     },
     {
       "Field": "beginTime37",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 37 - Start Blend Time",
+      "Description": "Blend time when slot 37 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime37",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 37 - End Blend Time",
+      "Description": "Blend time when slot 37 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId38",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 38 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 38 of this camera set."
     },
     {
       "Field": "camParamId38",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 38 - Camera Param ID",
+      "Description": "CameraParam row used by slot 38 of this camera set."
     },
     {
       "Field": "beginTime38",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 38 - Start Blend Time",
+      "Description": "Blend time when slot 38 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime38",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 38 - End Blend Time",
+      "Description": "Blend time when slot 38 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId39",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 39 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 39 of this camera set."
     },
     {
       "Field": "camParamId39",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 39 - Camera Param ID",
+      "Description": "CameraParam row used by slot 39 of this camera set."
     },
     {
       "Field": "beginTime39",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 39 - Start Blend Time",
+      "Description": "Blend time when slot 39 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime39",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 39 - End Blend Time",
+      "Description": "Blend time when slot 39 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId40",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 40 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 40 of this camera set."
     },
     {
       "Field": "camParamId40",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 40 - Camera Param ID",
+      "Description": "CameraParam row used by slot 40 of this camera set."
     },
     {
       "Field": "beginTime40",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 40 - Start Blend Time",
+      "Description": "Blend time when slot 40 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime40",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 40 - End Blend Time",
+      "Description": "Blend time when slot 40 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId41",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 41 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 41 of this camera set."
     },
     {
       "Field": "camParamId41",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 41 - Camera Param ID",
+      "Description": "CameraParam row used by slot 41 of this camera set."
     },
     {
       "Field": "beginTime41",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 41 - Start Blend Time",
+      "Description": "Blend time when slot 41 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime41",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 41 - End Blend Time",
+      "Description": "Blend time when slot 41 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId42",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 42 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 42 of this camera set."
     },
     {
       "Field": "camParamId42",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 42 - Camera Param ID",
+      "Description": "CameraParam row used by slot 42 of this camera set."
     },
     {
       "Field": "beginTime42",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 42 - Start Blend Time",
+      "Description": "Blend time when slot 42 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime42",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 42 - End Blend Time",
+      "Description": "Blend time when slot 42 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId43",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 43 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 43 of this camera set."
     },
     {
       "Field": "camParamId43",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 43 - Camera Param ID",
+      "Description": "CameraParam row used by slot 43 of this camera set."
     },
     {
       "Field": "beginTime43",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 43 - Start Blend Time",
+      "Description": "Blend time when slot 43 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime43",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 43 - End Blend Time",
+      "Description": "Blend time when slot 43 of this camera set ends. In seconds."
     },
     {
       "Field": "lockParamId44",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 44 - Lock Camera Param ID",
+      "Description": "LockCamParam row used by slot 44 of this camera set."
     },
     {
       "Field": "camParamId44",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 44 - Camera Param ID",
+      "Description": "CameraParam row used by slot 44 of this camera set."
     },
     {
       "Field": "beginTime44",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 44 - Start Blend Time",
+      "Description": "Blend time when slot 44 of this camera set starts. In seconds."
     },
     {
       "Field": "endTime44",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot 44 - End Blend Time",
+      "Description": "Blend time when slot 44 of this camera set ends. In seconds."
     }
   ]
 }

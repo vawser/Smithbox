@@ -2,581 +2,581 @@
   "Param": "YEBIS_BANK",
   "Type": "YEBIS_BANK",
   "Name": "YEBIS_BANK",
-  "Description": "",
+  "Description": "Post-process settings for the YEBIS middleware: tone mapping, auto exposure, chromatic aberration, vignette, glare and bloom, light shafts, depth of field, motion blur and colour correction. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "enableFilter",
-      "Name": "",
+      "Name": "Enable Filter",
       "Description": ""
     },
     {
       "Field": "clearBgColorR",
-      "Name": "",
+      "Name": "Background Clear Colour: R",
       "Description": ""
     },
     {
       "Field": "clearBgColorG",
-      "Name": "",
+      "Name": "Background Clear Colour: G",
       "Description": ""
     },
     {
       "Field": "clearBgColorB",
-      "Name": "",
+      "Name": "Background Clear Colour: B",
       "Description": ""
     },
     {
       "Field": "clearBgColorA",
-      "Name": "",
+      "Name": "Background Clear Colour: Alpha",
       "Description": ""
     },
     {
       "Field": "rotateScale",
-      "Name": "",
+      "Name": "Rotation Speed Scale or Rotation Angle",
       "Description": ""
     },
     {
       "Field": "rotateOffsetInDeg",
-      "Name": "",
+      "Name": "Overall Rotation Angle Offset",
       "Description": ""
     },
     {
       "Field": "diarotType",
-      "Name": "",
+      "Name": "Rotation Control Type",
       "Description": ""
     },
     {
       "Field": "glareQuality",
-      "Name": "",
+      "Name": "Glare Quality",
       "Description": ""
     },
     {
       "Field": "depthOfFieldQuality",
-      "Name": "",
+      "Name": "Depth of Field Quality",
       "Description": ""
     },
     {
       "Field": "exposure",
-      "Name": "",
+      "Name": "Tone Map: Exposure",
       "Description": ""
     },
     {
       "Field": "gammma",
-      "Name": "",
+      "Name": "Tone Map: Gamma",
       "Description": ""
     },
     {
       "Field": "toneType",
-      "Name": "",
+      "Name": "Tone Map: Type",
       "Description": ""
     },
     {
       "Field": "toneMapFactor",
-      "Name": "",
+      "Name": "Tone Map: Output Factor",
       "Description": ""
     },
     {
       "Field": "filmicContrast",
-      "Name": "",
+      "Name": "Simple Film Response Characteristic",
       "Description": ""
     },
     {
       "Field": "colorCorrectH",
-      "Name": "",
+      "Name": "Colour Correction: Hue",
       "Description": ""
     },
     {
       "Field": "colorCorrectS",
-      "Name": "",
+      "Name": "Colour Correction: Saturation",
       "Description": ""
     },
     {
       "Field": "colorCorrectV",
-      "Name": "",
+      "Name": "Colour Correction: Brightness",
       "Description": ""
     },
     {
       "Field": "enableAutoExposure",
-      "Name": "",
+      "Name": "Enable Auto Exposure",
       "Description": ""
     },
     {
       "Field": "exposureDelayFrame",
-      "Name": "",
+      "Name": "Auto Exposure: Delay Frames",
       "Description": ""
     },
     {
       "Field": "toneExposureMin",
-      "Name": "",
+      "Name": "Minimum Exposure Scale",
       "Description": ""
     },
     {
       "Field": "toneExposureMax",
-      "Name": "",
+      "Name": "Maximum Exposure Scale",
       "Description": ""
     },
     {
       "Field": "adaptationSensitivity",
-      "Name": "",
+      "Name": "Light Adaptation: Sensitivity",
       "Description": ""
     },
     {
       "Field": "adaptationScale",
-      "Name": "",
+      "Name": "Light Adaptation: Strength",
       "Description": ""
     },
     {
       "Field": "adaptationSpeedLimit",
-      "Name": "",
+      "Name": "Light Adaptation: Maximum Speed",
       "Description": ""
     },
     {
       "Field": "darkAdaptationSensitivity",
-      "Name": "",
+      "Name": "Dark Adaptation: Sensitivity",
       "Description": ""
     },
     {
       "Field": "darkAdaptationScale",
-      "Name": "",
+      "Name": "Dark Adaptation: Strength",
       "Description": ""
     },
     {
       "Field": "darkAdaptationSpeedLimit",
-      "Name": "",
+      "Name": "Dark Adaptation: Maximum Speed",
       "Description": ""
     },
     {
       "Field": "lightDarkExposureBorder",
-      "Name": "",
+      "Name": "Light/Dark Adaptation Exposure Border",
       "Description": ""
     },
     {
       "Field": "meteringAreaWidth",
-      "Name": "",
+      "Name": "Metering Area: Width",
       "Description": ""
     },
     {
       "Field": "meteringAreaHeight",
-      "Name": "",
+      "Name": "Metering Area: Height",
       "Description": ""
     },
     {
       "Field": "meteringAreaOffsetX",
-      "Name": "",
+      "Name": "Metering Area: Left Edge",
       "Description": ""
     },
     {
       "Field": "meteringAreaOffsetY",
-      "Name": "",
+      "Name": "Metering Area: Top Edge",
       "Description": ""
     },
     {
       "Field": "middleGray",
-      "Name": "",
+      "Name": "Auto Exposure: Target Brightness",
       "Description": ""
     },
     {
       "Field": "enableChromaticAberration",
-      "Name": "",
+      "Name": "Enable Chromatic Aberration",
       "Description": ""
     },
     {
       "Field": "sampleNum",
-      "Name": "",
+      "Name": "Wavelength Sample Count",
       "Description": ""
     },
     {
       "Field": "lateralDispersionX",
-      "Name": "",
+      "Name": "Lateral Chromatic Aberration Dispersion X",
       "Description": ""
     },
     {
       "Field": "lateralDispersionY",
-      "Name": "",
+      "Name": "Lateral Chromatic Aberration Dispersion Y",
       "Description": ""
     },
     {
       "Field": "uniformDispersionX",
-      "Name": "",
+      "Name": "Uniform Chromatic Aberration Dispersion X",
       "Description": ""
     },
     {
       "Field": "uniformDispersionY",
-      "Name": "",
+      "Name": "Uniform Chromatic Aberration Dispersion Y",
       "Description": ""
     },
     {
       "Field": "vignettePower",
-      "Name": "",
+      "Name": "Vignette Strength",
       "Description": ""
     },
     {
       "Field": "vignetteFovDependence",
-      "Name": "",
+      "Name": "Vignette Field of View Dependence",
       "Description": ""
     },
     {
       "Field": "glareShape",
-      "Name": "",
+      "Name": "Glare Shape",
       "Description": ""
     },
     {
       "Field": "glareLuminance",
-      "Name": "",
+      "Name": "Glare Luminance",
       "Description": ""
     },
     {
       "Field": "glareThreshold",
-      "Name": "",
+      "Name": "Glare Brightness Threshold",
       "Description": ""
     },
     {
       "Field": "glareRemapFactor",
-      "Name": "",
+      "Name": "Glare Non-linear Remap Factor",
       "Description": ""
     },
     {
       "Field": "bloomNumLevels",
-      "Name": "",
+      "Name": "Bloom: Gaussian Blur Level Count",
       "Description": ""
     },
     {
       "Field": "generationRangeScale",
-      "Name": "",
+      "Name": "Glare Range Scale",
       "Description": ""
     },
     {
       "Field": "starFilterThreshold",
-      "Name": "",
+      "Name": "Star Filter: Sampling Threshold",
       "Description": ""
     },
     {
       "Field": "starLengthFovDependence",
-      "Name": "",
+      "Name": "Star Filter: Field of View Dependence",
       "Description": ""
     },
     {
       "Field": "starSoftness",
-      "Name": "",
+      "Name": "Star Filter: Softness",
       "Description": ""
     },
     {
       "Field": "bloomGaussianRadiusScale",
-      "Name": "",
+      "Name": "Bloom: Gaussian Radius Scale",
       "Description": ""
     },
     {
       "Field": "bloomLuminanceGamma",
-      "Name": "",
+      "Name": "Bloom: Luminance Gamma",
       "Description": ""
     },
     {
       "Field": "ghostConcentricDistortion",
-      "Name": "",
+      "Name": "Ghost Concentric Distortion",
       "Description": ""
     },
     {
       "Field": "anamorphicLensFlareEnable",
-      "Name": "",
+      "Name": "Enable Anamorphic Lens Flare",
       "Description": ""
     },
     {
       "Field": "anamorphicFlareLuminance",
-      "Name": "",
+      "Name": "Anamorphic Flare: Non-ghost Luminance Scale",
       "Description": ""
     },
     {
       "Field": "anamorphicGhostScale",
-      "Name": "",
+      "Name": "Anamorphic Flare: Ghost Luminance Scale",
       "Description": ""
     },
     {
       "Field": "grareColorR",
-      "Name": "",
+      "Name": "Anamorphic Flare: Glare Colour R",
       "Description": ""
     },
     {
       "Field": "grareColorG",
-      "Name": "",
+      "Name": "Anamorphic Flare: Glare Colour G",
       "Description": ""
     },
     {
       "Field": "grareColorB",
-      "Name": "",
+      "Name": "Anamorphic Flare: Glare Colour B",
       "Description": ""
     },
     {
       "Field": "ghostColorR",
-      "Name": "",
+      "Name": "Anamorphic Flare: Ghost Colour R",
       "Description": ""
     },
     {
       "Field": "ghostColorG",
-      "Name": "",
+      "Name": "Anamorphic Flare: Ghost Colour G",
       "Description": ""
     },
     {
       "Field": "ghostColorB",
-      "Name": "",
+      "Name": "Anamorphic Flare: Ghost Colour B",
       "Description": ""
     },
     {
       "Field": "enableLightShaft",
-      "Name": "",
+      "Name": "Enable Light Shafts",
       "Description": ""
     },
     {
       "Field": "lightShaftColorR",
-      "Name": "",
+      "Name": "Light Shaft: Colour Scale R",
       "Description": ""
     },
     {
       "Field": "lightShaftColorG",
-      "Name": "",
+      "Name": "Light Shaft: Colour Scale G",
       "Description": ""
     },
     {
       "Field": "lightShaftColorB",
-      "Name": "",
+      "Name": "Light Shaft: Colour Scale B",
       "Description": ""
     },
     {
       "Field": "lightShaftLength",
-      "Name": "",
+      "Name": "Light Shaft: Length Scale",
       "Description": ""
     },
     {
       "Field": "lightShaftGlareRatio",
-      "Name": "",
+      "Name": "Light Shaft: Glare Source Strength",
       "Description": ""
     },
     {
       "Field": "lightShaftMaskDepthThereshold",
-      "Name": "",
+      "Name": "Light Shaft: Occlusion Mask Maximum Distance",
       "Description": ""
     },
     {
       "Field": "lightShaftAngleAttenuation",
-      "Name": "",
+      "Name": "Light Shaft: Angle Attenuation",
       "Description": ""
     },
     {
       "Field": "lightShaftNoiseMask",
-      "Name": "",
+      "Name": "Light Shaft: Noise Mask Strength",
       "Description": ""
     },
     {
       "Field": "lightShaftNoiseFrequency",
-      "Name": "",
+      "Name": "Light Shaft: Noise Mask Frequency",
       "Description": ""
     },
     {
       "Field": "lightScreenPositionX",
-      "Name": "",
+      "Name": "Light Source Screen Position X",
       "Description": ""
     },
     {
       "Field": "lightScreenPositionY",
-      "Name": "",
+      "Name": "Light Source Screen Position Y",
       "Description": ""
     },
     {
       "Field": "diffractionRing",
-      "Name": "",
+      "Name": "Diffraction Ring: Spectral Dispersion Strength",
       "Description": ""
     },
     {
       "Field": "diffractionRingRadius",
-      "Name": "",
+      "Name": "Diffraction Ring: Inner Ring Radius",
       "Description": ""
     },
     {
       "Field": "diffractionRingAttenuation",
-      "Name": "",
+      "Name": "Diffraction Ring: Outer Ring Attenuation",
       "Description": ""
     },
     {
       "Field": "diffractionRingSpectrumOrder",
-      "Name": "",
+      "Name": "Diffraction Ring: Spectrum Order",
       "Description": ""
     },
     {
       "Field": "diffractionRingOuterColorR",
-      "Name": "",
+      "Name": "Diffraction Ring: Outer Colour R",
       "Description": ""
     },
     {
       "Field": "diffractionRingOuterColorG",
-      "Name": "",
+      "Name": "Diffraction Ring: Outer Colour G",
       "Description": ""
     },
     {
       "Field": "diffractionRingOuterColorB",
-      "Name": "",
+      "Name": "Diffraction Ring: Outer Colour B",
       "Description": ""
     },
     {
       "Field": "enableDepthOfField",
-      "Name": "",
+      "Name": "Enable Depth of Field",
       "Description": ""
     },
     {
       "Field": "frontApertureNumLevels",
-      "Name": "",
+      "Name": "Foreground Bokeh Maximum Level Count",
       "Description": ""
     },
     {
       "Field": "backApertureNumLevels",
-      "Name": "",
+      "Name": "Background Bokeh Maximum Level Count",
       "Description": ""
     },
     {
       "Field": "focusDistance",
-      "Name": "",
+      "Name": "Focus Distance",
       "Description": ""
     },
     {
       "Field": "aperture",
-      "Name": "",
+      "Name": "Aperture (F-number)",
       "Description": ""
     },
     {
       "Field": "adaptiveApertureFactor",
-      "Name": "",
+      "Name": "Adaptive Aperture Factor",
       "Description": ""
     },
     {
       "Field": "adaptiveApertureBaseFov",
-      "Name": "",
+      "Name": "Adaptive Aperture Base Field of View",
       "Description": ""
     },
     {
       "Field": "imageSensorHeight",
-      "Name": "",
+      "Name": "Image Sensor Height",
       "Description": ""
     },
     {
       "Field": "edgeQuarity",
-      "Name": "",
+      "Name": "Depth of Field Edge Blur Type",
       "Description": ""
     },
     {
       "Field": "enableAutoFocus",
-      "Name": "",
+      "Name": "Enable Auto Focus",
       "Description": ""
     },
     {
       "Field": "donotPassOverFocus",
-      "Name": "",
+      "Name": "Suppress Focus Overshoot",
       "Description": ""
     },
     {
       "Field": "sensitivity",
-      "Name": "",
+      "Name": "Auto Focus: Sensitivity",
       "Description": ""
     },
     {
       "Field": "speedLimit",
-      "Name": "",
+      "Name": "Auto Focus: Maximum Speed",
       "Description": ""
     },
     {
       "Field": "focusDelayFrame",
-      "Name": "",
+      "Name": "Auto Focus: Delay",
       "Description": ""
     },
     {
       "Field": "distanceRangeMin",
-      "Name": "",
+      "Name": "Auto Focus: Nearest Distance",
       "Description": ""
     },
     {
       "Field": "distanceRangeMax",
-      "Name": "",
+      "Name": "Auto Focus: Farthest Distance",
       "Description": ""
     },
     {
       "Field": "focusScreenPositionX",
-      "Name": "",
+      "Name": "Focus Point Screen Position X",
       "Description": ""
     },
     {
       "Field": "focusScreenPositionY",
-      "Name": "",
+      "Name": "Focus Point Screen Position Y",
       "Description": ""
     },
     {
       "Field": "enableFeedbackBlur",
-      "Name": "",
+      "Name": "Enable Feedback Blur",
       "Description": ""
     },
     {
       "Field": "feedbackWeight",
-      "Name": "",
+      "Name": "Feedback Blur: Afterimage Weight",
       "Description": ""
     },
     {
       "Field": "unitTimeInSeconds",
-      "Name": "",
+      "Name": "Feedback Blur: Unit Time",
       "Description": ""
     },
     {
       "Field": "aspectRatio",
-      "Name": "",
+      "Name": "Aspect Ratio",
       "Description": ""
     },
     {
       "Field": "enablePostAntialias",
-      "Name": "",
+      "Name": "Enable Post-process Anti-aliasing",
       "Description": ""
     },
     {
       "Field": "enableMotionBlur",
-      "Name": "",
+      "Name": "Enable Motion Blur",
       "Description": ""
     },
     {
       "Field": "motionBlurCameraMode",
-      "Name": "",
+      "Name": "Motion Blur Type",
       "Description": ""
     },
     {
       "Field": "blurTimeRatio",
-      "Name": "",
+      "Name": "Motion Blur: Time Ratio per Frame",
       "Description": ""
     },
     {
       "Field": "maxBlurLength",
-      "Name": "",
+      "Name": "Motion Blur: Maximum Length",
       "Description": ""
     },
     {
       "Field": "numBaseSamples",
-      "Name": "",
+      "Name": "Motion Blur: Base Samples per Pass",
       "Description": ""
     },
     {
       "Field": "maxRecurrences",
-      "Name": "",
+      "Name": "Motion Blur: Maximum Recursions",
       "Description": ""
     },
     {
       "Field": "sampleInterleaved",
-      "Name": "",
+      "Name": "Motion Blur: Base Sample Pixel Interval",
       "Description": ""
     },
     {
       "Field": "cameraRotationThreshold",
-      "Name": "",
+      "Name": "Camera Rotation Threshold",
       "Description": ""
     },
     {
       "Field": "cameraTranslationThreshold",
-      "Name": "",
+      "Name": "Camera Translation Threshold",
       "Description": ""
     },
     {
       "Field": "cameraOnlyMoved",
-      "Name": "",
+      "Name": "Assume Only the Camera Moves",
       "Description": ""
     }
   ]

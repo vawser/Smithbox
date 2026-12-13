@@ -2,7 +2,7 @@
   "Param": "MAP_PARTS_PARAM_ST",
   "Type": "MAP_PARTS_PARAM_ST",
   "Name": "MAP_PARTS_PARAM_ST",
-  "Description": null,
+  "Description": "Settings for map parts: the camera distances between which a part dither-fades out when the camera comes close to it.",
   "Fields": [
     {
       "Field": "camDitherFadeMinDist",

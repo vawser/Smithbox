@@ -2,7 +2,7 @@
   "Param": "NETWORK_MSG_PARAM_ST",
   "Type": "NETWORK_MSG_PARAM_ST",
   "Name": "NETWORK_MSG_PARAM_ST",
-  "Description": null,
+  "Description": "Online notification messages. Each column holds the message text shown for one online role or state. Sekiro has no online play, so this param likely has no effect.",
   "Fields": [
     {
       "Field": "priority",

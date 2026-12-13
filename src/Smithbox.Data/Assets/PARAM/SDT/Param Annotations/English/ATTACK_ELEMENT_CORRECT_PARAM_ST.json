@@ -2,7 +2,7 @@
   "Param": "ATTACK_ELEMENT_CORRECT_PARAM_ST",
   "Type": "ATTACK_ELEMENT_CORRECT_PARAM_ST",
   "Name": "ATTACK_ELEMENT_CORRECT_PARAM_ST",
-  "Description": null,
+  "Description": "Which stats scale each damage type of the weapons that reference this row, with optional per-stat scaling overrides and influence percentages.",
   "Fields": [
     {
       "Field": "isStrengthCorrect_byPhysics",
@@ -106,28 +106,28 @@
     },
     {
       "Field": "isStrengthCorrect_byDark",
-      "Name": "Holy Scaling: STR",
-      "Description": "Strength adds to holy damage, using the weapon's Strength scaling and its CalcCorrectGraph."
+      "Name": "Dark Scaling: STR",
+      "Description": "Strength adds to dark damage, using the weapon's Strength scaling and its CalcCorrectGraph."
     },
     {
       "Field": "isDexterityCorrect_byDark",
-      "Name": "Holy Scaling: DEX",
-      "Description": "Dexterity adds to holy damage, using the weapon's Dexterity scaling and its CalcCorrectGraph."
+      "Name": "Dark Scaling: DEX",
+      "Description": "Dexterity adds to dark damage, using the weapon's Dexterity scaling and its CalcCorrectGraph."
     },
     {
       "Field": "isMagicCorrect_byDark",
-      "Name": "Holy Scaling: INT",
-      "Description": "Intelligence adds to holy damage, using the weapon's Intelligence scaling and its CalcCorrectGraph."
+      "Name": "Dark Scaling: INT",
+      "Description": "Intelligence adds to dark damage, using the weapon's Intelligence scaling and its CalcCorrectGraph."
     },
     {
       "Field": "isFaithCorrect_byDark",
-      "Name": "Holy Scaling: FTH",
-      "Description": "Faith adds to holy damage, using the weapon's Faith scaling and its CalcCorrectGraph."
+      "Name": "Dark Scaling: FTH",
+      "Description": "Faith adds to dark damage, using the weapon's Faith scaling and its CalcCorrectGraph."
     },
     {
       "Field": "isLuckCorrect_byDark",
-      "Name": "Holy Scaling: ARC",
-      "Description": "Arcane adds to holy damage, using the weapon's Arcane scaling and its CalcCorrectGraph."
+      "Name": "Dark Scaling: ARC",
+      "Description": "Arcane adds to dark damage, using the weapon's Arcane scaling and its CalcCorrectGraph."
     },
     {
       "Field": "pad1",
@@ -236,28 +236,28 @@
     },
     {
       "Field": "overwriteStrengthCorrectRate_byDark",
-      "Name": "Holy Scaling Override: STR",
-      "Description": "Replaces the weapon's Strength scaling for holy damage. -1: use the weapon's own value. Only applies when Holy Scaling: STR is on."
+      "Name": "Dark Scaling Override: STR",
+      "Description": "Replaces the weapon's Strength scaling for dark damage. -1: use the weapon's own value. Only applies when Dark Scaling: STR is on."
     },
     {
       "Field": "overwriteDexterityCorrectRate_byDark",
-      "Name": "Holy Scaling Override: DEX",
-      "Description": "Replaces the weapon's Dexterity scaling for holy damage. -1: use the weapon's own value. Only applies when Holy Scaling: DEX is on."
+      "Name": "Dark Scaling Override: DEX",
+      "Description": "Replaces the weapon's Dexterity scaling for dark damage. -1: use the weapon's own value. Only applies when Dark Scaling: DEX is on."
     },
     {
       "Field": "overwriteMagicCorrectRate_byDark",
-      "Name": "Holy Scaling Override: INT",
-      "Description": "Replaces the weapon's Intelligence scaling for holy damage. -1: use the weapon's own value. Only applies when Holy Scaling: INT is on."
+      "Name": "Dark Scaling Override: INT",
+      "Description": "Replaces the weapon's Intelligence scaling for dark damage. -1: use the weapon's own value. Only applies when Dark Scaling: INT is on."
     },
     {
       "Field": "overwriteFaithCorrectRate_byDark",
-      "Name": "Holy Scaling Override: FTH",
-      "Description": "Replaces the weapon's Faith scaling for holy damage. -1: use the weapon's own value. Only applies when Holy Scaling: FTH is on."
+      "Name": "Dark Scaling Override: FTH",
+      "Description": "Replaces the weapon's Faith scaling for dark damage. -1: use the weapon's own value. Only applies when Dark Scaling: FTH is on."
     },
     {
       "Field": "overwriteLuckCorrectRate_byDark",
-      "Name": "Holy Scaling Override: ARC",
-      "Description": "Replaces the weapon's Arcane scaling for holy damage. -1: use the weapon's own value. Only applies when Holy Scaling: ARC is on."
+      "Name": "Dark Scaling Override: ARC",
+      "Description": "Replaces the weapon's Arcane scaling for dark damage. -1: use the weapon's own value. Only applies when Dark Scaling: ARC is on."
     },
     {
       "Field": "InfluenceStrengthCorrectRate_byPhysics",
@@ -361,28 +361,28 @@
     },
     {
       "Field": "InfluenceStrengthCorrectRate_byDark",
-      "Name": "Holy Scaling Influence: STR",
-      "Description": "Percent of the Strength bonus to holy damage that is applied. 100: full bonus."
+      "Name": "Dark Scaling Influence: STR",
+      "Description": "Percent of the Strength bonus to dark damage that is applied. 100: full bonus."
     },
     {
       "Field": "InfluenceDexterityCorrectRate_byDark",
-      "Name": "Holy Scaling Influence: DEX",
-      "Description": "Percent of the Dexterity bonus to holy damage that is applied. 100: full bonus."
+      "Name": "Dark Scaling Influence: DEX",
+      "Description": "Percent of the Dexterity bonus to dark damage that is applied. 100: full bonus."
     },
     {
       "Field": "InfluenceMagicCorrectRate_byDark",
-      "Name": "Holy Scaling Influence: INT",
-      "Description": "Percent of the Intelligence bonus to holy damage that is applied. 100: full bonus."
+      "Name": "Dark Scaling Influence: INT",
+      "Description": "Percent of the Intelligence bonus to dark damage that is applied. 100: full bonus."
     },
     {
       "Field": "InfluenceFaithCorrectRate_byDark",
-      "Name": "Holy Scaling Influence: FTH",
-      "Description": "Percent of the Faith bonus to holy damage that is applied. 100: full bonus."
+      "Name": "Dark Scaling Influence: FTH",
+      "Description": "Percent of the Faith bonus to dark damage that is applied. 100: full bonus."
     },
     {
       "Field": "InfluenceLuckCorrectRate_byDark",
-      "Name": "Holy Scaling Influence: ARC",
-      "Description": "Percent of the Arcane bonus to holy damage that is applied. 100: full bonus."
+      "Name": "Dark Scaling Influence: ARC",
+      "Description": "Percent of the Arcane bonus to dark damage that is applied. 100: full bonus."
     },
     {
       "Field": "pad2",

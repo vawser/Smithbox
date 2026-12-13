@@ -2,7 +2,7 @@
   "Param": "WEAPON_GEN_PARAM_ST",
   "Type": "WEAPON_GEN_PARAM_ST",
   "Name": "WEAPON_GEN_PARAM_ST",
-  "Description": null,
+  "Description": "Gem slot settings for weapons, a layout carried over from earlier games: per row, a weapon ID and the slot type and gem effect of up to five gem slots.",
   "Fields": [
     {
       "Field": "wepParamId",

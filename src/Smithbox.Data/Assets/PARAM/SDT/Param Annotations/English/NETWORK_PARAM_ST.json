@@ -2,17 +2,17 @@
   "Param": "NETWORK_PARAM_ST",
   "Type": "NETWORK_PARAM_ST",
   "Name": "NETWORK_PARAM_ST",
-  "Description": null,
+  "Description": "Online settings inherited from earlier games: display ranges and reload intervals for signs, messages, bloodstains and ghosts, matchmaking timers and penalties. Only row 0 is used.",
   "Fields": [
     {
       "Field": "signVerticalOffset",
       "Name": "Common - Sign Height Offset",
-      "Description": ""
+      "Description": "Height offset of signs. In metres."
     },
     {
       "Field": "maxSignPosCorrectionRange",
       "Name": "Common - Max Sign Position Correction Range",
-      "Description": ""
+      "Description": "Maximum distance by which a sign's position is corrected. In metres."
     },
     {
       "Field": "summonTimeoutTime",
@@ -26,23 +26,23 @@
     },
     {
       "Field": "keyGuideRange_0",
-      "Name": "",
-      "Description": ""
+      "Name": "Summon Sign - Key Guide Range",
+      "Description": "Horizontal range of the button prompt. In metres."
     },
     {
       "Field": "keyGuideHeight_0",
       "Name": "Summon Sign - Key Guide Height",
-      "Description": ""
+      "Description": "Vertical range of the button prompt. In metres."
     },
     {
       "Field": "reloadSignIntervalTime1",
       "Name": "Summon Sign - Reload Sign Interval Time [1]",
-      "Description": ""
+      "Description": "Wait before summon signs are fetched again when few players are online. In seconds."
     },
     {
       "Field": "reloadSignIntervalTime2",
       "Name": "Summon Sign - Reload Sign Interval Time [2]",
-      "Description": ""
+      "Description": "Wait before summon signs are fetched again. In seconds."
     },
     {
       "Field": "reloadSignTotalCount_0",
@@ -57,27 +57,27 @@
     {
       "Field": "updateSignIntervalTime",
       "Name": "Summon Sign - Update Sign Interval Time",
-      "Description": ""
+      "Description": "Wait before summon signs are updated. In seconds."
     },
     {
       "Field": "basicExclusiveRange_0",
       "Name": "Summon Sign - Basic Horizontal Drawing Range",
-      "Description": ""
+      "Description": "Summon signs closer than this horizontally are not drawn together. In metres."
     },
     {
       "Field": "basicExclusiveHeight_0",
       "Name": "Summon Sign - Basic Vertical Drawing Height",
-      "Description": ""
+      "Description": "Summon signs closer than this vertically are not drawn together. In metres."
     },
     {
       "Field": "previewChrWaitingTime",
       "Name": "Summon Sign - Preview Chr Waiting Time",
-      "Description": ""
+      "Description": "Wait before a summon sign's character model is drawn. In seconds."
     },
     {
       "Field": "signVisibleRange_0",
       "Name": "Summon Sign - Sign Visible Range",
-      "Description": ""
+      "Description": "Distance from the player within which summon signs are drawn. In metres."
     },
     {
       "Field": "cellGroupHorizontalRange_0",
@@ -96,33 +96,33 @@
     },
     {
       "Field": "minWhitePhantomLimitTimeScale",
-      "Name": "Summon Sign - Min White Phantom Limit Time Scale",
-      "Description": ""
+      "Name": "Summon Sign - Min White Sign Time Scale",
+      "Description": "Lower limit of the display time multiplier for white phantom signs."
     },
     {
       "Field": "minSmallPhantomLimitTimeScale",
-      "Name": "Summon Sign - Min Small Phantom Limit Time Scale",
-      "Description": ""
+      "Name": "Summon Sign - Min Small Sign Time Scale",
+      "Description": "Lower limit of the display time multiplier for small phantom signs."
     },
     {
       "Field": "whiteKeywordLimitTimeScale",
       "Name": "Summon Sign - White Keyword Limit Time Scale",
-      "Description": ""
+      "Description": "Display time extension multiplier for white phantom signs with a keyword."
     },
     {
       "Field": "smallKeywordLimitTimeScale",
       "Name": "Summon Sign - Small Keyword Limit Time Scale",
-      "Description": ""
+      "Description": "Display time extension multiplier for small phantom signs with a keyword."
     },
     {
       "Field": "blackKeywordLimitTimeScale",
       "Name": "Summon Sign - Black Keyword Limit Time Scale",
-      "Description": ""
+      "Description": "Display time extension multiplier for dark spirit signs with a keyword."
     },
     {
       "Field": "dragonKeywordLimitTimeScale",
       "Name": "Summon Sign - Dragon Keyword Limit Time Scale",
-      "Description": ""
+      "Description": "Display time extension multiplier for dragon spirit signs with a keyword."
     },
     {
       "Field": "singGetMax",
@@ -166,13 +166,13 @@
     },
     {
       "Field": "keyGuideRange_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Blood Message - Key Guide Horizontal Range",
+      "Description": "Horizontal range of the button prompt. In metres."
     },
     {
       "Field": "keyGuideHeight_1",
       "Name": "Blood Message - Key Guide Vertical Range",
-      "Description": ""
+      "Description": "Vertical range of the button prompt. In metres."
     },
     {
       "Field": "reloadSignTotalCount_1",
@@ -202,17 +202,17 @@
     {
       "Field": "basicExclusiveRange_1",
       "Name": "Blood Message - Basic Exclusive Range",
-      "Description": ""
+      "Description": "Blood messages closer than this horizontally are not drawn together. In metres."
     },
     {
       "Field": "basicExclusiveHeight_1",
       "Name": "Blood Message - Basic Exclusive Height",
-      "Description": ""
+      "Description": "Blood messages closer than this vertically are not drawn together. In metres."
     },
     {
       "Field": "signVisibleRange_1",
       "Name": "Blood Message - Sign Visible Range",
-      "Description": ""
+      "Description": "Distance from the player within which blood messages are drawn. In metres."
     },
     {
       "Field": "maxWriteSignCount",
@@ -227,7 +227,7 @@
     {
       "Field": "reloadSignIntervalTime_0",
       "Name": "Blood Message - Reload Sign Interval Time",
-      "Description": ""
+      "Description": "Wait before blood messages are fetched again. In seconds."
     },
     {
       "Field": "cellGroupHorizontalRange_1",
@@ -252,37 +252,37 @@
     {
       "Field": "downloadSpan_0",
       "Name": "Blood Message - Download Span",
-      "Description": ""
+      "Description": "Interval between blood message downloads."
     },
     {
-      "Field": "downloadEvaluationSpan",
-      "Name": "Blood Message - Download Evaluation Span",
-      "Description": ""
+      "Field": "bloodMessageAdjacentExcludeDist",
+      "Name": "Message - Adjacent Exclusion Range",
+      "Description": "Messages within this distance of another message are left out, in metres. Leftover from the online games: Sekiro has no player messages."
     },
     {
-      "Field": "pad_2",
-      "Name": "",
-      "Description": ""
+      "Field": "bloodMessageDisableDist",
+      "Name": "Message - Disable Distance",
+      "Description": "Distance in metres used to switch off nearby messages. Leftover from the online games: Sekiro has no player messages."
     },
     {
       "Field": "keyGuideRange_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Bloodstain - Key Guide Range",
+      "Description": "Horizontal range of the button prompt. In metres."
     },
     {
       "Field": "keyGuideHeight_2",
       "Name": "Bloodstain - Key Guide Height",
-      "Description": ""
+      "Description": "Vertical range of the button prompt. In metres."
     },
     {
       "Field": "keyGuideRangePlayer",
       "Name": "Bloodstain - Key Guide Range Player",
-      "Description": ""
+      "Description": "Horizontal range of the button prompt for player bloodstains. In metres."
     },
     {
       "Field": "keyGuideHeightPlayer",
       "Name": "Bloodstain - Key Guide Height Player",
-      "Description": ""
+      "Description": "Vertical range of the button prompt for player bloodstains. In metres."
     },
     {
       "Field": "reloadSignTotalCount_2",
@@ -307,22 +307,22 @@
     {
       "Field": "reloadSignIntervalTime_1",
       "Name": "Bloodstain - Reload Sign Interval Time",
-      "Description": ""
+      "Description": "Wait before bloodstains are fetched again. In seconds."
     },
     {
       "Field": "signVisibleRange_2",
       "Name": "Bloodstain - Sign Visible Range",
-      "Description": ""
+      "Description": "Distance from the player within which bloodstains are drawn. In metres."
     },
     {
       "Field": "basicExclusiveRange_2",
       "Name": "Bloodstain - Basic Exclusive Range",
-      "Description": ""
+      "Description": "Bloodstains closer than this horizontally are not drawn together. In metres."
     },
     {
       "Field": "basicExclusiveHeight_2",
       "Name": "Bloodstain - Basic Exclusive Height",
-      "Description": ""
+      "Description": "Bloodstains closer than this vertically are not drawn together. In metres."
     },
     {
       "Field": "cellGroupHorizontalRange_2",
@@ -347,17 +347,17 @@
     {
       "Field": "recordDeadingGhostTotalTime",
       "Name": "Bloodstain - Record Dead Ghost Total Time",
-      "Description": ""
+      "Description": "Total recording time of the death ghost. In seconds."
     },
     {
       "Field": "recordDeadingGhostExtensionTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Bloodstain - Record Dead Ghost Extension Time",
+      "Description": "Extension time for recording the death ghost. In seconds."
     },
     {
       "Field": "downloadSpan_1",
       "Name": "Bloodstain - Download Span",
-      "Description": ""
+      "Description": "Interval between bloodstain downloads."
     },
     {
       "Field": "pad_3",
@@ -382,12 +382,12 @@
     {
       "Field": "distanceOfBeginRecordVersus",
       "Name": "Ghost - Begin Record Distance (Versus)",
-      "Description": ""
+      "Description": "Distance to a hostile player at which replay recording starts. In metres."
     },
     {
       "Field": "distanceOfEndRecordVersus",
       "Name": "Ghost - End Record Distance (Versus)",
-      "Description": ""
+      "Description": "Distance to a hostile player at which replay recording ends. In metres."
     },
     {
       "Field": "updateWanderGhostIntervalTime",
@@ -397,7 +397,7 @@
     {
       "Field": "updateVersusGhostIntervalTime",
       "Name": "Ghost - Update Versus Ghost Interval Time",
-      "Description": ""
+      "Description": "Interval between versus ghost uploads. In seconds."
     },
     {
       "Field": "recordWanderingGhostTime",
@@ -406,13 +406,13 @@
     },
     {
       "Field": "recordVersusGhostTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Ghost - Record Versus Ghost Time",
+      "Description": "Recording time of a versus ghost. In seconds."
     },
     {
       "Field": "updateBonfireGhostIntervalTime",
       "Name": "Ghost - Update Bonfire Ghost Interval Time",
-      "Description": ""
+      "Description": "Interval between uploads of resting ghosts (ghosts recorded at rest points). In seconds."
     },
     {
       "Field": "replayGhostRangeOnView",
@@ -427,7 +427,7 @@
     {
       "Field": "replayBonfireGhostTime",
       "Name": "Ghost - Replay Bonfire Ghost Time",
-      "Description": ""
+      "Description": "Playback time of a resting ghost. In seconds."
     },
     {
       "Field": "minBonfireGhostValidRange",
@@ -466,8 +466,8 @@
     },
     {
       "Field": "cellGroupBottomRange_3",
-      "Name": "",
-      "Description": ""
+      "Name": "Ghost - Cell Group Bottom Range",
+      "Description": "Cell range below the player used when fetching ghosts."
     },
     {
       "Field": "replayBonfireModeRange",
@@ -476,18 +476,18 @@
     },
     {
       "Field": "stopBonfireModeRangeOnView",
-      "Name": "",
-      "Description": ""
+      "Name": "Ghost - Stop Resting Mode Range In View",
+      "Description": "Distance at which the ghost resting mode stops, for ghosts in view."
     },
     {
       "Field": "stopBonfireModeRangeOutView",
-      "Name": "",
-      "Description": ""
+      "Name": "Ghost - Stop Resting Mode Range Out View",
+      "Description": "Distance at which the ghost resting mode stops, for ghosts out of view."
     },
     {
       "Field": "reloadVisitListCoolTime",
       "Name": "Visit - Reload Visit List Cool time",
-      "Description": ""
+      "Description": "Interval between ring searches for visit targets. In seconds."
     },
     {
       "Field": "maxCoopBlueSummonCount",
@@ -502,37 +502,37 @@
     {
       "Field": "maxVisitListCount",
       "Name": "Visit - Max Visit List Count",
-      "Description": ""
+      "Description": "Number of visit targets fetched by a ring search."
     },
     {
       "Field": "reloadSearch_CoopBlue_Min",
-      "Name": "Visit - Reload Search - Coop Blue - Min",
-      "Description": ""
+      "Name": "Visit - Coop Blue Reload Min",
+      "Description": "Minimum reload time for rescue blue spirits. In seconds."
     },
     {
       "Field": "reloadSearch_CoopBlue_Max",
-      "Name": "Visit - Reload Search - Coop Blue - Max",
-      "Description": ""
+      "Name": "Visit - Coop Blue Reload Max",
+      "Description": "Maximum reload time for rescue blue spirits. In seconds."
     },
     {
       "Field": "reloadSearch_BellGuard_Min",
-      "Name": "Visit - Reload Search - Bell Guard - Min",
-      "Description": ""
+      "Name": "Visit - Bell Guard Reload Min",
+      "Description": "Minimum reload time for bell guards. In seconds."
     },
     {
       "Field": "reloadSearch_BellGuard_Max",
-      "Name": "Visit - Reload Search - Bell Guard - Max",
-      "Description": ""
+      "Name": "Visit - Bell Guard Reload Max",
+      "Description": "Maximum reload time for bell guards. In seconds."
     },
     {
       "Field": "reloadSearch_RatKing_Min",
-      "Name": "Visit - Reload Search - Rat King - Min",
-      "Description": ""
+      "Name": "Visit - Rat King Reload Min",
+      "Description": "Minimum reload time for the Rat King. In seconds."
     },
     {
       "Field": "reloadSearch_RatKing_Max",
-      "Name": "Visit - Reload Search - Rat King - Max",
-      "Description": ""
+      "Name": "Visit - Rat King Reload Max",
+      "Description": "Maximum reload time for the Rat King. In seconds."
     },
     {
       "Field": "visitpad00",
@@ -542,32 +542,32 @@
     {
       "Field": "srttMaxLimit",
       "Name": "Extra - SRTT Max Limit",
-      "Description": ""
+      "Description": "Upper limit of the smoothed round-trip time (SRTT). In milliseconds."
     },
     {
       "Field": "srttMeanLimit",
       "Name": "Extra - SRTT Mean Limit",
-      "Description": ""
+      "Description": "Upper limit of the smoothed round-trip time (SRTT) when stable. In milliseconds."
     },
     {
       "Field": "srttMeanDeviationLimit",
       "Name": "Extra - SRTT Mean Deviation Limit",
-      "Description": ""
+      "Description": "Upper limit of the mean deviation of the round-trip time. In milliseconds."
     },
     {
       "Field": "darkPhantomLimitBoostTime",
       "Name": "Extra - Dark Phantom Limit Boost Time",
-      "Description": ""
+      "Description": "Time-limit acceleration time for dark spirits. In seconds."
     },
     {
       "Field": "darkPhantomLimitBoostScale",
       "Name": "Extra - Dark Phantom Limit Boost Scale",
-      "Description": ""
+      "Description": "Multiplier for a dark spirit's time limit while it is accelerated."
     },
     {
       "Field": "multiplayDisableLifeTime",
       "Name": "Extra - Multiplayer Disable Lifetime",
-      "Description": ""
+      "Description": "Lifetime of the multi-play disabled state."
     },
     {
       "Field": "abyssMultiplayLimit",
@@ -577,67 +577,67 @@
     {
       "Field": "phantomWarpMinimumTime",
       "Name": "Extra - Phantom Warp Minimum Time",
-      "Description": ""
+      "Description": "Minimum time before a phantom warps. In seconds."
     },
     {
       "Field": "phantomReturnDelayTime",
       "Name": "Extra - Phantom Return Delay Time",
-      "Description": ""
+      "Description": "Delay before a phantom returns after using a black crystal. In seconds."
     },
     {
       "Field": "terminateTimeoutTime",
       "Name": "Extra - Terminate Timeout Time",
-      "Description": ""
+      "Description": "Timeout while waiting for a disconnect."
     },
     {
       "Field": "penaltyPointLanDisconnect",
       "Name": "Extra - Penalty Point LAN Disconnect",
-      "Description": ""
+      "Description": "Penalty points added for pulling the network cable."
     },
     {
       "Field": "penaltyPointSignout",
       "Name": "Extra - Penalty Point Signout",
-      "Description": ""
+      "Description": "Penalty points added for signing out."
     },
     {
       "Field": "penaltyPointReboot",
       "Name": "Extra - Penalty Point Reboot",
-      "Description": ""
+      "Description": "Penalty points added for a power cut."
     },
     {
       "Field": "penaltyPointBeginPenalize",
       "Name": "Extra - Penalty Point Begin Penalize",
-      "Description": ""
+      "Description": "Penalty point total at which the penalty takes effect."
     },
     {
       "Field": "penaltyForgiveItemLimitTime",
       "Name": "Extra - Penalty Forgive Item Limit Time",
-      "Description": ""
+      "Description": "Time limit on sales of the item that clears penalties. In seconds."
     },
     {
       "Field": "allAreaSearchRate_CoopBlue",
-      "Name": "Extra - All Area Search Rate - Coop Blue",
+      "Name": "Extra - All Area Search %: Coop Blue",
       "Description": "Percentage of searching for intrusion targets from all areas (%)"
     },
     {
       "Field": "allAreaSearchRate_VsBlue",
-      "Name": "Extra - All Area Search Rate - Vs. Coop Blue",
+      "Name": "Extra - All Area Search %: Vs. Blue",
       "Description": "Percentage of searching for intrusion targets from all areas (%)"
     },
     {
       "Field": "allAreaSearchRate_BellGuard",
-      "Name": "Extra - All Area Search Rate - Bell Guard",
+      "Name": "Extra - All Area Search %: Bell Guard",
       "Description": "Percentage of searching for intrusion targets from all areas (%)"
     },
     {
       "Field": "bloodMessageEvalHealRate",
       "Name": "Extra - Blood Message Eval Heal Rate",
-      "Description": ""
+      "Description": "Percentage of HP restored when a blood message is rated (0-100)."
     },
     {
       "Field": "smallGoldSuccessHostRewardId",
       "Name": "Extra - Small Gold Success Host Reward ID",
-      "Description": ""
+      "Description": "Reward ID given to the host when a small gold spirit returns successfully."
     },
     {
       "Field": "doorInvalidPlayAreaExtents",
@@ -647,17 +647,17 @@
     {
       "Field": "signDisplayMax",
       "Name": "Extra - Sign Display Max",
-      "Description": ""
+      "Description": "Maximum number of signs shown at once."
     },
     {
       "Field": "bloodStainDisplayMax",
       "Name": "Extra - Bloodstain Display Max",
-      "Description": ""
+      "Description": "Maximum number of bloodstains shown at once."
     },
     {
       "Field": "bloodMessageDisplayMax",
       "Name": "Extra - Blood Message Display Max",
-      "Description": ""
+      "Description": "Maximum number of blood messages shown at once."
     },
     {
       "Field": "pad00",
@@ -666,8 +666,8 @@
     },
     {
       "Field": "ReqGetRightMatchAreaInterval",
-      "Name": "",
-      "Description": ""
+      "Name": "Extra - Matching Area Request Interval",
+      "Description": "Update interval of the matching area request."
     },
     {
       "Field": "pad01",
@@ -676,8 +676,8 @@
     },
     {
       "Field": "mirrorKnightSignConvertRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Extra - Mirror Knight Sign Convert Rate",
+      "Description": "Percentage of dark spirit signs written in the Mirror Knight area that become Mirror Knight signs (0-100)."
     },
     {
       "Field": "reserveMK",
@@ -686,18 +686,18 @@
     },
     {
       "Field": "reloadMKSignIntervalTime2",
-      "Name": "",
-      "Description": ""
+      "Name": "Extra - Mirror Knight Sign Reload Interval",
+      "Description": "Wait before Mirror Knight signs are fetched again. In seconds."
     },
     {
       "Field": "mirrorKnightSignLifetime",
-      "Name": "",
-      "Description": ""
+      "Name": "Extra - Mirror Knight Sign Lifetime",
+      "Description": "Time before a Mirror Knight sign turns into a normal dark spirit sign. In seconds."
     },
     {
       "Field": "reloadMKSignTotalCount",
-      "Name": "",
-      "Description": ""
+      "Name": "Extra - Mirror Knight Sign Max Count",
+      "Description": "Maximum number of Mirror Knight signs that can be held."
     },
     {
       "Field": "pad10",
@@ -726,12 +726,12 @@
     },
     {
       "Field": "guestPlayerNoTimeOutTime",
-      "Name": "Quick Match - Guest Player No Time Out Time",
+      "Name": "Quick Match - Guest Player No. Timeout",
       "Description": "Quick match guest: time-out in seconds for the waiting step set up when the guest joins."
     },
     {
       "Field": "hostPlayerNoTimeOutTime",
-      "Name": "Quick Match - Host Player No Time Out Time",
+      "Name": "Quick Match - Host Player No. Timeout",
       "Description": "Quick match host: time-out in seconds for the waiting step set up when the host is matched."
     },
     {
@@ -741,8 +741,8 @@
     },
     {
       "Field": "myTeamInviteTimeoutTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Quick Match - Own Team Wait Timeout",
+      "Description": "Timeout while waiting for your own team in a password-vs-password match. In seconds."
     },
     {
       "Field": "BattleRoyalMatchSearchMin",
@@ -772,7 +772,7 @@
     {
       "Field": "DownloadSpan_2",
       "Name": "Visitor - Download Span",
-      "Description": ""
+      "Description": "Interval between visitor list downloads."
     },
     {
       "Field": "pad12",
@@ -801,8 +801,8 @@
     },
     {
       "Field": "YellowMonkOverallFlowTimeOutTime",
-      "Name": "Yellow Monk - Yellow Monk Overall Flow Time Out Time",
-      "Description": ""
+      "Name": "Yellow Monk - Overall Flow Timeout",
+      "Description": "Timeout for the whole Yellow Monk flow."
     },
     {
       "Field": "pad14",

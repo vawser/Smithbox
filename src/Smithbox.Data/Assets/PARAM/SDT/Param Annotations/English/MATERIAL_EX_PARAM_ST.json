@@ -2,7 +2,7 @@
   "Param": "MATERIAL_EX_PARAM_ST",
   "Type": "MATERIAL_EX_PARAM_ST",
   "Name": "MATERIAL_EX_PARAM_ST",
-  "Description": null,
+  "Description": "Named shader parameter overrides for character materials: the material parameter to change and the material it applies to.",
   "Fields": [
     {
       "Field": "paramName",
@@ -11,8 +11,8 @@
     },
     {
       "Field": "mtlModifyingId",
-      "Name": "",
-      "Description": ""
+      "Name": "Material ID",
+      "Description": "ID of the material whose parameter is changed. -1: all materials."
     },
     {
       "Field": "pad",

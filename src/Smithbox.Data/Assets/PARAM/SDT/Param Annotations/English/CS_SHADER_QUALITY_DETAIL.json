@@ -2,7 +2,7 @@
   "Param": "CS_SHADER_QUALITY_DETAIL",
   "Type": "CS_SHADER_QUALITY_DETAIL",
   "Name": "CS_SHADER_QUALITY_DETAIL",
-  "Description": "",
+  "Description": "Shader feature settings for each level of the shader quality graphics option.",
   "Fields": [
     {
       "Field": "sssEnabled",
@@ -21,8 +21,8 @@
     },
     {
       "Field": "dmy",
-      "Name": "",
-      "Description": ""
+      "Name": "Padding",
+      "Description": "Padding."
     }
   ]
 }

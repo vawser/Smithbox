@@ -5,8 +5,8 @@
   "Description": "",
   "Fields": [
     {
-      "Field": "EvdFileOffset",
-      "Name": "EvdFileOffset",
+      "Field": "bossChrId",
+      "Name": "bossChrId",
       "Description": ""
     },
     {
@@ -25,48 +25,63 @@
       "Description": ""
     },
     {
-      "Field": "LocalPlayerWeaponStruct1",
-      "Name": "LocalPlayerWeaponStruct1",
+      "Field": "memoryGoodsId",
+      "Name": "memoryGoodsId",
       "Description": ""
     },
     {
-      "Field": "LocalPlayerWeaponStruct2",
-      "Name": "LocalPlayerWeaponStruct2",
+      "Field": "remnantGoodsId",
+      "Name": "remnantGoodsId",
       "Description": ""
     },
     {
-      "Field": "LocalPlayerWeaponStruct3",
-      "Name": "LocalPlayerWeaponStruct3",
+      "Field": "groupMember0",
+      "Name": "groupMember0",
       "Description": ""
     },
     {
-      "Field": "LocalPlayerWeaponStruct4",
-      "Name": "LocalPlayerWeaponStruct4",
+      "Field": "groupMember1",
+      "Name": "groupMember1",
       "Description": ""
     },
     {
-      "Field": "LocalPlayerWeaponStruct5",
-      "Name": "LocalPlayerWeaponStruct5",
+      "Field": "groupMember2",
+      "Name": "groupMember2",
       "Description": ""
     },
     {
-      "Field": "LocalPlayerWeaponStruct6",
-      "Name": "LocalPlayerWeaponStruct6",
+      "Field": "groupMember3",
+      "Name": "groupMember3",
       "Description": ""
     },
     {
-      "Field": "Unk01",
-      "Name": "Unk01",
+      "Field": "displayEventFlagId",
+      "Name": "displayEventFlagId",
       "Description": ""
     },
     {
-      "Field": "Unk02",
-      "Name": "Unk02",
+      "Field": "sortKey0",
+      "Name": "sortKey0",
       "Description": ""
     },
     {
-      "Field": "Unk03",
-      "Name": "Unk03",
+      "Field": "sortKey1",
+      "Name": "sortKey1",
+      "Description": ""
+    },
+    {
+      "Field": "sortKey2",
+      "Name": "sortKey2",
+      "Description": ""
+    },
+    {
+      "Field": "sortKey3",
+      "Name": "sortKey3",
+      "Description": ""
+    },
+    {
+      "Field": "unlockGoodsId",
+      "Name": "unlockGoodsId",
       "Description": ""
     },
     {
@@ -170,13 +185,13 @@
       "Description": ""
     },
     {
-      "Field": "WeaponStructFlag1",
-      "Name": "WeaponStructFlag1",
+      "Field": "isMemoryCheckTarget",
+      "Name": "isMemoryCheckTarget",
       "Description": ""
     },
     {
-      "Field": "WeaponStructFlag2",
-      "Name": "WeaponStructFlag2",
+      "Field": "lendMortalBlade",
+      "Name": "lendMortalBlade",
       "Description": ""
     },
     {

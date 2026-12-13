@@ -2,12 +2,12 @@
   "Param": "GRASS_TYPE_PARAM_ST",
   "Type": "GRASS_TYPE_PARAM_ST",
   "Name": "GRASS_TYPE_PARAM_ST",
-  "Description": null,
+  "Description": "Scattered grass and small props (instanced models, flat tufts and billboards) generated on painted ground. Each row sets the models or textures, density, placement, scale, colour and wind sway of one grass type.",
   "Fields": [
     {
       "Field": "lodRange",
-      "Name": "",
-      "Description": ""
+      "Name": "LOD Distance",
+      "Description": "LOD distance setting of this grass type. -1: use the per-map setting or the global setting."
     },
     {
       "Field": "lod0ClusterType",

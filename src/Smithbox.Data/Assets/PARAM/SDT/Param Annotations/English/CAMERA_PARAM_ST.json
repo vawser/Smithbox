@@ -2,42 +2,42 @@
   "Param": "CAMERA_PARAM_ST",
   "Type": "CAMERA_PARAM_ST",
   "Name": "CAMERA_PARAM_ST",
-  "Description": null,
+  "Description": "Camera setups: the camera's offset from the character, how fast it follows the character and the target, rotation limits and speeds, lock-on behaviour, wall avoidance and fall correction. Each row is one camera setup.",
   "Fields": [
     {
       "Field": "chrOrgOffsetX",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Origin Offset X",
+      "Description": "Offset of the camera's character origin on the X axis, in character space. In metres."
     },
     {
       "Field": "chrOrgOffsetY",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Origin Offset Y",
+      "Description": "Offset of the camera's character origin on the Y axis, in character space. In metres."
     },
     {
       "Field": "chrOrgOffsetZ",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Origin Offset Z",
+      "Description": "Offset of the camera's character origin on the Z axis, in character space. In metres."
     },
     {
       "Field": "chrTransChaseRateXZ_ForNormal",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Follow Rate XZ: Normal",
+      "Description": "Rate at which the camera follows the character's movement on the horizontal plane in normal play. 0 to 1."
     },
     {
       "Field": "chrTransChaseRateY_ForNormal",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Follow Rate Y: Normal",
+      "Description": "Rate at which the camera follows the character's vertical movement in normal play. 0 to 1."
     },
     {
       "Field": "chrTransChaseRateXZ_ForEscapeWall",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Follow Rate XZ: Wall Avoidance",
+      "Description": "Rate at which the camera follows the character's movement on the horizontal plane while avoiding a wall. 0 to 1."
     },
     {
       "Field": "chrTransChaseRateY_ForEscapeWall",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Follow Rate Y: Wall Avoidance",
+      "Description": "Rate at which the camera follows the character's vertical movement while avoiding a wall. 0 to 1."
     },
     {
       "Field": "reserved_chr2",
@@ -46,13 +46,13 @@
     },
     {
       "Field": "isEnableChrChaseRotX",
-      "Name": "",
-      "Description": ""
+      "Name": "Follow Movement Direction on X Axis",
+      "Description": "If ON, the camera's X-axis (pitch) rotation follows the player's movement direction."
     },
     {
       "Field": "chrChaseRotXInvalidAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "Movement Direction Follow: Ignored Angle",
+      "Description": "Angle within which the camera's X-axis rotation does not follow the player's movement direction. In radians."
     },
     {
       "Field": "reserved_chr",
@@ -61,28 +61,28 @@
     },
     {
       "Field": "fulcrumDistRateByLrMoveMaxDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Pivot Distance Rate: Sideways Max Distance",
+      "Description": "Maximum distance used for the pivot distance rate from sideways (left/right) movement. In metres."
     },
     {
       "Field": "fulcrumDistRateByLrMoveMin",
-      "Name": "",
-      "Description": ""
+      "Name": "Pivot Distance Rate: Sideways Minimum",
+      "Description": "Minimum pivot distance rate from sideways (left/right) movement. 0 to 1."
     },
     {
       "Field": "fulcrumDistRateByLrMoveMax",
-      "Name": "",
-      "Description": ""
+      "Name": "Pivot Distance Rate: Sideways Maximum",
+      "Description": "Maximum pivot distance rate from sideways (left/right) movement. 0 to 1."
     },
     {
       "Field": "fulcrumDistRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Pivot Distance Rate",
+      "Description": "Distance of the rotation pivot as a rate of the camera distance. 1: at the camera's distance, 0: disabled."
     },
     {
       "Field": "fulcrumDistMin",
-      "Name": "",
-      "Description": ""
+      "Name": "Pivot Distance Minimum",
+      "Description": "Minimum distance of the rotation pivot. In metres."
     },
     {
       "Field": "reserved_fulcrum",
@@ -91,88 +91,88 @@
     },
     {
       "Field": "targetChaseDistRateXZ_ForHitWall",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Distance Follow Rate XZ: Wall Hit",
+      "Description": "Horizontal target distance follow rate while the camera is hitting a wall. 0 to 1."
     },
     {
       "Field": "targetChaseDistRateY_ForHitWall",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Distance Follow Rate Y: Wall Hit",
+      "Description": "Vertical target distance follow rate while the camera is hitting a wall. 0 to 1."
     },
     {
       "Field": "targetTransChaseRateXZ",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Translation Follow Rate XZ",
+      "Description": "Rate at which the camera target point follows on the horizontal plane. 0 to 1."
     },
     {
       "Field": "targetTransChaseRateY",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Translation Follow Rate Y",
+      "Description": "Rate at which the camera target point follows vertically. 0 to 1."
     },
     {
       "Field": "targetRotXChaseRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Target X Rotation Follow Rate",
+      "Description": "Rate at which the camera follows the target's X-axis rotation. 0 to 1."
     },
     {
       "Field": "targetChaseRateXZForNormal",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Follow Rate XZ: Normal",
+      "Description": "Horizontal target follow rate in normal play. 0 to 1."
     },
     {
       "Field": "targetChaseRateXZForEscapeWall",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Follow Rate XZ: Wall Avoidance",
+      "Description": "Horizontal target follow rate while avoiding a wall. 0 to 1."
     },
     {
       "Field": "targetChaseRateY",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Follow Rate Y",
+      "Description": "Vertical target follow rate. 0 to 1."
     },
     {
       "Field": "targetChaseRateAngMin",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Follow Rate: Minimum Angle",
+      "Description": "Minimum angle for the target follow rate. In radians."
     },
     {
       "Field": "targetChaseRateAngMax",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Follow Rate: Maximum Angle",
+      "Description": "Maximum angle for the target follow rate. In radians."
     },
     {
       "Field": "targetChaseDistRateXZ",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Distance Follow Rate XZ",
+      "Description": "Horizontal target distance follow rate. 0 to 1."
     },
     {
       "Field": "targetChaseDistRateY",
-      "Name": "",
-      "Description": ""
+      "Name": "Target Distance Follow Rate Y",
+      "Description": "Vertical target distance follow rate. 0 to 1."
     },
     {
       "Field": "targetChaseRateAtLockXZ",
-      "Name": "",
-      "Description": ""
+      "Name": "Locked-On Target Follow Rate XZ",
+      "Description": "Horizontal target follow rate while locked on. 0 to 1."
     },
     {
       "Field": "targetChaseRateAtLockY",
-      "Name": "",
-      "Description": ""
+      "Name": "Locked-On Target Follow Rate Y",
+      "Description": "Vertical target follow rate while locked on. 0 to 1."
     },
     {
       "Field": "targetChaseRateAngAtLockMin",
-      "Name": "",
-      "Description": ""
+      "Name": "Locked-On Target Follow Rate: Minimum Angle",
+      "Description": "Minimum angle for the target follow rate while locked on. In radians."
     },
     {
       "Field": "targetChaseRateAngAtLockMax",
-      "Name": "",
-      "Description": ""
+      "Name": "Locked-On Target Follow Rate: Maximum Angle",
+      "Description": "Maximum angle for the target follow rate while locked on. In radians."
     },
     {
       "Field": "targetChaseDistRateTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Hit Distance Follow Correction Time",
+      "Description": "Correction time of the target distance follow when the camera hits a wall. In seconds."
     },
     {
       "Field": "reserved_target",
@@ -181,133 +181,133 @@
     },
     {
       "Field": "transChaseByControlEndWaitTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Follow Wait After Camera Input Ends",
+      "Description": "Time to wait before the camera resumes following the character after camera input ends. In seconds."
     },
     {
       "Field": "transChaseByControlEndReleaseTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Follow Release Time After Camera Input Ends",
+      "Description": "Time over which following is released after camera input ends. In seconds."
     },
     {
       "Field": "rotCtrlEndWaitTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Rotation Input End Wait Time",
+      "Description": "Wait time after camera rotation input ends. In seconds."
     },
     {
       "Field": "rotCtrlEndReleaseTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Rotation Input End Release Time",
+      "Description": "Release time after camera rotation input ends. In seconds."
     },
     {
       "Field": "rotHiSpeedRateIncTime",
-      "Name": "",
-      "Description": ""
+      "Name": "High-Speed Rotation Ramp-Up Time",
+      "Description": "Time for the high-speed rotation rate to increase. In seconds."
     },
     {
       "Field": "rotRangeXMin",
-      "Name": "",
-      "Description": ""
+      "Name": "X Rotation Minimum",
+      "Description": "Minimum X-axis (pitch) rotation of the camera. In radians."
     },
     {
       "Field": "rotRangeXMax",
-      "Name": "",
-      "Description": ""
+      "Name": "X Rotation Maximum",
+      "Description": "Maximum X-axis (pitch) rotation of the camera. In radians."
     },
     {
       "Field": "rotRangeXAtLockMin",
-      "Name": "",
-      "Description": ""
+      "Name": "Locked-On X Rotation Minimum",
+      "Description": "Minimum X-axis (pitch) rotation while locked on. In radians."
     },
     {
       "Field": "rotRangeXAtLockMax",
-      "Name": "",
-      "Description": ""
+      "Name": "Locked-On X Rotation Maximum",
+      "Description": "Maximum X-axis (pitch) rotation while locked on. In radians."
     },
     {
       "Field": "rotRangeYMin",
-      "Name": "",
-      "Description": ""
+      "Name": "Y Rotation Minimum",
+      "Description": "Minimum Y-axis (yaw) rotation of the camera. In radians."
     },
     {
       "Field": "rotRangeYMax",
-      "Name": "",
-      "Description": ""
+      "Name": "Y Rotation Maximum",
+      "Description": "Maximum Y-axis (yaw) rotation of the camera. In radians."
     },
     {
       "Field": "rotRangeLerpBeginHeight",
-      "Name": "",
-      "Description": ""
+      "Name": "Locked-On X Rotation Blend Start Height",
+      "Description": "Height at which blending of the locked-on X rotation range starts. In metres."
     },
     {
       "Field": "rotRangeLerpEndHeight",
-      "Name": "",
-      "Description": ""
+      "Name": "Locked-On X Rotation Blend End Height",
+      "Description": "Height at which blending of the locked-on X rotation range ends. In metres."
     },
     {
       "Field": "rotSpeed_MinX",
-      "Name": "",
-      "Description": ""
+      "Name": "X Rotation Speed Minimum",
+      "Description": "Minimum X-axis rotation speed. In radians per second."
     },
     {
       "Field": "rotSpeed_MinY",
-      "Name": "",
-      "Description": ""
+      "Name": "Y Rotation Speed Minimum",
+      "Description": "Minimum Y-axis rotation speed. In radians per second."
     },
     {
       "Field": "rotSpeed_MaxX",
-      "Name": "",
-      "Description": ""
+      "Name": "X Rotation Speed Maximum",
+      "Description": "Maximum X-axis rotation speed. In radians per second."
     },
     {
       "Field": "rotSpeed_MaxY",
-      "Name": "",
-      "Description": ""
+      "Name": "Y Rotation Speed Maximum",
+      "Description": "Maximum Y-axis rotation speed. In radians per second."
     },
     {
       "Field": "rotHiSpeed_MinX",
-      "Name": "",
-      "Description": ""
+      "Name": "X High-Speed Rotation Minimum",
+      "Description": "Minimum X-axis high-speed rotation speed. In radians per second."
     },
     {
       "Field": "rotHiSpeed_MinY",
-      "Name": "",
-      "Description": ""
+      "Name": "Y High-Speed Rotation Minimum",
+      "Description": "Minimum Y-axis high-speed rotation speed. In radians per second."
     },
     {
       "Field": "rotHiSpeed_MaxX",
-      "Name": "",
-      "Description": ""
+      "Name": "X High-Speed Rotation Maximum",
+      "Description": "Maximum X-axis high-speed rotation speed. In radians per second."
     },
     {
       "Field": "rotHiSpeed_MaxY",
-      "Name": "",
-      "Description": ""
+      "Name": "Y High-Speed Rotation Maximum",
+      "Description": "Maximum Y-axis high-speed rotation speed. In radians per second."
     },
     {
       "Field": "directPitchAng",
-      "Name": "",
-      "Description": ""
+      "Name": "Direct Pitch Angle",
+      "Description": "In radians."
     },
     {
       "Field": "directPitchRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Direct Pitch Rate",
+      "Description": "0 to 1."
     },
     {
       "Field": "rotSpeedTransTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Rotation Stop Transition Time",
+      "Description": "Transition time from rotating to stopped. In seconds."
     },
     {
       "Field": "rotBaseY",
-      "Name": "",
-      "Description": ""
+      "Name": "Y Rotation Base",
+      "Description": "Base Y-axis angle relative to the player's facing. 180 degrees: directly behind the player, 90 degrees: to the player's right. In radians."
     },
     {
       "Field": "resetBaseY",
-      "Name": "",
-      "Description": ""
+      "Name": "Y Reset Base",
+      "Description": "Y-axis angle the camera resets to, relative to the player's facing. 180 degrees: directly behind the player, 90 degrees: to the player's right. In radians."
     },
     {
       "Field": "reserved_manual",
@@ -316,53 +316,53 @@
     },
     {
       "Field": "lockRotChaseRateX",
-      "Name": "",
-      "Description": ""
+      "Name": "Lock-On Rotation Follow Rate X",
+      "Description": "X-axis rotation follow rate while locked on. 0 to 1."
     },
     {
       "Field": "lockRotChaseRateY",
-      "Name": "",
-      "Description": ""
+      "Name": "Lock-On Rotation Follow Rate Y",
+      "Description": "Y-axis rotation follow rate while locked on. 0 to 1."
     },
     {
       "Field": "lockRotChasePlayAngX",
-      "Name": "",
-      "Description": ""
+      "Name": "Lock-On Rotation Follow Play Angle X",
+      "Description": "X-axis play (dead zone) angle of the lock-on rotation follow. In radians."
     },
     {
       "Field": "lockRotChasePlayAngY",
-      "Name": "",
-      "Description": ""
+      "Name": "Lock-On Rotation Follow Play Angle Y",
+      "Description": "Y-axis play (dead zone) angle of the lock-on rotation follow. In radians."
     },
     {
       "Field": "lockTgtPosRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Lock Target Position Influence",
+      "Description": "Influence of the lock-on target's position. The lower the value, the closer the lock target position is to the character origin. 0 to 1."
     },
     {
       "Field": "forceFrontLockTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Forced Forward Lock Time",
+      "Description": "Duration of the forced forward lock. In seconds."
     },
     {
       "Field": "lockCamAdjustRot_MaxX",
-      "Name": "",
-      "Description": ""
+      "Name": "Lock Camera Adjust X Rotation Maximum",
+      "Description": "Maximum X-axis rotation of the lock-on camera adjustment. In radians."
     },
     {
       "Field": "lockCamAdjustRot_MaxY",
-      "Name": "",
-      "Description": ""
+      "Name": "Lock Camera Adjust Y Rotation Maximum",
+      "Description": "Maximum Y-axis rotation of the lock-on camera adjustment. In radians."
     },
     {
       "Field": "lockCamAdjustRotChaseRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Lock Camera Adjust Rotation Follow Rate",
+      "Description": "Rotation follow rate of the lock-on camera adjustment. 0 to 1."
     },
     {
       "Field": "lockCamParamLerpRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Lock Camera Param Blend Rate",
+      "Description": "Blend rate towards the lock-on camera parameters. 0 to 1."
     },
     {
       "Field": "reserved_lock",
@@ -371,33 +371,33 @@
     },
     {
       "Field": "fallTargetRot",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Correction: Rotation Speed",
+      "Description": "Rotation speed of the fall correction. In radians per second."
     },
     {
       "Field": "fallMinTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Correction: Minimum Time",
+      "Description": "Minimum time of the fall correction. In seconds."
     },
     {
       "Field": "fallMaxTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Correction: Maximum Time",
+      "Description": "Maximum time of the fall correction. In seconds."
     },
     {
       "Field": "fallHeightMargine",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Correction: Fall Height Margin",
+      "Description": "A fall of at least this height counts as a fall and triggers the correction. In metres."
     },
     {
       "Field": "fallBaseHeight",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Correction: Base Fall Height",
+      "Description": "A fall of at least this height is corrected at 100%. In metres."
     },
     {
       "Field": "isEnableFall",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Correction: Enabled",
+      "Description": "If ON, the camera applies the fall correction."
     },
     {
       "Field": "reserved_fall",
@@ -406,98 +406,98 @@
     },
     {
       "Field": "camCastSphereRadius",
-      "Name": "",
-      "Description": ""
+      "Name": "Camera Cast Sphere Radius",
+      "Description": "Radius of the sphere cast used for camera collision. In metres."
     },
     {
       "Field": "camSafeMarginRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Camera Safety Margin Rate",
+      "Description": "0 to 1."
     },
     {
       "Field": "camSafeMarginMax",
-      "Name": "",
-      "Description": ""
+      "Name": "Camera Safety Margin Maximum",
+      "Description": "In metres."
     },
     {
       "Field": "escapeWallRotAddX",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance X Rotation Add",
+      "Description": "X-axis rotation added to avoid walls. In radians per second."
     },
     {
       "Field": "escapeWallRotAddY",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance Y Rotation Add",
+      "Description": "Y-axis rotation added to avoid walls. In radians per second."
     },
     {
       "Field": "escapeWallWeakRotAddX",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance Weak X Rotation Add",
+      "Description": "Weak X-axis rotation added to avoid walls. In radians per second."
     },
     {
       "Field": "escapeWallWeakRotAddY",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance Weak Y Rotation Add",
+      "Description": "Weak Y-axis rotation added to avoid walls. In radians per second."
     },
     {
       "Field": "escapeWallWeakBeginRatio",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance Weakening Start Rate",
+      "Description": "Rate at which the wall avoidance starts to weaken. 0 to 1."
     },
     {
       "Field": "escapeWallRotMaxX",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance X Rotation Maximum",
+      "Description": "Maximum X-axis wall avoidance rotation. In radians per second."
     },
     {
       "Field": "escapeWallRotMaxY",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance Y Rotation Maximum",
+      "Description": "Maximum Y-axis wall avoidance rotation. In radians per second."
     },
     {
       "Field": "escapeWallRotDampRatio",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance Rotation Damping Rate",
+      "Description": "0 to 1."
     },
     {
       "Field": "escapeWallWingAngY",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance Wing Angle",
+      "Description": "Angle of the side probes (wings) used to detect walls. In radians."
     },
     {
       "Field": "escapeWallWingLen",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance Wing Length",
+      "Description": "Length of the side probes (wings) used to detect walls. In metres."
     },
     {
       "Field": "escapeWallWingRadius",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance Wing Radius",
+      "Description": "Radius of the side probes (wings) used to detect walls. In metres."
     },
     {
       "Field": "escapeWallWingSeparate",
-      "Name": "",
-      "Description": ""
+      "Name": "Wall Avoidance Wing Spacing",
+      "Description": "Spacing of the side probes (wings) used to detect walls. In metres."
     },
     {
       "Field": "camCastSphereRadiusForFade",
-      "Name": "",
-      "Description": ""
+      "Name": "Fade Cast Sphere Radius",
+      "Description": "Radius of the sphere cast used to make objects between the camera and the character semi-transparent. In metres."
     },
     {
       "Field": "isEnableDefaultCamera",
-      "Name": "",
-      "Description": ""
+      "Name": "Default Camera: Enabled",
+      "Description": "If ON, the default camera settings are used."
     },
     {
       "Field": "defaultAngX",
-      "Name": "",
-      "Description": ""
+      "Name": "Default Camera: Base X Angle",
+      "Description": "Base X-axis camera angle of the default camera. In radians."
     },
     {
       "Field": "defaultRot",
-      "Name": "",
-      "Description": ""
+      "Name": "Default Camera: Blend X Rotation Speed",
+      "Description": "X-axis rotation speed while blending to the default camera. In radians per second."
     },
     {
       "Field": "reserved_default",
@@ -506,13 +506,13 @@
     },
     {
       "Field": "wireRotX",
-      "Name": "",
-      "Description": ""
+      "Name": "Grappling Correction: X Rotation Speed",
+      "Description": "X-axis rotation speed of the camera correction while using the Grappling Hook. In radians per second."
     },
     {
       "Field": "wireRotY",
-      "Name": "",
-      "Description": ""
+      "Name": "Grappling Correction: Y Rotation Speed",
+      "Description": "Y-axis rotation speed of the camera correction while using the Grappling Hook. In radians per second."
     },
     {
       "Field": "reserved_wire",
@@ -521,8 +521,8 @@
     },
     {
       "Field": "playerFadeDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Player Fade Distance",
+      "Description": "Camera distance from the character origin at which the player is made semi-transparent. In metres."
     },
     {
       "Field": "reserved_other",

@@ -27,7 +27,7 @@
     {
       "Field": "basicPrice",
       "Name": "Basic Price",
-      "Description": ""
+      "Description": "Base price of the item."
     },
     {
       "Field": "sellValue",
@@ -52,7 +52,7 @@
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": ""
+      "Description": "Menu icon ID."
     },
     {
       "Field": "shopLv",
@@ -67,7 +67,7 @@
     {
       "Field": "trophySeqId",
       "Name": "Achievement Sequential ID",
-      "Description": "Trophy SEQ number"
+      "Description": "Sequence number of the achievement (trophy) for this item. -1: none."
     },
     {
       "Field": "equipModelCategory",
@@ -117,7 +117,7 @@
     {
       "Field": "isDeposit",
       "Name": "Can Store in Chest",
-      "Description": "Can it be put in the storage box"
+      "Description": "The item can be put in storage."
     },
     {
       "Field": "isEquipOutBrake",
@@ -132,22 +132,22 @@
     {
       "Field": "isDiscard",
       "Name": "Can Discard",
-      "Description": "Can it be discarded"
+      "Description": "The item can be discarded."
     },
     {
       "Field": "isDrop",
       "Name": "Can Drop",
-      "Description": "Can it be dropped"
+      "Description": "The item can be placed on the ground."
     },
     {
       "Field": "isNoticeLog",
-      "Name": "",
-      "Description": ""
+      "Name": "Show in Pickup Log",
+      "Description": "If ON, the item is shown in the item pickup log when obtained."
     },
     {
       "Field": "isNoticeDialog",
-      "Name": "",
-      "Description": ""
+      "Name": "Show Pickup Dialog",
+      "Description": "If ON, a dialog that pauses the game is shown when the item is obtained."
     },
     {
       "Field": "pad3",
@@ -177,7 +177,7 @@
     {
       "Field": "compTrophySedId",
       "Name": "Completion Achievement ID",
-      "Description": "SEQ number of complete trophy"
+      "Description": "Sequence number of the completion achievement (trophy) this item counts towards."
     },
     {
       "Field": "residentSpEffectId1",
@@ -201,13 +201,13 @@
     },
     {
       "Field": "firstGetEventFlagId",
-      "Name": "",
-      "Description": ""
+      "Name": "First Pickup Event Flag ID",
+      "Description": "Event flag set when the item is first obtained. -1: none."
     },
     {
       "Field": "itemUIDisplayType",
-      "Name": "",
-      "Description": ""
+      "Name": "Pickup UI Display Type",
+      "Description": "Display type of the item pickup dialog and the item pickup log."
     },
     {
       "Field": "pad1",

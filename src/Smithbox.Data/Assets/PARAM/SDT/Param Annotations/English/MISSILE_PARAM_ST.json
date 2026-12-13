@@ -2,7 +2,7 @@
   "Param": "MISSILE_PARAM_ST",
   "Type": "MISSILE_PARAM_ST",
   "Name": "MISSILE_PARAM_ST",
-  "Description": "",
+  "Description": "Missile (projectile) settings: particle effect, lifetime, hit sphere, damage, speed, gravity and acceleration. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "FFXID",

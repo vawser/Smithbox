@@ -2,87 +2,87 @@
   "Param": "HIT_EFFECT_SFX_ANGLE_PARAM_ST",
   "Type": "HIT_EFFECT_SFX_ANGLE_PARAM_ST",
   "Name": "HIT_EFFECT_SFX_ANGLE_PARAM_ST",
-  "Description": null,
+  "Description": "Rotation of hit particle effects for each attack direction (up, down, left, right), and the hit effect concept used instead for each direction.",
   "Fields": [
     {
       "Field": "XAxisAngle_AttackDirUpper",
-      "Name": "",
-      "Description": ""
+      "Name": "X Rotation: Attack Direction Up",
+      "Description": "Rotation about the X axis applied to the hit particle effect when the attack direction is up. In degrees."
     },
     {
       "Field": "YAxisAngle_AttackDirUpper",
-      "Name": "",
-      "Description": ""
+      "Name": "Y Rotation: Attack Direction Up",
+      "Description": "Rotation about the Y axis applied to the hit particle effect when the attack direction is up. In degrees."
     },
     {
       "Field": "ZAxisAngle_AttackDirUpper",
-      "Name": "",
-      "Description": ""
+      "Name": "Z Rotation: Attack Direction Up",
+      "Description": "Rotation about the Z axis applied to the hit particle effect when the attack direction is up. In degrees."
     },
     {
       "Field": "XAxisAngle_AttackDirBottom",
-      "Name": "",
-      "Description": ""
+      "Name": "X Rotation: Attack Direction Down",
+      "Description": "Rotation about the X axis applied to the hit particle effect when the attack direction is down. In degrees."
     },
     {
       "Field": "YAxisAngle_AttackDirBottom",
-      "Name": "",
-      "Description": ""
+      "Name": "Y Rotation: Attack Direction Down",
+      "Description": "Rotation about the Y axis applied to the hit particle effect when the attack direction is down. In degrees."
     },
     {
       "Field": "ZAxisAngle_AttackDirBottom",
-      "Name": "",
-      "Description": ""
+      "Name": "Z Rotation: Attack Direction Down",
+      "Description": "Rotation about the Z axis applied to the hit particle effect when the attack direction is down. In degrees."
     },
     {
       "Field": "XAxisAngle_AttackDirLeft",
-      "Name": "",
-      "Description": ""
+      "Name": "X Rotation: Attack Direction Left",
+      "Description": "Rotation about the X axis applied to the hit particle effect when the attack direction is left. In degrees."
     },
     {
       "Field": "YAxisAngle_AttackDirLeft",
-      "Name": "",
-      "Description": ""
+      "Name": "Y Rotation: Attack Direction Left",
+      "Description": "Rotation about the Y axis applied to the hit particle effect when the attack direction is left. In degrees."
     },
     {
       "Field": "ZAxisAngle_AttackDirLeft",
-      "Name": "",
-      "Description": ""
+      "Name": "Z Rotation: Attack Direction Left",
+      "Description": "Rotation about the Z axis applied to the hit particle effect when the attack direction is left. In degrees."
     },
     {
       "Field": "XAxisAngle_AttackDirRight",
-      "Name": "",
-      "Description": ""
+      "Name": "X Rotation: Attack Direction Right",
+      "Description": "Rotation about the X axis applied to the hit particle effect when the attack direction is right. In degrees."
     },
     {
       "Field": "YAxisAngle_AttackDirRight",
-      "Name": "",
-      "Description": ""
+      "Name": "Y Rotation: Attack Direction Right",
+      "Description": "Rotation about the Y axis applied to the hit particle effect when the attack direction is right. In degrees."
     },
     {
       "Field": "ZAxisAngle_AttackDirRight",
-      "Name": "",
-      "Description": ""
+      "Name": "Z Rotation: Attack Direction Right",
+      "Description": "Rotation about the Z axis applied to the hit particle effect when the attack direction is right. In degrees."
     },
     {
       "Field": "atkDirUpper",
-      "Name": "",
-      "Description": ""
+      "Name": "Concept Override: Attack Direction Up",
+      "Description": "Hit effect concept (HitEffectSfxConceptParam row) used when the attack direction for particle effects is up."
     },
     {
       "Field": "atkDirBottom",
-      "Name": "",
-      "Description": ""
+      "Name": "Concept Override: Attack Direction Down",
+      "Description": "Hit effect concept (HitEffectSfxConceptParam row) used when the attack direction for particle effects is down."
     },
     {
       "Field": "atkDirLeft",
-      "Name": "",
-      "Description": ""
+      "Name": "Concept Override: Attack Direction Left",
+      "Description": "Hit effect concept (HitEffectSfxConceptParam row) used when the attack direction for particle effects is left."
     },
     {
       "Field": "atkDirRight",
-      "Name": "",
-      "Description": ""
+      "Name": "Concept Override: Attack Direction Right",
+      "Description": "Hit effect concept (HitEffectSfxConceptParam row) used when the attack direction for particle effects is right."
     },
     {
       "Field": "reserve",

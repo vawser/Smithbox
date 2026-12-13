@@ -81,7 +81,7 @@
     },
     {
       "Field": "darkDefRate",
-      "Name": "Defence %: Holy",
+      "Name": "Defence %: Dark",
       "Description": "Dark defense correction value"
     },
     {

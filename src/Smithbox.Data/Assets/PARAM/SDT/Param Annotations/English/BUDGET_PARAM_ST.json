@@ -2,7 +2,7 @@
   "Param": "BUDGET_PARAM_ST",
   "Type": "BUDGET_PARAM_ST",
   "Name": "BUDGET_PARAM_ST",
-  "Description": null,
+  "Description": "Limits for the developer budget monitor, an on-screen meter of memory use and draw cost. Each value is the full-bar limit of one meter category; this is debug data with no gameplay effect.",
   "Fields": [
     {
       "Field": "vram_all",
@@ -91,8 +91,8 @@
     },
     {
       "Field": "vram_yebis",
-      "Name": "",
-      "Description": ""
+      "Name": "VRAM: YEBIS",
+      "Description": "VRAM limit for YEBIS (post-processing). In MB."
     },
     {
       "Field": "vram_other_tex",
@@ -136,48 +136,48 @@
     },
     {
       "Field": "cpu_draw_time",
-      "Name": "",
-      "Description": ""
+      "Name": "CPU: Draw Time",
+      "Description": "CPU time spent on drawing. In milliseconds."
     },
     {
       "Field": "gpu_draw_time",
-      "Name": "",
-      "Description": ""
+      "Name": "GPU: Draw Time",
+      "Description": "GPU time spent on drawing. In milliseconds."
     },
     {
       "Field": "gfx_triangle",
-      "Name": "",
-      "Description": ""
+      "Name": "GFX: Triangles Drawn",
+      "Description": "Number of triangles drawn."
     },
     {
       "Field": "gfx_model",
-      "Name": "",
-      "Description": ""
+      "Name": "GFX: Models",
+      "Description": "Number of models drawn."
     },
     {
       "Field": "gfx_dynamic_light",
-      "Name": "",
-      "Description": ""
+      "Name": "GFX: Dynamic Lights",
+      "Description": "Number of dynamic lights."
     },
     {
       "Field": "gfx_material",
-      "Name": "",
-      "Description": ""
+      "Name": "GFX: Materials",
+      "Description": "Number of materials."
     },
     {
       "Field": "gfx_bone",
-      "Name": "",
-      "Description": ""
+      "Name": "GFX: Bones",
+      "Description": "Number of bones (joints)."
     },
     {
       "Field": "gfx_sfx",
-      "Name": "",
-      "Description": ""
+      "Name": "GFX: Particle Effects",
+      "Description": "Number of particle effects."
     },
     {
       "Field": "cpu_char_num",
-      "Name": "",
-      "Description": ""
+      "Name": "CPU: Characters",
+      "Description": "Number of characters."
     },
     {
       "Field": "reserve",

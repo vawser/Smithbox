@@ -237,42 +237,42 @@
     {
       "Field": "enableLuck01",
       "Name": "1 - Affected by Item Discovery",
-      "Description": "Will lotItemId01 be affected by item discovery?"
+      "Description": "When on, the player's luck is applied to the drop chance of slot 1."
     },
     {
       "Field": "enableLuck02",
       "Name": "2 - Affected by Item Discovery",
-      "Description": "Will lotItemId02 be affected by item discovery?"
+      "Description": "When on, the player's luck is applied to the drop chance of slot 2."
     },
     {
       "Field": "enableLuck03",
       "Name": "3 - Affected by Item Discovery",
-      "Description": "Will lotItemId03 be affected by item discovery?"
+      "Description": "When on, the player's luck is applied to the drop chance of slot 3."
     },
     {
       "Field": "enableLuck04",
       "Name": "4 - Affected by Item Discovery",
-      "Description": "Will lotItemId04 be affected by item discovery?"
+      "Description": "When on, the player's luck is applied to the drop chance of slot 4."
     },
     {
       "Field": "enableLuck05",
       "Name": "5 - Affected by Item Discovery",
-      "Description": "Will lotItemId05 be affected by item discovery?"
+      "Description": "When on, the player's luck is applied to the drop chance of slot 5."
     },
     {
       "Field": "enableLuck06",
       "Name": "6 - Affected by Item Discovery",
-      "Description": "Will lotItemId06 be affected by item discovery?"
+      "Description": "When on, the player's luck is applied to the drop chance of slot 6."
     },
     {
       "Field": "enableLuck07",
       "Name": "7 - Affected by Item Discovery",
-      "Description": "Will lotItemId07 be affected by item discovery?"
+      "Description": "When on, the player's luck is applied to the drop chance of slot 7."
     },
     {
       "Field": "enableLuck08",
       "Name": "8 - Affected by Item Discovery",
-      "Description": "Will lotItemId08 be affected by item discovery?"
+      "Description": "When on, the player's luck is applied to the drop chance of slot 8."
     },
     {
       "Field": "cumulateReset01",

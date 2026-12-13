@@ -2,7 +2,7 @@
   "Param": "TONE_CORRECT_BANK",
   "Type": "TONE_CORRECT_BANK",
   "Name": "TONE_CORRECT_BANK",
-  "Description": "",
+  "Description": "Tone correction settings: brightness and contrast per colour channel, saturation and hue. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "brightnessR",

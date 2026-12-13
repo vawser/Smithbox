@@ -2,7 +2,7 @@
   "Param": "HIT_EFFECT_SFX_PARAM_ST",
   "Type": "HIT_EFFECT_SFX_PARAM_ST",
   "Name": "HIT_EFFECT_SFX_PARAM_ST",
-  "Description": null,
+  "Description": "Hit particle effect sets: for each attack type (Slash, Thrust, Strike) a particle effect ID per hit size, played where an attack hits.",
   "Fields": [
     {
       "Field": "Slash_S",

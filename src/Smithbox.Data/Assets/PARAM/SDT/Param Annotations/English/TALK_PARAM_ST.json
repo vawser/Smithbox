@@ -6,13 +6,13 @@
   "Fields": [
     {
       "Field": "textId",
-      "Name": "",
-      "Description": "Subtitle Text"
+      "Name": "Text ID (Body Type A)",
+      "Description": "Subtitle text shown for this line when the player is Body Type A."
     },
     {
       "Field": "textId_female",
-      "Name": "",
-      "Description": "Subtitle Text but for women"
+      "Name": "Text ID (Body Type B)",
+      "Description": "Subtitle text shown for this line when the player is Body Type B."
     },
     {
       "Field": "timeout",
@@ -26,273 +26,273 @@
     },
     {
       "Field": "soundId_pc",
-      "Name": "",
-      "Description": "Sound ID for male player characters"
+      "Name": "Player: Sound ID (Body Type A)",
+      "Description": "Voice sound ID for the player when the player is Body Type A."
     },
     {
       "Field": "soundId0",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is male"
+      "Name": "Participant 0: Sound ID (Body Type A)",
+      "Description": "Voice sound ID for conversation participant 0 when the player is Body Type A."
     },
     {
       "Field": "soundId1",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is male"
+      "Name": "Participant 1: Sound ID (Body Type A)",
+      "Description": "Voice sound ID for conversation participant 1 when the player is Body Type A."
     },
     {
       "Field": "soundId2",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is male"
+      "Name": "Participant 2: Sound ID (Body Type A)",
+      "Description": "Voice sound ID for conversation participant 2 when the player is Body Type A."
     },
     {
       "Field": "soundId3",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is male"
+      "Name": "Participant 3: Sound ID (Body Type A)",
+      "Description": "Voice sound ID for conversation participant 3 when the player is Body Type A."
     },
     {
       "Field": "soundId4",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is male"
+      "Name": "Participant 4: Sound ID (Body Type A)",
+      "Description": "Voice sound ID for conversation participant 4 when the player is Body Type A."
     },
     {
       "Field": "soundId5",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is male"
+      "Name": "Participant 5: Sound ID (Body Type A)",
+      "Description": "Voice sound ID for conversation participant 5 when the player is Body Type A."
     },
     {
       "Field": "soundId6",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is male"
+      "Name": "Participant 6: Sound ID (Body Type A)",
+      "Description": "Voice sound ID for conversation participant 6 when the player is Body Type A."
     },
     {
       "Field": "soundId7",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is male"
+      "Name": "Participant 7: Sound ID (Body Type A)",
+      "Description": "Voice sound ID for conversation participant 7 when the player is Body Type A."
     },
     {
       "Field": "soundId0_pc_female",
-      "Name": "",
-      "Description": "Sound ID for female player characters"
+      "Name": "Player: Sound ID (Body Type B)",
+      "Description": "Voice sound ID for the player when the player is Body Type B."
     },
     {
       "Field": "soundId0_female",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is female"
+      "Name": "Participant 0: Sound ID (Body Type B)",
+      "Description": "Voice sound ID for conversation participant 0 when the player is Body Type B."
     },
     {
       "Field": "soundId1_female",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is female"
+      "Name": "Participant 1: Sound ID (Body Type B)",
+      "Description": "Voice sound ID for conversation participant 1 when the player is Body Type B."
     },
     {
       "Field": "soundId2_female",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is female"
+      "Name": "Participant 2: Sound ID (Body Type B)",
+      "Description": "Voice sound ID for conversation participant 2 when the player is Body Type B."
     },
     {
       "Field": "soundId3_female",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is female"
+      "Name": "Participant 3: Sound ID (Body Type B)",
+      "Description": "Voice sound ID for conversation participant 3 when the player is Body Type B."
     },
     {
       "Field": "soundId4_female",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is female"
+      "Name": "Participant 4: Sound ID (Body Type B)",
+      "Description": "Voice sound ID for conversation participant 4 when the player is Body Type B."
     },
     {
       "Field": "soundId5_female",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is female"
+      "Name": "Participant 5: Sound ID (Body Type B)",
+      "Description": "Voice sound ID for conversation participant 5 when the player is Body Type B."
     },
     {
       "Field": "soundId6_female",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is female"
+      "Name": "Participant 6: Sound ID (Body Type B)",
+      "Description": "Voice sound ID for conversation participant 6 when the player is Body Type B."
     },
     {
       "Field": "soundId7_female",
-      "Name": "",
-      "Description": "Sound ID for Npc's when the player character is female"
+      "Name": "Participant 7: Sound ID (Body Type B)",
+      "Description": "Voice sound ID for conversation participant 7 when the player is Body Type B."
     },
     {
       "Field": "lookAtTarget_pc",
-      "Name": "",
-      "Description": ""
+      "Name": "Player: Look At Target",
+      "Description": "Who the player looks at during this line."
     },
     {
       "Field": "lookAtTarget0",
-      "Name": "",
-      "Description": ""
+      "Name": "Participant 0: Look At Target",
+      "Description": "Who conversation participant 0 looks at during this line."
     },
     {
       "Field": "lookAtTarget1",
-      "Name": "",
-      "Description": ""
+      "Name": "Participant 1: Look At Target",
+      "Description": "Who conversation participant 1 looks at during this line."
     },
     {
       "Field": "lookAtTarget2",
-      "Name": "",
-      "Description": ""
+      "Name": "Participant 2: Look At Target",
+      "Description": "Who conversation participant 2 looks at during this line."
     },
     {
       "Field": "lookAtTarget3",
-      "Name": "",
-      "Description": ""
+      "Name": "Participant 3: Look At Target",
+      "Description": "Who conversation participant 3 looks at during this line."
     },
     {
       "Field": "lookAtTarget4",
-      "Name": "",
-      "Description": ""
+      "Name": "Participant 4: Look At Target",
+      "Description": "Who conversation participant 4 looks at during this line."
     },
     {
       "Field": "lookAtTarget5",
-      "Name": "",
-      "Description": ""
+      "Name": "Participant 5: Look At Target",
+      "Description": "Who conversation participant 5 looks at during this line."
     },
     {
       "Field": "lookAtTarget6",
-      "Name": "",
-      "Description": ""
+      "Name": "Participant 6: Look At Target",
+      "Description": "Who conversation participant 6 looks at during this line."
     },
     {
       "Field": "lookAtTarget7",
-      "Name": "",
-      "Description": ""
+      "Name": "Participant 7: Look At Target",
+      "Description": "Who conversation participant 7 looks at during this line."
     },
     {
       "Field": "talkAnimation_pc",
-      "Name": "",
-      "Description": "Player animation ID played duing this conversation"
+      "Name": "Player: Talk Animation",
+      "Description": "Animation the player plays during this line."
     },
     {
       "Field": "talkAnimation0",
-      "Name": "",
-      "Description": "Npc animation ID played during this conversation"
+      "Name": "Participant 0: Talk Animation",
+      "Description": "Animation conversation participant 0 plays during this line."
     },
     {
       "Field": "talkAnimation1",
-      "Name": "",
-      "Description": "Npc animation ID played during this conversation"
+      "Name": "Participant 1: Talk Animation",
+      "Description": "Animation conversation participant 1 plays during this line."
     },
     {
       "Field": "talkAnimation2",
-      "Name": "",
-      "Description": "Npc animation ID played during this conversation"
+      "Name": "Participant 2: Talk Animation",
+      "Description": "Animation conversation participant 2 plays during this line."
     },
     {
       "Field": "talkAnimation3",
-      "Name": "",
-      "Description": "Npc animation ID played during this conversation"
+      "Name": "Participant 3: Talk Animation",
+      "Description": "Animation conversation participant 3 plays during this line."
     },
     {
       "Field": "talkAnimation4",
-      "Name": "",
-      "Description": "Npc animation ID played during this conversation"
+      "Name": "Participant 4: Talk Animation",
+      "Description": "Animation conversation participant 4 plays during this line."
     },
     {
       "Field": "talkAnimation5",
-      "Name": "",
-      "Description": "Npc animation ID played during this conversation"
+      "Name": "Participant 5: Talk Animation",
+      "Description": "Animation conversation participant 5 plays during this line."
     },
     {
       "Field": "talkAnimation6",
-      "Name": "",
-      "Description": "Npc animation ID played during this conversation"
+      "Name": "Participant 6: Talk Animation",
+      "Description": "Animation conversation participant 6 plays during this line."
     },
     {
       "Field": "talkAnimation7",
-      "Name": "",
-      "Description": "Npc animation ID played during this conversation"
+      "Name": "Participant 7: Talk Animation",
+      "Description": "Animation conversation participant 7 plays during this line."
     },
     {
       "Field": "lipSyncStart_pc",
-      "Name": "",
-      "Description": "Player lip sync start time"
+      "Name": "Player: Lip Sync Start Time",
+      "Description": "When the player's lip sync starts. -1: no lip sync."
     },
     {
       "Field": "lipSyncStart0",
-      "Name": "",
-      "Description": "Npc lip sync start time"
+      "Name": "Participant 0: Lip Sync Start Time",
+      "Description": "When the lip sync of conversation participant 0 starts. -1: no lip sync."
     },
     {
       "Field": "lipSyncStart1",
-      "Name": "",
-      "Description": "Npc lip sync start time"
+      "Name": "Participant 1: Lip Sync Start Time",
+      "Description": "When the lip sync of conversation participant 1 starts. -1: no lip sync."
     },
     {
       "Field": "lipSyncStart2",
-      "Name": "",
-      "Description": "Npc lip sync start time"
+      "Name": "Participant 2: Lip Sync Start Time",
+      "Description": "When the lip sync of conversation participant 2 starts. -1: no lip sync."
     },
     {
       "Field": "lipSyncStart3",
-      "Name": "",
-      "Description": "Npc lip sync start time"
+      "Name": "Participant 3: Lip Sync Start Time",
+      "Description": "When the lip sync of conversation participant 3 starts. -1: no lip sync."
     },
     {
       "Field": "lipSyncStart4",
-      "Name": "",
-      "Description": "Npc lip sync start time"
+      "Name": "Participant 4: Lip Sync Start Time",
+      "Description": "When the lip sync of conversation participant 4 starts. -1: no lip sync."
     },
     {
       "Field": "lipSyncStart5",
-      "Name": "",
-      "Description": "Npc lip sync start time"
+      "Name": "Participant 5: Lip Sync Start Time",
+      "Description": "When the lip sync of conversation participant 5 starts. -1: no lip sync."
     },
     {
       "Field": "lipSyncStart6",
-      "Name": "",
-      "Description": "Npc lip sync start time"
+      "Name": "Participant 6: Lip Sync Start Time",
+      "Description": "When the lip sync of conversation participant 6 starts. -1: no lip sync."
     },
     {
       "Field": "lipSyncStart7",
-      "Name": "",
-      "Description": "Npc lip sync start time"
+      "Name": "Participant 7: Lip Sync Start Time",
+      "Description": "When the lip sync of conversation participant 7 starts. -1: no lip sync."
     },
     {
       "Field": "lipSyncTime_pc",
-      "Name": "",
-      "Description": "Duration of player lip syncing"
+      "Name": "Player: Lip Sync Duration",
+      "Description": "How long the player's lip sync lasts. -1: continues for the whole line."
     },
     {
       "Field": "lipSyncTime0",
-      "Name": "",
-      "Description": "Duration of Npc lip syncing"
+      "Name": "Participant 0: Lip Sync Duration",
+      "Description": "How long the lip sync of conversation participant 0 lasts. -1: continues for the whole line."
     },
     {
       "Field": "lipSyncTime1",
-      "Name": "",
-      "Description": "Duration of Npc lip syncing"
+      "Name": "Participant 1: Lip Sync Duration",
+      "Description": "How long the lip sync of conversation participant 1 lasts. -1: continues for the whole line."
     },
     {
       "Field": "lipSyncTime2",
-      "Name": "",
-      "Description": "Duration of Npc lip syncing"
+      "Name": "Participant 2: Lip Sync Duration",
+      "Description": "How long the lip sync of conversation participant 2 lasts. -1: continues for the whole line."
     },
     {
       "Field": "lipSyncTime3",
-      "Name": "",
-      "Description": "Duration of Npc lip syncing"
+      "Name": "Participant 3: Lip Sync Duration",
+      "Description": "How long the lip sync of conversation participant 3 lasts. -1: continues for the whole line."
     },
     {
       "Field": "lipSyncTime4",
-      "Name": "",
-      "Description": "Duration of Npc lip syncing"
+      "Name": "Participant 4: Lip Sync Duration",
+      "Description": "How long the lip sync of conversation participant 4 lasts. -1: continues for the whole line."
     },
     {
       "Field": "lipSyncTime5",
-      "Name": "",
-      "Description": "Duration of Npc lip syncing"
+      "Name": "Participant 5: Lip Sync Duration",
+      "Description": "How long the lip sync of conversation participant 5 lasts. -1: continues for the whole line."
     },
     {
       "Field": "lipSyncTime6",
-      "Name": "",
-      "Description": "Duration of Npc lip syncing"
+      "Name": "Participant 6: Lip Sync Duration",
+      "Description": "How long the lip sync of conversation participant 6 lasts. -1: continues for the whole line."
     },
     {
       "Field": "lipSyncTime7",
-      "Name": "",
-      "Description": "Duration of Npc lip syncing"
+      "Name": "Participant 7: Lip Sync Duration",
+      "Description": "How long the lip sync of conversation participant 7 lasts. -1: continues for the whole line."
     },
     {
       "Field": "pad1",

@@ -2,7 +2,7 @@
   "Param": "KNOWLEDGE_LOADSCREEN_ITEM_PARAM_ST",
   "Type": "KNOWLEDGE_LOADSCREEN_ITEM_PARAM_ST",
   "Name": "KNOWLEDGE_LOADSCREEN_ITEM_PARAM_ST",
-  "Description": null,
+  "Description": "Loading-screen tips. Each row is a text shown on loading screens once its appearance flag is on, until its removal flag is on.",
   "Fields": [
     {
       "Field": "unlockFlagId",

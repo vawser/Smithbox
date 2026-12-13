@@ -2,7 +2,7 @@
   "Param": "WEP_ABSORP_POS_PARAM_ST",
   "Type": "WEP_ABSORP_POS_PARAM_ST",
   "Name": "WEP_ABSORP_POS_PARAM_ST",
-  "Description": null,
+  "Description": "Where a weapon's models (up to six, Model 0-5) attach to the character in each hold state: one-handed in either hand, two-handed, or sheathed. Values are dummy poly IDs on the character model.",
   "Fields": [
     {
       "Field": "hangPosType",
@@ -116,53 +116,53 @@
     },
     {
       "Field": "right_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Right Hand Dummy Poly: Model 4",
+      "Description": "Dummy poly that model 4 attaches to while the weapon is held one-handed in the right hand."
     },
     {
       "Field": "left_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Left Hand Dummy Poly: Model 4",
+      "Description": "Dummy poly that model 4 attaches to while the weapon is held one-handed in the left hand."
     },
     {
       "Field": "both_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Right Two-Handed Dummy Poly: Model 4",
+      "Description": "Dummy poly that model 4 attaches to while a right-hand weapon is held two-handed."
     },
     {
       "Field": "leftHang_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Left Sheathed Dummy Poly: Model 4",
+      "Description": "Dummy poly that model 4 attaches to while a left-hand weapon is sheathed."
     },
     {
       "Field": "rightHang_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Right Sheathed Dummy Poly: Model 4",
+      "Description": "Dummy poly that model 4 attaches to while a right-hand weapon is sheathed."
     },
     {
       "Field": "right_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Right Hand Dummy Poly: Model 5",
+      "Description": "Dummy poly that model 5 attaches to while the weapon is held one-handed in the right hand."
     },
     {
       "Field": "left_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Left Hand Dummy Poly: Model 5",
+      "Description": "Dummy poly that model 5 attaches to while the weapon is held one-handed in the left hand."
     },
     {
       "Field": "both_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Right Two-Handed Dummy Poly: Model 5",
+      "Description": "Dummy poly that model 5 attaches to while a right-hand weapon is held two-handed."
     },
     {
       "Field": "leftHang_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Left Sheathed Dummy Poly: Model 5",
+      "Description": "Dummy poly that model 5 attaches to while a left-hand weapon is sheathed."
     },
     {
       "Field": "rightHang_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Right Sheathed Dummy Poly: Model 5",
+      "Description": "Dummy poly that model 5 attaches to while a right-hand weapon is sheathed."
     },
     {
       "Field": "wepInvisibleType_0",
@@ -186,13 +186,13 @@
     },
     {
       "Field": "wepInvisibleType_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Hide Category: Model 4",
+      "Description": "Hide category of model 4. When a TAE hides weapons, models whose category matches are hidden."
     },
     {
       "Field": "wepInvisibleType_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Hide Category: Model 5",
+      "Description": "Hide category of model 5. When a TAE hides weapons, models whose category matches are hidden."
     },
     {
       "Field": "leftBoth_0",
@@ -216,13 +216,13 @@
     },
     {
       "Field": "leftBoth_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Left Two-Handed Dummy Poly: Model 4",
+      "Description": "Dummy poly that model 4 attaches to while a left-hand weapon is held two-handed."
     },
     {
       "Field": "leftBoth_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Left Two-Handed Dummy Poly: Model 5",
+      "Description": "Dummy poly that model 5 attaches to while a left-hand weapon is held two-handed."
     },
     {
       "Field": "dispPosType_right_0",
@@ -346,63 +346,63 @@
     },
     {
       "Field": "dispPosType_right_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Right Hand, Model 4",
+      "Description": "Display position of model 4 while the weapon is held one-handed in the right hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_left_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Left Hand, Model 4",
+      "Description": "Display position of model 4 while the weapon is held one-handed in the left hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_rightBoth_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Right Two-Handed, Model 4",
+      "Description": "Display position of model 4 while the weapon is held two-handed in the right hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_leftBoth_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Left Two-Handed, Model 4",
+      "Description": "Display position of model 4 while the weapon is held two-handed in the left hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_rightHang_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Right Sheathed, Model 4",
+      "Description": "Display position of model 4 while the weapon is sheathed from the right hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_leftHang_4",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Left Sheathed, Model 4",
+      "Description": "Display position of model 4 while the weapon is sheathed from the left hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_right_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Right Hand, Model 5",
+      "Description": "Display position of model 5 while the weapon is held one-handed in the right hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_left_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Left Hand, Model 5",
+      "Description": "Display position of model 5 while the weapon is held one-handed in the left hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_rightBoth_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Right Two-Handed, Model 5",
+      "Description": "Display position of model 5 while the weapon is held two-handed in the right hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_leftBoth_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Left Two-Handed, Model 5",
+      "Description": "Display position of model 5 while the weapon is held two-handed in the left hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_rightHang_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Right Sheathed, Model 5",
+      "Description": "Display position of model 5 while the weapon is sheathed from the right hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "dispPosType_leftHang_5",
-      "Name": "",
-      "Description": ""
+      "Name": "Display Position: Left Sheathed, Model 5",
+      "Description": "Display position of model 5 while the weapon is sheathed from the left hand. Used by TAE to choose which position to hide."
     },
     {
       "Field": "reserve",

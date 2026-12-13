@@ -255,13 +255,13 @@
       "Description": ""
     },
     {
-      "Field": "downloadEvaluationSpan",
-      "Name": "血文字評価数ダウンロード間隔",
+      "Field": "bloodMessageAdjacentExcludeDist",
+      "Name": "隣接血文字除外範囲[m]",
       "Description": ""
     },
     {
-      "Field": "pad_2",
-      "Name": "予約",
+      "Field": "bloodMessageDisableDist",
+      "Name": "血文字無効化距離[m]",
       "Description": ""
     },
     {

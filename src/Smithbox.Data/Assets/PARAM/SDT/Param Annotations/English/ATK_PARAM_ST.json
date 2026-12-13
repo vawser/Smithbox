@@ -26,18 +26,18 @@
     },
     {
       "Field": "knockbackDist_DirectHit",
-      "Name": "",
-      "Description": "Amount of knockback applied if target is hit hit without blocking"
+      "Name": "Knockback Distance: Direct Hit",
+      "Description": "Knockback distance when the attack hits directly. In metres."
     },
     {
       "Field": "knockbackDist_Guard",
-      "Name": "",
-      "Description": "Amount of knockback applied if target is hit while blocking"
+      "Name": "Knockback Distance: Guarded",
+      "Description": "Knockback distance when the attack is guarded. In metres."
     },
     {
       "Field": "knockbackDist_JustGuard",
-      "Name": "",
-      "Description": "Amount of knockback applied if target is hit while deflecting"
+      "Name": "Knockback Distance: Deflected",
+      "Description": "Knockback distance when the attack is deflected. In metres."
     },
     {
       "Field": "hitStopTime",
@@ -167,12 +167,12 @@
     {
       "Field": "atkMag",
       "Name": "Damage: Magic",
-      "Description": "Flat Magic damage"
+      "Description": "NPC attacks only. Additional flat magic damage."
     },
     {
       "Field": "atkFire",
       "Name": "Damage: Fire",
-      "Description": "Flat Fire damage"
+      "Description": "NPC attacks only. Additional flat fire damage."
     },
     {
       "Field": "atkThun",
@@ -181,8 +181,8 @@
     },
     {
       "Field": "atkStam",
-      "Name": "",
-      "Description": "Flat Posture damage"
+      "Name": "Posture Damage: Deflected",
+      "Description": "Posture damage dealt by this attack when it is deflected (the attacking side loses the clash)."
     },
     {
       "Field": "guardAtkRate",
@@ -271,8 +271,8 @@
     },
     {
       "Field": "mapHitType_Normal",
-      "Name": "",
-      "Description": ""
+      "Name": "Map Hit Reference: Tip",
+      "Description": "How the hitbox's tip sphere collides with the map: low hit or high hit."
     },
     {
       "Field": "guardCutCancelRate",
@@ -296,8 +296,8 @@
     },
     {
       "Field": "atkMaterial_forSfx",
-      "Name": "",
-      "Description": ""
+      "Name": "Attack Material: SFX",
+      "Description": "Selects the particle effect played on attack, together with the attack attribute and size."
     },
     {
       "Field": "atkSize",
@@ -321,8 +321,8 @@
     },
     {
       "Field": "isAllDirGuard",
-      "Name": "",
-      "Description": ""
+      "Name": "Can Be Guarded From Any Direction",
+      "Description": "If ON, the attack counts as guarded whenever a guard check occurs, regardless of the defender's guard range."
     },
     {
       "Field": "disableStaminaAttack",
@@ -372,17 +372,17 @@
     {
       "Field": "opposeTarget",
       "Name": "Oppose Target",
-      "Description": "Will this hitbox hit enemies?"
+      "Description": "If ON, the attack can hit hostile characters."
     },
     {
       "Field": "friendlyTarget",
       "Name": "Friendly Target",
-      "Description": "Will this hitbox hit your allies?"
+      "Description": "If ON, the attack can hit friendly characters."
     },
     {
       "Field": "selfTarget",
       "Name": "Self Target",
-      "Description": "Will this hitbox hit you?"
+      "Description": "If ON, the attack can hit its own owner."
     },
     {
       "Field": "isCheckDoorPenetration",
@@ -391,13 +391,13 @@
     },
     {
       "Field": "isDamageDropAttack",
-      "Name": "",
-      "Description": ""
+      "Name": "Is Damage Drop Attack",
+      "Description": "If ON, a character damaged by this attack drops currency or items."
     },
     {
       "Field": "doesBreakRepelStamDamage",
-      "Name": "",
-      "Description": ""
+      "Name": "Deflect Can Break Attacker's Posture",
+      "Description": "If this attack is deflected and that brings the attacker's posture to 0, the deflecting side goes into the deflect-break state and the attacker into the deflected-and-broken state. Set OFF only on attacks that must not cause this break."
     },
     {
       "Field": "pad",
@@ -467,12 +467,12 @@
     {
       "Field": "traceDmyIdHead0",
       "Name": "Trace SFX ID [0] - Head Dummy Poly",
-      "Description": "Sword flash root Damipoli ID_0 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 0. -1: none."
     },
     {
       "Field": "traceDmyIdTail0",
       "Name": "Trace SFX ID [0] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_0"
+      "Description": "Dummy poly at the tip of sword trail 0."
     },
     {
       "Field": "traceSfxId1",
@@ -482,12 +482,12 @@
     {
       "Field": "traceDmyIdHead1",
       "Name": "Trace SFX ID [1] - Head Dummy Poly",
-      "Description": "Sword Flash Root Damipoli ID_1 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 1. -1: none."
     },
     {
       "Field": "traceDmyIdTail1",
       "Name": "Trace SFX ID [1] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_1"
+      "Description": "Dummy poly at the tip of sword trail 1."
     },
     {
       "Field": "traceSfxId2",
@@ -497,12 +497,12 @@
     {
       "Field": "traceDmyIdHead2",
       "Name": "Trace SFX ID [2] - Head Dummy Poly",
-      "Description": "Sword Flash Root Damipoli ID_2 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 2. -1: none."
     },
     {
       "Field": "traceDmyIdTail2",
       "Name": "Trace SFX ID [2] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_2"
+      "Description": "Dummy poly at the tip of sword trail 2."
     },
     {
       "Field": "traceSfxId3",
@@ -512,12 +512,12 @@
     {
       "Field": "traceDmyIdHead3",
       "Name": "Trace SFX ID [3] - Head Dummy Poly",
-      "Description": "Sword flash root Damipoli ID_3 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 3. -1: none."
     },
     {
       "Field": "traceDmyIdTail3",
       "Name": "Trace SFX ID [3] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_3"
+      "Description": "Dummy poly at the tip of sword trail 3."
     },
     {
       "Field": "traceSfxId4",
@@ -527,12 +527,12 @@
     {
       "Field": "traceDmyIdHead4",
       "Name": "Trace SFX ID [4] - Head Dummy Poly",
-      "Description": "Sword flash root Damipoli ID_4 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 4. -1: none."
     },
     {
       "Field": "traceDmyIdTail4",
       "Name": "Trace SFX ID [4] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_4"
+      "Description": "Dummy poly at the tip of sword trail 4."
     },
     {
       "Field": "traceSfxId5",
@@ -542,12 +542,12 @@
     {
       "Field": "traceDmyIdHead5",
       "Name": "Trace SFX ID [5] - Head Dummy Poly",
-      "Description": "Sword Flash Root Damipoli ID_5 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 5. -1: none."
     },
     {
       "Field": "traceDmyIdTail5",
       "Name": "Trace SFX ID [5] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_5"
+      "Description": "Dummy poly at the tip of sword trail 5."
     },
     {
       "Field": "traceSfxId6",
@@ -557,12 +557,12 @@
     {
       "Field": "traceDmyIdHead6",
       "Name": "Trace SFX ID [6] - Head Dummy Poly",
-      "Description": "Sword Flash Root Damipoli ID_6 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 6. -1: none."
     },
     {
       "Field": "traceDmyIdTail6",
       "Name": "Trace SFX ID [6] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_6"
+      "Description": "Dummy poly at the tip of sword trail 6."
     },
     {
       "Field": "traceSfxId7",
@@ -572,12 +572,12 @@
     {
       "Field": "traceDmyIdHead7",
       "Name": "Trace SFX ID [7] - Head Dummy Poly",
-      "Description": "Sword Flash Root Damipoli ID_7 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 7. -1: none."
     },
     {
       "Field": "traceDmyIdTail7",
       "Name": "Trace SFX ID [7] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_7"
+      "Description": "Dummy poly at the tip of sword trail 7."
     },
     {
       "Field": "hit4_Radius",
@@ -896,18 +896,18 @@
     },
     {
       "Field": "atkDarkCorrection",
-      "Name": "Attack Correction: Holy",
+      "Name": "Attack Correction: Dark",
       "Description": "Multiplies dark damage based on the weapons base damage"
     },
     {
       "Field": "atkDark",
-      "Name": "Damage: Holy",
-      "Description": "Flat Dark damage"
+      "Name": "Damage: Dark",
+      "Description": "NPC attacks only. Additional flat dark damage."
     },
     {
       "Field": "isChargeAtk",
       "Name": "Is Charge Attack",
-      "Description": ""
+      "Description": "If ON, the attack is a charged attack."
     },
     {
       "Field": "isDisableParry",
@@ -921,33 +921,33 @@
     },
     {
       "Field": "isObjExtHitSfx",
-      "Name": "",
-      "Description": ""
+      "Name": "Play Object Extra Impact SFX",
+      "Description": "If ON, plays the extra impact particle effect set on the object that is hit."
     },
     {
       "Field": "trackType",
-      "Name": "",
-      "Description": "Defines the Invincibility frame category"
+      "Name": "Attack Trajectory",
+      "Description": "Trajectory type of the attack, for example sweep or thrust."
     },
     {
       "Field": "directAtkStamCorrection",
-      "Name": "",
-      "Description": ""
+      "Name": "Posture Damage Multiplier: Direct Hit",
+      "Description": "Player attacks only. Multiplier applied to the posture damage of a direct hit."
     },
     {
       "Field": "excessDmgKeepHp",
-      "Name": "",
-      "Description": ""
+      "Name": "Excess Damage: Kept HP",
+      "Description": "HP the defender keeps even when this attack's damage would take HP below it."
     },
     {
       "Field": "deflectedAction",
-      "Name": "",
-      "Description": "Animation that will play when this attack is blocked"
+      "Name": "Behaviour When Guarded",
+      "Description": "How the attacker is knocked back when this attack is guarded."
     },
     {
       "Field": "justDeflectedAction",
-      "Name": "",
-      "Description": "Animation that will play when this attack is deflected"
+      "Name": "Behaviour When Deflected",
+      "Description": "How the attacker is knocked back when this attack is deflected."
     },
     {
       "Field": "statusAilmentAtkPowerCorrectRate",
@@ -991,32 +991,32 @@
     },
     {
       "Field": "staminaPhysicsAttribute",
-      "Name": "",
-      "Description": "Posture damage type"
+      "Name": "Posture Damage Attribute",
+      "Description": "Which of the defender's posture damage rates applies. For example, Slash uses the defender's slash posture damage rate."
     },
     {
       "Field": "directAtkStamDamage",
-      "Name": "",
-      "Description": "Posture damage multiplier for direct hits"
+      "Name": "Posture Damage: Direct Hit",
+      "Description": "Posture damage dealt to the target when this attack hits directly."
     },
     {
       "Field": "repelLostStamDamage",
-      "Name": "",
-      "Description": "Posture damage multiplier for blocked hits"
+      "Name": "Posture Damage: Guarded",
+      "Description": "Posture damage dealt by this attack when it is guarded without a deflect (the attacking side wins the clash)."
     },
     {
       "Field": "directAtkStamDamage_Attacker",
-      "Name": "",
+      "Name": "Attacker Posture Damage: Direct Hit",
       "Description": "Posture damage dealt to the attacker when this attack hits directly"
     },
     {
       "Field": "repelVictoryStamDamage_Attacker",
-      "Name": "",
-      "Description": "Posture damage dealt to the attacker when this attack is blocked"
+      "Name": "Attacker Posture Damage: Guarded",
+      "Description": "Posture damage dealt to the attacker when this attack is guarded without a deflect."
     },
     {
       "Field": "repelLostStamDamage_Attacker",
-      "Name": "",
+      "Name": "Attacker Posture Damage: Deflected",
       "Description": "Posture damage dealt to the attacker when this attack is deflected"
     },
     {
@@ -1031,33 +1031,33 @@
     },
     {
       "Field": "atkMaterial_forSe",
-      "Name": "",
-      "Description": ""
+      "Name": "Attack Material: SE",
+      "Description": "Selects the sound effect played on attack, together with the attack attribute and size."
     },
     {
       "Field": "deflectAction",
-      "Name": "",
-      "Description": ""
+      "Name": "Guard Repel Behaviour",
+      "Description": "How this attack is knocked aside when guarded: the side of the attacker it is pushed to."
     },
     {
       "Field": "staminaDamageAttackHitParry",
-      "Name": "",
+      "Name": "Attacker Posture Damage: Contact Parry",
       "Description": "Flat posture damage dealt to attacker if this attack is countered with Mikiri Counter"
     },
     {
       "Field": "hitObjAnimeId",
-      "Name": "",
-      "Description": ""
+      "Name": "Object Hit Animation ID",
+      "Description": "Animation an object plays when this attack hits it. -1, or an object without that animation: nothing is played."
     },
     {
       "Field": "counterSpEffectCondition",
-      "Name": "",
-      "Description": "Will activate the counterSpEffectConditon on speffects, which triggers speffects on the attacker"
+      "Name": "Counter SpEffect Condition",
+      "Description": "Matched against the counter SpEffect trigger condition of SpEffects on the damaged character."
     },
     {
       "Field": "attackDirectionPoint",
-      "Name": "",
-      "Description": ""
+      "Name": "Attack Direction Origin",
+      "Description": "Selects which origin of the attacker is used to work out the attack direction."
     },
     {
       "Field": "statusAilmentAtkPowerCorrectRate_byPoint",
@@ -1066,48 +1066,48 @@
     },
     {
       "Field": "guardAttribute",
-      "Name": "",
-      "Description": ""
+      "Name": "Guard Attribute",
+      "Description": "Guard attribute used when this attack param guards or deflects. Checked by an incoming attack's Unblockable and Undeflectable settings for guard attributes 0 and 1."
     },
     {
       "Field": "disableGuard_vsGuardAttribute0",
-      "Name": "",
-      "Description": "Attack cannot be blocked with Kusabimaru "
+      "Name": "Unblockable vs Guard Attribute 0",
+      "Description": "If ON and this attack is guarded with guard attribute 0, the guard is ignored and the damage level applies. Guard attribute 0 is likely the sword."
     },
     {
       "Field": "disableJustGuard_vsGuardAttribute0",
-      "Name": "",
-      "Description": "Attack cannot be deflected with Kusabimaru"
+      "Name": "Undeflectable vs Guard Attribute 0",
+      "Description": "If ON and this attack is deflected with guard attribute 0, the deflect is ignored and the damage level applies. Guard attribute 0 is likely the sword."
     },
     {
       "Field": "disableGuard_vsGuardAttribute1",
-      "Name": "",
-      "Description": "Attack cannot be blocked with Umbrella"
+      "Name": "Unblockable vs Guard Attribute 1",
+      "Description": "If ON and this attack is guarded with guard attribute 1, the guard is ignored and the damage level applies. Guard attribute 1 is likely the Loaded Umbrella."
     },
     {
       "Field": "disableJustGuard_vsGuardAttribute1",
-      "Name": "",
-      "Description": "Attack cannot be deflected with Umbrella"
+      "Name": "Undeflectable vs Guard Attribute 1",
+      "Description": "If ON and this attack is deflected with guard attribute 1, the deflect is ignored and the damage level applies. Guard attribute 1 is likely the Loaded Umbrella."
     },
     {
       "Field": "mapHitType_Middle",
-      "Name": "",
-      "Description": ""
+      "Name": "Map Hit Reference: Middle",
+      "Description": "How the hitbox's middle sphere collides with the map: low hit or high hit."
     },
     {
       "Field": "mapHitType_Root",
-      "Name": "",
-      "Description": ""
+      "Name": "Map Hit Reference: Root",
+      "Description": "How the hitbox's root sphere collides with the map: low hit or high hit."
     },
     {
       "Field": "justDeflectAction",
-      "Name": "",
-      "Description": ""
+      "Name": "Deflect Repel Behaviour",
+      "Description": "How this attack is knocked aside when deflected: the side of the attacker it is pushed to."
     },
     {
       "Field": "hitStopTime_Defencer",
-      "Name": "",
-      "Description": ""
+      "Name": "Hit Stop Time: Defender",
+      "Description": "How long the character hit by this attack freezes in hit stop. In seconds."
     }
   ]
 }

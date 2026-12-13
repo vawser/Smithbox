@@ -7,7 +7,7 @@
     {
       "Field": "teamType",
       "Name": "Team Type",
-      "Description": "Default Team Type"
+      "Description": "Team of characters with this role, which decides who is friend or foe."
     },
     {
       "Field": "pad10",
@@ -77,7 +77,7 @@
     {
       "Field": "mySosSignSfxId",
       "Name": "Own Summon Sign SFX ID",
-      "Description": "My SOS sign SFX ID"
+      "Description": "Particle effect of your own summon sign for this role. 0: none."
     },
     {
       "Field": "summonStartAnimId",

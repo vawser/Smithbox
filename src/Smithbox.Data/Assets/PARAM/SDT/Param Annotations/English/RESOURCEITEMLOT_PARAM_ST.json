@@ -6,52 +6,52 @@
   "Fields": [
     {
       "Field": "alreadyGotFlagId",
-      "Name": "",
+      "Name": "Obtained Flag ID",
       "Description": "Event Flag that is turned on when this Item is obtained, prevents the Item from being obtained again"
     },
     {
       "Field": "resourceItemCategory01",
-      "Name": "",
+      "Name": "Resource Item Category 1",
       "Description": "Determines which ResourceItem will be dropped"
     },
     {
       "Field": "resourceItemCategory02",
-      "Name": "",
+      "Name": "Resource Item Category 2",
       "Description": "Determines which ResourceItem will be dropped"
     },
     {
       "Field": "resourceItemCategory03",
-      "Name": "",
+      "Name": "Resource Item Category 3",
       "Description": "Determines which ResourceItem will be dropped"
     },
     {
       "Field": "resourceItemCategory04",
-      "Name": "",
+      "Name": "Resource Item Category 4",
       "Description": "Determines which ResourceItem will be dropped"
     },
     {
       "Field": "resourceItemCategory05",
-      "Name": "",
+      "Name": "Resource Item Category 5",
       "Description": "Determines which ResourceItem will be dropped"
     },
     {
       "Field": "resourceItemCategory06",
-      "Name": "",
+      "Name": "Resource Item Category 6",
       "Description": "Determines which ResourceItem will be dropped"
     },
     {
       "Field": "resourceItemCategory07",
-      "Name": "",
+      "Name": "Resource Item Category 7",
       "Description": "Determines which ResourceItem will be dropped"
     },
     {
       "Field": "resourceItemCategory08",
-      "Name": "",
+      "Name": "Resource Item Category 8",
       "Description": "Determines which ResourceItem will be dropped"
     },
     {
       "Field": "isAddLottery",
-      "Name": "",
+      "Name": "Is Additional Lottery",
       "Description": "Items will not drop unless stateInfo 345 is active"
     },
     {
@@ -61,123 +61,123 @@
     },
     {
       "Field": "lotBasePoint01",
-      "Name": "",
-      "Description": "Drop rate of resourceItemCategory01"
+      "Name": "Base Drop Points 1",
+      "Description": "Drop weight of Resource Item Category 1. Its chance is these points divided by the total base drop points of the row."
     },
     {
       "Field": "lotBasePoint02",
-      "Name": "",
-      "Description": "Drop rate of resourceItemCategory02"
+      "Name": "Base Drop Points 2",
+      "Description": "Drop weight of Resource Item Category 2. Its chance is these points divided by the total base drop points of the row."
     },
     {
       "Field": "lotBasePoint03",
-      "Name": "",
-      "Description": "Drop rate of resourceItemCategory03"
+      "Name": "Base Drop Points 3",
+      "Description": "Drop weight of Resource Item Category 3. Its chance is these points divided by the total base drop points of the row."
     },
     {
       "Field": "lotBasePoint04",
-      "Name": "",
-      "Description": "Drop rate of resourceItemCategory04"
+      "Name": "Base Drop Points 4",
+      "Description": "Drop weight of Resource Item Category 4. Its chance is these points divided by the total base drop points of the row."
     },
     {
       "Field": "lotBasePoint05",
-      "Name": "",
-      "Description": "Drop rate of resourceItemCategory05"
+      "Name": "Base Drop Points 5",
+      "Description": "Drop weight of Resource Item Category 5. Its chance is these points divided by the total base drop points of the row."
     },
     {
       "Field": "lotBasePoint06",
-      "Name": "",
-      "Description": "Drop rate of resourceItemCategory06"
+      "Name": "Base Drop Points 6",
+      "Description": "Drop weight of Resource Item Category 6. Its chance is these points divided by the total base drop points of the row."
     },
     {
       "Field": "lotBasePoint07",
-      "Name": "",
-      "Description": "Drop rate of resourceItemCategory07"
+      "Name": "Base Drop Points 7",
+      "Description": "Drop weight of Resource Item Category 7. Its chance is these points divided by the total base drop points of the row."
     },
     {
       "Field": "lotBasePoint08",
-      "Name": "",
-      "Description": "Drop rate of resourceItemCategory08"
+      "Name": "Base Drop Points 8",
+      "Description": "Drop weight of Resource Item Category 8. Its chance is these points divided by the total base drop points of the row."
     },
     {
       "Field": "itemNum01",
-      "Name": "",
-      "Description": "The amount of items that will be obtianed if resourceItemCategory01 drops"
+      "Name": "Item Count 1",
+      "Description": "Number of items obtained when Resource Item Category 1 drops."
     },
     {
       "Field": "itemNum02",
-      "Name": "",
-      "Description": "The amount of items that will be obtianed if resourceItemCategory02 drops"
+      "Name": "Item Count 2",
+      "Description": "Number of items obtained when Resource Item Category 2 drops."
     },
     {
       "Field": "itemNum03",
-      "Name": "",
-      "Description": "The amount of items that will be obtianed if resourceItemCategory03 drops"
+      "Name": "Item Count 3",
+      "Description": "Number of items obtained when Resource Item Category 3 drops."
     },
     {
       "Field": "itemNum04",
-      "Name": "",
-      "Description": "The amount of items that will be obtianed if resourceItemCategory04 drops"
+      "Name": "Item Count 4",
+      "Description": "Number of items obtained when Resource Item Category 4 drops."
     },
     {
       "Field": "itemNum05",
-      "Name": "",
-      "Description": "The amount of items that will be obtianed if resourceItemCategory05 drops"
+      "Name": "Item Count 5",
+      "Description": "Number of items obtained when Resource Item Category 5 drops."
     },
     {
       "Field": "itemNum06",
-      "Name": "",
-      "Description": "The amount of items that will be obtianed if resourceItemCategory06 drops"
+      "Name": "Item Count 6",
+      "Description": "Number of items obtained when Resource Item Category 6 drops."
     },
     {
       "Field": "itemNum07",
-      "Name": "",
-      "Description": "The amount of items that will be obtianed if resourceItemCategory07 drops"
+      "Name": "Item Count 7",
+      "Description": "Number of items obtained when Resource Item Category 7 drops."
     },
     {
       "Field": "itemNum08",
-      "Name": "",
-      "Description": "The amount of items that will be obtianed if resourceItemCategory08 drops"
+      "Name": "Item Count 8",
+      "Description": "Number of items obtained when Resource Item Category 8 drops."
     },
     {
       "Field": "spLotPointRate01",
-      "Name": "",
-      "Description": "When enabled, the drop rate of resouceItemCategory01 can be adjusted by resourceItemDropRate in SpEffects"
+      "Name": "SpEffect Drop Points Modifier 1",
+      "Description": "When enabled, the base drop points of Resource Item Category 1 are multiplied by the resource item drop rate from SpEffects."
     },
     {
       "Field": "spLotPointRate02",
-      "Name": "",
-      "Description": "When enabled, the drop rate of resouceItemCategory02 can be adjusted by resourceItemDropRate in SpEffects"
+      "Name": "SpEffect Drop Points Modifier 2",
+      "Description": "When enabled, the base drop points of Resource Item Category 2 are multiplied by the resource item drop rate from SpEffects."
     },
     {
       "Field": "spLotPointRate03",
-      "Name": "",
-      "Description": "When enabled, the drop rate of resouceItemCategory03 can be adjusted by resourceItemDropRate in SpEffects"
+      "Name": "SpEffect Drop Points Modifier 3",
+      "Description": "When enabled, the base drop points of Resource Item Category 3 are multiplied by the resource item drop rate from SpEffects."
     },
     {
       "Field": "spLotPointRate04",
-      "Name": "",
-      "Description": "When enabled, the drop rate of resouceItemCategory04 can be adjusted by resourceItemDropRate in SpEffects"
+      "Name": "SpEffect Drop Points Modifier 4",
+      "Description": "When enabled, the base drop points of Resource Item Category 4 are multiplied by the resource item drop rate from SpEffects."
     },
     {
       "Field": "spLotPointRate05",
-      "Name": "",
-      "Description": "When enabled, the drop rate of resouceItemCategory05 can be adjusted by resourceItemDropRate in SpEffects"
+      "Name": "SpEffect Drop Points Modifier 5",
+      "Description": "When enabled, the base drop points of Resource Item Category 5 are multiplied by the resource item drop rate from SpEffects."
     },
     {
       "Field": "spLotPointRate06",
-      "Name": "",
-      "Description": "When enabled, the drop rate of resouceItemCategory06 can be adjusted by resourceItemDropRate in SpEffects"
+      "Name": "SpEffect Drop Points Modifier 6",
+      "Description": "When enabled, the base drop points of Resource Item Category 6 are multiplied by the resource item drop rate from SpEffects."
     },
     {
       "Field": "spLotPointRate07",
-      "Name": "",
-      "Description": "When enabled, the drop rate of resouceItemCategory07 can be adjusted by resourceItemDropRate in SpEffects"
+      "Name": "SpEffect Drop Points Modifier 7",
+      "Description": "When enabled, the base drop points of Resource Item Category 7 are multiplied by the resource item drop rate from SpEffects."
     },
     {
       "Field": "spLotPointRate08",
-      "Name": "",
-      "Description": "When enabled, the drop rate of resouceItemCategory08 can be adjusted by resourceItemDropRate in SpEffects"
+      "Name": "SpEffect Drop Points Modifier 8",
+      "Description": "When enabled, the base drop points of Resource Item Category 8 are multiplied by the resource item drop rate from SpEffects."
     }
   ]
 }

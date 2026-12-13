@@ -2,7 +2,7 @@
   "Param": "FOOT_SFX_PARAM_ST",
   "Type": "FOOT_SFX_PARAM_ST",
   "Name": "FOOT_SFX_PARAM_ST",
-  "Description": null,
+  "Description": "Footstep particle effects by floor material. The row ID is the floor's hit material; each column is a foot effect ID, from a TAE foot-effect event or the character's automatic footsteps.",
   "Fields": [
     {
       "Field": "sfxId_00",

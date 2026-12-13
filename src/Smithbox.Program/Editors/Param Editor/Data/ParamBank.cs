@@ -1711,6 +1711,25 @@ public class ParamBank : IDisposable
             }
         }
 
+        // Graphics Config Param: the Gconfig_* quality tables and GraphicsConfig presets.
+        // Optional: a missing or unreadable file doesn't fail the load, as the game params are what matters.
+        var graphicsParamPath = Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx");
+
+        if (TargetFS.FileExists(graphicsParamPath))
+        {
+            try
+            {
+                var data = TargetFS.GetFile(graphicsParamPath).GetData();
+                using var bnd = BND4.Read(data);
+                LoadParamFromBinder(bnd, ref _params, out _);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_GraphicsParam", graphicsParamPath, Name), e);
+            }
+        }
+
         LoadFarModelParams_SDT();
 
         return successfulLoad;
@@ -1776,11 +1795,10 @@ public class ParamBank : IDisposable
 
         var paramBnd = BND4.Read(data);
 
-
-        if (ShouldWriteBinder(paramBnd))
+        void OverwriteParamsSDT(BND4 bnd)
         {
             // Replace params with edited ones
-            foreach (BinderFile p in paramBnd.Files)
+            foreach (BinderFile p in bnd.Files)
             {
                 var paramName = Path.GetFileNameWithoutExtension(p.Name);
                 if (Params.TryGetValue(paramName, out Param paramFile))
@@ -1804,8 +1822,26 @@ public class ParamBank : IDisposable
                     paramFile.Rows = backup;
                 }
             }
+        }
 
+        if (ShouldWriteBinder(paramBnd))
+        {
+            OverwriteParamsSDT(paramBnd);
             WriteParamFile(fs, toFs, Path.Join("param", "gameparam", "gameparam.parambnd.dcx"), paramBnd);
+        }
+
+        // Graphics Config Param (optional, as in LoadParameters_SDT)
+        var graphicsParam = Path.Join("param", "graphicsconfig", "graphicsconfig.parambnd.dcx");
+
+        if (fs.TryGetFile(graphicsParam, out var graphicsParamF))
+        {
+            using var graphicsParams = BND4.Read(graphicsParamF.GetData());
+
+            if (ShouldWriteSecondaryBinder(graphicsParams, () => ParamUtils.IsGraphicsParamTouched(Project, this)))
+            {
+                OverwriteParamsSDT(graphicsParams);
+                WriteParamFile(fs, toFs, graphicsParam, graphicsParams);
+            }
         }
 
         // Far model params are written back to their loose map files

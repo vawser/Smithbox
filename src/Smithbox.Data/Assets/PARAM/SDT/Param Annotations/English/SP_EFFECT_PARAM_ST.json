@@ -2,7 +2,7 @@
   "Param": "SP_EFFECT_PARAM_ST",
   "Type": "SP_EFFECT_PARAM_ST",
   "Name": "SP_EFFECT_PARAM_ST",
-  "Description": null,
+  "Description": "Special effects (SpEffects) applied to the player and to enemies: stat and damage modifiers, state changes, visual effects and follow-up effects. An effect can be passive, timed, one-off or repeating; whether it applies can depend on its category and trigger conditions.",
   "Fields": [
     {
       "Field": "iconId",
@@ -562,7 +562,7 @@
     {
       "Field": "wepParamChange",
       "Name": "Weapon Parameter Change",
-      "Description": "Determines whether or not the effect will target the left hand, right hand, or self"
+      "Description": "Which weapon the effect applies to. No restriction: every attack and defence, enemies' included."
     },
     {
       "Field": "moveType",
@@ -592,52 +592,52 @@
     {
       "Field": "effectTargetSelf",
       "Name": "Target Self",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (team: self). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetFriend",
       "Name": "Target Friend",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (team: ally). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetEnemy",
       "Name": "Target Enemy",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (team: enemy). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetPlayer",
       "Name": "Target Player",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (control: player). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetAI",
       "Name": "Target AI",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (control: AI). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetLive",
       "Name": "Target Live",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (state: alive). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetGhost",
       "Name": "Target Ghost",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (state: any phantom). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetWhiteGhost",
       "Name": "Target White Ghost",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (state: white phantom). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetBlackGhost",
       "Name": "Target Black Ghost",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (state: black phantom). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetAttacker",
       "Name": "Target Attacker",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Set to ON to apply the effect to the attacker after damage, instead of to the defender."
     },
     {
       "Field": "dispIconNonactive",
@@ -667,12 +667,12 @@
     {
       "Field": "magParamChange",
       "Name": "Affects Sorcery",
-      "Description": "Will this affect sorceries?"
+      "Description": "Set to ON to apply the effect to magic attacks."
     },
     {
       "Field": "miracleParamChange",
       "Name": "Affects Miracles",
-      "Description": "Will this affect miracles?"
+      "Description": "Set to ON to apply the effect to miracle attacks."
     },
     {
       "Field": "clearSoul",
@@ -712,7 +712,7 @@
     {
       "Field": "noDead",
       "Name": "Is Never Dead",
-      "Description": "Is it possible to become a corpse? If this is checked, you will not be in a dead state."
+      "Description": "Set to ON to stop the character entering the dead (corpse) state."
     },
     {
       "Field": "bCurrHPIndependeMaxHP",
@@ -787,12 +787,12 @@
     {
       "Field": "enableLifeTime",
       "Name": "Enable Lifetime",
-      "Description": "Will the lifespan be extended when flagging by TAE?"
+      "Description": "Set to ON to extend the effect's lifetime when it is set by a TAE flag."
     },
     {
       "Field": "effectTargetPCOnlyTarget",
       "Name": "Target Player Only",
-      "Description": ""
+      "Description": "Target filter (player character only). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "isFireDamageCancel",
@@ -812,22 +812,22 @@
     {
       "Field": "bAdjustStrengthAblity",
       "Name": "Use Strength Correction",
-      "Description": "Do you want to correct your strength?"
+      "Description": "Set to ON to apply Strength correction to the effect."
     },
     {
       "Field": "bAdjustAgilityAblity",
       "Name": "Use Dexterity Correction",
-      "Description": "Do you want to correct your workmanship?"
+      "Description": "Set to ON to apply Dexterity correction to the effect."
     },
     {
       "Field": "chargeAttackParamChange",
       "Name": "Affect Charged Attacks",
-      "Description": "Set whether or not to be effective against charged attacks."
+      "Description": "Set to ON to apply the effect to charged attacks."
     },
     {
       "Field": "throwAttackParamChange",
       "Name": "Affect Throws",
-      "Description": "Set whether to have an effect on throwing attacks or not."
+      "Description": "Set to ON to apply the effect to throw attacks."
     },
     {
       "Field": "vowType0",
@@ -922,17 +922,17 @@
     {
       "Field": "effectTargetOpposeTarget",
       "Name": "Trigger for Opponent",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (hostile). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetFriendlyTarget",
       "Name": "Trigger for Friendly",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (friendly). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetSelfTarget",
       "Name": "Trigger for Self",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (self). Only targets whose filters are ON receive the effect. Default: OFF."
     },
     {
       "Field": "changeTeamType",
@@ -1047,12 +1047,12 @@
     {
       "Field": "postEffectType",
       "Name": "Post Effect Type",
-      "Description": ""
+      "Description": "Screen effect to apply."
     },
     {
       "Field": "isForceVisibleFootEffect",
       "Name": "Force Foot SFX Visibile",
-      "Description": ""
+      "Description": "Set to ON to force foot effects to show while the character is concealed."
     },
     {
       "Field": "toughnessDamageCutRate",
@@ -1127,7 +1127,7 @@
     {
       "Field": "antiDarkSightDmypolyId",
       "Name": "Full View in Darkness - Dummy Poly ID",
-      "Description": "Damipoly ID (-1: Master) that can be seen completely in the dark. Create a fully visible area around this dummy poly"
+      "Description": "Dummy poly at the centre of the area that is fully visible in darkness. -1: master."
     },
     {
       "Field": "conditionHpRate",
@@ -1272,12 +1272,12 @@
     {
       "Field": "recoverArtsPoint_Magic",
       "Name": "Weapon Art Restore: INT",
-      "Description": "Restores arts point magic"
+      "Description": "Restores magic-type arts points."
     },
     {
       "Field": "recoverArtsPoint_Miracle",
       "Name": "Weapon Art Restore: FTH",
-      "Description": "Recover arts point miracles"
+      "Description": "Restores miracle-type arts points."
     },
     {
       "Field": "overrideThrowTypeId",
@@ -1512,7 +1512,7 @@
     {
       "Field": "shamanParamChange",
       "Name": "Affects Pyromancy",
-      "Description": "Will this affect Pyromancies?"
+      "Description": "Set to ON to apply the effect to pyromancy attacks."
     },
     {
       "Field": "dexterityCancelSystemOnlyAddDexterity",
@@ -1607,47 +1607,47 @@
     {
       "Field": "addLifeForceStatus",
       "Name": "Vigor",
-      "Description": "Adds Vigor"
+      "Description": "Value added to the Vigor growth stat."
     },
     {
       "Field": "addWillpowerStatus",
       "Name": "Attunement",
-      "Description": "Adds Attunement"
+      "Description": "Value added to the Attunement growth stat."
     },
     {
       "Field": "addEndureStatus",
       "Name": "Endurance",
-      "Description": "Adds Endurance"
+      "Description": "Value added to the Endurance growth stat."
     },
     {
       "Field": "addVitalityStatus",
       "Name": "Vitality",
-      "Description": "Adds Vitality"
+      "Description": "Value added to the Vitality growth stat."
     },
     {
       "Field": "addStrengthStatus",
       "Name": "Strength",
-      "Description": "Adds Strength"
+      "Description": "Value added to the Strength growth stat."
     },
     {
       "Field": "addDexterityStatus",
       "Name": "Dexterity",
-      "Description": "Adds Dexterity"
+      "Description": "Value added to the Dexterity growth stat."
     },
     {
       "Field": "addMagicStatus",
       "Name": "Intelligence",
-      "Description": "Adds Intelligence"
+      "Description": "Value added to the Intelligence growth stat."
     },
     {
       "Field": "addFaithStatus",
       "Name": "Faith",
-      "Description": "Adds Faith"
+      "Description": "Value added to the Faith growth stat."
     },
     {
       "Field": "addLuckStatus",
       "Name": "Luck",
-      "Description": "Adds Luck"
+      "Description": "Value added to the Luck growth stat."
     },
     {
       "Field": "staminaPhysicsAttribute",
@@ -1657,12 +1657,12 @@
     {
       "Field": "behaviorRefFlag_checkAliveFlagForBehavior",
       "Name": "Behavior Reference Flag - Check Alive",
-      "Description": ""
+      "Description": "Changes how behaviour (HKS) scripts see this effect when they check for it by HKS Reference ID. ON: the check is true only while the effect exists and its behaviour alive flag is true. OFF: the check is true whenever the effect exists. If several effects share the reference ID, the check is false only when all are ON and all have the alive flag false."
     },
     {
       "Field": "recoveRremainNinsatsuNum",
       "Name": "Restore Healthbar",
-      "Description": "Restores healthbars"
+      "Description": "Restores this many of the required Deathblows (health bars), up to the maximum."
     },
     {
       "Field": "defSlashStaminaDmgRate",

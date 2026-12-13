@@ -137,7 +137,7 @@
     {
       "Field": "isNo2Pass",
       "Name": "Is 1 Pass Only",
-      "Description": "Do you not do 2pass?"
+      "Description": "If ON, the second rendering pass is skipped."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "Param": "BULLET_CREATE_LIMIT_PARAM_ST",
   "Type": "BULLET_CREATE_LIMIT_PARAM_ST",
   "Name": "BULLET_CREATE_LIMIT_PARAM_ST",
-  "Description": null,
+  "Description": "Caps on how many bullets of one group can exist at once. The row ID is the bullet group.",
   "Fields": [
     {
       "Field": "limitNum_byGroup",

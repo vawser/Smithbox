@@ -17,12 +17,12 @@
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "Item weight"
+      "Description": "Item weight, in kg."
     },
     {
       "Field": "basicPrice",
       "Name": "Basic Price",
-      "Description": ""
+      "Description": "Base price of the item."
     },
     {
       "Field": "sellValue",
@@ -56,8 +56,8 @@
     },
     {
       "Field": "actionUnlockParamId",
-      "Name": "",
-      "Description": "When this item is in your inventory the Action referenced here will be unlocked"
+      "Name": "Action Unlock Param ID",
+      "Description": "Action unlock (ActionUnlockParam) row that says which action this item unlocks."
     },
     {
       "Field": "iconId",
@@ -82,7 +82,7 @@
     {
       "Field": "trophySeqId",
       "Name": "Achievement ID",
-      "Description": "Trophy Sequence Id"
+      "Description": "Trophy (achievement) sequence number. -1: none."
     },
     {
       "Field": "maxNum",
@@ -102,7 +102,7 @@
     {
       "Field": "goodsType",
       "Name": "Goods Type",
-      "Description": "Item Type"
+      "Description": "Kind of item, which sets its inventory category."
     },
     {
       "Field": "refCategory",
@@ -127,7 +127,7 @@
     {
       "Field": "opmeMenuType",
       "Name": "Menu Opened on Use",
-      "Description": "What menu type does this item open if it opens a menu at all?"
+      "Description": "Menu opened when the item is used. 0: none."
     },
     {
       "Field": "useLimitCategory",
@@ -142,7 +142,7 @@
     {
       "Field": "vowType0",
       "Name": "Usable in Vow 0",
-      "Description": ""
+      "Description": "Set to ON if the item can be used in vow 0."
     },
     {
       "Field": "vowType1",
@@ -152,12 +152,12 @@
     {
       "Field": "vowType2",
       "Name": "Usable in Vow 2",
-      "Description": "Warrior of Sunlight"
+      "Description": "Set to ON if the item can be used in vow 2."
     },
     {
       "Field": "vowType3",
       "Name": "Usable in Vow 3",
-      "Description": ""
+      "Description": "Set to ON if the item can be used in vow 3."
     },
     {
       "Field": "vowType4",
@@ -167,77 +167,77 @@
     {
       "Field": "vowType5",
       "Name": "Usable in Vow 5",
-      "Description": "Rosaria's Fingers"
+      "Description": "Set to ON if the item can be used in vow 5."
     },
     {
       "Field": "vowType6",
       "Name": "Usable in Vow 6",
-      "Description": "Watchdogs of Farron"
+      "Description": "Set to ON if the item can be used in vow 6."
     },
     {
       "Field": "vowType7",
       "Name": "Usable in Vow 7",
-      "Description": "Aldrich Faithful"
+      "Description": "Set to ON if the item can be used in vow 7."
     },
     {
       "Field": "vowType8",
       "Name": "Usable in Vow 8",
-      "Description": ""
+      "Description": "Set to ON if the item can be used in vow 8."
     },
     {
       "Field": "vowType9",
       "Name": "Usable in Vow 9",
-      "Description": ""
+      "Description": "Set to ON if the item can be used in vow 9."
     },
     {
       "Field": "vowType10",
       "Name": "Usable in Vow 10",
-      "Description": ""
+      "Description": "Set to ON if the item can be used in vow 10."
     },
     {
       "Field": "vowType11",
       "Name": "Usable in Vow 11",
-      "Description": ""
+      "Description": "Set to ON if the item can be used in vow 11."
     },
     {
       "Field": "vowType12",
       "Name": "Usable in Vow 12",
-      "Description": ""
+      "Description": "Set to ON if the item can be used in vow 12."
     },
     {
       "Field": "vowType13",
       "Name": "Usable in Vow 13",
-      "Description": ""
+      "Description": "Set to ON if the item can be used in vow 13."
     },
     {
       "Field": "vowType14",
       "Name": "Usable in Vow 14",
-      "Description": ""
+      "Description": "Set to ON if the item can be used in vow 14."
     },
     {
       "Field": "vowType15",
       "Name": "Usable in Vow 15",
-      "Description": ""
+      "Description": "Set to ON if the item can be used in vow 15."
     },
     {
       "Field": "enable_live",
       "Name": "Usable as Host",
-      "Description": "Can the item be used if you are alive?"
+      "Description": "Set to ON if the item can be used in your own world as the host."
     },
     {
       "Field": "enable_gray",
       "Name": "Usable as Gray Phantom",
-      "Description": "Can the item be used if you are an online spirit?"
+      "Description": "Set to ON if the item can be used as a gray phantom."
     },
     {
       "Field": "enable_white",
       "Name": "Usable by Phantom",
-      "Description": "Can this item be used if you are a white phantom?"
+      "Description": "Set to ON if the item can be used as a white phantom."
     },
     {
       "Field": "enable_black",
       "Name": "Usable by Dark Spirit",
-      "Description": "Can this item be used if you are a black phantom?"
+      "Description": "Set to ON if the item can be used as a black phantom."
     },
     {
       "Field": "enable_multi",
@@ -247,17 +247,17 @@
     {
       "Field": "disable_offline",
       "Name": "Online Only",
-      "Description": "Can this item be use while offline?"
+      "Description": "Set to ON to block the item while playing offline."
     },
     {
       "Field": "isEquip",
       "Name": "Can Equip to Item Slot",
-      "Description": "Can the item be equipped to the item bar?"
+      "Description": "Set to ON if the item can be set in an item slot."
     },
     {
       "Field": "isConsume",
       "Name": "Consumed on Use",
-      "Description": "Will the item be consumed when it is used?"
+      "Description": "Set to ON if using the item reduces the held count by one."
     },
     {
       "Field": "isAutoEquip",
@@ -267,17 +267,17 @@
     {
       "Field": "isEstablishment",
       "Name": "Is Placed Object",
-      "Description": "Is it a stationary item?"
+      "Description": "Set to ON if the item places an object in the world."
     },
     {
       "Field": "isOnlyOne",
       "Name": "Is Unique",
-      "Description": "Can you have more than one of this item?"
+      "Description": "Set to ON if only one of this item can be held."
     },
     {
       "Field": "isDiscard",
       "Name": "Can Discard",
-      "Description": "Can the item be discarded?"
+      "Description": "Set to ON if the item can be discarded."
     },
     {
       "Field": "isDeposit",
@@ -307,37 +307,37 @@
     {
       "Field": "isEnhance",
       "Name": "Is Weapon Buff",
-      "Description": "Do you want to enchant your weapon?"
+      "Description": "Set to ON if the item enchants (buffs) the weapon."
     },
     {
       "Field": "isFixItem",
       "Name": "Is Repair Item",
-      "Description": "Will this item repair equipment?"
+      "Description": "Set to ON if this is a repair item."
     },
     {
       "Field": "disableMultiDropShare",
       "Name": "Cannot Drop for Others",
-      "Description": "Can this item be dropped during multiplayer?"
+      "Description": "Set to ON to stop a dropped copy being shared with other players in multiplayer."
     },
     {
       "Field": "disableUseAtColiseum",
       "Name": "Disable Use in Colosseum",
-      "Description": "Can this item be used in the arena?"
+      "Description": "Set to ON to block the item in the arena."
     },
     {
       "Field": "disableUseAtOutOfColiseum",
       "Name": "Only Usable in Colosseum",
-      "Description": "Can this item be used outside the arena?"
+      "Description": "Set to ON to block the item everywhere except the arena."
     },
     {
       "Field": "isEnableFastUseItem",
       "Name": "Can Cancel Use Early",
-      "Description": "Is it possible to cancel early?"
+      "Description": "Set to ON if the use animation can be cancelled early."
     },
     {
       "Field": "isApplySpecialEffect",
       "Name": "Apply User's SpEffect Modifiers",
-      "Description": "Will this item be affect by SpEffect corrections?"
+      "Description": "Set to ON to apply the user's SpEffects (such as stat corrections) to the item."
     },
     {
       "Field": "syncNumVaryId",
@@ -386,8 +386,8 @@
     },
     {
       "Field": "enable_LoadOfCinder",
-      "Name": "",
-      "Description": "Can it be used in Firewood King status?"
+      "Name": "Usable as Lord of Cinder",
+      "Description": "Set to ON if the item can be used in the Lord of Cinder state."
     },
     {
       "Field": "isBonfireWarpItem",
@@ -407,7 +407,7 @@
     {
       "Field": "canMultiUse",
       "Name": "Can Use Several at Once",
-      "Description": "Can they be used together?"
+      "Description": "Set to ON to allow using several at once."
     },
     {
       "Field": "isUseRefId1ForEnchant",
@@ -437,42 +437,42 @@
     {
       "Field": "isDrop",
       "Name": "Can Drop",
-      "Description": "Can this item be dropped?"
+      "Description": "Set to ON if the item can be placed on the ground."
     },
     {
       "Field": "isNoticeLog",
-      "Name": "",
-      "Description": "When the item is obtained a UI indicator will appear above the Sen counter on the right hand side of the screen, does not pause gameplay"
+      "Name": "Show in Pickup Log",
+      "Description": "Set to ON to list the item in the item pickup log when it is obtained."
     },
     {
       "Field": "isNoticeDialog",
-      "Name": "",
-      "Description": "When the item is obtained a UI indicator will appear in the middle of the screen, pauses gameplay"
+      "Name": "Show Pickup Dialog",
+      "Description": "Set to ON to show a dialog that pauses the game when the item is obtained."
     },
     {
       "Field": "enable_EmptyHand",
-      "Name": "",
-      "Description": "Can the item be used while the sword is sheathed?"
+      "Name": "Usable While Sheathed",
+      "Description": "Set to ON if the item can be used while the sword is sheathed."
     },
     {
       "Field": "enable_Swimming",
-      "Name": "",
-      "Description": "Can the item be used while swimming abovewater?"
+      "Name": "Usable While Swimming",
+      "Description": "Set to ON if the item can be used while swimming on the surface."
     },
     {
       "Field": "enable_Diving",
-      "Name": "",
-      "Description": "Can the item be used while swimming underwater?"
+      "Name": "Usable While Diving",
+      "Description": "Set to ON if the item can be used while diving underwater."
     },
     {
       "Field": "enable_CantStand",
-      "Name": "",
-      "Description": "Can it be used while crouching in a place where the ceiling is too low to stand up?"
+      "Name": "Usable While Crouched Under Low Ceiling",
+      "Description": "Set to ON if the item can be used while crouching where the ceiling is too low to stand up."
     },
     {
       "Field": "enable_CantClimbHang",
-      "Name": "",
-      "Description": "Can it be used while hanging without being able to climb?"
+      "Name": "Usable While Hanging (No Climb-Up)",
+      "Description": "Set to ON if the item can be used while hanging from a ledge that can't be climbed up."
     },
     {
       "Field": "maxRepositoryNum",
@@ -481,18 +481,18 @@
     },
     {
       "Field": "enable_FallWallCling",
-      "Name": "",
-      "Description": "Can it be used even when stuck to a falling wall?"
+      "Name": "Usable During Falling Wall Cling",
+      "Description": "Set to ON if the item can be used even while clinging to a wall in the falling variant."
     },
     {
       "Field": "enable_DragonsCough",
-      "Name": "",
-      "Description": "Dragon Cough item"
+      "Name": "Is Dragonrot Item",
+      "Description": "Set to ON if this is a Dragonrot item."
     },
     {
       "Field": "enable_Hang",
-      "Name": "",
-      "Description": "Can the item be used while hanging while being able to climb up?"
+      "Name": "Usable While Hanging (Can Climb Up)",
+      "Description": "Set to ON if the item can be used while hanging from a ledge that can be climbed up."
     },
     {
       "Field": "pad3",
@@ -511,93 +511,93 @@
     },
     {
       "Field": "consumeResourceItemA",
-      "Name": "",
+      "Name": "Resource Item A Cost",
       "Description": "Amount of ResourceItemA that will be consumed when this item is used (Spirit Emblems)"
     },
     {
       "Field": "consumeResourceItemB",
-      "Name": "",
+      "Name": "Resource Item B Cost",
       "Description": "Amount of ResourceItemB that will be consumed when this item is used (Unused Emblem)"
     },
     {
       "Field": "consumeResourceItemC",
-      "Name": "",
+      "Name": "Resource Item C Cost",
       "Description": "Amount of ResourceItemC that will be consumed when this item is used (Unused Emblem)"
     },
     {
       "Field": "getGrowthType",
-      "Name": "",
-      "Description": ""
+      "Name": "Growth Type on Pickup",
+      "Description": "Growth applied to the character when the item is obtained. None: no growth."
     },
     {
       "Field": "maxReplaceItemId",
-      "Name": "",
-      "Description": "When you reach or exceed the maximum amount of this item, this item will be replaced with the item defined here"
+      "Name": "Replacement Item at Max Count",
+      "Description": "Item this one is replaced with when the maximum held count is reached."
     },
     {
       "Field": "firstGetEventFlagId",
-      "Name": "",
-      "Description": "Sets the event flag defined here when this item is first obtained"
+      "Name": "First Pickup Event Flag",
+      "Description": "Event flag set when this item is obtained for the first time. -1: none."
     },
     {
       "Field": "overEquipPtyMaxType",
-      "Name": "",
-      "Description": "What happens when you aquire the item when you have full storage and max amount in inventory?"
+      "Name": "Behaviour Over Max Count",
+      "Description": "What happens when the item is obtained while both the inventory and storage already hold the maximum count."
     },
     {
       "Field": "itemUIDisplayType",
-      "Name": "",
-      "Description": "Determines the rarity of the item"
+      "Name": "Pickup UI Display Type",
+      "Description": "Display style of the item pickup dialog and item pickup log entry."
     },
     {
       "Field": "useGetItem",
-      "Name": "",
-      "Description": "When enabled, you will recieve items defined in useGetItemId"
+      "Name": "Give Item on Use",
+      "Description": "Set to ON to add the item set in Item on Use: ID to the inventory when this item is used."
     },
     {
       "Field": "useGetItemCate",
-      "Name": "",
-      "Description": "Determines what item category you will receive"
+      "Name": "Item on Use: Category",
+      "Description": "Category of the item received when this item is used."
     },
     {
       "Field": "consumeHpRate",
-      "Name": "",
-      "Description": "Cosumes a percentage of Hp when this item is used, can't be used if your current Hp is less than or equal to the requirement"
+      "Name": "HP Cost Rate",
+      "Description": "On use, current HP is reduced by max HP x this value. The item can't be used if current HP is too low."
     },
     {
       "Field": "useGetItemId",
-      "Name": "",
-      "Description": "Items that will be awarded when this item is used"
+      "Name": "Item on Use: ID",
+      "Description": "ID of the item received when this item is used."
     },
     {
       "Field": "useGetItemNum",
-      "Name": "",
-      "Description": "Amount of items that will be recieved"
+      "Name": "Item on Use: Count",
+      "Description": "Number of items received when this item is used."
     },
     {
       "Field": "useLimitSpEffectType0",
-      "Name": "",
-      "Description": "Prevents the item from being used if the stateInfo defined here is present"
+      "Name": "Blocking SpEffect State Type 0",
+      "Description": "The item can't be used while a SpEffect with this state type is active. None: no check."
     },
     {
       "Field": "useLimitSpEffectType1",
-      "Name": "",
-      "Description": "Prevents the item from being used if the stateInfo defined here is present"
+      "Name": "Blocking SpEffect State Type 1",
+      "Description": "The item can't be used while a SpEffect with this state type is active. None: no check."
     },
     {
       "Field": "useLimitSpEffectType2",
-      "Name": "",
-      "Description": "Prevents the item from being used if the stateInfo defined here is present"
+      "Name": "Blocking SpEffect State Type 2",
+      "Description": "The item can't be used while a SpEffect with this state type is active. None: no check."
     },
     {
       "Field": "useLimitSpEffectType3",
-      "Name": "",
-      "Description": "Prevents the item from being used if the stateInfo defined here is present"
+      "Name": "Blocking SpEffect State Type 3",
+      "Description": "The item can't be used while a SpEffect with this state type is active. None: no check."
     },
     {
       "Field": "useLimitSpEffectType4",
-      "Name": "",
-      "Description": "Prevents the item from being used if the stateInfo defined here is present"
+      "Name": "Blocking SpEffect State Type 4",
+      "Description": "The item can't be used while a SpEffect with this state type is active. None: no check."
     },
     {
       "Field": "pad1",

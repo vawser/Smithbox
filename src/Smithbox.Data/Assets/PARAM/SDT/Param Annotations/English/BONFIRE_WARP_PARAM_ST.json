@@ -11,13 +11,13 @@
     },
     {
       "Field": "bonfireEntityId",
-      "Name": "",
+      "Name": "Sculptor's Idol Entity ID",
       "Description": "EntityId of the Idol object, defined in the map"
     },
     {
       "Field": "msgId",
       "Name": "Display Message ID",
-      "Description": "Display message ID"
+      "Description": "Text ID of the name shown for this Sculptor's Idol in the warp menu."
     },
     {
       "Field": "menuTextId",
@@ -32,12 +32,12 @@
     {
       "Field": "menuPageNo",
       "Name": "Warp Menu: Page Number",
-      "Description": "Which map menu will this Idol warp appear in?"
+      "Description": "Page (tab) of the warp menu this Sculptor's Idol is listed on."
     },
     {
       "Field": "isHome",
       "Name": "Is Home Bonfire",
-      "Description": "Is this Idol the home base?"
+      "Description": "Set to ON if this Sculptor's Idol is the home base."
     },
     {
       "Field": "blockCultId",
@@ -46,7 +46,7 @@
     },
     {
       "Field": "grayoutEventflagId",
-      "Name": "",
+      "Name": "Grey-out Event Flag ID",
       "Description": "Event flag that prevents you from warping to this Idol after it's already been unlocked"
     },
     {

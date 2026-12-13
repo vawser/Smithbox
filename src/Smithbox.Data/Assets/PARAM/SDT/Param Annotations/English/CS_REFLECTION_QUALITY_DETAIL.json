@@ -2,7 +2,7 @@
   "Param": "CS_REFLECTION_QUALITY_DETAIL",
   "Type": "CS_REFLECTION_QUALITY_DETAIL",
   "Name": "CS_REFLECTION_QUALITY_DETAIL",
-  "Description": "",
+  "Description": "Reflection settings for each level of the Reflection Quality graphics option, one row per level.",
   "Fields": [
     {
       "Field": "enabled",
@@ -27,12 +27,12 @@
     {
       "Field": "resolutionDivider",
       "Name": "Resolution Divider",
-      "Description": ""
+      "Description": "Resolution scale for reflections. Likely a divider: 2 renders reflections at half resolution, 4 at quarter."
     },
     {
       "Field": "ssrEnabled",
       "Name": "SSR Enabled",
-      "Description": ""
+      "Description": "If ON, screen-space reflections (SSR) are enabled at this level."
     },
     {
       "Field": "ssrGaussianBlurEnabled",

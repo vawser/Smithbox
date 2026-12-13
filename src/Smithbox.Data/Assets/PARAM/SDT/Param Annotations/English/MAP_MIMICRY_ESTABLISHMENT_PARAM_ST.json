@@ -2,7 +2,7 @@
   "Param": "MAP_MIMICRY_ESTABLISHMENT_PARAM_ST",
   "Type": "MAP_MIMICRY_ESTABLISHMENT_PARAM_ST",
   "Name": "MAP_MIMICRY_ESTABLISHMENT_PARAM_ST",
-  "Description": null,
+  "Description": "Disguise (mimicry) settings per area: three disguise slots, each with a weight and start, ongoing and end particle effects.",
   "Fields": [
     {
       "Field": "mimicryEstablishment0",

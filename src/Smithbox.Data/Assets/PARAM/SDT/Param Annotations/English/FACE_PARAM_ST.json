@@ -2,7 +2,7 @@
   "Param": "FACE_PARAM_ST",
   "Type": "FACE_PARAM_ST",
   "Name": "FACE_PARAM_ST",
-  "Description": null,
+  "Description": "Face presets for player-like characters: part IDs, colours, decal and FaceGen shape and texture values copied into a character's face data.",
   "Fields": [
     {
       "Field": "facePartsId",
@@ -12,17 +12,17 @@
     {
       "Field": "skinColor_R",
       "Name": "Base Skin Color: R",
-      "Description": ""
+      "Description": "Red component of the base skin colour."
     },
     {
       "Field": "skinColor_G",
       "Name": "Base Skin Color: G",
-      "Description": ""
+      "Description": "Green component of the base skin colour."
     },
     {
       "Field": "skinColor_B",
       "Name": "Base Skin Color: B",
-      "Description": ""
+      "Description": "Blue component of the base skin colour."
     },
     {
       "Field": "hairPartsId",
@@ -52,17 +52,17 @@
     {
       "Field": "eyeLColor_R",
       "Name": "Left Pupil Color: R",
-      "Description": ""
+      "Description": "Red component of the left pupil colour."
     },
     {
       "Field": "eyeLColor_G",
       "Name": "Left Pupil Color: G",
-      "Description": ""
+      "Description": "Green component of the left pupil colour."
     },
     {
       "Field": "eyeLColor_B",
       "Name": "Left Pupil Color: B",
-      "Description": ""
+      "Description": "Blue component of the left pupil colour."
     },
     {
       "Field": "eyeRPartsId",
@@ -72,17 +72,17 @@
     {
       "Field": "eyeRColor_R",
       "Name": "Right Pupil Color: R",
-      "Description": ""
+      "Description": "Red component of the right pupil colour."
     },
     {
       "Field": "eyeRColor_G",
       "Name": "Right Pupil Color: G",
-      "Description": ""
+      "Description": "Green component of the right pupil colour."
     },
     {
       "Field": "eyeRColor_B",
       "Name": "Right Pupil Color: B",
-      "Description": ""
+      "Description": "Blue component of the right pupil colour."
     },
     {
       "Field": "eyebrowPartsId",
@@ -92,17 +92,17 @@
     {
       "Field": "eyebrowColor_R",
       "Name": "Brow Color: R",
-      "Description": ""
+      "Description": "Red component of the brow colour."
     },
     {
       "Field": "eyebrowColor_G",
       "Name": "Brow Color: G",
-      "Description": ""
+      "Description": "Green component of the brow colour."
     },
     {
       "Field": "eyebrowColor_B",
       "Name": "Brow Color: B",
-      "Description": ""
+      "Description": "Blue component of the brow colour."
     },
     {
       "Field": "eyelashPartsId",
@@ -112,17 +112,17 @@
     {
       "Field": "eyelashColor_R",
       "Name": "Eyelash Color: R",
-      "Description": ""
+      "Description": "Red component of the eyelash colour."
     },
     {
       "Field": "eyelashColor_G",
       "Name": "Eyelash Color: G",
-      "Description": ""
+      "Description": "Green component of the eyelash colour."
     },
     {
       "Field": "eyelashColor_B",
       "Name": "Eyelash Color: B",
-      "Description": ""
+      "Description": "Blue component of the eyelash colour."
     },
     {
       "Field": "beardPartsId",
@@ -132,17 +132,17 @@
     {
       "Field": "beardColor_R",
       "Name": "Beard Color: R",
-      "Description": ""
+      "Description": "Red component of the beard colour."
     },
     {
       "Field": "beardColor_G",
       "Name": "Beard Color: G",
-      "Description": ""
+      "Description": "Green component of the beard colour."
     },
     {
       "Field": "beardColor_B",
       "Name": "Beard Color: B",
-      "Description": ""
+      "Description": "Blue component of the beard colour."
     },
     {
       "Field": "accessoriesPartsId",
@@ -152,57 +152,57 @@
     {
       "Field": "accessoriesColor_R",
       "Name": "Accessory Color: R",
-      "Description": ""
+      "Description": "Red component of the accessory colour."
     },
     {
       "Field": "accessoriesColor_G",
       "Name": "Accessory Color: G",
-      "Description": ""
+      "Description": "Green component of the accessory colour."
     },
     {
       "Field": "accessoriesColor_B",
       "Name": "Accessory Color: B",
-      "Description": ""
+      "Description": "Blue component of the accessory colour."
     },
     {
       "Field": "decalPartsId",
       "Name": "Decal Parts ID",
-      "Description": ""
+      "Description": "ID of the decal part (a marking drawn on the face)."
     },
     {
       "Field": "decalColor_R",
       "Name": "Decal Color: R",
-      "Description": ""
+      "Description": "Red component of the decal colour."
     },
     {
       "Field": "decalColor_G",
       "Name": "Decal Color: G",
-      "Description": ""
+      "Description": "Green component of the decal colour."
     },
     {
       "Field": "decalColor_B",
       "Name": "Decal Color: B",
-      "Description": ""
+      "Description": "Blue component of the decal colour."
     },
     {
       "Field": "decalPosX",
       "Name": "Decal Position: X",
-      "Description": ""
+      "Description": "Horizontal position of the decal on the face."
     },
     {
       "Field": "decalPosY",
       "Name": "Decal Position: Y",
-      "Description": ""
+      "Description": "Vertical position of the decal on the face."
     },
     {
       "Field": "decalAngle",
       "Name": "Decal Angle",
-      "Description": ""
+      "Description": "Rotation angle of the decal."
     },
     {
       "Field": "decalScale",
       "Name": "Decal Scale",
-      "Description": ""
+      "Description": "Scale of the decal."
     },
     {
       "Field": "chrBodyScaleHead",
@@ -242,7 +242,7 @@
     {
       "Field": "age",
       "Name": "Adjust Face Template - Apparent Age",
-      "Description": ""
+      "Description": "FaceGen apparent age of the face."
     },
     {
       "Field": "gender",
@@ -597,17 +597,17 @@
     {
       "Field": "faceTexData06",
       "Name": "Face Texture - Cheek Blush Light/Red",
-      "Description": "FaceGen texture control \"Cheek Blush - Light / Red\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Cheek Blush - Light / Red\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData07",
       "Name": "Face Texture - Eye Sockets Bruised/Bright",
-      "Description": "FaceGen texture control \"Eye Sockets - Bruised / Bright\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Eye Sockets - Bruised / Bright\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData08",
       "Name": "Face Texture - Eye Sockets Dark/Light",
-      "Description": "FaceGen texture control \"Eye Sockets - Dark / Light\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Eye Sockets - Dark / Light\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData09",
@@ -651,28 +651,28 @@
     },
     {
       "Field": "faceTexData17",
-      "Name": "Face Texture - Eyebrows Underneath Inner Lightness Fix Light/Dark",
-      "Description": "FaceGen texture control \"Eyebrows - Underneath Inner Lightness Fix Light / Dark\". Not applied by the game and has no creator slider."
+      "Name": "Face Texture - Eyebrows Underneath Inner Fix Light/Dark",
+      "Description": "FaceGen texture control \"Eyebrows - Underneath Inner Lightness Fix Light / Dark\"."
     },
     {
       "Field": "faceTexData18",
       "Name": "Face Texture - Eyelids Light/Dark",
-      "Description": "FaceGen texture control \"Eyelids - Light / Dark\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Eyelids - Light / Dark\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData19",
       "Name": "Face Texture - Eyelids Pale/Red",
-      "Description": "FaceGen texture control \"Eyelids - Pale / Red\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Eyelids - Pale / Red\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData20",
       "Name": "Face Texture - Eyeliner Light/Dark",
-      "Description": "FaceGen texture control \"Eyeliner - Light / Dark\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Eyeliner - Light / Dark\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData21",
       "Name": "Face Texture - Eyeshadow Light/Dark",
-      "Description": "FaceGen texture control \"Eyeshadow - Light / Dark\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Eyeshadow - Light / Dark\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData22",
@@ -692,57 +692,57 @@
     {
       "Field": "faceTexData25",
       "Name": "Face Texture - Lips Flushed/Pale",
-      "Description": "FaceGen texture control \"Lips - Flushed / Pale\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Lips - Flushed / Pale\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData26",
       "Name": "Face Texture - Lipstick Dark Red/Light Blue",
-      "Description": "FaceGen texture control \"Lipstick - Dark Red / Light Blue\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Lipstick - Dark Red / Light Blue\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData27",
       "Name": "Face Texture - Lipstick Dark Blue/Light Red",
-      "Description": "FaceGen texture control \"Lipstick - Dark Blue / Light Red\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Lipstick - Dark Blue / Light Red\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData28",
       "Name": "Face Texture - Naso Labial Lines Light/Dark",
-      "Description": "FaceGen texture control \"Naso Labial Lines - Light / Dark\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Naso Labial Lines - Light / Dark\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData29",
       "Name": "Face Texture - Nares Small/Large",
-      "Description": "FaceGen texture control \"Nares - Small / Large\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Nares - Small / Large\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData30",
       "Name": "Face Texture - Nose Pale/Red",
-      "Description": "FaceGen texture control \"Nose - Pale / Red\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Nose - Pale / Red\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData31",
       "Name": "Face Texture - Skin Flushed/Pale",
-      "Description": "FaceGen texture control \"Skin - Flushed / Pale\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Skin - Flushed / Pale\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData32",
       "Name": "Face Texture - Skin Shade Dark/Light",
-      "Description": "FaceGen texture control \"Skin Shade - Dark / Light\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Skin Shade - Dark / Light\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData33",
       "Name": "Face Texture - Skin Tint Orange/Blue",
-      "Description": "FaceGen texture control \"Skin Tint - Orange / Blue\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Skin Tint - Orange / Blue\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData34",
       "Name": "Face Texture - Skin Tint Purple/Yellow",
-      "Description": "FaceGen texture control \"Skin Tint - Purple / Yellow\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Skin Tint - Purple / Yellow\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceTexData35",
       "Name": "Face Texture - Skin Tint Red/Green",
-      "Description": "FaceGen texture control \"Skin Tint - Red / Green\" with no creator slider. Applied to the face's FaceGen texture coefficients; ER's face colours come from the colour fields, so its visible effect is not established."
+      "Description": "FaceGen texture control \"Skin Tint - Red / Green\", applied to the face's FaceGen texture values."
     },
     {
       "Field": "faceGeoAsymData00",

@@ -42,7 +42,7 @@
     {
       "Field": "behaviorId",
       "Name": "Behavior ID",
-      "Description": "Set the action ID"
+      "Description": "Behaviour ID the spell uses. -1: none."
     },
     {
       "Field": "mtrlItemId",
@@ -217,12 +217,12 @@
     {
       "Field": "enable_white",
       "Name": "Enable: White Phantom",
-      "Description": "Can white ghost characters be used?"
+      "Description": "Whether white phantom characters can use this spell."
     },
     {
       "Field": "enable_black",
       "Name": "Enable: Black Phantom",
-      "Description": "Can black ghost characters be used?"
+      "Description": "Whether black phantom characters can use this spell."
     },
     {
       "Field": "disableOffline",
@@ -336,8 +336,8 @@
     },
     {
       "Field": "refCategory_slot2",
-      "Name": "",
-      "Description": ""
+      "Name": "Reference Category [Slot 2]",
+      "Description": "Category of the Call ID in slot 2: attack, bullet or SpEffect."
     },
     {
       "Field": "pad10",
@@ -366,13 +366,13 @@
     },
     {
       "Field": "mp_slot2",
-      "Name": "",
-      "Description": ""
+      "Name": "MP Cost [Slot 2]",
+      "Description": "MP consumed by slot 2."
     },
     {
       "Field": "stamina_slot2",
-      "Name": "",
-      "Description": ""
+      "Name": "Stamina Cost [Slot 2]",
+      "Description": "Stamina consumed by slot 2."
     },
     {
       "Field": "createLimitGroupId",
@@ -381,8 +381,8 @@
     },
     {
       "Field": "refCategory_slot3",
-      "Name": "",
-      "Description": ""
+      "Name": "Reference Category [Slot 3]",
+      "Description": "Category of the Call ID in slot 3: attack, bullet or SpEffect."
     },
     {
       "Field": "pad11",
@@ -391,28 +391,28 @@
     },
     {
       "Field": "mp_slot3",
-      "Name": "",
-      "Description": ""
+      "Name": "MP Cost [Slot 3]",
+      "Description": "MP consumed by slot 3."
     },
     {
       "Field": "stamina_slot3",
-      "Name": "",
-      "Description": ""
+      "Name": "Stamina Cost [Slot 3]",
+      "Description": "Stamina consumed by slot 3."
     },
     {
       "Field": "refId",
-      "Name": "",
-      "Description": ""
+      "Name": "Call ID [Slot 1]",
+      "Description": "ID called by the spell in slot 1; its type is set by Reference Category."
     },
     {
       "Field": "refId_slot2",
-      "Name": "",
-      "Description": ""
+      "Name": "Call ID [Slot 2]",
+      "Description": "ID called by the spell in slot 2; its type is set by Reference Category [Slot 2]."
     },
     {
       "Field": "refId_slot3",
-      "Name": "",
-      "Description": ""
+      "Name": "Call ID [Slot 3]",
+      "Description": "ID called by the spell in slot 3; its type is set by Reference Category [Slot 3]."
     }
   ]
 }

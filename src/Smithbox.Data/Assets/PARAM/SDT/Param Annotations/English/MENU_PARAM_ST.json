@@ -2,7 +2,7 @@
   "Param": "MENU_PARAM_ST",
   "Type": "MENU_PARAM_ST",
   "Name": "MENU_PARAM_ST",
-  "Description": null,
+  "Description": "Menu and HUD settings: HP gauge limits, health and enemy posture indicator thresholds, grapple point and detection markers, and display times. Has a single row.",
   "Fields": [
     {
       "Field": "SoloPlayDeath_ToFadeOutTime",
@@ -101,8 +101,8 @@
     },
     {
       "Field": "PlayerCountSoul",
-      "Name": "",
-      "Description": ""
+      "Name": "Extra Life Icon Threshold",
+      "Description": "The extra life icon is shown when the compared value is at or above this."
     },
     {
       "Field": "LockStaminaNoDamage",

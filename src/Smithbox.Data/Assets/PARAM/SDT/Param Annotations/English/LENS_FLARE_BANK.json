@@ -2,7 +2,7 @@
   "Param": "LENS_FLARE_BANK",
   "Type": "LENS_FLARE_BANK",
   "Name": "LENS_FLARE_BANK",
-  "Description": "",
+  "Description": "Lens flare elements: texture, colour, scale, rotation and placement along the flare. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "texId",

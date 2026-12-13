@@ -2,107 +2,107 @@
   "Param": "UPPER_ARM_PARAM_ST",
   "Type": "UPPER_ARM_PARAM_ST",
   "Name": "UPPER_ARM_PARAM_ST",
-  "Description": null,
+  "Description": "Arm angle corrections for bulky chest armour: how far the arms are raised outward and forward, per animation set (a000, a002 and so on).",
   "Fields": [
     {
       "Field": "a000_outAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a000: Outward Angle",
+      "Description": "Angle the arms are raised outward (away from the sides) while bulky armour is worn."
     },
     {
       "Field": "a000_upDownAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a000: Up-Down Angle",
+      "Description": "Angle the arms are raised forward (towards straight out in front) while bulky armour is worn."
     },
     {
       "Field": "a002_outAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a002: Outward Angle",
+      "Description": "Angle the arms are raised outward (away from the sides) while bulky armour is worn."
     },
     {
       "Field": "a002_upDownAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a002: Up-Down Angle",
+      "Description": "Angle the arms are raised forward (towards straight out in front) while bulky armour is worn."
     },
     {
       "Field": "a003_outAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a003: Outward Angle",
+      "Description": "Angle the arms are raised outward (away from the sides) while bulky armour is worn."
     },
     {
       "Field": "a003_upDownAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a003: Up-Down Angle",
+      "Description": "Angle the arms are raised forward (towards straight out in front) while bulky armour is worn."
     },
     {
       "Field": "a010_outAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a010: Outward Angle",
+      "Description": "Angle the arms are raised outward (away from the sides) while bulky armour is worn."
     },
     {
       "Field": "a010_upDownAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a010: Up-Down Angle",
+      "Description": "Angle the arms are raised forward (towards straight out in front) while bulky armour is worn."
     },
     {
       "Field": "a011_outAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a011: Outward Angle",
+      "Description": "Angle the arms are raised outward (away from the sides) while bulky armour is worn."
     },
     {
       "Field": "a011_upDownAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a011: Up-Down Angle",
+      "Description": "Angle the arms are raised forward (towards straight out in front) while bulky armour is worn."
     },
     {
       "Field": "a012_outAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a012: Outward Angle",
+      "Description": "Angle the arms are raised outward (away from the sides) while bulky armour is worn."
     },
     {
       "Field": "a012_upDownAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a012: Up-Down Angle",
+      "Description": "Angle the arms are raised forward (towards straight out in front) while bulky armour is worn."
     },
     {
       "Field": "a013_outAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a013: Outward Angle",
+      "Description": "Angle the arms are raised outward (away from the sides) while bulky armour is worn."
     },
     {
       "Field": "a013_upDownAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a013: Up-Down Angle",
+      "Description": "Angle the arms are raised forward (towards straight out in front) while bulky armour is worn."
     },
     {
       "Field": "a014_outAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a014: Outward Angle",
+      "Description": "Angle the arms are raised outward (away from the sides) while bulky armour is worn."
     },
     {
       "Field": "a014_upDownAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a014: Up-Down Angle",
+      "Description": "Angle the arms are raised forward (towards straight out in front) while bulky armour is worn."
     },
     {
       "Field": "a015_outAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a015: Outward Angle",
+      "Description": "Angle the arms are raised outward (away from the sides) while bulky armour is worn."
     },
     {
       "Field": "a015_upDownAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a015: Up-Down Angle",
+      "Description": "Angle the arms are raised forward (towards straight out in front) while bulky armour is worn."
     },
     {
       "Field": "a016_outAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a016: Outward Angle",
+      "Description": "Angle the arms are raised outward (away from the sides) while bulky armour is worn."
     },
     {
       "Field": "a016_upDownAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "a016: Up-Down Angle",
+      "Description": "Angle the arms are raised forward (towards straight out in front) while bulky armour is worn."
     },
     {
       "Field": "reserve",

@@ -2,37 +2,37 @@
   "Param": "CULT_SETTING_PARAM_ST",
   "Type": "CULT_SETTING_PARAM_ST",
   "Name": "CULT_SETTING_PARAM_ST",
-  "Description": null,
+  "Description": "Settings for grabbing and carrying a defeated body and for its ritual corpse transformation: the distance and angle at which a grab or ritual can start, and which ritual type occurs on the first and later defeats. Inherited from earlier games, where it belongs to a cut feature.",
   "Fields": [
     {
       "Field": "carryGrabLength",
-      "Name": "",
-      "Description": ""
+      "Name": "Carry Grab Distance",
+      "Description": "Distance within which grabbing and the ritual can be started. In metres."
     },
     {
       "Field": "carryGrabAngle",
-      "Name": "",
-      "Description": ""
+      "Name": "Carry Grab Angle",
+      "Description": "Angle within which grabbing and the ritual can be started. In degrees."
     },
     {
       "Field": "cultDead_GlobalFlagId",
-      "Name": "",
-      "Description": ""
+      "Name": "Ritual Corpse: First-Time Flag ID",
+      "Description": "Global event flag ID used for the first-time ritual check. -1: no flag."
     },
     {
       "Field": "cultDead_Probability",
-      "Name": "",
-      "Description": ""
+      "Name": "Ritual Corpse: Chance",
+      "Description": "Chance that the probability ritual type occurs on defeats after the first. Numerator out of 1000."
     },
     {
       "Field": "cultDeadType_First",
-      "Name": "",
-      "Description": ""
+      "Name": "Ritual Corpse: First-Time Type",
+      "Description": "Ritual type that always occurs the first time the character is defeated."
     },
     {
       "Field": "cultDeadType_Probability",
-      "Name": "",
-      "Description": ""
+      "Name": "Ritual Corpse: Probability Type",
+      "Description": "Ritual type that occurs by chance on defeats after the first (see Ritual Corpse: Chance)."
     },
     {
       "Field": "pad",

@@ -2,7 +2,7 @@
   "Param": "GEM_DROP_MODIFY_PARAM_ST",
   "Type": "GEM_DROP_MODIFY_PARAM_ST",
   "Name": "GEM_DROP_MODIFY_PARAM_ST",
-  "Description": null,
+  "Description": "Gem drop modifiers: appearance rates by slot type, direction and category, affinity category corrections, the negative effect rate and the normal distribution used when generating gems.",
   "Fields": [
     {
       "Field": "slotTypeRateA",
@@ -77,37 +77,37 @@
     {
       "Field": "affinityCateId_0",
       "Name": "Compatibility Category Group ID [0]",
-      "Description": ""
+      "Description": "Affinity category this correction applies to. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_0",
       "Name": "Compatibility Correction % [0]",
-      "Description": ""
+      "Description": "Multiplier applied for the affinity category [0]."
     },
     {
       "Field": "affinityCateId_1",
       "Name": "Compatibility Category Group ID [1]",
-      "Description": ""
+      "Description": "Affinity category this correction applies to. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_1",
       "Name": "Compatibility Correction % [1]",
-      "Description": ""
+      "Description": "Multiplier applied for the affinity category [1]."
     },
     {
       "Field": "affinityCateId_2",
       "Name": "Compatibility Category Group ID [2]",
-      "Description": ""
+      "Description": "Affinity category this correction applies to. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_2",
       "Name": "Compatibility Correction % [2]",
-      "Description": ""
+      "Description": "Multiplier applied for the affinity category [2]."
     },
     {
       "Field": "affinityCateId_3",
-      "Name": "Compatibility Holy Grail Type Group ID [3]",
-      "Description": ""
+      "Name": "Compatibility Category Group ID [3]",
+      "Description": "Affinity category this correction applies to. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_3",
@@ -147,7 +147,7 @@
     {
       "Field": "negativizeRate_0",
       "Name": "Negative Effect Rate",
-      "Description": ""
+      "Description": "Rate at which an effect becomes a negative effect."
     },
     {
       "Field": "normalDistributionAve",

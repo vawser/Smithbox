@@ -2,11 +2,11 @@
   "Param": "GRAPHICS_PARAM_ST",
   "Type": "GRAPHICS_PARAM_ST",
   "Name": "GRAPHICS_PARAM_ST",
-  "Description": null,
+  "Description": "General graphics settings: torch emissive glow, wet decals on characters, cloth behaviour in water and the decal offset for bullet hits.",
   "Fields": [
     {
       "Field": "HitBulletDecalOffset_HitIns",
-      "Name": "Decal Spawn Position Offset When a Bullet Hits HIT INS",
+      "Name": "Bullet Hit Decal Offset: HIT INS",
       "Description": "Offsets the spawn position of the decal generated when a bullet hits HIT INS, by this amount along the normal direction."
     },
     {

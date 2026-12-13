@@ -2,7 +2,7 @@
   "Param": "DECAL_PARAM_ST",
   "Type": "DECAL_PARAM_ST",
   "Name": "DECAL_PARAM_ST",
-  "Description": null,
+  "Description": "Decals: textures projected onto surfaces by attack hits, animation (TAE) events and SpEffects, such as blood splatter and impact marks. Each row sets the projection, texture set, colours, lifetime and the thinning rules that limit how many decals pile up.",
   "Fields": [
     {
       "Field": "textureId",

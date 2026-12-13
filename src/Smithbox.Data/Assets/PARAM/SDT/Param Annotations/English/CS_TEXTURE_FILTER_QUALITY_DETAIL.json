@@ -2,7 +2,7 @@
   "Param": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
   "Type": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
   "Name": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
-  "Description": "",
+  "Description": "Texture filtering settings (filter type and maximum anisotropy) for each level of the texture quality graphics option.",
   "Fields": [
     {
       "Field": "filter",

@@ -2,17 +2,17 @@
   "Param": "GAME_PROGRESS_PARAM_ST",
   "Type": "GAME_PROGRESS_PARAM_ST",
   "Name": "GAME_PROGRESS_PARAM_ST",
-  "Description": null,
+  "Description": "Game progress percentages: each row pairs an event flag with the progress rate it adds.",
   "Fields": [
     {
       "Field": "eventFlagId",
-      "Name": "",
-      "Description": ""
+      "Name": "Event Flag ID",
+      "Description": "Event flag for this progress step."
     },
     {
       "Field": "progressValue",
-      "Name": "",
-      "Description": ""
+      "Name": "Progress Added",
+      "Description": "Progress rate added. In percent."
     },
     {
       "Field": "reserved",

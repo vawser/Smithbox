@@ -27,7 +27,7 @@
     {
       "Field": "footEffectDirType",
       "Name": "Foot Effect Direction Type",
-      "Description": "Direction of foot effect"
+      "Description": "Orientation of the foot effects spawned on this material."
     },
     {
       "Field": "floorHeightType",
@@ -136,13 +136,13 @@
     },
     {
       "Field": "fallDeathDist",
-      "Name": "",
-      "Description": " When you land on this hit material, if you are falling from a height higher than the set value, you will die instantly upon landing. Valid only for PC"
+      "Name": "Instant Death Fall Height",
+      "Description": "Landing on this material after a fall from this height or higher kills instantly. Applies to the player only."
     },
     {
       "Field": "fallDamageRate",
-      "Name": "",
-      "Description": "When you land on this hit material, this multiplier is applied to the fall damage. Valid only for PC"
+      "Name": "Fall Damage Multiplier",
+      "Description": "Multiplier applied to fall damage when landing on this material. Applies to the player only."
     },
     {
       "Field": "pad",

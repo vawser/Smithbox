@@ -2,7 +2,7 @@
   "Param": "SKELETON_PARAM_ST",
   "Type": "SKELETON_PARAM_ST",
   "Name": "SKELETON_PARAM_ST",
-  "Description": null,
+  "Description": "Skeleton settings for foot placement on uneven ground (raycast distances, ankle heights, knee limits and blend gains) and neck turning.",
   "Fields": [
     {
       "Field": "neckTurnGain",
@@ -12,7 +12,7 @@
     {
       "Field": "originalGroundHeightMS",
       "Name": "Original Ground Height MS",
-      "Description": ""
+      "Description": "Height from the model origin to the ground. In centimetres."
     },
     {
       "Field": "minAnkleHeightMS",
@@ -47,12 +47,12 @@
     {
       "Field": "raycastDistanceUp",
       "Name": "Raycast Distance: Up",
-      "Description": "How high above the ankle should you cast the ray?"
+      "Description": "How far above the ankle the foot placement ray starts. In centimetres."
     },
     {
       "Field": "raycastDistanceDown",
       "Name": "Raycast Distance: Down",
-      "Description": "How far below the ankle should you ray cast?"
+      "Description": "How far below the ankle the foot placement ray reaches. In centimetres."
     },
     {
       "Field": "footEndLS_X",
@@ -87,7 +87,7 @@
     {
       "Field": "footRaisedGain",
       "Name": "Foot Raised Gain",
-      "Description": "Gain when the foot is raised"
+      "Description": "Gain applied when the foot is raised. In 1/100 (100 = 1.0)."
     },
     {
       "Field": "footPlantedGain",
@@ -97,7 +97,7 @@
     {
       "Field": "footUnlockGain",
       "Name": "Foot Unlock Gain",
-      "Description": "Gain when unlocked"
+      "Description": "Gain applied when the foot locks or unlocks. In 1/100 (100 = 1.0)."
     },
     {
       "Field": "kneeAxisType",
@@ -107,12 +107,12 @@
     {
       "Field": "useFootLocking",
       "Name": "Use Foot Locking",
-      "Description": "Do you want to lock (fix?) your feet/ankles?"
+      "Description": "If ON, the feet and ankles are locked, likely held in place while planted."
     },
     {
       "Field": "footPlacementOn",
       "Name": "Use Foot Placement",
-      "Description": "Is foot contact effective?"
+      "Description": "If ON, foot placement on the ground is enabled."
     },
     {
       "Field": "twistKneeAxisType",

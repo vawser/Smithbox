@@ -146,13 +146,13 @@
     },
     {
       "Field": "darkAtkRate",
-      "Name": "Damage %: Holy",
-      "Description": "Multiplier on the weapon's base holy attack at this level."
+      "Name": "Damage %: Dark",
+      "Description": "Multiplier on the weapon's base dark attack at this level."
     },
     {
       "Field": "darkGuardCutRate",
-      "Name": "Guard Absorption %: Holy",
-      "Description": "Multiplier on the weapon's holy guard damage negation at this level."
+      "Name": "Guard Absorption %: Dark",
+      "Description": "Multiplier on the weapon's dark guard damage negation at this level."
     },
     {
       "Field": "correctLuckRate",
@@ -176,8 +176,8 @@
     },
     {
       "Field": "passiveStaminaAtkRate",
-      "Name": "",
-      "Description": ""
+      "Name": "Damage %: Passive Stamina",
+      "Description": "Multiplier for stamina attack power on a Deflect."
     },
     {
       "Field": "pad",

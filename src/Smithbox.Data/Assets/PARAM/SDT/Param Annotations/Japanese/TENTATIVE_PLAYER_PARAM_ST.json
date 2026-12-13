@@ -320,8 +320,13 @@
       "Description": "死亡時のスキル経験値ロスト率（％）"
     },
     {
-      "Field": "Reserved50",
-      "Name": "予約",
+      "Field": "rematchAttackPower",
+      "Name": "rematchAttackPower",
+      "Description": ""
+    },
+    {
+      "Field": "rematchAttackPowerAlt",
+      "Name": "rematchAttackPowerAlt",
       "Description": ""
     },
     {

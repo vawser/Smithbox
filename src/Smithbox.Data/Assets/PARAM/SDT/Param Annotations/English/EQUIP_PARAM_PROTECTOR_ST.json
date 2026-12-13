@@ -32,7 +32,7 @@
     {
       "Field": "fixPrice",
       "Name": "Repair Price",
-      "Description": "Repair price"
+      "Description": "Base repair price."
     },
     {
       "Field": "basicPrice",
@@ -67,7 +67,7 @@
     {
       "Field": "materialSetId",
       "Name": "Upgrade Material ID",
-      "Description": "Upgrade materials."
+      "Description": "Material set needed to upgrade this armour. -1: none."
     },
     {
       "Field": "partsDamageRate",
@@ -221,13 +221,13 @@
     },
     {
       "Field": "knockBackCutRate_vsPlayer_DirectHit",
-      "Name": "",
-      "Description": ""
+      "Name": "Knockback Cut % vs Player: Direct Hit",
+      "Description": "Knockback reduction when a player's attack hits directly, as a percentage."
     },
     {
       "Field": "knockBackCutRate_vsEnemy_DirectHit",
-      "Name": "",
-      "Description": ""
+      "Name": "Knockback Cut % vs Enemy: Direct Hit",
+      "Description": "Knockback reduction when an enemy's attack hits directly, as a percentage."
     },
     {
       "Field": "knockbackBounceRate",
@@ -242,7 +242,7 @@
     {
       "Field": "durabilityMax",
       "Name": "Max Durability",
-      "Description": "Maximum durability."
+      "Description": "Durability of a new item."
     },
     {
       "Field": "saDurability",
@@ -281,7 +281,7 @@
     },
     {
       "Field": "defenseLightHit",
-      "Name": "",
+      "Name": "Defence - Light Hit",
       "Description": "Flat light hit defense added when armor is equipped"
     },
     {
@@ -647,7 +647,7 @@
     {
       "Field": "simpleModelForDlc",
       "Name": "Simple Model for DLC1",
-      "Description": "Is there a simple model for DLC?"
+      "Description": "Whether a simple model exists for the DLC."
     },
     {
       "Field": "isDiscard",
@@ -661,13 +661,13 @@
     },
     {
       "Field": "isNoticeLog",
-      "Name": "",
-      "Description": "When the item is obtained a UI indicator will appear above the Sen counter on the right hand side of the screen, does not pause gameplay"
+      "Name": "Show Pickup Log",
+      "Description": "When ON, obtaining the item shows it in the item pickup log, which does not pause gameplay."
     },
     {
       "Field": "isNoticeDialog",
-      "Name": "",
-      "Description": "When the item is obtained a UI indicator will appear in the middle of the screen, pauses gameplay"
+      "Name": "Show Pickup Dialog",
+      "Description": "When ON, obtaining the item shows a dialog that pauses gameplay."
     },
     {
       "Field": "pad",
@@ -686,7 +686,7 @@
     },
     {
       "Field": "lightHitDamageCutRate",
-      "Name": "",
+      "Name": "Absorption - Light Hit",
       "Description": "Multiplies light hit damage taken"
     },
     {
@@ -751,8 +751,8 @@
     },
     {
       "Field": "footEffectDecalBaseId1",
-      "Name": "",
-      "Description": ""
+      "Name": "Foot Decal ID [1]",
+      "Description": "Decal ID of the foot effect; the floor material is also taken into account. Used only when the armour category is legs."
     },
     {
       "Field": "toughnessDamageCutRate",
@@ -766,12 +766,12 @@
     },
     {
       "Field": "darkDamageCutRate",
-      "Name": "Absorption - Holy",
+      "Name": "Absorption - Dark",
       "Description": "Multiplies dark damage taken"
     },
     {
       "Field": "defenseDark",
-      "Name": "Defence - Holy",
+      "Name": "Defence - Dark",
       "Description": "Flat dark defense added when armor is equipped"
     },
     {
@@ -1451,153 +1451,153 @@
     },
     {
       "Field": "footEffectDecalBaseId2",
-      "Name": "",
-      "Description": ""
+      "Name": "Foot Decal ID [2]",
+      "Description": "Decal ID of the foot effect; the floor material is also taken into account. Used only when the armour category is legs."
     },
     {
       "Field": "footEffectDecalBaseId3",
-      "Name": "",
-      "Description": ""
+      "Name": "Foot Decal ID [3]",
+      "Description": "Decal ID of the foot effect; the floor material is also taken into account. Used only when the armour category is legs."
     },
     {
       "Field": "slashStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Slash",
       "Description": "Multiplies slash stamina damage taken"
     },
     {
       "Field": "lightHitStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Light Hit",
       "Description": "Multiplies light hit stamina damage taken"
     },
     {
       "Field": "thrustStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Thrust",
       "Description": "Multiplies thrust stamina damage taken"
     },
     {
       "Field": "neutralStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Neutral",
       "Description": "Multiplies neutral stamina damage taken"
     },
     {
       "Field": "ninsatuStaminaDmgRate",
-      "Name": "",
-      "Description": "Multiplies ninsatsu stamina damage taken"
+      "Name": "Stamina Damage Rate - Deathblow",
+      "Description": "Multiplies stamina damage taken when the attack's stamina physical attribute is Deathblow."
     },
     {
       "Field": "heavyHitStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Heavy Hit",
       "Description": "Multiplies heavy hit stamina damage taken"
     },
     {
       "Field": "antiGroundStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Anti-Ground",
       "Description": "Multiplies anti ground stamina damage taken"
     },
     {
       "Field": "antiAirStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Anti-Air",
       "Description": "Multiplies anti air stamina damage taken"
     },
     {
       "Field": "lightShootStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Light Shot",
       "Description": "Multiplies light shoot stamina damage taken"
     },
     {
       "Field": "defenseNeutral",
-      "Name": "",
+      "Name": "Defence - Neutral",
       "Description": "Flat neutral defense added when armor is equipped"
     },
     {
       "Field": "defenseNinsatsu",
-      "Name": "",
-      "Description": "Flat ninsatsu defense added when armor is equipped"
+      "Name": "Defence - Deathblow",
+      "Description": "Flat Deathblow defence added when the armour is equipped."
     },
     {
       "Field": "defenseHeavyHit",
-      "Name": "",
+      "Name": "Defence - Heavy Hit",
       "Description": "Flat heavy hit defense added when armor is equipped"
     },
     {
       "Field": "defenseAntiGround",
-      "Name": "",
+      "Name": "Defence - Anti-Ground",
       "Description": "Flat anti ground defense added when armor is equipped"
     },
     {
       "Field": "defenseAntiAir",
-      "Name": "",
+      "Name": "Defence - Anti-Air",
       "Description": "Flat anti air defense added when armor is equipped"
     },
     {
       "Field": "defenseLightShoot",
-      "Name": "",
+      "Name": "Defence - Light Shot",
       "Description": "Flat light shoot defense added when armor is equipped"
     },
     {
       "Field": "ninsatsuDmgRate",
-      "Name": "",
-      "Description": "Multiplies ninsatsu damage taken"
+      "Name": "Absorption - Deathblow",
+      "Description": "Multiplies Deathblow damage taken."
     },
     {
       "Field": "heavyHitDmgRate",
-      "Name": "",
+      "Name": "Absorption - Heavy Hit",
       "Description": "Multiplies heavy hit damage taken"
     },
     {
       "Field": "antiGroundDmgRate",
-      "Name": "",
+      "Name": "Absorption - Anti-Ground",
       "Description": "Multiplies anti ground damage taken"
     },
     {
       "Field": "antiAirDmgRate",
-      "Name": "",
+      "Name": "Absorption - Anti-Air",
       "Description": "Multiplies anti air damage taken"
     },
     {
       "Field": "lightShootDmgRate",
-      "Name": "",
+      "Name": "Absorption - Light Shot",
       "Description": "Multiplies light shoot damage taken"
     },
     {
       "Field": "firstGetEventFlagId",
-      "Name": "",
-      "Description": ""
+      "Name": "First Pickup Event Flag ID",
+      "Description": "Event flag set when the armour is obtained. -1: none."
     },
     {
       "Field": "attriAStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Attribute A",
       "Description": "Multiplies attribute A stamina damage taken"
     },
     {
       "Field": "attriBStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Attribute B",
       "Description": "Multiplies attribute B stamina damage taken"
     },
     {
       "Field": "attriCStaminaDmgRate",
-      "Name": "",
+      "Name": "Stamina Damage Rate - Attribute C",
       "Description": "Multiplies attribute C stamina damage taken"
     },
     {
       "Field": "defenseAttriA",
-      "Name": "",
+      "Name": "Defence - Attribute A",
       "Description": "Flat attribute A defense added when armor is equipped"
     },
     {
       "Field": "defenseAttriB",
-      "Name": "",
+      "Name": "Defence - Attribute B",
       "Description": "Flat attribute B defense added when armor is equipped"
     },
     {
       "Field": "defenseAttriC",
-      "Name": "",
+      "Name": "Defence - Attribute C",
       "Description": "Flat attribute C defense added when armor is equipped"
     },
     {
       "Field": "itemUIDisplayType",
-      "Name": "",
-      "Description": ""
+      "Name": "Pickup UI Display Type",
+      "Description": "Display type used by the item pickup dialog and the item pickup log."
     },
     {
       "Field": "pad06",
@@ -1606,17 +1606,17 @@
     },
     {
       "Field": "attriADamageCutRate",
-      "Name": "",
+      "Name": "Absorption - Attribute A",
       "Description": "Multiplies attribute A damage taken"
     },
     {
       "Field": "attriBDamageCutRate",
-      "Name": "",
+      "Name": "Absorption - Attribute B",
       "Description": "Multiplies attribute B damage taken"
     },
     {
       "Field": "attriCDamageCutRate",
-      "Name": "",
+      "Name": "Absorption - Attribute C",
       "Description": "Multiplies attribute C damage taken"
     }
   ]

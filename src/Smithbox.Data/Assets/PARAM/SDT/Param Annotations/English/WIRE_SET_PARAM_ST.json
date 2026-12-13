@@ -2,107 +2,107 @@
   "Param": "WIRE_SET_PARAM_ST",
   "Type": "WIRE_SET_PARAM_ST",
   "Name": "WIRE_SET_PARAM_ST",
-  "Description": null,
+  "Description": "Sets of grapple point search settings: each row lists up to 20 WirePointSearchParam IDs that are used together when searching for Grappling Hook points.",
   "Fields": [
     {
       "Field": "wirePointSearchParamId0",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 1",
+      "Description": "WirePointSearchParam ID used as search setting 1. 0: none."
     },
     {
       "Field": "wirePointSearchParamId1",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 2",
+      "Description": "WirePointSearchParam ID used as search setting 2. 0: none."
     },
     {
       "Field": "wirePointSearchParamId2",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 3",
+      "Description": "WirePointSearchParam ID used as search setting 3. 0: none."
     },
     {
       "Field": "wirePointSearchParamId3",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 4",
+      "Description": "WirePointSearchParam ID used as search setting 4. 0: none."
     },
     {
       "Field": "wirePointSearchParamId4",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 5",
+      "Description": "WirePointSearchParam ID used as search setting 5. 0: none."
     },
     {
       "Field": "wirePointSearchParamId5",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 6",
+      "Description": "WirePointSearchParam ID used as search setting 6. 0: none."
     },
     {
       "Field": "wirePointSearchParamId6",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 7",
+      "Description": "WirePointSearchParam ID used as search setting 7. 0: none."
     },
     {
       "Field": "wirePointSearchParamId7",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 8",
+      "Description": "WirePointSearchParam ID used as search setting 8. 0: none."
     },
     {
       "Field": "wirePointSearchParamId8",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 9",
+      "Description": "WirePointSearchParam ID used as search setting 9. 0: none."
     },
     {
       "Field": "wirePointSearchParamId9",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 10",
+      "Description": "WirePointSearchParam ID used as search setting 10. 0: none."
     },
     {
       "Field": "wirePointSearchParamId10",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 11",
+      "Description": "WirePointSearchParam ID used as search setting 11. 0: none."
     },
     {
       "Field": "wirePointSearchParamId11",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 12",
+      "Description": "WirePointSearchParam ID used as search setting 12. 0: none."
     },
     {
       "Field": "wirePointSearchParamId12",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 13",
+      "Description": "WirePointSearchParam ID used as search setting 13. 0: none."
     },
     {
       "Field": "wirePointSearchParamId13",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 14",
+      "Description": "WirePointSearchParam ID used as search setting 14. 0: none."
     },
     {
       "Field": "wirePointSearchParamId14",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 15",
+      "Description": "WirePointSearchParam ID used as search setting 15. 0: none."
     },
     {
       "Field": "wirePointSearchParamId15",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 16",
+      "Description": "WirePointSearchParam ID used as search setting 16. 0: none."
     },
     {
       "Field": "wirePointSearchParamId16",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 17",
+      "Description": "WirePointSearchParam ID used as search setting 17. 0: none."
     },
     {
       "Field": "wirePointSearchParamId17",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 18",
+      "Description": "WirePointSearchParam ID used as search setting 18. 0: none."
     },
     {
       "Field": "wirePointSearchParamId18",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 19",
+      "Description": "WirePointSearchParam ID used as search setting 19. 0: none."
     },
     {
       "Field": "wirePointSearchParamId19",
-      "Name": "",
-      "Description": ""
+      "Name": "Grapple Point Search Param ID 20",
+      "Description": "WirePointSearchParam ID used as search setting 20. 0: none."
     }
   ]
 }

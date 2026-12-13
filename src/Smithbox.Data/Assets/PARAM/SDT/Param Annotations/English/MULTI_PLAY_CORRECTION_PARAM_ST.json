@@ -2,7 +2,7 @@
   "Param": "MULTI_PLAY_CORRECTION_PARAM_ST",
   "Type": "MULTI_PLAY_CORRECTION_PARAM_ST",
   "Name": "MULTI_PLAY_CORRECTION_PARAM_ST",
-  "Description": null,
+  "Description": "Enemy scaling by the number of other players in the world: the SpEffect applied to the enemy with 1, 2 or 3 other players. A layout carried over from earlier games; Sekiro has no online play.",
   "Fields": [
     {
       "Field": "client1SpEffectId",

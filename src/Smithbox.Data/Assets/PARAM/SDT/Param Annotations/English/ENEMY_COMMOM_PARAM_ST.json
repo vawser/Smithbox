@@ -2,17 +2,17 @@
   "Param": "ENEMY_COMMOM_PARAM_ST",
   "Type": "ENEMY_COMMOM_PARAM_ST",
   "Name": "ENEMY_COMMOM_PARAM_ST",
-  "Description": null,
+  "Description": "Settings shared by all enemies, for target memory and floor placement. The param has a single row.",
   "Fields": [
     {
       "Field": "TargetNoForget_TargetEne0_LadderHeight",
-      "Name": "",
-      "Description": ""
+      "Name": "Keep Target on Ladder: Height Limit",
+      "Description": "While the enemy's main target (TARGET_ENE_0) is on a ladder, the enemy does not forget it as long as their height difference is within this value. In metres."
     },
     {
       "Field": "IsIntegrateWithRaycast_CheckRoofLength",
-      "Name": "",
-      "Description": ""
+      "Name": "Floor Snap Ceiling Check Distance",
+      "Description": "Only when the enemy is within this distance of the local player does floor snapping (floor integration) take the ceiling height into account when working out how far to lift the character. In metres."
     },
     {
       "Field": "Reserved02",

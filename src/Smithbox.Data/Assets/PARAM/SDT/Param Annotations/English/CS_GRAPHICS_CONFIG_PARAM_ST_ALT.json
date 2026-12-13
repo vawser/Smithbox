@@ -2,117 +2,67 @@
   "Param": "CS_GRAPHICS_CONFIG_PARAM_ST_ALT",
   "Type": "CS_GRAPHICS_CONFIG_PARAM_ST_ALT",
   "Name": "CS_GRAPHICS_CONFIG_PARAM_ST_ALT",
-  "Description": "",
+  "Description": "Graphics quality presets in the older layout of the GraphicsConfig param: one 4-byte value per setting, one row per preset. GraphicsConfig_ver2 holds the newer 1-byte layout, which adds volumetric effects.",
   "Fields": [
     {
       "Field": "m_textureFilterQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "Texture Filter Quality",
+      "Description": "Texture filtering quality level for this preset."
     },
     {
       "Field": "m_aaQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "Antialiasing Quality",
+      "Description": "Antialiasing quality level for this preset."
     },
     {
       "Field": "m_ssaoQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "SSAO Quality",
+      "Description": "Screen-space ambient occlusion quality level for this preset."
     },
     {
       "Field": "m_dofQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "Depth of Field Quality",
+      "Description": "Depth of field quality level for this preset."
     },
     {
       "Field": "m_motionBlurQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "Motion Blur Quality",
+      "Description": "Motion blur quality level for this preset."
     },
     {
       "Field": "m_shadowQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "Shadow Quality",
+      "Description": "Shadow quality level for this preset."
     },
     {
       "Field": "m_lightingQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "Lighting Quality",
+      "Description": "Lighting quality level for this preset."
     },
     {
       "Field": "m_effectQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "Effect Quality",
+      "Description": "Visual effect quality level for this preset."
     },
     {
       "Field": "m_decalQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "Decal Quality",
+      "Description": "Decal quality level for this preset."
     },
     {
       "Field": "m_reflectionQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "Reflection Quality",
+      "Description": "Reflection quality level for this preset."
     },
     {
       "Field": "m_waterQuality",
-      "Name": "",
-      "Description": ""
+      "Name": "Water Quality",
+      "Description": "Water quality level for this preset."
     },
     {
       "Field": "m_shaderQuality",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "m_volumetricEffectQuality",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "m_dummy",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unk0",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unk1",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unk2",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unk3",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unk4",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unk5",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unk6",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unk7",
-      "Name": "",
-      "Description": ""
+      "Name": "Shader Quality",
+      "Description": "Shader quality level for this preset."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "Param": "THROW_DIRECTION_SFX_PARAM_ST",
   "Type": "THROW_DIRECTION_SFX_PARAM_ST",
   "Name": "THROW_DIRECTION_SFX_PARAM_ST",
-  "Description": null,
+  "Description": "Particle effects for throws, by the thrown character's hit-effect material (the row ID). A TAE (animation event) picks the column by its index and spawns that particle effect at its dummy poly.",
   "Fields": [
     {
       "Field": "sfxId_00",
@@ -161,298 +161,298 @@
     },
     {
       "Field": "sfxId_31",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [31]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_32",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [32]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_33",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [33]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_34",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [34]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_35",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [35]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_36",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [36]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_37",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [37]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_38",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [38]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_39",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [39]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_40",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [40]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_41",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [41]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_42",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [42]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_43",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [43]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_44",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [44]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_45",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [45]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_46",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [46]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_47",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [47]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_48",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [48]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_49",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [49]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_50",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [50]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_51",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [51]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_52",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [52]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_53",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [53]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_54",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [54]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_55",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [55]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_56",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [56]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_57",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [57]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_58",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [58]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_59",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [59]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_60",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [60]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_61",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [61]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_62",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [62]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_63",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [63]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_64",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [64]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_65",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [65]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_66",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [66]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_67",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [67]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_68",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [68]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_69",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [69]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_70",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [70]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_71",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [71]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_72",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [72]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_73",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [73]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_74",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [74]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_75",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [75]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_76",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [76]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_77",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [77]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_78",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [78]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_79",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [79]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_80",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [80]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_81",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [81]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_82",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [82]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_83",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [83]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_84",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [84]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_85",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [85]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_86",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [86]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_87",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [87]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_88",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [88]",
+      "Description": "Particle ID of the effect to use."
     },
     {
       "Field": "sfxId_89",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw SFX [89]",
+      "Description": "Particle ID of the effect to use."
     }
   ]
 }

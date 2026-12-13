@@ -2,32 +2,32 @@
   "Param": "DYING_EFFECT_PARAM_ST",
   "Type": "DYING_EFFECT_PARAM_ST",
   "Name": "DYING_EFFECT_PARAM_ST",
-  "Description": null,
+  "Description": "Fade times of the near-death screen effect: from normal into the near-death state, while near death, and back to normal or into the wait for Resurrection.",
   "Fields": [
     {
       "Field": "fadeTime_NormalToDyingBegin",
-      "Name": "",
-      "Description": ""
+      "Name": "Fade Time: Normal to Near-Death Start",
+      "Description": "Fade time from normal to the start of the near-death effect, in seconds."
     },
     {
       "Field": "fadeTime_DyingBeginToDyingLoop",
-      "Name": "",
-      "Description": ""
+      "Name": "Fade Time: Near-Death Start to Loop",
+      "Description": "Fade time from the start of the near-death effect to its looping state, in seconds."
     },
     {
       "Field": "fadeTime_DyingLoopToNormal",
-      "Name": "",
-      "Description": ""
+      "Name": "Fade Time: Near-Death to Normal",
+      "Description": "Fade time from the near-death state back to normal, in seconds."
     },
     {
       "Field": "fadeTime_DyingLoopToWaitBegin",
-      "Name": "",
-      "Description": ""
+      "Name": "Fade Time: Near-Death to Resurrection Wait",
+      "Description": "Fade time from the near-death state to the start of the wait for Resurrection, in seconds."
     },
     {
       "Field": "fadeTime_WaitToNormal",
-      "Name": "",
-      "Description": ""
+      "Name": "Fade Time: Resurrection Wait to Normal",
+      "Description": "Fade time from the wait for Resurrection back to normal, in seconds."
     },
     {
       "Field": "pad2",

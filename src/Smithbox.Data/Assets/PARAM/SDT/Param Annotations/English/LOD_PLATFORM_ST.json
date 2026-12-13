@@ -2,22 +2,22 @@
   "Param": "LOD_PLATFORM_ST",
   "Type": "LOD_PLATFORM_ST",
   "Name": "LOD_PLATFORM_ST",
-  "Description": null,
+  "Description": "Per-platform LOD adjustments: multipliers on the LOD param's border distances and an override for its texture LOD.",
   "Fields": [
     {
       "Field": "lv01_BorderDist_Scale",
-      "Name": "",
-      "Description": ""
+      "Name": "LOD Level 0-1 Border Distance Multiplier",
+      "Description": "Multiplier applied to the LOD param's LOD Level 0-1 Border Distance."
     },
     {
       "Field": "lv12_BorderDist_Scale",
-      "Name": "",
-      "Description": ""
+      "Name": "LOD Level 1-2 Border Distance Multiplier",
+      "Description": "Multiplier applied to the LOD param's LOD Level 1-2 Border Distance."
     },
     {
       "Field": "textureLod_Overwrite",
-      "Name": "",
-      "Description": ""
+      "Name": "Texture LOD Override",
+      "Description": "Overrides the LOD param's Texture LOD setting."
     },
     {
       "Field": "dummy1",
@@ -26,18 +26,18 @@
     },
     {
       "Field": "draw_BorderDist_Scale",
-      "Name": "",
-      "Description": ""
+      "Name": "Draw Border Distance Multiplier",
+      "Description": "Multiplier applied to the LOD param's Draw Border Distance."
     },
     {
       "Field": "shadowDraw_BorderDist_Scale",
-      "Name": "",
-      "Description": ""
+      "Name": "Shadow Draw Border Distance Multiplier",
+      "Description": "Multiplier applied to the LOD param's Shadow Draw Border Distance."
     },
     {
       "Field": "motionBlur_BorderDist_Scale",
-      "Name": "",
-      "Description": ""
+      "Name": "Motion Blur Border Distance Multiplier",
+      "Description": "Multiplier applied to the LOD param's Motion Blur Draw Border Distance."
     },
     {
       "Field": "dummy2",

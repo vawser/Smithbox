@@ -22,7 +22,7 @@
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "Weapon weight"
+      "Description": "Weapon weight. In kg."
     },
     {
       "Field": "weaponWeightRate",
@@ -47,12 +47,12 @@
     {
       "Field": "correctStrength",
       "Name": "Correction: STR",
-      "Description": "Strength scaling"
+      "Description": "Strength scaling: the character stat correction value for this weapon's attack power."
     },
     {
       "Field": "correctAgility",
       "Name": "Correction: DEX",
-      "Description": "Dexterity scaling"
+      "Description": "Dexterity scaling: the character stat correction value for this weapon's attack power."
     },
     {
       "Field": "correctMagic",
@@ -62,7 +62,7 @@
     {
       "Field": "correctFaith",
       "Name": "Correction: FTH",
-      "Description": "Faith scaling"
+      "Description": "Faith scaling: the character stat correction value for this weapon's attack power."
     },
     {
       "Field": "physGuardCutRate",
@@ -242,17 +242,17 @@
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Icon used for UI"
+      "Description": "Menu icon ID."
     },
     {
       "Field": "durability",
       "Name": "Durability",
-      "Description": "Base durability"
+      "Description": "Starting durability."
     },
     {
       "Field": "durabilityMax",
       "Name": "Max Durability",
-      "Description": "New durability"
+      "Description": "Maximum durability (the durability of a new weapon)."
     },
     {
       "Field": "attackThrowEscape",
@@ -267,27 +267,27 @@
     {
       "Field": "attackBasePhysics",
       "Name": "Damage: Physical",
-      "Description": "Base physical damage"
+      "Description": "Base physical attack power that damages the enemy's HP."
     },
     {
       "Field": "attackBaseMagic",
       "Name": "Damage: Magic",
-      "Description": "Base Magic damage"
+      "Description": "Base magic attack power that damages the enemy's HP."
     },
     {
       "Field": "attackBaseFire",
       "Name": "Damage: Fire",
-      "Description": "Base Fire damage"
+      "Description": "Base fire attack power that damages the enemy's HP."
     },
     {
       "Field": "attackBaseThunder",
       "Name": "Damage: Lightning",
-      "Description": "Base Lightning damage"
+      "Description": "Base lightning attack power that damages the enemy's HP."
     },
     {
       "Field": "attackBaseStamina",
       "Name": "Damage: Stamina",
-      "Description": "Base Posture damage"
+      "Description": "Posture attack power of this weapon against enemies."
     },
     {
       "Field": "saWeaponDamage",
@@ -317,12 +317,12 @@
     {
       "Field": "trophySGradeId",
       "Name": "Trophy Grade ID",
-      "Description": "Is it related to the trophy system?"
+      "Description": "Trophy S grade ID: whether the weapon is related to the trophy system."
     },
     {
       "Field": "trophySeqId",
       "Name": "Trophy Sequence ID",
-      "Description": "Trophy SEQ number (13-29)"
+      "Description": "Sequence number of the trophy this weapon relates to (13-29)."
     },
     {
       "Field": "throwAtkRate",
@@ -397,7 +397,7 @@
     {
       "Field": "properStrength",
       "Name": "Requirement: STR",
-      "Description": "Strength requirment"
+      "Description": "Strength needed to wield the weapon."
     },
     {
       "Field": "properAgility",
@@ -412,7 +412,7 @@
     {
       "Field": "properFaith",
       "Name": "Requirement: FTH",
-      "Description": "Faith requirment"
+      "Description": "Faith needed to wield the weapon."
     },
     {
       "Field": "overStrength",
@@ -432,12 +432,12 @@
     {
       "Field": "guardBaseRepel",
       "Name": "Base Guard Repel",
-      "Description": "Used to determine whether or not you will be repelled when attacking a guard enemy."
+      "Description": "Repel defence: used to decide whether an attack is repelled when it hits a guarding enemy."
     },
     {
       "Field": "attackBaseRepel",
       "Name": "Base Attack Repel",
-      "Description": "Used to determine whether or not it will bounce when guarding against an enemy attack."
+      "Description": "Repel attack: used to decide whether an enemy attack is repelled when it is guarded."
     },
     {
       "Field": "guardCutCancelRate",
@@ -447,7 +447,7 @@
     {
       "Field": "guardLevel",
       "Name": "Guard Level",
-      "Description": "When guarding, which guard motion will you use to receive the enemy's attack?"
+      "Description": "Decides which guard animation receives an enemy attack while guarding."
     },
     {
       "Field": "slashGuardCutRate",
@@ -456,8 +456,8 @@
     },
     {
       "Field": "lightHitGuardCutRate",
-      "Name": "",
-      "Description": "Percentage of light hit damage this weapon can block"
+      "Name": "Attack Type Cut %: Light Hit",
+      "Description": "Percentage of light hit damage cut, judged by the attack type."
     },
     {
       "Field": "thrustGuardCutRate",
@@ -492,27 +492,27 @@
     {
       "Field": "rightHandEquipable",
       "Name": "Can wield in Right Hand",
-      "Description": "Can this weapon be equipped in the right hand?"
+      "Description": "Allows equipping in the right hand."
     },
     {
       "Field": "leftHandEquipable",
       "Name": "Can wield in Left Hand",
-      "Description": "Can this weapon be equipped in the left hand?"
+      "Description": "Allows equipping in the left hand."
     },
     {
       "Field": "bothHandEquipable",
       "Name": "Can wield in Both Hands",
-      "Description": "Can this weapon be equipped in both hands?"
+      "Description": "Allows wielding in both hands."
     },
     {
       "Field": "arrowSlotEquipable",
       "Name": "Can wield in Arrow Slot",
-      "Description": "Can this weapon be equipped in an arrow slot?"
+      "Description": "Allows equipping in the arrow slot for bows."
     },
     {
       "Field": "boltSlotEquipable",
       "Name": "Can wield in Bolt Slot",
-      "Description": "Can this weapon be equipped in a bolt slot?"
+      "Description": "Allows equipping in the bolt slot for crossbows."
     },
     {
       "Field": "enableGuard",
@@ -567,12 +567,12 @@
     {
       "Field": "isEnhance",
       "Name": "Is Buffable",
-      "Description": "Can this weapon be buffed with speffect?"
+      "Description": "Can be enchanted, for example with resin."
     },
     {
       "Field": "isHeroPointCorrect",
       "Name": "Hero Point Scaling",
-      "Description": "Will this weapon's damage be adjusted based on the amount of hero points (humanity/insight) you have?"
+      "Description": "Applies an attack power correction based on hero points."
     },
     {
       "Field": "isCustom",
@@ -582,12 +582,12 @@
     {
       "Field": "disableBaseChangeReset",
       "Name": "Disable Base Change Reset",
-      "Description": "Is job change reset prohibited?"
+      "Description": "Prohibits the base change reset for this weapon."
     },
     {
       "Field": "disableRepair",
       "Name": "Repair is Disabled",
-      "Description": "Is repair prohibited?"
+      "Description": "Prohibits repairing this weapon."
     },
     {
       "Field": "isDarkHand",
@@ -597,17 +597,17 @@
     {
       "Field": "simpleModelForDlc",
       "Name": "Is Simple Model for DLC",
-      "Description": "Is there a simple model for DLC?"
+      "Description": "A simple model for DLC exists for this weapon."
     },
     {
       "Field": "lanternWep",
       "Name": "Lantern Weapon",
-      "Description": "Is it a lantern weapon?"
+      "Description": "Marks a lantern weapon."
     },
     {
       "Field": "isVersusGhostWep",
       "Name": "Can Hit Ghost Enemy",
-      "Description": "Is it an anti-spirit weapon?"
+      "Description": "Marks an anti-spirit weapon."
     },
     {
       "Field": "baseChangeCategory",
@@ -616,38 +616,38 @@
     },
     {
       "Field": "isDragonSlayer",
-      "Name": "Great Ammo Class",
-      "Description": "Is this a Dragon Slaying weapon?"
+      "Name": "Dragon Slaying Weapon",
+      "Description": "Marks a dragon slaying weapon."
     },
     {
       "Field": "isDeposit",
       "Name": "Can Deposit",
-      "Description": "Can this weapon be put in storage?"
+      "Description": "Can be put in storage."
     },
     {
       "Field": "disableMultiDropShare",
       "Name": "Cannot Drop in Multiplayer",
-      "Description": "Can drop this weapon during multiplayer?"
+      "Description": "Prohibits sharing this weapon as a multi-play drop."
     },
     {
       "Field": "isDiscard",
       "Name": "Can Discard",
-      "Description": "Can this weapon be discarded?"
+      "Description": "Can be discarded."
     },
     {
       "Field": "isDrop",
       "Name": "Can Drop",
-      "Description": "Can this weapon be dropped?"
+      "Description": "Can be placed on the ground."
     },
     {
       "Field": "isNoticeLog",
-      "Name": "",
+      "Name": "Show in Pickup Log",
       "Description": "When the weapon is obtained a UI indicater will appear above the Sen counter on the right hand side of the screen, does not pause gameplay"
     },
     {
       "Field": "isNoticeDialog",
-      "Name": "",
-      "Description": "When the weapon is obtaines a UI indicator will appear in the middle of the screen, pauses gameplay"
+      "Name": "Show Pickup Dialog",
+      "Description": "Shows a dialog that pauses the game when the weapon is obtained."
     },
     {
       "Field": "pad1",
@@ -671,8 +671,8 @@
     },
     {
       "Field": "staminaJustGuardDef",
-      "Name": "",
-      "Description": "Percentage of stamina damage that can be deflected with this weapon"
+      "Name": "Deflect Posture Defence",
+      "Description": "Defence against the enemy's posture attack when a Deflect succeeds."
     },
     {
       "Field": "traceSfxId0",
@@ -807,7 +807,7 @@
     {
       "Field": "absorpParamId",
       "Name": "Weapon Sheath Position ID",
-      "Description": "Id of weapon adsorption position parameter. This value determines the position where the weapon will stick (-1: refer to the value directly written in the old source code)"
+      "Description": "WepAbsorpPosParam row: decides where the weapon attaches to the body. -1: use the built-in positions."
     },
     {
       "Field": "toughnessCorrectRate",
@@ -827,17 +827,17 @@
     {
       "Field": "isAutoEquip",
       "Name": "Is Auto Equipped",
-      "Description": "Will this weapon be equipped automatically when it is obtained?"
+      "Description": "Automatically equips the weapon when it is picked up: arrows and bolts go into an empty slot, other weapons are forced into right-hand weapon slot 1."
     },
     {
       "Field": "isEnableEmergencyStep",
       "Name": "Is Emergency Avoidance Possible",
-      "Description": "Is it a weapon that can be avoided in an emergency? Pass to behavior script"
+      "Description": "Marks a weapon that allows an emergency dodge. Passed to the behaviour script."
     },
     {
       "Field": "invisibleOnRemo",
       "Name": "Is Hidden in Cutscene",
-      "Description": "Is it hidden during cutscenes?"
+      "Description": "Hides the weapon during cutscenes."
     },
     {
       "Field": "pad2",
@@ -871,17 +871,17 @@
     },
     {
       "Field": "darkGuardCutRate",
-      "Name": "Guard Absorption: Holy",
+      "Name": "Guard Absorption: Dark",
       "Description": "Percentage of dark damage this weapon can block"
     },
     {
       "Field": "attackBaseDark",
-      "Name": "Damage: Holy",
-      "Description": "Base dark damage"
+      "Name": "Damage: Dark",
+      "Description": "Base dark attack power that damages the enemy's HP."
     },
     {
       "Field": "correctType_Dark",
-      "Name": "Correction Type: Holy",
+      "Name": "Correction Type: Dark",
       "Description": "Defines the scaling curve for dark damage"
     },
     {
@@ -892,7 +892,7 @@
     {
       "Field": "swordArtsId",
       "Name": "Sword Arts ID",
-      "Description": "Default weapon art"
+      "Description": "ID that identifies the sword art, passed to the behaviour script. Marked for removal in favour of the arts param."
     },
     {
       "Field": "correctType_Blood",
@@ -902,7 +902,7 @@
     {
       "Field": "properLuck",
       "Name": "Requirement: ARC",
-      "Description": "Luck requirment"
+      "Description": "Luck needed to wield the weapon."
     },
     {
       "Field": "freezeGuardResist",
@@ -922,7 +922,7 @@
     {
       "Field": "correctLuck",
       "Name": "Correction: ARC",
-      "Description": "Luck scaling"
+      "Description": "Luck scaling: the character stat correction value for this weapon's attack power."
     },
     {
       "Field": "arrowBoltEquipId",
@@ -992,22 +992,22 @@
     {
       "Field": "isSoulParamIdChange_model0",
       "Name": "Apply Weapon VFX Parameters [0]",
-      "Description": "Are the vfx parameters “Soul Param ID for Weapon Enchantment” and “Invisible Weapon for Weapon Enchantment” settings applied?"
+      "Description": "Whether the particle param's weapon enchantment settings (replacement particle param ID and invisible weapon) apply to weapon model 0."
     },
     {
       "Field": "isSoulParamIdChange_model1",
       "Name": "Apply Weapon VFX Parameters [1]",
-      "Description": "Are the vfx parameters “Soul Param ID for Weapon Enchantment” and “Invisible Weapon for Weapon Enchantment” settings applied?"
+      "Description": "Whether the particle param's weapon enchantment settings (replacement particle param ID and invisible weapon) apply to weapon model 1."
     },
     {
       "Field": "isSoulParamIdChange_model2",
       "Name": "Apply Weapon VFX Parameters [2]",
-      "Description": "Are the vfx parameters “Soul Param ID for Weapon Enchantment” and “Invisible Weapon for Weapon Enchantment” settings applied?"
+      "Description": "Whether the particle param's weapon enchantment settings (replacement particle param ID and invisible weapon) apply to weapon model 2."
     },
     {
       "Field": "isSoulParamIdChange_model3",
       "Name": "Apply Weapon VFX Parameters [3]",
-      "Description": "Are the vfx parameters “Soul Param ID for Weapon Enchantment” and “Invisible Weapon for Weapon Enchantment” settings applied?"
+      "Description": "Whether the particle param's weapon enchantment settings (replacement particle param ID and invisible weapon) apply to weapon model 3."
     },
     {
       "Field": "DerivationLevelType",
@@ -1021,8 +1021,8 @@
     },
     {
       "Field": "compTrophySedId",
-      "Name": "",
-      "Description": ""
+      "Name": "Completion Trophy SEQ ID",
+      "Description": "Sequence number of the completion-type trophy this weapon counts towards."
     },
     {
       "Field": "pad3",
@@ -1056,7 +1056,7 @@
     },
     {
       "Field": "darkGuardCutRate_MaxCorrect",
-      "Name": "Guard Absorption DEX Bonus: Holy",
+      "Name": "Guard Absorption DEX Bonus: Dark",
       "Description": "Caps the amount of dark damage this weapon can block"
     },
     {
@@ -1116,7 +1116,7 @@
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Dark",
-      "Name": "Vs. Player - Holy Damage %",
+      "Name": "Vs. Player - Dark Damage %",
       "Description": "Multiplier for dark damage this weapon deals against other c0000 characters"
     },
     {
@@ -1182,7 +1182,7 @@
     {
       "Field": "wepSeIdOffset",
       "Name": "Weapon SE ID Offset",
-      "Description": "SEID offset value"
+      "Description": "Offset added to the weapon's sound effect IDs."
     },
     {
       "Field": "pad4",
@@ -1192,7 +1192,7 @@
     {
       "Field": "baseChangePrice",
       "Name": "Affinity Price",
-      "Description": "Evolution price"
+      "Description": "Price of evolving the weapon."
     },
     {
       "Field": "levelSyncCorrectId",
@@ -1201,123 +1201,123 @@
     },
     {
       "Field": "knockBackCutRate_vsPlayer_Guard",
-      "Name": "",
-      "Description": "Base kncokback when this weapon hits a player characters guard"
+      "Name": "Knockback Cut %: Guarding Player Attack",
+      "Description": "Knockback cut rate when guarding a player's attack. In percent."
     },
     {
       "Field": "knockBackCutRate_vsPlayer_JustGuard",
-      "Name": "",
-      "Description": " Base knockback when this weapon hits a player characters deflect"
+      "Name": "Knockback Cut %: Deflecting Player Attack",
+      "Description": "Knockback cut rate when deflecting a player's attack. In percent."
     },
     {
       "Field": "knockBackCutRate_vsEnemy_Guard",
-      "Name": "",
-      "Description": "Base knockback when this weapon hits an enemies guard"
+      "Name": "Knockback Cut %: Guarding Enemy Attack",
+      "Description": "Knockback cut rate when guarding an enemy's attack. In percent."
     },
     {
       "Field": "knockBackCutRate_vsEnemy_JustGuard",
-      "Name": "",
-      "Description": "Base knockback when this weapon hits an enemies deflect"
+      "Name": "Knockback Cut %: Deflecting Enemy Attack",
+      "Description": "Knockback cut rate when deflecting an enemy's attack. In percent."
     },
     {
       "Field": "neutralAttackCutRate",
-      "Name": "",
-      "Description": "Amount of Neutral damage that is cut when using this weapon"
+      "Name": "Attack Type Cut %: Neutral",
+      "Description": "Percentage of non-elemental damage cut, judged by the attack type."
     },
     {
       "Field": "ninsatsuAttackCutRate",
-      "Name": "",
-      "Description": "Amount of Ninsatsu damage that is cut when using this weapon"
+      "Name": "Attack Type Cut %: Deathblow",
+      "Description": "Percentage of Deathblow damage cut, judged by the attack type."
     },
     {
       "Field": "heavyHitAttackCutRate",
-      "Name": "",
-      "Description": "Amount of Heavy Hit damage that is cut when using this weapon"
+      "Name": "Attack Type Cut %: Heavy Hit",
+      "Description": "Percentage of heavy hit damage cut, judged by the attack type."
     },
     {
       "Field": "antiGroundAttackCutRate",
-      "Name": "",
-      "Description": "Amount of Anti-Ground damage that is cut when using this weapon"
+      "Name": "Attack Type Cut %: Anti-Ground",
+      "Description": "Percentage of anti-ground damage cut, judged by the attack type."
     },
     {
       "Field": "antiAirAttackCutRate",
-      "Name": "",
-      "Description": "Amount of Anti-Air damage that is cut when using this weapon"
+      "Name": "Attack Type Cut %: Anti-Air",
+      "Description": "Percentage of anti-air damage cut, judged by the attack type."
     },
     {
       "Field": "lightShootAttackCutRate",
-      "Name": "",
-      "Description": "Amount of Light Shoot damage that is cut when using this weapon"
+      "Name": "Attack Type Cut %: Light Shot",
+      "Description": "Percentage of light shot damage cut, judged by the attack type."
     },
     {
       "Field": "resourceItemA",
-      "Name": "",
-      "Description": "Amount of Resource Item A consumed by this weapon (Spirit Emblems)"
+      "Name": "Cost: Resource Item A",
+      "Description": "Number of Resource Item A (Spirit Emblems) used each time this weapon is used. Linked to the weapon cost in the behaviour param."
     },
     {
       "Field": "resourceItemB",
-      "Name": "",
-      "Description": "Amount of Resource Item B consumed by this weapon (Unused Emblem)"
+      "Name": "Cost: Resource Item B",
+      "Description": "Number of Resource Item B used each time this weapon is used. Linked to the weapon cost in the behaviour param."
     },
     {
       "Field": "resourceItemC",
-      "Name": "",
-      "Description": "Amount of Resource Item C consumed by this weapon (Unused Emblem)"
+      "Name": "Cost: Resource Item C",
+      "Description": "Number of Resource Item C used each time this weapon is used. Linked to the weapon cost in the behaviour param."
     },
     {
       "Field": "itemUIDisplayType",
-      "Name": "",
-      "Description": "Determines the rarity of the weapon"
+      "Name": "Pickup UI Display Type",
+      "Description": "Display type of the item pickup dialog and pickup log."
     },
     {
       "Field": "actionUnlockParamId",
-      "Name": "",
+      "Name": "Action Unlock Param ID",
       "Description": "When this weapon is in your inventory the action referenced here will be enabled. If the weapon is removed the action referenced will be disabled"
     },
     {
       "Field": "firstGetEventFlagId",
-      "Name": "",
-      "Description": "Event flag that is set on when this weapon is first obtained"
+      "Name": "First Pickup Event Flag ID",
+      "Description": "Event flag set when this weapon is obtained. -1: none."
     },
     {
       "Field": "poisonJustGuardResist",
-      "Name": "",
-      "Description": "Percentage of Poison build-up that can be deflected"
+      "Name": "Deflect Build-up Cut %: Poison",
+      "Description": "Percentage of poison build-up (set in the SpEffect) cut on a Deflect."
     },
     {
       "Field": "diseaseJustGuardResist",
-      "Name": "",
-      "Description": "Percentage of Terror build-up that can be deflected"
+      "Name": "Deflect Build-up Cut %: Terror",
+      "Description": "Percentage of Terror build-up (set in the SpEffect) cut on a Deflect."
     },
     {
       "Field": "bloodJustGuardResist",
-      "Name": "",
-      "Description": "Percentage of Burn build-up that can be deflected"
+      "Name": "Deflect Build-up Cut %: Burn",
+      "Description": "Percentage of Burn build-up (set in the SpEffect) cut on a Deflect."
     },
     {
       "Field": "curseJustGuardResist",
-      "Name": "",
-      "Description": "Percentage of Enfeeble build-up that can be deflected"
+      "Name": "Deflect Build-up Cut %: Enfeeblement",
+      "Description": "Percentage of Enfeeblement build-up (set in the SpEffect) cut on a Deflect."
     },
     {
       "Field": "freezeJustGuardResist",
-      "Name": "",
-      "Description": "Percentage of Shock build-up that can be deflected"
+      "Name": "Deflect Build-up Cut %: Shock",
+      "Description": "Percentage of Shock build-up (set in the SpEffect) cut on a Deflect."
     },
     {
       "Field": "attriAAttackCutRate",
-      "Name": "",
-      "Description": "Amount of AttriA damage that is cut when using this weapon"
+      "Name": "Attack Type Cut %: Attribute A",
+      "Description": "Percentage of attribute A damage cut, judged by the attack type."
     },
     {
       "Field": "attriBAttackCutRate",
-      "Name": "",
-      "Description": "Amount of AttriB damage that is cut when using this weapon"
+      "Name": "Attack Type Cut %: Attribute B",
+      "Description": "Percentage of attribute B damage cut, judged by the attack type."
     },
     {
       "Field": "attriCAttackCutRate",
-      "Name": "",
-      "Description": "Amount of AttriC damage that is cut when using this weapon"
+      "Name": "Attack Type Cut %: Attribute C",
+      "Description": "Percentage of attribute C damage cut, judged by the attack type."
     },
     {
       "Field": "physJustGuardCutRate",
@@ -1336,23 +1336,23 @@
     },
     {
       "Field": "thunJustGuardCutRate",
-      "Name": "",
-      "Description": "Percentage of lightning damage that can be deflected with this weapon"
+      "Name": "Deflect Absorption %: Lightning",
+      "Description": "How much lightning attack power is cut on a Deflect."
     },
     {
       "Field": "darkJustGuardCutRate",
-      "Name": "",
-      "Description": "Percentage of dark damage that can be deflected with this weapon"
+      "Name": "Deflect Absorption %: Dark",
+      "Description": "How much dark attack power is cut on a Deflect."
     },
     {
       "Field": "staminaAttackPowerRate",
-      "Name": "",
-      "Description": "Multiplies Posture attack power"
+      "Name": "Posture Attack Multiplier",
+      "Description": "Multiplies the posture attack power values of the AtkParam."
     },
     {
       "Field": "passiveStaminaAtkRate",
-      "Name": "",
-      "Description": "Multiplies the amount of Posture damage dealt to Npc's when deflecting with this weapon"
+      "Name": "Passive Posture Attack Multiplier",
+      "Description": "When a Deflect succeeds, the deflecting side's multiplier is applied to the deflected attack's AtkParam posture damage taken by the attacker for losing the deflect."
     }
   ]
 }

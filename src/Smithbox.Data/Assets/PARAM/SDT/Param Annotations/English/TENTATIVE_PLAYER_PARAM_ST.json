@@ -31,8 +31,8 @@
     },
     {
       "Field": "GiantNutGetRand_MaxProbability",
-      "Name": "Seed of a Giant Tree Drop Maximum Chance When Invaded",
-      "Description": "Upper limit probability of drawing the fruit of the giant tree when invaded"
+      "Name": "Giant Tree Seed Max Drop Chance When Invaded",
+      "Description": "Upper limit of the chance of obtaining a Seed of a Giant Tree after being invaded."
     },
     {
       "Field": "AnimeID_DropItemPick",
@@ -46,28 +46,28 @@
     },
     {
       "Field": "LoadOfCinderSpEffectId1",
-      "Name": "",
-      "Description": ""
+      "Name": "Lord of Cinder SpEffect 1",
+      "Description": "SpEffect applied in the Lord of Cinder state. Applied once, on first activation."
     },
     {
       "Field": "LoadOfCinderSpEffectId2",
-      "Name": "",
-      "Description": ""
+      "Name": "Lord of Cinder SpEffect 2",
+      "Description": "SpEffect applied in the Lord of Cinder state. Applied once, on first activation."
     },
     {
       "Field": "LoadOfCinderSpEffectId3",
-      "Name": "",
-      "Description": ""
+      "Name": "Lord of Cinder SpEffect 3",
+      "Description": "SpEffect applied in the Lord of Cinder state. Applied once, on first activation."
     },
     {
       "Field": "LoadOfCinderSpEffectId4",
-      "Name": "",
-      "Description": ""
+      "Name": "Lord of Cinder SpEffect 4",
+      "Description": "SpEffect applied in the Lord of Cinder state. Applied once, on first activation."
     },
     {
       "Field": "LoadOfCinderSpEffectId5",
-      "Name": "",
-      "Description": ""
+      "Name": "Lord of Cinder SpEffect 5",
+      "Description": "SpEffect applied in the Lord of Cinder state. Applied once, on first activation."
     },
     {
       "Field": "LowStatus_AtkPowDown",
@@ -77,7 +77,7 @@
     {
       "Field": "LowStatus_ConsumeStaminaRate",
       "Name": "Insufficient Stats Stamina Consumption Multiplier",
-      "Description": "Insufficient, status Stamina consumption multiplier"
+      "Description": "Multiplier on stamina consumption when the stat requirements are not met."
     },
     {
       "Field": "LowStatus_AtkGuardBreak",
@@ -91,33 +91,33 @@
     },
     {
       "Field": "HeroAmongSinnersSpEffectId1",
-      "Name": "",
-      "Description": ""
+      "Name": "Inherited Lord of Cinder SpEffect 1",
+      "Description": "SpEffect applied in multiplayer when the player is in the Lord of Cinder state and that state carries over through their role or how they were summoned. Not applied otherwise. Applied once, on first activation."
     },
     {
       "Field": "HeroAmongSinnersSpEffectId2",
-      "Name": "",
-      "Description": ""
+      "Name": "Inherited Lord of Cinder SpEffect 2",
+      "Description": "SpEffect applied in multiplayer when the player is in the Lord of Cinder state and that state carries over through their role or how they were summoned. Not applied otherwise. Applied once, on first activation."
     },
     {
       "Field": "HeroAmongSinnersSpEffectId3",
-      "Name": "",
-      "Description": ""
+      "Name": "Inherited Lord of Cinder SpEffect 3",
+      "Description": "SpEffect applied in multiplayer when the player is in the Lord of Cinder state and that state carries over through their role or how they were summoned. Not applied otherwise. Applied once, on first activation."
     },
     {
       "Field": "HeroAmongSinnersSpEffectId4",
-      "Name": "",
-      "Description": ""
+      "Name": "Inherited Lord of Cinder SpEffect 4",
+      "Description": "SpEffect applied in multiplayer when the player is in the Lord of Cinder state and that state carries over through their role or how they were summoned. Not applied otherwise. Applied once, on first activation."
     },
     {
       "Field": "HeroAmongSinnersSpEffectId5",
-      "Name": "",
-      "Description": ""
+      "Name": "Inherited Lord of Cinder SpEffect 5",
+      "Description": "SpEffect applied in multiplayer when the player is in the Lord of Cinder state and that state carries over through their role or how they were summoned. Not applied otherwise. Applied once, on first activation."
     },
     {
       "Field": "DebtSp",
       "Name": "Maximum Negative Stamina",
-      "Description": "Maximum negative stamina"
+      "Description": "Maximum amount stamina can go below zero."
     },
     {
       "Field": "WetOverrideInterpolateTime",
@@ -126,8 +126,8 @@
     },
     {
       "Field": "EstusFlaskAllocateRate",
-      "Name": "",
-      "Description": "Client bottle correction magnification during multiplayer"
+      "Name": "Client Healing Gourd Count Multiplier",
+      "Description": "Multiplier on a client's Healing Gourd count in multiplayer. 0.5 halves the number held."
     },
     {
       "Field": "GiantNutGetRand_Base",
@@ -147,17 +147,17 @@
     {
       "Field": "NpcPlayerAnalogWeightRate_Light",
       "Name": "NPC Player Analog Weight Ratio - Light",
-      "Description": "Analog weight ratio for NPC players [%]. Light."
+      "Description": "Analog weight ratio used by NPC players at light weight, in percent."
     },
     {
       "Field": "NpcPlayerAnalogWeightRate_Normal",
       "Name": "NPC Player Analog Weight Ratio - Medium",
-      "Description": "Analog weight ratio for NPC players [%]. Normal."
+      "Description": "Analog weight ratio used by NPC players at medium weight, in percent."
     },
     {
       "Field": "NpcPlayerAnalogWeightRate_Heavy",
       "Name": "NPC Player Analog Weight Ratio - Heavy",
-      "Description": "Analog weight ratio for NPC players [%]. Heavy."
+      "Description": "Analog weight ratio used by NPC players at heavy weight, in percent."
     },
     {
       "Field": "NpcPlayerAnalogWeightRate_WeightOver",
@@ -171,8 +171,8 @@
     },
     {
       "Field": "GiantNutClientEffectId",
-      "Name": "Seed of a Giant Tree Invader Special Effect ID",
-      "Description": "ID of the special effect applied to the dark spirit of the Giant Nut Seed"
+      "Name": "Giant Tree Seed Invader SpEffect ID",
+      "Description": "SpEffect applied to the dark spirits of the Seed of a Giant Tree."
     },
     {
       "Field": "ClearCountCorrectBaseSpEffectId",
@@ -256,73 +256,78 @@
     },
     {
       "Field": "SystemEnchant_LoadOfCinder",
-      "Name": "",
-      "Description": ""
+      "Name": "System Lord of Cinder SpEffect ID",
+      "Description": "SpEffect called when the game system turns the player into a Lord of Cinder."
     },
     {
       "Field": "EstusFlaskAllocateRateForBattleRoyalDuel",
-      "Name": "",
-      "Description": "Correction multiplier for the number of client bottles held in multiplayer mode (Arena/Duel)"
+      "Name": "Arena Duel Client Healing Gourd Multiplier",
+      "Description": "Multiplier on a client's Healing Gourd count in arena duels."
     },
     {
       "Field": "EstusFlaskAllocateOffsetForBattleRoyalDuel",
-      "Name": "",
-      "Description": "Offset of the number of client bottles held in multiplayer mode (Arena/Duel)"
+      "Name": "Arena Duel Client Healing Gourd Offset",
+      "Description": "Offset added to a client's Healing Gourd count in arena duels."
     },
     {
       "Field": "EstusFlaskAllocateRateForBattleRoyalFree",
-      "Name": "",
-      "Description": "Correction multiplier for the number of client bottles in possession during multiplayer (Arena/Brawl)"
+      "Name": "Arena Brawl Client Healing Gourd Multiplier",
+      "Description": "Multiplier on a client's Healing Gourd count in arena brawls."
     },
     {
       "Field": "EstusFlaskAllocateOffsetForBattleRoyalFree",
-      "Name": "",
-      "Description": "Offset of number of client bottles held in multiplayer (Arena/Brawl)"
+      "Name": "Arena Brawl Client Healing Gourd Offset",
+      "Description": "Offset added to a client's Healing Gourd count in arena brawls."
     },
     {
       "Field": "EstusFlaskAllocateRateForBattleRoyalTeam",
-      "Name": "",
-      "Description": "Correction multiplier for the number of client bottles in possession during multiplayer (Arena/Co-op)"
+      "Name": "Arena Team Client Healing Gourd Multiplier",
+      "Description": "Multiplier on a client's Healing Gourd count in arena team matches."
     },
     {
       "Field": "EstusFlaskAllocateOffsetForBattleRoyalTeam",
-      "Name": "",
-      "Description": "Offset of the number of client bottles held in multiplayer mode (Arena/Co-op)"
+      "Name": "Arena Team Client Healing Gourd Offset",
+      "Description": "Offset added to a client's Healing Gourd count in arena team matches."
     },
     {
       "Field": "HpEstusFlaskAllocateRateForYellowMonk",
-      "Name": "",
-      "Description": ""
+      "Name": "Yellow Monk HP Healing Gourd Multiplier",
+      "Description": "Multiplier on the HP Healing Gourd count of the Yellow Monk role."
     },
     {
       "Field": "HpEstusFlaskAllocateOffsetForYellowMonk",
-      "Name": "",
-      "Description": ""
+      "Name": "Yellow Monk HP Healing Gourd Offset",
+      "Description": "Offset added to the HP Healing Gourd count of the Yellow Monk role."
     },
     {
       "Field": "MpEstusFlaskAllocateRateForYellowMonk",
-      "Name": "",
-      "Description": ""
+      "Name": "Yellow Monk MP Flask Multiplier",
+      "Description": "Multiplier on the MP flask count of the Yellow Monk role."
     },
     {
       "Field": "MpEstusFlaskAllocateOffsetForYellowMonk",
-      "Name": "",
-      "Description": ""
+      "Name": "Yellow Monk MP Flask Offset",
+      "Description": "Offset added to the MP flask count of the Yellow Monk role."
     },
     {
       "Field": "MoneyLostRate",
-      "Name": "",
-      "Description": "Rate of money lost at death"
+      "Name": "Sen Lost on Death %",
+      "Description": "Percentage of Sen lost on death."
     },
     {
       "Field": "SkillPointLostRate",
-      "Name": "",
-      "Description": "Skill experience value loss rate upon death"
+      "Name": "Skill Experience Lost on Death %",
+      "Description": "Percentage of skill experience lost on death."
     },
     {
-      "Field": "Reserved50",
-      "Name": "",
-      "Description": ""
+      "Field": "rematchAttackPower",
+      "Name": "Reflection of Strength Attack Power",
+      "Description": "Attack Power level the player has during a Reflection of Strength rematch, in place of their own."
+    },
+    {
+      "Field": "rematchAttackPowerAlt",
+      "Name": "Reflection Attack Power - Alternate",
+      "Description": "Attack Power level used instead of the one above when event flags 2320 and 2360 are both set."
     },
     {
       "Field": "Reserved51",

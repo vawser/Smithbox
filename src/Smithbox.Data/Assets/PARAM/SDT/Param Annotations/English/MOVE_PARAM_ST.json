@@ -2,7 +2,7 @@
   "Param": "MOVE_PARAM_ST",
   "Type": "MOVE_PARAM_ST",
   "Name": "MOVE_PARAM_ST",
-  "Description": null,
+  "Description": "Movement animation sets: idle, walk, dash, evasion, turn and flight animation IDs, one set per row.",
   "Fields": [
     {
       "Field": "stayId",
@@ -77,7 +77,7 @@
     {
       "Field": "turnL",
       "Name": "Turn - Left 90",
-      "Description": "90 degree turn left"
+      "Description": "Animation ID for a 90-degree turn to the left."
     },
     {
       "Field": "trunR",

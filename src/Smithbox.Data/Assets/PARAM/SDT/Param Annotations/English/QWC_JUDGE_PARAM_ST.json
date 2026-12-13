@@ -2,7 +2,7 @@
   "Param": "QWC_JUDGE_PARAM_ST",
   "Type": "QWC_JUDGE_PARAM_ST",
   "Name": "QWC_JUDGE_PARAM_ST",
-  "Description": "",
+  "Description": "World tendency thresholds for the player and area (black/white, left/right), from earlier games. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "pcJudgeUnderWB",

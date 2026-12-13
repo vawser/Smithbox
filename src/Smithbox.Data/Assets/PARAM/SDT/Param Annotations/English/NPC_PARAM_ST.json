@@ -47,12 +47,12 @@
     {
       "Field": "hp",
       "Name": "Base HP",
-      "Description": "Base Hp"
+      "Description": "Maximum HP when the character spawns."
     },
     {
       "Field": "mp",
-      "Name": "Base FP",
-      "Description": "Base Mp/Fp"
+      "Name": "Base MP",
+      "Description": "Maximum MP when the character spawns."
     },
     {
       "Field": "getSoul",
@@ -137,7 +137,7 @@
     {
       "Field": "GameClearSpEffectID",
       "Name": "New Game+ SpEffect ID",
-      "Description": "NG+ scaling"
+      "Description": "SpEffect applied as the New Game+ (cycle) bonus. -1: none."
     },
     {
       "Field": "physGuardCutRate",
@@ -251,48 +251,48 @@
     },
     {
       "Field": "damageRate_DamageGroup1",
-      "Name": "",
-      "Description": "Multiplier applied to damage processing for damage group 1 (damage group is set by FD4ParamWeaver)"
+      "Name": "Damage Rate - Damage Group 1",
+      "Description": "Multiplier on damage taken by damage group 1 of this character."
     },
     {
       "Field": "damageRate_DamageGroup2",
-      "Name": "",
-      "Description": "Multiplier applied to damage processing for damage group 2 (damage group is set by FD4ParamWeaver)"
+      "Name": "Damage Rate - Damage Group 2",
+      "Description": "Multiplier on damage taken by damage group 2 of this character."
     },
     {
       "Field": "damageRate_DamageGroup3",
-      "Name": "",
-      "Description": "Multiplier applied to damage processing for damage group 3 (damage group is set by FD4ParamWeaver)"
+      "Name": "Damage Rate - Damage Group 3",
+      "Description": "Multiplier on damage taken by damage group 3 of this character."
     },
     {
       "Field": "damageRate_DamageGroup4",
-      "Name": "",
-      "Description": "Multiplier applied to damage processing for damage group 4 (damage group is set by FD4ParamWeaver)"
+      "Name": "Damage Rate - Damage Group 4",
+      "Description": "Multiplier on damage taken by damage group 4 of this character."
     },
     {
       "Field": "damageRate_DamageGroup5",
-      "Name": "",
-      "Description": "Multiplier applied to damage processing for damage group 5 (damage group is set by FD4ParamWeaver)"
+      "Name": "Damage Rate - Damage Group 5",
+      "Description": "Multiplier on damage taken by damage group 5 of this character."
     },
     {
       "Field": "damageRate_DamageGroup6",
-      "Name": "",
-      "Description": "Multiplier applied to damage processing for damage group 6 (damage group is set by FD4ParamWeaver)"
+      "Name": "Damage Rate - Damage Group 6",
+      "Description": "Multiplier on damage taken by damage group 6 of this character."
     },
     {
       "Field": "damageRate_DamageGroup7",
-      "Name": "",
-      "Description": "Multiplier applied to damage processing for damage group 7 (damage group is set by FD4ParamWeaver)"
+      "Name": "Damage Rate - Damage Group 7",
+      "Description": "Multiplier on damage taken by damage group 7 of this character."
     },
     {
       "Field": "damageRate_DamageGroup8",
-      "Name": "",
-      "Description": "Multiplier applied to damage processing for damage group 8 (damage group is set by FD4ParamWeaver)"
+      "Name": "Damage Rate - Damage Group 8",
+      "Description": "Multiplier on damage taken by damage group 8 of this character."
     },
     {
       "Field": "damageRate_DamageGroupWeak",
-      "Name": "",
-      "Description": "Multiplier applied to damage processing for damage group weak (damage group is set by FD4ParamWeaver)"
+      "Name": "Damage Rate - Weak Point Damage Group",
+      "Description": "Multiplier on damage taken by the weak point damage group of this character."
     },
     {
       "Field": "superArmorRecoverCorrection",
@@ -307,7 +307,7 @@
     {
       "Field": "stamina",
       "Name": "Stamina",
-      "Description": "Base Posture"
+      "Description": "Total stamina when the character spawns. Likely the character's Posture pool in Sekiro."
     },
     {
       "Field": "staminaRecoverBaseVel",
@@ -322,27 +322,27 @@
     {
       "Field": "def_slash",
       "Name": "Defence Modifier % - Slash",
-      "Description": "Flat slash defense"
+      "Description": "Percentage modifier applied to defence against slash attacks."
     },
     {
       "Field": "def_lightHit",
-      "Name": "",
-      "Description": "Flat light hit defense"
+      "Name": "Defence Modifier % - Light Strike",
+      "Description": "Percentage modifier applied to defence against light strike attacks."
     },
     {
       "Field": "def_thrust",
       "Name": "Defence Modifier % - Thrust",
-      "Description": "Flat thrust defense"
+      "Description": "Percentage modifier applied to defence against thrust attacks."
     },
     {
       "Field": "def_mag",
       "Name": "Defence - Magic",
-      "Description": "Flat magic defense"
+      "Description": "Base damage reduction against magic attacks."
     },
     {
       "Field": "def_fire",
       "Name": "Defence - Fire",
-      "Description": "Flat fire defense"
+      "Description": "Base damage reduction against fire attacks."
     },
     {
       "Field": "def_thunder",
@@ -396,8 +396,8 @@
     },
     {
       "Field": "lightHitGuardCutRate",
-      "Name": "",
-      "Description": "Amount of light hit damage this Npc can block"
+      "Name": "Guard Absorption Modifier % - Light Strike",
+      "Description": "Percentage of light strike damage cut when guarding."
     },
     {
       "Field": "thrustGuardCutRate",
@@ -407,7 +407,7 @@
     {
       "Field": "superArmorDurability",
       "Name": "Poise",
-      "Description": "Base super armor"
+      "Description": "Maximum poise (super armour durability)."
     },
     {
       "Field": "normalChangeTexChrId",
@@ -421,53 +421,53 @@
     },
     {
       "Field": "knockbackRate_vsPlayer_DirectHit",
-      "Name": "",
-      "Description": "Alters knockback of attacks that directly hit the player"
+      "Name": "Knockback Cut % vs Player - Direct Hit",
+      "Description": "Percentage of knockback cut when a player's attack hits this character directly."
     },
     {
       "Field": "knockbackRate_vsPlayer_Guard",
-      "Name": "",
-      "Description": "Alters knockback of attacks that hit the player blocks"
+      "Name": "Knockback Cut % vs Player - Guard",
+      "Description": "Percentage of knockback cut when this character guards a player's attack."
     },
     {
       "Field": "knockbackRate_vsPlayer_JustGuard",
-      "Name": "",
-      "Description": "Alters knockback of attacks that the player deflects"
+      "Name": "Knockback Cut % vs Player - Deflect",
+      "Description": "Percentage of knockback cut when this character deflects a player's attack."
     },
     {
       "Field": "knockbackRate_vsEnemy_DirectHit",
-      "Name": "",
-      "Description": "Alters knockback of attacks that directly hits other Npc's"
+      "Name": "Knockback Cut % vs Enemy - Direct Hit",
+      "Description": "Percentage of knockback cut when an enemy's attack hits this character directly."
     },
     {
       "Field": "knockbackRate_vsEnemy_Guard",
-      "Name": "",
-      "Description": "Alters knockback of attacks that other Npc's block"
+      "Name": "Knockback Cut % vs Enemy - Guard",
+      "Description": "Percentage of knockback cut when this character guards an enemy's attack."
     },
     {
       "Field": "knockbackRate_vsEnemy_JustGuard",
-      "Name": "",
-      "Description": "Alters knockback of attacks that other Npc's deflect"
+      "Name": "Knockback Cut % vs Enemy - Deflect",
+      "Description": "Percentage of knockback cut when this character deflects an enemy's attack."
     },
     {
       "Field": "isHitSwimMapCollision",
-      "Name": "",
-      "Description": "Allows this Npc to swim in water"
+      "Name": "Hit by Swim Collision",
+      "Description": "Whether the character collides with swim hit collision. Set ON for enemies in or on water."
     },
     {
       "Field": "isDeadSwimMapCollision",
-      "Name": "",
-      "Description": "Kills this Npc if it comes into contact with water"
+      "Name": "Dies on Swim Collision",
+      "Description": "The character dies when it touches swim hit collision."
     },
     {
       "Field": "isDopingProgressOffset",
-      "Name": "",
-      "Description": "Will this Npc's scaling effects be increased when story progression occurs?"
+      "Name": "Offset Scaling by Progress",
+      "Description": "When ON, the ones digit of the growth scaling and New Game+ scaling SpEffect IDs is offset according to game progress."
     },
     {
       "Field": "doesPreventTalkingLookAtVibration",
-      "Name": "",
-      "Description": ""
+      "Name": "Suppress Look At Jitter in Dialogue",
+      "Description": "When ON, during dialogue subtitles the Look At dummy poly is not updated while its change in position and direction stays below a threshold."
     },
     {
       "Field": "pad2",
@@ -476,13 +476,13 @@
     },
     {
       "Field": "hitStopType_Defencer",
-      "Name": "",
-      "Description": ""
+      "Name": "Hit Stop - Defender",
+      "Description": "Whether this character performs hit stop when it is hit."
     },
     {
       "Field": "ninsatuNum",
-      "Name": "",
-      "Description": "Amount of healthbars"
+      "Name": "Deathblows Required",
+      "Description": "Number of Deathblows needed to defeat this character. 0: defeated by depleting HP, without a Deathblow."
     },
     {
       "Field": "knockbackParamId",
@@ -797,7 +797,7 @@
     {
       "Field": "isMoveAnimWait",
       "Name": "Play Movement Anim until Over",
-      "Description": "Do you want to play the moving animation until the animation is over? (Like a mayfly dragon.)"
+      "Description": "Plays the movement animation until it ends."
     },
     {
       "Field": "isCrowd",
@@ -957,7 +957,7 @@
     {
       "Field": "isSoulGetByBoss",
       "Name": "Is Boss Soul Drop",
-      "Description": "Do you get a boss in soul?"
+      "Description": "Whether the character's reward is given as a boss reward."
     },
     {
       "Field": "isBulletOwner_byObject",
@@ -986,18 +986,18 @@
     },
     {
       "Field": "isEnableFe",
-      "Name": "",
-      "Description": ""
+      "Name": "Show Detection Marker",
+      "Description": "Only characters with this ON show the detection marker."
     },
     {
       "Field": "isCreateCorpseTarget",
-      "Name": "",
-      "Description": "When this Npc dies their body will be used as Corpse Target that allies can spot"
+      "Name": "Recognised as Corpse Target",
+      "Description": "When ON, allies can find this character's body as a corpse position target after it dies."
     },
     {
       "Field": "def_dark",
-      "Name": "Defence - Holy",
-      "Description": "Flat dark defense"
+      "Name": "Defence - Dark",
+      "Description": "Base damage reduction against dark attacks."
     },
     {
       "Field": "specialTurnDistanceThreshold",
@@ -1006,8 +1006,8 @@
     },
     {
       "Field": "footEffectSfxId",
-      "Name": "",
-      "Description": ""
+      "Name": "Foot Effect Particle ID",
+      "Description": "Particle effect identifier used by foot effects (the ZZZ part of XYYZZZ)."
     },
     {
       "Field": "materialSe1",
@@ -1081,8 +1081,8 @@
     },
     {
       "Field": "footEffectDecalBaseId1",
-      "Name": "",
-      "Description": ""
+      "Name": "Foot Decal ID 1",
+      "Description": "Decal placed when a foot effect occurs. The floor material is also taken into account."
     },
     {
       "Field": "toughness",
@@ -1106,8 +1106,8 @@
     },
     {
       "Field": "lightHitDamageCutRate",
-      "Name": "",
-      "Description": "Resistance to Light Hit damage"
+      "Name": "Damage Rate - Light Strike",
+      "Description": "Multiplier on light strike damage: the calculated damage is multiplied by this value."
     },
     {
       "Field": "thrustDamageCutRate",
@@ -1131,12 +1131,12 @@
     },
     {
       "Field": "darkDamageCutRate",
-      "Name": "Damage Rate - Holy",
+      "Name": "Damage Rate - Dark",
       "Description": "Resistance to Dark damage"
     },
     {
       "Field": "darkGuardCutRate",
-      "Name": "Guard Absorption % - Holy",
+      "Name": "Guard Absorption % - Dark",
       "Description": "Amount of dark damage this Npc can block"
     },
     {
@@ -1166,67 +1166,67 @@
     },
     {
       "Field": "cultSettingId",
-      "Name": "",
-      "Description": ""
+      "Name": "Ritual Setting ID",
+      "Description": "CultSettingParam ID used for the ritual."
     },
     {
       "Field": "squatMapHitHeight",
-      "Name": "",
-      "Description": ""
+      "Name": "Crouch Capsule Height",
+      "Description": "Height of the capsule used for collision with the map while crouching. In metres."
     },
     {
       "Field": "squatMapHitRadius",
-      "Name": "",
-      "Description": ""
+      "Name": "Crouch Capsule Radius",
+      "Description": "Radius of the capsule used for collision with the map while crouching. In metres."
     },
     {
       "Field": "squatChrHitHeight",
-      "Name": "",
-      "Description": ""
+      "Name": "Crouch Chr Capsule Height",
+      "Description": "Height of the capsule used for collision with characters while crouching. In metres."
     },
     {
       "Field": "squatChrHitRadius",
-      "Name": "",
-      "Description": ""
+      "Name": "Crouch Chr Capsule Radius",
+      "Description": "Radius of the capsule used for collision with characters while crouching. In metres."
     },
     {
       "Field": "partsAtkParamId1",
-      "Name": "",
+      "Name": "Damage Group 1 Hit Attack Param ID",
       "Description": "Attack parameter ID to refer to when damage hits part 1"
     },
     {
       "Field": "partsAtkParamId2",
-      "Name": "",
+      "Name": "Damage Group 2 Hit Attack Param ID",
       "Description": "Attack parameter ID to refer to when damage hits part 2"
     },
     {
       "Field": "partsAtkParamId3",
-      "Name": "",
+      "Name": "Damage Group 3 Hit Attack Param ID",
       "Description": "Attack parameter ID to refer to when damage hits part 3"
     },
     {
       "Field": "partsAtkParamId4",
-      "Name": "",
+      "Name": "Damage Group 4 Hit Attack Param ID",
       "Description": "Attack parameter ID to refer to when damage hits part 4"
     },
     {
       "Field": "partsAtkParamId5",
-      "Name": "",
+      "Name": "Damage Group 5 Hit Attack Param ID",
       "Description": "Attack parameter ID to refer to when damage hits part 5"
     },
     {
       "Field": "partsAtkParamId6",
-      "Name": "",
+      "Name": "Damage Group 6 Hit Attack Param ID",
       "Description": "Attack parameter ID to refer to when damage hits part 6"
     },
     {
       "Field": "partsAtkParamId7",
-      "Name": "",
+      "Name": "Damage Group 7 Hit Attack Param ID",
       "Description": "Attack parameter ID to refer to when damage hits part 7"
     },
     {
       "Field": "partsAtkParamId8",
-      "Name": "",
+      "Name": "Damage Group 8 Hit Attack Param ID",
       "Description": "Attack parameter ID to refer to when damage hits part 8"
     },
     {
@@ -1356,8 +1356,8 @@
     },
     {
       "Field": "isAffectedPlayingBgm",
-      "Name": "",
-      "Description": "Will combat music play when this Npc targets the player?"
+      "Name": "Affects Map BGM",
+      "Description": "When OFF, the character has no effect on map BGM playback (the BGM state always stays normal). Set OFF for bosses, event enemies and dummy enemies."
     },
     {
       "Field": "estusFlaskRecoveryParamId",
@@ -1406,278 +1406,278 @@
     },
     {
       "Field": "footEffectDecalBaseId2",
-      "Name": "",
-      "Description": ""
+      "Name": "Foot Decal ID 2",
+      "Description": "Decal placed when a foot effect occurs. The floor material is also taken into account."
     },
     {
       "Field": "footEffectDecalBaseId3",
-      "Name": "",
-      "Description": ""
+      "Name": "Foot Decal ID 3",
+      "Description": "Decal placed when a foot effect occurs. The floor material is also taken into account."
     },
     {
       "Field": "maxDebtStamina",
-      "Name": "",
-      "Description": ""
+      "Name": "Max Stamina Debt",
+      "Description": "Lower limit of stamina when it goes negative."
     },
     {
       "Field": "fallNoDamageDist",
-      "Name": "",
-      "Description": "Max amount of distance this Npc can fall before taking damage"
+      "Name": "No Fall Damage Height",
+      "Description": "Falls from a drop lower than this deal no fall damage."
     },
     {
       "Field": "slashStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Slash Posture damage"
+      "Name": "Stamina Damage Rate - Slash",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is slash."
     },
     {
       "Field": "lightHitStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Light Hit Posture damage"
+      "Name": "Stamina Damage Rate - Light Strike",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is light strike."
     },
     {
       "Field": "thrustStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Thrust Posture damage"
+      "Name": "Stamina Damage Rate - Thrust",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is thrust."
     },
     {
       "Field": "neutralStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Neutral Posture damage"
+      "Name": "Stamina Damage Rate - Neutral",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is neutral."
     },
     {
       "Field": "ninsatuStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Ninsatsu Posture damage"
+      "Name": "Stamina Damage Rate - Deathblow",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is deathblow."
     },
     {
       "Field": "heavyHitStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Heavy Hit Posture damage"
+      "Name": "Stamina Damage Rate - Heavy Strike",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is heavy strike."
     },
     {
       "Field": "antiGroundStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Anti Ground Posture damage"
+      "Name": "Stamina Damage Rate - Anti-Ground",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is anti-ground."
     },
     {
       "Field": "antiAirStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Anti Air Posture damage"
+      "Name": "Stamina Damage Rate - Anti-Air",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is anti-air."
     },
     {
       "Field": "lightShootStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Light Shoot Posture damage"
+      "Name": "Stamina Damage Rate - Light Shot",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is light shot."
     },
     {
       "Field": "def_neutral",
-      "Name": "",
-      "Description": "Flat neutral defense"
+      "Name": "Defence Modifier % - Neutral",
+      "Description": "Percentage modifier applied to defence against neutral attacks."
     },
     {
       "Field": "def_ninsatsu",
-      "Name": "",
-      "Description": "Flat ninsatsu defense"
+      "Name": "Defence Modifier % - Deathblow",
+      "Description": "Percentage modifier applied to defence against deathblow attacks."
     },
     {
       "Field": "def_heavyHit",
-      "Name": "",
-      "Description": "Flat heavy hit defense"
+      "Name": "Defence Modifier % - Heavy Strike",
+      "Description": "Percentage modifier applied to defence against heavy strike attacks."
     },
     {
       "Field": "def_antiGround",
-      "Name": "",
-      "Description": "Flat anti ground defense"
+      "Name": "Defence Modifier % - Anti-Ground",
+      "Description": "Percentage modifier applied to defence against anti-ground attacks."
     },
     {
       "Field": "def_antiAir",
-      "Name": "",
-      "Description": "Flat anti air defense"
+      "Name": "Defence Modifier % - Anti-Air",
+      "Description": "Percentage modifier applied to defence against anti-air attacks."
     },
     {
       "Field": "def_lightShoot",
-      "Name": "",
-      "Description": "Flat light shoot defense"
+      "Name": "Defence Modifier % - Light Shot",
+      "Description": "Percentage modifier applied to defence against light shot attacks."
     },
     {
       "Field": "ninsatsuDamageRate",
-      "Name": "",
-      "Description": "Resistance to Ninsatsu damage"
+      "Name": "Damage Rate - Deathblow",
+      "Description": "Multiplier on deathblow damage: the calculated damage is multiplied by this value."
     },
     {
       "Field": "heavyHitDamageRate",
-      "Name": "",
-      "Description": "Resistance to Heavy Hit damage"
+      "Name": "Damage Rate - Heavy Strike",
+      "Description": "Multiplier on heavy strike damage: the calculated damage is multiplied by this value."
     },
     {
       "Field": "antiGroundDamageRate",
-      "Name": "",
-      "Description": "Resistance to Anti Ground damage"
+      "Name": "Damage Rate - Anti-Ground",
+      "Description": "Multiplier on anti-ground damage: the calculated damage is multiplied by this value."
     },
     {
       "Field": "antiAirDamageRate",
-      "Name": "",
-      "Description": "Resistance to Anti Air damage"
+      "Name": "Damage Rate - Anti-Air",
+      "Description": "Multiplier on anti-air damage: the calculated damage is multiplied by this value."
     },
     {
       "Field": "lightShootDamageRate",
-      "Name": "",
-      "Description": "Resistance to Light Shoot damage"
+      "Name": "Damage Rate - Light Shot",
+      "Description": "Multiplier on light shot damage: the calculated damage is multiplied by this value."
     },
     {
       "Field": "neutralGuardCutRate",
-      "Name": "",
-      "Description": "Amount of neutral damage this Npc can block"
+      "Name": "Guard Absorption Modifier % - Neutral",
+      "Description": "Percentage of neutral damage cut when guarding."
     },
     {
       "Field": "ninsatsuGuardCutRate",
-      "Name": "",
-      "Description": "Amount of ninsatsu damage this Npc can block"
+      "Name": "Guard Absorption Modifier % - Deathblow",
+      "Description": "Percentage of deathblow damage cut when guarding."
     },
     {
       "Field": "heavyHitGuardCutRate",
-      "Name": "",
-      "Description": "Amount of heavy hit damage this Npc can block"
+      "Name": "Guard Absorption Modifier % - Heavy Strike",
+      "Description": "Percentage of heavy strike damage cut when guarding."
     },
     {
       "Field": "antiGroundGuardCutRate",
-      "Name": "",
-      "Description": "Amount of anti ground damage this Npc can block"
+      "Name": "Guard Absorption Modifier % - Anti-Ground",
+      "Description": "Percentage of anti-ground damage cut when guarding."
     },
     {
       "Field": "antiAirGuardCutRate",
-      "Name": "",
-      "Description": "Amount of anti air damage this Npc can block"
+      "Name": "Guard Absorption Modifier % - Anti-Air",
+      "Description": "Percentage of anti-air damage cut when guarding."
     },
     {
       "Field": "lightShootGuardCutRate",
-      "Name": "",
-      "Description": "Amount of light shoot damage this Npc can block"
+      "Name": "Guard Absorption Modifier % - Light Shot",
+      "Description": "Percentage of light shot damage cut when guarding."
     },
     {
       "Field": "staminaControlParamId",
-      "Name": "",
+      "Name": "Stamina Control Param ID",
       "Description": "Determines the posture regen values used whenever Event960 is active on an Npc's animations"
     },
     {
       "Field": "resourceItemLotParamId",
-      "Name": "",
-      "Description": "Item Lottery that is rolled when the Npc is killed (for Resource Items)"
+      "Name": "Resource Item Lot Param ID 1",
+      "Description": "ResourceItemLotParam ID to roll. -1: none. To roll several lots, give them consecutive IDs."
     },
     {
       "Field": "lookAtHeightOffset",
-      "Name": "",
-      "Description": ""
+      "Name": "Full-Follow Look At Height Offset",
+      "Description": "When this character is the target of a fully-following Look At, the target position is offset by this distance. In metres."
     },
     {
       "Field": "staminaDamageRate_DamageGroup1",
-      "Name": "",
-      "Description": "Multiplier applied to stamina damage processing for damage group 1 (damage group is set by FD4ParamWeaver)"
+      "Name": "Stamina Damage Rate - Damage Group 1",
+      "Description": "Multiplier on stamina damage taken by damage group 1 of this character."
     },
     {
       "Field": "staminaDamageRate_DamageGroup2",
-      "Name": "",
-      "Description": "Multiplier applied to stamina damage processing for damage group 2 (damage group is set by FD4ParamWeaver)"
+      "Name": "Stamina Damage Rate - Damage Group 2",
+      "Description": "Multiplier on stamina damage taken by damage group 2 of this character."
     },
     {
       "Field": "staminaDamageRate_DamageGroup3",
-      "Name": "",
-      "Description": "Multiplier applied to stamina damage processing for damage group 3 (damage group is set by FD4ParamWeaver)"
+      "Name": "Stamina Damage Rate - Damage Group 3",
+      "Description": "Multiplier on stamina damage taken by damage group 3 of this character."
     },
     {
       "Field": "staminaDamageRate_DamageGroup4",
-      "Name": "",
-      "Description": "Multiplier applied to stamina damage processing for damage group 4 (damage group is set by FD4ParamWeaver)"
+      "Name": "Stamina Damage Rate - Damage Group 4",
+      "Description": "Multiplier on stamina damage taken by damage group 4 of this character."
     },
     {
       "Field": "staminaDamageRate_DamageGroup5",
-      "Name": "",
-      "Description": "Multiplier applied to stamina damage processing for damage group 5 (damage group is set by FD4ParamWeaver)"
+      "Name": "Stamina Damage Rate - Damage Group 5",
+      "Description": "Multiplier on stamina damage taken by damage group 5 of this character."
     },
     {
       "Field": "staminaDamageRate_DamageGroup6",
-      "Name": "",
-      "Description": "Multiplier applied to stamina damage processing for damage group 6 (damage group is set by FD4ParamWeaver)"
+      "Name": "Stamina Damage Rate - Damage Group 6",
+      "Description": "Multiplier on stamina damage taken by damage group 6 of this character."
     },
     {
       "Field": "staminaDamageRate_DamageGroup7",
-      "Name": "",
-      "Description": "Multiplier applied to stamina damage processing for damage group 7 (damage group is set by FD4ParamWeaver)"
+      "Name": "Stamina Damage Rate - Damage Group 7",
+      "Description": "Multiplier on stamina damage taken by damage group 7 of this character."
     },
     {
       "Field": "staminaDamageRate_DamageGroup8",
-      "Name": "",
-      "Description": "Multiplier applied to stamina damage processing for damage group 8 (damage group is set by FD4ParamWeaver)"
+      "Name": "Stamina Damage Rate - Damage Group 8",
+      "Description": "Multiplier on stamina damage taken by damage group 8 of this character."
     },
     {
       "Field": "staminaDamageRate_DamageGroupWeak",
-      "Name": "",
-      "Description": "Multiplier applied to stamina damage processing for damage group weak (damage group is set by FD4ParamWeaver)"
+      "Name": "Stamina Damage Rate - Weak Point Damage Group",
+      "Description": "Multiplier on stamina damage taken by the weak point damage group of this character."
     },
     {
       "Field": "chrPhysicsHomingIdOffset",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Physics Homing ID Offset",
+      "Description": "Offset added to the character physics homing param ID used when this character is locked on to and homed in on. Used to shift the homing target position per character."
     },
     {
       "Field": "activateBorderDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Activation Distance",
+      "Description": "Distance at which the character is activated (created). In metres. 0: disabled."
     },
     {
       "Field": "deactivateIntervalDist",
-      "Name": "",
-      "Description": ""
+      "Name": "Deactivation Distance Margin",
+      "Description": "Extra distance beyond the activation distance at which the character is deactivated. In metres. For example, an activation distance of 100 and a margin of 10 deactivate it at 110."
     },
     {
       "Field": "resourceItemLotParamId2",
-      "Name": "",
-      "Description": "Item Lottery that is rolled when the Npc is killed (for Resource Items)"
+      "Name": "Resource Item Lot Param ID 2",
+      "Description": "ResourceItemLotParam ID to roll. -1: none. To roll several lots, give them consecutive IDs."
     },
     {
       "Field": "attriAStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Attribute A Posture damage"
+      "Name": "Stamina Damage Rate - Attribute A",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is attribute A."
     },
     {
       "Field": "attriBStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Attribute B Posture damage"
+      "Name": "Stamina Damage Rate - Attribute B",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is attribute B."
     },
     {
       "Field": "attriCStaminaDmgRate",
-      "Name": "",
-      "Description": "Resistance to Attribute C Posture damage"
+      "Name": "Stamina Damage Rate - Attribute C",
+      "Description": "Multiplier on stamina damage when the attack's stamina attribute is attribute C."
     },
     {
       "Field": "def_attriA",
-      "Name": "",
-      "Description": "Flat attribute A defense"
+      "Name": "Defence Modifier % - Attribute A",
+      "Description": "Percentage modifier applied to defence against attribute A attacks."
     },
     {
       "Field": "def_attriB",
-      "Name": "",
-      "Description": "Flat attribute B defense"
+      "Name": "Defence Modifier % - Attribute B",
+      "Description": "Percentage modifier applied to defence against attribute B attacks."
     },
     {
       "Field": "def_attriC",
-      "Name": "",
-      "Description": "Flat attribute C defense"
+      "Name": "Defence Modifier % - Attribute C",
+      "Description": "Percentage modifier applied to defence against attribute C attacks."
     },
     {
       "Field": "attriAGuardCutRate",
-      "Name": "",
-      "Description": "Amount of attribute A damage this Npc can block"
+      "Name": "Guard Absorption Modifier % - Attribute A",
+      "Description": "Percentage of attribute A damage cut when guarding."
     },
     {
       "Field": "attriBGuardCutRate",
-      "Name": "",
-      "Description": "Amount of attribute B damage this Npc can block"
+      "Name": "Guard Absorption Modifier % - Attribute B",
+      "Description": "Percentage of attribute B damage cut when guarding."
     },
     {
       "Field": "attriCGuardCutRate",
-      "Name": "",
-      "Description": "Amount of attribute C damage this Npc can block"
+      "Name": "Guard Absorption Modifier % - Attribute C",
+      "Description": "Percentage of attribute C damage cut when guarding."
     },
     {
       "Field": "maxAnkleRollAngle",
@@ -1686,77 +1686,77 @@
     },
     {
       "Field": "attriADamageCutRate",
-      "Name": "",
-      "Description": "Resistance to Attribute A damage"
+      "Name": "Damage Rate - Attribute A",
+      "Description": "Multiplier on attribute A damage: the calculated damage is multiplied by this value."
     },
     {
       "Field": "attriBDamageCutRate",
-      "Name": "",
-      "Description": "Resistance to Attribute B damage"
+      "Name": "Damage Rate - Attribute B",
+      "Description": "Multiplier on attribute B damage: the calculated damage is multiplied by this value."
     },
     {
       "Field": "attriCDamageCutRate",
-      "Name": "",
-      "Description": "Resistance to Attribute C damage"
+      "Name": "Damage Rate - Attribute C",
+      "Description": "Multiplier on attribute C damage: the calculated damage is multiplied by this value."
     },
     {
       "Field": "damageDropSoul",
-      "Name": "",
-      "Description": "Amount of Sen dropped when hit with Golden Vortex"
+      "Name": "Damage Drop Sen",
+      "Description": "Amount of Sen obtained when a hit makes this character drop money (damage drop)."
     },
     {
       "Field": "damageDropItemLotId_1",
-      "Name": "",
-      "Description": "ItemLot rolled when hit with Golden Vortex"
+      "Name": "Damage Drop Item Lot ID 1",
+      "Description": "Item lot rolled on a damage drop. -1: no roll."
     },
     {
       "Field": "damageDropItemLotId_2",
-      "Name": "",
-      "Description": "ItemLot rolled when hit with Golden Vortex"
+      "Name": "Damage Drop Item Lot ID 2",
+      "Description": "Item lot rolled on a damage drop. -1: no roll."
     },
     {
       "Field": "camDitherFadeMinDist",
-      "Name": "",
-      "Description": "Minimum camera dither fade distance. Setting both 'Camera dither fade minimum distance' and 'Camera dither fade maximum distance' to '0.0' disables camera dither fade. This parameter is valid only for parameters whose last 4 digits of the number are 0000'"
+      "Name": "Camera Dither Fade Min Distance",
+      "Description": "Minimum distance of the camera dither fade. In metres. Setting both the min and max distance to 0 disables the fade. Only read from rows whose ID ends in 0000."
     },
     {
       "Field": "camDitherFadeMaxDist",
-      "Name": "",
-      "Description": "Maximum camera dither fade distance. Setting both 'Camera dither fade minimum distance' and 'Camera dither fade maximum distance' to '0.0' disables camera dither fade. This parameter is valid only for parameters whose last 4 digits of the number are '0000'"
+      "Name": "Camera Dither Fade Max Distance",
+      "Description": "Maximum distance of the camera dither fade. In metres. Setting both the min and max distance to 0 disables the fade. Only read from rows whose ID ends in 0000."
     },
     {
       "Field": "lifeCountItemLotId",
-      "Name": "",
-      "Description": "Specify the lottery ID of the remaining life item to be obtained upon death"
+      "Name": "Remaining Lives Item Lot ID",
+      "Description": "Item lot for the remaining-lives item obtained when this character dies. -1: none."
     },
     {
       "Field": "skillPoint",
-      "Name": "",
-      "Description": "Amount of XP dropped when the Npc is killed"
+      "Name": "Skill Experience",
+      "Description": "Skill experience the player gains when this character dies."
     },
     {
       "Field": "HardModeSpEffectID",
-      "Name": "",
+      "Name": "Hard Mode Scaling SpEffect ID",
       "Description": "Scaling speffect for Charmless difficulty, only applied when the player doesn't have Kuro's Charm"
     },
     {
       "Field": "offsetSeID",
-      "Name": "",
-      "Description": "If the SE to be played is 'cX?????????' and X is 1 to 8, offset the ID of the SE to be played by the specified value. This is a function to play different SEs when the models are different but the animation is the same, such as a dog and an Innsmouth dog"
+      "Name": "Character SE ID Offset",
+      "Description": "If the sound effect to play is cX???????? with X from 1 to 8, its ID is offset by this value. Lets models that share animations play different sounds."
     },
     {
       "Field": "ninsatsuResourceItemLotId_1",
-      "Name": "",
-      "Description": "Resource Item dropped when the Npc recieves ninsatsu damage (deathblows)"
+      "Name": "Deathblow Resource Item Lot ID 1",
+      "Description": "ResourceItemLotParam ID rolled when the number of Deathblows still required goes down. -1: none. To roll several lots, give them consecutive IDs."
     },
     {
       "Field": "ninsatsuResourceItemLotId_2",
-      "Name": "",
-      "Description": "Resource Item dropped when the Npc recieves ninsatsu damage (deathblows)"
+      "Name": "Deathblow Resource Item Lot ID 2",
+      "Description": "ResourceItemLotParam ID rolled when the number of Deathblows still required goes down. -1: none. To roll several lots, give them consecutive IDs."
     },
     {
       "Field": "growthDopingSpEffectID",
-      "Name": "",
+      "Name": "Growth Scaling SpEffect ID",
       "Description": "Area Scaling, when the player doesn't have Kuro's Charm and is not in NG+ the speffects Id is offset by 700"
     },
     {

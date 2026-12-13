@@ -2,7 +2,7 @@
   "Param": "RAGDOLL_PARAM_ST",
   "Type": "RAGDOLL_PARAM_ST",
   "Name": "RAGDOLL_PARAM_ST",
-  "Description": null,
+  "Description": "Damage ragdoll settings: hierarchy, acceleration, velocity and position gains, damping and velocity limits, and whether the ragdoll moves.",
   "Fields": [
     {
       "Field": "hierarchyGain",
@@ -47,7 +47,7 @@
     {
       "Field": "enable",
       "Name": "Enable",
-      "Description": "Does it move during damage ragdoll?"
+      "Description": "Set to ON to let this ragdoll move when hit (damage ragdoll)."
     },
     {
       "Field": "partsHitMaskNo",

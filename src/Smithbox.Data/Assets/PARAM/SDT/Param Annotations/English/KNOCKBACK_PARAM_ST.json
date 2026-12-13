@@ -2,7 +2,7 @@
   "Param": "KNOCKBACK_PARAM_ST",
   "Type": "KNOCKBACK_PARAM_ST",
   "Name": "KNOCKBACK_PARAM_ST",
-  "Description": null,
+  "Description": "Timing of the knockback push a character gets from a hit. The hit sets the push direction and distance; the row's entry for the damage or guard reaction sets how that distance is covered: full speed for the Full Speed Time, then a linear slow-down to a stop over the Deceleration Time.",
   "Fields": [
     {
       "Field": "damage_Min_ContTime",

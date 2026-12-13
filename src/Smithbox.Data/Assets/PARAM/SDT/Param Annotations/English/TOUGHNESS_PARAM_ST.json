@@ -2,7 +2,7 @@
   "Param": "TOUGHNESS_PARAM_ST",
   "Type": "TOUGHNESS_PARAM_ST",
   "Name": "TOUGHNESS_PARAM_ST",
-  "Description": null,
+  "Description": "Toughness (poise) settings during an animation's toughness window, chosen by a TAE event: a weapon multiplier, a minimum toughness and a SpEffect that overrides the stagger.",
   "Fields": [
     {
       "Field": "correctionRate",

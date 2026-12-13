@@ -2,77 +2,77 @@
   "Param": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
   "Type": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
   "Name": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
-  "Description": null,
+  "Description": "Reward multipliers for defeating another player in online play, by the type of each player. Carried over from earlier games: Sekiro has no online play.",
   "Fields": [
     {
       "Field": "host",
-      "Name": "",
-      "Description": "Host reward soul multiplier"
+      "Name": "Reward Multiplier - Host",
+      "Description": "Reward multiplier for the host."
     },
     {
       "Field": "WhiteGhost_None",
-      "Name": "",
-      "Description": "Cooperation sign white spirit reward soul multiplier"
+      "Name": "Reward Multiplier - White Phantom",
+      "Description": "Reward multiplier for a white phantom summoned by a co-op sign."
     },
     {
       "Field": "WhiteGhost_Umbasa",
-      "Name": "",
-      "Description": "Cooperative sign gold spirit reward soul multiplier"
+      "Name": "Reward Multiplier - Gold Phantom",
+      "Description": "Reward multiplier for a gold phantom summoned by a co-op sign."
     },
     {
       "Field": "WhiteGhost_Berserker",
-      "Name": "",
-      "Description": "Cooperation sign white Berserker reward soul multiplier"
+      "Name": "Reward Multiplier - White Berserker",
+      "Description": "Reward multiplier for a white berserker summoned by a co-op sign."
     },
     {
       "Field": "BlackGhost_None_Sign",
-      "Name": "",
-      "Description": "Hostile sign red spirit reward soul multiplier"
+      "Name": "Reward Multiplier - Red Phantom - Sign",
+      "Description": "Reward multiplier for a red phantom summoned by a hostile sign."
     },
     {
       "Field": "BlackGhost_Umbasa_Sign",
-      "Name": "",
-      "Description": "Hostile sign red gold spirit reward soul multiplier"
+      "Name": "Reward Multiplier - Red Gold Phantom - Sign",
+      "Description": "Reward multiplier for a red gold phantom summoned by a hostile sign."
     },
     {
       "Field": "BlackGhost_Berserker_Sign",
-      "Name": "",
-      "Description": "Hostile sign red berserker reward soul multiplier"
+      "Name": "Reward Multiplier - Red Berserker - Sign",
+      "Description": "Reward multiplier for a red berserker summoned by a hostile sign."
     },
     {
       "Field": "BlackGhost_None_Invade",
-      "Name": "",
-      "Description": "Invasion reward Soul multiplier"
+      "Name": "Reward Multiplier - Red Phantom - Invasion",
+      "Description": "Reward multiplier for a red phantom who invaded."
     },
     {
       "Field": "BlackGhost_Umbasa_Invade",
-      "Name": "",
-      "Description": "Invasion Orb's Red Gold Spirit Reward Soul Multiplier"
+      "Name": "Reward Multiplier - Red Gold Phantom - Invasion",
+      "Description": "Reward multiplier for a red gold phantom who invaded."
     },
     {
       "Field": "BlackGhost_Berserker_Invade",
-      "Name": "",
-      "Description": "Invasion Orb Red Berserker Reward Soul Multiplier"
+      "Name": "Reward Multiplier - Red Berserker - Invasion",
+      "Description": "Reward multiplier for a red berserker who invaded."
     },
     {
       "Field": "RedHunter1",
-      "Name": "",
-      "Description": "Relief guest reward soul multiplier"
+      "Name": "Reward Multiplier - Red Hunter [1]",
+      "Description": "Reward multiplier for a red hunter spirit (type 1)."
     },
     {
       "Field": "RedHunter2",
-      "Name": "",
-      "Description": "Red Scare Spirit 2 Reward Soul Multiplier"
+      "Name": "Reward Multiplier - Red Hunter [2]",
+      "Description": "Reward multiplier for a red hunter spirit (type 2)."
     },
     {
       "Field": "GuardianOfForest",
-      "Name": "",
-      "Description": "Map Guardian Spirit (Forest) Reward Soul Magnification"
+      "Name": "Reward Multiplier - Forest Guardian",
+      "Description": "Reward multiplier for a map guardian spirit (Forest)."
     },
     {
       "Field": "GuardianOfAnor",
-      "Name": "",
-      "Description": "Map Guardian Spirit (Anor) Reward Soul Multiplier"
+      "Name": "Reward Multiplier - Anor Guardian",
+      "Description": "Reward multiplier for a map guardian spirit (Anor)."
     },
     {
       "Field": "pad1",

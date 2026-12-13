@@ -2,7 +2,7 @@
   "Param": "CHARACTER_INIT_PARAM",
   "Type": "CHARACTER_INIT_PARAM",
   "Name": "CHARACTER_INIT_PARAM",
-  "Description": null,
+  "Description": "Starting setups for the player character and for NPC players: attributes, equipment, inventory items and weapons, throw skills and Resurrection charges. A row sets what the character starts with.",
   "Fields": [
     {
       "Field": "baseRec_mp",
@@ -107,7 +107,7 @@
     {
       "Field": "equip_Accessory05",
       "Name": "Covenant Slot",
-      "Description": "The accessory ID to use for this slot."
+      "Description": "EquipParamAccessory ID of accessory slot 5, the pledge amulet slot."
     },
     {
       "Field": "equip_Skill_01",
@@ -311,8 +311,8 @@
     },
     {
       "Field": "baseLuc",
-      "Name": "Arcane",
-      "Description": "Starting Arcane."
+      "Name": "Luck",
+      "Description": "Starting Luck."
     },
     {
       "Field": "baseHeroPoint",
@@ -521,8 +521,8 @@
     },
     {
       "Field": "cultSwordId",
-      "Name": "",
-      "Description": ""
+      "Name": "Ritual Sword ID",
+      "Description": "Ritual sword the character has equipped."
     },
     {
       "Field": "secondaryItem_01",
@@ -586,163 +586,163 @@
     },
     {
       "Field": "HpEstMax",
-      "Name": "",
-      "Description": ""
+      "Name": "Healing Gourd Charge Limit",
+      "Description": "Maximum number of HP flask (Healing Gourd) charges the character can hold."
     },
     {
       "Field": "MpEstMax",
-      "Name": "",
-      "Description": ""
+      "Name": "MP Flask Charge Limit",
+      "Description": "Maximum number of MP flask charges the character can hold."
     },
     {
       "Field": "inventoryItem_01",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 1",
+      "Description": "Goods the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryItem_02",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 2",
+      "Description": "Goods the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryItem_03",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 3",
+      "Description": "Goods the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryItem_04",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 4",
+      "Description": "Goods the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryItem_05",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 5",
+      "Description": "Goods the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryItem_06",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 6",
+      "Description": "Goods the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryItem_07",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 7",
+      "Description": "Goods the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryItem_08",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 8",
+      "Description": "Goods the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryItem_09",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 9",
+      "Description": "Goods the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryItem_10",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 10",
+      "Description": "Goods the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryItemNum_01",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 1 Count",
+      "Description": "Number of Inventory Item: Slot 1 held at the start."
     },
     {
       "Field": "inventoryItemNum_02",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 2 Count",
+      "Description": "Number of Inventory Item: Slot 2 held at the start."
     },
     {
       "Field": "inventoryItemNum_03",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 3 Count",
+      "Description": "Number of Inventory Item: Slot 3 held at the start."
     },
     {
       "Field": "inventoryItemNum_04",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 4 Count",
+      "Description": "Number of Inventory Item: Slot 4 held at the start."
     },
     {
       "Field": "inventoryItemNum_05",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 5 Count",
+      "Description": "Number of Inventory Item: Slot 5 held at the start."
     },
     {
       "Field": "inventoryItemNum_06",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 6 Count",
+      "Description": "Number of Inventory Item: Slot 6 held at the start."
     },
     {
       "Field": "inventoryItemNum_07",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 7 Count",
+      "Description": "Number of Inventory Item: Slot 7 held at the start."
     },
     {
       "Field": "inventoryItemNum_08",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 8 Count",
+      "Description": "Number of Inventory Item: Slot 8 held at the start."
     },
     {
       "Field": "inventoryItemNum_09",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 9 Count",
+      "Description": "Number of Inventory Item: Slot 9 held at the start."
     },
     {
       "Field": "inventoryItemNum_10",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Item: Slot 10 Count",
+      "Description": "Number of Inventory Item: Slot 10 held at the start."
     },
     {
       "Field": "resourceItemNumA",
-      "Name": "",
-      "Description": ""
+      "Name": "Resource Item A Count",
+      "Description": "Number of resource item A held."
     },
     {
       "Field": "resourceItemNumB",
-      "Name": "",
-      "Description": ""
+      "Name": "Resource Item B Count",
+      "Description": "Number of resource item B held."
     },
     {
       "Field": "resourceItemNumC",
-      "Name": "",
-      "Description": ""
+      "Name": "Resource Item C Count",
+      "Description": "Number of resource item C held."
     },
     {
       "Field": "baseBody",
-      "Name": "",
-      "Description": ""
+      "Name": "Body",
+      "Description": "Starting value of the Body stat."
     },
     {
       "Field": "baseTaikan",
-      "Name": "",
-      "Description": ""
+      "Name": "Posture",
+      "Description": "Starting value of the Posture stat."
     },
     {
       "Field": "revivalMaxNum",
-      "Name": "",
-      "Description": ""
+      "Name": "Maximum Resurrections",
+      "Description": "Maximum number of Resurrection charges the character can hold, not counting temporary ones."
     },
     {
       "Field": "throwSkill01",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Skill 1",
+      "Description": "Goods ID of a throw skill the character starts with."
     },
     {
       "Field": "throwSkill02",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Skill 2",
+      "Description": "Goods ID of a throw skill the character starts with."
     },
     {
       "Field": "throwSkill03",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Skill 3",
+      "Description": "Goods ID of a throw skill the character starts with."
     },
     {
       "Field": "skillLv",
-      "Name": "",
-      "Description": ""
+      "Name": "Skill Level",
+      "Description": "Skill level at the start."
     },
     {
       "Field": "pad2",
@@ -751,103 +751,103 @@
     },
     {
       "Field": "inventoryWep01",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 1",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep02",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 2",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep03",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 3",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep04",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 4",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep05",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 5",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep06",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 6",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep07",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 7",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep08",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 8",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep09",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 9",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep10",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 10",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep11",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 11",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep12",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 12",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep13",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 13",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep14",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 14",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep15",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 15",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep16",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 16",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep17",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 17",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep18",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 18",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep19",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 19",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "inventoryWep20",
-      "Name": "",
-      "Description": ""
+      "Name": "Inventory Weapon: Slot 20",
+      "Description": "Weapon the character starts with in the inventory, not equipped."
     },
     {
       "Field": "pad4",

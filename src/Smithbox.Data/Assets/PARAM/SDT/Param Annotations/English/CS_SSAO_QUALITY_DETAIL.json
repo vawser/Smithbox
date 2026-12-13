@@ -2,7 +2,7 @@
   "Param": "CS_SSAO_QUALITY_DETAIL",
   "Type": "CS_SSAO_QUALITY_DETAIL",
   "Name": "CS_SSAO_QUALITY_DETAIL",
-  "Description": "",
+  "Description": "Screen-space ambient occlusion (SSAO) settings for each quality level of the SSAO graphics option.",
   "Fields": [
     {
       "Field": "enabled",

@@ -2,7 +2,7 @@
   "Param": "CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
   "Type": "CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
   "Name": "CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
-  "Description": "",
+  "Description": "Volumetric fog settings for each level of the Volumetric Effect Quality graphics option: whether fog and fog shadows are on, shadow sample count and fog grid size.",
   "Fields": [
     {
       "Field": "fogEnabled",

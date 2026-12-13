@@ -6,28 +6,28 @@
   "Fields": [
     {
       "Field": "SfxIdOnMap",
-      "Name": "",
+      "Name": "Particle ID: Placed on Map",
       "Description": "Sfx that appears when a Resource Item is placed in a map"
     },
     {
       "Field": "SfxIdFlying",
-      "Name": "",
+      "Name": "Particle ID: Flying to Character",
       "Description": "Sfx when Resource Item is travelling towards you"
     },
     {
       "Field": "SfxIdOnHit",
-      "Name": "",
+      "Name": "Particle ID: Reaching Character",
       "Description": "Sfx spawned when Resource Item hits the player"
     },
     {
       "Field": "ItemID",
-      "Name": "",
-      "Description": "Item awarded"
+      "Name": "Item ID",
+      "Description": "Goods item awarded when the resource item is collected."
     },
     {
       "Field": "ActionUnlockType",
-      "Name": "",
-      "Description": "Prevents this Resource Item from being obtained until this Action is unlocked in ActionUnlockParam"
+      "Name": "Required Unlocked Action",
+      "Description": "Can only be obtained if this action is unlocked (the player holds at least one item that unlocks it)."
     },
     {
       "Field": "pad1",
@@ -36,27 +36,27 @@
     },
     {
       "Field": "GetVelocityMin",
-      "Name": "",
+      "Name": "Initial Speed: Min",
       "Description": "Set the minimum initial velocity of the flying object. The initial speed is randomly determined between the minimum and maximum initial speeds."
     },
     {
       "Field": "GetVelocityMax",
-      "Name": "",
+      "Name": "Initial Speed: Max",
       "Description": "Set the maximum initial velocity of the flying object. The initial speed is randomly determined between the minimum and maximum initial speeds."
     },
     {
       "Field": "GetVelocity",
-      "Name": "",
+      "Name": "Acceleration",
       "Description": "Set the acceleration when flying"
     },
     {
       "Field": "GetMaxSpeed",
-      "Name": "",
+      "Name": "Max Speed",
       "Description": "Set the maximum speed when flying. Even if you accelerate, the speed will not exceed this speed."
     },
     {
       "Field": "GetTimeoutTime",
-      "Name": "",
+      "Name": "Pickup Timeout",
       "Description": "Even if the flying item does not reach the player, it will be forcibly retrieved after this time has elapsed."
     },
     {

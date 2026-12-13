@@ -2,7 +2,7 @@
   "Param": "LOAD_BALANCER_PARAM_ST",
   "Type": "LOAD_BALANCER_PARAM_ST",
   "Name": "LOAD_BALANCER_PARAM_ST",
-  "Description": null,
+  "Description": "Graphics load balancer. While the frame rate stays low, a load level rises one step at a time; while it stays high, the level drops again. Each effect below has a level value: the effect is turned off or reduced once the load level reaches it.",
   "Fields": [
     {
       "Field": "lowerFpsThreshold",
@@ -76,8 +76,8 @@
     },
     {
       "Field": "shadowResolutionHalf",
-      "Name": "",
-      "Description": ""
+      "Name": "Halve Shadow Resolution Level",
+      "Description": "Load level at which the shadow resolution is halved."
     },
     {
       "Field": "shadowBlur",

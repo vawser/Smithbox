@@ -2,7 +2,7 @@
   "Param": "FOG_BANK",
   "Type": "FOG_BANK",
   "Name": "FOG_BANK",
-  "Description": "",
+  "Description": "Fog settings (distance, colour and height fog) from the older draw-param system. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "fogBeginZ",
@@ -46,17 +46,17 @@
     },
     {
       "Field": "heightBase",
-      "Name": "",
+      "Name": "Height Fog Base",
       "Description": ""
     },
     {
       "Field": "heightDensity",
-      "Name": "",
+      "Name": "Height Fog Density",
       "Description": ""
     },
     {
       "Field": "isUpper",
-      "Name": "",
+      "Name": "Height Fog Is Upper",
       "Description": ""
     },
     {
@@ -66,77 +66,77 @@
     },
     {
       "Field": "contrast",
-      "Name": "",
+      "Name": "Contrast",
       "Description": ""
     },
     {
       "Field": "ColorR",
-      "Name": "",
+      "Name": "Fog Colour: R",
       "Description": ""
     },
     {
       "Field": "ColorG",
-      "Name": "",
+      "Name": "Fog Colour: G",
       "Description": ""
     },
     {
       "Field": "ColorB",
-      "Name": "",
+      "Name": "Fog Colour: B",
       "Description": ""
     },
     {
       "Field": "ColorA",
-      "Name": "",
+      "Name": "Fog Colour: Alpha",
       "Description": ""
     },
     {
       "Field": "HeightColorR",
-      "Name": "",
+      "Name": "Height Fog Colour: R",
       "Description": ""
     },
     {
       "Field": "HeightColorG",
-      "Name": "",
+      "Name": "Height Fog Colour: G",
       "Description": ""
     },
     {
       "Field": "HeightColorB",
-      "Name": "",
+      "Name": "Height Fog Colour: B",
       "Description": ""
     },
     {
       "Field": "HeightColorA",
-      "Name": "",
+      "Name": "Height Fog Colour: Alpha",
       "Description": ""
     },
     {
       "Field": "Dist",
-      "Name": "",
+      "Name": "Fog Distance",
       "Description": ""
     },
     {
       "Field": "HeightDist",
-      "Name": "",
+      "Name": "Height Fog Distance",
       "Description": ""
     },
     {
       "Field": "DistOffset",
-      "Name": "",
+      "Name": "Fog Distance Offset",
       "Description": ""
     },
     {
       "Field": "HeightOffset",
-      "Name": "",
+      "Name": "Height Fog Offset",
       "Description": ""
     },
     {
       "Field": "HeightDensity2",
-      "Name": "",
+      "Name": "Height Fog Density 2",
       "Description": ""
     },
     {
       "Field": "IsUpper2",
-      "Name": "",
+      "Name": "Height Fog Is Upper 2",
       "Description": ""
     },
     {
@@ -146,12 +146,12 @@
     },
     {
       "Field": "Alpha",
-      "Name": "",
+      "Name": "Alpha",
       "Description": ""
     },
     {
       "Field": "Contrast2",
-      "Name": "",
+      "Name": "Contrast 2",
       "Description": ""
     },
     {

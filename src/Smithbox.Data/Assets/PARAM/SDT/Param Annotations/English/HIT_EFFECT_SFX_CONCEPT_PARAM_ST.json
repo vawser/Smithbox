@@ -2,7 +2,7 @@
   "Param": "HIT_EFFECT_SFX_CONCEPT_PARAM_ST",
   "Type": "HIT_EFFECT_SFX_CONCEPT_PARAM_ST",
   "Name": "HIT_EFFECT_SFX_CONCEPT_PARAM_ST",
-  "Description": null,
+  "Description": "Hit particle effects for each defence material. The row ID is a defence SFX material; the attacker's attack material picks the column pair, and each cell is a HitEffectSfxParam row ID played on the hit.",
   "Fields": [
     {
       "Field": "atkIron_1",
@@ -46,22 +46,22 @@
     },
     {
       "Field": "atkEclipse_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Eclipse Attack SFX [1]",
+      "Description": "HitEffectSfxParam row played when an eclipse-material attack hits this material (concept 1)."
     },
     {
       "Field": "atkEclipse_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Eclipse Attack SFX [2]",
+      "Description": "HitEffectSfxParam row played when an eclipse-material attack hits this material (concept 2)."
     },
     {
       "Field": "atkEnergy_1",
-      "Name": "",
+      "Name": "Energy Attack SFX [1]",
       "Description": ""
     },
     {
       "Field": "atkEnergy_2",
-      "Name": "",
+      "Name": "Energy Attack SFX [2]",
       "Description": ""
     },
     {
@@ -106,52 +106,52 @@
     },
     {
       "Field": "atkMaggot_1",
-      "Name": "",
+      "Name": "Maggot Attack SFX [1]",
       "Description": ""
     },
     {
       "Field": "atkMaggot_2",
-      "Name": "",
+      "Name": "Maggot Attack SFX [2]",
       "Description": ""
     },
     {
       "Field": "atkWax_1",
-      "Name": "",
+      "Name": "Wax Attack SFX [1]",
       "Description": ""
     },
     {
       "Field": "atkWax_2",
-      "Name": "",
+      "Name": "Wax Attack SFX [2]",
       "Description": ""
     },
     {
       "Field": "atkFireFlame_1",
-      "Name": "",
+      "Name": "Burn Attack SFX [1]",
       "Description": ""
     },
     {
       "Field": "atkFireFlame_2",
-      "Name": "",
+      "Name": "Burn Attack SFX [2]",
       "Description": ""
     },
     {
       "Field": "atkEclipseGas_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Eclipse Gas Attack SFX [1]",
+      "Description": "HitEffectSfxParam row played when an eclipse gas attack hits this material (concept 1)."
     },
     {
       "Field": "atkEclipseGas_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Eclipse Gas Attack SFX [2]",
+      "Description": "HitEffectSfxParam row played when an eclipse gas attack hits this material (concept 2)."
     },
     {
       "Field": "atkEnergyStrong_1",
-      "Name": "",
+      "Name": "Strong Energy Attack SFX [1]",
       "Description": ""
     },
     {
       "Field": "atkEnergyStrong_2",
-      "Name": "",
+      "Name": "Strong Energy Attack SFX [2]",
       "Description": ""
     },
     {

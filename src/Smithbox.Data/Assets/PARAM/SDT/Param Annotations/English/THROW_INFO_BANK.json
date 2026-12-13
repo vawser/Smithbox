@@ -91,18 +91,18 @@
     },
     {
       "Field": "atkSorbDmyId_old",
-      "Name": "",
-      "Description": ""
+      "Name": "Attacker - Absorb Dummy ID (Old)",
+      "Description": "Old 1-byte version of Attacker - Absorb Dummy ID: the dummy poly on the thrower that the receiver is attached to. Scheduled for removal."
     },
     {
       "Field": "defSorbDmyId_old",
-      "Name": "",
-      "Description": ""
+      "Name": "Defender - Absorb Dummy ID (Old)",
+      "Description": "Old 1-byte version of Defender - Absorb Dummy ID: the dummy poly on the receiver that the thrower is attached to. Scheduled for removal."
     },
     {
       "Field": "throwType_old",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Type (Old)",
+      "Description": "Old throw type field, replaced by Throw Kind."
     },
     {
       "Field": "selfEscCycleCnt",
@@ -112,22 +112,22 @@
     {
       "Field": "dmyHasChrDirType",
       "Name": "Character Throw - Dummy Poly Direction Type",
-      "Description": "Direction of Damipoli possession character when throwing occurs"
+      "Description": "Which way the character holding the attach dummy poly faces when the throw starts."
     },
     {
       "Field": "isTurnAtker",
       "Name": "Throw can Side Turn",
-      "Description": "Does the throwing side turn?"
+      "Description": "If ON, the thrower turns to face the receiver."
     },
     {
       "Field": "isSkipWepCate",
       "Name": "Skip Attacker Weapon Category Check",
-      "Description": "Do you want to skip the attacker's weapon category check?"
+      "Description": "If ON, the attacker's weapon category check is skipped."
     },
     {
       "Field": "isSkipSphereCast",
       "Name": "Skip Sphere Cast",
-      "Description": "Do you want to skip the sphere cast?"
+      "Description": "If ON, the sphere cast check is skipped."
     },
     {
       "Field": "pad0",
@@ -137,12 +137,12 @@
     {
       "Field": "atkSorbDmyId",
       "Name": "Attacker - Absorb Dummy ID",
-      "Description": "Where on the throwing side should the receiving side be attracted?"
+      "Description": "The dummy poly on the thrower that the receiver is attached to."
     },
     {
       "Field": "defSorbDmyId",
       "Name": "Defender - Absorb Dummy ID",
-      "Description": "Where on the receiving side should the throwing side be adsorbed?"
+      "Description": "The dummy poly on the receiver that the thrower is attached to."
     },
     {
       "Field": "Dist_start",
@@ -176,73 +176,73 @@
     },
     {
       "Field": "judgeRangeBasePosDmyId1",
-      "Name": "Attacker - Throwing Range Judgment - Dummy Poly ID",
-      "Description": "Damipoli that the thrower considers to be his position when calculating the throw range. If -1, the capsule origin"
+      "Name": "Attacker - Range Check Dummy Poly ID",
+      "Description": "Dummy poly the thrower treats as its own position when checking the throw range. -1: the capsule origin."
     },
     {
       "Field": "judgeRangeBasePosDmyId2",
-      "Name": "Defender - Throwing Range Judgment - Dummy Poly ID",
-      "Description": "Damipoli that the thrower considers to be his position when calculating the throw range. If -1, the capsule origin"
+      "Name": "Defender - Range Check Dummy Poly ID",
+      "Description": "Dummy poly the receiver treats as its own position when checking the throw range. -1: the capsule origin."
     },
     {
       "Field": "throwKind",
-      "Name": "",
-      "Description": ""
+      "Name": "Throw Kind",
+      "Description": "The kind of this throw (its conditions, priority and behaviour once it succeeds). Links to ThrowKindParam."
     },
     {
       "Field": "normalFallOrbitCheck_range",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Path Check - Range",
+      "Description": "The throw only happens if the receiver is within this distance of the thrower's fall path. Only for throw kinds that use the fall path check. In metres."
     },
     {
       "Field": "normalFallOrbitCheck_heightLimit",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Path Check - Height Limit",
+      "Description": "The throw only happens if the receiver is below this height, measured from the thrower's height as 0 (positive is downward, negative upward). Only for throw kinds that use the fall path check. In metres."
     },
     {
       "Field": "additionalConditionSpecialEffect_forAtk",
-      "Name": "",
-      "Description": ""
+      "Name": "Attacker - Required SpEffect",
+      "Description": "The throw only happens if this SpEffect is active on the thrower. -1: no check."
     },
     {
       "Field": "additionalConditionSpecialEffect_forDef",
-      "Name": "",
-      "Description": ""
+      "Name": "Defender - Required SpEffect",
+      "Description": "The throw only happens if this SpEffect is active on the receiver. -1: no check."
     },
     {
       "Field": "normalFallOrbitCheck_timeLimit",
-      "Name": "",
-      "Description": ""
+      "Name": "Fall Path Check - Time Limit",
+      "Description": "The throw only happens if the predicted time for the thrower to fall to the receiver at its current speed is at most this value. Only for throw kinds that use the normal fall path check. In milliseconds."
     },
     {
       "Field": "atkAnimOffset",
-      "Name": "",
-      "Description": ""
+      "Name": "Attacker - Animation Offset",
+      "Description": "Offset applied to the thrower's animation. Matches the \"ThrowCategory\" offset type in the behaviour CMSG."
     },
     {
       "Field": "defAnimOffset",
-      "Name": "",
-      "Description": ""
+      "Name": "Defender - Animation Offset",
+      "Description": "Offset applied to the receiver's damage animation. Matches the \"ThrowCategory\" offset type in the behaviour CMSG."
     },
     {
       "Field": "throwFollowingType",
       "Name": "Throw Following Type",
-      "Description": "How to follow the character possessed by Adsorbed Damipoli while throwing. * Follow-up period is controlled by TAE action"
+      "Description": "How the character follows the one holding the attach dummy poly during the throw. The follow period is controlled by a TAE action."
     },
     {
       "Field": "isEnableThrowFollowingFallAssist",
       "Name": "Enable Throw Following Fall Assist",
-      "Description": "Is the same treatment as the wall removal prevention applied to the fall prevention wall so that it does not fall from the step when the follow-up is released?"
+      "Description": "If ON, prevents falling off a ledge when the follow ends, by treating fall prevention walls the same way as the wall clipping check."
     },
     {
       "Field": "charaPhysicsHomingId",
-      "Name": "",
-      "Description": ""
+      "Name": "Character Physics Homing ID Offset",
+      "Description": "During the throw, offsets the homing ID used when a character physics homing action targets the receiver."
     },
     {
       "Field": "isEnableThrowFollowingFeedback",
       "Name": "Enable Throw Following Feedback",
-      "Description": "Do you want to return the character with the Adsorbed Damipoli when it comes in contact with a hit or fall prevention wall so that it does not look like it will get stuck in the middle wall or fall from a step?"
+      "Description": "If ON, when the follow hits a wall or fall prevention wall, the character holding the attach dummy poly is pushed back with it, so neither appears stuck in the wall or about to fall off a ledge."
     },
     {
       "Field": "pad1",
@@ -251,8 +251,8 @@
     },
     {
       "Field": "adsrobModelPosInterpolationTime",
-      "Name": "",
-      "Description": ""
+      "Name": "Attach Model Position Blend Time",
+      "Description": "After the capsule attaches to the dummy poly, the time over which the character model moves to the position set by the throw animation. 0: no blend; the animation plays in its set positions from the moment of attaching. In seconds."
     }
   ]
 }

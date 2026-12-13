@@ -2,7 +2,7 @@
   "Param": "OBJECT_MATERIAL_SFX_PARAM_ST",
   "Type": "OBJECT_MATERIAL_SFX_PARAM_ST",
   "Name": "OBJECT_MATERIAL_SFX_PARAM_ST",
-  "Description": null,
+  "Description": "Hit particle effects for objects: up to 32 particle effect IDs per row.",
   "Fields": [
     {
       "Field": "sfxId_00",

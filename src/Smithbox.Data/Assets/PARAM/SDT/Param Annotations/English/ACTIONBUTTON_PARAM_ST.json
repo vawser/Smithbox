@@ -17,7 +17,7 @@
     {
       "Field": "dummyPoly1",
       "Name": "Dummy Poly [1]",
-      "Description": "Specify the Damipoli ID that is the center of the bottom of the range. If there is no Damipoly or -1 is entered, the center coordinates will be the reference."
+      "Description": "Dummy poly at the centre of the bottom of the region. -1 or no such dummy poly: the object's centre position is used."
     },
     {
       "Field": "dummyPoly2",
@@ -32,17 +32,17 @@
     {
       "Field": "angle",
       "Name": "Angle",
-      "Description": "Angle (cylinder)"
+      "Description": "Cylinder only: angle of the region in degrees, either side of the dummy poly's facing. 180: all around."
     },
     {
       "Field": "depth",
       "Name": "Depth",
-      "Description": "Depth (prism)"
+      "Description": "Prism only: how far the box reaches in front of the dummy poly, in metres."
     },
     {
       "Field": "width",
       "Name": "Width",
-      "Description": "Width (prism)"
+      "Description": "Prism only: half-width of the box to each side of the dummy poly's facing line, in metres."
     },
     {
       "Field": "height",
@@ -72,7 +72,7 @@
     {
       "Field": "textBoxType",
       "Name": "Textbox Type",
-      "Description": "Text box type"
+      "Description": "Style of the prompt's text box."
     },
     {
       "Field": "raycastType",
@@ -87,7 +87,7 @@
     {
       "Field": "textId",
       "Name": "Text ID",
-      "Description": "Text ID to display"
+      "Description": "Event text (FMG) entry shown on the prompt."
     },
     {
       "Field": "invalidFlag",
@@ -127,7 +127,7 @@
     {
       "Field": "iconType",
       "Name": "Icon Type",
-      "Description": "Icon appearance"
+      "Description": "Appearance of the point icon shown for this prompt."
     },
     {
       "Field": "pointRadius",

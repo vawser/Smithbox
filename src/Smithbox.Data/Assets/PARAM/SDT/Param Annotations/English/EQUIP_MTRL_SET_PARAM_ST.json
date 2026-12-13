@@ -32,27 +32,27 @@
     {
       "Field": "itemNum01",
       "Name": "Material Amount [1]",
-      "Description": "How much of materialId01 will be consumed?"
+      "Description": "How many of material 1 are needed."
     },
     {
       "Field": "itemNum02",
       "Name": "Material Amount [2]",
-      "Description": "How much of materialId02 will be consumed?"
+      "Description": "How many of material 2 are needed."
     },
     {
       "Field": "itemNum03",
       "Name": "Material Amount [3]",
-      "Description": "How much of materialId03 will be consumed?"
+      "Description": "How many of material 3 are needed."
     },
     {
       "Field": "itemNum04",
       "Name": "Material Amount [4]",
-      "Description": "How much of materialId04 will be consumed?"
+      "Description": "How many of material 4 are needed."
     },
     {
       "Field": "itemNum05",
       "Name": "Material Amount [5]",
-      "Description": "How much of materialId05 will be consumed?"
+      "Description": "How many of material 5 are needed."
     },
     {
       "Field": "materialCate01",

@@ -2,7 +2,7 @@
   "Param": "TONE_MAP_BANK",
   "Type": "TONE_MAP_BANK",
   "Name": "TONE_MAP_BANK",
-  "Description": "",
+  "Description": "Tone mapping, bloom and light shaft settings. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "bloomBegin",
@@ -16,12 +16,12 @@
     },
     {
       "Field": "bloomBeginFar",
-      "Name": "",
+      "Name": "Far: Bloom Threshold %",
       "Description": ""
     },
     {
       "Field": "bloomMulFar",
-      "Name": "",
+      "Name": "Far: Bloom Magnification %",
       "Description": ""
     },
     {

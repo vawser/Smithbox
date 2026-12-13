@@ -2,7 +2,7 @@
   "Param": "LIGHT_BANK",
   "Type": "LIGHT_BANK",
   "Name": "LIGHT_BANK",
-  "Description": "",
+  "Description": "Lighting settings from the older draw-param system: three directional lights, hemisphere, specular and ambient light colours, and ambient texture IDs. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "degRotX_0",

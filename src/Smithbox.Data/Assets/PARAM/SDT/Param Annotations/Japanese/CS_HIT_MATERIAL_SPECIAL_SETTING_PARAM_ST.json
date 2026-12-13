@@ -10,8 +10,8 @@
       "Description": ""
     },
     {
-      "Field": "Unk1",
-      "Name": "Unk1",
+      "Field": "isValidHit",
+      "Name": "isValidHit",
       "Description": ""
     },
     {

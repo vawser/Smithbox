@@ -17,27 +17,27 @@
     {
       "Field": "bSpEffectEnable",
       "Name": "Affected by SpEffects",
-      "Description": "Determines whether or not speffects can affect this sound"
+      "Description": "If ON, the radius is affected by the Sound Radius Multiplier of SpEffects."
     },
     {
       "Field": "type",
       "Name": "Sound Type",
-      "Description": "AI sound type"
+      "Description": "AI sound type. Sets the rate applied to the radius."
     },
     {
       "Field": "opposeTarget",
       "Name": "Heard by Enemies",
-      "Description": "Will your enemies hear this sound?"
+      "Description": "If ON, characters hostile to the emitter can hear the sound."
     },
     {
       "Field": "friendlyTarget",
       "Name": "Heard by Allies",
-      "Description": "Will your allies hear this sound?"
+      "Description": "If ON, characters friendly to the emitter can hear the sound."
     },
     {
       "Field": "selfTarget",
       "Name": "Heard by Self",
-      "Description": "Will you hear this sound?"
+      "Description": "If ON, the emitting character itself can hear the sound."
     },
     {
       "Field": "bRestrictSamePlacementGroup",
@@ -47,7 +47,7 @@
     {
       "Field": "bCallFriend",
       "Name": "Call Friend",
-      "Description": "Is it a sound to call friends? Occurs only when you have an enemy target"
+      "Description": "If ON, the sound calls allies. Only emitted while the emitter has an enemy target."
     },
     {
       "Field": "rank",

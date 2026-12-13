@@ -2,7 +2,7 @@
   "Param": "SE_MATERIAL_CONVERT_PARAM_ST",
   "Type": "SE_MATERIAL_CONVERT_PARAM_ST",
   "Name": "SE_MATERIAL_CONVERT_PARAM_ST",
-  "Description": "",
+  "Description": "Converts a material ID into the sound material used by material-dependent sounds. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "seMaterialId",

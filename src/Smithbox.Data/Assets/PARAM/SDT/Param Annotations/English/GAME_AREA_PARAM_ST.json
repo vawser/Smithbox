@@ -2,7 +2,7 @@
   "Param": "GAME_AREA_PARAM_ST",
   "Type": "GAME_AREA_PARAM_ST",
   "Name": "GAME_AREA_PARAM_ST",
-  "Description": "Defines Boss XP and Sen rewards",
+  "Description": "Area boss rewards: the skill experience granted when each area boss is defeated.",
   "Fields": [
     {
       "Field": "bonusSoul_single",
@@ -81,8 +81,8 @@
     },
     {
       "Field": "bonusSkillPoint",
-      "Name": "",
-      "Description": "Amount of XP obtianed when the boss is defeated"
+      "Name": "Clear Bonus Skill Experience",
+      "Description": "Skill experience gained when this area boss is defeated."
     },
     {
       "Field": "reserve",

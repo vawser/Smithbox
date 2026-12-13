@@ -6,242 +6,242 @@
   "Fields": [
     {
       "Field": "staminaRecoverRatio_forType000",
-      "Name": "",
+      "Name": "Type 000: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType000",
-      "Name": "",
+      "Name": "Type 000: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType000",
-      "Name": "",
+      "Name": "Type 000: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType001",
-      "Name": "",
+      "Name": "Type 001: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType001",
-      "Name": "",
+      "Name": "Type 001: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType001",
-      "Name": "",
+      "Name": "Type 001: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType002",
-      "Name": "",
+      "Name": "Type 002: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType002",
-      "Name": "",
+      "Name": "Type 002: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType002",
-      "Name": "",
+      "Name": "Type 002: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType003",
-      "Name": "",
+      "Name": "Type 003: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType003",
-      "Name": "",
+      "Name": "Type 003: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType003",
-      "Name": "",
+      "Name": "Type 003: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType004",
-      "Name": "",
+      "Name": "Type 004: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType004",
-      "Name": "",
+      "Name": "Type 004: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType004",
-      "Name": "",
+      "Name": "Type 004: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType005",
-      "Name": "",
+      "Name": "Type 005: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType005",
-      "Name": "",
+      "Name": "Type 005: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType005",
-      "Name": "",
+      "Name": "Type 005: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType006",
-      "Name": "",
+      "Name": "Type 006: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType006",
-      "Name": "",
+      "Name": "Type 006: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType006",
-      "Name": "",
+      "Name": "Type 006: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType007",
-      "Name": "",
+      "Name": "Type 007: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType007",
-      "Name": "",
+      "Name": "Type 007: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType007",
-      "Name": "",
+      "Name": "Type 007: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType008",
-      "Name": "",
+      "Name": "Type 008: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType008",
-      "Name": "",
+      "Name": "Type 008: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType008",
-      "Name": "",
+      "Name": "Type 008: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType009",
-      "Name": "",
+      "Name": "Type 009: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType009",
-      "Name": "",
+      "Name": "Type 009: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType009",
-      "Name": "",
+      "Name": "Type 009: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType010",
-      "Name": "",
+      "Name": "Type 010: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType010",
-      "Name": "",
+      "Name": "Type 010: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType010",
-      "Name": "",
+      "Name": "Type 010: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType011",
-      "Name": "",
+      "Name": "Type 011: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType011",
-      "Name": "",
+      "Name": "Type 011: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType011",
-      "Name": "",
+      "Name": "Type 011: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType012",
-      "Name": "",
+      "Name": "Type 012: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType012",
-      "Name": "",
+      "Name": "Type 012: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType012",
-      "Name": "",
+      "Name": "Type 012: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType013",
-      "Name": "",
+      "Name": "Type 013: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType013",
-      "Name": "",
+      "Name": "Type 013: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType013",
-      "Name": "",
+      "Name": "Type 013: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType014",
-      "Name": "",
+      "Name": "Type 014: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType014",
-      "Name": "",
+      "Name": "Type 014: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType014",
-      "Name": "",
+      "Name": "Type 014: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     },
     {
       "Field": "staminaRecoverRatio_forType015",
-      "Name": "",
+      "Name": "Type 015: Stamina Recovery Rate",
       "Description": "Change the stamina recovery rate as stamina recovery speed x stamina recovery rate x 0.01"
     },
     {
       "Field": "staminaMaxRatio_forType015",
-      "Name": "",
+      "Name": "Type 015: Stamina Maximum",
       "Description": "Specify the maximum percentage of stamina"
     },
     {
       "Field": "staminaMinRatio_forType015",
-      "Name": "",
+      "Name": "Type 015: Stamina Minimum",
       "Description": "Specify the lower limit percentage of stamina. Debt (negative value) cannot be specified."
     }
   ]

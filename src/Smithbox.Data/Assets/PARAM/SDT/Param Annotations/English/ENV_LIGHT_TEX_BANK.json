@@ -2,7 +2,7 @@
   "Param": "ENV_LIGHT_TEX_BANK",
   "Type": "ENV_LIGHT_TEX_BANK",
   "Name": "ENV_LIGHT_TEX_BANK",
-  "Description": "",
+  "Description": "Environment light texture settings: diffuse and specular texture resources and up to 10 directional light sources. Sekiro ships no file for this param, so it has no effect in Sekiro.",
   "Fields": [
     {
       "Field": "isUse",

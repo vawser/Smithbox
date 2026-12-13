@@ -54,6 +54,7 @@
     "GemDropModifyParam": "GEM_DROP_MODIFY_PARAM_ST",
     "GemeffectParam": "GEMEFFECT_PARAM_ST",
     "GemGenParam": "GEM_GEN_PARAM_ST",
+    "GraphicsConfig": "CS_GRAPHICS_CONFIG_PARAM_ST_ALT",
     "GraphicsParam": "GRAPHICS_PARAM_ST",
     "GrassLodRangeParam": "GRASS_LOD_RANGE_PARAM_ST",
     "GrassTypeParam": "GRASS_TYPE_PARAM_ST",
@@ -139,5 +140,7 @@
     "WireSetParam": "WIRE_SET_PARAM_ST",
     "WireVariationParam": "WIRE_VARIATION_ST"
   },
-  "Exceptions": []
+  "Exceptions": [
+    "GraphicsConfig"
+  ]
 }
