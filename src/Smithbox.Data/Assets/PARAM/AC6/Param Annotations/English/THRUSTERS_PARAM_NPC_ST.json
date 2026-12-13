@@ -361,7 +361,7 @@
     },
     {
       "Field": "qbFront_IsEraseActionEnd",
-      "Name": "Quick Boost Front: Delete SFX on End of Action",
+      "Name": "Quick Boost Front: Remove Particle at Action End",
       "Description": "If ON, the particle effect is removed when the action ends."
     },
     {
@@ -426,7 +426,7 @@
     },
     {
       "Field": "qbBack_IsEraseActionEnd",
-      "Name": "Quick Boost Back: Delete SFX on End of Action",
+      "Name": "Quick Boost Back: Remove Particle at Action End",
       "Description": "If ON, the particle effect is removed when the action ends."
     },
     {
@@ -491,7 +491,7 @@
     },
     {
       "Field": "qbLeft_IsEraseActionEnd",
-      "Name": "Quick Boost Left: Delete SFX on End of Action",
+      "Name": "Quick Boost Left: Remove Particle at Action End",
       "Description": "If ON, the particle effect is removed when the action ends."
     },
     {
@@ -556,7 +556,7 @@
     },
     {
       "Field": "qbRight_IsEraseActionEnd",
-      "Name": "Quick Boost Right: Delete SFX on End of Action",
+      "Name": "Quick Boost Right: Remove Particle at Action End",
       "Description": "If ON, the particle effect is removed when the action ends."
     },
     {

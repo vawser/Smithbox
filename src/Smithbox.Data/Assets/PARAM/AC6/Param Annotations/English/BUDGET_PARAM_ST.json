@@ -2,7 +2,7 @@
   "Param": "BUDGET_PARAM_ST",
   "Type": "BUDGET_PARAM_ST",
   "Name": "BUDGET_PARAM_ST",
-  "Description": "Limits for the developer budget monitor, an on-screen memory meter. Each value is the full-bar limit of one meter category, in MB. Likely has no gameplay effect.",
+  "Description": "Limits for the developer budget monitor, an on-screen memory meter. Each value is the full-bar limit of one meter category, in MB; the meter shows use divided by this limit. Has no gameplay effect.",
   "Fields": [
     {
       "Field": "vram_all",
@@ -22,7 +22,7 @@
     {
       "Field": "vram_map",
       "Name": "VRAM: Map",
-      "Description": "VRAM: Map (in MB)"
+      "Description": "Budget monitor limit for map VRAM use. In MB."
     },
     {
       "Field": "vram_chr",

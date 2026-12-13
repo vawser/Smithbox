@@ -1152,7 +1152,7 @@
     {
       "Field": "se_reflectLv",
       "Name": "Sound Reverb Level",
-      "Description": "Reverb level of the sound."
+      "Description": "Reverb level applied to the sound effect set by Sound ID."
     },
     {
       "Field": "HitHDRumbleSlotIdx",
@@ -1900,9 +1900,9 @@
       "Description": "If ON, no hit stop occurs on an armour hit."
     },
     {
-      "Field": "unk353_2",
-      "Name": "Unknown 353_2",
-      "Description": ""
+      "Field": "isMultiHitIgnoreSource",
+      "Name": "Share multi-hit across attack sources",
+      "Description": "When set, hits from separate instances of this attack (for example separate bullets) are matched to the same multi-hit record, so they share one multi-hit count and reset timer. Retail: set on the Coral Rifle full charge and Coral Oscillator charged attacks."
     },
     {
       "Field": "pad_11",

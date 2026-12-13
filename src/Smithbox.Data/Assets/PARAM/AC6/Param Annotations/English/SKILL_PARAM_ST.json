@@ -2,7 +2,7 @@
   "Param": "SKILL_PARAM_ST",
   "Type": "SKILL_PARAM_ST",
   "Name": "SKILL_PARAM_ST",
-  "Description": "Skill definitions with an icon, behaviour, stat requirements, soul cost and slot usage. Likely a leftover from earlier FromSoftware titles.",
+  "Description": "Appears unused by the game: not in the retail regulation and not loaded by the game. Would hold skill definitions with an icon, behaviour, stat requirements, soul cost and slot usage.",
   "Fields": [
     {
       "Field": "iconId",

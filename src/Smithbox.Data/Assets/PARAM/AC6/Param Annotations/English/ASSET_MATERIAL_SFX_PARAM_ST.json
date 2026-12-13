@@ -2,7 +2,7 @@
   "Param": "ASSET_MATERIAL_SFX_PARAM_ST",
   "Type": "ASSET_MATERIAL_SFX_PARAM_ST",
   "Name": "ASSET_MATERIAL_SFX_PARAM_ST",
-  "Description": "Particle effects played when a broken asset lands. Each column matches an asset's post-break landing SFX identifier (asset param); the row is likely the material of the surface landed on.",
+  "Description": "Particle effects played when a broken asset lands. The row ID is the hit material of the collision surface it landed on (1 moon surface, 2 stone, 3 soil, 4 wood, ..., 20-28 water and swamp depths); the column is the asset's post-break landing SFX identifier (asset param). No row for the material, or 0: no effect.",
   "Fields": [
     {
       "Field": "sfxId_00",

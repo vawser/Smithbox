@@ -62,7 +62,7 @@
     {
       "Field": "sortId",
       "Name": "Sort ID",
-      "Description": "Menu sort order. -1: not gathered (likely excluded from grouping in the menu)."
+      "Description": "Menu sort order key for this item. -1 gets no special handling: it sorts as an ordinary value (retail: only the repair kits and a test item)."
     },
     {
       "Field": "qwcId",
@@ -412,7 +412,7 @@
     {
       "Field": "isBonfireWarpItem",
       "Name": "Is Bonfire Warp Item",
-      "Description": "Marks bonfire warp items. Likely no longer blocks the item under Warp Prohibition: the original notes say that function was removed from this flag (see Is Affected by Warp Prohibition)."
+      "Description": "Appears unused by the game. Off on every retail row."
     },
     {
       "Field": "enable_Ladder",

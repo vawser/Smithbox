@@ -7,10 +7,12 @@
   <FormatVersion>203</FormatVersion>
   <Fields>
     <Field Def="s32 unk00" />
-    <Field Def="s32 unk04" />
-    <Field Def="s32 unk08" />
-    <Field Def="s32 unk0c" />
-    <Field Def="s32 unk10" />
+    <Field Def="u8 enableJointFollow = 0" />
+    <Field Def="u8 jointNum = 0" />
+    <Field Def="dummy8 pad04[2]" />
+    <Field Def="f32 restShapeFollowRate = 0" />
+    <Field Def="f32 prevJointFollowRate = 0" />
+    <Field Def="f32 prevJointFollowMinWeight = 0" />
     <Field Def="s32 unk14" />
     <Field Def="s32 unk18" />
     <Field Def="s32 unk1c" />

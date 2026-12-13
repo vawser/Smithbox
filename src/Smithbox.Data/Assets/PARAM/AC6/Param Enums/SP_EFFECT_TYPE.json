@@ -966,7 +966,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Request Reinforcements"
         }
       ]
     },
@@ -1632,7 +1632,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Recover Below Max AP (Completion Notice)"
         }
       ]
     },
@@ -1848,7 +1848,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Boost Performance Change Zone"
         }
       ]
     },
@@ -2055,7 +2055,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Can Lock On Through Walls"
         }
       ]
     },
@@ -2064,7 +2064,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Can Be Locked On Through Walls"
         }
       ]
     },
@@ -2082,7 +2082,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Strong Stealth"
         }
       ]
     },
@@ -2091,7 +2091,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Cannot Be Locked On Through Walls"
         }
       ]
     },
@@ -2100,7 +2100,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Stealth Critical"
         }
       ]
     },
@@ -2109,7 +2109,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Change Normal Lock-on Distance"
         }
       ]
     },
@@ -2118,7 +2118,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Hide Search State Marker"
         }
       ]
     },
@@ -2127,7 +2127,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Pulse Armor Deployed"
         }
       ]
     },
@@ -2136,7 +2136,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "HU: Before"
         }
       ]
     },
@@ -2145,7 +2145,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "HU: After"
         }
       ]
     },
@@ -2154,7 +2154,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "HU: After 2"
         }
       ]
     },
@@ -2163,7 +2163,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Hacking"
         }
       ]
     },
@@ -2190,7 +2190,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Neural Backlash"
         }
       ]
     },
@@ -2199,7 +2199,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Smoke Screen"
         }
       ]
     },
@@ -2208,7 +2208,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "ECM Interference"
         }
       ]
     },
@@ -2217,7 +2217,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Survive Kill Floors"
         }
       ]
     },
@@ -2226,7 +2226,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Pulse Shield (Particle Check)"
         }
       ]
     },
@@ -2235,7 +2235,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Coral Shield (Particle Check)"
         }
       ]
     },
@@ -2244,7 +2244,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Unknown"
+          "Text": "Disable Drones"
         }
       ]
     },

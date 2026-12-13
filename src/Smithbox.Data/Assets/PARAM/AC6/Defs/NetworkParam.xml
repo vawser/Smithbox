@@ -687,15 +687,19 @@
       <UnkC0>NET_ARENA_PARAM</UnkC0>
       <UnkC8>アリーナ</UnkC8>
     </Field>
-    <Field Def="s32 unk134" />
-    <Field Def="s32 unk138" />
-    <Field Def="s32 unk13c" />
-    <Field Def="s32 unk140" />
-    <Field Def="s32 unk144" />
-    <Field Def="s32 unk148" />
-    <Field Def="s32 unk14c" />
-    <Field Def="s32 unk150" />
-    <Field Def="s32 unk154" />
+    <Field Def="f32 AWEarlyEndRemainTime = 0" />
+    <Field Def="f32 unk138 = 0" />
+    <Field Def="dummy8 pad13c[3]" />
+    <Field Def="u8 roomListUpdateInterval = 5" />
+    <Field Def="u16 gradeRankRewardPoint0 = 0" />
+    <Field Def="u16 gradeRankRewardPoint1 = 0" />
+    <Field Def="u16 gradeRankRewardPoint2 = 0" />
+    <Field Def="u16 gradeRankRewardPoint3 = 0" />
+    <Field Def="u16 gradeRankRewardPoint4 = 0" />
+    <Field Def="u16 gradeRankRewardPoint5 = 0" />
+    <Field Def="f32 rewardPointRateWin = 0" />
+    <Field Def="f32 rewardPointRateLose = 0" />
+    <Field Def="f32 rewardPointRateDraw = 0" />
     <Field Def="dummy8 pad10[40]">
       <DisplayName>予約</DisplayName>
       <DisplayFormat>%d</DisplayFormat>

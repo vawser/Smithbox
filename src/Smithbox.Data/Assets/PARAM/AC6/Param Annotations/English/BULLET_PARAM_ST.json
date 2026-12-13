@@ -627,12 +627,12 @@
     {
       "Field": "atkPow_forSfx",
       "Name": "Attack Particle Strength",
-      "Description": "Attack strength [SFX]"
+      "Description": "Strength class used to pick the hit particle effects: small, medium, large, extra large or very large."
     },
     {
       "Field": "atkPow_forSe",
       "Name": "Attack Sound Strength",
-      "Description": "Attack strength [Sound]"
+      "Description": "Strength class used to pick the hit sounds: small, large or extra large."
     },
     {
       "Field": "sfxId_Guard",
@@ -942,7 +942,7 @@
     {
       "Field": "shootDmyPolyId",
       "Name": "Firing: Initial Dummy Polygon ID",
-      "Description": "Dummy Polygon ID used on firing."
+      "Description": "Dummy poly the bullet is fired from."
     },
     {
       "Field": "shootEndDmyPolyId",
@@ -957,12 +957,12 @@
     {
       "Field": "cartridgeDmyPolyId",
       "Name": "Cartridge: Initial Dummy Polygon ID",
-      "Description": "ID of cartridge dummy polygon"
+      "Description": "Dummy poly the spent cartridges are ejected from."
     },
     {
       "Field": "cartridgeSfxId",
       "Name": "Cartridge: Particle ID",
-      "Description": "Cartridge Sfx ID"
+      "Description": "Particle effect used for the ejected cartridge."
     },
     {
       "Field": "shootRumbleId",
@@ -1442,7 +1442,7 @@
     {
       "Field": "cartridgeBehaviorParamId",
       "Name": "Cartridge: Behavior ID",
-      "Description": "Cartridge behavior ID"
+      "Description": "Row in CartridgeBehaviorParam that sets how the ejected cartridges move."
     },
     {
       "Field": "cartridgeDelayAppearAddTimeSec",
@@ -1491,8 +1491,8 @@
     },
     {
       "Field": "unk323_5",
-      "Name": "Unknown Boolean",
-      "Description": ""
+      "Name": "Linked copies hit only once",
+      "Description": "When on, linked copies of this bullet hit only once: either by their own impact or at the point where the original bullet hit, whichever comes first, and are then removed. Retail: on for bazookas, grenades and charged plasma/coral shots."
     },
     {
       "Field": "pad03",
@@ -1550,29 +1550,29 @@
       "Description": "Maximum random distance added to Distance Duration. In metres."
     },
     {
-      "Field": "unknown_ClusterMissleRelatedBool",
-      "Name": "Unknown: Cluster Missile Related Boolean",
-      "Description": ""
+      "Field": "isSeparateVerticalHoming",
+      "Name": "Separate vertical homing",
+      "Description": "When on, homing turns the bullet only horizontally; its climb and dive are controlled separately by the four vertical homing fields below. Retail: on only for the Delivery Boy cluster missiles."
     },
     {
-      "Field": "unknown_ClusterMissleRelatedFloat1",
-      "Name": "Unknown: Cluster Missile Related Value 1",
-      "Description": ""
+      "Field": "verticalHomingMaxUpAngle",
+      "Name": "Vertical homing max climb angle [deg]",
+      "Description": "With separate vertical homing, the steepest upward pitch the bullet may take, in degrees. Retail: 60."
     },
     {
-      "Field": "unknown_ClusterMissleRelatedFloat2",
-      "Name": "Unknown: Cluster Missile Related Value 2",
-      "Description": ""
+      "Field": "verticalHomingMaxDownAngle",
+      "Name": "Vertical homing max dive angle [deg]",
+      "Description": "With separate vertical homing, the steepest downward pitch the bullet may take, in degrees (enter a positive value). Retail: 60."
     },
     {
-      "Field": "unknown_ClusterMissleRelatedFloat3",
-      "Name": "Unknown: Cluster Missile Related Value 3",
-      "Description": ""
+      "Field": "verticalHomingPitchSpeed",
+      "Name": "Vertical homing pitch speed [deg/s]",
+      "Description": "With separate vertical homing, how fast the bullet changes its pitch, in degrees per second. 0 (below about 0.6) turns vertical homing off. Retail: 60."
     },
     {
-      "Field": "unknown_ClusterMissleRelatedFloat4",
-      "Name": "Unknown: Cluster Missile Related Value 4",
-      "Description": ""
+      "Field": "verticalHomingStartHeightDiff",
+      "Name": "Vertical homing start height difference [m]",
+      "Description": "With separate vertical homing, the bullet starts climbing or diving towards the target only when the height difference exceeds this many metres; otherwise it levels out. Retail: 20."
     },
     {
       "Field": "pad_end",

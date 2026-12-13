@@ -7,7 +7,7 @@
     {
       "Field": "limitNum_byGroup",
       "Name": "Max Bullet Count in Group",
-      "Description": "Most bullets of this group that can exist at once. Likely, as in Elden Ring, the oldest bullet of the group is ended to make room when a new one is created at the cap."
+      "Description": "Most bullets of this group (Bullet Create Limit Group ID = row ID) that can exist at once. When a new one is created at the cap, the oldest bullet of the group is removed first. Group 0 has no limit. Retail: row 1 = 5, used by the RECON bullets 9100 and 9101."
     },
     {
       "Field": "pad",

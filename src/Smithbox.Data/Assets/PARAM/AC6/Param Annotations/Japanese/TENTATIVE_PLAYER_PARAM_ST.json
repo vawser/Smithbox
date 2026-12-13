@@ -1140,8 +1140,43 @@
       "Description": "アサブ中の地面からの高さ"
     },
     {
-      "Field": "reserve_53",
-      "Name": "予約領域",
+      "Field": "legTypeCorrectionLockOn_Biped",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "legTypeCorrectionLockOn_ReverseJoint",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "legTypeCorrectionLockOn_Tank",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "legTypeCorrectionLockOn_Tetrapod",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "legTypeCorrectionNoLockOn_Biped",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "legTypeCorrectionNoLockOn_ReverseJoint",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "legTypeCorrectionNoLockOn_Tank",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "legTypeCorrectionNoLockOn_Tetrapod",
+      "Name": "",
       "Description": ""
     },
     {
@@ -1150,8 +1185,13 @@
       "Description": ""
     },
     {
+      "Field": "isLockOnReleaseHoldAlways",
+      "Name": "",
+      "Description": ""
+    },
+    {
       "Field": "reserve_53_2",
-      "Name": "予約領域",
+      "Name": "",
       "Description": ""
     },
     {
@@ -1485,7 +1525,7 @@
       "Description": "煙幕時視界倍率_エネミー"
     },
     {
-      "Field": "unk430",
+      "Field": "lockOnReleaseHoldTime",
       "Name": "unk430",
       "Description": ""
     },
@@ -2355,22 +2395,22 @@
       "Description": ""
     },
     {
-      "Field": "unk_0x6fc",
+      "Field": "heightOffsetThreshold_Biped",
       "Name": "unk_0x6fc",
       "Description": ""
     },
     {
-      "Field": "unk_0x700",
+      "Field": "heightOffsetThreshold_ReverseJoint",
       "Name": "unk_0x700",
       "Description": ""
     },
     {
-      "Field": "unk_0x704",
+      "Field": "heightOffsetThreshold_Tetrapod",
       "Name": "unk_0x704",
       "Description": ""
     },
     {
-      "Field": "unk_0x708",
+      "Field": "heightOffsetThreshold_Tank",
       "Name": "unk_0x708",
       "Description": ""
     },

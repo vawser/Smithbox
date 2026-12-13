@@ -7,7 +7,7 @@
     {
       "Field": "teamType",
       "Name": "Team Type",
-      "Description": "Team type"
+      "Description": "Team of characters with this role, which decides who is friend or foe."
     },
     {
       "Field": "pad10",

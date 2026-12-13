@@ -22,7 +22,7 @@
     {
       "Field": "CompareType",
       "Name": "Compare Type",
-      "Description": "How the value is judged when two items are compared (higher is better, lower is better, or not compared). Better values are shown in blue, worse in red."
+      "Description": "How the value is judged when two items are compared. 1: higher is better. 2: lower is better. 0: not compared. Better values are shown in blue, worse in red."
     },
     {
       "Field": "FormatType",
@@ -77,7 +77,7 @@
     {
       "Field": "EditParam1",
       "Name": "Slider: Maximum Value",
-      "Description": "The maximum value for the slider."
+      "Description": "The maximum value for the slider. Unused by other edit types."
     },
     {
       "Field": "extract0_Target",

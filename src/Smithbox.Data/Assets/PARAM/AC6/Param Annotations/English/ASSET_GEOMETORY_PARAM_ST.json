@@ -232,12 +232,12 @@
     {
       "Field": "windEffectType_0",
       "Name": "Wind Effect Type - Before Destruction",
-      "Description": "Wind effect type (before destruction)"
+      "Description": "How wind affects the asset before it breaks. 0: not affected, 1: affected, 2: affected, decided per asset."
     },
     {
       "Field": "windEffectType_1",
       "Name": "Wind Effect Type - After Destruction",
-      "Description": "Wind effect type (after destruction)"
+      "Description": "How wind affects the asset after it breaks. 0: not affected, 1: affected, 2: affected, decided per asset."
     },
     {
       "Field": "overrideMaterialId",

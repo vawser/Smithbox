@@ -2,7 +2,7 @@
   "Param": "EQUIP_PARAM_ACCESSORY_ST",
   "Type": "EQUIP_PARAM_ACCESSORY_ST",
   "Name": "EQUIP_PARAM_ACCESSORY_ST",
-  "Description": "Accessory items: SpEffects applied while equipped, equip group, prices and inventory flags. Carried over from earlier FromSoftware games; likely unused in AC6.",
+  "Description": "Accessory items: SpEffects applied while equipped, equip group, prices and inventory flags. The game's item code still reads these rows (weight, sell value, sort order, icon, equipped SpEffects), but AC6 has no accessory items: the 43 retail rows are Dark Souls rings and no starting character equips one.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -72,7 +72,7 @@
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Menu icon ID"
+      "Description": "Icon shown for this item in menus."
     },
     {
       "Field": "shopLv",
@@ -102,7 +102,7 @@
     {
       "Field": "accessoryCategory",
       "Name": "Accessory Category",
-      "Description": "Accessory category."
+      "Description": "Equipment category of the accessory: Ring or Talisman."
     },
     {
       "Field": "refCategory",
@@ -152,12 +152,12 @@
     {
       "Field": "isDiscard",
       "Name": "Is Discardable",
-      "Description": "Can be discarded."
+      "Description": "When on, the item can be discarded."
     },
     {
       "Field": "isDrop",
       "Name": "Is Droppable",
-      "Description": "Can be dropped."
+      "Description": "When on, the item can be placed on the ground."
     },
     {
       "Field": "pad3",
@@ -187,7 +187,7 @@
     {
       "Field": "compTrophySedId",
       "Name": "Completion Achievement ID",
-      "Description": "SEQ number of the completion-type achievement this item counts towards."
+      "Description": "Sequence number of the completion-type achievement this item counts towards."
     },
     {
       "Field": "residentSpEffectId1",

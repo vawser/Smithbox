@@ -22,22 +22,22 @@
     {
       "Field": "accelTime",
       "Name": "Acceleration Time",
-      "Description": "In seconds."
+      "Description": "Time taken to accelerate to Top Speed. In seconds."
     },
     {
       "Field": "endLength",
       "Name": "End Distance",
-      "Description": "In metres."
+      "Description": "Distance at which the homing ends. In metres."
     },
     {
       "Field": "maxAngLR",
       "Name": "Horizontal Angle Limit",
-      "Description": "In degrees."
+      "Description": "Maximum left/right angle the homing can turn through. In degrees."
     },
     {
       "Field": "maxAngUD",
       "Name": "Vertical Angle Limit",
-      "Description": "In degrees."
+      "Description": "Maximum up/down angle the homing can turn through. In degrees."
     },
     {
       "Field": "maxSpeedKeepTime",

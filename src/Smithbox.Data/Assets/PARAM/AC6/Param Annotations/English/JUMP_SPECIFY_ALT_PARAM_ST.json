@@ -22,7 +22,7 @@
     {
       "Field": "jumpSpecifyAlt_HorizontalMaxSpeedKMPH",
       "Name": "Maximum Horizontal Speed",
-      "Description": "Maximum horizontal speed during the vertical ascent jump. In kilometres per hour. 0 most likely allows no horizontal movement, so the AC climbs straight up; below 0 keeps the AC's normal jump value. Retail pads: 0 (row 100: 500)."
+      "Description": "Cap on horizontal speed during the altitude jump, in kilometres per hour: horizontal velocity is clamped to it, so 0 keeps the AC climbing straight up. Not used on the first launch, whose horizontal speed comes from Previous Horizontal Speed Carry-Over. Below 0 keeps the normal jump value. Retail pads: 0 (row 100: 500)."
     },
     {
       "Field": "jumpSpecifyAlt_HorizontalMaxAccelMPSS",

@@ -2005,7 +2005,7 @@
       "Description": "干渉対象のときの加算アニメ対象か"
     },
     {
-      "Field": "unk343_1",
+      "Field": "useAltTankWeightCorrect",
       "Name": "unk343_1",
       "Description": ""
     },
@@ -2080,8 +2080,13 @@
       "Description": "ジェネレータ性能の補正値"
     },
     {
+      "Field": "heightLiftValue",
+      "Name": "",
+      "Description": ""
+    },
+    {
       "Field": "pad_end",
-      "Name": "パディング",
+      "Name": "",
       "Description": ""
     }
   ]

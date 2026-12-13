@@ -81,23 +81,23 @@
     },
     {
       "Field": "init_inclination_soul",
-      "Name": "Leveling Cost - Base Multiplier",
-      "Description": "Level-up cost formula: slope of the early part of the curve (alpha 1). Inherited from games with level-up costs; likely unused in AC6."
+      "Name": "Level-Up Cost - Base Multiplier",
+      "Description": "Level-up cost, row 200 only: the cost to reach level L is (L + 80)² × (this + Multiplier Growth × max(0, L + 80 − Growth Threshold)) + Flat Offset, rounded down. AC6 has no character levels; the game only reaches this formula from a talk-script query, so it has no known effect. Retail 0.1."
     },
     {
       "Field": "adjustment_value",
-      "Name": "Leveling Cost - Flat Offset",
-      "Description": "Level-up cost formula: early cost adjustment (alpha 2). Likely unused in AC6."
+      "Name": "Level-Up Cost - Flat Offset",
+      "Description": "Level-up cost, row 200 only: added to each level's cost after the curve (see Base Multiplier). No known effect in AC6. Retail 1."
     },
     {
       "Field": "boundry_inclination_soul",
-      "Name": "Leveling Cost - Multiplier Growth",
-      "Description": "Level-up cost formula: affects the slope of the curve after the threshold (alpha 3). Likely unused in AC6."
+      "Name": "Level-Up Cost - Multiplier Growth",
+      "Description": "Level-up cost, row 200 only: added to the Base Multiplier for each level past the Growth Threshold (see Base Multiplier). No known effect in AC6. Retail 0.02."
     },
     {
       "Field": "boundry_value",
-      "Name": "Leveling Cost - Growth Threshold",
-      "Description": "Level-up cost formula: threshold (t) after which the cost slope changes. Likely unused in AC6."
+      "Name": "Level-Up Cost - Growth Threshold",
+      "Description": "Level-up cost, row 200 only: compared against level + 80; past it the multiplier grows by Multiplier Growth per level (see Base Multiplier). No known effect in AC6. Retail 92 (level 12)."
     },
     {
       "Field": "pad",

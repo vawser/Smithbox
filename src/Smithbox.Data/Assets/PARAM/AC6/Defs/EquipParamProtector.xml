@@ -3177,7 +3177,7 @@
       <Maximum>1</Maximum>
       <SortID>10300015</SortID>
     </Field>
-    <Field Def="u8 unk343_1:1" />
+    <Field Def="u8 useAltTankWeightCorrect:1" />
     <Field Def="dummy8 pad13_1:6">
       <DisplayName>パディング</DisplayName>
       <SortID>90000000</SortID>
@@ -3284,10 +3284,7 @@
       <SortID>10410000</SortID>
       <UnkC8>コア専用</UnkC8>
     </Field>
-    <Field Def="dummy8 pad_end[16]">
-      <DisplayName>パディング</DisplayName>
-      <SortID>90000000</SortID>
-      <UnkC8>パディング</UnkC8>
-    </Field>
+    <Field Def="f32 heightLiftValue = 0" />
+    <Field Def="dummy8 pad_end[12]" />
   </Fields>
 </PARAMDEF>

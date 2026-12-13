@@ -27,7 +27,7 @@
     {
       "Field": "reboundLength",
       "Name": "Recoil Distance",
-      "Description": "In metres."
+      "Description": "Distance the control bones move back at 100% recoil. In metres."
     },
     {
       "Field": "animFrame",
@@ -42,12 +42,12 @@
     {
       "Field": "boundKey1_boundFrame",
       "Name": "Recoil Key [1]",
-      "Description": "Frame of recoil key 1."
+      "Description": "Frame in the recoil animation at which key 1 reaches its Recoil Percentage [1]."
     },
     {
       "Field": "boundKey1_boundRate",
       "Name": "Recoil Percentage [1]",
-      "Description": "Recoil amount at key 1, as a percentage (likely of Recoil Distance)."
+      "Description": "Recoil offset at Recoil Key [1], as a percentage of Recoil Distance (100 = the full distance; not capped). The offset is interpolated linearly from the previous key (0% at frame 0) and back to 0% at Recoil Animation Length. Keys are read in order; a key whose frame is 0 is skipped."
     },
     {
       "Field": "boundKey1_dummy",
@@ -57,12 +57,12 @@
     {
       "Field": "boundKey2_boundFrame",
       "Name": "Recoil Key [2]",
-      "Description": "Frame of recoil key 2."
+      "Description": "Frame in the recoil animation at which key 2 reaches its Recoil Percentage [2]."
     },
     {
       "Field": "boundKey2_boundRate",
       "Name": "Recoil Percentage [2]",
-      "Description": "Recoil amount at key 2, as a percentage (likely of Recoil Distance)."
+      "Description": "Recoil offset at Recoil Key [2], as a percentage of Recoil Distance (100 = the full distance; not capped). The offset is interpolated linearly from the previous key (0% at frame 0) and back to 0% at Recoil Animation Length. Keys are read in order; a key whose frame is 0 is skipped."
     },
     {
       "Field": "boundKey2_dummy",
@@ -72,12 +72,12 @@
     {
       "Field": "boundKey3_boundFrame",
       "Name": "Recoil Key [3]",
-      "Description": "Frame of recoil key 3."
+      "Description": "Frame in the recoil animation at which key 3 reaches its Recoil Percentage [3]."
     },
     {
       "Field": "boundKey3_boundRate",
       "Name": "Recoil Percentage [3]",
-      "Description": "Recoil amount at key 3, as a percentage (likely of Recoil Distance)."
+      "Description": "Recoil offset at Recoil Key [3], as a percentage of Recoil Distance (100 = the full distance; not capped). The offset is interpolated linearly from the previous key (0% at frame 0) and back to 0% at Recoil Animation Length. Keys are read in order; a key whose frame is 0 is skipped."
     },
     {
       "Field": "boundKey3_dummy",
@@ -87,12 +87,12 @@
     {
       "Field": "boundKey4_boundFrame",
       "Name": "Recoil Key [4]",
-      "Description": "Frame of recoil key 4."
+      "Description": "Frame in the recoil animation at which key 4 reaches its Recoil Percentage [4]."
     },
     {
       "Field": "boundKey4_boundRate",
       "Name": "Recoil Percentage [4]",
-      "Description": "Recoil amount at key 4, as a percentage (likely of Recoil Distance)."
+      "Description": "Recoil offset at Recoil Key [4], as a percentage of Recoil Distance (100 = the full distance; not capped). The offset is interpolated linearly from the previous key (0% at frame 0) and back to 0% at Recoil Animation Length. Keys are read in order; a key whose frame is 0 is skipped."
     },
     {
       "Field": "boundKey4_dummy",
@@ -102,12 +102,12 @@
     {
       "Field": "boundKey5_boundFrame",
       "Name": "Recoil Key [5]",
-      "Description": "Frame of recoil key 5."
+      "Description": "Frame in the recoil animation at which key 5 reaches its Recoil Percentage [5]."
     },
     {
       "Field": "boundKey5_boundRate",
       "Name": "Recoil Percentage [5]",
-      "Description": "Recoil amount at key 5, as a percentage (likely of Recoil Distance)."
+      "Description": "Recoil offset at Recoil Key [5], as a percentage of Recoil Distance (100 = the full distance; not capped). The offset is interpolated linearly from the previous key (0% at frame 0) and back to 0% at Recoil Animation Length. Keys are read in order; a key whose frame is 0 is skipped."
     },
     {
       "Field": "boundKey5_dummy",
@@ -117,12 +117,12 @@
     {
       "Field": "boundKey6_boundFrame",
       "Name": "Recoil Key [6]",
-      "Description": "Frame of recoil key 6."
+      "Description": "Frame in the recoil animation at which key 6 reaches its Recoil Percentage [6]."
     },
     {
       "Field": "boundKey6_boundRate",
       "Name": "Recoil Percentage [6]",
-      "Description": "Recoil amount at key 6, as a percentage (likely of Recoil Distance)."
+      "Description": "Recoil offset at Recoil Key [6], as a percentage of Recoil Distance (100 = the full distance; not capped). The offset is interpolated linearly from the previous key (0% at frame 0) and back to 0% at Recoil Animation Length. Keys are read in order; a key whose frame is 0 is skipped."
     },
     {
       "Field": "boundKey6_dummy",
@@ -132,12 +132,12 @@
     {
       "Field": "boundKey7_boundFrame",
       "Name": "Recoil Key [7]",
-      "Description": "Frame of recoil key 7."
+      "Description": "Frame in the recoil animation at which key 7 reaches its Recoil Percentage [7]."
     },
     {
       "Field": "boundKey7_boundRate",
       "Name": "Recoil Percentage [7]",
-      "Description": "Recoil amount at key 7, as a percentage (likely of Recoil Distance)."
+      "Description": "Recoil offset at Recoil Key [7], as a percentage of Recoil Distance (100 = the full distance; not capped). The offset is interpolated linearly from the previous key (0% at frame 0) and back to 0% at Recoil Animation Length. Keys are read in order; a key whose frame is 0 is skipped."
     },
     {
       "Field": "boundKey7_dummy",
@@ -147,12 +147,12 @@
     {
       "Field": "boundKey8_boundFrame",
       "Name": "Recoil Key [8]",
-      "Description": "Frame of recoil key 8."
+      "Description": "Frame in the recoil animation at which key 8 reaches its Recoil Percentage [8]."
     },
     {
       "Field": "boundKey8_boundRate",
       "Name": "Recoil Percentage [8]",
-      "Description": "Recoil amount at key 8, as a percentage (likely of Recoil Distance)."
+      "Description": "Recoil offset at Recoil Key [8], as a percentage of Recoil Distance (100 = the full distance; not capped). The offset is interpolated linearly from the previous key (0% at frame 0) and back to 0% at Recoil Animation Length. Keys are read in order; a key whose frame is 0 is skipped."
     },
     {
       "Field": "boundKey8_dummy",
@@ -162,12 +162,12 @@
     {
       "Field": "boundKey9_boundFrame",
       "Name": "Recoil Key [9]",
-      "Description": "Frame of recoil key 9."
+      "Description": "Frame in the recoil animation at which key 9 reaches its Recoil Percentage [9]."
     },
     {
       "Field": "boundKey9_boundRate",
       "Name": "Recoil Percentage [9]",
-      "Description": "Recoil amount at key 9, as a percentage (likely of Recoil Distance)."
+      "Description": "Recoil offset at Recoil Key [9], as a percentage of Recoil Distance (100 = the full distance; not capped). The offset is interpolated linearly from the previous key (0% at frame 0) and back to 0% at Recoil Animation Length. Keys are read in order; a key whose frame is 0 is skipped."
     },
     {
       "Field": "boundKey9_dummy",
@@ -177,12 +177,12 @@
     {
       "Field": "boundKey10_boundFrame",
       "Name": "Recoil Key [10]",
-      "Description": "Frame of recoil key 10."
+      "Description": "Frame in the recoil animation at which key 10 reaches its Recoil Percentage [10]."
     },
     {
       "Field": "boundKey10_boundRate",
       "Name": "Recoil Percentage [10]",
-      "Description": "Recoil amount at key 10, as a percentage (likely of Recoil Distance)."
+      "Description": "Recoil offset at Recoil Key [10], as a percentage of Recoil Distance (100 = the full distance; not capped). The offset is interpolated linearly from the previous key (0% at frame 0) and back to 0% at Recoil Animation Length. Keys are read in order; a key whose frame is 0 is skipped."
     },
     {
       "Field": "boundKey10_dummy",

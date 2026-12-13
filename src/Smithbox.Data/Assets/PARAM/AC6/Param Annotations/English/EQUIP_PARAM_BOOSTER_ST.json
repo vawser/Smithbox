@@ -436,8 +436,8 @@
     },
     {
       "Field": "flyBoostUpperJumpBeginToMaxAccelTimeSec",
-      "Name": "Aerial Boost: Start to Maximum Acceleration Duration after Jump",
-      "Description": "Start acceleration to maximum acceleration duration during aerial boost after jump. In seconds."
+      "Name": "Aerial Boost: Time to Max Acceleration after Jump",
+      "Description": "Time for the rising boost after a high jump input to go from its starting acceleration to its maximum acceleration. In seconds."
     },
     {
       "Field": "QB_RegWeight",

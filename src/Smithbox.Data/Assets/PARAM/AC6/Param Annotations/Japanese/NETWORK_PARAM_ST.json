@@ -335,7 +335,7 @@
       "Description": ""
     },
     {
-      "Field": "unk134",
+      "Field": "AWEarlyEndRemainTime",
       "Name": "unk134",
       "Description": ""
     },
@@ -345,37 +345,57 @@
       "Description": ""
     },
     {
-      "Field": "unk13c",
-      "Name": "unk13c",
+      "Field": "pad13c",
+      "Name": "",
       "Description": ""
     },
     {
-      "Field": "unk140",
-      "Name": "unk140",
+      "Field": "roomListUpdateInterval",
+      "Name": "",
       "Description": ""
     },
     {
-      "Field": "unk144",
-      "Name": "unk144",
+      "Field": "gradeRankRewardPoint0",
+      "Name": "",
       "Description": ""
     },
     {
-      "Field": "unk148",
-      "Name": "unk148",
+      "Field": "gradeRankRewardPoint1",
+      "Name": "",
       "Description": ""
     },
     {
-      "Field": "unk14c",
+      "Field": "gradeRankRewardPoint2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "gradeRankRewardPoint3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "gradeRankRewardPoint4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "gradeRankRewardPoint5",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "rewardPointRateWin",
       "Name": "unk14c",
       "Description": ""
     },
     {
-      "Field": "unk150",
+      "Field": "rewardPointRateLose",
       "Name": "unk150",
       "Description": ""
     },
     {
-      "Field": "unk154",
+      "Field": "rewardPointRateDraw",
       "Name": "unk154",
       "Description": ""
     },

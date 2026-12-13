@@ -1132,7 +1132,7 @@
     {
       "Field": "DamageMaterialThreshold",
       "Name": "Damage Material Change Threshold",
-      "Description": "The damage threshold at which the damage material changes. 0 is 0% damage, 100 is 100% damage."
+      "Description": "Damage taken, as a percentage, at which the NPC switches to its damage material. 0: no damage, 100: dead."
     },
     {
       "Field": "sideUndulationLimit",
@@ -3022,7 +3022,7 @@
     {
       "Field": "criticalDefSfxMaterial",
       "Name": "Critical Hit SFX Material",
-      "Description": "SFX material when hit with a critical hit"
+      "Description": "Additional defence material used for the hit particle effect when the NPC takes a critical hit."
     },
     {
       "Field": "deadEffectMaxTime",
@@ -3332,7 +3332,7 @@
     {
       "Field": "stayPa_Radius",
       "Name": "Stationary Pulse Armor Radius",
-      "Description": "In meters"
+      "Description": "Radius of the stationary Pulse Armor. In metres."
     },
     {
       "Field": "stayPa_MaxHp",
@@ -3347,12 +3347,12 @@
     {
       "Field": "stayPa_DefMaterialSfx",
       "Name": "Stationary Pulse Armor SFX Material",
-      "Description": "SFX material for stationary Pulse Armor"
+      "Description": "Defence material used for the hit particle effect on the stationary Pulse Armor."
     },
     {
       "Field": "stayPa_DefMaterialSe",
       "Name": "Stationary Pulse Armor SE Material",
-      "Description": "SE material for stationary Pulse Armor"
+      "Description": "Defence material used for the hit sound on the stationary Pulse Armor."
     },
     {
       "Field": "stayPa_LaunchSfxId",

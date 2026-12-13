@@ -67,7 +67,7 @@
     {
       "Field": "forceJoinBerserkerBlack",
       "Name": "Invasion: Berserker Spirit",
-      "Description": "Mad red eye orb."
+      "Description": "Network message text ID used when a berserker spirit invades. -1: no message."
     },
     {
       "Field": "sinnerHunterVisitor",
@@ -92,7 +92,7 @@
     {
       "Field": "guardianOfAnolisVisitor",
       "Name": "Visit: Guardian of Anolis",
-      "Description": "Anolis Guardian visitor."
+      "Description": "Network message text ID used when an Anor Londo guardian spirit visits. -1: no message."
     },
     {
       "Field": "rosaliaBlack",

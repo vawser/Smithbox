@@ -211,12 +211,12 @@
     },
     {
       "Field": "judgeRangeBasePosDmyId1",
-      "Name": "Attacker - Throwing Range Judgment - Dummy Poly ID",
+      "Name": "Attacker - Range Check Dummy Poly ID",
       "Description": "Dummy poly the thrower uses as its position when calculating the throw range. -1: the capsule origin."
     },
     {
       "Field": "judgeRangeBasePosDmyId2",
-      "Name": "Defender - Throwing Range Judgment - Dummy Poly ID",
+      "Name": "Defender - Range Check Dummy Poly ID",
       "Description": "Dummy poly the defender uses as its position when calculating the throw range. -1: the capsule origin."
     },
     {

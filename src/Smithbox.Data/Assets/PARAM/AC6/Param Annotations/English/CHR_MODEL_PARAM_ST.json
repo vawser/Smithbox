@@ -27,7 +27,7 @@
     {
       "Field": "modelMemoryType",
       "Name": "Model Memory Type",
-      "Description": "Memory type used by model."
+      "Description": "Memory pool the character's model is loaded into, by size class (Small to Massive)."
     },
     {
       "Field": "texMemoryType",

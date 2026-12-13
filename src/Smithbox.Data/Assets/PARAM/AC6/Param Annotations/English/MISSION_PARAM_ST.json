@@ -62,7 +62,7 @@
     {
       "Field": "missionType",
       "Name": "Mission Type",
-      "Description": "The type of mission this is."
+      "Description": "Kind of mission: story, free exploration, AC test or training."
     },
     {
       "Field": "missionAltType",

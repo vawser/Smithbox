@@ -87,7 +87,7 @@
     {
       "Field": "effectType",
       "Name": "Effect Type",
-      "Description": "Effect type"
+      "Description": "What the VFX applies to. 0: normal (the character), 1: right-hand weapon enchant, 2: left-hand weapon enchant."
     },
     {
       "Field": "soulParamIdForWepEnchant",
@@ -297,7 +297,7 @@
     {
       "Field": "SfxIdOffsetType",
       "Name": "SFX ID Offset Type",
-      "Description": "SfxID offset type"
+      "Description": "How the SFX IDs of this row are offset. 0: none, 1: map offset, 2: per-map variation."
     },
     {
       "Field": "phantomParamOverwriteType",

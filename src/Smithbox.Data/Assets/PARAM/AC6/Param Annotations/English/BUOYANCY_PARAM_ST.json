@@ -12,7 +12,7 @@
     {
       "Field": "drag",
       "Name": "Drag",
-      "Description": "Drag of the water."
+      "Description": "Drag the water applies to floating assets, slowing their movement."
     },
     {
       "Field": "velocityX",

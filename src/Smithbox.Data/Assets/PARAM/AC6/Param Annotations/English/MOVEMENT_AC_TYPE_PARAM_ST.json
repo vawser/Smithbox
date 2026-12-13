@@ -187,7 +187,7 @@
     {
       "Field": "maxStiffSpeedKMPH",
       "Name": "Maximum Landing Stiffness Speed",
-      "Description": "The maximum landing stiffness time is used when landing at or above this speed. In kilometres per hour. Marked as moved to the correction graph param, so likely no longer used."
+      "Description": "Appears unused by the game: the landing stiffness speed is taken from another source (the field is marked as moved to the correction graph param). Retail: 500 (350 on row 500, reverse joint)."
     },
     {
       "Field": "maxStiffTimeSec",

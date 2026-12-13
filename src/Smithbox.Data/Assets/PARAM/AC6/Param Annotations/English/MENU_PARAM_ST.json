@@ -237,7 +237,7 @@
     {
       "Field": "FE_MissionRegionSfxId",
       "Name": "Mission Area Boundary: Particle ID",
-      "Description": "The SFX ID to use for the mission region boundary."
+      "Description": "Particle used to draw the mission area boundary lines."
     },
     {
       "Field": "FE_MissionRegionStartLineDist",

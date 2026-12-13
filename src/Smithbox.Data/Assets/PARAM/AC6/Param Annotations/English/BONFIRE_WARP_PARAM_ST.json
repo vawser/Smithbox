@@ -17,7 +17,7 @@
     {
       "Field": "msgId",
       "Name": "Display Message ID",
-      "Description": "Display message ID"
+      "Description": "Text ID of the message shown for this entry, from the menu text."
     },
     {
       "Field": "menuTextId",

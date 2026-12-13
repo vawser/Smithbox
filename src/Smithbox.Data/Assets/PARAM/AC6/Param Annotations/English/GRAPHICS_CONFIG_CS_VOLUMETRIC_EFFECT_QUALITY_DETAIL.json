@@ -62,7 +62,7 @@
     {
       "Field": "fogVolumeUpScaleType",
       "Name": "Fog Upscaling",
-      "Description": "Upscaling type used for fog volumes."
+      "Description": "How fog volumes are upscaled to the screen. 0: always draw at high resolution, 1: bilateral upscaling, 2: linear upscaling."
     },
     {
       "Field": "fogVolumeUpScaleInTwoStageEnabled",

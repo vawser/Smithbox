@@ -851,8 +851,8 @@
     },
     {
       "Field": "unk200",
-      "Name": "",
-      "Description": ""
+      "Name": "Obstacle check ray length",
+      "Description": "Length (m) of a ray cast straight out from the AC's body along its facing axis to detect an obstacle; the game keeps a yes/no result. 0 turns the check off. Retail: 15 in row 0, 0 in row 1."
     },
     {
       "Field": "bladeBrakeTimeScale",
@@ -1140,19 +1140,59 @@
       "Description": "Height above the ground kept during Assault Boost."
     },
     {
-      "Field": "reserve_53",
-      "Name": "",
-      "Description": ""
+      "Field": "legTypeCorrectionLockOn_Biped",
+      "Name": "Leg correction with a lock target: bipedal",
+      "Description": "Per-leg-type correction for bipedal legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+    },
+    {
+      "Field": "legTypeCorrectionLockOn_ReverseJoint",
+      "Name": "Leg correction with a lock target: reverse-joint",
+      "Description": "Per-leg-type correction for reverse-joint legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+    },
+    {
+      "Field": "legTypeCorrectionLockOn_Tank",
+      "Name": "Leg correction with a lock target: tank",
+      "Description": "Per-leg-type correction for tank legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+    },
+    {
+      "Field": "legTypeCorrectionLockOn_Tetrapod",
+      "Name": "Leg correction with a lock target: tetrapod",
+      "Description": "Per-leg-type correction for tetrapod legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+    },
+    {
+      "Field": "legTypeCorrectionNoLockOn_Biped",
+      "Name": "Leg correction without a lock target: bipedal",
+      "Description": "Per-leg-type correction for bipedal legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+    },
+    {
+      "Field": "legTypeCorrectionNoLockOn_ReverseJoint",
+      "Name": "Leg correction without a lock target: reverse-joint",
+      "Description": "Per-leg-type correction for reverse-joint legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+    },
+    {
+      "Field": "legTypeCorrectionNoLockOn_Tank",
+      "Name": "Leg correction without a lock target: tank",
+      "Description": "Per-leg-type correction for tank legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+    },
+    {
+      "Field": "legTypeCorrectionNoLockOn_Tetrapod",
+      "Name": "Leg correction without a lock target: tetrapod",
+      "Description": "Per-leg-type correction for tetrapod legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
     },
     {
       "Field": "unk30c",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game. Retail sets 0.5 in row 0 (stored as float bits)."
+    },
+    {
+      "Field": "isLockOnReleaseHoldAlways",
+      "Name": "Always apply lock-on release hold",
+      "Description": "1: the lock-on release hold time always applies when lock-on ends. 0: it is skipped when the lock is dropped in one game-set case (not established). Retail: 0."
     },
     {
       "Field": "reserve_53_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Reserved",
+      "Description": "Padding."
     },
     {
       "Field": "scanAngle",
@@ -1485,9 +1525,9 @@
       "Description": "View (lock-on) range multiplier for enemies inside a smoke screen."
     },
     {
-      "Field": "unk430",
-      "Name": "",
-      "Description": ""
+      "Field": "lockOnReleaseHoldTime",
+      "Name": "Lock-on release hold time",
+      "Description": "Time (s) after lock-on is switched off during which the game still treats the player as locked on. Retail: 0.5."
     },
     {
       "Field": "tankTexScroll_FowardScale",
@@ -2355,24 +2395,24 @@
       "Description": "Delay before the SpEffect (text presentation) applied on recovering from a fall out of the area. In seconds."
     },
     {
-      "Field": "unk_0x6fc",
-      "Name": "",
-      "Description": ""
+      "Field": "heightOffsetThreshold_Biped",
+      "Name": "Height lift threshold: bipedal legs",
+      "Description": "Bipedal legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body. Retail: 0.4."
     },
     {
-      "Field": "unk_0x700",
-      "Name": "",
-      "Description": ""
+      "Field": "heightOffsetThreshold_ReverseJoint",
+      "Name": "Height lift threshold: reverse-joint legs",
+      "Description": "Reverse-joint legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body. Retail: 10 (never reached)."
     },
     {
-      "Field": "unk_0x704",
-      "Name": "",
-      "Description": ""
+      "Field": "heightOffsetThreshold_Tetrapod",
+      "Name": "Height lift threshold: tetrapod legs",
+      "Description": "Tetrapod legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body. Retail: 0.6."
     },
     {
-      "Field": "unk_0x708",
-      "Name": "",
-      "Description": ""
+      "Field": "heightOffsetThreshold_Tank",
+      "Name": "Height lift threshold: tank legs",
+      "Description": "Tank legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body. Retail: 10 (never reached)."
     },
     {
       "Field": "reserve_999",

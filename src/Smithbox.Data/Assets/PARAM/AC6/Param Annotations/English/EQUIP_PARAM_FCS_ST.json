@@ -27,7 +27,7 @@
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "The icon ID to use."
+      "Description": "Menu icon ID. Marked obsolete: the menu preview icon comes from Model ID."
     },
     {
       "Field": "modelId",

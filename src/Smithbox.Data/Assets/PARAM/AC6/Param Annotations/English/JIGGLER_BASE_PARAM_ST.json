@@ -77,12 +77,12 @@
     {
       "Field": "behaviorParamId",
       "Name": "Rotation Behavior ID",
-      "Description": "The rotation behavior parameter to use."
+      "Description": "Row in JigglerBehaviorParam that sets how the jiggle bone rotates."
     },
     {
       "Field": "behaviorSlideParamId",
       "Name": "Movement Behavior ID",
-      "Description": "The movement behavior parameter to use."
+      "Description": "Row in JigglerBehaviorSlideParam that sets how the jiggle bone moves."
     },
     {
       "Field": "limitOffset_MinX",

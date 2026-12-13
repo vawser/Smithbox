@@ -32,7 +32,7 @@
     {
       "Field": "splingFactor",
       "Name": "Spring Strength",
-      "Description": "The strength of the spring."
+      "Description": "Stiffness of the wheel's suspension spring."
     },
     {
       "Field": "compressPow",

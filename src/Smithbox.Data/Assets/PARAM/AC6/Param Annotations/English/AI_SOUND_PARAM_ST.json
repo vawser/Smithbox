@@ -62,7 +62,7 @@
     {
       "Field": "priority",
       "Name": "Priority",
-      "Description": "AI sound priority"
+      "Description": "Which sound an NPC follows: it only takes a sound whose priority is at least that of the sound it already follows, and between equal priorities the nearer one. Higher wins."
     },
     {
       "Field": "soundBehaviorId",

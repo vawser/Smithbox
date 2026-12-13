@@ -42,7 +42,7 @@
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "Weight [kg]."
+      "Description": "Weight of the weapon, in kg."
     },
     {
       "Field": "weaponWeightRate",
@@ -567,22 +567,22 @@
     {
       "Field": "isNormalAttackType",
       "Name": "Menu Display: Normal",
-      "Description": "The attack type for menu display."
+      "Description": "Menu only: if ON, the menu lists Normal as one of the weapon's attack types."
     },
     {
       "Field": "isBlowAttackType",
       "Name": "Menu Display: Strike",
-      "Description": "The attack type for menu display."
+      "Description": "Menu only: if ON, the menu lists Strike as one of the weapon's attack types."
     },
     {
       "Field": "isSlashAttackType",
       "Name": "Menu Display: Slash",
-      "Description": "The attack type for menu display."
+      "Description": "Menu only: if ON, the menu lists Slash as one of the weapon's attack types."
     },
     {
       "Field": "isThrustAttackType",
       "Name": "Menu Display: Thrust",
-      "Description": "The attack type for menu display."
+      "Description": "Menu only: if ON, the menu lists Thrust as one of the weapon's attack types."
     },
     {
       "Field": "isEnhance",
@@ -1357,7 +1357,7 @@
     {
       "Field": "lookAtParamId",
       "Name": "LookAt ID",
-      "Description": "The LookAt param ID to use."
+      "Description": "LookAtParam row to use (LookAtParam_Npc for NPCs)."
     },
     {
       "Field": "pad4_7",
@@ -1421,8 +1421,8 @@
     },
     {
       "Field": "unk2a4",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused",
+      "Description": "Appears unused by the game. Retail: 0 except row 85305000 (Mining ship interceptor machine gun), where it holds 3.0 stored as a float."
     },
     {
       "Field": "totalBulletNum",
@@ -1447,17 +1447,17 @@
     {
       "Field": "lockSightHeightScale",
       "Name": "Lock Vertical %",
-      "Description": "The vertical scale of the lock-on."
+      "Description": "Multiplier for the height of this weapon's lock sight (the on-screen lock-on box)."
     },
     {
       "Field": "lockSightWidthScale",
       "Name": "Lock Width %",
-      "Description": "The width scale of the lock-on."
+      "Description": "Multiplier for the width of this weapon's lock sight (the on-screen lock-on box)."
     },
     {
       "Field": "lockTimeSec",
       "Name": "Lock Time",
-      "Description": "The time until the secondary lock. In seconds. Marked as moved to the behaviour param, so likely unused."
+      "Description": "Appears unused by the game. Retail sets 0.5 to 2.3 on some BAWS MT weapons."
     },
     {
       "Field": "bladeHomingParamId",
@@ -1497,12 +1497,12 @@
     {
       "Field": "pairEquipWep",
       "Name": "Pair-equipped Weapon ID",
-      "Description": "The weapon ID equipped as a pair with this weapon."
+      "Description": "EquipParamWeapon row of the weapon equipped as a pair with this one."
     },
     {
       "Field": "operationPartsId",
       "Name": "Operation Permission Type ID",
-      "Description": "The operation permission type for this weapon. Likely an AtkOperationPartsParam ID."
+      "Description": "Picks the AtkNpcOperationPartsParam row for this weapon's slot when the character is set up: row ID = the NPC's Operation Permission Type Offset × 10000 + this value. Retail: 0 on every row."
     },
     {
       "Field": "bulletCost",

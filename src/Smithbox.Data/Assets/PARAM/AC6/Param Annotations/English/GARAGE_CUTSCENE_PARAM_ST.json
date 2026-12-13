@@ -42,42 +42,42 @@
     {
       "Field": "sortieCutSceneID1",
       "Name": "Starting Cutscene Variant: 1",
-      "Description": "A variant of the starting cutscene."
+      "Description": "A variant of the cutscene for the first half of the sortie, played when the AC heads out on a mission."
     },
     {
       "Field": "sortieCutSceneID2",
       "Name": "Starting Cutscene Variant: 2",
-      "Description": "A variant of the starting cutscene."
+      "Description": "A variant of the cutscene for the first half of the sortie, played when the AC heads out on a mission."
     },
     {
       "Field": "sortieCutSceneID3",
       "Name": "Starting Cutscene Variant: 3",
-      "Description": "A variant of the starting cutscene."
+      "Description": "A variant of the cutscene for the first half of the sortie, played when the AC heads out on a mission."
     },
     {
       "Field": "sortieCutSceneID4",
       "Name": "Starting Cutscene Variant: 4",
-      "Description": "A variant of the starting cutscene."
+      "Description": "A variant of the cutscene for the first half of the sortie, played when the AC heads out on a mission."
     },
     {
       "Field": "sortieCutSceneID5",
       "Name": "Starting Cutscene Variant: 5",
-      "Description": "A variant of the starting cutscene."
+      "Description": "A variant of the cutscene for the first half of the sortie, played when the AC heads out on a mission."
     },
     {
       "Field": "sortieCutSceneID6",
       "Name": "Starting Cutscene Variant: 6",
-      "Description": "A variant of the starting cutscene."
+      "Description": "A variant of the cutscene for the first half of the sortie, played when the AC heads out on a mission."
     },
     {
       "Field": "sortieCutSceneID7",
       "Name": "Starting Cutscene Variant: 7",
-      "Description": "A variant of the starting cutscene."
+      "Description": "A variant of the cutscene for the first half of the sortie, played when the AC heads out on a mission."
     },
     {
       "Field": "sortieCutSceneID8",
       "Name": "Starting Cutscene Variant: 8",
-      "Description": "A variant of the starting cutscene."
+      "Description": "A variant of the cutscene for the first half of the sortie, played when the AC heads out on a mission."
     },
     {
       "Field": "returnCutSceneID1",

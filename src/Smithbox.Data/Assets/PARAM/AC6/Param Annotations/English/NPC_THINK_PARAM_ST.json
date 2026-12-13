@@ -202,7 +202,7 @@
     {
       "Field": "caravanRole",
       "Name": "Caravan Role",
-      "Description": "Role in the caravan"
+      "Description": "Role of this enemy in a caravan group. 0: attack, 1: guard, 2: master."
     },
     {
       "Field": "callHelp_CallValidMinDistTarget",
@@ -422,7 +422,7 @@
     {
       "Field": "disableLocalSteering",
       "Name": "Disable Local Steering",
-      "Description": "ON: turns off local steering, the behaviour of moving around other characters. Possibly unused."
+      "Description": "Appears unused by the game. Retail turns it on only for the automatic patrol rows (100, 540 to 542)."
     },
     {
       "Field": "goalAction_ToCautionThreat",
@@ -457,7 +457,7 @@
     {
       "Field": "shareTargetType",
       "Name": "Share Target Type",
-      "Description": "Sets the type of target to share to."
+      "Description": "What the target shared with allies is used for. 0: none, 1: search, 2: attack, 3: search and attack."
     },
     {
       "Field": "goalAction_ToFind",
@@ -891,8 +891,8 @@
     },
     {
       "Field": "unk191_2",
-      "Name": "",
-      "Description": ""
+      "Name": "Skip target position update",
+      "Description": "When set, the AI skips, in some situations, an update that moves a stored point to its current target's position. Exact effect not established. Retail: set on 16 rows (BAWS Bipedal MT, PCA Heavy Cavalry), all of which also set the jump-edge navigation stay flag."
     },
     {
       "Field": "pad2",

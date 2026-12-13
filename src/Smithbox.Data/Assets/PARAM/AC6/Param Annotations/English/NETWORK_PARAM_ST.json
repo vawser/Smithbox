@@ -335,49 +335,69 @@
       "Description": "Time limit of a 3v3 (team match) battle."
     },
     {
-      "Field": "unk134",
-      "Name": "",
-      "Description": ""
+      "Field": "AWEarlyEndRemainTime",
+      "Name": "3v3 early end: minimum time left",
+      "Description": "3v3 team match: if fewer than six players are left in the match while more than this many seconds of match time remain, the match is ended early. Seconds. Retail 60."
     },
     {
       "Field": "unk138",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused (3v3 block)",
+      "Description": "Appears unused by the game. Retail 1.0."
     },
     {
-      "Field": "unk13c",
-      "Name": "",
-      "Description": ""
+      "Field": "pad13c",
+      "Name": "Padding",
+      "Description": "Padding."
     },
     {
-      "Field": "unk140",
-      "Name": "",
-      "Description": ""
+      "Field": "roomListUpdateInterval",
+      "Name": "Online room list refresh interval",
+      "Description": "Online arena room list: minimum time (s) before the list can be searched again. Retail: 5."
     },
     {
-      "Field": "unk144",
-      "Name": "",
-      "Description": ""
+      "Field": "gradeRankRewardPoint0",
+      "Name": "Match points: grade rank 0",
+      "Description": "Ranked match points for a player of grade rank 0 (the highest). Points given are this value times the victory, defeat or draw rate, rounded; 0 gives nothing, and a player with no grade rank gets nothing. Points go to the arena point balance (capped at 999,999,999) used to buy name plates. Retail: 160."
     },
     {
-      "Field": "unk148",
-      "Name": "",
-      "Description": ""
+      "Field": "gradeRankRewardPoint1",
+      "Name": "Match points: grade rank 1",
+      "Description": "Ranked match points for a player of grade rank 1. Points given are this value times the victory, defeat or draw rate, rounded; 0 gives nothing, and a player with no grade rank gets nothing. Points go to the arena point balance (capped at 999,999,999) used to buy name plates. Retail: 120."
     },
     {
-      "Field": "unk14c",
-      "Name": "",
-      "Description": ""
+      "Field": "gradeRankRewardPoint2",
+      "Name": "Match points: grade rank 2",
+      "Description": "Ranked match points for a player of grade rank 2. Points given are this value times the victory, defeat or draw rate, rounded; 0 gives nothing, and a player with no grade rank gets nothing. Points go to the arena point balance (capped at 999,999,999) used to buy name plates. Retail: 100."
     },
     {
-      "Field": "unk150",
-      "Name": "",
-      "Description": ""
+      "Field": "gradeRankRewardPoint3",
+      "Name": "Match points: grade rank 3",
+      "Description": "Ranked match points for a player of grade rank 3. Points given are this value times the victory, defeat or draw rate, rounded; 0 gives nothing, and a player with no grade rank gets nothing. Points go to the arena point balance (capped at 999,999,999) used to buy name plates. Retail: 80."
     },
     {
-      "Field": "unk154",
-      "Name": "",
-      "Description": ""
+      "Field": "gradeRankRewardPoint4",
+      "Name": "Match points: grade rank 4",
+      "Description": "Ranked match points for a player of grade rank 4. Points given are this value times the victory, defeat or draw rate, rounded; 0 gives nothing, and a player with no grade rank gets nothing. Points go to the arena point balance (capped at 999,999,999) used to buy name plates. Retail: 60."
+    },
+    {
+      "Field": "gradeRankRewardPoint5",
+      "Name": "Match points: grade rank 5",
+      "Description": "Ranked match points for a player of grade rank 5 (the lowest). Points given are this value times the victory, defeat or draw rate, rounded; 0 gives nothing, and a player with no grade rank gets nothing. Points go to the arena point balance (capped at 999,999,999) used to buy name plates. Retail: 50."
+    },
+    {
+      "Field": "rewardPointRateWin",
+      "Name": "Match points rate: victory",
+      "Description": "Multiplier on the grade rank match points after a victory. Retail 1.0."
+    },
+    {
+      "Field": "rewardPointRateLose",
+      "Name": "Match points rate: defeat",
+      "Description": "Multiplier on the grade rank match points after a defeat. Retail 0.5."
+    },
+    {
+      "Field": "rewardPointRateDraw",
+      "Name": "Match points rate: draw",
+      "Description": "Multiplier on the grade rank match points after a draw. Retail 0.7."
     },
     {
       "Field": "pad10",

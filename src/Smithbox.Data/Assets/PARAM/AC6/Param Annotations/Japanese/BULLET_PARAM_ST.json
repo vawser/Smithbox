@@ -1550,27 +1550,27 @@
       "Description": "距離寿命に追加されるランダム最大値"
     },
     {
-      "Field": "unknown_ClusterMissleRelatedBool",
+      "Field": "isSeparateVerticalHoming",
       "Name": "unknown_ClusterMissleRelatedBool",
       "Description": ""
     },
     {
-      "Field": "unknown_ClusterMissleRelatedFloat1",
+      "Field": "verticalHomingMaxUpAngle",
       "Name": "unknown_ClusterMissleRelatedFloat1",
       "Description": ""
     },
     {
-      "Field": "unknown_ClusterMissleRelatedFloat2",
+      "Field": "verticalHomingMaxDownAngle",
       "Name": "unknown_ClusterMissleRelatedFloat2",
       "Description": ""
     },
     {
-      "Field": "unknown_ClusterMissleRelatedFloat3",
+      "Field": "verticalHomingPitchSpeed",
       "Name": "unknown_ClusterMissleRelatedFloat3",
       "Description": ""
     },
     {
-      "Field": "unknown_ClusterMissleRelatedFloat4",
+      "Field": "verticalHomingStartHeightDiff",
       "Name": "unknown_ClusterMissleRelatedFloat4",
       "Description": ""
     },

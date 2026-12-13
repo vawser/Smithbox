@@ -1392,7 +1392,7 @@
       <Increment>1</Increment>
       <SortID>7385</SortID>
     </Field>
-    <Field Def="s32 unk200" />
+    <Field Def="f32 unk200 = 0" />
     <Field Def="f32 bladeBrakeTimeScale = 19.2">
       <DisplayName>【ブレホ】ブレーキ時間係数</DisplayName>
       <Description>ブレホブレーキの時間にかかる係数</Description>
@@ -1885,19 +1885,17 @@
       <Increment>0.1</Increment>
       <SortID>1625</SortID>
     </Field>
-    <Field Def="dummy8 reserve_53[32]">
-      <DisplayName>予約領域</DisplayName>
-      <DisplayFormat>%.1f</DisplayFormat>
-      <EditFlags>Wrap</EditFlags>
-      <SortID>100004</SortID>
-    </Field>
+    <Field Def="f32 legTypeCorrectionLockOn_Biped = 0" />
+    <Field Def="f32 legTypeCorrectionLockOn_ReverseJoint = 0" />
+    <Field Def="f32 legTypeCorrectionLockOn_Tank = 0" />
+    <Field Def="f32 legTypeCorrectionLockOn_Tetrapod = 0" />
+    <Field Def="f32 legTypeCorrectionNoLockOn_Biped = 0" />
+    <Field Def="f32 legTypeCorrectionNoLockOn_ReverseJoint = 0" />
+    <Field Def="f32 legTypeCorrectionNoLockOn_Tank = 0" />
+    <Field Def="f32 legTypeCorrectionNoLockOn_Tetrapod = 0" />
     <Field Def="s32 unk30c" />
-    <Field Def="dummy8 reserve_53_2[2]">
-      <DisplayName>予約領域</DisplayName>
-      <DisplayFormat>%.1f</DisplayFormat>
-      <EditFlags>Wrap</EditFlags>
-      <SortID>100005</SortID>
-    </Field>
+    <Field Def="u8 isLockOnReleaseHoldAlways = 0" />
+    <Field Def="dummy8 reserve_53_2[1]" />
     <Field Def="u16 scanAngle = 360">
       <DisplayName>【スキャン】スキャン角度[度]</DisplayName>
       <Description>スキャンが有効な角度</Description>
@@ -2464,7 +2462,7 @@
       <Maximum>1</Maximum>
       <SortID>1512</SortID>
     </Field>
-    <Field Def="s32 unk430" />
+    <Field Def="f32 lockOnReleaseHoldTime = 0" />
     <Field Def="f32 tankTexScroll_FowardScale = 30">
       <DisplayName>【タンク】無限軌道の前後のテクスチャスクロールスケール</DisplayName>
       <Description>タンクのテクスチャスクロールの速度(Km/h)に対するスケール値</Description>
@@ -3894,10 +3892,10 @@
       <SortID>10000</SortID>
     </Field>
     
-    <Field Def="f32 unk_0x6fc" />
-    <Field Def="f32 unk_0x700" />
-    <Field Def="f32 unk_0x704" />
-    <Field Def="f32 unk_0x708" />
+    <Field Def="f32 heightOffsetThreshold_Biped" />
+    <Field Def="f32 heightOffsetThreshold_ReverseJoint" />
+    <Field Def="f32 heightOffsetThreshold_Tetrapod" />
+    <Field Def="f32 heightOffsetThreshold_Tank" />
     
     <Field Def="dummy8 reserve_999[308]">
       <DisplayName>予約</DisplayName>

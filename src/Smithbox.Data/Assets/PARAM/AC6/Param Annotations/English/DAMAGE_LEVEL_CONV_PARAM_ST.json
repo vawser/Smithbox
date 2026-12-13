@@ -7,7 +7,7 @@
     {
       "Field": "damageLevel_00",
       "Name": "Initial Damage Level",
-      "Description": "Initial damage level."
+      "Description": "Damage level used in the initial state, before any conversion threshold is exceeded."
     },
     {
       "Field": "pad0_1",

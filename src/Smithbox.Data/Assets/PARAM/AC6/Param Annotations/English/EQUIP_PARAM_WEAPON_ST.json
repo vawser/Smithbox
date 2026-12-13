@@ -42,7 +42,7 @@
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "Weight [kg]."
+      "Description": "Weight, in kg. Counts towards the AC's load."
     },
     {
       "Field": "weaponWeightRate",
@@ -567,22 +567,22 @@
     {
       "Field": "isNormalAttackType",
       "Name": "Menu Display: Normal",
-      "Description": "The attack type for menu display."
+      "Description": "Menu only: if ON, the menu lists Normal as one of the weapon's attack types."
     },
     {
       "Field": "isBlowAttackType",
       "Name": "Menu Display: Strike",
-      "Description": "The attack type for menu display."
+      "Description": "Menu only: if ON, the menu lists Strike as one of the weapon's attack types."
     },
     {
       "Field": "isSlashAttackType",
       "Name": "Menu Display: Slash",
-      "Description": "The attack type for menu display."
+      "Description": "Menu only: if ON, the menu lists Slash as one of the weapon's attack types."
     },
     {
       "Field": "isThrustAttackType",
       "Name": "Menu Display: Thrust",
-      "Description": "The attack type for menu display."
+      "Description": "Menu only: if ON, the menu lists Thrust as one of the weapon's attack types."
     },
     {
       "Field": "isEnhance",
@@ -1357,7 +1357,7 @@
     {
       "Field": "lookAtParamId",
       "Name": "LookAt ID",
-      "Description": "The LookAt param ID to use."
+      "Description": "LookAtParam row to use (LookAtParam_Npc for NPCs)."
     },
     {
       "Field": "pad4_7",
@@ -1447,12 +1447,12 @@
     {
       "Field": "lockSightHeightScale",
       "Name": "Lock Vertical %",
-      "Description": "The vertical scale of the lock-on."
+      "Description": "Multiplier for the height of this weapon's lock sight (the on-screen lock-on box)."
     },
     {
       "Field": "lockSightWidthScale",
       "Name": "Lock Width %",
-      "Description": "The width scale of the lock-on."
+      "Description": "Multiplier for the width of this weapon's lock sight (the on-screen lock-on box)."
     },
     {
       "Field": "lockTimeSec",
@@ -1792,7 +1792,7 @@
     {
       "Field": "paTurnOnSfxId",
       "Name": "Pulse Armor: Particle ID (Deployed)",
-      "Description": "The SFX ID to use for Pulse Armor when deployed."
+      "Description": "Particle played when the Pulse Armor is deployed, at Pulse Armor: Dummy Polygon ID (Deployed)."
     },
     {
       "Field": "paTurnOnSfxDmypoly",
@@ -2891,8 +2891,8 @@
     },
     {
       "Field": "menu_SfxFakeShootCount_Charge",
-      "Name": "Assembly Menu: Fake Shot Count in Attack Particle (Charged)",
-      "Description": "The number of 'fake' shots used in the particle that represents the attack."
+      "Name": "Assembly Menu: Fake Shot Count in Particle (Charged)",
+      "Description": "The number of 'fake' shots used in the particle that represents the charged attack."
     },
     {
       "Field": "menu_SrcGenerationDirectHit_Charge",
@@ -2991,7 +2991,7 @@
     },
     {
       "Field": "menu_IntervalMulAtkPower",
-      "Name": "Assembly Menu: Is Attack Power Multiplied by Interval Count",
+      "Name": "Assembly Menu: Attack Power Multiplied by Interval Count",
       "Description": "If ON, the attack power stat is multiplied by the bullet interval count."
     },
     {
@@ -3001,7 +3001,7 @@
     },
     {
       "Field": "menu_KrswShoot_Charge",
-      "Name": "Assembly Menu: Is 2nd stage shot for KARASAWA (Charged)",
+      "Name": "Assembly Menu: Is 2nd Stage KARASAWA Shot (Charged)",
       "Description": "If ON, the menu treats this weapon's charged shot as a two-stage shot, as used by the KARASAWA."
     },
     {
@@ -3016,8 +3016,8 @@
     },
     {
       "Field": "menu_AtkPowSfxFakeShootCount",
-      "Name": "Assembly Menu: Number of Fake Shots for Attack Power",
-      "Description": "The number of fake shots used in the SFX to apply to attack power stat."
+      "Name": "Assembly Menu: Attack Power Fake Shots",
+      "Description": "Number of fake shots in the attack particle that the menu's attack power stat is multiplied by."
     },
     {
       "Field": "makeCollisionPaBaesDmypolyId",
@@ -3036,8 +3036,8 @@
     },
     {
       "Field": "menu_AtkPowSfxFakeShootCount_Charge",
-      "Name": "Assembly Menu: Number of Fake Shots for Attack Power (Charged)",
-      "Description": "The number of fake shots used in the SFX to apply to attack power stat."
+      "Name": "Assembly Menu: Attack Power Fake Shots (Charged)",
+      "Description": "Number of fake shots in the charged attack particle that the menu's attack power stat is multiplied by."
     },
     {
       "Field": "menu_SrcGenerationAtkPower2",
@@ -3061,8 +3061,8 @@
     },
     {
       "Field": "menu_AtkPowSfxFakeShootCount2",
-      "Name": "Assembly Menu: Number of Fake Shots for Attack Power (2nd Stage KARASAWA)",
-      "Description": "The number of fake shots used in the SFX to apply to attack power stat."
+      "Name": "Assembly Menu: Attack Power Fake Shots (KARASAWA)",
+      "Description": "Number of fake shots in the attack particle that the menu's attack power stat is multiplied by, for the second-stage shot of a KARASAWA-style two-stage weapon."
     },
     {
       "Field": "menu_SrcGenerationAtkPower_Charge2",
@@ -3086,8 +3086,8 @@
     },
     {
       "Field": "menu_AtkPowSfxFakeShootCount_Charge2",
-      "Name": "Assembly Menu: Number of Fake Shots for Attack Power (Charged, 2nd Stage KARASAWA)",
-      "Description": "The number of fake shots used in the SFX to apply to attack power stat."
+      "Name": "Assembly Menu: Attack Power Fake Shots (Charged, KARASAWA)",
+      "Description": "Number of fake shots in the charged attack particle that the menu's attack power stat is multiplied by, for the second-stage shot of a KARASAWA-style two-stage weapon."
     },
     {
       "Field": "menu_SrcBehaviorId2_StrongMelee",

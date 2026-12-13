@@ -10,22 +10,32 @@
       "Description": ""
     },
     {
-      "Field": "unk04",
-      "Name": "unk04",
+      "Field": "enableJointFollow",
+      "Name": "",
       "Description": ""
     },
     {
-      "Field": "unk08",
+      "Field": "jointNum",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad04",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "restShapeFollowRate",
       "Name": "unk08",
       "Description": ""
     },
     {
-      "Field": "unk0c",
+      "Field": "prevJointFollowRate",
       "Name": "unk0c",
       "Description": ""
     },
     {
-      "Field": "unk10",
+      "Field": "prevJointFollowMinWeight",
       "Name": "unk10",
       "Description": ""
     },

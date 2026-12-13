@@ -6,7 +6,7 @@
   "Fields": [
     {
       "Field": "Alpha",
-      "Name": "Alpha",
+      "Name": "Blur Alpha",
       "Description": "Strength of the zoom blur."
     },
     {

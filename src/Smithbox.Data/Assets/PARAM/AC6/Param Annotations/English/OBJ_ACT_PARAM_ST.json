@@ -87,7 +87,7 @@
     {
       "Field": "eventKickTiming",
       "Name": "Event Execution Timing",
-      "Description": "Event execution timing"
+      "Description": "When the action's event is triggered: before the animation plays (at the start of the action) or after it finishes."
     },
     {
       "Field": "pad1",

@@ -156,17 +156,17 @@
     },
     {
       "Field": "ImpossibleCultDialogId_NpcWhiteGhost_MaxChr",
-      "Name": "Ritual Action: Dialog ID - Spirit Summon (No Slots)",
+      "Name": "Ritual Action: Dialog ID - Summon (No Slots)",
       "Description": "Dialog shown when the spirit summon ritual cannot be performed because no summon slot is free."
     },
     {
       "Field": "ImpossibleCultDialogId_NpcWhiteGhost_AreaOut",
-      "Name": "Ritual Action: Dialog ID - Spirit Summon (Outside Area)",
+      "Name": "Ritual Action: Dialog ID - Summon (Outside Area)",
       "Description": "Dialog shown when the spirit summon ritual cannot be performed because the player is outside the summon area."
     },
     {
       "Field": "ImpossibleCultDialogId_NpcWhiteGhost_AreaClear",
-      "Name": "Ritual Action: Dialog ID - Spirit Summon (Area Clear)",
+      "Name": "Ritual Action: Dialog ID - Summon (Area Cleared)",
       "Description": "Dialog shown when the spirit summon ritual cannot be performed because the area is already cleared."
     },
     {
@@ -191,7 +191,7 @@
     },
     {
       "Field": "RecoverBelowMaxHpCompletionNoticeSpEffectId",
-      "Name": "Notification SpEffect ID: Recovery when HP is below Max",
+      "Name": "Notification SpEffect ID: Recovery Below Max HP",
       "Description": "SpEffect that signals that the 'recover while HP is below maximum' effect has completed. Mainly used for multiplayer sync."
     },
     {
@@ -276,23 +276,23 @@
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byCoopSign_Umbasa",
-      "Name": "Enemy Detection: Bullet ID - Co-operator Sign (Sun Covenant)",
+      "Name": "Enemy Detection: Bullet ID - Co-operator Sign (Sun)",
       "Description": "The detection bullet ID to use for this specified type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byCoopSign_Berserker",
-      "Name": "Enemy Detection: Bullet ID - Co-operator Sign (Berserker Covenant)",
+      "Name": "Enemy Detection: Bullet ID - Co-operator Sign (Berserker)",
       "Description": "The detection bullet ID to use for this specified type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byCoopSign_Sinners",
-      "Name": "Enemy Detection: Bullet ID - Co-operator Sign (Sinner Covenant)",
+      "Name": "Enemy Detection: Bullet ID - Co-operator Sign (Sinner)",
       "Description": "The detection bullet ID to use for this specified type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byCoopRing_RedHunter",
-      "Name": "Enemy Detection: Bullet ID - Co-operator Ring (Intruder Hunter Covenant)",
-      "Description": "The detection bullet ID to use for this specified type. Also used by the multiplayer auto-fire."
+      "Name": "Enemy Detection: Bullet ID - Co-operator Ring (Hunter)",
+      "Description": "Detection bullet fired for a co-operator wearing the intruder hunter covenant ring. Also used by the multiplayer auto-fire."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeOrb_None",
@@ -301,17 +301,17 @@
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeOrb_Umbasa",
-      "Name": "Enemy Detection: Bullet ID - Intruder Orb (Sun Covenant)",
+      "Name": "Enemy Detection: Bullet ID - Intruder Orb (Sun)",
       "Description": "The detection bullet ID to use for this specified type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeOrb_Berserker",
-      "Name": "Enemy Detection: Bullet ID - Intruder Orb (Berserker Covenant)",
+      "Name": "Enemy Detection: Bullet ID - Intruder Orb (Berserker)",
       "Description": "The detection bullet ID to use for this specified type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeOrb_Sinners",
-      "Name": "Enemy Detection: Bullet ID - Intruder Orb (Sinner Covenant)",
+      "Name": "Enemy Detection: Bullet ID - Intruder Orb (Sinner)",
       "Description": "The detection bullet ID to use for this specified type."
     },
     {
@@ -321,38 +321,38 @@
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeSign_Umbasa",
-      "Name": "Enemy Detection: Bullet ID - Intruder Sign (Sun Covenant)",
+      "Name": "Enemy Detection: Bullet ID - Intruder Sign (Sun)",
       "Description": "The detection bullet ID to use for this specified type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeSign_Berserker",
-      "Name": "Enemy Detection: Bullet ID - Intruder Sign (Berserker Covenant)",
+      "Name": "Enemy Detection: Bullet ID - Intruder Sign (Berserker)",
       "Description": "The detection bullet ID to use for this specified type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeSign_Sinners",
-      "Name": "Enemy Detection: Bullet ID - Intruder Sign (Sinner Covenant)",
+      "Name": "Enemy Detection: Bullet ID - Intruder Sign (Sinner)",
       "Description": "The detection bullet ID to use for this specified type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeRing_Sinners",
-      "Name": "Enemy Detection: Bullet ID - Intruder Ring (Sinner Covenant)",
+      "Name": "Enemy Detection: Bullet ID - Intruder Ring (Sinner)",
       "Description": "The detection bullet ID to use for this specified type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeRing_GuardianOfBoss",
-      "Name": "Enemy Detection: Bullet ID - Intruder Ring (Boss: Forest Covenant)",
-      "Description": "The detection bullet ID to use for this specified type."
+      "Name": "Enemy Detection: Bullet ID - Intruder Ring (Boss)",
+      "Description": "Detection bullet fired for an intruder wearing the boss guardian covenant ring."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeRing_GuardianOfMap",
-      "Name": "Enemy Detection: Bullet ID - Intruder Ring (Map: Forest Covenant)",
-      "Description": "The detection bullet ID to use for this specified type."
+      "Name": "Enemy Detection: Bullet ID - Intruder Ring (Map)",
+      "Description": "Detection bullet fired for an intruder wearing the map guardian covenant ring."
     },
     {
       "Field": "ActivityOfDeadSpEffect_BulletId",
       "Name": "Dead Again SpEffect: Bullet ID",
-      "Description": "The bullet ID to use for the Dead Again SpEffect."
+      "Description": "Bullet fired when the Dead Again SpEffect triggers."
     },
     {
       "Field": "ActivityOfDeadSpEffect_ShootBulletDummypolyId",
@@ -501,112 +501,112 @@
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_0",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [0] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [0] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_1",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [1] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [1] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_2",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [2] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [2] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_3",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [3] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [3] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_4",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [4] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [4] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_5",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [5] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [5] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_6",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [6] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [6] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_7",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [7] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [7] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_8",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [8] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [8] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_9",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [9] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [9] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_10",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [10] (Friendly Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [10] (Friendly)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with friendly phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_0",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [0] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [0] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_1",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [1] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [1] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_2",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [2] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [2] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_3",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [3] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [3] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_4",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [4] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [4] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_5",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [5] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [5] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_6",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [6] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [6] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_7",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [7] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [7] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_8",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [8] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [8] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_9",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [9] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [9] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_10",
-      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [10] (Hostile Phantom)",
+      "Name": "Level Sync: Maximum Weapon Reinforcement Coefficient [10] (Hostile)",
       "Description": "The maximum weapon reinforcement level factor to use when determining whether to apply level synchronization with hostile phantoms."
     },
     {
@@ -656,17 +656,17 @@
     },
     {
       "Field": "StealthSystemSightCutRate_SightHide_NotStealthMode",
-      "Name": "Stealth System: Player in Grass - Enemy Sight Reduction %",
+      "Name": "Stealth System: Sight Cut % - Grass Only",
       "Description": "The enemy visibility reduction rate to apply when the player is in grass but does not have SpEffect 150."
     },
     {
       "Field": "StealthSystemSightCutRate_NotSightHide_StealthMode",
-      "Name": "Stealth System: Player not in Grass - Enemy Sight Reduction %",
+      "Name": "Stealth System: Sight Cut % - SpEffect Only",
       "Description": "The enemy visibility reduction rate to apply when the player is not in grass and has SpEffect 150."
     },
     {
       "Field": "StealthSystemSightCutRate_SightHide_StealthMode",
-      "Name": "Stealth System: Player in Grass - Enemy Sight Reduction %",
+      "Name": "Stealth System: Sight Cut % - Both",
       "Description": "The enemy visibility reduction rate to apply when the player is in grass and has SpEffect 150."
     },
     {

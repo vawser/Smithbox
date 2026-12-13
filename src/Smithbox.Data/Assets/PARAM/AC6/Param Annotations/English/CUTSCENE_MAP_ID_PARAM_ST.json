@@ -37,32 +37,32 @@
     {
       "Field": "RequireMapId1",
       "Name": "Display Requirement: Map ID [2]",
-      "Description": "As Display Requirement: Map ID [1]."
+      "Description": "Map needed to show the cutscene, as an 8-digit map ID. A guest uses this list to decide whether it can play the cutscene. 0: none."
     },
     {
       "Field": "RequireMapId2",
       "Name": "Display Requirement: Map ID [3]",
-      "Description": "As Display Requirement: Map ID [1]."
+      "Description": "Map needed to show the cutscene, as an 8-digit map ID. A guest uses this list to decide whether it can play the cutscene. 0: none."
     },
     {
       "Field": "RequireMapId3",
       "Name": "Display Requirement: Map ID [4]",
-      "Description": "As Display Requirement: Map ID [1]."
+      "Description": "Map needed to show the cutscene, as an 8-digit map ID. A guest uses this list to decide whether it can play the cutscene. 0: none."
     },
     {
       "Field": "RequireMapId4",
       "Name": "Display Requirement: Map ID [5]",
-      "Description": "As Display Requirement: Map ID [1]."
+      "Description": "Map needed to show the cutscene, as an 8-digit map ID. A guest uses this list to decide whether it can play the cutscene. 0: none."
     },
     {
       "Field": "RequireMapId5",
       "Name": "Display Requirement: Map ID [6]",
-      "Description": "As Display Requirement: Map ID [1]."
+      "Description": "Map needed to show the cutscene, as an 8-digit map ID. A guest uses this list to decide whether it can play the cutscene. 0: none."
     },
     {
       "Field": "RequireMapId6",
       "Name": "Display Requirement: Map ID [7]",
-      "Description": "As Display Requirement: Map ID [1]."
+      "Description": "Map needed to show the cutscene, as an 8-digit map ID. A guest uses this list to decide whether it can play the cutscene. 0: none."
     },
     {
       "Field": "CutsceneId",

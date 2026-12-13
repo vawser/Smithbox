@@ -117,7 +117,7 @@
     {
       "Field": "flatBladeCount",
       "Name": "Flat Texture: Number of Planes",
-      "Description": "Number of flat planes."
+      "Description": "Number of planes each flat grass tuft is made of."
     },
     {
       "Field": "flatSlant",

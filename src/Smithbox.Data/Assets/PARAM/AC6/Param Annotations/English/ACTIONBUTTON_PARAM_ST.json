@@ -77,7 +77,7 @@
     {
       "Field": "textBoxType",
       "Name": "Textbox Type",
-      "Description": "Text box type"
+      "Description": "Style of the prompt box. Only 0 (Action Button) exists."
     },
     {
       "Field": "raycastType",
@@ -147,7 +147,7 @@
     {
       "Field": "sameCategoryActionDisplay",
       "Name": "Same Category Action Display",
-      "Description": "Whether or not action buttons with the same category specified in the program are displayed on top of each other."
+      "Description": "If ON, prompts in the same category (set by the game code) can be shown overlapping each other."
     },
     {
       "Field": "effectDispDist",

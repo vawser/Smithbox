@@ -2,7 +2,7 @@
   "Param": "PLAYER_COLORING_PRESET",
   "Type": "PLAYER_COLORING_PRESET",
   "Name": "PLAYER_COLORING_PRESET",
-  "Description": "Preset colour schemes for the player AC. Each row is one preset with 14 colouring slots (likely one per AC part), each holding a pattern ID, two material property values and RGBA colours for the base, sub, support, optional and device colour groups.",
+  "Description": "Preset colour schemes for the player AC. Each row is one preset (retail: 0 default, 1 red, 2 blue, 3 yellow, 4 peach, 5 green) with 14 colouring slots (likely one per AC part or unit), each holding a pattern ID, two material property values and RGBA colours for the base, sub, support, optional and device colour groups. Retail presets give all 14 slots the same values.",
   "Fields": [
     {
       "Field": "slot0_PatternID",

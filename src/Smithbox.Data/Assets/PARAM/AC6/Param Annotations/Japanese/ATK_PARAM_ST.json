@@ -1900,7 +1900,7 @@
       "Description": "アーマーヒット時にヒットストップしないようにするか"
     },
     {
-      "Field": "unk353_2",
+      "Field": "isMultiHitIgnoreSource",
       "Name": "unk353_2",
       "Description": ""
     },

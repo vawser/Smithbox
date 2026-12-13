@@ -97,7 +97,7 @@
     {
       "Field": "corectSARecover",
       "Name": "Poise Recovery Correction",
-      "Description": "The poise recovery correction value."
+      "Description": "Modifier on the super armour (poise) recovery time."
     },
     {
       "Field": "originEquipPro",
@@ -1462,7 +1462,7 @@
     {
       "Field": "legTypeLockCamIdOffset",
       "Name": "Lock Camera Param ID (for Legs only)",
-      "Description": "Legs only - Lock camera ID offset."
+      "Description": "Legs only: offset added to the lock camera (LockCamParam) ID."
     },
     {
       "Field": "consumeEN",
@@ -1502,12 +1502,12 @@
     {
       "Field": "leftWeaponHangerType",
       "Name": "Left Weapon Hanger Type",
-      "Description": "The type of weapon used in the left-weapon hanger."
+      "Description": "Hanger type for the left arm weapon: none, single or double."
     },
     {
       "Field": "rightWeaponHangerType",
       "Name": "Right Weapon Hanger Type",
-      "Description": "The type of weapon used in the right-weapon hanger."
+      "Description": "Hanger type for the right arm weapon: none, single or double."
     },
     {
       "Field": "legAnimCategoryOffset",
@@ -1606,7 +1606,7 @@
     },
     {
       "Field": "hoveringQbAddSpeedKMH",
-      "Name": "Tetrapod: Hover Quick Boost: Initial Velocity Addition (for Legs)",
+      "Name": "Tetrapod: Hover Quick Boost Extra Speed (for Legs)",
       "Description": "The additional initial velocity added during a Quick Boost while hovering. In kilometres per hour."
     },
     {
@@ -2005,9 +2005,9 @@
       "Description": "If ON, this part receives the heavyweight additive animation when it is an interference target."
     },
     {
-      "Field": "unk343_1",
-      "Name": "Unknown Field",
-      "Description": ""
+      "Field": "useAltTankWeightCorrect",
+      "Name": "Use alternate tank weight curves",
+      "Description": "Legs only. When set, the tank movement stats that scale with weight (walk initial, max and normal speed, grounded boost max speed, inertia change, drift speed and traction) use calc correct graphs 220–227 instead of 270–277. Retail: set only on EL-TL-11 FORTALEZA."
     },
     {
       "Field": "pad13_1",
@@ -2080,9 +2080,14 @@
       "Description": "A multiplier applied to the energy supply delay after actions if this part is equipped."
     },
     {
+      "Field": "heightLiftValue",
+      "Name": "Height lift value",
+      "Description": "Cores and legs: the equipped core's and legs' values are added; the amount above the leg type's height lift threshold (TentativePlayerParam) raises the AC's physics body, capped at 2 m. Retail: about -0.42 to 1.02."
+    },
+    {
       "Field": "pad_end",
-      "Name": "",
-      "Description": ""
+      "Name": "Padding",
+      "Description": "Padding."
     }
   ]
 }

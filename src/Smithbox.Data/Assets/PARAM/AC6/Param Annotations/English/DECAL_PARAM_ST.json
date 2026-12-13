@@ -202,7 +202,7 @@
     {
       "Field": "bIntpEnable_forTank",
       "Name": "Enable Interpolation (for Tank)",
-      "Description": "Enable Interpolation setting used for tanks (likely tank legs): if set, decals keep being placed for as long as the TAE event lasts."
+      "Description": "Appears unused by the game: only Enable Interpolation is read. Retail turns it on for 24 rows (the AC footprint decals)."
     },
     {
       "Field": "pad_01",
@@ -272,17 +272,17 @@
     {
       "Field": "diffuseColorR",
       "Name": "Albedo Color: R",
-      "Description": "Albedo color R"
+      "Description": "Red of the albedo colour, 0-255 (255 = full)."
     },
     {
       "Field": "diffuseColorG",
       "Name": "Albedo Color: G",
-      "Description": "Albedo color G"
+      "Description": "Green of the albedo colour, 0-255 (255 = full)."
     },
     {
       "Field": "diffuseColorB",
       "Name": "Albedo Color: B",
-      "Description": "Albedo color B"
+      "Description": "Blue of the albedo colour, 0-255 (255 = full)."
     },
     {
       "Field": "bLifeEnable",
@@ -422,17 +422,17 @@
     {
       "Field": "emissiveColorR",
       "Name": "Emissive Color: R",
-      "Description": "Emissive color R"
+      "Description": "Red of the emissive colour, 0-255 (255 = full)."
     },
     {
       "Field": "emissiveColorG",
       "Name": "Emissive Color: G",
-      "Description": "Emissive color G"
+      "Description": "Green of the emissive colour, 0-255 (255 = full)."
     },
     {
       "Field": "emissiveColorB",
       "Name": "Emissive Color: B",
-      "Description": "Emissive color B"
+      "Description": "Blue of the emissive colour, 0-255 (255 = full)."
     },
     {
       "Field": "maxDecalSfxCreatableSlopeAngleDeg",

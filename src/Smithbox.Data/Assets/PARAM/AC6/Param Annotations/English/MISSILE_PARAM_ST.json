@@ -2,7 +2,7 @@
   "Param": "MISSILE_PARAM_ST",
   "Type": "MISSILE_PARAM_ST",
   "Name": "MISSILE_PARAM_ST",
-  "Description": "Missile definitions: particle effect, lifetime, hit sphere, speed, gravity, acceleration and damage. Likely a legacy param.",
+  "Description": "Appears unused by the game: not in the retail regulation and not loaded by the game. Would hold missile definitions: particle effect, lifetime, hit sphere, speed, gravity, acceleration and damage.",
   "Fields": [
     {
       "Field": "FFXID",

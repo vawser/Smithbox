@@ -881,12 +881,12 @@
     },
     {
       "Field": "hover2LegsWalkLeftTurn_TurnMoveDirLimitX",
-      "Name": "[Tetrapod: Walk - Left Turn] Correction Limit Angle: X",
+      "Name": "[Tetrapod: Walk - Left Turn] Correction Limit: X",
       "Description": "Maximum angle (X) when correcting in the direction of movement."
     },
     {
       "Field": "hover2LegsWalkLeftTurn_TurnMoveDirLimitY",
-      "Name": "[Tetrapod: Walk - Left Turn] Correction Limit Angle: Y",
+      "Name": "[Tetrapod: Walk - Left Turn] Correction Limit: Y",
       "Description": "Maximum angle (Y) when correcting in the direction of movement."
     },
     {
@@ -901,12 +901,12 @@
     },
     {
       "Field": "hover2LegsWalkRightTurn_TurnMoveDirLimitX",
-      "Name": "[Tetrapod: Walk - Right Turn] Correction Limit Angle: X",
+      "Name": "[Tetrapod: Walk - Right Turn] Correction Limit: X",
       "Description": "Maximum angle (X) when correcting in the direction of movement."
     },
     {
       "Field": "hover2LegsWalkRightTurn_TurnMoveDirLimitY",
-      "Name": "[Tetrapod: Walk - Right Turn] Correction Limit Angle: Y",
+      "Name": "[Tetrapod: Walk - Right Turn] Correction Limit: Y",
       "Description": "Maximum angle (Y) when correcting in the direction of movement."
     },
     {
@@ -1001,12 +1001,12 @@
     },
     {
       "Field": "hover2LegsRunLeftTurn_TurnMoveDirLimitX",
-      "Name": "[Tetrapod: Run - Left Turn] Correction Limit Angle: X",
+      "Name": "[Tetrapod: Run - Left Turn] Correction Limit: X",
       "Description": "Maximum angle (X) when correcting in the direction of movement."
     },
     {
       "Field": "hover2LegsRunLeftTurn_TurnMoveDirLimitY",
-      "Name": "[Tetrapod: Run - Left Turn] Correction Limit Angle: Y",
+      "Name": "[Tetrapod: Run - Left Turn] Correction Limit: Y",
       "Description": "Maximum angle (Y) when correcting in the direction of movement."
     },
     {
@@ -1021,12 +1021,12 @@
     },
     {
       "Field": "hover2LegsRunRightTurn_TurnMoveDirLimitX",
-      "Name": "[Tetrapod: Run - Right Turn] Correction Limit Angle: X",
+      "Name": "[Tetrapod: Run - Right Turn] Correction Limit: X",
       "Description": "Maximum angle (X) when correcting in the direction of movement."
     },
     {
       "Field": "hover2LegsRunRightTurn_TurnMoveDirLimitY",
-      "Name": "[Tetrapod: Run - Right Turn] Correction Limit Angle: Y",
+      "Name": "[Tetrapod: Run - Right Turn] Correction Limit: Y",
       "Description": "Maximum angle (Y) when correcting in the direction of movement."
     },
     {
@@ -1041,12 +1041,12 @@
     },
     {
       "Field": "tankQbFront_TurnMoveDirLimitX",
-      "Name": "[Tank: Quick Boost - Forward] Correction Limit Angle: X",
+      "Name": "[Tank: Quick Boost - Forward] Correction Limit: X",
       "Description": "Maximum angle (X) when correcting in the direction of movement."
     },
     {
       "Field": "tankQbFront_TurnMoveDirLimitY",
-      "Name": "[Tank: Quick Boost - Forward] Correction Limit Angle: Y",
+      "Name": "[Tank: Quick Boost - Forward] Correction Limit: Y",
       "Description": "Maximum angle (Y) when correcting in the direction of movement."
     },
     {
@@ -1061,12 +1061,12 @@
     },
     {
       "Field": "tankQbBack_TurnMoveDirLimitX",
-      "Name": "[Tank: Quick Boost - Backward] Correction Limit Angle: X",
+      "Name": "[Tank: Quick Boost - Backward] Correction Limit: X",
       "Description": "Maximum angle (X) when correcting in the direction of movement."
     },
     {
       "Field": "tankQbBack_TurnMoveDirLimitY",
-      "Name": "[Tank: Quick Boost - Backward] Correction Limit Angle: Y",
+      "Name": "[Tank: Quick Boost - Backward] Correction Limit: Y",
       "Description": "Maximum angle (Y) when correcting in the direction of movement."
     },
     {
@@ -1081,12 +1081,12 @@
     },
     {
       "Field": "tankQbLeft_TurnMoveDirLimitX",
-      "Name": "[Tank: Quick Boost - Left] Correction Limit Angle: X",
+      "Name": "[Tank: Quick Boost - Left] Correction Limit: X",
       "Description": "Maximum angle (X) when correcting in the direction of movement."
     },
     {
       "Field": "tankQbLeft_TurnMoveDirLimitY",
-      "Name": "[Tank: Quick Boost - Left] Correction Limit Angle: Y",
+      "Name": "[Tank: Quick Boost - Left] Correction Limit: Y",
       "Description": "Maximum angle (Y) when correcting in the direction of movement."
     },
     {
@@ -1101,12 +1101,12 @@
     },
     {
       "Field": "tankQbRight_TurnMoveDirLimitX",
-      "Name": "[Tank: Quick Boost - Right] Correction Limit Angle: X",
+      "Name": "[Tank: Quick Boost - Right] Correction Limit: X",
       "Description": "Maximum angle (X) when correcting in the direction of movement."
     },
     {
       "Field": "tankQbRight_TurnMoveDirLimitY",
-      "Name": "[Tank: Quick Boost - Right] Correction Limit Angle: Y",
+      "Name": "[Tank: Quick Boost - Right] Correction Limit: Y",
       "Description": "Maximum angle (Y) when correcting in the direction of movement."
     },
     {
@@ -1161,12 +1161,12 @@
     },
     {
       "Field": "hovertTankGroundWaterShallow_TurnMoveDirLimitX",
-      "Name": "[Tank: Hover - Shallow Water] Correction Limit Angle: X",
+      "Name": "[Tank: Hover - Shallow Water] Correction Limit: X",
       "Description": "Maximum angle (X) when correcting in the direction of movement."
     },
     {
       "Field": "hovertTankGroundWaterShallow_TurnMoveDirLimitY",
-      "Name": "[Tank: Hover - Shallow Water] Correction Limit Angle: Y",
+      "Name": "[Tank: Hover - Shallow Water] Correction Limit: Y",
       "Description": "Maximum angle (Y) when correcting in the direction of movement."
     },
     {

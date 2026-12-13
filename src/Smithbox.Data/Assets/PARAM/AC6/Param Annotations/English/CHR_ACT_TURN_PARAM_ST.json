@@ -41,12 +41,12 @@
     },
     {
       "Field": "speedTurnRate_MinSpeedTurnRate",
-      "Name": "Base - Turn Speed Rate: % at Minimum Speed",
+      "Name": "Base - Turn Speed Rate: Minimum Rate",
       "Description": "Speed turn rate applied at or below the minimum speed."
     },
     {
       "Field": "speedTurnRate_MaxSpeedTurnRate",
-      "Name": "Base - Turn Speed Rate: % at Maximum Speed",
+      "Name": "Base - Turn Speed Rate: Maximum Rate",
       "Description": "Speed turn rate applied at or above the maximum speed."
     },
     {
@@ -61,12 +61,12 @@
     },
     {
       "Field": "timeTurnRate_MinTimeTurnRate",
-      "Name": "Base - Turn Time Rate: % at Minimum Time",
+      "Name": "Base - Turn Time Rate: Minimum Rate",
       "Description": "Time turn rate applied at or before the minimum time."
     },
     {
       "Field": "timeTurnRate_MaxTimeTurnRate",
-      "Name": "Base - Turn Time Rate: % at Maximum Time",
+      "Name": "Base - Turn Time Rate: Maximum Rate",
       "Description": "Time turn rate applied at or after the maximum time."
     },
     {
@@ -101,12 +101,12 @@
     },
     {
       "Field": "lookTargetMode_SpeedTurnRate_MinSpeedTurnRate",
-      "Name": "Look Target - Turn Speed Rate: % at Minimum Speed",
+      "Name": "Look Target - Turn Speed Rate: Minimum Rate",
       "Description": "Look target mode. Speed turn rate applied at or below the minimum speed."
     },
     {
       "Field": "lookTargetMode_SpeedTurnRate_MaxSpeedTurnRate",
-      "Name": "Look Target - Turn Speed Rate: % at Maximum Speed",
+      "Name": "Look Target - Turn Speed Rate: Maximum Rate",
       "Description": "Look target mode. Speed turn rate applied at or above the maximum speed."
     },
     {
@@ -121,12 +121,12 @@
     },
     {
       "Field": "lookTargetMode_TimeTurnRate_MinTimeTurnRate",
-      "Name": "Look Target - Turn Time Rate: % at Minimum Time",
+      "Name": "Look Target - Turn Time Rate: Minimum Rate",
       "Description": "Look target mode. Time turn rate applied at or before the minimum time."
     },
     {
       "Field": "lookTargetMode_TimeTurnRate_MaxTimeTurnRate",
-      "Name": "Look Target - Turn Time Rate: % at Maximum Time",
+      "Name": "Look Target - Turn Time Rate: Maximum Rate",
       "Description": "Look target mode. Time turn rate applied at or after the maximum time."
     },
     {
@@ -151,32 +151,32 @@
     },
     {
       "Field": "timeTurnRate_MinTimeTurnAccelRate",
-      "Name": "Base - Time Turn Acceleration Rate: Minimum Acceleration Rate",
+      "Name": "Base - Time Turn Acceleration Rate: Minimum Rate",
       "Description": "Angular acceleration rate applied at or before the minimum time."
     },
     {
       "Field": "timeTurnRate_MaxTimeTurnAccelRate",
-      "Name": "Base - Time Turn Acceleration Rate: Maximum Acceleration Rate",
+      "Name": "Base - Time Turn Acceleration Rate: Maximum Rate",
       "Description": "Angular acceleration rate applied at or after the maximum time."
     },
     {
       "Field": "lookTargetMode_TimeTurnRate_MinTimeSec_Accel",
-      "Name": "Look Target - Time Turn Acceleration Rate: Minimum Time",
+      "Name": "Look Target - Time Turn Accel: Minimum Time",
       "Description": "Look target mode. Up to this time after the parameter switches, the angular acceleration rate at minimum time applies. In seconds."
     },
     {
       "Field": "lookTargetMode_TimeTurnRate_MaxTimeSec_Accel",
-      "Name": "Look Target - Time Turn Acceleration Rate: Maximum Time",
+      "Name": "Look Target - Time Turn Accel: Maximum Time",
       "Description": "Look target mode. From this time after the parameter switches onward, the angular acceleration rate at maximum time applies. In seconds."
     },
     {
       "Field": "lookTargetMode_TimeTurnRate_MinTimeTurnAccelRate",
-      "Name": "Look Target - Time Turn Acceleration Rate: Minimum Acceleration Rate",
+      "Name": "Look Target - Time Turn Accel: Minimum Rate",
       "Description": "Look target mode. Angular acceleration rate applied at or before the minimum time."
     },
     {
       "Field": "lookTargetMode_TimeTurnRate_MaxTimeTurnAccelRate",
-      "Name": "Look Target - Time Turn Acceleration Rate: Maximum Acceleration Rate",
+      "Name": "Look Target - Time Turn Accel: Maximum Rate",
       "Description": "Look target mode. Angular acceleration rate applied at or after the maximum time."
     },
     {

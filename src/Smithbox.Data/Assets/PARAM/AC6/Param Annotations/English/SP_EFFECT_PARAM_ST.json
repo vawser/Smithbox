@@ -346,7 +346,7 @@
     },
     {
       "Field": "sightRangeMag_forEnemyBattle",
-      "Name": "Visual Search Magnification % - For Enemy in Combat",
+      "Name": "Visual Search Magnification % - For Enemy (Combat)",
       "Description": "Multiplier on the distance at which others can see this character, during combat."
     },
     {
@@ -407,7 +407,7 @@
     {
       "Field": "atkOccurrenceSpEffectId",
       "Name": "Attack SpEffect ID",
-      "Description": "ID of spEffectParam to add to victim when the owner hits an enemy.\nRequires stateInfo 152 or 153 (and likely other values used for weapon buffs) to work (VFX present)"
+      "Description": "SpEffect applied to the target when the owner's attack hits. Only works while this effect's State Info is 152 or 153, and only for attack types its Weapon Influence Type and related settings cover. -1: none. Retail: -1 on every row except the test row 0."
     },
     {
       "Field": "guardDefFlickPowerRate",
@@ -957,7 +957,7 @@
     {
       "Field": "accumuOverVal",
       "Name": "Accumulator: Upper Limit Value",
-      "Description": "The upper limit value to use for this accumulator."
+      "Description": "When the accumulator's counter reaches this value, the SpEffect applied at Upper Limit is triggered."
     },
     {
       "Field": "accumuUnderFireId",
@@ -967,7 +967,7 @@
     {
       "Field": "accumuUnderVal",
       "Name": "Accumulator: Lower Limit Value",
-      "Description": "The lower limit value to use for this accumulator."
+      "Description": "When the accumulator's counter reaches this value, the SpEffect applied at Lower Limit is triggered."
     },
     {
       "Field": "accumuVal",
@@ -1541,12 +1541,12 @@
     },
     {
       "Field": "sightRangeMagSearch_forEnemy",
-      "Name": "Seen Target - Visual Search Distance %: Out of Combat",
+      "Name": "Seen Target - Visual Search Distance %: Non-Combat",
       "Description": "The visual search distance multiplier to apply for the effect owner's 'seen' target when not in combat."
     },
     {
       "Field": "sightRangeMagSearch_forEnemyBattle",
-      "Name": "Seen Target - Visual Search Distance %: In Combat",
+      "Name": "Seen Target - Visual Search Distance %: Combat",
       "Description": "The visual search distance multiplier to apply for the effect owner's 'seen' target when in combat."
     },
     {
@@ -1627,12 +1627,12 @@
     {
       "Field": "eventPartsReviveRate",
       "Name": "Target Part: HP Revival %",
-      "Description": "The HP revival rate for the target part."
+      "Description": "HP the target part is revived with. In percent."
     },
     {
       "Field": "eventPartsRecoverRate",
       "Name": "Target Part: HP Recovery %",
-      "Description": "The HP recovery rate for the target part."
+      "Description": "HP recovered on the target part. In percent."
     },
     {
       "Field": "changePaRate",
@@ -1726,8 +1726,8 @@
     },
     {
       "Field": "unk390",
-      "Name": "Unknown 0x390",
-      "Description": ""
+      "Name": "Player reference point dummy poly",
+      "Description": "While this effect is on the player's AC, the game takes the AC's position from this dummy poly instead of its origin for certain position queries (probably navmesh/pathfinding). -1: none. With several effects, the first one found with a value of 0 or more applies. Retail: -1 except test rows 9991100 and 74009999 (210)."
     },
     {
       "Field": "pad8",

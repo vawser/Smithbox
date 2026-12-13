@@ -67,162 +67,162 @@
     {
       "Field": "triggerActionType_00",
       "Name": "Trigger Action Type [00]",
-      "Description": "ChrBehavior condition judgement type for trigger 0."
+      "Description": "Condition type that ChrBehavior checks for trigger 0."
     },
     {
       "Field": "triggerActionType_01",
       "Name": "Trigger Action Type [01]",
-      "Description": "ChrBehavior condition judgement type for trigger 1."
+      "Description": "Condition type that ChrBehavior checks for trigger 1."
     },
     {
       "Field": "triggerActionType_02",
       "Name": "Trigger Action Type [02]",
-      "Description": "ChrBehavior condition judgement type for trigger 2."
+      "Description": "Condition type that ChrBehavior checks for trigger 2."
     },
     {
       "Field": "triggerActionType_03",
       "Name": "Trigger Action Type [03]",
-      "Description": "ChrBehavior condition judgement type for trigger 3."
+      "Description": "Condition type that ChrBehavior checks for trigger 3."
     },
     {
       "Field": "triggerActionType_04",
       "Name": "Trigger Action Type [04]",
-      "Description": "ChrBehavior condition judgement type for trigger 4."
+      "Description": "Condition type that ChrBehavior checks for trigger 4."
     },
     {
       "Field": "triggerActionType_05",
       "Name": "Trigger Action Type [05]",
-      "Description": "ChrBehavior condition judgement type for trigger 5."
+      "Description": "Condition type that ChrBehavior checks for trigger 5."
     },
     {
       "Field": "triggerActionType_06",
       "Name": "Trigger Action Type [06]",
-      "Description": "ChrBehavior condition judgement type for trigger 6."
+      "Description": "Condition type that ChrBehavior checks for trigger 6."
     },
     {
       "Field": "triggerActionType_07",
       "Name": "Trigger Action Type [07]",
-      "Description": "ChrBehavior condition judgement type for trigger 7."
+      "Description": "Condition type that ChrBehavior checks for trigger 7."
     },
     {
       "Field": "triggerActionType_08",
       "Name": "Trigger Action Type [08]",
-      "Description": "ChrBehavior condition judgement type for trigger 8."
+      "Description": "Condition type that ChrBehavior checks for trigger 8."
     },
     {
       "Field": "triggerActionType_09",
       "Name": "Trigger Action Type [09]",
-      "Description": "ChrBehavior condition judgement type for trigger 9."
+      "Description": "Condition type that ChrBehavior checks for trigger 9."
     },
     {
       "Field": "triggerActionType_10",
       "Name": "Trigger Action Type [10]",
-      "Description": "ChrBehavior condition judgement type for trigger 10."
+      "Description": "Condition type that ChrBehavior checks for trigger 10."
     },
     {
       "Field": "triggerActionType_11",
       "Name": "Trigger Action Type [11]",
-      "Description": "ChrBehavior condition judgement type for trigger 11."
+      "Description": "Condition type that ChrBehavior checks for trigger 11."
     },
     {
       "Field": "triggerActionType_12",
       "Name": "Trigger Action Type [12]",
-      "Description": "ChrBehavior condition judgement type for trigger 12."
+      "Description": "Condition type that ChrBehavior checks for trigger 12."
     },
     {
       "Field": "triggerActionType_13",
       "Name": "Trigger Action Type [13]",
-      "Description": "ChrBehavior condition judgement type for trigger 13."
+      "Description": "Condition type that ChrBehavior checks for trigger 13."
     },
     {
       "Field": "triggerActionType_14",
       "Name": "Trigger Action Type [14]",
-      "Description": "ChrBehavior condition judgement type for trigger 14."
+      "Description": "Condition type that ChrBehavior checks for trigger 14."
     },
     {
       "Field": "triggerActionType_15",
       "Name": "Trigger Action Type [15]",
-      "Description": "ChrBehavior condition judgement type for trigger 15."
+      "Description": "Condition type that ChrBehavior checks for trigger 15."
     },
     {
       "Field": "triggerActionType_16",
       "Name": "Trigger Action Type [16]",
-      "Description": "ChrBehavior condition judgement type for trigger 16."
+      "Description": "Condition type that ChrBehavior checks for trigger 16."
     },
     {
       "Field": "triggerActionType_17",
       "Name": "Trigger Action Type [17]",
-      "Description": "ChrBehavior condition judgement type for trigger 17."
+      "Description": "Condition type that ChrBehavior checks for trigger 17."
     },
     {
       "Field": "triggerActionType_18",
       "Name": "Trigger Action Type [18]",
-      "Description": "ChrBehavior condition judgement type for trigger 18."
+      "Description": "Condition type that ChrBehavior checks for trigger 18."
     },
     {
       "Field": "triggerActionType_19",
       "Name": "Trigger Action Type [19]",
-      "Description": "ChrBehavior condition judgement type for trigger 19."
+      "Description": "Condition type that ChrBehavior checks for trigger 19."
     },
     {
       "Field": "triggerActionType_20",
       "Name": "Trigger Action Type [20]",
-      "Description": "ChrBehavior condition judgement type for trigger 20."
+      "Description": "Condition type that ChrBehavior checks for trigger 20."
     },
     {
       "Field": "triggerActionType_21",
       "Name": "Trigger Action Type [21]",
-      "Description": "ChrBehavior condition judgement type for trigger 21."
+      "Description": "Condition type that ChrBehavior checks for trigger 21."
     },
     {
       "Field": "triggerActionType_22",
       "Name": "Trigger Action Type [22]",
-      "Description": "ChrBehavior condition judgement type for trigger 22."
+      "Description": "Condition type that ChrBehavior checks for trigger 22."
     },
     {
       "Field": "triggerActionType_23",
       "Name": "Trigger Action Type [23]",
-      "Description": "ChrBehavior condition judgement type for trigger 23."
+      "Description": "Condition type that ChrBehavior checks for trigger 23."
     },
     {
       "Field": "triggerActionType_24",
       "Name": "Trigger Action Type [24]",
-      "Description": "ChrBehavior condition judgement type for trigger 24."
+      "Description": "Condition type that ChrBehavior checks for trigger 24."
     },
     {
       "Field": "triggerActionType_25",
       "Name": "Trigger Action Type [25]",
-      "Description": "ChrBehavior condition judgement type for trigger 25."
+      "Description": "Condition type that ChrBehavior checks for trigger 25."
     },
     {
       "Field": "triggerActionType_26",
       "Name": "Trigger Action Type [26]",
-      "Description": "ChrBehavior condition judgement type for trigger 26."
+      "Description": "Condition type that ChrBehavior checks for trigger 26."
     },
     {
       "Field": "triggerActionType_27",
       "Name": "Trigger Action Type [27]",
-      "Description": "ChrBehavior condition judgement type for trigger 27."
+      "Description": "Condition type that ChrBehavior checks for trigger 27."
     },
     {
       "Field": "triggerActionType_28",
       "Name": "Trigger Action Type [28]",
-      "Description": "ChrBehavior condition judgement type for trigger 28."
+      "Description": "Condition type that ChrBehavior checks for trigger 28."
     },
     {
       "Field": "triggerActionType_29",
       "Name": "Trigger Action Type [29]",
-      "Description": "ChrBehavior condition judgement type for trigger 29."
+      "Description": "Condition type that ChrBehavior checks for trigger 29."
     },
     {
       "Field": "triggerActionType_30",
       "Name": "Trigger Action Type [30]",
-      "Description": "ChrBehavior condition judgement type for trigger 30."
+      "Description": "Condition type that ChrBehavior checks for trigger 30."
     },
     {
       "Field": "triggerActionType_31",
       "Name": "Trigger Action Type [31]",
-      "Description": "ChrBehavior condition judgement type for trigger 31."
+      "Description": "Condition type that ChrBehavior checks for trigger 31."
     },
     {
       "Field": "bladeHomingParamId",

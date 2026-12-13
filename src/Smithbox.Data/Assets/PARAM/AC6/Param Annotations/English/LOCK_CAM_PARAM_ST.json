@@ -231,22 +231,22 @@
     },
     {
       "Field": "lockRotXShiftRatio_LerpMinDist",
-      "Name": "Lock-on - Rotation: Shift Ratio - Interpolation Minimum Distance",
+      "Name": "Lock-on - Rotation: Shift Ratio - Near Distance",
       "Description": "Within this distance to the target the shift ratio is at its maximum; beyond it the ratio is interpolated."
     },
     {
       "Field": "lockRotXShiftRatio_LerpMidMinDist",
-      "Name": "Lock-on - Rotation: Shift Ratio - Interpolation Middle-Minimum Distance",
+      "Name": "Lock-on - Rotation: Shift Ratio - Mid-Near Distance",
       "Description": "Beyond this distance to the target the shift ratio is at its base value; closer in it is interpolated towards the maximum."
     },
     {
       "Field": "lockRotXShiftRatio_LerpMidMaxDist",
-      "Name": "Lock-on - Rotation: Shift Ratio - Interpolation Middle-Maximum Distance",
+      "Name": "Lock-on - Rotation: Shift Ratio - Mid-Far Distance",
       "Description": "Within this distance to the target the shift ratio is at its base value; further out it is interpolated towards the minimum."
     },
     {
       "Field": "lockRotXShiftRatio_LerpMaxDist",
-      "Name": "Lock-on - Rotation: Shift Ratio - Interpolation Maximum Distance",
+      "Name": "Lock-on - Rotation: Shift Ratio - Far Distance",
       "Description": "Beyond this distance to the target the shift ratio is at its minimum; within it the ratio is interpolated."
     },
     {
@@ -437,11 +437,11 @@
     {
       "Field": "chrOrgOffset_Y_LerpRate",
       "Name": "Character: Height Offset Interpolation %",
-      "Description": "The interpolation rate for the character height offset."
+      "Description": "Interpolation rate (0.0-1.0) for changes to the character height offset."
     },
     {
       "Field": "chrOrgOffset_Y_MuteAirLerpRate",
-      "Name": "Character: Height Offset Interpolation % (Disable Camera Aerial Offset)",
+      "Name": "Character: Height Offset Interpolation % (No Aerial)",
       "Description": "The interpolation rate for the character height offset, after the 'Disable camera aerial offset (for PC)' event has been triggered via TAE."
     },
     {

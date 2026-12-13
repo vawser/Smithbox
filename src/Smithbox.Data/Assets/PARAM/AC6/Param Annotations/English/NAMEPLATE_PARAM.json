@@ -16,8 +16,8 @@
     },
     {
       "Field": "unk08",
-      "Name": "Unknown 0x08",
-      "Description": ""
+      "Name": "Name plate group",
+      "Description": "Appears unused by the game. Retail groups the plates by price: 0 for 150-point plates, 1 for 350, 2 and 3 for 650, 4 for 1,000-1,500, 5 for plates that are not sold (price 0; unlocked by grade rank, win counts and similar)."
     },
     {
       "Field": "pad",

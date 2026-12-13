@@ -46,7 +46,7 @@
     },
     {
       "Field": "multiPlayStartLimitEventFlagId_targetFlagState",
-      "Name": "Target Flag State - Multiplayer Start Limit ID [1]",
+      "Name": "Target Flag State - Multiplayer Start Limit",
       "Description": "Flag state (on/off) of Multiplayer Start Limit that blocks multiplayer."
     },
     {

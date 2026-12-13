@@ -27,7 +27,7 @@
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Menu icon ID."
+      "Description": "Icon shown for this part in menus."
     },
     {
       "Field": "modelId",
@@ -71,8 +71,8 @@
     },
     {
       "Field": "energyRecoverValForEmpty",
-      "Name": "Emergency EN Recovery",
-      "Description": "EN recovered in an emergency, when EN has run out. In EN points. Likely the in-game post-recovery EN supply."
+      "Name": "Post-Recovery EN Supply",
+      "Description": "EN given at once when recovery starts after EN ran out (once the empty recovery delay has passed); normal recovery then continues. In EN points."
     },
     {
       "Field": "AppropriateType_Energy",

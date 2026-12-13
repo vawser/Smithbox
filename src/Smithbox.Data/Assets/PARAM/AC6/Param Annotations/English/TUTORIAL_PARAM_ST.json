@@ -37,7 +37,7 @@
     {
       "Field": "RepeatType",
       "Name": "Repeat Type",
-      "Description": "Determines whether or not the tutorial can replay"
+      "Description": "Whether the tutorial can be shown more than once. 0: once only; 1: can be shown again."
     },
     {
       "Field": "enableMultiResponseKeyguide",

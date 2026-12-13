@@ -52,12 +52,12 @@
     {
       "Field": "RTPC01_ID",
       "Name": "RTPC [1] ID",
-      "Description": "ID of RTPC 1."
+      "Description": "Name of the first sound RTPC (real-time parameter control) to set, as text."
     },
     {
       "Field": "RTPC01_Value",
       "Name": "RTPC [1] Value",
-      "Description": "Value to set on RTPC 1."
+      "Description": "Value RTPC 1 is set to, reached over RTPC [1] Value Change Time."
     },
     {
       "Field": "IsApplyEnemyFriendPlayer",

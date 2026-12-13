@@ -31,7 +31,7 @@
     },
     {
       "Field": "ForceIntegrateWithRaycastForSlopeTime",
-      "Name": "Judgement Duration for Forced Lift when Stuck on Slope",
+      "Name": "Slope Stuck: Forced Lift Judgement Time",
       "Description": "If the enemy stays stuck on a slope for longer than this, a forced lift or snap update is done, depending on the NPC param settings. In seconds."
     },
     {
