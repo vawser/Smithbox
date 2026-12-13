@@ -7,18 +7,90 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="f32 LimitationTime0" />
-    <Field Def="f32 LimitationTime1" />
-    <Field Def="f32 LimitationTime2" />
-    <Field Def="dummy8 pad1[12]" />
-    <Field Def="u8 enableBloodstain:1 = 1" />
-    <Field Def="u8 enableBloodMessage:1 = 1" />
-    <Field Def="u8 enableGhost:1 = 1" />
-    <Field Def="u8 enableMultiPlay:1 = 1" />
-    <Field Def="u8 enableRingSearch:1 = 1" />
-    <Field Def="u8 enableBreakInSearch:1 = 1" />
-    <Field Def="u8 unkb4:1 = 1" />
-    <Field Def="u8 unkb5:1 = 1" />
+    <Field Def="f32 cellSizeX = 30">
+      <DisplayName>セルサイズX</DisplayName>
+      <Description>セルサイズX</Description>
+      <DisplayFormat />
+      <EditFlags>None</EditFlags>
+      <Minimum>1</Minimum>
+      <Maximum>9999</Maximum>
+      <Increment>0</Increment>
+    </Field>
+    <Field Def="f32 cellSizeY = 8">
+      <DisplayName>セルサイズY</DisplayName>
+      <Description>セルサイズY</Description>
+      <DisplayFormat />
+      <EditFlags>None</EditFlags>
+      <Minimum>1</Minimum>
+      <Maximum>9999</Maximum>
+      <Increment>0</Increment>
+      <SortID>1</SortID>
+    </Field>
+    <Field Def="f32 cellSizeZ = 30">
+      <DisplayName>セルサイズZ</DisplayName>
+      <Description>セルサイズZ</Description>
+      <DisplayFormat />
+      <EditFlags>None</EditFlags>
+      <Minimum>1</Minimum>
+      <Maximum>9999</Maximum>
+      <Increment>0</Increment>
+      <SortID>2</SortID>
+    </Field>
+    <Field Def="f32 cellOffsetX">
+      <DisplayName>セルオフセットX</DisplayName>
+      <Description>セルオフセットX</Description>
+      <DisplayFormat />
+      <EditFlags>None</EditFlags>
+      <Minimum>0</Minimum>
+      <Maximum>9999</Maximum>
+      <Increment>0</Increment>
+      <SortID>3</SortID>
+    </Field>
+    <Field Def="f32 cellOffsetY">
+      <DisplayName>セルオフセットY</DisplayName>
+      <Description>セルオフセットY</Description>
+      <DisplayFormat />
+      <EditFlags>None</EditFlags>
+      <Minimum>0</Minimum>
+      <Maximum>9999</Maximum>
+      <Increment>0</Increment>
+      <SortID>4</SortID>
+    </Field>
+    <Field Def="f32 cellOffsetZ">
+      <DisplayName>セルオフセットZ</DisplayName>
+      <Description>セルオフセットZ</Description>
+      <DisplayFormat />
+      <EditFlags>None</EditFlags>
+      <Minimum>0</Minimum>
+      <Maximum>9999</Maximum>
+      <Increment>0</Increment>
+      <SortID>5</SortID>
+    </Field>
+    <Field Def="u8 enableBloodstain:1 = 1">
+      <DisplayName>血痕・死亡幻影有効</DisplayName>
+      <Description>血痕・死亡幻影有効</Description>
+    </Field>
+    <Field Def="u8 enableBloodMessage:1 = 1">
+      <DisplayName>血文字有効</DisplayName>
+      <Description>血文字有効</Description>
+    </Field>
+    <Field Def="u8 enableGhost:1 = 1">
+      <DisplayName>幻影有効</DisplayName>
+      <Description>幻影有効</Description>
+    </Field>
+    <Field Def="u8 enableMultiPlay:1 = 1">
+      <DisplayName>マルチプレイ有効</DisplayName>
+      <Description>マルチプレイ有効</Description>
+    </Field>
+    <Field Def="u8 enableRingSearch:1 = 1">
+      <DisplayName>指輪検索有効</DisplayName>
+      <Description>指輪検索の検索対象か？（鐘守灰霊・救援青霊として呼ばれるエリア）</Description>
+    </Field>
+    <Field Def="u8 enableBreakInSearch:1 = 1">
+      <DisplayName>乱入検索有効</DisplayName>
+      <Description>乱入検索の対象か？</Description>
+    </Field>
+    <Field Def="dummy8 padBit:2" />
     <Field Def="dummy8 pad2[3]" />
   </Fields>
 </PARAMDEF>

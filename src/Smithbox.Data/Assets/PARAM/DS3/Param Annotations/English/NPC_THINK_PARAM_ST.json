@@ -12,7 +12,7 @@
     {
       "Field": "battleGoalID",
       "Name": "Battle Goal ID",
-      "Description": "Battle goal ID"
+      "Description": "Lua battle goal the NPC's logic uses in combat, by its script file number (e.g. 110000 for 110000_battle). -1: none."
     },
     {
       "Field": "pad1",
@@ -27,7 +27,7 @@
     {
       "Field": "SightTargetForgetTime",
       "Name": "Vision - Target Visual Forget Time",
-      "Description": "Time to forget the visual target."
+      "Description": "Seconds before a target the NPC can no longer see is forgotten."
     },
     {
       "Field": "idAttackCannotMove",
@@ -107,7 +107,7 @@
     {
       "Field": "SoundTargetForgetTime",
       "Name": "Listen - Target Forget Time",
-      "Description": "Time to forget the sound target."
+      "Description": "Seconds before a heard sound target is forgotten."
     },
     {
       "Field": "BattleStartDist",
@@ -117,7 +117,7 @@
     {
       "Field": "callHelp_MyPeerId",
       "Name": "Call Help - My Peer ID",
-      "Description": "My fellow group ID"
+      "Description": "This NPC's call-help group: it answers calls for help from NPCs whose Call Help - Call Peer ID matches this."
     },
     {
       "Field": "callHelp_CallPeerId",
@@ -152,7 +152,7 @@
     {
       "Field": "caravanRole",
       "Name": "Caravan Role",
-      "Description": "Role in the caravan"
+      "Description": "Role of this NPC in a caravan (a group that travels together). Likely 0: Attack, 1: Guard, 2: Master."
     },
     {
       "Field": "callHelp_CallValidMinDistTarget",
@@ -167,7 +167,7 @@
     {
       "Field": "callHelp_ForgetTimeByArrival",
       "Name": "Call Help - Forget Time by Arrival",
-      "Description": "Time to respond"
+      "Description": "Seconds after answering a call for help before the NPC forgets it."
     },
     {
       "Field": "callHelp_MinWaitTime",
@@ -202,7 +202,7 @@
     {
       "Field": "skipArrivalVisibleCheck",
       "Name": "Skip Arrival Visibility Check",
-      "Description": "Do you want to skip the arrival judgment by the line of sight? When set to On, arrival judgment is performed even if the line of sight does not pass."
+      "Description": "Set to ON to judge arrival at the destination even without line of sight to it."
     },
     {
       "Field": "thinkAttr_doAdmirer",
@@ -247,7 +247,7 @@
     {
       "Field": "enableNaviFlg_reserve0",
       "Name": "Navigation - Reserve",
-      "Description": ""
+      "Description": "Reserved for a future navigation flag, per FromSoftware's note. Retail rows set it both ways."
     },
     {
       "Field": "enableNaviFlagReserve",
@@ -282,7 +282,7 @@
     {
       "Field": "isUpdateBattleSight",
       "Name": "Update Battle Vision",
-      "Description": "Do you want to overwrite the battle view?"
+      "Description": "Set to ON to replace normal sight with the Battle Vision - Overwrite distance and angles for characters the NPC is already tracking."
     },
     {
       "Field": "battleEye_updateDist",
@@ -357,12 +357,12 @@
     {
       "Field": "disableLocalSteering",
       "Name": "Disable Local Steering",
-      "Description": "Do you want to turn off the behavior (local steering) that tries to move while avoiding other characters?"
+      "Description": "Set to ON to stop the NPC steering around other characters while it moves (local steering)."
     },
     {
       "Field": "goalAction_ToDisappear",
       "Name": "Goal Action - Target Lost",
-      "Description": "Goal action: Lost target"
+      "Description": "What the AI does when the NPC loses sight of its target and only remembers it."
     },
     {
       "Field": "changeStateAction_ToNormal",
@@ -372,7 +372,7 @@
     {
       "Field": "MemoryTargetForgetTime",
       "Name": "Memory - Time to Forget Target",
-      "Description": "Time to forget the memory target."
+      "Description": "Seconds before a remembered target (no longer seen or heard) is forgotten."
     },
     {
       "Field": "rangedAttackId",

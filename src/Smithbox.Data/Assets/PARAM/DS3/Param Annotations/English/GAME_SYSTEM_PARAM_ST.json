@@ -12,22 +12,22 @@
     {
       "Field": "ChrEventTrun_byLeft90",
       "Name": "Character Event Turn Animation (Left 90°)",
-      "Description": "The left 90° turn animation used for the 'Character Turn' event."
+      "Description": "Animation played when an event turns the character 90 degrees to the left."
     },
     {
       "Field": "ChrEventTrun_byRight90",
       "Name": "Character Event Turn Animation (Right 90°)",
-      "Description": "The right 90° turn animation used for the 'Character Turn' event."
+      "Description": "Animation played when an event turns the character 90 degrees to the right."
     },
     {
       "Field": "ChrEventTrun_byLeft180",
       "Name": "Character Event Turn Animation (Left 180°)",
-      "Description": "The left 180° turn animation used for the 'Character Turn' event."
+      "Description": "Animation played when an event turns the character 180 degrees to the left."
     },
     {
       "Field": "ChrEventTrun_byRight180",
       "Name": "Character Event Turn Animation (Right 180°)",
-      "Description": "The right 180° turn animation used for the 'Character Turn' event."
+      "Description": "Animation played when an event turns the character 180 degrees to the right."
     },
     {
       "Field": "ChrEventTrun_90TurnStartAngle",
@@ -86,7 +86,7 @@
     },
     {
       "Field": "CultDeadSpEffectId_NpcWhiteGhost",
-      "Name": "Ritual Corpse Special Effect - NPC White Phantom Summon",
+      "Name": "Ritual Corpse Special Effect - NPC White Phantom",
       "Description": "The special effect applied for the NPC White Phantom Summon ritual corpse."
     },
     {
@@ -156,17 +156,17 @@
     },
     {
       "Field": "ImpossibleCultDialogId_NpcWhiteGhost_MaxChr",
-      "Name": "NPC White Phantom Summon Ritual Impossible Dialog ID (No Open Slots)",
+      "Name": "NPC White Phantom Ritual Impossible Dialog (No Slots)",
       "Description": "The dialog ID displayed when the NPC White Phantom Summon ritual cannot be performed because there are no open character slots."
     },
     {
       "Field": "ImpossibleCultDialogId_NpcWhiteGhost_AreaOut",
-      "Name": "NPC White Phantom Summon Ritual Impossible Dialog ID (Outside Area)",
+      "Name": "NPC White Phantom Ritual Impossible Dialog (Outside Area)",
       "Description": "The dialog ID displayed when the NPC White Phantom Summon ritual cannot be performed because the player is outside the valid area."
     },
     {
       "Field": "ImpossibleCultDialogId_NpcWhiteGhost_AreaClear",
-      "Name": "NPC White Phantom Summon Ritual Impossible Dialog ID (Area Cleared)",
+      "Name": "NPC White Phantom Ritual Impossible Dialog (Area Cleared)",
       "Description": "The dialog ID displayed when the NPC White Phantom Summon ritual cannot be performed because the area has already been cleared."
     },
     {
@@ -181,7 +181,7 @@
     },
     {
       "Field": "AcquittalTargetNpcEventFlagId",
-      "Name": "Is There an NPC Eligible for Acquittal? Event Flag ID",
+      "Name": "Acquittal-Eligible NPC Event Flag ID",
       "Description": "The event flag ID indicating whether there is an NPC eligible for acquittal."
     },
     {
@@ -191,7 +191,7 @@
     },
     {
       "Field": "RecoverBelowMaxHpCompletionNoticeSpEffectId",
-      "Name": "'Heal Below Max HP' Completion Notice Special Effect ID",
+      "Name": "'Heal Below Max HP' Completion Notice SpEffect ID",
       "Description": "The special effect ID that notifies when 'Heal Below Max HP' has completed. Mainly used for multiplayer synchronization."
     },
     {
@@ -211,32 +211,32 @@
     },
     {
       "Field": "DefeatHostilityGhostOfSoulCorrectRate_byHost",
-      "Name": "Souls Gained Correction Rate on Defeating Hostile Phantom - Host",
+      "Name": "Host Soul Rate: Hostile Phantom Defeated",
       "Description": "The correction value for the amount of souls the host gains when defeating a hostile phantom in multiplayer."
     },
     {
       "Field": "DefeatHostilityGhostOfSoulCorrectRate_byTeamGhost",
-      "Name": "Souls Gained Correction Rate on Defeating Hostile Phantom - Cooperative Phantom",
+      "Name": "Cooperator Soul Rate: Hostile Phantom Defeated",
       "Description": "The correction value for the amount of souls the cooperative phantom gains when defeating a hostile phantom in multiplayer."
     },
     {
       "Field": "DefeatMultiModeEnemyOfSoulCorrectRate_byHost",
-      "Name": "Souls Gained Correction Rate on Defeating Enemy in Multiplayer - Host",
+      "Name": "Host Soul Rate: Enemy Defeated in Multiplayer",
       "Description": "The correction value for the amount of souls the host gains when defeating a regular enemy in multiplayer."
     },
     {
       "Field": "DefeatMultiModeEnemyOfSoulCorrectRate_byTeamGhost",
-      "Name": "Souls Gained Correction Rate on Defeating Enemy in Multiplayer - Cooperative Phantom",
+      "Name": "Cooperator Soul Rate: Enemy Defeated in Multiplayer",
       "Description": "The correction value for the amount of souls the cooperative phantom gains when defeating a regular enemy in multiplayer."
     },
     {
       "Field": "DefeatMultiModeBossOfSoulCorrectRate_byHost",
-      "Name": "Souls Gained Correction Rate on Defeating Boss in Multiplayer - Host",
+      "Name": "Host Soul Rate: Boss Defeated in Multiplayer",
       "Description": "The correction value for the amount of souls the host gains when defeating a boss in multiplayer."
     },
     {
       "Field": "DefeatMultiModeBossOfSoulCorrectRate_byTeamGhost",
-      "Name": "Souls Gained Correction Rate on Defeating Boss in Multiplayer - Cooperative Phantom",
+      "Name": "Cooperator Soul Rate: Boss Defeated in Multiplayer",
       "Description": "The correction value for the amount of souls the cooperative phantom gains when defeating a boss in multiplayer."
     },
     {
@@ -252,7 +252,7 @@
     {
       "Field": "EnemyDetectionSpEffect_ShootBulletDummypolyId",
       "Name": "'Enemy Detection' Bullet Firing Position Dummy Poly ID",
-      "Description": "The dummy poly ID for the firing position of the detection bullet."
+      "Description": "Dummy poly the detection bullet of the 'Enemy Detection' effect is fired from."
     },
     {
       "Field": "EnemyDetectionSpEffect_MaxDetectionNum",
@@ -271,98 +271,98 @@
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byCoopSign_None",
-      "Name": "'Enemy Detection' Fired Bullet ID - Co-op Sign: None",
+      "Name": "'Enemy Detection' Bullet - Co-op Sign: None",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byCoopSign_Umbasa",
-      "Name": "'Enemy Detection' Fired Bullet ID - Co-op Sign: Sun",
+      "Name": "'Enemy Detection' Bullet - Co-op Sign: Sunlight",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byCoopSign_Berserker",
-      "Name": "'Enemy Detection' Fired Bullet ID - Co-op Sign: Berserker",
+      "Name": "'Enemy Detection' Bullet - Co-op Sign: Mound-makers",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byCoopSign_Sinners",
-      "Name": "'Enemy Detection' Fired Bullet ID - Co-op Sign: Sinners",
+      "Name": "'Enemy Detection' Bullet - Co-op Sign: Sinners",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byCoopRing_RedHunter",
-      "Name": "'Enemy Detection' Fired Bullet ID - Co-op Ring: Red Hunter",
+      "Name": "'Enemy Detection' Bullet - Co-op Ring: Red Hunter",
       "Description": "The bullet ID fired, determined by the enemy's faction/type (also used for automatic multiplayer firing)."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeOrb_None",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Orb: None",
+      "Name": "'Enemy Detection' Bullet - Invasion Orb: None",
       "Description": "The bullet ID fired, determined by the enemy's faction/type (also used for automatic multiplayer firing)."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeOrb_Umbasa",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Orb: Sun",
+      "Name": "'Enemy Detection' Bullet - Invasion Orb: Sunlight",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeOrb_Berserker",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Orb: Berserker",
+      "Name": "'Enemy Detection' Bullet - Invasion Orb: Mound-makers",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeOrb_Sinners",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Orb: Sinners",
+      "Name": "'Enemy Detection' Bullet - Invasion Orb: Sinners",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeSign_None",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Sign: None",
+      "Name": "'Enemy Detection' Bullet - Invasion Sign: None",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeSign_Umbasa",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Sign: Sun",
+      "Name": "'Enemy Detection' Bullet - Invasion Sign: Sunlight",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeSign_Berserker",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Sign: Berserker",
+      "Name": "'Enemy Detection' Bullet - Invasion Sign: Mound-makers",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeSign_Sinners",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Sign: Sinners",
+      "Name": "'Enemy Detection' Bullet - Invasion Sign: Sinners",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeRing_Sinners",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Ring: Sinners",
+      "Name": "'Enemy Detection' Bullet - Invasion Ring: Sinners",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeRing_GuardianOfBoss",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Ring: Boss Guardian",
+      "Name": "'Enemy Detection' Bullet - Invasion Ring: Boss Guardian",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byInvadeRing_GuardianOfMap",
-      "Name": "'Enemy Detection' Fired Bullet ID - Invasion Ring: Map Guardian",
+      "Name": "'Enemy Detection' Bullet - Invasion Ring: Map Guardian",
       "Description": "The bullet ID fired, determined by the enemy's faction/type."
     },
     {
       "Field": "ActivityOfDeadSpEffect_BulletId",
-      "Name": "'Activation of the Dead' Bullet ID on Special Effect Trigger",
-      "Description": "The bullet ID fired when the 'Activation of the Dead' special effect triggers."
+      "Name": "'Dead Again' Bullet ID",
+      "Description": "Bullet fired when the 'Dead Again' SpEffect triggers."
     },
     {
       "Field": "ActivityOfDeadSpEffect_ShootBulletDummypolyId",
-      "Name": "'Activation of the Dead' Bullet Spawn Position Dummy Poly ID",
-      "Description": "The dummy poly ID for the position where the bullet spawns when the 'Activation of the Dead' special effect triggers."
+      "Name": "'Dead Again' Bullet Dummy Poly ID",
+      "Description": "Dummy poly where the bullet spawns when the 'Dead Again' SpEffect triggers."
     },
     {
       "Field": "ActivityOfDeadSpEffect_DeadFadeOutTime",
-      "Name": "'Activation of the Dead' Corpse Fade-Out Time on Trigger",
-      "Description": "The fade time for the corpse fading out when the 'Activation of the Dead' special effect triggers."
+      "Name": "'Dead Again' Corpse Fade-Out Time",
+      "Description": "Fade time of the corpse fading out when the 'Dead Again' SpEffect triggers."
     },
     {
       "Field": "IgnorNetStateSyncTime_ForThrow",
@@ -391,7 +391,7 @@
     },
     {
       "Field": "NetPenaltyForgiveItemLimitTime",
-      "Name": "Multiplayer Penalty: Bone of Order Generation (Sale) Start Wait Time",
+      "Name": "Multiplayer Penalty: Bone of Order Sale Wait Time",
       "Description": "Multiplayer penalty: the wait time (in seconds) before the Bone of Order begins to be generated (made available for sale)."
     },
     {
@@ -406,23 +406,23 @@
     },
     {
       "Field": "EnemyDetectionSpEffect_BulletId_byNpcEnemy",
-      "Name": "'Enemy Detection' Fired Bullet ID - Hostile NPC / Enemy Character",
+      "Name": "'Enemy Detection' Bullet - Hostile NPC or Enemy",
       "Description": "The bullet ID fired at hostile NPCs/enemy characters when hostility detection fails."
     },
     {
       "Field": "ActivityOfDeadTargetSearchSpEffect_OnHitSpEffect",
-      "Name": "'Activation of the Dead Target Search' On-Hit Special Effect ID",
-      "Description": "The special effect applied to the target found by the search."
+      "Name": "'Dead Again' Target Search SpEffect ID",
+      "Description": "SpEffect applied to the target found by the 'Dead Again' target search."
     },
     {
       "Field": "ActivityOfDeadTargetSearchSpEffect_MaxLength",
-      "Name": "'Activation of the Dead Target Search' Distance",
+      "Name": "'Dead Again' Target Search Distance",
       "Description": "The maximum distance at which a search can be performed."
     },
     {
       "Field": "NetFpsCheck_fpsThreshold",
       "Name": "Low FPS Check - FPS Threshold",
-      "Description": "The FPS value used as the threshold for the low FPS check."
+      "Description": "Frame rate below which the game counts as running at low FPS for the low FPS check."
     },
     {
       "Field": "NetFpsCheck_lowfpsTImeThreshold",
@@ -471,13 +471,13 @@
     },
     {
       "Field": "PickUpBerserkerSignSpEffectBulletId",
-      "Name": "Bullet ID for Catnip Effect on Picking Up Berserker Sign",
+      "Name": "Mound-maker Sign Pickup Catnip Effect Bullet ID",
       "Description": "The bullet ID used to spawn a special-effect bullet at the sign's location."
     },
     {
       "Field": "SucceedBerserkerSelfKillingEffectId",
-      "Name": "Special Effect ID for Berserker Successful Solo Kill Presentation",
-      "Description": "The special effect that plays a dedicated presentation when a Berserker successfully kills the player character unaided."
+      "Name": "Mound-maker Solo Kill Success SpEffect ID",
+      "Description": "SpEffect that plays a dedicated presentation when a Mound-maker kills the player character unaided."
     },
     {
       "Field": "MachingLevelWhiteSignUpperRel",
@@ -501,112 +501,112 @@
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_0",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 0 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 0 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_1",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 1 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 1 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_2",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 2 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 2 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_3",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 3 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 3 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_4",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 4 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 4 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_5",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 5 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 5 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_6",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 6 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 6 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_7",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 7 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 7 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_8",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 8 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 8 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_9",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 9 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 9 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperWhiteSign_10",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 10 - White",
+      "Name": "Level Sync Weapon Upgrade Coefficient 10 - White",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_0",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 0 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 0 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_1",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 1 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 1 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_2",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 2 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 2 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_3",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 3 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 3 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_4",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 4 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 4 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_5",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 5 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 5 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_6",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 6 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 6 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_7",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 7 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 7 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_8",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 8 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 8 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_9",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 9 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 9 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
       "Field": "MachingWeaponLevelUpperRedSign_10",
-      "Name": "Level Sync Application Judgment Max Weapon Upgrade Level Coefficient 10 - Red",
+      "Name": "Level Sync Weapon Upgrade Coefficient 10 - Red",
       "Description": "The maximum weapon upgrade level coefficient used to determine whether level sync is applied."
     },
     {
@@ -636,12 +636,12 @@
     },
     {
       "Field": "AddSoloBreakInPoint_VisitorGuardian",
-      "Name": "Solo Invasion Point Addition Value - Map Guardian Visit",
+      "Name": "Solo Invasion Point Addition - Map Guardian Visit",
       "Description": "The amount added to the solo invasion point for a Map Guardian visit."
     },
     {
       "Field": "AddSoloBreakInPoint_VisitorRedHunter",
-      "Name": "Solo Invasion Point Addition Value - Red Hunter Visit",
+      "Name": "Solo Invasion Point Addition - Red Hunter Visit",
       "Description": "The amount added to the solo invasion point for a Red Hunter visit."
     },
     {
@@ -651,93 +651,148 @@
     },
     {
       "Field": "RedHunter_HostBossAreaGetSoulRate",
-      "Name": "[Red Hunter] Soul Rate Received When Host Passes Through the White Door",
+      "Name": "Red Hunter: Soul Rate on Host White Door",
       "Description": "When the host passes through the white door, the Red Hunter receives souls equal to the amount needed for the Red Hunter to advance from their previous level to their current level, multiplied by this rate."
     },
     {
-      "Field": "Unk00",
-      "Name": "Unk00",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_0",
+      "Name": "Gold Sign Weapon Level Limit 0",
+      "Description": "Entry 0 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk01",
-      "Name": "Unk01",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_1",
+      "Name": "Gold Sign Weapon Level Limit 1",
+      "Description": "Entry 1 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk02",
-      "Name": "Unk02",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_2",
+      "Name": "Gold Sign Weapon Level Limit 2",
+      "Description": "Entry 2 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk03",
-      "Name": "Unk03",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_3",
+      "Name": "Gold Sign Weapon Level Limit 3",
+      "Description": "Entry 3 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk04",
-      "Name": "Unk04",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_4",
+      "Name": "Gold Sign Weapon Level Limit 4",
+      "Description": "Entry 4 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk05",
-      "Name": "Unk05",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_5",
+      "Name": "Gold Sign Weapon Level Limit 5",
+      "Description": "Entry 5 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk06",
-      "Name": "Unk06",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_6",
+      "Name": "Gold Sign Weapon Level Limit 6",
+      "Description": "Entry 6 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk07",
-      "Name": "Unk07",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_7",
+      "Name": "Gold Sign Weapon Level Limit 7",
+      "Description": "Entry 7 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk08",
-      "Name": "Unk08",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_8",
+      "Name": "Gold Sign Weapon Level Limit 8",
+      "Description": "Entry 8 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk09",
-      "Name": "Unk09",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_9",
+      "Name": "Gold Sign Weapon Level Limit 9",
+      "Description": "Entry 9 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk10",
-      "Name": "Unk10",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingWeaponLevelUpperUmbasaSign_10",
+      "Name": "Gold Sign Weapon Level Limit 10",
+      "Description": "Entry 10 of the weapon reinforcement table used when matching Warrior of Sunlight (gold) signs. Works like the White Sign and Red Sign tables; the game picks the entry from the player's weapon level and compares the other player's weapon level to it."
     },
     {
-      "Field": "Unk11",
-      "Name": "Unk11",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "pad_umbasa1",
+      "Name": "",
+      "Description": ""
     },
     {
-      "Field": "Unk12",
-      "Name": "Unk12",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingLevelUmbasaSignUpperRel",
+      "Name": "Gold Sign: Level Limit (Relative)",
+      "Description": "Level matching value for Warrior of Sunlight (gold) signs, the counterpart of the White Sign and Red Sign relative values."
     },
     {
-      "Field": "Unk13",
-      "Name": "Unk13",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "MachingLevelUmbasaSignUpperAbs",
+      "Name": "Gold Sign: Level Limit (Absolute)",
+      "Description": "Level matching value for Warrior of Sunlight (gold) signs, the counterpart of the White Sign and Red Sign absolute values."
     },
     {
-      "Field": "Unk14",
-      "Name": "Unk14",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "pad_umbasa2",
+      "Name": "",
+      "Description": ""
     },
     {
-      "Field": "Unk15",
-      "Name": "Unk15",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Field": "eventTimeTable0_Base",
+      "Name": "Time Table 0: Base Time",
+      "Description": "Seconds. Entry 0 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+    },
+    {
+      "Field": "eventTimeTable0_Add",
+      "Name": "Time Table 0: Added Time",
+      "Description": "Seconds added to Base Time for entry 0 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+    },
+    {
+      "Field": "eventTimeTable1_Base",
+      "Name": "Time Table 1: Base Time",
+      "Description": "Seconds. Entry 1 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+    },
+    {
+      "Field": "eventTimeTable1_Add",
+      "Name": "Time Table 1: Added Time",
+      "Description": "Seconds added to Base Time for entry 1 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+    },
+    {
+      "Field": "eventTimeTable2_Base",
+      "Name": "Time Table 2: Base Time",
+      "Description": "Seconds. Entry 2 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+    },
+    {
+      "Field": "eventTimeTable2_Add",
+      "Name": "Time Table 2: Added Time",
+      "Description": "Seconds added to Base Time for entry 2 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+    },
+    {
+      "Field": "eventTimeTable3_Base",
+      "Name": "Time Table 3: Base Time",
+      "Description": "Seconds. Entry 3 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+    },
+    {
+      "Field": "eventTimeTable3_Add",
+      "Name": "Time Table 3: Added Time",
+      "Description": "Seconds added to Base Time for entry 3 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+    },
+    {
+      "Field": "eventTimeTable4_Base",
+      "Name": "Time Table 4: Base Time",
+      "Description": "Seconds. Entry 4 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+    },
+    {
+      "Field": "eventTimeTable4_Add",
+      "Name": "Time Table 4: Added Time",
+      "Description": "Seconds added to Base Time for entry 4 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+    },
+    {
+      "Field": "eventTimeTable5_Base",
+      "Name": "Time Table 5: Base Time",
+      "Description": "Seconds. Entry 5 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+    },
+    {
+      "Field": "eventTimeTable5_Add",
+      "Name": "Time Table 5: Added Time",
+      "Description": "Seconds added to Base Time for entry 5 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
     },
     {
       "Field": "Unk16",
-      "Name": "Unk16",
-      "Description": "Unknown/unresearched parameter; purpose not yet identified."
+      "Name": "Unused Value",
+      "Description": "No read of this value was found in the game code. Retail: 9100."
     },
     {
       "Field": "Reserved100",

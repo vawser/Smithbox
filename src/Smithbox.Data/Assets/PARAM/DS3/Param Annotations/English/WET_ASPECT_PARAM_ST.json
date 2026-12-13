@@ -7,17 +7,17 @@
     {
       "Field": "baseColorR",
       "Name": "Base Color: R",
-      "Description": "Base color color R."
+      "Description": "Red of the wet surface colour (0-255)."
     },
     {
       "Field": "baseColorG",
       "Name": "Base Color: G",
-      "Description": "Base color color G."
+      "Description": "Green of the wet surface colour (0-255)."
     },
     {
       "Field": "baseColorB",
       "Name": "Base Color: B",
-      "Description": "Base color color B."
+      "Description": "Blue of the wet surface colour (0-255)."
     },
     {
       "Field": "reserve_0",
@@ -30,9 +30,19 @@
       "Description": "Base color override rate."
     },
     {
-      "Field": "metallic",
-      "Name": "Metallic: R",
-      "Description": "It's metallic."
+      "Field": "refColorR",
+      "Name": "Reflectance Color: R",
+      "Description": "Red component of the wet reflectance colour."
+    },
+    {
+      "Field": "refColorG",
+      "Name": "Reflectance Color: G",
+      "Description": "Green component of the wet reflectance colour."
+    },
+    {
+      "Field": "refColorB",
+      "Name": "Reflectance Color: B",
+      "Description": "Blue component of the wet reflectance colour."
     },
     {
       "Field": "reserve_1",
@@ -40,29 +50,19 @@
       "Description": ""
     },
     {
-      "Field": "reserve_2",
-      "Name": "Metallic: B",
-      "Description": ""
-    },
-    {
-      "Field": "reserve_3",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "metallicRate",
-      "Name": "Metallic Override Rate",
-      "Description": "Metallic override rate."
+      "Field": "refColorA",
+      "Name": "Reflectance Color: A",
+      "Description": "Alpha of the wet reflectance colour."
     },
     {
       "Field": "shininessRate",
       "Name": "Shininess Override Rate",
-      "Description": "Shininess override rate."
+      "Description": "How strongly the wet shininess replaces the surface's own (0-1). 0: unchanged."
     },
     {
       "Field": "shininess",
       "Name": "Shininess",
-      "Description": "Shininess."
+      "Description": "Shininess (gloss) of the wet surface (0-255). Higher is glossier."
     },
     {
       "Field": "reserve_4",

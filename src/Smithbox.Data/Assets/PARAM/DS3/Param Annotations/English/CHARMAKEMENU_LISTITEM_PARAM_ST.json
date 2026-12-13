@@ -6,18 +6,18 @@
   "Fields": [
     {
       "Field": "Value",
-      "Name": "Value",
-      "Description": ""
+      "Name": "Choice Value",
+      "Description": "Value set when this choice is picked (for example a part model number or a list index)."
     },
     {
       "Field": "CaptionId",
       "Name": "Caption ID",
-      "Description": ""
+      "Description": "Menu text of the choice. 0: no text."
     },
     {
       "Field": "IconID",
       "Name": "Icon ID",
-      "Description": ""
+      "Description": "Icon shown for the choice in an icon grid."
     },
     {
       "Field": "pad1",

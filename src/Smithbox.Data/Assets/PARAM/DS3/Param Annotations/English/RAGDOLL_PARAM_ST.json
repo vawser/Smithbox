@@ -7,7 +7,7 @@
     {
       "Field": "hierarchGain",
       "Name": "Hierarchy Gain",
-      "Description": ""
+      "Description": "Havok ragdoll key-frame control (hierarchyGain): how much of a parent bone's motion is passed on to its child bones. 0: none. Retail: 0 or 0.17."
     },
     {
       "Field": "velocityDamping",
@@ -47,7 +47,7 @@
     {
       "Field": "enable",
       "Name": "Enable",
-      "Description": "Does it move during damage ragdoll?"
+      "Description": "Set to ON to let this ragdoll move when hit (damage ragdoll)."
     },
     {
       "Field": "partsHitMaskNo",

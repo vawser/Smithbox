@@ -332,7 +332,7 @@
     {
       "Field": "grabityRate",
       "Name": "Gravity %",
-      "Description": "Gravity rate"
+      "Description": "Gravity multiplier while the effect is active. 1 on every retail effect but one (0). Not confirmed to do anything in Dark Souls III."
     },
     {
       "Field": "registPoizonChangeRate",
@@ -542,7 +542,7 @@
     {
       "Field": "lifeReductionType",
       "Name": "Effect Duration Multiplier - State Info",
-      "Description": ""
+      "Description": "State Info of the active effects whose remaining duration this effect changes when it is applied. 0: none."
     },
     {
       "Field": "throwCondition",
@@ -552,7 +552,7 @@
     {
       "Field": "addBehaviorJudgeId_condition",
       "Name": "Add Behavior Judge ID - Trigger",
-      "Description": "Condition value to add a value to the action judgment ID (Def: -1)"
+      "Description": "Enemies only: condition (0-9) under which Add Behavior Judgment ID - Addition Value is added to the enemy's behaviour judge ID. -1: none."
     },
     {
       "Field": "freezeDamageRate",
@@ -562,47 +562,47 @@
     {
       "Field": "effectTargetSelf",
       "Name": "Target Self",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (team: self). Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetFriend",
       "Name": "Target Friend",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (team: ally). Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetEnemy",
       "Name": "Target Enemy",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (team: enemy). Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetPlayer",
       "Name": "Target Player",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (control: player). Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetAI",
       "Name": "Target AI",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (control: AI). Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetLive",
       "Name": "Target Live",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (state: alive). Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetGhost",
       "Name": "Target Ghost",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter (state: any phantom). Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetWhiteGhost",
       "Name": "Target White Phantom",
-      "Description": "Only the target for which this judgment is checked is effective, the default is"
+      "Description": "Target filter (state: white phantom). Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetBlackGhost",
       "Name": "Target Black Phantom",
-      "Description": "Only the target for which this judgment is checked is effective, the default is"
+      "Description": "Target filter (state: black phantom). Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetAttacker",
@@ -622,12 +622,12 @@
     {
       "Field": "bAdjustMagicAbility",
       "Name": "Use Intelligence Correction",
-      "Description": "Do you want to correct the magic power?"
+      "Description": "Applies Intelligence correction to the effect."
     },
     {
       "Field": "bAdjustFaithAbility",
       "Name": "Use Faith Correction",
-      "Description": "Do you correct your faith?"
+      "Description": "Applies Faith correction to the effect."
     },
     {
       "Field": "bGameClearBonus",
@@ -637,12 +637,12 @@
     {
       "Field": "magParamChange",
       "Name": "Affects Sorcery",
-      "Description": "Set whether or not it is effective against magic"
+      "Description": "The effect's attack modifiers apply to sorceries."
     },
     {
       "Field": "miracleParamChange",
-      "Name": "Affects Incantation",
-      "Description": "Set whether or not it is effective against miracles"
+      "Name": "Affects Miracles",
+      "Description": "The effect's attack modifiers apply to miracles."
     },
     {
       "Field": "clearSoul",
@@ -687,7 +687,7 @@
     {
       "Field": "bCurrHPIndependeMaxHP",
       "Name": "Current HP independent Max HP",
-      "Description": "Does HP now affect even if the maximum HP increases or decreases?"
+      "Description": "When this effect raises or lowers max HP, current HP is left unchanged."
     },
     {
       "Field": "corrosionIgnore",
@@ -757,12 +757,12 @@
     {
       "Field": "enableLifeTime",
       "Name": "Enable Lifetime",
-      "Description": "Will the life be extended when the flag is set by TAE?"
+      "Description": "Extends the effect's duration when it is set by a TAE (animation event) flag."
     },
     {
       "Field": "hasTarget",
       "Name": "Has Target",
-      "Description": "Do you know the enemy? : [Activation condition] (for evil eye users)"
+      "Description": "Activation condition: the character is aware of an enemy. Used for evil eye users."
     },
     {
       "Field": "replanningOnFire",
@@ -772,7 +772,7 @@
     {
       "Field": "eraseOnBonfireRecover",
       "Name": "Erase on Bonfire Rest",
-      "Description": "Will it be extinguished by bonfire recovery?"
+      "Description": "The effect is removed when the player rests at a bonfire."
     },
     {
       "Field": "requestLeaveColiseumSession",
@@ -782,17 +782,17 @@
     {
       "Field": "bAdjustStrengthAblity",
       "Name": "Use Strength Correction",
-      "Description": "Do you want to correct your strength?"
+      "Description": "Applies Strength correction to the effect."
     },
     {
       "Field": "bAdjustAgilityAblity",
       "Name": "Use Dexterity Correction",
-      "Description": "Do you want to correct your workmanship?"
+      "Description": "Applies Dexterity correction to the effect."
     },
     {
       "Field": "chargeAttackParamChange",
-      "Name": "Charge Attack Change",
-      "Description": "Set whether or not it is effective against throwing attacks"
+      "Name": "Affects Charged Attacks",
+      "Description": "The effect's attack modifiers apply to charged attacks."
     },
     {
       "Field": "throwAttackParamChange",
@@ -802,82 +802,82 @@
     {
       "Field": "vowType0",
       "Name": "Trigger for Vow Type [0]",
-      "Description": "Pledge 0"
+      "Description": "The effect works for characters in covenant (vow type) 0. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType1",
       "Name": "Trigger for Vow Type [1]",
-      "Description": "Pledge 1"
+      "Description": "The effect works for characters in covenant (vow type) 1. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType2",
       "Name": "Trigger for Vow Type [2]",
-      "Description": "Pledge 2"
+      "Description": "The effect works for characters in covenant (vow type) 2. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType3",
       "Name": "Trigger for Vow Type [3]",
-      "Description": "Pledge 3"
+      "Description": "The effect works for characters in covenant (vow type) 3. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType4",
       "Name": "Trigger for Vow Type [4]",
-      "Description": "Pledge 4"
+      "Description": "The effect works for characters in covenant (vow type) 4. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType5",
       "Name": "Trigger for Vow Type [5]",
-      "Description": "Pledge 5"
+      "Description": "The effect works for characters in covenant (vow type) 5. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType6",
       "Name": "Trigger for Vow Type [6]",
-      "Description": "Pledge 6"
+      "Description": "The effect works for characters in covenant (vow type) 6. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType7",
       "Name": "Trigger for Vow Type [7]",
-      "Description": "Pledge 7"
+      "Description": "The effect works for characters in covenant (vow type) 7. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType8",
       "Name": "Trigger for Vow Type [8]",
-      "Description": "Pledge 8"
+      "Description": "The effect works for characters in covenant (vow type) 8. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType9",
       "Name": "Trigger for Vow Type [9]",
-      "Description": "Pledge 9"
+      "Description": "The effect works for characters in covenant (vow type) 9. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType10",
       "Name": "Trigger for Vow Type [10]",
-      "Description": "Pledge 10"
+      "Description": "The effect works for characters in covenant (vow type) 10. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType11",
       "Name": "Trigger for Vow Type [11]",
-      "Description": "Pledge 11"
+      "Description": "The effect works for characters in covenant (vow type) 11. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType12",
       "Name": "Trigger for Vow Type [12]",
-      "Description": "Pledge 12"
+      "Description": "The effect works for characters in covenant (vow type) 12. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType13",
       "Name": "Trigger for Vow Type [13]",
-      "Description": "Pledge 13"
+      "Description": "The effect works for characters in covenant (vow type) 13. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType14",
       "Name": "Trigger for Vow Type [14]",
-      "Description": "Pledge 14"
+      "Description": "The effect works for characters in covenant (vow type) 14. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "vowType15",
       "Name": "Trigger for Vow Type [15]",
-      "Description": "Pledge 15"
+      "Description": "The effect works for characters in covenant (vow type) 15. OFF: the effect does not work for that covenant."
     },
     {
       "Field": "repAtkDmgLv",
@@ -892,27 +892,27 @@
     {
       "Field": "effectTargetOpposeTarget",
       "Name": "Trigger for Opponent",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter: characters hostile to the one applying the effect. Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetFriendlyTarget",
       "Name": "Trigger for Friendly",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter: characters friendly to the one applying the effect. Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetSelfTarget",
       "Name": "Trigger for Self",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter: the character applying the effect. Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetPcHorse",
       "Name": "Trigger for Horse",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Description": "Target filter: the player's horse. Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "effectTargetPcDeceased",
-      "Name": "Trigger for Dead Player",
-      "Description": "Only the target for which this judgment is checked is effective, the default is "
+      "Name": "Target Hollow Player Only",
+      "Description": "Target filter: only players in the Hollow state. Only characters matching the target filters set to ON receive the effect. Default: OFF."
     },
     {
       "Field": "isContractSpEffectLife",
@@ -922,7 +922,7 @@
     {
       "Field": "isWaitModeDelete",
       "Name": "Delete in Wait Mode",
-      "Description": "Do you want to delete it the moment you are in a waiting state?"
+      "Description": "For effects with activation conditions: the effect is deleted as soon as it goes into the waiting state (its conditions fail), instead of waiting to become active again."
     },
     {
       "Field": "isIgnoreNoDamage",
@@ -937,7 +937,7 @@
     {
       "Field": "dmypolyId",
       "Name": "Bullet Behavior ID - DmyPoly ID",
-      "Description": "Damipoli ID. Damipoli ID range is 0 to 999.1000, 10000 is the category number."
+      "Description": "Dummy poly ID. Dummy poly IDs range from 0 to 999; the thousands and ten-thousands digits are the category number."
     },
     {
       "Field": "vfxId",
@@ -986,8 +986,8 @@
     },
     {
       "Field": "unknown",
-      "Name": "Unknown",
-      "Description": ""
+      "Name": "AI Vision Angle Pair",
+      "Description": "Set only on 14 AI vision effects (State Info 267). Read as two bytes the values are degree pairs, such as 45/30, 30/45, 45/180 and 60/120; no read was found, so it may be left over."
     },
     {
       "Field": "vfxId1",
@@ -1122,7 +1122,7 @@
     {
       "Field": "antiDarkSightDmypolyId",
       "Name": "Full View in Darkness - Dummy Poly ID",
-      "Description": "Damipoli ID (-1: Master) with full view of darkness. Create a full view area around this Damipoli"
+      "Description": "Dummy poly at the centre of the area that is fully visible in darkness. -1: master."
     },
     {
       "Field": "conditionHpRate",
@@ -1267,12 +1267,12 @@
     {
       "Field": "recoverArtsPoint_Magic",
       "Name": "Weapon Art Restore: INT",
-      "Description": "Restores arts point magic"
+      "Description": "Arts points restored for INT-type arts. Only one retail effect sets it (99). Not confirmed to do anything in Dark Souls III."
     },
     {
       "Field": "recoverArtsPoint_Miracle",
       "Name": "Weapon Art Restore: FTH",
-      "Description": "Recover arts point miracles"
+      "Description": "Arts points restored for FTH-type arts. Only one retail effect sets it (99). Not confirmed to do anything in Dark Souls III."
     },
     {
       "Field": "wetConditionDepth",
@@ -1297,12 +1297,12 @@
     {
       "Field": "isHollowingCorrection",
       "Name": "Scale with Hollowing Level",
-      "Description": ""
+      "Description": "Scales the effect by the character's Hollowing level."
     },
     {
       "Field": "affectedByDurationContraction",
       "Name": "Affected by Contract SpEffect Duration",
-      "Description": ""
+      "Description": "The effect's duration can be shortened by another active effect's Contract SpEffect Duration %."
     },
     {
       "Field": "waitForTriggerStateInfo",
@@ -1312,7 +1312,7 @@
     {
       "Field": "ignoreNoDamage",
       "Name": "Ignore Invincibility",
-      "Description": ""
+      "Description": "The effect applies even while the target is invincible."
     },
     {
       "Field": "isDisableNetSync",
@@ -1322,12 +1322,12 @@
     {
       "Field": "eyeAngleUpper_around",
       "Name": "Eye Angle Upper - Around",
-      "Description": ""
+      "Description": "Left at 0 on every retail effect."
     },
     {
       "Field": "eyeAngleUpper_bottom",
       "Name": "Eye Angle Upper - Bottom",
-      "Description": ""
+      "Description": "Left at 0 on every retail effect."
     },
     {
       "Field": "saReceiveDamageRate",
@@ -1462,7 +1462,7 @@
     {
       "Field": "affectPyromancy",
       "Name": "Affects Pyromancy",
-      "Description": ""
+      "Description": "The effect's attack modifiers apply to pyromancies."
     },
     {
       "Field": "fakeDexterity_castSpeed",
@@ -1472,7 +1472,7 @@
     {
       "Field": "value_Magnification",
       "Name": "Sale Price Correction %",
-      "Description": "Sales price correction: Magnification"
+      "Description": "Multiplier on item sale prices while the effect is active."
     },
     {
       "Field": "artsConsumptionRate",
@@ -1540,14 +1540,9 @@
       "Description": "Shortening coefficient of state change type life shortening"
     },
     {
-      "Field": "behaviorJudgeId_add0",
-      "Name": "Behavior Judge ID - Add 0",
-      "Description": ""
-    },
-    {
-      "Field": "behaviorJudgeId_add1",
-      "Name": "Behavior Judge ID - Add 1",
-      "Description": ""
+      "Field": "addBehaviorJudgeId_add",
+      "Name": "Add Behavior Judgment ID - Addition Value",
+      "Description": "Enemies only: added to the enemy's behaviour judge ID while Add Behavior Judge ID - Trigger's condition holds. 0: none. Retail: 1, 10-30 and 100-400."
     },
     {
       "Field": "effectEndDeleteDecalGroupId",
@@ -1562,47 +1557,47 @@
     {
       "Field": "addLifeForceStatus",
       "Name": "Vigor",
-      "Description": "Add value to growth status"
+      "Description": "Added to Vigor while the effect is active."
     },
     {
       "Field": "addWillpowerStatus",
-      "Name": "Mind",
-      "Description": "Add value to growth status"
+      "Name": "Attunement",
+      "Description": "Likely added to Attunement while the effect is active (DS3 has no separate Mind stat)."
     },
     {
       "Field": "addEndureStatus",
       "Name": "Endurance",
-      "Description": "Add value to growth status"
+      "Description": "Added to Endurance while the effect is active."
     },
     {
       "Field": "addVitalityStatus",
       "Name": "Vitality",
-      "Description": "Add value to growth status"
+      "Description": "Added to Vitality while the effect is active."
     },
     {
       "Field": "addStrengthStatus",
       "Name": "Strength",
-      "Description": "Add value to growth status"
+      "Description": "Added to Strength while the effect is active."
     },
     {
       "Field": "addDexterityStatus",
       "Name": "Dexterity",
-      "Description": "Add value to growth status"
+      "Description": "Added to Dexterity while the effect is active."
     },
     {
       "Field": "addMagicStatus",
       "Name": "Intelligence",
-      "Description": "Add value to growth status"
+      "Description": "Added to Intelligence while the effect is active."
     },
     {
       "Field": "addFaithStatus",
       "Name": "Faith",
-      "Description": "Add value to growth status"
+      "Description": "Added to Faith while the effect is active."
     },
     {
       "Field": "addLuckStatus",
       "Name": "Luck",
-      "Description": "Add value to growth status"
+      "Description": "Added to Luck while the effect is active."
     },
     {
       "Field": "deleteCriteriaDamage",

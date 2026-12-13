@@ -1,0 +1,928 @@
+{
+  "Param": "ATK_PARAM_ST",
+  "Type": "ATK_PARAM_ST",
+  "Name": "ATK_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "Hit0_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit1_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit2_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit3_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "KnockbackDist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "HitStopTime",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffect0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffect1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffect2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffect3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffect4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit0_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit1_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit2_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit3_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit0_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit1_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit2_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit3_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "BlowingCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkPhysCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkMagCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkFireCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkThunCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkStamCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "GuardAtkRateCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "GuardBreakCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkThrowEscapeCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkSuperArmorCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkPhys",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkMag",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkFire",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkThun",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkStam",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "GuardAtkRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "GuardBreakRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkSuperArmor",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkThrowEscape",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkObj",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "GuardStaminaCutRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "GuardRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ThrowTypeID",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit0_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit1_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit2_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit3_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "hit0_Priority",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "hit1_Priority",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "hit2_Priority",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "hit3_Priority",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "damageLevel",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "mapHitType",
+      "Name": "マップあたり参照",
+      "Description": "攻撃あたりが、どのマップあたりを見るか？を設定"
+    },
+    {
+      "Field": "GuardCutCancelRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "AtkAttribute",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spAttribute",
+      "Name": "特殊属性",
+      "Description": "攻撃に設定する特殊属性"
+    },
+    {
+      "Field": "atkType",
+      "Name": "攻撃属性[SFX/SE]",
+      "Description": "攻撃時のSFX/SEを指定(属性、材質、サイズで1セット)"
+    },
+    {
+      "Field": "atkMaterial",
+      "Name": "攻撃材質[SFX/SE]",
+      "Description": "攻撃時のSFX/SEを指定(属性、材質、サイズで1セット)"
+    },
+    {
+      "Field": "atkSize",
+      "Name": "攻撃サイズ[SFX/SE]",
+      "Description": "攻撃時のSFX/SEを指定（予備だが使用されているので、必ず空欄or小を設定すること）"
+    },
+    {
+      "Field": "DefMaterial",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "DefSfxMaterial",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "HitSourceType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ThrowFlag",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "disableGuard",
+      "Name": "ガード不可フラグ",
+      "Description": "1の場合、ガード側のガードを無視して、ダメージレベルを入れる"
+    },
+    {
+      "Field": "disableStaminaAttack",
+      "Name": "スタミナ減らない",
+      "Description": "スタミナ攻撃力による「崩され判定」は行うが、実際にスタミナは減らさない"
+    },
+    {
+      "Field": "disableHitSpEffect",
+      "Name": "ヒット時特殊効果無効",
+      "Description": "攻撃ヒットしたときの特殊効果を無効にします。SCEバグ対策"
+    },
+    {
+      "Field": "IgnoreNotifyMissSwingForAI",
+      "Name": "AIに空振り通知しない",
+      "Description": "AIに空振り通知しない"
+    },
+    {
+      "Field": "repeatHitSfx",
+      "Name": "ＨＩＴ時にＳＦＸを何度も出すか",
+      "Description": "敵専用：壁Hit時のSFXが連続で発生するか"
+    },
+    {
+      "Field": "IsArrowAtk",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "IsGhostAtk",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "isDisableNoDamage",
+      "Name": "無敵無効か",
+      "Description": "ステップ等の無敵効果を無視します、TAEの完全無敵は無視できません。"
+    },
+    {
+      "Field": "atkPowForSfxSe",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "atkDirForSfxSe",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "opposeTarget",
+      "Name": "対象：●敵対",
+      "Description": "対象：●敵対"
+    },
+    {
+      "Field": "friendlyTarget",
+      "Name": "対象：○味方",
+      "Description": "対象：○味方"
+    },
+    {
+      "Field": "selfTarget",
+      "Name": "対象：自分",
+      "Description": "対象：自分"
+    },
+    {
+      "Field": "isChargeAtk",
+      "Name": "溜め攻撃か?",
+      "Description": "溜め攻撃か？"
+    },
+    {
+      "Field": "isShareHitList",
+      "Name": "ヒットリスト共有するか?",
+      "Description": "ヒットリスト共有設定(TAE側でも正しく設定されないと機能しません)"
+    },
+    {
+      "Field": "isCheckObjPenetration",
+      "Name": "オブジェ貫通チェックを行うか",
+      "Description": "オブジェ越しの対象を攻撃できるかどうかの判定を行います（ローカルプレイヤーのみ有効）"
+    },
+    {
+      "Field": "excludeThreatLvNotify",
+      "Name": "脅威度通知対象除外か",
+      "Description": "脅威度通知対象除外か"
+    },
+    {
+      "Field": "0x81_1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "atkBehaviorId",
+      "Name": "Behavior用識別値1",
+      "Description": "Behavior用識別値：特大ダメージ遷移"
+    },
+    {
+      "Field": "sameAttackJudgmentId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "deathCauseId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "decalId1",
+      "Name": "デカールID1（直接指定）",
+      "Description": "デカールID1（直接指定）"
+    },
+    {
+      "Field": "decalId2",
+      "Name": "デカールID2（直接指定）",
+      "Description": "デカールID2（直接指定）"
+    },
+    {
+      "Field": "AppearAiSoundId",
+      "Name": "発生時AI音ID",
+      "Description": "攻撃発生時に発生させるAI音のID"
+    },
+    {
+      "Field": "HitAiSoundId",
+      "Name": "ヒット時AI音ID",
+      "Description": "ヒット時に発生させるAI音のID"
+    },
+    {
+      "Field": "HitRumbleId",
+      "Name": "ヒット時振動効果(-1無効)",
+      "Description": "ヒット時の振動ID（-1無効）。次の3つのどれにも当てはまらない時の振動IDとなる"
+    },
+    {
+      "Field": "HitRumbleIdByNormal",
+      "Name": "先端ヒット時振動ID",
+      "Description": "先端にヒットした時のヒット時振動ID（-1無効）"
+    },
+    {
+      "Field": "HitRumbleIdByMiddle",
+      "Name": "真ん中ヒット時振動ID",
+      "Description": "真ん中にヒットした時のヒット時振動ID（-1無効）"
+    },
+    {
+      "Field": "HitRumbleIdByRoot",
+      "Name": "根本ヒット時振動ID",
+      "Description": "根本にヒットした時のヒット時振動ID（-1無効）"
+    },
+    {
+      "Field": "traceSfxId0",
+      "Name": "剣閃SfxID_０",
+      "Description": "剣閃SfxID_０(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdHead0",
+      "Name": "根元剣閃ダミポリID_０",
+      "Description": "剣閃根元ダミポリID_０(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdTail0",
+      "Name": "剣先剣閃ダミポリID_０",
+      "Description": "剣閃剣先ダミポリID_０"
+    },
+    {
+      "Field": "traceSfxId1",
+      "Name": "剣閃SfxID_１",
+      "Description": "剣閃SfxID_１(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdHead1",
+      "Name": "根元剣閃ダミポリID_１",
+      "Description": "剣閃根元ダミポリID_１(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdTail1",
+      "Name": "剣先剣閃ダミポリID_１",
+      "Description": "剣閃剣先ダミポリID_１"
+    },
+    {
+      "Field": "traceSfxId2",
+      "Name": "剣閃SfxID_２",
+      "Description": "剣閃SfxID_２(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdHead2",
+      "Name": "根元剣閃ダミポリID_２",
+      "Description": "剣閃根元ダミポリID_２(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdTail2",
+      "Name": "剣先剣閃ダミポリID_２",
+      "Description": "剣閃剣先ダミポリID_２"
+    },
+    {
+      "Field": "traceSfxId3",
+      "Name": "剣閃SfxID_３",
+      "Description": "剣閃SfxID_３(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdHead3",
+      "Name": "根元剣閃ダミポリID_３",
+      "Description": "剣閃根元ダミポリID_３(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdTail3",
+      "Name": "剣先剣閃ダミポリID_３",
+      "Description": "剣閃剣先ダミポリID_３"
+    },
+    {
+      "Field": "traceSfxId4",
+      "Name": "剣閃SfxID_４",
+      "Description": "剣閃SfxID_４(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdHead4",
+      "Name": "根元剣閃ダミポリID_４",
+      "Description": "剣閃根元ダミポリID_４(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdTail4",
+      "Name": "剣先剣閃ダミポリID_４",
+      "Description": "剣閃剣先ダミポリID_４"
+    },
+    {
+      "Field": "traceSfxId5",
+      "Name": "剣閃SfxID_５",
+      "Description": "剣閃SfxID_５(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdHead5",
+      "Name": "根元剣閃ダミポリID_５",
+      "Description": "剣閃根元ダミポリID_５(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdTail5",
+      "Name": "剣先剣閃ダミポリID_５",
+      "Description": "剣閃剣先ダミポリID_５"
+    },
+    {
+      "Field": "traceSfxId6",
+      "Name": "剣閃SfxID_６",
+      "Description": "剣閃SfxID_６(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdHead6",
+      "Name": "根元剣閃ダミポリID_６",
+      "Description": "剣閃根元ダミポリID_６(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdTail6",
+      "Name": "剣先剣閃ダミポリID_６",
+      "Description": "剣閃剣先ダミポリID_６"
+    },
+    {
+      "Field": "traceSfxId7",
+      "Name": "剣閃SfxID_７",
+      "Description": "剣閃SfxID_７(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdHead7",
+      "Name": "根元剣閃ダミポリID_７",
+      "Description": "剣閃根元ダミポリID_７(-1無効)"
+    },
+    {
+      "Field": "traceDmyIdTail7",
+      "Name": "剣先剣閃ダミポリID_７",
+      "Description": "剣閃剣先ダミポリID_７"
+    },
+    {
+      "Field": "Hit4_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit5_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit6_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit7_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit8_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit9_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit10_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit11_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit12_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit13_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit14_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit15_Radius",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit4_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit5_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit6_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit7_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit8_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit9_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit10_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit11_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit12_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit13_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit14_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit15_DmyPoly1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit4_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit5_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit6_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit7_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit8_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit9_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit10_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit11_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit12_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit13_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit14_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit15_DmyPoly2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit4_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit5_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit6_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit7_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit8_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit9_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit10_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit11_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit12_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit13_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit14_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Hit15_hitType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad10",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defMaterialVal0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defMaterialVal1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defMaterialVal2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "atkDarkCorrection",
+      "Name": "闇攻撃力補正値",
+      "Description": "PCのみ。闇攻撃力に掛ける倍率（弓の場合は、飛び道具を補正）"
+    },
+    {
+      "Field": "atkDark",
+      "Name": "闇攻撃力",
+      "Description": "NPCのみ。闇攻撃の追加ダメージ"
+    },
+    {
+      "Field": "pad9",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "isDisableParry",
+      "Name": "攻撃接触パリィ判定無効",
+      "Description": "新パリィ制御を無効化するかどうかのフラグです。攻撃側のダメージが、防御側でパリィ状態のキャラに接触した場合にパリィされたと判定する処理。"
+    },
+    {
+      "Field": "isDisableBothHandsAtkBonus",
+      "Name": "両手持ち時攻撃力ボーナス無効か",
+      "Description": "両手時の成長ステータス1.5倍適応を使わないようにする"
+    },
+    {
+      "Field": "isInvalidatedByNoDamageInAir",
+      "Name": "限定無敵（空中のみ）で無効化されるか",
+      "Description": "「無敵を貫通するか」が◯の場合、この設定は無視されます"
+    },
+    {
+      "Field": "pad8",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dmgLevel_vsPlayer",
+      "Name": "ダメージレベル 対プレイヤー",
+      "Description": "プレイヤーに対するダメージレベル。“0(デフォルト)”であれば使わない。“0(デフォルト)”以外の値域の意味は、《ダメージレベル》と同じ。"
+    },
+    {
+      "Field": "statusAilmentAtkPowerCorrectRate",
+      "Name": "状態異常攻撃力倍率補正",
+      "Description": "特殊効果の状態異常攻撃力に対して、倍率補正を行う。"
+    },
+    {
+      "Field": "spEffectAtkPowerCorrectRate_byPoint",
+      "Name": "特殊効果攻撃力倍率補正（攻撃力ポイント）",
+      "Description": "特殊効果の～～攻撃力[point]に対して、倍率補正を行う。"
+    },
+    {
+      "Field": "spEffectAtkPowerCorrectRate_byRate",
+      "Name": "特殊効果攻撃力倍率補正（攻撃力倍率）",
+      "Description": "特殊効果の～～攻撃力倍率に対して、倍率補正を行う。"
+    },
+    {
+      "Field": "spEffectAtkPowerCorrectRate_byDmg",
+      "Name": "特殊効果攻撃力倍率補正（最終攻撃力倍率）",
+      "Description": "特殊効果の攻撃側：～～ダメージ倍率に対して、倍率補正を行う。"
+    },
+    {
+      "Field": "atkBehaviorId_2",
+      "Name": "Behavior用識別値2",
+      "Description": "Behavior用識別値：特定の時だけダメージモーションを再生する "
+    },
+    {
+      "Field": "throwDamageAttribute",
+      "Name": "投げダメージ属性",
+      "Description": "攻撃判定の投げダメージの属性。対応する特殊効果がかかるようになる。攻撃のATK_PATAM_THROWFLAG_TYPEが「2：投げ」の場合にのみ、機能を発揮する"
+    },
+    {
+      "Field": "statusAilmentAtkPowerCorrectRate_byPoint",
+      "Name": "特殊効果状態異常補正（攻撃力ポイント）",
+      "Description": "特殊効果の「状態異常攻撃力倍率補正を適応するか」に対して、倍率補正を行う。"
+    },
+    {
+      "Field": "atkElementCorrectId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

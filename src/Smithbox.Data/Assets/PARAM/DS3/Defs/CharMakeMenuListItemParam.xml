@@ -7,9 +7,13 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 Value = 1" />
+    <Field Def="s32 Value = 1">
+      <DisplayName>値</DisplayName>
+    </Field>
     <Field Def="s32 CaptionId" />
-    <Field Def="u8 IconID" />
+    <Field Def="u8 IconID">
+      <DisplayName>アイコンID</DisplayName>
+    </Field>
     <Field Def="dummy8 pad1[7]" />
   </Fields>
 </PARAMDEF>

@@ -8,15 +8,42 @@
   <Version>201</Version>
   <Fields>
     <Field Def="f32 hierarchGain" />
-    <Field Def="f32 velocityDamping" />
-    <Field Def="f32 accelGain" />
-    <Field Def="f32 velocityGain" />
-    <Field Def="f32 positionGain" />
-    <Field Def="f32 maxLinerVelocity" />
-    <Field Def="f32 maxAngularVelocity" />
-    <Field Def="f32 snapGain" />
-    <Field Def="u8 enable = 1" />
-    <Field Def="s8 partsHitMaskNo = 1" />
+    <Field Def="f32 velocityDamping">
+      <DisplayName>速度減衰</DisplayName>
+      <Description>ラグドールの移動スピードの減速率。0に近づくとゆっくり戻り、1に近づくとぱっと戻る</Description>
+    </Field>
+    <Field Def="f32 accelGain">
+      <DisplayName>加速度ゲイン</DisplayName>
+      <Description>リジッドの加速度の調整パラメータ。低くすると動きが柔らかくなり、高くすると硬くなる。加速度ゲインよりも低い値にするらしい。</Description>
+    </Field>
+    <Field Def="f32 velocityGain">
+      <DisplayName>速度ゲイン</DisplayName>
+      <Description>リジッドの速度の調整パラメータ。低くすると動きが柔らかくなり、高くすると硬くなる。速度ゲインよりも低い値にするらしい。</Description>
+    </Field>
+    <Field Def="f32 positionGain">
+      <DisplayName>位置ゲイン</DisplayName>
+      <Description>リジッドの移動位置の調整パラメータ。低くすると動きが柔らかくなり、高くすると硬くなる。</Description>
+    </Field>
+    <Field Def="f32 maxLinerVelocity">
+      <DisplayName>最大速度</DisplayName>
+      <Description>リジッドの最大移動速度</Description>
+    </Field>
+    <Field Def="f32 maxAngularVelocity">
+      <DisplayName>最大角速度</DisplayName>
+      <Description>リジッドの最大角速度</Description>
+    </Field>
+    <Field Def="f32 snapGain">
+      <DisplayName>スナップゲイン</DisplayName>
+      <Description>元のポーズに近づけるための調整値。位置ゲインと似た効果</Description>
+    </Field>
+    <Field Def="u8 enable = 1">
+      <DisplayName>動くか</DisplayName>
+      <Description>ダメージラグドール時に動くか</Description>
+    </Field>
+    <Field Def="s8 partsHitMaskNo = 1">
+      <DisplayName>部位あたりマスク番号</DisplayName>
+      <Description>部位あたりマスク番号。-1:マスク無効</Description>
+    </Field>
     <Field Def="dummy8 pad1[14]" />
   </Fields>
 </PARAMDEF>

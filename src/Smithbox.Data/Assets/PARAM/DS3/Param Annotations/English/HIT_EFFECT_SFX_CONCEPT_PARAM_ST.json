@@ -7,42 +7,42 @@
     {
       "Field": "atkIron_1",
       "Name": "Iron [1]",
-      "Description": "Iron: Concept 1"
+      "Description": "HitEffectSfxParam row played when an attack with Attack Material Iron hits this material. Both [1] and [2] play. The attack's Hit SFX Direction (0-4) is added to the row ID when that row exists; otherwise this row is used. 0: none."
     },
     {
       "Field": "atkIron_2",
       "Name": "Iron [2]",
-      "Description": "Iron: Concept 2"
+      "Description": "Second HitEffectSfxParam row played for an Iron attack, alongside [1]. The attack's Hit SFX Direction (0-4) is added to the row ID when that row exists. 0: none."
     },
     {
       "Field": "atkLeather_1",
       "Name": "Leather [1]",
-      "Description": "Leather: Concept 1"
+      "Description": "HitEffectSfxParam row played when an attack with Attack Material Leather hits this material. Both [1] and [2] play. The attack's Hit SFX Direction (0-4) is added to the row ID when that row exists; otherwise this row is used. 0: none."
     },
     {
       "Field": "atkLeather_2",
       "Name": "Leather [2]",
-      "Description": "Leather: Concept 2"
+      "Description": "Second HitEffectSfxParam row played for a Leather attack, alongside [1]. The attack's Hit SFX Direction (0-4) is added to the row ID when that row exists. 0: none."
     },
     {
       "Field": "atkWood_1",
       "Name": "Wood [1]",
-      "Description": "Wooden: Concept 1"
+      "Description": "HitEffectSfxParam row played when an attack with Attack Material Wood hits this material. Both [1] and [2] play. The attack's Hit SFX Direction (0-4) is added to the row ID when that row exists; otherwise this row is used. 0: none."
     },
     {
       "Field": "atkWood_2",
       "Name": "Wood [2]",
-      "Description": "Wooden: Concept 2"
+      "Description": "Second HitEffectSfxParam row played for a Wood attack, alongside [1]. The attack's Hit SFX Direction (0-4) is added to the row ID when that row exists. 0: none."
     },
     {
       "Field": "atkBody_1",
       "Name": "Flesh [1]",
-      "Description": "Meat: Concept 1"
+      "Description": "HitEffectSfxParam row played when an attack with Attack Material Body (fists, claws, bodies) hits this material. Both [1] and [2] play. The attack's Hit SFX Direction (0-4) is added to the row ID when that row exists; otherwise this row is used. 0: none."
     },
     {
       "Field": "atkBody_2",
       "Name": "Flesh [2]",
-      "Description": "Meat: Concept 2"
+      "Description": "Second HitEffectSfxParam row played for a Body attack, alongside [1]. The attack's Hit SFX Direction (0-4) is added to the row ID when that row exists. 0: none."
     },
     {
       "Field": "atkStone_1",
@@ -55,152 +55,107 @@
       "Description": "Corrosion: Concept 2"
     },
     {
-      "Field": "unknown_x14",
-      "Name": "",
-      "Description": ""
+      "Field": "atkEnergy_1",
+      "Name": "Energy [1]",
+      "Description": "Energy (attack material 5): Concept 1"
     },
     {
-      "Field": "unknown_x16",
-      "Name": "",
-      "Description": ""
+      "Field": "atkEnergy_2",
+      "Name": "Energy [2]",
+      "Description": "Energy (attack material 5): Concept 2"
     },
     {
       "Field": "atkNone_1",
       "Name": "None [1]",
-      "Description": "None: Concept 1"
+      "Description": "HitEffectSfxParam row played when an attack with Attack Material None (most spells and projectiles) hits this material. Both [1] and [2] play. 0: none."
     },
     {
       "Field": "atkNone_2",
       "Name": "None [2]",
-      "Description": "None: Concept 2"
+      "Description": "Second HitEffectSfxParam row played for an attack with Attack Material None, alongside [1]. 0: none."
     },
     {
-      "Field": "Unknown0",
-      "Name": "",
-      "Description": ""
+      "Field": "atkDmy1_1",
+      "Name": "Test Slot 1 [1]",
+      "Description": "Test Slot 1 (attack material 7): Concept 1"
     },
     {
-      "Field": "Unknown1",
-      "Name": "",
-      "Description": ""
+      "Field": "atkDmy1_2",
+      "Name": "Test Slot 1 [2]",
+      "Description": "Test Slot 1 (attack material 7): Concept 2"
     },
     {
-      "Field": "Unknown2",
-      "Name": "",
-      "Description": ""
+      "Field": "atkDmy2_1",
+      "Name": "Test Slot 2 [1]",
+      "Description": "Test Slot 2 (attack material 8): Concept 1"
     },
     {
-      "Field": "Unknown3",
-      "Name": "",
-      "Description": ""
+      "Field": "atkDmy2_2",
+      "Name": "Test Slot 2 [2]",
+      "Description": "Test Slot 2 (attack material 8): Concept 2"
     },
     {
-      "Field": "Unknown4",
-      "Name": "",
-      "Description": ""
+      "Field": "atkDmy3_1",
+      "Name": "Test Slot 3 [1]",
+      "Description": "Test Slot 3 (attack material 9): Concept 1"
     },
     {
-      "Field": "Unknown5",
-      "Name": "",
-      "Description": ""
+      "Field": "atkDmy3_2",
+      "Name": "Test Slot 3 [2]",
+      "Description": "Test Slot 3 (attack material 9): Concept 2"
     },
     {
-      "Field": "Unknown6",
-      "Name": "",
-      "Description": ""
+      "Field": "atkMaggot_1",
+      "Name": "Maggot [1]",
+      "Description": "Maggot (attack material 10): Concept 1"
     },
     {
-      "Field": "Unknown7",
-      "Name": "",
-      "Description": ""
+      "Field": "atkMaggot_2",
+      "Name": "Maggot [2]",
+      "Description": "Maggot (attack material 10): Concept 2"
     },
     {
-      "Field": "Unknown8",
-      "Name": "",
-      "Description": ""
+      "Field": "atkWax_1",
+      "Name": "Wax [1]",
+      "Description": "Wax (attack material 11): Concept 1"
     },
     {
-      "Field": "Unknown9",
-      "Name": "",
-      "Description": ""
+      "Field": "atkWax_2",
+      "Name": "Wax [2]",
+      "Description": "Wax (attack material 11): Concept 2"
     },
     {
-      "Field": "Unknown10",
-      "Name": "",
-      "Description": ""
+      "Field": "atkFireFlame_1",
+      "Name": "Fire Flame [1]",
+      "Description": "Fire Flame (attack material 12): Concept 1"
     },
     {
-      "Field": "Unknown11",
-      "Name": "",
-      "Description": ""
+      "Field": "atkFireFlame_2",
+      "Name": "Fire Flame [2]",
+      "Description": "Fire Flame (attack material 12): Concept 2"
     },
     {
-      "Field": "Unknown12",
-      "Name": "",
-      "Description": ""
+      "Field": "atkEclipseGas_1",
+      "Name": "Eclipse Gas [1]",
+      "Description": "Eclipse Gas (attack material 13): Concept 1"
     },
     {
-      "Field": "Unknown13",
-      "Name": "",
-      "Description": ""
+      "Field": "atkEclipseGas_2",
+      "Name": "Eclipse Gas [2]",
+      "Description": "Eclipse Gas (attack material 13): Concept 2"
     },
     {
-      "Field": "Unknown14",
-      "Name": "",
-      "Description": ""
+      "Field": "atkEnergyStrong_1",
+      "Name": "Strong Energy [1]",
+      "Description": "Strong Energy (attack material 14): Concept 1"
     },
     {
-      "Field": "Unknown15",
-      "Name": "",
-      "Description": ""
+      "Field": "atkEnergyStrong_2",
+      "Name": "Strong Energy [2]",
+      "Description": "Strong Energy (attack material 14): Concept 2"
     },
     {
-      "Field": "Unknown16",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "Unknown17",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "Unknown18",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "Unknown19",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "Unknown20",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "Unknown21",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "Unknown22",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "Unknown23",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "Unknown24",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "Unknown25",
+      "Field": "reserve",
       "Name": "",
       "Description": ""
     }

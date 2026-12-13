@@ -2,42 +2,42 @@
   "Param": "GEMEFFECT_PARAM_ST",
   "Type": "GEMEFFECT_PARAM_ST",
   "Name": "GEMEFFECT_PARAM_ST",
-  "Description": "Unused",
+  "Description": "Gem effects left over from earlier games and unused in Dark Souls III: the SpEffect a gem applies, its category and rank, and the rank range it can appear in.",
   "Fields": [
     {
       "Field": "spEffectId",
-      "Name": "",
-      "Description": ""
+      "Name": "SpEffect ID",
+      "Description": "SpEffect applied by this gem effect. -1: none."
     },
     {
       "Field": "categoryId",
       "Name": "Category ID",
-      "Description": ""
+      "Description": "Effect category (GemCategoryParam)."
     },
     {
       "Field": "effectRank",
       "Name": "Effect Rank",
-      "Description": ""
+      "Description": "Rank of this gem effect. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 1."
     },
     {
       "Field": "rankMin",
       "Name": "Appearance Rank: Lower Limit",
-      "Description": ""
+      "Description": "Lowest rank at which this effect can appear. -1: no lower limit."
     },
     {
       "Field": "rankMax",
       "Name": "Appearance Rank: Upper Limit",
-      "Description": ""
+      "Description": "Highest rank at which this effect can appear. -1: no upper limit."
     },
     {
       "Field": "disposalPrice",
       "Name": "Sell Price",
-      "Description": ""
+      "Description": "Souls received when selling the gem."
     },
     {
       "Field": "gemIconIdOffset",
-      "Name": "",
-      "Description": ""
+      "Name": "Gem Icon ID Offset",
+      "Description": "Offset added to the gem's icon ID."
     },
     {
       "Field": "pad1",
@@ -46,8 +46,8 @@
     },
     {
       "Field": "spEffectId_forAtk",
-      "Name": "",
-      "Description": ""
+      "Name": "SpEffect ID - Attack",
+      "Description": "Likely the SpEffect applied to attacks made with the gem. -1: none."
     }
   ]
 }

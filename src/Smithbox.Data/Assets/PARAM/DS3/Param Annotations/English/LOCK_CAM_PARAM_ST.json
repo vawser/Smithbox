@@ -7,7 +7,7 @@
     {
       "Field": "camDistTarget",
       "Name": "Camera Target Distance",
-      "Description": "Camera distance target"
+      "Description": "Distance from the camera to the character, in metres."
     },
     {
       "Field": "rotRangeMinX",
@@ -56,8 +56,8 @@
     },
     {
       "Field": "closeAngRange",
-      "Name": "Attack Capture - Auto Acquisition - Angle Range Left",
-      "Description": "Automatic lock-on judgment when non-lock-on Left / right angle [deg] Proximity"
+      "Name": "Attack Capture - Auto Acquisition - Angle Range",
+      "Description": "While not locked on, the left/right angle within which a melee attack automatically aims at a target, in degrees."
     },
     {
       "Field": "closeMaxRadius",
@@ -66,13 +66,13 @@
     },
     {
       "Field": "closeMaxRadius_forD",
-      "Name": "Attack Capture - Auto Acquisition - Max Radius (Darkness)",
-      "Description": "Automatic lock-on judgment distance at non-lock-on _ darkness proximity"
+      "Name": "Attack Capture - Melee - Max Radius (Dark)",
+      "Description": "While not locked on, the maximum distance at which a melee attack automatically aims at a target in darkness, in metres."
     },
     {
       "Field": "closeMaxRadius_forPD",
-      "Name": "Attack Capture - Auto Acquisition - Max Radius (Total Darkness)",
-      "Description": "Automatic lock-on when non-lock-on _ pitch black proximity"
+      "Name": "Attack Capture - Melee - Max Radius (Pitch-Dark)",
+      "Description": "While not locked on, the maximum distance at which a melee attack automatically aims at a target in pitch darkness, in metres."
     },
     {
       "Field": "bulletMaxRadius",
@@ -86,8 +86,8 @@
     },
     {
       "Field": "bulletMaxRadius_forPD",
-      "Name": "Attack Capture - Bullet - Max Radius (Pitch Dark",
-      "Description": "Automatic lock-on judgment distance at non-lock-on _ pitch black bullet"
+      "Name": "Attack Capture - Bullet - Max Radius (Pitch-Dark)",
+      "Description": "While not locked on, the maximum distance at which a projectile automatically aims at a target in pitch darkness, in metres."
     },
     {
       "Field": "bulletAngRange",

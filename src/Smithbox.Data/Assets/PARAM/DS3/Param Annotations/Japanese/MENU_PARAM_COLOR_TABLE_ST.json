@@ -1,0 +1,28 @@
+{
+  "Param": "MENU_PARAM_COLOR_TABLE_ST",
+  "Type": "MENU_PARAM_COLOR_TABLE_ST",
+  "Name": "MENU_PARAM_COLOR_TABLE_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "color_R",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "color_G",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "color_B",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "color_A",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

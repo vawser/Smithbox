@@ -7,13 +7,31 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s16 commonCapsuleBeginDmyId" />
-    <Field Def="s16 commonCapsuleEndDmyId" />
-    <Field Def="f32 commonCapsuleRadius" />
+    <Field Def="s16 commonCapsuleBeginDmyId">
+      <DisplayName>共通:発生源ダミポリ番号1</DisplayName>
+      <Description>共通:発生源ダミポリ番号1</Description>
+    </Field>
+    <Field Def="s16 commonCapsuleEndDmyId">
+      <DisplayName>共通:発生源ダミポリ番号2</DisplayName>
+      <Description>共通:発生源ダミポリ番号2</Description>
+    </Field>
+    <Field Def="f32 commonCapsuleRadius">
+      <DisplayName>共通:発生源半径[m]</DisplayName>
+      <Description>共通:発生源半径[m]</Description>
+    </Field>
     <Field Def="dummy8 pad1[120]" />
-    <Field Def="u8 sfxWindEnable:1 = 1" />
-    <Field Def="u8 sfxIgnorePlayerSfx:1" />
-    <Field Def="u8 sfxIsCollision:1" />
+    <Field Def="u8 sfxWindEnable:1 = 1">
+      <DisplayName>ＳＦＸ風が有効か</DisplayName>
+      <Description>ＳＦＸ風が有効か</Description>
+    </Field>
+    <Field Def="u8 sfxIgnorePlayerSfx:1">
+      <DisplayName>プレイヤＳＦＸ無視か</DisplayName>
+      <Description>プレイヤＳＦＸ無視か</Description>
+    </Field>
+    <Field Def="u8 sfxIsCollision:1">
+      <DisplayName>ＳＦＸコリジョンか</DisplayName>
+      <Description>ＳＦＸコリジョンか</Description>
+    </Field>
     <Field Def="dummy8 pad2[3]" />
     <Field Def="f32 SfxDirPitchMin" />
     <Field Def="f32 SfxDirPitchMax" />
@@ -25,18 +43,51 @@
     <Field Def="f32 SfxSpeedMax" />
     <Field Def="f32 SfxMaximumDrag" />
     <Field Def="dummy8 pad3[88]" />
-    <Field Def="u8 clothWindEnable:1 = 1" />
-    <Field Def="u8 clothVertexWind:1" />
+    <Field Def="u8 clothWindEnable:1 = 1">
+      <DisplayName>クロス風が有効か</DisplayName>
+      <Description>クロス風が有効か</Description>
+    </Field>
+    <Field Def="u8 clothVertexWind:1">
+      <DisplayName>頂点単位風か</DisplayName>
+      <Description>頂点単位風か</Description>
+    </Field>
     <Field Def="dummy8 pad4[3]" />
-    <Field Def="f32 clothDirPitchMin" />
-    <Field Def="f32 clothDirPitchMax" />
-    <Field Def="f32 clothDirYawMin" />
-    <Field Def="f32 clothDirYawMax" />
-    <Field Def="f32 clothCycleMin" />
-    <Field Def="f32 clothCycleMax" />
-    <Field Def="f32 clothSpeedMin" />
-    <Field Def="f32 clothSpeedMax" />
-    <Field Def="f32 clothMaximumDrag" />
+    <Field Def="f32 clothDirPitchMin">
+      <DisplayName>クロス:最小Pitch[度]</DisplayName>
+      <Description>クロス:最小Pitch[度]</Description>
+    </Field>
+    <Field Def="f32 clothDirPitchMax">
+      <DisplayName>クロス:最大Pitch[度]</DisplayName>
+      <Description>クロス:最大Pitch[度]</Description>
+    </Field>
+    <Field Def="f32 clothDirYawMin">
+      <DisplayName>クロス:最小Yaw[度]</DisplayName>
+      <Description>クロス:最小Yaw[度]</Description>
+    </Field>
+    <Field Def="f32 clothDirYawMax">
+      <DisplayName>クロス:最大Yaw[度]</DisplayName>
+      <Description>クロス:最大Yaw[度]</Description>
+    </Field>
+    <Field Def="f32 clothCycleMin">
+      <DisplayName>クロス:最小周期[sec]</DisplayName>
+      <Description>クロス:最小周期[sec]</Description>
+    </Field>
+    <Field Def="f32 clothCycleMax">
+      <DisplayName>クロス:最大周期[sec]</DisplayName>
+      <Description>クロス:最大周期[sec]</Description>
+    </Field>
+    <Field Def="f32 clothSpeedMin">
+      <DisplayName>クロス:風の最小速度[m/sec]</DisplayName>
+      <Description>クロス:風の最小速度[m/sec]</Description>
+    </Field>
+    <Field Def="f32 clothSpeedMax">
+      <DisplayName>クロス:風の最大速度[m/sec]</DisplayName>
+      <Description>クロス:風の最大速度[m/sec]</Description>
+    </Field>
+    <Field Def="f32 clothMaximumDrag">
+      <DisplayName>クロス:最大の影響度</DisplayName>
+      <Description>クロス:最大の影響度</Description>
+    </Field>
     <Field Def="dummy8 pad5[88]" />
   </Fields>
 </PARAMDEF>

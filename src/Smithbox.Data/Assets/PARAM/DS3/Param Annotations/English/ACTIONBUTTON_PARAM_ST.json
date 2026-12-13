@@ -32,17 +32,17 @@
     {
       "Field": "angle",
       "Name": "Angle",
-      "Description": "Angle (cylinder)"
+      "Description": "Cylinder only: angle of the region in degrees, either side of the dummy poly's facing. 180: all around."
     },
     {
       "Field": "depth",
       "Name": "Depth",
-      "Description": "Depth (prism)"
+      "Description": "Prism only: how far the box reaches in front of the dummy poly, in metres."
     },
     {
       "Field": "width",
       "Name": "Width",
-      "Description": "Width (prism)"
+      "Description": "Prism only: half-width of the box to each side of the dummy poly's facing line, in metres."
     },
     {
       "Field": "height",
@@ -72,7 +72,7 @@
     {
       "Field": "textBoxType",
       "Name": "Textbox Type",
-      "Description": "Text box type"
+      "Description": "Style of the prompt's text box."
     },
     {
       "Field": "padding3",
@@ -107,12 +107,12 @@
     {
       "Field": "execButtonCircle",
       "Name": "Executed via Circle Button",
-      "Description": ""
+      "Description": "Set to ON to execute the action when the Circle button is pressed."
     },
     {
       "Field": "sameCategoryActionDisplay",
       "Name": "Same Category Action Display",
-      "Description": "Whether or not action buttons with the same category specified in the program are displayed on top of each other."
+      "Description": "Set to ON to let prompts of the same category (set by the game) be shown overlapping each other."
     },
     {
       "Field": "padding4",

@@ -2,7 +2,7 @@
   "Param": "SHOP_LINEUP_PARAM",
   "Type": "SHOP_LINEUP_PARAM",
   "Name": "SHOP_LINEUP_PARAM",
-  "Description": null,
+  "Description": "Shop lineups: each row is one item sold in a shop, with its price, stock and the event flags that control its visibility and remaining quantity. A shop lists the rows in the ID range its talk script passes.",
   "Fields": [
     {
       "Field": "equipId",
@@ -45,9 +45,9 @@
       "Description": "Types of equipment for sale"
     },
     {
-      "Field": "pad2",
-      "Name": "",
-      "Description": ""
+      "Field": "value_SAN",
+      "Name": "Sale Price (SAN)",
+      "Description": "Alternative sale price. -1 on every retail row."
     },
     {
       "Field": "setNum",

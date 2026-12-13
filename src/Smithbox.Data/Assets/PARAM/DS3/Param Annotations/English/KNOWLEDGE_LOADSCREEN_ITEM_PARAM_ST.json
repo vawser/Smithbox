@@ -7,12 +7,12 @@
     {
       "Field": "LoadscreenCategoryId",
       "Name": "Loadscreen Category ID",
-      "Description": ""
+      "Description": "Item category of the item set in Knowledge ID (weapon, armour, ring or goods)."
     },
     {
       "Field": "KnowledgeId",
       "Name": "Knowledge ID",
-      "Description": ""
+      "Description": "Item shown as the loading-screen tip. Its category is set by Loadscreen Category ID."
     },
     {
       "Field": "pad1",

@@ -7,12 +7,12 @@
     {
       "Field": "BaseRec_mp",
       "Name": "Base FP Recovery",
-      "Description": ""
+      "Description": "Left at 0 on every retail character."
     },
     {
       "Field": "BaseRec_sp",
       "Name": "Base SP Recovery",
-      "Description": ""
+      "Description": "Left at 0 on every retail character."
     },
     {
       "Field": "red_Falldam",
@@ -52,7 +52,7 @@
     {
       "Field": "equip_Armor",
       "Name": "Equipped Body",
-      "Description": ""
+      "Description": "Body armour the character starts with equipped. -1: none."
     },
     {
       "Field": "equip_Gaunt",
@@ -87,42 +87,42 @@
     {
       "Field": "equip_Accessory1",
       "Name": "Ring Slot 1",
-      "Description": ""
+      "Description": "Ring equipped in ring slot 1. -1: none."
     },
     {
       "Field": "equip_Accessory2",
       "Name": "Ring Slot 2",
-      "Description": ""
+      "Description": "Ring equipped in ring slot 2. -1: none."
     },
     {
       "Field": "equip_Accessory3",
       "Name": "Ring Slot 3",
-      "Description": ""
+      "Description": "Ring equipped in ring slot 3. -1: none."
     },
     {
       "Field": "equip_Accessory4",
       "Name": "Ring Slot 4",
-      "Description": ""
+      "Description": "Ring equipped in ring slot 4. -1: none."
     },
     {
       "Field": "equip_Accessory5",
       "Name": "Covenant Slot",
-      "Description": ""
+      "Description": "Covenant item equipped in the covenant slot. -1: none."
     },
     {
       "Field": "Equip_Skill_01",
       "Name": "Equipped Skill 1",
-      "Description": ""
+      "Description": "Left at -1 or 0 on every retail character."
     },
     {
       "Field": "Equip_Skill_02",
       "Name": "Equipped Skill 2",
-      "Description": ""
+      "Description": "Left at -1 or 0 on every retail character."
     },
     {
       "Field": "Equip_Skill_03",
       "Name": "Equipped Skill 3",
-      "Description": ""
+      "Description": "Left at -1 or 0 on every retail character."
     },
     {
       "Field": "equip_Spell_01",
@@ -162,52 +162,52 @@
     {
       "Field": "Item_01",
       "Name": "Item 1",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 1 Amount. -1: none."
     },
     {
       "Field": "Item_02",
       "Name": "Item 2",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 2 Amount. -1: none."
     },
     {
       "Field": "Item_03",
       "Name": "Item 3",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 3 Amount. -1: none."
     },
     {
       "Field": "Item_04",
       "Name": "Item 4",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 4 Amount. -1: none."
     },
     {
       "Field": "Item_05",
       "Name": "Item 5",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 5 Amount. -1: none."
     },
     {
       "Field": "Item_06",
       "Name": "Item 6",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 6 Amount. -1: none."
     },
     {
       "Field": "Item_07",
       "Name": "Item 7",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 7 Amount. -1: none."
     },
     {
       "Field": "Item_08",
       "Name": "Item 8",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 8 Amount. -1: none."
     },
     {
       "Field": "Item_09",
       "Name": "Item 9",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 9 Amount. -1: none."
     },
     {
       "Field": "Item_10",
       "Name": "Item 10",
-      "Description": ""
+      "Description": "Goods item given to the character at the start. The amount is set by Item 10 Amount. -1: none."
     },
     {
       "Field": "npcPlayerFaceGenId",
@@ -222,37 +222,37 @@
     {
       "Field": "baseHp",
       "Name": "Base HP",
-      "Description": ""
+      "Description": "Base HP value. The actual HP is adjusted by the stat formulas."
     },
     {
       "Field": "baseMp",
       "Name": "Base FP",
-      "Description": ""
+      "Description": "Base FP value. The actual FP is adjusted by the stat formulas."
     },
     {
       "Field": "baseSp",
       "Name": "Base Stamina",
-      "Description": ""
+      "Description": "Base stamina value. The actual stamina is adjusted by the stat formulas."
     },
     {
       "Field": "arrowNum",
       "Name": "Slot 1 Arrow Amount",
-      "Description": ""
+      "Description": "Number of arrows given for Arrow Slot 1."
     },
     {
       "Field": "boltNum",
       "Name": "Slot 1 Bolt Amount",
-      "Description": ""
+      "Description": "Number of bolts given for Bolt Slot 1."
     },
     {
       "Field": "subArrowNum",
       "Name": "Slot 2 Arrow Amount",
-      "Description": ""
+      "Description": "Number of arrows given for Arrow Slot 2."
     },
     {
       "Field": "subBoltNum",
       "Name": "Slot 2 Bolt Amount",
-      "Description": ""
+      "Description": "Number of bolts given for Bolt Slot 2."
     },
     {
       "Field": "QWC_sb",
@@ -377,62 +377,62 @@
     {
       "Field": "bodyScaleHead",
       "Name": "Head Body Scale",
-      "Description": ""
+      "Description": "Body shape scale for the head."
     },
     {
       "Field": "bodyScaleBreast",
       "Name": "Breast Body Scale",
-      "Description": ""
+      "Description": "Body shape scale for the chest."
     },
     {
       "Field": "BodyScaleAbdomen",
       "Name": "Abdomen Body Scale",
-      "Description": ""
+      "Description": "Body shape scale for the abdomen."
     },
     {
       "Field": "BodyScaleArm",
       "Name": "Arm Body Scale",
-      "Description": ""
+      "Description": "Body shape scale for the arms."
     },
     {
       "Field": "BodyScaleLeg",
       "Name": "Leg Body Scale",
-      "Description": ""
+      "Description": "Body shape scale for the legs."
     },
     {
       "Field": "gestureid0",
       "Name": "Gesture ID 0",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 0."
     },
     {
       "Field": "gestureid1",
       "Name": "Gesture ID 1",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 1."
     },
     {
       "Field": "gestureid2",
       "Name": "Gesture ID 2",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 2."
     },
     {
       "Field": "gestureid3",
       "Name": "Gesture ID 3",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 3."
     },
     {
       "Field": "gestureid4",
       "Name": "Gesture ID 4",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 4."
     },
     {
       "Field": "gestureid5",
       "Name": "Gesture ID 5",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 5."
     },
     {
       "Field": "gestureid6",
       "Name": "Gesture ID 6",
-      "Description": ""
+      "Description": "Gesture placed in gesture slot 6."
     },
     {
       "Field": "npcPlayerType",
@@ -446,8 +446,8 @@
     },
     {
       "Field": "NpcPlayerSex",
-      "Name": "NPC Gender",
-      "Description": ""
+      "Name": "NPC Body Type",
+      "Description": "Body type of the NPC player character: Body Type A or B."
     },
     {
       "Field": "vowType",
@@ -457,12 +457,12 @@
     {
       "Field": "VoiceType",
       "Name": "Voice Type",
-      "Description": ""
+      "Description": "Voice type used by the NPC player character."
     },
     {
       "Field": "unknown_0xe7",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused Byte",
+      "Description": "Not read by the game. 255 on rows 3500 and 3501, 0 elsewhere."
     },
     {
       "Field": "equip_Wep_Right_GenId",
@@ -492,7 +492,7 @@
     {
       "Field": "equip_Armor_GenId",
       "Name": "Equipped Body Gen ID",
-      "Description": ""
+      "Description": "Protector generation row for the equipped body armour. -1: none."
     },
     {
       "Field": "equip_Gaunt_GenId",
@@ -507,12 +507,12 @@
     {
       "Field": "equip_Wep_Body_GenId",
       "Name": "Right Weapon 3",
-      "Description": ""
+      "Description": "Weapon in the third right-hand weapon slot. -1: none."
     },
     {
       "Field": "SecondaryItem_01",
       "Name": "Left Weapon 3",
-      "Description": ""
+      "Description": "Weapon in the third left-hand weapon slot. -1: none."
     },
     {
       "Field": "SecondaryItem_02",
@@ -522,27 +522,27 @@
     {
       "Field": "SecondaryItem_03",
       "Name": "Pouch Item 1",
-      "Description": ""
+      "Description": "Goods item placed in pouch slot 1. The amount is set by Pouch Item 1 Amount. -1: none."
     },
     {
       "Field": "SecondaryItem_04",
       "Name": "Pouch Item 2",
-      "Description": ""
+      "Description": "Goods item placed in pouch slot 2. The amount is set by Pouch Item 2 Amount. -1: none."
     },
     {
       "Field": "SecondaryItem_05",
       "Name": "Pouch Item 3",
-      "Description": ""
+      "Description": "Goods item placed in pouch slot 3. The amount is set by Pouch Item 3 Amount. -1: none."
     },
     {
       "Field": "SecondaryItem_06",
       "Name": "Pouch Item 4",
-      "Description": ""
+      "Description": "Goods item placed in pouch slot 4. The amount is set by Pouch Item 4 Amount. -1: none."
     },
     {
       "Field": "SecondaryItem_07",
       "Name": "Pouch Item 5",
-      "Description": ""
+      "Description": "Goods item placed in pouch slot 5. The amount is set by Pouch Item 5 Amount. -1: none."
     },
     {
       "Field": "SecondaryItem_08",
@@ -582,12 +582,12 @@
     {
       "Field": "secondaryItemNum_07",
       "Name": "Starting Estus Flasks",
-      "Description": ""
+      "Description": "Number of Estus Flask charges the character starts with."
     },
     {
       "Field": "secondaryItemNum_08",
       "Name": "Starting Ashen Estus Flasks",
-      "Description": ""
+      "Description": "Number of Ashen Estus Flask charges the character starts with."
     },
     {
       "Field": "pad2",

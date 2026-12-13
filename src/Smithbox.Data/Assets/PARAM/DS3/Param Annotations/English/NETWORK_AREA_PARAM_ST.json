@@ -5,62 +5,67 @@
   "Description": "Area Network Activity",
   "Fields": [
     {
-      "Field": "LimitationTime0",
-      "Name": "Limitation Time 0",
-      "Description": ""
+      "Field": "cellSizeX",
+      "Name": "Cell Size - X",
+      "Description": "Size of the cells this area is split into for online matching, along X. Retail: 30."
     },
     {
-      "Field": "LimitationTime1",
-      "Name": "Limitation Time 1",
-      "Description": ""
+      "Field": "cellSizeY",
+      "Name": "Cell Size - Y",
+      "Description": "Size of the cells this area is split into for online matching, along Y (height). Retail: 20."
     },
     {
-      "Field": "LimitationTime2",
-      "Name": "Limitation Time 2",
-      "Description": ""
+      "Field": "cellSizeZ",
+      "Name": "Cell Size - Z",
+      "Description": "Size of the cells this area is split into for online matching, along Z. Retail: 30."
     },
     {
-      "Field": "pad1",
-      "Name": "",
-      "Description": ""
+      "Field": "cellOffsetX",
+      "Name": "Cell Offset - X",
+      "Description": "Offset of the online matching cell grid along X. Retail: 0."
+    },
+    {
+      "Field": "cellOffsetY",
+      "Name": "Cell Offset - Y",
+      "Description": "Offset of the online matching cell grid along Y. Retail: 0."
+    },
+    {
+      "Field": "cellOffsetZ",
+      "Name": "Cell Offset - Z",
+      "Description": "Offset of the online matching cell grid along Z. Retail: 0."
     },
     {
       "Field": "enableBloodstain",
       "Name": "Enable Bloodstains",
-      "Description": ""
+      "Description": "Set to ON to enable bloodstains and death phantoms in this area."
     },
     {
       "Field": "enableBloodMessage",
       "Name": "Enable Messages",
-      "Description": ""
+      "Description": "Set to ON to enable player messages in this area."
     },
     {
       "Field": "enableGhost",
       "Name": "Enable Wandering Ghosts",
-      "Description": ""
+      "Description": "Set to ON to enable phantoms (ghosts of other players) in this area."
     },
     {
       "Field": "enableMultiPlay",
       "Name": "Enable Multiplayer",
-      "Description": ""
+      "Description": "Set to ON to enable multiplayer in this area."
     },
     {
       "Field": "enableRingSearch",
       "Name": "Enable Covenant Search",
-      "Description": ""
+      "Description": "Set to ON to make this area a target of covenant (ring) searches: areas that covenant spirits can be summoned into."
     },
     {
       "Field": "enableBreakInSearch",
       "Name": "Enable Orb Search",
-      "Description": ""
+      "Description": "Set to ON to make this area a target of invasion searches."
     },
     {
-      "Field": "unkb4",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "unkb5",
+      "Field": "padBit",
       "Name": "",
       "Description": ""
     },

@@ -23,7 +23,7 @@
         }
       ],
       "Fields": [
-        "shopId",
+        "saleValue",
         "maxNum",
         "maxRepNum",
         "weight"
@@ -131,7 +131,6 @@
         "isOnlyOne",
         "isSuppleItem",
         "isFullSuppleItem",
-        "isAshenEstusFlask",
         "isEnhance",
         "isEnableFastUseItem",
         "isBonfireWarpItem",

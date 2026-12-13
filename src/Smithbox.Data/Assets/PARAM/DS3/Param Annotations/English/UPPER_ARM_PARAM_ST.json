@@ -7,102 +7,102 @@
     {
       "Field": "ArmZ0",
       "Name": "a00 - Arm Out Angle",
-      "Description": ""
+      "Description": "How far the arms are raised outward, away from the body, in the a00 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmXY0",
       "Name": "a00 - Arm Forward Angle",
-      "Description": ""
+      "Description": "How far the arms are raised forward in the a00 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmZ1",
       "Name": "a02 - Arm Out Angle",
-      "Description": ""
+      "Description": "How far the arms are raised outward, away from the body, in the a02 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmXY1",
       "Name": "a02 - Arm Forward Angle",
-      "Description": ""
+      "Description": "How far the arms are raised forward in the a02 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmZ2",
       "Name": "a03 - Arm Out Angle",
-      "Description": ""
+      "Description": "How far the arms are raised outward, away from the body, in the a03 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmXY2",
       "Name": "a03 - Arm Forward Angle",
-      "Description": ""
+      "Description": "How far the arms are raised forward in the a03 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmZ3",
       "Name": "a10 - Arm Out Angle",
-      "Description": ""
+      "Description": "How far the arms are raised outward, away from the body, in the a10 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmXY3",
       "Name": "a10 - Arm Forward Angle",
-      "Description": ""
+      "Description": "How far the arms are raised forward in the a10 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmZ4",
       "Name": "a11 - Arm Out Angle",
-      "Description": ""
+      "Description": "How far the arms are raised outward, away from the body, in the a11 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmXY4",
       "Name": "a11 - Arm Forward Angle",
-      "Description": ""
+      "Description": "How far the arms are raised forward in the a11 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmZ5",
       "Name": "a12 - Arm Out Angle",
-      "Description": ""
+      "Description": "How far the arms are raised outward, away from the body, in the a12 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmXY5",
       "Name": "a12 - Arm Forward Angle",
-      "Description": ""
+      "Description": "How far the arms are raised forward in the a12 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmZ6",
       "Name": "a13 - Arm Out Angle",
-      "Description": ""
+      "Description": "How far the arms are raised outward, away from the body, in the a13 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmXY6",
       "Name": "a13 - Arm Forward Angle",
-      "Description": ""
+      "Description": "How far the arms are raised forward in the a13 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmZ7",
       "Name": "a14 - Arm Out Angle",
-      "Description": ""
+      "Description": "How far the arms are raised outward, away from the body, in the a14 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmXY7",
       "Name": "a14 - Arm Forward Angle",
-      "Description": ""
+      "Description": "How far the arms are raised forward in the a14 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmZ8",
       "Name": "a15 - Arm Out Angle",
-      "Description": ""
+      "Description": "How far the arms are raised outward, away from the body, in the a15 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmXY8",
       "Name": "a15 - Arm Forward Angle",
-      "Description": ""
+      "Description": "How far the arms are raised forward in the a15 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmZ9",
       "Name": "a16 - Arm Out Angle",
-      "Description": ""
+      "Description": "How far the arms are raised outward, away from the body, in the a16 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "ArmXY9",
       "Name": "a16 - Arm Forward Angle",
-      "Description": ""
+      "Description": "How far the arms are raised forward in the a16 animation set. Likely in degrees. 0: no correction."
     },
     {
       "Field": "pad1",

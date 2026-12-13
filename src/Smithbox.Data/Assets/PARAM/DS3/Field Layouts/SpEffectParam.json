@@ -70,8 +70,7 @@
       "Fields": [
         "behaviorId",
         "dmypolyId",
-        "behaviorJudgeId_add0",
-        "behaviorJudgeId_add1"
+        "addBehaviorJudgeId_add"
       ]
     },
     {

@@ -71,8 +71,8 @@
     },
     {
       "Field": "guard_LL_ContTime",
-      "Name": "Guard Damage Level - Very Heavy - Maintenance Time",
-      "Description": "Set the maintenance time used for guard receiving oversized animation"
+      "Name": "Guard Damage Level - Huge - Maintenance Time",
+      "Description": "Seconds at full knockback speed for the extra-large guard reaction."
     },
     {
       "Field": "guardBrake_ContTime",
@@ -146,8 +146,8 @@
     },
     {
       "Field": "guard_LL_DecTime",
-      "Name": "Guard Damage Level - Very Break - Deceleration Time",
-      "Description": "Set the deceleration time used for guard receiving oversized animation"
+      "Name": "Guard Damage Level - Huge - Deceleration Time",
+      "Description": "Seconds of linear slow-down for the extra-large guard reaction."
     },
     {
       "Field": "guardBrake_DecTime",

@@ -7,7 +7,7 @@
     {
       "Field": "radius",
       "Name": "Radius",
-      "Description": "AI sound radius"
+      "Description": "How far the sound carries, in metres. Scaled by the Rate Type."
     },
     {
       "Field": "lifeFrame",
@@ -22,22 +22,22 @@
     {
       "Field": "type",
       "Name": "Rate Type",
-      "Description": "AI sound type"
+      "Description": "Kind of sound, which sets the rate applied to the radius."
     },
     {
       "Field": "opposeTarget",
       "Name": "Target: Hostile",
-      "Description": "Target:  Hostile"
+      "Description": "If ON, characters hostile to the emitter can hear the sound."
     },
     {
       "Field": "friendlyTarget",
       "Name": "Target: Friendly",
-      "Description": "Target:  Allies"
+      "Description": "If ON, characters friendly to the emitter can hear the sound."
     },
     {
       "Field": "selfTarget",
       "Name": "Target: Self",
-      "Description": "Target: myself"
+      "Description": "If ON, the emitting character itself can hear the sound."
     },
     {
       "Field": "pad",
@@ -47,7 +47,7 @@
     {
       "Field": "rank",
       "Name": "Rank",
-      "Description": "Character behavior (former: sound type)"
+      "Description": "Kind of sound, which sets how a character that hears it behaves."
     },
     {
       "Field": "endpad",

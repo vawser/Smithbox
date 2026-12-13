@@ -2,7 +2,7 @@
   "Param": "NPC_AI_ACTION_PARAM_ST",
   "Type": "NPC_AI_ACTION_PARAM_ST",
   "Name": "NPC_AI_ACTION_PARAM_ST",
-  "Description": null,
+  "Description": "Pad inputs for one AI action of a character that plays through a virtual pad, such as an NPC player. The row ID is the action ID passed by AI scripts; while the action runs, the character presses the keys below and holds the move direction.",
   "Fields": [
     {
       "Field": "moveDir",
@@ -12,17 +12,17 @@
     {
       "Field": "key1",
       "Name": "Key [1]",
-      "Description": "Key to enter"
+      "Description": "First pad button pressed for the action. 0: none."
     },
     {
       "Field": "key2",
       "Name": "Key [2]",
-      "Description": "Key to enter"
+      "Description": "Second pad button, pressed together with Key [1] (same values). 0: none."
     },
     {
       "Field": "key3",
       "Name": "Key [3]",
-      "Description": "Key to enter"
+      "Description": "Third pad button, pressed together with Keys [1] and [2] (same values). 0: none."
     },
     {
       "Field": "bMoveDirHold",
@@ -47,7 +47,7 @@
     {
       "Field": "gestureId",
       "Name": "Gesture ID",
-      "Description": "Gesture ID"
+      "Description": "Gesture to perform when one of the keys is set to Gesture. Ignored for other keys."
     },
     {
       "Field": "bLifeEndSuccess",

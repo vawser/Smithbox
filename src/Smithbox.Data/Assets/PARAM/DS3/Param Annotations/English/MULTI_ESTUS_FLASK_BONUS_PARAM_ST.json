@@ -16,8 +16,8 @@
     },
     {
       "Field": "WhiteGhost_Umbasa",
-      "Name": "Flask Recovery - White Phantom - Warriors of Sunlight",
-      "Description": "Number of est recovery of gold spirits of cooperation sign"
+      "Name": "Flask Recovery - White Phantom - Sunlight",
+      "Description": "Estus charges restored when the defeated player is a gold phantom (Warriors of Sunlight) summoned by a co-op sign."
     },
     {
       "Field": "WhiteGhost_Berserker",
@@ -31,8 +31,8 @@
     },
     {
       "Field": "BlackGhost_Umbasa_Sign",
-      "Name": "Flask Recovery - Black Phantom - Warriors of Sunlight",
-      "Description": "Number of est recovery of red gold spirit of hostile sign"
+      "Name": "Flask Recovery - Black Phantom - Sunlight",
+      "Description": "Estus charges restored when the defeated player is a red gold phantom (Warriors of Sunlight) summoned by a hostile sign."
     },
     {
       "Field": "BlackGhost_Berserker_Sign",
@@ -41,18 +41,18 @@
     },
     {
       "Field": "BlackGhost_None_Invade",
-      "Name": "Flask Recovery - Black Phantom - None - Invasion",
-      "Description": "Number of intrusion est recovery"
+      "Name": "Flask Recovery - Invader - None",
+      "Description": "Estus charges restored when the defeated player is a Dark Spirit (or Rosaria's Fingers red phantom) who invaded with an orb."
     },
     {
       "Field": "BlackGhost_Umbasa_Invade",
-      "Name": "Flask Recovery - Black Phantom - Warriors of Sunlight - Invasion",
-      "Description": "Number of est recovery of red gold spirits of invading orbs"
+      "Name": "Flask Recovery - Invader - Sunlight",
+      "Description": "Estus charges restored when the defeated player is a red gold phantom (Warriors of Sunlight) who invaded with an orb."
     },
     {
       "Field": "BlackGhost_Berserker_Invade",
-      "Name": "Flask Recovery - Black Phantom - Mound-makers - Invasion",
-      "Description": "Invasion Orb Red Berserker Est Recovery Number"
+      "Name": "Flask Recovery - Invader - Mound-makers",
+      "Description": "Estus charges restored when the defeated player is a red Mound-maker who invaded with an orb."
     },
     {
       "Field": "RedHunter1",

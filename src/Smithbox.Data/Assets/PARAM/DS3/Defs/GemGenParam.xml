@@ -10,39 +10,135 @@
     <Field Def="u8 isUnique:1" />
     <Field Def="dummy8 pad[3]" />
     <Field Def="s32 0x04 = -1" />
-    <Field Def="s32 gemNameIdOffset" />
+    <Field Def="s32 gemNameIdOffset">
+      <DisplayName>魔石名IDオフセット</DisplayName>
+      <Description>魔石名IDオフセット</Description>
+    </Field>
     <Field Def="s32 disableSlotRateModify" />
-    <Field Def="f32 slotTypeRateA" />
-    <Field Def="f32 slotTypeRateB" />
-    <Field Def="f32 slotTypeRateC" />
-    <Field Def="f32 slotTypeRateD" />
-    <Field Def="f32 slotTypeRateE" />
-    <Field Def="f32 slotTypeRateF" />
-    <Field Def="u8 gemRankDoping" />
+    <Field Def="f32 slotTypeRateA">
+      <DisplayName>スロットタイプＡ出現率</DisplayName>
+      <Description>スロットタイプＡ出現率(-1:除外)</Description>
+    </Field>
+    <Field Def="f32 slotTypeRateB">
+      <DisplayName>スロットタイプＢ出現率</DisplayName>
+      <Description>スロットタイプＢ出現率</Description>
+    </Field>
+    <Field Def="f32 slotTypeRateC">
+      <DisplayName>スロットタイプＣ出現率</DisplayName>
+      <Description>スロットタイプＣ出現率</Description>
+    </Field>
+    <Field Def="f32 slotTypeRateD">
+      <DisplayName>スロットタイプＤ出現率</DisplayName>
+      <Description>スロットタイプＤ出現率</Description>
+    </Field>
+    <Field Def="f32 slotTypeRateE">
+      <DisplayName>スロットタイプＥ出現率</DisplayName>
+      <Description>スロットタイプＥ出現率</Description>
+    </Field>
+    <Field Def="f32 slotTypeRateF">
+      <DisplayName>スロットタイプＦ出現率</DisplayName>
+      <Description>スロットタイプＦ出現率</Description>
+    </Field>
+    <Field Def="u8 gemRankDoping">
+      <DisplayName>魔石ランクドーピング</DisplayName>
+      <Description>魔石ランクドーピング(-100:最低, 100:最高)</Description>
+    </Field>
     <Field Def="dummy8 pad1[3]" />
-    <Field Def="s32 gemeffectGenParamType_0 = 1" />
-    <Field Def="s32 gemeffectGenParam_0 = -1" />
-    <Field Def="f32 manifestRate_0" />
-    <Field Def="f32 negativizeRate_0" />
-    <Field Def="s32 gemeffectGenParamType_1" />
-    <Field Def="s32 gemeffectGenParam_1 = -1" />
-    <Field Def="f32 manifestRate_1" />
-    <Field Def="f32 negativizeRate_1" />
-    <Field Def="s32 gemeffectGenParamType_2" />
-    <Field Def="s32 gemeffectGenParam_2 = -1" />
-    <Field Def="f32 manifestRate_2" />
-    <Field Def="f32 negativizeRate_2" />
-    <Field Def="s32 gemeffectGenParamType_3" />
-    <Field Def="s32 gemeffectGenParam_3 = -1" />
-    <Field Def="f32 manifestRate_3" />
-    <Field Def="f32 negativizeRate_3" />
-    <Field Def="s32 gemeffectGenParamType_4" />
-    <Field Def="s32 gemeffectGenParam_4 = -1" />
-    <Field Def="f32 manifestRate_4" />
-    <Field Def="f32 negativizeRate_4" />
-    <Field Def="s32 gemeffectGenParamType_5" />
-    <Field Def="s32 gemeffectGenParam_5 = -1" />
-    <Field Def="f32 manifestRate_5" />
-    <Field Def="f32 negativizeRate_5" />
+    <Field Def="s32 gemeffectGenParamType_0 = 1">
+      <DisplayName>０：魔石効果生成パラムタイプ</DisplayName>
+      <Description>０：魔石効果生成パラムタイプ</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParam_0 = -1">
+      <DisplayName>０：魔石効果生成パラム</DisplayName>
+      <Description>０：魔石効果生成パラム</Description>
+    </Field>
+    <Field Def="f32 manifestRate_0">
+      <DisplayName>０：出現率</DisplayName>
+      <Description>０：出現率</Description>
+    </Field>
+    <Field Def="f32 negativizeRate_0">
+      <DisplayName>０：マイナス効果化率</DisplayName>
+      <Description>０：マイナス効果化率</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParamType_1">
+      <DisplayName>１：魔石効果生成パラムタイプ</DisplayName>
+      <Description>１：魔石効果生成パラムタイプ</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParam_1 = -1">
+      <DisplayName>１：魔石効果生成パラム</DisplayName>
+      <Description>１：魔石効果生成パラム</Description>
+    </Field>
+    <Field Def="f32 manifestRate_1">
+      <DisplayName>１：出現率</DisplayName>
+      <Description>１：出現率</Description>
+    </Field>
+    <Field Def="f32 negativizeRate_1">
+      <DisplayName>１：マイナス効果化率</DisplayName>
+      <Description>１：マイナス効果化率</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParamType_2">
+      <DisplayName>２：魔石効果生成パラムタイプ</DisplayName>
+      <Description>２：魔石効果生成パラムタイプ</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParam_2 = -1">
+      <DisplayName>２：魔石効果生成パラム</DisplayName>
+      <Description>２：魔石効果生成パラム</Description>
+    </Field>
+    <Field Def="f32 manifestRate_2">
+      <DisplayName>２：出現率</DisplayName>
+      <Description>２：出現率</Description>
+    </Field>
+    <Field Def="f32 negativizeRate_2">
+      <DisplayName>２：マイナス効果化率</DisplayName>
+      <Description>２：マイナス効果化率</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParamType_3">
+      <DisplayName>３：魔石効果生成パラムタイプ</DisplayName>
+      <Description>３：魔石効果生成パラムタイプ</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParam_3 = -1">
+      <DisplayName>３：魔石効果生成パラム</DisplayName>
+      <Description>３：魔石効果生成パラム</Description>
+    </Field>
+    <Field Def="f32 manifestRate_3">
+      <DisplayName>３：出現率</DisplayName>
+      <Description>３：出現率</Description>
+    </Field>
+    <Field Def="f32 negativizeRate_3">
+      <DisplayName>３：マイナス効果化率</DisplayName>
+      <Description>３：マイナス効果化率</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParamType_4">
+      <DisplayName>４：魔石効果生成パラムタイプ</DisplayName>
+      <Description>４：魔石効果生成パラムタイプ</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParam_4 = -1">
+      <DisplayName>４：魔石効果生成パラム</DisplayName>
+      <Description>４：魔石効果生成パラム</Description>
+    </Field>
+    <Field Def="f32 manifestRate_4">
+      <DisplayName>４：出現率</DisplayName>
+      <Description>４：出現率</Description>
+    </Field>
+    <Field Def="f32 negativizeRate_4">
+      <DisplayName>４：マイナス効果化率</DisplayName>
+      <Description>４：マイナス効果化率</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParamType_5">
+      <DisplayName>５：魔石効果生成パラムタイプ</DisplayName>
+      <Description>５：魔石効果生成パラムタイプ</Description>
+    </Field>
+    <Field Def="s32 gemeffectGenParam_5 = -1">
+      <DisplayName>５：魔石効果生成パラム</DisplayName>
+      <Description>５：魔石効果生成パラム</Description>
+    </Field>
+    <Field Def="f32 manifestRate_5">
+      <DisplayName>５：出現率</DisplayName>
+      <Description>５：出現率</Description>
+    </Field>
+    <Field Def="f32 negativizeRate_5">
+      <DisplayName>５：マイナス効果化率</DisplayName>
+      <Description>５：マイナス効果化率</Description>
+    </Field>
   </Fields>
 </PARAMDEF>

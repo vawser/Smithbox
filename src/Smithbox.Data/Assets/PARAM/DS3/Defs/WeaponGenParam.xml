@@ -7,16 +7,34 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 wepParamId" />
-    <Field Def="s32 gemSlotType_0 = -2.14748326E+09" />
+    <Field Def="s32 wepParamId">
+      <DisplayName>武器パラムID</DisplayName>
+      <Description>装備品_武器パラメータのID</Description>
+    </Field>
+    <Field Def="s32 gemSlotType_0 = -2.14748326E+09">
+      <DisplayName>０：魔石スロットタイプ</DisplayName>
+      <Description>０：魔石スロットタイプ</Description>
+    </Field>
     <Field Def="s32 gemGenId0 = -1" />
-    <Field Def="s32 gemSlotType_1 = -2.14748326E+09" />
+    <Field Def="s32 gemSlotType_1 = -2.14748326E+09">
+      <DisplayName>１：魔石スロットタイプ</DisplayName>
+      <Description>１：魔石スロットタイプ</Description>
+    </Field>
     <Field Def="s32 gemGenId1 = -1" />
-    <Field Def="s32 gemSlotType_2 = -2.14748326E+09" />
+    <Field Def="s32 gemSlotType_2 = -2.14748326E+09">
+      <DisplayName>２：魔石スロットタイプ</DisplayName>
+      <Description>２：魔石スロットタイプ</Description>
+    </Field>
     <Field Def="s32 gemGenId2 = -1" />
-    <Field Def="s32 gemSlotType_3 = -2.14748326E+09" />
+    <Field Def="s32 gemSlotType_3 = -2.14748326E+09">
+      <DisplayName>３：魔石スロットタイプ</DisplayName>
+      <Description>３：魔石スロットタイプ</Description>
+    </Field>
     <Field Def="s32 gemGenId3 = -1" />
-    <Field Def="s32 gemSlotType_4 = -2.14748326E+09" />
+    <Field Def="s32 gemSlotType_4 = -2.14748326E+09">
+      <DisplayName>４：魔石スロットタイプ</DisplayName>
+      <Description>４：魔石スロットタイプ</Description>
+    </Field>
     <Field Def="s32 gemGenId4 = -1" />
   </Fields>
 </PARAMDEF>

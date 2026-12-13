@@ -11,7 +11,7 @@
     },
     {
       "Field": "IsIntegrateWithRaycast_CheckRoofLength",
-      "Name": "Player Distance to Enable Ceiling Check During Ground Integration",
+      "Name": "Ceiling Check Distance for Ground Integration",
       "Description": "Only when the local player is within this distance is the ground integration lift height calculated while taking the ceiling height into account."
     },
     {

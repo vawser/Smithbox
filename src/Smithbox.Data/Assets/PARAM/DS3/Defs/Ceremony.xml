@@ -9,8 +9,8 @@
   <Fields>
     <Field Def="s32 EventLayerID" />
     <Field Def="s32 MapStudioLayerID" />
-    <Field Def="s16 GparamIDUp" />
-    <Field Def="s16 GparamIDLow" />
+    <Field Def="s16 gparamId" />
+    <Field Def="s16 overrideGparamId" />
     <Field Def="s32 PointCloudID" />
     <Field Def="s32 GI_TextureID" />
     <Field Def="s32 LightGroupID" />

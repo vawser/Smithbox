@@ -8,75 +8,281 @@
   <Version>201</Version>
   <Fields>
     <Field Def="s16 hp = -1" />
-    <Field Def="u16 defense" />
-    <Field Def="s16 extRefTexId = -1" />
-    <Field Def="s16 materialId = 4" />
-    <Field Def="u8 animBreakIdMax" />
-    <Field Def="u8 isCamHit:1 = 1" />
-    <Field Def="u8 isBreakByPlayerCollide:1" />
-    <Field Def="u8 isAnimBreak:1" />
-    <Field Def="u8 isPenetrationBulletHit:1 = 1" />
-    <Field Def="u8 isChrHit:1 = 1" />
-    <Field Def="u8 isAttackBacklash:1" />
-    <Field Def="u8 isDisableBreakForFirstAppear:1" />
-    <Field Def="u8 isLadder:1" />
-    <Field Def="u8 isAnimPauseOnRemoPlay:1" />
-    <Field Def="u8 isDamageNoHit:1" />
-    <Field Def="u8 isMoveObj:1" />
-    <Field Def="u8 isRopeBridge:1" />
-    <Field Def="u8 isAddRigidImpulse_ByDamage:1" />
-    <Field Def="u8 isBreak_ByChrRide:1" />
-    <Field Def="u8 isBurn:1" />
-    <Field Def="u8 isBreakByEnemyCollide:1" />
-    <Field Def="s8 defaultLodParamId" />
-    <Field Def="s32 breakSfxId = -1" />
-    <Field Def="s32 breakSfxCpId = -1" />
-    <Field Def="s32 breakBulletBehaviorId = -1" />
-    <Field Def="s32 breakBulletCpId = -1" />
-    <Field Def="u8 breakFallHeight" />
-    <Field Def="u8 windEffectType_0" />
-    <Field Def="u8 windEffectType_1" />
-    <Field Def="u8 camAvoidType = 1" />
-    <Field Def="f32 windEffectRate_0" />
-    <Field Def="f32 windEffectRate_1" />
-    <Field Def="f32 breakStopTime" />
-    <Field Def="f32 burnTime" />
-    <Field Def="f32 burnBraekRate" />
-    <Field Def="s32 burnSfxId = -1" />
-    <Field Def="s32 burnSfxId_1 = -1" />
-    <Field Def="s32 burnSfxId_2 = -1" />
-    <Field Def="s32 burnSfxId_3 = -1" />
-    <Field Def="s32 burnBulletBehaviorId = -1" />
-    <Field Def="s32 burnBulletBehaviorId_1 = -1" />
-    <Field Def="s32 burnBulletBehaviorId_2 = -1" />
-    <Field Def="s32 burnBulletBehaviorId_3 = -1" />
-    <Field Def="u16 burnBulletInterval = 9999" />
-    <Field Def="u8 navimeshFlag" />
-    <Field Def="u8 collisionType" />
-    <Field Def="f32 burnBulletDelayTime" />
-    <Field Def="f32 burnSfxDelayTimeMin" />
-    <Field Def="f32 burnSfxDelayTimeMin_1" />
-    <Field Def="f32 burnSfxDelayTimeMin_2" />
-    <Field Def="f32 burnSfxDelayTimeMin_3" />
-    <Field Def="f32 burnSfxDelayTimeMax" />
-    <Field Def="f32 burnSfxDelayTimeMax_1" />
-    <Field Def="f32 burnSfxDelayTimeMax_2" />
-    <Field Def="f32 burnSfxDelayTimeMax_3" />
-    <Field Def="s32 BreakAiSoundID = 3010" />
-    <Field Def="f32 FragmentInvisibleWaitTime" />
-    <Field Def="f32 FragmentInvisibleTime" />
-    <Field Def="dummy8 pad_3[16] = -1" />
-    <Field Def="f32 RigidPenetrationScale_Soft" />
-    <Field Def="f32 RigidPenetrationScale_Normal" />
-    <Field Def="f32 RigidPenetrationScale_Hard" />
-    <Field Def="s32 LandTouchSfxId = -1" />
-    <Field Def="u8 isDamageCover:1" />
-    <Field Def="dummy8 pad_4[1]" />
-    <Field Def="s16 paintDecalTargetTextureSize = 128" />
-    <Field Def="f32 lifeTime_forDC" />
-    <Field Def="f32 clothUpdateDist" />
-    <Field Def="s32 contactSeId" />
-    <Field Def="s32 breakLandingSfxId = -1" />
+    <Field Def="u16 defense">
+      <DisplayName>防御力</DisplayName>
+      <Description>この値以下の攻撃力はダメージなし</Description>
+    </Field>
+    <Field Def="s16 extRefTexId = -1">
+      <DisplayName>外部参照テクスチャID</DisplayName>
+      <Description>mAA/mAA_????.tpf(-1:なし)(AA:エリア番号)</Description>
+    </Field>
+    <Field Def="s16 materialId = 4">
+      <DisplayName>材質ID</DisplayName>
+      <Description>マテリアルID。床材質と同じ扱い。-1のときは今までと同じ挙動</Description>
+    </Field>
+    <Field Def="u8 animBreakIdMax">
+      <DisplayName>アニメ破壊ID最大値</DisplayName>
+      <Description>アニメ破壊IDが0番から何番までか</Description>
+    </Field>
+    <Field Def="u8 isCamHit:1 = 1">
+      <DisplayName>カメラが当たるか</DisplayName>
+      <Description>カメラが当たるか(0:当たらない, 1:当たる)</Description>
+    </Field>
+    <Field Def="u8 isBreakByPlayerCollide:1">
+      <DisplayName>プレイヤ衝突で壊れるか</DisplayName>
+      <Description>プレイヤが接触したときに壊れ(0:ない, 1:る)</Description>
+    </Field>
+    <Field Def="u8 isAnimBreak:1">
+      <DisplayName>アニメ破壊か</DisplayName>
+      <Description>アニメ破壊か(0:物理破壊, 1:アニメ破壊)</Description>
+    </Field>
+    <Field Def="u8 isPenetrationBulletHit:1 = 1">
+      <DisplayName>貫通弾丸が当たるか</DisplayName>
+      <Description>貫通弾丸が当たるか(0:当たらない, 1:当たる)</Description>
+    </Field>
+    <Field Def="u8 isChrHit:1 = 1">
+      <DisplayName>キャラが当たるか</DisplayName>
+      <Description>キャラが当たるか(0:当たらない, 1:当たる)</Description>
+    </Field>
+    <Field Def="u8 isAttackBacklash:1">
+      <DisplayName>攻撃を弾くか</DisplayName>
+      <Description>攻撃を弾くか(0:弾かない, 1:弾く)</Description>
+    </Field>
+    <Field Def="u8 isDisableBreakForFirstAppear:1">
+      <DisplayName>初期出現用破壊禁止</DisplayName>
+      <Description>プレイヤの初期出現で壊れ(0:る, 1:ない)</Description>
+    </Field>
+    <Field Def="u8 isLadder:1">
+      <DisplayName>ハシゴか</DisplayName>
+      <Description>ハシゴか(0:ちがう, 1:そう)</Description>
+    </Field>
+    <Field Def="u8 isAnimPauseOnRemoPlay:1">
+      <DisplayName>ポリ劇中アニメを停止するか</DisplayName>
+      <Description>ポリ劇中アニメを停止するか(0:しない, 1:する)</Description>
+    </Field>
+    <Field Def="u8 isDamageNoHit:1">
+      <DisplayName>ダメージが当たらないか</DisplayName>
+      <Description>ダメージが当たらない(0:当たる, 1:当たらない)</Description>
+    </Field>
+    <Field Def="u8 isMoveObj:1">
+      <DisplayName>移動オブジェか</DisplayName>
+      <Description>移動オブジェか(0:ちがう, 1:そう)</Description>
+    </Field>
+    <Field Def="u8 isRopeBridge:1">
+      <DisplayName>吊り橋オブジェクトか</DisplayName>
+      <Description>吊り橋オブジェクトか(0:ちがう, 1:そう)</Description>
+    </Field>
+    <Field Def="u8 isAddRigidImpulse_ByDamage:1">
+      <DisplayName>ダメージによって剛体が吹き飛ぶか</DisplayName>
+      <Description>ダメージによって剛体が吹き飛ぶか(0:吹き飛ばない, 1:吹き飛ぶ)</Description>
+    </Field>
+    <Field Def="u8 isBreak_ByChrRide:1">
+      <DisplayName>キャラが乗ったら壊れるか</DisplayName>
+      <Description>キャラが乗ったら壊れるか(0:壊れるない 1:壊れる)</Description>
+    </Field>
+    <Field Def="u8 isBurn:1">
+      <DisplayName>燃焼するか</DisplayName>
+      <Description>燃焼するか(0:しない, 1:する)</Description>
+    </Field>
+    <Field Def="u8 isBreakByEnemyCollide:1">
+      <DisplayName>敵キャラ衝突で壊れるか</DisplayName>
+      <Description>敵キャラが接触したときに壊れ(0:ない, 1:る)</Description>
+    </Field>
+    <Field Def="s8 defaultLodParamId">
+      <DisplayName>デフォルトLODパラムID</DisplayName>
+      <Description>デフォルトLODパラムID(-1：なし)</Description>
+    </Field>
+    <Field Def="s32 breakSfxId = -1">
+      <DisplayName>破壊時SFXID</DisplayName>
+      <Description>オブジェ破壊時のSFXID(-1:デフォルト(810030))</Description>
+    </Field>
+    <Field Def="s32 breakSfxCpId = -1">
+      <DisplayName>破壊時SFXダミポリID</DisplayName>
+      <Description>オブジェ破壊時SFXの発生位置ダミポリID(-1：モデル中心, -2：配置位置）</Description>
+    </Field>
+    <Field Def="s32 breakBulletBehaviorId = -1">
+      <DisplayName>破壊時 弾発生 行動パラメータID</DisplayName>
+      <Description>破壊時[弾]の行動パラメータ(-1:発生しない)</Description>
+    </Field>
+    <Field Def="s32 breakBulletCpId = -1">
+      <DisplayName>破壊時 弾発生 ダミポリID</DisplayName>
+      <Description>破壊時[弾]の発生位置ダミポリID(-1:配置位置)</Description>
+    </Field>
+    <Field Def="u8 breakFallHeight">
+      <DisplayName>落下破壊高さ(m)</DisplayName>
+      <Description>落下時にオブジェクトが壊れる高さ（0：落下では壊れない)</Description>
+    </Field>
+    <Field Def="u8 windEffectType_0">
+      <DisplayName>風影響タイプ(破壊前)</DisplayName>
+      <Description>風影響タイプ(破壊前)</Description>
+    </Field>
+    <Field Def="u8 windEffectType_1">
+      <DisplayName>風影響タイプ(破壊後)</DisplayName>
+      <Description>風影響タイプ(破壊後)</Description>
+    </Field>
+    <Field Def="u8 camAvoidType = 1">
+      <DisplayName>カメラ回避設定</DisplayName>
+      <Description>オブジェクトがカメラ・プレイヤー間を遮蔽した場合の対処方法</Description>
+    </Field>
+    <Field Def="f32 windEffectRate_0">
+      <DisplayName>風係数(破壊前)</DisplayName>
+      <Description>風係数(破壊前)</Description>
+    </Field>
+    <Field Def="f32 windEffectRate_1">
+      <DisplayName>風係数(破壊後)</DisplayName>
+      <Description>風係数(破壊後)</Description>
+    </Field>
+    <Field Def="f32 breakStopTime">
+      <DisplayName>破壊後強制停止時間</DisplayName>
+      <Description>破壊されてから剛体を強制的に停止するまでの時間（0で強制停止しない）</Description>
+    </Field>
+    <Field Def="f32 burnTime">
+      <DisplayName>燃焼時間(秒)</DisplayName>
+      <Description>燃焼時間(秒)(0で燃え続ける)</Description>
+    </Field>
+    <Field Def="f32 burnBraekRate">
+      <DisplayName>燃焼 破壊判定進行度</DisplayName>
+      <Description>破壊状態に切り替わる燃焼度の閾値</Description>
+    </Field>
+    <Field Def="s32 burnSfxId = -1">
+      <DisplayName>燃焼 SFXID：0</DisplayName>
+      <Description>燃焼時のSFXID：0 (-1：SFXなし)</Description>
+    </Field>
+    <Field Def="s32 burnSfxId_1 = -1">
+      <DisplayName>燃焼 SFXID：1</DisplayName>
+      <Description>燃焼時のSFXID：1 (-1：SFXなし)</Description>
+    </Field>
+    <Field Def="s32 burnSfxId_2 = -1">
+      <DisplayName>燃焼 SFXID：2</DisplayName>
+      <Description>燃焼時のSFXID：2 (-1：SFXなし)</Description>
+    </Field>
+    <Field Def="s32 burnSfxId_3 = -1">
+      <DisplayName>燃焼 SFXID：3</DisplayName>
+      <Description>燃焼時のSFXID：3 (-1：SFXなし)</Description>
+    </Field>
+    <Field Def="s32 burnBulletBehaviorId = -1">
+      <DisplayName>燃焼 弾発生 行動パラメータ：0</DisplayName>
+      <Description>燃焼時の弾発生行動パラメータ：0(-1:発生しない)</Description>
+    </Field>
+    <Field Def="s32 burnBulletBehaviorId_1 = -1">
+      <DisplayName>燃焼 弾発生 行動パラメータ：1</DisplayName>
+      <Description>燃焼時の弾発生行動パラメータ：1(-1:発生しない)</Description>
+    </Field>
+    <Field Def="s32 burnBulletBehaviorId_2 = -1">
+      <DisplayName>燃焼 弾発生 行動パラメータ：2</DisplayName>
+      <Description>燃焼時の弾発生行動パラメータ：2(-1:発生しない)</Description>
+    </Field>
+    <Field Def="s32 burnBulletBehaviorId_3 = -1">
+      <DisplayName>燃焼 弾発生 行動パラメータ：3</DisplayName>
+      <Description>燃焼時の弾発生行動パラメータ：3(-1:発生しない)</Description>
+    </Field>
+    <Field Def="u16 burnBulletInterval = 9999">
+      <DisplayName>燃焼 弾発生間隔(フレーム)</DisplayName>
+      <Description>延焼用の弾を発生する間隔(フレーム)</Description>
+    </Field>
+    <Field Def="u8 navimeshFlag">
+      <DisplayName>ナビメッシュフラグ</DisplayName>
+      <Description>オブジェから設定されるナビメッシュフラグ</Description>
+    </Field>
+    <Field Def="u8 collisionType">
+      <DisplayName>衝突判定タイプ</DisplayName>
+      <Description>衝突判定タイプ</Description>
+    </Field>
+    <Field Def="f32 burnBulletDelayTime">
+      <DisplayName>燃焼 弾発生遅延時間(秒)</DisplayName>
+      <Description>延焼用の弾発生を遅らせる時間(秒)</Description>
+    </Field>
+    <Field Def="f32 burnSfxDelayTimeMin">
+      <DisplayName>燃焼 SFX発生遅延 開始時間(秒)：0</DisplayName>
+      <Description>燃焼時のSFX発生遅延時間 開始～終了時間の間でランダムに決まる</Description>
+    </Field>
+    <Field Def="f32 burnSfxDelayTimeMin_1">
+      <DisplayName>燃焼 SFX発生遅延 開始時間(秒)：1</DisplayName>
+      <Description>燃焼時のSFX発生遅延時間 開始～終了時間の間でランダムに決まる</Description>
+    </Field>
+    <Field Def="f32 burnSfxDelayTimeMin_2">
+      <DisplayName>燃焼 SFX発生遅延 開始時間(秒)：2</DisplayName>
+      <Description>燃焼時のSFX発生遅延時間 開始～終了時間の間でランダムに決まる</Description>
+    </Field>
+    <Field Def="f32 burnSfxDelayTimeMin_3">
+      <DisplayName>燃焼 SFX発生遅延 開始時間(秒)：3</DisplayName>
+      <Description>燃焼時のSFX発生遅延時間 開始～終了時間の間でランダムに決まる</Description>
+    </Field>
+    <Field Def="f32 burnSfxDelayTimeMax">
+      <DisplayName>燃焼 SFX発生遅延 終了時間(秒)：0</DisplayName>
+      <Description>燃焼時のSFX発生遅延時間 開始～終了時間の間でランダムに決まる</Description>
+    </Field>
+    <Field Def="f32 burnSfxDelayTimeMax_1">
+      <DisplayName>燃焼 SFX発生遅延 終了時間(秒)：1</DisplayName>
+      <Description>燃焼時のSFX発生遅延時間 開始～終了時間の間でランダムに決まる</Description>
+    </Field>
+    <Field Def="f32 burnSfxDelayTimeMax_2">
+      <DisplayName>燃焼 SFX発生遅延 終了時間(秒)：2</DisplayName>
+      <Description>燃焼時のSFX発生遅延時間 開始～終了時間の間でランダムに決まる</Description>
+    </Field>
+    <Field Def="f32 burnSfxDelayTimeMax_3">
+      <DisplayName>燃焼 SFX発生遅延 終了時間(秒)：3</DisplayName>
+      <Description>燃焼時のSFX発生遅延時間 開始～終了時間の間でランダムに決まる</Description>
+    </Field>
+    <Field Def="s32 BreakAiSoundID = 3010">
+      <DisplayName>破壊時発生AI音ID</DisplayName>
+      <Description>破壊時に発生させるAI音ID</Description>
+    </Field>
+    <Field Def="f32 FragmentInvisibleWaitTime">
+      <DisplayName>破片非表示 待機時間(秒)</DisplayName>
+      <Description>破片のマテリアルID(-1：非表示処理を行なわない)</Description>
+    </Field>
+    <Field Def="f32 FragmentInvisibleTime">
+      <DisplayName>破片非表示 時間(秒)</DisplayName>
+      <Description>破片を非表示にさせる時間(秒)</Description>
+    </Field>
+    <Field Def="dummy8 pad_3[16] = -1">
+      <DisplayName>パディング</DisplayName>
+      <Description>破片のマテリアルID(-1：非表示処理を行なわない)</Description>
+    </Field>
+    <Field Def="f32 RigidPenetrationScale_Soft">
+      <DisplayName>剛体 衝突点距離係数 [柔らかい]</DisplayName>
+      <Description>剛体ソフトコンタクト設定 衝突点距離係数 [柔らかい]</Description>
+    </Field>
+    <Field Def="f32 RigidPenetrationScale_Normal">
+      <DisplayName>剛体 衝突点距離係数 [通常]</DisplayName>
+      <Description>剛体ソフトコンタクト設定 衝突点距離係数 [通常]</Description>
+    </Field>
+    <Field Def="f32 RigidPenetrationScale_Hard">
+      <DisplayName>剛体 衝突点距離係数 [固い]</DisplayName>
+      <Description>剛体ソフトコンタクト設定 衝突点距離係数 [固い]</Description>
+    </Field>
+    <Field Def="s32 LandTouchSfxId = -1">
+      <DisplayName>地形接触時のSFXID</DisplayName>
+      <Description>地形接触時のSFXID(-1:地形のマテリアルによりオフセット)</Description>
+    </Field>
+    <Field Def="u8 isDamageCover:1">
+      <DisplayName>ダメージを遮蔽するか</DisplayName>
+      <Description>ダメージを受けたときに、そのダメージを反対側に通さないかどうか　(0:通す, 1:通さない)</Description>
+    </Field>
+    <Field Def="dummy8 pad_4[1]">
+      <DisplayName>パディング</DisplayName>
+    </Field>
+    <Field Def="s16 paintDecalTargetTextureSize = 128">
+      <DisplayName>ペイントデカールターゲットサイズ</DisplayName>
+      <Description>ペイントデカールターゲットサイズ(0～4096 ２のべき乗のみ許可)</Description>
+    </Field>
+    <Field Def="f32 lifeTime_forDC">
+      <DisplayName>動的生成Objの寿命(秒)</DisplayName>
+      <Description>動的生成Objが生成後に消滅するまでの時間 (0:消滅しない)</Description>
+    </Field>
+    <Field Def="f32 clothUpdateDist">
+      <DisplayName>クロス更新距離(m)</DisplayName>
+      <Description>havokClothの更新を行なうカメラからの距離(0:必ず更新する)</Description>
+    </Field>
+    <Field Def="s32 contactSeId">
+      <DisplayName>プレイヤー接触時SE ID</DisplayName>
+      <Description>自分が操作するローカルプレイヤーが触れた際に再生するSEのID(-1:再生しない)</Description>
+    </Field>
+    <Field Def="s32 breakLandingSfxId = -1">
+      <DisplayName>破壊後着地時SFX識別子</DisplayName>
+      <Description>破壊された後、最初に着地した際に再生するオブジェ材質依存SFXの識別子(-1:発生しない)</Description>
+    </Field>
     <Field Def="dummy8 pad1[68]" />
   </Fields>
 </PARAMDEF>

@@ -7,17 +7,17 @@
     {
       "Field": "mimicryEstablishment0",
       "Name": "Mimicry Weight [0]",
-      "Description": "Mimicry weight 0"
+      "Description": "Chance weight of disguise slot 0, relative to the other slots. 0 or less: never picked."
     },
     {
       "Field": "mimicryEstablishment1",
       "Name": "Mimicry Weight [1]",
-      "Description": "Mimicry weight 1"
+      "Description": "Chance weight of disguise slot 1, relative to the other slots. 0 or less: never picked."
     },
     {
       "Field": "mimicryEstablishment2",
       "Name": "Mimicry Weight [2]",
-      "Description": "Mimicry weight 2"
+      "Description": "Chance weight of disguise slot 2, relative to the other slots. 0 or less: never picked."
     },
     {
       "Field": "mimicryBeginSfxId0",

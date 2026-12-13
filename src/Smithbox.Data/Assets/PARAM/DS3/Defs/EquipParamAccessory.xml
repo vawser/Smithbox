@@ -7,44 +7,136 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 refId = -1" />
-    <Field Def="s32 sfxVariationId = -1" />
-    <Field Def="f32 weight" />
-    <Field Def="s32 behaviorId" />
-    <Field Def="s32 basicPrice" />
-    <Field Def="s32 sellValue = 150" />
-    <Field Def="s32 sortId = 80000" />
+    <Field Def="s32 refId = -1">
+      <DisplayName>呼び出しID</DisplayName>
+      <Description>装飾品から呼び出すID</Description>
+    </Field>
+    <Field Def="s32 sfxVariationId = -1">
+      <DisplayName>SFXバリエーションID</DisplayName>
+      <Description>ＳＦＸのバリエーションを指定（TimeActEditorのＩＤと組み合わせて、ＳＦＸを特定するのに使用する）</Description>
+    </Field>
+    <Field Def="f32 weight">
+      <DisplayName>重量[kg]</DisplayName>
+      <Description>重量[kg]</Description>
+    </Field>
+    <Field Def="s32 behaviorId">
+      <DisplayName>行動ID</DisplayName>
+      <Description>行動ID(=Skill)</Description>
+    </Field>
+    <Field Def="s32 basicPrice">
+      <DisplayName>基本価格</DisplayName>
+      <Description>基本価格</Description>
+    </Field>
+    <Field Def="s32 sellValue = 150">
+      <DisplayName>売却価格</DisplayName>
+      <Description>販売価格</Description>
+    </Field>
+    <Field Def="s32 sortId = 80000">
+      <DisplayName>ソートID</DisplayName>
+      <Description>ソートID(-1:集めない)</Description>
+    </Field>
     <Field Def="s32 qwcId" />
-    <Field Def="s16 equipModelId" />
-    <Field Def="s16 iconId = 5000" />
-    <Field Def="s16 shopLv = -1" />
-    <Field Def="s16 trophySGradeId = -1" />
-    <Field Def="s16 trophySeqId = -1" />
-    <Field Def="u8 equipModelCategory" />
-    <Field Def="u8 equipModelGender" />
-    <Field Def="u8 accessoryCategory" />
-    <Field Def="u8 refCategory = 2" />
-    <Field Def="u8 spEffectCategory" />
+    <Field Def="s16 equipModelId">
+      <DisplayName>装備モデル番号</DisplayName>
+      <Description>装備モデルの番号</Description>
+    </Field>
+    <Field Def="s16 iconId = 5000">
+      <DisplayName>アイコンID</DisplayName>
+      <Description>メニューアイコンID</Description>
+    </Field>
+    <Field Def="s16 shopLv = -1">
+      <DisplayName>ショップレベル</DisplayName>
+      <Description>お店で販売できるレベル</Description>
+    </Field>
+    <Field Def="s16 trophySGradeId = -1">
+      <DisplayName>トロフィー</DisplayName>
+    </Field>
+    <Field Def="s16 trophySeqId = -1">
+      <DisplayName>トロフィーSEQ番号</DisplayName>
+      <Description>トロフィーのSEQ番号</Description>
+    </Field>
+    <Field Def="u8 equipModelCategory">
+      <DisplayName>装備モデル種別</DisplayName>
+      <Description>装備モデルの種別</Description>
+    </Field>
+    <Field Def="u8 equipModelGender">
+      <DisplayName>装備モデル性別</DisplayName>
+      <Description>装備モデルの性別</Description>
+    </Field>
+    <Field Def="u8 accessoryCategory">
+      <DisplayName>装飾カテゴリ</DisplayName>
+      <Description>防具のカテゴリ</Description>
+    </Field>
+    <Field Def="u8 refCategory = 2">
+      <DisplayName>IDカテゴリ</DisplayName>
+      <Description>↓のIDのカテゴリ[攻撃、飛び道具、特殊]</Description>
+    </Field>
+    <Field Def="u8 spEffectCategory">
+      <DisplayName>特殊効果カテゴリ</DisplayName>
+      <Description>スキルや、魔法、アイテムなどで、パラメータが変動する効果（エンチャントウェポンなど）があるので、│定した効果が、「武器攻撃のみをパワーアップする」といった効果に対応できるように行動ごとに設定するバリスタなど、設定の必要のないものは「なし」を設定する&#xD;&#xA;</Description>
+    </Field>
     <Field Def="dummy8 pad1[1]" />
-    <Field Def="s32 vagrantItemLotId = -1" />
-    <Field Def="s32 vagrantBonusEneDropItemLotId = -1" />
-    <Field Def="s32 vagrantItemEneDropItemLotId = -1" />
+    <Field Def="s32 vagrantItemLotId = -1">
+      <DisplayName>ベイグラント時アイテム抽選ID</DisplayName>
+      <Description>-1：ベイグラントなし 0：抽選なし 1～：抽選あり</Description>
+    </Field>
+    <Field Def="s32 vagrantBonusEneDropItemLotId = -1">
+      <DisplayName>ベイグラントボーナス敵ドロップアイテム抽選ID</DisplayName>
+      <Description>-1：ドロップなし 0：抽選なし 1～：抽選あり</Description>
+    </Field>
+    <Field Def="s32 vagrantItemEneDropItemLotId = -1">
+      <DisplayName>ベイグラントアイテム敵ドロップアイテム抽選ID</DisplayName>
+      <Description>-1：ドロップなし 0：抽選なし 1～：抽選あり</Description>
+    </Field>
     <Field Def="u8 IsDeposit:1 = 1" />
     <Field Def="u8 IsEquipOutBrake:1" />
-    <Field Def="u8 disableMultiDropShare:1" />
+    <Field Def="u8 disableMultiDropShare:1">
+      <DisplayName>マルチドロップ共有禁止か</DisplayName>
+      <Description>マルチドロップ共有禁止か</Description>
+    </Field>
     <Field Def="u8 IsDiscard:1 = 1" />
-    <Field Def="u8 isDrop:1 = 1" />
-    <Field Def="u8 showLogCondType:1" />
-    <Field Def="u8 showDialogCondType:2" />
+    <Field Def="u8 isDrop:1 = 1">
+      <DisplayName>その場に置けるか</DisplayName>
+      <Description>アイテムをその場に置けるか？TRUE=置ける</Description>
+    </Field>
+    <Field Def="u8 showLogCondType:1">
+      <DisplayName>取得ログ表示条件</DisplayName>
+      <Description>アイテム取得時にアイテム取得ログに表示するか（未入力: ○）</Description>
+    </Field>
+    <Field Def="u8 showDialogCondType:2">
+      <DisplayName>取得ダイアログ表示条件</DisplayName>
+      <Description>アイテム取得時にアイテム取得ダイアログに表示するか（未入力: newのみ）</Description>
+    </Field>
     <Field Def="dummy8 pad2[3]" />
-    <Field Def="s32 saleValue = -1" />
-    <Field Def="s16 accessoryGroup = -1" />
+    <Field Def="s32 saleValue = -1">
+      <DisplayName>販売価格</DisplayName>
+      <Description>販売価格</Description>
+    </Field>
+    <Field Def="s16 accessoryGroup = -1">
+      <DisplayName>装着グループID</DisplayName>
+      <Description>同じグループの物は同時装備不可能</Description>
+    </Field>
     <Field Def="u8 vowId" />
-    <Field Def="u8 compTrophySedId = 13" />
-    <Field Def="s32 residentSpEffectId1" />
-    <Field Def="s32 residentSpEffectId2" />
-    <Field Def="s32 residentSpEffectId3" />
-    <Field Def="s32 residentSpEffectId4" />
+    <Field Def="u8 compTrophySedId = 13">
+      <DisplayName>コンプトロフィーSEQ番号</DisplayName>
+      <Description>コンプリート系トロフィのSEQ番号</Description>
+    </Field>
+    <Field Def="s32 residentSpEffectId1">
+      <DisplayName>常駐特殊効果ID1</DisplayName>
+      <Description>常駐特殊効果ID1</Description>
+    </Field>
+    <Field Def="s32 residentSpEffectId2">
+      <DisplayName>常駐特殊効果ID2</DisplayName>
+      <Description>常駐特殊効果ID2</Description>
+    </Field>
+    <Field Def="s32 residentSpEffectId3">
+      <DisplayName>常駐特殊効果ID3</DisplayName>
+      <Description>常駐特殊効果ID3</Description>
+    </Field>
+    <Field Def="s32 residentSpEffectId4">
+      <DisplayName>常駐特殊効果ID4</DisplayName>
+      <Description>常駐特殊効果ID4</Description>
+    </Field>
     <Field Def="dummy8 pad3[8]" />
   </Fields>
 </PARAMDEF>

@@ -7,11 +7,21 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 CaptionTextID" />
-    <Field Def="s32 IconID = -1" />
-    <Field Def="s32 RequiredPropertyID" />
-    <Field Def="u8 CompareType = 1" />
-    <Field Def="u8 RequiredPropertyFormatId" />
-    <Field Def="fixstrW AdhocCaption[9]" />
+    <Field Def="s32 CaptionTextID">
+      <DisplayName>項目名テキストID</DisplayName>
+    </Field>
+    <Field Def="s32 IconID = -1">
+      <DisplayName>項目アイコンID</DisplayName>
+    </Field>
+    <Field Def="s32 RequiredPropertyID">
+      <DisplayName>必要スキル</DisplayName>
+    </Field>
+    <Field Def="u8 CompareType = 1">
+      <DisplayName>優劣判定</DisplayName>
+    </Field>
+    <Field Def="u8 FormatType" />
+    <Field Def="fixstrW AdhocCaption[9]">
+      <DisplayName>項目名仮テキスト</DisplayName>
+    </Field>
   </Fields>
 </PARAMDEF>

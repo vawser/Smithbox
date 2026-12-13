@@ -47,7 +47,7 @@
     {
       "Field": "correctAgilityRate",
       "Name": "Correction %: DEX",
-      "Description": "Correction value of agility correction"
+      "Description": "Multiplier on the weapon's Dexterity scaling at this level."
     },
     {
       "Field": "correctMagicRate",
@@ -57,7 +57,7 @@
     {
       "Field": "correctFaithRate",
       "Name": "Correction %: FTH",
-      "Description": "Correction value of faith correction"
+      "Description": "Multiplier on the weapon's Faith scaling at this level."
     },
     {
       "Field": "physicsGuardCutRate",
@@ -157,7 +157,7 @@
     {
       "Field": "correctLuckRate",
       "Name": "Correction %: LCK",
-      "Description": "Correction value of luck correction"
+      "Description": "Multiplier on the weapon's Luck scaling at this level."
     },
     {
       "Field": "freezeGuardDefRate",

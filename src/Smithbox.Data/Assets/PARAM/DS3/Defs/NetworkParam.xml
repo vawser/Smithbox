@@ -929,11 +929,11 @@
       <UnkC0>NET_GHOST_PARAM</UnkC0>
       <UnkC8>幻影</UnkC8>
     </Field>
-    <Field Def="s32 replayBonfirePhantomParamIdForCodename">
-      <DisplayName>幻影篝火モードファントムパラメータID(コードネーム)</DisplayName>
-      <Description>コードネーム一致のときに使われる幻影篝火モードファントムパラメータID</Description>
-      <Minimum>0</Minimum>
-      <Maximum>999999999</Maximum>
+    <Field Def="u32 cellGroupBottomRange_3 = 1">
+      <DisplayName>幻影取得セル範囲(下方向)</DisplayName>
+      <Description>本当はu8くらいで十分</Description>
+      <EditFlags>None</EditFlags>
+      <Maximum>1</Maximum>
       <SortID>520</SortID>
       <UnkB8>ghost</UnkB8>
       <UnkC0>NET_GHOST_PARAM</UnkC0>
@@ -949,20 +949,23 @@
       <UnkC0>NET_GHOST_PARAM</UnkC0>
       <UnkC8>幻影</UnkC8>
     </Field>
-    <Field Def="s32 replayBonfirePhantomParamId">
-      <DisplayName>幻影篝火モードファントムパラメータID</DisplayName>
-      <Description>幻影篝火モードファントムパラメータID</Description>
+    <Field Def="f32 stopBonfireModeRangeOnView = 1">
+      <DisplayName>幻影篝火モード停止距離（視野内）[秒]</DisplayName>
+      <EditFlags>None</EditFlags>
       <Minimum>0</Minimum>
-      <Maximum>999999999</Maximum>
+      <Maximum>1000</Maximum>
+      <Increment>1</Increment>
       <SortID>522</SortID>
       <UnkB8>ghost</UnkB8>
       <UnkC0>NET_GHOST_PARAM</UnkC0>
       <UnkC8>幻影</UnkC8>
     </Field>
-    <Field Def="dummy8 ghostpad[4]">
-      <DisplayName>予約</DisplayName>
-      <DisplayFormat>%f</DisplayFormat>
-      <EditFlags>Wrap</EditFlags>
+    <Field Def="f32 stopBonfireModeRangeOutView = 1">
+      <DisplayName>幻影篝火モード停止距離（視野外）[秒]</DisplayName>
+      <EditFlags>None</EditFlags>
+      <Minimum>0</Minimum>
+      <Maximum>1000</Maximum>
+      <Increment>1</Increment>
       <SortID>523</SortID>
       <UnkB8>ghost</UnkB8>
       <UnkC0>NET_GHOST_PARAM</UnkC0>
@@ -1299,14 +1302,85 @@
       <UnkC0>NET_EXTRA_PARAM</UnkC0>
       <UnkC8>その他</UnkC8>
     </Field>
-    <Field Def="dummy8 pad00[9]">
+    <Field Def="dummy8 pad00[1]">
       <DisplayName>予約</DisplayName>
       <SortID>763</SortID>
       <UnkB8>extra</UnkB8>
       <UnkC0>NET_EXTRA_PARAM</UnkC0>
       <UnkC8>その他</UnkC8>
     </Field>
-    <Field Def="dummy8 pad10[32]">
+    <Field Def="f32 ReqGetRightMatchAreaInterval = 300">
+      <DisplayName>RequestGetRightMatchingAreaの更新間隔</DisplayName>
+      <EditFlags>None</EditFlags>
+      <Minimum>0.1</Minimum>
+      <Maximum>10000</Maximum>
+      <Increment>0.1</Increment>
+      <SortID>763</SortID>
+      <UnkB8>extra</UnkB8>
+      <UnkC0>NET_EXTRA_PARAM</UnkC0>
+      <UnkC8>その他</UnkC8>
+    </Field>
+    <Field Def="dummy8 pad01[4]">
+      <DisplayName>予約</DisplayName>
+      <SortID>765</SortID>
+      <UnkB8>extra</UnkB8>
+      <UnkC0>NET_EXTRA_PARAM</UnkC0>
+      <UnkC8>その他</UnkC8>
+    </Field>
+    <Field Def="u8 mirrorKnightSignConvertRate = 50">
+      <DisplayName>ミラーナイトサイン変換割合[0-100]</DisplayName>
+      <Description>ミラーナイトエリアに書いた闇霊サインが、ミラーナイトサインに変換される割合。０～１００を設定。</Description>
+      <EditFlags>None</EditFlags>
+      <Maximum>100</Maximum>
+      <SortID>801</SortID>
+      <UnkB8>summonMKSign</UnkB8>
+      <UnkC0>NET_SUMMON_MKSIGN_PARAM</UnkC0>
+      <UnkC8>ミラーナイトサイン</UnkC8>
+    </Field>
+    <Field Def="dummy8 reserveMK[3]">
+      <DisplayName>予約</DisplayName>
+      <Minimum>1</Minimum>
+      <Maximum>1000</Maximum>
+      <Increment>1</Increment>
+      <SortID>802</SortID>
+      <UnkB8>summonMKSign</UnkB8>
+      <UnkC0>NET_SUMMON_MKSIGN_PARAM</UnkC0>
+      <UnkC8>ミラーナイトサイン</UnkC8>
+    </Field>
+    <Field Def="f32 reloadMKSignIntervalTime2 = 1">
+      <DisplayName>ミラーナイトサイン再取得待機時間[秒]</DisplayName>
+      <EditFlags>None</EditFlags>
+      <Minimum>1</Minimum>
+      <Maximum>1000</Maximum>
+      <Increment>1</Increment>
+      <SortID>810</SortID>
+      <UnkB8>summonMKSign</UnkB8>
+      <UnkC0>NET_SUMMON_MKSIGN_PARAM</UnkC0>
+      <UnkC8>ミラーナイトサイン</UnkC8>
+    </Field>
+    <Field Def="f32 mirrorKnightSignLifetime = 1">
+      <DisplayName>ミラーナイトサイン寿命[秒]</DisplayName>
+      <Description>ミラーナイトから通常の闇霊サインに変わるまでの時間[sec]</Description>
+      <EditFlags>None</EditFlags>
+      <Minimum>1</Minimum>
+      <Maximum>1000</Maximum>
+      <Increment>1</Increment>
+      <SortID>820</SortID>
+      <UnkB8>summonMKSign</UnkB8>
+      <UnkC0>NET_SUMMON_MKSIGN_PARAM</UnkC0>
+      <UnkC8>ミラーナイトサイン</UnkC8>
+    </Field>
+    <Field Def="u32 reloadMKSignTotalCount = 1">
+      <DisplayName>ミラーナイトサインサイン所持可能数上限</DisplayName>
+      <EditFlags>None</EditFlags>
+      <Minimum>1</Minimum>
+      <Maximum>255</Maximum>
+      <SortID>830</SortID>
+      <UnkB8>summonMKSign</UnkB8>
+      <UnkC0>NET_SUMMON_MKSIGN_PARAM</UnkC0>
+      <UnkC8>ミラーナイトサイン</UnkC8>
+    </Field>
+    <Field Def="dummy8 pad10[16]">
       <DisplayName>予約</DisplayName>
       <SortID>1560</SortID>
       <UnkB8>VisitorAddition</UnkB8>

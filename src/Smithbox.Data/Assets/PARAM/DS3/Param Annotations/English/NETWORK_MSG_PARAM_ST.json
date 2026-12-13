@@ -7,12 +7,12 @@
     {
       "Field": "MsgType0",
       "Name": "Priority",
-      "Description": ""
+      "Description": "Display priority of this message."
     },
     {
       "Field": "MsgType2",
       "Name": "Force Play",
-      "Description": ""
+      "Description": "Set to ON to make this message interrupt the message currently shown."
     },
     {
       "Field": "pad2",
@@ -22,117 +22,117 @@
     {
       "Field": "MsgId0",
       "Name": "White Phantom",
-      "Description": ""
+      "Description": "Message text for a white phantom summoned through a white sign. -1: none."
     },
     {
       "Field": "MsgId1",
       "Name": "White Phantom (Warrior of Sunlight)",
-      "Description": ""
+      "Description": "Message text for a Warriors of Sunlight (gold) phantom summoned through a white sign. -1: none."
     },
     {
       "Field": "MsgId2",
       "Name": "White Phantom (Mound-makers)",
-      "Description": ""
+      "Description": "Message text for a Mound-makers spirit summoned through a white sign. -1: none."
     },
     {
       "Field": "MsgId3",
       "Name": "White Phantom (Sinner Hero)",
-      "Description": ""
+      "Description": "Message text for a Sinner Hero spirit summoned through a white sign. -1: none."
     },
     {
       "Field": "MsgId4",
       "Name": "Dark Spirit Summon",
-      "Description": ""
+      "Description": "Message text for a dark spirit summoned through a red sign. -1: none."
     },
     {
       "Field": "MsgId5",
       "Name": "Dark Spirit Summon (Warrior of Sunlight)",
-      "Description": ""
+      "Description": "Message text for a Warriors of Sunlight spirit summoned through a red sign. -1: none."
     },
     {
       "Field": "MsgId6",
       "Name": "Dark Spirit Summon (Mound-makers)",
-      "Description": ""
+      "Description": "Message text for a Mound-makers spirit summoned through a red sign. -1: none."
     },
     {
       "Field": "MsgId7",
       "Name": "Dark Spirit Invader",
-      "Description": ""
+      "Description": "Message text for a dark spirit invading. -1: none."
     },
     {
       "Field": "MsgId8",
       "Name": "Dark Spirit Invader (Warrior of Sunlight)",
-      "Description": ""
+      "Description": "Message text for a Warriors of Sunlight spirit invading. -1: none."
     },
     {
       "Field": "MsgId9",
       "Name": "Dark Spirit Invader (Mound-makers)",
-      "Description": ""
+      "Description": "Message text for a Mound-makers spirit invading. -1: none."
     },
     {
       "Field": "MsgId10",
-      "Name": "Covenant Invader (Spears of the Church)",
-      "Description": ""
+      "Name": "Covenant Summon (Sinner Hunter)",
+      "Description": "Message text for a spirit summoned by its covenant to hunt sinners. -1: none."
     },
     {
       "Field": "MsgId11",
       "Name": "Covenant Summon (Blade of the Darkmoon)",
-      "Description": ""
+      "Description": "Message text for this covenant's spirit, summoned into the world by the covenant. -1: none."
     },
     {
       "Field": "MsgId12",
-      "Name": "Covenant Invader (Boss Defender)",
-      "Description": ""
+      "Name": "Covenant Summon (Boss Guardian)",
+      "Description": "Message text for a spirit summoned by a covenant to guard a boss. -1: none."
     },
     {
       "Field": "MsgId13",
       "Name": "Covenant Invader (Watchdogs of Farron)",
-      "Description": ""
+      "Description": "Message text for this covenant's spirit, summoned into the world by the covenant. -1: none."
     },
     {
       "Field": "MsgId14",
       "Name": "Covenant Invader (Aldrich Faithful)",
-      "Description": ""
+      "Description": "Message text for this covenant's spirit, summoned into the world by the covenant. -1: none."
     },
     {
       "Field": "MsgId15",
       "Name": "Dark Spirit Summon (Rosaria's Fingers)",
-      "Description": ""
+      "Description": "Message text for a Rosaria's Fingers spirit summoned through a red sign. -1: none."
     },
     {
       "Field": "MsgId16",
       "Name": "Dark Spirit Invader (Rosaria's Fingers)",
-      "Description": ""
+      "Description": "Message text for a Rosaria's Fingers spirit invading. -1: none."
     },
     {
       "Field": "MsgId17",
       "Name": "Covenant Summon (Blue Sentinels)",
-      "Description": ""
+      "Description": "Message text for this covenant's spirit, summoned into the world by the covenant. -1: none."
     },
     {
       "Field": "MsgId18",
       "Name": "NPC 1 (Sirris vs Creighton)",
-      "Description": ""
+      "Description": "Message text for scripted NPC phantom encounter 1 (NPC pseudo-multiplayer). -1: none."
     },
     {
       "Field": "MsgId19",
       "Name": "NPC 2 (Sirris vs Hodrick)",
-      "Description": ""
+      "Description": "Message text for scripted NPC phantom encounter 2 (NPC pseudo-multiplayer). -1: none."
     },
     {
       "Field": "MsgId20",
       "Name": "NPC 3 (Player vs Leonhard)",
-      "Description": ""
+      "Description": "Message text for scripted NPC phantom encounter 3 (NPC pseudo-multiplayer). -1: none."
     },
     {
       "Field": "MsgId21",
       "Name": "NPC 4 (Anri vs Aldrich)",
-      "Description": ""
+      "Description": "Message text for scripted NPC phantom encounter 4 (NPC pseudo-multiplayer). -1: none."
     },
     {
       "Field": "MsgId22",
       "Name": "Arena",
-      "Description": ""
+      "Description": "Message text used in the Arena (Undead Match). -1: none."
     },
     {
       "Field": "pad1",

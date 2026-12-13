@@ -1,0 +1,123 @@
+{
+  "Param": "SHADOW_BANK",
+  "Type": "SHADOW_BANK",
+  "Name": "SHADOW_BANK",
+  "Description": "Shadow settings from earlier games' draw params: light direction, shadow colour and density, shadow map distances and depth biases.",
+  "Fields": [
+    {
+      "Field": "lightDegRotX",
+      "Name": "Light Source: Horizontal Angle",
+      "Description": "The horizontal angle of the light source affecting this shadow map. In degrees."
+    },
+    {
+      "Field": "lightDegRotY",
+      "Name": "Light Source: Vertical Angle",
+      "Description": "The vertical angle of the light source affecting this shadow map. In degrees."
+    },
+    {
+      "Field": "densityRatio",
+      "Name": "Shadow Density %",
+      "Description": "The density of the shadow map. 100% is the darkest value."
+    },
+    {
+      "Field": "colR",
+      "Name": "Shadow Color: R",
+      "Description": "The red component of the coloring for the shadow map."
+    },
+    {
+      "Field": "colG",
+      "Name": "Shadow Color: G",
+      "Description": "The green component of the coloring for the shadow map."
+    },
+    {
+      "Field": "colB",
+      "Name": "Shadow Color: B",
+      "Description": "The blue component of the coloring for the shadow map."
+    },
+    {
+      "Field": "fNear",
+      "Name": "Near Distance",
+      "Description": "Near plane distance of the shadow map."
+    },
+    {
+      "Field": "fFarFadeStart",
+      "Name": "Far Fade Start",
+      "Description": "Distance at which shadows start to fade out."
+    },
+    {
+      "Field": "fFarFadeDist",
+      "Name": "Far Fade Distance",
+      "Description": "Length of the shadow fade-out that begins at Far Fade Start."
+    },
+    {
+      "Field": "fCascadeSwitchDist_0_1",
+      "Name": "Cascade Switch Distance 0 to 1",
+      "Description": "Distance at which shadows switch from cascade 0 to cascade 1."
+    },
+    {
+      "Field": "fCascadeSwitchDist_1_2",
+      "Name": "Cascade Switch Distance 1 to 2",
+      "Description": "Distance at which shadows switch from cascade 1 to cascade 2."
+    },
+    {
+      "Field": "fCascadeSwitchDist_2_3",
+      "Name": "Cascade Switch Distance 2 to 3",
+      "Description": "Distance at which shadows switch from cascade 2 to cascade 3."
+    },
+    {
+      "Field": "Mode",
+      "Name": "Shadow Map Mode",
+      "Description": "Shadow map type. 0: uniform. 1: perspective shadow map (PSM)."
+    },
+    {
+      "Field": "bShadowModelCullFlip",
+      "Name": "Shadow Model Cull Flip",
+      "Description": "Flips the face culling of models when they are drawn into the shadow map."
+    },
+    {
+      "Field": "Reserved_0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "fDepthOffset",
+      "Name": "Depth Offset",
+      "Description": "Depth offset (bias) applied to the shadow map depth comparison, to avoid self-shadowing artefacts."
+    },
+    {
+      "Field": "fPersedDepthOffset",
+      "Name": "Depth Offset (PSM)",
+      "Description": "Depth offset used with perspective shadow maps (PSM)."
+    },
+    {
+      "Field": "fCalibulateFarRate",
+      "Name": "Far Calibration Rate (PSM)",
+      "Description": "Perspective shadow maps only: rate used to adjust the shadow far clip distance automatically."
+    },
+    {
+      "Field": "fGradFactor",
+      "Name": "Gradient Factor (PSM)",
+      "Description": "Perspective shadow maps only: how strongly the perspective is applied to the shadow map."
+    },
+    {
+      "Field": "fVolumeDepth",
+      "Name": "Volume Depth",
+      "Description": "How far the shadow view volume is stretched."
+    },
+    {
+      "Field": "fDepthSmoothCompare",
+      "Name": "Depth Smooth Compare",
+      "Description": "Smoothing used when comparing depths for shadows."
+    },
+    {
+      "Field": "fSlopeScaledDepthBias",
+      "Name": "Slope Scaled Depth Bias",
+      "Description": "Depth bias scaled by the surface slope when drawing the shadow map, to reduce self-shadowing artefacts on angled surfaces."
+    },
+    {
+      "Field": "Reserved_1",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

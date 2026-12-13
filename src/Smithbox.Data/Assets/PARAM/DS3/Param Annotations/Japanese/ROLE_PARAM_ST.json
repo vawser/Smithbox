@@ -1,0 +1,168 @@
+{
+  "Param": "ROLE_PARAM_ST",
+  "Type": "ROLE_PARAM_ST",
+  "Name": "ROLE_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "TeamType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "PhantomParamId0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SpEffectId0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SpEffectId1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SpEffectId2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SpEffectId3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SpEffectId4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SpEffectId5",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SpEffectId6",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SpEffectId7",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SpEffectId8",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SpEffectId9",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "sosSignSfxId",
+      "Name": "SOSサインSFX ID",
+      "Description": "他の人が出したSOSサインSFX ID"
+    },
+    {
+      "Field": "mySosSignSfxId",
+      "Name": "自分が出したSOSサインSFX ID",
+      "Description": "自分が出したSOSサインSFX ID"
+    },
+    {
+      "Field": "summonStartAnimId",
+      "Name": "召喚された時のアニメID",
+      "Description": "召喚されてゲーム開始するときに再生するアニメID"
+    },
+    {
+      "Field": "itemlotParamId",
+      "Name": "報酬アイテム抽選ID",
+      "Description": "獲得報酬のアイテム抽選パラメータID(-1でなし)"
+    },
+    {
+      "Field": "voiceChatGroup",
+      "Name": "ボイスチャットグループ",
+      "Description": "ボイスチャットグループ"
+    },
+    {
+      "Field": "roleNameColor",
+      "Name": "ロール名テキストカラー",
+      "Description": "ネットワークPCのFEに表示するロール名テキストの色"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "roleNameId",
+      "Name": "ロール名テキストID",
+      "Description": "ネットワークPCのFEに表示するロール名のテキストID"
+    },
+    {
+      "Field": "subTeamType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "PhantomParamId1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "PhantomParamId2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "PhantomParamId3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffect10",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffect11",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffect12",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffect13",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "signPhantomId",
+      "Name": "サイン幻影用のファントムID",
+      "Description": "マルチプレイ誓約霊体用\u3000サイン幻影用のファントムID指定"
+    },
+    {
+      "Field": "nonPlayerSummonStartAnimId",
+      "Name": "召喚された時のアニメID(プレイヤ以外)",
+      "Description": "プレイヤ以外が召喚されてゲーム開始するときに再生するアニメID"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

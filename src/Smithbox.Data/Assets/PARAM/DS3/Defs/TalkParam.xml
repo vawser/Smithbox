@@ -7,17 +7,50 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 msgId = -1" />
-    <Field Def="s32 voiceId = -1" />
-    <Field Def="s32 spEffectId0 = -1" />
-    <Field Def="s32 motionId0 = -1" />
-    <Field Def="s32 spEffectId1 = -1" />
-    <Field Def="s32 motionId1 = -1" />
-    <Field Def="s32 returnPos = -1" />
-    <Field Def="s32 reactionId = -1" />
-    <Field Def="s32 eventId = -1" />
-    <Field Def="s32 msgId_female = -1" />
-    <Field Def="s32 voiceId_female = -1" />
+    <Field Def="s32 msgId = -1">
+      <DisplayName>メッセージID</DisplayName>
+      <Description>メッセージを指定-&gt;メニュー</Description>
+    </Field>
+    <Field Def="s32 voiceId = -1">
+      <DisplayName>ボイスID</DisplayName>
+      <Description>ボイスを指定-&gt;サウンド</Description>
+    </Field>
+    <Field Def="s32 spEffectId0 = -1">
+      <DisplayName>特殊効果ID0</DisplayName>
+      <Description>特殊効果を指定-&gt;キャラ</Description>
+    </Field>
+    <Field Def="s32 motionId0 = -1">
+      <DisplayName>モーションID0</DisplayName>
+      <Description>モーションを指定-&gt;キャラ</Description>
+    </Field>
+    <Field Def="s32 spEffectId1 = -1">
+      <DisplayName>特殊効果ID1</DisplayName>
+      <Description>特殊効果を指定-&gt;キャラ</Description>
+    </Field>
+    <Field Def="s32 motionId1 = -1">
+      <DisplayName>モーションID1</DisplayName>
+      <Description>モーションを指定-&gt;キャラ</Description>
+    </Field>
+    <Field Def="s32 returnPos = -1">
+      <DisplayName>復帰位置</DisplayName>
+      <Description>復帰する会話の相対位置-&gt;会話</Description>
+    </Field>
+    <Field Def="s32 reactionId = -1">
+      <DisplayName>リアクションID</DisplayName>
+      <Description>復帰時の会話指定-&gt;会話</Description>
+    </Field>
+    <Field Def="s32 eventId = -1">
+      <DisplayName>イベントID</DisplayName>
+      <Description>イベントID-&gt;イベント</Description>
+    </Field>
+    <Field Def="s32 msgId_female = -1">
+      <DisplayName>PC性別が女：メッセージ</DisplayName>
+      <Description>PC性別が女：メッセージを指定-&gt;メニュー</Description>
+    </Field>
+    <Field Def="s32 voiceId_female = -1">
+      <DisplayName>PC性別が女：ボイスID</DisplayName>
+      <Description>PC性別が女：ボイスを指定-&gt;サウンド</Description>
+    </Field>
     <Field Def="f32 talkDuration" />
   </Fields>
 </PARAMDEF>

@@ -102,7 +102,10 @@
     "GameSystemParam": "GAME_SYSTEM_PARAM_ST",
     "GraphicsParam": "GRAPHICS_PARAM_ST",
     "MenuParam": "MENU_PARAM_ST",
-    "TentativePlayerParam": "TENTATIVE_PLAYER_PARAM_ST"
+    "TentativePlayerParam": "TENTATIVE_PLAYER_PARAM_ST",
+    "default_LodBank": "LOD_BANK_DRAWPARAM"
   },
-  "Exceptions": []
+  "Exceptions": [
+    "default_LodBank"
+  ]
 }

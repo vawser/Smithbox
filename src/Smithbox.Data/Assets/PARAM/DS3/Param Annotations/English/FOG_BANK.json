@@ -1,0 +1,163 @@
+{
+  "Param": "FOG_BANK",
+  "Type": "FOG_BANK",
+  "Name": "FOG_BANK",
+  "Description": "Fog settings (distance, colour and height fog) from the older draw-param system.",
+  "Fields": [
+    {
+      "Field": "fogBeginZ",
+      "Name": "Fog Start Distance",
+      "Description": "Distance at which the fog starts, in metres. Marked as obsolete."
+    },
+    {
+      "Field": "fogEndZ",
+      "Name": "Fog End Distance",
+      "Description": "Distance at which the fog ends, in metres. Marked as obsolete."
+    },
+    {
+      "Field": "degRotZ",
+      "Name": "Z Rotation (Obsolete)",
+      "Description": "Obsolete (marked discontinued in FromSoftware's field list). Retail: 0."
+    },
+    {
+      "Field": "degRotW",
+      "Name": "Fog Strength",
+      "Description": "The strength of the fog. 0 means it is not visible."
+    },
+    {
+      "Field": "colR",
+      "Name": "Fog: R",
+      "Description": "The red component of the RGBA color used for this fog."
+    },
+    {
+      "Field": "colG",
+      "Name": "Fog: G",
+      "Description": "The green component of the RGBA color used for this fog."
+    },
+    {
+      "Field": "colB",
+      "Name": "Fog: B",
+      "Description": "The blue component of the RGBA color used for this fog."
+    },
+    {
+      "Field": "colA",
+      "Name": "Fog: Alpha",
+      "Description": "The alpha component of the RGBA color used for this fog."
+    },
+    {
+      "Field": "heightBase",
+      "Name": "Height Fog Base",
+      "Description": "Base height of the height fog. Marked as obsolete."
+    },
+    {
+      "Field": "heightDensity",
+      "Name": "Height Fog Density",
+      "Description": "Density of the height fog. Marked as obsolete."
+    },
+    {
+      "Field": "isUpper",
+      "Name": "Height Fog Is Upper",
+      "Description": "Obsolete (marked discontinued in FromSoftware's field list). Retail: 1."
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "contrast",
+      "Name": "Contrast",
+      "Description": "Fog contrast. Marked as obsolete."
+    },
+    {
+      "Field": "ColorR",
+      "Name": "Fog Colour: R",
+      "Description": "Red component of the fog colour (0-255)."
+    },
+    {
+      "Field": "ColorG",
+      "Name": "Fog Colour: G",
+      "Description": "Green component of the fog colour (0-255)."
+    },
+    {
+      "Field": "ColorB",
+      "Name": "Fog Colour: B",
+      "Description": "Blue component of the fog colour (0-255)."
+    },
+    {
+      "Field": "ColorA",
+      "Name": "Fog Colour: Alpha",
+      "Description": "Opacity of the fog colour, from 0 to 1."
+    },
+    {
+      "Field": "HeightColorR",
+      "Name": "Height Fog Colour: R",
+      "Description": "Red component of the height fog colour (0-255)."
+    },
+    {
+      "Field": "HeightColorG",
+      "Name": "Height Fog Colour: G",
+      "Description": "Green component of the height fog colour (0-255)."
+    },
+    {
+      "Field": "HeightColorB",
+      "Name": "Height Fog Colour: B",
+      "Description": "Blue component of the height fog colour (0-255)."
+    },
+    {
+      "Field": "HeightColorA",
+      "Name": "Height Fog Colour: Alpha",
+      "Description": "Opacity of the height fog colour, from 0 to 1."
+    },
+    {
+      "Field": "Dist",
+      "Name": "Fog Distance",
+      "Description": "Fog distance, likely in metres."
+    },
+    {
+      "Field": "HeightDist",
+      "Name": "Height Fog Distance",
+      "Description": "Height fog distance, likely in metres."
+    },
+    {
+      "Field": "DistOffset",
+      "Name": "Fog Distance Offset",
+      "Description": "Offset added to the fog distance."
+    },
+    {
+      "Field": "HeightOffset",
+      "Name": "Height Fog Offset",
+      "Description": "Vertical offset applied to the height fog. Retail: 0, once -100."
+    },
+    {
+      "Field": "HeightDensity2",
+      "Name": "Height Fog Density 2",
+      "Description": "Density of the height fog. Replaces the discontinued Height Density."
+    },
+    {
+      "Field": "IsUpper2",
+      "Name": "Height Fog Is Upper 2",
+      "Description": "Probably whether the height fog lies above rather than below its height, paired with Height Fog Density 2. 1 in every retail row."
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Alpha",
+      "Name": "Fog Opacity",
+      "Description": "Opacity of the fog. Default 1."
+    },
+    {
+      "Field": "Contrast2",
+      "Name": "Contrast 2",
+      "Description": "Contrast of the fog. Replaces the discontinued Contrast."
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

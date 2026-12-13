@@ -7,17 +7,50 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="f32 camAtPosX" />
-    <Field Def="f32 camAtPosY" />
-    <Field Def="f32 camAtPosZ" />
-    <Field Def="f32 camDist" />
-    <Field Def="f32 camRotX" />
-    <Field Def="f32 camRotY" />
-    <Field Def="f32 camFov" />
-    <Field Def="f32 camDistMin" />
-    <Field Def="f32 camDistMax" />
-    <Field Def="f32 camRotXMin" />
-    <Field Def="f32 camRotXMax" />
+    <Field Def="f32 camAtPosX">
+      <DisplayName>カメラ注視点X</DisplayName>
+      <Description>カメラ注視点X</Description>
+    </Field>
+    <Field Def="f32 camAtPosY">
+      <DisplayName>カメラ注視点Y</DisplayName>
+      <Description>カメラ注視点Y</Description>
+    </Field>
+    <Field Def="f32 camAtPosZ">
+      <DisplayName>カメラ注視点Z</DisplayName>
+      <Description>カメラ注視点Z</Description>
+    </Field>
+    <Field Def="f32 camDist">
+      <DisplayName>カメラ距離</DisplayName>
+      <Description>カメラ距離</Description>
+    </Field>
+    <Field Def="f32 camRotX">
+      <DisplayName>カメラ向きX</DisplayName>
+      <Description>カメラ向きX</Description>
+    </Field>
+    <Field Def="f32 camRotY">
+      <DisplayName>カメラ向きY</DisplayName>
+      <Description>カメラ向きY</Description>
+    </Field>
+    <Field Def="f32 camFov">
+      <DisplayName>カメラ画角</DisplayName>
+      <Description>カメラ画角</Description>
+    </Field>
+    <Field Def="f32 camDistMin">
+      <DisplayName>カメラ操作時最短距離</DisplayName>
+      <Description>カメラ操作時最短距離</Description>
+    </Field>
+    <Field Def="f32 camDistMax">
+      <DisplayName>カメラ操作時最長距離</DisplayName>
+      <Description>カメラ操作時最長距離</Description>
+    </Field>
+    <Field Def="f32 camRotXMin">
+      <DisplayName>カメラ操作時最小向き</DisplayName>
+      <Description>カメラ操作時最小向き</Description>
+    </Field>
+    <Field Def="f32 camRotXMax">
+      <DisplayName>カメラ操作時最大向き</DisplayName>
+      <Description>カメラ操作時最大向き</Description>
+    </Field>
     <Field Def="u32 GparamID" />
     <Field Def="dummy8 pad2[16]" />
   </Fields>

@@ -47,7 +47,7 @@
     {
       "Field": "eventId",
       "Name": "Event ID",
-      "Description": "Event ID-> Event"
+      "Description": "Event ID linked to the line. Retail: -1 on all but two lines (0). Not confirmed to do anything in Dark Souls III."
     },
     {
       "Field": "msgId_female",
@@ -62,7 +62,7 @@
     {
       "Field": "talkDuration",
       "Name": "Talk Duration",
-      "Description": ""
+      "Description": "How long the line lasts, likely in seconds."
     }
   ]
 }

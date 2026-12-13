@@ -7,9 +7,18 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 value = 1" />
-    <Field Def="s32 textId = 11320" />
-    <Field Def="u8 compareType" />
+    <Field Def="s32 value = 1">
+      <DisplayName>比較する値</DisplayName>
+      <Description>比較する値</Description>
+    </Field>
+    <Field Def="s32 textId = 11320">
+      <DisplayName>変換後のテキストID</DisplayName>
+      <Description>変換後のテキストID</Description>
+    </Field>
+    <Field Def="u8 compareType">
+      <DisplayName>比較タイプ</DisplayName>
+      <Description>比較タイプ</Description>
+    </Field>
     <Field Def="dummy8 pad1[3]" />
   </Fields>
 </PARAMDEF>

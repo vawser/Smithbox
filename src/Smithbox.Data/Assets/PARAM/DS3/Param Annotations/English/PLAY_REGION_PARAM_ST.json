@@ -12,7 +12,7 @@
     {
       "Field": "multiPlayStartLimitEventFlagId",
       "Name": "Multiplayer Start Limit - Event Flag ID",
-      "Description": "Multiplayer start limit event flag ID"
+      "Description": "Event flag that blocks all multiplayer in this region (invasions, white and red signs) while it is in the state set by its Target Flag State. 0: never blocked."
     },
     {
       "Field": "otherDisableDistance",
@@ -42,42 +42,42 @@
     {
       "Field": "bYellowCostumeRegion",
       "Name": "Is Yellow Monk Region",
-      "Description": "Is it the old man sign area of yellow robe?"
+      "Description": "If enabled, this region is a Yellow Monk sign area."
     },
     {
       "Field": "multiPlayStartLimitEventFlagId_targetFlagState",
-      "Name": "Target Flag State - Multiplayer Start Limit ID [1]",
-      "Description": "Flag state that limits multiplayer start restriction event flag ID"
+      "Name": "Target Flag State - Multiplayer Start Limit",
+      "Description": "Flag state of Multiplayer Start Limit - Event Flag ID that blocks multiplayer. 0: blocked while the flag is off. 1: blocked while it is on."
     },
     {
       "Field": "breakInLimitEventFlagId_1_targetFlagState",
-      "Name": "Target Flag State - Invasion Start Limit ID [1]",
-      "Description": "Flag state that limits intrusion restriction event flag ID1"
+      "Name": "Target Flag State - Invasion Limit [1]",
+      "Description": "Flag state of Invasion Limit event flag [1] that blocks invasions in this region. 0: blocked while the flag is off. 1: blocked while it is on."
     },
     {
       "Field": "whiteSignLimitEventFlagId_1_targetFlagState",
-      "Name": "Target Flag State - White Sign Start Limit ID [1]",
-      "Description": "Flag state that limits white sign restriction event flag ID1"
+      "Name": "Target Flag State - White Sign Limit [1]",
+      "Description": "Flag state of White Sign Limit event flag [1] that blocks white signs in this region. 0: blocked while the flag is off. 1: blocked while it is on."
     },
     {
       "Field": "redSignLimitEventFlagId_1_targetFlagState",
-      "Name": "Target Flag State - Red Sign Start Limit ID [1]",
-      "Description": "Flag state that limits red sign limit event flag ID1"
+      "Name": "Target Flag State - Red Sign Limit [1]",
+      "Description": "Flag state of Red Sign Limit event flag [1] that blocks red signs in this region. 0: blocked while the flag is off. 1: blocked while it is on."
     },
     {
       "Field": "breakInLimitEventFlagId_2_targetFlagState",
-      "Name": "Target Flag State - Invasion Start Limit ID [2]",
-      "Description": "Flag state that limits intrusion restriction event flag ID2"
+      "Name": "Target Flag State - Invasion Limit [2]",
+      "Description": "Flag state of Invasion Limit event flag [2] that blocks invasions in this region. 0: blocked while the flag is off. 1: blocked while it is on."
     },
     {
       "Field": "breakInLimitEventFlagId_3_targetFlagState",
-      "Name": "Target Flag State - Invasion Start Limit ID [3]",
-      "Description": "Flag state that limits intrusion restriction event flag ID3"
+      "Name": "Target Flag State - Invasion Limit [3]",
+      "Description": "Flag state of Invasion Limit event flag [3] that blocks invasions in this region. 0: blocked while the flag is off. 1: blocked while it is on."
     },
     {
       "Field": "whiteSignLimitEventFlagId_2_targetFlagState",
-      "Name": "Target Flag State - White Sign Start Limit ID [2]",
-      "Description": "Flag state that limits white sign restriction event flag ID2"
+      "Name": "Target Flag State - White Sign Limit [2]",
+      "Description": "Flag state of White Sign Limit event flag [2] that blocks white signs in this region. 0: blocked while the flag is off. 1: blocked while it is on."
     },
     {
       "Field": "warpItemUsePermitBonfireId_1",
@@ -142,7 +142,7 @@
     {
       "Field": "enableGhost",
       "Name": "Enable Ghost",
-      "Description": "Phantom effective"
+      "Description": "If disabled, other players' wandering phantoms are not shown in this region."
     },
     {
       "Field": "dispMask00",
@@ -156,23 +156,23 @@
     },
     {
       "Field": "whiteSignLimitEventFlagId_3_targetFlagState",
-      "Name": "Target Flag State - White Sign Start Limit ID [3]",
-      "Description": "Flag state that limits white sign restriction event flag ID3"
+      "Name": "Target Flag State - White Sign Limit [3]",
+      "Description": "Flag state of White Sign Limit event flag [3] that blocks white signs in this region. 0: blocked while the flag is off. 1: blocked while it is on."
     },
     {
       "Field": "redSignLimitEventFlagId_2_targetFlagState",
-      "Name": "Target Flag State - Red Sign Start Limit ID [2]",
-      "Description": "Flag state that limits red sign limit event flag ID2"
+      "Name": "Target Flag State - Red Sign Limit [2]",
+      "Description": "Flag state of Red Sign Limit event flag [2] that blocks red signs in this region. 0: blocked while the flag is off. 1: blocked while it is on."
     },
     {
       "Field": "redSignLimitEventFlagId_3_targetFlagState",
-      "Name": "Target Flag State - Red Sign Start Limit ID [3]",
-      "Description": "Flag state that limits red sign limit event flag ID3"
+      "Name": "Target Flag State - Red Sign Limit [3]",
+      "Description": "Flag state of Red Sign Limit event flag [3] that blocks red signs in this region. 0: blocked while the flag is off. 1: blocked while it is on."
     },
     {
       "Field": "isAutoIntrudePoint",
       "Name": "Is Automatic Invasion Point",
-      "Description": "Is it an intrusion point automatic generation? If it is set to , the intrusion position is searched by the automatically generated logic for the intrusion point."
+      "Description": "If enabled, the invasion position is searched for with the logic for automatically generated invasion points."
     },
     {
       "Field": "pad1",

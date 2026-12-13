@@ -7,21 +7,66 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 bonusSoul_single = 60000" />
-    <Field Def="s32 bonusSoul_multi = 60000" />
-    <Field Def="s32 humanityPointCountFlagIdTop = -1" />
-    <Field Def="s16 humanityDropPoint1 = -1" />
-    <Field Def="s16 humanityDropPoint2 = -1" />
-    <Field Def="s16 humanityDropPoint3 = -1" />
-    <Field Def="s16 humanityDropPoint4 = -1" />
-    <Field Def="s16 humanityDropPoint5 = -1" />
-    <Field Def="s16 humanityDropPoint6 = -1" />
-    <Field Def="s16 humanityDropPoint7 = -1" />
-    <Field Def="s16 humanityDropPoint8 = -1" />
-    <Field Def="s16 humanityDropPoint9 = -1" />
-    <Field Def="s16 humanityDropPoint10 = -1" />
-    <Field Def="s32 soloBreakInPoint_Min" />
-    <Field Def="s32 soloBreakInPoint_Max = 10000" />
+    <Field Def="s32 bonusSoul_single = 60000">
+      <DisplayName>シングル時クリアボーナスソウル量</DisplayName>
+      <Description>エリアボスを倒したときに取得できるソウル量(シングルプレイ時)</Description>
+    </Field>
+    <Field Def="s32 bonusSoul_multi = 60000">
+      <DisplayName>マルチプレイ時クリアボーナスソウル量</DisplayName>
+      <Description>エリアボスを倒したときに取得できるソウル量(マルチプレイ時)</Description>
+    </Field>
+    <Field Def="s32 humanityPointCountFlagIdTop = -1">
+      <DisplayName>人間性ドロップポイントカウント先頭フラグID</DisplayName>
+      <Description>人間性ドロップポイントを管理する為の先頭フラグID(20Bit使用)</Description>
+    </Field>
+    <Field Def="s16 humanityDropPoint1 = -1">
+      <DisplayName>人間性ドロップ必要ポイント1</DisplayName>
+      <Description>人間性を取得する為の閾値1</Description>
+    </Field>
+    <Field Def="s16 humanityDropPoint2 = -1">
+      <DisplayName>人間性ドロップ必要ポイント2</DisplayName>
+      <Description>人間性を取得する為の閾値2</Description>
+    </Field>
+    <Field Def="s16 humanityDropPoint3 = -1">
+      <DisplayName>人間性ドロップ必要ポイント3</DisplayName>
+      <Description>人間性を取得する為の閾値3</Description>
+    </Field>
+    <Field Def="s16 humanityDropPoint4 = -1">
+      <DisplayName>人間性ドロップ必要ポイント4</DisplayName>
+      <Description>人間性を取得する為の閾値4</Description>
+    </Field>
+    <Field Def="s16 humanityDropPoint5 = -1">
+      <DisplayName>人間性ドロップ必要ポイント5</DisplayName>
+      <Description>人間性を取得する為の閾値5</Description>
+    </Field>
+    <Field Def="s16 humanityDropPoint6 = -1">
+      <DisplayName>人間性ドロップ必要ポイント6</DisplayName>
+      <Description>人間性を取得する為の閾値6</Description>
+    </Field>
+    <Field Def="s16 humanityDropPoint7 = -1">
+      <DisplayName>人間性ドロップ必要ポイント7</DisplayName>
+      <Description>人間性を取得する為の閾値7</Description>
+    </Field>
+    <Field Def="s16 humanityDropPoint8 = -1">
+      <DisplayName>人間性ドロップ必要ポイント8</DisplayName>
+      <Description>人間性を取得する為の閾値8</Description>
+    </Field>
+    <Field Def="s16 humanityDropPoint9 = -1">
+      <DisplayName>人間性ドロップ必要ポイント9</DisplayName>
+      <Description>人間性を取得する為の閾値9</Description>
+    </Field>
+    <Field Def="s16 humanityDropPoint10 = -1">
+      <DisplayName>人間性ドロップ必要ポイント10</DisplayName>
+      <Description>人間性を取得する為の閾値10</Description>
+    </Field>
+    <Field Def="s32 soloBreakInPoint_Min">
+      <DisplayName>ソロ侵入ポイント加算値下限</DisplayName>
+      <Description>エリアボスを倒したときに加算するソロ侵入ポイントの最小値。</Description>
+    </Field>
+    <Field Def="s32 soloBreakInPoint_Max = 10000">
+      <DisplayName>ソロ侵入ポイント加算値上限</DisplayName>
+      <Description>エリアボスを倒したときに加算するソロ侵入ポイントの最大値。</Description>
+    </Field>
     <Field Def="dummy8 pad1[8]" />
   </Fields>
 </PARAMDEF>

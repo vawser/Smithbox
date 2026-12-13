@@ -2,12 +2,12 @@
   "Param": "REINFORCE_PARAM_PROTECTOR_ST",
   "Type": "REINFORCE_PARAM_PROTECTOR_ST",
   "Name": "REINFORCE_PARAM_PROTECTOR_ST",
-  "Description": null,
+  "Description": "Armor reinforcement: each row holds the multipliers applied to an armor piece's defences and resistances at one reinforcement level, plus offsets for its passive SpEffects and material. Armor can't be reinforced in Dark Souls III, so this param likely has little effect.",
   "Fields": [
     {
       "Field": "physicDefRate",
       "Name": "Defense %: Physical",
-      "Description": ""
+      "Description": "Multiplier applied to the armor's Physical defence."
     },
     {
       "Field": "magicDefRate",
@@ -47,7 +47,7 @@
     {
       "Field": "resistToxicRate",
       "Name": "Resist %: Toxic",
-      "Description": ""
+      "Description": "Multiplier applied to the armor's Toxic resistance."
     },
     {
       "Field": "resistBloodRate",
@@ -62,17 +62,17 @@
     {
       "Field": "ResidentSpEffectId1",
       "Name": "Passive SpEffect ID 1 Offset",
-      "Description": ""
+      "Description": "Offset added to the armor's Passive SpEffect ID 1 at this reinforcement level."
     },
     {
       "Field": "ResidentSpEffectId2",
       "Name": "Passive SpEffect ID 2 Offset",
-      "Description": ""
+      "Description": "Offset added to the armor's Passive SpEffect ID 2 at this reinforcement level."
     },
     {
       "Field": "ResidentSpEffectId3",
       "Name": "Passive SpEffect ID 3 Offset",
-      "Description": ""
+      "Description": "Offset added to the armor's Passive SpEffect ID 3 at this reinforcement level."
     },
     {
       "Field": "materialSetId",
@@ -87,7 +87,7 @@
     {
       "Field": "resistFrost",
       "Name": "Resist %: Frost",
-      "Description": ""
+      "Description": "Multiplier applied to the armor's Frost resistance."
     },
     {
       "Field": "pad1",

@@ -7,8 +7,14 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 eventflagId" />
-    <Field Def="s32 bonfireEntityId" />
+    <Field Def="s32 eventflagId">
+      <DisplayName>イベントフラグID</DisplayName>
+      <Description>解除条件イベントフラグID</Description>
+    </Field>
+    <Field Def="s32 bonfireEntityId">
+      <DisplayName>篝火エンティティID</DisplayName>
+      <Description>篝火エンティティID</Description>
+    </Field>
     <Field Def="s32 BonfireNameId = 211210" />
     <Field Def="s32 DescriptionTextId = -1" />
     <Field Def="s32 PictureId = 10011" />

@@ -31,14 +31,38 @@
     <Field Def="s16 LotItemBasePoint06" />
     <Field Def="s16 LotItemBasePoint07" />
     <Field Def="s16 LotItemBasePoint08" />
-    <Field Def="s16 cumulateLotPoint01" />
-    <Field Def="s16 cumulateLotPoint02" />
-    <Field Def="s16 cumulateLotPoint03" />
-    <Field Def="s16 cumulateLotPoint04" />
-    <Field Def="s16 cumulateLotPoint05" />
-    <Field Def="s16 cumulateLotPoint06" />
-    <Field Def="s16 cumulateLotPoint07" />
-    <Field Def="s16 cumulateLotPoint08" />
+    <Field Def="s16 cumulateLotPoint01">
+      <DisplayName>累積後出現ポイント</DisplayName>
+      <Description>最大累積時の出現ポイント</Description>
+    </Field>
+    <Field Def="s16 cumulateLotPoint02">
+      <DisplayName>累積後出現ポイント</DisplayName>
+      <Description>最大累積時の出現ポイント</Description>
+    </Field>
+    <Field Def="s16 cumulateLotPoint03">
+      <DisplayName>累積後出現ポイント</DisplayName>
+      <Description>最大累積時の出現ポイント</Description>
+    </Field>
+    <Field Def="s16 cumulateLotPoint04">
+      <DisplayName>累積後出現ポイント</DisplayName>
+      <Description>最大累積時の出現ポイント</Description>
+    </Field>
+    <Field Def="s16 cumulateLotPoint05">
+      <DisplayName>累積後出現ポイント</DisplayName>
+      <Description>最大累積時の出現ポイント</Description>
+    </Field>
+    <Field Def="s16 cumulateLotPoint06">
+      <DisplayName>累積後出現ポイント</DisplayName>
+      <Description>最大累積時の出現ポイント</Description>
+    </Field>
+    <Field Def="s16 cumulateLotPoint07">
+      <DisplayName>累積後出現ポイント</DisplayName>
+      <Description>最大累積時の出現ポイント</Description>
+    </Field>
+    <Field Def="s16 cumulateLotPoint08">
+      <DisplayName>累積後出現ポイント</DisplayName>
+      <Description>最大累積時の出現ポイント</Description>
+    </Field>
     <Field Def="s32 GetItemFlagId01" />
     <Field Def="s32 GetItemFlagId02" />
     <Field Def="s32 GetItemFlagId03" />
@@ -47,9 +71,18 @@
     <Field Def="s32 GetItemFlagId06" />
     <Field Def="s32 GetItemFlagId07" />
     <Field Def="s32 GetItemFlagId08" />
-    <Field Def="s32 getItemFlagId = -1" />
-    <Field Def="s32 cumulateNumFlagId = -1" />
-    <Field Def="u8 cumulateNumMax" />
+    <Field Def="s32 getItemFlagId = -1">
+      <DisplayName>ザクザクフラグID</DisplayName>
+      <Description>取得済みフラグとザクザク枠兼用(&lt;0:フラグ無効)</Description>
+    </Field>
+    <Field Def="s32 cumulateNumFlagId = -1">
+      <DisplayName>抽選累積保存フラグID</DisplayName>
+      <Description>抽選回数保存用(※8フラグ連番使用)</Description>
+    </Field>
+    <Field Def="u8 cumulateNumMax">
+      <DisplayName>抽選累積最大数</DisplayName>
+      <Description>抽選累積最大数(0:累積なし)</Description>
+    </Field>
     <Field Def="u8 LotItemRarity" />
     <Field Def="u8 LotItemNum1 = 1" />
     <Field Def="u8 LotItemNum2" />

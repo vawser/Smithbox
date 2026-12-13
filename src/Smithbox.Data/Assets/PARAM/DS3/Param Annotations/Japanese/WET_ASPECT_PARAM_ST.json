@@ -1,0 +1,73 @@
+{
+  "Param": "WET_ASPECT_PARAM_ST",
+  "Type": "WET_ASPECT_PARAM_ST",
+  "Name": "WET_ASPECT_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "baseColorR",
+      "Name": "ベースカラー 値R",
+      "Description": "ベースカラー色Rです。"
+    },
+    {
+      "Field": "baseColorG",
+      "Name": "ベースカラー 値G",
+      "Description": "ベースカラー色Gです。"
+    },
+    {
+      "Field": "baseColorB",
+      "Name": "ベースカラー 値B",
+      "Description": "ベースカラー色Bです。"
+    },
+    {
+      "Field": "reserve_0",
+      "Name": "予備1",
+      "Description": ""
+    },
+    {
+      "Field": "baseColorA",
+      "Name": "ベースカラー ％",
+      "Description": "ベースカラーのオーバーライド率です。 "
+    },
+    {
+      "Field": "refColorR",
+      "Name": "R",
+      "Description": "リフレクタンス色Rです。"
+    },
+    {
+      "Field": "refColorG",
+      "Name": "G",
+      "Description": "リフレクタンス色Gです。"
+    },
+    {
+      "Field": "refColorB",
+      "Name": "B",
+      "Description": "リフレクタンス色Bです。"
+    },
+    {
+      "Field": "reserve_1",
+      "Name": "予備2",
+      "Description": ""
+    },
+    {
+      "Field": "refColorA",
+      "Name": "A",
+      "Description": "リフレクタンス色Aです。"
+    },
+    {
+      "Field": "shininessRate",
+      "Name": "シャイニネス ％",
+      "Description": "シャイニネスのオーバーライド率です。"
+    },
+    {
+      "Field": "shininess",
+      "Name": "シャイニネス 値",
+      "Description": "シャイニネスです。 "
+    },
+    {
+      "Field": "reserve_4",
+      "Name": "予備5",
+      "Description": ""
+    }
+  ]
+}

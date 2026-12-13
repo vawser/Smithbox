@@ -7,128 +7,452 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 behaviorVariationId = 4800" />
-    <Field Def="s32 sortId = 850000" />
-    <Field Def="s32 wanderingEquipId = 933600" />
-    <Field Def="f32 weight" />
-    <Field Def="f32 weaponWeightRate" />
-    <Field Def="s32 fixPrice = 800" />
-    <Field Def="s32 basicPrice = 130" />
-    <Field Def="s32 sellValue = 100" />
-    <Field Def="f32 correctStrength" />
-    <Field Def="f32 correctAgility" />
+    <Field Def="s32 behaviorVariationId = 4800">
+      <DisplayName>行動バリエーションID</DisplayName>
+      <Description>攻撃時に参照する行動パラメータIDを決定するときに使う</Description>
+    </Field>
+    <Field Def="s32 sortId = 850000">
+      <DisplayName>ソートID</DisplayName>
+      <Description>ソートID(-1:集めない)(プログラム内で強化レベルを加味するため s32 では７桁が限界)</Description>
+    </Field>
+    <Field Def="s32 wanderingEquipId = 933600">
+      <DisplayName>徘徊装備ID</DisplayName>
+      <Description>徘徊ゴースト用の差し替え装備ID.</Description>
+    </Field>
+    <Field Def="f32 weight">
+      <DisplayName>重量[kg]</DisplayName>
+      <Description>重量[kg].</Description>
+    </Field>
+    <Field Def="f32 weaponWeightRate">
+      <DisplayName>装備重量比率</DisplayName>
+      <Description>装備重量比率</Description>
+    </Field>
+    <Field Def="s32 fixPrice = 800">
+      <DisplayName>修理価格</DisplayName>
+      <Description>修理基本価格</Description>
+    </Field>
+    <Field Def="s32 basicPrice = 130">
+      <DisplayName>基本価格</DisplayName>
+      <Description>基本価格</Description>
+    </Field>
+    <Field Def="s32 sellValue = 100">
+      <DisplayName>売却価格</DisplayName>
+      <Description>販売価格</Description>
+    </Field>
+    <Field Def="f32 correctStrength">
+      <DisplayName>筋力補正</DisplayName>
+      <Description>キャラパラ補正値.</Description>
+    </Field>
+    <Field Def="f32 correctAgility">
+      <DisplayName>俊敏補正</DisplayName>
+      <Description>キャラパラ補正値.</Description>
+    </Field>
     <Field Def="f32 corretMagic" />
     <Field Def="f32 corretFaith" />
-    <Field Def="f32 physGuardCutRate" />
-    <Field Def="f32 magGuardCutRate" />
-    <Field Def="f32 fireGuardCutRate" />
-    <Field Def="f32 thunGuardCutRate" />
-    <Field Def="s32 spEffectBehaviorId0 = -1" />
-    <Field Def="s32 spEffectBehaviorId1 = -1" />
-    <Field Def="s32 spEffectBehaviorId2 = -1" />
+    <Field Def="f32 physGuardCutRate">
+      <DisplayName>ガード時物理攻撃カット率</DisplayName>
+      <Description>ガード時に物理攻撃力をどれだけカットするか設定する。</Description>
+    </Field>
+    <Field Def="f32 magGuardCutRate">
+      <DisplayName>ガード時魔法攻撃カット率</DisplayName>
+      <Description>ガード時に魔法攻撃力をどれだけカットするか設定する。</Description>
+    </Field>
+    <Field Def="f32 fireGuardCutRate">
+      <DisplayName>ガード時炎攻撃力カット率</DisplayName>
+      <Description>ガード時に炎攻撃力をどれだけカットするか設定する。</Description>
+    </Field>
+    <Field Def="f32 thunGuardCutRate">
+      <DisplayName>ガード時電撃攻撃力カット率</DisplayName>
+      <Description>ガード時に電撃攻撃力をどれだけカットするか設定する。</Description>
+    </Field>
+    <Field Def="s32 spEffectBehaviorId0 = -1">
+      <DisplayName>特殊効果行動ID0</DisplayName>
+      <Description>武器に特殊効果を追加するときに登録する</Description>
+    </Field>
+    <Field Def="s32 spEffectBehaviorId1 = -1">
+      <DisplayName>特殊効果行動ID1</DisplayName>
+      <Description>武器に特殊効果を追加するときに登録する</Description>
+    </Field>
+    <Field Def="s32 spEffectBehaviorId2 = -1">
+      <DisplayName>特殊効果行動ID2</DisplayName>
+      <Description>武器に特殊効果を追加するときに登録する</Description>
+    </Field>
     <Field Def="s32 residentSpEffectId0 = -1" />
-    <Field Def="s32 residentSpEffectId1 = -1" />
-    <Field Def="s32 residentSpEffectId2 = -1" />
-    <Field Def="s32 materialSetId" />
+    <Field Def="s32 residentSpEffectId1 = -1">
+      <DisplayName>常駐特殊効果ID1</DisplayName>
+      <Description>常駐特殊効果ID1</Description>
+    </Field>
+    <Field Def="s32 residentSpEffectId2 = -1">
+      <DisplayName>常駐特殊効果ID2</DisplayName>
+      <Description>常駐特殊効果ID2</Description>
+    </Field>
+    <Field Def="s32 materialSetId">
+      <DisplayName>素材ID</DisplayName>
+      <Description>武器強化に必要な素材パラメータID</Description>
+    </Field>
     <Field Def="s32 originEquipWep0 = -1" />
-    <Field Def="s32 originEquipWep1 = -1" />
-    <Field Def="s32 originEquipWep2 = -1" />
-    <Field Def="s32 originEquipWep3 = -1" />
-    <Field Def="s32 originEquipWep4 = -1" />
-    <Field Def="s32 originEquipWep5 = -1" />
-    <Field Def="s32 originEquipWep6 = -1" />
-    <Field Def="s32 originEquipWep7 = -1" />
-    <Field Def="s32 originEquipWep8 = -1" />
-    <Field Def="s32 originEquipWep9 = -1" />
-    <Field Def="s32 originEquipWep10 = -1" />
-    <Field Def="s32 originEquipWep11 = -1" />
-    <Field Def="s32 originEquipWep12 = -1" />
-    <Field Def="s32 originEquipWep13 = -1" />
-    <Field Def="s32 originEquipWep14 = -1" />
-    <Field Def="s32 originEquipWep15 = -1" />
-    <Field Def="f32 weakA_DamageRate" />
-    <Field Def="f32 weakB_DamageRate" />
-    <Field Def="f32 weakC_DamageRate" />
-    <Field Def="f32 weakD_DamageRate" />
-    <Field Def="s32 vagrantItemLotId = 100700" />
+    <Field Def="s32 originEquipWep1 = -1">
+      <DisplayName>派生元 強化+1</DisplayName>
+      <Description>この武器の強化元武器ID1</Description>
+    </Field>
+    <Field Def="s32 originEquipWep2 = -1">
+      <DisplayName>派生元 強化+2</DisplayName>
+      <Description>この武器の強化元武器ID2</Description>
+    </Field>
+    <Field Def="s32 originEquipWep3 = -1">
+      <DisplayName>派生元 強化+3</DisplayName>
+      <Description>この武器の強化元武器ID3</Description>
+    </Field>
+    <Field Def="s32 originEquipWep4 = -1">
+      <DisplayName>派生元 強化+4</DisplayName>
+      <Description>この武器の強化元武器ID4</Description>
+    </Field>
+    <Field Def="s32 originEquipWep5 = -1">
+      <DisplayName>派生元 強化+5</DisplayName>
+      <Description>この武器の強化元武器ID5</Description>
+    </Field>
+    <Field Def="s32 originEquipWep6 = -1">
+      <DisplayName>派生元 強化+6</DisplayName>
+      <Description>この武器の強化元武器ID6</Description>
+    </Field>
+    <Field Def="s32 originEquipWep7 = -1">
+      <DisplayName>派生元 強化+7</DisplayName>
+      <Description>この武器の強化元武器ID7</Description>
+    </Field>
+    <Field Def="s32 originEquipWep8 = -1">
+      <DisplayName>派生元 強化+8</DisplayName>
+      <Description>この武器の強化元武器ID8</Description>
+    </Field>
+    <Field Def="s32 originEquipWep9 = -1">
+      <DisplayName>派生元 強化+9</DisplayName>
+      <Description>この武器の強化元武器ID9</Description>
+    </Field>
+    <Field Def="s32 originEquipWep10 = -1">
+      <DisplayName>派生元 強化+10</DisplayName>
+      <Description>この武器の強化元武器ID10</Description>
+    </Field>
+    <Field Def="s32 originEquipWep11 = -1">
+      <DisplayName>派生元 強化+11</DisplayName>
+      <Description>この武器の強化元武器ID11</Description>
+    </Field>
+    <Field Def="s32 originEquipWep12 = -1">
+      <DisplayName>派生元 強化+12</DisplayName>
+      <Description>この武器の強化元武器ID12</Description>
+    </Field>
+    <Field Def="s32 originEquipWep13 = -1">
+      <DisplayName>派生元 強化+13</DisplayName>
+      <Description>この武器の強化元武器ID13</Description>
+    </Field>
+    <Field Def="s32 originEquipWep14 = -1">
+      <DisplayName>派生元 強化+14</DisplayName>
+      <Description>この武器の強化元武器ID14</Description>
+    </Field>
+    <Field Def="s32 originEquipWep15 = -1">
+      <DisplayName>派生元 強化+15</DisplayName>
+      <Description>この武器の強化元武器ID15</Description>
+    </Field>
+    <Field Def="f32 weakA_DamageRate">
+      <DisplayName>特攻Aダメージ倍率</DisplayName>
+      <Description>特攻A用のダメージ倍率</Description>
+    </Field>
+    <Field Def="f32 weakB_DamageRate">
+      <DisplayName>特攻Bダメージ倍率</DisplayName>
+      <Description>特攻B用のダメージ倍率</Description>
+    </Field>
+    <Field Def="f32 weakC_DamageRate">
+      <DisplayName>特攻Cダメージ倍率</DisplayName>
+      <Description>特攻C用のダメージ倍率</Description>
+    </Field>
+    <Field Def="f32 weakD_DamageRate">
+      <DisplayName>特攻Dダメージ倍率</DisplayName>
+      <Description>特攻D用のダメージ倍率</Description>
+    </Field>
+    <Field Def="s32 vagrantItemLotId = 100700">
+      <DisplayName>ベイグラント時アイテム抽選ID</DisplayName>
+      <Description>-1：ベイグラントなし 0：抽選なし 1～：抽選あり</Description>
+    </Field>
     <Field Def="s32 vagrantBonuseneDropItemLotId = 100710" />
-    <Field Def="s32 vagrantItemEneDropItemLotId = 100720" />
-    <Field Def="s16 equipModelId" />
-    <Field Def="s16 iconId" />
-    <Field Def="s16 durability = 80" />
+    <Field Def="s32 vagrantItemEneDropItemLotId = 100720">
+      <DisplayName>ベイグラントアイテム敵ドロップアイテム抽選ID</DisplayName>
+      <Description>-1：ドロップなし 0：抽選なし 1～：抽選あり</Description>
+    </Field>
+    <Field Def="s16 equipModelId">
+      <DisplayName>装備モデル番号</DisplayName>
+      <Description>装備モデルの番号.</Description>
+    </Field>
+    <Field Def="s16 iconId">
+      <DisplayName>アイコンID</DisplayName>
+      <Description>メニューアイコンID.</Description>
+    </Field>
+    <Field Def="s16 durability = 80">
+      <DisplayName>耐久度</DisplayName>
+      <Description>初期耐久度.</Description>
+    </Field>
     <Field Def="s16 durailityMax = 80" />
-    <Field Def="s16 attackThrowEscape = 1" />
-    <Field Def="s16 parryDamageLife = 10" />
+    <Field Def="s16 attackThrowEscape = 1">
+      <DisplayName>投げ抜け攻撃力基本値</DisplayName>
+      <Description>投げ抜け攻撃力の基本値</Description>
+    </Field>
+    <Field Def="s16 parryDamageLife = 10">
+      <DisplayName>パリィ発生時間[frame]</DisplayName>
+      <Description>パリィダメージの寿命を制限する。TimeActで設定されている以上には持続しない。</Description>
+    </Field>
     <Field Def="s16 atkBasePhysics = 105" />
     <Field Def="s16 atkBaseMagic" />
     <Field Def="s16 atkBaseFire" />
     <Field Def="s16 atkBaseThunder" />
     <Field Def="s16 atkBaseStamina = 40" />
-    <Field Def="s16 saWeaponDamage = 14" />
-    <Field Def="s16 saDurability" />
-    <Field Def="s16 guardAngle = 60" />
-    <Field Def="s16 staminaGuardDef = 30" />
-    <Field Def="s16 reinforceTypeId = 500" />
-    <Field Def="s16 trophySGradeId = -1" />
-    <Field Def="s16 trophySeqId = -1" />
-    <Field Def="s16 throwAtkRate" />
-    <Field Def="s16 bowDistRate = -1" />
-    <Field Def="u8 equipModelCategory = 7" />
-    <Field Def="u8 equipModelGender" />
-    <Field Def="u8 weaponCategory = 12" />
-    <Field Def="u8 wepmotionCategory = 48" />
-    <Field Def="u8 guardmotionCategory = 2" />
-    <Field Def="u8 atkMaterial" />
-    <Field Def="u8 defMaterial = 100" />
-    <Field Def="u8 defSfxMaterial" />
-    <Field Def="u8 correctType" />
-    <Field Def="u8 spAttribute = 1" />
+    <Field Def="s16 saWeaponDamage = 14">
+      <DisplayName>SA武器攻撃力</DisplayName>
+      <Description>スーパーアーマー基本攻撃力</Description>
+    </Field>
+    <Field Def="s16 saDurability">
+      <DisplayName>SA耐久値</DisplayName>
+      <Description>攻撃モーション中に使われる追加SA耐久値</Description>
+    </Field>
+    <Field Def="s16 guardAngle = 60">
+      <DisplayName>ガード範囲[deg]</DisplayName>
+      <Description>武器のガード時の防御発生範囲角度</Description>
+    </Field>
+    <Field Def="s16 staminaGuardDef = 30">
+      <DisplayName>ガード時スタミナ防御力</DisplayName>
+      <Description>ガード成功時に、敵のスタミナ攻撃に対する防御力</Description>
+    </Field>
+    <Field Def="s16 reinforceTypeId = 500">
+      <DisplayName>強化タイプID</DisplayName>
+      <Description>強化タイプID</Description>
+    </Field>
+    <Field Def="s16 trophySGradeId = -1">
+      <DisplayName>トロフィーＳグレードID</DisplayName>
+      <Description>トロフィーシステムに関係あるか？</Description>
+    </Field>
+    <Field Def="s16 trophySeqId = -1">
+      <DisplayName>トロフィーSEQ番号</DisplayName>
+      <Description>トロフィーのSEQ番号（１３～２９）</Description>
+    </Field>
+    <Field Def="s16 throwAtkRate">
+      <DisplayName>投げ攻撃力倍率</DisplayName>
+      <Description>投げの攻撃力倍率</Description>
+    </Field>
+    <Field Def="s16 bowDistRate = -1">
+      <DisplayName>弓飛距離補正[％]</DisplayName>
+      <Description>飛距離を伸ばすアップ％</Description>
+    </Field>
+    <Field Def="u8 equipModelCategory = 7">
+      <DisplayName>装備モデル種別</DisplayName>
+      <Description>装備モデルの種別.</Description>
+    </Field>
+    <Field Def="u8 equipModelGender">
+      <DisplayName>装備モデル性別</DisplayName>
+      <Description>装備モデルの性別.</Description>
+    </Field>
+    <Field Def="u8 weaponCategory = 12">
+      <DisplayName>武器カテゴリ</DisplayName>
+      <Description>武器のカテゴリ.</Description>
+    </Field>
+    <Field Def="u8 wepmotionCategory = 48">
+      <DisplayName>武器モーションカテゴリ</DisplayName>
+      <Description>武器モーションのカテゴリ.</Description>
+    </Field>
+    <Field Def="u8 guardmotionCategory = 2">
+      <DisplayName>ガードモーションカテゴリ</DisplayName>
+      <Description>ガードモーションのカテゴリ</Description>
+    </Field>
+    <Field Def="u8 atkMaterial">
+      <DisplayName>攻撃材質</DisplayName>
+      <Description>攻撃パラから使用される攻撃材質</Description>
+    </Field>
+    <Field Def="u8 defMaterial = 100">
+      <DisplayName>防御材質</DisplayName>
+      <Description>攻撃パラから使用される防御材質</Description>
+    </Field>
+    <Field Def="u8 defSfxMaterial">
+      <DisplayName>防御SFX材質</DisplayName>
+      <Description>攻撃パラから使用される防御SFX材質</Description>
+    </Field>
+    <Field Def="u8 correctType">
+      <DisplayName>補正タイプ</DisplayName>
+      <Description>一次パラメータによる補正グラフのタイプを決める</Description>
+    </Field>
+    <Field Def="u8 spAttribute = 1">
+      <DisplayName>特殊属性</DisplayName>
+      <Description>武器の特殊属性値</Description>
+    </Field>
     <Field Def="s16 spAtkCategory" />
-    <Field Def="u8 wepmotionOneHandId" />
-    <Field Def="u8 wepmotionBothHandId = 10" />
-    <Field Def="u8 properStrength = 10" />
-    <Field Def="u8 properAgility" />
-    <Field Def="u8 properMagic" />
-    <Field Def="u8 properFaith" />
-    <Field Def="u8 overStrength = 99" />
-    <Field Def="u8 attackBaseParry" />
-    <Field Def="u8 defenseBaseParry" />
-    <Field Def="u8 guardBaseRepel = 10" />
-    <Field Def="u8 attackBaseRepel = 71" />
-    <Field Def="u8 guardCutCancelRate" />
-    <Field Def="u8 guardLevel = 2" />
-    <Field Def="u8 slashGuardCutRate" />
-    <Field Def="u8 blowGuardCutRate" />
-    <Field Def="u8 thrustGuardCutRate" />
-    <Field Def="u8 poisonGuardResist = 15" />
+    <Field Def="u8 wepmotionOneHandId">
+      <DisplayName>武器モーション片手ID</DisplayName>
+      <Description>片手装備時の基本モーションID.</Description>
+    </Field>
+    <Field Def="u8 wepmotionBothHandId = 10">
+      <DisplayName>武器モーション両手ID</DisplayName>
+      <Description>両手装備時の基本モーションID.</Description>
+    </Field>
+    <Field Def="u8 properStrength = 10">
+      <DisplayName>装備適正筋力</DisplayName>
+      <Description>装備適正値.</Description>
+    </Field>
+    <Field Def="u8 properAgility">
+      <DisplayName>装備適正俊敏</DisplayName>
+      <Description>装備適正値.</Description>
+    </Field>
+    <Field Def="u8 properMagic">
+      <DisplayName>装備適正魔力</DisplayName>
+      <Description>装備適正値.</Description>
+    </Field>
+    <Field Def="u8 properFaith">
+      <DisplayName>装備適正信仰</DisplayName>
+      <Description>装備適正値.</Description>
+    </Field>
+    <Field Def="u8 overStrength = 99">
+      <DisplayName>筋力オーバー開始値</DisplayName>
+      <Description>筋力オーバー開始値</Description>
+    </Field>
+    <Field Def="u8 attackBaseParry">
+      <DisplayName>パリィ攻撃基本値</DisplayName>
+      <Description>敵のパリィをやぶるための基本値</Description>
+    </Field>
+    <Field Def="u8 defenseBaseParry">
+      <DisplayName>パリィ防御値</DisplayName>
+      <Description>パリィ判定時に、パリィになるかガードになるかの判定に利用</Description>
+    </Field>
+    <Field Def="u8 guardBaseRepel = 10">
+      <DisplayName>はじき防御力基本値</DisplayName>
+      <Description>ガード敵を攻撃した時に、はじかれるかどうかの判定に利用</Description>
+    </Field>
+    <Field Def="u8 attackBaseRepel = 71">
+      <DisplayName>はじき攻撃力基本値</DisplayName>
+      <Description>敵の攻撃をガードしたときに、はじけるかどうかの判定に利用</Description>
+    </Field>
+    <Field Def="u8 guardCutCancelRate">
+      <DisplayName>ガードカット無効化倍率</DisplayName>
+      <Description>相手のガードカットを無効化させる倍率。-100で完全無効。100で相手の防御効果倍増。</Description>
+    </Field>
+    <Field Def="u8 guardLevel = 2">
+      <DisplayName>ガードレベル</DisplayName>
+      <Description>ガードしたとき、敵の攻撃をどのガードモーションで受けるか？を決める</Description>
+    </Field>
+    <Field Def="u8 slashGuardCutRate">
+      <DisplayName>斬撃攻撃カット率</DisplayName>
+      <Description>攻撃タイプを見て、斬撃属性のダメージを何％カットするか？を指定</Description>
+    </Field>
+    <Field Def="u8 blowGuardCutRate">
+      <DisplayName>打撃攻撃カット率</DisplayName>
+      <Description>攻撃タイプを見て、打撃属性のダメージを何％カットするか？を指定</Description>
+    </Field>
+    <Field Def="u8 thrustGuardCutRate">
+      <DisplayName>刺突攻撃カット率</DisplayName>
+      <Description>攻撃タイプを見て、刺突属性のダメージを何％カットするか？を指定</Description>
+    </Field>
+    <Field Def="u8 poisonGuardResist = 15">
+      <DisplayName>ガード時毒耐性ダメージカット率</DisplayName>
+      <Description>ガード時に毒耐性攻撃力[point]（特殊効果パラメータに設定）をどれだけカットするか</Description>
+    </Field>
     <Field Def="u8 toxicGuardResist = 15" />
-    <Field Def="u8 bloodGuardResist = 15" />
-    <Field Def="u8 curseGuardResist = 15" />
-    <Field Def="u8 atkAttribute" />
-    <Field Def="u8 rightHandEquipable:1 = 1" />
-    <Field Def="u8 leftHandEquipable:1 = 1" />
-    <Field Def="u8 bothHandEquipable:1 = 1" />
-    <Field Def="u8 arrowSlotEquipable:1" />
-    <Field Def="u8 boltSlotEquipable:1" />
-    <Field Def="u8 enableGuard:1" />
-    <Field Def="u8 enableParry:1" />
-    <Field Def="u8 enableMagic:1" />
+    <Field Def="u8 bloodGuardResist = 15">
+      <DisplayName>ガード時出血耐性ダメージカット率</DisplayName>
+      <Description>ガード時に出血耐性攻撃力[point]（特殊効果パラメータに設定）をどれだけカットするか</Description>
+    </Field>
+    <Field Def="u8 curseGuardResist = 15">
+      <DisplayName>ガード時呪耐性ダメージカット率</DisplayName>
+      <Description>ガード時に呪耐性攻撃力[point]（特殊効果パラメータに設定）をどれだけカットするか</Description>
+    </Field>
+    <Field Def="u8 atkAttribute">
+      <DisplayName>物理属性1</DisplayName>
+      <Description>物理属性1</Description>
+    </Field>
+    <Field Def="u8 rightHandEquipable:1 = 1">
+      <DisplayName>右手装備</DisplayName>
+      <Description>右手装備可能か.</Description>
+    </Field>
+    <Field Def="u8 leftHandEquipable:1 = 1">
+      <DisplayName>左手装備</DisplayName>
+      <Description>左手装備可能か.</Description>
+    </Field>
+    <Field Def="u8 bothHandEquipable:1 = 1">
+      <DisplayName>両手装備</DisplayName>
+      <Description>両手装備可能か.</Description>
+    </Field>
+    <Field Def="u8 arrowSlotEquipable:1">
+      <DisplayName>弓矢弾装備</DisplayName>
+      <Description>弓用矢弾装備可能か.</Description>
+    </Field>
+    <Field Def="u8 boltSlotEquipable:1">
+      <DisplayName>弩矢弾装備</DisplayName>
+      <Description>弩用矢弾装備可能か.</Description>
+    </Field>
+    <Field Def="u8 enableGuard:1">
+      <DisplayName>ガード可能</DisplayName>
+      <Description>左手装備時L1でガード</Description>
+    </Field>
+    <Field Def="u8 enableParry:1">
+      <DisplayName>パリィ可能</DisplayName>
+      <Description>左手装備時L2でパリィ</Description>
+    </Field>
+    <Field Def="u8 enableMagic:1">
+      <DisplayName>魔法可能</DisplayName>
+      <Description>攻撃時に魔法発動</Description>
+    </Field>
     <Field Def="u8 enablePyromancy:1" />
-    <Field Def="u8 enableMiracle:1" />
-    <Field Def="u8 enableVowMagic:1" />
-    <Field Def="u8 isNormalAttackType:1" />
-    <Field Def="u8 isBlowAttackType:1" />
-    <Field Def="u8 isSlashAttackType:1" />
-    <Field Def="u8 isThrustAttackType:1" />
-    <Field Def="u8 isEnhance:1" />
-    <Field Def="u8 isHeroPointCorrect:1" />
-    <Field Def="u8 isCustom:1 = 1" />
-    <Field Def="u8 disableBaseChangeReset:1" />
-    <Field Def="u8 disableRepair:1" />
-    <Field Def="u8 isDarkHand:1" />
-    <Field Def="u8 simpleModelForDlc:1" />
-    <Field Def="u8 lanternWep:1" />
-    <Field Def="u8 isVersusGhostWep:1" />
+    <Field Def="u8 enableMiracle:1">
+      <DisplayName>奇蹟可能</DisplayName>
+      <Description>攻撃時に奇蹟発動</Description>
+    </Field>
+    <Field Def="u8 enableVowMagic:1">
+      <DisplayName>誓約魔法可能</DisplayName>
+      <Description>攻撃時に誓約魔法発動</Description>
+    </Field>
+    <Field Def="u8 isNormalAttackType:1">
+      <DisplayName>通常</DisplayName>
+      <Description>メニュー表示用攻撃タイプ。通常か</Description>
+    </Field>
+    <Field Def="u8 isBlowAttackType:1">
+      <DisplayName>打撃</DisplayName>
+      <Description>メニュー表示用攻撃タイプ。打撃か</Description>
+    </Field>
+    <Field Def="u8 isSlashAttackType:1">
+      <DisplayName>斬撃</DisplayName>
+      <Description>メニュー表示用攻撃タイプ。斬撃か</Description>
+    </Field>
+    <Field Def="u8 isThrustAttackType:1">
+      <DisplayName>刺突</DisplayName>
+      <Description>メニュー表示用攻撃タイプ。刺突か</Description>
+    </Field>
+    <Field Def="u8 isEnhance:1">
+      <DisplayName>エンチャント可能か？</DisplayName>
+      <Description>松脂などで、強化可能か？</Description>
+    </Field>
+    <Field Def="u8 isHeroPointCorrect:1">
+      <DisplayName>人間性補正あるか</DisplayName>
+      <Description>人間性による攻撃力補正があるか</Description>
+    </Field>
+    <Field Def="u8 isCustom:1 = 1">
+      <DisplayName>強化できるか？</DisplayName>
+      <Description>強化ショップで強化対象リストに並ぶ(仕様変更で削除するかも？)</Description>
+    </Field>
+    <Field Def="u8 disableBaseChangeReset:1">
+      <DisplayName>転職リセット禁止か</DisplayName>
+      <Description>転職リセット禁止か</Description>
+    </Field>
+    <Field Def="u8 disableRepair:1">
+      <DisplayName>修理禁止か</DisplayName>
+      <Description>修理禁止か</Description>
+    </Field>
+    <Field Def="u8 isDarkHand:1">
+      <DisplayName>ダークハンドか</DisplayName>
+      <Description>ダークハンドか</Description>
+    </Field>
+    <Field Def="u8 simpleModelForDlc:1">
+      <DisplayName>DLC用シンプルモデルありか</DisplayName>
+      <Description>ＤＬＣ用シンプルモデルが存在しているか</Description>
+    </Field>
+    <Field Def="u8 lanternWep:1">
+      <DisplayName>ランタン武器</DisplayName>
+      <Description>ランタン武器か</Description>
+    </Field>
+    <Field Def="u8 isVersusGhostWep:1">
+      <DisplayName>対霊武器</DisplayName>
+      <Description>対霊武器か</Description>
+    </Field>
     <Field Def="u8 infusion_icon_a:1" />
     <Field Def="u8 infusion_icon_b:1" />
     <Field Def="u8 infusion_icon_c:1" />
@@ -140,15 +464,42 @@
     <Field Def="u8 DisableMultiDropShare2:1" />
     <Field Def="u8 IsDiscard:1 = 1" />
     <Field Def="u8 IsDrop:1 = 1" />
-    <Field Def="u8 showLogCondType:1" />
-    <Field Def="u8 enableThrow:1" />
-    <Field Def="u8 showDialogCondType:2" />
-    <Field Def="u8 disableGemAttr:1" />
-    <Field Def="u16 defSfxMaterial1" />
-    <Field Def="u8 wepCollidableType0 = 1" />
-    <Field Def="u8 wepCollidableType1 = 1" />
-    <Field Def="u8 postureControlId_Right" />
-    <Field Def="u8 postureControlId_Left" />
+    <Field Def="u8 showLogCondType:1">
+      <DisplayName>取得ログ表示条件</DisplayName>
+      <Description>アイテム取得時にアイテム取得ログに表示するか（未入力: ○）</Description>
+    </Field>
+    <Field Def="u8 enableThrow:1">
+      <DisplayName>投げ可能</DisplayName>
+      <Description>投げ可能な武器かどうか</Description>
+    </Field>
+    <Field Def="u8 showDialogCondType:2">
+      <DisplayName>取得ダイアログ表示条件</DisplayName>
+      <Description>アイテム取得時にアイテム取得ダイアログに表示するか（未入力: newのみ）</Description>
+    </Field>
+    <Field Def="u8 disableGemAttr:1">
+      <DisplayName>魔石属性変更禁止か</DisplayName>
+      <Description>魔石属性変更禁止か</Description>
+    </Field>
+    <Field Def="u16 defSfxMaterial1">
+      <DisplayName>防御SFX材質1</DisplayName>
+      <Description>攻撃パラから使用される防御SFX材質1</Description>
+    </Field>
+    <Field Def="u8 wepCollidableType0 = 1">
+      <DisplayName>武器コライダブル設定</DisplayName>
+      <Description>武器のコライダブル設定</Description>
+    </Field>
+    <Field Def="u8 wepCollidableType1 = 1">
+      <DisplayName>武器1コライダブル設定</DisplayName>
+      <Description>武器1のコライダブル設定</Description>
+    </Field>
+    <Field Def="u8 postureControlId_Right">
+      <DisplayName>姿勢制御ID(右手)</DisplayName>
+      <Description>姿勢制御ID(右手)</Description>
+    </Field>
+    <Field Def="u8 postureControlId_Left">
+      <DisplayName>姿勢制御ID(左手)</DisplayName>
+      <Description>姿勢制御ID(左手)</Description>
+    </Field>
     <Field Def="s32 Group0_AtkVfxId = 401000" />
     <Field Def="s32 Group0_DummyPolyId0 = 300" />
     <Field Def="s32 Group0_DummyPolyId1 = -1" />
@@ -173,47 +524,157 @@
     <Field Def="s32 Group7_AtkVfxId = -1" />
     <Field Def="s32 Group7_DummyPolyId0 = -1" />
     <Field Def="s32 Group7_DummyPolyId1 = -1" />
-    <Field Def="s16 defSfxMaterial2 = 139" />
-    <Field Def="s16 defSeMaterial2 = 139" />
-    <Field Def="s32 absorpParamId = 48" />
-    <Field Def="f32 toughnessCorrectRate" />
-    <Field Def="u8 isValidTough_ProtSADmg:1" />
-    <Field Def="u8 isDualBlade:1" />
-    <Field Def="u8 isAutoEquip:1" />
-    <Field Def="u8 isEnableEmergencyStep:1 = 1" />
-    <Field Def="u8 invisibleOnRemo:1 = 1" />
-    <Field Def="dummy8 pad2:3" />
-    <Field Def="u8 correctType_Magic" />
-    <Field Def="u8 correctType_Fire" />
-    <Field Def="u8 correctType_Thunder" />
-    <Field Def="f32 weakE_DamageRate" />
-    <Field Def="f32 weakF_DamageRate" />
-    <Field Def="f32 darkGuardCutRate" />
+    <Field Def="s16 defSfxMaterial2 = 139">
+      <DisplayName>防御SFX材質2</DisplayName>
+      <Description>攻撃パラから使用される防御SFX材質2</Description>
+    </Field>
+    <Field Def="s16 defSeMaterial2 = 139">
+      <DisplayName>防御SE材質2</DisplayName>
+      <Description>攻撃パラから使用される防御SE材質2</Description>
+    </Field>
+    <Field Def="s32 absorpParamId = 48">
+      <DisplayName>吸着位置Id</DisplayName>
+      <Description>武器吸着位置パラメータのId。この値により武器が吸着する位置を決定する(-1：旧ソースコード直書きの値を参照する)</Description>
+    </Field>
+    <Field Def="f32 toughnessCorrectRate">
+      <DisplayName>強靭度 補正倍率</DisplayName>
+      <Description>強靭度の基本値を補正する倍率です</Description>
+    </Field>
+    <Field Def="u8 isValidTough_ProtSADmg:1">
+      <DisplayName>防具SAダメージ倍率が初期値でも有効か？</DisplayName>
+      <Description>防具SAが初期値でも強靭度計算が行われるかどうか。詳細は強靭度仕様書.xlsxを確認してください</Description>
+    </Field>
+    <Field Def="u8 isDualBlade:1">
+      <DisplayName>双剣か</DisplayName>
+      <Description>この武器は双剣か。</Description>
+    </Field>
+    <Field Def="u8 isAutoEquip:1">
+      <DisplayName>自動装填可能か</DisplayName>
+      <Description>新しくこの武器を拾っ時に対象装備スロットに自動で装備するかどうか。矢・ボルトの場合は、空のスロットに。それ以外の場合は、強制的に右手武器１に。</Description>
+    </Field>
+    <Field Def="u8 isEnableEmergencyStep:1 = 1">
+      <DisplayName>緊急回避可能か</DisplayName>
+      <Description>緊急回避可能な武器かどうか。ビヘイビアスクリプトに渡す。</Description>
+    </Field>
+    <Field Def="u8 invisibleOnRemo:1 = 1">
+      <DisplayName>カットシーン中非表示か</DisplayName>
+      <Description>カットシーン中非表示か</Description>
+    </Field>
+    <Field Def="dummy8 pad2:3">
+      <DisplayName>パディング2</DisplayName>
+    </Field>
+    <Field Def="u8 correctType_Magic">
+      <DisplayName>補正タイプ（魔法攻撃力）</DisplayName>
+      <Description>一次パラメータによる魔法攻撃力の補正グラフのタイプを決める</Description>
+    </Field>
+    <Field Def="u8 correctType_Fire">
+      <DisplayName>補正タイプ（炎攻撃力）</DisplayName>
+      <Description>一次パラメータによる炎攻撃力の補正グラフのタイプを決める</Description>
+    </Field>
+    <Field Def="u8 correctType_Thunder">
+      <DisplayName>補正タイプ（雷攻撃力）</DisplayName>
+      <Description>一次パラメータによる雷攻撃力の補正グラフのタイプを決める</Description>
+    </Field>
+    <Field Def="f32 weakE_DamageRate">
+      <DisplayName>特攻Eダメージ倍率</DisplayName>
+      <Description>特攻E用のダメージ倍率</Description>
+    </Field>
+    <Field Def="f32 weakF_DamageRate">
+      <DisplayName>特攻Fダメージ倍率</DisplayName>
+      <Description>特攻F用のダメージ倍率</Description>
+    </Field>
+    <Field Def="f32 darkGuardCutRate">
+      <DisplayName>ガード時闇攻撃力カット率</DisplayName>
+      <Description>ガード時に闇攻撃力をどれだけカットするか設定する。</Description>
+    </Field>
     <Field Def="s16 atkBaseDark" />
-    <Field Def="u8 correctType_Dark" />
-    <Field Def="u8 correctType_Poison = 7" />
+    <Field Def="u8 correctType_Dark">
+      <DisplayName>補正タイプ（闇攻撃力）</DisplayName>
+      <Description>一次パラメータによる闇攻撃力の補正グラフのタイプを決める</Description>
+    </Field>
+    <Field Def="u8 correctType_Poison = 7">
+      <DisplayName>補正タイプ（毒攻撃力）</DisplayName>
+      <Description>一次パラメータによる毒攻撃力の補正グラフのタイプを決める</Description>
+    </Field>
     <Field Def="s32 swordArt_ActId" />
     <Field Def="u8 correctType_Bleed = 7" />
-    <Field Def="u8 properLuck" />
-    <Field Def="u8 freezeGuardResist = 15" />
-    <Field Def="u8 autoReplenishType" />
-    <Field Def="s32 swordArtsParamId = 90" />
-    <Field Def="f32 correctLuck" />
-    <Field Def="u32 arrowBoltEquipId" />
-    <Field Def="u8 DerivationLevelType" />
-    <Field Def="u8 enchantSfxSize" />
+    <Field Def="u8 properLuck">
+      <DisplayName>装備適正運</DisplayName>
+      <Description>装備適正値.</Description>
+    </Field>
+    <Field Def="u8 freezeGuardResist = 15">
+      <DisplayName>ガード時冷気耐性ダメージカット率 </DisplayName>
+      <Description>ガード時に冷気耐性攻撃力[point]（特殊効果パラメータに設定）をどれだけカットするか</Description>
+    </Field>
+    <Field Def="u8 autoReplenishType">
+      <DisplayName>自動補充タイプ</DisplayName>
+      <Description>自動補充する/しないの可否およびデフォルト設定をコントロールします</Description>
+    </Field>
+    <Field Def="s32 swordArtsParamId = 90">
+      <DisplayName>アーツパラメータID</DisplayName>
+      <Description>アーツパラメータのID</Description>
+    </Field>
+    <Field Def="f32 correctLuck">
+      <DisplayName>運補正</DisplayName>
+      <Description>キャラパラ補正値.</Description>
+    </Field>
+    <Field Def="u32 arrowBoltEquipId">
+      <DisplayName>矢筒(弾倉)表示モデル用装備ID</DisplayName>
+      <Description>矢筒(弾倉)表示モデルの装備品番号。弓の場合は矢筒、弩の場合は弾倉として表示する。</Description>
+    </Field>
+    <Field Def="u8 DerivationLevelType">
+      <DisplayName>還元時レベル設定</DisplayName>
+      <Description>武器を還元・派生させるときに強化レベルをどう設定するかの種別</Description>
+    </Field>
+    <Field Def="u8 enchantSfxSize">
+      <DisplayName>エンチャントSfxサイズ</DisplayName>
+      <Description>エンチャントSfxIdにオフセットする値</Description>
+    </Field>
     <Field Def="s16 displayTypeId = 67" />
-    <Field Def="f32 physGuardCutRate_MaxCorrect" />
-    <Field Def="f32 magGuardCutRate_MaxCorrect" />
-    <Field Def="f32 fireGuardCutRate_MaxCorrect" />
-    <Field Def="f32 thunGuardCutRate_MaxCorrect" />
-    <Field Def="f32 darkGuardCutRate_MaxCorrect" />
-    <Field Def="f32 poisonGuardResist_MaxCorrect" />
-    <Field Def="f32 diseaseGuardResist_MaxCorrect" />
-    <Field Def="f32 bloodGuardResist_MaxCorrect" />
-    <Field Def="f32 curseGuardResist_MaxCorrect" />
-    <Field Def="f32 freezeGuardResist_MaxCorrect" />
-    <Field Def="f32 staminaGuardDef_MaxCorrect" />
+    <Field Def="f32 physGuardCutRate_MaxCorrect">
+      <DisplayName>ガード時物理攻撃カット率_最大補正値</DisplayName>
+      <Description>ガード時のダメージ物理カット率の補正値の最大値</Description>
+    </Field>
+    <Field Def="f32 magGuardCutRate_MaxCorrect">
+      <DisplayName>ガード時魔法攻撃カット率_最大補正値</DisplayName>
+      <Description>ガード時のダメージ魔法カット率の補正値の最大値</Description>
+    </Field>
+    <Field Def="f32 fireGuardCutRate_MaxCorrect">
+      <DisplayName>ガード時炎攻撃力カット率_最大補正値</DisplayName>
+      <Description>ガード時のダメージ炎カット率の補正値の最大値</Description>
+    </Field>
+    <Field Def="f32 thunGuardCutRate_MaxCorrect">
+      <DisplayName>ガード時電撃攻撃力カット率_最大補正値</DisplayName>
+      <Description>ガード時のダメージ電撃カット率の補正値の最大値</Description>
+    </Field>
+    <Field Def="f32 darkGuardCutRate_MaxCorrect">
+      <DisplayName>ガード時闇攻撃力カット率_最大補正値</DisplayName>
+      <Description>ガード時のダメージ闇カット率の補正値の最大値</Description>
+    </Field>
+    <Field Def="f32 poisonGuardResist_MaxCorrect">
+      <DisplayName>毒耐性カット率_最大補正値</DisplayName>
+      <Description>毒に対する攻撃力（特殊効果パラメータに設定）のカット率補正値の最大値</Description>
+    </Field>
+    <Field Def="f32 diseaseGuardResist_MaxCorrect">
+      <DisplayName>疫病耐性カット率_最大補正値</DisplayName>
+      <Description>疫病に対する攻撃力（特殊効果パラメータに設定）のカット率補正値の最大値</Description>
+    </Field>
+    <Field Def="f32 bloodGuardResist_MaxCorrect">
+      <DisplayName>出血耐性カット率_最大補正値</DisplayName>
+      <Description>出血に対する攻撃力（特殊効果パラメータに設定）のカット率補正値の最大値</Description>
+    </Field>
+    <Field Def="f32 curseGuardResist_MaxCorrect">
+      <DisplayName>呪耐性カット率_最大補正値</DisplayName>
+      <Description>呪いに対する攻撃力（特殊効果パラメータに設定）のカット率補正値の最大値</Description>
+    </Field>
+    <Field Def="f32 freezeGuardResist_MaxCorrect">
+      <DisplayName>冷気耐性カット率_最大補正値</DisplayName>
+      <Description>冷気に対する攻撃力（特殊効果パラメータに設定）のカット率補正値の最大値</Description>
+    </Field>
+    <Field Def="f32 staminaGuardDef_MaxCorrect">
+      <DisplayName>ガード時スタミナ防御力_最大補正値</DisplayName>
+      <Description>ガード成功時に、敵のスタミナ攻撃に対する防御力の補正値の最大値</Description>
+    </Field>
     <Field Def="s32 weaponVfx0 = -1" />
     <Field Def="s32 weaponVfx1 = -1" />
     <Field Def="s32 weaponVfx2 = -1" />
@@ -223,34 +684,118 @@
     <Field Def="s32 weaponVfx6 = -1" />
     <Field Def="s32 weaponVfx7 = -1" />
     <Field Def="f32 StaminaConsumeRate" />
-    <Field Def="f32 vsPlayerDmgCorrectRate_Physics" />
-    <Field Def="f32 vsPlayerDmgCorrectRate_Magic" />
-    <Field Def="f32 vsPlayerDmgCorrectRate_Fire" />
-    <Field Def="f32 vsPlayerDmgCorrectRate_Thunder" />
-    <Field Def="f32 vsPlayerDmgCorrectRate_Dark" />
-    <Field Def="f32 vsPlayerDmgCorrectRate_Poison" />
-    <Field Def="f32 vsPlayerDmgCorrectRate_Blood" />
-    <Field Def="f32 vsPlayerDmgCorrectRate_Freeze" />
-    <Field Def="s32 attainmentWepStatusStr" />
-    <Field Def="s32 attainmentWepStatusDex" />
-    <Field Def="s32 attainmentWepStatusMag" />
-    <Field Def="s32 attainmentWepStatusFai" />
-    <Field Def="s32 attainmentWepStatusLuc" />
-    <Field Def="s32 attackElementCorrectId = 10000" />
-    <Field Def="s32 saleValue = -1" />
-    <Field Def="u8 reinforceShopCategory = 1" />
-    <Field Def="u8 maxArrowQuantity = 1" />
-    <Field Def="u8 residentSfx_1_IsVisibleForHang:1" />
-    <Field Def="u8 residentSfx_2_IsVisibleForHang:1" />
-    <Field Def="u8 residentSfx_3_IsVisibleForHang:1" />
-    <Field Def="u8 residentSfx_4_IsVisibleForHang:1" />
-    <Field Def="u8 isSoulParamIdChange_model0:1 = 1" />
-    <Field Def="u8 isSoulParamIdChange_model1:1" />
-    <Field Def="u8 isSoulParamIdChange_model2:1" />
-    <Field Def="u8 isSoulParamIdChange_model3:1" />
-    <Field Def="u8 wepSeIdOffset" />
-    <Field Def="s32 baseChangePrice = 650" />
-    <Field Def="s16 levelSyncCorrectId = 310" />
+    <Field Def="f32 vsPlayerDmgCorrectRate_Physics">
+      <DisplayName>対プレイヤー 物理ダメージ補正倍率</DisplayName>
+      <Description>プレイヤーに対する攻撃のみ、与えるダメージを補正する。</Description>
+    </Field>
+    <Field Def="f32 vsPlayerDmgCorrectRate_Magic">
+      <DisplayName>対プレイヤー 魔法ダメージ補正倍率</DisplayName>
+      <Description>プレイヤーに対する攻撃のみ、与えるダメージを補正する。</Description>
+    </Field>
+    <Field Def="f32 vsPlayerDmgCorrectRate_Fire">
+      <DisplayName>対プレイヤー 炎ダメージ補正倍率</DisplayName>
+      <Description>プレイヤーに対する攻撃のみ、与えるダメージを補正する。</Description>
+    </Field>
+    <Field Def="f32 vsPlayerDmgCorrectRate_Thunder">
+      <DisplayName>対プレイヤー 雷ダメージ補正倍率</DisplayName>
+      <Description>プレイヤーに対する攻撃のみ、与えるダメージを補正する。</Description>
+    </Field>
+    <Field Def="f32 vsPlayerDmgCorrectRate_Dark">
+      <DisplayName>対プレイヤー 闇ダメージ補正倍率</DisplayName>
+      <Description>プレイヤーに対する攻撃のみ、与えるダメージを補正する。</Description>
+    </Field>
+    <Field Def="f32 vsPlayerDmgCorrectRate_Poison">
+      <DisplayName>対プレイヤー 毒ダメージ補正倍率</DisplayName>
+      <Description>プレイヤーに対する攻撃のみ、与えるダメージを補正する。</Description>
+    </Field>
+    <Field Def="f32 vsPlayerDmgCorrectRate_Blood">
+      <DisplayName>対プレイヤー 出血ダメージ補正倍率</DisplayName>
+      <Description>プレイヤーに対する攻撃のみ、与えるダメージを補正する。</Description>
+    </Field>
+    <Field Def="f32 vsPlayerDmgCorrectRate_Freeze">
+      <DisplayName>対プレイヤー 冷気ダメージ補正倍率</DisplayName>
+      <Description>プレイヤーに対する攻撃のみ、与えるダメージを補正する。</Description>
+    </Field>
+    <Field Def="s32 attainmentWepStatusStr">
+      <DisplayName>武器能力解放ステータス値：筋力</DisplayName>
+      <Description>特定の武器を使った際、ステータスがX以上だとR2攻撃が特殊なアクションに変わるようするためのもの</Description>
+    </Field>
+    <Field Def="s32 attainmentWepStatusDex">
+      <DisplayName>武器能力解放ステータス値：技量</DisplayName>
+      <Description>特定の武器を使った際、ステータスがX以上だとR2攻撃が特殊なアクションに変わるようするためのもの</Description>
+    </Field>
+    <Field Def="s32 attainmentWepStatusMag">
+      <DisplayName>武器能力解放ステータス値：理力</DisplayName>
+      <Description>特定の武器を使った際、ステータスがX以上だとR2攻撃が特殊なアクションに変わるようするためのもの</Description>
+    </Field>
+    <Field Def="s32 attainmentWepStatusFai">
+      <DisplayName>武器能力解放ステータス値：信仰</DisplayName>
+      <Description>特定の武器を使った際、ステータスがX以上だとR2攻撃が特殊なアクションに変わるようするためのもの</Description>
+    </Field>
+    <Field Def="s32 attainmentWepStatusLuc">
+      <DisplayName>武器能力解放ステータス値：運</DisplayName>
+      <Description>特定の武器を使った際、ステータスがX以上だとR2攻撃が特殊なアクションに変わるようするためのもの</Description>
+    </Field>
+    <Field Def="s32 attackElementCorrectId = 10000">
+      <DisplayName>攻撃属性補正ID</DisplayName>
+      <Description>攻撃属性を補正するパラメータのID</Description>
+    </Field>
+    <Field Def="s32 saleValue = -1">
+      <DisplayName>販売価格</DisplayName>
+      <Description>販売価格</Description>
+    </Field>
+    <Field Def="u8 reinforceShopCategory = 1">
+      <DisplayName>強化ショップカテゴリ</DisplayName>
+      <Description>強化ショップカテゴリ</Description>
+    </Field>
+    <Field Def="u8 maxArrowQuantity = 1">
+      <DisplayName>矢の最大所持数</DisplayName>
+      <Description>矢の最大所持数</Description>
+    </Field>
+    <Field Def="u8 residentSfx_1_IsVisibleForHang:1">
+      <DisplayName>常駐SFX1納刀時表示するか</DisplayName>
+      <Description>「常駐SFX1納刀時表示するか」がtrueの場合、武器が納刀された時に「常駐SFXID1」に設定されているSFXを非表示にする</Description>
+    </Field>
+    <Field Def="u8 residentSfx_2_IsVisibleForHang:1">
+      <DisplayName>常駐SFX2納刀時表示するか</DisplayName>
+      <Description>「常駐SFX2納刀時表示するか」がtrueの場合、武器が納刀された時に「常駐SFXID2」に設定されているSFXを非表示にする</Description>
+    </Field>
+    <Field Def="u8 residentSfx_3_IsVisibleForHang:1">
+      <DisplayName>常駐SFX3納刀時表示するか</DisplayName>
+      <Description>「常駐SFX3納刀時表示するか」がtrueの場合、武器が納刀された時に「常駐SFXID3」に設定されているSFXを非表示にする</Description>
+    </Field>
+    <Field Def="u8 residentSfx_4_IsVisibleForHang:1">
+      <DisplayName>常駐SFX4納刀時表示するか</DisplayName>
+      <Description>「常駐SFX4納刀時表示するか」がtrueの場合、武器が納刀された時に「常駐SFXID4」に設定されているSFXを非表示にする</Description>
+    </Field>
+    <Field Def="u8 isSoulParamIdChange_model0:1 = 1">
+      <DisplayName>モデル_0 ソウルパラムID差し替え可能か</DisplayName>
+      <Description>vfxパラメータの「武器エンチャント用ソウルパラムID」と「武器エンチャント用インビジブルウェポンか」設定が適応されるか</Description>
+    </Field>
+    <Field Def="u8 isSoulParamIdChange_model1:1">
+      <DisplayName>モデル_1 ソウルパラムID差し替え可能か</DisplayName>
+      <Description>vfxパラメータの「武器エンチャント用ソウルパラムID」と「武器エンチャント用インビジブルウェポンか」設定が適応されるか</Description>
+    </Field>
+    <Field Def="u8 isSoulParamIdChange_model2:1">
+      <DisplayName>モデル_2 ソウルパラムID差し替え可能か</DisplayName>
+      <Description>vfxパラメータの「武器エンチャント用ソウルパラムID」と「武器エンチャント用インビジブルウェポンか」設定が適応されるか</Description>
+    </Field>
+    <Field Def="u8 isSoulParamIdChange_model3:1">
+      <DisplayName>モデル_3 ソウルパラムID差し替え可能か</DisplayName>
+      <Description>vfxパラメータの「武器エンチャント用ソウルパラムID」と「武器エンチャント用インビジブルウェポンか」設定が適応されるか</Description>
+    </Field>
+    <Field Def="u8 wepSeIdOffset">
+      <DisplayName>武器SEIDオフセット値</DisplayName>
+      <Description>SEIDのオフセット値 </Description>
+    </Field>
+    <Field Def="s32 baseChangePrice = 650">
+      <DisplayName>進化価格</DisplayName>
+      <Description>進化価格</Description>
+    </Field>
+    <Field Def="s16 levelSyncCorrectId = 310">
+      <DisplayName>レベルシンク補正ID</DisplayName>
+      <Description>レベルシンク補正ID</Description>
+    </Field>
     <Field Def="dummy8 pad1[38]" />
   </Fields>
 </PARAMDEF>

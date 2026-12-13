@@ -7,10 +7,22 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="f32 lv01_BorderDist" />
-    <Field Def="f32 lv01_PlayDist" />
-    <Field Def="f32 lv12_BorderDist" />
-    <Field Def="f32 lv12_PlayDist" />
+    <Field Def="f32 lv01_BorderDist">
+      <DisplayName>LODレベル0-1境界距離[m]</DisplayName>
+      <Description>切り替わる中心</Description>
+    </Field>
+    <Field Def="f32 lv01_PlayDist">
+      <DisplayName>LODレベル0-1遊び距離[m]</DisplayName>
+      <Description>境界中心で±遊び</Description>
+    </Field>
+    <Field Def="f32 lv12_BorderDist">
+      <DisplayName>LODレベル1-2境界距離[m]</DisplayName>
+      <Description>切り替わる中心</Description>
+    </Field>
+    <Field Def="f32 lv12_PlayDist">
+      <DisplayName>LODレベル1-2遊び距離[m]</DisplayName>
+      <Description>境界中心で±遊び</Description>
+    </Field>
     <Field Def="u8 textureLod = 1" />
     <Field Def="dummy8 pad1[3]" />
     <Field Def="f32 lv23_BorderDist" />

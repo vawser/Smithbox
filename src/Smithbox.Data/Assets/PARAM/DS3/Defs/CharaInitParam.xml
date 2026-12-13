@@ -9,20 +9,59 @@
   <Fields>
     <Field Def="f32 BaseRec_mp" />
     <Field Def="f32 BaseRec_sp" />
-    <Field Def="f32 red_Falldam" />
-    <Field Def="s32 soul" />
-    <Field Def="s32 equip_Wep_Right = 2010000" />
-    <Field Def="s32 equip_Subwep_Right = -1" />
-    <Field Def="s32 equip_Wep_Left = 2.128E+07" />
-    <Field Def="s32 equip_Subwep_Left = -1" />
-    <Field Def="s32 equip_Helm = 7.2E+07" />
+    <Field Def="f32 red_Falldam">
+      <DisplayName>落下ダメージ軽減補正[%]</DisplayName>
+      <Description>他のキャラクターに上からのしかかれたときに、クッションとなりえるダメージ軽減量（％）（小数点第一位）</Description>
+    </Field>
+    <Field Def="s32 soul">
+      <DisplayName>初期ソウル</DisplayName>
+      <Description>初期に所持しているソウル量</Description>
+    </Field>
+    <Field Def="s32 equip_Wep_Right = 2010000">
+      <DisplayName>右手武器</DisplayName>
+      <Description>装備品パラメータの武器ＩＤ(右手)</Description>
+    </Field>
+    <Field Def="s32 equip_Subwep_Right = -1">
+      <DisplayName>右手予備武器</DisplayName>
+      <Description>装備品パラメータの武器ＩＤ(右手予備)</Description>
+    </Field>
+    <Field Def="s32 equip_Wep_Left = 2.128E+07">
+      <DisplayName>左手武器</DisplayName>
+      <Description>装備品パラメータの武器ＩＤ(左手)</Description>
+    </Field>
+    <Field Def="s32 equip_Subwep_Left = -1">
+      <DisplayName>左手予備武器</DisplayName>
+      <Description>装備品パラメータの武器ＩＤ(左手予備)</Description>
+    </Field>
+    <Field Def="s32 equip_Helm = 7.2E+07">
+      <DisplayName>頭防具</DisplayName>
+      <Description>装備品パラメータの防具ＩＤ(頭防具)</Description>
+    </Field>
     <Field Def="s32 equip_Armor = 7.2001E+07" />
-    <Field Def="s32 equip_Gaunt = 7.2002E+07" />
-    <Field Def="s32 equip_Leg = 7.2003E+07" />
-    <Field Def="s32 equip_Arrow = 400000" />
-    <Field Def="s32 equip_Bolt = 404000" />
-    <Field Def="s32 equip_SubArrow = 400200" />
-    <Field Def="s32 equip_SubBolt = 404300" />
+    <Field Def="s32 equip_Gaunt = 7.2002E+07">
+      <DisplayName>腕防具</DisplayName>
+      <Description>装備品パラメータの防具ＩＤ(腕防具)</Description>
+    </Field>
+    <Field Def="s32 equip_Leg = 7.2003E+07">
+      <DisplayName>脚防具</DisplayName>
+      <Description>装備品パラメータの防具ＩＤ(脚防具)</Description>
+    </Field>
+    <Field Def="s32 equip_Arrow = 400000">
+      <DisplayName>矢</DisplayName>
+      <Description>装備品パラメータの武器ＩＤ(矢)</Description>
+    </Field>
+    <Field Def="s32 equip_Bolt = 404000">
+      <DisplayName>ボルト</DisplayName>
+      <Description>装備品パラメータの武器ＩＤ(ボルト)</Description>
+    </Field>
+    <Field Def="s32 equip_SubArrow = 400200">
+      <DisplayName>予備矢</DisplayName>
+      <Description>装備品パラメータの武器ＩＤ(矢予備)</Description>
+    </Field>
+    <Field Def="s32 equip_SubBolt = 404300">
+      <DisplayName>予備ボルト</DisplayName>
+      <Description>装備品パラメータの武器ＩＤ(ボルト予備)</Description>
+    </Field>
     <Field Def="s32 equip_Accessory1 = -1" />
     <Field Def="s32 equip_Accessory2 = -1" />
     <Field Def="s32 equip_Accessory3 = -1" />
@@ -31,13 +70,34 @@
     <Field Def="s32 Equip_Skill_01 = -1" />
     <Field Def="s32 Equip_Skill_02 = -1" />
     <Field Def="s32 Equip_Skill_03 = -1" />
-    <Field Def="s32 equip_Spell_01 = -1" />
-    <Field Def="s32 equip_Spell_02 = -1" />
-    <Field Def="s32 equip_Spell_03 = -1" />
-    <Field Def="s32 equip_Spell_04 = -1" />
-    <Field Def="s32 equip_Spell_05 = -1" />
-    <Field Def="s32 equip_Spell_06 = -1" />
-    <Field Def="s32 equip_Spell_07 = -1" />
+    <Field Def="s32 equip_Spell_01 = -1">
+      <DisplayName>魔法・奇跡1</DisplayName>
+      <Description>初期配置の魔法・奇跡ID01</Description>
+    </Field>
+    <Field Def="s32 equip_Spell_02 = -1">
+      <DisplayName>魔法・奇跡2</DisplayName>
+      <Description>初期配置の魔法・奇跡ID02</Description>
+    </Field>
+    <Field Def="s32 equip_Spell_03 = -1">
+      <DisplayName>魔法・奇跡3</DisplayName>
+      <Description>初期配置の魔法・奇跡ID03</Description>
+    </Field>
+    <Field Def="s32 equip_Spell_04 = -1">
+      <DisplayName>魔法・奇跡4</DisplayName>
+      <Description>初期配置の魔法・奇跡ID04</Description>
+    </Field>
+    <Field Def="s32 equip_Spell_05 = -1">
+      <DisplayName>魔法・奇跡5</DisplayName>
+      <Description>初期配置の魔法・奇跡ID05</Description>
+    </Field>
+    <Field Def="s32 equip_Spell_06 = -1">
+      <DisplayName>魔法・奇跡6</DisplayName>
+      <Description>初期配置の魔法・奇跡ID06</Description>
+    </Field>
+    <Field Def="s32 equip_Spell_07 = -1">
+      <DisplayName>魔法・奇跡7</DisplayName>
+      <Description>初期配置の魔法・奇跡ID07</Description>
+    </Field>
     <Field Def="s32 Item_01 = 165" />
     <Field Def="s32 Item_02 = 290" />
     <Field Def="s32 Item_03 = 310" />
@@ -48,41 +108,143 @@
     <Field Def="s32 Item_08 = 271" />
     <Field Def="s32 Item_09 = 272" />
     <Field Def="s32 Item_10 = 240" />
-    <Field Def="s32 npcPlayerFaceGenId = 9000" />
-    <Field Def="s32 npcPlayerThinkId" />
-    <Field Def="s16 baseHp" />
-    <Field Def="s16 baseMp" />
-    <Field Def="s16 baseSp" />
-    <Field Def="s16 arrowNum = 99" />
-    <Field Def="s16 boltNum = 99" />
-    <Field Def="s16 subArrowNum = 99" />
-    <Field Def="s16 subBoltNum = 99" />
-    <Field Def="s16 QWC_sb" />
-    <Field Def="s16 QWC_mw" />
-    <Field Def="s16 QWC_cd" />
+    <Field Def="s32 npcPlayerFaceGenId = 9000">
+      <DisplayName>フェイスジェンパラメータID</DisplayName>
+      <Description>NPCプレイヤーで使用するフェイスジェンパラメータID。通常プレイヤーでは使用しません。</Description>
+    </Field>
+    <Field Def="s32 npcPlayerThinkId">
+      <DisplayName>NPCプレイヤーの思考ID</DisplayName>
+      <Description>NPCプレイヤーで使用するNPC思考パラメータID。通常プレイヤーでは使用しません。</Description>
+    </Field>
+    <Field Def="s16 baseHp">
+      <DisplayName>ＨＰ基本値</DisplayName>
+      <Description>ＨＰの基本値（実際は、計算式で補正される）</Description>
+    </Field>
+    <Field Def="s16 baseMp">
+      <DisplayName>ＭＰ基本値</DisplayName>
+      <Description>ＭＰの基本値（実際は、計算式で補正される）</Description>
+    </Field>
+    <Field Def="s16 baseSp">
+      <DisplayName>スタミナ基本値</DisplayName>
+      <Description>スタミナの基本値（実際は、計算式で補正される）</Description>
+    </Field>
+    <Field Def="s16 arrowNum = 99">
+      <DisplayName>矢の所持数</DisplayName>
+      <Description>矢の初期所持数</Description>
+    </Field>
+    <Field Def="s16 boltNum = 99">
+      <DisplayName>ボルトの所持数</DisplayName>
+      <Description>ボルトの初期所持数</Description>
+    </Field>
+    <Field Def="s16 subArrowNum = 99">
+      <DisplayName>予備矢の所持数</DisplayName>
+      <Description>矢の初期所持数</Description>
+    </Field>
+    <Field Def="s16 subBoltNum = 99">
+      <DisplayName>予備ボルトの所持数</DisplayName>
+      <Description>ボルトの初期所持数</Description>
+    </Field>
+    <Field Def="s16 QWC_sb">
+      <DisplayName>傾向係数　S-B軸</DisplayName>
+      <Description>基本QWC値(Sword-Bow)</Description>
+    </Field>
+    <Field Def="s16 QWC_mw">
+      <DisplayName>傾向係数　M-W軸</DisplayName>
+      <Description>基本QWC値(Mace-Wand)</Description>
+    </Field>
+    <Field Def="s16 QWC_cd">
+      <DisplayName>傾向係数　C-D軸</DisplayName>
+      <Description>基本QWC値(理解-拡散)</Description>
+    </Field>
     <Field Def="s16 soulLvl" />
-    <Field Def="s8 baseVit = 99" />
-    <Field Def="s8 baseWil = 99" />
-    <Field Def="s8 baseEnd = 99" />
-    <Field Def="s8 baseStr = 99" />
-    <Field Def="s8 baseDex = 99" />
-    <Field Def="s8 baseMag = 99" />
-    <Field Def="s8 baseFai = 99" />
-    <Field Def="s8 baseLuc = 99" />
-    <Field Def="s8 baseHeroPoint" />
-    <Field Def="s8 baseDurability = 99" />
-    <Field Def="u8 itemNum_01 = 10" />
-    <Field Def="u8 itemNum_02 = 99" />
-    <Field Def="u8 itemNum_03 = 99" />
-    <Field Def="u8 itemNum_04 = 99" />
-    <Field Def="u8 itemNum_05 = 99" />
-    <Field Def="u8 itemNum_06 = 99" />
-    <Field Def="u8 itemNum_07 = 99" />
-    <Field Def="u8 itemNum_08 = 99" />
-    <Field Def="u8 itemNum_09 = 99" />
-    <Field Def="u8 itemNum_10 = 99" />
-    <Field Def="u8 bodyScaleHead" />
-    <Field Def="u8 bodyScaleBreast" />
+    <Field Def="s8 baseVit = 99">
+      <DisplayName>体力</DisplayName>
+      <Description>体力の基本値</Description>
+    </Field>
+    <Field Def="s8 baseWil = 99">
+      <DisplayName>精神</DisplayName>
+      <Description>精神の基本値</Description>
+    </Field>
+    <Field Def="s8 baseEnd = 99">
+      <DisplayName>頑強</DisplayName>
+      <Description>頑強の基本値</Description>
+    </Field>
+    <Field Def="s8 baseStr = 99">
+      <DisplayName>筋力</DisplayName>
+      <Description>筋力の基本値</Description>
+    </Field>
+    <Field Def="s8 baseDex = 99">
+      <DisplayName>俊敏</DisplayName>
+      <Description>俊敏の基本値</Description>
+    </Field>
+    <Field Def="s8 baseMag = 99">
+      <DisplayName>魔力</DisplayName>
+      <Description>魔力の基本値</Description>
+    </Field>
+    <Field Def="s8 baseFai = 99">
+      <DisplayName>信仰</DisplayName>
+      <Description>信仰の基本値</Description>
+    </Field>
+    <Field Def="s8 baseLuc = 99">
+      <DisplayName>運</DisplayName>
+      <Description>運の基本値</Description>
+    </Field>
+    <Field Def="s8 baseHeroPoint">
+      <DisplayName>人間性</DisplayName>
+      <Description>人間性の基本値</Description>
+    </Field>
+    <Field Def="s8 baseDurability = 99">
+      <DisplayName>耐久力</DisplayName>
+      <Description>耐久力の基本値</Description>
+    </Field>
+    <Field Def="u8 itemNum_01 = 10">
+      <DisplayName>アイテム01の所持数</DisplayName>
+      <Description>初期所持のアイテム個数01</Description>
+    </Field>
+    <Field Def="u8 itemNum_02 = 99">
+      <DisplayName>アイテム02の所持数</DisplayName>
+      <Description>初期所持のアイテム個数02</Description>
+    </Field>
+    <Field Def="u8 itemNum_03 = 99">
+      <DisplayName>アイテム03の所持数</DisplayName>
+      <Description>初期所持のアイテム個数03</Description>
+    </Field>
+    <Field Def="u8 itemNum_04 = 99">
+      <DisplayName>アイテム個数04</DisplayName>
+      <Description>初期所持のアイテム個数04</Description>
+    </Field>
+    <Field Def="u8 itemNum_05 = 99">
+      <DisplayName>アイテム個数05</DisplayName>
+      <Description>初期所持のアイテム個数05</Description>
+    </Field>
+    <Field Def="u8 itemNum_06 = 99">
+      <DisplayName>アイテム個数06</DisplayName>
+      <Description>初期所持のアイテム個数06</Description>
+    </Field>
+    <Field Def="u8 itemNum_07 = 99">
+      <DisplayName>アイテム個数07</DisplayName>
+      <Description>初期所持のアイテム個数07</Description>
+    </Field>
+    <Field Def="u8 itemNum_08 = 99">
+      <DisplayName>アイテム個数08</DisplayName>
+      <Description>初期所持のアイテム個数08</Description>
+    </Field>
+    <Field Def="u8 itemNum_09 = 99">
+      <DisplayName>アイテム個数09</DisplayName>
+      <Description>初期所持のアイテム個数09</Description>
+    </Field>
+    <Field Def="u8 itemNum_10 = 99">
+      <DisplayName>アイテム個数10</DisplayName>
+      <Description>初期所持のアイテム個数10</Description>
+    </Field>
+    <Field Def="u8 bodyScaleHead">
+      <DisplayName>頭部</DisplayName>
+      <Description>体型変化用スケール</Description>
+    </Field>
+    <Field Def="u8 bodyScaleBreast">
+      <DisplayName>胸部</DisplayName>
+      <Description>体型変化用スケール</Description>
+    </Field>
     <Field Def="u8 BodyScaleAbdomen" />
     <Field Def="u8 BodyScaleArm" />
     <Field Def="u8 BodyScaleLeg" />
@@ -93,21 +255,51 @@
     <Field Def="u8 gestureid4 = 12" />
     <Field Def="u8 gestureid5 = 13" />
     <Field Def="u8 gestureid6 = 14" />
-    <Field Def="u8 npcPlayerType" />
-    <Field Def="u8 npcPlayerDrawType" />
+    <Field Def="u8 npcPlayerType">
+      <DisplayName>NPCプレイヤーのNPCタイプ</DisplayName>
+      <Description>NPCプレイヤーで使用するNPCタイプ。通常プレイヤーでは使用しません。</Description>
+    </Field>
+    <Field Def="u8 npcPlayerDrawType">
+      <DisplayName>NPCプレイヤーの描画タイプ</DisplayName>
+      <Description>NPCプレイヤーで使用する描画タイプ。通常プレイヤーでは使用しません。</Description>
+    </Field>
     <Field Def="u8 NpcPlayerSex = 1" />
     <Field Def="u8 vowType" />
     <Field Def="u8 VoiceType" />
     <Field Def="u8 unknown_0xe7" />
-    <Field Def="s32 equip_Wep_Right_GenId = -1" />
-    <Field Def="s32 equip_Subwep_Right_GenId = -1" />
-    <Field Def="s32 equip_Wep_Left_GenId = -1" />
-    <Field Def="s32 equip_Subwep_Left_GenId = -1" />
-    <Field Def="s32 equip_Helm_GenId = -1" />
+    <Field Def="s32 equip_Wep_Right_GenId = -1">
+      <DisplayName>右手武器生成</DisplayName>
+      <Description>装備品パラメータの武器生成ＩＤ(右手)</Description>
+    </Field>
+    <Field Def="s32 equip_Subwep_Right_GenId = -1">
+      <DisplayName>右手予備武器生成</DisplayName>
+      <Description>装備品パラメータの武器生成ＩＤ(右手予備)</Description>
+    </Field>
+    <Field Def="s32 equip_Wep_Left_GenId = -1">
+      <DisplayName>左手武器生成</DisplayName>
+      <Description>装備品パラメータの武器生成ＩＤ(左手)</Description>
+    </Field>
+    <Field Def="s32 equip_Subwep_Left_GenId = -1">
+      <DisplayName>左手予備武器生成</DisplayName>
+      <Description>装備品パラメータの武器生成ＩＤ(左手予備)</Description>
+    </Field>
+    <Field Def="s32 equip_Helm_GenId = -1">
+      <DisplayName>頭防具生成</DisplayName>
+      <Description>装備品パラメータの防具生成ＩＤ(頭防具)</Description>
+    </Field>
     <Field Def="s32 equip_Armor_GenId = -1" />
-    <Field Def="s32 equip_Gaunt_GenId = -1" />
-    <Field Def="s32 equip_Leg_GenId = -1" />
-    <Field Def="s32 equip_Wep_Body_GenId = -1" />
+    <Field Def="s32 equip_Gaunt_GenId = -1">
+      <DisplayName>腕防具生成</DisplayName>
+      <Description>装備品パラメータの防具生成ＩＤ(腕防具)</Description>
+    </Field>
+    <Field Def="s32 equip_Leg_GenId = -1">
+      <DisplayName>脚防具生成</DisplayName>
+      <Description>装備品パラメータの防具生成ＩＤ(脚防具)</Description>
+    </Field>
+    <Field Def="s32 equip_Wep_Body_GenId = -1">
+      <DisplayName>身体武器生成</DisplayName>
+      <Description>装備品パラメータの武器生成ＩＤ(身体)</Description>
+    </Field>
     <Field Def="s32 SecondaryItem_01 = -1" />
     <Field Def="s32 SecondaryItem_02 = -1" />
     <Field Def="s32 SecondaryItem_03 = 500" />
@@ -116,12 +308,30 @@
     <Field Def="s32 SecondaryItem_06 = 102" />
     <Field Def="s32 SecondaryItem_07 = 103" />
     <Field Def="s32 SecondaryItem_08 = 385" />
-    <Field Def="u8 secondaryItemNum_01 = 99" />
-    <Field Def="u8 secondaryItemNum_02 = 1" />
-    <Field Def="u8 secondaryItemNum_03 = 1" />
-    <Field Def="u8 secondaryItemNum_04 = 1" />
-    <Field Def="u8 secondaryItemNum_05 = 1" />
-    <Field Def="u8 secondaryItemNum_06 = 1" />
+    <Field Def="u8 secondaryItemNum_01 = 99">
+      <DisplayName>第二アイテム01の所持数</DisplayName>
+      <Description>第二ショートカット初期所持のアイテム個数01</Description>
+    </Field>
+    <Field Def="u8 secondaryItemNum_02 = 1">
+      <DisplayName>第二アイテム02の所持数</DisplayName>
+      <Description>第二ショートカット初期所持のアイテム個数02</Description>
+    </Field>
+    <Field Def="u8 secondaryItemNum_03 = 1">
+      <DisplayName>第二アイテム03の所持数</DisplayName>
+      <Description>第二ショートカット初期所持のアイテム個数03</Description>
+    </Field>
+    <Field Def="u8 secondaryItemNum_04 = 1">
+      <DisplayName>第二アイテム04の所持数</DisplayName>
+      <Description>第二ショートカット初期所持のアイテム個数04</Description>
+    </Field>
+    <Field Def="u8 secondaryItemNum_05 = 1">
+      <DisplayName>第二アイテム05の所持数</DisplayName>
+      <Description>第二ショートカット初期所持のアイテム個数05</Description>
+    </Field>
+    <Field Def="u8 secondaryItemNum_06 = 1">
+      <DisplayName>第二アイテム06の所持数</DisplayName>
+      <Description>第二ショートカット初期所持のアイテム個数06</Description>
+    </Field>
     <Field Def="u8 secondaryItemNum_07 = 10" />
     <Field Def="u8 secondaryItemNum_08 = 10" />
     <Field Def="dummy8 pad2[12]" />

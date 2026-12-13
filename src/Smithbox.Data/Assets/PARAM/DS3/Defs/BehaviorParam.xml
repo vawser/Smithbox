@@ -7,17 +7,50 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 variationId" />
-    <Field Def="s32 behaviorJudgeId" />
-    <Field Def="u8 ezStateBehaviorType_old = 1" />
-    <Field Def="u8 refType" />
-    <Field Def="dummy8 pad1[2]" />
-    <Field Def="s32 refId = 200" />
-    <Field Def="s32 sfxVariationId" />
-    <Field Def="s32 stamina" />
-    <Field Def="s32 consumeDurability" />
-    <Field Def="u8 category = 11" />
-    <Field Def="u8 heroPoint" />
+    <Field Def="s32 variationId">
+      <DisplayName>行動バリエーションID</DisplayName>
+      <Description>攻撃パラメータ用のIDを算出する際に使用します。実機上では直接使用しません。</Description>
+    </Field>
+    <Field Def="s32 behaviorJudgeId">
+      <DisplayName>行動判定ID</DisplayName>
+      <Description>攻撃パラメータ用のIDを算出する際に使用します。このIDはTimeActEditorで入力される行動判定IDと一致させます。実機上では直接使用しません。</Description>
+    </Field>
+    <Field Def="u8 ezStateBehaviorType_old = 1">
+      <DisplayName>IDルール用</DisplayName>
+      <Description>ID算出ルール用</Description>
+    </Field>
+    <Field Def="u8 refType">
+      <DisplayName>参照IDタイプ</DisplayName>
+      <Description>参照IDを間違わないように指定.</Description>
+    </Field>
+    <Field Def="dummy8 pad1[2]">
+      <DisplayName>パディング1</DisplayName>
+      <Description>パディング1.</Description>
+    </Field>
+    <Field Def="s32 refId = 200">
+      <DisplayName>参照ID</DisplayName>
+      <Description>攻撃力、飛び道具、特殊効果パラメータのID、refTypeによって使い分けられる。</Description>
+    </Field>
+    <Field Def="s32 sfxVariationId">
+      <DisplayName>SFX バリエーションID</DisplayName>
+      <Description>ＳＦＸのバリエーションを指定（TimeActEditorのＩＤと組み合わせて、ＳＦＸを特定するのに使用する）</Description>
+    </Field>
+    <Field Def="s32 stamina">
+      <DisplayName>消費スタミナ</DisplayName>
+      <Description>行動時の消費スタミナ量を設定.</Description>
+    </Field>
+    <Field Def="s32 consumeDurability">
+      <DisplayName>武器耐久度消費（飛び道具時のみ）</DisplayName>
+      <Description>行動時の消費武器耐久度を設定.</Description>
+    </Field>
+    <Field Def="u8 category = 11">
+      <DisplayName>カテゴリ</DisplayName>
+      <Description>スキルや、魔法、アイテムなどで、パラメータが変動する効果（エンチャントウェポンなど）があるので、│定した効果が、「武器攻撃のみをパワーアップする」といった効果に対応できるように行動ごとに設定するバリスタなど、設定の必要のないものは「なし」を設定する&#xD;&#xA;</Description>
+    </Field>
+    <Field Def="u8 heroPoint">
+      <DisplayName>消費人間性</DisplayName>
+      <Description>行動時の消費人間性量を設定</Description>
+    </Field>
     <Field Def="dummy8 pad2[2]" />
   </Fields>
 </PARAMDEF>

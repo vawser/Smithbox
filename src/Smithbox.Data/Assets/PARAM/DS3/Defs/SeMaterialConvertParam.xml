@@ -7,7 +7,13 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="u8 seMaterialId" />
-    <Field Def="dummy8 pad[3]" />
+    <Field Def="u8 seMaterialId">
+      <DisplayName>SE材質ID</DisplayName>
+      <Description>SFX材質ID（３桁）からSE材質ID（２桁）への変換</Description>
+    </Field>
+    <Field Def="dummy8 pad[3]">
+      <DisplayName>パディング</DisplayName>
+      <Description>パディング</Description>
+    </Field>
   </Fields>
 </PARAMDEF>

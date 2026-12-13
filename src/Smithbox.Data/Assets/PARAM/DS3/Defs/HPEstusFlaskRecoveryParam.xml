@@ -7,25 +7,85 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="u8 host" />
-    <Field Def="u8 invadeOrb_None" />
-    <Field Def="u8 invadeOrb_Umbasa" />
-    <Field Def="u8 invadeOrb_Berserker" />
-    <Field Def="u8 invadeOrb_Sinners" />
-    <Field Def="u8 invadeSign_None" />
-    <Field Def="u8 invadeSign_Umbasa" />
-    <Field Def="u8 invadeSign_Berserker" />
-    <Field Def="u8 invadeSign_Sinners" />
-    <Field Def="u8 invadeRing_Sinners" />
-    <Field Def="u8 invadeRing_Rosalia" />
-    <Field Def="u8 invadeRing_Forest" />
-    <Field Def="u8 coopSign_None" />
-    <Field Def="u8 coopSign_Umbasa" />
-    <Field Def="u8 coopSign_Berserker" />
-    <Field Def="u8 coopSign_Sinners" />
-    <Field Def="u8 coopRing_RedHunter" />
-    <Field Def="u8 invadeRing_Anor" />
-    <Field Def="u16 paramReplaceRate" />
-    <Field Def="s32 paramReplaceId" />
+    <Field Def="u8 host">
+      <DisplayName>ホスト</DisplayName>
+      <Description>ホストのエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeOrb_None">
+      <DisplayName>侵入経路_オーブ_なし</DisplayName>
+      <Description>侵入経路がオーブの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeOrb_Umbasa">
+      <DisplayName>侵入経路_オーブ_太陽</DisplayName>
+      <Description>侵入経路がオーブの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeOrb_Berserker">
+      <DisplayName>侵入経路_オーブ_バーサーカー</DisplayName>
+      <Description>侵入経路がオーブの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeOrb_Sinners">
+      <DisplayName>侵入経路_オーブ_罪人</DisplayName>
+      <Description>侵入経路がオーブの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeSign_None">
+      <DisplayName>侵入経路_サイン_なし</DisplayName>
+      <Description>侵入経路がサインの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeSign_Umbasa">
+      <DisplayName>侵入経路_サイン_太陽</DisplayName>
+      <Description>侵入経路がサインの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeSign_Berserker">
+      <DisplayName>侵入経路_サイン_バーサーカー</DisplayName>
+      <Description>侵入経路がサインの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeSign_Sinners">
+      <DisplayName>侵入経路_サイン_罪人</DisplayName>
+      <Description>侵入経路がサインの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeRing_Sinners">
+      <DisplayName>侵入経路_指輪_罪人</DisplayName>
+      <Description>侵入経路が指輪の勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeRing_Rosalia">
+      <DisplayName>侵入経路_指輪_ボス守(ロザリア)</DisplayName>
+      <Description>侵入経路が指輪の勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeRing_Forest">
+      <DisplayName>侵入経路_指輪_マップ守(森)</DisplayName>
+      <Description>侵入経路が指輪の勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 coopSign_None">
+      <DisplayName>協力経路_サイン_なし</DisplayName>
+      <Description>協力経路がサインの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 coopSign_Umbasa">
+      <DisplayName>協力経路_サイン_太陽</DisplayName>
+      <Description>協力経路がサインの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 coopSign_Berserker">
+      <DisplayName>協力経路_サイン_バーサーカー</DisplayName>
+      <Description>協力経路がサインの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 coopSign_Sinners">
+      <DisplayName>協力経路_サイン_罪人</DisplayName>
+      <Description>協力経路がサインの勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 coopRing_RedHunter">
+      <DisplayName>協力経路_指輪 _赤狩り</DisplayName>
+      <Description>協力経路が指輪の勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 invadeRing_Anor">
+      <DisplayName>侵入経路_指輪_マップ守(アノール)</DisplayName>
+      <Description>侵入経路が指輪の勢力のエスト回復数</Description>
+    </Field>
+    <Field Def="u16 paramReplaceRate">
+      <DisplayName>回復数パラメータ差し替え率</DisplayName>
+      <Description>回復数パラメータ差し替え率</Description>
+    </Field>
+    <Field Def="s32 paramReplaceId">
+      <DisplayName>回復数パラメータ差し替え先ID</DisplayName>
+      <Description>回復数パラメータ差し替え先ID</Description>
+    </Field>
   </Fields>
 </PARAMDEF>

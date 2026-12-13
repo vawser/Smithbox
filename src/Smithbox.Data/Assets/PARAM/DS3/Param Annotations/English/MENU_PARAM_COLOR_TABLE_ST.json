@@ -2,27 +2,27 @@
   "Param": "MENU_PARAM_COLOR_TABLE_ST",
   "Type": "MENU_PARAM_COLOR_TABLE_ST",
   "Name": "MENU_PARAM_COLOR_TABLE_ST",
-  "Description": null,
+  "Description": "Colour table used by the menus: each row is one RGBA colour entry.",
   "Fields": [
     {
       "Field": "color_R",
       "Name": "Color: R",
-      "Description": ""
+      "Description": "Red component of the colour (0-255)."
     },
     {
       "Field": "color_G",
       "Name": "Color: G",
-      "Description": ""
+      "Description": "Green component of the colour (0-255)."
     },
     {
       "Field": "color_B",
       "Name": "Color: B",
-      "Description": ""
+      "Description": "Blue component of the colour (0-255)."
     },
     {
       "Field": "color_A",
       "Name": "Color: Alpha",
-      "Description": ""
+      "Description": "Alpha (opacity) of the colour (0-255, 255: opaque)."
     }
   ]
 }

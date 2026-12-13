@@ -29,10 +29,25 @@
     <Field Def="u8 lightColorB" />
     <Field Def="dummy8 pad1[1]" />
     <Field Def="f32 alpha" />
-    <Field Def="f32 blendRate" />
-    <Field Def="u8 blendType" />
-    <Field Def="u8 isEdgeSubtract" />
-    <Field Def="u8 isFrontSubtract" />
-    <Field Def="u8 isNo2Pass" />
+    <Field Def="f32 blendRate">
+      <DisplayName>ブレンド率</DisplayName>
+      <Description>ブレンド率です。</Description>
+    </Field>
+    <Field Def="u8 blendType">
+      <DisplayName>α種類</DisplayName>
+      <Description>αブレンドの種類です。</Description>
+    </Field>
+    <Field Def="u8 isEdgeSubtract">
+      <DisplayName>エッジ色減算を行うか</DisplayName>
+      <Description>エッジ色減算を行うかです。</Description>
+    </Field>
+    <Field Def="u8 isFrontSubtract">
+      <DisplayName>正面色減算を行うか</DisplayName>
+      <Description>正面色減算を行うかです。</Description>
+    </Field>
+    <Field Def="u8 isNo2Pass">
+      <DisplayName>2passを行わない</DisplayName>
+      <Description>2passを行わないかです。</Description>
+    </Field>
   </Fields>
 </PARAMDEF>

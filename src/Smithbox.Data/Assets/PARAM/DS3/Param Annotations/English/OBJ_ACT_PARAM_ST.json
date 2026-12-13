@@ -47,7 +47,7 @@
     {
       "Field": "objDummyId",
       "Name": "Object Dummy Poly ID",
-      "Description": "Damipoli ID that is the action position of the object"
+      "Description": "Dummy poly on the object that marks the action position."
     },
     {
       "Field": "isEventKickSync",
@@ -87,7 +87,7 @@
     {
       "Field": "eventKickTiming",
       "Name": "Event Execution Timing",
-      "Description": "Event execution timing"
+      "Description": "When the action's event is triggered: before the animation plays (at the start of the action) or after it finishes."
     },
     {
       "Field": "pad2",
@@ -97,7 +97,7 @@
     {
       "Field": "actionButtonParamId",
       "Name": "Action Button Param ID",
-      "Description": "Action button parameter ID"
+      "Description": "ActionButtonParam row for the action prompt. -1: no prompt."
     },
     {
       "Field": "enableTreasureDelaySec",

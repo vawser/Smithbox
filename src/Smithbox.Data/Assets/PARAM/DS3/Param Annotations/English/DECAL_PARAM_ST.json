@@ -7,12 +7,12 @@
     {
       "Field": "textureId",
       "Name": "Texture ID",
-      "Description": "Texture ID"
+      "Description": "Default decal texture ID, used for every texture slot whose own ID is -1."
     },
     {
       "Field": "dmypolyId",
       "Name": "Dummy Poly ID",
-      "Description": "Damipoly ID of decal generation standard. If specified by TAE, it will be the value of TAE."
+      "Description": "Dummy poly the decal is projected from. When an animation (TAE) decal event gives its own dummy poly, that one is used instead. -1: none."
     },
     {
       "Field": "pitchAngle",
@@ -37,7 +37,7 @@
     {
       "Field": "nearSize",
       "Name": "Start Distance Size",
-      "Description": "Size at the start distance"
+      "Description": "Size of the decal at the start distance, in metres."
     },
     {
       "Field": "farSize",
@@ -62,7 +62,7 @@
     {
       "Field": "dmypolyCategory",
       "Name": "Dummy Poly Search Location",
-      "Description": "Damipoli Search Location 0 Body 1 Left Hand Weapon 2 Right Hand Weapon"
+      "Description": "Which model's dummy polys are searched for the Dummy Poly ID. 0: character body, 1: left-hand weapon, 2: right-hand weapon."
     },
     {
       "Field": "pad_05",
@@ -162,7 +162,7 @@
     {
       "Field": "pomHeightScale",
       "Name": "POM Height Scale",
-      "Description": "POM height scale"
+      "Description": "Height scale for parallax occlusion mapping (POM)."
     },
     {
       "Field": "pomSampleMin",
@@ -177,7 +177,7 @@
     {
       "Field": "blendMode",
       "Name": "Blend Mode",
-      "Description": "Blend mode"
+      "Description": "Blend mode passed to the decal renderer."
     },
     {
       "Field": "appearDirType",
@@ -192,7 +192,7 @@
     {
       "Field": "emissiveValueEnd",
       "Name": "Emissive Value End",
-      "Description": "Emissive end value"
+      "Description": "Emissive strength reached at the end of the emissive animation, after Emissive Update Time. It starts from Emissive Value Start."
     },
     {
       "Field": "emissiveTime",
@@ -202,7 +202,7 @@
     {
       "Field": "bIntpEnable",
       "Name": "Enable Interpolation",
-      "Description": "Do you generate the time when the bar is extended due to the decal generation of TAE?"
+      "Description": "For animation (TAE) decal events: keeps placing decals while the event lasts, filling the path the dummy poly moved along each frame with decals spaced by Interpolation Interval Distance. Without it, the event places one decal at its start only."
     },
     {
       "Field": "pad_01",
@@ -272,17 +272,17 @@
     {
       "Field": "diffuseColorR",
       "Name": "Diffuse Color R",
-      "Description": "Albedo color R"
+      "Description": "Red of the albedo colour, 0-255 (255 = full)."
     },
     {
       "Field": "diffuseColorG",
       "Name": "Diffuse Color G",
-      "Description": "Albedo color G"
+      "Description": "Green of the albedo colour, 0-255 (255 = full)."
     },
     {
       "Field": "diffuseColorB",
       "Name": "Diffuse Color B",
-      "Description": "Albedo color B"
+      "Description": "Blue of the albedo colour, 0-255 (255 = full)."
     },
     {
       "Field": "pad_03",
@@ -292,22 +292,22 @@
     {
       "Field": "reflecColorR",
       "Name": "Reflect Color R",
-      "Description": "Reflect color R"
+      "Description": "Red of the reflectance colour, 0-255 (255 = full)."
     },
     {
       "Field": "reflecColorG",
       "Name": "Reflect Color G",
-      "Description": "Reflect color G"
+      "Description": "Green of the reflectance colour, 0-255 (255 = full)."
     },
     {
       "Field": "reflecColorB",
       "Name": "Reflect Color B",
-      "Description": "Reflect color B"
+      "Description": "Blue of the reflectance colour, 0-255 (255 = full)."
     },
     {
       "Field": "bLifeEnable",
       "Name": "Life Enable",
-      "Description": "Is the life effective?"
+      "Description": "Set to ON to make the decal expire: after Decal Duration it fades out over Decal Fadeout Time and is removed. Without it the decal stays until thinned out or pushed out by the decal limit."
     },
     {
       "Field": "siniScale",

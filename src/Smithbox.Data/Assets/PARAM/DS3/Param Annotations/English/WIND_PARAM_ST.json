@@ -2,22 +2,22 @@
   "Param": "WIND_PARAM_ST",
   "Type": "WIND_PARAM_ST",
   "Name": "WIND_PARAM_ST",
-  "Description": null,
+  "Description": "Wind settings: a source capsule (dummy polys and radius) and the wind it applies to particle effects and to cloth, with direction ranges, cycle period, speed and maximum influence.",
   "Fields": [
     {
       "Field": "commonCapsuleBeginDmyId",
       "Name": "Common Capsule - Start Dummy Poly ID",
-      "Description": ""
+      "Description": "Dummy poly at the first end of the wind source capsule."
     },
     {
       "Field": "commonCapsuleEndDmyId",
       "Name": "Common Capsule - End Dummy Poly ID",
-      "Description": ""
+      "Description": "Dummy poly at the other end of the wind source capsule."
     },
     {
       "Field": "commonCapsuleRadius",
       "Name": "Common Capsule - Radius",
-      "Description": ""
+      "Description": "Radius of the wind source capsule, in metres."
     },
     {
       "Field": "pad1",
@@ -26,18 +26,18 @@
     },
     {
       "Field": "sfxWindEnable",
-      "Name": "Enable Windx VFX",
-      "Description": ""
+      "Name": "Enable Wind VFX",
+      "Description": "If ON, the wind affects particle effects."
     },
     {
       "Field": "sfxIgnorePlayerSfx",
       "Name": "Ignore Player VFX",
-      "Description": ""
+      "Description": "If ON, the wind ignores the player's particle effects."
     },
     {
       "Field": "sfxIsCollision",
       "Name": "Is Collision",
-      "Description": ""
+      "Description": "If ON, the particle effect wind uses collision."
     },
     {
       "Field": "pad2",
@@ -47,47 +47,47 @@
     {
       "Field": "SfxDirPitchMin",
       "Name": "VFX Direction - Pitch Min",
-      "Description": ""
+      "Description": "Minimum pitch of the wind direction for particle effects, in degrees."
     },
     {
       "Field": "SfxDirPitchMax",
       "Name": "VFX Direction - Pitch Max",
-      "Description": ""
+      "Description": "Maximum pitch of the wind direction for particle effects, in degrees."
     },
     {
       "Field": "SfxDirYawMin",
       "Name": "VFX Direction - Yaw Min",
-      "Description": ""
+      "Description": "Minimum yaw of the wind direction for particle effects, in degrees."
     },
     {
       "Field": "SfxDirYawMax",
       "Name": "VFX Direction - Yaw Max",
-      "Description": ""
+      "Description": "Maximum yaw of the wind direction for particle effects, in degrees."
     },
     {
       "Field": "SfxCycleMin",
       "Name": "VFX Direction - Cycle Min",
-      "Description": ""
+      "Description": "Minimum period of the wind cycle for particle effects."
     },
     {
       "Field": "SfxCycleMax",
       "Name": "VFX Direction - Cycle Max",
-      "Description": ""
+      "Description": "Maximum period of the wind cycle for particle effects."
     },
     {
       "Field": "SfxSpeedMin",
       "Name": "VFX Direction - Speed Min",
-      "Description": ""
+      "Description": "Minimum wind speed for particle effects."
     },
     {
       "Field": "SfxSpeedMax",
-      "Name": "VFX Direction - Speed Min",
-      "Description": ""
+      "Name": "VFX Direction - Speed Max",
+      "Description": "Maximum wind speed for particle effects."
     },
     {
       "Field": "SfxMaximumDrag",
       "Name": "VFX Direction - Max Drag",
-      "Description": ""
+      "Description": "Maximum influence of the wind on particle effects."
     },
     {
       "Field": "pad3",
@@ -97,12 +97,12 @@
     {
       "Field": "clothWindEnable",
       "Name": "Enable Wind Effect on Cloth",
-      "Description": ""
+      "Description": "If ON, the wind affects cloth."
     },
     {
       "Field": "clothVertexWind",
       "Name": "Enable Vertex Wind",
-      "Description": ""
+      "Description": "If ON, the cloth wind is applied per vertex."
     },
     {
       "Field": "pad4",
@@ -112,47 +112,47 @@
     {
       "Field": "clothDirPitchMin",
       "Name": "Cloth Direction - Pitch Min",
-      "Description": ""
+      "Description": "Minimum pitch of the wind direction for cloth, in degrees."
     },
     {
       "Field": "clothDirPitchMax",
       "Name": "Cloth Direction - Pitch Max",
-      "Description": ""
+      "Description": "Maximum pitch of the wind direction for cloth, in degrees."
     },
     {
       "Field": "clothDirYawMin",
       "Name": "Cloth Direction - Yaw Min",
-      "Description": ""
+      "Description": "Minimum yaw of the wind direction for cloth, in degrees."
     },
     {
       "Field": "clothDirYawMax",
       "Name": "Cloth Direction - Yaw Max",
-      "Description": ""
+      "Description": "Maximum yaw of the wind direction for cloth, in degrees."
     },
     {
       "Field": "clothCycleMin",
       "Name": "Cloth Direction - Cycle Min",
-      "Description": ""
+      "Description": "Minimum period of the wind cycle for cloth, in seconds."
     },
     {
       "Field": "clothCycleMax",
       "Name": "Cloth Direction - Cycle Max",
-      "Description": ""
+      "Description": "Maximum period of the wind cycle for cloth, in seconds."
     },
     {
       "Field": "clothSpeedMin",
       "Name": "Cloth Direction - Speed Min",
-      "Description": ""
+      "Description": "Minimum wind speed for cloth, in metres per second."
     },
     {
       "Field": "clothSpeedMax",
       "Name": "Cloth Direction - Speed Max",
-      "Description": ""
+      "Description": "Maximum wind speed for cloth, in metres per second."
     },
     {
       "Field": "clothMaximumDrag",
       "Name": "Cloth Direction - Maximum Drag",
-      "Description": ""
+      "Description": "Maximum influence of the wind on cloth."
     },
     {
       "Field": "pad5",

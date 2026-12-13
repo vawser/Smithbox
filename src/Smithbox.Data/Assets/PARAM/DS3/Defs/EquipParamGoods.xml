@@ -7,105 +7,348 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 refId_default = -1" />
-    <Field Def="s32 sfxVariationId = -1" />
-    <Field Def="f32 weight" />
-    <Field Def="s32 basicPrice" />
-    <Field Def="s32 sellValue = -1" />
-    <Field Def="s32 behaviorId" />
-    <Field Def="s32 replaceItemId = -1" />
-    <Field Def="s32 sortId = 80000" />
-    <Field Def="s32 appearanceReplaceItemId = -1" />
-    <Field Def="s32 yesNoDialogMessageId" />
-    <Field Def="s32 magicId" />
-    <Field Def="s16 iconId = 6" />
-    <Field Def="s16 modelId" />
-    <Field Def="s16 shopLv = -1" />
-    <Field Def="s16 compTrophySedId = -1" />
-    <Field Def="s16 trophySeqId = -1" />
-    <Field Def="s16 maxNum = 99" />
-    <Field Def="u8 consumeHeroPoint" />
-    <Field Def="u8 overDexterity = 50" />
-    <Field Def="u8 goodsType" />
-    <Field Def="u8 refCategory" />
-    <Field Def="u8 spEffectCategory" />
+    <Field Def="s32 refId_default = -1">
+      <DisplayName>呼び出しID0(デフォルト)</DisplayName>
+      <Description>アイテムから呼び出されるID0(デフォルト)</Description>
+    </Field>
+    <Field Def="s32 sfxVariationId = -1">
+      <DisplayName>SFXバリエーションID</DisplayName>
+      <Description>ＳＦＸのバリエーションを指定（TimeActEditorのＩＤと組み合わせて、ＳＦＸを特定するのに使用する）</Description>
+    </Field>
+    <Field Def="f32 weight">
+      <DisplayName>重量[kg]</DisplayName>
+      <Description>重量[kg]</Description>
+    </Field>
+    <Field Def="s32 basicPrice">
+      <DisplayName>基本価格</DisplayName>
+      <Description>基本価格</Description>
+    </Field>
+    <Field Def="s32 sellValue = -1">
+      <DisplayName>売却価格</DisplayName>
+      <Description>販売価格</Description>
+    </Field>
+    <Field Def="s32 behaviorId">
+      <DisplayName>行動ID</DisplayName>
+      <Description>道具を使ったときに発生する効果を設定します</Description>
+    </Field>
+    <Field Def="s32 replaceItemId = -1">
+      <DisplayName>補充差し替えアイテムID</DisplayName>
+      <Description>補充差し替えするときのアイテムID</Description>
+    </Field>
+    <Field Def="s32 sortId = 80000">
+      <DisplayName>ソートID</DisplayName>
+      <Description>ソートID(-1:集めない)</Description>
+    </Field>
+    <Field Def="s32 appearanceReplaceItemId = -1">
+      <DisplayName>表示差し替え先アイテムID</DisplayName>
+      <Description>条件付きで表示を別の道具IDに差し替える。ゲームデータ側の道具IDは変わらない</Description>
+    </Field>
+    <Field Def="s32 yesNoDialogMessageId">
+      <DisplayName>YES/NOメッセージID</DisplayName>
+      <Description>YesNoダイアログ表示時に使用するメッセージID</Description>
+    </Field>
+    <Field Def="s32 magicId">
+      <DisplayName>魔法ID</DisplayName>
+      <Description>巻物と紐づいた魔法ID</Description>
+    </Field>
+    <Field Def="s16 iconId = 6">
+      <DisplayName>アイコンID</DisplayName>
+      <Description>メニュー用アイコンID</Description>
+    </Field>
+    <Field Def="s16 modelId">
+      <DisplayName>モデルID</DisplayName>
+      <Description>モデルID</Description>
+    </Field>
+    <Field Def="s16 shopLv = -1">
+      <DisplayName>ショップレベル</DisplayName>
+      <Description>お店で販売できるレベル</Description>
+    </Field>
+    <Field Def="s16 compTrophySedId = -1">
+      <DisplayName>コンプトロフィーSEQ番号</DisplayName>
+      <Description>コンプリート系トロフィのSEQ番号</Description>
+    </Field>
+    <Field Def="s16 trophySeqId = -1">
+      <DisplayName>トロフィーSEQ番号</DisplayName>
+      <Description>トロフィーのSEQ番号</Description>
+    </Field>
+    <Field Def="s16 maxNum = 99">
+      <DisplayName>最大所持数</DisplayName>
+      <Description>最大所持数</Description>
+    </Field>
+    <Field Def="u8 consumeHeroPoint">
+      <DisplayName>消費人間性</DisplayName>
+      <Description>消費人間性</Description>
+    </Field>
+    <Field Def="u8 overDexterity = 50">
+      <DisplayName>技量オーバー開始値</DisplayName>
+      <Description>技量オーバー開始値</Description>
+    </Field>
+    <Field Def="u8 goodsType">
+      <DisplayName>道具のタイプ</DisplayName>
+      <Description>道具の種類</Description>
+    </Field>
+    <Field Def="u8 refCategory">
+      <DisplayName>IDカテゴリ</DisplayName>
+      <Description>↓のIDのカテゴリ[攻撃、飛び道具、特殊]</Description>
+    </Field>
+    <Field Def="u8 spEffectCategory">
+      <DisplayName>特殊効果カテゴリ</DisplayName>
+      <Description>スキルや、魔法、アイテムなどで、パラメータが変動する効果（エンチャントウェポンなど）があるので、│定した効果が、「武器攻撃のみをパワーアップする」といった効果に対応できるように行動ごとに設定するバリスタなど、設定の必要のないものは「なし」を設定する&#xD;&#xA;</Description>
+    </Field>
     <Field Def="u8 pad3" />
-    <Field Def="s8 goodsUseAnim" />
-    <Field Def="u8 opmeMenuType" />
-    <Field Def="u8 useLimitCategory" />
-    <Field Def="u8 replaceCategory" />
-    <Field Def="u8 vowType0:1 = 1" />
-    <Field Def="u8 vowType1:1 = 1" />
-    <Field Def="u8 vowType2:1 = 1" />
-    <Field Def="u8 vowType3:1 = 1" />
-    <Field Def="u8 vowType4:1 = 1" />
-    <Field Def="u8 vowType5:1 = 1" />
-    <Field Def="u8 vowType6:1 = 1" />
-    <Field Def="u8 vowType7:1 = 1" />
-    <Field Def="u8 vowType8:1 = 1" />
-    <Field Def="u8 vowType9:1 = 1" />
-    <Field Def="u8 vowType10:1 = 1" />
-    <Field Def="u8 vowType11:1 = 1" />
-    <Field Def="u8 vowType12:1 = 1" />
-    <Field Def="u8 vowType13:1 = 1" />
-    <Field Def="u8 vowType14:1 = 1" />
-    <Field Def="u8 vowType15:1 = 1" />
-    <Field Def="u8 enable_live:1 = 1" />
-    <Field Def="u8 enable_gray:1 = 1" />
-    <Field Def="u8 enable_white:1 = 1" />
-    <Field Def="u8 enable_black:1 = 1" />
-    <Field Def="u8 enable_multi:1 = 1" />
-    <Field Def="u8 disable_offline:1" />
-    <Field Def="u8 isEquip:1" />
-    <Field Def="u8 isConsume:1 = 1" />
-    <Field Def="u8 isAutoEquip:1" />
-    <Field Def="u8 isEstablishment:1" />
-    <Field Def="u8 isOnlyOne:1" />
-    <Field Def="u8 isDiscard:1 = 1" />
-    <Field Def="u8 isDeposit:1 = 1" />
-    <Field Def="u8 isDisableHand:1" />
-    <Field Def="u8 isRemoveItem_forGameClear:1" />
-    <Field Def="u8 isSuppleItem:1" />
-    <Field Def="u8 isFullSuppleItem:1" />
-    <Field Def="u8 isEnhance:1" />
-    <Field Def="u8 isFixItem:1" />
+    <Field Def="s8 goodsUseAnim">
+      <DisplayName>道具使用時アニメ</DisplayName>
+      <Description>道具を使ったときに再生するアニメを設定します</Description>
+    </Field>
+    <Field Def="u8 opmeMenuType">
+      <DisplayName>メニュー開くか</DisplayName>
+      <Description>アイテム使用時に開くメニュータイプ</Description>
+    </Field>
+    <Field Def="u8 useLimitCategory">
+      <DisplayName>特殊効果カテゴリによる使用制限</DisplayName>
+      <Description>かかっている特殊効果によって使用可能かを制御する為に指定</Description>
+    </Field>
+    <Field Def="u8 replaceCategory">
+      <DisplayName>差し替えカテゴリ</DisplayName>
+      <Description>呼び出しIDに加算しる条件カテゴリ</Description>
+    </Field>
+    <Field Def="u8 vowType0:1 = 1">
+      <DisplayName>誓約0</DisplayName>
+      <Description>誓約0で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType1:1 = 1">
+      <DisplayName>誓約1</DisplayName>
+      <Description>誓約1で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType2:1 = 1">
+      <DisplayName>誓約2</DisplayName>
+      <Description>誓約2で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType3:1 = 1">
+      <DisplayName>誓約3</DisplayName>
+      <Description>誓約3で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType4:1 = 1">
+      <DisplayName>誓約4</DisplayName>
+      <Description>誓約4で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType5:1 = 1">
+      <DisplayName>誓約5</DisplayName>
+      <Description>誓約5で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType6:1 = 1">
+      <DisplayName>誓約6</DisplayName>
+      <Description>誓約6で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType7:1 = 1">
+      <DisplayName>誓約7</DisplayName>
+      <Description>誓約7で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType8:1 = 1">
+      <DisplayName>誓約8</DisplayName>
+      <Description>誓約8で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType9:1 = 1">
+      <DisplayName>誓約9</DisplayName>
+      <Description>誓約9で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType10:1 = 1">
+      <DisplayName>誓約10</DisplayName>
+      <Description>誓約10で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType11:1 = 1">
+      <DisplayName>誓約11</DisplayName>
+      <Description>誓約11で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType12:1 = 1">
+      <DisplayName>誓約12</DisplayName>
+      <Description>誓約12で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType13:1 = 1">
+      <DisplayName>誓約13</DisplayName>
+      <Description>誓約13で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType14:1 = 1">
+      <DisplayName>誓約14</DisplayName>
+      <Description>誓約14で使用可能か</Description>
+    </Field>
+    <Field Def="u8 vowType15:1 = 1">
+      <DisplayName>誓約15</DisplayName>
+      <Description>誓約15で使用可能か</Description>
+    </Field>
+    <Field Def="u8 enable_live:1 = 1">
+      <DisplayName>生存使用可</DisplayName>
+      <Description>生存プレイヤー使用可能か</Description>
+    </Field>
+    <Field Def="u8 enable_gray:1 = 1">
+      <DisplayName>グレイ使用可</DisplayName>
+      <Description>グレイゴースト使用可能か</Description>
+    </Field>
+    <Field Def="u8 enable_white:1 = 1">
+      <DisplayName>白使用可</DisplayName>
+      <Description>ホワイトゴースト使用可能か</Description>
+    </Field>
+    <Field Def="u8 enable_black:1 = 1">
+      <DisplayName>黒使用可</DisplayName>
+      <Description>ブラックゴーストしよう可能か</Description>
+    </Field>
+    <Field Def="u8 enable_multi:1 = 1">
+      <DisplayName>マルチプレイ可</DisplayName>
+      <Description>マルチプレイ中に使用可能か？</Description>
+    </Field>
+    <Field Def="u8 disable_offline:1">
+      <DisplayName>オフラインで使用不可</DisplayName>
+      <Description>オフライン中に使用不可か？</Description>
+    </Field>
+    <Field Def="u8 isEquip:1">
+      <DisplayName>装備可能</DisplayName>
+      <Description>装備できるかどうか</Description>
+    </Field>
+    <Field Def="u8 isConsume:1 = 1">
+      <DisplayName>消耗品か</DisplayName>
+      <Description>使用時に消耗するか(所持数が減るか)</Description>
+    </Field>
+    <Field Def="u8 isAutoEquip:1">
+      <DisplayName>自動装備するか？</DisplayName>
+      <Description>拾った時に自動で装備するか？</Description>
+    </Field>
+    <Field Def="u8 isEstablishment:1">
+      <DisplayName>設置型アイテムか？</DisplayName>
+      <Description>設置型アイテムか？</Description>
+    </Field>
+    <Field Def="u8 isOnlyOne:1">
+      <DisplayName>1個しか持てないか</DisplayName>
+      <Description>1個しか持てないアイテムか</Description>
+    </Field>
+    <Field Def="u8 isDiscard:1 = 1">
+      <DisplayName>捨てれるか</DisplayName>
+      <Description>アイテムを捨てれるか？TRUE=捨てれる</Description>
+    </Field>
+    <Field Def="u8 isDeposit:1 = 1">
+      <DisplayName>預けれるか</DisplayName>
+      <Description>倉庫に預けれるか</Description>
+    </Field>
+    <Field Def="u8 isDisableHand:1">
+      <DisplayName>右素手に使えないか</DisplayName>
+      <Description>右手武器が素手の場合に使用不可か</Description>
+    </Field>
+    <Field Def="u8 isRemoveItem_forGameClear:1">
+      <DisplayName>周回時削除するか</DisplayName>
+      <Description>周回時削除するか</Description>
+    </Field>
+    <Field Def="u8 isSuppleItem:1">
+      <DisplayName>補充アイテムか</DisplayName>
+      <Description>補充可能アイテムを判別するのに使用します</Description>
+    </Field>
+    <Field Def="u8 isFullSuppleItem:1">
+      <DisplayName>補充済みアイテムか</DisplayName>
+      <Description>補充済みアイテムを判別するのに使用します</Description>
+    </Field>
+    <Field Def="u8 isEnhance:1">
+      <DisplayName>エンチャントするか？</DisplayName>
+      <Description>武器にエンチャントするか？</Description>
+    </Field>
+    <Field Def="u8 isFixItem:1">
+      <DisplayName>修理アイテムか</DisplayName>
+      <Description>修理するアイテムか？</Description>
+    </Field>
     <Field Def="u8 disableMutliDropShare:1" />
-    <Field Def="u8 disableUseAtColiseum:1" />
+    <Field Def="u8 disableUseAtColiseum:1">
+      <DisplayName>闘技場で使用禁止か</DisplayName>
+      <Description>闘技場で使用禁止か</Description>
+    </Field>
     <Field Def="u8 disableUseAtOutofColiseum:1" />
-    <Field Def="u8 isEnableFastUseItem:1" />
-    <Field Def="u8 isApplySpecialEffect:1" />
-    <Field Def="u8 syncNumVaryId:1" />
-    <Field Def="u8 isAshenEstusFlask:1" />
-    <Field Def="u8 unknown1:1" />
-    <Field Def="u8 unknown2:1" />
-    <Field Def="u8 unknown3:1" />
-    <Field Def="u8 unknown4:1" />
-    <Field Def="u8 unknown5:1" />
-    <Field Def="u8 unknown6:1" />
-    <Field Def="s32 refId_1" />
-    <Field Def="s32 refVirtualWepId = -1" />
-    <Field Def="s32 vagrantItemLotId = -1" />
-    <Field Def="s32 vagrantBonusEneDropItemLotId = -1" />
-    <Field Def="s32 vagrantItemEneDropItemLotId = -1" />
-    <Field Def="s32 castSfxId" />
-    <Field Def="s32 fireSfxId" />
-    <Field Def="s32 effectSfxId" />
+    <Field Def="u8 isEnableFastUseItem:1">
+      <DisplayName>早いキャンセル可能か</DisplayName>
+      <Description>早いキャンセル可能か</Description>
+    </Field>
+    <Field Def="u8 isApplySpecialEffect:1">
+      <DisplayName>特殊効果を反映するか</DisplayName>
+      <Description>（能力値補正など）特殊効果を反映するか</Description>
+    </Field>
+    <Field Def="u8 syncNumVaryId">
+      <DisplayName>個数増減を同期させるID</DisplayName>
+      <Description>アイテムの個数が変更された際に、同じIDを設定したアイテムも一緒に変更を行います。 0：同期しない</Description>
+      <SortID>3950</SortID>
+    </Field>
+    <Field Def="s32 refId_1">
+      <DisplayName>呼び出しID1</DisplayName>
+      <Description>アイテムから呼び出されるID1</Description>
+    </Field>
+    <Field Def="s32 refVirtualWepId = -1">
+      <DisplayName>参照仮想武器ID</DisplayName>
+      <Description>道具使用時に参照する武器ID</Description>
+    </Field>
+    <Field Def="s32 vagrantItemLotId = -1">
+      <DisplayName>ベイグラント時アイテム抽選ID</DisplayName>
+      <Description>-1：ベイグラントなし 0：抽選なし 1～：抽選あり</Description>
+    </Field>
+    <Field Def="s32 vagrantBonusEneDropItemLotId = -1">
+      <DisplayName>ベイグラントボーナス敵ドロップアイテム抽選ID</DisplayName>
+      <Description>-1：ドロップなし 0：抽選なし 1～：抽選あり</Description>
+    </Field>
+    <Field Def="s32 vagrantItemEneDropItemLotId = -1">
+      <DisplayName>ベイグラントアイテム敵ドロップアイテム抽選ID</DisplayName>
+      <Description>-1：ドロップなし 0：抽選なし 1～：抽選あり</Description>
+    </Field>
+    <Field Def="s32 castSfxId">
+      <DisplayName>手持ちSFXID</DisplayName>
+      <Description>アイテムを使用しようとし、効果が発動するまでのSFXID</Description>
+    </Field>
+    <Field Def="s32 fireSfxId">
+      <DisplayName>発動SFXID</DisplayName>
+      <Description>アイテムが発動したときのSFXID</Description>
+    </Field>
+    <Field Def="s32 effectSfxId">
+      <DisplayName>効果SFXID</DisplayName>
+      <Description>アイテムが発動後、効果中のSFXID</Description>
+    </Field>
     <Field Def="u8 enable_ActiveEmber:1 = 1" />
-    <Field Def="u8 isBonfireWarpItem:1" />
-    <Field Def="u8 enable_Ladder:1" />
-    <Field Def="u8 isUseMultiPlayPreparation:1 = 1" />
-    <Field Def="u8 canMultiUse:1" />
-    <Field Def="u8 isShieldEnchant:1" />
-    <Field Def="u8 isWarpProhibited:1" />
-    <Field Def="u8 isUseMultiPenaltyOnly:1" />
-    <Field Def="u8 suppleType" />
-    <Field Def="u8 autoReplenishType" />
+    <Field Def="u8 isBonfireWarpItem:1">
+      <DisplayName>篝火ワープアイテムか</DisplayName>
+      <Description>TRUEの時に状態変化タイプの「ワープ禁止」がかかっていればそのアイテムを使用不可にする機能を外す</Description>
+    </Field>
+    <Field Def="u8 enable_Ladder:1">
+      <DisplayName>はしご中使用可能か</DisplayName>
+      <Description>はしご中に使用可能なアイテムはここにチェックを入れます</Description>
+    </Field>
+    <Field Def="u8 isUseMultiPlayPreparation:1 = 1">
+      <DisplayName>マルチプレイ準備中可</DisplayName>
+      <Description>セッション確率～初期同期の間でアイテムを使用できるかどうか</Description>
+    </Field>
+    <Field Def="u8 canMultiUse:1">
+      <DisplayName>まとめて使えるか</DisplayName>
+      <Description>まとめて使えるか</Description>
+    </Field>
+    <Field Def="u8 isShieldEnchant:1">
+      <DisplayName>盾エンチャントか</DisplayName>
+      <Description>盾エンチャントか</Description>
+    </Field>
+    <Field Def="u8 isWarpProhibited:1">
+      <DisplayName>ワープ禁止対象か</DisplayName>
+      <Description>これがTRUEの時に、状態変化タイプの「ワープ禁止」がかかっていればそのアイテムを使用不可にする </Description>
+    </Field>
+    <Field Def="u8 isUseMultiPenaltyOnly:1">
+      <DisplayName>切断ペナルティが発生しているときのみ使用可能</DisplayName>
+      <Description>クライアント切断ペナルティが発生しているときのみ使用可能なアイテムかどうかを判断できるようにするためのフラグ</Description>
+    </Field>
+    <Field Def="u8 suppleType">
+      <DisplayName>補充タイプ</DisplayName>
+      <Description>補充アイテム/補充済みアイテムを補充する際の補充タイプ。</Description>
+    </Field>
+    <Field Def="u8 autoReplenishType">
+      <DisplayName>自動補充タイプ</DisplayName>
+      <Description>自動補充する/しないの可否およびデフォルト設定をコントロールします</Description>
+    </Field>
     <Field Def="u8 isDrop" />
     <Field Def="s16 maxRepNum = 1" />
     <Field Def="u8 invadeType" />
     <Field Def="dummy8 pad1[1]" />
-    <Field Def="s32 shopId = -1" />
-    <Field Def="s16 consumeMP" />
+    <Field Def="s32 saleValue = -1" />
+    <Field Def="s16 consumeMP">
+      <DisplayName>消費MP</DisplayName>
+      <Description>消費MP</Description>
+    </Field>
     <Field Def="s16 useLimitCategory2" />
     <Field Def="dummy8 pad2[8]" />
   </Fields>

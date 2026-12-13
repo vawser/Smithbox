@@ -1,0 +1,53 @@
+{
+  "Param": "GEMEFFECT_PARAM_ST",
+  "Type": "GEMEFFECT_PARAM_ST",
+  "Name": "GEMEFFECT_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "spEffectId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "categoryId",
+      "Name": "カテゴリID",
+      "Description": "カテゴリID"
+    },
+    {
+      "Field": "effectRank",
+      "Name": "効果ランク",
+      "Description": "効果ランク"
+    },
+    {
+      "Field": "rankMin",
+      "Name": "出現ランク_下限",
+      "Description": "出現ランク_下限(-1:下限なし)"
+    },
+    {
+      "Field": "rankMax",
+      "Name": "出現ランク_上限",
+      "Description": "出現ランク_上限(-1:上限なし)"
+    },
+    {
+      "Field": "disposalPrice",
+      "Name": "売却価格",
+      "Description": "売却価格"
+    },
+    {
+      "Field": "gemIconIdOffset",
+      "Name": "魔石アイコンIDオフセット",
+      "Description": "魔石アイコンIDオフセット"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId_forAtk",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

@@ -7,87 +7,323 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 textureId = -1" />
-    <Field Def="s32 dmypolyId = -1" />
-    <Field Def="f32 pitchAngle" />
-    <Field Def="f32 yawAngle" />
-    <Field Def="f32 nearDistance" />
-    <Field Def="f32 farDistance" />
-    <Field Def="f32 nearSize" />
-    <Field Def="f32 farSize" />
-    <Field Def="s32 maskSpeffectId = -1" />
-    <Field Def="u32 pad_10:4" />
-    <Field Def="u32 replaceTextureId_byMaterial:1" />
-    <Field Def="u32 dmypolyCategory:2" />
-    <Field Def="u32 pad_05:4" />
-    <Field Def="u32 useDeferredDecal:1 = 1" />
-    <Field Def="u32 usePaintDecal:1" />
-    <Field Def="u32 bloodTypeEnable:1" />
-    <Field Def="u32 bUseNormal:1" />
-    <Field Def="u32 pad_08:1" />
-    <Field Def="u32 pad_09:1" />
-    <Field Def="u32 usePom:1" />
-    <Field Def="u32 useEmissive:1" />
-    <Field Def="u32 putVertical:1" />
+    <Field Def="s32 textureId = -1">
+      <DisplayName>テクスチャID</DisplayName>
+      <Description>テクスチャID</Description>
+    </Field>
+    <Field Def="s32 dmypolyId = -1">
+      <DisplayName>ダミポリID</DisplayName>
+      <Description>デカール発生基準のダミポリID&#xD;&#xA;TAEで指定している場合はTAEの値になる</Description>
+    </Field>
+    <Field Def="f32 pitchAngle">
+      <DisplayName>基準角度オフセット_上下[deg]</DisplayName>
+      <Description>基準角度オフセット_上下[deg]</Description>
+    </Field>
+    <Field Def="f32 yawAngle">
+      <DisplayName>基準角度オフセット_左右[deg]</DisplayName>
+      <Description>基準角度オフセット_左右[deg]</Description>
+    </Field>
+    <Field Def="f32 nearDistance">
+      <DisplayName>貼り付け開始距離[m]</DisplayName>
+      <Description>貼り付け開始距離[m]</Description>
+    </Field>
+    <Field Def="f32 farDistance">
+      <DisplayName>貼り付け終了距離[m]</DisplayName>
+      <Description>貼り付け終了距離[m]</Description>
+    </Field>
+    <Field Def="f32 nearSize">
+      <DisplayName>開始距離での大きさ[m]</DisplayName>
+      <Description>開始距離での大きさ[m]</Description>
+    </Field>
+    <Field Def="f32 farSize">
+      <DisplayName>終了距離での大きさ[m]</DisplayName>
+      <Description>終了距離での大きさ[m]</Description>
+    </Field>
+    <Field Def="s32 maskSpeffectId = -1">
+      <DisplayName>監視特殊効果ID</DisplayName>
+      <Description>監視特殊効果ID</Description>
+    </Field>
+    <Field Def="u32 pad_10:4">
+      <DisplayName>パディング</DisplayName>
+      <Description>パディング</Description>
+    </Field>
+    <Field Def="u32 replaceTextureId_byMaterial:1">
+      <DisplayName>材質によるテクスチャ差し替え</DisplayName>
+      <Description>攻撃のヒットで発生させるときに1で防御材質によってテクスチャを変える&#xD;&#xA;新しいテクスチャID=血材質ID*10000000+元のテクスチャID</Description>
+    </Field>
+    <Field Def="u32 dmypolyCategory:2">
+      <DisplayName>ダミポリ検索場所</DisplayName>
+      <Description>ダミポリ検索場所&#xD;&#xA;0:本体&#xD;&#xA;1:左手武器&#xD;&#xA;2:右手武器</Description>
+    </Field>
+    <Field Def="u32 pad_05:4">
+      <DisplayName>パディング</DisplayName>
+      <Description>パディング</Description>
+    </Field>
+    <Field Def="u32 useDeferredDecal:1 = 1">
+      <DisplayName>デファード</DisplayName>
+      <Description>1でデファードデカールとして機能する</Description>
+    </Field>
+    <Field Def="u32 usePaintDecal:1">
+      <DisplayName>ペイント</DisplayName>
+      <Description>1でペイントデカールとして機能する</Description>
+    </Field>
+    <Field Def="u32 bloodTypeEnable:1">
+      <DisplayName>流血表現</DisplayName>
+      <Description>オプションの流血表現の影響を受けるか、マイルドでIDが+1000される、非表示だと貼り付けない</Description>
+    </Field>
+    <Field Def="u32 bUseNormal:1">
+      <DisplayName>ノーマル成分を使用するか</DisplayName>
+      <Description>ノーマル成分を使用するなら1（ノーマルとシャイニネスのテクスチャ統合対応）</Description>
+    </Field>
+    <Field Def="u32 pad_08:1">
+      <DisplayName>パディング</DisplayName>
+      <Description>パディング</Description>
+    </Field>
+    <Field Def="u32 pad_09:1">
+      <DisplayName>パディング</DisplayName>
+      <Description>パディング</Description>
+    </Field>
+    <Field Def="u32 usePom:1">
+      <DisplayName>POMを有効にするか</DisplayName>
+      <Description>POMを有効にするか</Description>
+    </Field>
+    <Field Def="u32 useEmissive:1">
+      <DisplayName>エミッシブを更新するか</DisplayName>
+      <Description>エミッシブを更新するか</Description>
+    </Field>
+    <Field Def="u32 putVertical:1">
+      <DisplayName>垂直に貼り付けるか</DisplayName>
+      <Description>垂直に貼り付けるか</Description>
+    </Field>
     <Field Def="u32 pad_13:12" />
-    <Field Def="s16 randomSizeMin = 80" />
-    <Field Def="s16 randomSizeMax = 160" />
-    <Field Def="f32 randomRollMin" />
-    <Field Def="f32 randomRollMax" />
-    <Field Def="f32 randomPitchMin" />
-    <Field Def="f32 randomPitchMax" />
-    <Field Def="f32 randomYawMin" />
-    <Field Def="f32 randomYawMax" />
+    <Field Def="s16 randomSizeMin = 80">
+      <DisplayName>ランダムスケール最小値[％]</DisplayName>
+      <Description>ランダムスケール最小値[％]</Description>
+    </Field>
+    <Field Def="s16 randomSizeMax = 160">
+      <DisplayName>ランダムスケール最大値[％]</DisplayName>
+      <Description>ランダムスケール最大値[％]</Description>
+    </Field>
+    <Field Def="f32 randomRollMin">
+      <DisplayName>ランダム角度_ひねり最小値[deg]</DisplayName>
+      <Description>ランダム角度_ひねり最小値[deg]</Description>
+    </Field>
+    <Field Def="f32 randomRollMax">
+      <DisplayName>ランダム角度_ひねり最大値[deg]</DisplayName>
+      <Description>ランダム角度_ひねり最大値[deg]</Description>
+    </Field>
+    <Field Def="f32 randomPitchMin">
+      <DisplayName>ランダム角度_上下最小値[deg]</DisplayName>
+      <Description>ランダム角度_上下最小値[deg]</Description>
+    </Field>
+    <Field Def="f32 randomPitchMax">
+      <DisplayName>ランダム角度_上下最大値[deg]</DisplayName>
+      <Description>ランダム角度_上下最大値[deg]</Description>
+    </Field>
+    <Field Def="f32 randomYawMin">
+      <DisplayName>ランダム角度_左右最小値[deg]</DisplayName>
+      <Description>ランダム角度_左右最小値[deg]</Description>
+    </Field>
+    <Field Def="f32 randomYawMax">
+      <DisplayName>ランダム角度_左右最大値[deg]</DisplayName>
+      <Description>ランダム角度_左右最大値[deg]</Description>
+    </Field>
     <Field Def="f32 pomHeightScale" />
-    <Field Def="u8 pomSampleMin = 8" />
-    <Field Def="u8 pomSampleMax = 64" />
-    <Field Def="s8 blendMode = 1" />
-    <Field Def="s8 appearDirType" />
-    <Field Def="f32 emissiveValueBegin = 1" />
-    <Field Def="f32 emissiveValueEnd = 1" />
-    <Field Def="f32 emissiveTime" />
-    <Field Def="u8 bIntpEnable" />
-    <Field Def="dummy8 pad_01[3]" />
-    <Field Def="f32 intpIntervalDist = 0.1" />
-    <Field Def="s32 beginIntpTextureId = -1" />
-    <Field Def="s32 endIntpTextureId = -1" />
-    <Field Def="s32 appearSfxId = -1" />
-    <Field Def="f32 appearSfxOffsetPos" />
-    <Field Def="s32 maskTextureId = -1" />
-    <Field Def="s32 diffuseTextureId = -1" />
-    <Field Def="s32 reflecTextureId = -1" />
-    <Field Def="f32 maskScale = 1" />
-    <Field Def="s32 normalTextureId = -1" />
-    <Field Def="s32 heightTextureId = -1" />
-    <Field Def="s32 emissiveTextureId = -1" />
-    <Field Def="u8 diffuseColorR = 255" />
-    <Field Def="u8 diffuseColorG = 255" />
-    <Field Def="u8 diffuseColorB = 255" />
-    <Field Def="dummy8 pad_03[1]" />
-    <Field Def="u8 reflecColorR = 255" />
-    <Field Def="u8 reflecColorG = 255" />
-    <Field Def="u8 reflecColorB = 255" />
-    <Field Def="u8 bLifeEnable" />
-    <Field Def="f32 siniScale" />
-    <Field Def="f32 lifeTimeSec" />
-    <Field Def="f32 fadeOutTimeSec" />
-    <Field Def="s16 priority = -1" />
-    <Field Def="u8 bDistThinOutEnable" />
-    <Field Def="u8 bAlignedTexRandomVariationEnable" />
-    <Field Def="f32 distThinOutCheckDist" />
-    <Field Def="f32 distThinOutCheckAngleDeg" />
-    <Field Def="u8 distThinOutMaxNum = 1" />
-    <Field Def="u8 distThinOutCheckNum = 1" />
-    <Field Def="s16 delayAppearFrame" />
-    <Field Def="u32 randVaria_Diffuse:4" />
-    <Field Def="u32 randVaria_Mask:4" />
-    <Field Def="u32 randVaria_Reflec:4" />
-    <Field Def="u32 pad_12:4" />
-    <Field Def="u32 randVaria_Normal:4" />
-    <Field Def="u32 randVaria_Height:4" />
-    <Field Def="u32 randVaria_Emissive:4" />
-    <Field Def="u32 pad_11:4" />
-    <Field Def="f32 fadeInTimeSec" />
+    <Field Def="u8 pomSampleMin = 8">
+      <DisplayName>POM最小サンプル数</DisplayName>
+      <Description>POM最小サンプル数</Description>
+    </Field>
+    <Field Def="u8 pomSampleMax = 64">
+      <DisplayName>POM最大サンプル数</DisplayName>
+      <Description>POM最大サンプル数</Description>
+    </Field>
+    <Field Def="s8 blendMode = 1">
+      <DisplayName>ブレンドモード</DisplayName>
+      <Description>ブレンドモード</Description>
+    </Field>
+    <Field Def="s8 appearDirType">
+      <DisplayName>デカールを飛ばす基準座標</DisplayName>
+      <Description>デカールを飛ばす方向を決定する基準座標</Description>
+    </Field>
+    <Field Def="f32 emissiveValueBegin = 1">
+      <DisplayName>エミッシブ 開始値</DisplayName>
+      <Description>エミッシブ 開始値</Description>
+    </Field>
+    <Field Def="f32 emissiveValueEnd = 1">
+      <DisplayName>エミッシブ 終了値</DisplayName>
+      <Description>エミッシブ 終了値</Description>
+    </Field>
+    <Field Def="f32 emissiveTime">
+      <DisplayName>エミッシブ 更新時間(秒)</DisplayName>
+      <Description>開始値～終了値の補間時間</Description>
+    </Field>
+    <Field Def="u8 bIntpEnable">
+      <DisplayName>補間するか？</DisplayName>
+      <Description>TAEのデカル発生でバーを伸ばしてる時間発生させるか？</Description>
+    </Field>
+    <Field Def="dummy8 pad_01[3]">
+      <DisplayName>パディング</DisplayName>
+      <Description>パディング</Description>
+    </Field>
+    <Field Def="f32 intpIntervalDist = 0.1">
+      <DisplayName>補間間隔[m]</DisplayName>
+      <Description>補間有効時にTAEのバーの間で発生したデカルを補間する距離</Description>
+    </Field>
+    <Field Def="s32 beginIntpTextureId = -1">
+      <DisplayName>補間開始時のテクスチャID</DisplayName>
+      <Description>補間開始時のテクスチャID（-1でテクスチャIDと同じ値を使う）</Description>
+    </Field>
+    <Field Def="s32 endIntpTextureId = -1">
+      <DisplayName>補間終了時のテクスチャID</DisplayName>
+      <Description>補間終了時のテクスチャテクスチャID（-1でテクスチャIDと同じ値を使う）</Description>
+    </Field>
+    <Field Def="s32 appearSfxId = -1">
+      <DisplayName>デカールが貼られた時に出すSFXID</DisplayName>
+      <Description>デカールが貼られた時に出すSFXID（-1で何も出さない）</Description>
+    </Field>
+    <Field Def="f32 appearSfxOffsetPos">
+      <DisplayName>SFXのオフセット位置</DisplayName>
+      <Description>SFX発生位置のオフセット距離</Description>
+    </Field>
+    <Field Def="s32 maskTextureId = -1">
+      <DisplayName>マスクテクスチャID</DisplayName>
+      <Description>マスクテクスチャID（-1でテクスチャIDを見る）</Description>
+    </Field>
+    <Field Def="s32 diffuseTextureId = -1">
+      <DisplayName>アルベドテクスチャID</DisplayName>
+      <Description>アルベドテクスチャID（-1でテクスチャIDを見る）</Description>
+    </Field>
+    <Field Def="s32 reflecTextureId = -1">
+      <DisplayName>リフレクテクスチャID</DisplayName>
+      <Description>リフレクタンステクスチャID（-1でテクスチャIDを見る）</Description>
+    </Field>
+    <Field Def="f32 maskScale = 1">
+      <DisplayName>マスクの強さ</DisplayName>
+      <Description>マスクの強さ（現状、デファードデカールでのみ有効）</Description>
+    </Field>
+    <Field Def="s32 normalTextureId = -1">
+      <DisplayName>ノーマルテクスチャID</DisplayName>
+      <Description>ノーマルテクスチャID（-1でテクスチャIDを見る）</Description>
+    </Field>
+    <Field Def="s32 heightTextureId = -1">
+      <DisplayName>ハイトテクスチャID</DisplayName>
+      <Description>ハイトテクスチャID（-1でテクスチャIDを見る）</Description>
+    </Field>
+    <Field Def="s32 emissiveTextureId = -1">
+      <DisplayName>エミッシブテクスチャID</DisplayName>
+      <Description>エミッシブテクスチャID（-1でテクスチャIDを見る）</Description>
+    </Field>
+    <Field Def="u8 diffuseColorR = 255">
+      <DisplayName>アルベドカラー：R</DisplayName>
+      <Description>アルベドの色：R</Description>
+    </Field>
+    <Field Def="u8 diffuseColorG = 255">
+      <DisplayName>アルベドカラー：G</DisplayName>
+      <Description>アルベドの色：G</Description>
+    </Field>
+    <Field Def="u8 diffuseColorB = 255">
+      <DisplayName>アルベドカラー：B</DisplayName>
+      <Description>アルベドの色：B</Description>
+    </Field>
+    <Field Def="dummy8 pad_03[1]">
+      <DisplayName>パディング</DisplayName>
+      <Description>パディング</Description>
+    </Field>
+    <Field Def="u8 reflecColorR = 255">
+      <DisplayName>リフレクカラー：R</DisplayName>
+      <Description>リフレクの色：R</Description>
+    </Field>
+    <Field Def="u8 reflecColorG = 255">
+      <DisplayName>リフレクカラー：G</DisplayName>
+      <Description>リフレクの色：G</Description>
+    </Field>
+    <Field Def="u8 reflecColorB = 255">
+      <DisplayName>リフレクカラー：B</DisplayName>
+      <Description>リフレクの色：B</Description>
+    </Field>
+    <Field Def="u8 bLifeEnable">
+      <DisplayName>寿命が有効か</DisplayName>
+      <Description>寿命が有効か</Description>
+    </Field>
+    <Field Def="f32 siniScale">
+      <DisplayName>シャイニネスの強さ</DisplayName>
+      <Description>シャイニネスの強さ</Description>
+    </Field>
+    <Field Def="f32 lifeTimeSec">
+      <DisplayName>寿命[秒]</DisplayName>
+      <Description>寿命[秒]（デカールが貼られてからの時間、フェードイン時間は関係ない）</Description>
+    </Field>
+    <Field Def="f32 fadeOutTimeSec">
+      <DisplayName>フェードアウト時間[秒]</DisplayName>
+      <Description>フェードアウト時間[秒]</Description>
+    </Field>
+    <Field Def="s16 priority = -1">
+      <DisplayName>優先度</DisplayName>
+      <Description>この値が大きいほど残りやすい（-1は消滅しない）</Description>
+    </Field>
+    <Field Def="u8 bDistThinOutEnable">
+      <DisplayName>近くにデカールがあれば間引くか</DisplayName>
+      <Description>近くにデカールがあれば間引くかどうか</Description>
+    </Field>
+    <Field Def="u8 bAlignedTexRandomVariationEnable">
+      <DisplayName>ランダムパターンを固定化する</DisplayName>
+      <Description>「はい」にすると、各バリエーション数が0以外のテクスチャについてランダムに決めた一つのバリエーション番号が適用されるようになります。0以外の各バリエーション数は同じ値に揃える必要があります。</Description>
+    </Field>
+    <Field Def="f32 distThinOutCheckDist">
+      <DisplayName>この距離以内なら間引き候補</DisplayName>
+      <Description>この距離以内にデカールがあれば間引き候補</Description>
+    </Field>
+    <Field Def="f32 distThinOutCheckAngleDeg">
+      <DisplayName>方向の差がこの角度[度]以内なら間引き候補</DisplayName>
+      <Description>デカールの方向の差がこの角度以内なら間引き候補</Description>
+    </Field>
+    <Field Def="u8 distThinOutMaxNum = 1">
+      <DisplayName>条件を満たした数がこの数以上なら間引く</DisplayName>
+      <Description>距離、角度がこの数以上なら間引く</Description>
+    </Field>
+    <Field Def="u8 distThinOutCheckNum = 1">
+      <DisplayName>直近何個まで間引きチェックするか</DisplayName>
+      <Description>間引き候補を直近何個まで調べるか</Description>
+    </Field>
+    <Field Def="s16 delayAppearFrame">
+      <DisplayName>発生するまでの遅延フレーム[フレーム（30FPS換算）]</DisplayName>
+      <Description>デカールを貼り付けようとしてからこのフレーム後に実際に貼り付けられる</Description>
+    </Field>
+    <Field Def="u32 randVaria_Diffuse:4">
+      <DisplayName>アルベド・バリエーション数</DisplayName>
+      <Description>アルベドテクスチャのランダムバリエーション数（0番目を含む、2でテクスチャ2枚分）</Description>
+    </Field>
+    <Field Def="u32 randVaria_Mask:4">
+      <DisplayName>マスク・バリエーション数</DisplayName>
+      <Description>マスクテクスチャのランダムバリエーション数（0番目を含む、2でテクスチャ2枚分）</Description>
+    </Field>
+    <Field Def="u32 randVaria_Reflec:4">
+      <DisplayName>リフレク・バリエーション数</DisplayName>
+      <Description>リフレクテクスチャのランダムバリエーション数（0番目を含む、2でテクスチャ2枚分）</Description>
+    </Field>
+    <Field Def="u32 pad_12:4">
+      <DisplayName>パディング</DisplayName>
+    </Field>
+    <Field Def="u32 randVaria_Normal:4">
+      <DisplayName>ノーマル・バリエーション数</DisplayName>
+      <Description>ノーマルテクスチャのランダムバリエーション数（0番目を含む、2でテクスチャ2枚分）</Description>
+    </Field>
+    <Field Def="u32 randVaria_Height:4">
+      <DisplayName>ハイト・バリエーション数</DisplayName>
+      <Description>ハイトテクスチャのランダムバリエーション数（0番目を含む、2でテクスチャ2枚分）</Description>
+    </Field>
+    <Field Def="u32 randVaria_Emissive:4">
+      <DisplayName>エミッシブ・バリエーション数</DisplayName>
+      <Description>エミッシブテクスチャのランダムバリエーション数（0番目を含む、2でテクスチャ2枚分）</Description>
+    </Field>
+    <Field Def="u32 pad_11:4">
+      <DisplayName>パディング</DisplayName>
+      <Description>パディング</Description>
+    </Field>
+    <Field Def="f32 fadeInTimeSec">
+      <DisplayName>フェードイン時間[秒]</DisplayName>
+      <Description>フェードイン時間[秒]</Description>
+    </Field>
     <Field Def="dummy8 pad1[8]" />
   </Fields>
 </PARAMDEF>

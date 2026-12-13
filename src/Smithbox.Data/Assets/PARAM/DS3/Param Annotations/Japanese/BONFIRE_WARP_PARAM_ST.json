@@ -1,0 +1,63 @@
+{
+  "Param": "BONFIRE_WARP_PARAM_ST",
+  "Type": "BONFIRE_WARP_PARAM_ST",
+  "Name": "BONFIRE_WARP_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "eventflagId",
+      "Name": "イベントフラグID",
+      "Description": "解除条件イベントフラグID"
+    },
+    {
+      "Field": "bonfireEntityId",
+      "Name": "篝火エンティティID",
+      "Description": "篝火エンティティID"
+    },
+    {
+      "Field": "BonfireNameId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "DescriptionTextId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "PictureId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ListId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "IsDisableQuickwarp",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "CeremonyId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "onlineAreaId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "onlineAreaId2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

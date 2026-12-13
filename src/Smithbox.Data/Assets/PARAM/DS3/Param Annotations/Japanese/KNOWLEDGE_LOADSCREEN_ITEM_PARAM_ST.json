@@ -1,0 +1,23 @@
+{
+  "Param": "KNOWLEDGE_LOADSCREEN_ITEM_PARAM_ST",
+  "Type": "KNOWLEDGE_LOADSCREEN_ITEM_PARAM_ST",
+  "Name": "KNOWLEDGE_LOADSCREEN_ITEM_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "LoadscreenCategoryId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "KnowledgeId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

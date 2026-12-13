@@ -1,0 +1,118 @@
+{
+  "Param": "GEM_CATEGORY_PARAM_ST",
+  "Type": "GEM_CATEGORY_PARAM_ST",
+  "Name": "GEM_CATEGORY_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "SortNo",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "manifestRate",
+      "Name": "カテゴリ別出現率",
+      "Description": "カテゴリ別出現率"
+    },
+    {
+      "Field": "directionalId",
+      "Name": "方向性ID",
+      "Description": "方向性ID"
+    },
+    {
+      "Field": "cateGroupId",
+      "Name": "カテゴリグループID",
+      "Description": "カテゴリグループID"
+    },
+    {
+      "Field": "excludeGroupId",
+      "Name": "排他グループID",
+      "Description": "排他グループID"
+    },
+    {
+      "Field": "isNegative",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "enableSlotTypeA",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "enableSlotTypeB",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "enableSlotTypeC",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "enableSlotTypeD",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "enableSlotTypeE",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "enableSlotTypeF",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "holygrailTypeGroup",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "affinityCateId_0",
+      "Name": "０：相性カテゴリID",
+      "Description": "０：相性カテゴリID(-1:無視)"
+    },
+    {
+      "Field": "affinityModifyRate_0",
+      "Name": "０：相性補正倍率",
+      "Description": "０：相性補正倍率"
+    },
+    {
+      "Field": "affinityCateId_1",
+      "Name": "１：相性カテゴリID",
+      "Description": "１：相性カテゴリID(-1:無視)"
+    },
+    {
+      "Field": "affinityModifyRate_1",
+      "Name": "１：相性補正倍率",
+      "Description": "１：相性補正倍率"
+    },
+    {
+      "Field": "affinityCateId_2",
+      "Name": "２：相性カテゴリID",
+      "Description": "２：相性カテゴリID(-1:無視)"
+    },
+    {
+      "Field": "affinityModifyRate_2",
+      "Name": "２：相性補正倍率",
+      "Description": "２：相性補正倍率"
+    },
+    {
+      "Field": "affinityCateId_3",
+      "Name": "３：相性カテゴリID",
+      "Description": "３：相性カテゴリID(-1:無視)"
+    },
+    {
+      "Field": "affinityModifyRate_3",
+      "Name": "３：相性補正倍率",
+      "Description": "３：相性補正倍率"
+    }
+  ]
+}

@@ -2,27 +2,27 @@
   "Param": "WHITE_SIGN_COOL_TIME_PARAM_ST",
   "Type": "WHITE_SIGN_COOL_TIME_PARAM_ST",
   "Name": "WHITE_SIGN_COOL_TIME_PARAM_ST",
-  "Description": null,
+  "Description": "Cooldowns on summoning a new co-op phantom after one leaves the host's world. The row is the running count of such departures.",
   "Fields": [
     {
       "Field": "timeLimit0",
       "Name": "Time Limit - Sign Summon",
-      "Description": ""
+      "Description": "In seconds. When a co-op phantom summoned from a sign leaves the host's world, a cooldown of this length starts before the host can summon another in its place."
     },
     {
       "Field": "timeLimit1",
       "Name": "Time Limit - Sign Summon with Dried Finger",
-      "Description": ""
+      "Description": "In seconds. As Time Limit - Sign Summon, used while the host has the Dried Finger active."
     },
     {
       "Field": "timeLimit2",
       "Name": "Time Limit - Blue Spirit",
-      "Description": ""
+      "Description": "In seconds. As Time Limit - Sign Summon, for the blue spirit case (spirits summoned to hunt invaders)."
     },
     {
       "Field": "timeLimit3",
       "Name": "Time Limit - Blue Spirit with Dried Finger",
-      "Description": ""
+      "Description": "In seconds. As Time Limit - Blue Spirit, used while the host has the Dried Finger active."
     }
   ]
 }

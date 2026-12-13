@@ -1,0 +1,28 @@
+{
+  "Param": "WHITE_SIGN_COOL_TIME_PARAM_ST",
+  "Type": "WHITE_SIGN_COOL_TIME_PARAM_ST",
+  "Name": "WHITE_SIGN_COOL_TIME_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "timeLimit0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "timeLimit1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "timeLimit2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "timeLimit3",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

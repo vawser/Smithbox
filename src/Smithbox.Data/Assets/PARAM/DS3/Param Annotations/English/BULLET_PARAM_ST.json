@@ -262,7 +262,7 @@
     {
       "Field": "Material_Size",
       "Name": "Material Size",
-      "Description": "'Size' of attack."
+      "Description": "Attack size used to pick the hit particle effect and sound. Reserved; default 0."
     },
     {
       "Field": "launchConditionType",
@@ -287,7 +287,7 @@
     {
       "Field": "IsEndlessHit",
       "Name": "Is Continuous Hit",
-      "Description": "Do you keep hitting?"
+      "Description": "If ON, the bullet keeps hitting continuously instead of hitting once."
     },
     {
       "Field": "IsPenetrateMap",
@@ -307,17 +307,17 @@
     {
       "Field": "IsUseMultiDmyPolyIfPlace",
       "Name": "Use Multiple Dummy Polys for Placement",
-      "Description": "Do you use the same Damipoly ID more than once when placing bullets?"
+      "Description": "If ON, a dummy poly ID that appears several times on the model is used more than once when placing bullets."
     },
     {
       "Field": "attachEffectType0",
-      "Name": "Force Erase Bullet A if Hit by Other Bullet",
-      "Description": "Does it hit other bullets forced erasure A?"
+      "Name": "Force Erased by Other Bullet: A",
+      "Description": "Forced-erasure flag A: if ON, the bullet can be force-erased when another bullet hits it."
     },
     {
       "Field": "attachEffectType1",
-      "Name": "Force Erase Bullet B if Hit by Other Bullet",
-      "Description": "Does it hit the other bullet forced erasure B?"
+      "Name": "Force Erased by Other Bullet: B",
+      "Description": "Forced-erasure flag B: if ON, the bullet can be force-erased when another bullet hits it."
     },
     {
       "Field": "IsHitForceMagic",
@@ -332,7 +332,7 @@
     {
       "Field": "IsIgnoreMoveStateIfHitWater",
       "Name": "Is Move State Ignored On Water Hit",
-      "Description": "Should I ignore the effect if it hits the surface of the water?"
+      "Description": "If ON, hitting a water surface does not change the bullet's movement state."
     },
     {
       "Field": "IsHitDarkForceMagic",
@@ -357,7 +357,7 @@
     {
       "Field": "isSyncBulletCulcDumypolyPos",
       "Name": "Is Emitter Source Synced with Bullet",
-      "Description": "In the case of a synchronously generated bullet, the emitter attitude at the time of synchronization is used without recalculating the attitude due to the Damipoli position when the bullet is generated."
+      "Description": "For bullets created through network sync: sets whether the placement is recalculated from the dummy poly position when the bullet is created, or the emitter placement at the time of sync is used."
     },
     {
       "Field": "isOwnerOverrideInitAngle",
@@ -372,7 +372,7 @@
     {
       "Field": "darkDamageDamp",
       "Name": "Damage Falloff: Dark Damage",
-      "Description": ""
+      "Description": "Past the Attenuation Range, Dark damage drops by this many percent per second."
     },
     {
       "Field": "bulletSfxDeleteType_byHit",
@@ -405,11 +405,6 @@
       "Description": "Bullet ID used when making bullets at regular intervals"
     },
     {
-      "Field": "LaunchType",
-      "Name": "Launch Type",
-      "Description": ""
-    },
-    {
       "Field": "intervalCreateTimeMin",
       "Name": "Bullet Emitter: Minimum Shoot Interval",
       "Description": "Minimum interval for making bullets at regular intervals (0 to n)"
@@ -430,9 +425,9 @@
       "Description": "Waiting time to start making bullets at regular intervals"
     },
     {
-      "Field": "LaunchType",
-      "Name": "",
-      "Description": ""
+      "Field": "sfxPostureType",
+      "Name": "SFX Orientation Type",
+      "Description": "Initial orientation of SFX and child bullets created from this bullet. 0: same as the parent. 1: upright, along the global Y axis (tornadoes, spin-slash and held-blade hits). 2: from the impact (Black Serpent's flames)."
     },
     {
       "Field": "createLimitGroupId",
@@ -440,9 +435,9 @@
       "Description": "If it is 0, it is unused. If the upper limit is reached when creating a bullet set in the same group Id, that bullet will not be created. (Bullets created synchronously on the network will be released regardless)"
     },
     {
-      "Field": "CounterHitType",
-      "Name": "Counter Hit Type",
-      "Description": ""
+      "Field": "guardRangeType",
+      "Name": "Guard Check Position",
+      "Description": "Position a guard is checked against when this bullet is blocked. 0: the bullet's position. 1: the shooter's position, following parent bullets back to the character."
     },
     {
       "Field": "isInheritSpeedToChild",
@@ -462,17 +457,17 @@
     {
       "Field": "isHitFlare",
       "Name": "Is Hit Flare",
-      "Description": "Do you hit flare magic?"
+      "Description": "If ON, the bullet can be hit by flare magic."
     },
     {
       "Field": "isUseBulletWallFilter",
       "Name": "Is Bullet Wall Filter Used",
-      "Description": "Do you use primitive magic Atari? It will change to a filter that corresponds to the Atari dedicated to primitive magic."
+      "Description": "If ON, the bullet's map checks use a collision filter that also hits collision meant only for primitive magic."
     },
     {
       "Field": "IsSpCorrection2",
       "Name": "Is Special Correction [2]",
-      "Description": ""
+      "Description": "Probably Sekiro's 'Use Parent Bullet Direction for Limit Angle' (same bit): the lock-on limit angle is measured from the parent bullet's direction. Not confirmed for Dark Souls III. Retail: on for 119 bullets."
     },
     {
       "Field": "isNonDependenceMagicForFunnleNum",
@@ -482,7 +477,7 @@
     {
       "Field": "isAiInterruptShootNoDamageBullet",
       "Name": "Is AI Interrupted by Bullet",
-      "Description": "Does it react to AI bullets (even with 0 attack power)?"
+      "Description": "If ON, enemy AI reacts to this bullet even when its attack power is 0."
     },
     {
       "Field": "randomCreateRadius",
@@ -512,7 +507,7 @@
     {
       "Field": "lockShootCorrectionAng",
       "Name": "Lock Direction Limit Correction",
-      "Description": ""
+      "Description": "Turns the launch direction of a bullet spawned by its parent bullet (Emitter Source Type 5) by this angle. 0: no correction. Retail: 0.4-3 on Judicator Greatsword child bullets."
     },
     {
       "Field": "pad2",

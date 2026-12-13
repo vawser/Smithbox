@@ -7,12 +7,12 @@
     {
       "Field": "sfxId_0",
       "Name": "SFX ID [0]",
-      "Description": "0 SfxID"
+      "Description": "Particle ID of effect slot 0."
     },
     {
       "Field": "dmypolyId_0",
       "Name": "SFX Dummy Poly ID [0]",
-      "Description": "0 Damipoli ID"
+      "Description": "Dummy poly that effect slot 0 is played at."
     },
     {
       "Field": "reserve_0",
@@ -22,12 +22,12 @@
     {
       "Field": "sfxId_1",
       "Name": "SFX ID [1]",
-      "Description": "1 SfxID"
+      "Description": "Particle ID of effect slot 1."
     },
     {
       "Field": "dmypolyId_1",
       "Name": "SFX Dummy Poly ID [1]",
-      "Description": "1 Damipoli ID"
+      "Description": "Dummy poly that effect slot 1 is played at."
     },
     {
       "Field": "reserve_1",
@@ -37,12 +37,12 @@
     {
       "Field": "sfxId_2",
       "Name": "SFX ID [2]",
-      "Description": "2 SfxID"
+      "Description": "Particle ID of effect slot 2."
     },
     {
       "Field": "dmypolyId_2",
       "Name": "SFX Dummy Poly ID [2]",
-      "Description": "2 Damipoli ID"
+      "Description": "Dummy poly that effect slot 2 is played at."
     },
     {
       "Field": "reserve_2",
@@ -52,12 +52,12 @@
     {
       "Field": "sfxId_3",
       "Name": "SFX ID [3]",
-      "Description": "3 SfxID"
+      "Description": "Particle ID of effect slot 3."
     },
     {
       "Field": "dmypolyId_3",
       "Name": "SFX Dummy Poly ID [3]",
-      "Description": "3 Damipoli ID"
+      "Description": "Dummy poly that effect slot 3 is played at."
     },
     {
       "Field": "reserve_3",
@@ -67,12 +67,12 @@
     {
       "Field": "sfxId_4",
       "Name": "SFX ID [4]",
-      "Description": "4 SfxID"
+      "Description": "Particle ID of effect slot 4."
     },
     {
       "Field": "dmypolyId_4",
       "Name": "SFX Dummy Poly ID [4]",
-      "Description": "4 Damipoli ID"
+      "Description": "Dummy poly that effect slot 4 is played at."
     },
     {
       "Field": "reserve_4",
@@ -82,12 +82,12 @@
     {
       "Field": "sfxId_5",
       "Name": "SFX ID [5]",
-      "Description": "5 SfxID"
+      "Description": "Particle ID of effect slot 5."
     },
     {
       "Field": "dmypolyId_5",
       "Name": "SFX Dummy Poly ID [5]",
-      "Description": "5 Damipoli ID"
+      "Description": "Dummy poly that effect slot 5 is played at."
     },
     {
       "Field": "reserve_5",
@@ -97,12 +97,12 @@
     {
       "Field": "sfxId_6",
       "Name": "SFX ID [6]",
-      "Description": "6 SfxID"
+      "Description": "Particle ID of effect slot 6."
     },
     {
       "Field": "dmypolyId_6",
       "Name": "SFX Dummy Poly ID [6]",
-      "Description": "6 Damipoli ID"
+      "Description": "Dummy poly that effect slot 6 is played at."
     },
     {
       "Field": "reserve_6",
@@ -112,12 +112,12 @@
     {
       "Field": "sfxId_7",
       "Name": "SFX ID [7]",
-      "Description": "7 SfxID"
+      "Description": "Particle ID of effect slot 7."
     },
     {
       "Field": "dmypolyId_7",
       "Name": "SFX Dummy Poly ID [7]",
-      "Description": "7 Damipoli ID"
+      "Description": "Dummy poly that effect slot 7 is played at."
     },
     {
       "Field": "reserve_7",

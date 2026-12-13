@@ -7,82 +7,82 @@
     {
       "Field": "soulMultiplierRate0",
       "Name": "Soul Modifier - Host",
-      "Description": ""
+      "Description": "Multiplier for the souls given when the defeated player is the host. The row is likely picked by the type of the player receiving the souls."
     },
     {
       "Field": "soulMultiplierRate1",
       "Name": "Soul Modifier - Phantom",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is a co-op phantom."
     },
     {
       "Field": "soulMultiplierRate2",
       "Name": "Soul Modifier - Phantom (Warrior of Sunlight)",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is a Warriors of Sunlight co-op phantom."
     },
     {
       "Field": "soulMultiplierRate3",
       "Name": "Soul Modifier - Phantom (Mound-makers)",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is a Mound-makers co-op phantom."
     },
     {
       "Field": "soulMultiplierRate4",
       "Name": "Soul Modifier - Red Sign",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is a red phantom summoned from a red sign."
     },
     {
       "Field": "soulMultiplierRate5",
       "Name": "Soul Modifier - Red Sign (Warrior of Sunlight)",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is a red phantom of the Warriors of Sunlight."
     },
     {
       "Field": "soulMultiplierRate6",
       "Name": "Soul Modifier - Red Sign (Mound-makers)",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is a red phantom of the Mound-makers."
     },
     {
       "Field": "soulMultiplierRate7",
       "Name": "Soul Modifier - Invader",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is an invader."
     },
     {
       "Field": "soulMultiplierRate8",
       "Name": "Soul Modifier - Invader (Warrior of Sunlight)",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is an invader of the Warriors of Sunlight."
     },
     {
       "Field": "soulMultiplierRate9",
       "Name": "Soul Modifier - Invader (Mound-makers)",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is an invader of the Mound-makers."
     },
     {
       "Field": "soulMultiplierRate10",
       "Name": "Soul Modifier - Blue Spirit 1",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is a blue spirit summoned to hunt invaders (first type)."
     },
     {
       "Field": "soulMultiplierRate11",
       "Name": "Soul Modifier - Blue Spirit 2",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is a blue spirit summoned to hunt invaders (second type)."
     },
     {
       "Field": "soulMultiplierRate12",
       "Name": "Soul Modifier - Watchdogs of Farron",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is a Watchdogs of Farron spirit."
     },
     {
       "Field": "soulMultiplierRate13",
       "Name": "Soul Modifier - Aldrich Faithful",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is an Aldrich Faithful spirit."
     },
     {
       "Field": "soulMultiplierRate14",
       "Name": "Soul Modifier - Arena",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is an Arena opponent."
     },
     {
       "Field": "soulMultiplierRate15",
       "Name": "Soul Modifier - Spears of the Church",
-      "Description": ""
+      "Description": "As Soul Modifier - Host, used when the defeated player is a Spears of the Church player."
     },
     {
       "Field": "pad1",

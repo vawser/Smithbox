@@ -7,7 +7,7 @@
     {
       "Field": "isUseOption",
       "Name": "Affected by Production Camera Toggle",
-      "Description": "Is it affected by the production camera ON / OFF option?"
+      "Description": "If enabled, this camera effect is skipped when the player turns the matching camera option off in the game settings. If disabled, the effect always plays."
     },
     {
       "Field": "pad1",

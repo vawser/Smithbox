@@ -2,7 +2,7 @@
   "Param": "SE_MATERIAL_CONVERT_PARAM_ST",
   "Type": "SE_MATERIAL_CONVERT_PARAM_ST",
   "Name": "SE_MATERIAL_CONVERT_PARAM_ST",
-  "Description": null,
+  "Description": "Converts a material ID (the row ID) into the sound material used by material-dependent sounds: SE Material ID is the two-digit sound material that goes into the sound ID.",
   "Fields": [
     {
       "Field": "seMaterialId",

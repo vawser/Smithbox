@@ -1,0 +1,33 @@
+{
+  "Param": "LOD_BANK_DRAWPARAM",
+  "Type": "LOD_BANK_DRAWPARAM",
+  "Name": "LOD_BANK_DRAWPARAM",
+  "Description": "Level-of-detail switch distances from the older draw-param system (the default_drawparam file). Separate from LodParam in the regulation.",
+  "Fields": [
+    {
+      "Field": "lv01_BorderDist",
+      "Name": "Border Distance: 0 -> 1",
+      "Description": "The boundary distance between LOD level 0 to level 1. In metres."
+    },
+    {
+      "Field": "lv01_PlayDist",
+      "Name": "Play Distance: 0 -> 1",
+      "Description": "The play distance (at the centre of the boundary) between LOD level 0 to level 1. In metres."
+    },
+    {
+      "Field": "lv12_BorderDist",
+      "Name": "Border Distance: 1 -> 2",
+      "Description": "The boundary distance between LOD level 1 to level 2. In metres."
+    },
+    {
+      "Field": "lv12_PlayDist",
+      "Name": "Play Distance: 1 -> 2",
+      "Description": "The play distance (at the centre of the boundary) between LOD level 1 to level 2. In metres."
+    },
+    {
+      "Field": "textureLod",
+      "Name": "Texture LOD",
+      "Description": "Texture level-of-detail setting for this row. Likely an on/off switch: retail rows use only 0 and 1."
+    }
+  ]
+}

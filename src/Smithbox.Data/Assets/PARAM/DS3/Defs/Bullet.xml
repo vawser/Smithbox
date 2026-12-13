@@ -11,57 +11,189 @@
     <Field Def="s32 sfxIdBullet = -1" />
     <Field Def="s32 sfxIdHit = -1" />
     <Field Def="s32 sfxIdFlick = -1" />
-    <Field Def="f32 life" />
-    <Field Def="f32 dist" />
-    <Field Def="f32 shootInterval" />
-    <Field Def="f32 gravityInRange" />
-    <Field Def="f32 gravityOutRange" />
+    <Field Def="f32 life">
+      <DisplayName>寿命[s]</DisplayName>
+      <Description>飛び道具が存在し続けられる時間（-1なら無限）.</Description>
+    </Field>
+    <Field Def="f32 dist">
+      <DisplayName>射程距離[m]</DisplayName>
+      <Description>減衰が開始される距離（実際の飛距離ではない）.</Description>
+    </Field>
+    <Field Def="f32 shootInterval">
+      <DisplayName>発射間隔[s]</DisplayName>
+      <Description>飛び道具を何秒間隔で発射するかを指定.</Description>
+    </Field>
+    <Field Def="f32 gravityInRange">
+      <DisplayName>射程距離内重力[m/s^2]</DisplayName>
+      <Description>射程距離内での下向きにかかる重力.</Description>
+    </Field>
+    <Field Def="f32 gravityOutRange">
+      <DisplayName>射程距離外重力[m/s^2]</DisplayName>
+      <Description>減衰がはじまったときの下向きにかかる重力（ポトンと落ちる感じを表現.</Description>
+    </Field>
     <Field Def="f32 homingStopRange" />
-    <Field Def="f32 initVellocity" />
-    <Field Def="f32 accelInRange" />
-    <Field Def="f32 accelOutRange" />
-    <Field Def="f32 maxVellocity" />
-    <Field Def="f32 minVellocity" />
-    <Field Def="f32 accelTime" />
-    <Field Def="f32 homingBeginDist" />
-    <Field Def="f32 hitRadius" />
-    <Field Def="f32 hitRadiusMax" />
-    <Field Def="f32 spreadTime" />
-    <Field Def="f32 expDelay" />
+    <Field Def="f32 initVellocity">
+      <DisplayName>初速[m/s]</DisplayName>
+      <Description>ＳＦＸの初速度.</Description>
+    </Field>
+    <Field Def="f32 accelInRange">
+      <DisplayName>射程距離内加速度[m/s^2]</DisplayName>
+      <Description>ＳＦＸの射程内の加速度.</Description>
+    </Field>
+    <Field Def="f32 accelOutRange">
+      <DisplayName>射程距離外加速度[m/s^2]</DisplayName>
+      <Description>ＳＦＸが射程距離外に出たときの加速度.</Description>
+    </Field>
+    <Field Def="f32 maxVellocity">
+      <DisplayName>最高速度[m/s]</DisplayName>
+      <Description>最高速度.</Description>
+    </Field>
+    <Field Def="f32 minVellocity">
+      <DisplayName>最低速度[m/s]</DisplayName>
+      <Description>最低保証速度.</Description>
+    </Field>
+    <Field Def="f32 accelTime">
+      <DisplayName>加速開始時間[s]</DisplayName>
+      <Description>この時間までは、加速しない（ロケット弾みたいな魔法を撃つことができるようにしておく）.</Description>
+    </Field>
+    <Field Def="f32 homingBeginDist">
+      <DisplayName>誘導開始距離[m]</DisplayName>
+      <Description>何ｍ進んだ地点から誘導を開始するか.</Description>
+    </Field>
+    <Field Def="f32 hitRadius">
+      <DisplayName>初期弾半径[m]</DisplayName>
+      <Description>当たり球の半径を設定する.</Description>
+    </Field>
+    <Field Def="f32 hitRadiusMax">
+      <DisplayName>最大弾半径[m]</DisplayName>
+      <Description>あたり球の最大半径（－1の場合、初期半径と同じにする／デフォルト）</Description>
+    </Field>
+    <Field Def="f32 spreadTime">
+      <DisplayName>範囲拡散時間[s]</DisplayName>
+      <Description>範囲半径が細大にまで広がる時間.</Description>
+    </Field>
+    <Field Def="f32 expDelay">
+      <DisplayName>発動遅延[s]</DisplayName>
+      <Description>着弾後、爆発までの時間（０の場合はすぐに爆発）.</Description>
+    </Field>
     <Field Def="f32 homingOffsetRange" />
-    <Field Def="f32 dmgHitRecordLifeTime" />
-    <Field Def="f32 externalForce" />
+    <Field Def="f32 dmgHitRecordLifeTime">
+      <DisplayName>ダメージヒット履歴の生存時間[s]</DisplayName>
+      <Description>ダメージヒット履歴の生存時間[sec](&lt;=0.0f：無期限)</Description>
+    </Field>
+    <Field Def="f32 externalForce">
+      <DisplayName>外力[m/s^2]</DisplayName>
+      <Description>射撃時の方向にかかる外力.(Y軸は抜いている)</Description>
+    </Field>
     <Field Def="s32 spEffectIdForShooter" />
     <Field Def="s32 autoSearchNpcThinkId" />
     <Field Def="s32 hitBulletId = -1" />
-    <Field Def="s32 spEffectId0" />
-    <Field Def="s32 spEffectId1" />
-    <Field Def="s32 spEffectId2" />
-    <Field Def="s32 spEffectId3" />
-    <Field Def="s32 spEffectId4" />
-    <Field Def="s16 numShoot = 1" />
-    <Field Def="s16 homingAngle" />
-    <Field Def="s16 shootAngle" />
-    <Field Def="s16 shootAngleInterval" />
-    <Field Def="s16 shootAngleXInterval" />
-    <Field Def="u8 damageDamp" />
+    <Field Def="s32 spEffectId0">
+      <DisplayName>特殊効果ID0</DisplayName>
+      <Description>特殊効果パラメータのＩＤをそれぞれ登録する.→特殊効果全般.</Description>
+    </Field>
+    <Field Def="s32 spEffectId1">
+      <DisplayName>特殊効果ID1</DisplayName>
+      <Description>特殊効果パラメータのＩＤをそれぞれ登録する.→特殊効果全般.</Description>
+    </Field>
+    <Field Def="s32 spEffectId2">
+      <DisplayName>特殊効果ID2</DisplayName>
+      <Description>特殊効果パラメータのＩＤをそれぞれ登録する.→特殊効果全般.</Description>
+    </Field>
+    <Field Def="s32 spEffectId3">
+      <DisplayName>特殊効果ID3</DisplayName>
+      <Description>特殊効果パラメータのＩＤをそれぞれ登録する.→特殊効果全般.</Description>
+    </Field>
+    <Field Def="s32 spEffectId4">
+      <DisplayName>特殊効果ID4</DisplayName>
+      <Description>特殊効果パラメータのＩＤをそれぞれ登録する.→特殊効果全般.</Description>
+    </Field>
+    <Field Def="s16 numShoot = 1">
+      <DisplayName>発射数</DisplayName>
+      <Description>一度に発射する飛び道具の数.</Description>
+    </Field>
+    <Field Def="s16 homingAngle">
+      <DisplayName>誘導性能[deg/s]</DisplayName>
+      <Description>1秒間に何度まで補正するか？.</Description>
+    </Field>
+    <Field Def="s16 shootAngle">
+      <DisplayName>発射角度[deg]</DisplayName>
+      <Description>飛び道具を前方何度に向かって発射するかを指定.</Description>
+    </Field>
+    <Field Def="s16 shootAngleInterval">
+      <DisplayName>発射角度間隔[deg]</DisplayName>
+      <Description>飛び道具を複数発射する場合、何度間隔で発射するかを指定.(Y軸)</Description>
+    </Field>
+    <Field Def="s16 shootAngleXInterval">
+      <DisplayName>発射仰角間隔[deg]</DisplayName>
+      <Description>飛び道具を複数発射する場合、何度間隔で発射するかを指定.(X軸)</Description>
+    </Field>
+    <Field Def="u8 damageDamp">
+      <DisplayName>物理攻撃力減衰率[%/s]</DisplayName>
+      <Description>減衰距離以降、1秒間に減少する補正値.</Description>
+    </Field>
     <Field Def="u8 magicDamageDamp" />
-    <Field Def="u8 fireDamageDamp" />
-    <Field Def="u8 thunderDamageDamp" />
-    <Field Def="u8 staminaDamp" />
-    <Field Def="u8 knockbackDamp" />
-    <Field Def="u8 shootAngleXZ" />
-    <Field Def="u8 lockShootLimitAng" />
-    <Field Def="u8 isPenetrate = 1" />
+    <Field Def="u8 fireDamageDamp">
+      <DisplayName>炎攻撃力減衰率[%/s]</DisplayName>
+      <Description>減衰距離以降、1秒間に減少する補正値.</Description>
+    </Field>
+    <Field Def="u8 thunderDamageDamp">
+      <DisplayName>電撃攻撃力減衰率[%/s]</DisplayName>
+      <Description>減衰距離以降、1秒間に減少する補正値.</Description>
+    </Field>
+    <Field Def="u8 staminaDamp">
+      <DisplayName>スタミナダメージ減衰率[%/s]</DisplayName>
+      <Description>減衰距離以降、1秒間に減少する補正値.</Description>
+    </Field>
+    <Field Def="u8 knockbackDamp">
+      <DisplayName>ノックバック減衰率[%/s]</DisplayName>
+      <Description>減衰距離以降、1秒間に減少する補正値.</Description>
+    </Field>
+    <Field Def="u8 shootAngleXZ">
+      <DisplayName>発射仰角[deg]</DisplayName>
+      <Description>水平方向からの追加仰角。</Description>
+    </Field>
+    <Field Def="u8 lockShootLimitAng">
+      <DisplayName>ロック方向制限角度</DisplayName>
+      <Description>ロック方向を向かせるときの制限角度</Description>
+    </Field>
+    <Field Def="u8 isPenetrate = 1">
+      <DisplayName>キャラ・OBJを貫通？</DisplayName>
+      <Description>ＰＣ、ＮＰＣ、ＯＢＪに当たったときに、寿命まで消滅しないかどうか？を設定</Description>
+    </Field>
     <Field Def="u8 prevVellocityDirRate" />
-    <Field Def="u8 atkAttribute = 4" />
-    <Field Def="u8 spAttribute = 1" />
-    <Field Def="u8 Material_AttackType" />
-    <Field Def="u8 Material_AttackMaterial = 6" />
-    <Field Def="u8 Material_Size" />
-    <Field Def="u8 launchConditionType" />
-    <Field Def="u8 FollowType:3" />
-    <Field Def="u8 EmittePosType:3" />
+    <Field Def="u8 atkAttribute = 4">
+      <DisplayName>物理属性</DisplayName>
+      <Description>弾丸に設定する物理属性を設定</Description>
+    </Field>
+    <Field Def="u8 spAttribute = 1">
+      <DisplayName>特殊属性</DisplayName>
+      <Description>弾丸に設定する特殊属性を設定</Description>
+    </Field>
+    <Field Def="u8 Material_AttackType">
+      <DisplayName>SFX材質 攻撃タイプ</DisplayName>
+      <Description>攻撃属性が何かを指定する</Description>
+    </Field>
+    <Field Def="u8 Material_AttackMaterial = 6">
+      <DisplayName>SFX材質 攻撃材質</DisplayName>
+      <Description>攻撃時のSFX/ＳＥに使用</Description>
+    </Field>
+    <Field Def="u8 Material_Size">
+      <DisplayName>SFX材質 サイズ</DisplayName>
+      <Description>攻撃時のSFX/ＳＥに使用（予備／デフォルト0）</Description>
+    </Field>
+    <Field Def="u8 launchConditionType">
+      <DisplayName>発生条件</DisplayName>
+      <Description>着弾・寿命消滅時に弾を発生させるか判定する条件を指定</Description>
+    </Field>
+    <Field Def="u8 FollowType:3">
+      <DisplayName>追従タイプ</DisplayName>
+      <Description>追従タイプ。「追従しない」がデフォルト。</Description>
+    </Field>
+    <Field Def="u8 EmittePosType:3">
+      <DisplayName>発生源タイプ</DisplayName>
+      <Description>発生源タイプ。ダミポリからが通常。（メテオを判定するために導入）</Description>
+    </Field>
     <Field Def="u8 IsAttackSfx:1" />
     <Field Def="u8 IsEndlessHit:1" />
     <Field Def="u8 IsPenetrateMap:1" />
@@ -76,36 +208,117 @@
     <Field Def="u8 IsHitDarkForceMagic:1" />
     <Field Def="u8 IsInheritEffectToChild:1" />
     <Field Def="u8 IsInheritSpeedToChild:1" />
-    <Field Def="u8 isEnableAutoHoming:1" />
-    <Field Def="u8 isSyncBulletCulcDumypolyPos:1" />
-    <Field Def="u8 isOwnerOverrideInitAngle:1" />
-    <Field Def="u8 isInheritSfxToChild:1" />
-    <Field Def="u8 darkDamageDamp" />
-    <Field Def="u8 bulletSfxDeleteType_byHit" />
-    <Field Def="u8 bulletSfxDeleteType_byLifeDead" />
-    <Field Def="f32 targetYOffsetRange" />
-    <Field Def="f32 shootAngleYMaxRandom" />
-    <Field Def="f32 shootAngleXMaxRandom" />
-    <Field Def="s32 intervalCreateBulletId = -1" />
-    <Field Def="f32 intervalCreateTimeMin" />
-    <Field Def="f32 intervalCreateTimeMax" />
-    <Field Def="f32 predictionShootObserveTime" />
-    <Field Def="f32 intervalCreateWaitTime" />
-    <Field Def="u8 LaunchType" />
-    <Field Def="u8 createLimitGroupId" />
-    <Field Def="u8 CounterHitType = 1" />
-    <Field Def="u8 isInheritSpeedToChild:1" />
-    <Field Def="u8 isDisableHitSfx_byChrAndObj:1" />
-    <Field Def="u8 isCheckWall_byCenterRay:1" />
-    <Field Def="u8 isHitFlare:1 = 1" />
-    <Field Def="u8 isUseBulletWallFilter:1" />
+    <Field Def="u8 isEnableAutoHoming:1">
+      <DisplayName>弾丸自動捕捉許可</DisplayName>
+      <Description>非ロックオン時に自動追従するか</Description>
+    </Field>
+    <Field Def="u8 isSyncBulletCulcDumypolyPos:1">
+      <DisplayName>同期弾丸の場合、ダミポリ位置での再計算を行うか</DisplayName>
+      <Description>同期生成された弾丸の場合、弾丸生成時にダミポリ位置による姿勢の再計算を行わず、同期時のエミッタ姿勢を使用する。</Description>
+    </Field>
+    <Field Def="u8 isOwnerOverrideInitAngle:1">
+      <DisplayName>弾丸の基準方向をオーナーに上書きするか？</DisplayName>
+      <Description>子弾丸のみ有効。ONなら基準方向をオーナーにする。</Description>
+    </Field>
+    <Field Def="u8 isInheritSfxToChild:1">
+      <DisplayName>子弾にSFXを引き継ぐか</DisplayName>
+      <Description>親弾のSFXを引き継ぐ。子弾に設定されたSFXIDは無視する </Description>
+    </Field>
+    <Field Def="u8 darkDamageDamp">
+      <DisplayName>闇攻撃力減衰率[%/s]</DisplayName>
+      <Description>減衰距離以降、1秒間に減少する補正値.</Description>
+    </Field>
+    <Field Def="u8 bulletSfxDeleteType_byHit">
+      <DisplayName>着弾時の弾丸SFX消滅タイプ</DisplayName>
+      <Description>着弾or弾き時の弾丸SFX消滅タイプ</Description>
+    </Field>
+    <Field Def="u8 bulletSfxDeleteType_byLifeDead">
+      <DisplayName>寿命時の弾丸SFX消滅タイプ</DisplayName>
+      <Description>寿命時の弾丸SFX消滅タイプ</Description>
+    </Field>
+    <Field Def="f32 targetYOffsetRange">
+      <DisplayName>目標上下オフセット[m]</DisplayName>
+      <Description>着弾位置の上下オフセット。発射時とホーミング中のターゲット位置を上下にずらす。（-n～n）</Description>
+    </Field>
+    <Field Def="f32 shootAngleYMaxRandom">
+      <DisplayName>発射角度乱数[deg]</DisplayName>
+      <Description>発射角度乱数の上限（0～360）</Description>
+    </Field>
+    <Field Def="f32 shootAngleXMaxRandom">
+      <DisplayName>発射仰角乱数[deg]</DisplayName>
+      <Description>発射仰角乱数の上限（0～360）</Description>
+    </Field>
+    <Field Def="s32 intervalCreateBulletId = -1">
+      <DisplayName>間隔指定発生弾丸ID</DisplayName>
+      <Description>一定間隔で弾丸を作る時に使う、弾丸のID</Description>
+    </Field>
+    <Field Def="f32 intervalCreateTimeMin">
+      <DisplayName>発生間隔：最小時間[s]</DisplayName>
+      <Description>一定間隔で弾丸を作る間隔の最小（0～n）</Description>
+    </Field>
+    <Field Def="f32 intervalCreateTimeMax">
+      <DisplayName>発生間隔：最大時間[s]</DisplayName>
+      <Description>一定間隔で弾丸を作る間隔の最大（0～n 0なら機能無効）</Description>
+    </Field>
+    <Field Def="f32 predictionShootObserveTime">
+      <DisplayName>予測射撃の速度観測時間[s]</DisplayName>
+      <Description>予測射撃機能の平均速度観測時間（0～4 0なら機能無効）</Description>
+    </Field>
+    <Field Def="f32 intervalCreateWaitTime">
+      <DisplayName>間隔指定発生開始待ち時間[s]</DisplayName>
+      <Description>一定間隔で弾丸を作り始めるまでの待ち時間</Description>
+    </Field>
+    <Field Def="u8 sfxPostureType" />
+    <Field Def="u8 createLimitGroupId">
+      <DisplayName>作成制限グループId</DisplayName>
+      <Description>0なら未使用。同一のグループIdに設定された弾丸を作成するときに上限に達していたらその弾丸を作成しない。（ネットワークで同期作成された弾は関係なく出る）</Description>
+    </Field>
+    <Field Def="u8 guardRangeType = 1" />
+    <Field Def="u8 isInheritSpeedToChild:1">
+      <DisplayName>子弾に速度を引き継ぐか</DisplayName>
+      <Description>子弾に差し替わるタイミングの速度を引き継ぐ。子弾に設定された速度は無視する</Description>
+    </Field>
+    <Field Def="u8 isDisableHitSfx_byChrAndObj:1">
+      <DisplayName>キャラ・OBJヒット時着弾SFXを再生しない</DisplayName>
+      <Description>ONの時、キャラクター/オブジェクトに着弾しても弾丸パラメータの「着弾SFX」を再生しない</Description>
+    </Field>
+    <Field Def="u8 isCheckWall_byCenterRay:1">
+      <DisplayName>発射位置壁めり込み判定をキャラ中心を平行に結ぶレイを飛ばして行う</DisplayName>
+      <Description>弾丸発射時めり込み判定に不具合があったので、それのエラーハンドリング用。SEQ23101 【自キャラ】ロックオン位置の高いキャラに密着してソウルの短矢、強いソウルの短矢を使うと弾丸の方向が反転する</Description>
+    </Field>
+    <Field Def="u8 isHitFlare:1 = 1">
+      <DisplayName>フレア魔法に当たるか</DisplayName>
+      <Description>フレア魔法に当たるか</Description>
+    </Field>
+    <Field Def="u8 isUseBulletWallFilter:1">
+      <DisplayName>原始魔法アタリを使うか？</DisplayName>
+      <Description>原始魔法アタリを使うか？原始魔法専用アタリに当たるフィルタに変わります。</Description>
+    </Field>
     <Field Def="u8 IsSpCorrection2:1" />
-    <Field Def="u8 isNonDependenceMagicForFunnleNum:1" />
-    <Field Def="u8 isAiInterruptShootNoDamageBullet:1" />
-    <Field Def="f32 randomCreateRadius" />
-    <Field Def="s32 assetNo_Hit = -1" />
-    <Field Def="f32 lifeRandomRange" />
-    <Field Def="s16 homingAngleX = -1" />
+    <Field Def="u8 isNonDependenceMagicForFunnleNum:1">
+      <DisplayName>PCのファンネル数が理力で変動しない</DisplayName>
+      <Description>PCのファンネル数が理力で変動しない。発射数になる</Description>
+    </Field>
+    <Field Def="u8 isAiInterruptShootNoDamageBullet:1">
+      <DisplayName>AI弾丸反応するか（攻撃力0でも）</DisplayName>
+      <Description>AI弾丸反応するか（攻撃力0でも）</Description>
+    </Field>
+    <Field Def="f32 randomCreateRadius">
+      <DisplayName>ランダム発生時の発生範囲(半径)[m]</DisplayName>
+      <Description>発生源タイプがランダムな位置に発生する設定の場合に利用される、弾丸の発生範囲。</Description>
+    </Field>
+    <Field Def="s32 assetNo_Hit = -1">
+      <DisplayName>着弾時に発生するアセット番号</DisplayName>
+      <Description>着弾時に発生させるアセットの番号。-1：生成しない。アセット番号はアセットの下6桁の数値です。例： AEG999_999 = 999999</Description>
+    </Field>
+    <Field Def="f32 lifeRandomRange">
+      <DisplayName>寿命乱数[s]</DisplayName>
+      <Description>「寿命[s]」に対して、設定した時間の振れ幅を持つ乱数秒を加える</Description>
+    </Field>
+    <Field Def="s16 homingAngleX = -1">
+      <DisplayName>誘導性能（X軸個別）[deg/s]</DisplayName>
+      <Description>誘導性能のX軸成分だけを変えます。-1で変えません</Description>
+    </Field>
     <Field Def="dummy8 pad1[2]" />
     <Field Def="f32 lockShootCorrectionAng" />
     <Field Def="dummy8 pad2[40]" />

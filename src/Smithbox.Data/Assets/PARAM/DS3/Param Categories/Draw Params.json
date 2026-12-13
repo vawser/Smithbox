@@ -1,0 +1,50 @@
+{
+  "Key": "Draw Params",
+  "DisplayNames": [
+      {
+        "Language": "English",
+        "Name": "Draw Params"
+      }
+  ],
+  "Params": [
+    "default_LodBank",
+    "default_ShadowBank",
+    "m20_ShadowBank",
+    "m21_ShadowBank",
+    "m23_ShadowBank",
+    "m24_ShadowBank",
+    "m29_ShadowBank",
+    "m91_DofBank",
+    "m91_EnvLightTexBank",
+    "m91_FogBank",
+    "m91_LensFlareBank",
+    "m91_LensFlareExBank",
+    "m91_LightBank",
+    "m91_LightScatteringBank",
+    "m91_PointLightBank",
+    "m91_ShadowBank",
+    "m91_ToneCorrectBank",
+    "m91_ToneMapBank",
+    "m92_LightBank",
+    "m93_EnvLightTexBank",
+    "m93_FogBank",
+    "m93_LightBank",
+    "m93_ShadowBank",
+    "m94_DofBank",
+    "m94_EnvLightTexBank",
+    "m94_FogBank",
+    "m94_LensFlareBank",
+    "m94_LensFlareExBank",
+    "m94_LightBank",
+    "m94_LightScatteringBank",
+    "m94_PointLightBank",
+    "m94_ShadowBank",
+    "m94_ToneCorrectBank",
+    "m94_ToneMapBank",
+    "m96_EnvLightTexBank",
+    "m96_FogBank",
+    "m96_LightBank",
+    "m96_LightScatteringBank",
+    "m96_ShadowBank"
+  ]
+}

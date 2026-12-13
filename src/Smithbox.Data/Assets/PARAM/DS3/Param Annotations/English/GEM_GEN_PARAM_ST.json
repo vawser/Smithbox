@@ -6,8 +6,8 @@
   "Fields": [
     {
       "Field": "isUnique",
-      "Name": "",
-      "Description": ""
+      "Name": "Is Unique",
+      "Description": "Set to ON if this is a unique gem."
     },
     {
       "Field": "pad",
@@ -16,53 +16,53 @@
     },
     {
       "Field": "0x04",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused Value",
+      "Description": "No read of this value was found: the game looks GemGenParam rows up for gem items, but none of those lookups reads it. -1 on every retail row."
     },
     {
       "Field": "gemNameIdOffset",
-      "Name": "",
-      "Description": ""
+      "Name": "Gem Name ID Offset",
+      "Description": "Offset added to the gem's name text ID."
     },
     {
       "Field": "disableSlotRateModify",
-      "Name": "",
-      "Description": ""
+      "Name": "Disable Slot Appearance Rate Correction",
+      "Description": "Set to ON to disable the correction of the slot type appearance rates."
     },
     {
       "Field": "slotTypeRateA",
       "Name": "Slot Type A: Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of slot type A. -1: excluded."
     },
     {
       "Field": "slotTypeRateB",
       "Name": "Slot Type B: Appearance Rate",
-      "Description": ""
+      "Description": "Percent chance that a generated gem has slot shape B. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 100."
     },
     {
       "Field": "slotTypeRateC",
       "Name": "Slot Type C: Appearance Rate",
-      "Description": ""
+      "Description": "Percent chance that a generated gem has slot shape C. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 100."
     },
     {
       "Field": "slotTypeRateD",
       "Name": "Slot Type D: Appearance Rate",
-      "Description": ""
+      "Description": "Percent chance that a generated gem has slot shape D. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 100."
     },
     {
       "Field": "slotTypeRateE",
       "Name": "Slot Type E: Appearance Rate",
-      "Description": ""
+      "Description": "Percent chance that a generated gem has slot shape E. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 100."
     },
     {
       "Field": "slotTypeRateF",
       "Name": "Slot Type F: Appearance Rate",
-      "Description": ""
+      "Description": "Percent chance that a generated gem has slot shape F. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 100."
     },
     {
       "Field": "gemRankDoping",
-      "Name": "",
-      "Description": ""
+      "Name": "Gem Rank Bias",
+      "Description": "Pushes the generated gem's rank down or up. -100: lowest, 100: highest."
     },
     {
       "Field": "pad1",
@@ -71,123 +71,123 @@
     },
     {
       "Field": "gemeffectGenParamType_0",
-      "Name": "",
-      "Description": ""
+      "Name": "[0] Gem Generation Param Type",
+      "Description": "Selects which param [0] Gem Generation Param refers to. 1: GemeffectParam, 2: GemCategoryParam."
     },
     {
       "Field": "gemeffectGenParam_0",
-      "Name": " [0] Gem Generation Param",
-      "Description": ""
+      "Name": "[0] Gem Generation Param",
+      "Description": "Row ID in the param selected by [0] Gem Generation Param Type. -1: none."
     },
     {
       "Field": "manifestRate_0",
       "Name": "[0] Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of entry [0]."
     },
     {
       "Field": "negativizeRate_0",
       "Name": "[0] Negative Effect Rate",
-      "Description": ""
+      "Description": "Rate at which entry [0] becomes a negative effect."
     },
     {
       "Field": "gemeffectGenParamType_1",
-      "Name": "",
-      "Description": ""
+      "Name": "[1] Gem Generation Param Type",
+      "Description": "Selects which param [1] Gem Generation Param refers to. 1: GemeffectParam, 2: GemCategoryParam."
     },
     {
       "Field": "gemeffectGenParam_1",
-      "Name": " [1] Gem Generation Param",
-      "Description": ""
+      "Name": "[1] Gem Generation Param",
+      "Description": "Row ID in the param selected by [1] Gem Generation Param Type. -1: none."
     },
     {
       "Field": "manifestRate_1",
       "Name": "[1] Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of entry [1]."
     },
     {
       "Field": "negativizeRate_1",
       "Name": "[1] Negative Effect Rate",
-      "Description": ""
+      "Description": "Rate at which entry [1] becomes a negative effect."
     },
     {
       "Field": "gemeffectGenParamType_2",
-      "Name": "",
-      "Description": ""
+      "Name": "[2] Gem Generation Param Type",
+      "Description": "Selects which param [2] Gem Generation Param refers to. 1: GemeffectParam, 2: GemCategoryParam."
     },
     {
       "Field": "gemeffectGenParam_2",
-      "Name": " [2] Gem Generation Param",
-      "Description": ""
+      "Name": "[2] Gem Generation Param",
+      "Description": "Row ID in the param selected by [2] Gem Generation Param Type. -1: none."
     },
     {
       "Field": "manifestRate_2",
       "Name": "[2] Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of entry [2]."
     },
     {
       "Field": "negativizeRate_2",
       "Name": "[2] Negative Effect Rate",
-      "Description": ""
+      "Description": "Rate at which entry [2] becomes a negative effect."
     },
     {
       "Field": "gemeffectGenParamType_3",
-      "Name": "",
-      "Description": ""
+      "Name": "[3] Gem Generation Param Type",
+      "Description": "Selects which param [3] Gem Generation Param refers to. 1: GemeffectParam, 2: GemCategoryParam."
     },
     {
       "Field": "gemeffectGenParam_3",
-      "Name": " [3] Gem Generation Param",
-      "Description": ""
+      "Name": "[3] Gem Generation Param",
+      "Description": "Row ID in the param selected by [3] Gem Generation Param Type. -1: none."
     },
     {
       "Field": "manifestRate_3",
       "Name": "[3] Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of entry [3]."
     },
     {
       "Field": "negativizeRate_3",
       "Name": "[3] Negative Effect Rate",
-      "Description": ""
+      "Description": "Rate at which entry [3] becomes a negative effect."
     },
     {
       "Field": "gemeffectGenParamType_4",
-      "Name": "",
-      "Description": ""
+      "Name": "[4] Gem Generation Param Type",
+      "Description": "Selects which param [4] Gem Generation Param refers to. 1: GemeffectParam, 2: GemCategoryParam."
     },
     {
       "Field": "gemeffectGenParam_4",
-      "Name": " [4] Gem Generation Param",
-      "Description": ""
+      "Name": "[4] Gem Generation Param",
+      "Description": "Row ID in the param selected by [4] Gem Generation Param Type. -1: none."
     },
     {
       "Field": "manifestRate_4",
       "Name": "[4] Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of entry [4]."
     },
     {
       "Field": "negativizeRate_4",
       "Name": "[4] Negative Effect Rate",
-      "Description": ""
+      "Description": "Rate at which entry [4] becomes a negative effect."
     },
     {
       "Field": "gemeffectGenParamType_5",
-      "Name": "",
-      "Description": ""
+      "Name": "[5] Gem Generation Param Type",
+      "Description": "Selects which param [5] Gem Generation Param refers to. 1: GemeffectParam, 2: GemCategoryParam."
     },
     {
       "Field": "gemeffectGenParam_5",
-      "Name": " [5] Gem Generation Param",
-      "Description": ""
+      "Name": "[5] Gem Generation Param",
+      "Description": "Row ID in the param selected by [5] Gem Generation Param Type. -1: none."
     },
     {
       "Field": "manifestRate_5",
       "Name": "[5] Appearance Rate",
-      "Description": ""
+      "Description": "Appearance rate of entry [5]."
     },
     {
       "Field": "negativizeRate_5",
       "Name": "[5] Negative Effect Rate",
-      "Description": ""
+      "Description": "Rate at which entry [5] becomes a negative effect."
     }
   ]
 }

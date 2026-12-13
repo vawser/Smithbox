@@ -2,7 +2,7 @@
   "Param": "MENUPROPERTY_SPEC",
   "Type": "MENUPROPERTY_SPEC",
   "Name": "MENUPROPERTY_SPEC",
-  "Description": null,
+  "Description": "Properties shown in the item, equipment and status panels. The row ID is the property ID the game fills with a value; the row sets its caption, icon, comparison and number format.",
   "Fields": [
     {
       "Field": "CaptionTextID",
@@ -17,17 +17,17 @@
     {
       "Field": "RequiredPropertyID",
       "Name": "Required Property ID",
-      "Description": ""
+      "Description": "Makes this value a requirement: it is shown as not met when it is greater than the value of this property. 0: not a requirement."
     },
     {
       "Field": "CompareType",
       "Name": "Compare Type",
-      "Description": ""
+      "Description": "How the value is judged when two items are compared. 1: higher is better. 2: lower is better. 0: not compared."
     },
     {
-      "Field": "RequiredPropertyFormatId",
-      "Name": "Required Property Format ID",
-      "Description": ""
+      "Field": "FormatType",
+      "Name": "Format Type",
+      "Description": "How the value is written as text (number format, decimals, or a value table). Retail: 0 on most rows; 1, 2, 10, 11, 20 to 22, 90 and 100 to 120 elsewhere."
     },
     {
       "Field": "AdhocCaption",

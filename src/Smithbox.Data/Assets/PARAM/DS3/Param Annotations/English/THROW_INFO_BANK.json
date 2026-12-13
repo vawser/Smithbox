@@ -82,7 +82,7 @@
     {
       "Field": "PadType",
       "Name": "Operation Type",
-      "Description": "Operation type"
+      "Description": "Input handling for the throw. Retail: 1 on throws the player starts (backstabs, ripostes), 3 on throws enemies perform on the player, 0 on three rows."
     },
     {
       "Field": "AtkEnableState",
@@ -90,19 +90,19 @@
       "Description": "Please set the state type that can be thrown on the throwing side"
     },
     {
-      "Field": "throwFollowingType",
-      "Name": "Throw Following Type",
-      "Description": "How to follow the character possessed by Adsorbed Damipoli while throwing. * Follow-up period is controlled by TAE action"
+      "Field": "atkSorbDmyId_old",
+      "Name": "Attacker - Absorb Dummy ID (Old)",
+      "Description": "Old 1-byte version of Attacker - Absorb Dummy ID: the dummy poly on the thrower that the receiver is attached to. Scheduled for removal."
     },
     {
-      "Field": "pad2",
-      "Name": "",
-      "Description": ""
+      "Field": "defSorbDmyId_old",
+      "Name": "Defender - Absorb Dummy ID (Old)",
+      "Description": "Old 1-byte version of Defender - Absorb Dummy ID: the dummy poly on the receiver that the thrower is attached to. Scheduled for removal."
     },
     {
       "Field": "throwType",
       "Name": "Throw Type",
-      "Description": "Type of throw"
+      "Description": "Kind of throw: grab, backstab, parry riposte, plunge attack, Dark Hand, or their Hornet Ring variants."
     },
     {
       "Field": "selfEscCycleCnt",
@@ -112,37 +112,37 @@
     {
       "Field": "dmyHasChrDirType",
       "Name": "Character Throw - Dummy Poly Direction Type",
-      "Description": "Direction of Damipoli possession character when throwing occurs"
+      "Description": "Which way the character holding the attach dummy poly faces when the throw starts."
     },
     {
       "Field": "isTurnAtker",
       "Name": "Throw can Side Turn",
-      "Description": "Does the throwing side turn?"
+      "Description": "If ON, the thrower turns to face the receiver."
     },
     {
       "Field": "isSkipWepCate",
       "Name": "Skip Attacker Weapon Category Check",
-      "Description": "Do you want to skip the attacker's weapon category check?"
+      "Description": "If ON, the attacker's weapon category check is skipped."
     },
     {
       "Field": "isSkipSphereCast",
       "Name": "Skip Sphere Cast",
-      "Description": "Do you want to skip the sphere cast?"
+      "Description": "If ON, the sphere cast check is skipped."
     },
     {
       "Field": "isEnableCorrectPos_forThrowAdjust",
       "Name": "Enable Correct Position for Throw Adjustment",
-      "Description": "If it is set to , the location of the throwing position will be the position of the adsorption Damipoli that has returned to the positional relationship equivalent to the flat ground."
+      "Description": "If ON, the throw position is the attach dummy poly's position as it would be on flat ground."
     },
     {
       "Field": "isEnableThrowFollowingFallAssist",
       "Name": "Enable Throw Following Fall Assist",
-      "Description": "Is the same treatment as the wall removal prevention applied to the fall prevention wall so that it does not fall from the step when the follow-up is released?"
+      "Description": "If ON, prevents falling off a ledge when the follow ends, by treating fall prevention walls the same way as the wall clipping check."
     },
     {
       "Field": "isEnableThrowFollowingFeedback",
       "Name": "Enable Throw Following Feedback",
-      "Description": "Do you want to return the character with the Adsorbed Damipoli when it comes in contact with a hit or fall prevention wall so that it does not look like it will get stuck in the middle wall or fall from a step?"
+      "Description": "If ON, when the follow hits a wall or fall prevention wall, the character holding the attach dummy poly is pushed back with it, so neither appears stuck in the wall or about to fall off a ledge."
     },
     {
       "Field": "pad0",
@@ -152,12 +152,12 @@
     {
       "Field": "atkSorbDmyId",
       "Name": "Attacker - Absorb Dummy ID",
-      "Description": "Where on the throwing side should the receiving side be attracted?"
+      "Description": "Dummy poly on the thrower that the receiver is attached to."
     },
     {
       "Field": "defSorbDmyId",
       "Name": "Defender - Absorb Dummy ID",
-      "Description": "Where on the receiving side should the throwing side be adsorbed?"
+      "Description": "Dummy poly on the receiver that the thrower is attached to."
     },
     {
       "Field": "Dist_start",
@@ -191,13 +191,13 @@
     },
     {
       "Field": "judgeRangeBasePosDmyId1",
-      "Name": "Attacker - Throwing Range Judgment - Dummy Poly ID",
-      "Description": "Damipoli that the thrower considers to be his position when calculating the throw range. If -1, the capsule origin"
+      "Name": "Attacker - Range Check Dummy Poly ID",
+      "Description": "Dummy poly the thrower treats as its own position when checking the throw range. -1: the capsule origin."
     },
     {
       "Field": "judgeRangeBasePosDmyId2",
-      "Name": "Defender - Throwing Range Judgment - Dummy Poly ID",
-      "Description": "Damipoli that the thrower considers to be his position when calculating the throw range. If -1, the capsule origin"
+      "Name": "Defender - Range Check Dummy Poly ID",
+      "Description": "Dummy poly the receiver treats as its own position when checking the throw range. -1: the capsule origin."
     },
     {
       "Field": "pad1",

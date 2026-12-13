@@ -1,0 +1,48 @@
+{
+  "Param": "COOL_TIME_PARAM_ST",
+  "Type": "COOL_TIME_PARAM_ST",
+  "Name": "COOL_TIME_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "limitationTime_0",
+      "Name": "制限時間（協力霊数0）",
+      "Description": "制限時間[sec]（協力霊数0）"
+    },
+    {
+      "Field": "observationTime_0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "limitationTime_1",
+      "Name": "制限時間（協力霊数1）",
+      "Description": "制限時間[sec]（協力霊数1）"
+    },
+    {
+      "Field": "observationTime_1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "limitationTime_2",
+      "Name": "制限時間（協力霊数2）",
+      "Description": "制限時間[sec]（協力霊数2）"
+    },
+    {
+      "Field": "observationTime_2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "limitationTime_3",
+      "Name": "制限時間（協力霊数3）",
+      "Description": "制限時間[sec]（協力霊数3）"
+    },
+    {
+      "Field": "observationTime_3",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

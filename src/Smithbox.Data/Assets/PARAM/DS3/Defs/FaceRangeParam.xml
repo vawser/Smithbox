@@ -7,151 +7,589 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="f32 facePartsId" />
-    <Field Def="f32 skinColor_R" />
-    <Field Def="f32 skinColor_G" />
-    <Field Def="f32 skinColor_B" />
-    <Field Def="f32 hairPartsId" />
-    <Field Def="f32 hairColor_R" />
-    <Field Def="f32 hairColor_G" />
-    <Field Def="f32 hairColor_B" />
-    <Field Def="f32 eyeLPartsId" />
-    <Field Def="f32 eyeLColor_R" />
-    <Field Def="f32 eyeLColor_G" />
-    <Field Def="f32 eyeLColor_B" />
-    <Field Def="f32 eyeRPartsId" />
-    <Field Def="f32 eyeRColor_R" />
-    <Field Def="f32 eyeRColor_G" />
-    <Field Def="f32 eyeRColor_B" />
-    <Field Def="f32 eyebrowPartsId" />
-    <Field Def="f32 eyebrowColor_R" />
-    <Field Def="f32 eyebrowColor_G" />
-    <Field Def="f32 eyebrowColor_B" />
-    <Field Def="f32 eyelashPartsId" />
-    <Field Def="f32 eyelashColor_R" />
-    <Field Def="f32 eyelashColor_G" />
-    <Field Def="f32 eyelashColor_B" />
-    <Field Def="f32 beardPartsId" />
-    <Field Def="f32 beardColor_R" />
-    <Field Def="f32 beardColor_G" />
-    <Field Def="f32 beardColor_B" />
-    <Field Def="f32 accessoriesPartsId" />
-    <Field Def="f32 accessoriesColor_R" />
-    <Field Def="f32 accessoriesColor_G" />
-    <Field Def="f32 accessoriesColor_B" />
-    <Field Def="f32 decalPartsId" />
-    <Field Def="f32 decalColor_R" />
-    <Field Def="f32 decalColor_G" />
-    <Field Def="f32 decalColor_B" />
-    <Field Def="f32 decalPosX" />
-    <Field Def="f32 decalPosY" />
-    <Field Def="f32 decalAngle" />
-    <Field Def="f32 decalScale" />
-    <Field Def="f32 chrBodyScaleHead" />
-    <Field Def="f32 chrBodyScaleBreast" />
-    <Field Def="f32 chrBodyScaleAbdomen" />
-    <Field Def="f32 chrBodyScaleArm" />
-    <Field Def="f32 chrBodyScaleLeg" />
-    <Field Def="f32 age" />
-    <Field Def="f32 gender" />
-    <Field Def="f32 caricatureGeometry" />
-    <Field Def="f32 caricatureTexture" />
-    <Field Def="f32 faceGeoData00" />
-    <Field Def="f32 faceGeoData01" />
-    <Field Def="f32 faceGeoData02" />
-    <Field Def="f32 faceGeoData03" />
-    <Field Def="f32 faceGeoData04" />
-    <Field Def="f32 faceGeoData05" />
-    <Field Def="f32 faceGeoData06" />
-    <Field Def="f32 faceGeoData07" />
-    <Field Def="f32 faceGeoData08" />
-    <Field Def="f32 faceGeoData09" />
-    <Field Def="f32 faceGeoData10" />
-    <Field Def="f32 faceGeoData11" />
-    <Field Def="f32 faceGeoData12" />
-    <Field Def="f32 faceGeoData13" />
-    <Field Def="f32 faceGeoData14" />
-    <Field Def="f32 faceGeoData15" />
-    <Field Def="f32 faceGeoData16" />
-    <Field Def="f32 faceGeoData17" />
-    <Field Def="f32 faceGeoData18" />
-    <Field Def="f32 faceGeoData19" />
-    <Field Def="f32 faceGeoData20" />
-    <Field Def="f32 faceGeoData21" />
-    <Field Def="f32 faceGeoData22" />
-    <Field Def="f32 faceGeoData23" />
-    <Field Def="f32 faceGeoData24" />
-    <Field Def="f32 faceGeoData25" />
-    <Field Def="f32 faceGeoData26" />
-    <Field Def="f32 faceGeoData27" />
-    <Field Def="f32 faceGeoData28" />
-    <Field Def="f32 faceGeoData29" />
-    <Field Def="f32 faceGeoData30" />
-    <Field Def="f32 faceGeoData31" />
-    <Field Def="f32 faceGeoData32" />
-    <Field Def="f32 faceGeoData33" />
-    <Field Def="f32 faceGeoData34" />
-    <Field Def="f32 faceGeoData35" />
-    <Field Def="f32 faceGeoData36" />
-    <Field Def="f32 faceGeoData37" />
-    <Field Def="f32 faceGeoData38" />
-    <Field Def="f32 faceGeoData39" />
-    <Field Def="f32 faceGeoData40" />
-    <Field Def="f32 faceGeoData41" />
-    <Field Def="f32 faceGeoData42" />
-    <Field Def="f32 faceGeoData43" />
-    <Field Def="f32 faceGeoData44" />
-    <Field Def="f32 faceGeoData45" />
-    <Field Def="f32 faceGeoData46" />
-    <Field Def="f32 faceGeoData47" />
-    <Field Def="f32 faceGeoData48" />
-    <Field Def="f32 faceGeoData49" />
-    <Field Def="f32 faceGeoData50" />
-    <Field Def="f32 faceGeoData51" />
-    <Field Def="f32 faceGeoData52" />
-    <Field Def="f32 faceGeoData53" />
-    <Field Def="f32 faceGeoData54" />
-    <Field Def="f32 faceGeoData55" />
-    <Field Def="f32 faceGeoData56" />
-    <Field Def="f32 faceGeoData57" />
-    <Field Def="f32 faceGeoData58" />
-    <Field Def="f32 faceGeoData59" />
-    <Field Def="f32 faceGeoData60" />
-    <Field Def="f32 faceTexData00" />
-    <Field Def="f32 faceTexData01" />
-    <Field Def="f32 faceTexData02" />
-    <Field Def="f32 faceTexData03" />
-    <Field Def="f32 faceTexData04" />
-    <Field Def="f32 faceTexData05" />
-    <Field Def="f32 faceTexData06" />
-    <Field Def="f32 faceTexData07" />
-    <Field Def="f32 faceTexData08" />
-    <Field Def="f32 faceTexData09" />
-    <Field Def="f32 faceTexData10" />
-    <Field Def="f32 faceTexData11" />
-    <Field Def="f32 faceTexData12" />
-    <Field Def="f32 faceTexData13" />
-    <Field Def="f32 faceTexData14" />
-    <Field Def="f32 faceTexData15" />
-    <Field Def="f32 faceTexData16" />
-    <Field Def="f32 faceTexData17" />
-    <Field Def="f32 faceTexData18" />
-    <Field Def="f32 faceTexData19" />
-    <Field Def="f32 faceTexData20" />
-    <Field Def="f32 faceTexData21" />
-    <Field Def="f32 faceTexData22" />
-    <Field Def="f32 faceTexData23" />
-    <Field Def="f32 faceTexData24" />
-    <Field Def="f32 faceTexData25" />
-    <Field Def="f32 faceTexData26" />
-    <Field Def="f32 faceTexData27" />
-    <Field Def="f32 faceTexData28" />
-    <Field Def="f32 faceTexData29" />
-    <Field Def="f32 faceTexData30" />
-    <Field Def="f32 faceTexData31" />
-    <Field Def="f32 faceTexData32" />
-    <Field Def="f32 faceTexData33" />
-    <Field Def="f32 faceTexData34" />
-    <Field Def="f32 faceTexData35" />
+    <Field Def="f32 facePartsId">
+      <DisplayName>顔パーツID</DisplayName>
+      <Description>顔パーツID</Description>
+    </Field>
+    <Field Def="f32 skinColor_R">
+      <DisplayName>肌の色(Ｒ)</DisplayName>
+      <Description>肌の色(Ｒ)</Description>
+    </Field>
+    <Field Def="f32 skinColor_G">
+      <DisplayName>肌の色(Ｇ)</DisplayName>
+      <Description>肌の色(Ｇ)</Description>
+    </Field>
+    <Field Def="f32 skinColor_B">
+      <DisplayName>肌の色(Ｂ)</DisplayName>
+      <Description>肌の色(Ｂ)</Description>
+    </Field>
+    <Field Def="f32 hairPartsId">
+      <DisplayName>髪パーツID</DisplayName>
+      <Description>髪パーツID</Description>
+    </Field>
+    <Field Def="f32 hairColor_R">
+      <DisplayName>髪の色(Ｒ)</DisplayName>
+      <Description>髪の色(Ｒ)</Description>
+    </Field>
+    <Field Def="f32 hairColor_G">
+      <DisplayName>髪の色(Ｇ)</DisplayName>
+      <Description>髪の色(Ｇ)</Description>
+    </Field>
+    <Field Def="f32 hairColor_B">
+      <DisplayName>髪の色(Ｂ)</DisplayName>
+      <Description>髪の色(Ｂ)</Description>
+    </Field>
+    <Field Def="f32 eyeLPartsId">
+      <DisplayName>左目パーツID</DisplayName>
+      <Description>左目パーツID</Description>
+    </Field>
+    <Field Def="f32 eyeLColor_R">
+      <DisplayName>左目の色(Ｒ)</DisplayName>
+      <Description>左目の色(Ｒ)</Description>
+    </Field>
+    <Field Def="f32 eyeLColor_G">
+      <DisplayName>左目の色(Ｇ)</DisplayName>
+      <Description>左目の色(Ｇ)</Description>
+    </Field>
+    <Field Def="f32 eyeLColor_B">
+      <DisplayName>左目の色(Ｂ)</DisplayName>
+      <Description>左目の色(Ｂ)</Description>
+    </Field>
+    <Field Def="f32 eyeRPartsId">
+      <DisplayName>右目パーツID</DisplayName>
+      <Description>右目パーツID</Description>
+    </Field>
+    <Field Def="f32 eyeRColor_R">
+      <DisplayName>右目の色(Ｒ)</DisplayName>
+      <Description>右目の色(Ｒ)</Description>
+    </Field>
+    <Field Def="f32 eyeRColor_G">
+      <DisplayName>右目の色(Ｇ)</DisplayName>
+      <Description>右目の色(Ｇ)</Description>
+    </Field>
+    <Field Def="f32 eyeRColor_B">
+      <DisplayName>右目の色(Ｂ)</DisplayName>
+      <Description>右目の色(Ｂ)</Description>
+    </Field>
+    <Field Def="f32 eyebrowPartsId">
+      <DisplayName>眉パーツID</DisplayName>
+      <Description>眉パーツID</Description>
+    </Field>
+    <Field Def="f32 eyebrowColor_R">
+      <DisplayName>眉の色(Ｒ)</DisplayName>
+      <Description>眉の色(Ｒ)</Description>
+    </Field>
+    <Field Def="f32 eyebrowColor_G">
+      <DisplayName>眉の色(Ｇ)</DisplayName>
+      <Description>眉の色(Ｇ)</Description>
+    </Field>
+    <Field Def="f32 eyebrowColor_B">
+      <DisplayName>眉の色(Ｂ)</DisplayName>
+      <Description>眉の色(Ｂ)</Description>
+    </Field>
+    <Field Def="f32 eyelashPartsId">
+      <DisplayName>まつげパーツID</DisplayName>
+      <Description>まつげパーツID</Description>
+    </Field>
+    <Field Def="f32 eyelashColor_R">
+      <DisplayName>まつげの色(Ｒ)</DisplayName>
+      <Description>まつげの色(Ｒ)</Description>
+    </Field>
+    <Field Def="f32 eyelashColor_G">
+      <DisplayName>まつげの色(Ｇ)</DisplayName>
+      <Description>まつげの色(Ｇ)</Description>
+    </Field>
+    <Field Def="f32 eyelashColor_B">
+      <DisplayName>まつげの色(Ｂ)</DisplayName>
+      <Description>まつげの色(Ｂ)</Description>
+    </Field>
+    <Field Def="f32 beardPartsId">
+      <DisplayName>髭パーツID</DisplayName>
+      <Description>髭パーツID</Description>
+    </Field>
+    <Field Def="f32 beardColor_R">
+      <DisplayName>髭の色(Ｒ)</DisplayName>
+      <Description>髭の色(Ｒ)</Description>
+    </Field>
+    <Field Def="f32 beardColor_G">
+      <DisplayName>髭の色(Ｇ)</DisplayName>
+      <Description>髭の色(Ｇ)</Description>
+    </Field>
+    <Field Def="f32 beardColor_B">
+      <DisplayName>髭の色(Ｂ)</DisplayName>
+      <Description>髭の色(Ｂ)</Description>
+    </Field>
+    <Field Def="f32 accessoriesPartsId">
+      <DisplayName>装飾パーツID</DisplayName>
+      <Description>装飾パーツID</Description>
+    </Field>
+    <Field Def="f32 accessoriesColor_R">
+      <DisplayName>装飾の色(Ｒ)</DisplayName>
+      <Description>装飾の色(Ｒ)</Description>
+    </Field>
+    <Field Def="f32 accessoriesColor_G">
+      <DisplayName>装飾の色(Ｇ)</DisplayName>
+      <Description>装飾の色(Ｇ)</Description>
+    </Field>
+    <Field Def="f32 accessoriesColor_B">
+      <DisplayName>装飾の色(Ｂ)</DisplayName>
+      <Description>装飾の色(Ｂ)</Description>
+    </Field>
+    <Field Def="f32 decalPartsId">
+      <DisplayName>デカールパーツID</DisplayName>
+      <Description>デカールパーツID</Description>
+    </Field>
+    <Field Def="f32 decalColor_R">
+      <DisplayName>デカールの色(Ｒ)</DisplayName>
+      <Description>デカールの色(Ｒ)</Description>
+    </Field>
+    <Field Def="f32 decalColor_G">
+      <DisplayName>デカールの色(Ｇ)</DisplayName>
+      <Description>デカールの色(Ｇ)</Description>
+    </Field>
+    <Field Def="f32 decalColor_B">
+      <DisplayName>デカールの色(Ｂ)</DisplayName>
+      <Description>デカールの色(Ｂ)</Description>
+    </Field>
+    <Field Def="f32 decalPosX">
+      <DisplayName>デカール位置(x)</DisplayName>
+      <Description>デカール位置(x)</Description>
+    </Field>
+    <Field Def="f32 decalPosY">
+      <DisplayName>デカール位置(y)</DisplayName>
+      <Description>デカール位置(y)</Description>
+    </Field>
+    <Field Def="f32 decalAngle">
+      <DisplayName>デカール角度</DisplayName>
+      <Description>デカール角度</Description>
+    </Field>
+    <Field Def="f32 decalScale">
+      <DisplayName>デカールスケール</DisplayName>
+      <Description>デカールスケール</Description>
+    </Field>
+    <Field Def="f32 chrBodyScaleHead">
+      <DisplayName>キャラ体型頭部スケール</DisplayName>
+      <Description>キャラ体型頭部スケール</Description>
+    </Field>
+    <Field Def="f32 chrBodyScaleBreast">
+      <DisplayName>キャラ体型胸部スケール</DisplayName>
+      <Description>キャラ体型胸部スケール</Description>
+    </Field>
+    <Field Def="f32 chrBodyScaleAbdomen">
+      <DisplayName>キャラ体型腹部スケール</DisplayName>
+      <Description>キャラ体型腹部スケール</Description>
+    </Field>
+    <Field Def="f32 chrBodyScaleArm">
+      <DisplayName>キャラ体型腕部スケール</DisplayName>
+      <Description>キャラ体型腕部スケール</Description>
+    </Field>
+    <Field Def="f32 chrBodyScaleLeg">
+      <DisplayName>キャラ体型脚部スケール</DisplayName>
+      <Description>キャラ体型脚部スケール</Description>
+    </Field>
+    <Field Def="f32 age">
+      <DisplayName>年齢</DisplayName>
+      <Description>年齢</Description>
+    </Field>
+    <Field Def="f32 gender">
+      <DisplayName>性別</DisplayName>
+      <Description>性別</Description>
+    </Field>
+    <Field Def="f32 caricatureGeometry">
+      <DisplayName>誇張（モデル）</DisplayName>
+      <Description>誇張（モデル）</Description>
+    </Field>
+    <Field Def="f32 caricatureTexture">
+      <DisplayName>誇張（テクスチャ）</DisplayName>
+      <Description>誇張（テクスチャ）</Description>
+    </Field>
+    <Field Def="f32 faceGeoData00">
+      <DisplayName>顔作成ジオメトリデータ00</DisplayName>
+      <Description>顔作成ジオメトリデータ00</Description>
+    </Field>
+    <Field Def="f32 faceGeoData01">
+      <DisplayName>顔作成ジオメトリデータ01</DisplayName>
+      <Description>顔作成ジオメトリデータ01</Description>
+    </Field>
+    <Field Def="f32 faceGeoData02">
+      <DisplayName>顔作成ジオメトリデータ02</DisplayName>
+      <Description>顔作成ジオメトリデータ02</Description>
+    </Field>
+    <Field Def="f32 faceGeoData03">
+      <DisplayName>顔作成ジオメトリデータ03</DisplayName>
+      <Description>顔作成ジオメトリデータ03</Description>
+    </Field>
+    <Field Def="f32 faceGeoData04">
+      <DisplayName>顔作成ジオメトリデータ04</DisplayName>
+      <Description>顔作成ジオメトリデータ04</Description>
+    </Field>
+    <Field Def="f32 faceGeoData05">
+      <DisplayName>顔作成ジオメトリデータ05</DisplayName>
+      <Description>顔作成ジオメトリデータ05</Description>
+    </Field>
+    <Field Def="f32 faceGeoData06">
+      <DisplayName>顔作成ジオメトリデータ06</DisplayName>
+      <Description>顔作成ジオメトリデータ06</Description>
+    </Field>
+    <Field Def="f32 faceGeoData07">
+      <DisplayName>顔作成ジオメトリデータ07</DisplayName>
+      <Description>顔作成ジオメトリデータ07</Description>
+    </Field>
+    <Field Def="f32 faceGeoData08">
+      <DisplayName>顔作成ジオメトリデータ08</DisplayName>
+      <Description>顔作成ジオメトリデータ08</Description>
+    </Field>
+    <Field Def="f32 faceGeoData09">
+      <DisplayName>顔作成ジオメトリデータ09</DisplayName>
+      <Description>顔作成ジオメトリデータ09</Description>
+    </Field>
+    <Field Def="f32 faceGeoData10">
+      <DisplayName>顔作成ジオメトリデータ10</DisplayName>
+      <Description>顔作成ジオメトリデータ10</Description>
+    </Field>
+    <Field Def="f32 faceGeoData11">
+      <DisplayName>顔作成ジオメトリデータ11</DisplayName>
+      <Description>顔作成ジオメトリデータ11</Description>
+    </Field>
+    <Field Def="f32 faceGeoData12">
+      <DisplayName>顔作成ジオメトリデータ12</DisplayName>
+      <Description>顔作成ジオメトリデータ12</Description>
+    </Field>
+    <Field Def="f32 faceGeoData13">
+      <DisplayName>顔作成ジオメトリデータ13</DisplayName>
+      <Description>顔作成ジオメトリデータ13</Description>
+    </Field>
+    <Field Def="f32 faceGeoData14">
+      <DisplayName>顔作成ジオメトリデータ14</DisplayName>
+      <Description>顔作成ジオメトリデータ14</Description>
+    </Field>
+    <Field Def="f32 faceGeoData15">
+      <DisplayName>顔作成ジオメトリデータ15</DisplayName>
+      <Description>顔作成ジオメトリデータ15</Description>
+    </Field>
+    <Field Def="f32 faceGeoData16">
+      <DisplayName>顔作成ジオメトリデータ16</DisplayName>
+      <Description>顔作成ジオメトリデータ16</Description>
+    </Field>
+    <Field Def="f32 faceGeoData17">
+      <DisplayName>顔作成ジオメトリデータ17</DisplayName>
+      <Description>顔作成ジオメトリデータ17</Description>
+    </Field>
+    <Field Def="f32 faceGeoData18">
+      <DisplayName>顔作成ジオメトリデータ18</DisplayName>
+      <Description>顔作成ジオメトリデータ18</Description>
+    </Field>
+    <Field Def="f32 faceGeoData19">
+      <DisplayName>顔作成ジオメトリデータ19</DisplayName>
+      <Description>顔作成ジオメトリデータ19</Description>
+    </Field>
+    <Field Def="f32 faceGeoData20">
+      <DisplayName>顔作成ジオメトリデータ20</DisplayName>
+      <Description>顔作成ジオメトリデータ20</Description>
+    </Field>
+    <Field Def="f32 faceGeoData21">
+      <DisplayName>顔作成ジオメトリデータ21</DisplayName>
+      <Description>顔作成ジオメトリデータ21</Description>
+    </Field>
+    <Field Def="f32 faceGeoData22">
+      <DisplayName>顔作成ジオメトリデータ22</DisplayName>
+      <Description>顔作成ジオメトリデータ22</Description>
+    </Field>
+    <Field Def="f32 faceGeoData23">
+      <DisplayName>顔作成ジオメトリデータ23</DisplayName>
+      <Description>顔作成ジオメトリデータ23</Description>
+    </Field>
+    <Field Def="f32 faceGeoData24">
+      <DisplayName>顔作成ジオメトリデータ24</DisplayName>
+      <Description>顔作成ジオメトリデータ24</Description>
+    </Field>
+    <Field Def="f32 faceGeoData25">
+      <DisplayName>顔作成ジオメトリデータ25</DisplayName>
+      <Description>顔作成ジオメトリデータ25</Description>
+    </Field>
+    <Field Def="f32 faceGeoData26">
+      <DisplayName>顔作成ジオメトリデータ26</DisplayName>
+      <Description>顔作成ジオメトリデータ26</Description>
+    </Field>
+    <Field Def="f32 faceGeoData27">
+      <DisplayName>顔作成ジオメトリデータ27</DisplayName>
+      <Description>顔作成ジオメトリデータ27</Description>
+    </Field>
+    <Field Def="f32 faceGeoData28">
+      <DisplayName>顔作成ジオメトリデータ28</DisplayName>
+      <Description>顔作成ジオメトリデータ28</Description>
+    </Field>
+    <Field Def="f32 faceGeoData29">
+      <DisplayName>顔作成ジオメトリデータ29</DisplayName>
+      <Description>顔作成ジオメトリデータ29</Description>
+    </Field>
+    <Field Def="f32 faceGeoData30">
+      <DisplayName>顔作成ジオメトリデータ30</DisplayName>
+      <Description>顔作成ジオメトリデータ30</Description>
+    </Field>
+    <Field Def="f32 faceGeoData31">
+      <DisplayName>顔作成ジオメトリデータ31</DisplayName>
+      <Description>顔作成ジオメトリデータ31</Description>
+    </Field>
+    <Field Def="f32 faceGeoData32">
+      <DisplayName>顔作成ジオメトリデータ32</DisplayName>
+      <Description>顔作成ジオメトリデータ32</Description>
+    </Field>
+    <Field Def="f32 faceGeoData33">
+      <DisplayName>顔作成ジオメトリデータ33</DisplayName>
+      <Description>顔作成ジオメトリデータ33</Description>
+    </Field>
+    <Field Def="f32 faceGeoData34">
+      <DisplayName>顔作成ジオメトリデータ34</DisplayName>
+      <Description>顔作成ジオメトリデータ34</Description>
+    </Field>
+    <Field Def="f32 faceGeoData35">
+      <DisplayName>顔作成ジオメトリデータ35</DisplayName>
+      <Description>顔作成ジオメトリデータ35</Description>
+    </Field>
+    <Field Def="f32 faceGeoData36">
+      <DisplayName>顔作成ジオメトリデータ36</DisplayName>
+      <Description>顔作成ジオメトリデータ36</Description>
+    </Field>
+    <Field Def="f32 faceGeoData37">
+      <DisplayName>顔作成ジオメトリデータ37</DisplayName>
+      <Description>顔作成ジオメトリデータ37</Description>
+    </Field>
+    <Field Def="f32 faceGeoData38">
+      <DisplayName>顔作成ジオメトリデータ38</DisplayName>
+      <Description>顔作成ジオメトリデータ38</Description>
+    </Field>
+    <Field Def="f32 faceGeoData39">
+      <DisplayName>顔作成ジオメトリデータ39</DisplayName>
+      <Description>顔作成ジオメトリデータ39</Description>
+    </Field>
+    <Field Def="f32 faceGeoData40">
+      <DisplayName>顔作成ジオメトリデータ40</DisplayName>
+      <Description>顔作成ジオメトリデータ40</Description>
+    </Field>
+    <Field Def="f32 faceGeoData41">
+      <DisplayName>顔作成ジオメトリデータ41</DisplayName>
+      <Description>顔作成ジオメトリデータ41</Description>
+    </Field>
+    <Field Def="f32 faceGeoData42">
+      <DisplayName>顔作成ジオメトリデータ42</DisplayName>
+      <Description>顔作成ジオメトリデータ42</Description>
+    </Field>
+    <Field Def="f32 faceGeoData43">
+      <DisplayName>顔作成ジオメトリデータ43</DisplayName>
+      <Description>顔作成ジオメトリデータ43</Description>
+    </Field>
+    <Field Def="f32 faceGeoData44">
+      <DisplayName>顔作成ジオメトリデータ44</DisplayName>
+      <Description>顔作成ジオメトリデータ44</Description>
+    </Field>
+    <Field Def="f32 faceGeoData45">
+      <DisplayName>顔作成ジオメトリデータ45</DisplayName>
+      <Description>顔作成ジオメトリデータ45</Description>
+    </Field>
+    <Field Def="f32 faceGeoData46">
+      <DisplayName>顔作成ジオメトリデータ46</DisplayName>
+      <Description>顔作成ジオメトリデータ46</Description>
+    </Field>
+    <Field Def="f32 faceGeoData47">
+      <DisplayName>顔作成ジオメトリデータ47</DisplayName>
+      <Description>顔作成ジオメトリデータ47</Description>
+    </Field>
+    <Field Def="f32 faceGeoData48">
+      <DisplayName>顔作成ジオメトリデータ48</DisplayName>
+      <Description>顔作成ジオメトリデータ48</Description>
+    </Field>
+    <Field Def="f32 faceGeoData49">
+      <DisplayName>顔作成ジオメトリデータ49</DisplayName>
+      <Description>顔作成ジオメトリデータ49</Description>
+    </Field>
+    <Field Def="f32 faceGeoData50">
+      <DisplayName>顔作成ジオメトリデータ50</DisplayName>
+      <Description>顔作成ジオメトリデータ50</Description>
+    </Field>
+    <Field Def="f32 faceGeoData51">
+      <DisplayName>顔作成ジオメトリデータ51</DisplayName>
+      <Description>顔作成ジオメトリデータ51</Description>
+    </Field>
+    <Field Def="f32 faceGeoData52">
+      <DisplayName>顔作成ジオメトリデータ52</DisplayName>
+      <Description>顔作成ジオメトリデータ52</Description>
+    </Field>
+    <Field Def="f32 faceGeoData53">
+      <DisplayName>顔作成ジオメトリデータ53</DisplayName>
+      <Description>顔作成ジオメトリデータ53</Description>
+    </Field>
+    <Field Def="f32 faceGeoData54">
+      <DisplayName>顔作成ジオメトリデータ54</DisplayName>
+      <Description>顔作成ジオメトリデータ54</Description>
+    </Field>
+    <Field Def="f32 faceGeoData55">
+      <DisplayName>顔作成ジオメトリデータ55</DisplayName>
+      <Description>顔作成ジオメトリデータ55</Description>
+    </Field>
+    <Field Def="f32 faceGeoData56">
+      <DisplayName>顔作成ジオメトリデータ56</DisplayName>
+      <Description>顔作成ジオメトリデータ56</Description>
+    </Field>
+    <Field Def="f32 faceGeoData57">
+      <DisplayName>顔作成ジオメトリデータ57</DisplayName>
+      <Description>顔作成ジオメトリデータ57</Description>
+    </Field>
+    <Field Def="f32 faceGeoData58">
+      <DisplayName>顔作成ジオメトリデータ58</DisplayName>
+      <Description>顔作成ジオメトリデータ58</Description>
+    </Field>
+    <Field Def="f32 faceGeoData59">
+      <DisplayName>顔作成ジオメトリデータ59</DisplayName>
+      <Description>顔作成ジオメトリデータ59</Description>
+    </Field>
+    <Field Def="f32 faceGeoData60">
+      <DisplayName>顔作成ジオメトリデータ60</DisplayName>
+      <Description>顔作成ジオメトリデータ60</Description>
+    </Field>
+    <Field Def="f32 faceTexData00">
+      <DisplayName>顔作成テクスチャデータ00</DisplayName>
+      <Description>顔作成テクスチャデータ00</Description>
+    </Field>
+    <Field Def="f32 faceTexData01">
+      <DisplayName>顔作成テクスチャデータ01</DisplayName>
+      <Description>顔作成テクスチャデータ01</Description>
+    </Field>
+    <Field Def="f32 faceTexData02">
+      <DisplayName>顔作成テクスチャデータ02</DisplayName>
+      <Description>顔作成テクスチャデータ02</Description>
+    </Field>
+    <Field Def="f32 faceTexData03">
+      <DisplayName>顔作成テクスチャデータ03</DisplayName>
+      <Description>顔作成テクスチャデータ03</Description>
+    </Field>
+    <Field Def="f32 faceTexData04">
+      <DisplayName>顔作成テクスチャデータ04</DisplayName>
+      <Description>顔作成テクスチャデータ04</Description>
+    </Field>
+    <Field Def="f32 faceTexData05">
+      <DisplayName>顔作成テクスチャデータ05</DisplayName>
+      <Description>顔作成テクスチャデータ05</Description>
+    </Field>
+    <Field Def="f32 faceTexData06">
+      <DisplayName>顔作成テクスチャデータ06</DisplayName>
+      <Description>顔作成テクスチャデータ06</Description>
+    </Field>
+    <Field Def="f32 faceTexData07">
+      <DisplayName>顔作成テクスチャデータ07</DisplayName>
+      <Description>顔作成テクスチャデータ07</Description>
+    </Field>
+    <Field Def="f32 faceTexData08">
+      <DisplayName>顔作成テクスチャデータ08</DisplayName>
+      <Description>顔作成テクスチャデータ08</Description>
+    </Field>
+    <Field Def="f32 faceTexData09">
+      <DisplayName>顔作成テクスチャデータ09</DisplayName>
+      <Description>顔作成テクスチャデータ09</Description>
+    </Field>
+    <Field Def="f32 faceTexData10">
+      <DisplayName>顔作成テクスチャデータ10</DisplayName>
+      <Description>顔作成テクスチャデータ10</Description>
+    </Field>
+    <Field Def="f32 faceTexData11">
+      <DisplayName>顔作成テクスチャデータ11</DisplayName>
+      <Description>顔作成テクスチャデータ11</Description>
+    </Field>
+    <Field Def="f32 faceTexData12">
+      <DisplayName>顔作成テクスチャデータ12</DisplayName>
+      <Description>顔作成テクスチャデータ12</Description>
+    </Field>
+    <Field Def="f32 faceTexData13">
+      <DisplayName>顔作成テクスチャデータ13</DisplayName>
+      <Description>顔作成テクスチャデータ13</Description>
+    </Field>
+    <Field Def="f32 faceTexData14">
+      <DisplayName>顔作成テクスチャデータ14</DisplayName>
+      <Description>顔作成テクスチャデータ14</Description>
+    </Field>
+    <Field Def="f32 faceTexData15">
+      <DisplayName>顔作成テクスチャデータ15</DisplayName>
+      <Description>顔作成テクスチャデータ15</Description>
+    </Field>
+    <Field Def="f32 faceTexData16">
+      <DisplayName>顔作成テクスチャデータ16</DisplayName>
+      <Description>顔作成テクスチャデータ16</Description>
+    </Field>
+    <Field Def="f32 faceTexData17">
+      <DisplayName>顔作成テクスチャデータ17</DisplayName>
+      <Description>顔作成テクスチャデータ17</Description>
+    </Field>
+    <Field Def="f32 faceTexData18">
+      <DisplayName>顔作成テクスチャデータ18</DisplayName>
+      <Description>顔作成テクスチャデータ18</Description>
+    </Field>
+    <Field Def="f32 faceTexData19">
+      <DisplayName>顔作成テクスチャデータ19</DisplayName>
+      <Description>顔作成テクスチャデータ19</Description>
+    </Field>
+    <Field Def="f32 faceTexData20">
+      <DisplayName>顔作成テクスチャデータ20</DisplayName>
+      <Description>顔作成テクスチャデータ20</Description>
+    </Field>
+    <Field Def="f32 faceTexData21">
+      <DisplayName>顔作成テクスチャデータ21</DisplayName>
+      <Description>顔作成テクスチャデータ21</Description>
+    </Field>
+    <Field Def="f32 faceTexData22">
+      <DisplayName>顔作成テクスチャデータ22</DisplayName>
+      <Description>顔作成テクスチャデータ22</Description>
+    </Field>
+    <Field Def="f32 faceTexData23">
+      <DisplayName>顔作成テクスチャデータ23</DisplayName>
+      <Description>顔作成テクスチャデータ23</Description>
+    </Field>
+    <Field Def="f32 faceTexData24">
+      <DisplayName>顔作成テクスチャデータ24</DisplayName>
+      <Description>顔作成テクスチャデータ24</Description>
+    </Field>
+    <Field Def="f32 faceTexData25">
+      <DisplayName>顔作成テクスチャデータ25</DisplayName>
+      <Description>顔作成テクスチャデータ25</Description>
+    </Field>
+    <Field Def="f32 faceTexData26">
+      <DisplayName>顔作成テクスチャデータ26</DisplayName>
+      <Description>顔作成テクスチャデータ26</Description>
+    </Field>
+    <Field Def="f32 faceTexData27">
+      <DisplayName>顔作成テクスチャデータ27</DisplayName>
+      <Description>顔作成テクスチャデータ27</Description>
+    </Field>
+    <Field Def="f32 faceTexData28">
+      <DisplayName>顔作成テクスチャデータ28</DisplayName>
+      <Description>顔作成テクスチャデータ28</Description>
+    </Field>
+    <Field Def="f32 faceTexData29">
+      <DisplayName>顔作成テクスチャデータ29</DisplayName>
+      <Description>顔作成テクスチャデータ29</Description>
+    </Field>
+    <Field Def="f32 faceTexData30">
+      <DisplayName>顔作成テクスチャデータ30</DisplayName>
+      <Description>顔作成テクスチャデータ30</Description>
+    </Field>
+    <Field Def="f32 faceTexData31">
+      <DisplayName>顔作成テクスチャデータ31</DisplayName>
+      <Description>顔作成テクスチャデータ31</Description>
+    </Field>
+    <Field Def="f32 faceTexData32">
+      <DisplayName>顔作成テクスチャデータ32</DisplayName>
+      <Description>顔作成テクスチャデータ32</Description>
+    </Field>
+    <Field Def="f32 faceTexData33">
+      <DisplayName>顔作成テクスチャデータ33</DisplayName>
+      <Description>顔作成テクスチャデータ33</Description>
+    </Field>
+    <Field Def="f32 faceTexData34">
+      <DisplayName>顔作成テクスチャデータ34</DisplayName>
+      <Description>顔作成テクスチャデータ34</Description>
+    </Field>
+    <Field Def="f32 faceTexData35">
+      <DisplayName>顔作成テクスチャデータ35</DisplayName>
+      <Description>顔作成テクスチャデータ35</Description>
+    </Field>
   </Fields>
 </PARAMDEF>

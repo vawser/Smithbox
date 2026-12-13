@@ -7,12 +7,12 @@
     {
       "Field": "edgeColorA",
       "Name": "Edge Color: Alpha",
-      "Description": "Edge color A."
+      "Description": "Fourth component of the edge (rim) colour, sent to the phantom shader as is with Edge Color R/G/B."
     },
     {
       "Field": "frontColorA",
       "Name": "Front Color: Alpha",
-      "Description": "The front color is A."
+      "Description": "Fourth component of the front (facing) colour, sent to the phantom shader as is with Front Color R/G/B."
     },
     {
       "Field": "diffMulColorA",
@@ -27,37 +27,37 @@
     {
       "Field": "lightColorA",
       "Name": "Light Color: Alpha",
-      "Description": "Light color A."
+      "Description": "Fourth component of the light colour, sent to the phantom shader as is."
     },
     {
       "Field": "edgeColorR",
       "Name": "Edge Color: R",
-      "Description": "Edge color R."
+      "Description": "Edge (rim) colour, red: 0-255, sent to the shader as 0-1."
     },
     {
       "Field": "edgeColorG",
       "Name": "Edge Color: G",
-      "Description": "Edge color G."
+      "Description": "Edge (rim) colour, green: 0-255, sent to the shader as 0-1."
     },
     {
       "Field": "edgeColorB",
       "Name": "Edge Color: B",
-      "Description": "Edge color B."
+      "Description": "Edge (rim) colour, blue: 0-255, sent to the shader as 0-1."
     },
     {
       "Field": "frontColorR",
       "Name": "Front Color: R",
-      "Description": "The front color is R."
+      "Description": "Front (facing) colour, red: 0-255, sent to the shader as 0-1."
     },
     {
       "Field": "frontColorG",
       "Name": "Front Color: G",
-      "Description": "The front color is G."
+      "Description": "Front (facing) colour, green: 0-255, sent to the shader as 0-1."
     },
     {
       "Field": "frontColorB",
       "Name": "Front Color: B",
-      "Description": "Front color B."
+      "Description": "Front (facing) colour, blue: 0-255, sent to the shader as 0-1."
     },
     {
       "Field": "diffMulColorR",
@@ -92,17 +92,17 @@
     {
       "Field": "lightColorR",
       "Name": "Light Color: R",
-      "Description": "Light color R."
+      "Description": "Light colour, red: 0-255, sent to the shader as 0-1."
     },
     {
       "Field": "lightColorG",
       "Name": "Light Color: G",
-      "Description": "Light color G."
+      "Description": "Light colour, green: 0-255, sent to the shader as 0-1."
     },
     {
       "Field": "lightColorB",
       "Name": "Light Color: B",
-      "Description": "Light color B."
+      "Description": "Light colour, blue: 0-255, sent to the shader as 0-1."
     },
     {
       "Field": "pad1",
@@ -117,7 +117,7 @@
     {
       "Field": "blendRate",
       "Name": "Blend Rate",
-      "Description": "The blend ratio."
+      "Description": "Appears unused by the game. Retail: 1, 0.75, 0.6, 0.5 or 0.3."
     },
     {
       "Field": "blendType",
@@ -132,12 +132,12 @@
     {
       "Field": "isFrontSubtract",
       "Name": "Perform Front Color Subtraction",
-      "Description": "Is it front color subtraction?"
+      "Description": "If ON, the shader subtracts the front colour instead of adding it."
     },
     {
       "Field": "isNo2Pass",
       "Name": "Is 1 Pass Only",
-      "Description": "Do you not do 2pass?"
+      "Description": "If ON, the second rendering pass is skipped."
     }
   ]
 }

@@ -1,0 +1,63 @@
+{
+  "Param": "WEAPON_GEN_PARAM_ST",
+  "Type": "WEAPON_GEN_PARAM_ST",
+  "Name": "WEAPON_GEN_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "wepParamId",
+      "Name": "武器パラムID",
+      "Description": "装備品_武器パラメータのID"
+    },
+    {
+      "Field": "gemSlotType_0",
+      "Name": "０：魔石スロットタイプ",
+      "Description": "０：魔石スロットタイプ"
+    },
+    {
+      "Field": "gemGenId0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "gemSlotType_1",
+      "Name": "１：魔石スロットタイプ",
+      "Description": "１：魔石スロットタイプ"
+    },
+    {
+      "Field": "gemGenId1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "gemSlotType_2",
+      "Name": "２：魔石スロットタイプ",
+      "Description": "２：魔石スロットタイプ"
+    },
+    {
+      "Field": "gemGenId2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "gemSlotType_3",
+      "Name": "３：魔石スロットタイプ",
+      "Description": "３：魔石スロットタイプ"
+    },
+    {
+      "Field": "gemGenId3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "gemSlotType_4",
+      "Name": "４：魔石スロットタイプ",
+      "Description": "４：魔石スロットタイプ"
+    },
+    {
+      "Field": "gemGenId4",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

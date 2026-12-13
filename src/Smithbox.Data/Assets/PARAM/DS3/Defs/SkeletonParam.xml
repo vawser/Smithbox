@@ -7,31 +7,105 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="f32 neckTurnGain" />
-    <Field Def="s16 originalGroundHeightMS" />
-    <Field Def="s16 minAnkleHeightMS = -30" />
-    <Field Def="s16 maxAnkleHeightMS = 70" />
-    <Field Def="s16 cosineMaxKneeAngle = -95" />
-    <Field Def="s16 cosineMinKneeAngle = 55" />
-    <Field Def="s16 footPlantedAnkleHeightMS = 1" />
-    <Field Def="s16 footRaisedAnkleHeightMS = 30" />
-    <Field Def="s16 raycastDistanceUp = 250" />
-    <Field Def="s16 raycastDistanceDown = 235" />
-    <Field Def="s16 footEndLS_X" />
-    <Field Def="s16 footEndLS_Y" />
-    <Field Def="s16 footEndLS_Z" />
-    <Field Def="s16 onOffGain = 18" />
+    <Field Def="f32 neckTurnGain">
+      <DisplayName>首振りゲイン</DisplayName>
+      <Description>首振りゲイン。高いほど早く回る</Description>
+    </Field>
+    <Field Def="s16 originalGroundHeightMS">
+      <DisplayName>原点から地面への高さ[cm]</DisplayName>
+      <Description>原点から地面への高さ[cm]</Description>
+    </Field>
+    <Field Def="s16 minAnkleHeightMS = -30">
+      <DisplayName>足首を上げられる最低の高さ[cm]</DisplayName>
+      <Description>足首を上げられる最低の高さ[cm]</Description>
+    </Field>
+    <Field Def="s16 maxAnkleHeightMS = 70">
+      <DisplayName>足首を上げられる最大の高さ[cm]</DisplayName>
+      <Description>足首を上げられる最大の高さ[cm]</Description>
+    </Field>
+    <Field Def="s16 cosineMaxKneeAngle = -95">
+      <DisplayName>ひざを曲げられる最大の角度(コサインの値)</DisplayName>
+      <Description>ひざを曲げられる最大の角度(コサインの値)</Description>
+    </Field>
+    <Field Def="s16 cosineMinKneeAngle = 55">
+      <DisplayName>ひざを曲げられる最小の角度</DisplayName>
+      <Description>ひざを曲げられる最小の角度</Description>
+    </Field>
+    <Field Def="s16 footPlantedAnkleHeightMS = 1">
+      <DisplayName>足首がくっついていると仮定する最低位置[cm]</DisplayName>
+      <Description>足首がこの位置よりも低い場合には足がくっついていると仮定する[cm]</Description>
+    </Field>
+    <Field Def="s16 footRaisedAnkleHeightMS = 30">
+      <DisplayName>足首が離れていると仮定する最高位置[cm]</DisplayName>
+      <Description>足首がこの位置よりも高い場合には足が離れていると仮定する[cm]</Description>
+    </Field>
+    <Field Def="s16 raycastDistanceUp = 250">
+      <DisplayName>足首よりどれぐらい上からレイキャストするか[cm]</DisplayName>
+      <Description>足首よりどれぐらい上からレイキャストするか[cm]</Description>
+    </Field>
+    <Field Def="s16 raycastDistanceDown = 235">
+      <DisplayName>足首からどれぐらい下までレイキャストするか[cm]</DisplayName>
+      <Description>足首からどれぐらい下までレイキャストするか[cm]</Description>
+    </Field>
+    <Field Def="s16 footEndLS_X">
+      <DisplayName>つま先位置X[cm]</DisplayName>
+      <Description>つま先位置X[cm]</Description>
+    </Field>
+    <Field Def="s16 footEndLS_Y">
+      <DisplayName>つま先位置Y[cm]</DisplayName>
+      <Description>つま先位置Y[cm]</Description>
+    </Field>
+    <Field Def="s16 footEndLS_Z">
+      <DisplayName>つま先位置Z[cm]</DisplayName>
+      <Description>つま先位置Z[cm]</Description>
+    </Field>
+    <Field Def="s16 onOffGain = 18">
+      <DisplayName>足の接地をオンオフするときのゲイン[1/100]</DisplayName>
+      <Description>足の接地をオンオフするときのゲイン[1/100]</Description>
+    </Field>
     <Field Def="s16 groundAcsendingGain = 100" />
-    <Field Def="s16 groundDescendingGain = 100" />
-    <Field Def="s16 footRaisedGain = 20" />
-    <Field Def="s16 footPlantedGain = 100" />
-    <Field Def="s16 footUnlockGain = 80" />
-    <Field Def="u8 kneeAxisType = 4" />
-    <Field Def="u8 useFootLocking" />
-    <Field Def="u8 footPlacementOn = 1" />
-    <Field Def="u8 twistKneeAxisType = 1" />
-    <Field Def="u8 neckTurnPriority" />
-    <Field Def="u8 neckTurnMaxAngle" />
-    <Field Def="dummy8 pad1[2]" />
+    <Field Def="s16 groundDescendingGain = 100">
+      <DisplayName>地面の高さが低くなったときのゲイン[1/100]</DisplayName>
+      <Description>地面の高さが低くなったときのゲイン[1/100]</Description>
+    </Field>
+    <Field Def="s16 footRaisedGain = 20">
+      <DisplayName>足が上がったときのゲイン[1/100]</DisplayName>
+      <Description>足が上がったときのゲイン[1/100]</Description>
+    </Field>
+    <Field Def="s16 footPlantedGain = 100">
+      <DisplayName>足が接地したときのゲイン[1/100]</DisplayName>
+      <Description>足が接地したときのゲイン[1/100]</Description>
+    </Field>
+    <Field Def="s16 footUnlockGain = 80">
+      <DisplayName>足がロック/アンロックしたときのゲイン[1/100]</DisplayName>
+      <Description>足がロック/アンロックしたときのゲイン[1/100]</Description>
+    </Field>
+    <Field Def="u8 kneeAxisType = 4">
+      <DisplayName>ひざの軸方向</DisplayName>
+      <Description>ひざの軸方向</Description>
+    </Field>
+    <Field Def="u8 useFootLocking">
+      <DisplayName>足/足首をロック（固定？）するか</DisplayName>
+      <Description>足/足首をロック（固定？）するか</Description>
+    </Field>
+    <Field Def="u8 footPlacementOn = 1">
+      <DisplayName>足の接地が有効か</DisplayName>
+      <Description>足の接地が有効か</Description>
+    </Field>
+    <Field Def="u8 twistKneeAxisType = 1">
+      <DisplayName>ひねり用ひざ関節の軸方向</DisplayName>
+      <Description>ひねり用ひざ関節の回転を無視する軸方向</Description>
+    </Field>
+    <Field Def="u8 neckTurnPriority">
+      <DisplayName>首振り優先度</DisplayName>
+      <Description>低いほど先に回る。-1で首振りしない</Description>
+    </Field>
+    <Field Def="u8 neckTurnMaxAngle">
+      <DisplayName>首振り最大角度</DisplayName>
+      <Description>この関節の最大旋回角度。この角度以上はまがらない</Description>
+    </Field>
+    <Field Def="dummy8 pad1[2]">
+      <DisplayName>パディング1</DisplayName>
+    </Field>
   </Fields>
 </PARAMDEF>

@@ -58,46 +58,127 @@
     <Field Def="u8 hit2_Priority" />
     <Field Def="u8 hit3_Priority" />
     <Field Def="u8 damageLevel = 2" />
-    <Field Def="u8 mapHitType" />
+    <Field Def="u8 mapHitType">
+      <DisplayName>マップあたり参照</DisplayName>
+      <Description>攻撃あたりが、どのマップあたりを見るか？を設定</Description>
+    </Field>
     <Field Def="s8 GuardCutCancelRate" />
     <Field Def="u8 AtkAttribute = 4" />
-    <Field Def="u8 spAttribute = -1" />
-    <Field Def="u8 atkType" />
-    <Field Def="u8 atkMaterial = -1" />
-    <Field Def="s8 atkSize" />
+    <Field Def="u8 spAttribute = -1">
+      <DisplayName>特殊属性</DisplayName>
+      <Description>攻撃に設定する特殊属性</Description>
+    </Field>
+    <Field Def="u8 atkType">
+      <DisplayName>攻撃属性[SFX/SE]</DisplayName>
+      <Description>攻撃時のSFX/SEを指定(属性、材質、サイズで1セット)</Description>
+    </Field>
+    <Field Def="u8 atkMaterial = -1">
+      <DisplayName>攻撃材質[SFX/SE]</DisplayName>
+      <Description>攻撃時のSFX/SEを指定(属性、材質、サイズで1セット)</Description>
+    </Field>
+    <Field Def="s8 atkSize">
+      <DisplayName>攻撃サイズ[SFX/SE]</DisplayName>
+      <Description>攻撃時のSFX/SEを指定（予備だが使用されているので、必ず空欄or小を設定すること）</Description>
+    </Field>
     <Field Def="s8 DefMaterial = -1" />
     <Field Def="s8 DefSfxMaterial" />
     <Field Def="u8 HitSourceType" />
     <Field Def="u8 ThrowFlag" />
-    <Field Def="u8 disableGuard:1" />
-    <Field Def="u8 disableStaminaAttack:1" />
-    <Field Def="u8 disableHitSpEffect:1" />
-    <Field Def="u8 IgnoreNotifyMissSwingForAI:1" />
-    <Field Def="u8 repeatHitSfx:1" />
+    <Field Def="u8 disableGuard:1">
+      <DisplayName>ガード不可フラグ</DisplayName>
+      <Description>1の場合、ガード側のガードを無視して、ダメージレベルを入れる</Description>
+    </Field>
+    <Field Def="u8 disableStaminaAttack:1">
+      <DisplayName>スタミナ減らない</DisplayName>
+      <Description>スタミナ攻撃力による「崩され判定」は行うが、実際にスタミナは減らさない</Description>
+    </Field>
+    <Field Def="u8 disableHitSpEffect:1">
+      <DisplayName>ヒット時特殊効果無効</DisplayName>
+      <Description>攻撃ヒットしたときの特殊効果を無効にします。SCEバグ対策</Description>
+    </Field>
+    <Field Def="u8 IgnoreNotifyMissSwingForAI:1">
+      <DisplayName>AIに空振り通知しない</DisplayName>
+      <Description>AIに空振り通知しない</Description>
+    </Field>
+    <Field Def="u8 repeatHitSfx:1">
+      <DisplayName>ＨＩＴ時にＳＦＸを何度も出すか</DisplayName>
+      <Description>敵専用：壁Hit時のSFXが連続で発生するか</Description>
+    </Field>
     <Field Def="u8 IsArrowAtk:1" />
     <Field Def="u8 IsGhostAtk:1" />
-    <Field Def="u8 isDisableNoDamage:1" />
+    <Field Def="u8 isDisableNoDamage:1">
+      <DisplayName>無敵無効か</DisplayName>
+      <Description>ステップ等の無敵効果を無視します、TAEの完全無敵は無視できません。</Description>
+    </Field>
     <Field Def="u8 atkPowForSfxSe" />
     <Field Def="u8 atkDirForSfxSe" />
-    <Field Def="u8 opposeTarget:1 = 1" />
-    <Field Def="u8 friendlyTarget:1" />
-    <Field Def="u8 selfTarget:1" />
-    <Field Def="u8 isChargeAtk:1" />
-    <Field Def="u8 isShareHitList:1" />
-    <Field Def="u8 isCheckObjPenetration:1" />
-    <Field Def="u8 excludeThreatLvNotify:1" />
+    <Field Def="u8 opposeTarget:1 = 1">
+      <DisplayName>対象：●敵対</DisplayName>
+      <Description>対象：●敵対</Description>
+    </Field>
+    <Field Def="u8 friendlyTarget:1">
+      <DisplayName>対象：○味方</DisplayName>
+      <Description>対象：○味方</Description>
+    </Field>
+    <Field Def="u8 selfTarget:1">
+      <DisplayName>対象：自分</DisplayName>
+      <Description>対象：自分</Description>
+    </Field>
+    <Field Def="u8 isChargeAtk:1">
+      <DisplayName>溜め攻撃か?</DisplayName>
+      <Description>溜め攻撃か？</Description>
+    </Field>
+    <Field Def="u8 isShareHitList:1">
+      <DisplayName>ヒットリスト共有するか?</DisplayName>
+      <Description>ヒットリスト共有設定(TAE側でも正しく設定されないと機能しません)</Description>
+    </Field>
+    <Field Def="u8 isCheckObjPenetration:1">
+      <DisplayName>オブジェ貫通チェックを行うか</DisplayName>
+      <Description>オブジェ越しの対象を攻撃できるかどうかの判定を行います（ローカルプレイヤーのみ有効）</Description>
+    </Field>
+    <Field Def="u8 excludeThreatLvNotify:1">
+      <DisplayName>脅威度通知対象除外か</DisplayName>
+      <Description>脅威度通知対象除外か</Description>
+    </Field>
     <Field Def="u8 0x81_1:1" />
-    <Field Def="u8 atkBehaviorId" />
+    <Field Def="u8 atkBehaviorId">
+      <DisplayName>Behavior用識別値1</DisplayName>
+      <Description>Behavior用識別値：特大ダメージ遷移</Description>
+    </Field>
     <Field Def="u8 sameAttackJudgmentId" />
     <Field Def="s32 deathCauseId" />
-    <Field Def="s32 decalId1" />
-    <Field Def="s32 decalId2 = 100" />
-    <Field Def="s32 AppearAiSoundId = 2030" />
-    <Field Def="s32 HitAiSoundId = 2130" />
-    <Field Def="s32 HitRumbleId = -1" />
-    <Field Def="s32 HitRumbleIdByNormal = -1" />
-    <Field Def="s32 HitRumbleIdByMiddle = -1" />
-    <Field Def="s32 HitRumbleIdByRoot = -1" />
+    <Field Def="s32 decalId1">
+      <DisplayName>デカールID1（直接指定）</DisplayName>
+      <Description>デカールID1（直接指定）</Description>
+    </Field>
+    <Field Def="s32 decalId2 = 100">
+      <DisplayName>デカールID2（直接指定）</DisplayName>
+      <Description>デカールID2（直接指定）</Description>
+    </Field>
+    <Field Def="s32 AppearAiSoundId = 2030">
+      <DisplayName>発生時AI音ID</DisplayName>
+      <Description>攻撃発生時に発生させるAI音のID</Description>
+    </Field>
+    <Field Def="s32 HitAiSoundId = 2130">
+      <DisplayName>ヒット時AI音ID</DisplayName>
+      <Description>ヒット時に発生させるAI音のID</Description>
+    </Field>
+    <Field Def="s32 HitRumbleId = -1">
+      <DisplayName>ヒット時振動効果(-1無効)</DisplayName>
+      <Description>ヒット時の振動ID（-1無効）。次の3つのどれにも当てはまらない時の振動IDとなる</Description>
+    </Field>
+    <Field Def="s32 HitRumbleIdByNormal = -1">
+      <DisplayName>先端ヒット時振動ID</DisplayName>
+      <Description>先端にヒットした時のヒット時振動ID（-1無効）</Description>
+    </Field>
+    <Field Def="s32 HitRumbleIdByMiddle = -1">
+      <DisplayName>真ん中ヒット時振動ID</DisplayName>
+      <Description>真ん中にヒットした時のヒット時振動ID（-1無効）</Description>
+    </Field>
+    <Field Def="s32 HitRumbleIdByRoot = -1">
+      <DisplayName>根本ヒット時振動ID</DisplayName>
+      <Description>根本にヒットした時のヒット時振動ID（-1無効）</Description>
+    </Field>
     <Field Def="s32 traceSfxId0 = -1">
       <DisplayName>剣閃SfxID_０</DisplayName>
       <Description>剣閃SfxID_０(-1無効)</Description>
@@ -342,21 +423,60 @@
     <Field Def="s16 defMaterialVal0 = 255" />
     <Field Def="s16 defMaterialVal1 = 139" />
     <Field Def="s16 defMaterialVal2 = 139" />
-    <Field Def="s16 atkDarkCorrection = 100" />
-    <Field Def="s16 atkDark" />
+    <Field Def="s16 atkDarkCorrection = 100">
+      <DisplayName>闇攻撃力補正値</DisplayName>
+      <Description>PCのみ。闇攻撃力に掛ける倍率（弓の場合は、飛び道具を補正）</Description>
+    </Field>
+    <Field Def="s16 atkDark">
+      <DisplayName>闇攻撃力</DisplayName>
+      <Description>NPCのみ。闇攻撃の追加ダメージ</Description>
+    </Field>
     <Field Def="dummy8 pad9:1" />
-    <Field Def="u8 isDisableParry:1 = 1" />
-    <Field Def="u8 isDisableBothHandsAtkBonus:1" />
-    <Field Def="u8 isInvalidatedByNoDamageInAir:1" />
+    <Field Def="u8 isDisableParry:1 = 1">
+      <DisplayName>攻撃接触パリィ判定無効</DisplayName>
+      <Description>新パリィ制御を無効化するかどうかのフラグです。攻撃側のダメージが、防御側でパリィ状態のキャラに接触した場合にパリィされたと判定する処理。</Description>
+    </Field>
+    <Field Def="u8 isDisableBothHandsAtkBonus:1">
+      <DisplayName>両手持ち時攻撃力ボーナス無効か</DisplayName>
+      <Description>両手時の成長ステータス1.5倍適応を使わないようにする</Description>
+    </Field>
+    <Field Def="u8 isInvalidatedByNoDamageInAir:1">
+      <DisplayName>限定無敵（空中のみ）で無効化されるか</DisplayName>
+      <Description>「無敵を貫通するか」が◯の場合、この設定は無視されます</Description>
+    </Field>
     <Field Def="dummy8 pad8:4" />
-    <Field Def="u8 dmgLevel_vsPlayer" />
-    <Field Def="u16 statusAilmentAtkPowerCorrectRate = 100" />
-    <Field Def="u16 spEffectAtkPowerCorrectRate_byPoint = 100" />
-    <Field Def="u16 spEffectAtkPowerCorrectRate_byRate = 100" />
-    <Field Def="u16 spEffectAtkPowerCorrectRate_byDmg = 100" />
-    <Field Def="u8 atkBehaviorId_2" />
-    <Field Def="u8 throwDamageAttribute" />
-    <Field Def="s16 statusAilmentAtkPowerCorrectRate_byPoint = 100" />
+    <Field Def="u8 dmgLevel_vsPlayer">
+      <DisplayName>ダメージレベル 対プレイヤー</DisplayName>
+      <Description>プレイヤーに対するダメージレベル。“0(デフォルト)”であれば使わない。“0(デフォルト)”以外の値域の意味は、《ダメージレベル》と同じ。</Description>
+    </Field>
+    <Field Def="u16 statusAilmentAtkPowerCorrectRate = 100">
+      <DisplayName>状態異常攻撃力倍率補正</DisplayName>
+      <Description>特殊効果の状態異常攻撃力に対して、倍率補正を行う。</Description>
+    </Field>
+    <Field Def="u16 spEffectAtkPowerCorrectRate_byPoint = 100">
+      <DisplayName>特殊効果攻撃力倍率補正（攻撃力ポイント）</DisplayName>
+      <Description>特殊効果の～～攻撃力[point]に対して、倍率補正を行う。</Description>
+    </Field>
+    <Field Def="u16 spEffectAtkPowerCorrectRate_byRate = 100">
+      <DisplayName>特殊効果攻撃力倍率補正（攻撃力倍率）</DisplayName>
+      <Description>特殊効果の～～攻撃力倍率に対して、倍率補正を行う。</Description>
+    </Field>
+    <Field Def="u16 spEffectAtkPowerCorrectRate_byDmg = 100">
+      <DisplayName>特殊効果攻撃力倍率補正（最終攻撃力倍率）</DisplayName>
+      <Description>特殊効果の攻撃側：～～ダメージ倍率に対して、倍率補正を行う。</Description>
+    </Field>
+    <Field Def="u8 atkBehaviorId_2">
+      <DisplayName>Behavior用識別値2</DisplayName>
+      <Description>Behavior用識別値：特定の時だけダメージモーションを再生する </Description>
+    </Field>
+    <Field Def="u8 throwDamageAttribute">
+      <DisplayName>投げダメージ属性</DisplayName>
+      <Description>攻撃判定の投げダメージの属性。対応する特殊効果がかかるようになる。攻撃のATK_PATAM_THROWFLAG_TYPEが「2：投げ」の場合にのみ、機能を発揮する</Description>
+    </Field>
+    <Field Def="s16 statusAilmentAtkPowerCorrectRate_byPoint = 100">
+      <DisplayName>特殊効果状態異常補正（攻撃力ポイント）</DisplayName>
+      <Description>特殊効果の「状態異常攻撃力倍率補正を適応するか」に対して、倍率補正を行う。</Description>
+    </Field>
     <Field Def="s32 atkElementCorrectId = -1" />
     <Field Def="dummy8 pad2[12]" />
   </Fields>

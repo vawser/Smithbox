@@ -356,13 +356,13 @@
     },
     {
       "Field": "atkPowForSfxSe",
-      "Name": "Attack Power for SFX Effect",
-      "Description": ""
+      "Name": "Hit SFX Strength",
+      "Description": "Picks the column within the hit's group in HitEffectSfxParam and HitEffectSeParam: 0 Normal, 1 Small, 2 Large, 3 Special 1, 4 Special 2."
     },
     {
       "Field": "atkDirForSfxSe",
-      "Name": "Attack Direction for SFX Effect",
-      "Description": ""
+      "Name": "Hit SFX Direction",
+      "Description": "Direction of the hit, used to pick the hit effect: 0 Front, 1 Top, 2 Bottom, 3 Left, 4 Right."
     },
     {
       "Field": "opposeTarget",
@@ -377,22 +377,22 @@
     {
       "Field": "selfTarget",
       "Name": "Self Target",
-      "Description": "Attack can hit self"
+      "Description": "If ON, the attack can hit its own owner."
     },
     {
       "Field": "isChargeAtk",
       "Name": "Is Charge Attack",
-      "Description": ""
+      "Description": "If ON, the attack counts as a charged attack."
     },
     {
       "Field": "isShareHitList",
       "Name": "Is Hit List Shared",
-      "Description": ""
+      "Description": "If ON, the attack shares its hit list (the targets it has already hit) with other attacks. Only works when the TAE event is set up for it too."
     },
     {
       "Field": "isCheckObjPenetration",
       "Name": "Is Object Penetration Checked",
-      "Description": ""
+      "Description": "If ON, checks whether the attack can hit targets behind objects. Only applies to the local player."
     },
     {
       "Field": "excludeThreatLvNotify",
@@ -401,8 +401,8 @@
     },
     {
       "Field": "0x81_1",
-      "Name": "",
-      "Description": ""
+      "Name": "Unused Attack Flag",
+      "Description": "Not used by the game: no read of this bit was found. 0 on every retail attack."
     },
     {
       "Field": "atkBehaviorId",
@@ -412,12 +412,12 @@
     {
       "Field": "sameAttackJudgmentId",
       "Name": "Same Attack Judgment ID",
-      "Description": "Same attack judgment ID"
+      "Description": "Copied into the attack's hit data; its effect is not traced. Retail: 1 on 1,884 enemy attacks, 1 or 2 on 431 player attacks, 0 elsewhere."
     },
     {
       "Field": "deathCauseId",
       "Name": "Death Cause ID",
-      "Description": ""
+      "Description": "Left at 0 on every retail attack."
     },
     {
       "Field": "decalId1",
@@ -467,12 +467,12 @@
     {
       "Field": "traceDmyIdHead0",
       "Name": "Trace SFX ID [0] - Head Dummy Poly",
-      "Description": "Sword flash root Damipoli ID_0 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 0. -1: none."
     },
     {
       "Field": "traceDmyIdTail0",
       "Name": "Trace SFX ID [0] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_0"
+      "Description": "Dummy poly at the tip of sword trail 0."
     },
     {
       "Field": "traceSfxId1",
@@ -482,12 +482,12 @@
     {
       "Field": "traceDmyIdHead1",
       "Name": "Trace SFX ID [1] - Head Dummy Poly",
-      "Description": "Sword Flash Root Damipoli ID_1 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 1. -1: none."
     },
     {
       "Field": "traceDmyIdTail1",
       "Name": "Trace SFX ID [1] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_1"
+      "Description": "Dummy poly at the tip of sword trail 1."
     },
     {
       "Field": "traceSfxId2",
@@ -497,12 +497,12 @@
     {
       "Field": "traceDmyIdHead2",
       "Name": "Trace SFX ID [2] - Head Dummy Poly",
-      "Description": "Sword Flash Root Damipoli ID_2 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 2. -1: none."
     },
     {
       "Field": "traceDmyIdTail2",
       "Name": "Trace SFX ID [2] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_2"
+      "Description": "Dummy poly at the tip of sword trail 2."
     },
     {
       "Field": "traceSfxId3",
@@ -512,12 +512,12 @@
     {
       "Field": "traceDmyIdHead3",
       "Name": "Trace SFX ID [3] - Head Dummy Poly",
-      "Description": "Sword flash root Damipoli ID_3 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 3. -1: none."
     },
     {
       "Field": "traceDmyIdTail3",
       "Name": "Trace SFX ID [3] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_3"
+      "Description": "Dummy poly at the tip of sword trail 3."
     },
     {
       "Field": "traceSfxId4",
@@ -527,12 +527,12 @@
     {
       "Field": "traceDmyIdHead4",
       "Name": "Trace SFX ID [4] - Head Dummy Poly",
-      "Description": "Sword flash root Damipoli ID_4 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 4. -1: none."
     },
     {
       "Field": "traceDmyIdTail4",
       "Name": "Trace SFX ID [4] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_4"
+      "Description": "Dummy poly at the tip of sword trail 4."
     },
     {
       "Field": "traceSfxId5",
@@ -542,12 +542,12 @@
     {
       "Field": "traceDmyIdHead5",
       "Name": "Trace SFX ID [5] - Head Dummy Poly",
-      "Description": "Sword Flash Root Damipoli ID_5 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 5. -1: none."
     },
     {
       "Field": "traceDmyIdTail5",
       "Name": "Trace SFX ID [5] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_5"
+      "Description": "Dummy poly at the tip of sword trail 5."
     },
     {
       "Field": "traceSfxId6",
@@ -557,12 +557,12 @@
     {
       "Field": "traceDmyIdHead6",
       "Name": "Trace SFX ID [6] - Head Dummy Poly",
-      "Description": "Sword Flash Root Damipoli ID_6 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 6. -1: none."
     },
     {
       "Field": "traceDmyIdTail6",
       "Name": "Trace SFX ID [6] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_6"
+      "Description": "Dummy poly at the tip of sword trail 6."
     },
     {
       "Field": "traceSfxId7",
@@ -572,12 +572,12 @@
     {
       "Field": "traceDmyIdHead7",
       "Name": "Trace SFX ID [7] - Head Dummy Poly",
-      "Description": "Sword Flash Root Damipoli ID_7 (-1 invalid)"
+      "Description": "Dummy poly at the root of sword trail 7. -1: none."
     },
     {
       "Field": "traceDmyIdTail7",
       "Name": "Trace SFX ID [7] - Tail Dummy Poly",
-      "Description": "Sword Flash Sword Tip Damipoli ID_7"
+      "Description": "Dummy poly at the tip of sword trail 7."
     },
     {
       "Field": "Hit4_Radius",
@@ -642,122 +642,122 @@
     {
       "Field": "Hit4_DmyPoly1",
       "Name": "Hit 4: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit5_DmyPoly1",
       "Name": "Hit 5: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit6_DmyPoly1",
       "Name": "Hit 6: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit7_DmyPoly1",
       "Name": "Hit 7: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit8_DmyPoly1",
       "Name": "Hit 8: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit9_DmyPoly1",
       "Name": "Hit 9: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit10_DmyPoly1",
       "Name": "Hit 10: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit11_DmyPoly1",
       "Name": "Hit 11: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit12_DmyPoly1",
       "Name": "Hit 12: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit13_DmyPoly1",
       "Name": "Hit 13: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit14_DmyPoly1",
       "Name": "Hit 14: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit15_DmyPoly1",
       "Name": "Hit 15: Dummy Poly 1",
-      "Description": "Damipoli in sphere, capsule position"
+      "Description": "Dummy poly at the centre of the hit sphere, or at one end of the capsule."
     },
     {
       "Field": "Hit4_DmyPoly2",
       "Name": "Hit 4: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit5_DmyPoly2",
       "Name": "Hit 5: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit6_DmyPoly2",
       "Name": "Hit 6: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit7_DmyPoly2",
       "Name": "Hit 7: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit8_DmyPoly2",
       "Name": "Hit 8: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit9_DmyPoly2",
       "Name": "Hit 9: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit10_DmyPoly2",
       "Name": "Hit 10: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit11_DmyPoly2",
       "Name": "Hit 11: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit12_DmyPoly2",
       "Name": "Hit 12: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit13_DmyPoly2",
       "Name": "Hit 13: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit14_DmyPoly2",
       "Name": "Hit 14: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit15_DmyPoly2",
       "Name": "Hit 15: Dummy Poly 2",
-      "Description": "The position of another point on the capsule Damipoli. -1 makes it a sphere"
+      "Description": "Dummy poly at the other end of the capsule. -1: the hit is a sphere."
     },
     {
       "Field": "Hit4_hitType",
@@ -842,12 +842,12 @@
     {
       "Field": "atkDarkCorrection",
       "Name": "Attack Correction: Dark",
-      "Description": ""
+      "Description": "Player attacks only: multiplier on the Dark attack power (for bows, applied to the projectile)."
     },
     {
       "Field": "atkDark",
       "Name": "Damage: Dark",
-      "Description": ""
+      "Description": "NPC attacks only: additional flat Dark damage."
     },
     {
       "Field": "pad9",

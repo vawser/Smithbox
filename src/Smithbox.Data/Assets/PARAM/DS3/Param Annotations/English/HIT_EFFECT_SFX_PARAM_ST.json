@@ -7,102 +7,102 @@
     {
       "Field": "Slash_Normal",
       "Name": "Slash: Standard",
-      "Description": "Slash: Standard"
+      "Description": "Particle ID played where a Slash attack hits, for the standard (0) hit effect size."
     },
     {
       "Field": "Slash_S",
       "Name": "Slash: Small",
-      "Description": "Slash: Small"
+      "Description": "Particle ID played where a Slash attack hits, for the small (1) hit effect size."
     },
     {
       "Field": "Slash_L",
       "Name": "Slash: Large",
-      "Description": "Slash: Large"
+      "Description": "Particle ID played where a Slash attack hits, for the large (2) hit effect size."
     },
     {
       "Field": "Slash_Specific1",
       "Name": "Slash: Specific 1",
-      "Description": "Slash: Specific 1"
+      "Description": "Particle ID played where a Slash attack hits, for the specific 1 (3) hit effect size."
     },
     {
       "Field": "Slash_Specific2",
       "Name": "Slash: Specific 2",
-      "Description": "Slash: Specific 2"
+      "Description": "Particle ID played where a Slash attack hits, for the specific 2 (4) hit effect size."
     },
     {
       "Field": "Blow_Normal",
-      "Name": "Batter: Standard",
-      "Description": "Batter: Standard"
+      "Name": "Strike: Standard",
+      "Description": "Particle ID played where a Strike attack hits, for the standard (0) hit effect size."
     },
     {
       "Field": "Blow_S",
-      "Name": "Batter: Small",
-      "Description": "Batter: Small"
+      "Name": "Strike: Small",
+      "Description": "Particle ID played where a Strike attack hits, for the small (1) hit effect size."
     },
     {
       "Field": "Blow_L",
-      "Name": "Batter: Large",
-      "Description": "Batter: Large"
+      "Name": "Strike: Large",
+      "Description": "Particle ID played where a Strike attack hits, for the large (2) hit effect size."
     },
     {
       "Field": "Blow_Specific1",
-      "Name": "Batter: Specific 1",
-      "Description": "Batter: Specific 1"
+      "Name": "Strike: Specific 1",
+      "Description": "Particle ID played where a Strike attack hits, for the specific 1 (3) hit effect size."
     },
     {
       "Field": "Blow_Specific2",
-      "Name": "Batter: Specific 2",
-      "Description": "Batter: Specific 2"
+      "Name": "Strike: Specific 2",
+      "Description": "Particle ID played where a Strike attack hits, for the specific 2 (4) hit effect size."
     },
     {
       "Field": "Thrust_Normal",
-      "Name": "Piercing: Standard",
-      "Description": "Piercing: Standard"
+      "Name": "Thrust: Standard",
+      "Description": "Particle ID played where a Thrust attack hits, for the standard (0) hit effect size."
     },
     {
       "Field": "Thrust_S",
-      "Name": "Piercing: Small",
-      "Description": "Piercing: Small"
+      "Name": "Thrust: Small",
+      "Description": "Particle ID played where a Thrust attack hits, for the small (1) hit effect size."
     },
     {
       "Field": "Thrust_L",
-      "Name": "Piercing: Large",
-      "Description": "Piercing: Large"
+      "Name": "Thrust: Large",
+      "Description": "Particle ID played where a Thrust attack hits, for the large (2) hit effect size."
     },
     {
       "Field": "Thrust_Specific1",
-      "Name": "Piercing: Specific 1",
-      "Description": "Piercing: Specific 1"
+      "Name": "Thrust: Specific 1",
+      "Description": "Particle ID played where a Thrust attack hits, for the specific 1 (3) hit effect size."
     },
     {
       "Field": "Thrust_Specific2",
-      "Name": "Piercing: Specific 2",
-      "Description": "Piercing: Specific 2"
+      "Name": "Thrust: Specific 2",
+      "Description": "Particle ID played where a Thrust attack hits, for the specific 2 (4) hit effect size."
     },
     {
       "Field": "Neutral_Normal",
       "Name": "Neutral: Standard",
-      "Description": "Neutral: standard"
+      "Description": "Particle ID played where an attack with no Slash, Strike or Thrust type hits, for the standard (0) hit effect size."
     },
     {
       "Field": "Neutral_S",
       "Name": "Neutral: Small",
-      "Description": "Neutral: Small"
+      "Description": "Particle ID played where an attack with no Slash, Strike or Thrust type hits, for the small (1) hit effect size."
     },
     {
       "Field": "Neutral_L",
       "Name": "Neutral: Large",
-      "Description": "Neutral: Large"
+      "Description": "Particle ID played where an attack with no Slash, Strike or Thrust type hits, for the large (2) hit effect size."
     },
     {
       "Field": "Neutral_Specific1",
       "Name": "Neutral: Specific 1",
-      "Description": "Neutral: Specific 1"
+      "Description": "Particle ID played where an attack with no Slash, Strike or Thrust type hits, for the specific 1 (3) hit effect size."
     },
     {
       "Field": "Neutral_Specific2",
       "Name": "Neutral: Specific 2",
-      "Description": "Neutral: Specific 2"
+      "Description": "Particle ID played where an attack with no Slash, Strike or Thrust type hits, for the specific 2 (4) hit effect size."
     }
   ]
 }

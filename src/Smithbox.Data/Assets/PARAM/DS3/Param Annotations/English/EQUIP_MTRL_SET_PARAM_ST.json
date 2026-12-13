@@ -55,6 +55,31 @@
       "Description": "The number of the required item needed."
     },
     {
+      "Field": "materialCate01",
+      "Name": "Material Category [1]",
+      "Description": "Determines what param materialId01 references"
+    },
+    {
+      "Field": "materialCate02",
+      "Name": "Material Category [2]",
+      "Description": "Determines what param materialId02 references"
+    },
+    {
+      "Field": "materialCate03",
+      "Name": "Material Category [3]",
+      "Description": "Determines what param materialId03 references"
+    },
+    {
+      "Field": "materialCate04",
+      "Name": "Material Category [4]",
+      "Description": "Determines what param materialId04 references"
+    },
+    {
+      "Field": "materialCate05",
+      "Name": "Material Category [5]",
+      "Description": "Determines what param materialId05 references"
+    },
+    {
       "Field": "isDisableDispNum01",
       "Name": "Display Material Count: 1",
       "Description": "Disable number display (for enhanced shop)."
@@ -80,7 +105,7 @@
       "Description": "Disable number display (for enhanced shop)."
     },
     {
-      "Field": "pad1",
+      "Field": "pad",
       "Name": "",
       "Description": ""
     }

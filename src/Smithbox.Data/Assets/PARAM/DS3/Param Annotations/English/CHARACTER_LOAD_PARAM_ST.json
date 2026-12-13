@@ -7,27 +7,27 @@
     {
       "Field": "ChrBndType",
       "Name": "Character BND Type",
-      "Description": ""
+      "Description": "Which archive the character's chrbnd loads from. 1: DLC1 (Ashes of Ariandel), 3: DLC2 (The Ringed City); any other value: the base game."
     },
     {
       "Field": "AniBndType",
       "Name": "Animation BND Type",
-      "Description": ""
+      "Description": "Which archive the character's anibnd loads from. 1: DLC1 (Ashes of Ariandel), 3: DLC2 (The Ringed City); any other value: the base game."
     },
     {
       "Field": "TexBndType",
       "Name": "Texture BND Type",
-      "Description": ""
+      "Description": "Which archive the character's texbnd loads from. 1: DLC1 (Ashes of Ariandel), 3: DLC2 (The Ringed City); any other value: the base game."
     },
     {
       "Field": "BehBndType",
       "Name": "Behavior BND Type",
-      "Description": ""
+      "Description": "Which archive the character's behbnd loads from. 1: DLC1 (Ashes of Ariandel), 3: DLC2 (The Ringed City); any other value: the base game."
     },
     {
       "Field": "SndChrType",
       "Name": "Sound BND Type",
-      "Description": ""
+      "Description": "Which archive the character's sound bank loads from. 1: DLC1 (Ashes of Ariandel), 3: DLC2 (The Ringed City); any other value: the base game."
     }
   ]
 }

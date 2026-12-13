@@ -7,45 +7,154 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 AtkChrId" />
-    <Field Def="s32 DefChrId" />
-    <Field Def="f32 Dist" />
-    <Field Def="f32 DiffAngMin" />
-    <Field Def="f32 DiffAngMax" />
-    <Field Def="f32 upperYRange" />
-    <Field Def="f32 lowerYRange" />
-    <Field Def="f32 diffAngMyToDef" />
-    <Field Def="s32 throwTypeId" />
-    <Field Def="s32 atkAnimId" />
-    <Field Def="s32 defAnimId" />
-    <Field Def="s16 escHp" />
-    <Field Def="s16 selfEscCycleTime" />
-    <Field Def="s16 sphereCastRadiusRateTop" />
-    <Field Def="s16 sphereCastRadiusRateLow" />
-    <Field Def="u8 PadType = 1" />
-    <Field Def="u8 AtkEnableState" />
-    <Field Def="u8 throwFollowingType" />
-    <Field Def="dummy8 pad2[1]" />
-    <Field Def="u8 throwType" />
-    <Field Def="u8 selfEscCycleCnt" />
-    <Field Def="u8 dmyHasChrDirType" />
-    <Field Def="u8 isTurnAtker:1 = 1" />
-    <Field Def="u8 isSkipWepCate:1" />
-    <Field Def="u8 isSkipSphereCast:1" />
+    <Field Def="s32 AtkChrId">
+      <DisplayName>投げ側キャラID</DisplayName>
+      <Description>投げ側キャラID</Description>
+    </Field>
+    <Field Def="s32 DefChrId">
+      <DisplayName>受け側キャラID</DisplayName>
+      <Description>受け側キャラID</Description>
+    </Field>
+    <Field Def="f32 Dist">
+      <DisplayName>有効距離[m]</DisplayName>
+      <Description>この値より近い距離じゃないと投げない[m]</Description>
+    </Field>
+    <Field Def="f32 DiffAngMin">
+      <DisplayName>自分の向きと相手の向きの角度差範囲min</DisplayName>
+      <Description>投げ側と受け側の角度差(Y軸)がこの角度より大きくないと投げない</Description>
+    </Field>
+    <Field Def="f32 DiffAngMax">
+      <DisplayName>自分の向きと相手の向きの角度差範囲max</DisplayName>
+      <Description>投げ側と受け側の角度差(Y軸)がこの角度より小さくないと投げない</Description>
+    </Field>
+    <Field Def="f32 upperYRange">
+      <DisplayName>高さ範囲上[m]</DisplayName>
+      <Description>投げ側から受け側のY軸の相対距離がこの値より小さくないと投げない</Description>
+    </Field>
+    <Field Def="f32 lowerYRange">
+      <DisplayName>高さ範囲下[m]</DisplayName>
+      <Description>投げ側から受け側のY軸の相対距離がこの値より小さくないと投げない</Description>
+    </Field>
+    <Field Def="f32 diffAngMyToDef">
+      <DisplayName>自分の向きと自分から相手への方向の角度差</DisplayName>
+      <Description>自分の正面のベクトルと、自分から相手への方向のベクトルの角度差。この値より大きいと投げない</Description>
+    </Field>
+    <Field Def="s32 throwTypeId">
+      <DisplayName>投げタイプID</DisplayName>
+      <Description>投げの種類を特定するID(攻撃パラメタと紐付け)</Description>
+    </Field>
+    <Field Def="s32 atkAnimId">
+      <DisplayName>投げ側アニメID</DisplayName>
+      <Description>攻撃アニメIDを設定(EzStateと紐付け)</Description>
+    </Field>
+    <Field Def="s32 defAnimId">
+      <DisplayName>受け側アニメID</DisplayName>
+      <Description>ダメージアニメIDを設定(EzStateと紐付け)</Description>
+    </Field>
+    <Field Def="s16 escHp">
+      <DisplayName>投げ抜けHP</DisplayName>
+      <Description>投げ抜けに耐えられる値</Description>
+    </Field>
+    <Field Def="s16 selfEscCycleTime">
+      <DisplayName>自力投げ抜けサイクル時間[ms]</DisplayName>
+      <Description>自力投げ抜けのサイクル時間[ms]</Description>
+    </Field>
+    <Field Def="s16 sphereCastRadiusRateTop">
+      <DisplayName>スフィアキャスト半径比率_上[1/100Rate]</DisplayName>
+      <Description>スフィアキャストの上側半径の比率[80-&gt;0.8]</Description>
+    </Field>
+    <Field Def="s16 sphereCastRadiusRateLow">
+      <DisplayName>スフィアキャスト半径比率_下[1/100Rate]</DisplayName>
+      <Description>スフィアキャストの下側半径の比率[80-&gt;0.8]</Description>
+    </Field>
+    <Field Def="u8 PadType = 1">
+      <DisplayName>操作タイプ</DisplayName>
+      <Description>操作タイプ</Description>
+    </Field>
+    <Field Def="u8 AtkEnableState">
+      <DisplayName>投げ側の投げ可能状態タイプ</DisplayName>
+      <Description>投げ側の投げが可能な状態タイプを設定してください</Description>
+    </Field>
+    <Field Def="u8 atkSorbDmyId_old">
+      <DisplayName>投げ側 吸着ダミポリID（削除予定）</DisplayName>
+      <Description>投げ側のどこに受け側を吸着させるか？Uint8 の古いデータ</Description>
+      <EditFlags>None</EditFlags>
+      <SortID>99999999</SortID>
+    </Field>
+    <Field Def="u8 defSorbDmyId_old">
+      <DisplayName>受け側 吸着ダミポリID（削除予定）</DisplayName>
+      <Description>受け側のどこに投げ側を吸着させるか？Uint8 の古いデータ</Description>
+      <EditFlags>None</EditFlags>
+      <SortID>99999999</SortID>
+    </Field>
+    <Field Def="u8 throwType">
+      <DisplayName>投げ種別</DisplayName>
+      <Description>投げの種別</Description>
+    </Field>
+    <Field Def="u8 selfEscCycleCnt">
+      <DisplayName>自力投げ抜けサイクル回数</DisplayName>
+      <Description>自力投げ抜けのサイクル回数</Description>
+    </Field>
+    <Field Def="u8 dmyHasChrDirType">
+      <DisplayName>投げ発生時のダミポリ所持キャラの向き</DisplayName>
+      <Description>投げ発生時のダミポリ所持キャラの向き</Description>
+    </Field>
+    <Field Def="u8 isTurnAtker:1 = 1">
+      <DisplayName>投げ側が旋回するか？</DisplayName>
+      <Description>投げ側が旋回するか？</Description>
+    </Field>
+    <Field Def="u8 isSkipWepCate:1">
+      <DisplayName>武器カテゴリチェックをスキップするか？</DisplayName>
+      <Description>攻撃側の武器カテゴリチェックをスキップするか？</Description>
+    </Field>
+    <Field Def="u8 isSkipSphereCast:1">
+      <DisplayName>スフィアキャストをスキップするか？</DisplayName>
+      <Description>スフィアキャストをスキップするか？</Description>
+    </Field>
     <Field Def="u8 isEnableCorrectPos_forThrowAdjust:1" />
     <Field Def="u8 isEnableThrowFollowingFallAssist:1" />
     <Field Def="u8 isEnableThrowFollowingFeedback:1" />
     <Field Def="dummy8 pad0:2" />
-    <Field Def="s16 atkSorbDmyId" />
-    <Field Def="s16 defSorbDmyId" />
-    <Field Def="f32 Dist_start" />
-    <Field Def="f32 DiffAngMin_start" />
-    <Field Def="f32 DiffAngMax_start" />
-    <Field Def="f32 upperYRange_start" />
-    <Field Def="f32 lowerYRange_start" />
-    <Field Def="f32 diffAngMyToDef_start" />
-    <Field Def="s32 judgeRangeBasePosDmyId1 = -1" />
-    <Field Def="s32 judgeRangeBasePosDmyId2 = -1" />
+    <Field Def="s16 atkSorbDmyId">
+      <DisplayName>投げ側 吸着ダミポリID</DisplayName>
+      <Description>投げ側のどこに受け側を吸着させるか？</Description>
+    </Field>
+    <Field Def="s16 defSorbDmyId">
+      <DisplayName>受け側 吸着ダミポリID</DisplayName>
+      <Description>受け側のどこに投げ側を吸着させるか？</Description>
+    </Field>
+    <Field Def="f32 Dist_start">
+      <DisplayName>有効距離(投げ開始)[m]</DisplayName>
+      <Description>この値より近い距離じゃないと投げない[m]　バックスタブ開始時の投げに使われる</Description>
+    </Field>
+    <Field Def="f32 DiffAngMin_start">
+      <DisplayName>自分の向きと相手の向きの角度差範囲min(投げ開始)</DisplayName>
+      <Description>投げ側と受け側の角度差(Y軸)がこの角度より大きくないと投げない　バックスタブ開始時の投げに使われる</Description>
+    </Field>
+    <Field Def="f32 DiffAngMax_start">
+      <DisplayName>自分の向きと相手の向きの角度差範囲max(投げ開始)</DisplayName>
+      <Description>投げ側と受け側の角度差(Y軸)がこの角度より小さくないと投げない　バックスタブ開始時の投げに使われる</Description>
+    </Field>
+    <Field Def="f32 upperYRange_start">
+      <DisplayName>高さ範囲上(投げ開始)[m]</DisplayName>
+      <Description>投げ側から受け側のY軸の相対距離がこの値より小さくないと投げない　バックスタブ開始時の投げに使われる</Description>
+    </Field>
+    <Field Def="f32 lowerYRange_start">
+      <DisplayName>高さ範囲下(投げ開始)[m]</DisplayName>
+      <Description>投げ側から受け側のY軸の相対距離がこの値より小さくないと投げない　バックスタブ開始時の投げに使われる</Description>
+    </Field>
+    <Field Def="f32 diffAngMyToDef_start">
+      <DisplayName>自分の向きと自分から相手への方向の角度差(投げ開始)</DisplayName>
+      <Description>自分の正面のベクトルと、自分から相手への方向のベクトルの角度差。この値より大きいと投げない　バックスタブ開始時の投げに使われる</Description>
+    </Field>
+    <Field Def="s32 judgeRangeBasePosDmyId1 = -1">
+      <DisplayName>投げ側の投げ範囲判定基準ダミポリId</DisplayName>
+      <Description>投げ側が、投げ範囲を計算するときに自分の位置と見なすダミポリ。-1ならカプセル原点</Description>
+    </Field>
+    <Field Def="s32 judgeRangeBasePosDmyId2 = -1">
+      <DisplayName>投られ側の投げ範囲判定基準ダミポリId</DisplayName>
+      <Description>投げられ側が、投げ範囲を計算するときに自分の位置と見なすダミポリ。-1ならカプセル原点</Description>
+    </Field>
     <Field Def="dummy8 pad1[32]" />
   </Fields>
 </PARAMDEF>

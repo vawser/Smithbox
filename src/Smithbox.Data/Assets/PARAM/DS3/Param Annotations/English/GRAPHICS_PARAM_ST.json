@@ -6,7 +6,7 @@
   "Fields": [
     {
       "Field": "HitBulletDecalOffset_HitIns",
-      "Name": "Decal Spawn Position Offset When a Bullet Hits HIT INS",
+      "Name": "Bullet Hit Decal Offset: HIT INS",
       "Description": "Offsets the spawn position of the decal generated when a bullet hits HIT INS, by this amount along the normal direction."
     },
     {

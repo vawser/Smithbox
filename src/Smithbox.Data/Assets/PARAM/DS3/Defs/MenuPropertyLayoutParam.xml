@@ -7,10 +7,20 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="fixstr LayoutPath[16]" />
-    <Field Def="s32 PropertyID" />
-    <Field Def="s32 CaptionTextID" />
-    <Field Def="s32 HelpTextID" />
+    <Field Def="fixstr LayoutPath[16]">
+      <DisplayName>レイアウトパス</DisplayName>
+    </Field>
+    <Field Def="s32 PropertyID">
+      <DisplayName>プロパティID</DisplayName>
+    </Field>
+    <Field Def="s32 CaptionTextID">
+      <DisplayName>項目名テキストID</DisplayName>
+      <Description>有効なテキストIDが設定されている場合、プロパティ名よりもこちらを優先して表示します。</Description>
+    </Field>
+    <Field Def="s32 HelpTextID">
+      <DisplayName>ヘルプテキストID</DisplayName>
+      <Description>ここが有効なテキストIDの場合のみ、項目ヘルプで選択できるようになります。</Description>
+    </Field>
     <Field Def="dummy8 pad1[4]" />
   </Fields>
 </PARAMDEF>

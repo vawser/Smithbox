@@ -63,7 +63,7 @@
         "Material_AttackType",
         "Material_AttackMaterial",
         "Material_Size",
-        "CounterHitType"
+        "guardRangeType"
       ]
     },
     {
@@ -126,7 +126,7 @@
         "targetYOffsetRange",
         "shootAngleYMaxRandom",
         "shootAngleXMaxRandom",
-        "LaunchType",
+        "sfxPostureType",
         "assetNo_Hit",
         "lifeRandomRange",
         "homingAngleX",

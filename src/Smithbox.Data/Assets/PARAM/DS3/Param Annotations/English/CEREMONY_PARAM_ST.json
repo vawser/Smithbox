@@ -12,37 +12,37 @@
     {
       "Field": "MapStudioLayerID",
       "Name": "Map Studio Layer ID",
-      "Description": "Map Studio Layer ID"
+      "Description": "MapStudio layer used while this ceremony is active."
     },
     {
-      "Field": "GparamIDUp",
-      "Name": "GParam ID Offset",
-      "Description": ""
+      "Field": "gparamId",
+      "Name": "GParam ID",
+      "Description": "GParam (lighting and post-processing) variant applied while this ceremony layer is active. 0: none. Retail: 10, 20, 30 for Eclipse, Dusk and Night layers."
     },
     {
-      "Field": "GparamIDLow",
-      "Name": "GParam Override ID",
-      "Description": ""
+      "Field": "overrideGparamId",
+      "Name": "Override GParam ID",
+      "Description": "Override GParam ID applied while this ceremony layer is active. 0: none. Retail: 600 on one High Wall of Lothric layer."
     },
     {
       "Field": "PointCloudID",
       "Name": "Point Cloud ID",
-      "Description": ""
+      "Description": "Point cloud used while this ceremony is active."
     },
     {
       "Field": "GI_TextureID",
       "Name": "GI Texture ID",
-      "Description": ""
+      "Description": "GI texture used while this ceremony is active."
     },
     {
       "Field": "LightGroupID",
       "Name": "Light Group ID",
-      "Description": ""
+      "Description": "Dynamic light group used while this ceremony is active."
     },
     {
       "Field": "IsReload",
       "Name": "Can Reload",
-      "Description": ""
+      "Description": "If ON, the map is reloaded when switching to this ceremony's layer."
     },
     {
       "Field": "IsDisableOnline",

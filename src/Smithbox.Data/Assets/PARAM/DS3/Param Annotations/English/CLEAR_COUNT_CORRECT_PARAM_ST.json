@@ -7,137 +7,137 @@
     {
       "Field": "HP",
       "Name": "Enemy - Max HP Multiplier",
-      "Description": ""
+      "Description": "Multiplier on enemy max HP in this NG+ cycle."
     },
     {
       "Field": "Mana",
       "Name": "Enemy - Max FP Multiplier",
-      "Description": ""
+      "Description": "Multiplier on enemy max FP in this NG+ cycle."
     },
     {
       "Field": "Stamina",
       "Name": "Enemy - Max Stamina Multiplier",
-      "Description": ""
+      "Description": "Multiplier on enemy max stamina in this NG+ cycle."
     },
     {
       "Field": "PhysDmg",
       "Name": "Enemy - Damage Multiplier: Physical",
-      "Description": ""
+      "Description": "Multiplier on enemy Physical attack power in this NG+ cycle."
     },
     {
       "Field": "slashDmg",
       "Name": "Enemy - Damage Multiplier: Slash",
-      "Description": ""
+      "Description": "Multiplier on enemy Slash attack power in this NG+ cycle."
     },
     {
       "Field": "blowDmg",
       "Name": "Enemy - Damage Multiplier: Strike",
-      "Description": ""
+      "Description": "Multiplier on enemy Strike attack power in this NG+ cycle."
     },
     {
       "Field": "thrustDmg",
       "Name": "Enemy - Damage Multiplier: Thrust",
-      "Description": ""
+      "Description": "Multiplier on enemy Thrust attack power in this NG+ cycle."
     },
     {
       "Field": "neutral",
       "Name": "Enemy - Damage Multiplier: Standard",
-      "Description": ""
+      "Description": "Multiplier on enemy Standard (no attribute) attack power in this NG+ cycle."
     },
     {
       "Field": "MagicDmg",
       "Name": "Enemy - Damage Multiplier: Magic",
-      "Description": ""
+      "Description": "Multiplier on enemy Magic attack power in this NG+ cycle."
     },
     {
       "Field": "FireDmg",
       "Name": "Enemy - Damage Multiplier: Fire",
-      "Description": ""
+      "Description": "Multiplier on enemy Fire attack power in this NG+ cycle."
     },
     {
       "Field": "ThunderDmg",
       "Name": "Enemy - Damage Multiplier: Lightning",
-      "Description": ""
+      "Description": "Multiplier on enemy Lightning attack power in this NG+ cycle."
     },
     {
       "Field": "DarkDmg",
       "Name": "Enemy - Damage Multiplier: Dark",
-      "Description": ""
+      "Description": "Multiplier on enemy Dark attack power in this NG+ cycle."
     },
     {
       "Field": "PhysResist",
       "Name": "Enemy - Defence Multiplier: Physical",
-      "Description": ""
+      "Description": "Multiplier on enemy Physical defence in this NG+ cycle."
     },
     {
       "Field": "MagicResist",
       "Name": "Enemy - Defence Multiplier: Magic",
-      "Description": ""
+      "Description": "Multiplier on enemy Magic defence in this NG+ cycle."
     },
     {
       "Field": "FireResist",
       "Name": "Enemy - Defence Multiplier: Fire",
-      "Description": ""
+      "Description": "Multiplier on enemy Fire defence in this NG+ cycle."
     },
     {
       "Field": "ThunderResist",
       "Name": "Enemy - Defence Multiplier: Lightning",
-      "Description": ""
+      "Description": "Multiplier on enemy Lightning defence in this NG+ cycle."
     },
     {
       "Field": "DarkResist",
       "Name": "Enemy - Defence Multiplier: Dark",
-      "Description": ""
+      "Description": "Multiplier on enemy Dark defence in this NG+ cycle."
     },
     {
       "Field": "StaminaDmg",
       "Name": "Enemy - Damage Multiplier: Stamina",
-      "Description": ""
+      "Description": "Multiplier on enemy stamina attack power in this NG+ cycle."
     },
     {
       "Field": "MpRecover",
       "Name": "Enemy - Drop Multiplier: Souls",
-      "Description": ""
+      "Description": "Multiplier on the souls enemies give in this NG+ cycle."
     },
     {
       "Field": "PoisonResist",
       "Name": "Enemy - Resistance Multiplier: Poison",
-      "Description": ""
+      "Description": "Multiplier on enemy Poison resistance in this NG+ cycle."
     },
     {
       "Field": "ToxicResist",
       "Name": "Enemy - Resistance Multiplier: Toxic",
-      "Description": ""
+      "Description": "Multiplier on enemy Toxic resistance in this NG+ cycle."
     },
     {
       "Field": "BleedResist",
       "Name": "Enemy - Resistance Multiplier: Bleed",
-      "Description": ""
+      "Description": "Multiplier on enemy Bleed resistance in this NG+ cycle."
     },
     {
       "Field": "CurseResist",
       "Name": "Enemy - Resistance Multiplier: Curse",
-      "Description": ""
+      "Description": "Multiplier on enemy Curse resistance in this NG+ cycle."
     },
     {
       "Field": "FrostResist",
       "Name": "Enemy - Resistance Multiplier: Frost",
-      "Description": ""
+      "Description": "Multiplier on enemy Frost resistance in this NG+ cycle."
     },
     {
       "Field": "HpRecover",
       "Name": "Enemy - Damage Taken Multiplier: Bleed",
-      "Description": ""
+      "Description": "Multiplier on Bleed damage in this NG+ cycle."
     },
     {
       "Field": "subMpRecover",
       "Name": "Enemy - Damage Taken Multiplier: Poise",
-      "Description": ""
+      "Description": "Multiplier on poise damage in this NG+ cycle."
     },
     {
       "Field": "subHpRecover",
       "Name": "Enemy - Damage Taken Multiplier: Frost",
-      "Description": ""
+      "Description": "Multiplier on Frost damage in this NG+ cycle."
     },
     {
       "Field": "pad1",

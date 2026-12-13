@@ -7,77 +7,241 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 yesNoDialogMessageId" />
-    <Field Def="s32 limitCancelSpEffectId = -1" />
+    <Field Def="s32 yesNoDialogMessageId">
+      <DisplayName>Yes/NoダイアログメッセージID</DisplayName>
+      <Description>魔法使用時に出すYes/NoダイアログのメッセージID</Description>
+    </Field>
+    <Field Def="s32 limitCancelSpEffectId = -1">
+      <DisplayName>使用制限から外れる特殊効果ID</DisplayName>
+      <Description>指定した特殊効果IDが発動している時は使用制限を無視できる</Description>
+    </Field>
     <Field Def="s16 sortId = -1" />
-    <Field Def="u8 requirementLuck" />
-    <Field Def="u8 aiNotifyType" />
+    <Field Def="u8 requirementLuck">
+      <DisplayName>装備条件【運】</DisplayName>
+      <Description>PCの運がこれ以上無いと装備できない</Description>
+    </Field>
+    <Field Def="u8 aiNotifyType">
+      <DisplayName>AI通知タイプ</DisplayName>
+      <Description>act(&quot;魔法発動時AI通知&quot;)でAIインタラプトが発生する</Description>
+    </Field>
     <Field Def="s16 refIdFpCost1 = 20" />
     <Field Def="s16 refIdSpCost1 = 30" />
-    <Field Def="s16 iconId = 4130" />
-    <Field Def="s16 behaviorId" />
-    <Field Def="s16 mtrlItemId = -1" />
-    <Field Def="s16 replaceMagicId" />
-    <Field Def="s16 maxQuantity = -1" />
-    <Field Def="u8 heroPoint" />
-    <Field Def="u8 overDexterity = 99" />
-    <Field Def="u8 sfxVariationId = 6" />
-    <Field Def="u8 slotLength = 1" />
-    <Field Def="u8 requirementIntellect" />
-    <Field Def="u8 requirementFaith" />
-    <Field Def="u8 analogDexterityMin = 10" />
-    <Field Def="u8 analogDexterityMax = 50" />
-    <Field Def="u8 ezStateBehaviorType = 1" />
-    <Field Def="u8 refCategory1 = 1" />
-    <Field Def="u8 spEffectCategory = 4" />
-    <Field Def="u8 refType = 26" />
+    <Field Def="s16 iconId = 4130">
+      <DisplayName>アイコンID</DisplayName>
+      <Description>アイコンを指定　＞メニュー用</Description>
+    </Field>
+    <Field Def="s16 behaviorId">
+      <DisplayName>行動ID</DisplayName>
+      <Description>行動IDを設定する</Description>
+    </Field>
+    <Field Def="s16 mtrlItemId = -1">
+      <DisplayName>必要アイテムID</DisplayName>
+      <Description>購入に必要なアイテムID</Description>
+    </Field>
+    <Field Def="s16 replaceMagicId">
+      <DisplayName>差し替える魔法ID</DisplayName>
+      <Description>状態変化一致時に差し替えるID(-1:無効)</Description>
+    </Field>
+    <Field Def="s16 maxQuantity = -1">
+      <DisplayName>最大個数</DisplayName>
+      <Description>１個当たりの個数(-1:無限)</Description>
+    </Field>
+    <Field Def="u8 heroPoint">
+      <DisplayName>消費人間性[スロット1]</DisplayName>
+      <Description>消費人間性</Description>
+    </Field>
+    <Field Def="u8 overDexterity = 99">
+      <DisplayName>技量オーバー開始値</DisplayName>
+      <Description>技量オーバー開始値</Description>
+    </Field>
+    <Field Def="u8 sfxVariationId = 6">
+      <DisplayName>バリエーションID</DisplayName>
+      <Description>ＳＦＸのバリエーションを指定（TimeActEditorのＩＤと組み合わせて、ＳＦＸを特定するのに使用する）</Description>
+    </Field>
+    <Field Def="u8 slotLength = 1">
+      <DisplayName>必要スロット</DisplayName>
+      <Description>装備に必要なスロット数 ＞メニュー用</Description>
+    </Field>
+    <Field Def="u8 requirementIntellect">
+      <DisplayName>装備条件【知力】</DisplayName>
+      <Description>PCの知力がこれ以上無いと装備できない</Description>
+    </Field>
+    <Field Def="u8 requirementFaith">
+      <DisplayName>装備条件【理力】</DisplayName>
+      <Description>PCの理力がこれ以上無いと装備できない</Description>
+    </Field>
+    <Field Def="u8 analogDexterityMin = 10">
+      <DisplayName>アナログ最低技量</DisplayName>
+      <Description>モーションキャンセルアナログ化：最低技量値</Description>
+    </Field>
+    <Field Def="u8 analogDexterityMax = 50">
+      <DisplayName>アナログ最大技量</DisplayName>
+      <Description>モーションキャンセルアナログ化：最高技量値</Description>
+    </Field>
+    <Field Def="u8 ezStateBehaviorType = 1">
+      <DisplayName>カテゴリ</DisplayName>
+      <Description>並べ替えに使用　＞メニュー用</Description>
+    </Field>
+    <Field Def="u8 refCategory1 = 1">
+      <DisplayName>IDカテゴリ</DisplayName>
+      <Description>呼び出しIDのカテゴリ[攻撃、飛び道具、特殊効果]</Description>
+    </Field>
+    <Field Def="u8 spEffectCategory = 4">
+      <DisplayName>特殊効果カテゴリ</DisplayName>
+      <Description>スキルや、魔法、アイテムなどで、パラメータが変動する効果（エンチャントウェポンなど）があるので、│定した効果が、「武器攻撃のみをパワーアップする」といった効果に対応できるように行動ごとに設定するバリスタなど、設定の必要のないものは「なし」を設定する&#xD;&#xA;</Description>
+    </Field>
+    <Field Def="u8 refType = 26">
+      <DisplayName>モーションカテゴリ</DisplayName>
+      <Description>モーションを指定　＞EzState用</Description>
+    </Field>
     <Field Def="u8 menuType" />
-    <Field Def="u8 refCategory4" />
-    <Field Def="s16 hasSpEffectType" />
-    <Field Def="u8 unknown1:1" />
-    <Field Def="u8 spellchange1:1" />
-    <Field Def="u8 spellchange2:1" />
-    <Field Def="u8 unknown2:1" />
-    <Field Def="u8 unknown3:1" />
-    <Field Def="u8 unknown4:1" />
-    <Field Def="u8 unknown5:1" />
-    <Field Def="u8 unknown6:1" />
-    <Field Def="u8 enableMulti:1" />
+    <Field Def="u8 refCategory4">
+      <DisplayName>IDカテゴリ</DisplayName>
+      <Description>呼び出しIDのカテゴリ[攻撃、飛び道具、特殊効果]</Description>
+    </Field>
+    <Field Def="s16 hasSpEffectType">
+      <DisplayName>どの常態か？</DisplayName>
+      <Description>魔法IDを差し替える必要がある状態変化を指定</Description>
+    </Field>
+    <Field Def="u8 replaceCategory">
+      <DisplayName>差し替えカテゴリ</DisplayName>
+      <Enum>REPLACE_CATEGORY</Enum>
+      <Description>魔法IDを差し替える時の追加条件</Description>
+      <SortID>3100</SortID>
+    </Field>
+    <Field Def="u8 useLimitCategory">
+      <DisplayName>特殊効果カテゴリによる使用制限</DisplayName>
+      <Enum>SP_EFFECT_USELIMIT_CATEGORY</Enum>
+      <Description>特殊効果によって使用可能かどうかを制御する為に指定</Description>
+      <SortID>1010</SortID>
+    </Field>
+    <Field Def="u8 vowType0:1 = 1">
+      <DisplayName>誓約0</DisplayName>
+      <Enum>MAGIC_BOOL</Enum>
+      <Description>誓約0</Description>
+      <Maximum>1</Maximum>
+      <SortID>5000</SortID>
+    </Field>
+    <Field Def="u8 vowType1:1 = 1">
+      <DisplayName>誓約1</DisplayName>
+      <Description>誓約1</Description>
+    </Field>
+    <Field Def="u8 vowType2:1 = 1">
+      <DisplayName>誓約2</DisplayName>
+      <Description>誓約2</Description>
+    </Field>
+    <Field Def="u8 vowType3:1 = 1">
+      <DisplayName>誓約3</DisplayName>
+      <Description>誓約3</Description>
+    </Field>
+    <Field Def="u8 vowType4:1 = 1">
+      <DisplayName>誓約4</DisplayName>
+      <Description>誓約4</Description>
+    </Field>
+    <Field Def="u8 vowType5:1 = 1">
+      <DisplayName>誓約5</DisplayName>
+      <Description>誓約5</Description>
+    </Field>
+    <Field Def="u8 vowType6:1 = 1">
+      <DisplayName>誓約6</DisplayName>
+      <Description>誓約6</Description>
+    </Field>
+    <Field Def="u8 vowType7:1 = 1">
+      <DisplayName>誓約7</DisplayName>
+      <Description>誓約7</Description>
+    </Field>
+    <Field Def="u8 enableMulti:1 = 1" />
     <Field Def="u8 enableMultOnly:1" />
-    <Field Def="u8 isEnchant:1" />
-    <Field Def="u8 isShieldEnchant:1" />
-    <Field Def="u8 enable_live:1" />
-    <Field Def="u8 enable_gray:1" />
-    <Field Def="u8 enable_white:1" />
-    <Field Def="u8 enable_black:1" />
-    <Field Def="u8 disable_offline:1 = 1" />
-    <Field Def="u8 vowType1:1 = 1" />
-    <Field Def="u8 vowType2:1 = 1" />
-    <Field Def="u8 vowType3:1 = 1" />
-    <Field Def="u8 vowType4:1 = 1" />
-    <Field Def="u8 vowType5:1 = 1" />
-    <Field Def="u8 vowType6:1 = 1" />
-    <Field Def="u8 vowType7:1 = 1" />
+    <Field Def="u8 isEnchant:1">
+      <DisplayName>エンチャントか</DisplayName>
+      <Description>エンチャントする魔法か</Description>
+    </Field>
+    <Field Def="u8 isShieldEnchant:1">
+      <DisplayName>盾エンチャントか</DisplayName>
+      <Description>ガード・盾エンチャントする魔法か</Description>
+    </Field>
+    <Field Def="u8 enable_live:1 = 1">
+      <DisplayName>生存使用可</DisplayName>
+      <Description>生存キャラが使用可能か</Description>
+    </Field>
+    <Field Def="u8 enable_gray:1 = 1">
+      <DisplayName>グレイ使用可</DisplayName>
+      <Description>グレイキャラが使用可能か</Description>
+    </Field>
+    <Field Def="u8 enable_white:1 = 1">
+      <DisplayName>白使用可</DisplayName>
+      <Description>白ゴーストキャラが使用可能か</Description>
+    </Field>
+    <Field Def="u8 enable_black:1 = 1">
+      <DisplayName>黒使用可</DisplayName>
+      <Description>黒ゴーストキャラが使用可能か</Description>
+    </Field>
+    <Field Def="u8 disable_offline:1" />
+    <Field Def="u8 castResonanceMagic:1">
+      <DisplayName>共鳴魔法配信するか</DisplayName>
+      <Enum>MAGIC_BOOL</Enum>
+      <Description>共鳴魔法配信するか</Description>
+      <Maximum>1</Maximum>
+      <SortID>3200</SortID>
+    </Field>
+    <Field Def="u8 isValidTough_ProtSADmg:1">
+      <DisplayName>防具SAダメージ倍率が初期値でも有効か？</DisplayName>
+      <Enum>MAGIC_BOOL</Enum>
+      <Description>防具SAが初期値でも強靭度計算が行われるかどうか。詳細は強靭度仕様書.xlsxを確認してください</Description>
+      <Maximum>1</Maximum>
+      <SortID>740</SortID>
+    </Field>
+    <Field Def="u8 isWarpMagic:1">
+      <DisplayName>ワープ魔法か</DisplayName>
+      <Enum>MAGIC_BOOL</Enum>
+      <Description>ワープする魔法か。ここにチェックが入っている魔法は特殊効果「ワープ禁止」により使用が禁止されます</Description>
+      <Maximum>1</Maximum>
+      <SortID>3300</SortID>
+    </Field>
+    <Field Def="dummy8 pad_1:4">
+      <DisplayName>pading</DisplayName>
+      <DisplayFormat>%d</DisplayFormat>
+      <EditFlags>Wrap</EditFlags>
+      <Maximum>1</Maximum>
+      <Increment>1</Increment>
+      <SortID>100001</SortID>
+    </Field>
     <Field Def="u8 VowType8:1 = 1" />
-    <Field Def="u8 VowType9:1" />
-    <Field Def="u8 VowType10:1" />
-    <Field Def="u8 VowType11:1" />
+    <Field Def="u8 VowType9:1 = 1" />
+    <Field Def="u8 VowType10:1 = 1" />
+    <Field Def="u8 VowType11:1 = 1" />
     <Field Def="u8 VowType12:1 = 1" />
     <Field Def="u8 VowType13:1 = 1" />
     <Field Def="u8 VowType14:1 = 1" />
     <Field Def="u8 VowType15:1 = 1" />
-    <Field Def="u8 Unk7" />
-    <Field Def="u8 Unk8 = 255" />
     <Field Def="s32 CastSfx1 = -1" />
     <Field Def="s32 CastSfx2 = -1" />
     <Field Def="s32 CastSfx3 = -1" />
     <Field Def="s32 toughnessCorrectRate" />
-    <Field Def="u8 ReplacementStatusType" />
-    <Field Def="s8 ReplacementStatus1 = -1" />
-    <Field Def="s8 ReplacementStatus2 = -1" />
-    <Field Def="s8 ReplacementStatus3 = -1" />
-    <Field Def="s8 ReplacementStatus4 = -1" />
-    <Field Def="u8 refCategory2" />
+    <Field Def="u8 ReplacementStatusType">
+      <DisplayName>差し替えステータスタイプ</DisplayName>
+      <Description>差し替えステータスタイプ</Description>
+    </Field>
+    <Field Def="s8 ReplacementStatus1 = -1">
+      <DisplayName>差し替えステータス値1</DisplayName>
+      <Description>差し替えステータス値1</Description>
+    </Field>
+    <Field Def="s8 ReplacementStatus2 = -1">
+      <DisplayName>差し替えステータス値2</DisplayName>
+      <Description>差し替えステータス値2</Description>
+    </Field>
+    <Field Def="s8 ReplacementStatus3 = -1">
+      <DisplayName>差し替えステータス値3</DisplayName>
+      <Description>差し替えステータス値3</Description>
+    </Field>
+    <Field Def="s8 ReplacementStatus4 = -1">
+      <DisplayName>差し替えステータス値4</DisplayName>
+      <Description>差し替えステータス値4</Description>
+    </Field>
+    <Field Def="u8 refCategory2">
+      <DisplayName>IDカテゴリ</DisplayName>
+      <Description>呼び出しIDのカテゴリ[攻撃、飛び道具、特殊効果]</Description>
+    </Field>
     <Field Def="s16 refIdSpCost4" />
     <Field Def="s32 magicId0 = -1" />
     <Field Def="s32 magicId1 = -1" />
@@ -85,15 +249,30 @@
     <Field Def="s32 magicId3 = -1" />
     <Field Def="s16 refIdFpCost2" />
     <Field Def="s16 refIdSpCost2" />
-    <Field Def="u8 Unk10" />
-    <Field Def="u8 refCategory3" />
+    <Field Def="u8 createLimitGroupId" />
+    <Field Def="u8 refCategory3">
+      <DisplayName>IDカテゴリ</DisplayName>
+      <Description>呼び出しIDのカテゴリ[攻撃、飛び道具、特殊効果]</Description>
+    </Field>
     <Field Def="s16 refIdFpCost4" />
     <Field Def="s16 refIdFpCost3" />
     <Field Def="s16 refIdSpCost3" />
-    <Field Def="s32 refId1 = -1" />
-    <Field Def="s32 refId2 = -1" />
-    <Field Def="s32 refId3 = -1" />
-    <Field Def="s32 refId4 = -1" />
+    <Field Def="s32 refId1 = -1">
+      <DisplayName>呼び出しID</DisplayName>
+      <Description>魔法から呼び出すID</Description>
+    </Field>
+    <Field Def="s32 refId2 = -1">
+      <DisplayName>呼び出しID</DisplayName>
+      <Description>魔法から呼び出すID</Description>
+    </Field>
+    <Field Def="s32 refId3 = -1">
+      <DisplayName>呼び出しID</DisplayName>
+      <Description>魔法から呼び出すID</Description>
+    </Field>
+    <Field Def="s32 refId4 = -1">
+      <DisplayName>呼び出しID</DisplayName>
+      <Description>魔法から呼び出すID</Description>
+    </Field>
     <Field Def="dummy8 pad1[12]" />
   </Fields>
 </PARAMDEF>

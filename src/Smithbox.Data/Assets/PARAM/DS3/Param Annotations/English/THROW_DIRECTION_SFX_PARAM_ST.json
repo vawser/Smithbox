@@ -7,152 +7,152 @@
     {
       "Field": "sfxId_00",
       "Name": "SFX ID 0",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 0, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_01",
       "Name": "SFX ID 1",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 1, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_02",
       "Name": "SFX ID 2",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 2, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_03",
       "Name": "SFX ID 3",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 3, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_04",
       "Name": "SFX ID 4",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 4, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_05",
       "Name": "SFX ID 5",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 5, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_06",
       "Name": "SFX ID 6",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 6, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_07",
       "Name": "SFX ID 7",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 7, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_08",
       "Name": "SFX ID 8",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 8, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_09",
       "Name": "SFX ID 9",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 9, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_10",
       "Name": "SFX ID 10",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 10, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_11",
       "Name": "SFX ID 11",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 11, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_12",
       "Name": "SFX ID 12",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 12, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_13",
       "Name": "SFX ID 13",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 13, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_14",
       "Name": "SFX ID 14",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 14, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_15",
       "Name": "SFX ID 15",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 15, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_16",
       "Name": "SFX ID 16",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 16, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_17",
       "Name": "SFX ID 17",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 17, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_18",
       "Name": "SFX ID 18",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 18, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_19",
       "Name": "SFX ID 19",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 19, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_20",
       "Name": "SFX ID 20",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 20, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_21",
       "Name": "SFX ID 21",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 21, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_22",
       "Name": "SFX ID 22",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 22, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_23",
       "Name": "SFX ID 23",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 23, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_24",
       "Name": "SFX ID 24",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 24, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_25",
       "Name": "SFX ID 25",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 25, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_26",
       "Name": "SFX ID 26",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 26, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_27",
       "Name": "SFX ID 27",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 27, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_28",
       "Name": "SFX ID 28",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 28, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "sfxId_29",
       "Name": "SFX ID 29",
-      "Description": "ID of SFX to use"
+      "Description": "Particle effect spawned by a TAE (animation event) throw effect event with index 29, at the event's dummy poly. 0 or less: none."
     },
     {
       "Field": "pad1",

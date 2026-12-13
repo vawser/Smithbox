@@ -6,23 +6,23 @@
   "Fields": [
     {
       "Field": "SortNo",
-      "Name": "",
-      "Description": ""
+      "Name": "Sort Order",
+      "Description": "Sort order of the category."
     },
     {
       "Field": "manifestRate",
       "Name": "Appearance Rate by Category",
-      "Description": ""
+      "Description": "Chance that a gem of this category appears. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 0 or 100."
     },
     {
       "Field": "directionalId",
       "Name": "Directional ID",
-      "Description": ""
+      "Description": "Directional gem group of this category. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 0-3."
     },
     {
       "Field": "cateGroupId",
       "Name": "Category Group ID",
-      "Description": ""
+      "Description": "Category group this category belongs to."
     },
     {
       "Field": "excludeGroupId",
@@ -31,43 +31,43 @@
     },
     {
       "Field": "isNegative",
-      "Name": "",
-      "Description": ""
+      "Name": "Is Negative Effect",
+      "Description": "Set to ON if this category is a negative effect."
     },
     {
       "Field": "enableSlotTypeA",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Slot Type A",
+      "Description": "Set to ON to let this category appear in slot type A."
     },
     {
       "Field": "enableSlotTypeB",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Slot Type B",
+      "Description": "Set to ON to let this category appear in slot type B."
     },
     {
       "Field": "enableSlotTypeC",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Slot Type C",
+      "Description": "Set to ON to let this category appear in slot type C."
     },
     {
       "Field": "enableSlotTypeD",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Slot Type D",
+      "Description": "Set to ON to let this category appear in slot type D."
     },
     {
       "Field": "enableSlotTypeE",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Slot Type E",
+      "Description": "Set to ON to let this category appear in slot type E."
     },
     {
       "Field": "enableSlotTypeF",
-      "Name": "",
-      "Description": ""
+      "Name": "Enable Slot Type F",
+      "Description": "Set to ON to let this category appear in slot type F."
     },
     {
       "Field": "holygrailTypeGroup",
-      "Name": "",
-      "Description": ""
+      "Name": "Holy Grail Type Group",
+      "Description": "Chalice dungeon gem group flag. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: always off."
     },
     {
       "Field": "pad1",
@@ -77,42 +77,42 @@
     {
       "Field": "affinityCateId_0",
       "Name": "Compatibility Category Group ID [0]",
-      "Description": ""
+      "Description": "Category ID for compatibility entry [0]. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_0",
       "Name": "Compatibility Correction % [0]",
-      "Description": ""
+      "Description": "Correction multiplier for compatibility with the category in entry [0]."
     },
     {
       "Field": "affinityCateId_1",
       "Name": "Compatibility Category Group ID [1]",
-      "Description": ""
+      "Description": "Category ID for compatibility entry [1]. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_1",
       "Name": "Compatibility Correction % [1]",
-      "Description": ""
+      "Description": "Correction multiplier for compatibility with the category in entry [1]."
     },
     {
       "Field": "affinityCateId_2",
       "Name": "Compatibility Category Group ID [2]",
-      "Description": ""
+      "Description": "Category ID for compatibility entry [2]. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_2",
       "Name": "Compatibility Correction % [2]",
-      "Description": ""
+      "Description": "Correction multiplier for compatibility with the category in entry [2]."
     },
     {
       "Field": "affinityCateId_3",
       "Name": "Compatibility Category Group ID [3]",
-      "Description": ""
+      "Description": "Category ID for compatibility entry [3]. -1: ignored."
     },
     {
       "Field": "affinityModifyRate_3",
       "Name": "Compatibility Correction % [3]",
-      "Description": ""
+      "Description": "Correction multiplier for compatibility with the category in entry [3]."
     }
   ]
 }

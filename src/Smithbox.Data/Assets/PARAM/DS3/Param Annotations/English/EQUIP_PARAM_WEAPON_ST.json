@@ -22,7 +22,7 @@
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "Weight [kg]."
+      "Description": "Weapon weight. Added to the equip load with the other equipped weapons and armour."
     },
     {
       "Field": "weaponWeightRate",
@@ -227,7 +227,7 @@
     {
       "Field": "vagrantBonuseneDropItemLotId",
       "Name": "Vagrant Bonus Drop Itemlot ID",
-      "Description": ""
+      "Description": "Item lot of the vagrant this item can turn into when dropped, a Demon's Souls online feature that Dark Souls III doesn't have. Retail: -1 on almost every weapon."
     },
     {
       "Field": "vagrantItemEneDropItemLotId",
@@ -242,7 +242,7 @@
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Menu icon ID."
+      "Description": "Menu icon ID of the weapon."
     },
     {
       "Field": "durability",
@@ -312,17 +312,17 @@
     {
       "Field": "reinforceTypeId",
       "Name": "Reinforce Type ID",
-      "Description": "Enhanced type ID"
+      "Description": "ReinforceParamWeapon row used for upgrades. The upgrade level (the last two digits of the weapon ID) is added to it."
     },
     {
       "Field": "trophySGradeId",
       "Name": "Achievement ID [1]",
-      "Description": "Is it related to the trophy system?"
+      "Description": "Trophy S grade ID: whether the weapon is related to the trophy system."
     },
     {
       "Field": "trophySeqId",
       "Name": "Achievement ID [2]",
-      "Description": "Trophy SEQ number (13-29)"
+      "Description": "Sequence number of the trophy this weapon relates to (13-29)."
     },
     {
       "Field": "throwAtkRate",
@@ -347,7 +347,7 @@
     {
       "Field": "weaponCategory",
       "Name": "Weapon Category",
-      "Description": "Determines the weapon category."
+      "Description": "Weapon category used by the game logic (for example ammunition, shields and bows). The type shown in menus is Weapon Class."
     },
     {
       "Field": "wepmotionCategory",
@@ -422,7 +422,7 @@
     {
       "Field": "overStrength",
       "Name": "Strength over Start Value",
-      "Description": "Strength over start value"
+      "Description": "Strength level from which extra Strength gives this weapon a bonus. Likely the bonus to guard and attack repel strength."
     },
     {
       "Field": "attackBaseParry",
@@ -452,7 +452,7 @@
     {
       "Field": "guardLevel",
       "Name": "Guard Level",
-      "Description": "When guarding, which guard motion will the enemy attack? Decide"
+      "Description": "Decides which guard animation is used when an enemy attack is blocked with this weapon."
     },
     {
       "Field": "slashGuardCutRate",
@@ -497,27 +497,27 @@
     {
       "Field": "rightHandEquipable",
       "Name": "Can wield in Right Hand",
-      "Description": "Is it possible to equip it with the right hand?"
+      "Description": "Allows equipping in the right hand."
     },
     {
       "Field": "leftHandEquipable",
       "Name": "Can wield in Left Hand",
-      "Description": "Is it possible to equip it with the left hand?"
+      "Description": "Allows equipping in the left hand."
     },
     {
       "Field": "bothHandEquipable",
       "Name": "Can wield in Both Hands",
-      "Description": "Is it possible to equip with both hands?"
+      "Description": "Allows the weapon to be held in both hands."
     },
     {
       "Field": "arrowSlotEquipable",
       "Name": "Can wield in Arrow Slot",
-      "Description": "Is it possible to equip a bow bullet?"
+      "Description": "Allows equipping in the arrow slot (ammunition for bows)."
     },
     {
       "Field": "boltSlotEquipable",
       "Name": "Can wield in Bolt Slot",
-      "Description": "Is it possible to equip a crossbow bullet?"
+      "Description": "Allows equipping in the bolt slot (ammunition for crossbows)."
     },
     {
       "Field": "enableGuard",
@@ -577,7 +577,7 @@
     {
       "Field": "isHeroPointCorrect",
       "Name": "Apply Hollowing Correction",
-      "Description": "Is there an attack power correction by human nature?"
+      "Description": "Applies an attack power correction based on humanity."
     },
     {
       "Field": "isCustom",
@@ -587,12 +587,12 @@
     {
       "Field": "disableBaseChangeReset",
       "Name": "Disable Base Change Reset",
-      "Description": "Is job change reset prohibited?"
+      "Description": "Prevents the base change reset for this weapon."
     },
     {
       "Field": "disableRepair",
       "Name": "Repair is Disabled",
-      "Description": "Is repair prohibited?"
+      "Description": "Prevents repairing this weapon."
     },
     {
       "Field": "isDarkHand",
@@ -602,12 +602,12 @@
     {
       "Field": "simpleModelForDlc",
       "Name": "Is Simple Model for DLC",
-      "Description": "Is there a simple model for DLC?"
+      "Description": "A simple model for the DLC exists for this weapon."
     },
     {
       "Field": "lanternWep",
       "Name": "Is a Light Source",
-      "Description": "Is it a lantern weapon?"
+      "Description": "Marks the weapon as a lantern weapon."
     },
     {
       "Field": "isVersusGhostWep",
@@ -652,22 +652,22 @@
     {
       "Field": "EnableRepository",
       "Name": "Can Deposit",
-      "Description": ""
+      "Description": "Can be stored in the item storage box."
     },
     {
       "Field": "DisableMultiDropShare2",
       "Name": "Prevent Multiplayer Sharing",
-      "Description": ""
+      "Description": "Blocks sharing the dropped item with other players in multiplayer."
     },
     {
       "Field": "IsDiscard",
-      "Name": "Can Discard",
-      "Description": ""
+      "Name": "Can Drop (Discard)",
+      "Description": "Set to ON to offer the in-game Drop command for this item."
     },
     {
       "Field": "IsDrop",
-      "Name": "Can Drop",
-      "Description": ""
+      "Name": "Can Leave",
+      "Description": "Set to ON to offer the in-game Leave command, which places the item on the ground."
     },
     {
       "Field": "showLogCondType",
@@ -687,7 +687,7 @@
     {
       "Field": "disableGemAttr",
       "Name": "Prevent Infusion Change",
-      "Description": "Is it prohibited to change the magic stone attribute?"
+      "Description": "Prevents changing the weapon's infusion."
     },
     {
       "Field": "defSfxMaterial1",
@@ -717,122 +717,122 @@
     {
       "Field": "Group0_AtkVfxId",
       "Name": "Blade Trail 0 VFX ID",
-      "Description": ""
+      "Description": "Particle ID of blade trail 0, drawn between its base and tip dummy polys during attacks. -1: none."
     },
     {
       "Field": "Group0_DummyPolyId0",
       "Name": "Blade Trail 0 Base Point",
-      "Description": ""
+      "Description": "Dummy poly at the base end of blade trail 0. -1: none."
     },
     {
       "Field": "Group0_DummyPolyId1",
       "Name": "Blade Trail 0 Tip Point",
-      "Description": ""
+      "Description": "Dummy poly at the tip end of blade trail 0. -1: none."
     },
     {
       "Field": "Group1_AtkVfxId",
       "Name": "Blade Trail 1 VFX ID",
-      "Description": ""
+      "Description": "Particle ID of blade trail 1, drawn between its base and tip dummy polys during attacks. -1: none."
     },
     {
       "Field": "Group1_DummyPolyId0",
       "Name": "Blade Trail 1 Base Point",
-      "Description": ""
+      "Description": "Dummy poly at the base end of blade trail 1. -1: none."
     },
     {
       "Field": "Group1_DummyPolyId1",
       "Name": "Blade Trail 1 Tip Point",
-      "Description": ""
+      "Description": "Dummy poly at the tip end of blade trail 1. -1: none."
     },
     {
       "Field": "Group2_AtkVfxId",
       "Name": "Blade Trail 2 VFX ID",
-      "Description": ""
+      "Description": "Particle ID of blade trail 2, drawn between its base and tip dummy polys during attacks. -1: none."
     },
     {
       "Field": "Group2_DummyPolyId0",
       "Name": "Blade Trail 2 Base Point",
-      "Description": ""
+      "Description": "Dummy poly at the base end of blade trail 2. -1: none."
     },
     {
       "Field": "Group2_DummyPolyId1",
       "Name": "Blade Trail 2 Tip Point",
-      "Description": ""
+      "Description": "Dummy poly at the tip end of blade trail 2. -1: none."
     },
     {
       "Field": "Group3_AtkVfxId",
       "Name": "Blade Trail 3 VFX ID",
-      "Description": ""
+      "Description": "Particle ID of blade trail 3, drawn between its base and tip dummy polys during attacks. -1: none."
     },
     {
       "Field": "Group3_DummyPolyId0",
       "Name": "Blade Trail 3 Base Point",
-      "Description": ""
+      "Description": "Dummy poly at the base end of blade trail 3. -1: none."
     },
     {
       "Field": "Group3_DummyPolyId1",
       "Name": "Blade Trail 3 Tip Point",
-      "Description": ""
+      "Description": "Dummy poly at the tip end of blade trail 3. -1: none."
     },
     {
       "Field": "Group4_AtkVfxId",
       "Name": "Blade Trail 4 VFX ID",
-      "Description": ""
+      "Description": "Particle ID of blade trail 4, drawn between its base and tip dummy polys during attacks. -1: none."
     },
     {
       "Field": "Group4_DummyPolyId0",
       "Name": "Blade Trail 4 Base Point",
-      "Description": ""
+      "Description": "Dummy poly at the base end of blade trail 4. -1: none."
     },
     {
       "Field": "Group4_DummyPolyId1",
       "Name": "Blade Trail 4 Tip Point",
-      "Description": ""
+      "Description": "Dummy poly at the tip end of blade trail 4. -1: none."
     },
     {
       "Field": "Group5_AtkVfxId",
       "Name": "Blade Trail 5 VFX ID",
-      "Description": ""
+      "Description": "Particle ID of blade trail 5, drawn between its base and tip dummy polys during attacks. -1: none."
     },
     {
       "Field": "Group5_DummyPolyId0",
       "Name": "Blade Trail 5 Base Point",
-      "Description": ""
+      "Description": "Dummy poly at the base end of blade trail 5. -1: none."
     },
     {
       "Field": "Group5_DummyPolyId1",
       "Name": "Blade Trail 5 Tip Point",
-      "Description": ""
+      "Description": "Dummy poly at the tip end of blade trail 5. -1: none."
     },
     {
       "Field": "Group6_AtkVfxId",
       "Name": "Blade Trail 6 VFX ID",
-      "Description": ""
+      "Description": "Particle ID of blade trail 6, drawn between its base and tip dummy polys during attacks. -1: none."
     },
     {
       "Field": "Group6_DummyPolyId0",
       "Name": "Blade Trail 6 Base Point",
-      "Description": ""
+      "Description": "Dummy poly at the base end of blade trail 6. -1: none."
     },
     {
       "Field": "Group6_DummyPolyId1",
       "Name": "Blade Trail 6 Tip Point",
-      "Description": ""
+      "Description": "Dummy poly at the tip end of blade trail 6. -1: none."
     },
     {
       "Field": "Group7_AtkVfxId",
       "Name": "Blade Trail 7 VFX ID",
-      "Description": ""
+      "Description": "Particle ID of blade trail 7, drawn between its base and tip dummy polys during attacks. -1: none."
     },
     {
       "Field": "Group7_DummyPolyId0",
       "Name": "Blade Trail 7 Base Point",
-      "Description": ""
+      "Description": "Dummy poly at the base end of blade trail 7. -1: none."
     },
     {
       "Field": "Group7_DummyPolyId1",
       "Name": "Blade Trail 7 Tip Point",
-      "Description": ""
+      "Description": "Dummy poly at the tip end of blade trail 7. -1: none."
     },
     {
       "Field": "defSfxMaterial2",
@@ -847,7 +847,7 @@
     {
       "Field": "absorpParamId",
       "Name": "Weapon Sheath Position ID",
-      "Description": "Weapon adsorption position parameter Id. This value determines the position where the weapon is attracted (-1: Refer to the value written directly in the old source code)."
+      "Description": "WepAbsorpPosParam row: where the weapon attaches to the body when held or sheathed. -1: use the built-in positions."
     },
     {
       "Field": "toughnessCorrectRate",
@@ -952,12 +952,12 @@
     {
       "Field": "autoReplenishType",
       "Name": "Auto Replenish Type",
-      "Description": "Controls whether or not to automatically replenish and default settings"
+      "Description": "Whether the ammunition can be replenished automatically, and its default setting."
     },
     {
       "Field": "swordArtsParamId",
       "Name": "Sword Arts Param ID",
-      "Description": "Arts parameter ID"
+      "Description": "Skill of the weapon (SwordArtsParam row)."
     },
     {
       "Field": "correctLuck",
@@ -1042,22 +1042,22 @@
     {
       "Field": "weaponVfx0",
       "Name": "1 - Weapon VFX ID 1",
-      "Description": "VFX ID to apply"
+      "Description": "Particle ID shown on the weapon at the dummy poly set in Weapon VFX 1 Position. -1: none."
     },
     {
       "Field": "weaponVfx1",
       "Name": "2 - Weapon VFX ID 2 ",
-      "Description": "VFX ID to apply"
+      "Description": "Particle ID shown on the weapon at the dummy poly set in Weapon VFX 2 Position. -1: none."
     },
     {
       "Field": "weaponVfx2",
       "Name": "3 - Weapon VFX ID 3",
-      "Description": "VFX ID to apply"
+      "Description": "Particle ID shown on the weapon at the dummy poly set in Weapon VFX 3 Position. -1: none."
     },
     {
       "Field": "weaponVfx3",
       "Name": "4 - Weapon VFX ID 4",
-      "Description": "VFX ID to apply"
+      "Description": "Particle ID shown on the weapon at the dummy poly set in Weapon VFX 4 Position. -1: none."
     },
     {
       "Field": "weaponVfx4",
@@ -1157,7 +1157,7 @@
     {
       "Field": "saleValue",
       "Name": "Sale Value",
-      "Description": "Selling price"
+      "Description": "Price when bought from a shop."
     },
     {
       "Field": "reinforceShopCategory",
@@ -1212,17 +1212,17 @@
     {
       "Field": "wepSeIdOffset",
       "Name": "Weapon SE ID Offset",
-      "Description": "SEID offset value"
+      "Description": "Offset added to the weapon's sound effect IDs."
     },
     {
       "Field": "baseChangePrice",
       "Name": "Infusion Price",
-      "Description": "Evolution price"
+      "Description": "Price of infusing the weapon."
     },
     {
       "Field": "levelSyncCorrectId",
       "Name": "Level Sync Correction ID",
-      "Description": "Level sync correction ID"
+      "Description": "CalcCorrectGraph row that adjusts the weapon's damage while the wielder's level is synced in multiplayer. -1: none."
     },
     {
       "Field": "pad1",

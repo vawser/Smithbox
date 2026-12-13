@@ -6,33 +6,33 @@
   "Fields": [
     {
       "Field": "Distance",
-      "Name": "Distance",
-      "Description": ""
+      "Name": "Start Distance",
+      "Description": "Distance within which the grab or ritual can start."
     },
     {
       "Field": "Angle",
-      "Name": "Angle",
-      "Description": ""
+      "Name": "Start Angle",
+      "Description": "Angle within which the grab or ritual can start. Likely in degrees."
     },
     {
       "Field": "EventFlagId",
       "Name": "Event Flag ID",
-      "Description": ""
+      "Description": "Event flag turned on when this ritual is performed. -1: none (every retail row)."
     },
     {
       "Field": "Coefficient",
-      "Name": "",
-      "Description": ""
+      "Name": "Ritual Coefficient",
+      "Description": "Left at 0 on every retail ritual."
     },
     {
       "Field": "CultState1",
       "Name": "Cult Dead Type - First",
-      "Description": ""
+      "Description": "Ritual corpse type used on the first defeat. -1: none."
     },
     {
       "Field": "CultState2",
       "Name": "Cult Dead Type - Probability",
-      "Description": ""
+      "Description": "Likely the ritual corpse type used on later defeats. -1: none."
     },
     {
       "Field": "pad1",

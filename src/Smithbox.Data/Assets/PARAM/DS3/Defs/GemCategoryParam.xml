@@ -8,10 +8,22 @@
   <Version>201</Version>
   <Fields>
     <Field Def="s32 SortNo" />
-    <Field Def="f32 manifestRate" />
-    <Field Def="s32 directionalId" />
-    <Field Def="s32 cateGroupId" />
-    <Field Def="s32 excludeGroupId" />
+    <Field Def="f32 manifestRate">
+      <DisplayName>カテゴリ別出現率</DisplayName>
+      <Description>カテゴリ別出現率</Description>
+    </Field>
+    <Field Def="s32 directionalId">
+      <DisplayName>方向性ID</DisplayName>
+      <Description>方向性ID</Description>
+    </Field>
+    <Field Def="s32 cateGroupId">
+      <DisplayName>カテゴリグループID</DisplayName>
+      <Description>カテゴリグループID</Description>
+    </Field>
+    <Field Def="s32 excludeGroupId">
+      <DisplayName>排他グループID</DisplayName>
+      <Description>排他グループID</Description>
+    </Field>
     <Field Def="u8 isNegative:1" />
     <Field Def="u8 enableSlotTypeA:1 = 1" />
     <Field Def="u8 enableSlotTypeB:1 = 1" />
@@ -21,13 +33,37 @@
     <Field Def="u8 enableSlotTypeF:1 = 1" />
     <Field Def="u8 holygrailTypeGroup:1" />
     <Field Def="dummy8 pad1[3]" />
-    <Field Def="s32 affinityCateId_0 = -1" />
-    <Field Def="f32 affinityModifyRate_0" />
-    <Field Def="s32 affinityCateId_1 = -1" />
-    <Field Def="f32 affinityModifyRate_1" />
-    <Field Def="s32 affinityCateId_2 = -1" />
-    <Field Def="f32 affinityModifyRate_2" />
-    <Field Def="s32 affinityCateId_3 = -1" />
-    <Field Def="f32 affinityModifyRate_3" />
+    <Field Def="s32 affinityCateId_0 = -1">
+      <DisplayName>０：相性カテゴリID</DisplayName>
+      <Description>０：相性カテゴリID(-1:無視)</Description>
+    </Field>
+    <Field Def="f32 affinityModifyRate_0">
+      <DisplayName>０：相性補正倍率</DisplayName>
+      <Description>０：相性補正倍率</Description>
+    </Field>
+    <Field Def="s32 affinityCateId_1 = -1">
+      <DisplayName>１：相性カテゴリID</DisplayName>
+      <Description>１：相性カテゴリID(-1:無視)</Description>
+    </Field>
+    <Field Def="f32 affinityModifyRate_1">
+      <DisplayName>１：相性補正倍率</DisplayName>
+      <Description>１：相性補正倍率</Description>
+    </Field>
+    <Field Def="s32 affinityCateId_2 = -1">
+      <DisplayName>２：相性カテゴリID</DisplayName>
+      <Description>２：相性カテゴリID(-1:無視)</Description>
+    </Field>
+    <Field Def="f32 affinityModifyRate_2">
+      <DisplayName>２：相性補正倍率</DisplayName>
+      <Description>２：相性補正倍率</Description>
+    </Field>
+    <Field Def="s32 affinityCateId_3 = -1">
+      <DisplayName>３：相性カテゴリID</DisplayName>
+      <Description>３：相性カテゴリID(-1:無視)</Description>
+    </Field>
+    <Field Def="f32 affinityModifyRate_3">
+      <DisplayName>３：相性補正倍率</DisplayName>
+      <Description>３：相性補正倍率</Description>
+    </Field>
   </Fields>
 </PARAMDEF>

@@ -208,8 +208,8 @@
       "Fields": [
         "isDeposit",
         "disableMultiDropShare",
-        "isGuestDrop0",
-        "isGuestDrop1"
+        "isDiscard",
+        "isDrop"
       ]
     },
     {

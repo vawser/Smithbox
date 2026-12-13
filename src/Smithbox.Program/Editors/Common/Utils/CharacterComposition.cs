@@ -104,8 +104,10 @@ public static class CharacterComposition
     // Turning around the length of a weapon, for one sitting on a dummy poly
     private static readonly Matrix4x4 WeaponTurn = Matrix4x4.CreateRotationY(MathF.PI);
 
-    // Elden Ring leaves the plain flags empty, and uses the SexVer ones instead
-    private static readonly Regex InvisibleFlag = new(@"^invisibleFlag(?:_SexVer)?(\d+)$",
+    // Elden Ring leaves the plain flags empty, and uses the SexVer ones instead; Dark Souls III leaves its
+    // InvisibleFlag bits empty, and uses the MaskNN bytes. The bytes hold 0 shown, 1 hidden, 2 hidden on Body Type A
+    // (male) only, 3 hidden on Body Type B (female) only.
+    private static readonly Regex InvisibleFlag = new(@"^(?:invisibleFlag(?:_SexVer)?|Mask)(\d+)$",
         RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private static readonly ConditionalWeakTable<ProjectEntry, HashSet<string>> _partNames = new();
@@ -187,7 +189,7 @@ public static class CharacterComposition
                 return;
             }
 
-            HideMasks(protector, masks);
+            HideMasks(protector, masks, sex);
 
             if (GetValue(protector, "equipModelId") <= 0)
             {
@@ -330,7 +332,7 @@ public static class CharacterComposition
 
                     if (FindProtector(project, slot, name) is { } protector)
                     {
-                        HideMasks(protector, masks);
+                        HideMasks(protector, masks, sex);
                     }
                 }
             }
@@ -368,7 +370,7 @@ public static class CharacterComposition
         string? head;
 
         if (outfit != null)
-            (parts, masks, head) = WearOutfit(project, outfit);
+            (parts, masks, head) = WearOutfit(project, outfit, sex);
         else
             (parts, masks, head) = WearBare(project, partNames, sex);
 
@@ -398,7 +400,7 @@ public static class CharacterComposition
     ///     The parts of an outfit, with the masks of the bare character in the slots it leaves empty: a hair model
     ///     carries a variant per helmet shape, and with no helmet the bare head row hides all but the full one.
     /// </summary>
-    private static (List<CharacterPart> Parts, int[]? Masks, string? Head) WearOutfit(ProjectEntry project, CharacterAppearance outfit)
+    private static (List<CharacterPart> Parts, int[]? Masks, string? Head) WearOutfit(ProjectEntry project, CharacterAppearance outfit, string sex)
     {
         var parts = outfit.Parts.ToList();
 
@@ -420,7 +422,7 @@ public static class CharacterComposition
             .Select(slot => slot.Field)
             .ToList();
 
-        HideBareMasks(project, masks, empty);
+        HideBareMasks(project, masks, empty, sex);
 
         return (parts, masks, outfit.Head);
     }
@@ -451,7 +453,7 @@ public static class CharacterComposition
             }
         }
 
-        var masks = GetBareMasks(project);
+        var masks = GetBareMasks(project, sex);
         string? head = null;
 
         // A game with no unarmoured rows, whose head equipment is the face (SDT), wears its default outfit
@@ -462,7 +464,7 @@ public static class CharacterComposition
 
             foreach (var (prefix, row) in outfit)
             {
-                HideMasks(row, masks);
+                HideMasks(row, masks, sex);
 
                 if (ProtectorPart(partNames, row, prefix, sex) is not { } name)
                     continue;
@@ -490,19 +492,19 @@ public static class CharacterComposition
     ///     each, e.g. ER's 10000 Head) leave visible. Hair and beard models carry a variant per helmet shape (#60# to
     ///     #65#, #78# to #80#), and the bare head hides all but the full one. Null if the game has no such rows.
     /// </summary>
-    public static int[]? GetBareMasks(ProjectEntry project)
+    public static int[]? GetBareMasks(ProjectEntry project, string? sex = null)
     {
         var masks = new int[MaskCount];
         Array.Fill(masks, 1);
 
-        return HideBareMasks(project, masks, ArmorSlots.Select(s => s.Field)) ? masks : null;
+        return HideBareMasks(project, masks, ArmorSlots.Select(s => s.Field), sex) ? masks : null;
     }
 
     /// <summary>
     ///     Hides the masks the unarmoured protector row of each slot hides. False if the game has no such rows.
     /// </summary>
     /// <param name="slots">The slots, by their EquipParamProtector field (headEquip and the like)</param>
-    private static bool HideBareMasks(ProjectEntry project, int[] masks, IEnumerable<string> slots)
+    private static bool HideBareMasks(ProjectEntry project, int[] masks, IEnumerable<string> slots, string? sex = null)
     {
         if (project.Handler.ParamData?.PrimaryBank?.Params is not { } bank ||
             !bank.TryGetValue("EquipParamProtector", out Param? param) || param.Rows.Count == 0 ||
@@ -522,7 +524,7 @@ public static class CharacterComposition
 
             if (bare != null)
             {
-                HideMasks(bare, masks);
+                HideMasks(bare, masks, sex);
                 found = true;
             }
         }
@@ -993,15 +995,17 @@ public static class CharacterComposition
         return 0;
     }
 
-    // Each piece of equipment names the groups of meshes that it covers, on all of the parts
-    private static void HideMasks(Param.Row protector, int[] masks)
+    // Each piece of equipment names the groups of meshes that it covers, on all of the parts. With no sex given,
+    // a body-type-only value hides the group too.
+    private static void HideMasks(Param.Row protector, int[] masks, string? sex = null)
     {
         foreach (var cell in protector.Cells)
         {
             Match match = InvisibleFlag.Match(cell.Def.InternalName);
 
             if (match.Success && int.Parse(match.Groups[1].Value) is var mask && mask < masks.Length &&
-                cell.Value is IConvertible value && value.ToInt32(null) != 0)
+                cell.Value is IConvertible value && value.ToInt32(null) is var hide && hide != 0 &&
+                !(hide == 2 && sex == "f") && !(hide == 3 && sex == "m"))
             {
                 masks[mask] = 0;
             }

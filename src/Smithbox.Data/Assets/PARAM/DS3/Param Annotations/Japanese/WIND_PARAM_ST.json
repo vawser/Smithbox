@@ -1,0 +1,163 @@
+{
+  "Param": "WIND_PARAM_ST",
+  "Type": "WIND_PARAM_ST",
+  "Name": "WIND_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "commonCapsuleBeginDmyId",
+      "Name": "共通:発生源ダミポリ番号1",
+      "Description": "共通:発生源ダミポリ番号1"
+    },
+    {
+      "Field": "commonCapsuleEndDmyId",
+      "Name": "共通:発生源ダミポリ番号2",
+      "Description": "共通:発生源ダミポリ番号2"
+    },
+    {
+      "Field": "commonCapsuleRadius",
+      "Name": "共通:発生源半径[m]",
+      "Description": "共通:発生源半径[m]"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "sfxWindEnable",
+      "Name": "ＳＦＸ風が有効か",
+      "Description": "ＳＦＸ風が有効か"
+    },
+    {
+      "Field": "sfxIgnorePlayerSfx",
+      "Name": "プレイヤＳＦＸ無視か",
+      "Description": "プレイヤＳＦＸ無視か"
+    },
+    {
+      "Field": "sfxIsCollision",
+      "Name": "ＳＦＸコリジョンか",
+      "Description": "ＳＦＸコリジョンか"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SfxDirPitchMin",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SfxDirPitchMax",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SfxDirYawMin",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SfxDirYawMax",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SfxCycleMin",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SfxCycleMax",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SfxSpeedMin",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SfxSpeedMax",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SfxMaximumDrag",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "clothWindEnable",
+      "Name": "クロス風が有効か",
+      "Description": "クロス風が有効か"
+    },
+    {
+      "Field": "clothVertexWind",
+      "Name": "頂点単位風か",
+      "Description": "頂点単位風か"
+    },
+    {
+      "Field": "pad4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "clothDirPitchMin",
+      "Name": "クロス:最小Pitch[度]",
+      "Description": "クロス:最小Pitch[度]"
+    },
+    {
+      "Field": "clothDirPitchMax",
+      "Name": "クロス:最大Pitch[度]",
+      "Description": "クロス:最大Pitch[度]"
+    },
+    {
+      "Field": "clothDirYawMin",
+      "Name": "クロス:最小Yaw[度]",
+      "Description": "クロス:最小Yaw[度]"
+    },
+    {
+      "Field": "clothDirYawMax",
+      "Name": "クロス:最大Yaw[度]",
+      "Description": "クロス:最大Yaw[度]"
+    },
+    {
+      "Field": "clothCycleMin",
+      "Name": "クロス:最小周期[sec]",
+      "Description": "クロス:最小周期[sec]"
+    },
+    {
+      "Field": "clothCycleMax",
+      "Name": "クロス:最大周期[sec]",
+      "Description": "クロス:最大周期[sec]"
+    },
+    {
+      "Field": "clothSpeedMin",
+      "Name": "クロス:風の最小速度[m/sec]",
+      "Description": "クロス:風の最小速度[m/sec]"
+    },
+    {
+      "Field": "clothSpeedMax",
+      "Name": "クロス:風の最大速度[m/sec]",
+      "Description": "クロス:風の最大速度[m/sec]"
+    },
+    {
+      "Field": "clothMaximumDrag",
+      "Name": "クロス:最大の影響度",
+      "Description": "クロス:最大の影響度"
+    },
+    {
+      "Field": "pad5",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

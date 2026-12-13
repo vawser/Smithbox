@@ -7,12 +7,12 @@
     {
       "Field": "EventFlagId",
       "Name": "Event Flag ID",
-      "Description": ""
+      "Description": "Event flag that counts towards game progress once it is set."
     },
     {
       "Field": "ProgressId",
       "Name": "Progress ID",
-      "Description": ""
+      "Description": "Progress rate added when the event flag is set."
     },
     {
       "Field": "pad1",

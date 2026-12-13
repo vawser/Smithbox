@@ -7,27 +7,27 @@
     {
       "Field": "camAtPosX",
       "Name": "Camera Gaze Point X",
-      "Description": "Camera gaze point X"
+      "Description": "X of the point the camera looks at, in metres in the model's space."
     },
     {
       "Field": "camAtPosY",
       "Name": "Camera Gaze Point Y",
-      "Description": "Camera gaze point Y"
+      "Description": "Height of the point the camera looks at, in metres in the model's space."
     },
     {
       "Field": "camAtPosZ",
       "Name": "Camera Gaze Point Z",
-      "Description": "Camera gaze point Z"
+      "Description": "Z of the point the camera looks at, in metres in the model's space."
     },
     {
       "Field": "camDist",
       "Name": "Camera Distance",
-      "Description": "Camera distance"
+      "Description": "Starting distance from the camera to the target point, in metres."
     },
     {
       "Field": "camRotX",
       "Name": "Camera Rotation X",
-      "Description": "Camera oriented X"
+      "Description": "Starting vertical angle of the camera around the target, in degrees."
     },
     {
       "Field": "camRotY",
@@ -62,7 +62,7 @@
     {
       "Field": "GparamID",
       "Name": "GPARAM ID",
-      "Description": "GparamID"
+      "Description": "Drawing parameter (GPARAM) set used to light this render."
     },
     {
       "Field": "pad2",

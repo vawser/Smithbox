@@ -1,0 +1,43 @@
+{
+  "Param": "CULT_SETTING_PARAM_ST",
+  "Type": "CULT_SETTING_PARAM_ST",
+  "Name": "CULT_SETTING_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "Distance",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Angle",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "EventFlagId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Coefficient",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "CultState1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "CultState2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

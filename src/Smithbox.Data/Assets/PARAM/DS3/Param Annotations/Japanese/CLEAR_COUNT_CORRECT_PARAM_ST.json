@@ -1,0 +1,148 @@
+{
+  "Param": "CLEAR_COUNT_CORRECT_PARAM_ST",
+  "Type": "CLEAR_COUNT_CORRECT_PARAM_ST",
+  "Name": "CLEAR_COUNT_CORRECT_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "HP",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mana",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Stamina",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "PhysDmg",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "slashDmg",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "blowDmg",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "thrustDmg",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "neutral",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "MagicDmg",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "FireDmg",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ThunderDmg",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "DarkDmg",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "PhysResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "MagicResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "FireResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ThunderResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "DarkResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "StaminaDmg",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "MpRecover",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "PoisonResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ToxicResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "BleedResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "CurseResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "FrostResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "HpRecover",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "subMpRecover",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "subHpRecover",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

@@ -7,45 +7,153 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 matchAreaId" />
-    <Field Def="s32 multiPlayStartLimitEventFlagId" />
-    <Field Def="f32 otherDisableDistance" />
-    <Field Def="s32 pcPositionSaveLimitEventFlagId" />
-    <Field Def="s32 bossAreaId" />
-    <Field Def="s16 cultNpcWhiteGhostEntityId_byFree = -1" />
-    <Field Def="u8 bMapGuradianRegion" />
-    <Field Def="u8 bYellowCostumeRegion:1" />
-    <Field Def="u8 multiPlayStartLimitEventFlagId_targetFlagState:1" />
-    <Field Def="u8 breakInLimitEventFlagId_1_targetFlagState:1" />
-    <Field Def="u8 whiteSignLimitEventFlagId_1_targetFlagState:1" />
-    <Field Def="u8 redSignLimitEventFlagId_1_targetFlagState:1" />
-    <Field Def="u8 breakInLimitEventFlagId_2_targetFlagState:1" />
-    <Field Def="u8 breakInLimitEventFlagId_3_targetFlagState:1" />
-    <Field Def="u8 whiteSignLimitEventFlagId_2_targetFlagState:1" />
-    <Field Def="s32 warpItemUsePermitBonfireId_1 = -1" />
-    <Field Def="s32 warpItemUsePermitBonfireId_2 = -1" />
-    <Field Def="s32 warpItemUsePermitBonfireId_3 = -1" />
-    <Field Def="s32 warpItemUsePermitBonfireId_4 = -1" />
-    <Field Def="s32 warpItemUsePermitBonfireId_5 = -1" />
-    <Field Def="s32 warpItemProhibitionEventFlagId_1 = -1" />
-    <Field Def="s32 warpItemProhibitionEventFlagId_2 = -1" />
-    <Field Def="s32 warpItemProhibitionEventFlagId_3 = -1" />
-    <Field Def="s32 warpItemProhibitionEventFlagId_4 = -1" />
-    <Field Def="s32 warpItemProhibitionEventFlagId_5 = -1" />
-    <Field Def="u8 enableBloodstain:1 = 1" />
-    <Field Def="u8 enableBloodMessage:1 = 1" />
-    <Field Def="u8 enableGhost:1 = 1" />
-    <Field Def="u8 dispMask00:1" />
-    <Field Def="u8 dispMask01:1" />
-    <Field Def="u8 whiteSignLimitEventFlagId_3_targetFlagState:1" />
-    <Field Def="u8 redSignLimitEventFlagId_2_targetFlagState:1" />
-    <Field Def="u8 redSignLimitEventFlagId_3_targetFlagState:1" />
-    <Field Def="u8 isAutoIntrudePoint:1" />
+    <Field Def="s32 matchAreaId">
+      <DisplayName>簡易マッチエリアID</DisplayName>
+      <Description>簡易マッチエリアID</Description>
+    </Field>
+    <Field Def="s32 multiPlayStartLimitEventFlagId">
+      <DisplayName>マルチプレイ開始制限イベントフラグID</DisplayName>
+      <Description>マルチプレイ開始制限イベントフラグID</Description>
+    </Field>
+    <Field Def="f32 otherDisableDistance">
+      <DisplayName>その他霊侵入不可能距離</DisplayName>
+      <Description>その他霊侵入不可能距離</Description>
+    </Field>
+    <Field Def="s32 pcPositionSaveLimitEventFlagId">
+      <DisplayName>PC位置セーブ制限イベントフラグID</DisplayName>
+      <Description>PC位置セーブ制限イベントフラグID</Description>
+    </Field>
+    <Field Def="s32 bossAreaId">
+      <DisplayName>ボスエリアID</DisplayName>
+      <Description>このIDが同じものを設定された領域同士は、同一のボスエリアとして扱う。</Description>
+    </Field>
+    <Field Def="s16 cultNpcWhiteGhostEntityId_byFree = -1">
+      <DisplayName>NPC白霊召喚儀式の召還NPCのエンティティIDの自由枠ID</DisplayName>
+      <Description>NPC白霊召喚儀式の召還NPCのエンティティIDとして使われる自由枠IDの先頭</Description>
+    </Field>
+    <Field Def="u8 bMapGuradianRegion">
+      <DisplayName>マップ守護領域か？</DisplayName>
+      <Description>マップ守護領域の枠の増減にするか</Description>
+    </Field>
+    <Field Def="u8 bYellowCostumeRegion:1">
+      <DisplayName>黄衣の翁サイン領域か？</DisplayName>
+      <Description>黄衣の翁サイン領域か？</Description>
+    </Field>
+    <Field Def="u8 multiPlayStartLimitEventFlagId_targetFlagState:1">
+      <DisplayName>制限するフラグ状態</DisplayName>
+      <Description>「マルチプレイ開始制限イベントフラグID」の制限を行うフラグ状態</Description>
+    </Field>
+    <Field Def="u8 breakInLimitEventFlagId_1_targetFlagState:1">
+      <DisplayName>制限するフラグ状態</DisplayName>
+      <Description>「侵入制限イベントフラグID1」の制限を行うフラグ状態</Description>
+    </Field>
+    <Field Def="u8 whiteSignLimitEventFlagId_1_targetFlagState:1">
+      <DisplayName>制限するフラグ状態</DisplayName>
+      <Description>「白サイン制限イベントフラグID1」の制限を行うフラグ状態</Description>
+    </Field>
+    <Field Def="u8 redSignLimitEventFlagId_1_targetFlagState:1">
+      <DisplayName>制限するフラグ状態</DisplayName>
+      <Description>「赤サイン制限イベントフラグID1」の制限を行うフラグ状態</Description>
+    </Field>
+    <Field Def="u8 breakInLimitEventFlagId_2_targetFlagState:1">
+      <DisplayName>制限するフラグ状態</DisplayName>
+      <Description>「侵入制限イベントフラグID2」の制限を行うフラグ状態</Description>
+    </Field>
+    <Field Def="u8 breakInLimitEventFlagId_3_targetFlagState:1">
+      <DisplayName>制限するフラグ状態</DisplayName>
+      <Description>「侵入制限イベントフラグID3」の制限を行うフラグ状態</Description>
+    </Field>
+    <Field Def="u8 whiteSignLimitEventFlagId_2_targetFlagState:1">
+      <DisplayName>制限するフラグ状態</DisplayName>
+      <Description>「白サイン制限イベントフラグID2」の制限を行うフラグ状態</Description>
+    </Field>
+    <Field Def="s32 warpItemUsePermitBonfireId_1 = -1">
+      <DisplayName>ワープアイテム許可篝火ID1</DisplayName>
+      <Description>ワープアイテムの使用を許可する判定に使う篝火のエンティティID1</Description>
+    </Field>
+    <Field Def="s32 warpItemUsePermitBonfireId_2 = -1">
+      <DisplayName>ワープアイテム許可篝火ID2</DisplayName>
+      <Description>ワープアイテムの使用を許可する判定に使う篝火のエンティティID2</Description>
+    </Field>
+    <Field Def="s32 warpItemUsePermitBonfireId_3 = -1">
+      <DisplayName>ワープアイテム許可篝火ID3</DisplayName>
+      <Description>ワープアイテムの使用を許可する判定に使う篝火のエンティティID3</Description>
+    </Field>
+    <Field Def="s32 warpItemUsePermitBonfireId_4 = -1">
+      <DisplayName>ワープアイテム許可篝火ID4</DisplayName>
+      <Description>ワープアイテムの使用を許可する判定に使う篝火のエンティティID4</Description>
+    </Field>
+    <Field Def="s32 warpItemUsePermitBonfireId_5 = -1">
+      <DisplayName>ワープアイテム許可篝火ID5</DisplayName>
+      <Description>ワープアイテムの使用を許可する判定に使う篝火のエンティティID5</Description>
+    </Field>
+    <Field Def="s32 warpItemProhibitionEventFlagId_1 = -1">
+      <DisplayName>ワープアイテム禁止イベントフラグID1</DisplayName>
+      <Description>ワープアイテムの使用禁止を判定するイベントフラグID1。ワープアイテム許可篝火IDによる判定より優先度が上</Description>
+    </Field>
+    <Field Def="s32 warpItemProhibitionEventFlagId_2 = -1">
+      <DisplayName>ワープアイテム禁止イベントフラグID2</DisplayName>
+      <Description>ワープアイテムの使用禁止を判定するイベントフラグID2。ワープアイテム許可篝火IDによる判定より優先度が上</Description>
+    </Field>
+    <Field Def="s32 warpItemProhibitionEventFlagId_3 = -1">
+      <DisplayName>ワープアイテム禁止イベントフラグID3</DisplayName>
+      <Description>ワープアイテムの使用禁止を判定するイベントフラグID3。ワープアイテム許可篝火IDによる判定より優先度が上</Description>
+    </Field>
+    <Field Def="s32 warpItemProhibitionEventFlagId_4 = -1">
+      <DisplayName>ワープアイテム禁止イベントフラグID4</DisplayName>
+      <Description>ワープアイテムの使用禁止を判定するイベントフラグID4。ワープアイテム許可篝火IDによる判定より優先度が上</Description>
+    </Field>
+    <Field Def="s32 warpItemProhibitionEventFlagId_5 = -1">
+      <DisplayName>ワープアイテム禁止イベントフラグID5</DisplayName>
+      <Description>ワープアイテムの使用禁止を判定するイベントフラグID5。ワープアイテム許可篝火IDによる判定より優先度が上</Description>
+    </Field>
+    <Field Def="u8 enableBloodstain:1 = 1">
+      <DisplayName>血痕・死亡幻影有効</DisplayName>
+      <Description>血痕・死亡幻影有効</Description>
+    </Field>
+    <Field Def="u8 enableBloodMessage:1 = 1">
+      <DisplayName>血文字有効</DisplayName>
+      <Description>血文字有効</Description>
+    </Field>
+    <Field Def="u8 enableGhost:1 = 1">
+      <DisplayName>幻影有効</DisplayName>
+      <Description>幻影有効</Description>
+    </Field>
+    <Field Def="u8 dispMask00:1">
+      <DisplayName>地図表示用_表示設定M00</DisplayName>
+      <Description>地図M00で表示するか</Description>
+    </Field>
+    <Field Def="u8 dispMask01:1">
+      <DisplayName>地図表示用_表示設定M01</DisplayName>
+      <Description>地図M01で表示するか</Description>
+    </Field>
+    <Field Def="u8 whiteSignLimitEventFlagId_3_targetFlagState:1">
+      <DisplayName>制限するフラグ状態</DisplayName>
+      <Description>「白サイン制限イベントフラグID3」の制限を行うフラグ状態</Description>
+    </Field>
+    <Field Def="u8 redSignLimitEventFlagId_2_targetFlagState:1">
+      <DisplayName>制限するフラグ状態</DisplayName>
+      <Description>「赤サイン制限イベントフラグID2」の制限を行うフラグ状態</Description>
+    </Field>
+    <Field Def="u8 redSignLimitEventFlagId_3_targetFlagState:1">
+      <DisplayName>制限するフラグ状態</DisplayName>
+      <Description>「赤サイン制限イベントフラグID3」の制限を行うフラグ状態</Description>
+    </Field>
+    <Field Def="u8 isAutoIntrudePoint:1">
+      <DisplayName>侵入ポイント自動生成か</DisplayName>
+      <Description>侵入ポイント自動生成か。○にした場合は自動生成された侵入ポイント用のロジックで侵入位置を検索。</Description>
+    </Field>
     <Field Def="dummy8 pad1:7" />
     <Field Def="dummy8 pad2[2]" />
     
-    <Field Def="s32 multiPlayHASHostLimitEventFlagId" />
-    <Field Def="f32 otherMaxDistance = 1000" />
+    <Field Def="s32 multiPlayHASHostLimitEventFlagId">
+      <DisplayName>黄衣の翁ホスト制限イベントフラグ</DisplayName>
+      <Description>黄衣の翁ホスト制限イベントフラグ：このフラグがONになると黄衣の翁のホストとしてのマルチプレイが禁止される。ブロッククリアフラグを入れる想定。0：制限しない</Description>
+    </Field>
+    <Field Def="f32 otherMaxDistance = 1000">
+      <DisplayName>その他霊侵入範囲上限</DisplayName>
+      <Description>その他霊侵入範囲上限。ホスト位置から「その他霊侵入不可能距離」～「その他霊侵入範囲上限」以内の侵入ポイントを対象に侵入位置検索を行う。</Description>
+    </Field>
     <Field Def="s32 signPuddleOpenEventFlagId" />
     
     <Field Def="dummy8 pad3[16]" />

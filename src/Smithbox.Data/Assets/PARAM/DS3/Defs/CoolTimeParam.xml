@@ -7,13 +7,25 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="f32 limitationTime_0" />
+    <Field Def="f32 limitationTime_0">
+      <DisplayName>制限時間（協力霊数0）</DisplayName>
+      <Description>制限時間[sec]（協力霊数0）</Description>
+    </Field>
     <Field Def="f32 observationTime_0" />
-    <Field Def="f32 limitationTime_1" />
+    <Field Def="f32 limitationTime_1">
+      <DisplayName>制限時間（協力霊数1）</DisplayName>
+      <Description>制限時間[sec]（協力霊数1）</Description>
+    </Field>
     <Field Def="f32 observationTime_1" />
-    <Field Def="f32 limitationTime_2" />
+    <Field Def="f32 limitationTime_2">
+      <DisplayName>制限時間（協力霊数2）</DisplayName>
+      <Description>制限時間[sec]（協力霊数2）</Description>
+    </Field>
     <Field Def="f32 observationTime_2" />
-    <Field Def="f32 limitationTime_3" />
+    <Field Def="f32 limitationTime_3">
+      <DisplayName>制限時間（協力霊数3）</DisplayName>
+      <Description>制限時間[sec]（協力霊数3）</Description>
+    </Field>
     <Field Def="f32 observationTime_3" />
   </Fields>
 </PARAMDEF>

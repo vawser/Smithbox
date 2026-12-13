@@ -1,0 +1,433 @@
+{
+  "Param": "MAGIC_PARAM_ST",
+  "Type": "MAGIC_PARAM_ST",
+  "Name": "MAGIC_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "yesNoDialogMessageId",
+      "Name": "Yes/NoダイアログメッセージID",
+      "Description": "魔法使用時に出すYes/NoダイアログのメッセージID"
+    },
+    {
+      "Field": "limitCancelSpEffectId",
+      "Name": "使用制限から外れる特殊効果ID",
+      "Description": "指定した特殊効果IDが発動している時は使用制限を無視できる"
+    },
+    {
+      "Field": "sortId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "requirementLuck",
+      "Name": "装備条件【運】",
+      "Description": "PCの運がこれ以上無いと装備できない"
+    },
+    {
+      "Field": "aiNotifyType",
+      "Name": "AI通知タイプ",
+      "Description": "act(\"魔法発動時AI通知\")でAIインタラプトが発生する"
+    },
+    {
+      "Field": "refIdFpCost1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "refIdSpCost1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "iconId",
+      "Name": "アイコンID",
+      "Description": "アイコンを指定\u3000＞メニュー用"
+    },
+    {
+      "Field": "behaviorId",
+      "Name": "行動ID",
+      "Description": "行動IDを設定する"
+    },
+    {
+      "Field": "mtrlItemId",
+      "Name": "必要アイテムID",
+      "Description": "購入に必要なアイテムID"
+    },
+    {
+      "Field": "replaceMagicId",
+      "Name": "差し替える魔法ID",
+      "Description": "状態変化一致時に差し替えるID(-1:無効)"
+    },
+    {
+      "Field": "maxQuantity",
+      "Name": "最大個数",
+      "Description": "１個当たりの個数(-1:無限)"
+    },
+    {
+      "Field": "heroPoint",
+      "Name": "消費人間性[スロット1]",
+      "Description": "消費人間性"
+    },
+    {
+      "Field": "overDexterity",
+      "Name": "技量オーバー開始値",
+      "Description": "技量オーバー開始値"
+    },
+    {
+      "Field": "sfxVariationId",
+      "Name": "バリエーションID",
+      "Description": "ＳＦＸのバリエーションを指定（TimeActEditorのＩＤと組み合わせて、ＳＦＸを特定するのに使用する）"
+    },
+    {
+      "Field": "slotLength",
+      "Name": "必要スロット",
+      "Description": "装備に必要なスロット数 ＞メニュー用"
+    },
+    {
+      "Field": "requirementIntellect",
+      "Name": "装備条件【知力】",
+      "Description": "PCの知力がこれ以上無いと装備できない"
+    },
+    {
+      "Field": "requirementFaith",
+      "Name": "装備条件【理力】",
+      "Description": "PCの理力がこれ以上無いと装備できない"
+    },
+    {
+      "Field": "analogDexterityMin",
+      "Name": "アナログ最低技量",
+      "Description": "モーションキャンセルアナログ化：最低技量値"
+    },
+    {
+      "Field": "analogDexterityMax",
+      "Name": "アナログ最大技量",
+      "Description": "モーションキャンセルアナログ化：最高技量値"
+    },
+    {
+      "Field": "ezStateBehaviorType",
+      "Name": "カテゴリ",
+      "Description": "並べ替えに使用\u3000＞メニュー用"
+    },
+    {
+      "Field": "refCategory1",
+      "Name": "IDカテゴリ",
+      "Description": "呼び出しIDのカテゴリ[攻撃、飛び道具、特殊効果]"
+    },
+    {
+      "Field": "spEffectCategory",
+      "Name": "特殊効果カテゴリ",
+      "Description": "スキルや、魔法、アイテムなどで、パラメータが変動する効果（エンチャントウェポンなど）があるので、│定した効果が、「武器攻撃のみをパワーアップする」といった効果に対応できるように行動ごとに設定するバリスタなど、設定の必要のないものは「なし」を設定する\n"
+    },
+    {
+      "Field": "refType",
+      "Name": "モーションカテゴリ",
+      "Description": "モーションを指定\u3000＞EzState用"
+    },
+    {
+      "Field": "menuType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "refCategory4",
+      "Name": "IDカテゴリ",
+      "Description": "呼び出しIDのカテゴリ[攻撃、飛び道具、特殊効果]"
+    },
+    {
+      "Field": "hasSpEffectType",
+      "Name": "どの常態か？",
+      "Description": "魔法IDを差し替える必要がある状態変化を指定"
+    },
+    {
+      "Field": "replaceCategory",
+      "Name": "差し替えカテゴリ",
+      "Description": "魔法IDを差し替える時の追加条件"
+    },
+    {
+      "Field": "useLimitCategory",
+      "Name": "特殊効果カテゴリによる使用制限",
+      "Description": "特殊効果によって使用可能かどうかを制御する為に指定"
+    },
+    {
+      "Field": "vowType0",
+      "Name": "誓約0",
+      "Description": "誓約0"
+    },
+    {
+      "Field": "vowType1",
+      "Name": "誓約1",
+      "Description": "誓約1"
+    },
+    {
+      "Field": "vowType2",
+      "Name": "誓約2",
+      "Description": "誓約2"
+    },
+    {
+      "Field": "vowType3",
+      "Name": "誓約3",
+      "Description": "誓約3"
+    },
+    {
+      "Field": "vowType4",
+      "Name": "誓約4",
+      "Description": "誓約4"
+    },
+    {
+      "Field": "vowType5",
+      "Name": "誓約5",
+      "Description": "誓約5"
+    },
+    {
+      "Field": "vowType6",
+      "Name": "誓約6",
+      "Description": "誓約6"
+    },
+    {
+      "Field": "vowType7",
+      "Name": "誓約7",
+      "Description": "誓約7"
+    },
+    {
+      "Field": "enableMulti",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "enableMultOnly",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "isEnchant",
+      "Name": "エンチャントか",
+      "Description": "エンチャントする魔法か"
+    },
+    {
+      "Field": "isShieldEnchant",
+      "Name": "盾エンチャントか",
+      "Description": "ガード・盾エンチャントする魔法か"
+    },
+    {
+      "Field": "enable_live",
+      "Name": "生存使用可",
+      "Description": "生存キャラが使用可能か"
+    },
+    {
+      "Field": "enable_gray",
+      "Name": "グレイ使用可",
+      "Description": "グレイキャラが使用可能か"
+    },
+    {
+      "Field": "enable_white",
+      "Name": "白使用可",
+      "Description": "白ゴーストキャラが使用可能か"
+    },
+    {
+      "Field": "enable_black",
+      "Name": "黒使用可",
+      "Description": "黒ゴーストキャラが使用可能か"
+    },
+    {
+      "Field": "disable_offline",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "castResonanceMagic",
+      "Name": "共鳴魔法配信するか",
+      "Description": "共鳴魔法配信するか"
+    },
+    {
+      "Field": "isValidTough_ProtSADmg",
+      "Name": "防具SAダメージ倍率が初期値でも有効か？",
+      "Description": "防具SAが初期値でも強靭度計算が行われるかどうか。詳細は強靭度仕様書.xlsxを確認してください"
+    },
+    {
+      "Field": "isWarpMagic",
+      "Name": "ワープ魔法か",
+      "Description": "ワープする魔法か。ここにチェックが入っている魔法は特殊効果「ワープ禁止」により使用が禁止されます"
+    },
+    {
+      "Field": "pad_1",
+      "Name": "pading",
+      "Description": ""
+    },
+    {
+      "Field": "VowType8",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "VowType9",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "VowType10",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "VowType11",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "VowType12",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "VowType13",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "VowType14",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "VowType15",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "CastSfx1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "CastSfx2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "CastSfx3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "toughnessCorrectRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ReplacementStatusType",
+      "Name": "差し替えステータスタイプ",
+      "Description": "差し替えステータスタイプ"
+    },
+    {
+      "Field": "ReplacementStatus1",
+      "Name": "差し替えステータス値1",
+      "Description": "差し替えステータス値1"
+    },
+    {
+      "Field": "ReplacementStatus2",
+      "Name": "差し替えステータス値2",
+      "Description": "差し替えステータス値2"
+    },
+    {
+      "Field": "ReplacementStatus3",
+      "Name": "差し替えステータス値3",
+      "Description": "差し替えステータス値3"
+    },
+    {
+      "Field": "ReplacementStatus4",
+      "Name": "差し替えステータス値4",
+      "Description": "差し替えステータス値4"
+    },
+    {
+      "Field": "refCategory2",
+      "Name": "IDカテゴリ",
+      "Description": "呼び出しIDのカテゴリ[攻撃、飛び道具、特殊効果]"
+    },
+    {
+      "Field": "refIdSpCost4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "magicId0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "magicId1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "magicId2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "magicId3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "refIdFpCost2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "refIdSpCost2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "createLimitGroupId",
+      "Name": "作成制限グループId",
+      "Description": "0なら未使用。指定したグループIdの弾丸作成数を確認し、上限に達していたら魔法の使用をできなくする。"
+    },
+    {
+      "Field": "refCategory3",
+      "Name": "IDカテゴリ",
+      "Description": "呼び出しIDのカテゴリ[攻撃、飛び道具、特殊効果]"
+    },
+    {
+      "Field": "refIdFpCost4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "refIdFpCost3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "refIdSpCost3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "refId1",
+      "Name": "呼び出しID",
+      "Description": "魔法から呼び出すID"
+    },
+    {
+      "Field": "refId2",
+      "Name": "呼び出しID",
+      "Description": "魔法から呼び出すID"
+    },
+    {
+      "Field": "refId3",
+      "Name": "呼び出しID",
+      "Description": "魔法から呼び出すID"
+    },
+    {
+      "Field": "refId4",
+      "Name": "呼び出しID",
+      "Description": "魔法から呼び出すID"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

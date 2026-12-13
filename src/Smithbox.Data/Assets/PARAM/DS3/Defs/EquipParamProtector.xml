@@ -7,85 +7,290 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 sortId = 950000" />
-    <Field Def="s32 wanderingEquipId = 171000" />
-    <Field Def="s32 vagrantItemLotId = -1" />
+    <Field Def="s32 sortId = 950000">
+      <DisplayName>ソートID</DisplayName>
+      <Description>ソートID(プログラム内で強化レベルを加味しているので s32 では７桁が限界)</Description>
+    </Field>
+    <Field Def="s32 wanderingEquipId = 171000">
+      <DisplayName>徘徊装備ID</DisplayName>
+      <Description>徘徊ゴースト用の差し替え装備ID.</Description>
+    </Field>
+    <Field Def="s32 vagrantItemLotId = -1">
+      <DisplayName>ベイグラント時アイテム抽選ID</DisplayName>
+      <Description>-1：ベイグラントなし 0：抽選なし 1～：抽選あり</Description>
+    </Field>
     <Field Def="s32 vagrantBonuseneDropItemLotId = -1" />
-    <Field Def="s32 vagrantItemEneDropItemLotId = -1" />
-    <Field Def="s32 fixPrice" />
-    <Field Def="s32 basicPrice = 200" />
-    <Field Def="s32 sellValue = 100" />
-    <Field Def="f32 weight" />
-    <Field Def="s32 residentSpEffectId" />
-    <Field Def="s32 residentSpEffectId2" />
-    <Field Def="s32 residentSpEffectId3 = -1" />
-    <Field Def="s32 materialSetId = 7000" />
-    <Field Def="f32 partsDamageRate" />
-    <Field Def="f32 correctSARecover" />
-    <Field Def="s32 originEquipPro1 = -1" />
-    <Field Def="s32 originEquipPro2 = -1" />
-    <Field Def="s32 originEquipPro3 = -1" />
-    <Field Def="s32 originEquipPro4 = -1" />
-    <Field Def="s32 originEquipPro5 = -1" />
-    <Field Def="s32 originEquipPro6 = -1" />
-    <Field Def="s32 originEquipPro7 = -1" />
-    <Field Def="s32 originEquipPro8 = -1" />
-    <Field Def="s32 originEquipPro9 = -1" />
-    <Field Def="s32 originEquipPro10 = -1" />
-    <Field Def="s32 originEquipPro11 = -1" />
-    <Field Def="s32 originEquipPro12 = -1" />
-    <Field Def="s32 originEquipPro13 = -1" />
-    <Field Def="s32 originEquipPro14 = -1" />
-    <Field Def="s32 originEquipPro15 = -1" />
+    <Field Def="s32 vagrantItemEneDropItemLotId = -1">
+      <DisplayName>ベイグラントアイテム敵ドロップアイテム抽選ID</DisplayName>
+      <Description>-1：ドロップなし 0：抽選なし 1～：抽選あり</Description>
+    </Field>
+    <Field Def="s32 fixPrice">
+      <DisplayName>修理価格</DisplayName>
+      <Description>修理基本価格</Description>
+    </Field>
+    <Field Def="s32 basicPrice = 200">
+      <DisplayName>基本価格</DisplayName>
+      <Description>基本価格</Description>
+    </Field>
+    <Field Def="s32 sellValue = 100">
+      <DisplayName>売却価格</DisplayName>
+      <Description>販売価格</Description>
+    </Field>
+    <Field Def="f32 weight">
+      <DisplayName>重量[kg]</DisplayName>
+      <Description>重量[kg].</Description>
+    </Field>
+    <Field Def="s32 residentSpEffectId">
+      <DisplayName>常駐特殊効果ID1</DisplayName>
+      <Description>常駐特殊効果ID1</Description>
+    </Field>
+    <Field Def="s32 residentSpEffectId2">
+      <DisplayName>常駐特殊効果ID2</DisplayName>
+      <Description>常駐特殊効果ID2</Description>
+    </Field>
+    <Field Def="s32 residentSpEffectId3 = -1">
+      <DisplayName>常駐特殊効果ID3</DisplayName>
+      <Description>常駐特殊効果ID3</Description>
+    </Field>
+    <Field Def="s32 materialSetId = 7000">
+      <DisplayName>素材ID</DisplayName>
+      <Description>武器強化に必要な素材パラメータID</Description>
+    </Field>
+    <Field Def="f32 partsDamageRate">
+      <DisplayName>部位ダメージ率</DisplayName>
+      <Description>部位ダメージ率</Description>
+    </Field>
+    <Field Def="f32 correctSARecover">
+      <DisplayName>SA回復時間補正値</DisplayName>
+      <Description>スーパーアーマー回復時間の補正値</Description>
+    </Field>
+    <Field Def="s32 originEquipPro1 = -1">
+      <DisplayName>派生元 強化+1</DisplayName>
+      <Description>この防具の強化元防具ID1</Description>
+    </Field>
+    <Field Def="s32 originEquipPro2 = -1">
+      <DisplayName>派生元 強化+2</DisplayName>
+      <Description>この防具の強化元防具ID2</Description>
+    </Field>
+    <Field Def="s32 originEquipPro3 = -1">
+      <DisplayName>派生元 強化+3</DisplayName>
+      <Description>この防具の強化元防具ID3</Description>
+    </Field>
+    <Field Def="s32 originEquipPro4 = -1">
+      <DisplayName>派生元 強化+4</DisplayName>
+      <Description>この防具の強化元防具ID4</Description>
+    </Field>
+    <Field Def="s32 originEquipPro5 = -1">
+      <DisplayName>派生元 強化+5</DisplayName>
+      <Description>この防具の強化元防具ID5</Description>
+    </Field>
+    <Field Def="s32 originEquipPro6 = -1">
+      <DisplayName>派生元 強化+6</DisplayName>
+      <Description>この防具の強化元防具ID6</Description>
+    </Field>
+    <Field Def="s32 originEquipPro7 = -1">
+      <DisplayName>派生元 強化+7</DisplayName>
+      <Description>この防具の強化元防具ID7</Description>
+    </Field>
+    <Field Def="s32 originEquipPro8 = -1">
+      <DisplayName>派生元 強化+8</DisplayName>
+      <Description>この防具の強化元防具ID8</Description>
+    </Field>
+    <Field Def="s32 originEquipPro9 = -1">
+      <DisplayName>派生元 強化+9</DisplayName>
+      <Description>この防具の強化元防具ID9</Description>
+    </Field>
+    <Field Def="s32 originEquipPro10 = -1">
+      <DisplayName>派生元 強化+10</DisplayName>
+      <Description>この防具の強化元防具ID10</Description>
+    </Field>
+    <Field Def="s32 originEquipPro11 = -1">
+      <DisplayName>派生元 強化+11</DisplayName>
+      <Description>この防具の強化元防具ID11</Description>
+    </Field>
+    <Field Def="s32 originEquipPro12 = -1">
+      <DisplayName>派生元 強化+12</DisplayName>
+      <Description>この防具の強化元防具ID12</Description>
+    </Field>
+    <Field Def="s32 originEquipPro13 = -1">
+      <DisplayName>派生元 強化+13</DisplayName>
+      <Description>この防具の強化元防具ID13</Description>
+    </Field>
+    <Field Def="s32 originEquipPro14 = -1">
+      <DisplayName>派生元 強化+14</DisplayName>
+      <Description>この防具の強化元防具ID14</Description>
+    </Field>
+    <Field Def="s32 originEquipPro15 = -1">
+      <DisplayName>派生元 強化+15</DisplayName>
+      <Description>この防具の強化元防具ID15</Description>
+    </Field>
     <Field Def="s32 originEquipPro16 = -1" />
-    <Field Def="f32 faceScaleM_ScaleX" />
-    <Field Def="f32 faceScaleM_ScaleZ" />
-    <Field Def="f32 faceScaleM_MaxX" />
-    <Field Def="f32 faceScaleM_MaxZ" />
-    <Field Def="f32 faceScaleF_ScaleX" />
-    <Field Def="f32 faceScaleF_ScaleZ" />
-    <Field Def="f32 faceScaleF_MaxX" />
-    <Field Def="f32 faceScaleF_MaxZ" />
+    <Field Def="f32 faceScaleM_ScaleX">
+      <DisplayName>男横顔拡大スケール</DisplayName>
+    </Field>
+    <Field Def="f32 faceScaleM_ScaleZ">
+      <DisplayName>男前顔拡大スケール</DisplayName>
+    </Field>
+    <Field Def="f32 faceScaleM_MaxX">
+      <DisplayName>男横顔拡大最大倍率</DisplayName>
+    </Field>
+    <Field Def="f32 faceScaleM_MaxZ">
+      <DisplayName>男前顔拡大最大倍率</DisplayName>
+    </Field>
+    <Field Def="f32 faceScaleF_ScaleX">
+      <DisplayName>女横顔拡大スケール</DisplayName>
+    </Field>
+    <Field Def="f32 faceScaleF_ScaleZ">
+      <DisplayName>女前顔拡大スケール</DisplayName>
+    </Field>
+    <Field Def="f32 faceScaleF_MaxX">
+      <DisplayName>女横顔拡大最大倍率</DisplayName>
+    </Field>
+    <Field Def="f32 faceScaleF_MaxZ">
+      <DisplayName>女前顔拡大最大倍率</DisplayName>
+    </Field>
     <Field Def="s32 qwcId = -1" />
-    <Field Def="s16 equipModelId" />
-    <Field Def="s16 iconIdM" />
-    <Field Def="s16 iconIdF" />
+    <Field Def="s16 equipModelId">
+      <DisplayName>装備モデル番号</DisplayName>
+      <Description>装備モデルの番号.</Description>
+    </Field>
+    <Field Def="s16 iconIdM">
+      <DisplayName>男用アイコンID</DisplayName>
+      <Description>男用メニューアイコンID.</Description>
+    </Field>
+    <Field Def="s16 iconIdF">
+      <DisplayName>女用アイコンID</DisplayName>
+      <Description>女用メニューアイコンID.</Description>
+    </Field>
     <Field Def="s16 Knockback" />
     <Field Def="s16 KnockbackBounceRate" />
-    <Field Def="s16 durability = 10" />
-    <Field Def="s16 durabilityMax = 10" />
-    <Field Def="s16 saDurability" />
-    <Field Def="s16 defFlickPower" />
+    <Field Def="s16 durability = 10">
+      <DisplayName>耐久度</DisplayName>
+      <Description>初期耐久度.</Description>
+    </Field>
+    <Field Def="s16 durabilityMax = 10">
+      <DisplayName>耐久度最大値</DisplayName>
+      <Description>新品耐久度.</Description>
+    </Field>
+    <Field Def="s16 saDurability">
+      <DisplayName>SA耐久値</DisplayName>
+      <Description>スーパーアーマー耐久力</Description>
+    </Field>
+    <Field Def="s16 defFlickPower">
+      <DisplayName>はじき防御力</DisplayName>
+      <Description>敵の攻撃のはじき返し判定に利用.</Description>
+    </Field>
     <Field Def="s16 defensePhys" />
-    <Field Def="s16 defenseMagic" />
-    <Field Def="s16 defenseFire" />
-    <Field Def="s16 defenseThunder" />
-    <Field Def="s16 defenseSlash" />
-    <Field Def="s16 defenseBlow" />
-    <Field Def="s16 defenseThrust" />
-    <Field Def="s16 resistPoison" />
+    <Field Def="s16 defenseMagic">
+      <DisplayName>魔法防御力</DisplayName>
+      <Description>魔法攻撃のダメージ防御.</Description>
+    </Field>
+    <Field Def="s16 defenseFire">
+      <DisplayName>炎防御力</DisplayName>
+      <Description>炎攻撃のダメージ防御.</Description>
+    </Field>
+    <Field Def="s16 defenseThunder">
+      <DisplayName>電撃防御力</DisplayName>
+      <Description>電撃攻撃のダメージ防御.</Description>
+    </Field>
+    <Field Def="s16 defenseSlash">
+      <DisplayName>斬撃防御力</DisplayName>
+      <Description>攻撃タイプを見て、斬撃属性のときは、防御力を減少させる</Description>
+    </Field>
+    <Field Def="s16 defenseBlow">
+      <DisplayName>打撃防御力</DisplayName>
+      <Description>攻撃属性を見て、打撃属性のときは、防御力を減少させる.</Description>
+    </Field>
+    <Field Def="s16 defenseThrust">
+      <DisplayName>刺突防御力</DisplayName>
+      <Description>攻撃属性を見て、刺突属性のときは、防御力を減少させる.</Description>
+    </Field>
+    <Field Def="s16 resistPoison">
+      <DisplayName>毒耐性</DisplayName>
+      <Description>毒状態異常へのかかりにくさ</Description>
+    </Field>
     <Field Def="s16 resistToxic" />
-    <Field Def="s16 resistBlood" />
-    <Field Def="s16 resistCurse" />
-    <Field Def="s16 reinforceTypeId" />
-    <Field Def="s16 compTrophySedId = -1" />
-    <Field Def="s16 shopLv = -1" />
-    <Field Def="u8 knockbackParamId = 1" />
+    <Field Def="s16 resistBlood">
+      <DisplayName>出血耐性</DisplayName>
+      <Description>出血状態異常へのかかりにくさ</Description>
+    </Field>
+    <Field Def="s16 resistCurse">
+      <DisplayName>呪耐性</DisplayName>
+      <Description>呪い状態異常へのかかりにくさ</Description>
+    </Field>
+    <Field Def="s16 reinforceTypeId">
+      <DisplayName>強化タイプID</DisplayName>
+      <Description>強化タイプID</Description>
+    </Field>
+    <Field Def="s16 compTrophySedId = -1">
+      <DisplayName>コンプトロフィーSEQ番号</DisplayName>
+      <Description>トロフィーシステムに関係あるか？</Description>
+    </Field>
+    <Field Def="s16 shopLv = -1">
+      <DisplayName>ショップレベル</DisplayName>
+      <Description>お店で販売できるレベル</Description>
+    </Field>
+    <Field Def="u8 knockbackParamId = 1">
+      <DisplayName>ノックバックパラメータID</DisplayName>
+      <Description>ノックバックで使用するパラメータのID</Description>
+    </Field>
     <Field Def="u8 FlickDamageCutRate" />
-    <Field Def="u8 equipModelCategory = 5" />
-    <Field Def="u8 equipModelGender = 4" />
-    <Field Def="u8 protectorCategory" />
-    <Field Def="u8 defenseMaterial" />
-    <Field Def="u8 defenseMaterialSfx" />
-    <Field Def="u8 partsDmgType" />
-    <Field Def="u8 defenseMaterial_Weak" />
-    <Field Def="u8 defenseMaterialSfx_Weak" />
-    <Field Def="u8 isDeposit:1 = 1" />
-    <Field Def="u8 headEquip:1" />
-    <Field Def="u8 bodyEquip:1" />
-    <Field Def="u8 armEquip:1" />
-    <Field Def="u8 legEquip:1" />
-    <Field Def="u8 useFaceScale:1" />
+    <Field Def="u8 equipModelCategory = 5">
+      <DisplayName>装備モデル種別</DisplayName>
+      <Description>装備モデルの種別.</Description>
+    </Field>
+    <Field Def="u8 equipModelGender = 4">
+      <DisplayName>装備モデル性別</DisplayName>
+      <Description>装備モデルの性別.</Description>
+    </Field>
+    <Field Def="u8 protectorCategory">
+      <DisplayName>防具カテゴリ</DisplayName>
+      <Description>防具のカテゴリ.</Description>
+    </Field>
+    <Field Def="u8 defenseMaterial">
+      <DisplayName>防御材質【SE】</DisplayName>
+      <Description>移動/防御時のSE用.</Description>
+    </Field>
+    <Field Def="u8 defenseMaterialSfx">
+      <DisplayName>防御材質【SFX】</DisplayName>
+      <Description>移動/防御時のSFX用.</Description>
+    </Field>
+    <Field Def="u8 partsDmgType">
+      <DisplayName>部位ダメージ適用攻撃</DisplayName>
+      <Description>部位ダメージ判定を行う攻撃タイプを設定</Description>
+    </Field>
+    <Field Def="u8 defenseMaterial_Weak">
+      <DisplayName>弱点防御材質【SE】</DisplayName>
+      <Description>弱点部位ダメージ時のSE用</Description>
+    </Field>
+    <Field Def="u8 defenseMaterialSfx_Weak">
+      <DisplayName>弱点防御材質【SFX】</DisplayName>
+      <Description>弱点部位ダメージ時のSFX用</Description>
+    </Field>
+    <Field Def="u8 isDeposit:1 = 1">
+      <DisplayName>預けれるか</DisplayName>
+      <Description>倉庫に預けれるか</Description>
+    </Field>
+    <Field Def="u8 headEquip:1">
+      <DisplayName>頭装備</DisplayName>
+      <Description>頭装備か.</Description>
+    </Field>
+    <Field Def="u8 bodyEquip:1">
+      <DisplayName>胴装備</DisplayName>
+      <Description>胴装備か.</Description>
+    </Field>
+    <Field Def="u8 armEquip:1">
+      <DisplayName>腕装備</DisplayName>
+      <Description>腕装備か.</Description>
+    </Field>
+    <Field Def="u8 legEquip:1">
+      <DisplayName>脚装備</DisplayName>
+      <Description>脚装備か.</Description>
+    </Field>
+    <Field Def="u8 useFaceScale:1">
+      <DisplayName>顔スケールを使用するか</DisplayName>
+      <Description>顔スケールを使用するか</Description>
+    </Field>
     <Field Def="u8 InvisibleFlag00:1" />
     <Field Def="u8 InvisibleFlag01:1" />
     <Field Def="u8 InvisibleFlag02:1" />
@@ -134,11 +339,17 @@
     <Field Def="u8 InvisibleFlag45:1" />
     <Field Def="u8 InvisibleFlag46:1" />
     <Field Def="u8 InvisibleFlag47:1" />
-    <Field Def="u8 disableMultiDropShare:1" />
+    <Field Def="u8 disableMultiDropShare:1">
+      <DisplayName>マルチドロップ共有禁止か</DisplayName>
+      <Description>マルチドロップ共有禁止か</Description>
+    </Field>
     <Field Def="u8 simpleModelForDlc1:1" />
-    <Field Def="u8 isGuestDrop0:1 = 1" />
-    <Field Def="u8 isGuestDrop1:1 = 1" />
-    <Field Def="u8 showLogCondType:1" />
+    <Field Def="u8 isDiscard:1 = 1" />
+    <Field Def="u8 isDrop:1 = 1" />
+    <Field Def="u8 showLogCondType:1">
+      <DisplayName>取得ログ表示条件</DisplayName>
+      <Description>アイテム取得時にアイテム取得ログに表示するか（未入力: ○）</Description>
+    </Field>
     <Field Def="u8 showDialogCondType:1" />
     <Field Def="u8 Unk2:1" />
     <Field Def="u8 Unk3:1" />
@@ -151,24 +362,60 @@
     <Field Def="f32 MagicDamageCutRate" />
     <Field Def="f32 FireDamageCutRate" />
     <Field Def="f32 ThunderDamageCutRate" />
-    <Field Def="u16 defenseMaterialSfx1 = 146" />
-    <Field Def="u16 defenseMaterialSfx_Weak1" />
-    <Field Def="u16 defenseMaterial1 = 106" />
-    <Field Def="u16 defenseMaterial_Weak1" />
-    <Field Def="u16 defenseMaterialSfx2 = 106" />
-    <Field Def="u16 defenseMaterialSfx_Weak2 = 139" />
-    <Field Def="u16 footMaterialSe = 139" />
-    <Field Def="u16 defenseMaterial_Weak2 = 139" />
-    <Field Def="s32 autoFootEffectDecalBaseId1 = -1" />
-    <Field Def="f32 toughnessDamageCutRate" />
+    <Field Def="u16 defenseMaterialSfx1 = 146">
+      <DisplayName>防御材質1【SFX】</DisplayName>
+      <Description>移動/防御時のSFX用.1</Description>
+    </Field>
+    <Field Def="u16 defenseMaterialSfx_Weak1">
+      <DisplayName>弱点防御材質1【SFX】</DisplayName>
+      <Description>弱点部位ダメージ時のSFX用1</Description>
+    </Field>
+    <Field Def="u16 defenseMaterial1 = 106">
+      <DisplayName>防御材質1【SE】</DisplayName>
+      <Description>移動/防御時のSE用.1</Description>
+    </Field>
+    <Field Def="u16 defenseMaterial_Weak1">
+      <DisplayName>弱点防御材質1【SE】</DisplayName>
+      <Description>弱点部位ダメージ時のSE用1</Description>
+    </Field>
+    <Field Def="u16 defenseMaterialSfx2 = 106">
+      <DisplayName>防御材質2【SFX】</DisplayName>
+      <Description>移動/防御時のSFX用.2</Description>
+    </Field>
+    <Field Def="u16 defenseMaterialSfx_Weak2 = 139">
+      <DisplayName>弱点防御材質2【SFX】</DisplayName>
+      <Description>弱点部位ダメージ時のSFX用2</Description>
+    </Field>
+    <Field Def="u16 footMaterialSe = 139">
+      <DisplayName>足装備材質【SE】</DisplayName>
+      <Description>足装備SE用材質。足装備のみ参照される。(【GR】SEQ10061) 「139:なし」の場合は防御材質1【SE】が参照される</Description>
+    </Field>
+    <Field Def="u16 defenseMaterial_Weak2 = 139">
+      <DisplayName>弱点防御材質2【SE】</DisplayName>
+      <Description>弱点部位ダメージ時のSE用2</Description>
+    </Field>
+    <Field Def="s32 autoFootEffectDecalBaseId1 = -1">
+      <DisplayName>フットデカール識別子1</DisplayName>
+      <Description>自動フットエフェクトのデカールID。床材質も考慮される。防具カテゴリ」が「脚」のときのみ利用される。</Description>
+    </Field>
+    <Field Def="f32 toughnessDamageCutRate">
+      <DisplayName>強靭度 被ダメージ倍率</DisplayName>
+      <Description>強靭度版カット率</Description>
+    </Field>
     <Field Def="dummy8 pad1[4]" />
     <Field Def="f32 DarkDamageCutRate" />
-    <Field Def="s16 defenseDark" />
+    <Field Def="s16 defenseDark">
+      <DisplayName>闇防御力</DisplayName>
+      <Description>闇攻撃のダメージ防御.</Description>
+    </Field>
     <Field Def="u8 Unk6" />
     <Field Def="u8 Unk7" />
     <Field Def="s32 Unk8" />
     <Field Def="s32 postureControlId = -1" />
-    <Field Def="s32 saleValue = -1" />
+    <Field Def="s32 saleValue = -1">
+      <DisplayName>販売価格</DisplayName>
+      <Description>販売価格</Description>
+    </Field>
     <Field Def="s16 resistFrost" />
     <Field Def="u8 Mask00" />
     <Field Def="u8 Mask01" />

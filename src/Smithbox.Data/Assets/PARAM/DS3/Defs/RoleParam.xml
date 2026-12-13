@@ -20,14 +20,35 @@
     <Field Def="s32 SpEffectId7 = -1" />
     <Field Def="s32 SpEffectId8 = -1" />
     <Field Def="s32 SpEffectId9 = -1" />
-    <Field Def="s32 sosSignSfxId" />
-    <Field Def="s32 mySosSignSfxId" />
-    <Field Def="s32 summonStartAnimId = 63010" />
-    <Field Def="s32 itemlotParamId = -1" />
-    <Field Def="u8 voiceChatGroup" />
-    <Field Def="u8 roleNameColor = 2" />
+    <Field Def="s32 sosSignSfxId">
+      <DisplayName>SOSサインSFX ID</DisplayName>
+      <Description>他の人が出したSOSサインSFX ID</Description>
+    </Field>
+    <Field Def="s32 mySosSignSfxId">
+      <DisplayName>自分が出したSOSサインSFX ID</DisplayName>
+      <Description>自分が出したSOSサインSFX ID</Description>
+    </Field>
+    <Field Def="s32 summonStartAnimId = 63010">
+      <DisplayName>召喚された時のアニメID</DisplayName>
+      <Description>召喚されてゲーム開始するときに再生するアニメID</Description>
+    </Field>
+    <Field Def="s32 itemlotParamId = -1">
+      <DisplayName>報酬アイテム抽選ID</DisplayName>
+      <Description>獲得報酬のアイテム抽選パラメータID(-1でなし)</Description>
+    </Field>
+    <Field Def="u8 voiceChatGroup">
+      <DisplayName>ボイスチャットグループ</DisplayName>
+      <Description>ボイスチャットグループ</Description>
+    </Field>
+    <Field Def="u8 roleNameColor = 2">
+      <DisplayName>ロール名テキストカラー</DisplayName>
+      <Description>ネットワークPCのFEに表示するロール名テキストの色</Description>
+    </Field>
     <Field Def="dummy8 pad2[2]" />
-    <Field Def="s32 roleNameId" />
+    <Field Def="s32 roleNameId">
+      <DisplayName>ロール名テキストID</DisplayName>
+      <Description>ネットワークPCのFEに表示するロール名のテキストID</Description>
+    </Field>
     <Field Def="s32 subTeamType = 16" />
     <Field Def="s32 PhantomParamId1 = -1" />
     <Field Def="s32 PhantomParamId2 = -1" />
@@ -36,8 +57,14 @@
     <Field Def="s32 spEffect11 = -1" />
     <Field Def="s32 spEffect12 = -1" />
     <Field Def="s32 spEffect13 = -1" />
-    <Field Def="s32 signPhantomId = -1" />
-    <Field Def="s32 nonPlayerSummonStartAnimId" />
+    <Field Def="s32 signPhantomId = -1">
+      <DisplayName>サイン幻影用のファントムID</DisplayName>
+      <Description>マルチプレイ誓約霊体用　サイン幻影用のファントムID指定</Description>
+    </Field>
+    <Field Def="s32 nonPlayerSummonStartAnimId">
+      <DisplayName>召喚された時のアニメID(プレイヤ以外)</DisplayName>
+      <Description>プレイヤ以外が召喚されてゲーム開始するときに再生するアニメID</Description>
+    </Field>
     <Field Def="dummy8 pad3[16]" />
   </Fields>
 </PARAMDEF>

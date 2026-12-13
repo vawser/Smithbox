@@ -7,40 +7,35 @@
     {
       "Field": "CommandID",
       "Name": "Command ID",
-      "Description": ""
+      "Description": "Item type of this menu entry: what kind of control it is (slider, list, submenu start or end and so on)."
+    },
+    {
+      "Field": "CaptionID",
+      "Name": "Caption ID",
+      "Description": "Menu text of the entry's name."
     },
     {
       "Field": "FaceParamID",
-      "Name": "Caption ID",
-      "Description": ""
-    },
-    {
-      "Field": "TableID",
       "Name": "Face Param ID",
       "Description": "When the type is grid, the ID of the first list item; when the type is color, the ID of the first color palette"
     },
     {
-      "Field": "ViewCondition",
+      "Field": "TableID",
       "Name": "Slider Caption/Parts Group ID",
       "Description": "Slider Caption ID if a slider\nParts Group ID from CharMakeMenuListItemParam if something like hair"
     },
     {
-      "Field": "PreviewMode",
+      "Field": "ViewCondition",
       "Name": "View Condition",
-      "Description": ""
+      "Description": "When the entry is shown: always, for one body type only, outside rebirth only or during rebirth only (see the list of values)."
     },
     {
-      "Field": "pad1",
-      "Name": "",
-      "Description": ""
-    },
-    {
-      "Field": "MenuType",
+      "Field": "PreviewMode",
       "Name": "Preview Mode",
-      "Description": ""
+      "Description": "Camera framing of the preview character while this entry is selected. 0: full body with armour. 1: full body without armour. 2: face close-up."
     },
     {
-      "Field": "pad2",
+      "Field": "reserved",
       "Name": "",
       "Description": ""
     }

@@ -7,25 +7,82 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 actionEnableMsgId = -1" />
-    <Field Def="s32 actionFailedMsgId = -1" />
-    <Field Def="s32 spQualifiedPassEventFlag = -1" />
-    <Field Def="s32 playerAnimId" />
-    <Field Def="s32 chrAnimId" />
-    <Field Def="s16 validDist = 70" />
-    <Field Def="s16 spQualifiedId" />
-    <Field Def="s16 spQualifiedId2" />
-    <Field Def="u8 objDummyId" />
-    <Field Def="u8 isEventKickSync" />
-    <Field Def="u32 objAnimId" />
-    <Field Def="u8 validPlayerAngle = 60" />
-    <Field Def="u8 spQualifiedType" />
-    <Field Def="u8 spQualifiedType2" />
-    <Field Def="u8 validObjAngle = 60" />
-    <Field Def="u8 chrSorbType" />
-    <Field Def="u8 eventKickTiming = 1" />
+    <Field Def="s32 actionEnableMsgId = -1">
+      <DisplayName>アクション有効時のMsgID</DisplayName>
+      <Description>アクションが有効時に表示するメニューのMsgIDです。</Description>
+    </Field>
+    <Field Def="s32 actionFailedMsgId = -1">
+      <DisplayName>アクション失敗時のMsgID</DisplayName>
+      <Description>アクションが失敗時に表示するメニューのMsgIDです。</Description>
+    </Field>
+    <Field Def="s32 spQualifiedPassEventFlag = -1">
+      <DisplayName>特殊条件パス用イベントフラグ</DisplayName>
+      <Description>特殊条件を無条件パスするためのイベントフラグ.</Description>
+    </Field>
+    <Field Def="s32 playerAnimId">
+      <DisplayName>プレイヤのアニメID0</DisplayName>
+      <Description>プレイヤーキャラのアクション時のアニメIDです。</Description>
+    </Field>
+    <Field Def="s32 chrAnimId">
+      <DisplayName>キャラのアニメID0</DisplayName>
+      <Description>敵などのアクション時のアニメID</Description>
+    </Field>
+    <Field Def="s16 validDist = 70">
+      <DisplayName>アクションの有効距離[cm]</DisplayName>
+      <Description>アクションの有効距離です。</Description>
+    </Field>
+    <Field Def="s16 spQualifiedId">
+      <DisplayName>特殊条件のID</DisplayName>
+      <Description>特殊条件のID</Description>
+    </Field>
+    <Field Def="s16 spQualifiedId2">
+      <DisplayName>特殊条件のID 2</DisplayName>
+      <Description>特殊条件のIDその2</Description>
+    </Field>
+    <Field Def="u8 objDummyId">
+      <DisplayName>オブジェのダミポリID0</DisplayName>
+      <Description>オブジェクトのアクション位置となるダミポリIDです</Description>
+    </Field>
+    <Field Def="u8 isEventKickSync">
+      <DisplayName>イベントキックを同期させるか</DisplayName>
+      <Description>ObjAct実行判定で使用されるイベントを同期させるか。基本×に設定する。アクターが重要ではない場合のみ○に設定しても良い。</Description>
+    </Field>
+    <Field Def="u32 objAnimId">
+      <DisplayName>オブジェのアニメID0</DisplayName>
+      <Description>オブジェクトのアクション時のアニメＩＤです。</Description>
+    </Field>
+    <Field Def="u8 validPlayerAngle = 60">
+      <DisplayName>プレイヤのアクション有効角度</DisplayName>
+      <Description>プレイヤのアクションの有効角度です。プレイヤの向きベクトルとオブジェへの方向ベクトルの有効角度差</Description>
+    </Field>
+    <Field Def="u8 spQualifiedType">
+      <DisplayName>特殊条件のタイプ</DisplayName>
+      <Description>特殊条件の種類</Description>
+    </Field>
+    <Field Def="u8 spQualifiedType2">
+      <DisplayName>特殊条件のタイプ2</DisplayName>
+      <Description>特殊条件の種類2</Description>
+    </Field>
+    <Field Def="u8 validObjAngle = 60">
+      <DisplayName>オブジェのアクション有効角度</DisplayName>
+      <Description>オブジェのアクション有効角度です。オブジェのアクションベクトルとキャラベクトルの有効角度差</Description>
+    </Field>
+    <Field Def="u8 chrSorbType">
+      <DisplayName>キャラの吸着タイプ</DisplayName>
+      <Description>オブジェアクション時のキャラの吸着方法です</Description>
+    </Field>
+    <Field Def="u8 eventKickTiming = 1">
+      <DisplayName>イベント発動タイミング</DisplayName>
+      <Description>イベントの実行タイミング</Description>
+    </Field>
     <Field Def="dummy8 pad2[2]" />
-    <Field Def="s32 actionButtonParamId = -1" />
-    <Field Def="f32 enableTreasureDelaySec" />
+    <Field Def="s32 actionButtonParamId = -1">
+      <DisplayName>アクションボタンパラメータID</DisplayName>
+      <Description>アクションボタンパラメータID</Description>
+    </Field>
+    <Field Def="f32 enableTreasureDelaySec">
+      <DisplayName>宝有効化ディレイ(秒)</DisplayName>
+      <Description>オブジェアクション実行から宝有効化までの秒数。オブジェアクトのオブジェタイプ「宝箱」専用の設定。</Description>
+    </Field>
   </Fields>
 </PARAMDEF>

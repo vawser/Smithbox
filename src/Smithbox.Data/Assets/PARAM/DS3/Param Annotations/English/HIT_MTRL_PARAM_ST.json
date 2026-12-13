@@ -27,7 +27,7 @@
     {
       "Field": "footEffectDirType",
       "Name": "Foot Effect Direction Type",
-      "Description": "Direction of foot effect"
+      "Description": "Orientation of the foot effects spawned on this material."
     },
     {
       "Field": "floorHeightType",
@@ -42,7 +42,7 @@
     {
       "Field": "isHardnessForSoundReverb",
       "Name": "Is Hardness for Sound Reverb",
-      "Description": "Is it a hard material for sound echo? (0: soft, 1: hard)"
+      "Description": "If ON, this material counts as a hard surface for sound reverb (echo). 0: soft. 1: hard."
     },
     {
       "Field": "hardnessType",

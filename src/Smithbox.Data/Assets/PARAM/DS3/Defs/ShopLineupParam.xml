@@ -7,17 +7,55 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 equipId" />
-    <Field Def="s32 value = -1" />
-    <Field Def="s32 mtrlId = -1" />
-    <Field Def="s32 eventFlag_forStock = -1" />
-    <Field Def="s32 eventFlag_forRelease = -1" />
-    <Field Def="s16 sellQuantity = 1" />
-    <Field Def="dummy8 pad1[1]" />
-    <Field Def="u8 equipType" />
-    <Field Def="dummy8 pad2[2]" />
-    <Field Def="u16 setNum = 1" />
-    <Field Def="s32 value_Add" />
-    <Field Def="f32 value_Magnification = 1" />
+    <Field Def="s32 equipId">
+      <DisplayName>販売品の装備ID</DisplayName>
+      <Description>販売している装備品のID</Description>
+    </Field>
+    <Field Def="s32 value = -1">
+      <DisplayName>販売価格補正：上書き</DisplayName>
+      <Description>販売価格補正：上書き</Description>
+    </Field>
+    <Field Def="s32 mtrlId = -1">
+      <DisplayName>購入に必要な素材ID</DisplayName>
+      <Description>購入に必要な素材ID</Description>
+    </Field>
+    <Field Def="s32 eventFlag_forStock = -1">
+      <DisplayName>個数保持イベントフラグ</DisplayName>
+      <Description>個数を保持してあるイベントフラグ値</Description>
+    </Field>
+    <Field Def="s32 eventFlag_forRelease = -1">
+      <DisplayName>販売解禁イベントフラグ</DisplayName>
+      <Description>販売解禁イベントフラグ</Description>
+    </Field>
+    <Field Def="s16 sellQuantity = 1">
+      <DisplayName>販売個数</DisplayName>
+      <Description>販売個数</Description>
+    </Field>
+    <Field Def="dummy8 pad1[1]">
+      <DisplayName>パディング</DisplayName>
+    </Field>
+    <Field Def="u8 equipType">
+      <DisplayName>販売品の装備タイプ</DisplayName>
+      <Description>販売している装備品の種類</Description>
+    </Field>
+    <Field Def="s16 value_SAN = -1">
+      <DisplayName>販売価格(SAN値)</DisplayName>
+      <Description>販売価格(SAN値)</Description>
+      <Minimum>-1</Minimum>
+      <Maximum>99</Maximum>
+      <SortID>550</SortID>
+    </Field>
+    <Field Def="u16 setNum = 1">
+      <DisplayName>販売セット数</DisplayName>
+      <Description>販売セット数。1回の購入で手に入る個数（デフォルト: 1）</Description>
+    </Field>
+    <Field Def="s32 value_Add">
+      <DisplayName>販売価格補正：加算</DisplayName>
+      <Description>販売価格補正：加算</Description>
+    </Field>
+    <Field Def="f32 value_Magnification = 1">
+      <DisplayName>販売価格補正：倍率</DisplayName>
+      <Description>販売価格補正：倍率</Description>
+    </Field>
   </Fields>
 </PARAMDEF>

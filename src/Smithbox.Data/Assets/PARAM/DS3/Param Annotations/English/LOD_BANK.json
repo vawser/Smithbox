@@ -27,7 +27,7 @@
     {
       "Field": "textureLod",
       "Name": "Texture LOD",
-      "Description": ""
+      "Description": "Set to ON to use texture LOD for this model (lower-resolution textures at a distance)."
     },
     {
       "Field": "pad1",
@@ -37,37 +37,37 @@
     {
       "Field": "lv23_BorderDist",
       "Name": "Border Distance: 2 -> 3",
-      "Description": ""
+      "Description": "Distance at which the model switches from LOD 2 to LOD 3."
     },
     {
       "Field": "lv23_PlayDist",
       "Name": "Play Distance: 2 -> 3",
-      "Description": ""
+      "Description": "Margin, in metres, on each side of the distance where the model switches between LOD 2 and 3, so it doesn't flicker between them."
     },
     {
       "Field": "lv34_BorderDist",
       "Name": "Border Distance: 3 -> 4",
-      "Description": ""
+      "Description": "Distance at which the model switches from LOD 3 to LOD 4."
     },
     {
       "Field": "lv34_PlayDist",
       "Name": "Play Distance: 3 -> 4",
-      "Description": ""
+      "Description": "Margin, in metres, on each side of the distance where the model switches between LOD 3 and 4, so it doesn't flicker between them."
     },
     {
       "Field": "lv45_BorderDist",
       "Name": "Border Distance: 4 -> 5",
-      "Description": ""
+      "Description": "Distance at which the model switches from LOD 4 to LOD 5."
     },
     {
       "Field": "lv45_PlayDist",
       "Name": "Play Distance: 4 -> 5",
-      "Description": ""
+      "Description": "Margin, in metres, on each side of the distance where the model switches between LOD 4 and 5, so it doesn't flicker between them."
     },
     {
       "Field": "DistanceScaleId",
       "Name": "Distance Scale ID",
-      "Description": ""
+      "Description": "Picks a distance scale group for this LOD row. Retail: 5 to 12 on about half the rows, 0 on the rest; the scale table it selects is not identified."
     },
     {
       "Field": "pad2",

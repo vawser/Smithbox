@@ -2,57 +2,57 @@
   "Param": "MOVE_PARAM_ST",
   "Type": "MOVE_PARAM_ST",
   "Name": "MOVE_PARAM_ST",
-  "Description": null,
+  "Description": "Movement animation sets: the idle, walk, run, evasion, turn and flight animation IDs, one set per row.",
   "Fields": [
     {
       "Field": "stayId",
       "Name": "Stay ID",
-      "Description": "stand-by"
+      "Description": "Animation ID for standing idle."
     },
     {
       "Field": "walkF",
       "Name": "Walk - Forward",
-      "Description": "Before walking"
+      "Description": "Animation ID for walking forward."
     },
     {
       "Field": "walkB",
       "Name": "Walk - Backward",
-      "Description": "After walking"
+      "Description": "Animation ID for walking backward."
     },
     {
       "Field": "walkL",
       "Name": "Walk - Left",
-      "Description": "Walking left"
+      "Description": "Animation ID for walking left."
     },
     {
       "Field": "walkR",
       "Name": "Walk - Right",
-      "Description": "Walking right"
+      "Description": "Animation ID for walking right."
     },
     {
       "Field": "dashF",
       "Name": "Dash - Forward",
-      "Description": "Before driving"
+      "Description": "Animation ID for running forward."
     },
     {
       "Field": "dashB",
       "Name": "Dash - Backward",
-      "Description": "After running"
+      "Description": "Animation ID for running backward."
     },
     {
       "Field": "dashL",
       "Name": "Dash - Left",
-      "Description": "Driving left"
+      "Description": "Animation ID for running left."
     },
     {
       "Field": "dashR",
       "Name": "Dash - Right",
-      "Description": "Driving right"
+      "Description": "Animation ID for running right."
     },
     {
       "Field": "superDash",
       "Name": "Sprint Dash",
-      "Description": "Dash move"
+      "Description": "Animation ID for dash movement."
     },
     {
       "Field": "escapeF",
@@ -77,7 +77,7 @@
     {
       "Field": "turnL",
       "Name": "Turn - Left 90",
-      "Description": "90 degree turn left"
+      "Description": "Animation ID for a 90-degree turn to the left."
     },
     {
       "Field": "trunR",
@@ -102,12 +102,12 @@
     {
       "Field": "flyStay",
       "Name": "Fly Stay",
-      "Description": "Flight standby"
+      "Description": "Animation ID for hovering idle in flight."
     },
     {
       "Field": "flyWalkF",
       "Name": "Fly Walk - Forward",
-      "Description": "Flight advance"
+      "Description": "Animation ID for flying forward."
     },
     {
       "Field": "flyWalkFL",

@@ -1,0 +1,143 @@
+{
+  "Param": "PHANTOM_PARAM_ST",
+  "Type": "PHANTOM_PARAM_ST",
+  "Name": "PHANTOM_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "edgeColorA",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "frontColorA",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "diffMulColorA",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "specMulColorA",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "lightColorA",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "edgeColorR",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "edgeColorG",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "edgeColorB",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "frontColorR",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "frontColorG",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "frontColorB",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "diffMulColorR",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "diffMulColorG",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "diffMulColorB",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "specMulColorR",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "specMulColorG",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "specMulColorB",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "lightColorR",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "lightColorG",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "lightColorB",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "alpha",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "blendRate",
+      "Name": "ブレンド率",
+      "Description": "ブレンド率です。"
+    },
+    {
+      "Field": "blendType",
+      "Name": "α種類",
+      "Description": "αブレンドの種類です。"
+    },
+    {
+      "Field": "isEdgeSubtract",
+      "Name": "エッジ色減算を行うか",
+      "Description": "エッジ色減算を行うかです。"
+    },
+    {
+      "Field": "isFrontSubtract",
+      "Name": "正面色減算を行うか",
+      "Description": "正面色減算を行うかです。"
+    },
+    {
+      "Field": "isNo2Pass",
+      "Name": "2passを行わない",
+      "Description": "2passを行わないかです。"
+    }
+  ]
+}

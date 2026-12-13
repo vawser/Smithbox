@@ -5,6 +5,7 @@
 #----------------------------------------------------
 # Workflow
 #----------------------------------------------------
+Retain window focus for multi-dock spaces (i.e. Properties + Tools, switching editor causes Tools to become the focus, even if it was left on Properties)
 
 #----------------------------------------------------
 # Project
@@ -27,7 +28,6 @@
 #----------------------------------------------------
 # Param Editor TODO
 #----------------------------------------------------
-- SDT: param RE for param def/meta sweep
 - DS3: param RE for param def/meta sweep
 - DB_NT: param RE via the main file
 

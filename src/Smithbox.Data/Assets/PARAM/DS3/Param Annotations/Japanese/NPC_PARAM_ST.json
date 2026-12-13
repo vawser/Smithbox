@@ -1,0 +1,1323 @@
+{
+  "Param": "NPC_PARAM_ST",
+  "Type": "NPC_PARAM_ST",
+  "Name": "NPC_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "behaviorVariationId",
+      "Name": "行動バリエーションID",
+      "Description": "行動IDを算出するときに使用するバリエーションID."
+    },
+    {
+      "Field": "AiThinkId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "nameId",
+      "Name": "NPC名ID",
+      "Description": "NPC名メッセージパラメータ用ID"
+    },
+    {
+      "Field": "turnVellocity",
+      "Name": "旋回速度[deg/sec]",
+      "Description": "1秒間に旋回できる回転速度[度/秒]."
+    },
+    {
+      "Field": "hitHeight",
+      "Name": "対マップあたりの高さ[m]",
+      "Description": "対キャラ当たりカプセルの高さ."
+    },
+    {
+      "Field": "hitRadius",
+      "Name": "対マップあたりの半径[m]",
+      "Description": "対キャラ当たりカプセルの半径."
+    },
+    {
+      "Field": "weight",
+      "Name": "重量[kg]",
+      "Description": "重量."
+    },
+    {
+      "Field": "hitOffset",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "hp",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "mp",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "getSoul",
+      "Name": "ソウル",
+      "Description": "死亡時に、キャラクターが取得できるソウル量."
+    },
+    {
+      "Field": "ItemLotId1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ItemLotId2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ItemLotId3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ItemLotId4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ItemLotId5",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ItemLotId6",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "humanityLotId",
+      "Name": "人間性抽選ID",
+      "Description": "死亡時に取得する人間性の抽選IDを指定"
+    },
+    {
+      "Field": "spEffectId0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId5",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId6",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId7",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "GameClearSpEffectID",
+      "Name": "周回ボーナス用特殊効果ＩＤ",
+      "Description": "周回ボーナス用特殊効果ＩＤ"
+    },
+    {
+      "Field": "physGuardCutRate",
+      "Name": "物理攻撃カット率[％]",
+      "Description": "ガード時のダメージカット率を各攻撃ごとに設定"
+    },
+    {
+      "Field": "magGuardCutRate",
+      "Name": "魔法攻撃カット率[％]",
+      "Description": "ガード攻撃でない場合は、0を入れる"
+    },
+    {
+      "Field": "fireGuardCutRate",
+      "Name": "炎攻撃力カット率[％]",
+      "Description": "炎攻撃をどれだけカットするか？"
+    },
+    {
+      "Field": "thunGuardCutRate",
+      "Name": "電撃攻撃力カット率[％]",
+      "Description": "電撃攻撃をどれだけカットするか？"
+    },
+    {
+      "Field": "animidOffset",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "lockGazePoint0",
+      "Name": "ロックダミポリ0の注視点",
+      "Description": "ロックオンダミポリ22Xをロックしている際に指定したダミポリを注視する（-1：無効）"
+    },
+    {
+      "Field": "lockGazePoint1",
+      "Name": "ロックダミポリ1の注視点",
+      "Description": "ロックオンダミポリ22Xをロックしている際に指定したダミポリを注視する（-1：無効）"
+    },
+    {
+      "Field": "lockGazePoint2",
+      "Name": "ロックダミポリ2の注視点",
+      "Description": "ロックオンダミポリ22Xをロックしている際に指定したダミポリを注視する（-1：無効）"
+    },
+    {
+      "Field": "lockGazePoint3",
+      "Name": "ロックダミポリ3の注視点",
+      "Description": "ロックオンダミポリ22Xをロックしている際に指定したダミポリを注視する（-1：無効）"
+    },
+    {
+      "Field": "lockGazePoint4",
+      "Name": "ロックダミポリ4の注視点",
+      "Description": "ロックオンダミポリ22Xをロックしている際に指定したダミポリを注視する（-1：無効）"
+    },
+    {
+      "Field": "lockGazePoint5",
+      "Name": "ロックダミポリ5の注視点",
+      "Description": "ロックオンダミポリ22Xをロックしている際に指定したダミポリを注視する（-1：無効）"
+    },
+    {
+      "Field": "networkWarpDisp",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorR1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorL1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorR2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorL2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorRL",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorRR",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorRD",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorRU",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorLL",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorLR",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorLD",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "dbgBehaviorLU",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "animIdOffset2",
+      "Name": "アニメIDオフセット2",
+      "Description": "すべてのアニメをこの数だけずらしたIDで再生します。なければアニメIDオフセット1のアニメIDを参照します。"
+    },
+    {
+      "Field": "partsDamageRate1",
+      "Name": "ダメージグループ1ダメージ倍率",
+      "Description": "部位1に対するダメージ処理に適応する倍率"
+    },
+    {
+      "Field": "partsDamageRate2",
+      "Name": "ダメージグループ2ダメージ倍率",
+      "Description": "部位2に対するダメージ処理に適応する倍率"
+    },
+    {
+      "Field": "partsDamageRate3",
+      "Name": "ダメージグループ3ダメージ倍率",
+      "Description": "部位3に対するダメージ処理に適応する倍率"
+    },
+    {
+      "Field": "partsDamageRate4",
+      "Name": "ダメージグループ4ダメージ倍率",
+      "Description": "部位4に対するダメージ処理に適応する倍率"
+    },
+    {
+      "Field": "partsDamageRate5",
+      "Name": "ダメージグループ5ダメージ倍率",
+      "Description": "部位5に対するダメージ処理に適応する倍率"
+    },
+    {
+      "Field": "partsDamageRate6",
+      "Name": "ダメージグループ6ダメージ倍率",
+      "Description": "部位6に対するダメージ処理に適応する倍率"
+    },
+    {
+      "Field": "partsDamageRate7",
+      "Name": "ダメージグループ7ダメージ倍率",
+      "Description": "部位7に対するダメージ処理に適応する倍率"
+    },
+    {
+      "Field": "partsDamageRate8",
+      "Name": "ダメージグループ8ダメージ倍率",
+      "Description": "部位8に対するダメージ処理に適応する倍率"
+    },
+    {
+      "Field": "weakPartsDamageRate",
+      "Name": "弱点グループダメージ倍率",
+      "Description": "弱点部位に対するダメージ処理に適応する倍率"
+    },
+    {
+      "Field": "SuperArmorRecoverCorrection",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SuperArmorBrakeKnockbackDist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "stamina",
+      "Name": "スタミナ",
+      "Description": "スタミナ総量."
+    },
+    {
+      "Field": "staminaRecoverBaseVal",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defPhys",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defSlash",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defBlow",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defThrust",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defMag",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defFire",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defThunder",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defFlickPower",
+      "Name": "はじき防御力",
+      "Description": "敵の攻撃のはじき判定に使用。//ガード以外の通常攻撃でもはじけるようにするためのものです.//硬い表皮の敵は、何もしなくてもはじかれることがある…みたいな感じ通常の敵なら関係ないです."
+    },
+    {
+      "Field": "resistPoison",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "resistToxic",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "resistBlood",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "resistCurse",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ghostModelId",
+      "Name": "徘徊ゴースト時差し替えモデルID",
+      "Description": "徘徊ゴースト化したときの差し替えモデル、テクスチャID"
+    },
+    {
+      "Field": "normalChangeResourceId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "guardAngle",
+      "Name": "ガード範囲[deg]",
+      "Description": "武器のガード時の防御発生範囲角度.保留中"
+    },
+    {
+      "Field": "slashGuardCutRate",
+      "Name": "斬撃攻撃カット率[％]",
+      "Description": "攻撃タイプを見て、斬撃属性のダメージを何％カットするか？を指定"
+    },
+    {
+      "Field": "blowGuardCutRate",
+      "Name": "打撃攻撃カット率[％]",
+      "Description": "攻撃タイプを見て、打撃属性のダメージを何％カットするか？を指定"
+    },
+    {
+      "Field": "thrustGuardCutRate",
+      "Name": "刺突攻撃カット率[％]",
+      "Description": "攻撃タイプを見て、刺突属性のダメージを何％カットするか？を指定"
+    },
+    {
+      "Field": "superArmorDurability",
+      "Name": "SA耐久力",
+      "Description": "スーパーアーマー耐久値"
+    },
+    {
+      "Field": "normalChangeTexChrId",
+      "Name": "通常時差し替えテクスチャキャラID",
+      "Description": "通常時差し替えテクスチャキャラID（むやみに使わないこと）"
+    },
+    {
+      "Field": "dropType",
+      "Name": "ドロップアイテムの表示形式",
+      "Description": "アイテムドロップ時の表示方法(死体発光、アイテム表示、吸引ドロップ)"
+    },
+    {
+      "Field": "knockbackRate",
+      "Name": "ノックバックカット率[％]",
+      "Description": "ノックバックダメージを受けたときの減少値／具体的には、攻撃側のノックバック初速度をカットする"
+    },
+    {
+      "Field": "knockbackParamId",
+      "Name": "ノックバックパラメータID",
+      "Description": "ノックバック時に使用するパラメータIDを設定"
+    },
+    {
+      "Field": "fallDamageDamp",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "staminaGuardDef",
+      "Name": "スタミナ攻撃カット率[％]",
+      "Description": "ガード成功時に、敵のスタミナ攻撃に対する防御力"
+    },
+    {
+      "Field": "pcAttrB",
+      "Name": "PC-黒",
+      "Description": "QWC変化量\u3000PC属性値黒"
+    },
+    {
+      "Field": "pcAttrW",
+      "Name": "PC-白",
+      "Description": "QWC変化量\u3000PC属性値白"
+    },
+    {
+      "Field": "pcAttrL",
+      "Name": "PC-左",
+      "Description": "QWC変化量\u3000PC属性値左"
+    },
+    {
+      "Field": "pcAttrR",
+      "Name": "PC-右",
+      "Description": "QWC変化量\u3000PC属性値右"
+    },
+    {
+      "Field": "areaAttrB",
+      "Name": "エリア-黒",
+      "Description": "QWC変化量\u3000エリア属性値黒"
+    },
+    {
+      "Field": "areaAttrW",
+      "Name": "エリア-白",
+      "Description": "QWC変化量\u3000エリア属性値白"
+    },
+    {
+      "Field": "areaAttrL",
+      "Name": "エリア-左",
+      "Description": "QWC変化量\u3000エリア属性値左"
+    },
+    {
+      "Field": "areaAttrR",
+      "Name": "エリア-右",
+      "Description": "QWC変化量\u3000エリア属性値右"
+    },
+    {
+      "Field": "mpRecoverBaseVal",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "flickDamageCutRate",
+      "Name": "はじき時ダメージ減衰率[%]",
+      "Description": "攻撃をはじいた時にダメージを減衰する値を設定"
+    },
+    {
+      "Field": "defaultLodParamId",
+      "Name": "デフォルトLODパラムID",
+      "Description": "デフォルトLODパラムID(-1：なし)"
+    },
+    {
+      "Field": "drawType",
+      "Name": "描画タイプ",
+      "Description": "描画タイプ"
+    },
+    {
+      "Field": "npcType",
+      "Name": "NPCタイプ",
+      "Description": "NPCの種類.ザコ敵/ボス敵が区別されていればOK"
+    },
+    {
+      "Field": "teamType",
+      "Name": "チームタイプ",
+      "Description": "NPCの攻撃が当たる/当たらない、狙う/狙わない設定"
+    },
+    {
+      "Field": "moveType",
+      "Name": "移動タイプ",
+      "Description": "移動方法。これにより制御が変更される."
+    },
+    {
+      "Field": "lockDist",
+      "Name": "ロック距離",
+      "Description": "ロックオンできる距離[m]"
+    },
+    {
+      "Field": "material",
+      "Name": "弱点防御材質1【SE】",
+      "Description": "弱点部位ダメージを受けた時に鳴らすSEを判定する。1"
+    },
+    {
+      "Field": "materialSfx",
+      "Name": "弱点防御材質1【SFX】",
+      "Description": "弱点部位ダメージを受けた時に発生するSFXを判定する。1"
+    },
+    {
+      "Field": "partsDamageType",
+      "Name": "部位ダメージ適用攻撃",
+      "Description": "部位ダメージを適用する攻撃タイプを設定する"
+    },
+    {
+      "Field": "maxUndurationAng",
+      "Name": "起伏にあわせる最大角度",
+      "Description": "起伏に角度を合わせる場合の上限角度。全長が長い場合には低めに設定したほうがよいです。"
+    },
+    {
+      "Field": "guardLevel",
+      "Name": "ガードレベル",
+      "Description": "ガードしたとき、敵の攻撃をどのガードモーションで受けるか？を決める"
+    },
+    {
+      "Field": "burnsfxType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "poisonGuardResist",
+      "Name": "毒耐性カット率[％]",
+      "Description": "毒にする攻撃力（特殊効果パラメータに設定）をどれだけカットするか"
+    },
+    {
+      "Field": "toxicGuardResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "bloodGuardResist",
+      "Name": "出血攻撃カット率[％]",
+      "Description": "出血にする攻撃力（特殊効果パラメータに設定）をどれだけカットするか"
+    },
+    {
+      "Field": "curseGuardResist",
+      "Name": "呪攻撃カット率[％]",
+      "Description": "呪にする攻撃力（特殊効果パラメータに設定）をどれだけカットするか"
+    },
+    {
+      "Field": "parryAttack",
+      "Name": "パリィ攻撃力",
+      "Description": "パリィ攻撃力。パリィする側が使用"
+    },
+    {
+      "Field": "parryDefense",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "sfxSize",
+      "Name": "SFXサイズ",
+      "Description": "SFXサイズ"
+    },
+    {
+      "Field": "pushOutCamRegionRadius",
+      "Name": "カメラ押し出し領域半径[m]",
+      "Description": "カメラ押し出し領域半径[m]"
+    },
+    {
+      "Field": "hitStopType",
+      "Name": "ヒットストップするか_攻撃側",
+      "Description": "被弾時、このキャラに攻撃をヒットさせたキャラがヒットストップ処理を行うかどうかの設定"
+    },
+    {
+      "Field": "ladderEndChkOffsetTop",
+      "Name": "はしご上終端オフセット[1/10m]",
+      "Description": "はしご終端判定用オフセット上側"
+    },
+    {
+      "Field": "ladderEndChkOffsetLow",
+      "Name": "はしご下終端オフセット[1/10m]",
+      "Description": "はしご終端判定用オフセット下側"
+    },
+    {
+      "Field": "UseRagdollCamHit",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "disableClothRigidHit",
+      "Name": "クロスリジッドヒットを無効",
+      "Description": "クロスリジッドが自分に当たらないようにしたければ○"
+    },
+    {
+      "Field": "UseRagdoll",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "isWeakA",
+      "Name": "特攻Aか",
+      "Description": "特攻Aか。特攻Aダメージ倍率が計算に含まれるようになります"
+    },
+    {
+      "Field": "isGhost",
+      "Name": "霊体か",
+      "Description": "霊体か。ダメージ計算等が専用になります徘徊ゴーストと混同しないように注意"
+    },
+    {
+      "Field": "isNoDamageMotion",
+      "Name": "ダメージ0のときにダメージモーションなしか",
+      "Description": "ダメージ0のときにダメージモーションを再生しないか。"
+    },
+    {
+      "Field": "isUnduration",
+      "Name": "起伏に角度をあわせるか",
+      "Description": "キャラの前後回転を地面の起伏に合わせるか。飛行キャラの場合は使用不可"
+    },
+    {
+      "Field": "isChangeWanderGhost",
+      "Name": "徘徊ゴーストになるか",
+      "Description": "プレイヤーがクライアントのときに徘徊ゴーストになるか"
+    },
+    {
+      "Field": "modelDispMask0",
+      "Name": "モデル表示マスク0",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask1",
+      "Name": "モデル表示マスク1",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask2",
+      "Name": "モデル表示マスク2",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask3",
+      "Name": "モデル表示マスク3",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask4",
+      "Name": "モデル表示マスク4",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask5",
+      "Name": "モデル表示マスク5",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask6",
+      "Name": "モデル表示マスク6",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask7",
+      "Name": "モデル表示マスク7",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask8",
+      "Name": "モデル表示マスク8",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask9",
+      "Name": "モデル表示マスク9",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask10",
+      "Name": "モデル表示マスク10",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask11",
+      "Name": "モデル表示マスク11",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask12",
+      "Name": "モデル表示マスク12",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask13",
+      "Name": "モデル表示マスク13",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask14",
+      "Name": "モデル表示マスク14",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask15",
+      "Name": "モデル表示マスク15",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "isEnableNeckTurn",
+      "Name": "首振り有効にするか",
+      "Description": "パラムウィーバで設定された首振りを有効にするか。"
+    },
+    {
+      "Field": "disableRespawn",
+      "Name": "リスポン禁止か",
+      "Description": "リスポンを禁止するか"
+    },
+    {
+      "Field": "isMoveAnimWait",
+      "Name": "移動アニメを待つか",
+      "Description": "移動アニメをアニメが終わるまで再生するか。（カゲロウ龍の様に。）"
+    },
+    {
+      "Field": "isCrowd",
+      "Name": "群集用処理軽減するか",
+      "Description": "群集時の処理負荷軽減を行なうか。赤子用（できればファランクスも）"
+    },
+    {
+      "Field": "isWeakB",
+      "Name": "特攻Bか",
+      "Description": "特攻Bか。特攻Bダメージ倍率が計算に含まれるようになります"
+    },
+    {
+      "Field": "isWeakC",
+      "Name": "特攻Cか",
+      "Description": "特攻Cか。特攻Cダメージ倍率が計算に含まれるようになります"
+    },
+    {
+      "Field": "isWeakD",
+      "Name": "特攻Dか",
+      "Description": "特攻Dか。特攻Dダメージ倍率が計算に含まれるようになります"
+    },
+    {
+      "Field": "doesAlwaysUseSpecialTurn",
+      "Name": "常時特殊旋回するか",
+      "Description": "常時特殊旋回を実行するか(旋回移動先にナビメッシュがない場合も特殊旋回を継続実行します)"
+    },
+    {
+      "Field": "VowType0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "VowType1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "VowType2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "disableInitializeDead",
+      "Name": "初期死亡しない",
+      "Description": "初期死亡をしない場合にTRUE、殺してセーブしても死体再現されません。"
+    },
+    {
+      "Field": "isHitRumble",
+      "Name": "ヒット時振動するか",
+      "Description": "ヒット時振動をする場合TRUE。亡者など、普通のヒットストップと変えたいときにつかう。"
+    },
+    {
+      "Field": "isSmoothTurn",
+      "Name": "スムーズ旋回するか",
+      "Description": "ルート移動でのノード間旋回時、補間を行うか否か"
+    },
+    {
+      "Field": "isWeakE",
+      "Name": "特攻Eか",
+      "Description": "特攻Eか。特攻Eダメージ倍率が計算に含まれるようになります"
+    },
+    {
+      "Field": "isWeakF",
+      "Name": "特攻Fか",
+      "Description": "特攻Fか。特攻Fダメージ倍率が計算に含まれるようになります"
+    },
+    {
+      "Field": "modelDispMask16",
+      "Name": "モデル表示マスク16",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask17",
+      "Name": "モデル表示マスク17",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask18",
+      "Name": "モデル表示マスク18",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask19",
+      "Name": "モデル表示マスク19",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask20",
+      "Name": "モデル表示マスク20",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask21",
+      "Name": "モデル表示マスク21",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask22",
+      "Name": "モデル表示マスク22",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask23",
+      "Name": "モデル表示マスク23",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask24",
+      "Name": "モデル表示マスク24",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask25",
+      "Name": "モデル表示マスク25",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask26",
+      "Name": "モデル表示マスク26",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask27",
+      "Name": "モデル表示マスク27",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask28",
+      "Name": "モデル表示マスク28",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask29",
+      "Name": "モデル表示マスク29",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask30",
+      "Name": "モデル表示マスク30",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "modelDispMask31",
+      "Name": "モデル表示マスク31",
+      "Description": "表示マスクに対応するモデルを表示します。"
+    },
+    {
+      "Field": "itemSearchRadius",
+      "Name": "ドロップアイテム半径補正",
+      "Description": "通常のItem検索判定の円柱半径に、補正として足し合わせる半径(敵ドロップアイテムに適用。大きなキャラなどで使用する)"
+    },
+    {
+      "Field": "chrHitHeight",
+      "Name": "対キャラあたりの高さ[m]",
+      "Description": "対キャラ当たりカプセルの高さ."
+    },
+    {
+      "Field": "chrHitRadius",
+      "Name": "対キャラあたりの半径[m]",
+      "Description": "対キャラ当たりカプセルの半径."
+    },
+    {
+      "Field": "specialTurnType",
+      "Name": "特殊旋回のタイプ",
+      "Description": "特殊旋回のタイプ"
+    },
+    {
+      "Field": "isSoulGetByBoss",
+      "Name": "ソウルはボス入手か",
+      "Description": "ソウルはボス入手か"
+    },
+    {
+      "Field": "isBulletOwner_byObject",
+      "Name": "オブジェクト扱いの弾丸オーナか",
+      "Description": "弾丸のオーナーとなった場合、弾丸に関連するダメージ計算などをオブジェのものを適用するようにするフラグ。勢力別ダメージ補正で使用。"
+    },
+    {
+      "Field": "isUseLowHitFootIk",
+      "Name": "ロウヒットFootIKを使うか？",
+      "Description": "ロウヒット用のFootIkフィルターを使用するか"
+    },
+    {
+      "Field": "isCalculatePvPDamage",
+      "Name": "PvPのダメージ補正制御を適用するか",
+      "Description": "ダメージ計算時に「プレイヤー」としてダメージ計算するのかを決める。無効の場合は「敵」扱い。"
+    },
+    {
+      "Field": "isHostSyncChr",
+      "Name": "ホスト世界でアクティブ時のみアクティベート可",
+      "Description": "ホスト世界でアクティブ時のみアクティベート可"
+    },
+    {
+      "Field": "isSkipWeakDamageAnim",
+      "Name": "弱点アニメをスキップするか",
+      "Description": "弱点ダメージアニメ再生をスキップするかどうか。アニメを再生しないだけで「部位ダメージ率」「防御材質」は弱点として扱われます。"
+    },
+    {
+      "Field": "Unk6",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Unk7",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defDark",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "specialTurnDistanceThreshold",
+      "Name": "特殊旋回の使用距離の閾値[m]",
+      "Description": "ターゲットとの距離が設定された閾値以上の場合に、特殊旋回を行う"
+    },
+    {
+      "Field": "autoFootEffectSfxId",
+      "Name": "フットエフェクト識別子",
+      "Description": "自動フットエフェクトで使用するSFX識別子。（XYYZZZのZZZ）"
+    },
+    {
+      "Field": "subMaterial",
+      "Name": "防御材質1【SE】",
+      "Description": "ダメージを受けたときに鳴らすＳＥを判定する。1.見た目で設定してＯＫ."
+    },
+    {
+      "Field": "subMaterialSfx",
+      "Name": "防御材質1【SFX】",
+      "Description": "ダメージを受けたときに発生するSFXを判定する。1.見た目で設定してＯＫ."
+    },
+    {
+      "Field": "material_Weak",
+      "Name": "弱点防御材質2【SE】",
+      "Description": "弱点部位ダメージを受けた時に鳴らすSEを判定する。2"
+    },
+    {
+      "Field": "materialSfx_Weak",
+      "Name": "弱点防御材質2【SFX】",
+      "Description": "弱点部位ダメージを受けた時に発生するSFXを判定する。2"
+    },
+    {
+      "Field": "subMaterial_weak",
+      "Name": "防御材質2【SE】",
+      "Description": "ダメージを受けたときに鳴らすＳＥを判定する。2.見た目で設定してＯＫ."
+    },
+    {
+      "Field": "subMaterialSfx_weak",
+      "Name": "防御材質2【SFX】",
+      "Description": "ダメージを受けたときに発生するSFXを判定する。2.見た目で設定してＯＫ."
+    },
+    {
+      "Field": "spEffectId8",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId9",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId10",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId11",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId12",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId13",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId14",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId15",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "autoFootEffectDecalBaseId1",
+      "Name": "フットデカール識別子1",
+      "Description": "フットエフェクト発生時に貼られるデカール。床材質も考慮される"
+    },
+    {
+      "Field": "toughness",
+      "Name": "強靭度",
+      "Description": "強靭度の基本値"
+    },
+    {
+      "Field": "toughnessRecoverCorrection",
+      "Name": "強靭度 回復時間補正値",
+      "Description": "強靭度の回復時間用の補正値"
+    },
+    {
+      "Field": "regainRate_PhysNeutral",
+      "Name": "リゲイン回復倍率_物理(無)",
+      "Description": "リゲイン回復倍率_物理(無)"
+    },
+    {
+      "Field": "regainRate_PhysSlash",
+      "Name": "リゲイン回復倍率_物理(斬)",
+      "Description": "リゲイン回復倍率_物理(斬)"
+    },
+    {
+      "Field": "regainRate_PhysBlow",
+      "Name": "リゲイン回復倍率_物理(打)",
+      "Description": "リゲイン回復倍率_物理(打)"
+    },
+    {
+      "Field": "regainRate_PhysThrust",
+      "Name": "リゲイン回復倍率_物理(刺)",
+      "Description": "リゲイン回復倍率_物理(刺)"
+    },
+    {
+      "Field": "regainRate_Magic",
+      "Name": "リゲイン回復倍率_魔法",
+      "Description": "リゲイン回復倍率_魔法"
+    },
+    {
+      "Field": "regainRate_Fire",
+      "Name": "リゲイン回復倍率_炎",
+      "Description": "リゲイン回復倍率_炎"
+    },
+    {
+      "Field": "regainRate_Thunder",
+      "Name": "リゲイン回復倍率_雷",
+      "Description": "リゲイン回復倍率_雷"
+    },
+    {
+      "Field": "regainRate_Dark",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "darkGuardCutRate",
+      "Name": "闇攻撃力カット率[％]",
+      "Description": "闇攻撃をどれだけカットするか？"
+    },
+    {
+      "Field": "clothUpdateOffset",
+      "Name": "クロス更新優先度オフセット[m]",
+      "Description": "クロス更新優先度オフセット[m]"
+    },
+    {
+      "Field": "npcPlayerWeightType",
+      "Name": "NPCプレイヤー時重量設定",
+      "Description": "NPCプレイヤーのときに適用される装備重量タイプ"
+    },
+    {
+      "Field": "normalChangeModelId",
+      "Name": "通常時差し替えモデルID",
+      "Description": "通常時の差し替えモデル、テクスチャID"
+    },
+    {
+      "Field": "normalChangeAnimChrId",
+      "Name": "通常時差し替えアニメキャラID",
+      "Description": "対象のアニメを指定IDのAnibndで差し替える"
+    },
+    {
+      "Field": "paintRenderTargetSize",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "CultSettingId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "PhantomParamId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "MultiPlayCorrectionId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "maxAnklePitchAngle",
+      "Name": "FootIK足首の制限角度_ピッチ",
+      "Description": "FootIK足首のピッチの制限角度（-1：制限なし）。HATでFoot End L Sを設定していない場合はこの角度がロールと共通で使用される。"
+    },
+    {
+      "Field": "resistFrost",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "freezeGuardResist",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "subTeamType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "lockCamParamId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId16",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId17",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId18",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId19",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId20",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId21",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId22",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId23",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId24",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId25",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId26",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId27",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId28",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId29",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId30",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "spEffectId31",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "disableLockOnAng",
+      "Name": "ロック不可領域の中心角[deg]",
+      "Description": "敵の真下に円錐状のロックオン不可領域を作る。円錐の広さの角度。TAEから一時的に変更可能"
+    },
+    {
+      "Field": "clothOffLodLevel",
+      "Name": "クロスOffLODレベル",
+      "Description": "クロスの処理を切るLODレベルを設定する"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "estusFlaskRecoveryParamId",
+      "Name": "HPエスト瓶／MPエスト瓶回復数パラメータID",
+      "Description": "キャラクター死亡時に値と同じ エスト使用回数回復パラメータ.xlsm\u3000のデータIDを取得してエスト瓶を回復させる。 -1なら未使用"
+    },
+    {
+      "Field": "roleNameId",
+      "Name": "ロール名テキストID",
+      "Description": "召喚時のロール名を指定する。-1:対象霊体のデフォルトロール名を使用。0:表示なし。1以上:テキストＩＤとして利用。"
+    },
+    {
+      "Field": "estusFlaskLotPoint",
+      "Name": "HP&MPエスト瓶回復 抽選確率",
+      "Description": "敵を倒した際のHP/MPエストの回復確率。10000 を分母とし、分子をNPCパラから取得する。 "
+    },
+    {
+      "Field": "hpEstusFlaskLotPoint",
+      "Name": "HPエスト瓶回復 抽選確率",
+      "Description": "敵を倒した際のMPエストの回復確率。10000 を分母とし、分子をNPCパラから取得する。 "
+    },
+    {
+      "Field": "mpEstusFlaskLotPoint",
+      "Name": "MPエスト瓶回復 抽選確率",
+      "Description": "敵を倒した際のMPエストの回復確率。10000 を分母とし、分子をNPCパラから取得する。 "
+    },
+    {
+      "Field": "estusFlaskRecovery_failedLotPointAdd",
+      "Name": "HP&MPエスト瓶回復 落選時 加算抽選確率",
+      "Description": "HP/MPエスト回復抽選に外れた際の次回確率上昇値。分子の加算値。"
+    },
+    {
+      "Field": "hpEstusFlaskRecovery_failedLotPointAdd",
+      "Name": "HPエスト瓶回復 落選時 加算抽選確率",
+      "Description": "HPエスト回復抽選に外れた際の次回確率上昇値。分子の加算値。"
+    },
+    {
+      "Field": "mpEstusFlaskRecovery_failedLotPointAdd",
+      "Name": "MPエスト瓶回復 落選時 加算抽選確率",
+      "Description": "MPエスト回復抽選に外れた際の次回確率上昇値。分子の加算値。"
+    },
+    {
+      "Field": "WanderGhostPhantomId",
+      "Name": "ファントムシェーダを使用して徘徊ゴーストになるか",
+      "Description": "ゲスト側でだけ指定されたIDのファントムシェーダIDを指定して幻影化"
+    },
+    {
+      "Field": "hearingHeadSize",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

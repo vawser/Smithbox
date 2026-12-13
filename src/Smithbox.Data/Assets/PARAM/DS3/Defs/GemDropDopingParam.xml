@@ -7,23 +7,59 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="s32 rankMin" />
-    <Field Def="s32 rankMax" />
-    <Field Def="s32 normalDistributionAve" />
-    <Field Def="s32 normalDistributionSigma = 1" />
+    <Field Def="s32 rankMin">
+      <DisplayName>ランク_下限</DisplayName>
+      <Description>ランク_下限</Description>
+    </Field>
+    <Field Def="s32 rankMax">
+      <DisplayName>ランク_上限</DisplayName>
+      <Description>ランク_上限</Description>
+    </Field>
+    <Field Def="s32 normalDistributionAve">
+      <DisplayName>正規分布平均値</DisplayName>
+      <Description>正規分布平均値</Description>
+    </Field>
+    <Field Def="s32 normalDistributionSigma = 1">
+      <DisplayName>正規分布標準偏差</DisplayName>
+      <Description>正規分布標準偏差</Description>
+    </Field>
     <Field Def="f32 SlotTypeA" />
     <Field Def="f32 SlotTypeB" />
     <Field Def="f32 SlotTypeC" />
     <Field Def="f32 SlotTypeD" />
     <Field Def="f32 SlotTypeE" />
     <Field Def="f32 SlotTypeF" />
-    <Field Def="f32 directionalIdRate_0" />
-    <Field Def="f32 directionalIdRate_1" />
-    <Field Def="f32 directionalIdRate_2" />
-    <Field Def="f32 directionalIdRate_3" />
-    <Field Def="f32 directionalIdRate_4" />
-    <Field Def="f32 directionalIdRate_5" />
-    <Field Def="f32 directionalIdRate_6" />
-    <Field Def="f32 directionalIdRate_7" />
+    <Field Def="f32 directionalIdRate_0">
+      <DisplayName>０：方向性出現率</DisplayName>
+      <Description>０：方向性出現率</Description>
+    </Field>
+    <Field Def="f32 directionalIdRate_1">
+      <DisplayName>１：方向性出現率</DisplayName>
+      <Description>１：方向性出現率</Description>
+    </Field>
+    <Field Def="f32 directionalIdRate_2">
+      <DisplayName>２：方向性出現率</DisplayName>
+      <Description>２：方向性出現率</Description>
+    </Field>
+    <Field Def="f32 directionalIdRate_3">
+      <DisplayName>３：方向性出現率</DisplayName>
+      <Description>３：方向性出現率</Description>
+    </Field>
+    <Field Def="f32 directionalIdRate_4">
+      <DisplayName>４：方向性出現率</DisplayName>
+      <Description>４：方向性出現率</Description>
+    </Field>
+    <Field Def="f32 directionalIdRate_5">
+      <DisplayName>５：方向性出現率</DisplayName>
+      <Description>５：方向性出現率</Description>
+    </Field>
+    <Field Def="f32 directionalIdRate_6">
+      <DisplayName>６：方向性出現率</DisplayName>
+      <Description>６：方向性出現率</Description>
+    </Field>
+    <Field Def="f32 directionalIdRate_7">
+      <DisplayName>７：方向性出現率</DisplayName>
+      <Description>７：方向性出現率</Description>
+    </Field>
   </Fields>
 </PARAMDEF>

@@ -17,7 +17,7 @@
     {
       "Field": "extRefTexId",
       "Name": "External Texture ID",
-      "Description": "mAA / mAA_ ????. Tpf (-1 None) (AA Area number)"
+      "Description": "External texture file loaded for this object, mAA/mAA_NNNN.tpf, where AA is the area number and NNNN this ID. -1: none."
     },
     {
       "Field": "materialId",
@@ -27,7 +27,7 @@
     {
       "Field": "animBreakIdMax",
       "Name": "Destruction Animation ID",
-      "Description": "What is the animation destruction ID from 0 to what?"
+      "Description": "Highest animation break ID: animation break IDs run from 0 to this value."
     },
     {
       "Field": "isCamHit",
@@ -42,7 +42,7 @@
     {
       "Field": "isAnimBreak",
       "Name": "Is Animated Destruction",
-      "Description": "Is it animation destruction (0 physical destruction, 1 animation destruction)"
+      "Description": "ON: animation destruction. OFF: physics destruction."
     },
     {
       "Field": "isPenetrationBulletHit",
@@ -57,7 +57,7 @@
     {
       "Field": "isAttackBacklash",
       "Name": "Cause Weapon Bounce",
-      "Description": "Do you play the attack (0 do not play, 1 play)"
+      "Description": "If ON, the object deflects attacks that hit it."
     },
     {
       "Field": "isDisableBreakForFirstAppear",
@@ -67,12 +67,12 @@
     {
       "Field": "isLadder",
       "Name": "Is Ladder",
-      "Description": "Is it a ladder (0 different, 1 yes)"
+      "Description": "If ON, the object is a ladder."
     },
     {
       "Field": "isAnimPauseOnRemoPlay",
       "Name": "Is Animation Paused in Cutscene",
-      "Description": "Do you want to stop the animation during the poly play (0 not, 1 do)"
+      "Description": "If ON, the object's animation stops while a cutscene plays."
     },
     {
       "Field": "isDamageNoHit",
@@ -82,7 +82,7 @@
     {
       "Field": "isMoveObj",
       "Name": "Is Moving Object",
-      "Description": "Is it a moving object (0 different, 1 yes)"
+      "Description": "If ON, the object is a moving object."
     },
     {
       "Field": "isRopeBridge",
@@ -97,12 +97,12 @@
     {
       "Field": "isBreak_ByChrRide",
       "Name": "Is Destroyed by Riding Character",
-      "Description": "Will it break if the character gets on (0 it won't break 1 it will break)"
+      "Description": "If ON, the object breaks when a character stands on it."
     },
     {
       "Field": "isBurn",
       "Name": "Is Flammable",
-      "Description": "Will it burn (0 not, 1)"
+      "Description": "If ON, the object can burn."
     },
     {
       "Field": "isBreakByEnemyCollide",
@@ -122,7 +122,7 @@
     {
       "Field": "breakSfxCpId",
       "Name": "Destruction - Dummy Poly ID",
-      "Description": "SFX generation position when the object is destroyed Damipoly ID (-1 placement position)"
+      "Description": "Dummy poly where the particle effect appears when the object is destroyed. -1: model centre. -2: placement position."
     },
     {
       "Field": "breakBulletBehaviorId",
@@ -132,7 +132,7 @@
     {
       "Field": "breakBulletCpId",
       "Name": "Destruction - Bullet Dummy Poly ID",
-      "Description": "Location of [bullet] at the time of destruction Damipoli ID (-1 placement position)"
+      "Description": "Dummy poly where the bullet appears when the object is destroyed. -1: placement position."
     },
     {
       "Field": "breakFallHeight",
@@ -232,7 +232,7 @@
     {
       "Field": "collisionType",
       "Name": "Collision Detection Type",
-      "Description": "Collision detection type"
+      "Description": "Sets what the object's collision blocks, such as the camera, lock-on, damage and bullets."
     },
     {
       "Field": "burnBulletDelayTime",

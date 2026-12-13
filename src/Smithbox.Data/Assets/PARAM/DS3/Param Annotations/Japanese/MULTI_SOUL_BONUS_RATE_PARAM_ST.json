@@ -1,0 +1,93 @@
+{
+  "Param": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
+  "Type": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
+  "Name": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "soulMultiplierRate0",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate5",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate6",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate7",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate8",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate9",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate10",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate11",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate12",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate13",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate14",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "soulMultiplierRate15",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

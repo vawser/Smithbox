@@ -17,22 +17,22 @@
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "Weight [kg]"
+      "Description": "Weight, added to the Equip Load while the item is worn."
     },
     {
       "Field": "behaviorId",
       "Name": "Behavior ID",
-      "Description": "Action ID (= Skill)"
+      "Description": "Behavior ID (skill) used by the item. Unused in the retail game: every row is 0."
     },
     {
       "Field": "basicPrice",
       "Name": "Basic Price",
-      "Description": "Basic price"
+      "Description": "Base price of the item. Unused in the retail game: every row is 0."
     },
     {
       "Field": "sellValue",
       "Name": "Sell Value",
-      "Description": "Selling price"
+      "Description": "Souls received when selling the item."
     },
     {
       "Field": "sortId",
@@ -52,7 +52,7 @@
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Menu icon ID"
+      "Description": "Icon shown for this ring in menus."
     },
     {
       "Field": "shopLv",
@@ -67,7 +67,7 @@
     {
       "Field": "trophySeqId",
       "Name": "Achievement Sequential ID",
-      "Description": "Trophy SEQ number"
+      "Description": "Sequence number of the achievement (trophy) awarded for this item. -1: none."
     },
     {
       "Field": "equipModelCategory",
@@ -82,7 +82,7 @@
     {
       "Field": "accessoryCategory",
       "Name": "Accessory Type",
-      "Description": "Armor category"
+      "Description": "Kind of accessory: Ring or Covenant."
     },
     {
       "Field": "refCategory",
@@ -117,12 +117,12 @@
     {
       "Field": "IsDeposit",
       "Name": "Can Deposit",
-      "Description": ""
+      "Description": "If ON, the item can be stored in the Bottomless Box."
     },
     {
       "Field": "IsEquipOutBrake",
       "Name": "Break on Unequip",
-      "Description": ""
+      "Description": "If ON, the item breaks when it is unequipped."
     },
     {
       "Field": "disableMultiDropShare",
@@ -131,13 +131,13 @@
     },
     {
       "Field": "IsDiscard",
-      "Name": "Can Discard",
-      "Description": ""
+      "Name": "Can Drop (Discard)",
+      "Description": "Set to ON to offer the in-game Drop command for this item."
     },
     {
       "Field": "isDrop",
-      "Name": "Can Drop",
-      "Description": "The item can be dropped on the ground."
+      "Name": "Can Leave",
+      "Description": "Set to ON to offer the in-game Leave command, which places the item on the ground."
     },
     {
       "Field": "showLogCondType",
@@ -157,7 +157,7 @@
     {
       "Field": "saleValue",
       "Name": "Sale Price",
-      "Description": "Selling price"
+      "Description": "Default price in souls when the item is sold in a shop."
     },
     {
       "Field": "accessoryGroup",
@@ -167,12 +167,12 @@
     {
       "Field": "vowId",
       "Name": "Vow ID",
-      "Description": ""
+      "Description": "Covenant joined while this covenant item is equipped. 0: none (rings)."
     },
     {
       "Field": "compTrophySedId",
       "Name": "Number of Completed Achievement ID",
-      "Description": "SEQ number of complete trophy"
+      "Description": "Sequence number of the completion achievement (trophy) this item counts towards. 255: none."
     },
     {
       "Field": "residentSpEffectId1",

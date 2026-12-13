@@ -7,92 +7,92 @@
     {
       "Field": "rankMin",
       "Name": "Rank: Lower Limit",
-      "Description": ""
+      "Description": "Lower limit of the rank range."
     },
     {
       "Field": "rankMax",
       "Name": "Rank: Upper Limit",
-      "Description": ""
+      "Description": "Upper limit of the rank range."
     },
     {
       "Field": "normalDistributionAve",
       "Name": "Normal Distribution: Mean Value",
-      "Description": ""
+      "Description": "Mean of the normal distribution that picks the gem's rank. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 0."
     },
     {
       "Field": "normalDistributionSigma",
       "Name": "Normal Distribution: Standard Deviation",
-      "Description": ""
+      "Description": "Standard deviation of the normal distribution that picks the gem's rank. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
     },
     {
       "Field": "SlotTypeA",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type A Appearance Rate",
+      "Description": "Weight for gem slot shape A when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
     },
     {
       "Field": "SlotTypeB",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type B Appearance Rate",
+      "Description": "Weight for gem slot shape B when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
     },
     {
       "Field": "SlotTypeC",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type C Appearance Rate",
+      "Description": "Weight for gem slot shape C when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
     },
     {
       "Field": "SlotTypeD",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type D Appearance Rate",
+      "Description": "Weight for gem slot shape D when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
     },
     {
       "Field": "SlotTypeE",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type E Appearance Rate",
+      "Description": "Weight for gem slot shape E when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
     },
     {
       "Field": "SlotTypeF",
-      "Name": "",
-      "Description": ""
+      "Name": "Slot Type F Appearance Rate",
+      "Description": "Weight for gem slot shape F when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
     },
     {
       "Field": "directionalIdRate_0",
       "Name": "Directional Appearance Rate [0]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 0."
     },
     {
       "Field": "directionalIdRate_1",
       "Name": "Directional Appearance Rate [1]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 1."
     },
     {
       "Field": "directionalIdRate_2",
       "Name": "Directional Appearance Rate [2]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 2."
     },
     {
       "Field": "directionalIdRate_3",
       "Name": "Directional Appearance Rate [3]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 3."
     },
     {
       "Field": "directionalIdRate_4",
       "Name": "Directional Appearance Rate [4]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 4."
     },
     {
       "Field": "directionalIdRate_5",
       "Name": "Directional Appearance Rate [5]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 5."
     },
     {
       "Field": "directionalIdRate_6",
       "Name": "Directional Appearance Rate [6]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 6."
     },
     {
       "Field": "directionalIdRate_7",
       "Name": "Directional Appearance Rate [7]",
-      "Description": ""
+      "Description": "Appearance rate of directional type 7."
     }
   ]
 }

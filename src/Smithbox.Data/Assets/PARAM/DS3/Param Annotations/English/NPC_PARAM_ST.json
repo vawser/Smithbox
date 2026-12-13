@@ -12,7 +12,7 @@
     {
       "Field": "AiThinkId",
       "Name": "AI Think ID",
-      "Description": ""
+      "Description": "Left at 0 on every retail NPC."
     },
     {
       "Field": "nameId",
@@ -37,22 +37,22 @@
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "weight."
+      "Description": "Weight (mass) passed to the character's physics when it spawns, in kg."
     },
     {
       "Field": "hitOffset",
-      "Name": "",
-      "Description": ""
+      "Name": "Hit Offset",
+      "Description": "Left at 0 on every retail NPC."
     },
     {
       "Field": "hp",
       "Name": "Base HP",
-      "Description": "Death grace."
+      "Description": "Maximum HP when the character spawns."
     },
     {
       "Field": "mp",
       "Name": "Base FP",
-      "Description": "Magic usage."
+      "Description": "Maximum FP when the character spawns."
     },
     {
       "Field": "getSoul",
@@ -152,12 +152,12 @@
     {
       "Field": "fireGuardCutRate",
       "Name": "Guard Absorption: Fire",
-      "Description": "How much to cut the fire attack?"
+      "Description": "Percentage of Fire damage blocked when this character guards."
     },
     {
       "Field": "thunGuardCutRate",
       "Name": "Guard Absorption: Lightning",
-      "Description": "How much to cut the electric shock attack?"
+      "Description": "Percentage of Lightning damage blocked when this character guards."
     },
     {
       "Field": "animidOffset",
@@ -167,32 +167,32 @@
     {
       "Field": "lockGazePoint0",
       "Name": "Lock Gaze Point - Dummy Poly ID [0]",
-      "Description": "Gaze at the Damipoli specified when locking the Lock-on Damipoly 22X (-1 Invalid)"
+      "Description": "Dummy poly the camera looks at while lock-on dummy poly 220 is locked on. -1: none."
     },
     {
       "Field": "lockGazePoint1",
       "Name": "Lock Gaze Point - Dummy Poly ID [1]",
-      "Description": "Gaze at the Damipoli specified when locking the Lock-on Damipoly 22X (-1 Invalid)"
+      "Description": "Dummy poly the camera looks at while lock-on dummy poly 221 is locked on. -1: none."
     },
     {
       "Field": "lockGazePoint2",
       "Name": "Lock Gaze Point - Dummy Poly ID [2]",
-      "Description": "Gaze at the Damipoli specified when locking the Lock-on Damipoly 22X (-1 Invalid)"
+      "Description": "Dummy poly the camera looks at while lock-on dummy poly 222 is locked on. -1: none."
     },
     {
       "Field": "lockGazePoint3",
       "Name": "Lock Gaze Point - Dummy Poly ID [3]",
-      "Description": "Gaze at the Damipoli specified when locking the Lock-on Damipoly 22X (-1 Invalid)"
+      "Description": "Dummy poly the camera looks at while lock-on dummy poly 223 is locked on. -1: none."
     },
     {
       "Field": "lockGazePoint4",
       "Name": "Lock Gaze Point - Dummy Poly ID [4]",
-      "Description": "Gaze at the Damipoli specified when locking the Lock-on Damipoly 22X (-1 Invalid)"
+      "Description": "Dummy poly the camera looks at while lock-on dummy poly 224 is locked on. -1: none."
     },
     {
       "Field": "lockGazePoint5",
       "Name": "Lock Gaze Point - Dummy Poly ID [5]",
-      "Description": "Gaze at the Damipoli specified when locking the Lock-on Damipoly 22X (-1 Invalid)"
+      "Description": "Dummy poly the camera looks at while lock-on dummy poly 225 is locked on. -1: none."
     },
     {
       "Field": "networkWarpDisp",
@@ -312,12 +312,12 @@
     {
       "Field": "SuperArmorRecoverCorrection",
       "Name": "Poise Recovery Correction",
-      "Description": ""
+      "Description": "Correction multiplier for the character's poise recovery. 1: no change."
     },
     {
       "Field": "SuperArmorBrakeKnockbackDist",
       "Name": "Poise Break Knockback Distance",
-      "Description": ""
+      "Description": "Knockback distance applied when the character's poise is broken."
     },
     {
       "Field": "stamina",
@@ -327,47 +327,47 @@
     {
       "Field": "staminaRecoverBaseVal",
       "Name": "Stamina Recovery",
-      "Description": ""
+      "Description": "Base stamina recovery rate of the character."
     },
     {
       "Field": "defPhys",
       "Name": "Defence: Physical",
-      "Description": ""
+      "Description": "Physical defence of the character."
     },
     {
       "Field": "defSlash",
       "Name": "Defence: Slash",
-      "Description": ""
+      "Description": "Slash defence of the character."
     },
     {
       "Field": "defBlow",
       "Name": "Defence: Strike",
-      "Description": ""
+      "Description": "Strike defence of the character."
     },
     {
       "Field": "defThrust",
       "Name": "Defence: Thrust",
-      "Description": ""
+      "Description": "Thrust defence of the character."
     },
     {
       "Field": "defMag",
       "Name": "Defence: Magic",
-      "Description": ""
+      "Description": "Magic defence of the character."
     },
     {
       "Field": "defFire",
       "Name": "Defence: Fire",
-      "Description": ""
+      "Description": "Fire defence of the character."
     },
     {
       "Field": "defThunder",
       "Name": "Defence: Lightning",
-      "Description": ""
+      "Description": "Lightning defence of the character."
     },
     {
       "Field": "defFlickPower",
       "Name": "Flick Power",
-      "Description": ""
+      "Description": "Repel power: compared with the attacker's repel values to decide whether attacks bounce off this character, even when it is not guarding (for example enemies with hard skin)."
     },
     {
       "Field": "resistPoison",
@@ -447,7 +447,7 @@
     {
       "Field": "fallDamageDamp",
       "Name": "Fall Damage Dampen %",
-      "Description": ""
+      "Description": "Percentage by which the character's fall damage is reduced."
     },
     {
       "Field": "staminaGuardDef",
@@ -497,7 +497,7 @@
     {
       "Field": "mpRecoverBaseVal",
       "Name": "FP Recovery",
-      "Description": ""
+      "Description": "Base FP recovery rate of the character."
     },
     {
       "Field": "flickDamageCutRate",
@@ -536,13 +536,13 @@
     },
     {
       "Field": "material",
-      "Name": "Material SE - Weak Spot",
-      "Description": ""
+      "Name": "Weak Point - Material SE [1]",
+      "Description": "Hit material that picks the sound effect when the character's weak point takes damage. First of two sets."
     },
     {
       "Field": "materialSfx",
-      "Name": "Material SFX - Weak Spot",
-      "Description": ""
+      "Name": "Weak Point - Material SFX [1]",
+      "Description": "Hit material that picks the particle effect when the character's weak point takes damage. First of two sets."
     },
     {
       "Field": "partsDamageType",
@@ -562,27 +562,27 @@
     {
       "Field": "burnsfxType",
       "Name": "Burn SFX Type",
-      "Description": ""
+      "Description": "Burning effect type: 0 normal, 1 corpse."
     },
     {
       "Field": "poisonGuardResist",
       "Name": "Guard Resist: Poison",
-      "Description": ""
+      "Description": "Percentage of incoming Poison build-up blocked when this character guards."
     },
     {
       "Field": "toxicGuardResist",
       "Name": "Guard Resist: Toxic",
-      "Description": ""
+      "Description": "Percentage of incoming Toxic build-up blocked when this character guards."
     },
     {
       "Field": "bloodGuardResist",
       "Name": "Guard Resist: Bleed",
-      "Description": ""
+      "Description": "Percentage of incoming Bleed build-up blocked when this character guards."
     },
     {
       "Field": "curseGuardResist",
       "Name": "Guard Resist: Curse",
-      "Description": ""
+      "Description": "Percentage of incoming Curse build-up blocked when this character guards."
     },
     {
       "Field": "parryAttack",
@@ -632,7 +632,7 @@
     {
       "Field": "UseRagdoll",
       "Name": "Use Ragdoll",
-      "Description": ""
+      "Description": "If ON, the character uses ragdoll physics."
     },
     {
       "Field": "isWeakA",
@@ -647,17 +647,17 @@
     {
       "Field": "isNoDamageMotion",
       "Name": "No Damage Motion",
-      "Description": "Do you not play the damage motion when the damage is 0?"
+      "Description": "If ON, the character plays no damage animation when it takes 0 damage."
     },
     {
       "Field": "isUnduration",
       "Name": "Is Undulating",
-      "Description": "Do you match the back and forth rotation of the character with the undulations of the ground? Cannot be used for flying characters"
+      "Description": "If ON, the character tilts forward and back to follow the slope of the ground. Not for flying characters."
     },
     {
       "Field": "isChangeWanderGhost",
       "Name": "Is Wandering Ghost",
-      "Description": "Will it be a wandering ghost when the player is a client?"
+      "Description": "If ON, the character becomes a wandering ghost when the player is a client."
     },
     {
       "Field": "modelDispMask0",
@@ -742,22 +742,22 @@
     {
       "Field": "isEnableNeckTurn",
       "Name": "Is Enable Neck Turn",
-      "Description": "Do you want to enable the swing set in Param Weaver?"
+      "Description": "If ON, enables the neck turn (head tracking) set up for the model."
     },
     {
       "Field": "disableRespawn",
       "Name": "Disable Respawn upon Rest",
-      "Description": "Do you ban respawn?"
+      "Description": "If ON, the character does not respawn when the player rests at a bonfire."
     },
     {
       "Field": "isMoveAnimWait",
       "Name": "Play Movement Anim until Over",
-      "Description": "Do you want to play the moving animation until the animation is over? (Like a mayfly dragon.)"
+      "Description": "If ON, the movement animation plays until it ends."
     },
     {
       "Field": "isCrowd",
       "Name": "Reduce Processing Load during Crowds",
-      "Description": "Do you want to reduce the processing load during crowds? For babies (preferably phalanx)"
+      "Description": "If ON, processing is lightened for crowds of this character."
     },
     {
       "Field": "isWeakB",
@@ -922,7 +922,7 @@
     {
       "Field": "isSoulGetByBoss",
       "Name": "Is Boss Soul Drop",
-      "Description": "Do you get a boss in soul?"
+      "Description": "If ON, the character's souls are awarded as a boss reward."
     },
     {
       "Field": "isBulletOwner_byObject",
@@ -951,18 +951,18 @@
     },
     {
       "Field": "Unk6",
-      "Name": "Is Enable UI",
-      "Description": "Needs testing."
+      "Name": "Unused Flag 6",
+      "Description": "Not used by the game: no read of this bit was found. 0 on every retail NPC."
     },
     {
       "Field": "Unk7",
-      "Name": "Is Create Corpse Target",
-      "Description": "Needs testing."
+      "Name": "Unused Flag 7",
+      "Description": "Not used by the game: no read of this bit was found. 0 on every retail NPC."
     },
     {
       "Field": "defDark",
       "Name": "Defence: Dark",
-      "Description": ""
+      "Description": "Dark defence of the character."
     },
     {
       "Field": "specialTurnDistanceThreshold",
@@ -977,72 +977,72 @@
     {
       "Field": "subMaterial",
       "Name": "Damaged - Material SE [1]",
-      "Description": "Determine the SE that sounds when damaged. 1. It is OK to set it by appearance."
+      "Description": "Hit material that picks the sound effect when the character takes damage. First of two sets; can be chosen by the character's look."
     },
     {
       "Field": "subMaterialSfx",
       "Name": "Damaged - Material SFX [1]",
-      "Description": "Determine the SFX that occurs when you take damage. 1. It is OK to set it by appearance."
+      "Description": "Hit material that picks the particle effect when the character takes damage. First of two sets; can be chosen by the character's look."
     },
     {
       "Field": "material_Weak",
       "Name": "Weak Point - Material SE [2]",
-      "Description": "Determines the SE that sounds when the weak point is damaged. 2"
+      "Description": "Hit material that picks the sound effect when the character's weak point takes damage. Second set."
     },
     {
       "Field": "materialSfx_Weak",
       "Name": "Weak Point - Material SFX [2]",
-      "Description": "Determines the SFX that occurs when the weak point is damaged. 2"
+      "Description": "Hit material that picks the particle effect when the character's weak point takes damage. Second set."
     },
     {
       "Field": "subMaterial_weak",
       "Name": "Damaged - Material SE [2]",
-      "Description": "Determine the SE that sounds when damaged. 2. It is OK to set it by appearance."
+      "Description": "Hit material that picks the sound effect when the character takes damage. Second set; can be chosen by the character's look."
     },
     {
       "Field": "subMaterialSfx_weak",
       "Name": "Damaged - Material SFX [2]",
-      "Description": "Determine the SFX that occurs when you take damage. 2. It is OK to set it by appearance."
+      "Description": "Hit material that picks the particle effect when the character takes damage. Second set; can be chosen by the character's look."
     },
     {
       "Field": "spEffectId8",
       "Name": "SpEffect ID 8",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId9",
       "Name": "SpEffect ID 9",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId10",
       "Name": "SpEffect ID 10",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId11",
       "Name": "SpEffect ID 11",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId12",
       "Name": "SpEffect ID 12",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId13",
       "Name": "SpEffect ID 13",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId14",
       "Name": "SpEffect ID 14",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId15",
       "Name": "SpEffect ID 15",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "autoFootEffectDecalBaseId1",
@@ -1062,42 +1062,42 @@
     {
       "Field": "regainRate_PhysNeutral",
       "Name": "Absorption: Standard",
-      "Description": ""
+      "Description": "Multiplier on Standard (physical, no type) damage the character takes. Above 1: takes more damage; below 1: less."
     },
     {
       "Field": "regainRate_PhysSlash",
       "Name": "Absorption: Slash",
-      "Description": ""
+      "Description": "Multiplier on Slash damage the character takes. Above 1: takes more damage; below 1: less."
     },
     {
       "Field": "regainRate_PhysBlow",
       "Name": "Absorption: Strike",
-      "Description": ""
+      "Description": "Multiplier on Strike damage the character takes. Above 1: takes more damage; below 1: less."
     },
     {
       "Field": "regainRate_PhysThrust",
       "Name": "Absorption: Thrust",
-      "Description": ""
+      "Description": "Multiplier on Thrust damage the character takes. Above 1: takes more damage; below 1: less."
     },
     {
       "Field": "regainRate_Magic",
       "Name": "Absorption: Magic",
-      "Description": ""
+      "Description": "Multiplier on Magic damage the character takes. Above 1: takes more damage; below 1: less."
     },
     {
       "Field": "regainRate_Fire",
       "Name": "Absorption: Fire",
-      "Description": ""
+      "Description": "Multiplier on Fire damage the character takes. Above 1: takes more damage; below 1: less."
     },
     {
       "Field": "regainRate_Thunder",
       "Name": "Absorption: Lightning",
-      "Description": ""
+      "Description": "Multiplier on Lightning damage the character takes. Above 1: takes more damage; below 1: less."
     },
     {
       "Field": "regainRate_Dark",
       "Name": "Absorption: Dark",
-      "Description": ""
+      "Description": "Multiplier on Dark damage the character takes. Above 1: takes more damage; below 1: less."
     },
     {
       "Field": "darkGuardCutRate",
@@ -1127,12 +1127,12 @@
     {
       "Field": "paintRenderTargetSize",
       "Name": "Paint Target Render Size",
-      "Description": ""
+      "Description": "Size in pixels of the render target used to paint effects (blood, dirt) on the character."
     },
     {
       "Field": "CultSettingId",
       "Name": "Cult Setting ID",
-      "Description": ""
+      "Description": "CultSettingParam row used by this character."
     },
     {
       "Field": "PhantomParamId",
@@ -1142,7 +1142,7 @@
     {
       "Field": "MultiPlayCorrectionId",
       "Name": "Multiplayer Correction Param ID",
-      "Description": "Multiplayer correction parameter ID"
+      "Description": "MultiPlayCorrectionParam row that scales the character in multiplayer. -1: none."
     },
     {
       "Field": "maxAnklePitchAngle",
@@ -1162,7 +1162,7 @@
     {
       "Field": "subTeamType",
       "Name": "Giant Seed Team Type",
-      "Description": ""
+      "Description": "Team type the character switches to while the 'Enemies attack Invaders' effect (Seed of a Giant Tree) is active, so it turns on invaders."
     },
     {
       "Field": "lockCamParamId",
@@ -1172,82 +1172,82 @@
     {
       "Field": "spEffectId16",
       "Name": "SpEffect ID 16",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId17",
       "Name": "SpEffect ID 17",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId18",
       "Name": "SpEffect ID 18",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId19",
       "Name": "SpEffect ID 19",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId20",
       "Name": "SpEffect ID 20",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId21",
       "Name": "SpEffect ID 21",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId22",
       "Name": "SpEffect ID 22",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId23",
       "Name": "SpEffect ID 23",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId24",
       "Name": "SpEffect ID 24",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId25",
       "Name": "SpEffect ID 25",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId26",
       "Name": "SpEffect ID 26",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId27",
       "Name": "SpEffect ID 27",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId28",
       "Name": "SpEffect ID 28",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId29",
       "Name": "SpEffect ID 29",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId30",
       "Name": "SpEffect ID 30",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "spEffectId31",
       "Name": "SpEffect ID 31",
-      "Description": ""
+      "Description": "Resident SpEffect applied to the character when it spawns. -1: none."
     },
     {
       "Field": "disableLockOnAng",

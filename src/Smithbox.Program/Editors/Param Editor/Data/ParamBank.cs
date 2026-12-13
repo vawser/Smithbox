@@ -1525,7 +1525,106 @@ public class ParamBank : IDisposable
             }
         }
 
+        LoadDrawParams_DS3();
+
         return successfulLoad;
+    }
+
+    /// <summary>
+    /// Draw params: param/drawparam/aXX_drawparam.parambnd.dcx (and default_drawparam), BND4 binders of light, fog,
+    /// shadow, LOD and other bank params (mXX_LightBank...). Optional: a missing or unreadable binder doesn't fail the
+    /// load. The folder also holds gparam binders (.gparambnd.dcx), which are not params.
+    /// </summary>
+    private void LoadDrawParams_DS3()
+    {
+        foreach (var f in TargetFS.FsRoot.GetDirectory("param")?.GetDirectory("drawparam")?.EnumerateFileNames() ?? [])
+        {
+            if (!f.EndsWith(".parambnd.dcx", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            var paramPath = $"param/drawparam/{f}";
+
+            try
+            {
+                var data = TargetFS.GetFile(paramPath).GetData();
+                using var bnd = BND4.Read(data);
+                LoadParamFromBinder(bnd, ref _params, out _);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_DrawParam", paramPath, Name), e);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Writes each draw param binder that holds a modified param (or, with unmodified saves allowed, a param that
+    /// differs from vanilla). A param loaded under a tentative ParamType (default_LodBank, see Param Type Info) is
+    /// written with its original ParamType.
+    /// </summary>
+    private void SaveDrawParams_DS3(VirtualFileSystem fs, VirtualFileSystem toFs)
+    {
+        var drawParamDir = Path.Join("param", "drawparam");
+
+        if (!fs.DirectoryExists(drawParamDir))
+        {
+            return;
+        }
+
+        static string ParamNameOf(BinderFile f) => Path.GetFileNameWithoutExtension(f.Name.Replace('\\', Path.DirectorySeparatorChar));
+
+        foreach (var bndPath in fs.GetFileNamesWithExtensions(drawParamDir, ".parambnd.dcx"))
+        {
+            BND4 drawParamBnd;
+
+            try
+            {
+                drawParamBnd = BND4.Read(fs.GetFile(bndPath).GetData());
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this,
+                    LOC.Get("PARAM_Data_Failed_to_Load_DrawParam", bndPath, Name), e);
+                continue;
+            }
+
+            using (drawParamBnd)
+            {
+                var names = drawParamBnd.Files.Select(ParamNameOf).ToList();
+                var isDirty = names.Any(IsParamDirty);
+                var isTouched = CFG.Current.ParamEditor.ParamEditor_Allow_Unmodified_Save &&
+                    names.Any(n => VanillaDiffCache?.GetValueOrDefault(n, null) is { } diff && diff.Any());
+
+                if (!isDirty && !isTouched)
+                {
+                    continue;
+                }
+
+                foreach (BinderFile p in drawParamBnd.Files)
+                {
+                    if (!Params.TryGetValue(ParamNameOf(p), out Param paramFile))
+                    {
+                        continue;
+                    }
+
+                    if (_usedTentativeParamTypes.TryGetValue(ParamNameOf(p), out var oldParamType))
+                    {
+                        var prevParamType = paramFile.ParamType;
+                        paramFile.ParamType = oldParamType ?? "";
+                        p.Bytes = paramFile.Write();
+                        paramFile.ParamType = prevParamType;
+                        continue;
+                    }
+
+                    p.Bytes = paramFile.Write();
+                }
+
+                WriteParamFile(fs, toFs, Path.Join(drawParamDir, Path.GetFileName(bndPath)), drawParamBnd);
+            }
+        }
     }
 
     private bool SaveParameters_DS3()
@@ -1601,6 +1700,7 @@ public class ParamBank : IDisposable
             }
         }
 
+        SaveDrawParams_DS3(fs, toFs);
 
         return successfulSave;
     }

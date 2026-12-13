@@ -1,0 +1,1313 @@
+{
+  "Param": "EQUIP_PARAM_PROTECTOR_ST",
+  "Type": "EQUIP_PARAM_PROTECTOR_ST",
+  "Name": "EQUIP_PARAM_PROTECTOR_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "sortId",
+      "Name": "ソートID",
+      "Description": "ソートID(プログラム内で強化レベルを加味しているので s32 では７桁が限界)"
+    },
+    {
+      "Field": "wanderingEquipId",
+      "Name": "徘徊装備ID",
+      "Description": "徘徊ゴースト用の差し替え装備ID."
+    },
+    {
+      "Field": "vagrantItemLotId",
+      "Name": "ベイグラント時アイテム抽選ID",
+      "Description": "-1：ベイグラントなし 0：抽選なし 1～：抽選あり"
+    },
+    {
+      "Field": "vagrantBonuseneDropItemLotId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "vagrantItemEneDropItemLotId",
+      "Name": "ベイグラントアイテム敵ドロップアイテム抽選ID",
+      "Description": "-1：ドロップなし 0：抽選なし 1～：抽選あり"
+    },
+    {
+      "Field": "fixPrice",
+      "Name": "修理価格",
+      "Description": "修理基本価格"
+    },
+    {
+      "Field": "basicPrice",
+      "Name": "基本価格",
+      "Description": "基本価格"
+    },
+    {
+      "Field": "sellValue",
+      "Name": "売却価格",
+      "Description": "販売価格"
+    },
+    {
+      "Field": "weight",
+      "Name": "重量[kg]",
+      "Description": "重量[kg]."
+    },
+    {
+      "Field": "residentSpEffectId",
+      "Name": "常駐特殊効果ID1",
+      "Description": "常駐特殊効果ID1"
+    },
+    {
+      "Field": "residentSpEffectId2",
+      "Name": "常駐特殊効果ID2",
+      "Description": "常駐特殊効果ID2"
+    },
+    {
+      "Field": "residentSpEffectId3",
+      "Name": "常駐特殊効果ID3",
+      "Description": "常駐特殊効果ID3"
+    },
+    {
+      "Field": "materialSetId",
+      "Name": "素材ID",
+      "Description": "武器強化に必要な素材パラメータID"
+    },
+    {
+      "Field": "partsDamageRate",
+      "Name": "部位ダメージ率",
+      "Description": "部位ダメージ率"
+    },
+    {
+      "Field": "correctSARecover",
+      "Name": "SA回復時間補正値",
+      "Description": "スーパーアーマー回復時間の補正値"
+    },
+    {
+      "Field": "originEquipPro1",
+      "Name": "派生元 強化+1",
+      "Description": "この防具の強化元防具ID1"
+    },
+    {
+      "Field": "originEquipPro2",
+      "Name": "派生元 強化+2",
+      "Description": "この防具の強化元防具ID2"
+    },
+    {
+      "Field": "originEquipPro3",
+      "Name": "派生元 強化+3",
+      "Description": "この防具の強化元防具ID3"
+    },
+    {
+      "Field": "originEquipPro4",
+      "Name": "派生元 強化+4",
+      "Description": "この防具の強化元防具ID4"
+    },
+    {
+      "Field": "originEquipPro5",
+      "Name": "派生元 強化+5",
+      "Description": "この防具の強化元防具ID5"
+    },
+    {
+      "Field": "originEquipPro6",
+      "Name": "派生元 強化+6",
+      "Description": "この防具の強化元防具ID6"
+    },
+    {
+      "Field": "originEquipPro7",
+      "Name": "派生元 強化+7",
+      "Description": "この防具の強化元防具ID7"
+    },
+    {
+      "Field": "originEquipPro8",
+      "Name": "派生元 強化+8",
+      "Description": "この防具の強化元防具ID8"
+    },
+    {
+      "Field": "originEquipPro9",
+      "Name": "派生元 強化+9",
+      "Description": "この防具の強化元防具ID9"
+    },
+    {
+      "Field": "originEquipPro10",
+      "Name": "派生元 強化+10",
+      "Description": "この防具の強化元防具ID10"
+    },
+    {
+      "Field": "originEquipPro11",
+      "Name": "派生元 強化+11",
+      "Description": "この防具の強化元防具ID11"
+    },
+    {
+      "Field": "originEquipPro12",
+      "Name": "派生元 強化+12",
+      "Description": "この防具の強化元防具ID12"
+    },
+    {
+      "Field": "originEquipPro13",
+      "Name": "派生元 強化+13",
+      "Description": "この防具の強化元防具ID13"
+    },
+    {
+      "Field": "originEquipPro14",
+      "Name": "派生元 強化+14",
+      "Description": "この防具の強化元防具ID14"
+    },
+    {
+      "Field": "originEquipPro15",
+      "Name": "派生元 強化+15",
+      "Description": "この防具の強化元防具ID15"
+    },
+    {
+      "Field": "originEquipPro16",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "faceScaleM_ScaleX",
+      "Name": "男横顔拡大スケール",
+      "Description": ""
+    },
+    {
+      "Field": "faceScaleM_ScaleZ",
+      "Name": "男前顔拡大スケール",
+      "Description": ""
+    },
+    {
+      "Field": "faceScaleM_MaxX",
+      "Name": "男横顔拡大最大倍率",
+      "Description": ""
+    },
+    {
+      "Field": "faceScaleM_MaxZ",
+      "Name": "男前顔拡大最大倍率",
+      "Description": ""
+    },
+    {
+      "Field": "faceScaleF_ScaleX",
+      "Name": "女横顔拡大スケール",
+      "Description": ""
+    },
+    {
+      "Field": "faceScaleF_ScaleZ",
+      "Name": "女前顔拡大スケール",
+      "Description": ""
+    },
+    {
+      "Field": "faceScaleF_MaxX",
+      "Name": "女横顔拡大最大倍率",
+      "Description": ""
+    },
+    {
+      "Field": "faceScaleF_MaxZ",
+      "Name": "女前顔拡大最大倍率",
+      "Description": ""
+    },
+    {
+      "Field": "qwcId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "equipModelId",
+      "Name": "装備モデル番号",
+      "Description": "装備モデルの番号."
+    },
+    {
+      "Field": "iconIdM",
+      "Name": "男用アイコンID",
+      "Description": "男用メニューアイコンID."
+    },
+    {
+      "Field": "iconIdF",
+      "Name": "女用アイコンID",
+      "Description": "女用メニューアイコンID."
+    },
+    {
+      "Field": "Knockback",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "KnockbackBounceRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "durability",
+      "Name": "耐久度",
+      "Description": "初期耐久度."
+    },
+    {
+      "Field": "durabilityMax",
+      "Name": "耐久度最大値",
+      "Description": "新品耐久度."
+    },
+    {
+      "Field": "saDurability",
+      "Name": "SA耐久値",
+      "Description": "スーパーアーマー耐久力"
+    },
+    {
+      "Field": "defFlickPower",
+      "Name": "はじき防御力",
+      "Description": "敵の攻撃のはじき返し判定に利用."
+    },
+    {
+      "Field": "defensePhys",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defenseMagic",
+      "Name": "魔法防御力",
+      "Description": "魔法攻撃のダメージ防御."
+    },
+    {
+      "Field": "defenseFire",
+      "Name": "炎防御力",
+      "Description": "炎攻撃のダメージ防御."
+    },
+    {
+      "Field": "defenseThunder",
+      "Name": "電撃防御力",
+      "Description": "電撃攻撃のダメージ防御."
+    },
+    {
+      "Field": "defenseSlash",
+      "Name": "斬撃防御力",
+      "Description": "攻撃タイプを見て、斬撃属性のときは、防御力を減少させる"
+    },
+    {
+      "Field": "defenseBlow",
+      "Name": "打撃防御力",
+      "Description": "攻撃属性を見て、打撃属性のときは、防御力を減少させる."
+    },
+    {
+      "Field": "defenseThrust",
+      "Name": "刺突防御力",
+      "Description": "攻撃属性を見て、刺突属性のときは、防御力を減少させる."
+    },
+    {
+      "Field": "resistPoison",
+      "Name": "毒耐性",
+      "Description": "毒状態異常へのかかりにくさ"
+    },
+    {
+      "Field": "resistToxic",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "resistBlood",
+      "Name": "出血耐性",
+      "Description": "出血状態異常へのかかりにくさ"
+    },
+    {
+      "Field": "resistCurse",
+      "Name": "呪耐性",
+      "Description": "呪い状態異常へのかかりにくさ"
+    },
+    {
+      "Field": "reinforceTypeId",
+      "Name": "強化タイプID",
+      "Description": "強化タイプID"
+    },
+    {
+      "Field": "compTrophySedId",
+      "Name": "コンプトロフィーSEQ番号",
+      "Description": "トロフィーシステムに関係あるか？"
+    },
+    {
+      "Field": "shopLv",
+      "Name": "ショップレベル",
+      "Description": "お店で販売できるレベル"
+    },
+    {
+      "Field": "knockbackParamId",
+      "Name": "ノックバックパラメータID",
+      "Description": "ノックバックで使用するパラメータのID"
+    },
+    {
+      "Field": "FlickDamageCutRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "equipModelCategory",
+      "Name": "装備モデル種別",
+      "Description": "装備モデルの種別."
+    },
+    {
+      "Field": "equipModelGender",
+      "Name": "装備モデル性別",
+      "Description": "装備モデルの性別."
+    },
+    {
+      "Field": "protectorCategory",
+      "Name": "防具カテゴリ",
+      "Description": "防具のカテゴリ."
+    },
+    {
+      "Field": "defenseMaterial",
+      "Name": "防御材質【SE】",
+      "Description": "移動/防御時のSE用."
+    },
+    {
+      "Field": "defenseMaterialSfx",
+      "Name": "防御材質【SFX】",
+      "Description": "移動/防御時のSFX用."
+    },
+    {
+      "Field": "partsDmgType",
+      "Name": "部位ダメージ適用攻撃",
+      "Description": "部位ダメージ判定を行う攻撃タイプを設定"
+    },
+    {
+      "Field": "defenseMaterial_Weak",
+      "Name": "弱点防御材質【SE】",
+      "Description": "弱点部位ダメージ時のSE用"
+    },
+    {
+      "Field": "defenseMaterialSfx_Weak",
+      "Name": "弱点防御材質【SFX】",
+      "Description": "弱点部位ダメージ時のSFX用"
+    },
+    {
+      "Field": "isDeposit",
+      "Name": "預けれるか",
+      "Description": "倉庫に預けれるか"
+    },
+    {
+      "Field": "headEquip",
+      "Name": "頭装備",
+      "Description": "頭装備か."
+    },
+    {
+      "Field": "bodyEquip",
+      "Name": "胴装備",
+      "Description": "胴装備か."
+    },
+    {
+      "Field": "armEquip",
+      "Name": "腕装備",
+      "Description": "腕装備か."
+    },
+    {
+      "Field": "legEquip",
+      "Name": "脚装備",
+      "Description": "脚装備か."
+    },
+    {
+      "Field": "useFaceScale",
+      "Name": "顔スケールを使用するか",
+      "Description": "顔スケールを使用するか"
+    },
+    {
+      "Field": "InvisibleFlag00",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag01",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag02",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag03",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag04",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag05",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag06",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag07",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag08",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag09",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag10",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag11",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag12",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag13",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag14",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag15",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag16",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag17",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag18",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag19",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag20",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag21",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag22",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag23",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag24",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag25",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag26",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag27",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag28",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag29",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag30",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag31",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag32",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag33",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag34",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag35",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag36",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag37",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag38",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag39",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag40",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag41",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag42",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag43",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag44",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag45",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag46",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "InvisibleFlag47",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "disableMultiDropShare",
+      "Name": "マルチドロップ共有禁止か",
+      "Description": "マルチドロップ共有禁止か"
+    },
+    {
+      "Field": "simpleModelForDlc1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "isDiscard",
+      "Name": "捨てれるか",
+      "Description": ""
+    },
+    {
+      "Field": "isDrop",
+      "Name": "その場に置けるか",
+      "Description": ""
+    },
+    {
+      "Field": "showLogCondType",
+      "Name": "取得ログ表示条件",
+      "Description": "アイテム取得時にアイテム取得ログに表示するか（未入力: ○）"
+    },
+    {
+      "Field": "showDialogCondType",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Unk2",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Unk3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Unk4",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Unk5",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "PhysDamageCutRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "SlashDamageCutRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "StrikeDamageCutRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ThrustDamageCutRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "MagicDamageCutRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "FireDamageCutRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ThunderDamageCutRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defenseMaterialSfx1",
+      "Name": "防御材質1【SFX】",
+      "Description": "移動/防御時のSFX用.1"
+    },
+    {
+      "Field": "defenseMaterialSfx_Weak1",
+      "Name": "弱点防御材質1【SFX】",
+      "Description": "弱点部位ダメージ時のSFX用1"
+    },
+    {
+      "Field": "defenseMaterial1",
+      "Name": "防御材質1【SE】",
+      "Description": "移動/防御時のSE用.1"
+    },
+    {
+      "Field": "defenseMaterial_Weak1",
+      "Name": "弱点防御材質1【SE】",
+      "Description": "弱点部位ダメージ時のSE用1"
+    },
+    {
+      "Field": "defenseMaterialSfx2",
+      "Name": "防御材質2【SFX】",
+      "Description": "移動/防御時のSFX用.2"
+    },
+    {
+      "Field": "defenseMaterialSfx_Weak2",
+      "Name": "弱点防御材質2【SFX】",
+      "Description": "弱点部位ダメージ時のSFX用2"
+    },
+    {
+      "Field": "footMaterialSe",
+      "Name": "足装備材質【SE】",
+      "Description": "足装備SE用材質。足装備のみ参照される。(【GR】SEQ10061) 「139:なし」の場合は防御材質1【SE】が参照される"
+    },
+    {
+      "Field": "defenseMaterial_Weak2",
+      "Name": "弱点防御材質2【SE】",
+      "Description": "弱点部位ダメージ時のSE用2"
+    },
+    {
+      "Field": "autoFootEffectDecalBaseId1",
+      "Name": "フットデカール識別子1",
+      "Description": "自動フットエフェクトのデカールID。床材質も考慮される。防具カテゴリ」が「脚」のときのみ利用される。"
+    },
+    {
+      "Field": "toughnessDamageCutRate",
+      "Name": "強靭度 被ダメージ倍率",
+      "Description": "強靭度版カット率"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "DarkDamageCutRate",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "defenseDark",
+      "Name": "闇防御力",
+      "Description": "闇攻撃のダメージ防御."
+    },
+    {
+      "Field": "Unk6",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Unk7",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Unk8",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "postureControlId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "saleValue",
+      "Name": "販売価格",
+      "Description": "販売価格"
+    },
+    {
+      "Field": "resistFrost",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask00",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask01",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask02",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask03",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask04",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask05",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask06",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask07",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask08",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask09",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask10",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask11",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask12",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask13",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask14",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask15",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask16",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask17",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask18",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask19",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask20",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask21",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask22",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask23",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask24",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask25",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask26",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask27",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask28",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask29",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask30",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask31",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask32",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask33",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask34",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask35",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask36",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask37",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask38",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask39",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask40",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask41",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask42",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask43",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask44",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask45",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask46",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask47",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask48",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask49",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask50",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask51",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask52",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask53",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask54",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask55",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask56",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask57",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask58",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask59",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask60",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask61",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask62",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask63",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask64",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask65",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask66",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask67",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask68",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask69",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask70",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask71",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask72",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask73",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask74",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask75",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask76",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask77",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask78",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask79",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask80",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask81",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask82",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask83",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask84",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask85",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask86",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask87",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask88",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask89",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask90",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask91",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask92",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask93",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask94",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask95",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask96",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "Mask97",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

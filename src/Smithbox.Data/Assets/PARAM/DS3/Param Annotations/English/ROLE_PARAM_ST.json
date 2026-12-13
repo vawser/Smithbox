@@ -7,7 +7,7 @@
     {
       "Field": "TeamType",
       "Name": "Team Type",
-      "Description": ""
+      "Description": "Team of characters with this role, which decides who is friend or foe."
     },
     {
       "Field": "pad1",
@@ -17,57 +17,57 @@
     {
       "Field": "PhantomParamId0",
       "Name": "Phantom ID - Level 0",
-      "Description": ""
+      "Description": "PhantomParam row giving characters with this role their phantom look at covenant rank 0. -1: no phantom look."
     },
     {
       "Field": "SpEffectId0",
       "Name": "SpEffect ID 0",
-      "Description": ""
+      "Description": "SpEffect applied to the character while it has this role, together with the other role SpEffects. -1: none."
     },
     {
       "Field": "SpEffectId1",
       "Name": "SpEffect ID 1",
-      "Description": ""
+      "Description": "SpEffect applied to the character while it has this role, together with the other role SpEffects. -1: none."
     },
     {
       "Field": "SpEffectId2",
       "Name": "SpEffect ID 2",
-      "Description": ""
+      "Description": "SpEffect applied to the character while it has this role, together with the other role SpEffects. -1: none."
     },
     {
       "Field": "SpEffectId3",
       "Name": "SpEffect ID 3",
-      "Description": ""
+      "Description": "SpEffect applied to the character while it has this role, together with the other role SpEffects. -1: none."
     },
     {
       "Field": "SpEffectId4",
       "Name": "SpEffect ID 4",
-      "Description": ""
+      "Description": "SpEffect applied to the character while it has this role, together with the other role SpEffects. -1: none."
     },
     {
       "Field": "SpEffectId5",
       "Name": "SpEffect ID 5",
-      "Description": ""
+      "Description": "SpEffect applied to the character while it has this role, together with the other role SpEffects. -1: none."
     },
     {
       "Field": "SpEffectId6",
       "Name": "SpEffect ID 6",
-      "Description": ""
+      "Description": "SpEffect applied to the character while it has this role, together with the other role SpEffects. -1: none."
     },
     {
       "Field": "SpEffectId7",
       "Name": "SpEffect ID 7",
-      "Description": ""
+      "Description": "SpEffect applied to the character while it has this role, together with the other role SpEffects. -1: none."
     },
     {
       "Field": "SpEffectId8",
       "Name": "SpEffect ID 8",
-      "Description": ""
+      "Description": "SpEffect applied to the character while it has this role, together with the other role SpEffects. -1: none."
     },
     {
       "Field": "SpEffectId9",
       "Name": "SpEffect ID 9",
-      "Description": ""
+      "Description": "SpEffect applied to the character while it has this role, together with the other role SpEffects. -1: none."
     },
     {
       "Field": "sosSignSfxId",
@@ -112,42 +112,42 @@
     {
       "Field": "subTeamType",
       "Name": "Giant Seed Team Type",
-      "Description": ""
+      "Description": "Team type a character with this role (for example a phantom) switches to while the 'Enemies attack Invaders' effect (Seed of a Giant Tree) is active. Used when the character has no NpcParam row."
     },
     {
       "Field": "PhantomParamId1",
       "Name": "Phantom ID - Level 1",
-      "Description": ""
+      "Description": "PhantomParam row giving characters with this role their phantom look at covenant rank 1. -1: no phantom look."
     },
     {
       "Field": "PhantomParamId2",
       "Name": "Phantom ID - Level 2",
-      "Description": ""
+      "Description": "PhantomParam row giving characters with this role their phantom look at covenant rank 2. -1: no phantom look."
     },
     {
       "Field": "PhantomParamId3",
       "Name": "Phantom ID - Level 3",
-      "Description": ""
+      "Description": "PhantomParam row giving characters with this role their phantom look at covenant rank 3. -1: no phantom look."
     },
     {
       "Field": "spEffect10",
       "Name": "SpEffect ID - Level 0",
-      "Description": ""
+      "Description": "Extra SpEffect applied to the character in this role at covenant rank 0. -1: none."
     },
     {
       "Field": "spEffect11",
       "Name": "SpEffect ID - Level 1",
-      "Description": ""
+      "Description": "Extra SpEffect applied to the character in this role at covenant rank 1. -1: none."
     },
     {
       "Field": "spEffect12",
       "Name": "SpEffect ID - Level 2",
-      "Description": ""
+      "Description": "Extra SpEffect applied to the character in this role at covenant rank 2. -1: none."
     },
     {
       "Field": "spEffect13",
       "Name": "SpEffect ID - Level 3",
-      "Description": ""
+      "Description": "Extra SpEffect applied to the character in this role at covenant rank 3. -1: none."
     },
     {
       "Field": "signPhantomId",

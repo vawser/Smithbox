@@ -7,22 +7,70 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="u8 host" />
-    <Field Def="u8 WhiteGhost_None = 1" />
-    <Field Def="u8 WhiteGhost_Umbasa = 1" />
-    <Field Def="u8 WhiteGhost_Berserker = 1" />
-    <Field Def="u8 BlackGhost_None_Sign = 1" />
-    <Field Def="u8 BlackGhost_Umbasa_Sign = 1" />
-    <Field Def="u8 BlackGhost_Berserker_Sign = 1" />
-    <Field Def="u8 BlackGhost_None_Invade = 1" />
-    <Field Def="u8 BlackGhost_Umbasa_Invade = 1" />
-    <Field Def="u8 BlackGhost_Berserker_Invade = 1" />
-    <Field Def="u8 RedHunter1" />
-    <Field Def="u8 RedHunter2" />
-    <Field Def="u8 GuardianOfForest = 1" />
-    <Field Def="u8 GuardianOfAnor = 1" />
-    <Field Def="u8 BattleRoyal" />
-    <Field Def="u8 YellowMonk" />
+    <Field Def="u8 host">
+      <DisplayName>ホスト</DisplayName>
+      <Description>ホストのエスト回復数</Description>
+    </Field>
+    <Field Def="u8 WhiteGhost_None = 1">
+      <DisplayName>白霊</DisplayName>
+      <Description>協力サインの白霊のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 WhiteGhost_Umbasa = 1">
+      <DisplayName>金霊（太陽）</DisplayName>
+      <Description>協力サインの金霊のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 WhiteGhost_Berserker = 1">
+      <DisplayName>白バーサーカー</DisplayName>
+      <Description>協力サインの白バーサーカーのエスト回復数</Description>
+    </Field>
+    <Field Def="u8 BlackGhost_None_Sign = 1">
+      <DisplayName>闇霊(ロザリア赤霊)（サイン）</DisplayName>
+      <Description>敵対サインの闇霊(ロザリア赤霊)のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 BlackGhost_Umbasa_Sign = 1">
+      <DisplayName>赤金霊（サイン）</DisplayName>
+      <Description>敵対サインの赤金霊のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 BlackGhost_Berserker_Sign = 1">
+      <DisplayName>赤バーサーカー（サイン）</DisplayName>
+      <Description>敵対サインの赤バーサーカーのエスト回復数</Description>
+    </Field>
+    <Field Def="u8 BlackGhost_None_Invade = 1">
+      <DisplayName>闇霊(ロザリア赤霊)（乱入）</DisplayName>
+      <Description>侵入オーブの闇霊(ロザリア赤霊)のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 BlackGhost_Umbasa_Invade = 1">
+      <DisplayName>赤金霊（乱入）</DisplayName>
+      <Description>侵入オーブの赤金霊のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 BlackGhost_Berserker_Invade = 1">
+      <DisplayName>赤バーサーカー（乱入）</DisplayName>
+      <Description>侵入オーブの赤バーサーカーのエスト回復数</Description>
+    </Field>
+    <Field Def="u8 RedHunter1">
+      <DisplayName>赤狩り霊１</DisplayName>
+      <Description>赤狩り霊１のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 RedHunter2">
+      <DisplayName>赤狩り霊２</DisplayName>
+      <Description>赤狩り霊２のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 GuardianOfForest = 1">
+      <DisplayName>マップ守護霊(森)</DisplayName>
+      <Description>マップ守護霊（森）のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 GuardianOfAnor = 1">
+      <DisplayName>マップ守護霊(アノール)</DisplayName>
+      <Description>マップ守護霊(アノール)のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 BattleRoyal">
+      <DisplayName>闘技場</DisplayName>
+      <Description>闘技場のエスト回復数</Description>
+    </Field>
+    <Field Def="u8 YellowMonk">
+      <DisplayName>黄衣の翁</DisplayName>
+      <Description>黄衣の翁のエスト回復数</Description>
+    </Field>
     <Field Def="dummy8 pad4[4]" />
   </Fields>
 </PARAMDEF>

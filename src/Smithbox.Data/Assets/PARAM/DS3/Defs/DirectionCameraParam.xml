@@ -7,7 +7,12 @@
   <Unicode>True</Unicode>
   <Version>201</Version>
   <Fields>
-    <Field Def="u8 isUseOption:1" />
-    <Field Def="dummy8 pad1[15]" />
+    <Field Def="u8 isUseOption:1">
+      <DisplayName>オプションの影響を受けるか</DisplayName>
+      <Description>演出カメラON/OFFオプションの影響を受けるか？</Description>
+    </Field>
+    <Field Def="dummy8 pad1[15]">
+      <DisplayName>パッド</DisplayName>
+    </Field>
   </Fields>
 </PARAMDEF>

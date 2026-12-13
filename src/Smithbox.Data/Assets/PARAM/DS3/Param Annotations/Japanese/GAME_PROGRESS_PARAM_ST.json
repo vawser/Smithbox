@@ -1,0 +1,23 @@
+{
+  "Param": "GAME_PROGRESS_PARAM_ST",
+  "Type": "GAME_PROGRESS_PARAM_ST",
+  "Name": "GAME_PROGRESS_PARAM_ST",
+  "Description": "",
+  "Fields": [
+    {
+      "Field": "EventFlagId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "ProgressId",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": ""
+    }
+  ]
+}

@@ -139,10 +139,13 @@
         }
       ],
       "Fields": [
-        "spellchange1",
-        "spellchange2",
+        "replaceCategory",
+        "useLimitCategory",
         "isEnchant",
-        "isShieldEnchant"
+        "isShieldEnchant",
+        "castResonanceMagic",
+        "isValidTough_ProtSADmg",
+        "isWarpMagic"
       ]
     },
     {
@@ -187,6 +190,7 @@
         }
       ],
       "Fields": [
+        "vowType0",
         "vowType1",
         "vowType2",
         "vowType3",

@@ -32,12 +32,12 @@
     {
       "Field": "refIdFpCost1",
       "Name": "FP Consumption [1]",
-      "Description": ""
+      "Description": "FP consumed by the cast that uses Reference ID [1]."
     },
     {
       "Field": "refIdSpCost1",
       "Name": "Stamina Consumption [1]",
-      "Description": ""
+      "Description": "Stamina consumed by the cast that uses Reference ID [1]."
     },
     {
       "Field": "iconId",
@@ -47,7 +47,7 @@
     {
       "Field": "behaviorId",
       "Name": "Behavior ID",
-      "Description": "Set the action ID"
+      "Description": "Behaviour ID the spell uses."
     },
     {
       "Field": "mtrlItemId",
@@ -77,7 +77,7 @@
     {
       "Field": "sfxVariationId",
       "Name": "SFX Variation ID",
-      "Description": ""
+      "Description": "Particle variation. Combined with the particle ID in the TAE event to pick the particle effect played."
     },
     {
       "Field": "slotLength",
@@ -140,58 +140,68 @@
       "Description": "Prevents casting when State Info is active. Set replaceMagicId to 1 to make icon grey out."
     },
     {
-      "Field": "unknown1",
-      "Name": "Unknown",
-      "Description": ""
+      "Field": "replaceCategory",
+      "Name": "Replace Category",
+      "Description": "Extra condition under which the spell's reference IDs are swapped. 0: none; retail uses 6 on 18 spells."
     },
     {
-      "Field": "spellchange1",
-      "Name": "Affected by Spell Change Flag 1",
-      "Description": "Allows spell to use +6 ID version when using catalyst like Filianore's Chime.\nBoth flags must be True."
+      "Field": "useLimitCategory",
+      "Name": "Blocking SpEffect Category",
+      "Description": "SpEffect category that blocks casting the spell while it is active. 0: no limit; retail uses 2 on two spells."
     },
     {
-      "Field": "spellchange2",
-      "Name": "Affected by Spell Change Flag 2",
-      "Description": "Allows spell to use +6 ID version when using catalyst like Filianore's Chime.\nBoth flags must be True."
+      "Field": "vowType0",
+      "Name": "Covenant 0 Allowed",
+      "Description": "Covenant filter flag for covenant type 0. On in every retail row."
     },
     {
-      "Field": "unknown2",
-      "Name": "Unknown",
-      "Description": ""
+      "Field": "vowType1",
+      "Name": "Vow Type 1",
+      "Description": "Blade of the Darkmoon"
     },
     {
-      "Field": "unknown3",
-      "Name": "Unknown",
-      "Description": ""
+      "Field": "vowType2",
+      "Name": "Vow Type 2",
+      "Description": "The spell can be cast by a character in covenant type 2 (Warriors of Sunlight)."
     },
     {
-      "Field": "unknown4",
-      "Name": "Unknown",
-      "Description": ""
+      "Field": "vowType3",
+      "Name": "Vow Type 3",
+      "Description": "The spell can be cast by a character in covenant type 3 (Mound-makers)."
     },
     {
-      "Field": "unknown5",
-      "Name": "Unknown",
-      "Description": ""
+      "Field": "vowType4",
+      "Name": "Vow Type 4",
+      "Description": "Spears of the Church"
     },
     {
-      "Field": "unknown6",
-      "Name": "Unknown",
-      "Description": ""
+      "Field": "vowType5",
+      "Name": "Vow Type 5",
+      "Description": "The spell can be cast by a character in covenant type 5 (Rosaria's Fingers)."
+    },
+    {
+      "Field": "vowType6",
+      "Name": "Vow Type 6",
+      "Description": "The spell can be cast by a character in covenant type 6 (Watchdogs of Farron)."
+    },
+    {
+      "Field": "vowType7",
+      "Name": "Vow Type 7",
+      "Description": "The spell can be cast by a character in covenant type 7 (Aldrich Faithful)."
     },
     {
       "Field": "enableMulti",
-      "Name": "Unknown",
-      "Description": ""
+      "Name": "Usable in Multiplayer",
+      "Description": "Likely: the spell can be cast during multiplayer."
     },
     {
       "Field": "enableMultOnly",
-      "Name": "Unknown",
-      "Description": ""
+      "Name": "Multiplayer Only",
+      "Description": "Likely: the spell can only be cast during multiplayer."
     },
     {
       "Field": "isEnchant",
-      "Name": "Unknown",
+      "Name": "Armament Buff Spell",
       "Description": "The spell can only be cast when the armament it buffs is buffable (Is Buffable in EquipParamWeapon)."
     },
     {
@@ -212,147 +222,122 @@
     {
       "Field": "enable_white",
       "Name": "Enable: White Phantom",
-      "Description": "Can white ghost characters be used?"
+      "Description": "White phantoms can cast this spell."
     },
     {
       "Field": "enable_black",
       "Name": "Enable: Black Phantom",
-      "Description": "Can black ghost characters be used?"
+      "Description": "Black phantoms can cast this spell."
     },
     {
       "Field": "disable_offline",
       "Name": "Disable Offline",
+      "Description": "Set to ON to block casting this spell while the game is offline."
+    },
+    {
+      "Field": "castResonanceMagic",
+      "Name": "Broadcast as Resonance Spell",
+      "Description": "Marks the spell as one whose cast is broadcast as a resonance spell. Off in every retail row."
+    },
+    {
+      "Field": "isValidTough_ProtSADmg",
+      "Name": "Toughness Check at Base Poise",
+      "Description": "Whether the toughness calculation is performed even if the armor poise is the initial value."
+    },
+    {
+      "Field": "isWarpMagic",
+      "Name": "Blocked by Warp Ban",
+      "Description": "The spell can't be cast while a SpEffect that bans warping is active. On for two retail spells (3521000, 7521000), which also have Multiplayer: Allowed off."
+    },
+    {
+      "Field": "pad_1",
+      "Name": "",
       "Description": ""
-    },
-    {
-      "Field": "vowType1",
-      "Name": "Vow Type 1",
-      "Description": "Blade of the Darkmoon"
-    },
-    {
-      "Field": "vowType2",
-      "Name": "Vow Type 2",
-      "Description": "Warrior of Sunlight"
-    },
-    {
-      "Field": "vowType3",
-      "Name": "Vow Type 3",
-      "Description": "Mound-makers"
-    },
-    {
-      "Field": "vowType4",
-      "Name": "Vow Type 4",
-      "Description": "Spears of the Church"
-    },
-    {
-      "Field": "vowType5",
-      "Name": "Vow Type 5",
-      "Description": "Rosaria's Fingers"
-    },
-    {
-      "Field": "vowType6",
-      "Name": "Vow Type 6",
-      "Description": "Watchdogs of Farron"
-    },
-    {
-      "Field": "vowType7",
-      "Name": "Vow Type 7",
-      "Description": "Aldrich Faithful"
     },
     {
       "Field": "VowType8",
-      "Name": "Enabled in Multiplayer",
-      "Description": ""
+      "Name": "Covenant 8 Allowed",
+      "Description": "The spell can be cast by a character in covenant type 8."
     },
     {
       "Field": "VowType9",
-      "Name": "Only Allowed in Multiplayer",
-      "Description": "Needs testing."
+      "Name": "Covenant 9 Allowed",
+      "Description": "The spell can be cast by a character in covenant type 9."
     },
     {
       "Field": "VowType10",
-      "Name": "Is Weapon Buff",
-      "Description": ""
+      "Name": "Covenant 10 Allowed",
+      "Description": "The spell can be cast by a character in covenant type 10."
     },
     {
       "Field": "VowType11",
-      "Name": "Is Shield Buff",
-      "Description": ""
+      "Name": "Covenant 11 Allowed",
+      "Description": "The spell can be cast by a character in covenant type 11."
     },
     {
       "Field": "VowType12",
-      "Name": "Usable by Human",
-      "Description": ""
+      "Name": "Covenant 12 Allowed",
+      "Description": "The spell can be cast by a character in covenant type 12."
     },
     {
       "Field": "VowType13",
-      "Name": "Usable by Hollow",
-      "Description": ""
+      "Name": "Covenant 13 Allowed",
+      "Description": "The spell can be cast by a character in covenant type 13."
     },
     {
       "Field": "VowType14",
-      "Name": "Usable by Phantom",
-      "Description": ""
+      "Name": "Covenant 14 Allowed",
+      "Description": "The spell can be cast by a character in covenant type 14."
     },
     {
       "Field": "VowType15",
-      "Name": "Usable by Dark Spirit",
-      "Description": ""
-    },
-    {
-      "Field": "Unk7",
-      "Name": "Unknown",
-      "Description": "Needs testing. 8 for Homeward.\nPossibily a combo of castResonanceMagic,isValidTough_ProtSADmg, and isWarpMagic."
-    },
-    {
-      "Field": "Unk8",
-      "Name": "Vow Type Extra",
-      "Description": "254 - Vow 8 (Way of Blue) Disabled\n253 - Vow 9 (Blue Sentinels) Disabled\n252 - Vow 8 and 9 Disabled\n251 and beyond - The other vows and permutations"
+      "Name": "Covenant 15 Allowed",
+      "Description": "The spell can be cast by a character in covenant type 15."
     },
     {
       "Field": "CastSfx1",
       "Name": "VFX ID - Cast",
-      "Description": ""
+      "Description": "Particle ID played for the cast."
     },
     {
       "Field": "CastSfx2",
       "Name": "VFX ID - Prepare Cast",
-      "Description": ""
+      "Description": "Particle ID played while preparing the cast."
     },
     {
       "Field": "CastSfx3",
       "Name": "VFX ID - Finish Cast",
-      "Description": ""
+      "Description": "Particle ID played when the cast finishes. -1: none."
     },
     {
       "Field": "toughnessCorrectRate",
       "Name": "Toughness Correction",
-      "Description": "Needs testing"
+      "Description": "Left at 0 on every retail spell."
     },
     {
       "Field": "ReplacementStatusType",
       "Name": "Replacement Status Type",
-      "Description": "Replacement status type"
+      "Description": "Stat checked for the stat-based replacement: 0 Strength, 1 Dexterity, 2 Faith, 3 Intelligence. Slots are checked from 4 down to 1: the first Replacement Threshold the caster's stat is above picks that slot's Replacement Magic ID; -1 there means no replacement."
     },
     {
       "Field": "ReplacementStatus1",
       "Name": "Replacement Threshold [1]",
-      "Description": "Replacement status value 1"
+      "Description": "The caster's Replacement Status Type stat must be above this (not equal) for Replacement Magic ID [1]. Checked from slot 4 down to 1, first match wins; -1 always matches."
     },
     {
       "Field": "ReplacementStatus2",
       "Name": "Replacement Threshold [2]",
-      "Description": "Replacement status value 2"
+      "Description": "The caster's Replacement Status Type stat must be above this (not equal) for Replacement Magic ID [2]. Checked from slot 4 down to 1, first match wins; -1 always matches."
     },
     {
       "Field": "ReplacementStatus3",
       "Name": "Replacement Threshold [3]",
-      "Description": "Replacement status value 3"
+      "Description": "The caster's Replacement Status Type stat must be above this (not equal) for Replacement Magic ID [3]. Checked from slot 4 down to 1, first match wins; -1 always matches."
     },
     {
       "Field": "ReplacementStatus4",
       "Name": "Replacement Threshold [4]",
-      "Description": "Replacement status value 4"
+      "Description": "The caster's Replacement Status Type stat must be above this (not equal) for Replacement Magic ID [4]. Checked from slot 4 down to 1, first match wins; -1 always matches."
     },
     {
       "Field": "refCategory2",
@@ -362,42 +347,42 @@
     {
       "Field": "refIdSpCost4",
       "Name": "Stamina Consumption [4]",
-      "Description": ""
+      "Description": "Stamina consumed by the cast that uses Reference ID [4]."
     },
     {
       "Field": "magicId0",
       "Name": "Replacement Magic ID [1]",
-      "Description": ""
+      "Description": "Spell cast instead when the caster's stat passes Replacement Threshold [1]. -1: no replacement."
     },
     {
       "Field": "magicId1",
       "Name": "Replacement Magic ID [2]",
-      "Description": ""
+      "Description": "Spell cast instead when the caster's stat passes Replacement Threshold [2]. -1: no replacement."
     },
     {
       "Field": "magicId2",
       "Name": "Replacement Magic ID [3]",
-      "Description": ""
+      "Description": "Spell cast instead when the caster's stat passes Replacement Threshold [3]. -1: no replacement."
     },
     {
       "Field": "magicId3",
       "Name": "Replacement Magic ID [4]",
-      "Description": ""
+      "Description": "Spell cast instead when the caster's stat passes Replacement Threshold [4]. -1: no replacement."
     },
     {
       "Field": "refIdFpCost2",
       "Name": "FP Consumption [2]",
-      "Description": ""
+      "Description": "FP consumed by the cast that uses Reference ID [2]."
     },
     {
       "Field": "refIdSpCost2",
       "Name": "Stamina Consumption [2]",
-      "Description": ""
+      "Description": "Stamina consumed by the cast that uses Reference ID [2]."
     },
     {
-      "Field": "Unk10",
-      "Name": "Create Limit Group ID",
-      "Description": "Needs testing"
+      "Field": "createLimitGroupId",
+      "Name": "Bullet Create Limit Group",
+      "Description": "Casting is blocked while the BulletCreateLimitParam group with this ID has reached its limit. 0: none (every retail spell)."
     },
     {
       "Field": "refCategory3",
@@ -407,17 +392,17 @@
     {
       "Field": "refIdFpCost4",
       "Name": "FP Consumption [4]",
-      "Description": ""
+      "Description": "FP consumed by the cast that uses Reference ID [4]."
     },
     {
       "Field": "refIdFpCost3",
       "Name": "FP Consumption [3]",
-      "Description": ""
+      "Description": "FP consumed by the cast that uses Reference ID [3]."
     },
     {
       "Field": "refIdSpCost3",
       "Name": "Stamina Consumption [3]",
-      "Description": ""
+      "Description": "Stamina consumed by the cast that uses Reference ID [3]."
     },
     {
       "Field": "refId1",

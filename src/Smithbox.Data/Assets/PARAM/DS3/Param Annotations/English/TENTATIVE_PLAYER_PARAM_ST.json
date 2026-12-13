@@ -31,7 +31,7 @@
     },
     {
       "Field": "GiantNutGetRand_MaxProbability",
-      "Name": "Seed of a Giant Tree Drop Maximum Chance When Invaded",
+      "Name": "Seed of a Giant Tree Max Drop Chance",
       "Description": "Maximum probability of obtaining a Seed of a Giant Tree after being invaded."
     },
     {
@@ -171,7 +171,7 @@
     },
     {
       "Field": "GiantNutClientEffectId",
-      "Name": "Seed of a Giant Tree Invader Special Effect ID",
+      "Name": "Seed of a Giant Tree Invader SpEffect ID",
       "Description": "Special effect ID applied to invading dark spirits when the Seed of a Giant Tree is active."
     },
     {

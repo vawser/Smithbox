@@ -22,7 +22,7 @@
     {
       "Field": "vram_map",
       "Name": "VRAM: map",
-      "Description": "VRAM: Map (in MB)"
+      "Description": "Budget monitor limit for map VRAM use. In MB."
     },
     {
       "Field": "vram_chr",
