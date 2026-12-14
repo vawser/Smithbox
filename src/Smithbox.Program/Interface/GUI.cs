@@ -901,7 +901,8 @@ public static class GUI
     }
     public static ImGuiWindowFlags GetInnerWindowFlags()
     {
-        var flags = ImGuiWindowFlags.None | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse;
+        var flags = ImGuiWindowFlags.None | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse
+            | EditorHost.AppearingFlags;
 
         if (!CFG.Current.Interface.Interface_Allow_Window_Movement)
         {
@@ -923,7 +924,7 @@ public static class GUI
     }
     public static ImGuiWindowFlags GetDisplayViewWindowFlags()
     {
-        var flags = ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.NoNav;
+        var flags = ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.NoNav | EditorHost.AppearingFlags;
 
         if (!CFG.Current.Interface.Interface_Allow_Window_Movement)
         {

@@ -42,8 +42,41 @@ public static class EditorHost
         ImGui.SetNextWindowSize(Vector2.Max(viewport.WorkSize - new Vector2(railWidth, 0), Vector2.One));
         ImGui.SetNextWindowViewport(viewport.ID);
 
-        return ImGui.Begin(name, flags | HostFlags);
+        var shown = ImGui.Begin(name, flags | HostFlags);
+
+        if (shown)
+        {
+            var frame = ImGui.GetFrameCount();
+
+            if (_lastShownFrame != frame - 1 || _lastShownName != name)
+                _reappearFrame = frame;
+
+            _lastShownFrame = frame;
+            _lastShownName = name;
+        }
+
+        return shown;
     }
+
+    // The editor shown last, and the frame it was shown on
+    private static string _lastShownName;
+    private static int _lastShownFrame = -1;
+
+    // The frame an editor was shown again after being hidden (switched to)
+    private static int _reappearFrame = -1;
+
+    /// <summary>
+    /// True on the frame an editor is switched to. Its windows were hidden while another editor was shown, so they
+    /// all "appear" again this frame; ImGui focuses an appearing window, which would select the last-drawn window's
+    /// tab in each dock (Tools over Properties, say) instead of the tab the user left selected.
+    /// </summary>
+    public static bool IsReappearing => _reappearFrame == ImGui.GetFrameCount();
+
+    /// <summary>
+    /// Flags for an editor's dockable windows: on the frame the editor is switched to, they don't take focus by
+    /// appearing, so each dock keeps the tab the user left selected. An explicit SetNextWindowFocus still applies.
+    /// </summary>
+    public static ImGuiWindowFlags AppearingFlags => IsReappearing ? ImGuiWindowFlags.NoFocusOnAppearing : ImGuiWindowFlags.None;
 }
 
 /// <summary>
