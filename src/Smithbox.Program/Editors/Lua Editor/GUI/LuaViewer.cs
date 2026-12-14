@@ -741,7 +741,8 @@ public class LuaCharacter : IDisposable
 
     /// <summary>
     /// The character's front in its own space: the way its walk-front (else run) clip moves it (models differ in which
-    /// axis is forward), else +Z
+    /// axis is forward), else -Z: the way FromSoftware characters walk front (Claude/Tools/LocomotionProbe), so a
+    /// character without a walk or run clip it knows (the player model, often the target) still faces the right way
     /// </summary>
     public Vector3 Forward
     {
@@ -763,7 +764,7 @@ public class LuaCharacter : IDisposable
                     }
                 }
             }
-            return Vector3.UnitZ;
+            return -Vector3.UnitZ;
         }
     }
 
