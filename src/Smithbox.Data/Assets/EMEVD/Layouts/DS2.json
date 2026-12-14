@@ -4,14 +4,14 @@
   "Classes": [
     {
       "Bank": 1000,
-      "Name": "Character",
+      "Name": "Character Status",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "1000[00]",
-          "Name": "Modify Stat Additively",
+          "Name": "Modify Status Value",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -26,8 +26,8 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Stat Type",
-              "Enum": "Additive Stat Type",
+              "Name": "Status",
+              "Enum": "ChrStatusValue",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -40,8 +40,8 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
+              "Max": 3600,
+              "Increment": 0,
               "Format": "%0.3f"
             },
             {
@@ -51,7 +51,7 @@
               "Default": 0,
               "Min": 0,
               "Max": 100,
-              "Increment": 1,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -59,7 +59,7 @@
         {
           "ID": 1,
           "Key": "1000[01]",
-          "Name": "Modify Stat Multiplicatively",
+          "Name": "Modify Status Rate",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -74,8 +74,8 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Stat Type",
-              "Enum": "Multiplicative Stat Type",
+              "Name": "Status",
+              "Enum": "ChrStatusRate",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -88,8 +88,8 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
+              "Max": 3600,
+              "Increment": 0,
               "Format": "%0.3f"
             },
             {
@@ -98,7 +98,7 @@
               "Name": "Amount",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 100,
               "Increment": 1,
               "Format": "%0.3f"
             }
@@ -107,65 +107,92 @@
         {
           "ID": 2,
           "Key": "1000[02]",
-          "Name": "Apply Chameleon Disguise",
+          "Name": "Chameleon",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 6,
           "Lengths": [
             12
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (s32,s32,s32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown1"
+              "Type": "f32",
+              "Name": "Duration",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 0,
+              "Format": "%0.3f"
             },
             {
               "Offset": 4,
-              "Type": "s32",
-              "Name": "Disguise Index"
+              "Type": "u32",
+              "Name": "Index",
+              "Default": 0,
+              "Min": 0,
+              "Max": 5,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 8,
-              "Type": "s32",
-              "Name": "Unknown2"
+              "Type": "u32",
+              "Name": "Unlock SFX ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             }
           ]
         },
         {
           "ID": 3,
           "Key": "1000[03]",
-          "Name": "Set State Info",
+          "Name": "Modify Status Flag",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 74,
           "Lengths": [
             8
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (s32,f32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "State Info",
-              "Enum": "State Info Type"
+              "Type": "u8",
+              "Name": "Flag",
+              "Enum": "ChrStatusFlag",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Duration"
+              "Name": "Duration",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 0,
+              "Format": "%0.3f"
             }
           ]
         },
         {
           "ID": 4,
           "Key": "1000[04]",
-          "Name": "Modify Jump",
+          "Name": "Modify Jump Distance",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -179,80 +206,101 @@
             {
               "Offset": 0,
               "Type": "f32",
-              "Name": "Unknown1"
+              "Name": "Duration"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Unknown2"
+              "Name": "Climb Speed"
             },
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Unknown3"
+              "Name": "Forward Speed Min"
             },
             {
               "Offset": 12,
               "Type": "f32",
-              "Name": "Unknown4"
+              "Name": "Forward Speed Max"
             },
             {
               "Offset": 16,
               "Type": "f32",
-              "Name": "Unknown5"
+              "Name": "Gravity Acceleration Rate Minimum"
             },
             {
               "Offset": 20,
               "Type": "f32",
-              "Name": "Unknown6"
+              "Name": "Gravity Acceleration Rate Maximum"
             },
             {
               "Offset": 24,
               "Type": "f32",
-              "Name": "Unknown7"
+              "Name": "Jump Speed"
             }
           ]
         },
         {
           "ID": 5,
           "Key": "1000[05]",
-          "Name": "Replace Fists With Alternate Weapon",
+          "Name": "Strong Barehand Equipment",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 1,
           "Lengths": [
             16
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (s32,s32,s32,s32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown"
+              "Type": "f32",
+              "Name": "Duration",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 0,
+              "Format": "%0.3f"
             },
             {
               "Offset": 4,
-              "Type": "s32",
-              "Name": "Right-Hand Weapon ID"
+              "Type": "u32",
+              "Name": "Weapon ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 8,
-              "Type": "s32",
-              "Name": "Left-Hand Weapon ID"
+              "Type": "u32",
+              "Name": "Ladder Attack L Weapon ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 12,
-              "Type": "s32",
-              "Name": "Powerstanced Weapon ID"
+              "Type": "u32",
+              "Name": "Ladder Attack R Weapon ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             }
           ]
         },
         {
           "ID": 6,
           "Key": "1000[06]",
-          "Name": "Modify Bow Properties",
+          "Name": "Modify Bullet Param",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -262,86 +310,76 @@
           ],
           "NameSource": "Reference",
           "Reference": "Adopted",
-          "Warnings": "reference layout replaces Inferred (s32,s32,f32,f32,f32,f32,f32); fits, param misaligned 0, enum outside 0, float odd 10, id odd 0",
+          "Warnings": "reference layout replaces Inferred (s32,s32,f32,f32,f32,f32,f32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s16",
-              "Name": "Unknown1",
+              "Type": "f32",
+              "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 0,
+              "Max": 3600,
               "Increment": 0,
-              "Format": "%d"
-            },
-            {
-              "Offset": 2,
-              "Type": "s16",
-              "Name": "Bow Type",
-              "Enum": "Bow Type",
-              "Default": 0,
-              "Min": 0,
-              "Max": 0,
-              "Increment": 0,
-              "Format": "%d"
+              "Format": "%.3f"
             },
             {
               "Offset": 4,
-              "Type": "f32",
-              "Name": "Unknown3",
+              "Type": "u8",
+              "Name": "Correction Target",
+              "Enum": "ShootingType",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
-              "Format": "%0.3f"
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
             },
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Unknown4",
+              "Name": "Bullet Life Rate",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 10,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 12,
               "Type": "f32",
-              "Name": "Unknown5",
+              "Name": "Bullet Initial Speed Rate",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 10,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 16,
               "Type": "f32",
-              "Name": "Unknown6",
+              "Name": "Bullet Fall Start Magnification",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 10,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 20,
               "Type": "f32",
-              "Name": "Unknown7",
+              "Name": "Damage Distance Attenuation Start Rate",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 10,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 24,
               "Type": "f32",
-              "Name": "Unknown8",
+              "Name": "Damage Distance Decay End Rate",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 10,
               "Increment": 1,
               "Format": "%0.3f"
             }
@@ -350,53 +388,84 @@
         {
           "ID": 7,
           "Key": "1000[07]",
-          "Name": "Play SE When Enemies Nearby Player",
+          "Name": "Sound When Enemies Nearby",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 1,
           "Lengths": [
             24
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (f32,f32,f32,f32,f32,s32)",
           "Args": [
             {
               "Offset": 0,
               "Type": "f32",
-              "Name": "Unknown1"
+              "Name": "Search Plane Radius",
+              "Default": 0,
+              "Min": 0,
+              "Max": 100,
+              "Increment": 1,
+              "Format": "%0.3f"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Unknown2"
+              "Name": "Search Height Distance",
+              "Default": 0,
+              "Min": 0,
+              "Max": 100,
+              "Increment": 1,
+              "Format": "%0.3f"
             },
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Unknown3"
+              "Name": "Search Height Distance Down",
+              "Default": 0,
+              "Min": 0,
+              "Max": 100,
+              "Increment": 1,
+              "Format": "%0.3f"
             },
             {
               "Offset": 12,
               "Type": "f32",
-              "Name": "Unknown4"
+              "Name": "Minimum Sound Playback Interval",
+              "Default": 0,
+              "Min": 0,
+              "Max": 100,
+              "Increment": 1,
+              "Format": "%0.3f"
             },
             {
               "Offset": 16,
               "Type": "f32",
-              "Name": "Unknown5"
+              "Name": "Maximum Sound Playback Interval",
+              "Default": 0,
+              "Min": 0,
+              "Max": 100,
+              "Increment": 1,
+              "Format": "%0.3f"
             },
             {
               "Offset": 20,
-              "Type": "s32",
-              "Name": "Sound ID"
+              "Type": "u32",
+              "Name": "Sound ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 2000000000,
+              "Increment": 1,
+              "Format": "%d"
             }
           ]
         },
         {
           "ID": 8,
           "Key": "1000[08]",
-          "Name": "Modify Enemy Aggro To Player",
+          "Name": "Modify Enemy Aggro",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -410,14 +479,14 @@
             {
               "Offset": 0,
               "Type": "f32",
-              "Name": "Unknown"
+              "Name": "Priority Rate"
             }
           ]
         },
         {
           "ID": 9,
           "Key": "1000[09]",
-          "Name": "Modify Property",
+          "Name": "Modify Status Value Integer",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -432,8 +501,8 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Player Property",
-              "Enum": "Player Property Type",
+              "Name": "Status",
+              "Enum": "ChrStatusValue32",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -446,8 +515,8 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
+              "Max": 3600,
+              "Increment": 0,
               "Format": "%0.3f"
             },
             {
@@ -455,8 +524,8 @@
               "Type": "s32",
               "Name": "Amount",
               "Default": 0,
-              "Min": -100,
-              "Max": 100,
+              "Min": -100000000,
+              "Max": 100000000,
               "Increment": 1,
               "Format": "%d"
             }
@@ -465,48 +534,74 @@
         {
           "ID": 10,
           "Key": "1000[10]",
-          "Name": "Randomly Spawn Bullet After Taking Damage - Durability-Based Randomness",
+          "Name": "Damage Accumulation Bullet",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 1,
           "Lengths": [
             20
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (f32,f32,f32,s32,s32)",
           "Args": [
             {
               "Offset": 0,
               "Type": "f32",
-              "Name": "Chance At Max Durability"
+              "Name": "Chance At Max Durability",
+              "Default": 0,
+              "Min": 0,
+              "Max": 100,
+              "Increment": 1,
+              "Format": "%0.3f"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Chance At Min Durability"
+              "Name": "Chance At Min Durability",
+              "Default": 0,
+              "Min": 0,
+              "Max": 100,
+              "Increment": 1,
+              "Format": "%0.3f"
             },
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Consumed Durability"
+              "Name": "Consumed Durability",
+              "Default": 0,
+              "Min": 99999,
+              "Max": 99999,
+              "Increment": 1,
+              "Format": "%0.3f"
             },
             {
               "Offset": 12,
-              "Type": "s32",
-              "Name": "Bullet ID"
+              "Type": "u32",
+              "Name": "Bullet ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 16,
               "Type": "s32",
-              "Name": "DamageParam ID"
+              "Name": "Damage ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             }
           ]
         },
         {
           "ID": 11,
           "Key": "1000[11]",
-          "Name": "Spawn Unveil Orb",
+          "Name": "Adversary Detection",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -521,38 +616,76 @@
         {
           "ID": 12,
           "Key": "1000[12]",
-          "Name": "Apply Random SpEffect",
+          "Name": "Choose Chameleon",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 2,
           "Lengths": [
             12
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (s32,s32,s32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "SpEffect1"
+              "Type": "u32",
+              "Name": "SpEffect ID 1",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 4,
-              "Type": "s32",
-              "Name": "SpEffect2"
+              "Type": "u32",
+              "Name": "SpEffect ID 2",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 8,
-              "Type": "s32",
-              "Name": "SpEffect3"
+              "Type": "u32",
+              "Name": "SpEffect ID 3",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
+            },
+            {
+              "Offset": 12,
+              "Type": "u32",
+              "Name": "SpEffect ID 4",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d",
+              "Optional": true
+            },
+            {
+              "Offset": 16,
+              "Type": "u32",
+              "Name": "SpEffect ID 5",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d",
+              "Optional": true
             }
           ]
         },
         {
           "ID": 13,
           "Key": "1000[13]",
-          "Name": "Randomly Spawn Bullet After Taking Damage - Flat Randomness",
+          "Name": "Damage Reflection",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -571,17 +704,17 @@
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Unknown1"
+              "Name": "Occurrence Interval"
             },
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Unknown2"
+              "Name": "Minimum Reflected Damage Value"
             },
             {
               "Offset": 12,
               "Type": "f32",
-              "Name": "Unknown3"
+              "Name": "Maximum Reflected Damage Value"
             },
             {
               "Offset": 16,
@@ -591,60 +724,91 @@
             {
               "Offset": 20,
               "Type": "s32",
-              "Name": "DamageParam ID"
+              "Name": "Damage ID"
             }
           ]
         },
         {
           "ID": 14,
           "Key": "1000[14]",
-          "Name": "Apply Soul Scaling To Weapon",
+          "Name": "Soul Attack Rate",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 1,
           "Lengths": [
             24
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (s32,s32,s32,f32,f32,s32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown"
+              "Type": "u8",
+              "Name": "Fixed At 0",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "s32",
-              "Name": "Entity ID"
+              "Name": "Possession Soul Minimum",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 8,
               "Type": "s32",
-              "Name": "Soul Max"
+              "Name": "Possession Soul Maximum",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 12,
               "Type": "f32",
-              "Name": "Multiplier at Zero"
+              "Name": "Rate At Minmum",
+              "Default": 0,
+              "Min": 0,
+              "Max": 10,
+              "Increment": 0,
+              "Format": "%0.3f"
             },
             {
               "Offset": 16,
               "Type": "f32",
-              "Name": "Multiplier at Soul Max"
+              "Name": "Rate At Maximum",
+              "Default": 0,
+              "Min": 0,
+              "Max": 10,
+              "Increment": 0,
+              "Format": "%0.3f"
             },
             {
               "Offset": 20,
-              "Type": "s32",
-              "Name": "Unknown2"
+              "Type": "f32",
+              "Name": "Duration",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 0,
+              "Format": "%.3f"
             }
           ]
         },
         {
           "ID": 15,
           "Key": "1000[15]",
-          "Name": "Apply Special Scaling To Weapon",
+          "Name": "Dead Count Attack Rate",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -658,9 +822,19 @@
           "Args": [
             {
               "Offset": 0,
-              "Type": "s16",
-              "Name": "Special Scaling Type",
-              "Enum": "Special Scaling Type",
+              "Type": "u8",
+              "Name": "Type",
+              "Enum": "DeadCountAtkRateType",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            },
+            {
+              "Offset": 1,
+              "Type": "u8",
+              "Name": "Minimum Value",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -669,32 +843,32 @@
             },
             {
               "Offset": 2,
-              "Type": "s16",
-              "Name": "Special Stat Max",
+              "Type": "u8",
+              "Name": "Maximum Value",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Scaling at Stat Zero",
+              "Name": "Rate At Minimum",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
+              "Max": 10,
+              "Increment": 0,
               "Format": "%0.3f"
             },
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Scaling at Stat Max",
+              "Name": "Rate At Maximum",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
+              "Max": 10,
+              "Increment": 0,
               "Format": "%0.3f"
             },
             {
@@ -703,8 +877,8 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
+              "Max": 3600,
+              "Increment": 0,
               "Format": "%0.3f"
             }
           ]
@@ -712,7 +886,7 @@
         {
           "ID": 16,
           "Key": "1000[16]",
-          "Name": "Unknown Command 1000[16]",
+          "Name": "Damage Explosion",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -727,11 +901,12 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Unknown1",
+              "Name": "Trigger Damage Type",
+              "Enum": "DamageTypeTrigger",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
@@ -747,7 +922,7 @@
             {
               "Offset": 8,
               "Type": "s32",
-              "Name": "DamageParam ID",
+              "Name": "Damage ID",
               "Default": 0,
               "Min": 0,
               "Max": 1000000000,
@@ -757,7 +932,7 @@
             {
               "Offset": 12,
               "Type": "u8",
-              "Name": "Unknown2",
+              "Name": "Flag",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -769,7 +944,7 @@
         {
           "ID": 17,
           "Key": "1000[17]",
-          "Name": "Apply NG Scaling To Weapon",
+          "Name": "Adjust Damage By Round",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -784,7 +959,7 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Min Game Cycle",
+              "Name": "Minimum Value",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -794,7 +969,7 @@
             {
               "Offset": 1,
               "Type": "u8",
-              "Name": "Max Game Cycle",
+              "Name": "Maximum Value",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -804,27 +979,28 @@
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Scaling At Min Game Cycle",
+              "Name": "Value At Minimum",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
+              "Max": 10,
+              "Increment": 0,
               "Format": "%0.3f"
             },
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Scaling At Max Game Cycle",
+              "Name": "Value At Maximum",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
+              "Max": 10,
+              "Increment": 0,
               "Format": "%0.3f"
             },
             {
               "Offset": 12,
               "Type": "u8",
-              "Name": "Unknown",
+              "Name": "Type",
+              "Enum": "TargetCharacter",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -836,7 +1012,7 @@
         {
           "ID": 18,
           "Key": "1000[18]",
-          "Name": "Apply Equip Load-Based Flat Damage To Weapon",
+          "Name": "Adjust Damage By Weight",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -851,7 +1027,7 @@
             {
               "Offset": 0,
               "Type": "f32",
-              "Name": "Equip Load Breakpoint 1",
+              "Name": "Breakpoint 1",
               "Default": 0,
               "Min": 0,
               "Max": 9999,
@@ -861,7 +1037,7 @@
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Equip Load Breakpoint 2",
+              "Name": "Breakpoint 2",
               "Default": 0,
               "Min": 0,
               "Max": 9999,
@@ -871,7 +1047,7 @@
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Equip Load Breakpoint 3",
+              "Name": "Breakpoint 3",
               "Default": 0,
               "Min": 0,
               "Max": 9999,
@@ -881,17 +1057,17 @@
             {
               "Offset": 12,
               "Type": "f32",
-              "Name": "Unknown",
+              "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 16,
               "Type": "f32",
-              "Name": "Flat Damage At Breakpoint 1",
+              "Name": "Bonus At Breakpoint 1",
               "Default": 0,
               "Min": 0,
               "Max": 9999,
@@ -901,7 +1077,7 @@
             {
               "Offset": 20,
               "Type": "f32",
-              "Name": "Flat Damage At Breakpoint 2",
+              "Name": "Bonus At Breakpoint 2",
               "Default": 0,
               "Min": 0,
               "Max": 9999,
@@ -911,7 +1087,7 @@
             {
               "Offset": 24,
               "Type": "f32",
-              "Name": "Flat Damage At Breakpoint 3",
+              "Name": "Bonus At Breakpoint 3",
               "Default": 0,
               "Min": 0,
               "Max": 9999,
@@ -923,7 +1099,7 @@
         {
           "ID": 19,
           "Key": "1000[19]",
-          "Name": "Modify Attribute Based On Current Value",
+          "Name": "Level Status Correction",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -939,7 +1115,7 @@
               "Offset": 0,
               "Type": "u8",
               "Name": "Attribute",
-              "Enum": "Attribute Type",
+              "Enum": "LevelStatus",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -969,7 +1145,7 @@
             {
               "Offset": 3,
               "Type": "s8",
-              "Name": "Attribute Added At Min",
+              "Name": "Minimum Value",
               "Default": 0,
               "Min": -100,
               "Max": 100,
@@ -979,7 +1155,7 @@
             {
               "Offset": 4,
               "Type": "s8",
-              "Name": "Attribute Added At Max",
+              "Name": "Maximum Value",
               "Default": 0,
               "Min": -100,
               "Max": 100,
@@ -991,7 +1167,7 @@
         {
           "ID": 20,
           "Key": "1000[20]",
-          "Name": "Unknown Command 1000[20]",
+          "Name": "Choose Npc Chameleon",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -1012,31 +1188,47 @@
         {
           "ID": 21,
           "Key": "1000[21]",
-          "Name": "Unknown Command 1000[21]",
+          "Name": "Npc Chameleon",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 1,
           "Lengths": [
             12
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (s32,s32,s32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown1"
+              "Type": "f32",
+              "Name": "Duration",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 0,
+              "Format": "%0.3f"
             },
             {
               "Offset": 4,
-              "Type": "s32",
-              "Name": "Unknown2"
+              "Type": "u32",
+              "Name": "Index",
+              "Default": 0,
+              "Min": 0,
+              "Max": 5,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 8,
-              "Type": "s32",
-              "Name": "Unknown3"
+              "Type": "u32",
+              "Name": "Unlock SFX ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             }
           ]
         }
@@ -1044,7 +1236,7 @@
     },
     {
       "Bank": 1010,
-      "Name": "Estus",
+      "Name": "Inventory",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
@@ -1067,7 +1259,7 @@
               "Offset": 0,
               "Type": "u8",
               "Name": "Modification Type",
-              "Enum": "Estus Modification Type",
+              "Enum": "EstusModificationType",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -1080,7 +1272,7 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             }
@@ -1090,14 +1282,14 @@
     },
     {
       "Bank": 100040,
-      "Name": "Spells and SpEffects",
+      "Name": "Basic Command",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "100040[00]",
-          "Name": "Scale SpEffect By Attribute",
+          "Name": "Effect Correction By Attribute",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1112,8 +1304,8 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Scale Type",
-              "Enum": "SpEffect Scale Type",
+              "Name": "Target",
+              "Enum": "EffectCorrectionTarget",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -1124,7 +1316,7 @@
               "Offset": 1,
               "Type": "u8",
               "Name": "Attribute",
-              "Enum": "Attribute Type",
+              "Enum": "LevelStatus",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -1133,8 +1325,8 @@
             },
             {
               "Offset": 2,
-              "Type": "s16",
-              "Name": "Min Attribute",
+              "Type": "u16",
+              "Name": "Minimum Value",
               "Default": 0,
               "Min": 0,
               "Max": 99,
@@ -1143,8 +1335,8 @@
             },
             {
               "Offset": 4,
-              "Type": "s16",
-              "Name": "Max Attribute",
+              "Type": "u16",
+              "Name": "Maximum Value",
               "Default": 0,
               "Min": 0,
               "Max": 99,
@@ -1154,60 +1346,60 @@
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Multiplier at Min Attribute",
+              "Name": "Rate At Minimum",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 100,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 12,
               "Type": "f32",
-              "Name": "Multiplier at Max Attribute",
+              "Name": "Rate At Maximum",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 100,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 16,
               "Type": "f32",
-              "Name": "Unknown1",
+              "Name": "One-handed Correction Magnification",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 100,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 20,
               "Type": "f32",
-              "Name": "Unknown2",
+              "Name": "Both Hands Correction Magnification",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 100,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 24,
               "Type": "f32",
-              "Name": "Unknown3",
+              "Name": "Dual Wielding Correction Magnification",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 100,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 28,
               "Type": "f32",
-              "Name": "Unknown4",
+              "Name": "Dual Two-handed Correction Magnification",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 100,
               "Increment": 1,
               "Format": "%0.3f"
             }
@@ -1216,7 +1408,7 @@
         {
           "ID": 1,
           "Key": "100040[01]",
-          "Name": "Spawn SFX",
+          "Name": "Effect SFX",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1241,7 +1433,7 @@
             {
               "Offset": 4,
               "Type": "u8",
-              "Name": "Unknown1",
+              "Name": "SFX Dummy Polygon ID",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -1251,7 +1443,8 @@
             {
               "Offset": 5,
               "Type": "u8",
-              "Name": "Unknown2",
+              "Name": "Delete Settings",
+              "Enum": "SFXDeletionTiming",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -1261,7 +1454,7 @@
             {
               "Offset": 6,
               "Type": "u8",
-              "Name": "Unknown3",
+              "Name": "Priority",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -1271,7 +1464,8 @@
             {
               "Offset": 7,
               "Type": "u8",
-              "Name": "Unknown4",
+              "Name": "Start End Conditions",
+              "Enum": "StartAndEndConditions",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -1281,10 +1475,10 @@
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Unknown5",
+              "Name": "Values For Start And End Conditions",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             }
@@ -1293,7 +1487,7 @@
         {
           "ID": 2,
           "Key": "100040[02]",
-          "Name": "Unknown Command 100040[02]",
+          "Name": "Network Effect Correction",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -1307,45 +1501,102 @@
             {
               "Offset": 0,
               "Type": "f32",
-              "Name": "Unknown1"
+              "Name": "Amount Correction Magnification"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Unknown2"
+              "Name": "Effect Time Correction Magnification"
+            }
+          ]
+        },
+        {
+          "ID": 3,
+          "Key": "100040[03]",
+          "Name": "Target Effect Time Reduction",
+          "JapaneseName": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
+          "Uses": 0,
+          "Lengths": [],
+          "NameSource": "Reference",
+          "Reference": "Added",
+          "Args": [
+            {
+              "Offset": 0,
+              "Type": "s32",
+              "Name": "Target Special Effect ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
+            },
+            {
+              "Offset": 4,
+              "Type": "f32",
+              "Name": "Time Reduction",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 0,
+              "Format": "%f"
+            },
+            {
+              "Offset": 8,
+              "Type": "u8",
+              "Name": "Special Conditions",
+              "Enum": "EffectTimeReductionConditions",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
             }
           ]
         },
         {
           "ID": 4,
           "Key": "100040[04]",
-          "Name": "Unknown Command 100040[04]",
+          "Name": "Effect Time Reduction",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 6,
           "Lengths": [
             8
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (s32,f32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown1"
+              "Type": "u8",
+              "Name": "Special Conditions",
+              "Enum": "EffectTimeReductionConditions",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Unknown2"
+              "Name": "Time Reduction",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 1,
+              "Format": "%0.3f"
             }
           ]
         },
         {
           "ID": 5,
           "Key": "100040[05]",
-          "Name": "Unknown Command 100040[05]",
+          "Name": "Effect Time Reduction Execution",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1360,11 +1611,12 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Unknown",
+              "Name": "Special Conditions",
+              "Enum": "EffectTimeReductionConditions",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -1372,7 +1624,7 @@
         {
           "ID": 6,
           "Key": "100040[06]",
-          "Name": "Unknown Command 100040[06]",
+          "Name": "Allow Effect Time Extension",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -1387,7 +1639,7 @@
         {
           "ID": 7,
           "Key": "100040[07]",
-          "Name": "Modify Spell Effect Length",
+          "Name": "Extend Effect Time",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -1401,14 +1653,14 @@
             {
               "Offset": 0,
               "Type": "f32",
-              "Name": "Duration Multiplier"
+              "Name": "Duration Rate"
             }
           ]
         },
         {
           "ID": 8,
           "Key": "100040[08]",
-          "Name": "Apply ChrFullBodySFX",
+          "Name": "Full Body SFX",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1422,8 +1674,8 @@
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "ChrFullBodySFXParam ID",
+              "Type": "u32",
+              "Name": "Full Body SFX ID",
               "Default": 0,
               "Min": 0,
               "Max": 1000000000,
@@ -1433,11 +1685,12 @@
             {
               "Offset": 4,
               "Type": "u8",
-              "Name": "Unknown",
+              "Name": "Delete Settings",
+              "Enum": "SFXDeletionTiming",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -1446,14 +1699,14 @@
     },
     {
       "Bank": 100050,
-      "Name": "Healing",
+      "Name": "HP Recovery",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "100050[00]",
-          "Name": "Call MustSubEvent85X",
+          "Name": "Time HP Recovery",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1461,58 +1714,39 @@
           "Lengths": [
             20
           ],
+          "RepeatLastArg": true,
           "NameSource": "Reference",
           "Reference": "Adopted",
           "Warnings": "reference layout replaces Inferred (s32,s32,s32,f32,s32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown",
+              "Type": "u32",
+              "Name": "Reference File",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "u32",
-              "Name": "MustSub Event ID",
+              "Name": "Recovery Type",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 8,
-              "Type": "s32",
-              "Name": "Argument1",
+              "Type": "u32",
+              "Name": "evtArguments",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
-            },
-            {
-              "Offset": 12,
-              "Type": "f32",
-              "Name": "Argument2",
-              "Default": 0,
-              "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
-              "Format": "%0.3f"
-            },
-            {
-              "Offset": 16,
-              "Type": "s32",
-              "Name": "Argument3",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -1520,7 +1754,7 @@
         {
           "ID": 1,
           "Key": "100050[01]",
-          "Name": "Call MustSubEvent85X + Unknown 100050[01]",
+          "Name": "Instant HP Recovery",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1528,58 +1762,39 @@
           "Lengths": [
             20
           ],
+          "RepeatLastArg": true,
           "NameSource": "Reference",
           "Reference": "Adopted",
           "Warnings": "reference layout replaces Inferred (s32,s32,f32,s32,s32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown",
+              "Type": "u32",
+              "Name": "Reference File",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "u32",
-              "Name": "MustSub Event ID",
+              "Name": "Recovery Type",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 8,
-              "Type": "s32",
-              "Name": "Argument1",
+              "Type": "u32",
+              "Name": "evtArguments",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
-            },
-            {
-              "Offset": 12,
-              "Type": "f32",
-              "Name": "Argument2",
-              "Default": 0,
-              "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
-              "Format": "%0.3f"
-            },
-            {
-              "Offset": 16,
-              "Type": "s32",
-              "Name": "Argument3",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -1602,7 +1817,7 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Should Show Banner",
+              "Name": "Show Banner",
               "Enum": "BOOL",
               "Default": 0,
               "Min": 0,
@@ -1615,7 +1830,7 @@
         {
           "ID": 3,
           "Key": "100050[03]",
-          "Name": "Apply SpEffect To Friendly Host",
+          "Name": "Host Damage During Cooperative Multiplayer",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -1629,7 +1844,7 @@
             {
               "Offset": 0,
               "Type": "s32",
-              "Name": "SpEffect ID"
+              "Name": "Damage ID"
             }
           ]
         }
@@ -1637,7 +1852,7 @@
     },
     {
       "Bank": 100060,
-      "Name": "Spell Usage",
+      "Name": "Spell Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
@@ -1668,12 +1883,13 @@
             },
             {
               "Offset": 4,
-              "Type": "u32",
-              "Name": "Unknown",
+              "Type": "u8",
+              "Name": "Fraction",
+              "Enum": "Fraction",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -1682,14 +1898,14 @@
     },
     {
       "Bank": 100070,
-      "Name": "Status Effect Controller",
+      "Name": "Status Abnormality Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "100070[00]",
-          "Name": "CallMustSubEvent87X",
+          "Name": "Abnormal Status Change",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1706,32 +1922,32 @@
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown",
+              "Type": "u32",
+              "Name": "Reference File",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "u32",
-              "Name": "MustSub Event ID",
+              "Name": "Abnormal Status Setting",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 8,
-              "Type": "u32",
+              "Type": "s32",
               "Name": "evtArguments",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -1740,45 +1956,62 @@
     },
     {
       "Bank": 100080,
-      "Name": "Character Combat Properties I",
+      "Name": "Attribute Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "100080[00]",
-          "Name": "Unknown Command 100080[00]",
+          "Name": "Character Armor Attribute Value Change",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 1,
           "Lengths": [
             12
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (s32,s32,s32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown1"
+              "Type": "f32",
+              "Name": "Duration",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 1,
+              "Format": "%.3f"
             },
             {
               "Offset": 4,
-              "Type": "s32",
-              "Name": "Unknown2"
+              "Type": "u8",
+              "Name": "LevelStatus",
+              "Enum": "EquipmentAttribute",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
             },
             {
               "Offset": 8,
-              "Type": "s32",
-              "Name": "Unknown3"
+              "Type": "f32",
+              "Name": "Amount",
+              "Default": 0,
+              "Min": -100,
+              "Max": 100,
+              "Increment": 1,
+              "Format": "%0.3f"
             }
           ]
         },
         {
           "ID": 1,
           "Key": "100080[01]",
-          "Name": "Increase Damage Multiplicatively",
+          "Name": "Change Damage Rate",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1796,15 +2029,15 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 4,
-              "Type": "u16",
-              "Name": "Buff Type",
-              "Enum": "Buff Type",
+              "Type": "u8",
+              "Name": "LevelStatus",
+              "Enum": "EquipmentAttribute",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -1814,10 +2047,10 @@
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Added Multiplier",
+              "Name": "Amount",
               "Default": 0,
-              "Min": 0,
-              "Max": 9999,
+              "Min": -100,
+              "Max": 100,
               "Increment": 1,
               "Format": "%0.3f"
             }
@@ -1827,14 +2060,48 @@
     },
     {
       "Bank": 100090,
-      "Name": "Character Combat Properties II",
+      "Name": "Status Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
+          "ID": 0,
+          "Key": "100090[00]",
+          "Name": "Change Current Equipment Weight",
+          "JapaneseName": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
+          "Uses": 0,
+          "Lengths": [],
+          "NameSource": "Reference",
+          "Reference": "Added",
+          "Args": [
+            {
+              "Offset": 0,
+              "Type": "f32",
+              "Name": "Duration",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 0,
+              "Format": "%f"
+            },
+            {
+              "Offset": 4,
+              "Type": "f32",
+              "Name": "Amount",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000,
+              "Increment": 0,
+              "Format": "%f"
+            }
+          ]
+        },
+        {
           "ID": 1,
           "Key": "100090[01]",
-          "Name": "Modify Stamina Recovery",
+          "Name": "Modify Stamina Recovery Speed",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -1853,14 +2120,14 @@
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Multiplier"
+              "Name": "Amount"
             }
           ]
         },
         {
           "ID": 2,
           "Key": "100090[02]",
-          "Name": "Modify Damage (Flat To Base AR)",
+          "Name": "Increase Attack Power",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1878,15 +2145,15 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 4,
-              "Type": "u16",
-              "Name": "Buff Type",
-              "Enum": "Buff Type",
+              "Type": "u8",
+              "Name": "Attribute",
+              "Enum": "EquipmentAttribute",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -1899,8 +2166,53 @@
               "Name": "Amount",
               "Default": 0,
               "Min": 0,
-              "Max": 10000,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            }
+          ]
+        },
+        {
+          "ID": 3,
+          "Key": "100090[03]",
+          "Name": "Decrease Attack Power",
+          "JapaneseName": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
+          "Uses": 0,
+          "Lengths": [],
+          "NameSource": "Reference",
+          "Reference": "Added",
+          "Args": [
+            {
+              "Offset": 0,
+              "Type": "f32",
+              "Name": "Duration",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
               "Increment": 1,
+              "Format": "%0.3f"
+            },
+            {
+              "Offset": 4,
+              "Type": "u8",
+              "Name": "Attribute",
+              "Enum": "EquipmentAttribute",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            },
+            {
+              "Offset": 6,
+              "Type": "u16",
+              "Name": "Amount",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -1908,7 +2220,7 @@
         {
           "ID": 4,
           "Key": "100090[04]",
-          "Name": "Buff Defense",
+          "Name": "Increase Defense Power",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1926,15 +2238,15 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 4,
-              "Type": "u16",
-              "Name": "Buff Type",
-              "Enum": "Buff Type",
+              "Type": "u8",
+              "Name": "Attribute",
+              "Enum": "EquipmentAttribute",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -1947,8 +2259,8 @@
               "Name": "Amount",
               "Default": 0,
               "Min": 0,
-              "Max": 10000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -1956,7 +2268,7 @@
         {
           "ID": 5,
           "Key": "100090[05]",
-          "Name": "Nerf Defense",
+          "Name": "Decrease Defense Power",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -1974,15 +2286,15 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 4,
-              "Type": "u16",
-              "Name": "Buff Type",
-              "Enum": "Buff Type",
+              "Type": "u8",
+              "Name": "Attribute",
+              "Enum": "EquipmentAttribute",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -1995,8 +2307,8 @@
               "Name": "Amount",
               "Default": 0,
               "Min": 0,
-              "Max": 10000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -2004,7 +2316,7 @@
         {
           "ID": 6,
           "Key": "100090[06]",
-          "Name": "Unknown Command 100090[06]",
+          "Name": "Modify Movement Speed",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2022,28 +2334,29 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Unknown1",
+              "Name": "Amount",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 10,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 8,
               "Type": "u8",
-              "Name": "Unknown2",
+              "Name": "Effect Target",
+              "Enum": "TargetCharacter",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -2051,7 +2364,7 @@
         {
           "ID": 7,
           "Key": "100090[07]",
-          "Name": "Unknown Command 100090[07]",
+          "Name": "Change Rotation Speed",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2069,28 +2382,29 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Unknown1",
+              "Name": "Amount",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 10,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 8,
               "Type": "u8",
-              "Name": "Unknown2",
+              "Name": "Effect Target",
+              "Enum": "TargetCharacter",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -2098,7 +2412,7 @@
         {
           "ID": 8,
           "Key": "100090[08]",
-          "Name": "Unknown Command 100090[08]",
+          "Name": "Initialize Number Of Estus Bottles",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -2113,7 +2427,7 @@
         {
           "ID": 9,
           "Key": "100090[09]",
-          "Name": "Buff Damage (Unknown)",
+          "Name": "Increase Attack Power (Enemy)",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2138,8 +2452,8 @@
             {
               "Offset": 4,
               "Type": "u16",
-              "Name": "Buff Type",
-              "Enum": "Buff Type",
+              "Name": "Attribute",
+              "Enum": "EquipmentAttribute",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -2162,71 +2476,50 @@
     },
     {
       "Bank": 100110,
-      "Name": "Character Items",
+      "Name": "Equipment Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "100110[00]",
-          "Name": "Force Armor",
+          "Name": "Equipment Change",
           "JapaneseName": null,
-          "Confidence": "Reference",
-          "Source": "Reference",
+          "Confidence": "Inferred",
+          "Source": null,
           "Uses": 2,
           "Lengths": [
             16
           ],
           "NameSource": "Reference",
-          "Reference": "Adopted",
-          "Warnings": "reference layout replaces Inferred (s32,s32,s32,s32)",
+          "Reference": "Agrees",
           "Args": [
             {
               "Offset": 0,
-              "Type": "u32",
-              "Name": "Head Armor ID",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Type": "s32",
+              "Name": "Head Item ID"
             },
             {
               "Offset": 4,
-              "Type": "u32",
-              "Name": "Chest Armor ID",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Type": "s32",
+              "Name": "Torso Item ID"
             },
             {
               "Offset": 8,
-              "Type": "u32",
-              "Name": "Arm Armor ID",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Type": "s32",
+              "Name": "Arm Item ID"
             },
             {
               "Offset": 12,
-              "Type": "u32",
-              "Name": "Leg Armor ID",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Type": "s32",
+              "Name": "Leg Item ID"
             }
           ]
         },
         {
           "ID": 1,
           "Key": "100110[01]",
-          "Name": "Force Unequip Armor",
+          "Name": "Unequip",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2241,51 +2534,89 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Unknown1",
+              "Name": "Equipment Category",
+              "Enum": "EquipmentCategory",
               "Default": 0,
               "Min": 0,
-              "Max": 250,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 1,
               "Type": "u8",
-              "Name": "Unknown2",
+              "Name": "Equipment Category 2",
+              "Enum": "EquipmentCategory",
               "Default": 0,
               "Min": 0,
-              "Max": 250,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 2,
               "Type": "u8",
-              "Name": "Unknown3",
+              "Name": "Equipment Category 3",
+              "Enum": "EquipmentCategory",
               "Default": 0,
               "Min": 0,
-              "Max": 250,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 3,
               "Type": "u8",
-              "Name": "Unknown4",
+              "Name": "Equipment Category 4",
+              "Enum": "EquipmentCategory",
               "Default": 0,
               "Min": 0,
-              "Max": 250,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "u8",
-              "Name": "Unknown5",
+              "Name": "Equipment Category 5",
+              "Enum": "EquipmentCategory",
               "Default": 0,
               "Min": 0,
-              "Max": 250,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            },
+            {
+              "Offset": 5,
+              "Type": "u8",
+              "Name": "Equipment Category 6",
+              "Enum": "EquipmentCategory",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            },
+            {
+              "Offset": 6,
+              "Type": "u8",
+              "Name": "Equipment Category 7",
+              "Enum": "EquipmentCategory",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            },
+            {
+              "Offset": 7,
+              "Type": "u8",
+              "Name": "Equipment Category 8",
+              "Enum": "EquipmentCategory",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -2293,7 +2624,7 @@
         {
           "ID": 2,
           "Key": "100110[02]",
-          "Name": "Unknown Command 100110[02]",
+          "Name": "Repair All Equipment",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -2308,7 +2639,7 @@
         {
           "ID": 3,
           "Key": "100110[03]",
-          "Name": "Unknown Command 100110[03]",
+          "Name": "Destroy Equipment",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2323,7 +2654,8 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Unknown1",
+              "Name": "Destruction Conditions",
+              "Enum": "EquipmentDestructionActivationConditions",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -2333,11 +2665,11 @@
             {
               "Offset": 1,
               "Type": "u8",
-              "Name": "Unknown2",
+              "Name": "Only One Destruction Flag ID",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -2345,7 +2677,7 @@
         {
           "ID": 4,
           "Key": "100110[04]",
-          "Name": "Force Weapon",
+          "Name": "Change Weapon",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2383,7 +2715,7 @@
     },
     {
       "Bank": 100120,
-      "Name": "Bullets",
+      "Name": "Bullet Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
@@ -2415,7 +2747,7 @@
             {
               "Offset": 4,
               "Type": "s32",
-              "Name": "DamageParam ID",
+              "Name": "Damage ID",
               "Default": 0,
               "Min": 0,
               "Max": 1000000000,
@@ -2425,7 +2757,8 @@
             {
               "Offset": 8,
               "Type": "u8",
-              "Name": "Unknown1",
+              "Name": "Attack Power Type",
+              "Enum": "BulletAttackPowerType",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -2435,10 +2768,10 @@
             {
               "Offset": 12,
               "Type": "f32",
-              "Name": "Unknown2",
-              "Default": 0,
+              "Name": "Attack Power Magnification",
+              "Default": 1,
               "Min": 0,
-              "Max": 9999,
+              "Max": 10,
               "Increment": 1,
               "Format": "%0.3f"
             }
@@ -2447,131 +2780,84 @@
         {
           "ID": 1,
           "Key": "100120[01]",
-          "Name": "Unknown Command 100120[01]",
+          "Name": "Ragdoll Explosion",
           "JapaneseName": null,
-          "Confidence": "Reference",
-          "Source": "Reference",
+          "Confidence": "Inferred",
+          "Source": null,
           "Uses": 1,
           "Lengths": [
             24
           ],
           "NameSource": "Reference",
-          "Reference": "Adopted",
-          "Warnings": "reference layout replaces Inferred (f32,s32,s32,s32,s32,s32)",
+          "Reference": "Agrees",
           "Args": [
             {
               "Offset": 0,
               "Type": "f32",
-              "Name": "Unknown1",
-              "Default": 0,
-              "Min": 0,
-              "Max": 9999,
-              "Increment": 1,
-              "Format": "%0.3f"
+              "Name": "Range"
             },
             {
               "Offset": 4,
-              "Type": "u8",
-              "Name": "Unknown2",
-              "Default": 0,
-              "Min": 0,
-              "Max": 255,
-              "Increment": 1,
-              "Format": "%d"
+              "Type": "s32",
+              "Name": "Maximum Number"
             },
             {
               "Offset": 8,
               "Type": "s32",
-              "Name": "Unknown3",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Name": "Bullet ID (Small)"
             },
             {
               "Offset": 12,
               "Type": "s32",
-              "Name": "Unknown4",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Name": "Damage ID (Small)"
             },
             {
               "Offset": 16,
               "Type": "s32",
-              "Name": "Unknown5",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Name": "Bullet ID (Large)"
             },
             {
               "Offset": 20,
               "Type": "s32",
-              "Name": "Unknown6",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Name": "Damage ID (Large)"
             }
           ]
         },
         {
           "ID": 2,
           "Key": "100120[02]",
-          "Name": "Throw Prism Stone",
+          "Name": "Create Prism Stone",
           "JapaneseName": null,
-          "Confidence": "Reference",
-          "Source": "Reference",
+          "Confidence": "Inferred",
+          "Source": null,
           "Uses": 1,
           "Lengths": [
             12
           ],
           "NameSource": "Reference",
-          "Reference": "Adopted",
-          "Warnings": "reference layout replaces Inferred (s32,f32,f32)",
+          "Reference": "Agrees",
           "Args": [
             {
               "Offset": 0,
-              "Type": "u8",
-              "Name": "Unknown1",
-              "Default": 0,
-              "Min": 0,
-              "Max": 255,
-              "Increment": 1,
-              "Format": "%d"
+              "Type": "s32",
+              "Name": "Dummy Polygon ID"
             },
             {
               "Offset": 4,
-              "Type": "s32",
-              "Name": "Unknown2",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Type": "f32",
+              "Name": "Horizontal Initial Velocity"
             },
             {
               "Offset": 8,
-              "Type": "s32",
-              "Name": "Unknown3",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Type": "f32",
+              "Name": "Horizontal Deceleration"
             }
           ]
         },
         {
           "ID": 3,
           "Key": "100120[03]",
-          "Name": "Apply SpEffect Based On Intelligence",
+          "Name": "Apply SpEffect By Intelligence",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2589,8 +2875,8 @@
               "Name": "Breakpoint 1",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
@@ -2599,8 +2885,8 @@
               "Name": "Breakpoint 2",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
@@ -2609,8 +2895,8 @@
               "Name": "Breakpoint 3",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
@@ -2619,14 +2905,14 @@
               "Name": "Breakpoint 4",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 8,
               "Type": "s32",
-              "Name": "Base SpEffect ID",
+              "Name": "SpEffect ID",
               "Default": 0,
               "Min": 0,
               "Max": 1000000000,
@@ -2638,43 +2924,64 @@
         {
           "ID": 4,
           "Key": "100120[04]",
-          "Name": "Batch Create Bullets",
+          "Name": "Homing Soul Mass",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 46,
           "Lengths": [
             16
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (f32,s32,s32,s32)",
           "Args": [
             {
               "Offset": 0,
               "Type": "f32",
-              "Name": "Unknown1"
+              "Name": "Range",
+              "Default": 0,
+              "Min": 0,
+              "Max": 9999,
+              "Increment": 1,
+              "Format": "%0.3f"
             },
             {
               "Offset": 4,
-              "Type": "s32",
-              "Name": "Unknown2"
+              "Type": "u8",
+              "Name": "Angle",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
             },
             {
               "Offset": 8,
               "Type": "s32",
-              "Name": "Final Bullet ID"
+              "Name": "Bullet ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 12,
               "Type": "s32",
-              "Name": "Initial Bullet ID"
+              "Name": "Damage ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             }
           ]
         },
         {
           "ID": 6,
           "Key": "100120[06]",
-          "Name": "Create Bullet Based On Attribute",
+          "Name": "Create Bullet By Attribute",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2699,7 +3006,7 @@
             {
               "Offset": 4,
               "Type": "s32",
-              "Name": "DamageParam ID",
+              "Name": "Damage ID",
               "Default": 0,
               "Min": 0,
               "Max": 1000000000,
@@ -2710,7 +3017,7 @@
               "Offset": 8,
               "Type": "u8",
               "Name": "Attribute",
-              "Enum": "Attribute Type",
+              "Enum": "LevelStatus",
               "Default": 0,
               "Min": 0,
               "Max": 255,
@@ -2763,14 +3070,14 @@
     },
     {
       "Bank": 100130,
-      "Name": "Events",
+      "Name": "Special Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "100130[00]",
-          "Name": "Warp Player",
+          "Name": "Warp",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2785,17 +3092,18 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Unknown",
+              "Name": "Type",
+              "Enum": "WarpType",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "s32",
-              "Name": "Map ID",
+              "Name": "ID1",
               "Default": 0,
               "Min": -1,
               "Max": 1000000000,
@@ -2805,7 +3113,7 @@
             {
               "Offset": 8,
               "Type": "s32",
-              "Name": "Point ID",
+              "Name": "ID2",
               "Default": 0,
               "Min": -1,
               "Max": 1000000000,
@@ -2817,7 +3125,7 @@
         {
           "ID": 1,
           "Key": "100130[01]",
-          "Name": "CallMustSubEvent93X",
+          "Name": "Soul Change",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2832,22 +3140,22 @@
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown",
+              "Type": "u32",
+              "Name": "Reference File",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "u32",
-              "Name": "MustSub Event ID",
+              "Name": "Reference Event Name",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
@@ -2856,8 +3164,8 @@
               "Name": "evtArguments",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -2865,38 +3173,55 @@
         {
           "ID": 2,
           "Key": "100130[02]",
-          "Name": "Unknown Command 100130[02]",
+          "Name": "Display Icon",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 146,
           "Lengths": [
             12
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (s32,s32,f32)",
           "Args": [
             {
               "Offset": 0,
               "Type": "s32",
-              "Name": "Unknown1"
+              "Name": "Icon ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 4,
-              "Type": "s32",
-              "Name": "Unknown2"
+              "Type": "u8",
+              "Name": "Start End Conditions",
+              "Enum": "StartAndEndConditions",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Unknown3"
+              "Name": "Values for Start And End Conditions",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 1,
+              "Format": "%0.3f"
             }
           ]
         },
         {
           "ID": 3,
           "Key": "100130[03]",
-          "Name": "Unknown Command 100130[03]",
+          "Name": "Spell Parry",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -2914,24 +3239,25 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 4,
               "Type": "u8",
-              "Name": "Unknown1",
+              "Name": "Parry Type",
+              "Enum": "SpellParryType",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 8,
-              "Type": "s32",
-              "Name": "Unknown2",
+              "Type": "u32",
+              "Name": "SFX ID",
               "Default": 0,
               "Min": 0,
               "Max": 1000000000,
@@ -2943,53 +3269,84 @@
         {
           "ID": 4,
           "Key": "100130[04]",
-          "Name": "Unknown Command 100130[04]",
+          "Name": "Weapon SFX",
           "JapaneseName": null,
-          "Confidence": "Inferred",
-          "Source": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
           "Uses": 46,
           "Lengths": [
             24
           ],
           "NameSource": "Reference",
-          "Reference": "Agrees",
+          "Reference": "Adopted",
+          "Warnings": "reference layout replaces Inferred (s32,f32,s32,f32,s32,s32)",
           "Args": [
             {
               "Offset": 0,
-              "Type": "s32",
-              "Name": "Unknown1"
+              "Type": "u32",
+              "Name": "SFX ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1000000000,
+              "Increment": 1,
+              "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Unknown2"
+              "Name": "Spacing",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 1,
+              "Format": "%0.3f"
             },
             {
               "Offset": 8,
-              "Type": "s32",
-              "Name": "Unknown3"
+              "Type": "f32",
+              "Name": "Starting Position Ratio",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1,
+              "Increment": 0,
+              "Format": "%0.3f"
             },
             {
               "Offset": 12,
               "Type": "f32",
-              "Name": "Unknown4"
+              "Name": "End Position Ratio",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1,
+              "Increment": 0,
+              "Format": "%0.3f"
             },
             {
               "Offset": 16,
-              "Type": "s32",
-              "Name": "Unknown5"
+              "Type": "f32",
+              "Name": "Bias Degree",
+              "Default": 0,
+              "Min": 0,
+              "Max": 1,
+              "Increment": 0,
+              "Format": "%0.3f"
             },
             {
               "Offset": 20,
-              "Type": "s32",
-              "Name": "Unknown6"
+              "Type": "f32",
+              "Name": "Vibration Width",
+              "Default": 0,
+              "Min": 0,
+              "Max": 3600,
+              "Increment": 0,
+              "Format": "%0.3f"
             }
           ]
         },
         {
           "ID": 5,
           "Key": "100130[05]",
-          "Name": "Unknown Command 100130[05]",
+          "Name": "Disable Full Body SFX",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3003,14 +3360,14 @@
             {
               "Offset": 0,
               "Type": "s32",
-              "Name": "Unknown"
+              "Name": "Unusued"
             }
           ]
         },
         {
           "ID": 6,
           "Key": "100130[06]",
-          "Name": "Add Spell Deflect Chance",
+          "Name": "Random Spell Parry",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3036,54 +3393,38 @@
         {
           "ID": 7,
           "Key": "100130[07]",
-          "Name": "Apply SpEffect And End Event If Event Flag",
+          "Name": "Event Flag Effect",
           "JapaneseName": null,
-          "Confidence": "Reference",
-          "Source": "Reference",
+          "Confidence": "Inferred",
+          "Source": null,
           "Uses": 4,
           "Lengths": [
             12
           ],
           "NameSource": "Reference",
-          "Reference": "Adopted",
-          "Warnings": "reference layout replaces Inferred (s32,s32,s32)",
+          "Reference": "Agrees",
           "Args": [
             {
               "Offset": 0,
               "Type": "s32",
-              "Name": "Event Flag ID",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Name": "Event Flag ID"
             },
             {
               "Offset": 4,
               "Type": "s32",
-              "Name": "SpEffect ID",
-              "Default": 0,
-              "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
-              "Format": "%d"
+              "Name": "SpEffect ID"
             },
             {
               "Offset": 8,
-              "Type": "u8",
-              "Name": "Unknown",
-              "Default": 0,
-              "Min": 0,
-              "Max": 255,
-              "Increment": 1,
-              "Format": "%d"
+              "Type": "s32",
+              "Name": "Unused"
             }
           ]
         },
         {
           "ID": 8,
           "Key": "100130[08]",
-          "Name": "Apply SpEffect On Enemy Kill Based On Enemy Gender",
+          "Name": "Gender Effect",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3097,12 +3438,12 @@
             {
               "Offset": 0,
               "Type": "s32",
-              "Name": "SpEffect ID When Same Gender As Player"
+              "Name": "Same Gender SpEffect ID"
             },
             {
               "Offset": 4,
               "Type": "s32",
-              "Name": "SpEffect ID When Opposite Gender As Player"
+              "Name": "Opposite Gender SpEffect ID"
             }
           ]
         }
@@ -3110,14 +3451,14 @@
     },
     {
       "Bank": 100140,
-      "Name": "Death",
+      "Name": "Death Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "100140[00]",
-          "Name": "Set Character Immortality",
+          "Name": "Set Immortality",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -3132,7 +3473,7 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Is Immortal",
+              "Name": "Prohibit",
               "Enum": "BOOL",
               "Default": 0,
               "Min": 0,
@@ -3145,7 +3486,7 @@
         {
           "ID": 1,
           "Key": "100140[01]",
-          "Name": "Apply SpEffect When Character Dies",
+          "Name": "One Time Revival",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3172,14 +3513,14 @@
     },
     {
       "Bank": 100170,
-      "Name": "Character Self-Attack",
+      "Name": "Damage Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "100170[00]",
-          "Name": "Self-Damage Character And Nearby Enemies (Periodic)",
+          "Name": "Generate Damage",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3193,24 +3534,24 @@
             {
               "Offset": 0,
               "Type": "s32",
-              "Name": "DamageParam ID"
+              "Name": "Damage ID"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Attack Period"
+              "Name": "Period"
             },
             {
               "Offset": 8,
               "Type": "f32",
-              "Name": "Unknown"
+              "Name": "Duration"
             }
           ]
         },
         {
           "ID": 1,
           "Key": "100170[01]",
-          "Name": "Self-Damage Character (One-off)",
+          "Name": "Generate Damage Once",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3224,7 +3565,7 @@
             {
               "Offset": 0,
               "Type": "s32",
-              "Name": "DamageParam ID"
+              "Name": "Damage ID"
             }
           ]
         }
@@ -3232,14 +3573,14 @@
     },
     {
       "Bank": 100180,
-      "Name": "Multiplayer",
+      "Name": "Multiplayer Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "100180[00]",
-          "Name": "Initiate Client-Mediated Multiplayer Item",
+          "Name": "Create Summon Sign",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -3254,8 +3595,8 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Client Item Type",
-              "Enum": "Client Item Type",
+              "Name": "Type",
+              "Enum": "SignType",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -3267,7 +3608,7 @@
         {
           "ID": 1,
           "Key": "100180[01]",
-          "Name": "Initiate Server-Mediated Multiplayer Item",
+          "Name": "Intrusion Request",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -3282,8 +3623,8 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Server Item Type",
-              "Enum": "Server Item Type",
+              "Name": "Type",
+              "Enum": "IntrusionType",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -3295,7 +3636,7 @@
         {
           "ID": 2,
           "Key": "100180[02]",
-          "Name": "Initiate Passive Server-Mediated Multiplayer Item",
+          "Name": "Summon Search Request",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -3310,8 +3651,8 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Passive Server Item Type",
-              "Enum": "Passive Server Item Type",
+              "Name": "Type",
+              "Enum": "ForcedSummonSearchType",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -3323,7 +3664,7 @@
         {
           "ID": 3,
           "Key": "100180[03]",
-          "Name": "Request Multiplayer Separation",
+          "Name": "Request Multiplayer Termination",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3338,7 +3679,7 @@
         {
           "ID": 4,
           "Key": "100180[04]",
-          "Name": "Reset Invasion Cooldown Timer",
+          "Name": "Invasion Cooldown Reset",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3353,7 +3694,7 @@
         {
           "ID": 5,
           "Key": "100180[05]",
-          "Name": "Display Champion Rankings",
+          "Name": "Show Ranking",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3368,7 +3709,7 @@
         {
           "ID": 6,
           "Key": "100180[06]",
-          "Name": "Request Multiplayer Penalty Erasure",
+          "Name": "Request Penalty Reset",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3384,14 +3725,94 @@
     },
     {
       "Bank": 100700,
-      "Name": "SpEffect Meta",
+      "Name": "Others",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
+          "ID": 0,
+          "Key": "100700[00]",
+          "Name": "See Other Files",
+          "JapaneseName": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
+          "Uses": 0,
+          "Lengths": [],
+          "RepeatLastArg": true,
+          "NameSource": "Reference",
+          "Reference": "Added",
+          "Args": [
+            {
+              "Offset": 0,
+              "Type": "u32",
+              "Name": "Reference File",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            },
+            {
+              "Offset": 4,
+              "Type": "u32",
+              "Name": "Reference ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            },
+            {
+              "Offset": 8,
+              "Type": "u32",
+              "Name": "evtArguments",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            }
+          ]
+        },
+        {
+          "ID": 1,
+          "Key": "100700[01]",
+          "Name": "See Same File",
+          "JapaneseName": null,
+          "Confidence": "Reference",
+          "Source": "Reference",
+          "Uses": 0,
+          "Lengths": [],
+          "RepeatLastArg": true,
+          "NameSource": "Reference",
+          "Reference": "Added",
+          "Args": [
+            {
+              "Offset": 0,
+              "Type": "u32",
+              "Name": "Reference ID",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            },
+            {
+              "Offset": 4,
+              "Type": "u32",
+              "Name": "evtArguments",
+              "Default": 0,
+              "Min": 0,
+              "Max": 0,
+              "Increment": 0,
+              "Format": "%d"
+            }
+          ]
+        },
+        {
           "ID": 2,
           "Key": "100700[02]",
-          "Name": "Unknown Command 100700[02]",
+          "Name": "Infinite Effect Duration",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3406,7 +3827,7 @@
         {
           "ID": 3,
           "Key": "100700[03]",
-          "Name": "Unknown Command 100700[03]",
+          "Name": "Set Effect ID (Unused)",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3427,7 +3848,7 @@
         {
           "ID": 4,
           "Key": "100700[04]",
-          "Name": "Set SpEffect Length",
+          "Name": "Set Effect Duration",
           "JapaneseName": null,
           "Confidence": "Inferred",
           "Source": null,
@@ -3449,14 +3870,14 @@
     },
     {
       "Bank": 101050,
-      "Name": "Heal Over Time",
+      "Name": "HP Recovery Sub Control",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "101050[00]",
-          "Name": "Heal Flat Amount Over Time",
+          "Name": "Heal Flat Over Time",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -3470,32 +3891,33 @@
           "Args": [
             {
               "Offset": 0,
-              "Type": "s16",
+              "Type": "u16",
               "Name": "HP Amount",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Time Taken",
+              "Name": "Time",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 8,
               "Type": "u8",
-              "Name": "Unknown",
+              "Name": "Ends When Maximum HP",
+              "Enum": "BOOL",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -3528,21 +3950,22 @@
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Time Taken",
+              "Name": "Time",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 8,
               "Type": "u8",
-              "Name": "Unknown",
+              "Name": "Ends When Maximum HP",
+              "Enum": "BOOL",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -3550,7 +3973,7 @@
         {
           "ID": 2,
           "Key": "101050[02]",
-          "Name": "Unknown Command 101050[02]",
+          "Name": "Damage Value Percentage",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -3565,31 +3988,32 @@
             {
               "Offset": 0,
               "Type": "f32",
-              "Name": "Unknown1",
+              "Name": "Amount",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Unknown2",
+              "Name": "Recovery Time",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 8,
               "Type": "u8",
-              "Name": "Unknown3",
+              "Name": "Ends When Maximum HP",
+              "Enum": "BOOL",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -3598,7 +4022,7 @@
     },
     {
       "Bank": 101070,
-      "Name": "Status Effect",
+      "Name": "Status Abnormality Control Sub",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
@@ -3621,7 +4045,7 @@
               "Offset": 0,
               "Type": "u8",
               "Name": "Status Effect",
-              "Enum": "Status Effect Type",
+              "Enum": "StatusEffectType",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -3634,7 +4058,7 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             }
@@ -3659,7 +4083,7 @@
               "Offset": 0,
               "Type": "u8",
               "Name": "Status Effect",
-              "Enum": "Status Effect Type",
+              "Enum": "StatusEffectType",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -3687,7 +4111,7 @@
               "Offset": 0,
               "Type": "u8",
               "Name": "Status Effect",
-              "Enum": "Status Effect Type",
+              "Enum": "StatusEffectType",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -3700,14 +4124,14 @@
               "Name": "Duration",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 3600,
               "Increment": 1,
               "Format": "%0.3f"
             },
             {
               "Offset": 8,
               "Type": "s32",
-              "Name": "AttackParam ID",
+              "Name": "Damage ID",
               "Default": 0,
               "Min": 0,
               "Max": 1000000000,
@@ -3716,18 +4140,18 @@
             },
             {
               "Offset": 12,
-              "Type": "s32",
-              "Name": "Attack Frequency",
+              "Type": "f32",
+              "Name": "Damage Frequency",
               "Default": 0,
               "Min": 0,
-              "Max": 1000000000,
+              "Max": 1800,
               "Increment": 1,
-              "Format": "%d"
+              "Format": "%0.3f"
             },
             {
               "Offset": 16,
               "Type": "s32",
-              "Name": "Unknown1",
+              "Name": "SFX ID",
               "Default": 0,
               "Min": 0,
               "Max": 1000000000,
@@ -3737,11 +4161,11 @@
             {
               "Offset": 20,
               "Type": "u8",
-              "Name": "Unknown2",
+              "Name": "SFX Dummy Polygon ID",
               "Default": 0,
               "Min": 0,
-              "Max": 255,
-              "Increment": 1,
+              "Max": 0,
+              "Increment": 0,
               "Format": "%d"
             }
           ]
@@ -3750,14 +4174,14 @@
     },
     {
       "Bank": 101130,
-      "Name": "Souls",
+      "Name": "Special Control Sub",
       "NameSource": "Reference",
       "JapaneseName": null,
       "Instructions": [
         {
           "ID": 0,
           "Key": "101130[00]",
-          "Name": "Modify Player Souls Additively",
+          "Name": "Change Soul",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -3772,8 +4196,8 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Remove Souls Instead",
-              "Enum": "BOOL",
+              "Name": "Calculation Formula",
+              "Enum": "CalculationFormula",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -3782,8 +4206,8 @@
             },
             {
               "Offset": 4,
-              "Type": "s32",
-              "Name": "Soul Amount",
+              "Type": "u32",
+              "Name": "Amount",
               "Default": 0,
               "Min": 0,
               "Max": 1000000000,
@@ -3795,7 +4219,7 @@
         {
           "ID": 1,
           "Key": "101130[01]",
-          "Name": "Modify Player Souls Multiplicatively",
+          "Name": "Change Player Soul Percentage",
           "JapaneseName": null,
           "Confidence": "Reference",
           "Source": "Reference",
@@ -3810,8 +4234,8 @@
             {
               "Offset": 0,
               "Type": "u8",
-              "Name": "Remove Souls Instead",
-              "Enum": "BOOL",
+              "Name": "Calculation Formula",
+              "Enum": "CalculationFormula",
               "Default": 0,
               "Min": 0,
               "Max": 0,
@@ -3821,10 +4245,10 @@
             {
               "Offset": 4,
               "Type": "f32",
-              "Name": "Multiplier",
+              "Name": "Rate",
               "Default": 0,
               "Min": 0,
-              "Max": 9999,
+              "Max": 100,
               "Increment": 1,
               "Format": "%0.3f"
             }
@@ -3835,8 +4259,8 @@
   ],
   "Enums": [
     {
-      "Key": "Additive Stat Type",
-      "Name": "Additive Stat Type",
+      "Key": "ChrStatusValue",
+      "Name": "ChrStatusValue",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
@@ -3857,72 +4281,87 @@
         },
         {
           "Value": 3,
-          "Name": "Fall Damage Protection Modifier",
+          "Name": "Fall Damage Protection",
           "JapaneseName": null
         },
         {
           "Value": 4,
-          "Name": "Current HP Ratio (??)",
+          "Name": "Near Death Attack Power",
           "JapaneseName": null
         },
         {
           "Value": 5,
-          "Name": "Current HP Ratio 2 (??)",
+          "Name": "Near Death Damage Taken",
           "JapaneseName": null
         },
         {
           "Value": 6,
-          "Name": "Vigor",
+          "Name": "Level Status [Vigor]",
           "JapaneseName": null
         },
         {
           "Value": 7,
-          "Name": "Endurance",
+          "Name": "Level Status [Endurance]",
           "JapaneseName": null
         },
         {
           "Value": 8,
-          "Name": "Vitality",
+          "Name": "Level Status [Vitality]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 9,
+          "Name": "Level Status [Attunement]",
           "JapaneseName": null
         },
         {
           "Value": 10,
-          "Name": "Strength",
+          "Name": "Level Status [Strength]",
           "JapaneseName": null
         },
         {
           "Value": 11,
-          "Name": "Dexterity",
+          "Name": "Level Status [Dexterity]",
           "JapaneseName": null
         },
         {
           "Value": 12,
-          "Name": "Intelligence",
+          "Name": "Level Status [Intelligence]",
           "JapaneseName": null
         },
         {
           "Value": 13,
-          "Name": "Faith",
+          "Name": "Level Status [Faith]",
           "JapaneseName": null
         },
         {
           "Value": 14,
-          "Name": "Adaptability",
+          "Name": "Level Status [Adaptability]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 15,
+          "Name": "Level Status [Agility]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 16,
+          "Name": "Level Status [Luck]",
           "JapaneseName": null
         },
         {
           "Value": 17,
-          "Name": "Unknown (17)",
+          "Name": "Dead Count Addition",
           "JapaneseName": null
         },
         {
           "Value": 18,
-          "Name": "Current HP",
+          "Name": "HP Recovery On Kill",
           "JapaneseName": null
         },
         {
           "Value": 19,
-          "Name": "Unknown (19)",
+          "Name": "Material Replacement",
           "JapaneseName": null
         },
         {
@@ -3932,7 +4371,7 @@
         },
         {
           "Value": 21,
-          "Name": "Anti-Stability Modifier",
+          "Name": "Block Stamina Damage",
           "JapaneseName": null
         },
         {
@@ -3943,34 +4382,698 @@
       ]
     },
     {
-      "Key": "Multiplicative Stat Type",
-      "Name": "Multiplicative Stat Type",
+      "Key": "ChrStatusRate",
+      "Name": "ChrStatusRate",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
         {
           "Value": 0,
-          "Name": "Poison Buildup",
+          "Name": "Status Abnormality Recovery Speed Rate [Poison]",
           "JapaneseName": null
         },
         {
           "Value": 1,
-          "Name": "Bleed Buildup",
+          "Name": "Status Abnormality Recovery Speed Rate [Bleeding]",
           "JapaneseName": null
         },
         {
           "Value": 2,
-          "Name": "Unknown (2)",
+          "Name": "Status Abnormality Recovery Speed Rate [Weapon Destruction]",
           "JapaneseName": null
         },
         {
           "Value": 3,
-          "Name": "Curse Buildup",
+          "Name": "Status Abnormality Recovery Speed Rate [Curse]",
           "JapaneseName": null
         },
         {
           "Value": 4,
-          "Name": "Ignite Buildup",
+          "Name": "Status Abnormality Recovery Speed Rate [Combustion]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 5,
+          "Name": "Status Abnormality Recovery Speed Rate [Toxicity]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 6,
+          "Name": "Status Abnormality Recovery Speed Rate [Petrification]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 7,
+          "Name": "Maximum HP Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 8,
+          "Name": "Maximum Stamina Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 9,
+          "Name": "Maximum Equipment Weight Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 10,
+          "Name": "Recovery Upper Limit HP Rate When In Spirit Form",
+          "JapaneseName": null
+        },
+        {
+          "Value": 11,
+          "Name": "Counter Damage Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 12,
+          "Name": "Physical Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 13,
+          "Name": "Magic Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 14,
+          "Name": "Lightning Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 15,
+          "Name": "Fire Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 16,
+          "Name": "Dark Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 17,
+          "Name": "Poison Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 18,
+          "Name": "Bleeding Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 19,
+          "Name": "Weapon Destruction Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 20,
+          "Name": "Cursed Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 21,
+          "Name": "Petrification Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 22,
+          "Name": "Weapon Durability Reduction Correction",
+          "JapaneseName": null
+        },
+        {
+          "Value": 23,
+          "Name": "Armor Durability Reduction Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 24,
+          "Name": "Ring Durability Reduction Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 25,
+          "Name": "Attack Damage Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 26,
+          "Name": "Receive Damage Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 27,
+          "Name": "Near Death Attack Damage Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 28,
+          "Name": "Near Death Receive Damage Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 29,
+          "Name": "Hollow HP Reduction Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 30,
+          "Name": "Obtained Soul Amount Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 31,
+          "Name": "Bullet Lifetime Rate [Bow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 32,
+          "Name": "Bullet Initial Speed Rate [Bow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 33,
+          "Name": "Bullet Fall Start Time [Bow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 34,
+          "Name": "Damage Falloff Start Distance Rate [Bow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 35,
+          "Name": "Damage Falloff End Distance Rate [Bow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 36,
+          "Name": "Bullet Lifetime Rate [Crossbow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 37,
+          "Name": "Bullet Initial Speed Rate [Crossbow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 38,
+          "Name": "Bullet Fall Start Time [Crossbow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 39,
+          "Name": "Damage Falloff Start Distance Rate [Crossbow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 40,
+          "Name": "Damage Falloff End Distance Rate [Crossbow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 41,
+          "Name": "Bullet Lifetime Rate [Greatbow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 42,
+          "Name": "Bullet Initial Speed Rate [Greatbow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 43,
+          "Name": "Bullet Fall Start Time [Greatbow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 44,
+          "Name": "Damage Falloff Start Distance Rate [Greatbow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 45,
+          "Name": "Damage Falloff End Distance Rate [Greatbow]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 46,
+          "Name": "Drop Item Magnification Rate [Small]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 47,
+          "Name": "Drop Item Magnification Rate [Medium]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 48,
+          "Name": "Drop Item Magnification Rate [Large]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 49,
+          "Name": "Drop Item Magnification Rate [Extra Large]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 50,
+          "Name": "Spell Uses Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 51,
+          "Name": "Spell Casting Time Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 52,
+          "Name": "Spell Damage Rate [Magic]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 53,
+          "Name": "Spell Damage Rate [Miracle]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 54,
+          "Name": "Spell Damage Rate [Pyromancy]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 55,
+          "Name": "Spell Damage Rate [Dark Magic]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 56,
+          "Name": "Spell Damage Rate [Dark Miracle]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 57,
+          "Name": "Shield Stability Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 58,
+          "Name": "Enemy Damage Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 59,
+          "Name": "Enemy Damage Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 60,
+          "Name": "Equip Weight Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 61,
+          "Name": "Back Damage Physical Cut Rate",
+          "JapaneseName": null
+        },
+        {
+          "Value": 62,
+          "Name": "Back Damage Elemental Cut Rate",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "ChrStatusFlag",
+      "Name": "ChrStatusFlag",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "Disable Headshot",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Disable Backstab",
+          "JapaneseName": null
+        },
+        {
+          "Value": 2,
+          "Name": "Disable Death Penalty",
+          "JapaneseName": null
+        },
+        {
+          "Value": 3,
+          "Name": "Disable Death Penalty And Petrification",
+          "JapaneseName": null
+        },
+        {
+          "Value": 4,
+          "Name": "Enable Critical Damage",
+          "JapaneseName": null
+        },
+        {
+          "Value": 5,
+          "Name": "Jump Override",
+          "JapaneseName": null
+        },
+        {
+          "Value": 6,
+          "Name": "Forced Living Display",
+          "JapaneseName": null
+        },
+        {
+          "Value": 7,
+          "Name": "Bow Override",
+          "JapaneseName": null
+        },
+        {
+          "Value": 8,
+          "Name": "Crossbow Override",
+          "JapaneseName": null
+        },
+        {
+          "Value": 9,
+          "Name": "Greatbow Override",
+          "JapaneseName": null
+        },
+        {
+          "Value": 10,
+          "Name": "Disable Footstep Sound",
+          "JapaneseName": null
+        },
+        {
+          "Value": 11,
+          "Name": "Spell Parry [Magic]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 12,
+          "Name": "Spell Parry [Lightning]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 13,
+          "Name": "Spell Parry [Fire]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 14,
+          "Name": "Spell Parry [Dark]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 15,
+          "Name": "Enemy Hostility",
+          "JapaneseName": null
+        },
+        {
+          "Value": 16,
+          "Name": "Strong Bare Hand",
+          "JapaneseName": null
+        },
+        {
+          "Value": 17,
+          "Name": "Hide Left Weapon",
+          "JapaneseName": null
+        },
+        {
+          "Value": 18,
+          "Name": "Hide Right Weapon",
+          "JapaneseName": null
+        },
+        {
+          "Value": 19,
+          "Name": "Drop Item Magnification Correction [Small] Enabled",
+          "JapaneseName": null
+        },
+        {
+          "Value": 20,
+          "Name": "Drop Item Magnification Correction [Medium] Enabled",
+          "JapaneseName": null
+        },
+        {
+          "Value": 21,
+          "Name": "Drop Item Magnification Correction [Large] Enabled",
+          "JapaneseName": null
+        },
+        {
+          "Value": 22,
+          "Name": "Drop Item Magnification Correction [Extra Large] Enabled",
+          "JapaneseName": null
+        },
+        {
+          "Value": 23,
+          "Name": "Pyromancy Flame",
+          "JapaneseName": null
+        },
+        {
+          "Value": 24,
+          "Name": "Damage Disabled",
+          "JapaneseName": null
+        },
+        {
+          "Value": 25,
+          "Name": "Reduce Back Damage",
+          "JapaneseName": null
+        },
+        {
+          "Value": 26,
+          "Name": "Unknown (26)",
+          "JapaneseName": null
+        },
+        {
+          "Value": 27,
+          "Name": "Disable Chr Phantom Color",
+          "JapaneseName": null
+        },
+        {
+          "Value": 28,
+          "Name": "Enable Alt Dead Type ID",
+          "JapaneseName": null
+        },
+        {
+          "Value": 29,
+          "Name": "Disable Headshot Damage",
+          "JapaneseName": null
+        },
+        {
+          "Value": 30,
+          "Name": "ChrStatusFlag_30",
+          "JapaneseName": null
+        },
+        {
+          "Value": 31,
+          "Name": "Enable Simpleton Ring",
+          "JapaneseName": null
+        },
+        {
+          "Value": 32,
+          "Name": "ChrStatusFlag_32",
+          "JapaneseName": null
+        },
+        {
+          "Value": 33,
+          "Name": "Disable Environment SFX",
+          "JapaneseName": null
+        },
+        {
+          "Value": 34,
+          "Name": "Physical Damage Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 35,
+          "Name": "Magic Damage Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 36,
+          "Name": "Lightning Damage Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 37,
+          "Name": "Fire Damage Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 38,
+          "Name": "Dark Damage Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 39,
+          "Name": "Poison Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 40,
+          "Name": "Bleed Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 41,
+          "Name": "Weapon Destruction Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 42,
+          "Name": "Curse Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 43,
+          "Name": "Combustion Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 44,
+          "Name": "Toxicity Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 45,
+          "Name": "Petrification Immunity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 46,
+          "Name": "Enable Bullet Passthrough",
+          "JapaneseName": null
+        },
+        {
+          "Value": 47,
+          "Name": "Unknown (47)",
+          "JapaneseName": null
+        },
+        {
+          "Value": 48,
+          "Name": "Unknown (48)",
+          "JapaneseName": null
+        },
+        {
+          "Value": 49,
+          "Name": "Enable Bullet Friend Hit",
+          "JapaneseName": null
+        },
+        {
+          "Value": 50,
+          "Name": "Disable Armor Sound",
+          "JapaneseName": null
+        },
+        {
+          "Value": 51,
+          "Name": "Disable Stun Damage",
+          "JapaneseName": null
+        },
+        {
+          "Value": 52,
+          "Name": "Disable Poise Damage",
+          "JapaneseName": null
+        },
+        {
+          "Value": 53,
+          "Name": "Disable Environment Damage",
+          "JapaneseName": null
+        },
+        {
+          "Value": 54,
+          "Name": "Disable Damage SFX",
+          "JapaneseName": null
+        },
+        {
+          "Value": 55,
+          "Name": "Disable Lock On",
+          "JapaneseName": null
+        },
+        {
+          "Value": 56,
+          "Name": "Disable Model Shadow",
+          "JapaneseName": null
+        },
+        {
+          "Value": 57,
+          "Name": "Disable Healthbar",
+          "JapaneseName": null
+        },
+        {
+          "Value": 58,
+          "Name": "Disable Hollowing",
+          "JapaneseName": null
+        },
+        {
+          "Value": 59,
+          "Name": "Disable Soul Absorption",
+          "JapaneseName": null
+        },
+        {
+          "Value": 60,
+          "Name": "Enable Invisibility",
+          "JapaneseName": null
+        },
+        {
+          "Value": 61,
+          "Name": "Enable Sensor Invisibility",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "ShootingType",
+      "Name": "ShootingType",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "Bow",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Greatbow",
+          "JapaneseName": null
+        },
+        {
+          "Value": 2,
+          "Name": "Crossbow",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "ChrStatusValue32",
+      "Name": "ChrStatusValue32",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "Spell Parry SFX [Magic]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Spell Parry SFX [Lightning]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 2,
+          "Name": "Spell Parry SFX [Fire]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 3,
+          "Name": "Spell Parry SFX [Dark]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 4,
+          "Name": "Phantom Shader",
           "JapaneseName": null
         },
         {
@@ -3980,305 +5083,142 @@
         },
         {
           "Value": 6,
-          "Name": "Petrify Buildup",
-          "JapaneseName": null
-        },
-        {
-          "Value": 7,
-          "Name": "Max HP",
-          "JapaneseName": null
-        },
-        {
-          "Value": 8,
-          "Name": "Max Stamina",
-          "JapaneseName": null
-        },
-        {
-          "Value": 9,
-          "Name": "Equip Load",
-          "JapaneseName": null
-        },
-        {
-          "Value": 11,
-          "Name": "Thrust Counterattack Damage Rate",
-          "JapaneseName": null
-        },
-        {
-          "Value": 12,
-          "Name": "Unknown (12)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 13,
-          "Name": "Unknown (13)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 14,
-          "Name": "Unknown (14)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 15,
-          "Name": "Unknown (15)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 16,
-          "Name": "Unknown (16)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 17,
-          "Name": "Unknown (17)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 18,
-          "Name": "Unknown (18)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 19,
-          "Name": "Unknown (19)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 20,
-          "Name": "Unknown (20)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 22,
-          "Name": "Weapon Degredation Rate",
-          "JapaneseName": null
-        },
-        {
-          "Value": 23,
-          "Name": "Armor Degradation Rate",
-          "JapaneseName": null
-        },
-        {
-          "Value": 24,
-          "Name": "Ring Degradation Rate",
-          "JapaneseName": null
-        },
-        {
-          "Value": 25,
-          "Name": "Outgoing Damage Rate",
-          "JapaneseName": null
-        },
-        {
-          "Value": 26,
-          "Name": "Incoming Damage Rate",
-          "JapaneseName": null
-        },
-        {
-          "Value": 27,
-          "Name": "Outgoing Physical Damage Rate",
-          "JapaneseName": null
-        },
-        {
-          "Value": 28,
-          "Name": "Incoming Physical Damage Rate",
-          "JapaneseName": null
-        },
-        {
-          "Value": 29,
-          "Name": "Unknown (29)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 30,
-          "Name": "Soul Gain Rate",
-          "JapaneseName": null
-        },
-        {
-          "Value": 39,
-          "Name": "Weapon Stability",
-          "JapaneseName": null
-        },
-        {
-          "Value": 46,
-          "Name": "Unknown (46)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 49,
-          "Name": "Unknown (49)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 50,
-          "Name": "Max Spell Usages",
-          "JapaneseName": null
-        },
-        {
-          "Value": 51,
-          "Name": "Spell Cast Time",
-          "JapaneseName": null
-        },
-        {
-          "Value": 52,
-          "Name": "Sorcery Power",
-          "JapaneseName": null
-        },
-        {
-          "Value": 53,
-          "Name": "Miracle Power",
-          "JapaneseName": null
-        },
-        {
-          "Value": 54,
-          "Name": "Pyromancy Power",
-          "JapaneseName": null
-        },
-        {
-          "Value": 55,
-          "Name": "Hex Power (Staff)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 56,
-          "Name": "Hex Power (Chime)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 57,
-          "Name": "Shield Stability",
-          "JapaneseName": null
-        },
-        {
-          "Value": 58,
-          "Name": "Outgoing Damage Rate II",
-          "JapaneseName": null
-        },
-        {
-          "Value": 59,
-          "Name": "Incoming Damage Rate II",
-          "JapaneseName": null
-        },
-        {
-          "Value": 60,
-          "Name": "Unknown (60)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 61,
-          "Name": "Unknown (61)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 62,
-          "Name": "Unknown (62)",
-          "JapaneseName": null
-        }
-      ]
-    },
-    {
-      "Key": "State Info Type",
-      "Name": "State Info Type",
-      "JapaneseName": null,
-      "Source": "Reference",
-      "Values": [
-        {
-          "Value": 0,
-          "Name": "Unknown (0)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 1,
-          "Name": "Unknown (1)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 2,
-          "Name": "Unknown (2)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 3,
-          "Name": "Unknown (3)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 4,
-          "Name": "Unknown (4)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 6,
           "Name": "Unknown (6)",
           "JapaneseName": null
         },
         {
+          "Value": 7,
+          "Name": "Unknown (7)",
+          "JapaneseName": null
+        },
+        {
+          "Value": 8,
+          "Name": "Spell HP Decrease Value [Magic]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 9,
+          "Name": "Spell HP Decrease Value [Miracle]",
+          "JapaneseName": null
+        },
+        {
           "Value": 10,
-          "Name": "Unknown (10)",
+          "Name": "Spell HP Decrease Value [Pyromancy]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 11,
+          "Name": "Spell HP Decrease Value [Dark Magic]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 12,
+          "Name": "Spell HP Decrease Value [Dark Miracle]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 13,
+          "Name": "Equipment Durability Value Change [Left Hand Weapon]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 14,
+          "Name": "Equipment Durability Value Change [Right Hand Weapon]",
           "JapaneseName": null
         },
         {
           "Value": 15,
-          "Name": "Unknown (15)",
+          "Name": "Equipment Durability Value Change [All Equipped Weapons]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 16,
+          "Name": "Equipment Durability Value Change [All Equipment Armor]",
           "JapaneseName": null
         },
         {
           "Value": 17,
-          "Name": "Unknown (17)",
+          "Name": "Equipment Durability Value Change [All Equipment Rings]",
           "JapaneseName": null
         },
         {
           "Value": 18,
-          "Name": "Unknown (18)",
+          "Name": "Phantom Type",
           "JapaneseName": null
         },
         {
           "Value": 19,
-          "Name": "Unknown (19)",
+          "Name": "Player Light",
+          "JapaneseName": null
+        },
+        {
+          "Value": 20,
+          "Name": "Field Of View",
+          "JapaneseName": null
+        },
+        {
+          "Value": 21,
+          "Name": "Wet Type",
           "JapaneseName": null
         },
         {
           "Value": 22,
-          "Name": "Unknown (22)",
+          "Name": "HP Recovery On Kill SFX ID",
           "JapaneseName": null
         },
         {
           "Value": 23,
-          "Name": "Unknown (23)",
+          "Name": "HP Recovery On Kill SFX Dummy Poly ID",
           "JapaneseName": null
         },
         {
           "Value": 24,
-          "Name": "Unknown (24)",
+          "Name": "Jump Rise Speed",
           "JapaneseName": null
         },
         {
           "Value": 25,
-          "Name": "Unknown (25)",
+          "Name": "NPC Equip Weight",
+          "JapaneseName": null
+        },
+        {
+          "Value": 26,
+          "Name": "Jump Forward Speed Max",
           "JapaneseName": null
         },
         {
           "Value": 27,
-          "Name": "Unknown (27)",
+          "Name": "Jump Gravity Rate Min",
           "JapaneseName": null
         },
         {
           "Value": 28,
-          "Name": "Unknown (28)",
+          "Name": "NPC Equipment Durability Value Change [Left Hand Weapon]",
           "JapaneseName": null
         },
         {
           "Value": 29,
-          "Name": "Unknown (29)",
+          "Name": "NPC Equipment Durability Value Change [Right Hand Weapon]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 30,
+          "Name": "NPC Equipment Durability Value Change [All Equipped Weapons]",
           "JapaneseName": null
         },
         {
           "Value": 31,
-          "Name": "Unknown (31)",
+          "Name": "NPC Equipment Durability Value Change [All Equipment Armor]",
+          "JapaneseName": null
+        },
+        {
+          "Value": 32,
+          "Name": "NPC Equipment Durability Value Change [All Equipment Rings]",
           "JapaneseName": null
         },
         {
           "Value": 33,
-          "Name": "Unknown (33)",
+          "Name": "Armor Poise",
           "JapaneseName": null
         },
         {
@@ -4287,227 +5227,41 @@
           "JapaneseName": null
         },
         {
+          "Value": 35,
+          "Name": "Unknown (35)",
+          "JapaneseName": null
+        },
+        {
+          "Value": 36,
+          "Name": "Unknown (36)",
+          "JapaneseName": null
+        },
+        {
+          "Value": 37,
+          "Name": "Unknown (37)",
+          "JapaneseName": null
+        },
+        {
+          "Value": 38,
+          "Name": "Unknown (38)",
+          "JapaneseName": null
+        },
+        {
           "Value": 39,
           "Name": "Unknown (39)",
           "JapaneseName": null
-        },
-        {
-          "Value": 40,
-          "Name": "Unknown (40)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 41,
-          "Name": "Unknown (41)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 42,
-          "Name": "Unknown (42)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 43,
-          "Name": "Unknown (43)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 44,
-          "Name": "Unknown (44)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 46,
-          "Name": "Unknown (46)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 49,
-          "Name": "Unknown (49)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 50,
-          "Name": "Unknown (50)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 51,
-          "Name": "Unknown (51)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 52,
-          "Name": "Unknown (52)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 53,
-          "Name": "Unknown (53)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 54,
-          "Name": "Unknown (54)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 55,
-          "Name": "Unknown (55)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 56,
-          "Name": "Unknown (56)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 57,
-          "Name": "Unknown (57)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 58,
-          "Name": "Unknown (58)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 59,
-          "Name": "Unknown (59)",
-          "JapaneseName": null
         }
       ]
     },
     {
-      "Key": "Bow Type",
-      "Name": "Bow Type",
-      "JapaneseName": null,
-      "Source": "Reference",
-      "Values": [
-        {
-          "Value": 0,
-          "Name": "Regular Bows",
-          "JapaneseName": null
-        },
-        {
-          "Value": 1,
-          "Name": "Greatbows",
-          "JapaneseName": null
-        },
-        {
-          "Value": 2,
-          "Name": "Crossbows",
-          "JapaneseName": null
-        }
-      ]
-    },
-    {
-      "Key": "Player Property Type",
-      "Name": "Player Property Type",
-      "JapaneseName": null,
-      "Source": "Reference",
-      "Values": [
-        {
-          "Value": 11,
-          "Name": "Hex Self-Damage (Staff)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 12,
-          "Name": "Hex Self-Damage (Chime)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 13,
-          "Name": "Equipped Right-Hand Weapon Durability",
-          "JapaneseName": null
-        },
-        {
-          "Value": 14,
-          "Name": "Equipped Left-Hand Weapon Durability",
-          "JapaneseName": null
-        },
-        {
-          "Value": 15,
-          "Name": "Equipped Weapons Durability",
-          "JapaneseName": null
-        },
-        {
-          "Value": 16,
-          "Name": "Equipped Armor Durability",
-          "JapaneseName": null
-        },
-        {
-          "Value": 17,
-          "Name": "Equipped Rings Durability",
-          "JapaneseName": null
-        },
-        {
-          "Value": 18,
-          "Name": "Unknown (18)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 19,
-          "Name": "Unknown (19)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 20,
-          "Name": "Unknown (20)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 21,
-          "Name": "Unknown (21)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 22,
-          "Name": "Unknown (22)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 23,
-          "Name": "Unknown (23)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 25,
-          "Name": "Unknown (25)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 30,
-          "Name": "Unknown (30)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 31,
-          "Name": "Unknown (31)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 32,
-          "Name": "Unknown (32)",
-          "JapaneseName": null
-        },
-        {
-          "Value": 33,
-          "Name": "Unknown (33)",
-          "JapaneseName": null
-        }
-      ]
-    },
-    {
-      "Key": "Special Scaling Type",
-      "Name": "Special Scaling Type",
+      "Key": "DeadCountAtkRateType",
+      "Name": "DeadCountAtkRateType",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
         {
           "Value": 1,
-          "Name": "Hollowing",
+          "Name": "Hollow",
           "JapaneseName": null
         },
         {
@@ -4518,8 +5272,69 @@
       ]
     },
     {
-      "Key": "Attribute Type",
-      "Name": "Attribute Type",
+      "Key": "DamageTypeTrigger",
+      "Name": "DamageTypeTrigger",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "Any",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Physical",
+          "JapaneseName": null
+        },
+        {
+          "Value": 2,
+          "Name": "Magic",
+          "JapaneseName": null
+        },
+        {
+          "Value": 3,
+          "Name": "Lightning",
+          "JapaneseName": null
+        },
+        {
+          "Value": 4,
+          "Name": "Fire",
+          "JapaneseName": null
+        },
+        {
+          "Value": 5,
+          "Name": "Dark",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "TargetCharacter",
+      "Name": "TargetCharacter",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 3,
+          "Name": "Everyone",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Player",
+          "JapaneseName": null
+        },
+        {
+          "Value": 2,
+          "Name": "Enemy",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "LevelStatus",
+      "Name": "LevelStatus",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
@@ -4567,30 +5382,40 @@
           "Value": 9,
           "Name": "Adaptability",
           "JapaneseName": null
+        },
+        {
+          "Value": 10,
+          "Name": "Agility (Unused)",
+          "JapaneseName": null
+        },
+        {
+          "Value": 11,
+          "Name": "Luck (Unused)",
+          "JapaneseName": null
         }
       ]
     },
     {
-      "Key": "Estus Modification Type",
-      "Name": "Estus Modification Type",
+      "Key": "EstusModificationType",
+      "Name": "EstusModificationType",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
         {
           "Value": 1,
-          "Name": "Boost by 50",
+          "Name": "Estus Effect Correction",
           "JapaneseName": null
         },
         {
           "Value": 2,
-          "Name": "Reduce to 0",
+          "Name": "Estus Prohibited",
           "JapaneseName": null
         }
       ]
     },
     {
-      "Key": "SpEffect Scale Type",
-      "Name": "SpEffect Scale Type",
+      "Key": "EffectCorrectionTarget",
+      "Name": "EffectCorrectionTarget",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
@@ -4602,6 +5427,65 @@
         {
           "Value": 1,
           "Name": "Value",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "SFXDeletionTiming",
+      "Name": "SFXDeletionTiming",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "Invalid",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Effect Time Expired",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "StartAndEndConditions",
+      "Name": "StartAndEndConditions",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "None",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Remaining HP Percentage",
+          "JapaneseName": null
+        },
+        {
+          "Value": 2,
+          "Name": "Round Number",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "EffectTimeReductionConditions",
+      "Name": "EffectTimeReductionConditions",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "None",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Underwater",
           "JapaneseName": null
         }
       ]
@@ -4625,14 +5509,32 @@
       ]
     },
     {
-      "Key": "Buff Type",
-      "Name": "Buff Type",
+      "Key": "Fraction",
+      "Name": "Fraction",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
         {
           "Value": 0,
-          "Name": "All Physical",
+          "Name": "Truncation",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Round Up",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "EquipmentAttribute",
+      "Name": "EquipmentAttribute",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "Physical",
           "JapaneseName": null
         },
         {
@@ -4667,7 +5569,7 @@
         },
         {
           "Value": 7,
-          "Name": "Unknown (7)",
+          "Name": "Weapon Destruction",
           "JapaneseName": null
         },
         {
@@ -4683,8 +5585,193 @@
       ]
     },
     {
-      "Key": "Client Item Type",
-      "Name": "Client Item Type",
+      "Key": "EquipmentCategory",
+      "Name": "EquipmentCategory",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "None",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Weapon",
+          "JapaneseName": null
+        },
+        {
+          "Value": 2,
+          "Name": "Armor",
+          "JapaneseName": null
+        },
+        {
+          "Value": 3,
+          "Name": "Ring",
+          "JapaneseName": null
+        },
+        {
+          "Value": 4,
+          "Name": "Arrow",
+          "JapaneseName": null
+        },
+        {
+          "Value": 5,
+          "Name": "Item",
+          "JapaneseName": null
+        },
+        {
+          "Value": 6,
+          "Name": "Spell",
+          "JapaneseName": null
+        },
+        {
+          "Value": 7,
+          "Name": "Gesture",
+          "JapaneseName": null
+        },
+        {
+          "Value": 8,
+          "Name": "Override Weapon",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "EquipmentDestructionActivationConditions",
+      "Name": "EquipmentDestructionActivationConditions",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "Death",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Petrification",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "BulletAttackPowerType",
+      "Name": "BulletAttackPowerType",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "None",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Strength",
+          "JapaneseName": null
+        },
+        {
+          "Value": 2,
+          "Name": "Dexterity",
+          "JapaneseName": null
+        },
+        {
+          "Value": 3,
+          "Name": "Magic Power",
+          "JapaneseName": null
+        },
+        {
+          "Value": 4,
+          "Name": "Lightning",
+          "JapaneseName": null
+        },
+        {
+          "Value": 5,
+          "Name": "Flame",
+          "JapaneseName": null
+        },
+        {
+          "Value": 6,
+          "Name": "Dark",
+          "JapaneseName": null
+        },
+        {
+          "Value": 7,
+          "Name": "Poison",
+          "JapaneseName": null
+        },
+        {
+          "Value": 8,
+          "Name": "Bleeding",
+          "JapaneseName": null
+        },
+        {
+          "Value": 9,
+          "Name": "Weapon Destruction (Unused)",
+          "JapaneseName": null
+        },
+        {
+          "Value": 10,
+          "Name": "Curse (Unused)",
+          "JapaneseName": null
+        },
+        {
+          "Value": 11,
+          "Name": "Mundane (Unused)",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "WarpType",
+      "Name": "WarpType",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "Bonfire",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Map Points",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "SpellParryType",
+      "Name": "SpellParryType",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "Magic",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Lightning",
+          "JapaneseName": null
+        },
+        {
+          "Value": 2,
+          "Name": "Fire",
+          "JapaneseName": null
+        },
+        {
+          "Value": 3,
+          "Name": "Dark",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "SignType",
+      "Name": "SignType",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
@@ -4711,49 +5798,49 @@
       ]
     },
     {
-      "Key": "Server Item Type",
-      "Name": "Server Item Type",
+      "Key": "IntrusionType",
+      "Name": "IntrusionType",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
         {
           "Value": 0,
-          "Name": "Cracked Blue Eye Orb",
+          "Name": "Revenge Blue Spirit",
           "JapaneseName": null
         },
         {
           "Value": 1,
-          "Name": "Cracked Red Eye Orb",
+          "Name": "Dark Spirit",
           "JapaneseName": null
         }
       ]
     },
     {
-      "Key": "Passive Server Item Type",
-      "Name": "Passive Server Item Type",
+      "Key": "ForcedSummonSearchType",
+      "Name": "ForcedSummonSearchType",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
         {
           "Value": 0,
-          "Name": "Guardian's Seal",
+          "Name": "Blue Sentinel",
           "JapaneseName": null
         },
         {
           "Value": 1,
-          "Name": "Crest of the Rat",
+          "Name": "Rat King",
           "JapaneseName": null
         },
         {
           "Value": 2,
-          "Name": "Bell Keeper's Soul",
+          "Name": "Bell Keeper",
           "JapaneseName": null
         }
       ]
     },
     {
-      "Key": "Status Effect Type",
-      "Name": "Status Effect Type",
+      "Key": "StatusEffectType",
+      "Name": "StatusEffectType",
       "JapaneseName": null,
       "Source": "Reference",
       "Values": [
@@ -4769,32 +5856,32 @@
         },
         {
           "Value": 2,
-          "Name": "Unknown (2)",
+          "Name": "Weapon Destruction",
           "JapaneseName": null
         },
         {
           "Value": 3,
-          "Name": "Unknown (3)",
+          "Name": "Curse",
           "JapaneseName": null
         },
         {
           "Value": 4,
-          "Name": "Unknown (4)",
+          "Name": "Combustion",
           "JapaneseName": null
         },
         {
           "Value": 5,
-          "Name": "Silence",
+          "Name": "Spell Sealing",
           "JapaneseName": null
         },
         {
           "Value": 6,
-          "Name": "Unknown (6)",
+          "Name": "Water Wet",
           "JapaneseName": null
         },
         {
           "Value": 7,
-          "Name": "Unknown (7)",
+          "Name": "Blood Soaked",
           "JapaneseName": null
         },
         {
@@ -4804,32 +5891,55 @@
         },
         {
           "Value": 9,
-          "Name": "Unknown (9)",
+          "Name": "Oil Wet",
           "JapaneseName": null
         },
         {
           "Value": 10,
-          "Name": "Unknown (10)",
+          "Name": "Petrification",
           "JapaneseName": null
         },
         {
           "Value": 11,
-          "Name": "Unknown (11)",
+          "Name": "Poison Wet",
           "JapaneseName": null
         },
         {
           "Value": 12,
-          "Name": "Unknown (12)",
+          "Name": "Ash Coating",
           "JapaneseName": null
         },
         {
           "Value": 13,
-          "Name": "Unknown (13)",
+          "Name": "Bronze Coating",
           "JapaneseName": null
         },
         {
           "Value": 14,
-          "Name": "Unknown (14)",
+          "Name": "Snow Coating",
+          "JapaneseName": null
+        },
+        {
+          "Value": 15,
+          "Name": "Water Coating",
+          "JapaneseName": null
+        }
+      ]
+    },
+    {
+      "Key": "CalculationFormula",
+      "Name": "CalculationFormula",
+      "JapaneseName": null,
+      "Source": "Reference",
+      "Values": [
+        {
+          "Value": 0,
+          "Name": "Addition",
+          "JapaneseName": null
+        },
+        {
+          "Value": 1,
+          "Name": "Subtraction",
           "JapaneseName": null
         }
       ]
