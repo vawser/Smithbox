@@ -41,6 +41,12 @@ public class HavokScriptView
     private Task<HavokScriptCheck.Result> CheckTask;
     private HavokScriptCheck.Result CheckResult;
 
+    // Name official strings: how many env("…") / act("…") calls in OfficialScript (at OfficialRevision) pass an
+    // official (Japanese) name, counted when the cog menu is open and the text changed
+    private HavokScript OfficialScript;
+    private int OfficialRevision = -1;
+    private int OfficialCount;
+
     /// <summary>Set by a jump, so the window is brought to the front</summary>
     public bool FocusRequested;
 
@@ -103,6 +109,59 @@ public class HavokScriptView
         }
 
         Owner.Scripts.Changed();
+    }
+
+    private HavokScriptAnnotations Annotations()
+        => HavokScriptAnnotations.For(View.Project.Descriptor.ProjectType);
+
+    /// <summary>The shown script's env("…") / act("…") calls passing an official (Japanese) name (0 if the game has no names)</summary>
+    private int OfficialNameCount()
+    {
+        if (Script == null || !Script.IsReady || Script.Error != null)
+            return 0;
+
+        if (!ReferenceEquals(OfficialScript, Script) || OfficialRevision != Script.Revision)
+        {
+            OfficialScript = Script;
+            OfficialRevision = Script.Revision;
+            OfficialCount = Annotations()?.CountOfficialNames(Script.Text) ?? 0;
+        }
+
+        return OfficialCount;
+    }
+
+    /// <summary>
+    /// Replaces the shown script's env("&lt;official name&gt;", …) / act("&lt;official name&gt;", …) strings with the
+    /// annotation names (HavokScriptAnnotations.ReplaceOfficialNames), as an edit: unsaved until the editor's Save,
+    /// and Revert undoes it
+    /// </summary>
+    private void NameOfficialStrings()
+    {
+        var annotations = Annotations();
+
+        if (annotations == null || !Script.IsReady || Script.Error != null)
+            return;
+
+        // The edit box's typing first, so the replacement works on it (and the box then fills from the result)
+        CommitPending();
+        EditScript = null;
+
+        var text = annotations.ReplaceOfficialNames(Script.Text, out var replaced);
+
+        if (replaced == 0)
+            return;
+
+        Script.Commit(text);
+        FindFor = null;
+
+        if (ReferenceEquals(CheckedScript, Script))
+        {
+            CheckedScript = null;
+            CheckResult = null;
+        }
+
+        Owner.Scripts.Changed();
+        Smithbox.Log(this, LOC.Get("HAVOK_Script_Name_Official_Log", replaced, Script.Name));
     }
 
     private void SetEditing(bool editing)
@@ -287,6 +346,7 @@ public class HavokScriptView
         var check = false;
         var reload = false;
         var back = false;
+        var nameOfficial = false;
 
         if (EditorQuickBar.CogMenu("havokScriptCogMenu"))
         {
@@ -310,6 +370,9 @@ public class HavokScriptView
 
             if (EditorQuickBar.Checkbox("HAVOK_Script_Annotate", "scriptAnnotateMenu", ref annotate, "HAVOK_Script_Annotate_TT"))
                 reload = true;
+
+            nameOfficial |= EditorQuickBar.MenuItem("HAVOK_Script_Name_Official", "scriptNameOfficialMenu",
+                LOC.Get("HAVOK_Script_Name_Official_TT", OfficialNameCount()), canEdit && OfficialNameCount() > 0);
 
             ImGui.EndPopup();
         }
@@ -427,6 +490,10 @@ public class HavokScriptView
         // Check: load and run the script's top level, as the game does when it loads it
         if (check)
             StartCheck(scripts);
+
+        // Name official strings: env("<Japanese name>", …) → env(<annotation name>, …), as an edit (Revert undoes it)
+        if (nameOfficial)
+            NameOfficialStrings();
 
         if (Script.IsReady && Script.Error == null)
         {

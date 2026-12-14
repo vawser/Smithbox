@@ -9,8 +9,6 @@
 #----------------------------------------------------
 # Easy (small change, the supporting code is already there)
 #----------------------------------------------------
-- [Havok/Behavior] Replacement action to replace japanese string with annotation var
-    - HavokScriptAnnotations.Apply and the Japanese name table already exist
 - [Lua] Facing on target entity is inverse
     - Likely a sign flip in LuaTargetGizmo / the facing check in LuaSituation
 - [Lua] Add reference outline: quick links to used SpEffects/animations

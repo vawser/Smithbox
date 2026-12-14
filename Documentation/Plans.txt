@@ -64,7 +64,6 @@
 #----------------------------------------------------
 - Character Reloader: add support for DS2S / DS1R
 - Script lines should stay in Edit mode
-- Replacement action to replace japanese string with annotation var
 
 #----------------------------------------------------
 # Cutscene Editor

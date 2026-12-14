@@ -145,6 +145,132 @@ public class HavokScriptAnnotations
         return Header(usedEnv, usedAct) + body;
     }
 
+    /// <summary>
+    /// The env("…") / act("…") calls in the script whose string is FromSoftware's official (Japanese) name for an ID
+    /// the game has a name for, as (string token, entry, is env). The exe looks such a string up in its name table,
+    /// so the call means the same as one passing the ID.
+    /// </summary>
+    private List<(LuaToken Token, Entry Entry, bool IsEnv)> OfficialCalls(List<LuaToken> tokens)
+    {
+        var envByOfficial = ByOfficial(Env);
+        var actByOfficial = ByOfficial(Act);
+        var calls = new List<(LuaToken, Entry, bool)>();
+
+        for (var i = 0; i + 3 < tokens.Count; i++)
+        {
+            var t = tokens[i];
+
+            if (t.Kind != LuaTokenKind.Name || t.Text is not ("env" or "act"))
+                continue;
+
+            if (i > 0 && (tokens[i - 1].Is(".") || tokens[i - 1].Is(":")))
+                continue;
+
+            var arg = tokens[i + 2];
+
+            if (!tokens[i + 1].Is("(") || arg.Kind != LuaTokenKind.String || !(tokens[i + 3].Is(",") || tokens[i + 3].Is(")")))
+                continue;
+
+            // A plain quoted string with no escapes (a long [[…]] string or an escape is left alone)
+            if (arg.Text.Length < 2 || arg.Text[0] is not ('"' or '\'') || arg.Text[^1] != arg.Text[0] || arg.Text.Contains('\\'))
+                continue;
+
+            var isEnv = t.Text == "env";
+
+            if ((isEnv ? envByOfficial : actByOfficial).TryGetValue(arg.Text[1..^1], out var entry))
+                calls.Add((arg, entry, isEnv));
+        }
+
+        return calls;
+    }
+
+    // Official name → entry, for the IDs with a name (an official name alone would only become Unknown<id>)
+    private static Dictionary<string, Entry> ByOfficial(Dictionary<int, Entry> names)
+    {
+        var map = new Dictionary<string, Entry>(StringComparer.Ordinal);
+
+        foreach (var e in names.Values)
+            if (!string.IsNullOrEmpty(e.Official) && e.Name != null)
+                map.TryAdd(e.Official, e);
+
+        return map;
+    }
+
+    /// <summary>How many env("…") / act("…") calls pass an official (Japanese) name that ReplaceOfficialNames would name</summary>
+    public int CountOfficialNames(string text)
+        => OfficialCalls(LuaLexer.Tokenize(text, null)).Count;
+
+    /// <summary>
+    /// The script with each env("&lt;official name&gt;", …) / act("&lt;official name&gt;", …) call passing the ID's
+    /// annotation name instead (env("特殊効果IDを取得", 100) → env(HasSpEffect, 100)). A name the script already defines
+    /// as that ID (an annotated script) is used as it is; the others are defined at the top, as Apply does. The text as
+    /// it is when there is no such call.
+    /// </summary>
+    public string ReplaceOfficialNames(string text, out int replaced)
+    {
+        var tokens = LuaLexer.Tokenize(text, null);
+        var calls = OfficialCalls(tokens);
+        replaced = calls.Count;
+
+        if (calls.Count == 0)
+            return text;
+
+        var taken = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var t in tokens)
+            if (t.Kind == LuaTokenKind.Name)
+                taken.Add(t.Text);
+
+        // The script's own top-level "Name = <id>" definitions
+        var defined = new Dictionary<string, int>(StringComparer.Ordinal);
+        for (var i = 0; i + 2 < tokens.Count; i++)
+        {
+            if (tokens[i].Kind == LuaTokenKind.Name && tokens[i].Column == 1 && tokens[i + 1].Is("=")
+                && tokens[i + 2].Kind == LuaTokenKind.Number && int.TryParse(tokens[i + 2].Text, out var value))
+                defined.TryAdd(tokens[i].Text, value);
+        }
+
+        var newEnv = new SortedDictionary<int, string>();
+        var newAct = new SortedDictionary<int, string>();
+        var chosen = new Dictionary<(bool, int), string>();
+        var edits = new List<(int Start, int Length, string Name)>();
+
+        foreach (var (token, entry, isEnv) in calls)
+        {
+            if (!chosen.TryGetValue((isEnv, entry.Id), out var name))
+            {
+                name = entry.Name;
+
+                // Defined as this ID already: used as it is. Used for something else: kept apart, as Apply does
+                if (!(defined.TryGetValue(name, out var id) && id == entry.Id))
+                {
+                    if (taken.Contains(name))
+                        name += isEnv ? "_Env" : "_Act";
+
+                    if (!(defined.TryGetValue(name, out id) && id == entry.Id))
+                        (isEnv ? newEnv : newAct)[entry.Id] = name;
+                }
+
+                chosen[(isEnv, entry.Id)] = name;
+            }
+
+            edits.Add((token.Start, token.Length, name));
+        }
+
+        var body = new StringBuilder(text.Length);
+        var at = 0;
+
+        foreach (var (start, length, name) in edits)
+        {
+            body.Append(text, at, start - at);
+            body.Append(name);
+            at = start + length;
+        }
+
+        body.Append(text, at, text.Length - at);
+
+        return newEnv.Count + newAct.Count > 0 ? Header(newEnv, newAct) + body : body.ToString();
+    }
+
     private static string NameFor(Dictionary<int, Entry> names, int id, bool isEnv, HashSet<string> taken)
     {
         var name = names.TryGetValue(id, out var e) && e.Name != null ? e.Name : $"Unknown{id}";
