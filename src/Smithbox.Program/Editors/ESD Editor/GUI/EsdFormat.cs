@@ -49,9 +49,19 @@ public static class EsdFormat
     }
 
     /// <summary>
-    /// An expression as text, with the catalogue's function names and enum value names for literal enum args.
+    /// The name of what a literal ID arg refers to (an event flag's alias, a param row's name, a text entry, a machine's
+    /// alias), or null. index is the arg's position in its call; argValue gives another arg of the call as a constant.
     /// </summary>
-    public static string Text(EsdKindCatalog cat, EsdExprNode n)
+    public delegate string IdNamer(EsdCallDef def, int index, long value, Func<int, long?> argValue);
+
+    /// <summary>An ID with its name after it, as the States graph shows it: <c>1234 [name]</c></summary>
+    public static string WithIdName(string text, string name) => string.IsNullOrEmpty(name) ? text : $"{text} [{name}]";
+
+    /// <summary>
+    /// An expression as text, with the catalogue's function names and enum value names for literal enum args, and
+    /// (with names) the name of each literal ID arg.
+    /// </summary>
+    public static string Text(EsdKindCatalog cat, EsdExprNode n, IdNamer names = null)
     {
         if (n == null)
             return "?";
@@ -62,21 +72,22 @@ public static class EsdFormat
                 {
                     var id = n.FunctionId;
                     var def = id != null ? cat?.Function(id.Value) : null;
-                    var name = id != null ? FunctionName(cat, id.Value) : $"call[{Text(cat, n.Children[0])}]";
+                    var name = id != null ? FunctionName(cat, id.Value) : $"call[{Text(cat, n.Children[0], names)}]";
                     var args = new List<string>();
+                    long? ArgValue(int i) => i >= 0 && i + 1 < n.Children.Count ? EsdExpr.Constant(n.Children[i + 1]) : null;
                     for (int k = 1; k < n.Children.Count; k++)
-                        args.Add(ArgText(cat, def, k - 1, n.Children[k]));
+                        args.Add(ArgText(cat, def, k - 1, n.Children[k], names, ArgValue));
                     return $"{name}({string.Join(", ", args)})";
                 }
             case EsdExprKind.Binary:
                 {
-                    string Side(EsdExprNode c) { var t = Text(cat, c); return EsdExpr.Strip(c).Kind == EsdExprKind.Binary ? $"({t})" : t; }
+                    string Side(EsdExprNode c) { var t = Text(cat, c, names); return EsdExpr.Strip(c).Kind == EsdExprKind.Binary ? $"({t})" : t; }
                     return $"{Side(n.Children[0])} {EsdExpr.BinaryName(n.Op)} {Side(n.Children[1])}";
                 }
             case EsdExprKind.Unary when n.Op is 0xA6 or 0xB7:
-                return Text(cat, n.Children[0]);
+                return Text(cat, n.Children[0], names);
             case EsdExprKind.Unary when n.Op is >= 0xA7 and <= 0xAE:
-                return $"(r{n.Op - 0xA7} = {Text(cat, n.Children[0])})";
+                return $"(r{n.Op - 0xA7} = {Text(cat, n.Children[0], names)})";
             case EsdExprKind.Unary when n.Op == 0xB8:
                 return $"arg{Text(cat, n.Children[0])}";
             default:
@@ -84,20 +95,25 @@ public static class EsdFormat
         }
     }
 
-    /// <summary>An arg of a call: its enum value's name when the arg is an enum and the value a literal</summary>
-    public static string ArgText(EsdKindCatalog cat, EsdCallDef def, int index, EsdExprNode arg)
+    /// <summary>
+    /// An arg of a call: its enum value's name when the arg is an enum and the value a literal; else its text, with
+    /// (given names) the name of the ID it holds. argValue gives the call's other args as constants.
+    /// </summary>
+    public static string ArgText(EsdKindCatalog cat, EsdCallDef def, int index, EsdExprNode arg, IdNamer names = null, Func<int, long?> argValue = null)
     {
         var argDef = def != null && index < def.Args.Count ? def.Args[index] : null;
-        if (argDef?.Enum != null && EsdExpr.Constant(arg) is long v && cat?.FindEnum(argDef.Enum)?.ValueName(v) is { } name)
+        var constant = EsdExpr.Constant(arg);
+        if (argDef?.Enum != null && constant is long v && cat?.FindEnum(argDef.Enum)?.ValueName(v) is { } name)
             return name;
-        return Text(cat, arg);
+        var text = Text(cat, arg, names);
+        return names != null && constant is long id ? WithIdName(text, names(def, index, id, argValue)) : text;
     }
 
     /// <summary>A whole bytecode blob as text, or its hex when it doesn't decode</summary>
-    public static string ExprText(EsdKindCatalog cat, byte[] code)
+    public static string ExprText(EsdKindCatalog cat, byte[] code, IdNamer names = null)
     {
         var node = EsdExpr.Decode(code);
-        return node != null ? Text(cat, node) : $"<{Hex(code)}>";
+        return node != null ? Text(cat, node, names) : $"<{Hex(code)}>";
     }
 
     public static string Hex(byte[] data)

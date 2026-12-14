@@ -1,0 +1,93 @@
+#----------------------------------------------------
+# Plans by Implementation Difficulty
+# Items from Plans.txt, ranked by how much existing code they can build on.
+# Within each tier, easiest first. [Editor] tags show where each came from.
+#----------------------------------------------------
+
+
+
+#----------------------------------------------------
+# Easy (small change, the supporting code is already there)
+#----------------------------------------------------
+- [Havok/Behavior] Replacement action to replace japanese string with annotation var
+    - HavokScriptAnnotations.Apply and the Japanese name table already exist
+- [Lua] Facing on target entity is inverse
+    - Likely a sign flip in LuaTargetGizmo / the facing check in LuaSituation
+- [Lua] Add reference outline: quick links to used SpEffects/animations
+    - LuaOutline lists functions; LuaDefinitionIndex and the parser exist
+- [Animation] Add option to add collapsible categories for each aXXX group in the Clips list
+    - AnimationEditorBank.CategoryOf already gives the group
+- [FX] Assets/Resouces tool section doesn't work for DS2
+    - Bug fix: FxResourcesTool already has DS2 code paths
+
+#----------------------------------------------------
+# Easy-Medium
+#----------------------------------------------------
+- [EMEVD] Add auto-fill value ranges for templates (i.e. disable enemies with entity IDs between X and Y)
+    - Template library and tool exist; needs repeated instances over an ID range
+- [Cutscene] Add 'Record Camera' tool that allows for a user's camera movement to be recorded as a camera path
+    - Camera keys, editing and save-to-Havok exist; only sampling the viewport camera is new
+- [Havok/Behavior] Script lines should stay in Edit mode
+    - Edit mode is switched off on purpose because the edit box can't scroll to a line; needs scroll-to-line
+- [Animation] Add Character Preview (replace Weapon Assignment)
+    - Reuse the Model Editor's ModelCharacterPreview
+- [Lua] Add option for Lua compile on save
+    - Compiler lives outside the repo (DSLuaDecompiler/LuaCompiler); must be vendored in
+- [Map] Variant tool: add support for Objects
+    - Asset Variant tool is ER/NR/AC6 only; objects need objbnd fork, MTD+TPF recolour, ObjectParam copy
+    - Mapped out in Model Variants Plan.md §1
+- [Text] FMG Reloader: add support for DS1R (DS1R half of the DS2S / DS1R item)
+    - Fits the existing profile model; needs AOBs
+
+#----------------------------------------------------
+# Medium
+#----------------------------------------------------
+- [Model] Character Scale: add support for DES, DS1R
+    - hk55/hk2015 clip writers now exist; needs HavokFieldScale rules, FLVER0 scaling (DES), param mapping
+- [Animation] Add direct conversion tool so clips can be converted to other Havok formats
+    - Per-version clip writers and the Retarget tool exist; mostly a new UI around them
+- [Cutscene] Subtitles: timing cuts for sounds that play partly in cut X and continue in cut Y
+    - CutsceneSubtitles/CutsceneTalk exist; carry-over between cuts is new logic
+- [Cutscene] Look at why some cutscenes lack their surrounding elements
+    - Investigation first (CutsceneMapBackdrop); effort unknown until the cause is found
+- [Lua] Improve accuracy of Battle Sim: currently a bit janky
+    - Open-ended tuning of existing simulation code
+
+#----------------------------------------------------
+# Medium-Hard (needs reverse engineering of game memory or formats)
+#----------------------------------------------------
+- [Text] FMG Reloader: add support for DS2S
+    - DS2S keeps FMGs as loose files, so the binder-based profile model doesn't fit; needs AOBs
+- [Material] Material Reloader: add reload support for MTD (DS1R/DS2S/DS3/SDT)
+    - Reloader is MATBIN only; MTD needs a different parse entry point and offsets per game
+- [Havok/Behavior] Character Reloader: add support for DS2S / DS1R
+    - Needs the reload function found in each exe
+- [Time Act] DS2: TAE support (requires some additional stuff for the 'network' concept DS2 has)
+    - SoulsFormats reads/writes the format; editor gated off, templates and DS2 preview missing
+- [Sound] Add support for Wwise sound add
+    - Wwise replace is done; adding needs new HIRC objects
+- [Sound] Add support for FMOD sound add/replace
+    - FSB/FEV are read-only; likely needs a Vorbis/FADPCM encoder
+- [Model] GXItem support
+    - GXItem data is a raw byte array; per-ID layouts are undocumented
+
+#----------------------------------------------------
+# Hard
+#----------------------------------------------------
+- [Rendering] NR: two-part animations (upper/lower body) don't yet play correctly
+    - Playback must evaluate behavior layers with bone masks (Behavior/7. NR player idle pose layering.md)
+- [FX] Add conversion tool to convert between FX types
+    - No converter exists; models for FFX/FXR1/FXR3 exist but layouts differ a lot
+- [Map] Character Port: support porting characters
+    - Only a static-model prototype; needs hk2014 -> hk2018 graph conversion and TAE conversion (Game Port.md §3)
+- [Param] DB_NT: param RE via the main file
+    - 270 paramdefs of unk fields; ARM64 NSO disassembly and field inference, mostly research
+
+#----------------------------------------------------
+# Very Hard (large new systems)
+#----------------------------------------------------
+- [Model] Model Editor: Proper model creation workflow
+    - Combo-box selector: Model Editor (current), Model Designer (BSP-style editor, like COD4)
+    - No mesh importer and no brush/BSP code exist yet (Model Creation Plan.md)
+- [Rendering] Game-accurate rendering: Rendering Replication Plan.md
+    - Multi-stage program already under way

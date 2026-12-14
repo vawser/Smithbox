@@ -29,6 +29,29 @@ public class EsdStateView
 
     public bool IsCodeView => CFG.Current.EsdEditor.EsdEditor_Code_View;
 
+    /// <summary>
+    /// Names the IDs the blocks show (an event flag's alias, a param row's name, a text entry, a machine's alias),
+    /// or null when the cog menu's ID Names is off
+    /// </summary>
+    private EsdFormat.IdNamer IdNames
+    {
+        get
+        {
+            if (!CFG.Current.EsdEditor.EsdEditor_States_Display_Id_Names)
+                return null;
+            var cat = Catalog;
+            return (def, index, value, argValue) => View.Links.IdName(def, index, value, argValue, cat);
+        }
+    }
+
+    /// <summary>A command's arg i as a constant, or null (an item arg's type, for its param)</summary>
+    private static Func<int, long?> CommandArgValue(ESD.CommandCall c) =>
+        i => i >= 0 && i < c.Arguments.Count ? EsdExpr.Constant(EsdExpr.Decode(c.Arguments[i])) : null;
+
+    /// <summary>The name of a command arg's ID, when the arg is just a literal with a role</summary>
+    private static string CommandArgName(EsdFormat.IdNamer names, ESD.CommandCall c, EsdCallDef def, int i, EsdExprNode node) =>
+        names != null && def != null && EsdExpr.Constant(node) is long v ? names(def, i, v, CommandArgValue(c)) : null;
+
     // The machine's problems (EsdChecks), by the condition or command they're on
     private List<EsdProblem> Problems = new();
     private HashSet<object> ProblemItems = new(ReferenceEqualityComparer.Instance);
@@ -259,6 +282,8 @@ public class EsdStateView
 
             EditorQuickBar.Checkbox("ESD_Comments_Toggle", "esdShowCommentsCog", ref CFG.Current.EsdEditor.EsdEditor_Show_Comments, "ESD_Comments_Toggle_TT");
 
+            EditorQuickBar.Checkbox("ESD_Id_Names_Toggle", "esdShowIdNamesCog", ref CFG.Current.EsdEditor.EsdEditor_States_Display_Id_Names, "ESD_Id_Names_Toggle_TT");
+
             ImGui.EndPopup();
         }
 
@@ -397,10 +422,11 @@ public class EsdStateView
                     fields.Add(EsdFormat.CommandName(cat, c));
                     fields.Add($"{c.CommandBank}:{c.CommandID}");
                     fields.Add(c.CommandID.ToString());
+                    var names = IdNames;
                     for (var i = 0; i < c.Arguments.Count; i++)
                     {
                         var node = EsdExpr.Decode(c.Arguments[i]);
-                        fields.Add(node != null ? EsdFormat.ArgText(cat, def, i, node) : EsdFormat.Hex(c.Arguments[i]));
+                        fields.Add(node != null ? EsdFormat.ArgText(cat, def, i, node, names, CommandArgValue(c)) : EsdFormat.Hex(c.Arguments[i]));
                     }
                     break;
                 }
@@ -410,7 +436,7 @@ public class EsdStateView
                     var always = EsdExpr.IsAlways(c.Evaluator);
                     fields.Add(row.Branch != null ? CodeLabel(row.Branch.Label) : LOC.Get(always ? "ESD_States_Always" : "ESD_States_If"));
                     if (!always)
-                        fields.Add(EsdFormat.ExprText(cat, c.Evaluator));
+                        fields.Add(EsdFormat.ExprText(cat, c.Evaluator, IdNames));
                     if (c.TargetState is long target)
                         AddState(target);
                     break;
@@ -1541,12 +1567,14 @@ public class EsdStateView
         if (kind == EsdCommandKind.CallMachine && View.Selection.SelectedFile?.Esd?.StateGroups.ContainsKey(c.CommandID) == false)
             x = TextChip(drawList, new Vector2(x, chipY), LOC.Get("ESD_States_Missing_Chip"), UI.Current.ImGui_Invalid_Text_Color, true, chipH) + 6f;
 
+        var names = IdNames;
         for (var i = 0; i < c.Arguments.Count; i++)
         {
             var argDef = def != null && i < def.Args.Count ? def.Args[i] : null;
             var node = EsdExpr.Decode(c.Arguments[i]);
             x = node != null
-                ? Chip(drawList, new Vector2(x, chipY), node, cat, argDef, 0, chipH, true, new List<int>(), hits, i) + 5f
+                ? Chip(drawList, new Vector2(x, chipY), node, cat, argDef, 0, chipH, true, new List<int>(), hits, i, names,
+                    CommandArgName(names, c, def, i, node)) + 5f
                 : TextChip(drawList, new Vector2(x, chipY), $"<{EsdFormat.Hex(c.Arguments[i])}>", EsdFormat.StatusChipColor, false, chipH) + 5f;
         }
 
@@ -1597,7 +1625,7 @@ public class EsdStateView
         {
             var node = EsdExpr.Decode(c.Evaluator);
             x = node != null
-                ? Chip(drawList, new Vector2(x, chipY), node, cat, null, 0, chipH, true, new List<int>(), hits, -1) + 8f
+                ? Chip(drawList, new Vector2(x, chipY), node, cat, null, 0, chipH, true, new List<int>(), hits, -1, IdNames) + 8f
                 : TextChip(drawList, new Vector2(x, chipY), $"<{EsdFormat.Hex(c.Evaluator)}>", EsdFormat.StatusChipColor, false, chipH) + 8f;
         }
 
@@ -1713,7 +1741,7 @@ public class EsdStateView
         {
             var argDef = def != null && i < def.Args.Count ? def.Args[i] : null;
             var node = EsdExpr.Decode(c.Arguments[i]);
-            var value = node != null ? EsdFormat.ArgText(cat, def, i, node) : $"<{EsdFormat.Hex(c.Arguments[i])}>";
+            var value = node != null ? EsdFormat.ArgText(cat, def, i, node, IdNames, CommandArgValue(c)) : $"<{EsdFormat.Hex(c.Arguments[i])}>";
             lines.Add(argDef != null ? $"  {argDef.Name} ({argDef.Type}): {value}" : $"  arg{i}: {value}");
         }
 
@@ -1735,10 +1763,11 @@ public class EsdStateView
 
     /// <summary>
     /// An expression as nested reporter chips: a call holds its args, an operator its two sides. With draw false it
-    /// only measures. Returns the right edge.
+    /// only measures. Returns the right edge. names (null: none) names the literal IDs of calls; idName is the name of
+    /// this node's own ID, when it is a literal with a role.
     /// </summary>
     private static float Chip(ImDrawListPtr drawList, Vector2 pos, EsdExprNode n, EsdKindCatalog cat, EsdArgDef argDef, int depth, float h, bool draw,
-        List<int> path, List<ChipHit> hits, int arg)
+        List<int> path, List<ChipHit> hits, int arg, EsdFormat.IdNamer names = null, string idName = null)
     {
         // Markers that don't change the value draw as what they mark (the path still steps through them)
         while (n.Kind == EsdExprKind.Unary && n.Op is 0xA6 or 0xB7)
@@ -1760,13 +1789,25 @@ public class EsdStateView
                     var def = id != null ? cat?.Function(id.Value) : null;
                     var name = id != null ? EsdFormat.FunctionName(cat, id.Value) : "call";
                     var color = def != null ? EsdFormat.FunctionChipColor : EsdFormat.UnknownFunctionChipColor;
+
+                    // The names of the call's literal ID args, looked up once for the measuring and drawing passes
+                    string[] argNames = null;
+                    if (names != null && def != null)
+                    {
+                        long? ArgValue(int i) => i >= 0 && i + 1 < n.Children.Count ? EsdExpr.Constant(n.Children[i + 1]) : null;
+                        argNames = new string[n.Children.Count];
+                        for (var k = 1; k < n.Children.Count; k++)
+                            if (EsdExpr.Constant(n.Children[k]) is long v)
+                                argNames[k] = names(def, k - 1, v, ArgValue);
+                    }
+
                     return Composite(drawList, pos, h, color, draw, (x, d) =>
                     {
                         x = Label(drawList, x, textY, name, d) + 4f;
                         for (var k = 1; k < n.Children.Count; k++)
                         {
                             var ad = def != null && k - 1 < def.Args.Count ? def.Args[k - 1] : null;
-                            x = Chip(drawList, new Vector2(x, innerY), n.Children[k], cat, ad, depth + 1, inner, d, Child(k), hits, arg) + 3f;
+                            x = Chip(drawList, new Vector2(x, innerY), n.Children[k], cat, ad, depth + 1, inner, d, Child(k), hits, arg, names, argNames?[k]) + 3f;
                         }
                         return x;
                     });
@@ -1774,15 +1815,15 @@ public class EsdStateView
             case EsdExprKind.Binary:
                 return Composite(drawList, pos, h, EsdFormat.OperatorChipColor, draw, (x, d) =>
                 {
-                    x = Chip(drawList, new Vector2(x, innerY), n.Children[0], cat, null, depth + 1, inner, d, Child(0), hits, arg) + 4f;
+                    x = Chip(drawList, new Vector2(x, innerY), n.Children[0], cat, null, depth + 1, inner, d, Child(0), hits, arg, names) + 4f;
                     x = Label(drawList, x, textY, EsdExpr.BinaryName(n.Op), d) + 4f;
-                    return Chip(drawList, new Vector2(x, innerY), n.Children[1], cat, null, depth + 1, inner, d, Child(1), hits, arg);
+                    return Chip(drawList, new Vector2(x, innerY), n.Children[1], cat, null, depth + 1, inner, d, Child(1), hits, arg, names);
                 });
             case EsdExprKind.Unary when n.Op is >= 0xA7 and <= 0xAE:
                 return Composite(drawList, pos, h, EsdFormat.RegisterChipColor, draw, (x, d) =>
                 {
                     x = Label(drawList, x, textY, $"r{n.Op - 0xA7} =", d) + 4f;
-                    return Chip(drawList, new Vector2(x, innerY), n.Children[0], cat, null, depth + 1, inner, d, Child(0), hits, arg);
+                    return Chip(drawList, new Vector2(x, innerY), n.Children[0], cat, null, depth + 1, inner, d, Child(0), hits, arg, names);
                 });
             case EsdExprKind.Unary when n.Op == 0xB8 && EsdExpr.Constant(n.Children[0]) is long argIndex:
                 return Leaf(drawList, pos, h, $"arg{argIndex}", EsdFormat.ArgChipColor, true, draw);
@@ -1790,14 +1831,14 @@ public class EsdStateView
                 return Composite(drawList, pos, h, EsdFormat.StatusChipColor, draw, (x, d) =>
                 {
                     x = Label(drawList, x, textY, n.Op == 0xB8 ? "arg" : $"op{n.Op:X2}", d) + 4f;
-                    return Chip(drawList, new Vector2(x, innerY), n.Children[0], cat, null, depth + 1, inner, d, Child(0), hits, arg);
+                    return Chip(drawList, new Vector2(x, innerY), n.Children[0], cat, null, depth + 1, inner, d, Child(0), hits, arg, names);
                 });
             case EsdExprKind.Leaf:
                 return Leaf(drawList, pos, h, EsdExpr.Text(n), EsdFormat.StatusChipColor, false, draw);
             case EsdExprKind.Int when argDef?.Enum != null && cat?.FindEnum(argDef.Enum)?.ValueName(n.IntValue) is { } enumName:
                 return LiteralLeaf(drawList, pos, h, enumName, EsdFormat.EnumChipColor, draw, n, path, hits, argDef, arg);
             default:
-                return LiteralLeaf(drawList, pos, h, EsdExpr.Text(n), EsdFormat.LiteralChipColor, draw, n, path, hits, argDef, arg);
+                return LiteralLeaf(drawList, pos, h, n.Kind == EsdExprKind.Int ? EsdFormat.WithIdName(EsdExpr.Text(n), idName) : EsdExpr.Text(n), EsdFormat.LiteralChipColor, draw, n, path, hits, argDef, arg);
         }
     }
 

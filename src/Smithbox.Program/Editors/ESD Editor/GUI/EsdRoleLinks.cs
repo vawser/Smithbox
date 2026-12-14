@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
+using StudioCore.Editors.MetadataEditor;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Editors.TextEditor;
 using System.Text.RegularExpressions;
@@ -237,9 +238,70 @@ public class EsdRoleLinks
         }
     }
 
-    private static string Shorten(string text)
+    /// <summary>
+    /// The short name shown after an ID in the States graph (<see cref="EsdFormat.IdNamer"/>): an event flag's alias, a
+    /// param row's name, a text entry or a machine's alias; null when the arg has no role or the ID no name.
+    /// argValue gives another arg of the same call as a constant (an item's type).
+    /// </summary>
+    public string IdName(EsdCallDef def, int index, long value, Func<int, long?> argValue, EsdKindCatalog cat)
+    {
+        var role = RoleOf(def, index);
+        switch (role.Kind)
+        {
+            case EsdRoleKind.EventFlag when value > 0:
+                return FlagAlias(value);
+
+            case EsdRoleKind.Param or EsdRoleKind.Item when value is not (0 or -1):
+                {
+                    long? selector = role.Kind == EsdRoleKind.Item ? argValue?.Invoke(role.Selector) : null;
+                    var param = ParamOf(role, def, selector, cat);
+                    var row = param != null ? FindRow(param, value) : null;
+                    return string.IsNullOrEmpty(row?.Name) ? null : Shorten(row.Name, 40);
+                }
+
+            case EsdRoleKind.Text when value >= 0:
+                return FindText(role.Fmg, value)?.Entry?.Text is { Length: > 0 } t ? Shorten(t, 40) : null;
+
+            case EsdRoleKind.Machine:
+                {
+                    var name = EsdFormat.MachineName(View.Selection.SelectedFile, value);
+                    return name.Length > 0 ? Shorten(name, 40) : null;
+                }
+        }
+        return null;
+    }
+
+    // Event flag aliases by ID, rebuilt when the alias list is replaced or changes size (as EventFlagTool's)
+    private List<AliasEntry> FlagAliasSource;
+    private int FlagAliasCount = -1;
+    private Dictionary<long, string> FlagAliasIndex = new();
+
+    private string FlagAlias(long flag)
+    {
+        var aliases = Project.Handler.ProjectData?.Aliases;
+        if (aliases == null || !aliases.TryGetValue(ProjectAliasType.EventFlags, out var list) || list == null)
+            return null;
+
+        if (list != FlagAliasSource || list.Count != FlagAliasCount)
+        {
+            var index = new Dictionary<long, string>();
+            foreach (var entry in list)
+            {
+                if (long.TryParse(entry?.ID, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var id)
+                    && !string.IsNullOrEmpty(entry.Name))
+                    index.TryAdd(id, entry.Name);
+            }
+            FlagAliasSource = list;
+            FlagAliasCount = list.Count;
+            FlagAliasIndex = index;
+        }
+
+        return FlagAliasIndex.TryGetValue(flag, out var name) ? Shorten(name, 40) : null;
+    }
+
+    private static string Shorten(string text, int max = 60)
     {
         var oneLine = text.Replace("\r", "").Replace('\n', ' ');
-        return oneLine.Length > 60 ? oneLine[..57] + "..." : oneLine;
+        return oneLine.Length > max ? oneLine[..(max - 3)] + "..." : oneLine;
     }
 }

@@ -424,6 +424,8 @@
 
     { "Key": "ESD_Comments_Toggle", "Text": "Comments" },
     { "Key": "ESD_Comments_Toggle_TT", "Text": "Show the comment bubbles next to the blocks. Comments are your own notes: they aren't saved into the ESD, but kept with the project in .smithbox/Project/ESD/Comments." },
+    { "Key": "ESD_Id_Names_Toggle", "Text": "ID Names" },
+    { "Key": "ESD_Id_Names_Toggle_TT", "Text": "Show what an ID refers to after it in the blocks: an event flag's alias, a param row's name, a text entry or a machine's alias. Param row names and text show once the Param Editor and Text Editor have loaded them." },
     { "Key": "ESD_Comment_Add", "Text": "Add Comment" },
     { "Key": "ESD_Comment_Edit", "Text": "Edit Comment" },
     { "Key": "ESD_Comment_Remove", "Text": "Remove Comment" },

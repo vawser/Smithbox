@@ -2,3 +2,4 @@
 # TODO 
 #---------------------
 
+Look at Plans by Difficulty.txt, implement:

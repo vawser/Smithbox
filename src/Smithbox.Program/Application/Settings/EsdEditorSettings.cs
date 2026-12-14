@@ -32,6 +32,7 @@ public sealed class EsdEditorSettings : ICfgSection
     ///------------------------------------------------------------
     public bool EsdEditor_Code_View = true;
     public bool EsdEditor_Show_Comments = true;
+    public bool EsdEditor_States_Display_Id_Names = true;
     public bool EsdEditor_File_List_Display_Counts = true;
     public bool EsdEditor_Machine_List_Display_State_Count = true;
     public bool EsdEditor_Machine_List_Display_Call_Count = true;
