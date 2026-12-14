@@ -2,12 +2,12 @@
   "Param": "WORLD_MAP_PIECE_PARAM_ST",
   "Type": "WORLD_MAP_PIECE_PARAM_ST",
   "Name": "WORLD_MAP_PIECE_PARAM_ST",
-  "Description": "The world map fragments: each row is one piece that uncovers part of a map layer. Row ID = layer group × 100 + piece number: group 0 the Lands Between, 1 the underground, 10 the Land of Shadow; only piece numbers 0–31 take part (one bit each). Which map tiles a piece uncovers comes from the map textures, not from this param. The Land of Shadow group's row 70 (1070) is special: it only adds its traversal area while its flag is on.",
+  "Description": "The world map fragments: each row is one piece that uncovers part of a map layer. Which map tiles a piece uncovers comes from the map textures, not from this param.\n\nRow ID = layer group × 100 + piece number: group 0 the Lands Between, 1 the underground, 10 the Land of Shadow; only piece numbers 0–31 take part (one bit each). The Land of Shadow group's row 70 (1070) is special: it only adds its traversal area while its flag is on.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail sets it on most rows, which work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,7 +22,7 @@
     {
       "Field": "openEventFlagId",
       "Name": "Open - Event Flag ID",
-      "Description": "While this flag is on, the piece is uncovered on its map layer. 0 or -1: never uncovered. Retail: 62000–62084, one per piece."
+      "Description": "While this flag is on, the piece is uncovered on its map layer. 0 or -1: never uncovered."
     },
     {
       "Field": "openTravelAreaLeft",
@@ -52,32 +52,32 @@
     {
       "Field": "acquisitionEventScale",
       "Name": "Acquisition - Display Scale",
-      "Description": "Appears unused by the game (retail 1 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "acquisitionEventCenterX",
       "Name": "Acquisition - Center X Coordinate",
-      "Description": "Appears unused by the game (retail 0 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "acquisitionEventCenterY",
       "Name": "Acquisition - Center Y Coordinate",
-      "Description": "Appears unused by the game (retail 0 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "acquisitionEventResScale",
       "Name": "Acquisition - Display Resource Scale",
-      "Description": "Appears unused by the game (retail 1 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "acquisitionEventResOffsetX",
       "Name": "Acquisition - Resource Offset X",
-      "Description": "Appears unused by the game (retail 0 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "acquisitionEventResOffsetY",
       "Name": "Acquisition - Resource Offset Y",
-      "Description": "Appears unused by the game (retail 0 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "pad",

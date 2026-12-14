@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game. Retail: set on 187 of 1,397 rows."
+      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -27,37 +27,37 @@
     {
       "Field": "sortGroupId",
       "Name": "Sort Group",
-      "Description": "Group value given to the relic menus (sorting/grouping). Retail: 255 standard and unique relics, 250 / 251 Depths relics, 10 the remembrance relics."
+      "Description": "Group value given to the relic menus (sorting/grouping)."
     },
     {
       "Field": "isSalable",
       "Name": "Is Salable",
-      "Description": "Non-zero: the relic can be sold. Retail: 0 on 186 rows, the starting Delicate Scene relics among them."
+      "Description": "When on, the relic can be sold."
     },
     {
       "Field": "isDeepRelic",
       "Name": "Is Depths Relic",
-      "Description": "Set: a Depths relic (retail: the Deep rows). Its curse tables are rolled when it is created and its curse effects are applied; clear: the curse tables are ignored."
+      "Description": "When on, this is a Depths relic: its curse tables are rolled when it is created and its curse effects are applied. When off, the curse tables are ignored."
     },
     {
       "Field": "colorIcon",
       "Name": "Use Color Icon",
-      "Description": "Set: menus show the relic's colour as an icon. Retail: set on the 45 remembrance relics (Night of the Beast...)."
+      "Description": "When on, menus show the relic's colour as an icon."
     },
     {
       "Field": "unknown_2",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "sortId",
       "Name": "Sort ID",
-      "Description": "Sort order of the relic in menus. Retail: 0-10960."
+      "Description": "Sort order of the relic in menus."
     },
     {
       "Field": "sortId_unk",
       "Name": "Collection Entry ID",
-      "Description": "When the relic is obtained this ID is recorded in a list of up to 150 distinct entries; relics with the same value count as one entry. -1: not recorded. Where the list is shown is not established. Retail: 3000 on 536 rows, 20000-30035 elsewhere (alongside the icon)."
+      "Description": "When the relic is obtained this ID is recorded in a list of up to 150 distinct entries; relics with the same value count as one entry. -1: not recorded. Where the list is shown is not established."
     },
     {
       "Field": "attachEffectTableId_1",

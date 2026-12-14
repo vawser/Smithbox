@@ -12,7 +12,7 @@
     {
       "Field": "CategoryID",
       "Name": "Category ID",
-      "Description": "Menu tab the image is listed under (tab names: menu text 212110 + value). Pieces above 99 are not listed (retail 100: gradation pieces)."
+      "Description": "Menu tab the image is listed under (tab names: menu text 212110 + value). Pieces above 99 are not listed."
     },
     {
       "Field": "reserved_",

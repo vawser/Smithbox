@@ -2,27 +2,27 @@
   "Param": "CS_SSAO_QUALITY_DETAIL",
   "Type": "CS_SSAO_QUALITY_DETAIL",
   "Name": "CS_SSAO_QUALITY_DETAIL",
-  "Description": "Screen-space ambient occlusion settings for each level of the SSAO option. Loaded from the system params, not regulation.bin. The first 5 rows in file order are the levels Off, Low, Medium, High and Maximum; row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 2.",
+  "Description": "Screen-space ambient occlusion settings for each level of the SSAO option. Loaded from the system params, not regulation.bin.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum. Row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 2.",
   "Fields": [
     {
       "Field": "enabled",
       "Name": "SSAO Enabled",
-      "Description": "Turns SSAO on for this level. Retail: off only on the Off row."
+      "Description": "Turns SSAO on for this level."
     },
     {
       "Field": "cs_reprojEnabledType",
       "Name": "Reprojection Mode",
-      "Description": "Temporal reprojection of SSAO: 0 follows the scene's setting, 1 forces it off, 2 forces it on. Retail: 1 up to Medium, 0 High, 2 Maximum."
+      "Description": "Whether SSAO uses temporal reprojection."
     },
     {
       "Field": "cs_upScaleEnabledType",
       "Name": "Bilateral Upscale Mode",
-      "Description": "Bilateral upscale of SSAO: 0 follows the scene's setting, 1 forces it off, 2 forces it on. Retail: 1 Off and Low, 0 Medium and High, 2 Maximum."
+      "Description": "Whether SSAO uses bilateral upscaling."
     },
     {
       "Field": "cs_useNormalEnabledType",
       "Name": "Use Normals Mode",
-      "Description": "Use of surface normals by SSAO: 0 follows the scene's setting, 1 forces it off, 2 forces it on. Retail: 1 up to Medium, 0 High, 2 Maximum."
+      "Description": "Whether SSAO uses surface normals."
     },
     {
       "Field": "dmy",

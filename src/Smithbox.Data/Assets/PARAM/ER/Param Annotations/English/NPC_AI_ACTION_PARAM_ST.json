@@ -22,12 +22,12 @@
     {
       "Field": "key3",
       "Name": "Key 3",
-      "Description": "Third pad button, pressed together with Keys 1 and 2 (same values). 0 = none. Retail never sets it."
+      "Description": "Third pad button, pressed together with Keys 1 and 2 (same values). 0 = none."
     },
     {
       "Field": "bMoveDirHold",
       "Name": "Hold Move Direction",
-      "Description": "Appears unused by the game: the move direction is applied for the whole action either way. Retail sets it on most rows that have a direction."
+      "Description": "Appears unused by the game: the move direction is applied for the whole action either way."
     },
     {
       "Field": "bKeyHold1",
@@ -42,17 +42,17 @@
     {
       "Field": "bKeyHold3",
       "Name": "Hold Key 3",
-      "Description": "On: Key 3 is held down (long press) instead of tapped. Retail never sets it."
+      "Description": "On: Key 3 is held down (long press) instead of tapped."
     },
     {
       "Field": "gestureId",
       "Name": "Gesture ID",
-      "Description": "Gesture to perform when a key is Gesture (22); handed to the character's behaviour script as the gesture number. Ignored for other keys. Retail rows 1000–1150 use 0–150."
+      "Description": "Gesture to perform when a key is Gesture; handed to the character's behaviour script as the gesture number. Ignored for other keys."
     },
     {
       "Field": "bLifeEndSuccess",
       "Name": "Success When Goal Time Runs Out",
-      "Description": "On: when the AI goal's time limit runs out during this action, the goal ends as a success instead of a failure. Retail sets it on the R1, R2, L1 and L2 hold rows."
+      "Description": "On: when the AI goal's time limit runs out during this action, the goal ends as a success instead of a failure."
     },
     {
       "Field": "pad1",

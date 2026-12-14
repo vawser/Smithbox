@@ -7,7 +7,7 @@
     {
       "Field": "dmypolyId",
       "Name": "Dummy Poly ID",
-      "Description": "Dummy poly of the target object the prompt is attached to. -1: the object's position. Retail 220 on the three Descend/Disembark rows."
+      "Description": "Dummy poly of the target object the prompt is attached to. -1: the object's position."
     },
     {
       "Field": "guideTextId",
@@ -17,7 +17,7 @@
     {
       "Field": "offsetSpaceType",
       "Name": "Offset Space",
-      "Description": "0: the offset is added in the world, in metres, before the prompt is placed on screen. 1: the offset is added after projection, on screen. Retail 1 on the three Descend/Disembark rows."
+      "Description": "0: the offset is added in the world, in metres, before the prompt is placed on screen. 1: the offset is added after projection, on screen."
     },
     {
       "Field": "offsetX",
@@ -27,7 +27,7 @@
     {
       "Field": "offsetY",
       "Name": "Offset Y",
-      "Description": "Y offset of the prompt from its anchor (see Offset Space). Retail up to 2.6 (metres above the object)."
+      "Description": "Y offset of the prompt from its anchor (see Offset Space)."
     },
     {
       "Field": "offsetZ",
@@ -37,12 +37,12 @@
     {
       "Field": "unknown_6",
       "Name": "Unknown",
-      "Description": "No reader found. Retail 0 on every row."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_7",
       "Name": "Unknown",
-      "Description": "No reader found. Retail 0 on every row."
+      "Description": "Its effect is not known."
     }
   ]
 }

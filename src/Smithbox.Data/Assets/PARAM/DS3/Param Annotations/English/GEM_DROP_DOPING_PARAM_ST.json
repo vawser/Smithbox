@@ -17,42 +17,42 @@
     {
       "Field": "normalDistributionAve",
       "Name": "Normal Distribution: Mean Value",
-      "Description": "Mean of the normal distribution that picks the gem's rank. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 0."
+      "Description": "Mean of the normal distribution that picks the gem's rank. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover)."
     },
     {
       "Field": "normalDistributionSigma",
       "Name": "Normal Distribution: Standard Deviation",
-      "Description": "Standard deviation of the normal distribution that picks the gem's rank. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
+      "Description": "Standard deviation of the normal distribution that picks the gem's rank. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover)."
     },
     {
       "Field": "SlotTypeA",
       "Name": "Slot Type A Appearance Rate",
-      "Description": "Weight for gem slot shape A when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
+      "Description": "Weight for gem slot shape A when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover)."
     },
     {
       "Field": "SlotTypeB",
       "Name": "Slot Type B Appearance Rate",
-      "Description": "Weight for gem slot shape B when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
+      "Description": "Weight for gem slot shape B when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover)."
     },
     {
       "Field": "SlotTypeC",
       "Name": "Slot Type C Appearance Rate",
-      "Description": "Weight for gem slot shape C when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
+      "Description": "Weight for gem slot shape C when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover)."
     },
     {
       "Field": "SlotTypeD",
       "Name": "Slot Type D Appearance Rate",
-      "Description": "Weight for gem slot shape D when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
+      "Description": "Weight for gem slot shape D when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover)."
     },
     {
       "Field": "SlotTypeE",
       "Name": "Slot Type E Appearance Rate",
-      "Description": "Weight for gem slot shape E when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
+      "Description": "Weight for gem slot shape E when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover)."
     },
     {
       "Field": "SlotTypeF",
       "Name": "Slot Type F Appearance Rate",
-      "Description": "Weight for gem slot shape F when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 1."
+      "Description": "Weight for gem slot shape F when a gem drops. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover)."
     },
     {
       "Field": "directionalIdRate_0",

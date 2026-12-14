@@ -2,7 +2,7 @@
   "Param": "FACE_RANGE_PARAM_ST",
   "Type": "FACE_RANGE_PARAM_ST",
   "Name": "FACE_RANGE_PARAM_ST",
-  "Description": "Value ranges for FaceParam's bytes. Only row 1 (the value at byte 0) and row 2 (the value at byte 255) are read; a FaceParam byte b gives row 1 + (row 2 - row 1) x b / 255, so a row 2 below row 1 reverses the slider. Covers colours, cosmetics, body proportions, age, gender, caricature and the FaceGen shape and texture controls, not the asymmetric controls or model IDs.",
+  "Description": "Value ranges for FaceParam's bytes. Only row 1 (the value at byte 0) and row 2 (the value at byte 255) are read; a FaceParam byte b gives row 1 + (row 2 - row 1) x b / 255, so a row 2 below row 1 reverses the slider.\n\nCovers colours, cosmetics, body proportions, age, gender, caricature and the FaceGen shape and texture controls, not the asymmetric controls or model IDs.",
   "Fields": [
     {
       "Field": "face_partsId",
@@ -12,172 +12,172 @@
     {
       "Field": "skin_color_R",
       "Name": "Alter Skin Color R",
-      "Description": "Range for FaceParam \"Alter Skin Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 0.9)."
+      "Description": "Range for FaceParam \"Alter Skin Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "skin_color_G",
       "Name": "Alter Skin Color G",
-      "Description": "Range for FaceParam \"Alter Skin Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 0.9)."
+      "Description": "Range for FaceParam \"Alter Skin Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "skin_color_B",
       "Name": "Alter Skin Color B",
-      "Description": "Range for FaceParam \"Alter Skin Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 0.9)."
+      "Description": "Range for FaceParam \"Alter Skin Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "skin_gloss",
       "Name": "Skin Features - Skin Luster",
-      "Description": "Range for FaceParam \"Skin Features - Skin Luster\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Skin Features - Skin Luster\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "skin_pores",
       "Name": "Skin Features - Pores",
-      "Description": "Range for FaceParam \"Skin Features - Pores\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Skin Features - Pores\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_beard",
       "Name": "Facial Hair - Stubble",
-      "Description": "Range for FaceParam \"Facial Hair - Stubble\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Facial Hair - Stubble\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_aroundEye",
       "Name": "Skin Features - Dark Circles",
-      "Description": "Range for FaceParam \"Skin Features - Dark Circles\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Skin Features - Dark Circles\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_aroundEyeColor_R",
       "Name": "Skin Features - Dark Circle Color R",
-      "Description": "Range for FaceParam \"Skin Features - Dark Circle Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 3)."
+      "Description": "Range for FaceParam \"Skin Features - Dark Circle Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_aroundEyeColor_G",
       "Name": "Skin Features - Dark Circle Color G",
-      "Description": "Range for FaceParam \"Skin Features - Dark Circle Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 3)."
+      "Description": "Range for FaceParam \"Skin Features - Dark Circle Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_aroundEyeColor_B",
       "Name": "Skin Features - Dark Circle Color B",
-      "Description": "Range for FaceParam \"Skin Features - Dark Circle Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 3)."
+      "Description": "Range for FaceParam \"Skin Features - Dark Circle Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_cheek",
       "Name": "Cosmetics - Cheeks",
-      "Description": "Range for FaceParam \"Cosmetics - Cheeks\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Cosmetics - Cheeks\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_cheekColor_R",
       "Name": "Cosmetics - Cheek Color R",
-      "Description": "Range for FaceParam \"Cosmetics - Cheek Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 3)."
+      "Description": "Range for FaceParam \"Cosmetics - Cheek Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_cheekColor_G",
       "Name": "Cosmetics - Cheek Color G",
-      "Description": "Range for FaceParam \"Cosmetics - Cheek Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 3)."
+      "Description": "Range for FaceParam \"Cosmetics - Cheek Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_cheekColor_B",
       "Name": "Cosmetics - Cheek Color B",
-      "Description": "Range for FaceParam \"Cosmetics - Cheek Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 3)."
+      "Description": "Range for FaceParam \"Cosmetics - Cheek Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeLine",
       "Name": "Cosmetics - Eyeliner",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeliner\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 20)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeliner\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeLineColor_R",
       "Name": "Cosmetics - Eyeliner Color R",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeliner Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.4)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeliner Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeLineColor_G",
       "Name": "Cosmetics - Eyeliner Color G",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeliner Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.4)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeliner Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeLineColor_B",
       "Name": "Cosmetics - Eyeliner Color B",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeliner Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.4)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeliner Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeShadowDown",
       "Name": "Cosmetics - Eyeshadow (Lower)",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Lower)\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Lower)\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeShadowDownColor_R",
       "Name": "Cosmetics - Eyeshadow (Lower) Color R",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Lower) Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.4)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Lower) Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeShadowDownColor_G",
       "Name": "Cosmetics - Eyeshadow (Lower) Color G",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Lower) Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.4)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Lower) Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeShadowDownColor_B",
       "Name": "Cosmetics - Eyeshadow (Lower) Color B",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Lower) Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.4)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Lower) Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeShadowUp",
       "Name": "Cosmetics - Eyeshadow (Upper)",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Upper)\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Upper)\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeShadowUpColor_R",
       "Name": "Cosmetics - Eyeshadow (Upper) Color R",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Upper) Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 0.7)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Upper) Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeShadowUpColor_G",
       "Name": "Cosmetics - Eyeshadow (Upper) Color G",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Upper) Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 0.7)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Upper) Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_eyeShadowUpColor_B",
       "Name": "Cosmetics - Eyeshadow (Upper) Color B",
-      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Upper) Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 0.7)."
+      "Description": "Range for FaceParam \"Cosmetics - Eyeshadow (Upper) Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_lip",
       "Name": "Cosmetics - Lipstick",
-      "Description": "Range for FaceParam \"Cosmetics - Lipstick\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Cosmetics - Lipstick\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_lipColor_R",
       "Name": "Cosmetics - Lipstick Color R",
-      "Description": "Range for FaceParam \"Cosmetics - Lipstick Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.4)."
+      "Description": "Range for FaceParam \"Cosmetics - Lipstick Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_lipColor_G",
       "Name": "Cosmetics - Lipstick Color G",
-      "Description": "Range for FaceParam \"Cosmetics - Lipstick Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.4)."
+      "Description": "Range for FaceParam \"Cosmetics - Lipstick Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "face_lipColor_B",
       "Name": "Cosmetics - Lipstick Color B",
-      "Description": "Range for FaceParam \"Cosmetics - Lipstick Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.4)."
+      "Description": "Range for FaceParam \"Cosmetics - Lipstick Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "body_hair",
       "Name": "Alter Body - Body Hair",
-      "Description": "Range for FaceParam \"Alter Body - Body Hair\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -0.25 to 1)."
+      "Description": "Range for FaceParam \"Alter Body - Body Hair\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "body_hairColor_R",
       "Name": "Alter Body - Body Hair Color R",
-      "Description": "Range for FaceParam \"Alter Body - Body Hair Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 1)."
+      "Description": "Range for FaceParam \"Alter Body - Body Hair Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "body_hairColor_G",
       "Name": "Alter Body - Body Hair Color G",
-      "Description": "Range for FaceParam \"Alter Body - Body Hair Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 1)."
+      "Description": "Range for FaceParam \"Alter Body - Body Hair Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "body_hairColor_B",
       "Name": "Alter Body - Body Hair Color B",
-      "Description": "Range for FaceParam \"Alter Body - Body Hair Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 1)."
+      "Description": "Range for FaceParam \"Alter Body - Body Hair Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eye_partsId",
@@ -187,122 +187,122 @@
     {
       "Field": "eyeR_irisColor_R",
       "Name": "Eyes - Right Iris Color R",
-      "Description": "Range for FaceParam \"Eyes - Right Iris Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Right Iris Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_irisColor_G",
       "Name": "Eyes - Right Iris Color G",
-      "Description": "Range for FaceParam \"Eyes - Right Iris Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Right Iris Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_irisColor_B",
       "Name": "Eyes - Right Iris Color B",
-      "Description": "Range for FaceParam \"Eyes - Right Iris Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Right Iris Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_irisScale",
       "Name": "Eyes - Right Iris Size",
-      "Description": "Range for FaceParam \"Eyes - Right Iris Size\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 2 to 0.9)."
+      "Description": "Range for FaceParam \"Eyes - Right Iris Size\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_cataract",
       "Name": "Eyes - Right Eye Clouding",
-      "Description": "Range for FaceParam \"Eyes - Right Eye Clouding\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Right Eye Clouding\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_cataractColor_R",
       "Name": "Eyes - Right Eye Clouding Color R",
-      "Description": "Range for FaceParam \"Eyes - Right Eye Clouding Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Right Eye Clouding Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_cataractColor_G",
       "Name": "Eyes - Right Eye Clouding Color G",
-      "Description": "Range for FaceParam \"Eyes - Right Eye Clouding Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Right Eye Clouding Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_cataractColor_B",
       "Name": "Eyes - Right Eye Clouding Color B",
-      "Description": "Range for FaceParam \"Eyes - Right Eye Clouding Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Right Eye Clouding Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_scleraColor_R",
       "Name": "Eyes - Right Eye White Color R",
-      "Description": "Range for FaceParam \"Eyes - Right Eye White Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Right Eye White Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_scleraColor_G",
       "Name": "Eyes - Right Eye White Color G",
-      "Description": "Range for FaceParam \"Eyes - Right Eye White Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Right Eye White Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_scleraColor_B",
       "Name": "Eyes - Right Eye White Color B",
-      "Description": "Range for FaceParam \"Eyes - Right Eye White Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Right Eye White Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeR_irisDistance",
       "Name": "Eyes - Right Eye Position",
-      "Description": "Range for FaceParam \"Eyes - Right Eye Position\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -0.3 to 0.3)."
+      "Description": "Range for FaceParam \"Eyes - Right Eye Position\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_irisColor_R",
       "Name": "Eyes - Left Iris Color R",
-      "Description": "Range for FaceParam \"Eyes - Left Iris Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Left Iris Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_irisColor_G",
       "Name": "Eyes - Left Iris Color G",
-      "Description": "Range for FaceParam \"Eyes - Left Iris Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Left Iris Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_irisColor_B",
       "Name": "Eyes - Left Iris Color B",
-      "Description": "Range for FaceParam \"Eyes - Left Iris Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Left Iris Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_irisScale",
       "Name": "Eyes - Left Iris Size",
-      "Description": "Range for FaceParam \"Eyes - Left Iris Size\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 2 to 0.9)."
+      "Description": "Range for FaceParam \"Eyes - Left Iris Size\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_cataract",
       "Name": "Eyes - Left Eye Clouding",
-      "Description": "Range for FaceParam \"Eyes - Left Eye Clouding\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Left Eye Clouding\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_cataractColor_R",
       "Name": "Eyes - Left Eye Clouding Color R",
-      "Description": "Range for FaceParam \"Eyes - Left Eye Clouding Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Left Eye Clouding Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_cataractColor_G",
       "Name": "Eyes - Left Eye Clouding Color G",
-      "Description": "Range for FaceParam \"Eyes - Left Eye Clouding Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Left Eye Clouding Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_cataractColor_B",
       "Name": "Eyes - Left Eye Clouding Color B",
-      "Description": "Range for FaceParam \"Eyes - Left Eye Clouding Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Left Eye Clouding Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_scleraColor_R",
       "Name": "Eyes - Left Eye White Color R",
-      "Description": "Range for FaceParam \"Eyes - Left Eye White Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Left Eye White Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_scleraColor_G",
       "Name": "Eyes - Left Eye White Color G",
-      "Description": "Range for FaceParam \"Eyes - Left Eye White Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Left Eye White Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_scleraColor_B",
       "Name": "Eyes - Left Eye White Color B",
-      "Description": "Range for FaceParam \"Eyes - Left Eye White Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 1)."
+      "Description": "Range for FaceParam \"Eyes - Left Eye White Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyeL_irisDistance",
       "Name": "Eyes - Left Eye Position",
-      "Description": "Range for FaceParam \"Eyes - Left Eye Position\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -0.3 to 0.3)."
+      "Description": "Range for FaceParam \"Eyes - Left Eye Position\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "hair_partsId",
@@ -312,32 +312,32 @@
     {
       "Field": "hair_color_R",
       "Name": "Hair - Hair Color R",
-      "Description": "Range for FaceParam \"Hair - Hair Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Hair - Hair Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "hair_color_G",
       "Name": "Hair - Hair Color G",
-      "Description": "Range for FaceParam \"Hair - Hair Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Hair - Hair Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "hair_color_B",
       "Name": "Hair - Hair Color B",
-      "Description": "Range for FaceParam \"Hair - Hair Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Hair - Hair Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "hair_shininess",
       "Name": "Hair - Luster",
-      "Description": "Range for FaceParam \"Hair - Luster\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 0.7)."
+      "Description": "Range for FaceParam \"Hair - Luster\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "hair_rootBlack",
       "Name": "Hair - Root Darkness",
-      "Description": "Range for FaceParam \"Hair - Root Darkness\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Hair - Root Darkness\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "hair_whiteDensity",
       "Name": "Hair - White Hairs",
-      "Description": "Range for FaceParam \"Hair - White Hairs\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Hair - White Hairs\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "beard_partsId",
@@ -347,32 +347,32 @@
     {
       "Field": "beard_color_R",
       "Name": "Facial Hair - Beard Color R",
-      "Description": "Range for FaceParam \"Facial Hair - Beard Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Facial Hair - Beard Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "beard_color_G",
       "Name": "Facial Hair - Beard Color G",
-      "Description": "Range for FaceParam \"Facial Hair - Beard Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Facial Hair - Beard Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "beard_color_B",
       "Name": "Facial Hair - Beard Color B",
-      "Description": "Range for FaceParam \"Facial Hair - Beard Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Facial Hair - Beard Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "beard_shininess",
       "Name": "Facial Hair - Luster",
-      "Description": "Range for FaceParam \"Facial Hair - Luster\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 0.7)."
+      "Description": "Range for FaceParam \"Facial Hair - Luster\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "beard_rootBlack",
       "Name": "Facial Hair - Root Darkness",
-      "Description": "Range for FaceParam \"Facial Hair - Root Darkness\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Facial Hair - Root Darkness\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "beard_whiteDensity",
       "Name": "Facial Hair - White Hairs",
-      "Description": "Range for FaceParam \"Facial Hair - White Hairs\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Facial Hair - White Hairs\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyebrow_partsId",
@@ -382,32 +382,32 @@
     {
       "Field": "eyebrow_color_R",
       "Name": "Eyebrows - Brow Color R",
-      "Description": "Range for FaceParam \"Eyebrows - Brow Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Eyebrows - Brow Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyebrow_color_G",
       "Name": "Eyebrows - Brow Color G",
-      "Description": "Range for FaceParam \"Eyebrows - Brow Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Eyebrows - Brow Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyebrow_color_B",
       "Name": "Eyebrows - Brow Color B",
-      "Description": "Range for FaceParam \"Eyebrows - Brow Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Eyebrows - Brow Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyebrow_shininess",
       "Name": "Eyebrows - Luster",
-      "Description": "Range for FaceParam \"Eyebrows - Luster\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 0.7)."
+      "Description": "Range for FaceParam \"Eyebrows - Luster\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyebrow_rootBlack",
       "Name": "Eyebrows - Root Darkness",
-      "Description": "Range for FaceParam \"Eyebrows - Root Darkness\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyebrows - Root Darkness\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyebrow_whiteDensity",
       "Name": "Eyebrows - White Hairs",
-      "Description": "Range for FaceParam \"Eyebrows - White Hairs\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Eyebrows - White Hairs\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyelash_partsId",
@@ -417,17 +417,17 @@
     {
       "Field": "eyelash_color_R",
       "Name": "Eyelashes - Eyelash Color R",
-      "Description": "Range for FaceParam \"Eyelashes - Eyelash Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Eyelashes - Eyelash Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyelash_color_G",
       "Name": "Eyelashes - Eyelash Color G",
-      "Description": "Range for FaceParam \"Eyelashes - Eyelash Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Eyelashes - Eyelash Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "eyelash_color_B",
       "Name": "Eyelashes - Eyelash Color B",
-      "Description": "Range for FaceParam \"Eyelashes - Eyelash Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0.8)."
+      "Description": "Range for FaceParam \"Eyelashes - Eyelash Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "accessories_partsId",
@@ -437,17 +437,17 @@
     {
       "Field": "accessories_color_R",
       "Name": "Eyepatch - Eyepatch Color R",
-      "Description": "Range for FaceParam \"Eyepatch - Eyepatch Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 0.8)."
+      "Description": "Range for FaceParam \"Eyepatch - Eyepatch Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "accessories_color_G",
       "Name": "Eyepatch - Eyepatch Color G",
-      "Description": "Range for FaceParam \"Eyepatch - Eyepatch Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 0.8)."
+      "Description": "Range for FaceParam \"Eyepatch - Eyepatch Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "accessories_color_B",
       "Name": "Eyepatch - Eyepatch Color B",
-      "Description": "Range for FaceParam \"Eyepatch - Eyepatch Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0.1 to 0.8)."
+      "Description": "Range for FaceParam \"Eyepatch - Eyepatch Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "decal_partsId",
@@ -457,237 +457,237 @@
     {
       "Field": "decal_posX",
       "Name": "Tweak Tattoo/Mark - Position (Horiz.)",
-      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Position (Horiz.)\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -0.4 to 0.4)."
+      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Position (Horiz.)\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "decal_posY",
       "Name": "Tweak Tattoo/Mark - Position (Vert.)",
-      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Position (Vert.)\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -0.4 to 0.4)."
+      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Position (Vert.)\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "decal_angle",
       "Name": "Tweak Tattoo/Mark - Angle",
-      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Angle\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -3.14 to 3.14)."
+      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Angle\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "decal_scale",
       "Name": "Tweak Tattoo/Mark - Expansion",
-      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Expansion\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 4 to 1)."
+      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Expansion\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "decal_color_R",
       "Name": "Tattoo/Mark - Tattoo/Mark Color R",
-      "Description": "Range for FaceParam \"Tattoo/Mark - Tattoo/Mark Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Tattoo/Mark - Tattoo/Mark Color R\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "decal_color_G",
       "Name": "Tattoo/Mark - Tattoo/Mark Color G",
-      "Description": "Range for FaceParam \"Tattoo/Mark - Tattoo/Mark Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Tattoo/Mark - Tattoo/Mark Color G\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "decal_color_B",
       "Name": "Tattoo/Mark - Tattoo/Mark Color B",
-      "Description": "Range for FaceParam \"Tattoo/Mark - Tattoo/Mark Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Tattoo/Mark - Tattoo/Mark Color B\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "decal_gloss",
       "Name": "Tweak Tattoo/Mark - Gloss",
-      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Gloss\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Gloss\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "decal_mirror",
       "Name": "Tweak Tattoo/Mark - Flip",
-      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Flip\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Tweak Tattoo/Mark - Flip\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "chrBodyScaleHead",
       "Name": "Alter Body - Head",
-      "Description": "Range for FaceParam \"Alter Body - Head\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 1)."
+      "Description": "Range for FaceParam \"Alter Body - Head\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "chrBodyScaleBreast",
       "Name": "Alter Body - Chest",
-      "Description": "Range for FaceParam \"Alter Body - Chest\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 1)."
+      "Description": "Range for FaceParam \"Alter Body - Chest\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "chrBodyScaleAbdomen",
       "Name": "Alter Body - Abdomen",
-      "Description": "Range for FaceParam \"Alter Body - Abdomen\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 1)."
+      "Description": "Range for FaceParam \"Alter Body - Abdomen\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "chrBodyScaleArm",
       "Name": "Alter Body - Arms",
-      "Description": "Range for FaceParam \"Alter Body - Arms\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 1). Used for both arms."
+      "Description": "Range for FaceParam \"Alter Body - Arms\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly. Used for both arms."
     },
     {
       "Field": "chrBodyScaleLeg",
       "Name": "Alter Body - Legs",
-      "Description": "Range for FaceParam \"Alter Body - Legs\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -1 to 1). Used for both legs."
+      "Description": "Range for FaceParam \"Alter Body - Legs\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly. Used for both legs."
     },
     {
       "Field": "age",
       "Name": "Adjust Face Template - Apparent Age",
-      "Description": "Range for FaceParam \"Adjust Face Template - Apparent Age\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 15 to 60)."
+      "Description": "Range for FaceParam \"Adjust Face Template - Apparent Age\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "gender",
       "Name": "Adjust Face Template - Facial Aesthetic",
-      "Description": "Range for FaceParam \"Adjust Face Template - Facial Aesthetic\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail -4 to 4)."
+      "Description": "Range for FaceParam \"Adjust Face Template - Facial Aesthetic\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "caricatureGeometry",
       "Name": "Adjust Face Template - Form Emphasis",
-      "Description": "Range for FaceParam \"Adjust Face Template - Form Emphasis\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 2)."
+      "Description": "Range for FaceParam \"Adjust Face Template - Form Emphasis\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "caricatureTexture",
       "Name": "Adjust Face Template - Texture Emphasis",
-      "Description": "Range for FaceParam \"Adjust Face Template - Texture Emphasis\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 2). The converted value is never applied to the face."
+      "Description": "Range for FaceParam \"Adjust Face Template - Texture Emphasis\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly. The converted value is never applied to the face."
     },
     {
       "Field": "faceGeoData00",
       "Name": "Brow Ridge - Brow Ridge Height",
-      "Description": "Shape control 00 (\"Brow Ridge - high / low\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 00 (\"Brow Ridge - high / low\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData01",
       "Name": "Brow Ridge - Inner Brow Ridge",
-      "Description": "Shape control 01 (\"Brow Ridge Inner - down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 01 (\"Brow Ridge Inner - down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData02",
       "Name": "Brow Ridge - Outer Brow Ridge",
-      "Description": "Shape control 02 (\"Brow Ridge Outer - up / down\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 02 (\"Brow Ridge Outer - up / down\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData03",
       "Name": "Cheeks - Cheekbone Height",
-      "Description": "Shape control 03 (\"Cheekbones - low / high\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 03 (\"Cheekbones - low / high\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData04",
       "Name": "Cheeks - Cheekbone Depth",
-      "Description": "Shape control 04 (\"Cheekbones - shallow / pronounced\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 04 (\"Cheekbones - shallow / pronounced\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData05",
       "Name": "Cheeks - Cheekbone Width",
-      "Description": "Shape control 05 (\"Cheekbones - thin / wide\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 05 (\"Cheekbones - thin / wide\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData06",
       "Name": "Cheeks - Cheekbone Protrusion",
-      "Description": "Shape control 06 (\"Cheeks - concave / convex\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 06 (\"Cheeks - concave / convex\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData07",
       "Name": "Cheeks - Cheeks",
-      "Description": "Shape control 07 (\"Cheeks - round / gaunt\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 07 (\"Cheeks - round / gaunt\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData08",
       "Name": "Chin - Chin Tip Position",
-      "Description": "Shape control 08 (\"Chin - forward / backward\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 08 (\"Chin - forward / backward\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData09",
       "Name": "Chin - Chin Length",
-      "Description": "Shape control 09 (\"Chin - pronounced / recessed\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 09 (\"Chin - pronounced / recessed\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData10",
       "Name": "Chin - Chin Protrusion",
-      "Description": "Shape control 10 (\"Chin - retracted / jutting\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 10 (\"Chin - retracted / jutting\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData11",
       "Name": "Chin - Chin Depth",
-      "Description": "Shape control 11 (\"Chin - shallow / deep\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 11 (\"Chin - shallow / deep\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData12",
       "Name": "Chin - Chin Size",
-      "Description": "Shape control 12 (\"Chin - small / large\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 12 (\"Chin - small / large\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData13",
       "Name": "Chin - Chin Height",
-      "Description": "Shape control 13 (\"Chin - tall / short\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 13 (\"Chin - tall / short\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData14",
       "Name": "Chin - Chin Width",
-      "Description": "Shape control 14 (\"Chin - wide / thin\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 14 (\"Chin - wide / thin\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData15",
       "Name": "Eyes - Eye Position",
-      "Description": "Shape control 15 (\"Eyes - down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 15 (\"Eyes - down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData16",
       "Name": "Eyes - Eye Size",
-      "Description": "Shape control 16 (\"Eyes - small / large\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 16 (\"Eyes - small / large\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData17",
       "Name": "Eyes - Eye Slant",
-      "Description": "Shape control 17 (\"Eyes - tilt inward / outward\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 17 (\"Eyes - tilt inward / outward\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData18",
       "Name": "Eyes - Eye Spacing",
-      "Description": "Shape control 18 (\"Eyes - apart / together\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 18 (\"Eyes - apart / together\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData19",
       "Name": "Facial Balance - Nose Size",
-      "Description": "Shape control 19 (\"Face - brow-nose-chin ratio\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 19 (\"Face - brow-nose-chin ratio\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData20",
       "Name": "Facial Balance - Nose/Forehead Ratio",
-      "Description": "Shape control 20 (\"Face - forehead-sellion-nose ratio\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 20 (\"Face - forehead-sellion-nose ratio\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData21",
       "Name": "Hidden Shape - Face Heavy/Light",
-      "Description": "Shape control 21 (\"Face - heavy / light\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0). With that 0 to 0 range the control has no effect."
+      "Description": "Shape control 21 (\"Face - heavy / light\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly. Both rows are 0 in the base game, so the control has no effect until they differ."
     },
     {
       "Field": "faceGeoData22",
       "Name": "Facial Balance - Face Protrusion",
-      "Description": "Shape control 22 (\"Face - round / gaunt\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 22 (\"Face - round / gaunt\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData23",
       "Name": "Facial Balance - Vert. Face Ratio",
-      "Description": "Shape control 23 (\"Face - tall / short\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 23 (\"Face - tall / short\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData24",
       "Name": "Facial Balance - Facial Feature Slant",
-      "Description": "Shape control 24 (\"Face - up / down\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 24 (\"Face - up / down\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData25",
       "Name": "Facial Balance - Horiz. Face Ratio",
-      "Description": "Shape control 25 (\"Face - wide / thin\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 25 (\"Face - wide / thin\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData26",
       "Name": "Hidden Shape - Forehead Small/Large",
-      "Description": "Shape control 26 (\"Forehead - small / large\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0). With that 0 to 0 range the control has no effect."
+      "Description": "Shape control 26 (\"Forehead - small / large\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly. Both rows are 0 in the base game, so the control has no effect until they differ."
     },
     {
       "Field": "faceGeoData27",
       "Name": "Forehead/Glabella - Forehead Depth",
-      "Description": "Shape control 27 (\"Forehead - tall / short\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -5 to 5)."
+      "Description": "Shape control 27 (\"Forehead - tall / short\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData28",
       "Name": "Forehead/Glabella - Forehead Protrusion",
-      "Description": "Shape control 28 (\"Forehead - tilt forward / back\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 5 to -5)."
+      "Description": "Shape control 28 (\"Forehead - tilt forward / back\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData29",
@@ -697,152 +697,152 @@
     {
       "Field": "faceGeoData30",
       "Name": "Jaw - Jaw Protrusion",
-      "Description": "Shape control 30 (\"Jaw - retracted / jutting\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 30 (\"Jaw - retracted / jutting\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData31",
       "Name": "Jaw - Jaw Width",
-      "Description": "Shape control 31 (\"Jaw - wide / thin\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 5 to -5)."
+      "Description": "Shape control 31 (\"Jaw - wide / thin\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData32",
       "Name": "Jaw - Lower Jaw",
-      "Description": "Shape control 32 (\"Jaw-Neck - slope high / low\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 5 to -5)."
+      "Description": "Shape control 32 (\"Jaw-Neck - slope high / low\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData33",
       "Name": "Jaw - Jaw Contour",
-      "Description": "Shape control 33 (\"Jawline - concave / convex\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 33 (\"Jawline - concave / convex\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData34",
       "Name": "Lips - Lip Shape",
-      "Description": "Shape control 34 (\"Mouth - drawn / pursed\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 34 (\"Mouth - drawn / pursed\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData35",
       "Name": "Lips - Lip Size",
-      "Description": "Shape control 35 (\"Mouth - happy / sad\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 35 (\"Mouth - happy / sad\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData36",
       "Name": "Lips - Lip Fullness",
-      "Description": "Shape control 36 (\"Mouth - Lips deflated / inflated\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 36 (\"Mouth - Lips deflated / inflated\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData37",
       "Name": "Lips - Mouth Expression",
-      "Description": "Shape control 37 (\"Mouth - Lips large / small\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 37 (\"Mouth - Lips large / small\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData38",
       "Name": "Lips - Lip Protrusion",
-      "Description": "Shape control 38 (\"Mouth - Lips puckered / retracted\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 38 (\"Mouth - Lips puckered / retracted\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData39",
       "Name": "Lips - Lip Thickness",
-      "Description": "Shape control 39 (\"Mouth - Lips thin / thick\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 39 (\"Mouth - Lips thin / thick\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData40",
       "Name": "Mouth - Mouth Protrusion",
-      "Description": "Shape control 40 (\"Mouth - protruding / retracted\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 40 (\"Mouth - protruding / retracted\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData41",
       "Name": "Mouth - Mouth Slant",
-      "Description": "Shape control 41 (\"Mouth - tilt up / down\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 41 (\"Mouth - tilt up / down\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData42",
       "Name": "Mouth - Occlusion",
-      "Description": "Shape control 42 (\"Mouth - underbite / overbite\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 42 (\"Mouth - underbite / overbite\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData43",
       "Name": "Mouth - Mouth Position",
-      "Description": "Shape control 43 (\"Mouth - up / down\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 43 (\"Mouth - up / down\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData44",
       "Name": "Mouth - Mouth Width",
-      "Description": "Shape control 44 (\"Mouth - wide / thin\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 44 (\"Mouth - wide / thin\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData45",
       "Name": "Mouth - Mouth-Chin Distance",
-      "Description": "Shape control 45 (\"Mouth-Chin distance - short / long\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 45 (\"Mouth-Chin distance - short / long\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData46",
       "Name": "Nose Ridge - Nose Ridge Depth",
-      "Description": "Shape control 46 (\"Nose - bridge shallow / deep\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 46 (\"Nose - bridge shallow / deep\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData47",
       "Name": "Nose Ridge - Nose Ridge Length",
-      "Description": "Shape control 47 (\"Nose - bridge short / long\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 47 (\"Nose - bridge short / long\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData48",
       "Name": "Nose Ridge - Nose Position",
-      "Description": "Shape control 48 (\"Nose - down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 48 (\"Nose - down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData49",
       "Name": "Nose Ridge - Nose Tip Height",
-      "Description": "Shape control 49 (\"Nose - flat / pointed\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 49 (\"Nose - flat / pointed\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData50",
       "Name": "Nostrils - Nostril Slant",
-      "Description": "Shape control 50 (\"Nose - nostril tilt down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 50 (\"Nose - nostril tilt down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData51",
       "Name": "Nostrils - Nostril Size",
-      "Description": "Shape control 51 (\"Nose - nostrils small / large\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 51 (\"Nose - nostrils small / large\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData52",
       "Name": "Nostrils - Nostril Width",
-      "Description": "Shape control 52 (\"Nose - nostrils wide / thin\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Shape control 52 (\"Nose - nostrils wide / thin\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData53",
       "Name": "Nose Ridge - Nose Protrusion",
-      "Description": "Shape control 53 (\"Nose - region concave / convex\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 53 (\"Nose - region concave / convex\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData54",
       "Name": "Forehead/Glabella - Nose Bridge Height",
-      "Description": "Shape control 54 (\"Nose - sellion down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 54 (\"Nose - sellion down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData55",
       "Name": "Forehead/Glabella - Bridge Protrusion 1",
-      "Description": "Shape control 55 (\"Nose - sellion shallow / deep\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 55 (\"Nose - sellion shallow / deep\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData56",
       "Name": "Forehead/Glabella - Bridge Protrusion 2",
-      "Description": "Shape control 56 (\"Nose - sellion shallow / deep\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 56 (\"Nose - sellion shallow / deep\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData57",
       "Name": "Forehead/Glabella - Nose Bridge Width",
-      "Description": "Shape control 57 (\"Nose - sellion thin / wide\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 57 (\"Nose - sellion thin / wide\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData58",
       "Name": "Nose Ridge - Nose Height",
-      "Description": "Shape control 58 (\"Nose - short / long\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 58 (\"Nose - short / long\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData59",
       "Name": "Nose Ridge - Nose Slant",
-      "Description": "Shape control 59 (\"Nose - tilt down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Shape control 59 (\"Nose - tilt down / up\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceGeoData60",
@@ -882,17 +882,17 @@
     {
       "Field": "faceTexData06",
       "Name": "Face Texture - Cheek Blush Light/Red",
-      "Description": "Texture control 06 (\"Cheek Blush - Light / Red\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Texture control 06 (\"Cheek Blush - Light / Red\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData07",
       "Name": "Face Texture - Eye Sockets Bruised/Bright",
-      "Description": "Texture control 07 (\"Eye Sockets - Bruised / Bright\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Texture control 07 (\"Eye Sockets - Bruised / Bright\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData08",
       "Name": "Face Texture - Eye Sockets Dark/Light",
-      "Description": "Texture control 08 (\"Eye Sockets - Dark / Light\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Texture control 08 (\"Eye Sockets - Dark / Light\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData09",
@@ -942,22 +942,22 @@
     {
       "Field": "faceTexData18",
       "Name": "Face Texture - Eyelids Light/Dark",
-      "Description": "Texture control 18 (\"Eyelids - Light / Dark\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Texture control 18 (\"Eyelids - Light / Dark\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData19",
       "Name": "Face Texture - Eyelids Pale/Red",
-      "Description": "Texture control 19 (\"Eyelids - Pale / Red\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Texture control 19 (\"Eyelids - Pale / Red\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData20",
       "Name": "Face Texture - Eyeliner Light/Dark",
-      "Description": "Texture control 20 (\"Eyeliner - Light / Dark\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Texture control 20 (\"Eyeliner - Light / Dark\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData21",
       "Name": "Face Texture - Eyeshadow Light/Dark",
-      "Description": "Texture control 21 (\"Eyeshadow - Light / Dark\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Texture control 21 (\"Eyeshadow - Light / Dark\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData22",
@@ -977,62 +977,62 @@
     {
       "Field": "faceTexData25",
       "Name": "Face Texture - Lips Flushed/Pale",
-      "Description": "Texture control 25 (\"Lips - Flushed / Pale\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 0). With that 0 to 0 range the control has no effect."
+      "Description": "Texture control 25 (\"Lips - Flushed / Pale\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly. Both rows are 0 in the base game, so the control has no effect until they differ."
     },
     {
       "Field": "faceTexData26",
       "Name": "Face Texture - Lipstick Dark Red/Light Blue",
-      "Description": "Texture control 26 (\"Lipstick - Dark Red / Light Blue\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Texture control 26 (\"Lipstick - Dark Red / Light Blue\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData27",
       "Name": "Face Texture - Lipstick Dark Blue/Light Red",
-      "Description": "Texture control 27 (\"Lipstick - Dark Blue / Light Red\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Texture control 27 (\"Lipstick - Dark Blue / Light Red\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData28",
       "Name": "Face Texture - Naso Labial Lines Light/Dark",
-      "Description": "Texture control 28 (\"Naso Labial Lines - Light / Dark\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Texture control 28 (\"Naso Labial Lines - Light / Dark\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData29",
       "Name": "Face Texture - Nares Small/Large",
-      "Description": "Texture control 29 (\"Nares - Small / Large\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 10)."
+      "Description": "Texture control 29 (\"Nares - Small / Large\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData30",
       "Name": "Face Texture - Nose Pale/Red",
-      "Description": "Texture control 30 (\"Nose - Pale / Red\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -10 to 10)."
+      "Description": "Texture control 30 (\"Nose - Pale / Red\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData31",
       "Name": "Face Texture - Skin Flushed/Pale",
-      "Description": "Texture control 31 (\"Skin - Flushed / Pale\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail 10 to -10)."
+      "Description": "Texture control 31 (\"Skin - Flushed / Pale\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData32",
       "Name": "Face Texture - Skin Shade Dark/Light",
-      "Description": "Texture control 32 (\"Skin Shade - Dark / Light\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -0.5 to 0.5)."
+      "Description": "Texture control 32 (\"Skin Shade - Dark / Light\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData33",
       "Name": "Face Texture - Skin Tint Orange/Blue",
-      "Description": "Texture control 33 (\"Skin Tint - Orange / Blue\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -2 to 2)."
+      "Description": "Texture control 33 (\"Skin Tint - Orange / Blue\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData34",
       "Name": "Face Texture - Skin Tint Purple/Yellow",
-      "Description": "Texture control 34 (\"Skin Tint - Purple / Yellow\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -4 to 5)."
+      "Description": "Texture control 34 (\"Skin Tint - Purple / Yellow\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "faceTexData35",
       "Name": "Face Texture - Skin Tint Red/Green",
-      "Description": "Texture control 35 (\"Skin Tint - Red / Green\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly (retail -2 to 2)."
+      "Description": "Texture control 35 (\"Skin Tint - Red / Green\"): row 1 holds the value at FaceParam byte 0, row 2 the value at byte 255, bytes between map linearly."
     },
     {
       "Field": "burn_scar",
       "Name": "Alter Body - Burn Marks",
-      "Description": "Range for FaceParam \"Alter Body - Burn Marks\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly (retail 0 to 1)."
+      "Description": "Range for FaceParam \"Alter Body - Burn Marks\": row 1 holds the value at byte 0, row 2 the value at byte 255, bytes between map linearly."
     }
   ]
 }

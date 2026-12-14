@@ -2,7 +2,7 @@
   "Param": "BONFIRE_WARP_PARAM_ST",
   "Type": "BONFIRE_WARP_PARAM_ST",
   "Name": "BONFIRE_WARP_PARAM_ST",
-  "Description": "Site of Grace entries: links a grace asset (by its entity ID) to its row, and the world map also looks up rows by ID. Retail NR keeps only three rows of its own: an empty row 1000 and rows 60423700 and 61423700, both for grace entity 1042371950 and differing in icon and event flag. Which grace features use them in NR is not established.",
+  "Description": "Site of Grace entries: links a grace asset (by its entity ID) to its row, and the world map also looks up rows by ID.\n\nNR keeps only three rows of its own. Which grace features use them in NR is not known.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -387,12 +387,12 @@
     {
       "Field": "altIconId",
       "Name": "Alternate Icon ID",
-      "Description": "No reader found. Retail: NR has only three BonfireWarpParam rows, holding 0, 1 and 2 here (the same values as in Icon ID)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "altForbiddenIconId",
       "Name": "Alternate Warp Prohibition Icon ID",
-      "Description": "No reader found. Retail: NR has only three BonfireWarpParam rows, holding 0, 1 and 2 here (the same values as in Warp Prohibition Icon ID)."
+      "Description": "Appears unused by the game."
     }
   ]
 }

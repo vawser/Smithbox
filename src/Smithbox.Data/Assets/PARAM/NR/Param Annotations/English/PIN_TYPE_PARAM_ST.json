@@ -7,62 +7,62 @@
     {
       "Field": "maxPinNum",
       "Name": "Max Pins per Player",
-      "Description": "How many pins of this type one player can have. Placing another removes that player's oldest one. Retail 1, 10, 1."
+      "Description": "How many pins of this type one player can have. Placing another removes that player's oldest one."
     },
     {
       "Field": "maxResponseNum",
       "Name": "Max Responses",
-      "Description": "How many other players can respond to the pin. 0: none. Retail 2, 1, 0."
+      "Description": "How many other players can respond to the pin. 0: none."
     },
     {
       "Field": "unknown_0c",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_0d",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "lifeTime",
       "Name": "Lifetime",
-      "Description": "Seconds the pin lasts after it is placed. Retail 180, 30, 15."
+      "Description": "Seconds the pin lasts after it is placed."
     },
     {
       "Field": "responseLifeTime",
       "Name": "Lifetime After Response",
-      "Description": "When a player responds, the pin's remaining time is raised to at least this many seconds. -1: no change. Retail 240, 90, -1."
+      "Description": "When a player responds, the pin's remaining time is raised to at least this many seconds. -1: no change."
     },
     {
       "Field": "heightOffset",
       "Name": "Height Offset",
-      "Description": "Metres added to the height of the pinned position. Retail 0, 0.75, 0.5."
+      "Description": "Metres added to the height of the pinned position."
     },
     {
       "Field": "unknown_4",
       "Name": "Other Players' Pin Focus Time",
-      "Description": "Seconds during which a pin placed by another player can be focused (aimed at near the centre of the screen) to respond to it; the window ends early once the pin has its maximum responses. Retail 20, 20, 10."
+      "Description": "Seconds during which a pin placed by another player can be focused (aimed at near the centre of the screen) to respond to it; the window ends early once the pin has its maximum responses."
     },
     {
       "Field": "mapIconScale",
       "Name": "Map Icon Scale",
-      "Description": "Size multiplier of the pin's icon on the map (1 = normal). Retail 0.6, 0.7, 0.7."
+      "Description": "Size multiplier of the pin's icon on the map (1 = normal)."
     },
     {
       "Field": "distNear",
       "Name": "Distance: Near",
-      "Description": "Distance in metres below which the pin counts as near; between near and far it counts as middle. Retail 50, 25, 25."
+      "Description": "Distance in metres below which the pin counts as near; between near and far it counts as middle."
     },
     {
       "Field": "distFar",
       "Name": "Distance: Far",
-      "Description": "Distance in metres from which the pin counts as far. Retail 300, 50, 50."
+      "Description": "Distance in metres from which the pin counts as far."
     },
     {
       "Field": "distMargin",
       "Name": "Distance: Margin",
-      "Description": "Metres a pin must move past a near/far boundary before its distance class changes, so it does not flicker at the edge. Retail 5."
+      "Description": "Metres a pin must move past a near/far boundary before its distance class changes, so it does not flicker at the edge."
     }
   ]
 }

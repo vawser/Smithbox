@@ -2,12 +2,12 @@
   "Param": "MAP_DEFAULT_INFO_PARAM_ST",
   "Type": "MAP_DEFAULT_INFO_PARAM_ST",
   "Name": "MAP_DEFAULT_INFO_PARAM_ST",
-  "Description": "Per-map defaults: fast travel, AI sight, weather, sound, player light and collision switching. The row ID is the map ID as a number (m10_00_00_00 → 10000000, m60_40_56_00 → 60405600). For overworld tiles the active world-state variant of the tile is tried first, then the base tile. Several values can be overridden by the map region the player stands in.",
+  "Description": "Per-map defaults: fast travel, AI sight, weather, sound, player light and collision switching.\n\nThe row ID is the map ID as a number (m10_00_00_00 → 10000000, m60_40_56_00 → 60405600). For overworld tiles the active world-state variant of the tile is tried first, then the base tile.\n\nSeveral values can be overridden by the map region the player stands in.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail sets it on most rows, which work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game: rows with it set work normally."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,12 +22,12 @@
     {
       "Field": "EnableFastTravelEventFlagId",
       "Name": "Enable Fast Travel Event Flag ID",
-      "Description": "Fast travel from this map is allowed only while this event flag is on. 0: always allowed. A map region's own flag takes precedence. Retail: set on catacombs, caves and other dungeons (usually the dungeon's boss-defeated flag)."
+      "Description": "Fast travel from this map is allowed only while this event flag is on. 0: always allowed. A map region's own flag takes precedence."
     },
     {
       "Field": "WeatherLotTimeOffsetIngameSeconds",
       "Name": "Weather Lot Time Offset",
-      "Description": "Offset of this map's weather lottery timing, in in-game seconds. Retail: 0, except two Weeping Peninsula tiles (2400, 3600)."
+      "Description": "Offset of this map's weather lottery timing, in in-game seconds."
     },
     {
       "Field": "WeatherCreateAssetLimitId",
@@ -37,12 +37,12 @@
     {
       "Field": "MapAiSightType",
       "Name": "AI Sight Type",
-      "Description": "Which GameSystemCommonParam multiplier scales enemy sight on this map: 0 = the time-of-day multiplier (Morning … Midnight), 1/2/3 = the sunless Light/Dark/Very Dark multiplier. A character-level override takes precedence. Retail: 1 on legacy dungeons, 2 on catacombs, 3 on tunnels."
+      "Description": "Which GameSystemCommonParam multiplier scales enemy sight on this map. Time of Day uses the time-of-day multiplier (Morning … Midnight); the Sunless options use the sunless Light, Dark or Very Dark multiplier. A character-level override takes precedence."
     },
     {
       "Field": "SoundIndoorType",
       "Name": "Sound Indoor Type",
-      "Description": "1: the map counts as indoors for sound. 0: outdoors. Retail: 1 on underground maps (Ainsel River and others)."
+      "Description": "Whether the map counts as indoors or outdoors for sound."
     },
     {
       "Field": "ReverbDefaultType",
@@ -52,7 +52,7 @@
     {
       "Field": "BgmPlaceInfo",
       "Name": "BGM Place",
-      "Description": "Default BGM place of the map. 999: keep the current BGM place (in m61 maps, 999 becomes 50)."
+      "Description": "Default BGM place of the map. No Change keeps the current BGM place (in m61 maps it becomes 50)."
     },
     {
       "Field": "EnvPlaceInfo",
@@ -67,7 +67,7 @@
     {
       "Field": "MapHeightForSound",
       "Name": "Map Height Info for Sound",
-      "Description": "Reference height of the map for sound, in m. Retail: 0, except Stormveil Castle (-273)."
+      "Description": "Reference height of the map for sound, in m."
     },
     {
       "Field": "IsEnableBlendTimezoneEnvmap",
@@ -97,17 +97,17 @@
     {
       "Field": "MapAutoDrawGroupBackFacePixelNum",
       "Name": "Automatic Draw Group - Back Side Pixel Count",
-      "Description": "Pixel count for back-face tests in the automatic draw-group calculation. Appears unused by the game (retail: 32400, four legacy dungeons higher)."
+      "Description": "Pixel count for back-face tests in the automatic draw-group calculation. Appears unused by the game."
     },
     {
       "Field": "PlayerLigntScale",
       "Name": "Player Light Scale",
-      "Description": "Multiplier on the light carried by the player and Torrent on this map. A map region's value (0 or more) takes precedence. No row: 1. Retail: 1.2 on catacombs, 1.6 on some caves."
+      "Description": "Multiplier on the light carried by the player and Torrent on this map. A map region's value (0 or more) takes precedence. No row: 1."
     },
     {
       "Field": "IsEnableTimezonnePlayerLigntScale",
       "Name": "Time-of-Day Player Light Scale",
-      "Description": "On: the player light scale also changes with the time of day on this map. A map region can force it on or off. No row: off. Retail: on everywhere."
+      "Description": "On: the player light scale also changes with the time of day on this map. A map region can force it on or off. No row: off."
     },
     {
       "Field": "isDisableAutoCliffWind",
@@ -117,12 +117,12 @@
     {
       "Field": "OpenChrActivateThreshold",
       "Name": "Open Character Activation Threshold",
-      "Description": "Evaluation threshold of the open-field character activation limit, used when no region in range sets one. -1: none (retail)."
+      "Description": "Evaluation threshold of the open-field character activation limit, used when no region in range sets one. -1: none."
     },
     {
       "Field": "MapMimicryEstablishmentParamId",
       "Name": "Map Mimicry Establishment Param ID",
-      "Description": "Appears unused by the game: Mimic's Veil picks its MapMimicryEstablishmentParam row from the current region's Boss Area ID instead. Retail: -1."
+      "Description": "Appears unused by the game: Mimic's Veil picks its MapMimicryEstablishmentParam row from the current region's Boss Area ID instead."
     },
     {
       "Field": "OverrideGIResolution_XSX",

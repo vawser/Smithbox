@@ -152,7 +152,7 @@
     {
       "Field": "caravanRole",
       "Name": "Caravan Role",
-      "Description": "Role of this NPC in a caravan (a group that travels together). Likely 0: Attack, 1: Guard, 2: Master."
+      "Description": "Role of this NPC in a caravan (a group that travels together). The values are likely:\n\n0: Attack\n1: Guard\n2: Master"
     },
     {
       "Field": "callHelp_CallValidMinDistTarget",
@@ -247,7 +247,7 @@
     {
       "Field": "enableNaviFlg_reserve0",
       "Name": "Navigation - Reserve",
-      "Description": "Reserved for a future navigation flag, per FromSoftware's note. Retail rows set it both ways."
+      "Description": "Reserved for a future navigation flag."
     },
     {
       "Field": "enableNaviFlagReserve",

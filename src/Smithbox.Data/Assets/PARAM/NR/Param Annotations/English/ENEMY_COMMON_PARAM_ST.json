@@ -47,152 +47,152 @@
     {
       "Field": "zone1InitialAggro",
       "Name": "Initial Aggro: Zone 1",
-      "Description": "Distance-based aggro of a player closer than Distance Threshold 1: this value minus up to 10, falling linearly to the zone's outer edge. Retail: 150."
+      "Description": "Distance-based aggro of a player closer than Distance Threshold 1: this value minus up to 10, falling linearly to the zone's outer edge."
     },
     {
       "Field": "zone2InitialAggro",
       "Name": "Initial Aggro: Zone 2",
-      "Description": "Distance-based aggro of a player between Distance Threshold 1 and 2: this value minus up to 10 across the zone. Retail: 60."
+      "Description": "Distance-based aggro of a player between Distance Threshold 1 and 2: this value minus up to 10 across the zone."
     },
     {
       "Field": "zone3InitialAggro",
       "Name": "Initial Aggro: Zone 3",
-      "Description": "Distance-based aggro of a player between Distance Threshold 2 and 3: this value minus up to 10 across the zone. Retail: 30."
+      "Description": "Distance-based aggro of a player between Distance Threshold 2 and 3: this value minus up to 10 across the zone."
     },
     {
       "Field": "zone4InitialAggro",
       "Name": "Initial Aggro: Zone 4",
-      "Description": "Distance-based aggro of a player beyond Distance Threshold 3: this value minus 0.1 per m past the threshold, never below 0. Retail: 10."
+      "Description": "Distance-based aggro of a player beyond Distance Threshold 3: this value minus 0.1 per m past the threshold, never below 0."
     },
     {
       "Field": "distanceThreshold1",
       "Name": "Aggro Distance Threshold 1",
-      "Description": "Distance in m between the enemy and a player where aggro zone 1 ends and zone 2 begins. Retail: 10."
+      "Description": "Distance in m between the enemy and a player where aggro zone 1 ends and zone 2 begins."
     },
     {
       "Field": "distanceThreshold2",
       "Name": "Aggro Distance Threshold 2",
-      "Description": "Distance in m where aggro zone 2 ends and zone 3 begins. Retail: 20."
+      "Description": "Distance in m where aggro zone 2 ends and zone 3 begins."
     },
     {
       "Field": "distanceThreshold3",
       "Name": "Aggro Distance Threshold 3",
-      "Description": "Distance in m where aggro zone 3 ends and zone 4 begins. Retail: 30."
+      "Description": "Distance in m where aggro zone 3 ends and zone 4 begins."
     },
     {
       "Field": "dmgLevel0Aggro",
       "Name": "Aggro: Damage Level 0 (No Stagger)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 0 (No Stagger), unless the attack sets Override Aggro Value (AtkParam). Retail: 10."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 0 (No Stagger), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel1Aggro",
       "Name": "Aggro: Damage Level 1 (Short Stagger)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 1 (Short Stagger), unless the attack sets Override Aggro Value (AtkParam). Retail: 100."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 1 (Short Stagger), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel2Aggro",
       "Name": "Aggro: Damage Level 2 (Medium Stagger)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 2 (Medium Stagger), unless the attack sets Override Aggro Value (AtkParam). Retail: 300."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 2 (Medium Stagger), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel3Aggro",
       "Name": "Aggro: Damage Level 3 (Long Stagger)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 3 (Long Stagger), unless the attack sets Override Aggro Value (AtkParam). Retail: 400."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 3 (Long Stagger), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel4Aggro",
       "Name": "Aggro: Damage Level 4 (Big Launch Back)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 4 (Big Launch Back), unless the attack sets Override Aggro Value (AtkParam). Retail: 1500."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 4 (Big Launch Back), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel5Aggro",
       "Name": "Aggro: Damage Level 5 (Push)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 5 (Push), unless the attack sets Override Aggro Value (AtkParam). Retail: 350."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 5 (Push), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel6Aggro",
       "Name": "Aggro: Damage Level 6 (Pancake)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 6 (Pancake), unless the attack sets Override Aggro Value (AtkParam). Retail: 800."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 6 (Pancake), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel7Aggro",
       "Name": "Aggro: Damage Level 7 (Launch Back)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 7 (Launch Back), unless the attack sets Override Aggro Value (AtkParam). Retail: 1000."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 7 (Launch Back), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel8Aggro",
       "Name": "Aggro: Damage Level 8 (Minimum Stagger)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 8 (Minimum Stagger), unless the attack sets Override Aggro Value (AtkParam). Retail: 100."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 8 (Minimum Stagger), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel9Aggro",
       "Name": "Aggro: Damage Level 9 (Air Juggle)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 9 (Air Juggle), unless the attack sets Override Aggro Value (AtkParam). Retail: 1000."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 9 (Air Juggle), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel10Aggro",
       "Name": "Aggro: Damage Level 10 (Huge Launch Back)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 10 (Huge Launch Back), unless the attack sets Override Aggro Value (AtkParam). Retail: 1800."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 10 (Huge Launch Back), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "dmgLevel11Aggro",
       "Name": "Aggro: Damage Level 11 (Flailing Arms)",
-      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 11 (Flailing Arms), unless the attack sets Override Aggro Value (AtkParam). Retail: 1500."
+      "Description": "Aggro a hit adds towards its attacker when the attack's Damage Level is 11 (Flailing Arms), unless the attack sets Override Aggro Value (AtkParam)."
     },
     {
       "Field": "offTargetMultiplier1",
       "Name": "Off-Target Multiplier 1",
-      "Description": "When the enemy switches its target back to a player it has not targeted for at least Off-Target Time Point 1 seconds (but less than Time Point 2), that player's stored attack aggro is multiplied by this. Shorter times: 1. Retail: 2."
+      "Description": "When the enemy switches its target back to a player it has not targeted for at least Off-Target Time Point 1 seconds (but less than Time Point 2), that player's stored attack aggro is multiplied by this. Shorter times: 1."
     },
     {
       "Field": "offTargetMultiplier2",
       "Name": "Off-Target Multiplier 2",
-      "Description": "As Off-Target Multiplier 1, for an off-target time from Time Point 2 to Time Point 3. Retail: 4."
+      "Description": "As Off-Target Multiplier 1, for an off-target time from Time Point 2 to Time Point 3."
     },
     {
       "Field": "offTargetMultiplier3",
       "Name": "Off-Target Multiplier 3",
-      "Description": "As Off-Target Multiplier 1, for an off-target time of Time Point 3 or more. Retail: 10."
+      "Description": "As Off-Target Multiplier 1, for an off-target time of Time Point 3 or more."
     },
     {
       "Field": "offTargetTimePoint1",
       "Name": "Off-Target Time Point 1",
-      "Description": "Seconds without being the enemy's target from which Off-Target Multiplier 1 applies. Retail: 5."
+      "Description": "Seconds without being the enemy's target from which Off-Target Multiplier 1 applies."
     },
     {
       "Field": "offTargetTimePoint2",
       "Name": "Off-Target Time Point 2",
-      "Description": "Seconds without being the enemy's target from which Off-Target Multiplier 2 applies. Retail: 11."
+      "Description": "Seconds without being the enemy's target from which Off-Target Multiplier 2 applies."
     },
     {
       "Field": "offTargetTimePoint3",
       "Name": "Off-Target Time Point 3",
-      "Description": "Seconds without being the enemy's target from which Off-Target Multiplier 3 applies. Retail: 15."
+      "Description": "Seconds without being the enemy's target from which Off-Target Multiplier 3 applies."
     },
     {
       "Field": "aggroTransferAdditionalValue",
       "Name": "Target Switch Bonus Aggro",
-      "Description": "Aggro added to a player's score for a short time after the enemy switches its target to that player (see Target Switch Bonus Duration). Retail: 3000."
+      "Description": "Aggro added to a player's score for a short time after the enemy switches its target to that player (see Target Switch Bonus Duration)."
     },
     {
       "Field": "aggroTransferAdditionalValueDuration",
       "Name": "Target Switch Bonus Duration",
-      "Description": "Seconds Target Switch Bonus Aggro lasts after the enemy switches to a new target. Retail: 5."
+      "Description": "Seconds Target Switch Bonus Aggro lasts after the enemy switches to a new target."
     },
     {
       "Field": "playerReviveDamageAggro",
       "Name": "Revive Damage Extra Aggro",
-      "Description": "Aggro added towards a player at each interval while the player's revive-damage window is open (after they deal revive damage to a downed ally; see Revive Damage Extra Aggro Duration). Retail: 200."
+      "Description": "Aggro added towards a player at each interval while the player's revive-damage window is open (after they deal revive damage to a downed ally; see Revive Damage Extra Aggro Duration)."
     },
     {
       "Field": "reviveDamageBonusAggroInterval",
       "Name": "Revive Damage Extra Aggro Interval",
-      "Description": "Seconds between the Revive Damage Extra Aggro additions. No direct read of this field was found; retail: 2."
+      "Description": "Seconds between the Revive Damage Extra Aggro additions. Its effect is not known."
     },
     {
       "Field": "reviveDamageBonusAggroDuration",
       "Name": "Revive Damage Extra Aggro Duration",
-      "Description": "Seconds the revive-damage aggro window stays open on a player after they deal revive damage. Retail: 10."
+      "Description": "Seconds the revive-damage aggro window stays open on a player after they deal revive damage."
     },
     {
       "Field": "reserved18",

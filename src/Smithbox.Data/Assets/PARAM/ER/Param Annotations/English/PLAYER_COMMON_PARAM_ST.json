@@ -17,17 +17,17 @@
     {
       "Field": "toughnessRecoverCorrection",
       "Name": "Toughness Recovery Correction",
-      "Description": "Multiplier on the player's poise recovery time. Retail: 1."
+      "Description": "Multiplier on the player's poise recovery time."
     },
     {
       "Field": "baseMagicSlotSize",
       "Name": "Base Memory Slot Count",
-      "Description": "Memory slots the player has with no Memory Stones. Retail: 2."
+      "Description": "Memory slots the player has with no Memory Stones."
     },
     {
       "Field": "baseAccSlotNum",
       "Name": "Base Talisman Slot Count",
-      "Description": "Talisman slots the player has with no Talisman Pouches. Retail: 1."
+      "Description": "Talisman slots the player has with no Talisman Pouches."
     },
     {
       "Field": "reserved02",
@@ -77,17 +77,17 @@
     {
       "Field": "lowStatus_ConsumeStaminaRate",
       "Name": "Insufficient Stats - Stamina Consumption",
-      "Description": "Stamina cost multiplier for weapons used without the required stats. Retail: 1.5."
+      "Description": "Stamina cost multiplier for weapons used without the required stats."
     },
     {
       "Field": "lowStatus_AtkGuardBreak",
       "Name": "Insufficient Stats - Stamina Damage Reduction",
-      "Description": "Guard-break value used for weapons wielded without the required stats. Retail: 5."
+      "Description": "Guard-break value used for weapons wielded without the required stats."
     },
     {
       "Field": "guardStatusCorrect_MaxStatusVal",
       "Name": "Guard Boost Correction - Max Value",
-      "Description": "Stat value at which the stat bonus to guard performance stops increasing. Retail: 70."
+      "Description": "Stat value at which the stat bonus to guard performance stops increasing."
     },
     {
       "Field": "unlockEventFlagStepNum_forWepAttr",
@@ -137,7 +137,7 @@
     {
       "Field": "estusFlaskAllocateRate",
       "Name": "Multiplayer Flask Reduction",
-      "Description": "Flask multiplier for summoned players: they get owned flasks x this, rounded down. Retail: 0.5."
+      "Description": "Flask multiplier for summoned players: they get owned flasks x this, rounded down."
     },
     {
       "Field": "reserved38",
@@ -157,17 +157,17 @@
     {
       "Field": "npcPlayerAnalogWeightRate_Normal",
       "Name": "NPC Player - Weight Rate Normal",
-      "Description": "Movement input strength, in percent, for medium-load NPC players. Retail: 26."
+      "Description": "Movement input strength, in percent, for medium-load NPC players."
     },
     {
       "Field": "npcPlayerAnalogWeightRate_Heavy",
       "Name": "NPC Player - Weight Rate Heavy",
-      "Description": "Movement input strength, in percent, for heavy-load NPC players. Retail: 51."
+      "Description": "Movement input strength, in percent, for heavy-load NPC players."
     },
     {
       "Field": "npcPlayerAnalogWeightRate_WeightOver",
       "Name": "NPC Player - Weight Rate Encumbered",
-      "Description": "Movement input strength, in percent, for overloaded NPC players. Retail: 101."
+      "Description": "Movement input strength, in percent, for overloaded NPC players."
     },
     {
       "Field": "npcPlayerAnalogWeightRate_SuperLight",
@@ -267,7 +267,7 @@
     {
       "Field": "animeID_MaterialItemPick",
       "Name": "Material Pick-up - Animation ID",
-      "Description": "Animation for gathering materials. Retail: 999999 (no special animation)."
+      "Description": "Animation for gathering materials. 999999: no special animation."
     },
     {
       "Field": "hpEstusFlaskAllocateRateForYellowMonk",
@@ -277,7 +277,7 @@
     {
       "Field": "hpEstusFlaskAllocateOffsetForYellowMonk",
       "Name": "HP Flask Offset - Yellow Monk",
-      "Description": "Crimson Tears added for the Old Monk of Yellow phantom. Retail: 3 (with rate 0, exactly 3)."
+      "Description": "Crimson Tears added for the Old Monk of Yellow phantom."
     },
     {
       "Field": "mpEstusFlaskAllocateRateForYellowMonk",
@@ -287,7 +287,7 @@
     {
       "Field": "mpEstusFlaskAllocateOffsetForYellowMonk",
       "Name": "FP Flask Offset - Yellow Monk",
-      "Description": "Cerulean Tears added for the Old Monk of Yellow phantom. Retail: 3."
+      "Description": "Cerulean Tears added for the Old Monk of Yellow phantom."
     },
     {
       "Field": "resistRecoverPoint_Sleep_Enemy",
@@ -302,12 +302,12 @@
     {
       "Field": "resistCurseItemId",
       "Name": "Resist Death Blight Item ID",
-      "Description": "Item that protects against Death Blight. Retail: -1 (none)."
+      "Description": "Item that protects against Death Blight. -1: none."
     },
     {
       "Field": "resistCurseItemMaxNum",
       "Name": "Resist Death Blight Item Max Count",
-      "Description": "Maximum number of Death Blight protection items held. Retail: 0."
+      "Description": "Maximum number of Death Blight protection items held."
     },
     {
       "Field": "reserved_123",
@@ -317,12 +317,12 @@
     {
       "Field": "resistCurseItemSpEffectBaseId",
       "Name": "Resist Death Blight Item - Base SpEffect ID",
-      "Description": "Base SpEffect for holding Death Blight protection items. Retail: -1."
+      "Description": "Base SpEffect for holding Death Blight protection items. -1: none."
     },
     {
       "Field": "resistCurseItemLotParamId_map",
       "Name": "Resist Death Blight Item - Map Item Lot ID",
-      "Description": "Map ItemLotParam for Death Blight protection items. Retail: -1."
+      "Description": "Map ItemLotParam for Death Blight protection items. -1: none."
     },
     {
       "Field": "reserved41_old",
@@ -332,32 +332,32 @@
     {
       "Field": "duelExtraFlaskRate",
       "Name": "Duel: Extra Flask Rate",
-      "Description": "Flask multiplier in arena Duels. Retail: 0."
+      "Description": "Flask multiplier in arena Duels."
     },
     {
       "Field": "duelExtraFlaskCount",
       "Name": "Duel: Extra Flask Count",
-      "Description": "Flasks added in arena Duels. Retail: 3."
+      "Description": "Flasks added in arena Duels."
     },
     {
       "Field": "brawlExtraFlaskRate",
       "Name": "Combat Ordeal: Extra Flask Rate",
-      "Description": "Flask multiplier in arena Combat Ordeal (free-for-all). Retail: 0."
+      "Description": "Flask multiplier in arena Combat Ordeal (free-for-all)."
     },
     {
       "Field": "brawlExtraFlaskCount",
       "Name": "Combat Ordeal: Extra Flask Count",
-      "Description": "Flasks added in arena Combat Ordeal (free-for-all). Retail: 1."
+      "Description": "Flasks added in arena Combat Ordeal (free-for-all)."
     },
     {
       "Field": "teamMatchExtraFlaskRate",
       "Name": "United Combat: Extra Flask Rate",
-      "Description": "Flask multiplier in arena United Combat (team). Retail: 0."
+      "Description": "Flask multiplier in arena United Combat (team)."
     },
     {
       "Field": "teamMatchExtraFlaskCount",
       "Name": "United Combat: Extra Flask Count",
-      "Description": "Flasks added in arena United Combat (team). Retail: 1."
+      "Description": "Flasks added in arena United Combat (team)."
     },
     {
       "Field": "reserved41",

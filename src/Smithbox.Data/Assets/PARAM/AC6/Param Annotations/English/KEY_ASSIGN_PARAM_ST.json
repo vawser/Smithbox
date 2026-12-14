@@ -2,7 +2,7 @@
   "Param": "KEY_ASSIGN_PARAM_ST",
   "Type": "KEY_ASSIGN_PARAM_ST",
   "Name": "KEY_ASSIGN_PARAM_ST",
-  "Description": "Default control bindings. DefaultKeyAssignParam, DefaultKeyAssignParam01 and DefaultKeyAssignParam02 hold the three binding presets. The row ID is the action (0 to 83); each row holds the action's default controller button, keyboard key and mouse button, each key with an optional modifier key. Rows outside 0 to 83 are ignored.",
+  "Description": "Default control bindings. DefaultKeyAssignParam, DefaultKeyAssignParam01 and DefaultKeyAssignParam02 hold the three binding presets.\n\nThe row ID is the action (0 to 83); each row holds the action's default controller button, keyboard key and mouse button, each key with an optional modifier key. Rows outside 0 to 83 are ignored.",
   "Fields": [
     {
       "Field": "padKeyId",

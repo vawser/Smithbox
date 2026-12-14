@@ -22,17 +22,17 @@
     {
       "Field": "client1SpEffectId",
       "Name": "SpEffect ID: 1 Co-op Client",
-      "Description": "SpEffect applied to the NPC using this row (NpcParam Multiplay Correction ID) when there is 1 client in the session. -1: none. Retail: no NPC uses this param, so it has no effect."
+      "Description": "SpEffect applied to the NPC using this row (NpcParam Multiplay Correction ID) when there is 1 client in the session. -1: none."
     },
     {
       "Field": "client2SpEffectId",
       "Name": "SpEffect ID: 2 Co-op Clients",
-      "Description": "SpEffect applied to the NPC using this row when there are 2 clients in the session. -1: none. Retail: no NPC uses this param."
+      "Description": "SpEffect applied to the NPC using this row when there are 2 clients in the session. -1: none."
     },
     {
       "Field": "client3SpEffectId",
       "Name": "SpEffect ID: 3 Co-op Clients",
-      "Description": "SpEffect applied to the NPC using this row when there are 3 clients in the session. -1: none. Retail: no NPC uses this param."
+      "Description": "SpEffect applied to the NPC using this row when there are 3 clients in the session. -1: none."
     },
     {
       "Field": "bOverrideSpEffect",

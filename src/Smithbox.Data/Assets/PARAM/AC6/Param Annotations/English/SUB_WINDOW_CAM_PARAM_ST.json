@@ -2,7 +2,7 @@
   "Param": "SUB_WINDOW_CAM_PARAM_ST",
   "Type": "SUB_WINDOW_CAM_PARAM_ST",
   "Name": "SUB_WINDOW_CAM_PARAM_ST",
-  "Description": "Cameras for the small sub-window that shows a character (retail: 0 default, 9000 strong enemy). A missing row uses a 45 degree field of view at 50 distance.",
+  "Description": "Cameras for the small sub-window that shows a character. A missing row uses a 45 degree field of view at 50 distance.",
   "Fields": [
     {
       "Field": "camFov",
@@ -22,7 +22,7 @@
     {
       "Field": "camRotationType",
       "Name": "Camera Angle Setting Method",
-      "Description": "Appears unused by the game. Retail always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "reserve",

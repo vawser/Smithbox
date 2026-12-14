@@ -2,7 +2,7 @@
   "Param": "RIDE_PARAM_ST",
   "Type": "RIDE_PARAM_ST",
   "Name": "RIDE_PARAM_ST",
-  "Description": "Mounting rules for a rider and mount pair: Torrent, and enemies that ride horses or operate siege weapons. When a character tries to mount, the game checks every row whose Rider and Mount Model IDs match the two characters; a row is usable when the distance, height and both angle checks pass. Several rows per pair give different ride-on animations for different approach sides.",
+  "Description": "Mounting rules for a rider and mount pair: Torrent, and enemies that ride horses or operate siege weapons.\n\nWhen a character tries to mount, the game checks every row whose Rider and Mount Model IDs match the two characters; a row is usable when the distance, height and both angle checks pass. Several rows per pair give different ride-on animations for different approach sides.",
   "Fields": [
     {
       "Field": "atkChrId",
@@ -17,27 +17,27 @@
     {
       "Field": "rideCamParamId",
       "Name": "Ride - Camera Param ID",
-      "Description": "Appears unused by the game. Retail sets 3010 (a LockCamParam row) on the Torrent rows; the riding camera uses its own fixed rows."
+      "Description": "Appears unused by the game; the riding camera uses its own fixed rows."
     },
     {
       "Field": "atkChrAnimId",
       "Name": "Rider - Ride-On Animation Variant",
-      "Description": "Value given to the rider's ride-on animation when mounting with this row; selects which mount animation plays. Retail: 1 from behind, 2 from the left, 3 from the right on horses; 1, 11 and 21 on the ballista, trebuchet and flamethrower."
+      "Description": "Value given to the rider's ride-on animation when mounting with this row; selects which mount animation plays."
     },
     {
       "Field": "defChrAnimId",
       "Name": "Mount - Ridden Animation Variant",
-      "Description": "Value given to the mount's ridden animation when mounted with this row. Retail always equals Rider - Ride-On Animation Variant."
+      "Description": "Value given to the mount's ridden animation when mounted with this row. Normally equals Rider - Ride-On Animation Variant."
     },
     {
       "Field": "defAdjustDmyId",
       "Name": "Mount - Adjust Dummy Poly ID",
-      "Description": "Dummy poly on the mount that the rider is attached to (the rider side always uses its dummy poly 500). Retail: 900 Torrent, 511–513 for the different approach sides."
+      "Description": "Dummy poly on the mount that the rider is attached to (the rider side always uses its dummy poly 500)."
     },
     {
       "Field": "defCheckDmyId",
       "Name": "Mount - Check Dummy Poly ID",
-      "Description": "Dummy poly on the mount that the distance and angle checks are measured to. -1 or a missing dummy poly: the mount's own position. Retail -1 on every row."
+      "Description": "Dummy poly on the mount that the distance and angle checks are measured to. -1 or a missing dummy poly: the mount's own position."
     },
     {
       "Field": "diffAngMyToDef",

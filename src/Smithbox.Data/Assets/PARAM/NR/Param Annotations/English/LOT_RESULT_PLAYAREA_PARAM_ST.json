@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 2 rows."
+      "Description": "When set, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -47,12 +47,12 @@
     {
       "Field": "extraBossId1",
       "Name": "Extra Night 1 Boss ID",
-      "Description": "Second boss on night 1 (character number). It uses the attach point that the night 1 play area's PlayAreaCreateParam row gives for it. -1: none. Retail: set on 9 of 520 patterns."
+      "Description": "Second boss on night 1 (character number). It uses the attach point that the night 1 play area's PlayAreaCreateParam row gives for it. -1: none."
     },
     {
       "Field": "extraBossId2",
       "Name": "Extra Night 2 Boss ID",
-      "Description": "Second boss on night 2 (character number). It uses the attach point that the night 2 play area's PlayAreaCreateParam row gives for it. -1: none. Retail: set on 12 of 520 patterns."
+      "Description": "Second boss on night 2 (character number). It uses the attach point that the night 2 play area's PlayAreaCreateParam row gives for it. -1: none."
     },
     {
       "Field": "bossModifier1",

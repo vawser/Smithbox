@@ -22,7 +22,7 @@
     {
       "Field": "mapRegionId",
       "Name": "Region ID",
-      "Description": "Region this map belongs to. Weather first looks up WeatherParam row Region ID × 100 + weather type and falls back to the plain weather type row (e.g. region 20, weather 20 → WeatherParam 2020). Retail: 0–99 open-world regions, 1000 and up for legacy dungeons, caves and catacombs. MapGdRegionDrawParam rows use the same IDs."
+      "Description": "Region this map belongs to. MapGdRegionDrawParam rows use the same IDs.\n\nWeather first looks up WeatherParam row Region ID × 100 + weather type and falls back to the plain weather type row (e.g. region 20, weather 20 → WeatherParam 2020).\n\nValues 0–99 are open-world regions; 1000 and up are legacy dungeons, caves and catacombs."
     },
     {
       "Field": "Reserve",

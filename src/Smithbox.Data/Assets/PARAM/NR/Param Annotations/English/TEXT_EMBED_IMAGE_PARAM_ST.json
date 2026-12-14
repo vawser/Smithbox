@@ -17,7 +17,7 @@
     {
       "Field": "vspace",
       "Name": "Vertical Offset",
-      "Description": "Vertical spacing of the image in the line, in pixels. Retail -128 to 0."
+      "Description": "Vertical spacing of the image in the line, in pixels."
     },
     {
       "Field": "endPadding",

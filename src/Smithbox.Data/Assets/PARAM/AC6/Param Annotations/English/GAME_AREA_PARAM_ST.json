@@ -2,7 +2,7 @@
   "Param": "GAME_AREA_PARAM_ST",
   "Type": "GAME_AREA_PARAM_ST",
   "Name": "GAME_AREA_PARAM_ST",
-  "Description": "Area boss clear rewards: souls awarded on defeat and humanity drop thresholds. The game still contains the old humanity-drop and reward helpers that read these rows, but the 69 retail rows are Dark Souls bosses (row ID = boss entity ID), so the param likely has no effect in AC6.",
+  "Description": "Area boss clear rewards: souls awarded on defeat and humanity drop thresholds. The rows are left over from Dark Souls bosses (row ID = boss entity ID), so the param likely has no effect in AC6.",
   "Fields": [
     {
       "Field": "bonusSoul_single",

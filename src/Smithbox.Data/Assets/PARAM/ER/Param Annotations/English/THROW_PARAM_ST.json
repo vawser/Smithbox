@@ -22,7 +22,7 @@
     {
       "Field": "DiffAngMin",
       "Name": "Facing Difference Min",
-      "Description": "Lowest allowed difference between the defender's and the attacker's facing, in degrees (−180 to 180; 0 = facing the same way, ±180 = facing each other). If Min is greater than Max the range wraps through 180: for example 90 and −90 accept every difference from 90 to 180 and from −180 to −90, as used by ripostes. Backstabs use −90 to 90."
+      "Description": "Lowest allowed difference between the defender's and the attacker's facing, in degrees (−180 to 180; 0 = facing the same way, ±180 = facing each other).\n\nIf Min is greater than Max the range wraps through 180: for example 90 and −90 accept every difference from 90 to 180 and from −180 to −90, as used by ripostes. Backstabs use −90 to 90."
     },
     {
       "Field": "DiffAngMax",
@@ -32,12 +32,12 @@
     {
       "Field": "upperYRange",
       "Name": "Max Height Above",
-      "Description": "How far above the attacker's reference point the defender's may be, in metres. Retail: mostly 0.65."
+      "Description": "How far above the attacker's reference point the defender's may be, in metres."
     },
     {
       "Field": "lowerYRange",
       "Name": "Max Height Below",
-      "Description": "How far below the attacker's reference point the defender's may be, in metres. Retail: mostly 0.65."
+      "Description": "How far below the attacker's reference point the defender's may be, in metres."
     },
     {
       "Field": "diffAngMyToDef",
@@ -47,7 +47,7 @@
     {
       "Field": "throwTypeId",
       "Name": "Throw Type ID",
-      "Description": "Must equal the Throw Type ID of the attack that triggers the throw (AtkParam). Retail: 0 for most rows, 10/20 for player throws, 41xx for some enemy grabs."
+      "Description": "Must equal the Throw Type ID of the attack that triggers the throw (AtkParam)."
     },
     {
       "Field": "atkAnimId",
@@ -82,17 +82,17 @@
     {
       "Field": "PadType",
       "Name": "Operation Type",
-      "Description": "Appears unused by the game. Retail: 1 on most rows, 3 on the escapable ant backstabs, 0 on a few grabs."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "AtkEnableState",
       "Name": "Attacker Throw State",
-      "Description": "The throw state the attacker must be in. 0: any state. A character whose throws are disabled can never throw. Retail: 0 on every row."
+      "Description": "The throw state the attacker must be in. A character whose throws are disabled can never throw."
     },
     {
       "Field": "throwFollowingType",
       "Name": "Follow Dummy Poly",
-      "Description": "0: the joined character is placed at the absorb dummy poly once. 1: it keeps following that dummy poly while the throw lasts. Retail: 1 on most rows."
+      "Description": "How the joined character follows the absorb dummy poly while the throw lasts."
     },
     {
       "Field": "pad2",
@@ -102,7 +102,7 @@
     {
       "Field": "throwType",
       "Name": "Throw Type",
-      "Description": "The throw-condition states both characters must be in (SpEffect Throw Condition). 0: normal throw or grab, neither character in a special state. 1: backstab, the same, but also allowed on a parried defender. 10/11: the attacker is in state 2/3 (10 is a jump-attack stab on the head). 20: the defender is parried (state 10). 21–25: the defender is in state 11–15 (22 fallen off a mount, 23 special backstab, 24 asleep, 25 stance broken). A character in state 1 can never throw or be thrown."
+      "Description": "The throw-condition states both characters must be in (SpEffect Throw Condition).\n\nNormal: neither character is in a special state. Backstab: the same, but also allowed on a parried defender. Head Stab (a jump-attack stab on the head) and type 11 need the attacker in state 2 and 3 respectively. Riposte (Parried) needs the defender parried (state 10). Types 21 to 25 need the defender in state 11 to 15 respectively (22 fallen off a mount, 23 special backstab, 24 asleep, 25 stance broken).\n\nA character in state 1 can never throw or be thrown."
     },
     {
       "Field": "selfEscCycleCnt",
@@ -112,12 +112,12 @@
     {
       "Field": "dmyHasChrDirType",
       "Name": "Facing Without Absorb Dummy Poly",
-      "Description": "How a character is turned when no absorb dummy poly places it. 0: faces the other character. 1: faces away from it (180°). 255: keeps its own facing."
+      "Description": "How a character is turned when no absorb dummy poly places it."
     },
     {
       "Field": "isTurnAtker",
       "Name": "Turn Attacker",
-      "Description": "Appears unused by the game. Retail: on for most rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isSkipWepCate",

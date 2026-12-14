@@ -12,7 +12,7 @@
     {
       "Field": "category",
       "Name": "Display Category",
-      "Description": "Arena list this opponent appears in, which also picks the list's header text. 0: Arena. 10: Simulator (retail rows 200 to 211)."
+      "Description": "Arena list this opponent appears in, which also picks the list's header text."
     },
     {
       "Field": "reserved",
@@ -22,7 +22,7 @@
     {
       "Field": "rewardTokenID",
       "Name": "Reward Token ID",
-      "Description": "PartsTokenParam ID granted the first time this opponent is defeated, and shown as the reward in the arena menu. 0: none (retail uses 0 everywhere)."
+      "Description": "PartsTokenParam ID granted the first time this opponent is defeated, and shown as the reward in the arena menu. 0: none."
     },
     {
       "Field": "rankTextID",
@@ -42,12 +42,12 @@
     {
       "Field": "ranker_npcParamID",
       "Name": "NPC Param ID",
-      "Description": "Appears unused by the game. Retail repeats the Character Init Param ID here."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "ranker_thinkParamID",
       "Name": "NPC Think Param ID",
-      "Description": "Appears unused by the game. Retail repeats the Character Init Param ID here."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "firstReward_cash",
@@ -57,7 +57,7 @@
     {
       "Field": "firstReward_osExp",
       "Name": "Initial OST Reward",
-      "Description": "Appears unused by the game. Retail always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "firstReward_reserved",
@@ -72,7 +72,7 @@
     {
       "Field": "rematchReward_osExp",
       "Name": "Repeat OST Reward",
-      "Description": "Appears unused by the game. Retail always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "rematchReward_reserved",

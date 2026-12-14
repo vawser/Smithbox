@@ -77,7 +77,7 @@
     {
       "Field": "groundAcsendingGain",
       "Name": "Ground Ascending Gain",
-      "Description": "Foot IK gain when the ground under the character rises, in 1/100 (100 = 1.0). Pairs with Ground Descending Gain. Retail: 100 or 1000."
+      "Description": "Foot IK gain when the ground under the character rises, in 1/100 (100 = 1.0). Pairs with Ground Descending Gain."
     },
     {
       "Field": "groundDescendingGain",

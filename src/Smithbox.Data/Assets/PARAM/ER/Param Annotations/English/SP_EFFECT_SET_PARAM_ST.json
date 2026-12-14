@@ -22,7 +22,7 @@
     {
       "Field": "spEffectId4",
       "Name": "SpEffect ID [4]",
-      "Description": "Fourth SpEffect applied to the map-placed character. -1: none. Unused in retail."
+      "Description": "Fourth SpEffect applied to the map-placed character. -1: none. No row in the base game sets it, so it is untested."
     }
   ]
 }

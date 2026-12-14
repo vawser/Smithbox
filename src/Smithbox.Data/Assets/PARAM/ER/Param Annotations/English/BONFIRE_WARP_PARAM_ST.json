@@ -2,12 +2,12 @@
   "Param": "BONFIRE_WARP_PARAM_ST",
   "Type": "BONFIRE_WARP_PARAM_ST",
   "Name": "BONFIRE_WARP_PARAM_ST",
-  "Description": "The Sites of Grace: each row is one grace asset's world-map pin and fast-travel (warp list) entry. In the warp list a grace is grouped under its subcategory (BonfireWarpSubCategoryParam), and each subcategory belongs to a tab (BonfireWarpTabParam). A grace is shown only while it's unlocked, enabled for the current map, and at least one of its texts is visible.",
+  "Description": "The Sites of Grace: each row is one grace asset's world-map pin and fast-travel (warp list) entry.\n\nIn the warp list a grace is grouped under its subcategory (BonfireWarpSubCategoryParam), and each subcategory belongs to a tab (BonfireWarpTabParam). A grace is shown only while it's unlocked, enabled for the current map, and at least one of its texts is visible.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail sets it on most rows, which work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game: rows with it on still work normally."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,7 +22,7 @@
     {
       "Field": "eventflagId",
       "Name": "Unlock Event Flag ID",
-      "Description": "The grace's discovered flag. While it's on, the grace is lit, its pin shows on the world map and it's listed for warping; the grace asset's lit state is kept in step with this flag. 0: always unlocked. Retail: 71000 onward, one per grace."
+      "Description": "The grace's discovered flag. While it's on, the grace is lit, its pin shows on the world map and it's listed for warping; the grace asset's lit state is kept in step with this flag. 0: always unlocked."
     },
     {
       "Field": "bonfireEntityId",
@@ -42,17 +42,17 @@
     {
       "Field": "forbiddenIconId",
       "Name": "Warp Prohibition Icon ID",
-      "Description": "Map icon meant to replace Icon ID when warping to this grace isn't allowed. The pin is always created in the normal state and no switch to this icon was found, so it may never show. Retail: 2."
+      "Description": "Map icon meant to replace Icon ID when warping to this grace isn't allowed. The pin is always created in the normal state, so this icon may never show."
     },
     {
       "Field": "dispMinZoomStep",
       "Name": "Display Min Zoom Step",
-      "Description": "The pin is drawn only when the map zoom step is at least this (0 is fully zoomed out, +1 per zoom level). 0: always drawn. Retail: 0 on every row."
+      "Description": "The pin is drawn only when the map zoom step is at least this (0 is fully zoomed out, +1 per zoom level). 0: always drawn."
     },
     {
       "Field": "selectMinZoomStep",
       "Name": "Selection Min Zoom Step",
-      "Description": "The pin can be selected (and the cursor snaps to it) only when the map zoom step is at least this (0 is fully zoomed out, +1 per zoom level). 0: always. Retail: 0 on every row."
+      "Description": "The pin can be selected (and the cursor snaps to it) only when the map zoom step is at least this (0 is fully zoomed out, +1 per zoom level). 0: always."
     },
     {
       "Field": "bonfireSubCategoryId",
@@ -62,12 +62,12 @@
     {
       "Field": "clearedEventFlagId",
       "Name": "Cleared Event Flag ID",
-      "Description": "While this event flag is on, the pin shows its \"cleared\" mark. 0: never shows it. Unused in retail."
+      "Description": "While this event flag is on, the pin shows its \"cleared\" mark. 0: never shows it."
     },
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Map icon of the grace pin. Replaced by NPC Icon ID while a visible text is an NPC name. Retail: 1 (Table of Lost Grace: 48)."
+      "Description": "Map icon of the grace pin. Replaced by NPC Icon ID while a visible text is an NPC name."
     },
     {
       "Field": "dispMask00",
@@ -137,7 +137,7 @@
     {
       "Field": "textId1",
       "Name": "Text ID [1]",
-      "Description": "Text shown for the grace on the map and in the warp list: a Place Name or NPC Name entry, picked by Text Type [1]. -1: none. The text is visible while all its set Enable flags are on and not all of its set Disable flags are on. A grace without any visible text is hidden from the map and the warp list."
+      "Description": "Text shown for the grace on the map and in the warp list: a Place Name or NPC Name entry, picked by Text Type [1]. -1: none.\n\nThe text is visible while all its set Enable flags are on and not all of its set Disable flags are on. A grace without any visible text is hidden from the map and the warp list."
     },
     {
       "Field": "textEnableFlagId1",
@@ -297,12 +297,12 @@
     {
       "Field": "noIgnitionSfxDmypolyId_0",
       "Name": "Unlit SFX - Dummy Poly ID [0]",
-      "Description": "Dummy poly on the grace asset where Unlit SFX - SFX ID [0] is played. Retail: 100."
+      "Description": "Dummy poly on the grace asset where Unlit SFX - SFX ID [0] is played."
     },
     {
       "Field": "noIgnitionSfxId_0",
       "Name": "Unlit SFX - SFX ID [0]",
-      "Description": "SFX played on the grace asset when it loads while the grace isn't lit yet. Below 0: none. Retail: 6410 or 6411."
+      "Description": "SFX played on the grace asset when it loads while the grace isn't lit yet. Below 0: none."
     },
     {
       "Field": "noIgnitionSfxDmypolyId_1",
@@ -312,7 +312,7 @@
     {
       "Field": "noIgnitionSfxId_1",
       "Name": "Unlit SFX - SFX ID [1]",
-      "Description": "A second SFX played on the grace asset when it loads while the grace isn't lit yet. Below 0: none. Unused in retail."
+      "Description": "A second SFX played on the grace asset when it loads while the grace isn't lit yet. Below 0: none."
     },
     {
       "Field": "textEnableFlag2Id1",
@@ -397,12 +397,12 @@
     {
       "Field": "iconId_npc",
       "Name": "NPC Icon ID",
-      "Description": "Icon shown instead of Icon ID while at least one visible text is an NPC name (Text Type 1). Retail: 101 on graces with an NPC text."
+      "Description": "Icon shown instead of Icon ID while at least one visible text is an NPC name (Text Type 1)."
     },
     {
       "Field": "forbiddenIconId_npc",
       "Name": "NPC Warp Prohibition Icon ID",
-      "Description": "Map icon meant to replace NPC Icon ID when warping to this grace isn't allowed. Like Warp Prohibition Icon ID, no switch to it was found, so it may never show. Retail: 102 on graces with an NPC text."
+      "Description": "Map icon meant to replace NPC Icon ID when warping to this grace isn't allowed. Like Warp Prohibition Icon ID, it may never show."
     }
   ]
 }

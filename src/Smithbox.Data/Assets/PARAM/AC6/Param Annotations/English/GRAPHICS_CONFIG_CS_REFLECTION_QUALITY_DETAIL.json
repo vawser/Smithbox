@@ -2,7 +2,7 @@
   "Param": "GRAPHICS_CONFIG_CS_REFLECTION_QUALITY_DETAIL",
   "Type": "GRAPHICS_CONFIG_CS_REFLECTION_QUALITY_DETAIL",
   "Name": "GRAPHICS_CONFIG_CS_REFLECTION_QUALITY_DETAIL",
-  "Description": "Reflection settings for each level of the Reflection Quality option. Loaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin. The first 5 rows in file order are the levels Off, Low, Medium, High and Maximum (retail rows Disable, Low, Middle, High, Ultra); row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
+  "Description": "Reflection settings for each level of the Reflection Quality option. Loaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum; row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "enabled",

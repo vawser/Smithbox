@@ -457,7 +457,7 @@
     {
       "Field": "customWeaponAttachTableType01",
       "Name": "Custom Weapon Effect Tables: Slot 1",
-      "Description": "When lot slot 1 drops a custom weapon: 0 rolls its effects from Attach Effect Tables 1-3, 1 from tables 4-6, and any other value (255 by default) picks tables 4-6 by a chance set by the weapon's rarity. Retail 255 on most rows; 1 on some boss and camp lots."
+      "Description": "When lot slot 1 drops a custom weapon: 0 rolls its effects from Attach Effect Tables 1-3, 1 from tables 4-6, and any other value (255 by default) picks tables 4-6 by a chance set by the weapon's rarity."
     },
     {
       "Field": "customWeaponAttachTableType02",

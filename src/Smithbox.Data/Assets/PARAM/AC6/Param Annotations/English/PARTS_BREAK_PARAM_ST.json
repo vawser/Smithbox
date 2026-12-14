@@ -42,7 +42,7 @@
     {
       "Field": "partsAnimeType",
       "Name": "Part Break Animation Type",
-      "Description": "How the detached part is animated. 0: frozen in its pose at the moment of breaking. 1: keeps playing its animation. 2: turns into a ragdoll at once."
+      "Description": "How the detached part is animated after it breaks off."
     },
     {
       "Field": "pad",

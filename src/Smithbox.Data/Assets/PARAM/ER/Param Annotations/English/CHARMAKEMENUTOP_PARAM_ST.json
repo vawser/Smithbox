@@ -7,7 +7,7 @@
     {
       "Field": "commandType",
       "Name": "Command Type",
-      "Description": "What the entry is. 0: blank line. 1: slider. 2: colour picker. 3: icon grid. 4: option list. 10: opens a submenu (the following rows up to the matching 11). 11: ends a submenu. 12: similar face. 14: load favourite. 15: save favourite. 20: body type. 21: age. 22: voice. 23: origin. 24: keepsake. 25: base template. 26: name. 99: finish. Other values are skipped."
+      "Description": "What the entry is. Command Type 10 opens a submenu made of the following rows, up to the matching 11 row. Other values are skipped."
     },
     {
       "Field": "captionId",
@@ -17,22 +17,22 @@
     {
       "Field": "faceParamId",
       "Name": "Creator Value ID",
-      "Description": "Creator value the entry shows and edits (not a FaceParam row). 0–99: face shape slider slots (FaceParam shape order). 1000–1007: part models (face, hair, eyes, eyebrows, beard, eyepatch, tattoo/mark, eyelashes). 1100/1101/1102: face model age, bone structure and musculature. 2000–2006: body proportions (head, chest, abdomen, arms, legs). 3000–3091: colour and cosmetic values in FaceParam order. 10000–10004: body type, voice, base template, origin, keepsake. 20000/20001: eye alteration, burn marks."
+      "Description": "Creator value the entry shows and edits (not a FaceParam row).\n\n0–99: face shape slider slots (FaceParam shape order)\n1000–1007: part models (face, hair, eyes, eyebrows, beard, eyepatch, tattoo/mark, eyelashes)\n1100/1101/1102: face model age, bone structure and musculature\n2000–2006: body proportions (head, chest, abdomen, arms, legs)\n3000–3091: colour and cosmetic values in FaceParam order\n10000–10004: body type, voice, base template, origin, keepsake\n20000/20001: eye alteration, burn marks"
     },
     {
       "Field": "tableId",
       "Name": "Table ID - Body Type A",
-      "Description": "Depends on Command Type. Slider: menu text of the left label (the right label is this ID + 1). Colour picker: first MenuColorTableParam row of the palette. Icon grid, option list and types 20–25: first CharMakeMenuListItemParam row; the choices are that row and the rows with the following IDs. Also used for Body Type B when Table ID - Body Type B is -1."
+      "Description": "The table this entry uses; what it points at depends on Command Type.\n\nSlider: menu text of the left label (the right label is this ID + 1).\nColour picker: first MenuColorTableParam row of the palette.\nIcon grid, option list and types 20–25: first CharMakeMenuListItemParam row; the choices are that row and the rows with the following IDs.\n\nAlso used for Body Type B when Table ID - Body Type B is -1."
     },
     {
       "Field": "viewCondition",
       "Name": "View Condition",
-      "Description": "When the entry is shown. 0: always. 1: Body Type A only. 2: Body Type B only. 3: only when creating a new character. 4: only when not creating a new character (retail: eye alteration, burn marks). 5, 6: only in the creator's other two modes (retail: the two Finish Cosmetics rows). Other values: never."
+      "Description": "When the entry is shown. Values other than those listed never show the entry."
     },
     {
       "Field": "previewMode",
       "Name": "Preview Mode",
-      "Description": "Camera framing of the preview character while the cursor is on this entry (0, 1 or 2; the zoom button also cycles them). Retail: 0 top menu, 1 body and base template, 2 face and hair."
+      "Description": "Camera framing of the preview character while the cursor is on this entry. The zoom button also cycles through the framings."
     },
     {
       "Field": "reserved2",
@@ -42,12 +42,12 @@
     {
       "Field": "tableId2",
       "Name": "Table ID - Body Type B",
-      "Description": "Table ID used instead for Body Type B. -1: use Table ID - Body Type A. Retail: base templates (260) and beards (620)."
+      "Description": "Table ID used instead for Body Type B. -1: use Table ID - Body Type A."
     },
     {
       "Field": "refFaceParamId",
       "Name": "Match Creator Value ID",
-      "Description": "Creator value this entry can be matched to (retail: eyebrow, beard, eyelash and body hair colours to hair colour; left eye to right eye). Slider and colour entries get an option, labelled Match Text ID, that sets this entry to that value. -1: none."
+      "Description": "Creator value this entry can be matched to (for example a beard colour matched to the hair colour, or the left eye to the right eye). Slider and colour entries get an option, labelled Match Text ID, that sets this entry to that value. -1: none."
     },
     {
       "Field": "refTextId",
@@ -62,7 +62,7 @@
     {
       "Field": "unlockEventFlagId",
       "Name": "Unlock Event Flag",
-      "Description": "The entry is shown only while this event flag is on. 0 or -1: always shown. Retail: 9420 eye alteration, 9421 burn marks."
+      "Description": "The entry is shown only while this event flag is on. 0 or -1: always shown."
     },
     {
       "Field": "reserved",

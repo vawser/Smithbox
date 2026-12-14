@@ -22,7 +22,7 @@
     {
       "Field": "hitCreateType",
       "Name": "Hit Create Type",
-      "Description": "How collision is built for the asset. Passed to the collision setup; only applies to static assets. Retail: 1 for most rows, 0 and 2 also used."
+      "Description": "How collision is built for the asset. Only applies to static assets."
     },
     {
       "Field": "behaviorType",
@@ -32,7 +32,7 @@
     {
       "Field": "collisionType",
       "Name": "Collision Detection Type",
-      "Description": "Selects the collision filter set. 0: default (depends on Behavior Type). 11–16: special filter sets (13 is the most common in retail). 1–10 aren't handled. A non-zero collision type set on the MSB part overrides this."
+      "Description": "Selects the collision filter set. With Default, the filter depends on Behavior Type. Types 11 to 16 are special filter sets. Values 1 to 10 are not handled. A non-zero collision type set on the MSB part overrides this."
     },
     {
       "Field": "rainBlockingType",
@@ -67,7 +67,7 @@
     {
       "Field": "breakLandingSfxId",
       "Name": "Break Landing SFX Column",
-      "Description": "Column (0–31) of AssetMaterialSfxParam used when the broken asset first lands: the row is the material it lands on. -1: no landing effect. Not used in retail."
+      "Description": "Column (0–31) of AssetMaterialSfxParam used when the broken asset first lands: the row is the material it lands on. -1: no landing effect. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "breakBulletBehaviorId",
@@ -97,17 +97,17 @@
     {
       "Field": "breakItemLotType",
       "Name": "Break Item Lot Type",
-      "Description": "How Break Item Lot Param ID is awarded: 0 and 1 use two different award routines. The difference isn't established. Retail: 1 on 8 rows."
+      "Description": "How Break Item Lot Param ID is awarded: Type 0 and Type 1 use two different award routines. The difference is not established."
     },
     {
       "Field": "animBreakIdMax",
       "Name": "Animated Break Count",
-      "Description": "With Is Animated Destruction: the number of extra break animations the asset has. Retail uses 0 or 1."
+      "Description": "With Is Animated Destruction: the number of extra break animations the asset has."
     },
     {
       "Field": "breakBulletAttributeDamageType",
       "Name": "Break Bullet Damage Condition",
-      "Description": "When the break bullet fires. 0: never. 1: on any break. 2–5: only if the last hit was of one specific attack type (internal codes 11, 12, 10 and 13)."
+      "Description": "When the break bullet fires. The Last Hit options fire it only if the last hit was of one specific attack type (internal codes 11, 12, 10 and 13 for Types A to D)."
     },
     {
       "Field": "isBreakByPlayerCollide",
@@ -142,7 +142,7 @@
     {
       "Field": "isAttackBacklash",
       "Name": "Attacks Recoil",
-      "Description": "Melee attacks that hit the asset recoil off it. Retail: on for most assets."
+      "Description": "Melee attacks that hit the asset recoil off it."
     },
     {
       "Field": "isNoRayTracing_unused",
@@ -167,7 +167,7 @@
     {
       "Field": "isSkydomeFlag",
       "Name": "Is Celestial Sphere",
-      "Description": "Appears unused by the game. Retail sets it on 112 sky dome models."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isAnimPauseOnRemoPlay",
@@ -177,7 +177,7 @@
     {
       "Field": "isBurn",
       "Name": "Is Flammable",
-      "Description": "The asset can burn. See the Burn fields. Retail: one test row."
+      "Description": "The asset can burn. See the Burn fields."
     },
     {
       "Field": "isEnableRepick",
@@ -447,7 +447,7 @@
     {
       "Field": "slidingBulletHitType",
       "Name": "Sliding Bullet Hit Type",
-      "Description": "Whether ground-following bullets slide along the asset when they hit it. 0: only on static assets. 1: never. 2: always."
+      "Description": "Whether ground-following bullets slide along the asset when they hit it."
     },
     {
       "Field": "isBushesForDamage",
@@ -457,7 +457,7 @@
     {
       "Field": "penetrationBulletType",
       "Name": "Penetration Bullet Type",
-      "Description": "Which bullet penetration flag decides whether a bullet passes through. 0: map's if static, object's if dynamic. 1: map's. 2: object's. 3: character's. 4: bullets always pass through. With 1, the bullet's no-hit-SFX-on-object flag is ignored."
+      "Description": "Which bullet penetration flag decides whether a bullet passes through. Automatic uses the map's flag if the asset is static and the object's if it is dynamic. With Treat as Map, the bullet's no-hit-SFX-on-object flag is ignored."
     },
     {
       "Field": "rayTracingCullingMode",
@@ -552,7 +552,7 @@
     {
       "Field": "rayTracingTargetType",
       "Name": "Ray Tracing Target Type",
-      "Description": "Whether the asset is included in ray tracing. 0: automatic (by Behavior Type). 1 and 2: explicit types. 3: excluded."
+      "Description": "Whether the asset is included in ray tracing. With Type 0, it is decided automatically by Behavior Type. Types 1 and 2 are explicit types."
     },
     {
       "Field": "generateMultiForbiddenRegion",
@@ -627,12 +627,12 @@
     {
       "Field": "rayTracingBLASRebuildTypePreBreak",
       "Name": "Ray Tracing BLAS Rebuild Settings (Before Destruction)",
-      "Description": "Ray tracing BLAS rebuild setting before the asset breaks. 0: automatic."
+      "Description": "Ray tracing BLAS rebuild setting before the asset breaks. Default chooses it automatically."
     },
     {
       "Field": "rayTracingBLASRebuildTypePostBreak",
       "Name": "Ray Tracing BLAS Rebuild Settings (After Destruction)",
-      "Description": "Ray tracing BLAS rebuild setting after the asset breaks. 0: automatic."
+      "Description": "Ray tracing BLAS rebuild setting after the asset breaks. Default chooses it automatically."
     },
     {
       "Field": "NoneBoostLodDrawParamID",

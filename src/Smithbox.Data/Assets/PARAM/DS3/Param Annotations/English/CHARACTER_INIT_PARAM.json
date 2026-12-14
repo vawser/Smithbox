@@ -7,12 +7,12 @@
     {
       "Field": "BaseRec_mp",
       "Name": "Base FP Recovery",
-      "Description": "Left at 0 on every retail character."
+      "Description": "Base FP recovery of the character."
     },
     {
       "Field": "BaseRec_sp",
       "Name": "Base SP Recovery",
-      "Description": "Left at 0 on every retail character."
+      "Description": "Base stamina recovery of the character."
     },
     {
       "Field": "red_Falldam",
@@ -112,17 +112,17 @@
     {
       "Field": "Equip_Skill_01",
       "Name": "Equipped Skill 1",
-      "Description": "Left at -1 or 0 on every retail character."
+      "Description": "Skill equipped in slot 1."
     },
     {
       "Field": "Equip_Skill_02",
       "Name": "Equipped Skill 2",
-      "Description": "Left at -1 or 0 on every retail character."
+      "Description": "Skill equipped in slot 2."
     },
     {
       "Field": "Equip_Skill_03",
       "Name": "Equipped Skill 3",
-      "Description": "Left at -1 or 0 on every retail character."
+      "Description": "Skill equipped in slot 3."
     },
     {
       "Field": "equip_Spell_01",
@@ -317,7 +317,7 @@
     {
       "Field": "baseHeroPoint",
       "Name": "Humanity",
-      "Description": "Unused in vanilla, but still functional"
+      "Description": "Starting Humanity. Still functional, even though no starting class uses it."
     },
     {
       "Field": "baseDurability",

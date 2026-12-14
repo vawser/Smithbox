@@ -17,17 +17,17 @@
     {
       "Field": "secondaryIconId",
       "Name": "Secondary Icon ID",
-      "Description": "No reader found. Retail: 40229 on the Key Item rows, -1 elsewhere."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "displayNumericValue",
       "Name": "Display Numeric Value",
-      "Description": "Set: the buff's text shows Numeric Value after its name. Retail: set on 42 of 123 rows (the \"(+N%)\" buffs)."
+      "Description": "When on, the buff's text shows Numeric Value after its name."
     },
     {
       "Field": "dispSpEffectIcon",
       "Name": "Show SpEffect Icons",
-      "Description": "Set: the icons of the buff's SpEffect are collected for display. Retail: set on every row."
+      "Description": "When on, the icons of the buff's SpEffect are collected for display."
     },
     {
       "Field": "displayFlagReserve",
@@ -37,17 +37,17 @@
     {
       "Field": "ignoreNumericValue",
       "Name": "Ignore Numeric Value",
-      "Description": "Non-zero: the shown value is 0 instead of Numeric Value. Retail 0."
+      "Description": "When non-zero, the shown value is 0 instead of Numeric Value."
     },
     {
       "Field": "valueDisplayFormat",
       "Name": "Value Display Format",
-      "Description": "How Numeric Value is written: 0 = signed number, 1 = signed with the first unit text (%), 2 = unsigned with that text, 3 = signed with the second unit text, 4 = unsigned with it, 5 = plain unsigned number. Retail: 1 on the \"(+N%)\" rows, 0 elsewhere."
+      "Description": "How Numeric Value is written. The percentage options use the first unit text (%), the Second Unit options use the second unit text, and the signed options always show a sign."
     },
     {
       "Field": "graceSpEffectCountType",
       "Name": "Grace SpEffect Count Type",
-      "Description": "How the buff counts Grace: SpEffect ID: 0 = number of active instances of that SpEffect; other values use a second counting mode (not traced). Retail 0."
+      "Description": "How the buff counts Grace: SpEffect ID. 0: the number of active instances of that SpEffect. Other values use a second counting mode whose effect is not known."
     },
     {
       "Field": "numericValue",
@@ -57,7 +57,7 @@
     {
       "Field": "graceSpEffectId",
       "Name": "Counted SpEffect ID",
-      "Description": "SpEffect whose active instances are counted for this buff (see Grace SpEffect Count Type). -1: none. Retail: only row 8970000 (Traces of Grace-Given Lord, counting 8970000)."
+      "Description": "SpEffect whose active instances are counted for this buff (see Grace SpEffect Count Type). -1: none."
     }
   ]
 }

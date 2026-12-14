@@ -67,7 +67,7 @@
     {
       "Field": "DistanceScaleId",
       "Name": "Distance Scale ID",
-      "Description": "Picks a distance scale group for this LOD row. Retail: 5 to 12 on about half the rows, 0 on the rest; the scale table it selects is not identified."
+      "Description": "Picks a distance scale group for this LOD row. Which scale table it selects is not known."
     },
     {
       "Field": "pad2",

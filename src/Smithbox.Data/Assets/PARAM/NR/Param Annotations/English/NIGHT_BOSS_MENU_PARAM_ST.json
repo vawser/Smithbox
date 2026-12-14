@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 1 row."
+      "Description": "When set, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -42,7 +42,7 @@
     {
       "Field": "unknown_5",
       "Name": "Unknown ID",
-      "Description": "Its use is not established. Retail 100100, 100200 ... 100800 on the eight base Nightlords (by boss), -1 on the others."
+      "Description": "Its use is not established."
     },
     {
       "Field": "bossNameId",
@@ -52,7 +52,7 @@
     {
       "Field": "defeatedBossIconId",
       "Name": "Defeated Boss Icon ID",
-      "Description": "Icon shown for this Nightlord in the Expedition menu once defeated. Retail: 40471–40479 and 41900–41908. No reader was located."
+      "Description": "Icon shown for this Nightlord in the Expedition menu once defeated. Its effect is not known."
     },
     {
       "Field": "sortId",
@@ -62,27 +62,27 @@
     {
       "Field": "descriptionId",
       "Name": "Boss Description ID",
-      "Description": "Boss description text for this Nightlord. Retail: 131070–131151. No reader was located."
+      "Description": "Boss description text for this Nightlord. Its effect is not known."
     },
     {
       "Field": "expeditionBackgroundId",
       "Name": "Background ID",
-      "Description": "Background image shown for this Nightlord in the Expedition menu. Retail: 40427–40469. No reader was located."
+      "Description": "Background image shown for this Nightlord in the Expedition menu. Its effect is not known."
     },
     {
       "Field": "effectiveAffinity1",
       "Name": "Effective Affinity 1",
-      "Description": "Affinity shown as effective against this Nightlord (EFFECTIVE_AFFINITY). 0: none. Retail: one per boss (Fire, Magic, Lightning, Holy…). No reader was located."
+      "Description": "Affinity shown as effective against this Nightlord. 0: none. Its effect is not known."
     },
     {
       "Field": "effectiveAffinity2",
       "Name": "Effective Affinity 2",
-      "Description": "Second affinity shown as effective against this Nightlord. 0: none. Retail: 0 on every row. No reader was located."
+      "Description": "Second affinity shown as effective against this Nightlord. 0: none. Its effect is not known."
     },
     {
       "Field": "depth1ChanceWeight",
       "Name": "Deep of Night Weight: Depth 1",
-      "Description": "Weight of this Nightlord in the Deep of Night target roll at depth 1. 0: not rolled at this depth. Retail: 1000 on six base Nightlords, 0 on the Everdark rows."
+      "Description": "Weight of this Nightlord in the Deep of Night target roll at depth 1. 0: not rolled at this depth."
     },
     {
       "Field": "depth2ChanceWeight",
@@ -107,12 +107,12 @@
     {
       "Field": "largeBossIconId",
       "Name": "Large Boss Icon ID",
-      "Description": "Large icon shown for this Nightlord in the Expedition menu. Retail: 41820–41848. No reader was located."
+      "Description": "Large icon shown for this Nightlord in the Expedition menu. Its effect is not known."
     },
     {
       "Field": "forceTargetEventFlagId",
       "Name": "Force Target Event Flag ID",
-      "Description": "When the target boss is picked for a Deep of Night depth: if this event flag is on and the boss's weight for that depth is at least 1, this boss is picked outright. 0 or -1: never. Retail 0."
+      "Description": "When the target boss is picked for a Deep of Night depth: if this event flag is on and the boss's weight for that depth is at least 1, this boss is picked outright. 0 or -1: never."
     }
   ]
 }

@@ -16,7 +16,7 @@
     <dispCol />
     <unenforementWepId Refs="EquipParamWeapon" />
     <unreleaseWepId Refs="EquipParamWeapon" />
-    <menuPageNo />
+    <menuPageNo Enum="SKILL_MENU_PAGE" />
     <pad2 />
     <addResourceItemA />
     <unlovkViewSkill0 Refs="SkillParam" />

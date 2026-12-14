@@ -27,7 +27,7 @@
     {
       "Field": "senderTextID",
       "Name": "Sender Name: Text ID",
-      "Description": "Menu Text entry for the sender name. -1: none. Retail ArchiveParam rows leave it at -1; only MailParam rows set it."
+      "Description": "Menu Text entry for the sender name. -1: none."
     },
     {
       "Field": "reserved1",
@@ -37,7 +37,7 @@
     {
       "Field": "backImageID",
       "Name": "Background Image ID",
-      "Description": "Background image ID for the entry, loaded together with the page images. 0: no background image. Retail ArchiveParam rows use 0."
+      "Description": "Background image ID for the entry, loaded together with the page images. 0: no background image."
     },
     {
       "Field": "attachedFile_reserved",
@@ -47,7 +47,7 @@
     {
       "Field": "attachedFile_type",
       "Name": "Attachment Category",
-      "Description": "Appears unused by the game. Retail MailParam test rows suggest 1: weapon, 2: armor, 3: FCS, 4: generator, 5: booster."
+      "Description": "Appears unused by the game. Test data suggests 1: weapon, 2: armor, 3: FCS, 4: generator, 5: booster."
     },
     {
       "Field": "attachedFile_ID",
@@ -62,12 +62,12 @@
     {
       "Field": "page0_imageID",
       "Name": "Page 1: Image ID",
-      "Description": "Image shown in the page's image area. 0: no image. Retail ArchiveParam rows mostly use the row ID."
+      "Description": "Image shown in the page's image area. 0: no image."
     },
     {
       "Field": "page0_layout",
       "Name": "Page 1: Layout",
-      "Description": "Layout variant the menu uses for this page. 0 is treated as 1. Retail ArchiveParam rows use 0."
+      "Description": "Layout variant the menu uses for this page. 0 is treated as 1."
     },
     {
       "Field": "page0_reserved1",
@@ -117,12 +117,12 @@
     {
       "Field": "page1_blockEffect_0",
       "Name": "Page 2: SpEffect on Display",
-      "Description": "SpEffect passed to the player when this page is shown; its curse build-up value is added. 0: none. Retail: only the MailParam test row 100100 sets it (a nerve-load effect)."
+      "Description": "SpEffect passed to the player when this page is shown; its curse build-up value is added. 0: none."
     },
     {
       "Field": "page1_blockEffect_1",
       "Name": "Page 2: Block Effect 2",
-      "Description": "Appears unused by the game. Retail: only the MailParam test row 100100 sets it."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "page1_blockEffect_2",
@@ -157,12 +157,12 @@
     {
       "Field": "page2_blockEffect_0",
       "Name": "Page 3: SpEffect on Display",
-      "Description": "SpEffect passed to the player when this page is shown; its curse build-up value is added. 0: none. Retail: only the MailParam test row 100100 sets it (a nerve-load effect)."
+      "Description": "SpEffect passed to the player when this page is shown; its curse build-up value is added. 0: none."
     },
     {
       "Field": "page2_blockEffect_1",
       "Name": "Page 3: Block Effect 2",
-      "Description": "Appears unused by the game. Retail: only the MailParam test row 100100 sets it."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "page2_blockEffect_2",

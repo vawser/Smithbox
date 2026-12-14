@@ -7,37 +7,37 @@
     {
       "Field": "unknown_0",
       "Name": "Unknown",
-      "Description": "No reader found. Retail: 1 on 4 rows (from row 1101), 0 elsewhere."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "placeScenarioId",
       "Name": "Placed Character Story ID",
-      "Description": "The story whose character this row places. 1-8, 51 and 52 are the Nightfarers' personal stories (heroes 1-10: 51 = Scholar, 52 = Undertaker); the player's own hero is never placed. Other values are other characters' stories. Rows are matched to placed characters by this ID, Condition Story ID and Condition Story Stage."
+      "Description": "The story whose character this row places. Rows are matched to placed characters by this ID, Condition Story ID and Condition Story Stage.\n\nValues 1-8, 51 and 52 are the Nightfarers' personal stories (heroes 1-10: 51 = Scholar, 52 = Undertaker); the player's own hero is never placed. Other values are other characters' stories."
     },
     {
       "Field": "conditionScenarioId",
       "Name": "Condition Story ID",
-      "Description": "The row only applies while this story is the active one and at Condition Story Stage. 0: no story active (uses the general stage). Values other than 0, 1-8, 11-40, 51 and 52 ignore the stage condition. Retail: 0 on 51 rows."
+      "Description": "The row only applies while this story is the active one and at Condition Story Stage. 0: no story active (uses the general stage). Values other than 0, 1-8, 11-40, 51 and 52 ignore the stage condition."
     },
     {
       "Field": "conditionScenarioStage",
       "Name": "Condition Story Stage",
-      "Description": "The stage the condition story (or, with Condition Story ID 0, the general stage) must be at for this row to apply. Retail 1-5."
+      "Description": "The stage the condition story (or, with Condition Story ID 0, the general stage) must be at for this row to apply."
     },
     {
       "Field": "placePriority",
       "Name": "Priority",
-      "Description": "When several rows place the same character, the row with the lowest value is used. Retail: 1, 50 (most rows), 75, 99 or 100."
+      "Description": "When several rows place the same character, the row with the lowest value is used."
     },
     {
       "Field": "unknown_2c",
       "Name": "Unknown",
-      "Description": "No reader found. Retail: 1 on 287 of 330 rows."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_2e",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "disableEventFlagId",
@@ -52,7 +52,7 @@
     {
       "Field": "charaInitParamId",
       "Name": "Character Init Param ID",
-      "Description": "CharaInitParam row used for the character this row places. -1: none. Retail: set on 17 of 330 rows (20300 on 13)."
+      "Description": "CharaInitParam row used for the character this row places. -1: none."
     }
   ]
 }

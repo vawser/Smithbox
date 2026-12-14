@@ -7,7 +7,7 @@
     {
       "Field": "resId",
       "Name": "Layout ID",
-      "Description": "Menu layout used for the banner: element TextEffect_<value> of the banner screen, which sets its look and animation. Several rows can share one (retail: 30 for the ten Furled Finger rank-up banners)."
+      "Description": "Menu layout used for the banner: element TextEffect_<value> of the banner screen, which sets its look and animation. Several rows can share one."
     },
     {
       "Field": "pad1",
@@ -27,7 +27,7 @@
     {
       "Field": "canMixMapName",
       "Name": "Display Simultaneously with Map Name",
-      "Description": "When a map name banner is waiting to be shown, it is shown together with this banner (and no longer waits). Off: the banner is shown alone. Retail: only on LOST GRACE DISCOVERED."
+      "Description": "When on, a map name banner that is waiting to be shown is shown together with this banner (and no longer waits). Off: the banner is shown alone."
     },
     {
       "Field": "pad3",

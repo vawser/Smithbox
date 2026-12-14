@@ -2,7 +2,7 @@
   "Param": "HIT_EFFECT_SFX_CONCEPT_PARAM_ST",
   "Type": "HIT_EFFECT_SFX_CONCEPT_PARAM_ST",
   "Name": "HIT_EFFECT_SFX_CONCEPT_PARAM_ST",
-  "Description": "Hit-spark SFX for each defence material. The row ID is an SFX material: for a hit on a character, the target's two SFX materials (NpcParam, body armour or the guarding weapon/AtkParam guard row), and both rows play; for a hit on the map, the surface's material ID modulo 100. The attacker's Attack Material picks the column pair; each cell is a HitEffectSfxParam row ID. A missing row plays no hit sparks.",
+  "Description": "Hit-spark SFX for each defence material.\n\nThe row ID is an SFX material: for a hit on a character, the target's two SFX materials (NpcParam, body armour or the guarding weapon/AtkParam guard row), and both rows play; for a hit on the map, the surface's material ID modulo 100.\n\nThe attacker's Attack Material picks the column pair; each cell is a HitEffectSfxParam row ID. A missing row plays no hit sparks.",
   "Fields": [
     {
       "Field": "atkIron_1",
@@ -62,12 +62,12 @@
     {
       "Field": "atkNone_1",
       "Name": "No-Material Attack SFX [1]",
-      "Description": "HitEffectSfxParam row played when an attack with Attack Material None (most spells and bullets) hits this material. Both [1] and [2] play. The attack's Hit SFX Direction (0–4) is added to the row ID when that row exists. 0: none (every retail row)."
+      "Description": "HitEffectSfxParam row played when an attack with Attack Material None (most spells and bullets) hits this material. Both [1] and [2] play. The attack's Hit SFX Direction (0–4) is added to the row ID when that row exists. 0: none."
     },
     {
       "Field": "atkNone_2",
       "Name": "No-Material Attack SFX [2]",
-      "Description": "Second HitEffectSfxParam row played for an attack with Attack Material None, alongside [1]. 0: none (every retail row)."
+      "Description": "Second HitEffectSfxParam row played for an attack with Attack Material None, alongside [1]. 0: none."
     },
     {
       "Field": "reserve",

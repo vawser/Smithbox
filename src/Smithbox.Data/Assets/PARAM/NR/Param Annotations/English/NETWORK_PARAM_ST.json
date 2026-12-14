@@ -482,62 +482,62 @@
     {
       "Field": "replayGhostTouchSpEffectId",
       "Name": "Replay Ghost Contact SpEffect ID",
-      "Description": "SpEffect applied to the player when they come close to a replay ghost; the distance in m is taken from the Reload Visit List Cool Time field. Retail: 520."
+      "Description": "SpEffect applied to the player when they come close to a replay ghost; the distance in metres is set by Replay Ghost Touch Range."
     },
     {
       "Field": "reloadVisitListCoolTime",
       "Name": "Replay Ghost Touch Range",
-      "Description": "Distance in metres: a replay ghost within this range of the player applies the Replay Ghost Touch SpEffect. Retail: 10."
+      "Description": "Distance in metres: a replay ghost within this range of the player applies the Replay Ghost Contact SpEffect ID."
     },
     {
       "Field": "maxCoopBlueSummonCount",
       "Name": "Visit - Max Coop Blue Summon Count",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "maxBellGuardSummonCount",
       "Name": "Visit - Max Bell Guard Summon Count",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "maxVisitListCount",
       "Name": "Visit - Max Visit List Count",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_190",
       "Name": "List Size Limit Factor",
-      "Description": "A list received from the server is rejected when it holds more than 6 times this many entries (5 when the row is missing). Partial trace. Retail: 5."
+      "Description": "A list received from the server is rejected when it holds more than 6 times this many entries (5 when the row is missing). Only partly understood."
     },
     {
       "Field": "unknown_192",
       "Name": "Random Pick Count",
-      "Description": "Number of entries drawn at random from a received list (3 when the row is missing). Partial trace. Retail: 10."
+      "Description": "Number of entries drawn at random from a received list (3 when the row is missing). Only partly understood."
     },
     {
       "Field": "deathBoxSfxId",
       "Name": "Death Box SFX ID",
-      "Description": "Effect (SFX) created on a character's death box and placed at the model point given by the next field. -1: none. Retail 800750."
+      "Description": "Effect (SFX) created on a character's death box and placed at the model point given by the next field. -1: none."
     },
     {
       "Field": "unknown_198",
       "Name": "Model Point",
-      "Description": "Model point (dummy poly) whose position goes with the two request IDs. Partial trace. Retail: 90."
+      "Description": "Model point (dummy poly) whose position goes with the two request IDs. Only partly understood."
     },
     {
       "Field": "deathBoxSfxId2",
       "Name": "Death Box SFX ID 2",
-      "Description": "Second effect (SFX) created on a death box in one of its states (not established), at the same model point. -1: none. Retail 800751."
+      "Description": "Second effect (SFX) created on a death box in one of its states (not established), at the same model point. -1: none."
     },
     {
       "Field": "reloadSearch_RatKing_Min",
       "Name": "Visit - Reload Search - Rat King - Min",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "reloadSearch_RatKing_Max",
       "Name": "Visit - Reload Search - Rat King - Max",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "visitpad00",
@@ -677,7 +677,7 @@
     {
       "Field": "receivedListEntryLimit",
       "Name": "Received List Entry Limit",
-      "Description": "Caps the number of entries the game takes from a list received from the server. Retail 10."
+      "Description": "Caps the number of entries the game takes from a list received from the server."
     },
     {
       "Field": "pad_202",
@@ -737,12 +737,12 @@
     {
       "Field": "requestSearchQuickMatchLimit",
       "Name": "Quick Match Search Request Value",
-      "Description": "Number sent with each quick match search request, alongside the search type. Retail: 5."
+      "Description": "Number sent with each quick match search request, alongside the search type."
     },
     {
       "Field": "unknown_14",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 3."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "BattleRoyalMatchSearchMin",

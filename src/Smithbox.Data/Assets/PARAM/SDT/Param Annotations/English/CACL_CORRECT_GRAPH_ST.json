@@ -57,7 +57,7 @@
     {
       "Field": "adjPt_maxGrowVal0",
       "Name": "Adjustment Factor [0]",
-      "Description": "Curve exponent for stage 0. With t the input's position in the stage (0–1): 1 is linear, above 1 starts slow and speeds up (t^e), between 0 and 1 starts fast and slows down. Negative values mirror the curve (1 − (1 − t)^|e|), so −2 starts fast and flattens. 0 jumps straight to the stage's end output."
+      "Description": "Curve exponent for stage 0. With t the input's position in the stage (0–1): 1 is linear, above 1 starts slow and speeds up (t^e), between 0 and 1 starts fast and slows down.\n\nNegative values mirror the curve (1 − (1 − t)^|e|), so −2 starts fast and flattens. 0 jumps straight to the stage's end output."
     },
     {
       "Field": "adjPt_maxGrowVal1",

@@ -7,7 +7,7 @@
     {
       "Field": "mapSaveMapNameIdOnGameStart",
       "Name": "Save Location Name at Game Start",
-      "Description": "PlaceName text ID used as the character's saved location while none has been recorded yet (a new character), and set again when an ending starts the next cycle. It's the location stored with the save slot until the player enters a named area. Retail 10010 (Chapel of Anticipation)."
+      "Description": "PlaceName text ID used as the character's saved location while none has been recorded yet (a new character), and set again when an ending starts the next cycle. It's the location stored with the save slot until the player enters a named area."
     },
     {
       "Field": "reserve0",

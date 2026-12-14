@@ -62,7 +62,7 @@
     {
       "Field": "dmypolyCategory",
       "Name": "Placement: Dummy Polygon Category",
-      "Description": "Where to search for the dummy poly ID. 0: body, 1: left hand weapon, 2: right hand weapon."
+      "Description": "Where to search for the dummy poly ID in Placement: Dummy Poly ID."
     },
     {
       "Field": "pad_05",
@@ -202,7 +202,7 @@
     {
       "Field": "bIntpEnable_forTank",
       "Name": "Enable Interpolation (for Tank)",
-      "Description": "Appears unused by the game: only Enable Interpolation is read. Retail turns it on for 24 rows (the AC footprint decals)."
+      "Description": "Appears unused by the game: only Enable Interpolation is read."
     },
     {
       "Field": "pad_01",

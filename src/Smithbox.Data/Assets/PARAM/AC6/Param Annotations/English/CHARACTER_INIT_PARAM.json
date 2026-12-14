@@ -12,7 +12,7 @@
     {
       "Field": "disableParam_Product",
       "Name": "Disable Param: Release Version",
-      "Description": "Exclude this row from the retail build."
+      "Description": "If ON, this row is excluded from the release version."
     },
     {
       "Field": "disableParamReserve1",

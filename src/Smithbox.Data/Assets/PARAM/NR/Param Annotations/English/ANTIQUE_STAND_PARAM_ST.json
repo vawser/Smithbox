@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game. Retail: set on 4 of 74 rows."
+      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",

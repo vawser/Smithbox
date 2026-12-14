@@ -2,7 +2,7 @@
   "Param": "WEATHER_PARAM_ST",
   "Type": "WEATHER_PARAM_ST",
   "Name": "WEATHER_PARAM_ST",
-  "Description": "One row per weather. The row ID is the weather type that WeatherLotParam rolls (0 Default, 1 Cloudless, 20 Rain, 40 Snow, 50 Fog, ...). When the current map has an area variant number N, the row N × 100 + weather is used instead if it exists (retail 1020, 5030, ...).",
+  "Description": "One row per weather. The row ID is the weather type that WeatherLotParam rolls (0 Default, 1 Cloudless, 20 Rain, 40 Snow, 50 Fog, ...). When the current map has an area variant number N, the row N × 100 + weather is used instead if it exists.",
   "Fields": [
     {
       "Field": "SfxId",
@@ -17,7 +17,7 @@
     {
       "Field": "GroundHitSfxId",
       "Name": "Ground Hit SFX ID",
-      "Description": "Appears unused by the game (retail 1004010 on the rain rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "SoundId",
@@ -47,7 +47,7 @@
     {
       "Field": "WetSpEffectId00",
       "Name": "Wet SpEffect [0]",
-      "Description": "SpEffect kept on characters while this weather is active (retail 4650-4652 on rain rows). -1: none."
+      "Description": "SpEffect kept on characters while this weather is active. -1: none."
     },
     {
       "Field": "WetSpEffectId01",
@@ -77,7 +77,7 @@
     {
       "Field": "SfxIdOutdoor",
       "Name": "Outdoor Weather SFX ID",
-      "Description": "Extra weather SFX created only while the player is outdoors (retail 806132 on windy rain). -1: none."
+      "Description": "Extra weather SFX created only while the player is outdoors. -1: none."
     },
     {
       "Field": "aiSightRate",
@@ -87,7 +87,7 @@
     {
       "Field": "DistViewWeatherGparamOverrideWeight",
       "Name": "Distant View GPARAM Override Weight",
-      "Description": "Stored when the weather changes (-1 if unset); what uses it was not found. Retail 0.3 on rain, snow and fog, 0.05 on Windy Fog, -1 on clear weathers."
+      "Description": "Stored when the weather changes (-1 if unset); its effect is not known."
     }
   ]
 }

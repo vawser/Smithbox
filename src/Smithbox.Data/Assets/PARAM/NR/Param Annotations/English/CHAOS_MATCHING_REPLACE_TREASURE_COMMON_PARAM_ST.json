@@ -7,12 +7,12 @@
     {
       "Field": "replaceGroupIdMin",
       "Name": "Replacement Group Min",
-      "Description": "Lowest replacement group a session can draw. Each Deep of Night session draws one group between this and the maximum (both included); ChaosMatchingReplaceTreasureTable rows of that group apply. Minimum above maximum: no treasure is replaced. Retail: 1."
+      "Description": "Lowest replacement group a session can draw. Each Deep of Night session draws one group between this and the maximum (both included); ChaosMatchingReplaceTreasureTable rows of that group apply. Minimum above maximum: no treasure is replaced."
     },
     {
       "Field": "replaceGroupIdMax",
       "Name": "Replacement Group Max",
-      "Description": "Highest replacement group a session can draw (included). Retail: 5."
+      "Description": "Highest replacement group a session can draw (included)."
     },
     {
       "Field": "pad0",

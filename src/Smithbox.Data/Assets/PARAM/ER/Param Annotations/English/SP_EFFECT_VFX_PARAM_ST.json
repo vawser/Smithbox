@@ -37,7 +37,7 @@
     {
       "Field": "camouflageBeginDist",
       "Name": "Camouflage - Start Distance",
-      "Description": "Distance (m) between the character and the local player beyond which the character fades out. With End Distance it forms a hysteresis: once camouflaged, the character stays faded until the player comes closer than End Distance. Retail pairs: 17/12, 15/14, 10/9, 6/5, 5/4; 0/0 keeps the character faded at any distance."
+      "Description": "Distance (m) between the character and the local player beyond which the character fades out.\n\nWith End Distance it forms a hysteresis: once camouflaged, the character stays faded until the player comes closer than End Distance. 0/0 keeps the character faded at any distance."
     },
     {
       "Field": "camouflageEndDist",
@@ -67,7 +67,7 @@
     {
       "Field": "effectType",
       "Name": "Effect Type",
-      "Description": "What the VFX applies to. 0: the character (SFX, sounds, decals). 1: right-hand weapon enchant. 2: left-hand weapon enchant. Weapon enchants work on player characters only, use the enchant dummy polys, and are hidden during Mimic's Veil. The other fields (camouflage, transformation, material, wetness) apply for every type."
+      "Description": "What the VFX applies to. With Character, it applies SFX, sounds and decals. Weapon enchants work on player characters only, use the enchant dummy polys, and are hidden during Mimic's Veil.\n\nThe other fields (camouflage, transformation, material, wetness) apply for every type."
     },
     {
       "Field": "soulParamIdForWepEnchant",
@@ -77,7 +77,7 @@
     {
       "Field": "playCategory",
       "Name": "Play Category",
-      "Description": "Exclusive group for VFX that should not stack. 0: always plays. 1–8: of all active VFX in the same category, only the one with the lowest Play Priority plays (up to 4 with the same priority)."
+      "Description": "Exclusive group for VFX that should not stack. With None (Always Plays), the VFX always plays. Otherwise, of all active VFX in the same category, only the one with the lowest Play Priority plays (up to 4 with the same priority)."
     },
     {
       "Field": "playPriority",
@@ -137,17 +137,17 @@
     {
       "Field": "isMidstFullbody",
       "Name": "Is Midst SFX Full Body",
-      "Description": "Appears unused by the game (read for player characters, but never applied). Retail sets it on 92 rows."
+      "Description": "Appears unused by the game (read for player characters, but never applied)."
     },
     {
       "Field": "isInitFullbody",
       "Name": "Is Start SFX Full Body",
-      "Description": "Appears unused by the game (read for player characters, but never applied). Retail sets it on 18 rows."
+      "Description": "Appears unused by the game (read for player characters, but never applied)."
     },
     {
       "Field": "isFinishFullbody",
       "Name": "Is End SFX Full Body",
-      "Description": "Appears unused by the game (read for player characters, but never applied). Retail sets it on 47 rows."
+      "Description": "Appears unused by the game (read for player characters, but never applied)."
     },
     {
       "Field": "isVisibleDeadChr",
@@ -172,22 +172,22 @@
     {
       "Field": "decalId1",
       "Name": "Decal ID [0]",
-      "Description": "Decal placed when the effect starts (Effect Type 0). -1: none. Unused in retail."
+      "Description": "Decal placed when the effect starts (Effect Type 0). -1: none. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "decalId2",
       "Name": "Decal ID [1]",
-      "Description": "Second decal placed when the effect starts (Effect Type 0). -1: none. Unused in retail."
+      "Description": "Second decal placed when the effect starts (Effect Type 0). -1: none. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "footEffectPriority",
       "Name": "Foot Effect Priority",
-      "Description": "Appears unused by the game. Retail leaves it at 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "footEffectOffset",
       "Name": "Foot Effect Offset",
-      "Description": "Appears unused by the game. Retail sets it on 35 rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "traceSfxIdOffsetType",
@@ -197,12 +197,12 @@
     {
       "Field": "forceDeceasedType",
       "Name": "Force Deceased Type",
-      "Description": "Forced living/dead display type, set on the character while the effect is active. 0: no change. What each value does was not established. Retail uses 1 on 4 rows."
+      "Description": "Forced living/dead display type, set on the character while the effect is active. What the other values do is not known."
     },
     {
       "Field": "enchantStartDmyId_0",
       "Name": "Enchant SFX Start - Dummy Poly ID [0]",
-      "Description": "Weapon enchants: weapon dummy poly where enchant trail 1 starts (retail: 10xxx/11xxx for the right hand, 20xxx/21xxx for the left). The trail plays only if the weapon has this dummy poly. -1: none. Whips use only the last start dummy poly they have."
+      "Description": "Weapon enchants: weapon dummy poly where enchant trail 1 starts (10xxx/11xxx for the right hand, 20xxx/21xxx for the left). The trail plays only if the weapon has this dummy poly. -1: none. Whips use only the last start dummy poly they have."
     },
     {
       "Field": "enchantEndDmyId_0",
@@ -282,12 +282,12 @@
     {
       "Field": "SfxIdOffsetType",
       "Name": "SFX ID Offset Type",
-      "Description": "Where the Start, Midst and End SFX IDs come from. 0: this row. 1: this row's IDs plus a per-character offset (not established; no retail use). 2: Mimic's Veil: the SFX of the current disguise from MapMimicryEstablishmentParam (nothing plays if there is none); the sounds still come from this row."
+      "Description": "Where the Start, Midst and End SFX IDs come from.\n\nWith Character Offset (Unverified), this row's IDs plus a per-character offset are used (not established).\n\nWith Mimic Disguise, the SFX of the current disguise from MapMimicryEstablishmentParam play (nothing plays if there is none); the sounds still come from this row."
     },
     {
       "Field": "phantomParamOverwriteType",
       "Name": "Phantom Param Overwrite Type",
-      "Description": "Overrides the character's phantom look while the effect is active. 0: no change. 1: no phantom param. 2: uses the Phantom Param Overwrite ID. Re-evaluated every frame, so it ends with the effect."
+      "Description": "Overrides the character's phantom look while the effect is active. Re-evaluated every frame, so it ends with the effect. With Use Overwrite ID, the Phantom Param Overwrite ID is used."
     },
     {
       "Field": "camouflageMinAlpha",

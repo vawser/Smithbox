@@ -7,37 +7,37 @@
     {
       "Field": "unknown_0",
       "Name": "",
-      "Description": "Its use is not established. Retail 1 on all three rows."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "secondCircleRadius",
       "Name": "Final Circle Radius",
-      "Description": "Radius in metres of the circle after the second shrinking (the end of the day). With Initial Circle Radius it sets the 0-1 shrink progress of the current circle. Retail 40."
+      "Description": "Radius in metres of the circle after the second shrinking (the end of the day). With Initial Circle Radius it sets the 0-1 shrink progress of the current circle."
     },
     {
       "Field": "circleMapEdgeMarginRate",
       "Name": "Circle Map Edge Margin Rate",
-      "Description": "A new circle position is rejected unless its centre lies at least (radius x this) inside the edge of the 1024 m play map, so 0.5 keeps at least half of the circle on the map. Retail: 0.7 (row 0), 0.5 (rows 1 and 2)."
+      "Description": "A new circle position is rejected unless its centre lies at least (radius x this) inside the edge of the 1024 m play map, so 0.5 keeps at least half of the circle on the map."
     },
     {
       "Field": "unknown_3",
       "Name": "",
-      "Description": "Its use is not established. Retail 0.8 (row 0), 0.5 (rows 1 and 2)."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "circleShrinkSpeedMax",
       "Name": "Circle Max Shrink Speed",
-      "Description": "Maximum average speed (m per second of real time) at which the circle edge may move during a phase: a new circle whose centre shift plus radius change, divided by the phase length, exceeds this is rejected, and the phase's circle radius is bounded by it. Retail: 7 (row 0), 16 (rows 1 and 2)."
+      "Description": "Maximum average speed (m per second of real time) at which the circle edge may move during a phase: a new circle whose centre shift plus radius change, divided by the phase length, exceeds this is rejected, and the phase's circle radius is bounded by it."
     },
     {
       "Field": "towerSecondCircleRadius",
       "Name": "Divine Tower Second Circle Radius",
-      "Description": "Second circle radius in metres for Divine Tower play areas (PlayAreaCreateParam 12000-12999), used instead of Second Circle Radius; in one game state it is also the minimum radius of the inside-the-circle check. Values below 20 use 51. Only row 2 is read. Retail: 51 (rows 0 and 2), 40 (row 1)."
+      "Description": "Second circle radius in metres for Divine Tower play areas (PlayAreaCreateParam 12000-12999), used instead of Second Circle Radius; in one game state it is also the minimum radius of the inside-the-circle check. Values below 20 use 51. Only row 2 is read."
     },
     {
       "Field": "firstCircleStartHour",
       "Name": "First Circle: Start Hour",
-      "Description": "In-game hour when the first circle shrinking starts (with First Circle: Start Minute). Retail 12:30 on row 0."
+      "Description": "In-game hour when the first circle shrinking starts (with First Circle: Start Minute)."
     },
     {
       "Field": "firstCircleStartMinute",
@@ -47,7 +47,7 @@
     {
       "Field": "firstCircleEndHour",
       "Name": "First Circle: End Hour",
-      "Description": "In-game hour when the first shrinking ends (with End Minute); 0:00 means midnight, and an end before the start counts as the next day. Retail 16:09 on row 0."
+      "Description": "In-game hour when the first shrinking ends (with End Minute); 0:00 means midnight, and an end before the start counts as the next day."
     },
     {
       "Field": "firstCircleEndMinute",
@@ -57,7 +57,7 @@
     {
       "Field": "secondCircleStartHour",
       "Name": "Second Circle: Start Hour",
-      "Description": "In-game hour when the second circle shrinking starts (with Start Minute). Retail 20:24 on row 0."
+      "Description": "In-game hour when the second circle shrinking starts (with Start Minute)."
     },
     {
       "Field": "secondCircleStartMinute",
@@ -67,7 +67,7 @@
     {
       "Field": "secondCircleEndHour",
       "Name": "Second Circle: End Hour",
-      "Description": "In-game hour when the second shrinking ends (with End Minute); 0:00 means midnight (retail row 0)."
+      "Description": "In-game hour when the second shrinking ends (with End Minute); 0:00 means midnight."
     },
     {
       "Field": "secondCircleEndMinute",
@@ -77,52 +77,52 @@
     {
       "Field": "unknown_8",
       "Name": "",
-      "Description": "Its use is not established. Retail 0 on all rows."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_9",
       "Name": "",
-      "Description": "Its use is not established. Retail 0 on all rows."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "day1RainSpEffect",
       "Name": "Day 1 Night's Tide SpEffect ID",
-      "Description": "No reader found. Retail: 99810 \"Night's Tide: Damage (1st Shrinking)\" on row 0, -1 on rows 1 and 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "day2RainSpEffect",
       "Name": "Day 2 Night's Tide SpEffect ID",
-      "Description": "No reader found. Retail: 99811 \"Night's Tide: Damage (2nd Shrinking)\" on row 0, -1 on rows 1 and 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_12",
       "Name": "",
-      "Description": "Its use is not established. Retail -1 on all rows."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_13",
       "Name": "",
-      "Description": "Its use is not established. Retail 0 on all rows."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "initialCircleRadius",
       "Name": "Initial Circle Radius",
-      "Description": "Radius in metres of the circle before the first shrinking. With Final Circle Radius it sets the 0-1 shrink progress of the current circle. Retail 700 on row 0, 0 on rows 1 and 2."
+      "Description": "Radius in metres of the circle before the first shrinking. With Final Circle Radius it sets the 0-1 shrink progress of the current circle."
     },
     {
       "Field": "initialCircleAreaNo",
       "Name": "Initial Circle: Map ID: AA",
-      "Description": "No reader found. Retail: 60 on row 0 (map m60_44_38 with Grid X/Z), 0 on rows 1 and 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "initialCircleGridXNo",
       "Name": "Initial Circle: Map ID: BB",
-      "Description": "No reader found. Retail: 44 on row 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "initialCircleGridZNo",
       "Name": "Initial Circle: Map ID: CC",
-      "Description": "No reader found. Retail: 38 on row 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "pad1",
@@ -132,52 +132,52 @@
     {
       "Field": "initialCirclePosX",
       "Name": "Initial Circle: Position X",
-      "Description": "No reader found. Retail: -128 on row 0 (with Z -128 in m60_44_38, which is world position 0, 0 under the play-area grid conversion), 0 on rows 1 and 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "initialCirclePosZ",
       "Name": "Initial Circle: Position Z",
-      "Description": "No reader found. Retail: -128 on row 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_18",
       "Name": "Event Flag ID",
-      "Description": "Event flag ID read when the map pattern is set up. Retail: 7506 (Day 2 preliminary battle has started) on row 0, 0 elsewhere."
+      "Description": "Event flag ID read when the map pattern is set up."
     },
     {
       "Field": "unknown_19",
       "Name": "",
-      "Description": "Its use is not established. Retail 500 (rows 0 and 1), 10 (Great Hollow)."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_20",
       "Name": "",
-      "Description": "Its use is not established. Retail 400 (rows 0 and 1), 10 (Great Hollow)."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_21",
       "Name": "",
-      "Description": "Its use is not established. Retail 500 (rows 0 and 1), 10 (Great Hollow)."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_22",
       "Name": "",
-      "Description": "Its use is not established (looks like an event flag ID). Retail 7700 (rows 0 and 1), 0 (Great Hollow)."
+      "Description": "Its effect is not known (looks like an event flag ID)."
     },
     {
       "Field": "unknown_23",
       "Name": "",
-      "Description": "Its use is not established (looks like an event flag ID). Retail 7720 (rows 0 and 1), 0 (Great Hollow)."
+      "Description": "Its effect is not known (looks like an event flag ID)."
     },
     {
       "Field": "nightBossDay1DefineId",
       "Name": "Night Boss Day 1 Site Define ID",
-      "Description": "SmallBaseAndSpotDefine row for the Day 1 Night Boss: when a site's map is in this row's map list, the site gets this row. Checked after the regular site defines. 0: none. Retail: 108 (row 0), 2108 (row 1), 0 (row 2)."
+      "Description": "SmallBaseAndSpotDefine row for the Day 1 Night Boss: when a site's map is in this row's map list, the site gets this row. Checked after the regular site defines. 0: none."
     },
     {
       "Field": "nightBossDay2DefineId",
       "Name": "Night Boss Day 2 Site Define ID",
-      "Description": "As Night Boss Day 1 Site Define ID, for the Day 2 Night Boss; checked when the Day 1 row does not match. Retail: 109 (row 0), 2109 (row 1), 0 (row 2)."
+      "Description": "As Night Boss Day 1 Site Define ID, for the Day 2 Night Boss; checked when the Day 1 row does not match."
     },
     {
       "Field": "endPadding",

@@ -7,7 +7,7 @@
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Menu icon (texture) ID drawn for this map icon number (retail 42000-42100, e.g. row 1 Grace = 42000, row 16 Field Boss = 42015)."
+      "Description": "Menu icon (texture) ID drawn for this map icon number."
     }
   ]
 }

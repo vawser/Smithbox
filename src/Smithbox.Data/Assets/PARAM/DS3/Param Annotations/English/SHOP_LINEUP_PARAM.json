@@ -47,7 +47,7 @@
     {
       "Field": "value_SAN",
       "Name": "Sale Price (SAN)",
-      "Description": "Alternative sale price. -1 on every retail row."
+      "Description": "Alternative sale price."
     },
     {
       "Field": "setNum",

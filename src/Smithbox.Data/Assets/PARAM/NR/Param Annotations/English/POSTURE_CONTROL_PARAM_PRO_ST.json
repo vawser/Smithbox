@@ -12,7 +12,7 @@
     {
       "Field": "a000_rightArmFB",
       "Name": "[a000] Right Arm - Front/Back",
-      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. When one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 0. 0 is no twist."
+      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. 0 is no twist.\n\nWhen one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 0."
     },
     {
       "Field": "a000_leftArmIO",
@@ -22,7 +22,7 @@
     {
       "Field": "a000_leftArmFB",
       "Name": "[a000] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. Applied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 0. 0 is no twist."
+      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. 0 is no twist.\n\nApplied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 0."
     },
     {
       "Field": "a002_rightArmIO",
@@ -32,7 +32,7 @@
     {
       "Field": "a002_rightArmFB",
       "Name": "[a002] Right Arm - Front/Back",
-      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. When one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 2. 0 is no twist."
+      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. 0 is no twist.\n\nWhen one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 2."
     },
     {
       "Field": "a002_leftArmIO",
@@ -42,7 +42,7 @@
     {
       "Field": "a002_leftArmFB",
       "Name": "[a002] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. Applied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 2. 0 is no twist."
+      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. 0 is no twist.\n\nApplied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 2."
     },
     {
       "Field": "a003_rightArmIO",
@@ -52,7 +52,7 @@
     {
       "Field": "a003_rightArmFB",
       "Name": "[a003] Right Arm - Front/Back",
-      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. When one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 3. 0 is no twist."
+      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. 0 is no twist.\n\nWhen one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 3."
     },
     {
       "Field": "a003_leftArmIO",
@@ -62,7 +62,7 @@
     {
       "Field": "a003_leftArmFB",
       "Name": "[a003] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. Applied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 3. 0 is no twist."
+      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. 0 is no twist.\n\nApplied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 3."
     },
     {
       "Field": "a010_rightArmIO",
@@ -72,7 +72,7 @@
     {
       "Field": "a010_rightArmFB",
       "Name": "[a010] Right Arm - Front/Back",
-      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. When one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 10. 0 is no twist."
+      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. 0 is no twist.\n\nWhen one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 10."
     },
     {
       "Field": "a010_leftArmIO",
@@ -82,7 +82,7 @@
     {
       "Field": "a010_leftArmFB",
       "Name": "[a010] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. Applied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 10. 0 is no twist."
+      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. 0 is no twist.\n\nApplied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 10."
     },
     {
       "Field": "a012_rightArmIO",
@@ -92,7 +92,7 @@
     {
       "Field": "a012_rightArmFB",
       "Name": "[a012] Right Arm - Front/Back",
-      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. When one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 12. 0 is no twist."
+      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. 0 is no twist.\n\nWhen one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 12."
     },
     {
       "Field": "a012_leftArmIO",
@@ -102,7 +102,7 @@
     {
       "Field": "a012_leftArmFB",
       "Name": "[a012] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. Applied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 12. 0 is no twist."
+      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. 0 is no twist.\n\nApplied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 12."
     },
     {
       "Field": "a013_rightArmIO",
@@ -112,7 +112,7 @@
     {
       "Field": "a013_rightArmFB",
       "Name": "[a013] Right Arm - Front/Back",
-      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. When one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 13. 0 is no twist."
+      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. 0 is no twist.\n\nWhen one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 13."
     },
     {
       "Field": "a013_leftArmIO",
@@ -122,7 +122,7 @@
     {
       "Field": "a013_leftArmFB",
       "Name": "[a013] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. Applied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 13. 0 is no twist."
+      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. 0 is no twist.\n\nApplied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 13."
     },
     {
       "Field": "a014_rightArmIO",
@@ -132,7 +132,7 @@
     {
       "Field": "a014_rightArmFB",
       "Name": "[a014] Right Arm - Front/Back",
-      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. When one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 14. 0 is no twist."
+      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. 0 is no twist.\n\nWhen one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 14."
     },
     {
       "Field": "a014_leftArmIO",
@@ -142,7 +142,7 @@
     {
       "Field": "a014_leftArmFB",
       "Name": "[a014] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. Applied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 14. 0 is no twist."
+      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. 0 is no twist.\n\nApplied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 14."
     },
     {
       "Field": "a015_rightArmIO",
@@ -152,7 +152,7 @@
     {
       "Field": "a015_rightArmFB",
       "Name": "[a015] Right Arm - Front/Back",
-      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. When one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 15. 0 is no twist."
+      "Description": "Right arm forward/back twist. Combined with the weapon's value (PostureControlParam_WepRight): the one with the larger magnitude is used. 0 is no twist.\n\nWhen one-handing, using paired weapons or riding it moves the right arm forward/back; when two-handing it raises/lowers both arms. Used when the active weapon motion category is 15."
     },
     {
       "Field": "a015_leftArmIO",
@@ -162,7 +162,7 @@
     {
       "Field": "a015_leftArmFB",
       "Name": "[a015] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. Applied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 15. 0 is no twist."
+      "Description": "Left arm forward/back twist. Combined with the weapon values (PostureControlParam_WepRight while two-handing, PostureControlParam_WepLeft otherwise): the one with the larger magnitude is used. 0 is no twist.\n\nApplied only when one-handing, using paired weapons or riding. Used when the active weapon motion category is 15."
     }
   ]
 }

@@ -2,27 +2,27 @@
   "Param": "WAYPOINT_PARAM_ST",
   "Type": "WAYPOINT_PARAM_ST",
   "Name": "WAYPOINT_PARAM_ST",
-  "Description": "Appears unused by the game: nothing looks up this param. Retail has 6 rows (0, 100–500).",
+  "Description": "Appears unused by the game: nothing looks up this param.",
   "Fields": [
     {
       "Field": "attribute1",
       "Name": "Attribute [1]",
-      "Description": "Appears unused by the game. Retail: rows 100–500 set 0–4, row 0 is -1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "attribute2",
       "Name": "Attribute [2]",
-      "Description": "Appears unused by the game. -1 in every retail row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "attribute3",
       "Name": "Attribute [3]",
-      "Description": "Appears unused by the game. -1 in every retail row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "attribute4",
       "Name": "Attribute [4]",
-      "Description": "Appears unused by the game. -1 in every retail row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "padding4",

@@ -107,7 +107,7 @@
     {
       "Field": "breakBulletAttributeDamageType",
       "Name": "Break Bullet Damage Condition",
-      "Description": "When the break bullet fires. 0: never. 1: on any break. 2–5: only if the last hit was of one specific attack type (internal codes 11, 12, 10 and 13)."
+      "Description": "When the break bullet fires. Values 2–5 fire it only if the last hit was of one specific attack type."
     },
     {
       "Field": "isBreakByPlayerCollide",
@@ -442,7 +442,7 @@
     {
       "Field": "slidingBulletHitType",
       "Name": "Sliding Bullet Hit Type",
-      "Description": "Whether ground-following bullets slide along the asset when they hit it. 0: only on static assets. 1: never. 2: always."
+      "Description": "Whether ground-following bullets slide along the asset when they hit it."
     },
     {
       "Field": "isBushesForDamage",
@@ -452,17 +452,17 @@
     {
       "Field": "penetrationBulletType",
       "Name": "Penetration Bullet Type",
-      "Description": "Which bullet penetration flag decides whether a bullet passes through. 0: map's if static, object's if dynamic. 1: map's. 2: object's. 3: character's. 4: bullets always pass through. With 1, the bullet's no-hit-SFX-on-object flag is ignored."
+      "Description": "Which bullet penetration flag decides whether a bullet passes through. Map or Object Flag uses the map's flag on static assets and the object's on dynamic ones. With Map Flag, the bullet's no-hit-SFX-on-object flag is ignored."
     },
     {
       "Field": "rayTracingCullingMode",
       "Name": "Ray Tracing Culling Mode",
-      "Description": "Culling mode used for the asset in ray tracing; passed to the model setup. 0: default. Retail: 3 on 18 assets, 0 elsewhere."
+      "Description": "Culling mode used for the asset in ray tracing."
     },
     {
       "Field": "overrideRayTracingEnableDist",
       "Name": "Ray Tracing Effective Distance Override",
-      "Description": "Distance (m) within which the asset is included in ray tracing. -1: no override. Retail: -1 on almost every asset, 50 on 4."
+      "Description": "Distance (m) within which the asset is included in ray tracing. -1: no override."
     },
     {
       "Field": "soundBreakSECpId",
@@ -547,7 +547,7 @@
     {
       "Field": "rayTracingTargetType",
       "Name": "Ray Tracing Target Type",
-      "Description": "Whether the asset is included in ray tracing. 0: automatic (by Behavior Type). 1 and 2: explicit types. 3: excluded."
+      "Description": "Whether the asset is included in ray tracing. Automatic chooses by Behavior Type."
     },
     {
       "Field": "generateMultiForbiddenRegion",
@@ -617,7 +617,7 @@
     {
       "Field": "unknown_1",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Same slot as Elden Ring's Automatic Destruction Distance, but Nightreign has no reader for it. Retail: -1 on every row."
+      "Description": "Appears unused by the game. Same slot as Elden Ring's Automatic Destruction Distance, but Nightreign does not use it."
     },
     {
       "Field": "Reserve_0",

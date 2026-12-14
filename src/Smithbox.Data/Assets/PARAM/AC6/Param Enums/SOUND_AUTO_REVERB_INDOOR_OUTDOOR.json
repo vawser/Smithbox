@@ -1,0 +1,38 @@
+{
+  "Key": "SOUND_AUTO_REVERB_INDOOR_OUTDOOR",
+  "Names": [
+    {
+      "Language": "English",
+      "Text": "SOUND_AUTO_REVERB_INDOOR_OUTDOOR"
+    }
+  ],
+  "Options": [
+    {
+      "Key": "-1",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Either"
+        }
+      ]
+    },
+    {
+      "Key": "0",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Outdoors Only"
+        }
+      ]
+    },
+    {
+      "Key": "1",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Indoors Only (Including Half Indoors)"
+        }
+      ]
+    }
+  ]
+}

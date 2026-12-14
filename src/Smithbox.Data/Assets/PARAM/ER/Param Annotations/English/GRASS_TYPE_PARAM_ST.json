@@ -12,17 +12,17 @@
     {
       "Field": "lod0ClusterType",
       "Name": "LOD 0 - Cluster Type",
-      "Description": "What is drawn at LOD 0 (nearest): none, model, billboard, flat tuft, simple model, or type 5. Retail: 1 (model) on almost every row."
+      "Description": "What is drawn at LOD 0 (nearest)."
     },
     {
       "Field": "lod1ClusterType",
       "Name": "LOD 1 - Cluster Type",
-      "Description": "What is drawn at LOD 1. Retail rows using type 5 almost always set Model Name [1]; rows using 4 set Simple Model Name; rows using 2 use the billboard texture."
+      "Description": "What is drawn at LOD 1. Second Model usually sets Model Name [1], Simple Model uses Simple Model Name, and Billboard uses the billboard texture."
     },
     {
       "Field": "lod2ClusterType",
       "Name": "LOD 2 - Cluster Type",
-      "Description": "What is drawn at LOD 2 (farthest). 0 draws nothing at this distance (retail: 0 on most rows)."
+      "Description": "What is drawn at LOD 2 (farthest). 0 draws nothing at this distance."
     },
     {
       "Field": "pad0",
@@ -32,12 +32,12 @@
     {
       "Field": "distributionType",
       "Name": "Placement Method",
-      "Description": "How instances are placed. 0: scattered at random, count set by Base Density. 1: on a regular grid set by Model Spacing, thinned by Dithering. Retail: 0 except one row."
+      "Description": "How instances are placed. Random (Density) uses Base Density for the count; Grid (Spacing) places them on a regular grid set by Grid Spacing, thinned by Grid Dithering."
     },
     {
       "Field": "baseDensity",
       "Name": "Base Density",
-      "Description": "Random placement: instances per unit of ground area, multiplied by the painted grass weight of the triangle (fractional counts carry over to the next triangle). Grid placement: multiplies the painted weight that decides whether a grid point is filled. Retail: 0.05–10, mostly 1."
+      "Description": "Random placement: instances per unit of ground area, multiplied by the painted grass weight of the triangle (fractional counts carry over to the next triangle). Grid placement: multiplies the painted weight that decides whether a grid point is filled."
     },
     {
       "Field": "model0Name",
@@ -57,17 +57,17 @@
     {
       "Field": "normalInfluence",
       "Name": "Slope Alignment %",
-      "Description": "Percent (÷100) of how much each instance tilts to follow the ground's surface normal. 0 keeps it upright. Retail: 90 or 100 on most rows."
+      "Description": "Percent (÷100) of how much each instance tilts to follow the ground's surface normal. 0 keeps it upright."
     },
     {
       "Field": "inclinationMax",
       "Name": "Maximum Tilt Angle",
-      "Description": "Degrees. The instance's final tilt from upright is capped at this angle. Retail: 30 on most rows, 0–180."
+      "Description": "Degrees. The instance's final tilt from upright is capped at this angle."
     },
     {
       "Field": "inclinationJitter",
       "Name": "Random Tilt",
-      "Description": "Degrees. Random extra tilt of 0 up to this value on each horizontal axis. Retail: 0, 5 or 10."
+      "Description": "Degrees. Random extra tilt of 0 up to this value on each horizontal axis."
     },
     {
       "Field": "scaleBaseMin",
@@ -107,7 +107,7 @@
     {
       "Field": "colorShade2_r",
       "Name": "Color Shade [2] R",
-      "Description": "Red of colour shade 2, as a 0–255 multiplier (255 = no tint). Retail: 255 except two rows."
+      "Description": "Red of colour shade 2, as a 0–255 multiplier (255 = no tint)."
     },
     {
       "Field": "colorShade2_g",
@@ -127,27 +127,27 @@
     {
       "Field": "flatBladeCount",
       "Name": "Number of Planes",
-      "Description": "Flat tuft: number of planes, clamped to 1–8. Retail: 2 on most rows."
+      "Description": "Flat tuft: number of planes, clamped to 1–8."
     },
     {
       "Field": "flatSlant",
       "Name": "Plane Angle",
-      "Description": "Flat tuft: lean of the planes, in degrees (negative leans the other way). Retail: 0 except three rows (−30, 30, 5)."
+      "Description": "Flat tuft: lean of the planes, in degrees (negative leans the other way)."
     },
     {
       "Field": "flatRadius",
       "Name": "Plane Distance",
-      "Description": "Flat tuft: offset of the planes from the centre. Retail: 0, or 0.4 on the two flat-tuft rows."
+      "Description": "Flat tuft: offset of the planes from the centre."
     },
     {
       "Field": "castShadow",
       "Name": "Cast Shadow",
-      "Description": "1 casts shadows, 0 doesn't. Retail: 0 on almost all grass, 1 on 9 rows."
+      "Description": "1 casts shadows, 0 doesn't."
     },
     {
       "Field": "windAmplitude",
       "Name": "Wind Amplitude",
-      "Description": "Wind sway strength. Baked into the model's vertices, scaled by each vertex's height within the model (base stays still), capped at 255. 0 disables the sway. Retail: 80, 0 on 7 rows."
+      "Description": "Wind sway strength. Baked into the model's vertices, scaled by each vertex's height within the model (base stays still), capped at 255. 0 disables the sway."
     },
     {
       "Field": "pad1",
@@ -157,7 +157,7 @@
     {
       "Field": "windCycle",
       "Name": "Wind Speed",
-      "Description": "Wind sway cycle, passed to the shader together with Wind Amplitude. Retail: 40, 0 where the amplitude is 0."
+      "Description": "Wind sway cycle, passed to the shader together with Wind Amplitude."
     },
     {
       "Field": "orientationAngle",
@@ -172,12 +172,12 @@
     {
       "Field": "spacing",
       "Name": "Grid Spacing",
-      "Description": "Grid placement only (Placement Method 1): distance between grid points; every other row is shifted by half a step. Retail: 0 except two rows (2 and 1)."
+      "Description": "Grid placement only (Placement Method 1): distance between grid points; every other row is shifted by half a step."
     },
     {
       "Field": "dithering",
       "Name": "Grid Dithering",
-      "Description": "Grid placement only: how the painted grass weight thins out the grid. 0: 8×8 ordered dither. 1: 4×4 ordered dither. 2: filled where the weight is at least 50%. 3: every grid point filled. Retail: 0."
+      "Description": "Grid placement only: how the painted grass weight thins out the grid."
     },
     {
       "Field": "pad",
@@ -192,7 +192,7 @@
     {
       "Field": "model1Name",
       "Name": "Model Name [1]",
-      "Description": "Second asset model. Retail rows that set this mostly use cluster type 5 for LOD 1 or 2."
+      "Description": "Second asset model, used by the Second Model cluster type."
     }
   ]
 }

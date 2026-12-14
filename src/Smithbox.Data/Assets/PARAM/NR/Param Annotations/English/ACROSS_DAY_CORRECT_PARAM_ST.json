@@ -2,12 +2,12 @@
   "Param": "ACROSS_DAY_CORRECT_PARAM_ST",
   "Type": "ACROSS_DAY_CORRECT_PARAM_ST",
   "Name": "ACROSS_DAY_CORRECT_PARAM_ST",
-  "Description": "Day scaling for SpEffects with Is Day Scaling set (NR's version of ER's NG+ correction). The row for the current day and correction type multiplies those SpEffects' values; a rate of 0 or less, or no matching row (outside an expedition), makes the game ignore the value. Retail: 0 on Day 1 and 1 on Days 2-3, so the [Day 2 Scaling] SpEffects take effect from Day 2.",
+  "Description": "Day scaling for SpEffects with Is Day Scaling set (NR's version of ER's NG+ correction).\n\nThe row for the current day and correction type multiplies those SpEffects' values; a rate of 0 or less, or no matching row (outside an expedition), makes the game ignore the value.",
   "Fields": [
     {
       "Field": "correctType",
       "Name": "Correction Type",
-      "Description": "Which of three correction sets this row belongs to (0-2). The game picks the set from the current session; one session type always uses 0, and outside expeditions no row applies. Retail: rows 10-12, 20-22 and 30-32 are types 0, 1 and 2."
+      "Description": "Which of three correction sets this row belongs to (0-2). The game picks the set from the current session; one session type always uses 0, and outside expeditions no row applies."
     },
     {
       "Field": "dayNo",
@@ -17,12 +17,12 @@
     {
       "Field": "unknown_0c",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_0d",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "maxHpRate",

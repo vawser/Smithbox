@@ -42,12 +42,12 @@
     {
       "Field": "stealthAtkDamageRate",
       "Name": "Stealth Attack Multiplier",
-      "Description": "Damage multiplier for attacks on enemies that haven't noticed the attacker. Retail: 1.2."
+      "Description": "Damage multiplier for attacks on enemies that haven't noticed the attacker."
     },
     {
       "Field": "flickDamageCutRateSuccessGurad",
       "Name": "Damage Multiplier on Successful Repel",
-      "Description": "Multiplier on the final damage when a guard repels an attack. Retail: 0.5."
+      "Description": "Multiplier on the final damage when a guard repels an attack."
     },
     {
       "Field": "npcTalkAnimBeginDiffAngle",
@@ -242,7 +242,7 @@
     {
       "Field": "guestLeavingMessageDistMax",
       "Name": "Guest Leaving Message - Max Distance",
-      "Description": "Distance, in metres, from the host beyond which a phantom is warned it's leaving. Retail: effectively disabled (999999)."
+      "Description": "Distance, in metres, from the host beyond which a phantom is warned it's leaving. A very large value effectively disables the warning."
     },
     {
       "Field": "guestLeavingMessageDistMin",
@@ -252,7 +252,7 @@
     {
       "Field": "guestLeaveSessionDist",
       "Name": "Guest Leave Session Distance",
-      "Description": "Distance from the host beyond which a phantom is sent home after the warning time. Retail: effectively disabled (999999)."
+      "Description": "Distance from the host beyond which a phantom is sent home after the warning time. A very large value effectively disables it."
     },
     {
       "Field": "retryPointAreaRadius",
@@ -297,22 +297,22 @@
     {
       "Field": "defeatMultiModeEnemyOfSoulCorrectRate_byHost",
       "Name": "Rune Absorption Multiplier - Normal Enemy - Host",
-      "Description": "Rune multiplier for the host when an enemy dies in multiplayer. Retail: 1."
+      "Description": "Rune multiplier for the host when an enemy dies in multiplayer."
     },
     {
       "Field": "defeatMultiModeEnemyOfSoulCorrectRate_byTeamGhost",
       "Name": "Rune Absorption Multiplier - Normal Enemy - Friendly Phantom",
-      "Description": "Rune multiplier for cooperators when an enemy dies in multiplayer. Retail: 1."
+      "Description": "Rune multiplier for cooperators when an enemy dies in multiplayer."
     },
     {
       "Field": "defeatMultiModeBossOfSoulCorrectRate_byHost",
       "Name": "Rune Absorption Multiplier - Boss - Host",
-      "Description": "Rune multiplier for the host when a boss dies in multiplayer. Retail: 0.75."
+      "Description": "Rune multiplier for the host when a boss dies in multiplayer."
     },
     {
       "Field": "defeatMultiModeBossOfSoulCorrectRate_byTeamGhost",
       "Name": "Rune Absorption Multiplier - Boss - Friendly Phantom",
-      "Description": "Rune multiplier for cooperators when a boss dies in multiplayer. Retail: 0.25."
+      "Description": "Rune multiplier for cooperators when a boss dies in multiplayer."
     },
     {
       "Field": "enemyHpGaugeScreenOffset_byUp",
@@ -337,7 +337,7 @@
     {
       "Field": "bigRuneGreaterDemonBreakInGoodsId",
       "Name": "Mohg's Great Rune - Invasion Item ID",
-      "Description": "Goods given to an invader with Mohg's Great Rune active. Retail: Phantom Great Rune."
+      "Description": "Goods given to an invader with Mohg's Great Rune active."
     },
     {
       "Field": "rideJumpRegionDefaultSfxId",
@@ -457,7 +457,7 @@
     {
       "Field": "netPenaltyPointReboot",
       "Name": "Disconnect Penalty - Power Off",
-      "Description": "Penalty points added when the game is quit during multiplayer. Retail: 0."
+      "Description": "Penalty points added when the game is quit during multiplayer."
     },
     {
       "Field": "netPnaltyPointSuspend",
@@ -467,17 +467,17 @@
     {
       "Field": "netPenaltyForgiveItemLimitTime",
       "Name": "Disconnect Penalty - Forgiveness Item Delay",
-      "Description": "Seconds of waiting before the penalty-clearing item can be obtained. Retail: 0."
+      "Description": "Seconds of waiting before the penalty-clearing item can be obtained."
     },
     {
       "Field": "netPenaltyPointThreshold",
       "Name": "Disconnect Penalty - Point Threshold",
-      "Description": "Penalty points from which the disconnect penalty applies. Retail: 100."
+      "Description": "Penalty points from which the disconnect penalty applies."
     },
     {
       "Field": "uncontrolledMoveThresholdTime",
       "Name": "Multiplayer Idle Timeout",
-      "Description": "Seconds without input before an idle player is removed from multiplayer. Retail: 180."
+      "Description": "Seconds without input before an idle player is removed from multiplayer."
     },
     {
       "Field": "enemyDetectionSpEffect_BulletId_byNpcEnemy",
@@ -512,7 +512,7 @@
     {
       "Field": "soloBreakInMaxPoint",
       "Name": "Maximum Solo Intrusion Point",
-      "Description": "Solo-invasion points above which a host can be invaded while alone. Retail: 10000."
+      "Description": "Solo-invasion points above which a host can be invaded while alone."
     },
     {
       "Field": "npcTalkTimeOutThreshold",
@@ -527,7 +527,7 @@
     {
       "Field": "item370_MaxSfxNum",
       "Name": "Rainbow Stone - Max SFX Count",
-      "Description": "Maximum number of placed rainbow stone markers shown at once. Retail: 32."
+      "Description": "Maximum number of placed rainbow stone markers shown at once."
     },
     {
       "Field": "chrActivateDist_forLeavePC",
@@ -542,12 +542,12 @@
     {
       "Field": "summonDataCoopMatchingLevelUpperRel",
       "Name": "Co-op Sync - Level Percent",
-      "Description": "Cooperators are synced down to the host's level plus this percent. Retail: 20."
+      "Description": "Cooperators are synced down to the host's level plus this percent."
     },
     {
       "Field": "summonDataCoopMatchingWepLevelMul",
       "Name": "Co-op Sync - Weapon Level Percent",
-      "Description": "Cooperators' weapon upgrade cap, as a percent over the host's highest. Retail: 10."
+      "Description": "Cooperators' weapon upgrade cap, as a percent over the host's highest."
     },
     {
       "Field": "pickUpBerserkerSignSpEffectBulletId",
@@ -707,37 +707,37 @@
     {
       "Field": "addSoloBreakInPoint_White",
       "Name": "Solo Intrusion Point - White Phantom",
-      "Description": "Solo-invasion points added when the host summons a cooperator. Retail: 0."
+      "Description": "Solo-invasion points added when the host summons a cooperator."
     },
     {
       "Field": "addSoloBreakInPoint_Black",
       "Name": "Solo Intrusion Point - Black Phantom",
-      "Description": "Solo-invasion points added when the host summons a hostile phantom. Retail: 0."
+      "Description": "Solo-invasion points added when the host summons a hostile phantom."
     },
     {
       "Field": "addSoloBreakInPoint_ForceJoin",
       "Name": "Solo Intrusion Point - Force Join",
-      "Description": "Solo-invasion points added when the host is invaded. Retail: 0."
+      "Description": "Solo-invasion points added when the host is invaded."
     },
     {
       "Field": "addSoloBreakInPoint_VisitorGuardian",
       "Name": "Solo Intrusion Point - Visitor Guardian",
-      "Description": "Solo-invasion points added when a guardian visits. Retail: 0."
+      "Description": "Solo-invasion points added when a guardian visits."
     },
     {
       "Field": "addSoloBreakInPoint_VisitorRedHunter",
       "Name": "Solo Intrusion Point - Red Hunter",
-      "Description": "Solo-invasion points added when a hunter visits. Retail: 0."
+      "Description": "Solo-invasion points added when a hunter visits."
     },
     {
       "Field": "invincibleTimer_forNetPC_initSync",
       "Name": "Join Invincibility - First Sync",
-      "Description": "Seconds of invincibility for a joining player on their first sync. Retail: 0."
+      "Description": "Seconds of invincibility for a joining player on their first sync."
     },
     {
       "Field": "invincibleTimer_forNetPC",
       "Name": "Join Invincibility - Later Syncs",
-      "Description": "Seconds of invincibility for a network player after later syncs. Retail: 10."
+      "Description": "Seconds of invincibility for a network player after later syncs."
     },
     {
       "Field": "redHunter_HostBossAreaGetSoulRate",
@@ -757,7 +757,7 @@
     {
       "Field": "hostModeCostItemId",
       "Name": "Host Mode Cost Item ID",
-      "Description": "Item consumed to start hosting. Retail: Furlcalling Finger Remedy."
+      "Description": "Item consumed to start hosting."
     },
     {
       "Field": "aIJump_DecelerateParam",
@@ -777,7 +777,7 @@
     {
       "Field": "stealthSystemSightRate_NotInStealthRigid_NotSightHide_StealthMode",
       "Name": "Stealth Visibility - Crouching",
-      "Description": "AI sight multiplier against a crouching player. Retail: 0.8."
+      "Description": "AI sight multiplier against a crouching player."
     },
     {
       "Field": "stealthSystemSightRate_NotInStealthRigid_SightHide_NotStealthMode",
@@ -867,12 +867,12 @@
     {
       "Field": "fallDamageRate_forRidePC",
       "Name": "Fall Damage Multiplier - Mounted Player",
-      "Description": "Fall damage multiplier for a mounted player. Retail: 0.7."
+      "Description": "Fall damage multiplier for a mounted player."
     },
     {
       "Field": "fallDamageRate_forRideNPC",
       "Name": "Fall Damage Multiplier - Mounted NPC",
-      "Description": "Fall damage multiplier for mounted NPCs. Retail: 0.7."
+      "Description": "Fall damage multiplier for mounted NPCs."
     },
     {
       "Field": "OldMonkOfYellow_CreateSignSpEffectId",
@@ -947,12 +947,12 @@
     {
       "Field": "aiSightRate_night",
       "Name": "AI Sight Multiplier - Night",
-      "Description": "AI sight multiplier at night under open sky. Multiplied by the weather's AI sight rate. Retail: 0.5."
+      "Description": "AI sight multiplier at night under open sky. Multiplied by the weather's AI sight rate."
     },
     {
       "Field": "aiSightRate_midnightA",
       "Name": "AI Sight Multiplier - Midnight",
-      "Description": "AI sight multiplier at midnight under open sky. Multiplied by the weather's AI sight rate. Retail: 0.5."
+      "Description": "AI sight multiplier at midnight under open sky. Multiplied by the weather's AI sight rate."
     },
     {
       "Field": "reserve4_2",
@@ -972,47 +972,47 @@
     {
       "Field": "aiSightRate_sunloss_dark",
       "Name": "AI Sight Multiplier - Sunloss - Darkness",
-      "Description": "AI sight multiplier in dark places without open sky. Retail: 0.9."
+      "Description": "AI sight multiplier in dark places without open sky."
     },
     {
       "Field": "aiSightRate_sunloss_veryDark",
       "Name": "AI Sight Multiplier - Sunloss - Total Darkness",
-      "Description": "AI sight multiplier in pitch-dark places without open sky. Retail: 0.8."
+      "Description": "AI sight multiplier in pitch-dark places without open sky."
     },
     {
       "Field": "stealthSystemSightAngleReduceRate_NotInStealthRigid_NotSightHide_StealthMode",
       "Name": "Stealth Sight Angle Cut - Crouching",
-      "Description": "Percent the AI's view angle is narrowed against a crouching player. Retail: 20."
+      "Description": "Percent the AI's view angle is narrowed against a crouching player."
     },
     {
       "Field": "stealthSystemSightAngleReduceRate_NotInStealthRigid_SightHide_NotStealthMode",
       "Name": "Stealth Sight Angle Cut - Standing, Hidden",
-      "Description": "Percent the AI's view angle is narrowed against a standing player behind cover. Retail: 80."
+      "Description": "Percent the AI's view angle is narrowed against a standing player behind cover."
     },
     {
       "Field": "stealthSystemSightAngleReduceRate_NotInStealthRigid_SightHide_StealthMode",
       "Name": "Stealth Sight Angle Cut - Crouching, Hidden",
-      "Description": "Percent the AI's view angle is narrowed against a crouching player behind cover. Retail: 80."
+      "Description": "Percent the AI's view angle is narrowed against a crouching player behind cover."
     },
     {
       "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_NotSightHide_NotStealthMode",
       "Name": "Stealth Sight Angle Cut - Standing, Stealth Zone",
-      "Description": "Percent the AI's view angle is narrowed against a standing player in a stealth zone. Retail: 0."
+      "Description": "Percent the AI's view angle is narrowed against a standing player in a stealth zone."
     },
     {
       "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_NotSightHide_StealthMode",
       "Name": "Stealth Sight Angle Cut - Crouching, Stealth Zone",
-      "Description": "Percent the AI's view angle is narrowed against a crouching player in a stealth zone. Retail: 80."
+      "Description": "Percent the AI's view angle is narrowed against a crouching player in a stealth zone."
     },
     {
       "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_SightHide_NotStealthMode",
       "Name": "Stealth Sight Angle Cut - Standing, Hidden, Zone",
-      "Description": "Percent the AI's view angle is narrowed against a standing player in a stealth zone and behind cover. Retail: 80."
+      "Description": "Percent the AI's view angle is narrowed against a standing player in a stealth zone and behind cover."
     },
     {
       "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_SightHide_StealthMode",
       "Name": "Stealth Sight Angle Cut - Crouching, Hidden, Zone",
-      "Description": "Percent the AI's view angle is narrowed against a crouching player in a stealth zone and behind cover. Retail: 80."
+      "Description": "Percent the AI's view angle is narrowed against a crouching player in a stealth zone and behind cover."
     },
     {
       "Field": "weatherLotConditionStart_Morning_Hour",
@@ -1107,7 +1107,7 @@
     {
       "Field": "homeBonfireParamId",
       "Name": "Base Bonfire Warp Param ID",
-      "Description": "BonfireWarpParam row of the home site of grace. Retail: Roundtable Hold, Table of Lost Grace."
+      "Description": "BonfireWarpParam row of the home site of grace."
     },
     {
       "Field": "machingWeaponLevelUpperWhiteSign_11",
@@ -1582,72 +1582,72 @@
     {
       "Field": "quickMatchDuelTime_FirstHalf",
       "Name": "Arena Duel - Main Time",
-      "Description": "Seconds of the main phase of a Duel. Retail: 150."
+      "Description": "Seconds of the main phase of a Duel."
     },
     {
       "Field": "quickMatchDuelTime_SecondHalf",
       "Name": "Arena Duel - Final Time",
-      "Description": "Seconds of the final phase of a Duel. Retail: 30."
+      "Description": "Seconds of the final phase of a Duel."
     },
     {
       "Field": "quickMatchDeathMatch2Time_FirstHalf",
       "Name": "Arena Combat Ordeal (2 Players) - Main Time",
-      "Description": "Seconds of the main phase of this arena mode. Retail: 270."
+      "Description": "Seconds of the main phase of this arena mode."
     },
     {
       "Field": "quickMatchDeathMatch2Time_SecondHalf",
       "Name": "Arena Combat Ordeal (2 Players) - Final Time",
-      "Description": "Seconds of the final phase of this arena mode. Retail: 30."
+      "Description": "Seconds of the final phase of this arena mode."
     },
     {
       "Field": "quickMatchDeathMatch4Time_FirstHalf",
       "Name": "Arena Combat Ordeal (4 Players) - Main Time",
-      "Description": "Seconds of the main phase of this arena mode. Retail: 270."
+      "Description": "Seconds of the main phase of this arena mode."
     },
     {
       "Field": "quickMatchDeathMatch4Time_SecondHalf",
       "Name": "Arena Combat Ordeal (4 Players) - Final Time",
-      "Description": "Seconds of the final phase of this arena mode. Retail: 30."
+      "Description": "Seconds of the final phase of this arena mode."
     },
     {
       "Field": "quickMatchDeathMatch6Time_FirstHalf",
       "Name": "Arena Combat Ordeal (6 Players) - Main Time",
-      "Description": "Seconds of the main phase of this arena mode. Retail: 270."
+      "Description": "Seconds of the main phase of this arena mode."
     },
     {
       "Field": "quickMatchDeathMatch6Time_SecondHalf",
       "Name": "Arena Combat Ordeal (6 Players) - Final Time",
-      "Description": "Seconds of the final phase of this arena mode. Retail: 30."
+      "Description": "Seconds of the final phase of this arena mode."
     },
     {
       "Field": "quickMatchTeamMatch2vs2Time_FirstHalf",
       "Name": "Arena United Combat (2v2) - Main Time",
-      "Description": "Seconds of the main phase of this arena mode. Retail: 270."
+      "Description": "Seconds of the main phase of this arena mode."
     },
     {
       "Field": "quickMatchTeamMatch2vs2Time_SecondHalf",
       "Name": "Arena United Combat (2v2) - Final Time",
-      "Description": "Seconds of the final phase of this arena mode. Retail: 30."
+      "Description": "Seconds of the final phase of this arena mode."
     },
     {
       "Field": "quickMatchTeamMatch3vs3Time_FirstHalf",
       "Name": "Arena United Combat (3v3) - Main Time",
-      "Description": "Seconds of the main phase of this arena mode. Retail: 270."
+      "Description": "Seconds of the main phase of this arena mode."
     },
     {
       "Field": "quickMatchTeamMatch3vs3Time_SecondHalf",
       "Name": "Arena United Combat (3v3) - Final Time",
-      "Description": "Seconds of the final phase of this arena mode. Retail: 30."
+      "Description": "Seconds of the final phase of this arena mode."
     },
     {
       "Field": "quickMatchTeamMatch1vs1Time_FirstHalf",
       "Name": "Arena United Combat (1v1) - Main Time",
-      "Description": "Seconds of the main phase of this arena mode. Retail: 270."
+      "Description": "Seconds of the main phase of this arena mode."
     },
     {
       "Field": "quickMatchTeamMatch1vs1Time_SecondHalf",
       "Name": "Arena United Combat (1v1) - Final Time",
-      "Description": "Seconds of the final phase of this arena mode. Retail: 30."
+      "Description": "Seconds of the final phase of this arena mode."
     },
     {
       "Field": "pad_0x348",
@@ -1657,7 +1657,7 @@
     {
       "Field": "summonDataCoopMatchingBuddyLevelMul",
       "Name": "Co-op Sync - Spirit Ash Level Percent",
-      "Description": "Cooperators' Spirit Ash upgrade cap, as a percent over the host's. Retail: 25."
+      "Description": "Cooperators' Spirit Ash upgrade cap, as a percent over the host's."
     },
     {
       "Field": "machingBuddyLevelUpperBattleRoyal_0",
@@ -1717,32 +1717,32 @@
     {
       "Field": "quickMatchDeathMatch2Time_Invincible",
       "Name": "Arena Combat Ordeal (2 Players) - Respawn Invincibility",
-      "Description": "Seconds of invincibility after respawning in this arena mode. Retail: 6."
+      "Description": "Seconds of invincibility after respawning in this arena mode."
     },
     {
       "Field": "quickMatchDeathMatch4Time_Invincible",
       "Name": "Arena Combat Ordeal (4 Players) - Respawn Invincibility",
-      "Description": "Seconds of invincibility after respawning in this arena mode. Retail: 6."
+      "Description": "Seconds of invincibility after respawning in this arena mode."
     },
     {
       "Field": "quickMatchDeathMatch6Time_Invincible",
       "Name": "Arena Combat Ordeal (6 Players) - Respawn Invincibility",
-      "Description": "Seconds of invincibility after respawning in this arena mode. Retail: 6."
+      "Description": "Seconds of invincibility after respawning in this arena mode."
     },
     {
       "Field": "quickMatchTeamMatch1vs1Time_Invincible",
       "Name": "Arena United Combat (1v1) - Respawn Invincibility",
-      "Description": "Seconds of invincibility after respawning in this arena mode. Retail: 6."
+      "Description": "Seconds of invincibility after respawning in this arena mode."
     },
     {
       "Field": "quickMatchTeamMatch2vs2Time_Invincible",
       "Name": "Arena United Combat (2v2) - Respawn Invincibility",
-      "Description": "Seconds of invincibility after respawning in this arena mode. Retail: 6."
+      "Description": "Seconds of invincibility after respawning in this arena mode."
     },
     {
       "Field": "quickMatchTeamMatch3vs3Time_Invincible",
       "Name": "Arena United Combat (3v3) - Respawn Invincibility",
-      "Description": "Seconds of invincibility after respawning in this arena mode. Retail: 6."
+      "Description": "Seconds of invincibility after respawning in this arena mode."
     },
     {
       "Field": "reserved",
@@ -1777,12 +1777,12 @@
     {
       "Field": "saAttackRate_forVsRideAtkPlayer",
       "Name": "Mounted Attack Poise Damage - Player",
-      "Description": "Poise damage multiplier for attacks marked Is Mounted Attack in AtkParam, against players. Retail: 1.25."
+      "Description": "Poise damage multiplier for attacks marked Is Mounted Attack in AtkParam, against players."
     },
     {
       "Field": "saAttackRate_forVsRideAtkEnemy",
       "Name": "Mounted Attack Poise Damage - Enemy",
-      "Description": "Poise damage multiplier for attacks marked Is Mounted Attack in AtkParam, against enemies. Retail: 2."
+      "Description": "Poise damage multiplier for attacks marked Is Mounted Attack in AtkParam, against enemies."
     },
     {
       "Field": "elixirBuddyEnforceSpEffectId",

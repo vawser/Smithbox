@@ -77,7 +77,7 @@
     {
       "Field": "menuPageNo",
       "Name": "Menu Page Number",
-      "Description": "Skill Tree this skill appears in. 0=Shinobi 1=Prosthetic 2=Ashina 3=Temple 4=Mushin -1=No tree"
+      "Description": "Skill Tree this skill appears in."
     },
     {
       "Field": "pad2",

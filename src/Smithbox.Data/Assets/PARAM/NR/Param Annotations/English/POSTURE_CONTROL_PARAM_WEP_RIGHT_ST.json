@@ -2,7 +2,7 @@
   "Param": "POSTURE_CONTROL_PARAM_WEP_RIGHT_ST",
   "Type": "POSTURE_CONTROL_PARAM_WEP_RIGHT_ST",
   "Name": "POSTURE_CONTROL_PARAM_WEP_RIGHT_ST",
-  "Description": "Weapon posture twist for the weapon in the right hand, or for the weapon being two-handed (either hand). Each aNNN group is picked by the active weapon motion category: the right-hand weapon's one-handed motion ID when one-handing, or the two-handed weapon's two-handed motion ID; categories without a group (1, 4–9, 11) get no twist, and a missing row gives 0. Values are the maximum twist: the behaviour script scales them by a weight set by the current animation's TimeAct events and eases toward the result (up to 90 per second).",
+  "Description": "Weapon posture twist for the weapon in the right hand, or for the weapon being two-handed (either hand).\n\nEach aNNN group is picked by the active weapon motion category: the right-hand weapon's one-handed motion ID when one-handing, or the two-handed weapon's two-handed motion ID; categories without a group (1, 4–9, 11) get no twist, and a missing row gives 0.\n\nValues are the maximum twist: the behaviour script scales them by a weight set by the current animation's TimeAct events and eases toward the result (up to 90 per second).",
   "Fields": [
     {
       "Field": "a000_rightArmFB",
@@ -32,12 +32,12 @@
     {
       "Field": "a000_leftArmFB",
       "Name": "[a000] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist while the active weapon motion category is 0, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm forward/back twist while the active weapon motion category is 0. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a000_leftArmIO",
       "Name": "[a000] Left Arm - Inside/Outside",
-      "Description": "Left arm inward/outward twist while the active weapon motion category is 0, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm inward/outward twist while the active weapon motion category is 0. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a000_leftWristFB",
@@ -82,12 +82,12 @@
     {
       "Field": "a002_leftArmFB",
       "Name": "[a002] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist while the active weapon motion category is 2, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm forward/back twist while the active weapon motion category is 2. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a002_leftArmIO",
       "Name": "[a002] Left Arm - Inside/Outside",
-      "Description": "Left arm inward/outward twist while the active weapon motion category is 2, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm inward/outward twist while the active weapon motion category is 2. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a002_leftWristFB",
@@ -132,12 +132,12 @@
     {
       "Field": "a003_leftArmFB",
       "Name": "[a003] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist while the active weapon motion category is 3, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm forward/back twist while the active weapon motion category is 3. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a003_leftArmIO",
       "Name": "[a003] Left Arm - Inside/Outside",
-      "Description": "Left arm inward/outward twist while the active weapon motion category is 3, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm inward/outward twist while the active weapon motion category is 3. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a003_leftWristFB",
@@ -182,12 +182,12 @@
     {
       "Field": "a010_leftArmFB",
       "Name": "[a010] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist while the active weapon motion category is 10, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm forward/back twist while the active weapon motion category is 10. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a010_leftArmIO",
       "Name": "[a010] Left Arm - Inside/Outside",
-      "Description": "Left arm inward/outward twist while the active weapon motion category is 10, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm inward/outward twist while the active weapon motion category is 10. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a010_leftWristFB",
@@ -232,12 +232,12 @@
     {
       "Field": "a012_leftArmFB",
       "Name": "[a012] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist while the active weapon motion category is 12, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm forward/back twist while the active weapon motion category is 12. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a012_leftArmIO",
       "Name": "[a012] Left Arm - Inside/Outside",
-      "Description": "Left arm inward/outward twist while the active weapon motion category is 12, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm inward/outward twist while the active weapon motion category is 12. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a012_leftWristFB",
@@ -282,12 +282,12 @@
     {
       "Field": "a013_leftArmFB",
       "Name": "[a013] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist while the active weapon motion category is 13, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm forward/back twist while the active weapon motion category is 13. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a013_leftArmIO",
       "Name": "[a013] Left Arm - Inside/Outside",
-      "Description": "Left arm inward/outward twist while the active weapon motion category is 13, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm inward/outward twist while the active weapon motion category is 13. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a013_leftWristFB",
@@ -332,12 +332,12 @@
     {
       "Field": "a014_leftArmFB",
       "Name": "[a014] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist while the active weapon motion category is 14, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm forward/back twist while the active weapon motion category is 14. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a014_leftArmIO",
       "Name": "[a014] Left Arm - Inside/Outside",
-      "Description": "Left arm inward/outward twist while the active weapon motion category is 14, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm inward/outward twist while the active weapon motion category is 14. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a014_leftWristFB",
@@ -382,12 +382,12 @@
     {
       "Field": "a015_leftArmFB",
       "Name": "[a015] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist while the active weapon motion category is 15, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm forward/back twist while the active weapon motion category is 15. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a015_leftArmIO",
       "Name": "[a015] Left Arm - Inside/Outside",
-      "Description": "Left arm inward/outward twist while the active weapon motion category is 15, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm inward/outward twist while the active weapon motion category is 15. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a015_leftWristFB",
@@ -432,12 +432,12 @@
     {
       "Field": "a016_leftArmFB",
       "Name": "[a016] Left Arm - Front/Back",
-      "Description": "Left arm forward/back twist while the active weapon motion category is 16, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm forward/back twist while the active weapon motion category is 16. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a016_leftArmIO",
       "Name": "[a016] Left Arm - Inside/Outside",
-      "Description": "Left arm inward/outward twist while the active weapon motion category is 16, used only while this right-hand weapon is held with both hands and is not a paired weapon (otherwise PostureControlParam_WepLeft supplies it). The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger. 0: none."
+      "Description": "Left arm inward/outward twist while the active weapon motion category is 16. 0: none.\n\nUsed only while this right-hand weapon is held with both hands and is not a paired weapon; otherwise PostureControlParam_WepLeft supplies it. The chest armor's PostureControlParam_Pro value is used instead when its magnitude is larger."
     },
     {
       "Field": "a016_leftWristFB",

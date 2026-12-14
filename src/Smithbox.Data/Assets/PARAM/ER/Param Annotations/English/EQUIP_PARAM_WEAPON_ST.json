@@ -2,7 +2,7 @@
   "Param": "EQUIP_PARAM_WEAPON_ST",
   "Type": "EQUIP_PARAM_WEAPON_ST",
   "Name": "EQUIP_PARAM_WEAPON_ST",
-  "Description": "Weapons, shields, catalysts, arrows and bolts. The last two digits of an ID are the upgrade level: the game reads the row at the ID rounded down to 100, and the ReinforceParamWeapon row reinforceTypeId + level. Affinities are 100 apart within a weapon's 10000 block: an affinity change moves the ID by (new affinity - old affinity) x 100 when that row exists, otherwise the ID is kept.",
+  "Description": "Weapons, shields, catalysts, arrows and bolts. The last two digits of an ID are the upgrade level: the game reads the row at the ID rounded down to 100, and the ReinforceParamWeapon row reinforceTypeId + level.\n\nAffinities are 100 apart within a weapon's 10000 block: an affinity change moves the ID by (new affinity - old affinity) x 100 when that row exists, otherwise the ID is kept.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -22,17 +22,17 @@
     {
       "Field": "behaviorVariationId",
       "Name": "Behavior Variation ID",
-      "Description": "Picks the BehaviorParam rows of the weapon's attacks. Row = P x 100000000 + this x 1000 + J, where J is the last three digits of the animation's behavior judge ID and P is that ID / 1000 (1 when it is below 1000). If that row is missing (judge IDs of 1000 and up), the value rounded down to a multiple of 100 is tried. Values above 99999 are ignored."
+      "Description": "Picks the BehaviorParam rows of the weapon's attacks.\n\nRow = P x 100000000 + this x 1000 + J, where J is the last three digits of the animation's behavior judge ID and P is that ID / 1000 (1 when it is below 1000). If that row is missing (judge IDs of 1000 and up), the value rounded down to a multiple of 100 is tried. Values above 99999 are ignored."
     },
     {
       "Field": "sortId",
       "Name": "Sort ID",
-      "Description": "Inventory sort order. The game multiplies it by 100 and adds the upgrade level. Negative: not sorted. Retail: 9999999 on unused rows."
+      "Description": "Inventory sort order. The game multiplies it by 100 and adds the upgrade level. Negative: not sorted."
     },
     {
       "Field": "wanderingEquipId",
       "Name": "Wandering Equip ID",
-      "Description": "When above 0, the character's equipment model is built from this weapon ID instead of this one. Retail: always 0."
+      "Description": "When above 0, the character's equipment model is built from this weapon ID instead of this one."
     },
     {
       "Field": "weight",
@@ -42,7 +42,7 @@
     {
       "Field": "weaponWeightRate",
       "Name": "Weapon Weight %",
-      "Description": "Returned by a weight getter; what uses it was not followed. Retail: always 0."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "fixPrice",
@@ -82,7 +82,7 @@
     {
       "Field": "physGuardCutRate",
       "Name": "Guard Absorption: Physical",
-      "Description": "Physical damage blocked when guarding, in percent. x ReinforceParamWeapon physicsGuardCutRate, plus the Dexterity bonus (Guard Absorption DEX Bonus: Physical), then changed by the slash/strike/thrust modifier of the attack's physical type. Retail: 100 on most shields."
+      "Description": "Physical damage blocked when guarding, in percent. x ReinforceParamWeapon physicsGuardCutRate, plus the Dexterity bonus (Guard Absorption DEX Bonus: Physical), then changed by the slash/strike/thrust modifier of the attack's physical type."
     },
     {
       "Field": "magGuardCutRate",
@@ -102,7 +102,7 @@
     {
       "Field": "spEffectBehaviorId0",
       "Name": "Behavior SpEffect 1",
-      "Description": "SpEffect applied by the weapon's attacks on hit, after the AtkParam's own five. The reinforce row's Behavior SpEffect [1] Offset is added for the upgrade level (also when this is -1). Skipped when the AtkParam's disableHitSpEffect is on. -1: none. Retail: status buildup effects, for example 105000 on Blood affinities."
+      "Description": "SpEffect applied by the weapon's attacks on hit, after the AtkParam's own five. -1: none.\n\nThe reinforce row's Behavior SpEffect [1] Offset is added for the upgrade level (also when this is -1). Skipped when the AtkParam's disableHitSpEffect is on."
     },
     {
       "Field": "spEffectBehaviorId1",
@@ -122,17 +122,17 @@
     {
       "Field": "residentSpEffectId1",
       "Name": "Passive SpEffect 2",
-      "Description": "Second passive SpEffect, as Passive SpEffect 1. The reinforce row's Passive SpEffect [2] Offset is added. -1: none. Retail: 1940 on the Shortbow."
+      "Description": "Second passive SpEffect, as Passive SpEffect 1. The reinforce row's Passive SpEffect [2] Offset is added. -1: none."
     },
     {
       "Field": "residentSpEffectId2",
       "Name": "Passive SpEffect 3",
-      "Description": "Third passive SpEffect, as Passive SpEffect 1. The reinforce row's Passive SpEffect [3] Offset is added. -1: none. Retail: always -1."
+      "Description": "Third passive SpEffect, as Passive SpEffect 1. The reinforce row's Passive SpEffect [3] Offset is added. -1: none."
     },
     {
       "Field": "materialSetId",
       "Name": "Reinforcement Material Set ID",
-      "Description": "Upgrade materials: the EquipMtrlSetParam row is this + the reinforce row's Reinforcement Material Set Offset for the level. Retail: 0 (Smithing Stones) or 2200 (Somber Smithing Stones)."
+      "Description": "Upgrade materials: the EquipMtrlSetParam row is this + the reinforce row's Reinforcement Material Set Offset for the level. For example, 0 gives Smithing Stones and 2200 gives Somber Smithing Stones."
     },
     {
       "Field": "originEquipWep",
@@ -187,12 +187,12 @@
     {
       "Field": "originEquipWep10",
       "Name": "Origin Weapon +10",
-      "Description": "Weapon this one comes from at +10 in the smithing tree. -1: the weapon can't be upgraded to +10. Retail: somber weapons stop here."
+      "Description": "Weapon this one comes from at +10 in the smithing tree. -1: the weapon can't be upgraded to +10."
     },
     {
       "Field": "originEquipWep11",
       "Name": "Origin Weapon +11",
-      "Description": "Weapon this one comes from at +11 in the smithing tree. -1: the weapon can't be upgraded to +11 (retail: somber weapons)."
+      "Description": "Weapon this one comes from at +11 in the smithing tree. -1: the weapon can't be upgraded to +11."
     },
     {
       "Field": "originEquipWep12",
@@ -217,32 +217,32 @@
     {
       "Field": "weakA_DamageRate",
       "Name": "Weakness Damage Multiplier: A",
-      "Description": "Damage multiplier against targets with weakness type A. For arrows and bolts it is multiplied with the paired launcher or ammo's rate. Retail: 1; 1.2-1.3 on gravity and star weapons (NpcParam isWeakA is set on Fallingstar Beasts, Alabaster Lords and Astel)."
+      "Description": "Damage multiplier against targets with weakness type A (NpcParam isWeakA). For arrows and bolts it is multiplied with the paired launcher or ammo's rate."
     },
     {
       "Field": "weakB_DamageRate",
       "Name": "Weakness Damage Multiplier: B",
-      "Description": "Damage multiplier against targets with weakness type B. For arrows and bolts it is multiplied with the paired launcher or ammo's rate. Retail: 1; 1.2-1.3 on Golden Epitaph and similar, 4 on Holy Water Pots (NpcParam isWeakB is set on skeletons, Death Birds and Ghostflame Dragons)."
+      "Description": "Damage multiplier against targets with weakness type B (NpcParam isWeakB). For arrows and bolts it is multiplied with the paired launcher or ammo's rate."
     },
     {
       "Field": "weakC_DamageRate",
       "Name": "Weakness Damage Multiplier: C",
-      "Description": "Damage multiplier against targets with weakness type C. For arrows and bolts it is multiplied with the paired launcher or ammo's rate. Retail: 1; 1.05-1.2 on dragon weapons (NpcParam isWeakC is set on the Ancient Dragons and Fortissax)."
+      "Description": "Damage multiplier against targets with weakness type C (NpcParam isWeakC). For arrows and bolts it is multiplied with the paired launcher or ammo's rate."
     },
     {
       "Field": "weakD_DamageRate",
       "Name": "Weakness Damage Multiplier: D",
-      "Description": "Damage multiplier against targets with weakness type D. For arrows and bolts it is multiplied with the paired launcher or ammo's rate. Retail: 1; 1.1-1.5 on dragon weapons (NpcParam isWeakD is set on dragons such as Greyoll, Ekzykes and Bayle)."
+      "Description": "Damage multiplier against targets with weakness type D (NpcParam isWeakD). For arrows and bolts it is multiplied with the paired launcher or ammo's rate."
     },
     {
       "Field": "sleepGuardResist_MaxCorrect",
       "Name": "Guard Resist DEX Bonus: Sleep",
-      "Description": "Extra sleep buildup blocked when guarding, from Dexterity. Bonus = this x CalcCorrectGraph 162 (Dexterity) / 100 x (Dexterity - requirement) / (PlayerCommonParam guardStatusCorrect_MaxStatusVal - requirement), capped at the full value. Only when all stat requirements are met. Retail: 15."
+      "Description": "Extra sleep buildup blocked when guarding, from Dexterity. Bonus = this x CalcCorrectGraph 162 (Dexterity) / 100 x (Dexterity - requirement) / (PlayerCommonParam guardStatusCorrect_MaxStatusVal - requirement), capped at the full value. Only when all stat requirements are met."
     },
     {
       "Field": "madnessGuardResist_MaxCorrect",
       "Name": "Guard Resist DEX Bonus: Madness",
-      "Description": "Extra madness buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep. Retail: 15."
+      "Description": "Extra madness buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep."
     },
     {
       "Field": "saWeaponDamage",
@@ -262,22 +262,22 @@
     {
       "Field": "durability",
       "Name": "Durability",
-      "Description": "Starting durability. Retail: 0 (weapons have no durability)."
+      "Description": "Starting durability. Weapons do not use durability."
     },
     {
       "Field": "durabilityMax",
       "Name": "Max Durability",
-      "Description": "Maximum durability. Retail: 0 (weapons have no durability)."
+      "Description": "Maximum durability. Weapons do not use durability."
     },
     {
       "Field": "attackThrowEscape",
       "Name": "Throw Escape Damage",
-      "Description": "Throw-escape power of the weapon's attacks, scaled by the AtkParam's atkThrowEscapeCorrection. Retail: 1."
+      "Description": "Throw-escape power of the weapon's attacks, scaled by the AtkParam's atkThrowEscapeCorrection."
     },
     {
       "Field": "parryDamageLife",
       "Name": "Parry Damage Duration Limit",
-      "Description": "Limit on how long parry damage lasts, in frames (/ 30 = seconds). 0 or less: no limit from the weapon. Retail: 10."
+      "Description": "Limit on how long parry damage lasts, in frames (/ 30 = seconds). 0 or less: no limit from the weapon."
     },
     {
       "Field": "attackBasePhysics",
@@ -307,12 +307,12 @@
     {
       "Field": "guardAngle",
       "Name": "Guard Angle",
-      "Description": "Guard angle. Returned by a getter; what uses it was not followed. Retail: 60 on every usable weapon."
+      "Description": "Guard angle. Its effect is not known."
     },
     {
       "Field": "saDurability",
       "Name": "Poise Durability",
-      "Description": "Appears unused by the game. Retail: always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "staminaGuardDef",
@@ -327,37 +327,37 @@
     {
       "Field": "trophySGradeId",
       "Name": "Trophy Grade ID",
-      "Description": "Appears unused by the game. Retail: 0-8 on nine legendary armaments, -1 elsewhere."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "trophySeqId",
       "Name": "Trophy Sequence ID",
-      "Description": "Appears unused by the game. Retail: always -1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "throwAtkRate",
       "Name": "Critical Attack Multiplier",
-      "Description": "Damage of critical (throw) attacks: x (100 + value) / 100. Retail: 30 on daggers, 40 on the Misericorde, 10 on the Black Knife, 0 elsewhere."
+      "Description": "Damage of critical (throw) attacks: x (100 + value) / 100."
     },
     {
       "Field": "bowDistRate",
       "Name": "Bow Distance %",
-      "Description": "Range of arrows and bolts fired with this weapon: bullet range x ((100 + value) / 100 + SpEffect bow distance bonuses). Retail: -40 Shortbow, -15 Soldier's Crossbow, 0 Longbow; -1 on non-bows."
+      "Description": "Range of arrows and bolts fired with this weapon: bullet range x ((100 + value) / 100 + SpEffect bow distance bonuses). Use -1 on non-bows."
     },
     {
       "Field": "equipModelCategory",
       "Name": "Equip Model Category",
-      "Description": "Model type used in the model file name. The weapon model setup requires 7. Retail: always 7."
+      "Description": "Model type used in the model file name. The weapon model setup requires Weapon."
     },
     {
       "Field": "equipModelGender",
       "Name": "Equip Model Gender",
-      "Description": "Which body types have a model, and whether the model differs per body type (as for armor). Retail: always 0."
+      "Description": "Which body types have a model, and whether the model differs per body type (as for armor)."
     },
     {
       "Field": "weaponCategory",
       "Name": "Weapon Category",
-      "Description": "Weapon class for game logic: 13 (arrows) and 14 (bolts) are ammunition (ammo count, weakness rates), 11 crossbows and ballistas, 12 shields and torches. Retail: 0 daggers and throwables, 1 straight swords, greatswords and whips, 2 thrusting swords, 3 curved swords and katanas, 4 axes, 5 hammers, 6 spears, 7 halberds, 8 staffs and seals, 9 fist weapons, 10 bows and greatbows (ballistas are 11). The menu type is wepType."
+      "Description": "Weapon class for game logic. Arrow and Bolt are ammunition (ammo count, weakness rates); Crossbow/Ballista and Shield/Torch are also treated as their own classes.\n\nThe menu type is set by Weapon Type."
     },
     {
       "Field": "wepmotionCategory",
@@ -367,7 +367,7 @@
     {
       "Field": "guardmotionCategory",
       "Name": "Guard Motion Category",
-      "Description": "Guard animation type, returned by a getter. Retail: 1 on greatshields."
+      "Description": "Guard animation type."
     },
     {
       "Field": "atkMaterial",
@@ -382,7 +382,7 @@
     {
       "Field": "correctType_Physics",
       "Name": "Correction Type: Physical",
-      "Description": "CalcCorrectGraph row for the stat scaling of physical attack. Retail: 0 Standard, 1 Heavy, 2 Keen, 4 elemental, 7 Occult, 8 Quality."
+      "Description": "CalcCorrectGraph row for the stat scaling of physical attack. Rows used by the affinities include 0 (Standard), 1 (Heavy), 2 (Keen), 4 (elemental), 7 (Occult) and 8 (Quality)."
     },
     {
       "Field": "spAttribute",
@@ -427,17 +427,17 @@
     {
       "Field": "overStrength",
       "Name": "Repel Strength Bonus Start",
-      "Description": "Strength above this adds to the guard and attack repel strength: +1 per point, up to +10. Retail: 99 (no bonus in practice), 0 on arrows."
+      "Description": "Strength above this adds to the guard and attack repel strength: +1 per point, up to +10. 99 gives no bonus in practice."
     },
     {
       "Field": "attackBaseParry",
       "Name": "Base Parry Attack",
-      "Description": "Parry attack value, returned by a getter; what uses it was not followed. Retail: always 0."
+      "Description": "Parry attack value. Its effect is not known."
     },
     {
       "Field": "defenseBaseParry",
       "Name": "Base Parry Defense",
-      "Description": "Parry defense value, returned by a getter; what uses it was not followed. Retail: always 0."
+      "Description": "Parry defense value. Its effect is not known."
     },
     {
       "Field": "guardBaseRepel",
@@ -452,27 +452,27 @@
     {
       "Field": "guardCutCancelRate",
       "Name": "Guard Bypass %",
-      "Description": "Changes the blocker's guard absorption against this weapon: x (100 + value) / 100, multiplied with the AtkParam's own guardCutCancelRate the same way. Retail: -50 on the Celebrant's weapons, -30 on the Claws of Night, 0 elsewhere."
+      "Description": "Changes the blocker's guard absorption against this weapon: x (100 + value) / 100, multiplied with the AtkParam's own guardCutCancelRate the same way."
     },
     {
       "Field": "guardLevel",
       "Name": "Guard Level",
-      "Description": "Guard level, returned by a getter; what uses it was not followed. Retail: 1-4, rising from light weapons to greatshields (4)."
+      "Description": "Guard level. Its effect is not known."
     },
     {
       "Field": "slashGuardCutRate",
       "Name": "Guard Absorption Modifier: Slash",
-      "Description": "Percent change to physical guard absorption against slash attacks: absorption x (100 + value) / 100. Retail: always 0."
+      "Description": "Percent change to physical guard absorption against slash attacks: absorption x (100 + value) / 100."
     },
     {
       "Field": "blowGuardCutRate",
       "Name": "Guard Absorption Modifier: Strike",
-      "Description": "Percent change to physical guard absorption against strike attacks: absorption x (100 + value) / 100. Retail: always 0."
+      "Description": "Percent change to physical guard absorption against strike attacks: absorption x (100 + value) / 100."
     },
     {
       "Field": "thrustGuardCutRate",
       "Name": "Guard Absorption Modifier: Thrust",
-      "Description": "Percent change to physical guard absorption against thrust attacks: absorption x (100 + value) / 100. Retail: always 0."
+      "Description": "Percent change to physical guard absorption against thrust attacks: absorption x (100 + value) / 100."
     },
     {
       "Field": "poisonGuardResist",
@@ -517,12 +517,12 @@
     {
       "Field": "arrowSlotEquipable",
       "Name": "Can wield in Arrow Slot",
-      "Description": "Appears unused by the game. Retail: set on bows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "boltSlotEquipable",
       "Name": "Can wield in Bolt Slot",
-      "Description": "Appears unused by the game. Retail: set on crossbows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableGuard",
@@ -532,27 +532,27 @@
     {
       "Field": "enableParry",
       "Name": "Enables Parry",
-      "Description": "Appears unused by the game. Retail: set on some shields."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableMagic",
       "Name": "Enables Sorcery",
-      "Description": "Can cast spells of Magic school type 0 (sorceries). Retail: staffs and the Carian Sorcery Sword."
+      "Description": "When on, the weapon can cast spells of Magic school type 0 (sorceries)."
     },
     {
       "Field": "enableSorcery",
       "Name": "Enables Pyromancy",
-      "Description": "Can cast spells of Magic school type 2 (pyromancies). Retail: no spell uses type 2."
+      "Description": "When on, the weapon can cast spells of Magic school type 2 (pyromancies). No existing spell uses type 2."
     },
     {
       "Field": "enableMiracle",
       "Name": "Enables Incantations",
-      "Description": "Can cast spells of Magic school type 1 (incantations). Retail: seals."
+      "Description": "When on, the weapon can cast spells of Magic school type 1 (incantations)."
     },
     {
       "Field": "enableVowMagic",
       "Name": "Enables Vow Magic",
-      "Description": "Can cast spells of Magic school type 3. Retail: no spell uses type 3."
+      "Description": "When on, the weapon can cast spells of Magic school type 3. No existing spell uses type 3."
     },
     {
       "Field": "isNormalAttackType",
@@ -582,7 +582,7 @@
     {
       "Field": "isHeroPointCorrect",
       "Name": "Hero Point Scaling",
-      "Description": "Multiplies physical attack by a factor from the character's hero-point count: 1.05 at 1, 1.10 at 3, 1.21 at 10 or more. Retail: always off."
+      "Description": "When on, multiplies physical attack by a factor from the character's hero-point count: 1.05 at 1, 1.10 at 3, 1.21 at 10 or more."
     },
     {
       "Field": "isCustom",
@@ -592,17 +592,17 @@
     {
       "Field": "disableBaseChangeReset",
       "Name": "Disable Base Change Reset",
-      "Description": "Leaves out one smithing recipe entry (the reset option) for this weapon. Retail: always off."
+      "Description": "When on, leaves out one smithing recipe entry (the reset option) for this weapon."
     },
     {
       "Field": "disableRepair",
       "Name": "Repair is Disabled",
-      "Description": "Read by the item-use check and a durability path. Retail: always off."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "isDarkHand",
       "Name": "Is Dark Hand",
-      "Description": "Returned by getters; what uses it was not followed. Retail: always off."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "simpleModelForDlc",
@@ -612,17 +612,17 @@
     {
       "Field": "lanternWep",
       "Name": "Lantern Weapon",
-      "Description": "Appears unused by the game. Retail: set on torches."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isVersusGhostWep",
       "Name": "Can Hit Ghost Enemy",
-      "Description": "Copied into the attack's flags beside the AtkParam's isGhostAtk; what that flag changes was not followed. Retail: always off."
+      "Description": "When on, the flag is applied to the weapon's attacks together with the AtkParam's isGhostAtk. What that flag changes is not known."
     },
     {
       "Field": "baseChangeCategory",
       "Name": "Base Change Category",
-      "Description": "Affinity group, used by the smithing recipe list and the menu's affinity display. Retail: 0, except two rows with 4."
+      "Description": "Affinity group, used by the smithing recipe list and the menu's affinity display."
     },
     {
       "Field": "isDragonSlayer",
@@ -637,7 +637,7 @@
     {
       "Field": "disableMultiDropShare",
       "Name": "Cannot Drop in Multiplayer",
-      "Description": "Blocks sharing the dropped item in multiplayer. Retail: one row."
+      "Description": "When on, blocks sharing the dropped item in multiplayer."
     },
     {
       "Field": "isDiscard",
@@ -652,17 +652,17 @@
     {
       "Field": "showLogCondType",
       "Name": "Item Acquisition Log Condition Type",
-      "Description": "Whether the item appears in the acquisition log. Retail: always 1."
+      "Description": "Whether the item appears in the acquisition log."
     },
     {
       "Field": "enableThrow",
       "Name": "Enable Throw",
-      "Description": "Allows throws from ThrowParam (critical attacks such as backstabs and ripostes) with this weapon. Retail: off on whips, shields, torches and throwables."
+      "Description": "When on, allows throws from ThrowParam (critical attacks such as backstabs and ripostes) with this weapon."
     },
     {
       "Field": "showDialogCondType",
       "Name": "Item Acquisition Dialog Condition Type",
-      "Description": "When the acquisition dialog is shown. Retail: always 2."
+      "Description": "When the acquisition dialog is shown."
     },
     {
       "Field": "disableGemAttr",
@@ -817,7 +817,7 @@
     {
       "Field": "defSfxMaterial2",
       "Name": "Defence SFX Material [2]",
-      "Description": "Hit effect (SFX) material for hits guarded with this weapon, second material slot. Used in place of the defender's armor material when that one is 255. Retail: always 139."
+      "Description": "Hit effect (SFX) material for hits guarded with this weapon, second material slot. Used in place of the defender's armor material when that one is 255."
     },
     {
       "Field": "defSeMaterial2",
@@ -867,17 +867,17 @@
     {
       "Field": "isDisableGet",
       "Name": "Disable Availability",
-      "Description": "Blocks acquiring the weapon. Retail: always off."
+      "Description": "When on, blocks acquiring the weapon."
     },
     {
       "Field": "quickMatchReplenish",
       "Name": "Replenish after Quick Match",
-      "Description": "Refills the item's count after an arena (quick match) battle. Retail: arrows and bolts."
+      "Description": "When on, refills the item's count after an arena (quick match) battle."
     },
     {
       "Field": "isWeaponCatalyst",
       "Name": "Is Weapon Catalyst",
-      "Description": "The weapon also works as a spell catalyst, checked with the spell-school flags. Retail: Carian Sorcery Sword."
+      "Description": "When on, the weapon also works as a spell catalyst, checked with the spell-school flags."
     },
     {
       "Field": "correctType_Magic",
@@ -897,12 +897,12 @@
     {
       "Field": "weakE_DamageRate",
       "Name": "Weakness Damage Multiplier: E",
-      "Description": "Damage multiplier against targets with weakness type E. For arrows and bolts it is multiplied with the paired launcher or ammo's rate. Retail: 1; 1.05-1.15 on dragon weapons (no NpcParam row sets isWeakE)."
+      "Description": "Damage multiplier against targets with weakness type E (NpcParam isWeakE). For arrows and bolts it is multiplied with the paired launcher or ammo's rate. No NpcParam row sets isWeakE, so it has no effect unless you set it on an NPC."
     },
     {
       "Field": "weakF_DamageRate",
       "Name": "Weakness Damage Multiplier: F",
-      "Description": "Damage multiplier against targets with weakness type F. For arrows and bolts it is multiplied with the paired launcher or ammo's rate. Retail: 1 (2 on one unused row)."
+      "Description": "Damage multiplier against targets with weakness type F. For arrows and bolts it is multiplied with the paired launcher or ammo's rate."
     },
     {
       "Field": "darkGuardCutRate",
@@ -962,7 +962,7 @@
     {
       "Field": "autoReplenishType",
       "Name": "Auto Replenish Type",
-      "Description": "Automatic refill mode, returned by a getter. Retail: 2 on arrows and bolts, 0 elsewhere."
+      "Description": "Automatic refill mode."
     },
     {
       "Field": "swordArtsParamId",
@@ -982,7 +982,7 @@
     {
       "Field": "DerivationLevelType",
       "Name": "Derivation Level Type",
-      "Description": "Appears unused by the game. Retail: always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enchantSfxSize",
@@ -997,57 +997,57 @@
     {
       "Field": "physGuardCutRate_MaxCorrect",
       "Name": "Guard Absorption DEX Bonus: Physical",
-      "Description": "Extra physical guard absorption (percent points) from Dexterity. Bonus = this x CalcCorrectGraph 160 (Dexterity) / 100 x (Dexterity - requirement) / (PlayerCommonParam guardStatusCorrect_MaxStatusVal - requirement), capped at the full value. Only when all stat requirements are met. Retail: 15."
+      "Description": "Extra physical guard absorption (percent points) from Dexterity. Bonus = this x CalcCorrectGraph 160 (Dexterity) / 100 x (Dexterity - requirement) / (PlayerCommonParam guardStatusCorrect_MaxStatusVal - requirement), capped at the full value. Only when all stat requirements are met."
     },
     {
       "Field": "magGuardCutRate_MaxCorrect",
       "Name": "Guard Absorption DEX Bonus: Magic",
-      "Description": "Extra magic guard absorption (percent points) from Dexterity, as the physical bonus but with CalcCorrectGraph 161. Retail: 15."
+      "Description": "Extra magic guard absorption (percent points) from Dexterity, as the physical bonus but with CalcCorrectGraph 161."
     },
     {
       "Field": "fireGuardCutRate_MaxCorrect",
       "Name": "Guard Absorption DEX Bonus: Fire",
-      "Description": "Extra fire guard absorption (percent points) from Dexterity, as the physical bonus but with CalcCorrectGraph 161. Retail: 15."
+      "Description": "Extra fire guard absorption (percent points) from Dexterity, as the physical bonus but with CalcCorrectGraph 161."
     },
     {
       "Field": "thunGuardCutRate_MaxCorrect",
       "Name": "Guard Absorption DEX Bonus: Lightning",
-      "Description": "Extra lightning guard absorption (percent points) from Dexterity, as the physical bonus but with CalcCorrectGraph 161. Retail: 15."
+      "Description": "Extra lightning guard absorption (percent points) from Dexterity, as the physical bonus but with CalcCorrectGraph 161."
     },
     {
       "Field": "darkGuardCutRate_MaxCorrect",
       "Name": "Guard Absorption DEX Bonus: Holy",
-      "Description": "Extra holy guard absorption (percent points) from Dexterity, as the physical bonus but with CalcCorrectGraph 161. Retail: 15."
+      "Description": "Extra holy guard absorption (percent points) from Dexterity, as the physical bonus but with CalcCorrectGraph 161."
     },
     {
       "Field": "poisonGuardResist_MaxCorrect",
       "Name": "Guard Resist DEX Bonus: Poison",
-      "Description": "Extra poison buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep. Retail: 15."
+      "Description": "Extra poison buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep."
     },
     {
       "Field": "diseaseGuardResist_MaxCorrect",
       "Name": "Guard Resist DEX Bonus: Scarlet Rot",
-      "Description": "Extra scarlet rot buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep. Retail: 15."
+      "Description": "Extra scarlet rot buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep."
     },
     {
       "Field": "bloodGuardResist_MaxCorrect",
       "Name": "Guard Resist DEX Bonus: Blood Loss",
-      "Description": "Extra blood loss buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep. Retail: 15."
+      "Description": "Extra blood loss buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep."
     },
     {
       "Field": "curseGuardResist_MaxCorrect",
       "Name": "Guard Resist DEX Bonus: Death Blight",
-      "Description": "Extra death blight buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep. Retail: 15."
+      "Description": "Extra death blight buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep."
     },
     {
       "Field": "freezeGuardResist_MaxCorrect",
       "Name": "Guard Resist DEX Bonus: Frostbite",
-      "Description": "Extra frostbite buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep. Retail: 15."
+      "Description": "Extra frostbite buildup blocked when guarding, from Dexterity, as Guard Resist DEX Bonus: Sleep."
     },
     {
       "Field": "staminaGuardDef_MaxCorrect",
       "Name": "Guard Boost STR Bonus",
-      "Description": "Extra Guard Boost from Strength (x 1.5 when two-handing). Bonus = this x CalcCorrectGraph 163 / 100 x (Strength - requirement) / (PlayerCommonParam guardStatusCorrect_MaxStatusVal - requirement), capped at the full value. Only when all stat requirements are met. Retail: 0, 5-15 on a few rows."
+      "Description": "Extra Guard Boost from Strength (x 1.5 when two-handing). Bonus = this x CalcCorrectGraph 163 / 100 x (Strength - requirement) / (PlayerCommonParam guardStatusCorrect_MaxStatusVal - requirement), capped at the full value. Only when all stat requirements are met."
     },
     {
       "Field": "residentSfxId_1",
@@ -1097,67 +1097,67 @@
     {
       "Field": "vsPlayerDmgCorrectRate_Physics",
       "Name": "Vs. Player - Physical Damage %",
-      "Description": "Physical damage multiplier when both the attacker and the target are players. Combined with the SpEffect PvP rates. Retail: always 1."
+      "Description": "Physical damage multiplier when both the attacker and the target are players. Combined with the SpEffect PvP rates."
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Magic",
       "Name": "Vs. Player - Magic Damage %",
-      "Description": "Magic damage multiplier when both the attacker and the target are players. Combined with the SpEffect PvP rates. Retail: always 1."
+      "Description": "Magic damage multiplier when both the attacker and the target are players. Combined with the SpEffect PvP rates."
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Fire",
       "Name": "Vs. Player - Fire Damage %",
-      "Description": "Fire damage multiplier when both the attacker and the target are players. Combined with the SpEffect PvP rates. Retail: always 1."
+      "Description": "Fire damage multiplier when both the attacker and the target are players. Combined with the SpEffect PvP rates."
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Thunder",
       "Name": "Vs. Player - Lightning Damage %",
-      "Description": "Lightning damage multiplier when both the attacker and the target are players. Combined with the SpEffect PvP rates. Retail: always 1."
+      "Description": "Lightning damage multiplier when both the attacker and the target are players. Combined with the SpEffect PvP rates."
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Dark",
       "Name": "Vs. Player - Holy Damage %",
-      "Description": "Holy damage multiplier when both the attacker and the target are players. Combined with the SpEffect PvP rates. Retail: always 1."
+      "Description": "Holy damage multiplier when both the attacker and the target are players. Combined with the SpEffect PvP rates."
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Poison",
       "Name": "Vs. Player - Poison Damage %",
-      "Description": "Poison buildup multiplier when both the attacker and the target are players. Retail: always 1."
+      "Description": "Poison buildup multiplier when both the attacker and the target are players."
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Blood",
       "Name": "Vs. Player - Blood Loss Damage %",
-      "Description": "Blood loss buildup multiplier when both the attacker and the target are players. Retail: always 1."
+      "Description": "Blood loss buildup multiplier when both the attacker and the target are players."
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Freeze",
       "Name": "Vs. Player - Frostbite Damage %",
-      "Description": "Frostbite buildup multiplier when both the attacker and the target are players. Retail: always 1."
+      "Description": "Frostbite buildup multiplier when both the attacker and the target are players."
     },
     {
       "Field": "attainmentWepStatusStr",
       "Name": "Unique R2 Attack - STR Requirement",
-      "Description": "Behavior-script check: true when Strength and the other four stats reach their values. -1: no requirement. Retail: always -1."
+      "Description": "Behavior-script check: true when Strength and the other four stats reach their values. -1: no requirement."
     },
     {
       "Field": "attainmentWepStatusDex",
       "Name": "Unique R2 Attack - DEX Requirement",
-      "Description": "Behavior-script check: true when Dexterity and the other four stats reach their values. -1: no requirement. Retail: always -1."
+      "Description": "Behavior-script check: true when Dexterity and the other four stats reach their values. -1: no requirement."
     },
     {
       "Field": "attainmentWepStatusMag",
       "Name": "Unique R2 Attack - INT Requirement",
-      "Description": "Behavior-script check: true when Intelligence and the other four stats reach their values. -1: no requirement. Retail: always -1."
+      "Description": "Behavior-script check: true when Intelligence and the other four stats reach their values. -1: no requirement."
     },
     {
       "Field": "attainmentWepStatusFai",
       "Name": "Unique R2 Attack - FTH Requirement",
-      "Description": "Behavior-script check: true when Faith and the other four stats reach their values. -1: no requirement. Retail: always -1."
+      "Description": "Behavior-script check: true when Faith and the other four stats reach their values. -1: no requirement."
     },
     {
       "Field": "attainmentWepStatusLuc",
       "Name": "Unique R2 Attack - ARC Requirement",
-      "Description": "Behavior-script check: true when Arcane and the other four stats reach their values. -1: no requirement. Retail: always -1."
+      "Description": "Behavior-script check: true when Arcane and the other four stats reach their values. -1: no requirement."
     },
     {
       "Field": "attackElementCorrectId",
@@ -1167,57 +1167,57 @@
     {
       "Field": "saleValue",
       "Name": "Sale Value",
-      "Description": "Shop price. Retail: 0 (-1 on unused rows)."
+      "Description": "Shop price."
     },
     {
       "Field": "reinforceShopCategory",
       "Name": "Reinforcement Menu Type",
-      "Description": "Upgrade menu the weapon is listed in. Retail: 0 none, 1 weapons, 2 staffs, 3 seals."
+      "Description": "Upgrade menu the weapon is listed in."
     },
     {
       "Field": "maxArrowQuantity",
       "Name": "Max Ammunition Held",
-      "Description": "Arrows and bolts: maximum count carried. Also sets the steps of the quiver model's remaining-ammo display. Retail: 99 arrows, 30 great arrows, 20 ballista bolts."
+      "Description": "Arrows and bolts: maximum count carried. Also sets the steps of the quiver model's remaining-ammo display."
     },
     {
       "Field": "residentSfx_1_IsVisibleForHang",
       "Name": "Show Resident SFX [1] when Sheathed",
-      "Description": "Read by the resident SFX update for slot 1 (the field name means visible while sheathed). Retail: always off."
+      "Description": "When on, Resident SFX [1] is shown while the weapon is sheathed."
     },
     {
       "Field": "residentSfx_2_IsVisibleForHang",
       "Name": "Show Resident SFX [2] when Sheathed",
-      "Description": "Read by the resident SFX update for slot 2 (the field name means visible while sheathed). Retail: always off."
+      "Description": "When on, Resident SFX [2] is shown while the weapon is sheathed."
     },
     {
       "Field": "residentSfx_3_IsVisibleForHang",
       "Name": "Show Resident SFX [3] when Sheathed",
-      "Description": "Read by the resident SFX update for slot 3 (the field name means visible while sheathed). Retail: always off."
+      "Description": "When on, Resident SFX [3] is shown while the weapon is sheathed."
     },
     {
       "Field": "residentSfx_4_IsVisibleForHang",
       "Name": "Show Resident SFX [4] when Sheathed",
-      "Description": "Read by the resident SFX update for slot 4 (the field name means visible while sheathed). Retail: always off."
+      "Description": "When on, Resident SFX [4] is shown while the weapon is sheathed."
     },
     {
       "Field": "isSoulParamIdChange_model0",
       "Name": "Apply Weapon VFX Parameters [0]",
-      "Description": "Whether weapon-enchant visuals (SpEffectVfx soul param and invisible weapon settings) apply to weapon model 0. Retail: on."
+      "Description": "When on, weapon-enchant visuals (SpEffectVfx soul param and invisible weapon settings) apply to weapon model 0."
     },
     {
       "Field": "isSoulParamIdChange_model1",
       "Name": "Apply Weapon VFX Parameters [1]",
-      "Description": "Whether weapon-enchant visuals (SpEffectVfx soul param and invisible weapon settings) apply to weapon model 1. Retail: on for 203 rows."
+      "Description": "When on, weapon-enchant visuals (SpEffectVfx soul param and invisible weapon settings) apply to weapon model 1."
     },
     {
       "Field": "isSoulParamIdChange_model2",
       "Name": "Apply Weapon VFX Parameters [2]",
-      "Description": "Whether weapon-enchant visuals (SpEffectVfx soul param and invisible weapon settings) apply to weapon model 2. Retail: always off."
+      "Description": "When on, weapon-enchant visuals (SpEffectVfx soul param and invisible weapon settings) apply to weapon model 2."
     },
     {
       "Field": "isSoulParamIdChange_model3",
       "Name": "Apply Weapon VFX Parameters [3]",
-      "Description": "Whether weapon-enchant visuals (SpEffectVfx soul param and invisible weapon settings) apply to weapon model 3. Retail: always off."
+      "Description": "When on, weapon-enchant visuals (SpEffectVfx soul param and invisible weapon settings) apply to weapon model 3."
     },
     {
       "Field": "wepSeIdOffset",
@@ -1247,12 +1247,12 @@
     {
       "Field": "rarity",
       "Name": "Rarity",
-      "Description": "Rarity shown in the menu and the item acquisition log. Retail: 1 common, 2 rare, 3 legendary."
+      "Description": "Rarity shown in the menu and the item acquisition log."
     },
     {
       "Field": "gemMountType",
       "Name": "Ash of War Type",
-      "Description": "Ash of War slot. 0: none. 1 or 2: an Ash of War can be applied when EquipParamGem allows the weapon type and affinity and the reinforce row's enableGemRank reaches the gem's rank. Only 2 passes the extra check used by the Ash of War menu."
+      "Description": "Whether the weapon has an Ash of War slot.\n\nWith Mountable, Not Changeable or Allow Change, an Ash of War can be applied when EquipParamGem allows the weapon type and affinity and the reinforce row's enableGemRank reaches the gem's rank. Only Allow Change passes the extra check used by the Ash of War menu."
     },
     {
       "Field": "wepRegainHp",
@@ -1327,22 +1327,22 @@
     {
       "Field": "vsPlayerDmgCorrectRate_Sleep",
       "Name": "Vs. Player - Sleep Damage %",
-      "Description": "Sleep buildup multiplier when both the attacker and the target are players. Retail: always 1."
+      "Description": "Sleep buildup multiplier when both the attacker and the target are players."
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Madness",
       "Name": "Vs. Player - Madness Damage %",
-      "Description": "Madness buildup multiplier when both the attacker and the target are players. Retail: always 1."
+      "Description": "Madness buildup multiplier when both the attacker and the target are players."
     },
     {
       "Field": "saGuardCutRate",
       "Name": "Poise Damage - Guard Absorption",
-      "Description": "Poise damage blocked when guarding, in percent. Retail: 0 on most rows."
+      "Description": "Poise damage blocked when guarding, in percent."
     },
     {
       "Field": "defMaterialVariationValue",
       "Name": "Defence Material - Variation Value",
-      "Description": "Variation value for the sound and effect of hits guarded with this weapon, combined with the defense material. Retail: always 0."
+      "Description": "Variation value for the sound and effect of hits guarded with this weapon, combined with the defense material."
     },
     {
       "Field": "spAttributeVariationValue",
@@ -1352,17 +1352,17 @@
     {
       "Field": "stealthAtkRate",
       "Name": "Stealth Attack Multiplier",
-      "Description": "Stealth attack multiplier: (100 + value) / 100. Negative: -1 is returned (what uses it was not followed). Retail: always 0 (x 1.0)."
+      "Description": "Stealth attack multiplier: (100 + value) / 100. The effect of negative values is not known."
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Disease",
       "Name": "Vs. Player - Scarlet Rot Damage %",
-      "Description": "Scarlet rot buildup multiplier when both the attacker and the target are players. Retail: always 1."
+      "Description": "Scarlet rot buildup multiplier when both the attacker and the target are players."
     },
     {
       "Field": "vsPlayerDmgCorrectRate_Curse",
       "Name": "Vs. Player - Death Blight Damage %",
-      "Description": "Death blight buildup multiplier when both the attacker and the target are players. Retail: always 1."
+      "Description": "Death blight buildup multiplier when both the attacker and the target are players."
     },
     {
       "Field": "pad_old",

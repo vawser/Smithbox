@@ -62,7 +62,7 @@
     {
       "Field": "gemeffectGenParamType_0",
       "Name": "[0] Gem Effect Param Type",
-      "Description": "Selects which param [0] Gem Effect Param refers to: 1: GemeffectParam, 2: GemCategoryParam."
+      "Description": "Selects which param [0] Gem Effect Param refers to: the fixed effect type uses GemeffectParam, the fixed category type uses GemCategoryParam."
     },
     {
       "Field": "gemeffectGenParam_0",
@@ -82,7 +82,7 @@
     {
       "Field": "gemeffectGenParamType_1",
       "Name": "[1] Gem Effect Param Type",
-      "Description": "Selects which param [1] Gem Effect Param refers to: 1: GemeffectParam, 2: GemCategoryParam."
+      "Description": "Selects which param [1] Gem Effect Param refers to: the fixed effect type uses GemeffectParam, the fixed category type uses GemCategoryParam."
     },
     {
       "Field": "gemeffectGenParam_1",

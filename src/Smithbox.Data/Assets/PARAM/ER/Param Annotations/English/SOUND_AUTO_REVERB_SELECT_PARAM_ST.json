@@ -12,22 +12,22 @@
     {
       "Field": "AreaNo",
       "Name": "Condition: Area Number",
-      "Description": "Only matches while the player is in this map area (the AA of mAA_BB_CC_DD; retail 12, the underground). 0 or less: any area."
+      "Description": "Only matches while the player is in this map area (the AA of mAA_BB_CC_DD). 0 or less: any area."
     },
     {
       "Field": "IndoorOutdoor",
       "Name": "Condition: Indoor/Outdoor",
-      "Description": "0: only matches outdoors. 1: only indoors (including half indoors). -1: either."
+      "Description": "Whether the row matches indoors, outdoors or either."
     },
     {
       "Field": "useDistNoA",
       "Name": "Condition: Evaluation Distance A",
-      "Description": "Evaluation distance used by condition A: a row position (0–5) in SoundAutoReverbEvaluationDistParam (retail row IDs 0–5). -1: no condition A."
+      "Description": "Evaluation distance used by condition A: a row position (0–5) in SoundAutoReverbEvaluationDistParam. -1: no condition A."
     },
     {
       "Field": "useDistNoB",
       "Name": "Condition: Evaluation Distance B",
-      "Description": "Evaluation distance used by condition B: a row position (0–5) in SoundAutoReverbEvaluationDistParam (retail row IDs 0–5). -1: no condition B."
+      "Description": "Evaluation distance used by condition B: a row position (0–5) in SoundAutoReverbEvaluationDistParam. -1: no condition B."
     },
     {
       "Field": "pad0",

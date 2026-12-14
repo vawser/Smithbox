@@ -62,7 +62,7 @@
     {
       "Field": "dmypolyCategory",
       "Name": "Dummy Poly Search Location",
-      "Description": "Which model's dummy polys are searched for the Dummy Poly ID. 0: character body, 1: left-hand weapon, 2: right-hand weapon."
+      "Description": "Which model's dummy polys are searched for the Dummy Poly ID."
     },
     {
       "Field": "pad_05",

@@ -7,7 +7,7 @@
     {
       "Field": "seMaterialId",
       "Name": "SE Material ID",
-      "Description": "Two-digit sound material that replaces the last two digits of a floor- or armour-material sound ID (sound ID ÷ 100 × 100 + this value). Retail maps floor materials to themselves and defence materials 100–148 to 50–98, with a few merged (for example 130–133 → 80)."
+      "Description": "Two-digit sound material that replaces the last two digits of a floor- or armour-material sound ID (sound ID ÷ 100 × 100 + this value)."
     },
     {
       "Field": "pad",

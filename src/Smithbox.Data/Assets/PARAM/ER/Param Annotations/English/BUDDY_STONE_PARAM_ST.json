@@ -2,12 +2,12 @@
   "Param": "BUDDY_STONE_PARAM_ST",
   "Type": "BUDDY_STONE_PARAM_ST",
   "Name": "BUDDY_STONE_PARAM_ST",
-  "Description": "Spirit summoning areas: each row is one Rebirth Monument stone (summoning pillar). The row is found by Stone Entity ID. Spirit ashes can be used while the player is in the stone's area (within Activation Distance of the stone, or inside the override region); spirits summoned there get the stone's SpEffect and set its flag.",
+  "Description": "Spirit summoning areas: each row is one Rebirth Monument stone (summoning pillar). The row is found by Stone Entity ID.\n\nSpirit ashes can be used while the player is in the stone's area (within Activation Distance of the stone, or inside the override region); spirits summoned there get the stone's SpEffect and set its flag.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Appears unused by the game. Retail sets it on 287 of 304 rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,7 +22,7 @@
     {
       "Field": "talkChrEntityId",
       "Name": "Stone Entity ID",
-      "Description": "Entity ID of the stone in the map. The game finds this row by this value (not by the row ID), and Activation Distance is measured from this entity. Retail rows use the same value as the row ID."
+      "Description": "Entity ID of the stone in the map. The game finds this row by this value (not by the row ID), and Activation Distance is measured from this entity."
     },
     {
       "Field": "eliminateTargetEntityId",
@@ -37,7 +37,7 @@
     {
       "Field": "isSpecial",
       "Name": "Is Special Monument",
-      "Description": "Only returned to talk scripts; no other reader. Retail 0 on every row."
+      "Description": "Only passed to talk scripts; it has no other effect."
     },
     {
       "Field": "pad1",
@@ -52,17 +52,17 @@
     {
       "Field": "buddyId",
       "Name": "Buddy ID",
-      "Description": "BuddyParam ID returned to talk scripts; no other reader. Retail 0 on every row."
+      "Description": "BuddyParam ID passed to talk scripts; it has no other effect."
     },
     {
       "Field": "dopingSpEffectId",
       "Name": "Applied SpEffect ID",
-      "Description": "SpEffect applied to every spirit summoned at this stone (re-applied when a spirit is moved back beside the player). -1: none. Retail 298000 on many rows."
+      "Description": "SpEffect applied to every spirit summoned at this stone (re-applied when a spirit is moved back beside the player). -1: none."
     },
     {
       "Field": "activateRange",
       "Name": "Activation Distance",
-      "Description": "Summon area radius (m, straight-line from the stone): the player can summon while within this distance (replaced by the region when Overwrite Activation Region Entity ID is set). Beyond it, up to this distance + 15 m is the warning zone. Also the spirits' active range given to their AI, unless Overwrite Return Range is set. Retail 999 on most rows."
+      "Description": "Summon area radius (m, straight-line from the stone): the player can summon while within this distance (replaced by the region when Overwrite Activation Region Entity ID is set).\n\nBeyond it, up to this distance + 15 m is the warning zone. It is also the spirits' active range given to their AI, unless Overwrite Return Range is set."
     },
     {
       "Field": "overwriteReturnRange",

@@ -2,17 +2,17 @@
   "Param": "CUTSCENE_GPARAM_WEATHER_PARAM_ST",
   "Type": "CUTSCENE_GPARAM_WEATHER_PARAM_ST",
   "Name": "CUTSCENE_GPARAM_WEATHER_PARAM_ST",
-  "Description": "Picks the weather shown during a cutscene from the in-game weather at the moment it starts. Row ID = cutscene ID (s10_00_0010 → 10000010); a cutscene without its own row uses row 0. The chosen weather sets the cutscene's weather GPARAM (applied at once), weather SFX and sound, and its WeatherOverride GPARAM file (CutsceneWeatherOverrideGparamConvertParam). The in-game weather is restored when the cutscene ends.",
+  "Description": "Picks the weather shown during a cutscene from the in-game weather at the moment it starts. Row ID = cutscene ID (s10_00_0010 → 10000010); a cutscene without its own row uses row 0.\n\nThe chosen weather sets the cutscene's weather GPARAM (applied at once), weather SFX and sound, and its WeatherOverride GPARAM file (CutsceneWeatherOverrideGparamConvertParam). The in-game weather is restored when the cutscene ends.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail sets it on most rows, which work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game."
     },
     {
       "Field": "disableParam_Debug",
       "Name": "Disable Param - Debug",
-      "Description": "Marks debug-only rows. Appears unused by the game (off on every retail row)."
+      "Description": "Marks debug-only rows. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -27,7 +27,7 @@
     {
       "Field": "DstWeather_Sunny",
       "Name": "Destination Weather: Sunny",
-      "Description": "Weather type used in the cutscene when the in-game weather is Sunny (type 0). Weather types: 0 Sunny, 1 Clear Sky, 10 Light Cloud, 11 Cloud, 20 Rain, 21 Heavy Rain, 30 Storm, 31 Storm for Battle, 40 Snow, 41 Heavy Snow, 50 Fog, 51 Heavy Fog, 52 Heavy Fog and Rain, 60 Sandstorm, 81 Snowstorm, 82 Lightning Storm, 83–88 reserved. The type selects the WeatherParam row (see Use Area Weather Variant)."
+      "Description": "Weather type used in the cutscene when the in-game weather is Sunny (type 0). The type selects the WeatherParam row (see Use Area Weather Variant). Weather types:\n\n0: Sunny\n1: Clear Sky\n10: Light Cloud\n11: Cloud\n20: Rain\n21: Heavy Rain\n30: Storm\n31: Storm for Battle\n40: Snow\n41: Heavy Snow\n50: Fog\n51: Heavy Fog\n52: Heavy Fog and Rain\n60: Sandstorm\n81: Snowstorm\n82: Lightning Storm\n83–88: Reserved"
     },
     {
       "Field": "DstWeather_ClearSky",
@@ -97,7 +97,7 @@
     {
       "Field": "PostPlayIngameWeather",
       "Name": "Post Cutscene In-game Weather",
-      "Description": "Appears unused by the game: the in-game weather from before the cutscene is always restored when it ends. -1 on every retail row."
+      "Description": "Appears unused by the game: the in-game weather from before the cutscene is always restored when it ends."
     },
     {
       "Field": "IndoorOutdoorType",
@@ -107,7 +107,7 @@
     {
       "Field": "TakeOverDstWeather_Sunny",
       "Name": "Keep Weather SFX: Sunny",
-      "Description": "When the cutscene's weather is Sunny: on keeps that weather's SFX (general, indoor/outdoor and wind) during the cutscene; off plays none of them. The weather's sound plays either way. On in every retail row."
+      "Description": "When the cutscene's weather is Sunny: on keeps that weather's SFX (general, indoor/outdoor and wind) during the cutscene; off plays none of them. The weather's sound plays either way."
     },
     {
       "Field": "TakeOverDstWeather_ClearSky",
@@ -262,7 +262,7 @@
     {
       "Field": "IsEnableApplyMapGdRegionIdForGparam",
       "Name": "Use Area Weather Variant",
-      "Description": "On: the cutscene uses the area's variant of its weather, WeatherParam row area ID × 100 + weather type, as in-game play does (the plain weather-type row if that row doesn't exist). Off: always the plain weather-type row. On in 20 retail rows."
+      "Description": "On: the cutscene uses the area's variant of its weather, WeatherParam row area ID × 100 + weather type, as in-game play does (the plain weather-type row if that row doesn't exist). Off: always the plain weather-type row."
     },
     {
       "Field": "reserved2",
@@ -272,7 +272,7 @@
     {
       "Field": "OverrideMapGdRegionId",
       "Name": "Override Weather Area ID",
-      "Description": "Area ID used for Use Area Weather Variant instead of the current area's. -1: the current area's. Ignored when Use Area Weather Variant is off. -1 on every retail row."
+      "Description": "Area ID used for Use Area Weather Variant instead of the current area's. -1: the current area's. Ignored when Use Area Weather Variant is off."
     },
     {
       "Field": "reserved1",

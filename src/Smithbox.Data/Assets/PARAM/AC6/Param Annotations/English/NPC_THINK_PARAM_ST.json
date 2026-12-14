@@ -12,7 +12,7 @@
     {
       "Field": "disableParam_Product",
       "Name": "Disable Param - Product",
-      "Description": "Exclude this row from the retail build."
+      "Description": "When on, this row is excluded from the final game build."
     },
     {
       "Field": "disableParamReserve1",
@@ -202,7 +202,7 @@
     {
       "Field": "caravanRole",
       "Name": "Caravan Role",
-      "Description": "Role of this enemy in a caravan group. 0: attack, 1: guard, 2: master."
+      "Description": "Role of this enemy in a caravan group."
     },
     {
       "Field": "callHelp_CallValidMinDistTarget",
@@ -422,7 +422,7 @@
     {
       "Field": "disableLocalSteering",
       "Name": "Disable Local Steering",
-      "Description": "Appears unused by the game. Retail turns it on only for the automatic patrol rows (100, 540 to 542)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "goalAction_ToCautionThreat",
@@ -457,7 +457,7 @@
     {
       "Field": "shareTargetType",
       "Name": "Share Target Type",
-      "Description": "What the target shared with allies is used for. 0: none, 1: search, 2: attack, 3: search and attack."
+      "Description": "What the target shared with allies is used for."
     },
     {
       "Field": "goalAction_ToFind",
@@ -802,27 +802,27 @@
     {
       "Field": "GeneralAiThinkParam00",
       "Name": "General AI Parameter 00",
-      "Description": "General-purpose AI parameter, carried over from Debug AI Parameter 00 for the retail build."
+      "Description": "General-purpose AI parameter, carried over from Debug AI Parameter 00."
     },
     {
       "Field": "GeneralAiThinkParam01",
       "Name": "General AI Parameter 01",
-      "Description": "General-purpose AI parameter, carried over from Debug AI Parameter 01 for the retail build."
+      "Description": "General-purpose AI parameter, carried over from Debug AI Parameter 01."
     },
     {
       "Field": "GeneralAiThinkParam02",
       "Name": "General AI Parameter 02",
-      "Description": "General-purpose AI parameter, carried over from Debug AI Parameter 02 for the retail build."
+      "Description": "General-purpose AI parameter, carried over from Debug AI Parameter 02."
     },
     {
       "Field": "GeneralAiThinkParam03",
       "Name": "General AI Parameter 03",
-      "Description": "General-purpose AI parameter, carried over from Debug AI Parameter 03 for the retail build."
+      "Description": "General-purpose AI parameter, carried over from Debug AI Parameter 03."
     },
     {
       "Field": "GeneralAiThinkParam04",
       "Name": "General AI Parameter 04",
-      "Description": "General-purpose AI parameter, carried over from Debug AI Parameter 04 for the retail build."
+      "Description": "General-purpose AI parameter, carried over from Debug AI Parameter 04."
     },
     {
       "Field": "PathSearchWaitTime",
@@ -892,7 +892,7 @@
     {
       "Field": "unk191_2",
       "Name": "Skip target position update",
-      "Description": "When set, the AI skips, in some situations, an update that moves a stored point to its current target's position. Exact effect not established. Retail: set on 16 rows (BAWS Bipedal MT, PCA Heavy Cavalry), all of which also set the jump-edge navigation stay flag."
+      "Description": "When on, the AI skips, in some situations, an update that moves a stored point to its current target's position. The exact effect is not known."
     },
     {
       "Field": "pad2",

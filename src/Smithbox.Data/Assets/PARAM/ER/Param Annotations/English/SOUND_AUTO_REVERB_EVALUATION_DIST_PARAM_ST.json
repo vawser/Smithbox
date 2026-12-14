@@ -2,7 +2,7 @@
   "Param": "SOUND_AUTO_REVERB_EVALUATION_DIST_PARAM_ST",
   "Type": "SOUND_AUTO_REVERB_EVALUATION_DIST_PARAM_ST",
   "Name": "SOUND_AUTO_REVERB_EVALUATION_DIST_PARAM_ST",
-  "Description": "Evaluation distances for the automatic reverb. The game casts rays around the listener and keeps the collision points for a while. Each of the first six rows (by position; retail IDs 0–5) turns the points it accepts into one evaluation distance (m, averaged over the last 30 updates), which SoundAutoReverbSelectParam checks through Evaluation Distance A/B.",
+  "Description": "Evaluation distances for the automatic reverb. The game casts rays around the listener and keeps the collision points for a while.\n\nEach of the first six rows (by position) turns the points it accepts into one evaluation distance (m, averaged over the last 30 updates), which SoundAutoReverbSelectParam checks through Evaluation Distance A/B.",
   "Fields": [
     {
       "Field": "NoHitDist",

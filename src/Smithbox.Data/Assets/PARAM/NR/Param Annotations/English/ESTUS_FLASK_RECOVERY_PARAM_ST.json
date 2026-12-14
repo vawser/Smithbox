@@ -2,7 +2,7 @@
   "Param": "ESTUS_FLASK_RECOVERY_PARAM_ST",
   "Type": "ESTUS_FLASK_RECOVERY_PARAM_ST",
   "Name": "ESTUS_FLASK_RECOVERY_PARAM_ST",
-  "Description": "Flask charges restored when an enemy is killed (HPEstusFlaskRecoveryParam for HP flask charges, MPEstusFlaskRecoveryParam for FP flask charges). The enemy's NpcParam Flask Recovery Param ID picks the row in both params and its HP/FP flask lot points give the chance; every player gets the Host column. Retail: only the Scarab and Large Scarab enemies use a row (1003); the other rows are leftover Elden Ring data.",
+  "Description": "Flask charges restored when an enemy is killed (HPEstusFlaskRecoveryParam for HP flask charges, MPEstusFlaskRecoveryParam for FP flask charges).\n\nThe enemy's NpcParam Flask Recovery Param ID picks the row in both params and its HP/FP flask lot points give the chance; every player gets the Host column.\n\nOnly the Scarab and Large Scarab enemies use a row (1003); the other rows are leftover Elden Ring data.",
   "Fields": [
     {
       "Field": "host",

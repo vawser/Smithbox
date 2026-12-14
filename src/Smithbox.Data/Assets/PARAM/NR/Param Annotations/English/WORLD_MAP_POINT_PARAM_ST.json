@@ -27,12 +27,12 @@
     {
       "Field": "eventFlagId1",
       "Name": "Display Condition Event Flag",
-      "Description": "The pin is shown only while this flag is also on (retail: Night Boss Interference flags 8077-8080, day flag 7502...). 0: no condition."
+      "Description": "The pin is shown only while this flag is also on. 0: no condition."
     },
     {
       "Field": "eventFlagId5",
       "Name": "Hide Event Flag",
-      "Description": "The pin is hidden while this flag is on (retail 6011, 8062, 7518...). 0: no condition."
+      "Description": "The pin is hidden while this flag is on. 0: no condition."
     },
     {
       "Field": "linkedPointId",
@@ -47,7 +47,7 @@
     {
       "Field": "worldMapPointIconId2",
       "Name": "World Map Point Icon ID 2",
-      "Description": "Second icon of the pin, set up together with the main icon: a WorldMapPointIconParam row. A linked site's second icon replaces it. 0: none. Retail 0 on every row."
+      "Description": "Second icon of the pin, set up together with the main icon: a WorldMapPointIconParam row. A linked site's second icon replaces it. 0: none."
     },
     {
       "Field": "dispMask00",
@@ -77,7 +77,7 @@
     {
       "Field": "areaNo",
       "Name": "Map Area",
-      "Description": "AA part of the map tile mAA_BB_CC_00 that the position is relative to. Retail 60 on every row."
+      "Description": "AA part of the map tile mAA_BB_CC_00 that the position is relative to."
     },
     {
       "Field": "gridXNo",
@@ -112,12 +112,12 @@
     {
       "Field": "detailIcon1",
       "Name": "Detail Icon ID: 1",
-      "Description": "No reader found. Retail: 40802-40808 on 8 rows (the same detail icon IDs as SmallBaseAndSpotDefine)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "detailIcon2",
       "Name": "Detail Icon ID: 2",
-      "Description": "No reader found. Retail: 40803-40807 on 4 rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_30",
@@ -142,7 +142,7 @@
     {
       "Field": "unknown_3E",
       "Name": "Sub Icon 1 - Icon ID",
-      "Description": "Extra icon added to the pin (same IDs as World Map Point Icon ID), paired with Event Flag ID 2 as its condition. 0: none. Retail 1, 60 or 205 on some rows."
+      "Description": "Extra icon added to the pin (same IDs as World Map Point Icon ID), paired with Event Flag ID 2 as its condition. 0: none."
     },
     {
       "Field": "unknown_40",
@@ -177,7 +177,7 @@
     {
       "Field": "variationIconId",
       "Name": "Variation Icon ID",
-      "Description": "Variation icon of the pin (same IDs as SmallBaseMapVariationParam Variation Icon ID, retail 42605/42608 on 2 rows). A placed site's variation icon replaces it. 0: none."
+      "Description": "Variation icon of the pin (same IDs as SmallBaseMapVariationParam Variation Icon ID). A placed site's variation icon replaces it. 0: none."
     },
     {
       "Field": "unknown_56",
@@ -187,12 +187,12 @@
     {
       "Field": "stateIconFlag1",
       "Name": "State Icon 1 - Flag",
-      "Description": "Set: when State Icon 1 becomes the pin's current state (its event flag turns on), the pin is shown on the map; clear: its shown state is cleared at that moment (unless something else shows it). A linked site's World Map Point Icon Flag: 2 also sets it. Retail: set on 24 rows."
+      "Description": "Set: when State Icon 1 becomes the pin's current state (its event flag turns on), the pin is shown on the map; clear: its shown state is cleared at that moment (unless something else shows it). A linked site's World Map Point Icon Flag: 2 also sets it."
     },
     {
       "Field": "stateIconFlag2",
       "Name": "State Icon 2 - Flag",
-      "Description": "As State Icon 1 - Flag, for State Icon 2. A linked site's World Map Point Icon Flag: 3 also sets it. Retail: never set."
+      "Description": "As State Icon 1 - Flag, for State Icon 2. A linked site's World Map Point Icon Flag: 3 also sets it."
     },
     {
       "Field": "pad57",
@@ -212,12 +212,12 @@
     {
       "Field": "unknown_5C",
       "Name": "State Icon 1 - Icon ID",
-      "Description": "Icon added to the pin's second icon list together with Event Flag ID 6 (both must be set); the linked point record can replace it. 0: none. Retail 72, 40 or 41 on 54 rows."
+      "Description": "Icon added to the pin's second icon list together with Event Flag ID 6 (both must be set); the linked point record can replace it. 0: none."
     },
     {
       "Field": "unknown_5E",
       "Name": "State Icon 2 - Icon ID",
-      "Description": "Icon added to the pin's second icon list together with Event Flag ID 7 (both must be set); the linked point record can replace it. 0: none. Retail 30 on 3 rows."
+      "Description": "Icon added to the pin's second icon list together with Event Flag ID 7 (both must be set); the linked point record can replace it. 0: none."
     },
     {
       "Field": "eventFlagId6",
@@ -232,22 +232,22 @@
     {
       "Field": "missingIconId",
       "Name": "Missing Icon ID",
-      "Description": "Icon the pin shows while the point is missing (Missing Event Flag on): a WorldMapPointIconParam row. A linked site's SmallBaseAndSpotDefine Missing Icon ID replaces it. 0: none. Retail 0 on every row."
+      "Description": "Icon the pin shows while the point is missing (Missing Event Flag on): a WorldMapPointIconParam row. A linked site's SmallBaseAndSpotDefine Missing Icon ID replaces it. 0: none."
     },
     {
       "Field": "subIconId3",
       "Name": "Sub Icon 3 - Icon ID",
-      "Description": "Third extra icon on the pin (same IDs as World Map Point Icon ID), paired with the event flag that follows as its condition. 0: none. Retail 1 on two rows."
+      "Description": "Third extra icon on the pin (same IDs as World Map Point Icon ID), paired with the event flag that follows as its condition. 0: none."
     },
     {
       "Field": "eventFlagId8",
       "Name": "Missing Event Flag",
-      "Description": "While this flag is on the point counts as missing. In one game mode the game turns it on for every point when the map points are unlocked. 0: none. Retail: paired with the unlock flag (73100 -> 73910)."
+      "Description": "While this flag is on the point counts as missing. In one game mode the game turns it on for every point when the map points are unlocked. 0: none."
     },
     {
       "Field": "fh_unknown_00",
       "Name": "Sub Icon 3 - Event Flag ID",
-      "Description": "Condition flag for Sub Icon 3. Retail set on two rows."
+      "Description": "Condition flag for Sub Icon 3."
     },
     {
       "Field": "fh_unknown_01",

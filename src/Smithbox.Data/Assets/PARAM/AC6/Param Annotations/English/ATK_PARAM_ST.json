@@ -1792,7 +1792,7 @@
     {
       "Field": "brokenPartsBlowAwayDirectionCompensationType",
       "Name": "Part Destruction: Blow-off Correction Type",
-      "Description": "Correction applied to the blow-off direction. 0: none, 1: by the angle between attacker and target, 2: by the horizontal angle between attacker and target."
+      "Description": "How the blow-off direction is corrected from the positions of the attacker and the target."
     },
     {
       "Field": "damageAnimAtkDir",
@@ -1902,7 +1902,7 @@
     {
       "Field": "isMultiHitIgnoreSource",
       "Name": "Share multi-hit across attack sources",
-      "Description": "When set, hits from separate instances of this attack (for example separate bullets) are matched to the same multi-hit record, so they share one multi-hit count and reset timer. Retail: set on the Coral Rifle full charge and Coral Oscillator charged attacks."
+      "Description": "When on, hits from separate instances of this attack (for example separate bullets) are matched to the same multi-hit record, so they share one multi-hit count and reset timer."
     },
     {
       "Field": "pad_11",

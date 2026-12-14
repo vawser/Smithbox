@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on all 23 rows."
+      "Description": "When on, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,7 +22,7 @@
     {
       "Field": "areaNo",
       "Name": "Map ID: AA",
-      "Description": "Not read: the start tile uses the current field map's area (m60). Retail 0 on every row."
+      "Description": "Not read: the start tile uses the current field map's area (m60)."
     },
     {
       "Field": "gridXNo",
@@ -47,12 +47,12 @@
     {
       "Field": "requireModifier",
       "Name": "Required Modifier",
-      "Description": "The start point can only be picked when the expedition has this modifier (retail 700-708: the start area drawn by the map pattern; 13000-13002 on the Great Hollow). 0: no condition. One start point is picked at random among those allowed."
+      "Description": "The start point can only be picked when the expedition has this modifier (for example the start area drawn by the map pattern). 0: no condition. One start point is picked at random among those allowed."
     },
     {
       "Field": "excludeModifier1",
       "Name": "Excluded Modifier: 1",
-      "Description": "The start point is not picked when the expedition has this modifier (retail: the Shifting Earth that covers the area, 11-15). 0: none."
+      "Description": "The start point is not picked when the expedition has this modifier (for example the Shifting Earth that covers the area). 0: none."
     },
     {
       "Field": "excludeModifier2",
@@ -62,7 +62,7 @@
     {
       "Field": "spawnGridAreaNo",
       "Name": "Spawn Map ID: AA",
-      "Description": "Not read: the landing tile always uses area 60. Retail 0 on every row."
+      "Description": "Not read: the landing tile always uses area 60."
     },
     {
       "Field": "spawnGridXNo",

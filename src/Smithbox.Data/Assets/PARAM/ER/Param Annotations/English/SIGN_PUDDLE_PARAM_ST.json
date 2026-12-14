@@ -2,7 +2,7 @@
   "Param": "SIGN_PUDDLE_PARAM_ST",
   "Type": "SIGN_PUDDLE_PARAM_ST",
   "Name": "SIGN_PUDDLE_PARAM_ST",
-  "Description": "The summoning pools (Martyr Effigies). Each row is one pool: the row ID is the pool's activation event flag, and row ID + 10000 is the flag that's on while the player has the pool switched off on the summoning pool map. A sign placed with a Small Golden Effigy goes to every activated, switched-on pool of its Match Area ID. On the summoning pool map each pool is listed under its subcategory (SignPuddleSubCategoryParam), and each subcategory belongs to a tab (SignPuddleTabParam).",
+  "Description": "The summoning pools (Martyr Effigies). Each row is one pool: the row ID is the pool's activation event flag, and row ID + 10000 is the flag that's on while the player has the pool switched off on the summoning pool map.\n\nA sign placed with a Small Golden Effigy goes to every activated, switched-on pool of its Match Area ID. On the summoning pool map each pool is listed under its subcategory (SignPuddleSubCategoryParam), and each subcategory belongs to a tab (SignPuddleTabParam).",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -22,7 +22,7 @@
     {
       "Field": "matchAreaId",
       "Name": "Match Area ID",
-      "Description": "Matchmaking area of the pool. A sign is sent with its area and the set of that area's pools that are activated and switched on; a player at a pool of the same area finds it only if that pool is in the set. Only the first 64 pools of an area (in row order) can be in the set. An area is in the list of areas a sign is sent to only if it's above 0, one of its pools is activated and switched on, and a PlayRegionParam row has the same Match Area ID. Retail: 1000-9900, up to 14 pools per area."
+      "Description": "Matchmaking area of the pool.\n\nA sign is sent with its area and the set of that area's pools that are activated and switched on; a player at a pool of the same area finds it only if that pool is in the set. Only the first 64 pools of an area (in row order) can be in the set.\n\nAn area is in the list of areas a sign is sent to only if it's above 0, one of its pools is activated and switched on, and a PlayRegionParam row has the same Match Area ID."
     },
     {
       "Field": "pad1",
@@ -32,12 +32,12 @@
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Icon of the pool on the summoning pool map while it's switched on. Retail: 89."
+      "Description": "Icon of the pool on the summoning pool map while it's switched on."
     },
     {
       "Field": "forbiddenIconId",
       "Name": "Switched-Off Icon ID",
-      "Description": "Icon of the pool on the summoning pool map while the player has switched it off (flag row ID + 10000 on). Retail: 90."
+      "Description": "Icon of the pool on the summoning pool map while the player has switched it off (flag row ID + 10000 on)."
     },
     {
       "Field": "dispMask00",
@@ -62,12 +62,12 @@
     {
       "Field": "dispMinZoomStep",
       "Name": "Display Min Zoom Step",
-      "Description": "The pin is drawn only when the map zoom step is at least this (0 is fully zoomed out, +1 per zoom level). 0: always drawn. Retail: 0 on every row."
+      "Description": "The pin is drawn only when the map zoom step is at least this (0 is fully zoomed out, +1 per zoom level). 0: always drawn."
     },
     {
       "Field": "selectMinZoomStep",
       "Name": "Selection Min Zoom Step",
-      "Description": "The pin can be selected only when the map zoom step is at least this (0 is fully zoomed out, +1 per zoom level). 0: always. Retail: 0 on every row."
+      "Description": "The pin can be selected only when the map zoom step is at least this (0 is fully zoomed out, +1 per zoom level). 0: always."
     },
     {
       "Field": "areaNo",

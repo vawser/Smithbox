@@ -12,7 +12,7 @@
     {
       "Field": "captionId",
       "Name": "Caption Text ID",
-      "Description": "Menu text of the choice. 0: no text (retail: most icon grid choices)."
+      "Description": "Menu text of the choice. 0: no text."
     },
     {
       "Field": "iconId",

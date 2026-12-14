@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Development flag for network-test builds. Not read by the retail game."
+      "Description": "Development flag for network-test builds. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,12 +22,12 @@
     {
       "Field": "refId",
       "Name": "Reference ID",
-      "Description": "First passive SpEffect of the talisman, applied while it is equipped. Only used when Reference Type is 2 (SpEffect); with any other type this field gives nothing. Retail: every talisman uses type 2."
+      "Description": "First passive SpEffect of the talisman, applied while it is equipped. Only used when Reference Type is SpEffect; with any other type this field gives nothing."
     },
     {
       "Field": "sfxVariationId",
       "Name": "SFX Variation ID",
-      "Description": "Appears unused by the game. Retail: always -1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "weight",
@@ -37,7 +37,7 @@
     {
       "Field": "behaviorId",
       "Name": "Behavior ID",
-      "Description": "Appears unused by the game. Retail: always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "basicPrice",
@@ -62,7 +62,7 @@
     {
       "Field": "equipModelId",
       "Name": "Equip Model ID",
-      "Description": "Appears unused by the game: talismans have no model. Retail: always 0."
+      "Description": "Appears unused by the game: talismans have no model."
     },
     {
       "Field": "iconId",
@@ -87,27 +87,27 @@
     {
       "Field": "equipModelCategory",
       "Name": "Equip Model Category",
-      "Description": "Appears unused by the game: talismans have no model. Retail: always 0."
+      "Description": "Appears unused by the game: talismans have no model."
     },
     {
       "Field": "equipModelGender",
       "Name": "Equip Model Gender",
-      "Description": "Appears unused by the game: talismans have no model. Retail: always 0."
+      "Description": "Appears unused by the game: talismans have no model."
     },
     {
       "Field": "accessoryCategory",
       "Name": "Accessory Category",
-      "Description": "Equipment category. Only 0 (Talisman) is mapped to the talisman equip slots when the game works out where the item can be equipped. Retail: always 0."
+      "Description": "Equipment category. Only Talisman is mapped to the talisman equip slots when the game works out where the item can be equipped."
     },
     {
       "Field": "refCategory",
       "Name": "Reference Type",
-      "Description": "What Reference ID points to. Only 2 (SpEffect) is used: Reference ID is then applied as a passive SpEffect. Retail: always 2."
+      "Description": "What Reference ID points to. Only SpEffect is used: Reference ID is then applied as a passive SpEffect."
     },
     {
       "Field": "spEffectCategory",
       "Name": "SpEffect Category",
-      "Description": "Appears unused by the game. Retail: always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "sortGroupId",
@@ -117,17 +117,17 @@
     {
       "Field": "vagrantItemLotId",
       "Name": "Vagrant Item Lot ID",
-      "Description": "Appears unused by the game. Retail: always -1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "vagrantBonusEneDropItemLotId",
       "Name": "Vagrant Bonus Enemy Drop Lot ID",
-      "Description": "Appears unused by the game. Retail: always -1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "vagrantItemEneDropItemLotId",
       "Name": "Vagrant Enemy Drop Lot ID",
-      "Description": "Appears unused by the game. Retail: always -1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isDeposit",
@@ -137,7 +137,7 @@
     {
       "Field": "isEquipOutBrake",
       "Name": "Is Destroyed on Unequip",
-      "Description": "Appears unused by the game. Retail: always off."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "disableMultiDropShare",
@@ -152,17 +152,17 @@
     {
       "Field": "isDrop",
       "Name": "Can Drop",
-      "Description": "The item can be dropped on the ground. Retail: off only on the Entwining Umbilical Cord and one unnamed row."
+      "Description": "The item can be dropped on the ground."
     },
     {
       "Field": "showLogCondType",
       "Name": "Show in Acquisition Log",
-      "Description": "The item appears in the item acquisition log when obtained. Retail: always on."
+      "Description": "The item appears in the item acquisition log when obtained."
     },
     {
       "Field": "showDialogCondType",
       "Name": "Acquisition Dialog Condition",
-      "Description": "Controls the pop-up shown when the item is obtained. Retail: always 2."
+      "Description": "Controls the pop-up shown when the item is obtained."
     },
     {
       "Field": "rarity",
@@ -177,17 +177,17 @@
     {
       "Field": "saleValue",
       "Name": "Shop Price",
-      "Description": "Default shop price: a shop lineup row whose own price is negative uses this value instead (still scaled and offset by that row's price multiplier and addition). -1 also makes one shop menu check reject the item. Retail: always 0."
+      "Description": "Default shop price: a shop lineup row whose own price is negative uses this value instead (still scaled and offset by that row's price multiplier and addition). -1 also makes one shop menu check reject the item."
     },
     {
       "Field": "accessoryGroup",
       "Name": "Accessory Group",
-      "Description": "Talismans with the same group can't be equipped together: the equip menu marks those that share a group with one already worn. -1: no group. Retail: the tiers of a talisman share one group (for example every Crimson Amber Medallion is 1000)."
+      "Description": "Talismans with the same group can't be equipped together: the equip menu marks those that share a group with one already worn. -1: no group."
     },
     {
       "Field": "isDisableGet",
       "Name": "Cannot Be Obtained",
-      "Description": "The item can't be obtained, and copies already held are removed by the inventory check. Retail: always 0."
+      "Description": "The item can't be obtained, and copies already held are removed by the inventory check."
     },
     {
       "Field": "pad3",
@@ -197,27 +197,27 @@
     {
       "Field": "compTrophySedId",
       "Name": "Completion Achievement ID",
-      "Description": "Appears unused by the game. Retail: 17 on the 8 legendary talismans (matching the Legendary Talismans achievement), -1 elsewhere."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "residentSpEffectId1",
       "Name": "Passive SpEffect ID [1]",
-      "Description": "SpEffect applied while the talisman is equipped, alongside Reference ID and the other passive SpEffects. Retail uses 0 for none."
+      "Description": "SpEffect applied while the talisman is equipped, alongside Reference ID and the other passive SpEffects. 0: none."
     },
     {
       "Field": "residentSpEffectId2",
       "Name": "Passive SpEffect ID [2]",
-      "Description": "Second additional SpEffect applied while the talisman is equipped. Retail uses 0 for none."
+      "Description": "Second additional SpEffect applied while the talisman is equipped. 0: none."
     },
     {
       "Field": "residentSpEffectId3",
       "Name": "Passive SpEffect ID [3]",
-      "Description": "Third additional SpEffect applied while the talisman is equipped. Retail uses 0 for none."
+      "Description": "Third additional SpEffect applied while the talisman is equipped. 0: none."
     },
     {
       "Field": "residentSpEffectId4",
       "Name": "Passive SpEffect ID [4]",
-      "Description": "Fourth additional SpEffect applied while the talisman is equipped. Retail uses 0 for none."
+      "Description": "Fourth additional SpEffect applied while the talisman is equipped. 0: none."
     },
     {
       "Field": "pad1",

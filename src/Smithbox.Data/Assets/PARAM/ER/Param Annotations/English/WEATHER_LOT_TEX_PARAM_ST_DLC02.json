@@ -2,7 +2,7 @@
   "Param": "WEATHER_LOT_TEX_PARAM_ST_DLC02",
   "Type": "WEATHER_LOT_TEX_PARAM_ST_DLC02",
   "Name": "WEATHER_LOT_TEX_PARAM_ST_DLC02",
-  "Description": "Weather lot per part of the Realm of Shadow (m61; the overworld uses WeatherLotTexParam). The game reads the map info texture of the 1024 m tile the player is on (256 × 256 pixels, 4 m per pixel, north up): the blue channel of the pixel under the player is the row ID (0–255). Each row either sets one lot for the whole area, or splits it into a low and a high part by the player's height (Separate by High and Low Altitudes). No row for that value: no lot from this param. The game ignores this param unless its data version is 2 or higher (retail: 2).",
+  "Description": "Weather lot per part of the Realm of Shadow (m61; the overworld uses WeatherLotTexParam). The game reads the map info texture of the 1024 m tile the player is on (256 × 256 pixels, 4 m per pixel, north up): the blue channel of the pixel under the player is the row ID (0–255).\n\nEach row either sets one lot for the whole area, or splits it into a low and a high part by the player's height (Separate by High and Low Altitudes). No row for that value: no lot from this param.\n\nThe game ignores this param unless its data version is 2 or higher.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -42,7 +42,7 @@
     {
       "Field": "weatherLogId",
       "Name": "Weather Lot ID",
-      "Description": "WeatherLotParam row used in this area. It applies only when no MSB weather-lot region contains the player and the player's map has no WeatherLotParam row of its own. IDs above 99,999,999 ending in 0 pick among rows ID to ID+9 as WeatherLotParam describes. -1 or a missing WeatherLotParam row: not used. Used only while Separate by High and Low Altitudes is off."
+      "Description": "WeatherLotParam row used in this area. -1 or a missing WeatherLotParam row: not used. Used only while Separate by High and Low Altitudes is off.\n\nIt applies only when no MSB weather-lot region contains the player and the player's map has no WeatherLotParam row of its own. IDs above 99,999,999 ending in 0 pick among rows ID to ID+9 as WeatherLotParam describes."
     },
     {
       "Field": "isUseHeightInfo",
@@ -57,7 +57,7 @@
     {
       "Field": "borderHeight",
       "Name": "High / Low Altitude Boundary Height",
-      "Description": "Height in whole metres that splits the area when Separate by High and Low Altitudes is on. The player's height is their vertical position in the Realm of Shadow map's own coordinates: above this value the High Altitude lot applies, at or below it the Low Altitude lot. Can be negative (retail -200 to 600 on split rows)."
+      "Description": "Height in whole metres that splits the area when Separate by High and Low Altitudes is on. Can be negative.\n\nThe player's height is their vertical position in the Realm of Shadow map's own coordinates: above this value the High Altitude lot applies, at or below it the Low Altitude lot."
     },
     {
       "Field": "pad3",

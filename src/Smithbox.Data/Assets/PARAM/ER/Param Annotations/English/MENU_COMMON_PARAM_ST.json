@@ -7,47 +7,47 @@
     {
       "Field": "soloPlayDeath_ToFadeOutTime",
       "Name": "YOU DIED - Fade Out Delay (Host)",
-      "Description": "Seconds after YOU DIED appears before the screen fades out when you die as the host or in solo play. Retail: 3.8."
+      "Description": "Seconds after YOU DIED appears before the screen fades out when you die as the host or in solo play."
     },
     {
       "Field": "partyGhostDeath_ToFadeOutTime",
       "Name": "YOU DIED - Fade Out Delay (Phantom)",
-      "Description": "Seconds after the death message appears before the screen fades out when you die as a summoned or invading phantom. One of the death sequences waits twice this value plus 1.5 seconds instead. Retail: 3.3."
+      "Description": "Seconds after the death message appears before the screen fades out when you die as a summoned or invading phantom. One of the death sequences waits twice this value plus 1.5 seconds instead."
     },
     {
       "Field": "playerMaxHpLimit",
       "Name": "HP Bar - Full-Length Max HP",
-      "Description": "Max HP at which the HP bar reaches its full length. A lower max HP gives a proportionally shorter bar; higher values are capped at full length. Retail: 3565."
+      "Description": "Max HP at which the HP bar reaches its full length. A lower max HP gives a proportionally shorter bar; higher values are capped at full length."
     },
     {
       "Field": "playerMaxMpLimit",
       "Name": "FP Bar - Full-Length Max FP",
-      "Description": "Max FP at which the FP bar reaches its full length. A lower max FP gives a proportionally shorter bar; higher values are capped at full length. Retail: 825."
+      "Description": "Max FP at which the FP bar reaches its full length. A lower max FP gives a proportionally shorter bar; higher values are capped at full length."
     },
     {
       "Field": "playerMaxSpLimit",
       "Name": "Stamina Bar - Full-Length Max Stamina",
-      "Description": "Max stamina at which the stamina bar reaches its full length. A lower max stamina gives a proportionally shorter bar; higher values are capped at full length. Retail: 480."
+      "Description": "Max stamina at which the stamina bar reaches its full length. A lower max stamina gives a proportionally shorter bar; higher values are capped at full length."
     },
     {
       "Field": "actionPanelChangeThreshold_Vel",
       "Name": "Action Panel - Max Switch Speed",
-      "Description": "Metres per second. The action panel can only be switched while the player moves at or below this speed. Retail: 0.5."
+      "Description": "Metres per second. The action panel can only be switched while the player moves at or below this speed."
     },
     {
       "Field": "actionPanelChangeThreshold_PassTime",
       "Name": "Action Panel - Speed Averaging Time",
-      "Description": "Seconds over which the player's speed is averaged for Action Panel - Max Switch Speed. 0 uses the current speed. Retail: 0."
+      "Description": "Seconds over which the player's speed is averaged for Action Panel - Max Switch Speed. 0 uses the current speed."
     },
     {
       "Field": "kgIconVspace",
       "Name": "Key Guide Icon - Vertical Offset",
-      "Description": "Vertical offset in pixels of button icons inside on-screen text (key guides). Positive moves the icon up, negative down. Retail: -16."
+      "Description": "Vertical offset in pixels of button icons inside on-screen text (key guides). Positive moves the icon up, negative down."
     },
     {
       "Field": "worldMapCursorSelectRadius",
       "Name": "World Map - Cursor Select Radius",
-      "Description": "Pixels. A map icon within this radius of the cursor is selected. Retail: 60."
+      "Description": "Pixels. A map icon within this radius of the cursor is selected."
     },
     {
       "Field": "reserved8",
@@ -57,92 +57,92 @@
     {
       "Field": "decalPosOffsetX",
       "Name": "Decal Position Offset X",
-      "Description": "Appears unused by the game. Retail: -8."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "decalPosOffsetY",
       "Name": "Decal Position Offset Y",
-      "Description": "Appears unused by the game. Retail: 40."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "targetStateSearchDurationTime",
       "Name": "Target State Icon - Search Duration",
-      "Description": "Appears unused by the game. Retail: 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "targetStateBattleDurationTime",
       "Name": "Target State Icon - Battle Duration",
-      "Description": "Appears unused by the game. Retail: 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "worldMapCursorSpeed",
       "Name": "World Map - Cursor Speed",
-      "Description": "Cursor speed in pixels per second at full stick tilt, scaled by the stick input and the current zoom level. Retail: 420."
+      "Description": "Cursor speed in pixels per second at full stick tilt, scaled by the stick input and the current zoom level."
     },
     {
       "Field": "worldMapCursorFirstDistance",
       "Name": "World Map - Cursor First Step Distance",
-      "Description": "Appears unused by the game. Retail: 35."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "worldMapCursorFirstDelay",
       "Name": "World Map - Cursor First Step Delay",
-      "Description": "Appears unused by the game. Retail: 0.09."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "worldMapCursorWaitTime",
       "Name": "World Map - Cursor Wait Time",
-      "Description": "Appears unused by the game. Retail: 0.09."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "worldMapCursorSnapRadius",
       "Name": "World Map - Cursor Snap Radius",
-      "Description": "Pixels. The cursor snaps to a map icon that comes within this radius. Retail: 30."
+      "Description": "Pixels. The cursor snaps to a map icon that comes within this radius."
     },
     {
       "Field": "worldMapCursorSnapTime",
       "Name": "World Map - Cursor Snap Time",
-      "Description": "Seconds the cursor takes to move onto the icon it snaps to. Retail: 0.09."
+      "Description": "Seconds the cursor takes to move onto the icon it snaps to."
     },
     {
       "Field": "itemGetLogAliveTime",
       "Name": "Item Pickup Log - Display Time",
-      "Description": "Appears unused by the game. Retail: 6."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "playerMaxSaLimit",
       "Name": "Poise Bar - Full-Length Max Poise",
-      "Description": "Appears unused by the game (there is no player poise bar). Retail: 380."
+      "Description": "Appears unused by the game (there is no player poise bar)."
     },
     {
       "Field": "worldMap_IsChangeableLayerEventFlagId",
       "Name": "World Map - Underground Layer Event Flag",
-      "Description": "Event flag that must be ON for the underground map to be available on the world map. -1 uses flag 0. Retail: 82001."
+      "Description": "Event flag that must be ON for the underground map to be available on the world map. -1 uses flag 0."
     },
     {
       "Field": "worldMap_TravelMargin",
       "Name": "World Map - Travelled Area Margin",
-      "Description": "Metres. Each map layer keeps a travelled rectangle that grows to include the player's position plus this margin in all four directions; it sets how far the world map can be scrolled. Retail: 256."
+      "Description": "Metres. Each map layer keeps a travelled rectangle that grows to include the player's position plus this margin in all four directions; it sets how far the world map can be scrolled."
     },
     {
       "Field": "systemAnnounceScrollBufferTime",
       "Name": "System Announcement - Scroll Pause Time",
-      "Description": "Seconds a long system announcement waits before and after each scroll pass. Retail: 3."
+      "Description": "Seconds a long system announcement waits before and after each scroll pass."
     },
     {
       "Field": "systemAnnounceScrollSpeed",
       "Name": "System Announcement - Scroll Speed",
-      "Description": "Scroll speed of long system announcements in pixels per second (1920 × 1080 menu space). Retail: 150."
+      "Description": "Scroll speed of long system announcements in pixels per second (1920 × 1080 menu space)."
     },
     {
       "Field": "systemAnnounceNoScrollWaitTime",
       "Name": "System Announcement - Short Text Display Time",
-      "Description": "Seconds a short system announcement that doesn't need scrolling stays on screen. Retail: 15."
+      "Description": "Seconds a short system announcement that doesn't need scrolling stays on screen."
     },
     {
       "Field": "systemAnnounceScrollCount",
       "Name": "System Announcement - Scroll Repeat Count",
-      "Description": "Number of times a long system announcement scrolls before it fades out. Retail: 3."
+      "Description": "Number of times a long system announcement scrolls before it fades out."
     },
     {
       "Field": "reserved17",
@@ -152,152 +152,152 @@
     {
       "Field": "compassMemoDispDistance",
       "Name": "Compass - Map Marker Display Distance",
-      "Description": "Metres. Map markers placed by the player appear on the compass only within this distance. Retail: 50."
+      "Description": "Metres. Map markers placed by the player appear on the compass only within this distance."
     },
     {
       "Field": "compassBonfireDispDistance",
       "Name": "Compass - Site of Grace Display Distance",
-      "Description": "Appears unused by the game. Retail: 50."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "markerGoalThreshold",
       "Name": "Destination Marker - Reached Distance",
-      "Description": "Metres (horizontal). A destination marker counts as reached when the player comes within this distance of it. Retail: 2."
+      "Description": "Metres (horizontal). A destination marker counts as reached when the player comes within this distance of it."
     },
     {
       "Field": "svSliderStep",
       "Name": "Colour Picker - Saturation/Brightness Slider Speed",
-      "Description": "Percent per second the saturation and brightness sliders of the colour picker move at full stick tilt (scaled by stick input). Retail: 100."
+      "Description": "Percent per second the saturation and brightness sliders of the colour picker move at full stick tilt (scaled by stick input)."
     },
     {
       "Field": "preOpeningMovie_WaitSec",
       "Name": "Opening Movie - Wait Time",
-      "Description": "Seconds to wait before the opening movie plays. Retail: 3.5."
+      "Description": "Seconds to wait before the opening movie plays."
     },
     {
       "Field": "kgIconScale",
       "Name": "Key Guide Icon - Scale",
-      "Description": "Percent of the texture size at which button icons inside on-screen text (key guides) are drawn. 100 is the texture size. Retail: 50."
+      "Description": "Percent of the texture size at which button icons inside on-screen text (key guides) are drawn. 100 is the texture size."
     },
     {
       "Field": "kgIconScale_forTable",
       "Name": "Key Guide Icon - Scale (Controls List)",
-      "Description": "Percent of the texture size at which button icons are drawn in the controls list. 100 is the texture size. Retail: 34."
+      "Description": "Percent of the texture size at which button icons are drawn in the controls list. 100 is the texture size."
     },
     {
       "Field": "kgIconVspace_forTable",
       "Name": "Key Guide Icon - Vertical Offset (Controls List)",
-      "Description": "Vertical offset in pixels of button icons in the controls list. Positive moves the icon up, negative down. Retail: -16."
+      "Description": "Vertical offset in pixels of button icons in the controls list. Positive moves the icon up, negative down."
     },
     {
       "Field": "kgIconScale_forConfig",
       "Name": "Key Guide Icon - Scale (Key Config)",
-      "Description": "Percent of the texture size at which button icons are drawn in the key config menu. 100 is the texture size. Retail: 47."
+      "Description": "Percent of the texture size at which button icons are drawn in the key config menu. 100 is the texture size."
     },
     {
       "Field": "kgIconVspace_forConfig",
       "Name": "Key Guide Icon - Vertical Offset (Key Config)",
-      "Description": "Vertical offset in pixels of button icons in the key config menu. Positive moves the icon up, negative down. Retail: -16."
+      "Description": "Vertical offset in pixels of button icons in the key config menu. Positive moves the icon up, negative down."
     },
     {
       "Field": "worldMap_SearchRadius",
       "Name": "World Map - Reveal Radius",
-      "Description": "Metres. Radius around the player that is marked as visited on the world map. Retail: 320."
+      "Description": "Metres. Radius around the player that is marked as visited on the world map."
     },
     {
       "Field": "tutorialDisplayTime",
       "Name": "Tutorial Popup - Display Time",
-      "Description": "Appears unused by the game. Retail: 3."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "compassFriendHostInnerDistance",
       "Name": "Compass - Friendly Host Hide Distance",
-      "Description": "Metres (horizontal). A friendly host is not shown on the compass while closer than this. 0 always shows them. Retail: 0."
+      "Description": "Metres (horizontal). A friendly host is not shown on the compass while closer than this. 0 always shows them."
     },
     {
       "Field": "compassEnemyHostInnerDistance",
       "Name": "Compass - Hostile Host Hide Distance",
-      "Description": "Metres (horizontal). A hostile host (for an invader) is not shown on the compass while closer than this. 0 always shows them. Retail: 30."
+      "Description": "Metres (horizontal). A hostile host (for an invader) is not shown on the compass while closer than this. 0 always shows them."
     },
     {
       "Field": "compassFriendGuestInnerDistance",
       "Name": "Compass - Friendly Guest Hide Distance",
-      "Description": "Metres (horizontal). A friendly guest phantom is not shown on the compass while closer than this. 0 always shows them. Retail: 0."
+      "Description": "Metres (horizontal). A friendly guest phantom is not shown on the compass while closer than this. 0 always shows them."
     },
     {
       "Field": "cutsceneKeyGuideAliveTime",
       "Name": "Cutscene Skip Prompt - Display Time",
-      "Description": "Seconds the skip prompt stays on screen after a button is pressed during a cutscene. The skip is only accepted while the prompt is shown. Retail: 5."
+      "Description": "Seconds the skip prompt stays on screen after a button is pressed during a cutscene. The skip is only accepted while the prompt is shown."
     },
     {
       "Field": "autoHideHpThresholdRatio",
       "Name": "Auto HUD - Show HP Bar Below %",
-      "Description": "With the HUD set to Auto, the HP bar stays visible while HP is at or below this percent of max HP. Combined with the value threshold by OR. -1 disables. Retail: 99."
+      "Description": "With the HUD set to Auto, the HP bar stays visible while HP is at or below this percent of max HP. Combined with the value threshold by OR. -1 disables."
     },
     {
       "Field": "autoHideHpThresholdValue",
       "Name": "Auto HUD - Show HP Bar Below Value",
-      "Description": "With the HUD set to Auto, the HP bar stays visible while current HP is at or below this value. Combined with the percent threshold by OR. -1 disables. Retail: -1."
+      "Description": "With the HUD set to Auto, the HP bar stays visible while current HP is at or below this value. Combined with the percent threshold by OR. -1 disables."
     },
     {
       "Field": "autoHideMpThresholdRatio",
       "Name": "Auto HUD - Show FP Bar Below %",
-      "Description": "With the HUD set to Auto, the FP bar stays visible while FP is at or below this percent of max FP. Combined with the value threshold by OR. -1 disables. Retail: 70."
+      "Description": "With the HUD set to Auto, the FP bar stays visible while FP is at or below this percent of max FP. Combined with the value threshold by OR. -1 disables."
     },
     {
       "Field": "autoHideMpThresholdValue",
       "Name": "Auto HUD - Show FP Bar Below Value",
-      "Description": "With the HUD set to Auto, the FP bar stays visible while current FP is at or below this value. Combined with the percent threshold by OR. -1 disables. Retail: -1."
+      "Description": "With the HUD set to Auto, the FP bar stays visible while current FP is at or below this value. Combined with the percent threshold by OR. -1 disables."
     },
     {
       "Field": "autoHideSpThresholdRatio",
       "Name": "Auto HUD - Show Stamina Bar Below %",
-      "Description": "With the HUD set to Auto, the stamina bar stays visible while stamina is at or below this percent of max stamina. Combined with the value threshold by OR. -1 disables. Retail: -1."
+      "Description": "With the HUD set to Auto, the stamina bar stays visible while stamina is at or below this percent of max stamina. Combined with the value threshold by OR. -1 disables."
     },
     {
       "Field": "autoHideSpThresholdValue",
       "Name": "Auto HUD - Show Stamina Bar Below Value",
-      "Description": "With the HUD set to Auto, the stamina bar stays visible while current stamina is at or below this value. Combined with the percent threshold by OR. -1 disables. Retail: 28."
+      "Description": "With the HUD set to Auto, the stamina bar stays visible while current stamina is at or below this value. Combined with the percent threshold by OR. -1 disables."
     },
     {
       "Field": "worldMapZoomAnimationTime",
       "Name": "World Map - Zoom Animation Time",
-      "Description": "Seconds the world map zoom animation takes. Retail: 0.5."
+      "Description": "Seconds the world map zoom animation takes."
     },
     {
       "Field": "worldMapIconScaleMin",
       "Name": "World Map - Minimum Icon Scale",
-      "Description": "Scale of world map icons when fully zoomed out (0–1). Icons grow towards 1 as you zoom in, following the square root of the zoom progress. Retail: 0.4."
+      "Description": "Scale of world map icons when fully zoomed out (0–1). Icons grow towards 1 as you zoom in, following the square root of the zoom progress."
     },
     {
       "Field": "worldMap_TravelMargin_Point",
       "Name": "World Map - Map Point Travelled Margin",
-      "Description": "Metres. Margin added in all four directions when a map point (WorldMapPointParam) adds its position to the travelled rectangle, if the unlock doesn't give its own margin. Retail: 64."
+      "Description": "Metres. Margin added in all four directions when a map point (WorldMapPointParam) adds its position to the travelled rectangle, if the unlock doesn't give its own margin."
     },
     {
       "Field": "enemyTagSafeLeft",
       "Name": "Enemy HP Bar - Screen Left Limit",
-      "Description": "Pixels (1920 × 1080 menu space). The centre of an enemy's floating HP bar is kept at or right of this X position. Retail: 130."
+      "Description": "Pixels (1920 × 1080 menu space). The centre of an enemy's floating HP bar is kept at or right of this X position."
     },
     {
       "Field": "enemyTagSafeRight",
       "Name": "Enemy HP Bar - Screen Right Limit",
-      "Description": "Pixels (1920 × 1080 menu space). The centre of an enemy's floating HP bar is kept at or left of this X position. Retail: 1790."
+      "Description": "Pixels (1920 × 1080 menu space). The centre of an enemy's floating HP bar is kept at or left of this X position."
     },
     {
       "Field": "enemyTagSafeTop",
       "Name": "Enemy HP Bar - Screen Top Limit",
-      "Description": "Pixels (1920 × 1080 menu space). The centre of an enemy's floating HP bar is kept at or below this Y position. Retail: 175."
+      "Description": "Pixels (1920 × 1080 menu space). The centre of an enemy's floating HP bar is kept at or below this Y position."
     },
     {
       "Field": "enemyTagSafeBottom",
       "Name": "Enemy HP Bar - Screen Bottom Limit",
-      "Description": "Pixels (1920 × 1080 menu space). The centre of an enemy's floating HP bar is kept at or above this Y position. Retail: 990."
+      "Description": "Pixels (1920 × 1080 menu space). The centre of an enemy's floating HP bar is kept at or above this Y position."
     },
     {
       "Field": "pcHorseHpRecoverDispThreshold",
       "Name": "Torrent HP Bar - Heal Display Threshold",
-      "Description": "Torrent's HP bar is shown when a single heal restores more than this much HP. Retail: 5."
+      "Description": "Torrent's HP bar is shown when a single heal restores more than this much HP."
     },
     {
       "Field": "reserved",
@@ -312,27 +312,27 @@
     {
       "Field": "worldMap_DlcLayerEventFlagId",
       "Name": "World Map - DLC Map Event Flag",
-      "Description": "Event flag that must be ON for the Realm of Shadow map to be available on the world map. -1 uses flag 0. Retail: 82002."
+      "Description": "Event flag that must be ON for the Realm of Shadow map to be available on the world map. -1 uses flag 0."
     },
     {
       "Field": "mouseScrollArea_Left",
       "Name": "Map Mouse Scroll - Left Edge Area",
-      "Description": "Pixels from the left screen edge where the mouse cursor scrolls the map left. Retail: 150."
+      "Description": "Pixels from the left screen edge where the mouse cursor scrolls the map left."
     },
     {
       "Field": "mouseScrollArea_Right",
       "Name": "Map Mouse Scroll - Right Edge Area",
-      "Description": "Pixels from the right screen edge where the mouse cursor scrolls the map right. Retail: 150."
+      "Description": "Pixels from the right screen edge where the mouse cursor scrolls the map right."
     },
     {
       "Field": "mouseScrollArea_Top",
       "Name": "Map Mouse Scroll - Top Edge Area",
-      "Description": "Pixels from the top screen edge where the mouse cursor scrolls the map up. Retail: 150."
+      "Description": "Pixels from the top screen edge where the mouse cursor scrolls the map up."
     },
     {
       "Field": "mouseScrollArea_Bottom",
       "Name": "Map Mouse Scroll - Bottom Edge Area",
-      "Description": "Pixels from the bottom screen edge where the mouse cursor scrolls the map down. Retail: 150."
+      "Description": "Pixels from the bottom screen edge where the mouse cursor scrolls the map down."
     },
     {
       "Field": "reserved33",

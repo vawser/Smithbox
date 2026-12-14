@@ -2,7 +2,7 @@
   "Param": "NPC_AI_BEHAVIOR_PROBABILITY_PARAM_ST",
   "Type": "NPC_AI_BEHAVIOR_PROBABILITY_PARAM_ST",
   "Name": "NPC_AI_BEHAVIOR_PROBABILITY_PARAM_ST",
-  "Description": "Action weights for the generic human NPC AI (battle script 029999). Each time it plans, the script clears the NPC's rows and adds the rows whose condition holds: weapon type and distance band, target guarding or asleep, equip load, HP, spells and items available, timers, SpEffects. Each field's values in the added rows are summed. Fields form groups (the group number is the field's value in row 0) and are named by a behaviour ID (row 1). A field's chance is its sum divided by the sum of the positive sums in its group, × 100. A sum of 0 or less never happens; −9999 rules a behaviour out whatever else is added. Fields with 1 in row 2 return their raw sum instead (the Misc chances, already in %). Rows 0–2 are these system rows and are never added as weights. Group 1 is the main action choice; groups 2–10 are reactions to an event, rolled 1–100 against the cumulative chances, and the No Interrupt field's share means no reaction.",
+  "Description": "Action weights for the generic human NPC AI (battle script 029999).\n\nEach time it plans, the script clears the NPC's rows and adds the rows whose condition holds: weapon type and distance band, target guarding or asleep, equip load, HP, spells and items available, timers, SpEffects. Each field's values in the added rows are summed.\n\nFields form groups (the group number is the field's value in row 0) and are named by a behaviour ID (row 1). A field's chance is its sum divided by the sum of the positive sums in its group, × 100. A sum of 0 or less never happens; −9999 rules a behaviour out whatever else is added. Fields with 1 in row 2 return their raw sum instead (the Misc chances, already in %). Rows 0–2 are these system rows and are never added as weights.\n\nGroup 1 is the main action choice; groups 2–10 are reactions to an event, rolled 1–100 against the cumulative chances, and the No Interrupt field's share means no reaction.",
   "Fields": [
     {
       "Field": "param000",
@@ -152,17 +152,17 @@
     {
       "Field": "param029",
       "Name": "Right-hand - Type 50 Spell",
-      "Description": "Main action: cast a right-hand spell whose AI usage judgment ID starts with 50 (no retail spell has one). Weight within group 1. Afterwards, a 30-second timer adds row 9504."
+      "Description": "Main action: cast a right-hand spell whose AI usage judgment ID starts with 50 (no spell in the base game has one). Weight within group 1. Afterwards, a 30-second timer adds row 9504."
     },
     {
       "Field": "param030",
       "Name": "Right-hand - R1 Attack (Shield)",
-      "Description": "Main action weight within group 1 for a right-hand shield R1 attack. The retail script's action for it is empty, so choosing it does nothing."
+      "Description": "Main action weight within group 1 for a right-hand shield R1 attack. The script's action for it is empty, so choosing it does nothing."
     },
     {
       "Field": "param031",
       "Name": "Right-hand - R2 Attack (Shield)",
-      "Description": "Main action weight within group 1 for a right-hand shield R2 attack. The retail script's action for it is empty, so choosing it does nothing."
+      "Description": "Main action weight within group 1 for a right-hand shield R2 attack. The script's action for it is empty, so choosing it does nothing."
     },
     {
       "Field": "param032",
@@ -352,7 +352,7 @@
     {
       "Field": "param069",
       "Name": "Left-hand - Type 50 Spell",
-      "Description": "Main action: cast a left-hand spell whose AI usage judgment ID starts with 50 (no retail spell has one). Weight within group 1. Afterwards, a 30-second timer adds row 9504."
+      "Description": "Main action: cast a left-hand spell whose AI usage judgment ID starts with 50 (no spell in the base game has one). Weight within group 1. Afterwards, a 30-second timer adds row 9504."
     },
     {
       "Field": "param070",
@@ -487,7 +487,7 @@
     {
       "Field": "param096",
       "Name": "Flask Interrupt - Throwable Item",
-      "Description": "Chance to throw an item when the target uses an item. Share of the Flask Interrupt group. The retail script calls the throw without its arguments, so this likely does nothing."
+      "Description": "Chance to throw an item when the target uses an item. Share of the Flask Interrupt group. The script calls the throw without its arguments, so this likely does nothing."
     },
     {
       "Field": "param097",
@@ -637,7 +637,7 @@
     {
       "Field": "param126",
       "Name": "Bullet Interrupt - Approach (Guarding) 2",
-      "Description": "Chance to run at the target while guarding when a projectile is fired at the NPC; the retail script does exactly the same as Approach (Guarding). Share of the Bullet Interrupt group."
+      "Description": "Chance to run at the target while guarding when a projectile is fired at the NPC; the script does exactly the same as Approach (Guarding). Share of the Bullet Interrupt group."
     },
     {
       "Field": "param127",

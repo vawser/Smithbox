@@ -7,197 +7,197 @@
     {
       "Field": "stayId",
       "Name": "Stay ID",
-      "Description": "Appears unused by the game. Retail sets an idle animation ID here (0 in most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "walkF",
       "Name": "Walk - Forward",
-      "Description": "Appears unused by the game. Retail sets an animation ID here (200 in most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "walkB",
       "Name": "Walk - Backward",
-      "Description": "Appears unused by the game. Retail sets an animation ID here (201 in most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "walkL",
       "Name": "Walk - Left",
-      "Description": "Appears unused by the game. Retail sets an animation ID here (202 in most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "walkR",
       "Name": "Walk - Right",
-      "Description": "Appears unused by the game. Retail sets an animation ID here (203 in most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "dashF",
       "Name": "Dash - Forward",
-      "Description": "Appears unused by the game. Retail sets an animation ID here in most rows (500 in many), -1 in the rest."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "dashB",
       "Name": "Dash - Backward",
-      "Description": "Appears unused by the game. Retail sets an animation ID here in most rows (501 in many), -1 in the rest."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "dashL",
       "Name": "Dash - Left",
-      "Description": "Appears unused by the game. Retail sets an animation ID here in most rows (502 in many), -1 in the rest."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "dashR",
       "Name": "Dash - Right",
-      "Description": "Appears unused by the game. Retail sets an animation ID here in most rows (503 in many), -1 in the rest."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "superDash",
       "Name": "Sprint Dash",
-      "Description": "Appears unused by the game. Retail sets an animation ID here in about half the rows (e.g. 420, 550), -1 in the rest."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "escapeF",
       "Name": "Evasion - Forward",
-      "Description": "Appears unused by the game. Retail sets an animation ID here in rows 1–76 (700–735), -1 in most other rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "escapeB",
       "Name": "Evasion - Backward",
-      "Description": "Appears unused by the game. Retail sets an animation ID here in rows 1–76 (701–736), -1 in most other rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "escapeL",
       "Name": "Evasion - Left",
-      "Description": "Appears unused by the game. Retail sets an animation ID here in rows 1–76 (702–737), -1 in most other rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "escapeR",
       "Name": "Evasion - Right",
-      "Description": "Appears unused by the game. Retail sets an animation ID here in rows 1–76 (703–738), -1 in most other rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "turnL",
       "Name": "Turn - Left 90",
-      "Description": "Appears unused by the game. Retail sets an animation ID here (602 in most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "trunR",
       "Name": "Turn - Right 90",
-      "Description": "Appears unused by the game. Retail sets an animation ID here (603 in most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "largeTurnL",
       "Name": "Turn - Left 180",
-      "Description": "Appears unused by the game. Retail sets an animation ID here (604 in most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "largeTurnR",
       "Name": "Turn - Right 180",
-      "Description": "Appears unused by the game. Retail sets an animation ID here (605 in most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "stepMove",
       "Name": "Step Move",
-      "Description": "Appears unused by the game. Retail sets an animation ID here in rows 1–76 (680–697), -1 in the rest."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyStay",
       "Name": "Fly Stay",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyWalkF",
       "Name": "Fly Walk - Forward",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyWalkFL",
       "Name": "Fly Walk - Forward Left",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyWalkFR",
       "Name": "Fly Walk - Forward Right",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyWalkFL2",
       "Name": "Fly Walk - Forward Left 2",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyWalkFR2",
       "Name": "Fly Walk - Forward Right 2",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyDashF",
       "Name": "Fly Dash - Forward",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyDashFL",
       "Name": "Fly Dash - Forward Left",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyDashFR",
       "Name": "Fly Dash - Forward Right",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyDashFL2",
       "Name": "Fly Dash - Forward Left 2",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flyDashFR2",
       "Name": "Fly Dash - Forward Right 2",
-      "Description": "Appears unused by the game. Retail sets it in a few rows only (-1 in most)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "dashEscapeF",
       "Name": "Dash Evasion - Forward",
-      "Description": "Appears unused by the game. Retail sets 900 in 20 rows, -1 in the rest."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "dashEscapeB",
       "Name": "Dash Evasion - Backward",
-      "Description": "Appears unused by the game. Retail leaves it at -1 (999999 in row 0 only)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "dashEscapeL",
       "Name": "Dash Evasion - Left",
-      "Description": "Appears unused by the game. Retail leaves it at -1 (999999 in row 0 only)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "dashEscapeR",
       "Name": "Dash Evasion - Right",
-      "Description": "Appears unused by the game. Retail leaves it at -1 (999999 in row 0 only)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "analogMoveParamId",
       "Name": "Analog Move Param ID",
-      "Description": "Appears unused by the game. Retail leaves it at -1 (999999 in row 0 only)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "turnNoAnimAngle",
       "Name": "No Anim Turn Angle",
-      "Description": "Appears unused by the game. Retail leaves it at 0 (180 in row 0 only)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "turn45Angle",
       "Name": "45 Turn Angle",
-      "Description": "Appears unused by the game. Retail leaves it at 0 (180 in row 0 only)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "turn90Angle",
       "Name": "90 Turn Angle",
-      "Description": "Appears unused by the game. Retail leaves it at 0 (180 in row 0 only)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "turnWaitNoAnimAngle",
       "Name": "Wait No Anim Turn Angle",
-      "Description": "Appears unused by the game. Retail leaves it at 0 (180 in row 0 only)."
+      "Description": "Appears unused by the game."
     }
   ]
 }

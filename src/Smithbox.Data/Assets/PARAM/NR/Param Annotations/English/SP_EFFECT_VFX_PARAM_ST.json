@@ -67,7 +67,7 @@
     {
       "Field": "effectType",
       "Name": "Effect Type",
-      "Description": "What the VFX applies to. 0: the character (SFX, sounds, decals). 1: right-hand weapon enchant. 2: left-hand weapon enchant. Weapon enchants work on player characters only, use the enchant dummy polys, and are hidden during Mimic's Veil. The other fields (camouflage, transformation, material, wetness) apply for every type."
+      "Description": "What the VFX applies to.\n\nWeapon enchants work on player characters only, use the enchant dummy polys, and are hidden during Mimic's Veil. The other fields (camouflage, transformation, material, wetness) apply for every type."
     },
     {
       "Field": "soulParamIdForWepEnchant",
@@ -77,7 +77,7 @@
     {
       "Field": "playCategory",
       "Name": "Play Category",
-      "Description": "Exclusive group for VFX that should not stack. 0: always plays. 1–8: of all active VFX in the same category, only the one with the lowest Play Priority plays (up to 4 with the same priority)."
+      "Description": "Exclusive group for VFX that should not stack. Category 0 always plays. For the other categories, of all active VFX in the same category only the one with the lowest Play Priority plays (up to 4 with the same priority)."
     },
     {
       "Field": "playPriority",
@@ -277,12 +277,12 @@
     {
       "Field": "SfxIdOffsetType",
       "Name": "SFX ID Offset Type",
-      "Description": "Where the Start, Midst and End SFX IDs come from. 0: this row. 2: Mimic's Veil: the SFX of the current disguise from MapMimicryEstablishmentParam (nothing plays if there is none); the sounds still come from this row."
+      "Description": "Where the Start, Midst and End SFX IDs come from. Mimic Disguise SFX takes them from the current disguise in MapMimicryEstablishmentParam (nothing plays if there is none); the sounds still come from this row."
     },
     {
       "Field": "phantomParamOverwriteType",
       "Name": "Phantom Param Overwrite Type",
-      "Description": "Overrides the character's phantom look while the effect is active. 0: no change. 1: no phantom param. 2: uses the Phantom Param Overwrite ID. Re-evaluated every frame, so it ends with the effect."
+      "Description": "Overrides the character's phantom look while the effect is active. Re-evaluated every frame, so it ends with the effect."
     },
     {
       "Field": "camouflageMinAlpha",
@@ -327,7 +327,7 @@
     {
       "Field": "unknown_1",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "overlayMaterialParamId",

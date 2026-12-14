@@ -27,27 +27,27 @@
     {
       "Field": "main_IsHorizontal",
       "Name": "Main: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "main_IsFollowDmyPoly",
       "Name": "Main: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "main_IsEraseActionEnd",
       "Name": "Main: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "main_camouFlageShow",
       "Name": "Main: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "main_DoPlaySFXForTankLeg",
       "Name": "Main: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "main_pad",
@@ -82,27 +82,27 @@
     {
       "Field": "subFront_IsHorizontal",
       "Name": "Front: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "subFront_IsFollowDmyPoly",
       "Name": "Front: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "subFront_IsEraseActionEnd",
       "Name": "Front: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "subFront_camouFlageShow",
       "Name": "Front: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "subFront_DoPlaySFXForTankLeg",
       "Name": "Front: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "subFront_pad",
@@ -137,27 +137,27 @@
     {
       "Field": "subBack_IsHorizontal",
       "Name": "Back: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "subBack_IsFollowDmyPoly",
       "Name": "Back: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "subBack_IsEraseActionEnd",
       "Name": "Back: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "subBack_camouFlageShow",
       "Name": "Back: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "subBack_DoPlaySFXForTankLeg",
       "Name": "Back: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "subBack_pad",
@@ -192,27 +192,27 @@
     {
       "Field": "subLeft_IsHorizontal",
       "Name": "Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "subLeft_IsFollowDmyPoly",
       "Name": "Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "subLeft_IsEraseActionEnd",
       "Name": "Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "subLeft_camouFlageShow",
       "Name": "Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "subLeft_DoPlaySFXForTankLeg",
       "Name": "Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "subLeft_pad",
@@ -247,27 +247,27 @@
     {
       "Field": "subRight_IsHorizontal",
       "Name": "Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "subRight_IsFollowDmyPoly",
       "Name": "Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "subRight_IsEraseActionEnd",
       "Name": "Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "subRight_camouFlageShow",
       "Name": "Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "subRight_DoPlaySFXForTankLeg",
       "Name": "Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "subRight_pad",
@@ -302,27 +302,27 @@
     {
       "Field": "qbFront_IsHorizontal",
       "Name": "Quick Boost Front: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "qbFront_IsFollowDmyPoly",
       "Name": "Quick Boost Front: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "qbFront_IsEraseActionEnd",
       "Name": "Quick Boost Front: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "qbFront_camouFlageShow",
       "Name": "Quick Boost Front: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "qbFront_DoPlaySFXForTankLeg",
       "Name": "Quick Boost Front: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "qbFront_pad",
@@ -357,27 +357,27 @@
     {
       "Field": "qbBack_IsHorizontal",
       "Name": "Quick Boost Back: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "qbBack_IsFollowDmyPoly",
       "Name": "Quick Boost Back: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "qbBack_IsEraseActionEnd",
       "Name": "Quick Boost Back: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "qbBack_camouFlageShow",
       "Name": "Quick Boost Back: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "qbBack_DoPlaySFXForTankLeg",
       "Name": "Quick Boost Back: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "qbBack_pad",
@@ -412,27 +412,27 @@
     {
       "Field": "qbLeft_IsHorizontal",
       "Name": "Quick Boost Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "qbLeft_IsFollowDmyPoly",
       "Name": "Quick Boost Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "qbLeft_IsEraseActionEnd",
       "Name": "Quick Boost Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "qbLeft_camouFlageShow",
       "Name": "Quick Boost Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "qbLeft_DoPlaySFXForTankLeg",
       "Name": "Quick Boost Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "qbLeft_pad",
@@ -467,27 +467,27 @@
     {
       "Field": "qbRight_IsHorizontal",
       "Name": "Quick Boost Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "qbRight_IsFollowDmyPoly",
       "Name": "Quick Boost Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "qbRight_IsEraseActionEnd",
       "Name": "Quick Boost Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "qbRight_camouFlageShow",
       "Name": "Quick Boost Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "qbRight_DoPlaySFXForTankLeg",
       "Name": "Quick Boost Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "qbRight_pad",
@@ -522,27 +522,27 @@
     {
       "Field": "lift_IsHorizontal",
       "Name": "Lift: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "lift_IsFollowDmyPoly",
       "Name": "Lift: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "lift_IsEraseActionEnd",
       "Name": "Lift: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "lift_camouFlageShow",
       "Name": "Lift: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "lift_DoPlaySFXForTankLeg",
       "Name": "Lift: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "lift_pad",
@@ -577,27 +577,27 @@
     {
       "Field": "tankFront_IsHorizontal",
       "Name": "Tank Front: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "tankFront_IsFollowDmyPoly",
       "Name": "Tank Front: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "tankFront_IsEraseActionEnd",
       "Name": "Tank Front: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "tankFront_camouFlageShow",
       "Name": "Tank Front: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "tankFront_DoPlaySFXForTankLeg",
       "Name": "Tank Front: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "tankFront_pad",
@@ -632,27 +632,27 @@
     {
       "Field": "tankBack_IsHorizontal",
       "Name": "Tank Back: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "tankBack_IsFollowDmyPoly",
       "Name": "Tank Back: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "tankBack_IsEraseActionEnd",
       "Name": "Tank Back: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "tankBack_camouFlageShow",
       "Name": "Tank Back: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "tankBack_DoPlaySFXForTankLeg",
       "Name": "Tank Back: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "tankBack_pad",
@@ -687,27 +687,27 @@
     {
       "Field": "tankDriftLeft_IsHorizontal",
       "Name": "Tank Drift Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "tankDriftLeft_IsFollowDmyPoly",
       "Name": "Tank Drift Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "tankDriftLeft_IsEraseActionEnd",
       "Name": "Tank Drift Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "tankDriftLeft_camouFlageShow",
       "Name": "Tank Drift Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "tankDriftLeft_DoPlaySFXForTankLeg",
       "Name": "Tank Drift Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "tankDriftLeft_pad",
@@ -742,27 +742,27 @@
     {
       "Field": "tankDriftRight_IsHorizontal",
       "Name": "Tank Drift Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "tankDriftRight_IsFollowDmyPoly",
       "Name": "Tank Drift Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "tankDriftRight_IsEraseActionEnd",
       "Name": "Tank Drift Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "tankDriftRight_camouFlageShow",
       "Name": "Tank Drift Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "tankDriftRight_DoPlaySFXForTankLeg",
       "Name": "Tank Drift Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "tankDriftRight_pad",
@@ -797,27 +797,27 @@
     {
       "Field": "quickTurnLeft_IsHorizontal",
       "Name": "Quick Turn Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "quickTurnLeft_IsFollowDmyPoly",
       "Name": "Quick Turn Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "quickTurnLeft_IsEraseActionEnd",
       "Name": "Quick Turn Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "quickTurnLeft_camouFlageShow",
       "Name": "Quick Turn Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "quickTurnLeft_DoPlaySFXForTankLeg",
       "Name": "Quick Turn Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "quickTurnLeft_pad",
@@ -852,27 +852,27 @@
     {
       "Field": "quickTurnRight_IsHorizontal",
       "Name": "Quick Turn Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "quickTurnRight_IsFollowDmyPoly",
       "Name": "Quick Turn Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "quickTurnRight_IsEraseActionEnd",
       "Name": "Quick Turn Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "quickTurnRight_camouFlageShow",
       "Name": "Quick Turn Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "quickTurnRight_DoPlaySFXForTankLeg",
       "Name": "Quick Turn Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "quickTurnRight_pad",
@@ -907,27 +907,27 @@
     {
       "Field": "assaultBoost_IsHorizontal",
       "Name": "Assault Boost: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "assaultBoost_IsFollowDmyPoly",
       "Name": "Assault Boost: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "assaultBoost_IsEraseActionEnd",
       "Name": "Assault Boost: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "assaultBoost_camouFlageShow",
       "Name": "Assault Boost: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "assaultBoost_DoPlaySFXForTankLeg",
       "Name": "Assault Boost: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "assaultBoost_pad",
@@ -962,27 +962,27 @@
     {
       "Field": "hoveringStart_IsHorizontal",
       "Name": "Hover Start: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hoveringStart_IsFollowDmyPoly",
       "Name": "Hover Start: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hoveringStart_IsEraseActionEnd",
       "Name": "Hover Start: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hoveringStart_camouFlageShow",
       "Name": "Hover Start: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hoveringStart_DoPlaySFXForTankLeg",
       "Name": "Hover Start: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hoveringStart_pad",
@@ -1017,27 +1017,27 @@
     {
       "Field": "hoveringStay_IsHorizontal",
       "Name": "Hover Stay: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hoveringStay_IsFollowDmyPoly",
       "Name": "Hover Stay: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hoveringStay_IsEraseActionEnd",
       "Name": "Hover Stay: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hoveringStay_camouFlageShow",
       "Name": "Hover Stay: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hoveringStay_DoPlaySFXForTankLeg",
       "Name": "Hover Stay: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hoveringStay_pad",
@@ -1072,27 +1072,27 @@
     {
       "Field": "hoveringFront_IsHorizontal",
       "Name": "Hover Front: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hoveringFront_IsFollowDmyPoly",
       "Name": "Hover Front: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hoveringFront_IsEraseActionEnd",
       "Name": "Hover Front: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hoveringFront_camouFlageShow",
       "Name": "Hover Front: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hoveringFront_DoPlaySFXForTankLeg",
       "Name": "Hover Front: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hoveringFront_pad",
@@ -1127,27 +1127,27 @@
     {
       "Field": "hoveringBack_IsHorizontal",
       "Name": "Hover Back: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hoveringBack_IsFollowDmyPoly",
       "Name": "Hover Back: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hoveringBack_IsEraseActionEnd",
       "Name": "Hover Back: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hoveringBack_camouFlageShow",
       "Name": "Hover Back: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hoveringBack_DoPlaySFXForTankLeg",
       "Name": "Hover Back: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hoveringBack_pad",
@@ -1182,27 +1182,27 @@
     {
       "Field": "hoveringLeft_IsHorizontal",
       "Name": "Hover Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hoveringLeft_IsFollowDmyPoly",
       "Name": "Hover Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hoveringLeft_IsEraseActionEnd",
       "Name": "Hover Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hoveringLeft_camouFlageShow",
       "Name": "Hover Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hoveringLeft_DoPlaySFXForTankLeg",
       "Name": "Hover Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hoveringLeft_pad",
@@ -1237,27 +1237,27 @@
     {
       "Field": "hoveringRight_IsHorizontal",
       "Name": "Hover Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hoveringRight_IsFollowDmyPoly",
       "Name": "Hover Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hoveringRight_IsEraseActionEnd",
       "Name": "Hover Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hoveringRight_camouFlageShow",
       "Name": "Hover Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hoveringRight_DoPlaySFXForTankLeg",
       "Name": "Hover Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hoveringRight_pad",
@@ -1292,27 +1292,27 @@
     {
       "Field": "turnLeft_IsHorizontal",
       "Name": "Turn Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "turnLeft_IsFollowDmyPoly",
       "Name": "Turn Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "turnLeft_IsEraseActionEnd",
       "Name": "Turn Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "turnLeft_camouFlageShow",
       "Name": "Turn Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "turnLeft_DoPlaySFXForTankLeg",
       "Name": "Turn Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "turnLeft_pad",
@@ -1347,27 +1347,27 @@
     {
       "Field": "turnRight_IsHorizontal",
       "Name": "Turn Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "turnRight_IsFollowDmyPoly",
       "Name": "Turn Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "turnRight_IsEraseActionEnd",
       "Name": "Turn Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "turnRight_camouFlageShow",
       "Name": "Turn Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "turnRight_DoPlaySFXForTankLeg",
       "Name": "Turn Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "turnRight_pad",
@@ -1402,27 +1402,27 @@
     {
       "Field": "mainStart_IsHorizontal",
       "Name": "Main Start: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "mainStart_IsFollowDmyPoly",
       "Name": "Main Start: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "mainStart_IsEraseActionEnd",
       "Name": "Main Start: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "mainStart_camouFlageShow",
       "Name": "Main Start: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "mainStart_DoPlaySFXForTankLeg",
       "Name": "Main Start: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "mainStart_pad",
@@ -1457,27 +1457,27 @@
     {
       "Field": "assaultBoostFinish_IsHorizontal",
       "Name": "Assault Boost Finish: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "assaultBoostFinish_IsFollowDmyPoly",
       "Name": "Assault Boost Finish: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "assaultBoostFinish_IsEraseActionEnd",
       "Name": "Assault Boost Finish: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "assaultBoostFinish_camouFlageShow",
       "Name": "Assault Boost Finish: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "assaultBoostFinish_DoPlaySFXForTankLeg",
       "Name": "Assault Boost Finish: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "assaultBoostFinish_pad",
@@ -1512,27 +1512,27 @@
     {
       "Field": "falling_IsHorizontal",
       "Name": "Falling: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "falling_IsFollowDmyPoly",
       "Name": "Falling: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "falling_IsEraseActionEnd",
       "Name": "Falling: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "falling_camouFlageShow",
       "Name": "Falling: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "falling_DoPlaySFXForTankLeg",
       "Name": "Falling: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "falling_pad",
@@ -1567,27 +1567,27 @@
     {
       "Field": "boostExhaustFront_IsHorizontal",
       "Name": "Boost Exhaust Front: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "boostExhaustFront_IsFollowDmyPoly",
       "Name": "Boost Exhaust Front: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "boostExhaustFront_IsEraseActionEnd",
       "Name": "Boost Exhaust Front: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "boostExhaustFront_camouFlageShow",
       "Name": "Boost Exhaust Front: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "boostExhaustFront_DoPlaySFXForTankLeg",
       "Name": "Boost Exhaust Front: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "boostExhaustFront_pad",
@@ -1622,27 +1622,27 @@
     {
       "Field": "boostExhaustBack_IsHorizontal",
       "Name": "Boost Exhaust Back: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "boostExhaustBack_IsFollowDmyPoly",
       "Name": "Boost Exhaust Back: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "boostExhaustBack_IsEraseActionEnd",
       "Name": "Boost Exhaust Back: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "boostExhaustBack_camouFlageShow",
       "Name": "Boost Exhaust Back: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "boostExhaustBack_DoPlaySFXForTankLeg",
       "Name": "Boost Exhaust Back: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "boostExhaustBack_pad",
@@ -1677,27 +1677,27 @@
     {
       "Field": "boostExhaustLeft_IsHorizontal",
       "Name": "Boost Exhaust Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "boostExhaustLeft_IsFollowDmyPoly",
       "Name": "Boost Exhaust Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "boostExhaustLeft_IsEraseActionEnd",
       "Name": "Boost Exhaust Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "boostExhaustLeft_camouFlageShow",
       "Name": "Boost Exhaust Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "boostExhaustLeft_DoPlaySFXForTankLeg",
       "Name": "Boost Exhaust Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "boostExhaustLeft_pad",
@@ -1732,27 +1732,27 @@
     {
       "Field": "boostExhaustRight_IsHorizontal",
       "Name": "Boost Exhaust Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "boostExhaustRight_IsFollowDmyPoly",
       "Name": "Boost Exhaust Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "boostExhaustRight_IsEraseActionEnd",
       "Name": "Boost Exhaust Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "boostExhaustRight_camouFlageShow",
       "Name": "Boost Exhaust Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "boostExhaustRight_DoPlaySFXForTankLeg",
       "Name": "Boost Exhaust Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "boostExhaustRight_pad",
@@ -1787,27 +1787,27 @@
     {
       "Field": "boostExhaustFalling_IsHorizontal",
       "Name": "Boost Exhaust Falling: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "boostExhaustFalling_IsFollowDmyPoly",
       "Name": "Boost Exhaust Falling: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "boostExhaustFalling_IsEraseActionEnd",
       "Name": "Boost Exhaust Falling: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "boostExhaustFalling_camouFlageShow",
       "Name": "Boost Exhaust Falling: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "boostExhaustFalling_DoPlaySFXForTankLeg",
       "Name": "Boost Exhaust Falling: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "boostExhaustFalling_pad",
@@ -1842,27 +1842,27 @@
     {
       "Field": "brakeFront_IsHorizontal",
       "Name": "Brake Front: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "brakeFront_IsFollowDmyPoly",
       "Name": "Brake Front: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "brakeFront_IsEraseActionEnd",
       "Name": "Brake Front: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "brakeFront_camouFlageShow",
       "Name": "Brake Front: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "brakeFront_DoPlaySFXForTankLeg",
       "Name": "Brake Front: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "brakeFront_pad",
@@ -1897,27 +1897,27 @@
     {
       "Field": "brakeBack_IsHorizontal",
       "Name": "Brake Back: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "brakeBack_IsFollowDmyPoly",
       "Name": "Brake Back: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "brakeBack_IsEraseActionEnd",
       "Name": "Brake Back: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "brakeBack_camouFlageShow",
       "Name": "Brake Back: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "brakeBack_DoPlaySFXForTankLeg",
       "Name": "Brake Back: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "brakeBack_pad",
@@ -1952,27 +1952,27 @@
     {
       "Field": "brakeLeft_IsHorizontal",
       "Name": "Brake Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "brakeLeft_IsFollowDmyPoly",
       "Name": "Brake Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "brakeLeft_IsEraseActionEnd",
       "Name": "Brake Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "brakeLeft_camouFlageShow",
       "Name": "Brake Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "brakeLeft_DoPlaySFXForTankLeg",
       "Name": "Brake Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "brakeLeft_pad",
@@ -2007,27 +2007,27 @@
     {
       "Field": "brakeRight_IsHorizontal",
       "Name": "Brake Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "brakeRight_IsFollowDmyPoly",
       "Name": "Brake Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "brakeRight_IsEraseActionEnd",
       "Name": "Brake Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "brakeRight_camouFlageShow",
       "Name": "Brake Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "brakeRight_DoPlaySFXForTankLeg",
       "Name": "Brake Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "brakeRight_pad",
@@ -2062,27 +2062,27 @@
     {
       "Field": "brakeFalling_IsHorizontal",
       "Name": "Brake Falling: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "brakeFalling_IsFollowDmyPoly",
       "Name": "Brake Falling: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "brakeFalling_IsEraseActionEnd",
       "Name": "Brake Falling: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "brakeFalling_camouFlageShow",
       "Name": "Brake Falling: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "brakeFalling_DoPlaySFXForTankLeg",
       "Name": "Brake Falling: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "brakeFalling_pad",
@@ -2117,27 +2117,27 @@
     {
       "Field": "assaultBoostLoop_IsHorizontal",
       "Name": "Assault Boost Loop: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "assaultBoostLoop_IsFollowDmyPoly",
       "Name": "Assault Boost Loop: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "assaultBoostLoop_IsEraseActionEnd",
       "Name": "Assault Boost Loop: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "assaultBoostLoop_camouFlageShow",
       "Name": "Assault Boost Loop: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "assaultBoostLoop_DoPlaySFXForTankLeg",
       "Name": "Assault Boost Loop: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "assaultBoostLoop_pad",
@@ -2172,27 +2172,27 @@
     {
       "Field": "hover2LegsWalkFront_IsHorizontal",
       "Name": "Hover Biped Walk Front: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsWalkFront_IsFollowDmyPoly",
       "Name": "Hover Biped Walk Front: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsWalkFront_IsEraseActionEnd",
       "Name": "Hover Biped Walk Front: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsWalkFront_camouFlageShow",
       "Name": "Hover Biped Walk Front: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsWalkFront_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Walk Front: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsWalkFront_pad",
@@ -2227,27 +2227,27 @@
     {
       "Field": "hover2LegsWalkBack_IsHorizontal",
       "Name": "Hover Biped Walk Back: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsWalkBack_IsFollowDmyPoly",
       "Name": "Hover Biped Walk Back: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsWalkBack_IsEraseActionEnd",
       "Name": "Hover Biped Walk Back: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsWalkBack_camouFlageShow",
       "Name": "Hover Biped Walk Back: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsWalkBack_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Walk Back: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsWalkBack_pad",
@@ -2282,27 +2282,27 @@
     {
       "Field": "hover2LegsWalkLeft_IsHorizontal",
       "Name": "Hover Biped Walk Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsWalkLeft_IsFollowDmyPoly",
       "Name": "Hover Biped Walk Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsWalkLeft_IsEraseActionEnd",
       "Name": "Hover Biped Walk Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsWalkLeft_camouFlageShow",
       "Name": "Hover Biped Walk Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsWalkLeft_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Walk Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsWalkLeft_pad",
@@ -2337,27 +2337,27 @@
     {
       "Field": "hover2LegsWalkRight_IsHorizontal",
       "Name": "Hover Biped Walk Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsWalkRight_IsFollowDmyPoly",
       "Name": "Hover Biped Walk Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsWalkRight_IsEraseActionEnd",
       "Name": "Hover Biped Walk Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsWalkRight_camouFlageShow",
       "Name": "Hover Biped Walk Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsWalkRight_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Walk Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsWalkRight_pad",
@@ -2392,27 +2392,27 @@
     {
       "Field": "hover2LegsWalkLeftTurn_IsHorizontal",
       "Name": "Hover Biped Walk Turn Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsWalkLeftTurn_IsFollowDmyPoly",
       "Name": "Hover Biped Walk Turn Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsWalkLeftTurn_IsEraseActionEnd",
       "Name": "Hover Biped Walk Turn Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsWalkLeftTurn_camouFlageShow",
       "Name": "Hover Biped Walk Turn Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsWalkLeftTurn_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Walk Turn Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsWalkLeftTurn_pad",
@@ -2447,27 +2447,27 @@
     {
       "Field": "hover2LegsWalkRightTurn_IsHorizontal",
       "Name": "Hover Biped Walk Turn Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsWalkRightTurn_IsFollowDmyPoly",
       "Name": "Hover Biped Walk Turn Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsWalkRightTurn_IsEraseActionEnd",
       "Name": "Hover Biped Walk Turn Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsWalkRightTurn_camouFlageShow",
       "Name": "Hover Biped Walk Turn Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsWalkRightTurn_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Walk Turn Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsWalkRightTurn_pad",
@@ -2502,27 +2502,27 @@
     {
       "Field": "hover2LegsRunFront_IsHorizontal",
       "Name": "Hover Biped Run Front: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsRunFront_IsFollowDmyPoly",
       "Name": "Hover Biped Run Front: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsRunFront_IsEraseActionEnd",
       "Name": "Hover Biped Run Front: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsRunFront_camouFlageShow",
       "Name": "Hover Biped Run Front: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsRunFront_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Run Front: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsRunFront_pad",
@@ -2557,27 +2557,27 @@
     {
       "Field": "hover2LegsRunBack_IsHorizontal",
       "Name": "Hover Biped Run Back: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsRunBack_IsFollowDmyPoly",
       "Name": "Hover Biped Run Back: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsRunBack_IsEraseActionEnd",
       "Name": "Hover Biped Run Back: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsRunBack_camouFlageShow",
       "Name": "Hover Biped Run Back: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsRunBack_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Run Back: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsRunBack_pad",
@@ -2612,27 +2612,27 @@
     {
       "Field": "hover2LegsRunLeft_IsHorizontal",
       "Name": "Hover Biped Run Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsRunLeft_IsFollowDmyPoly",
       "Name": "Hover Biped Run Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsRunLeft_IsEraseActionEnd",
       "Name": "Hover Biped Run Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsRunLeft_camouFlageShow",
       "Name": "Hover Biped Run Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsRunLeft_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Run Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsRunLeft_pad",
@@ -2667,27 +2667,27 @@
     {
       "Field": "hover2LegsRunRight_IsHorizontal",
       "Name": "Hover Biped Run Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsRunRight_IsFollowDmyPoly",
       "Name": "Hover Biped Run Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsRunRight_IsEraseActionEnd",
       "Name": "Hover Biped Run Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsRunRight_camouFlageShow",
       "Name": "Hover Biped Run Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsRunRight_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Run Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsRunRight_pad",
@@ -2722,27 +2722,27 @@
     {
       "Field": "hover2LegsRunLeftTurn_IsHorizontal",
       "Name": "Hover Biped Run Turn Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsRunLeftTurn_IsFollowDmyPoly",
       "Name": "Hover Biped Run Turn Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsRunLeftTurn_IsEraseActionEnd",
       "Name": "Hover Biped Run Turn Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsRunLeftTurn_camouFlageShow",
       "Name": "Hover Biped Run Turn Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsRunLeftTurn_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Run Turn Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsRunLeftTurn_pad",
@@ -2777,27 +2777,27 @@
     {
       "Field": "hover2LegsRunRightTurn_IsHorizontal",
       "Name": "Hover Biped Run Turn Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hover2LegsRunRightTurn_IsFollowDmyPoly",
       "Name": "Hover Biped Run Turn Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hover2LegsRunRightTurn_IsEraseActionEnd",
       "Name": "Hover Biped Run Turn Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hover2LegsRunRightTurn_camouFlageShow",
       "Name": "Hover Biped Run Turn Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hover2LegsRunRightTurn_DoPlaySFXForTankLeg",
       "Name": "Hover Biped Run Turn Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hover2LegsRunRightTurn_pad",
@@ -2832,27 +2832,27 @@
     {
       "Field": "tankQbFront_IsHorizontal",
       "Name": "Tank Quick Boost Front: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "tankQbFront_IsFollowDmyPoly",
       "Name": "Tank Quick Boost Front: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "tankQbFront_IsEraseActionEnd",
       "Name": "Tank Quick Boost Front: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "tankQbFront_camouFlageShow",
       "Name": "Tank Quick Boost Front: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "tankQbFront_DoPlaySFXForTankLeg",
       "Name": "Tank Quick Boost Front: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "tankQbFront_pad",
@@ -2887,27 +2887,27 @@
     {
       "Field": "tankQbBack_IsHorizontal",
       "Name": "Tank Quick Boost Back: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "tankQbBack_IsFollowDmyPoly",
       "Name": "Tank Quick Boost Back: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "tankQbBack_IsEraseActionEnd",
       "Name": "Tank Quick Boost Back: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "tankQbBack_camouFlageShow",
       "Name": "Tank Quick Boost Back: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "tankQbBack_DoPlaySFXForTankLeg",
       "Name": "Tank Quick Boost Back: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "tankQbBack_pad",
@@ -2942,27 +2942,27 @@
     {
       "Field": "tankQbLeft_IsHorizontal",
       "Name": "Tank Quick Boost Left: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "tankQbLeft_IsFollowDmyPoly",
       "Name": "Tank Quick Boost Left: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "tankQbLeft_IsEraseActionEnd",
       "Name": "Tank Quick Boost Left: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "tankQbLeft_camouFlageShow",
       "Name": "Tank Quick Boost Left: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "tankQbLeft_DoPlaySFXForTankLeg",
       "Name": "Tank Quick Boost Left: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "tankQbLeft_pad",
@@ -2997,27 +2997,27 @@
     {
       "Field": "tankQbRight_IsHorizontal",
       "Name": "Tank Quick Boost Right: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "tankQbRight_IsFollowDmyPoly",
       "Name": "Tank Quick Boost Right: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "tankQbRight_IsEraseActionEnd",
       "Name": "Tank Quick Boost Right: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "tankQbRight_camouFlageShow",
       "Name": "Tank Quick Boost Right: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "tankQbRight_DoPlaySFXForTankLeg",
       "Name": "Tank Quick Boost Right: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "tankQbRight_pad",
@@ -3052,27 +3052,27 @@
     {
       "Field": "hovertTankGround_IsHorizontal",
       "Name": "Hover Tank Ground: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hovertTankGround_IsFollowDmyPoly",
       "Name": "Hover Tank Ground: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hovertTankGround_IsEraseActionEnd",
       "Name": "Hover Tank Ground: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hovertTankGround_camouFlageShow",
       "Name": "Hover Tank Ground: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hovertTankGround_DoPlaySFXForTankLeg",
       "Name": "Hover Tank Ground: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hovertTankGround_pad",
@@ -3107,27 +3107,27 @@
     {
       "Field": "hovertTankGroundWater_IsHorizontal",
       "Name": "Hover Tank Ground [Water]: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hovertTankGroundWater_IsFollowDmyPoly",
       "Name": "Hover Tank Ground [Water]: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hovertTankGroundWater_IsEraseActionEnd",
       "Name": "Hover Tank Ground [Water]: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hovertTankGroundWater_camouFlageShow",
       "Name": "Hover Tank Ground [Water]: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hovertTankGroundWater_DoPlaySFXForTankLeg",
       "Name": "Hover Tank Ground [Water]: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hovertTankGroundWater_pad",
@@ -3162,27 +3162,27 @@
     {
       "Field": "hovertTankGroundWaterShallow_IsHorizontal",
       "Name": "Hover Tank Ground [Shallow Water]: Direction Mode",
-      "Description": "0: keep the effect's direction, 1: align the effect horizontally."
+      "Description": "Sets the orientation of the effect."
     },
     {
       "Field": "hovertTankGroundWaterShallow_IsFollowDmyPoly",
       "Name": "Hover Tank Ground [Shallow Water]: Follow Dummy Polygon",
-      "Description": "Whether the effect follows the dummy poly. 0: does not follow, 1: follows."
+      "Description": "When on, the effect follows the dummy polygon."
     },
     {
       "Field": "hovertTankGroundWaterShallow_IsEraseActionEnd",
       "Name": "Hover Tank Ground [Shallow Water]: Erase After Action",
-      "Description": "Whether the effect is removed when the action ends. 0: kept, 1: removed."
+      "Description": "When on, the effect is removed when the action ends."
     },
     {
       "Field": "hovertTankGroundWaterShallow_camouFlageShow",
       "Name": "Hover Tank Ground [Shallow Water]: Show While Hidden",
-      "Description": "Keeps the effect visible while the character is hidden (camouflaged). 0: the effect disappears, 1: the effect stays."
+      "Description": "When on, the effect stays visible while the character is hidden (camouflaged)."
     },
     {
       "Field": "hovertTankGroundWaterShallow_DoPlaySFXForTankLeg",
       "Name": "Hover Tank Ground [Shallow Water]: Play on Tanks",
-      "Description": "Whether the effect plays when the AC has tank legs. 0: not played, 1: played."
+      "Description": "When on, the effect plays when the AC has tank legs."
     },
     {
       "Field": "hovertTankGroundWaterShallow_pad",

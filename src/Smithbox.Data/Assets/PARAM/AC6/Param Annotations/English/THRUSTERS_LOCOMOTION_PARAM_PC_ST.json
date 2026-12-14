@@ -32,7 +32,7 @@
     {
       "Field": "main_TurnMoveDirType",
       "Name": "[Main] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "main_pad",
@@ -52,7 +52,7 @@
     {
       "Field": "subFront_TurnMoveDirType",
       "Name": "[Forward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "subFront_pad",
@@ -72,7 +72,7 @@
     {
       "Field": "subBack_TurnMoveDirType",
       "Name": "[Backward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "subBack_pad",
@@ -92,7 +92,7 @@
     {
       "Field": "subLeft_TurnMoveDirType",
       "Name": "[Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "subLeft_pad",
@@ -112,7 +112,7 @@
     {
       "Field": "subRight_TurnMoveDirType",
       "Name": "[Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "subRight_pad",
@@ -132,7 +132,7 @@
     {
       "Field": "qbFront_TurnMoveDirType",
       "Name": "[Quick Boost: Forward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "qbFront_pad",
@@ -152,7 +152,7 @@
     {
       "Field": "qbBack_TurnMoveDirType",
       "Name": "[Quick Boost: Backward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "qbBack_pad",
@@ -172,7 +172,7 @@
     {
       "Field": "qbLeft_TurnMoveDirType",
       "Name": "[Quick Boost: Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "qbLeft_pad",
@@ -192,7 +192,7 @@
     {
       "Field": "qbRight_TurnMoveDirType",
       "Name": "[Quick Boost: Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "qbRight_pad",
@@ -212,7 +212,7 @@
     {
       "Field": "lift_TurnMoveDirType",
       "Name": "[Lift] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "lift_pad",
@@ -232,7 +232,7 @@
     {
       "Field": "tankFront_TurnMoveDirType",
       "Name": "[Tank: Forward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "tankFront_pad",
@@ -252,7 +252,7 @@
     {
       "Field": "tankBack_TurnMoveDirType",
       "Name": "[Tank: Backward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "tankBack_pad",
@@ -272,7 +272,7 @@
     {
       "Field": "tankDriftLeft_TurnMoveDirType",
       "Name": "[Tank Drift: Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "tankDriftLeft_pad",
@@ -292,7 +292,7 @@
     {
       "Field": "tankDriftRight_TurnMoveDirType",
       "Name": "[Tank Drift: Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "tankDriftRight_pad",
@@ -312,7 +312,7 @@
     {
       "Field": "quickTurnLeft_TurnMoveDirType",
       "Name": "[Quick Turn: Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "quickTurnLeft_pad",
@@ -332,7 +332,7 @@
     {
       "Field": "quickTurnRight_TurnMoveDirType",
       "Name": "[Quick Turn: Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "quickTurnRight_pad",
@@ -352,7 +352,7 @@
     {
       "Field": "assaultBoost_TurnMoveDirType",
       "Name": "[Assault Boost] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "assaultBoost_pad",
@@ -372,7 +372,7 @@
     {
       "Field": "hoveringStart_TurnMoveDirType",
       "Name": "[Hover: Start] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hoveringStart_pad",
@@ -392,7 +392,7 @@
     {
       "Field": "hoveringStay_TurnMoveDirType",
       "Name": "[Hover: Idle] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hoveringStay_pad",
@@ -412,7 +412,7 @@
     {
       "Field": "hoveringFront_TurnMoveDirType",
       "Name": "[Hover: Forward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hoveringFront_pad",
@@ -432,7 +432,7 @@
     {
       "Field": "hoveringBack_TurnMoveDirType",
       "Name": "[Hover: Backward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hoveringBack_pad",
@@ -452,7 +452,7 @@
     {
       "Field": "hoveringLeft_TurnMoveDirType",
       "Name": "[Hover: Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hoveringLeft_pad",
@@ -472,7 +472,7 @@
     {
       "Field": "hoveringRight_TurnMoveDirType",
       "Name": "[Hover: Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hoveringRight_pad",
@@ -492,7 +492,7 @@
     {
       "Field": "turnLeft_TurnMoveDirType",
       "Name": "[Turn: Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "turnLeft_pad",
@@ -512,7 +512,7 @@
     {
       "Field": "turnRight_TurnMoveDirType",
       "Name": "[Turn: Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "turnRight_pad",
@@ -532,7 +532,7 @@
     {
       "Field": "mainStart_TurnMoveDirType",
       "Name": "[Main: Start] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "mainStart_pad",
@@ -552,7 +552,7 @@
     {
       "Field": "assaultBoostFinish_TurnMoveDirType",
       "Name": "[Assault Boost Finish] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "assaultBoostFinish_pad",
@@ -572,7 +572,7 @@
     {
       "Field": "falling_TurnMoveDirType",
       "Name": "[Falling] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "falling_pad",
@@ -592,7 +592,7 @@
     {
       "Field": "boostExhaustFront_TurnMoveDirType",
       "Name": "[Boost Exhaust: Forward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "boostExhaustFront_pad",
@@ -612,7 +612,7 @@
     {
       "Field": "boostExhaustBack_TurnMoveDirType",
       "Name": "[Boost Exhaust: Backward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "boostExhaustBack_pad",
@@ -632,7 +632,7 @@
     {
       "Field": "boostExhaustLeft_TurnMoveDirType",
       "Name": "[Boost Exhaust: Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "boostExhaustLeft_pad",
@@ -652,7 +652,7 @@
     {
       "Field": "boostExhaustRight_TurnMoveDirType",
       "Name": "[Boost Exhaust: Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "boostExhaustRight_pad",
@@ -672,7 +672,7 @@
     {
       "Field": "boostExhaustFalling_TurnMoveDirType",
       "Name": "[Boost Exhaust: Falling] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "boostExhaustFalling_pad",
@@ -692,7 +692,7 @@
     {
       "Field": "brakeFront_TurnMoveDirType",
       "Name": "[Brake - Forward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "brakeFront_pad",
@@ -712,7 +712,7 @@
     {
       "Field": "brakeBack_TurnMoveDirType",
       "Name": "[Brake - Backward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "brakeBack_pad",
@@ -732,7 +732,7 @@
     {
       "Field": "brakeLeft_TurnMoveDirType",
       "Name": "[Brake - Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "brakeLeft_pad",
@@ -752,7 +752,7 @@
     {
       "Field": "brakeRight_TurnMoveDirType",
       "Name": "[Brake - Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "brakeRight_pad",
@@ -772,7 +772,7 @@
     {
       "Field": "brakeFalling_TurnMoveDirType",
       "Name": "[Brake - Falling] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "brakeFalling_pad",
@@ -792,7 +792,7 @@
     {
       "Field": "assaultBoostLoop_TurnMoveDirType",
       "Name": "[Assault Boost Loop] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "assaultBoostLoop_pad",
@@ -812,7 +812,7 @@
     {
       "Field": "hover2LegsWalkFront_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Forward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsWalkFront_pad",
@@ -832,7 +832,7 @@
     {
       "Field": "hover2LegsWalkBack_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Backward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsWalkBack_pad",
@@ -852,7 +852,7 @@
     {
       "Field": "hover2LegsWalkLeft_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsWalkLeft_pad",
@@ -872,7 +872,7 @@
     {
       "Field": "hover2LegsWalkRight_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsWalkRight_pad",
@@ -892,7 +892,7 @@
     {
       "Field": "hover2LegsWalkLeftTurn_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Left Turn] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsWalkLeftTurn_pad",
@@ -912,7 +912,7 @@
     {
       "Field": "hover2LegsWalkRightTurn_TurnMoveDirType",
       "Name": "[Tetrapod: Walk - Right Turn] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsWalkRightTurn_pad",
@@ -932,7 +932,7 @@
     {
       "Field": "hover2LegsRunFront_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Forward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsRunFront_pad",
@@ -952,7 +952,7 @@
     {
       "Field": "hover2LegsRunBack_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Backward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsRunBack_pad",
@@ -972,7 +972,7 @@
     {
       "Field": "hover2LegsRunLeft_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsRunLeft_pad",
@@ -992,7 +992,7 @@
     {
       "Field": "hover2LegsRunRight_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsRunRight_pad",
@@ -1012,7 +1012,7 @@
     {
       "Field": "hover2LegsRunLeftTurn_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Left Turn] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsRunLeftTurn_pad",
@@ -1032,7 +1032,7 @@
     {
       "Field": "hover2LegsRunRightTurn_TurnMoveDirType",
       "Name": "[Tetrapod: Run - Right Turn] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hover2LegsRunRightTurn_pad",
@@ -1052,7 +1052,7 @@
     {
       "Field": "tankQbFront_TurnMoveDirType",
       "Name": "[Tank: Quick Boost - Forward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "tankQbFront_pad",
@@ -1072,7 +1072,7 @@
     {
       "Field": "tankQbBack_TurnMoveDirType",
       "Name": "[Tank: Quick Boost - Backward] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "tankQbBack_pad",
@@ -1092,7 +1092,7 @@
     {
       "Field": "tankQbLeft_TurnMoveDirType",
       "Name": "[Tank: Quick Boost - Left] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "tankQbLeft_pad",
@@ -1112,7 +1112,7 @@
     {
       "Field": "tankQbRight_TurnMoveDirType",
       "Name": "[Tank: Quick Boost - Right] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "tankQbRight_pad",
@@ -1132,7 +1132,7 @@
     {
       "Field": "hovertTankGround_TurnMoveDirType",
       "Name": "[Tank: Hover - Ground] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hovertTankGround_pad",
@@ -1152,7 +1152,7 @@
     {
       "Field": "hovertTankGroundWater_TurnMoveDirType",
       "Name": "[Tank: Hover - Water] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hovertTankGroundWater_pad",
@@ -1172,7 +1172,7 @@
     {
       "Field": "hovertTankGroundWaterShallow_TurnMoveDirType",
       "Name": "[Tank: Hover - Shallow Water] Movement Correction Type",
-      "Description": "How the thruster follows the movement in this state. -1: no correction (also used when no row matches). 0: turns toward the movement direction. 1: turns toward the opposite direction."
+      "Description": "How the thruster follows the movement in this state. With No Correction the thruster does not turn; this also applies when no row matches the part."
     },
     {
       "Field": "hovertTankGroundWaterShallow_pad",

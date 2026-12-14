@@ -4,7 +4,7 @@
   <Field>
     <enabled IsBool="" />
     <pad1 Padding="" />
-    <forceHiResoBlur />
+    <forceHiResoBlur Enum="GRAPHICS_CONFIG_DOF_FORCE_HIRESO_BLUR" />
     <maxBlurLevel />
   </Field>
 </PARAMMETA>

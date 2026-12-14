@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 4 rows."
+      "Description": "Set: the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -32,12 +32,12 @@
     {
       "Field": "forceInvasionNpcId",
       "Name": "Forced Invader",
-      "Description": "SmallbaseInvationNpcParam row that fills the first invader slot of the pattern when this row applies, before the weighted invader draw (its Lot Weight is ignored). -1: none; 0 points at the blank row (no invader). Retail: 100, 200 and 300 (Night Assassin, Night Fallen, Night Hunter) on the Mountaintop, Crater and Rotted Woods rows."
+      "Description": "SmallbaseInvationNpcParam row that fills the first invader slot of the pattern when this row applies, before the weighted invader draw (its Lot Weight is ignored).\n\n-1: none; 0 points at the blank row (no invader)."
     },
     {
       "Field": "forceExtraMajorSite",
       "Name": "Force an Extra Major Site",
-      "Description": "Set: when this row applies, the pattern gets at least one extra major site even if MapPatternSet's weighted draw gives none. Retail: set on the Mountaintop, Crater and Rotted Woods rows."
+      "Description": "Set: when this row applies, the pattern gets at least one extra major site even if MapPatternSet's weighted draw gives none."
     },
     {
       "Field": "targetBoss1",
@@ -52,17 +52,17 @@
     {
       "Field": "unknown_4d",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "excludeInvasionNpcId",
       "Name": "Excluded Invader",
-      "Description": "SmallbaseInvationNpcParam row that cannot be an invader in the pattern when this row applies: it is skipped by the weighted draw and dropped from the forced invaders. -1: none. Retail: 300 (Night Hunter) on Ironeye's personal scenario mission 2."
+      "Description": "SmallbaseInvationNpcParam row that cannot be an invader in the pattern when this row applies: it is skipped by the weighted draw and dropped from the forced invaders. -1: none."
     },
     {
       "Field": "modifier3",
       "Name": "Excluded Modifier 2",
-      "Description": "The condition fails if the map pattern has this modifier, as Excluded Modifier 1. 0: none. Retail: 14 (Great Hollow) on seven personal-scenario rows."
+      "Description": "The condition fails if the map pattern has this modifier, as Excluded Modifier 1. 0: none."
     }
   ]
 }

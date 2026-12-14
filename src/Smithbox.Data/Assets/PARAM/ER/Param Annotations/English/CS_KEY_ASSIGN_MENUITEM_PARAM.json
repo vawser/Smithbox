@@ -17,7 +17,7 @@
     {
       "Field": "enableUnassign",
       "Name": "Allow Unassign",
-      "Description": "The binding can be cleared in the key configuration. Off: the clear command is refused. Retail: off only on Event Action."
+      "Description": "The binding can be cleared in the key configuration. When off, the clear command is refused."
     },
     {
       "Field": "enablePadConfig",
@@ -32,7 +32,7 @@
     {
       "Field": "group",
       "Name": "Conflict Group",
-      "Description": "Entries only conflict with entries of the same group: two of them on the same input are marked as a conflict. Group 2 conflicts with every group. Groups 1 and 2 are also checked against the fixed menu keys (KeyAssignParam_TypeA rows 26-53) when rebound on the keyboard. Retail: 0, 1 on two hidden entries, 2 on the keyboard Map entry."
+      "Description": "Entries only conflict with entries of the same group: two of them on the same input are marked as a conflict.\n\nConflicts with All Groups conflicts with every group. Checked Against Fixed Keys and Conflicts with All Groups are also checked against the fixed menu keys (KeyAssignParam_TypeA rows 26-53) when rebound on the keyboard."
     },
     {
       "Field": "mappingTextID",

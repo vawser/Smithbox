@@ -2,12 +2,12 @@
   "Param": "ROLLING_OBJ_LOT_PARAM_ST",
   "Type": "ROLLING_OBJ_LOT_PARAM_ST",
   "Name": "ROLLING_OBJ_LOT_PARAM_ST",
-  "Description": "Random lots for rolling assets that spawn in the world (tumbleweed, glowing skulls and similar). The row is picked by map tile: mAA_BB_CC_00 uses row AABBCC00 (a map region can give its own lot instead). One asset is drawn by weight from the eight slots; the asset must have an AssetEnvironmentGeometryParam row.",
+  "Description": "Random lots for rolling assets that spawn in the world (tumbleweed, glowing skulls and similar). The row is picked by map tile: mAA_BB_CC_00 uses row AABBCC00 (a map region can give its own lot instead).\n\nOne asset is drawn by weight from the eight slots; the asset must have an AssetEnvironmentGeometryParam row.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Appears unused by the game. Retail sets it on 409 of 706 rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -62,7 +62,7 @@
     {
       "Field": "CreateWeight_0",
       "Name": "Appearance Weight [0]",
-      "Description": "Relative chance of drawing slot 0. Chance = this weight / the sum of all eight weights (retail rows sum to 100, so they read as %). 0: never drawn. All weights 0: nothing spawns."
+      "Description": "Relative chance of drawing slot 0. Chance = this weight / the sum of all eight weights, so weights that sum to 100 read as %. 0: never drawn. All weights 0: nothing spawns."
     },
     {
       "Field": "CreateWeight_1",

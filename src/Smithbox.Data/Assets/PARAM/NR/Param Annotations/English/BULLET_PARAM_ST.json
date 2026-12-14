@@ -32,7 +32,7 @@
     {
       "Field": "dist",
       "Name": "Attenuation Range",
-      "Description": "Distance in metres after which the bullet is out of range: the Out of Range gravity and acceleration apply and damage falloff starts (strictly past this distance). Scaled by the weapon's range bonus and range-up effects (see Range-Up Effect Multiplier). Also the aim distance when not locked on if Target Range when Unlocked is -1."
+      "Description": "Distance in metres after which the bullet is out of range: the Out of Range gravity and acceleration apply and damage falloff starts (strictly past this distance).\n\nScaled by the weapon's range bonus and range-up effects (see Range-Up Effect Multiplier). Also the aim distance when not locked on if Target Range when Unlocked is -1."
     },
     {
       "Field": "shootInterval",
@@ -132,7 +132,7 @@
     {
       "Field": "autoSearchNPCThinkID",
       "Name": "Funnel Mode (Above 0)",
-      "Description": "Any value above 0 makes this a funnel bullet: it registers with the funnel targeting system, and with Follow Type 1 it is placed in a ring around the shooter (Funnel Formation Radius and Height). For player shooters the funnel count comes from Intelligence (up to 14: 1, 15-18: 2, 19-24: 3, 25-30: 4, 31+: 5) unless Funnel Count Ignores Intelligence is on. Only \"above 0\" matters; the ID itself isn't used as an NpcThinkParam row."
+      "Description": "Any value above 0 makes this a funnel bullet: it registers with the funnel targeting system, and with Follow Type 1 it is placed in a ring around the shooter (Funnel Formation Radius and Height).\n\nFor player shooters the funnel count comes from Intelligence (up to 14: 1, 15-18: 2, 19-24: 3, 25-30: 4, 31+: 5) unless Funnel Count Ignores Intelligence is on.\n\nOnly \"above 0\" matters; the ID itself isn't used as an NpcThinkParam row."
     },
     {
       "Field": "HitBulletID",
@@ -192,12 +192,12 @@
     {
       "Field": "attackRateDecay7",
       "Name": "Status Effect Decay [%/s]",
-      "Description": "As Physical Attack Decay, for the strength of the special effects the bullet's hit applies (status build-up such as poison, bleed or frost). Retail matches the bullet's other decays (420 on arrows, 300 on greatarrows)."
+      "Description": "As Physical Attack Decay, for the strength of the special effects the bullet's hit applies (status build-up such as poison, bleed or frost)."
     },
     {
       "Field": "subHitRadius",
       "Name": "Second Hit Radius [m]",
-      "Description": "When above 0 and Penetrate Map is off, the bullet registers a second hit linked to the first, with this radius in place of Hit Radius; the two hits carry different internal flags (what the second hit is used for is not established). -1: none. Retail 0.02 on arrows (Hit Radius 0.1), 0.1 on Storm Ruler, up to 0.5."
+      "Description": "When above 0 and Penetrate Map is off, the bullet registers a second hit linked to the first, with this radius in place of Hit Radius. -1: none.\n\nThe two hits carry different internal flags; what the second hit is used for is not known."
     },
     {
       "Field": "shootAngleXZ",
@@ -252,7 +252,7 @@
     {
       "Field": "multiTargetCheckLineOfSight",
       "Name": "Multi-Target Search: Line of Sight",
-      "Description": "Set: a target only counts for the multi-target search when a ray from the shooter to the target is not blocked. Retail: set on Fan Daggers, Omen Bairn wraiths and Glintstone Scrap."
+      "Description": "Set: a target only counts for the multi-target search when a ray from the shooter to the target is not blocked."
     },
     {
       "Field": "pad_old",
@@ -267,12 +267,12 @@
     {
       "Field": "FollowType",
       "Name": "Follow Type",
-      "Description": "What the bullet moves with. 0: nothing. 1: the shooter's dummy poly. 2: the shooter's feet, one-to-one. 3: the target point (the lock-on target, or the aim point ahead). 4: nothing; the bullet hugs the ground instead. 5: the middle of the shooter's body."
+      "Description": "What the bullet moves with. Follow shooter uses the shooter's dummy poly. Follow target uses the target point (the lock-on target, or the aim point ahead). Slide along ground follows nothing; the bullet hugs the ground instead. Return to shooter heads for the middle of the shooter's body."
     },
     {
       "Field": "EmittePosType",
       "Name": "Emitter Source Type",
-      "Description": "Where the bullet is created. 0: the shooter's dummy poly. 1: around the shooter (Emitter Source Radius). 2: the dummy poly with a level orientation (meteors). 3: at or near the target. 4: around the nearest enemy (Emitter Source Radius). 5: the parent bullet, for chained bullets. 6: a stored placement. Shot angles apply only to 0 and 2."
+      "Description": "Where the bullet is created.\n\nShooter + randomCreateRadius and Nearest enemy + randomCreateRadius place it around the shooter or the nearest enemy (Emitter Source Radius). Higher elevation uses the shooter's dummy poly with a level orientation (meteors). Parent bullet is for chained bullets. Above and behind target uses a stored placement. Shot angles apply only to Default and Higher elevation."
     },
     {
       "Field": "isAttackSFX",
@@ -312,7 +312,7 @@
     {
       "Field": "isHitOtherBulletForceEraseB",
       "Name": "Is Absorbed by Absorb Fields",
-      "Description": "On: the bullet is absorbed by bullets with Attach Effect Type 5: it ends without its hit effect and counts as absorbed (Launch Condition Type 6)."
+      "Description": "On: the bullet is absorbed by bullets with Attach Effect Type Absorb Bullet: it ends without its hit effect and counts as absorbed (Launch Condition Type 6)."
     },
     {
       "Field": "isHitForceMagic",
@@ -417,7 +417,7 @@
     {
       "Field": "sfxPostureType",
       "Name": "SFX Posture Type",
-      "Description": "Orientation given to effects and chained bullets created from this bullet. 0: the bullet's own. 1: levelled (world up); also levels the launch. 2: the normal of the surface hit."
+      "Description": "Orientation given to effects and chained bullets created from this bullet. Global Y Axis levels them (world up) and also levels the launch; Impact uses the normal of the surface hit."
     },
     {
       "Field": "createLimitGroupId",
@@ -497,12 +497,12 @@
     {
       "Field": "ballisticCalcType",
       "Name": "Ballistic Calculation Type",
-      "Description": "0: the bullet is fired along the aim. 1: howitzer: the launch elevation and speed are solved to arc onto the target, within the Howitzer limits; uses Gravity: In Range."
+      "Description": "How the launch is calculated. With Howitzer (Arc to Target), the launch elevation and speed are solved to arc onto the target within the Howitzer limits, using Gravity: In Range."
     },
     {
       "Field": "attachEffectType",
       "Name": "Attach Effect Type",
-      "Description": "A field this bullet puts on other bullets while it flies. 1 pushes away, 2 ends, 3 pushes away, 4 erases, 5 absorbs, 6 remotely detonates. Only bullets with the matching flag are affected (Is Pushed by Force Fields, Is Ended by Flare Fields, Is Pushed by Dark Force Fields, Is Erased by Erase Fields, Is Absorbed by Absorb Fields, Can be Remotely Detonated)."
+      "Description": "A field this bullet puts on other bullets while it flies. Only bullets with the matching flag are affected: Is Pushed by Force Fields, Is Ended by Flare Fields, Is Pushed by Dark Force Fields, Is Erased by Erase Fields, Is Absorbed by Absorb Fields, or Can be Remotely Detonated."
     },
     {
       "Field": "seId_Bullet1",
@@ -582,47 +582,47 @@
     {
       "Field": "multiTargetSearchDist",
       "Name": "Multi-Target Search: Max Distance",
-      "Description": "Multi-target shot: targets are searched within this distance (m) of the search origin. 0: no target qualifies (retail 0 on all but 142 rows, e.g. Fan Daggers 25, Glintstone Scrap 15)."
+      "Description": "Multi-target shot: targets are searched within this distance (m) of the search origin. 0: no target qualifies."
     },
     {
       "Field": "multiTargetSearchAngleH1",
       "Name": "Multi-Target Search: Horizontal Angle 1",
-      "Description": "Multi-target shot: largest horizontal angle (degrees) from the shooter's facing for targets on one side; the other side uses Horizontal Angle 2. Retail 45, 90 or 180."
+      "Description": "Multi-target shot: largest horizontal angle (degrees) from the shooter's facing for targets on one side; the other side uses Horizontal Angle 2."
     },
     {
       "Field": "multiTargetSearchAngleH2",
       "Name": "Multi-Target Search: Horizontal Angle 2",
-      "Description": "Multi-target shot: largest horizontal angle (degrees) from the shooter's facing for targets on the other side from Horizontal Angle 1. Retail usually equal to it (40 vs 90 on one enemy bullet)."
+      "Description": "Multi-target shot: largest horizontal angle (degrees) from the shooter's facing for targets on the other side from Horizontal Angle 1."
     },
     {
       "Field": "multiTargetSearchAngleV1",
       "Name": "Multi-Target Search: Vertical Angle 1",
-      "Description": "Multi-target shot: largest vertical angle (degrees) for targets on one side of the horizontal (below, by the sign test); the other side uses Vertical Angle 2. Retail always equal to Vertical Angle 2."
+      "Description": "Multi-target shot: largest vertical angle (degrees) for targets on one side of the horizontal (below, by the sign test); the other side uses Vertical Angle 2."
     },
     {
       "Field": "multiTargetSearchAngleV2",
       "Name": "Multi-Target Search: Vertical Angle 2",
-      "Description": "Multi-target shot: largest vertical angle (degrees) for targets on the other side of the horizontal (above, by the sign test). Retail always equal to Vertical Angle 1."
+      "Description": "Multi-target shot: largest vertical angle (degrees) for targets on the other side of the horizontal (above, by the sign test)."
     },
     {
       "Field": "multiTargetSearchBackOffset",
       "Name": "Multi-Target Search: Origin Back Offset",
-      "Description": "Multi-target shot: the search origin is moved this far (m) behind the shooter, along its facing, before distances and angles are measured. Retail 0 on every row."
+      "Description": "Multi-target shot: the search origin is moved this far (m) behind the shooter, along its facing, before distances and angles are measured."
     },
     {
       "Field": "multiTargetSearchMinDist",
       "Name": "Multi-Target Search: Min Distance",
-      "Description": "Multi-target shot: targets closer than this distance (m) to the search origin are skipped. Retail 0 on every row."
+      "Description": "Multi-target shot: targets closer than this distance (m) to the search origin are skipped."
     },
     {
       "Field": "multiTargetAimAngleH",
       "Name": "Multi-Target Aim Horizontal Angle [deg]",
-      "Description": "When the shot picks which found multi-target target to aim at, a target only qualifies if its horizontal direction is within this angle of the shot's facing (and within the vertical angle below); the nearest one that qualifies is aimed at, otherwise the shot keeps its direction. Retail 5 (4 on Fan Daggers) on the 68 multi-target rows."
+      "Description": "When the shot picks which found multi-target target to aim at, a target only qualifies if its horizontal direction is within this angle of the shot's facing (and within the vertical angle below).\n\nThe nearest one that qualifies is aimed at, otherwise the shot keeps its direction."
     },
     {
       "Field": "multiTargetAimAngleV",
       "Name": "Multi-Target Aim Vertical Angle [deg]",
-      "Description": "Vertical limit for the same pick: the target's pitch must differ from the shot's by less than this angle. 0 means no target ever qualifies. Retail 45 on the 68 multi-target rows (Fan Daggers and the 20050100 series)."
+      "Description": "Vertical limit for the same pick: the target's pitch must differ from the shot's by less than this angle. 0 means no target ever qualifies."
     },
     {
       "Field": "unknown_10",
@@ -632,7 +632,7 @@
     {
       "Field": "attackRateDecay0",
       "Name": "Physical Attack Decay [%/s]",
-      "Description": "While the bullet flies, its physical attack multiplier (starts at 100%) drops by this many percent per second, down to 0. Retail 420 on arrows (gone after about 0.24 s), 300 on greatarrows."
+      "Description": "While the bullet flies, its physical attack multiplier (starts at 100%) drops by this many percent per second, down to 0. For example, 420 removes it after about 0.24 s."
     },
     {
       "Field": "attackRateDecay1",
@@ -662,17 +662,17 @@
     {
       "Field": "attackRateDecay6",
       "Name": "Knockback Decay [%/s]",
-      "Description": "As Physical Attack Decay, for the bullet's knockback. Retail 100 on arrows, where the attack decays are 420."
+      "Description": "As Physical Attack Decay, for the bullet's knockback."
     },
     {
       "Field": "attackRateDecay8",
       "Name": "Attack Decay 9 [%/s]",
-      "Description": "As Physical Attack Decay, for a ninth multiplier the bullet's hit carries; nothing was found that reads this multiplier, so it appears to have no effect. Retail 294 on arrows (70% of the others)."
+      "Description": "As Physical Attack Decay, for a ninth multiplier the bullet's hit carries. Appears unused by the game."
     },
     {
       "Field": "attackRateDecay9",
       "Name": "Attack Decay 10 [%/s]",
-      "Description": "As Physical Attack Decay, for a tenth multiplier the bullet's hit carries; nothing was found that reads this multiplier, so it appears to have no effect. Retail 420 on arrows."
+      "Description": "As Physical Attack Decay, for a tenth multiplier the bullet's hit carries. Appears unused by the game."
     },
     {
       "Field": "fh_unknown_padding",

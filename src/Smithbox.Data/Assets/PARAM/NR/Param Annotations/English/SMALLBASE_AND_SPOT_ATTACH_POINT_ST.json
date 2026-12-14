@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 332 rows."
+      "Description": "When on, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -37,27 +37,27 @@
     {
       "Field": "mapVariantNo",
       "Name": "Map ID: DD (Map Variant)",
-      "Description": "Map variant of the tile this attach point belongs to: it is matched against the tens digit of the map block's DD part (m60_BB_CC_D0) when the game collects the attach points of a loaded tile. 0: the normal map; retail 1-5 on the Mountaintop, Crater, Rotted Woods, Great Hollow and Shrouded City versions."
+      "Description": "Map variant of the tile this attach point belongs to: it is matched against the tens digit of the map block's DD part (m60_BB_CC_D0) when the game collects the attach points of a loaded tile."
     },
     {
       "Field": "requiredModifier",
       "Name": "Required Pattern Modifier",
-      "Description": "Not read by the game: input of the offline map-pattern lottery. In retail results the attach point is used only in patterns that have this modifier (0: none). Retail: 11-15 (Shifting Earth maps), 180 (Night Horde), 700-708 (starting areas)."
+      "Description": "Not read by the game: input of the offline map-pattern lottery. In the shipped results the attach point is used only in patterns that have this modifier (0: none)."
     },
     {
       "Field": "excludedModifier1",
       "Name": "Excluded Pattern Modifier 1",
-      "Description": "Not read by the game: input of the offline map-pattern lottery. In retail results the attach point is never used in a pattern that has this modifier (0: none). Retail: 11-15, the Shifting Earth maps that cover the spot."
+      "Description": "Not read by the game: input of the offline map-pattern lottery. In the shipped results the attach point is never used in a pattern that has this modifier (0: none)."
     },
     {
       "Field": "excludedModifier2",
       "Name": "Excluded Pattern Modifier 2",
-      "Description": "Not read by the game: input of the offline map-pattern lottery. In retail results the attach point is (almost) never used in a pattern that has this modifier (0: none). Retail: 700-708 on major bases (the starting area that replaces them), 11-15 on a few rows."
+      "Description": "Not read by the game: input of the offline map-pattern lottery. In the shipped results the attach point is (almost) never used in a pattern that has this modifier (0: none)."
     },
     {
       "Field": "attachPointEntityId",
       "Name": "Attachment Point Entity ID",
-      "Description": "Entity ID of the SmallBaseAttach region where the placed site's map is attached (e.g. 1042372999). The region is usually not in the small tile the row names but in the large tile that covers it (m60_XX_ZZ_D2, XX and ZZ a quarter of the small grid, D the variant): 374 of the 474 retail regions found are there, 100 in the small tile. Some rows have no region in any retail map (26 on the normal map, and the 62 Great Hollow rows, whose maps aren't in the game's file list)."
+      "Description": "Entity ID of the SmallBaseAttach region where the placed site's map is attached (e.g. 1042372999). The region is usually not in the small tile the row names but in the large tile that covers it (m60_XX_ZZ_D2, XX and ZZ a quarter of the small grid, D the variant).\n\nSome rows have no region in any map (26 on the normal map, and the 62 Great Hollow rows, whose maps aren't in the game's file list)."
     },
     {
       "Field": "defaultSmallBase",
@@ -67,132 +67,132 @@
     {
       "Field": "allowDefine100",
       "Name": "Allow Site Type 100",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 100 (retail: Ruins) may stand here. On Great Hollow patterns the same flag means row 1100, on the second pattern set row 2100. Used to find which site type a placed site belongs to."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 100 (Ruins) may stand here. On Great Hollow patterns the same flag means row 1100, on the second pattern set row 2100. Used to find which site type a placed site belongs to."
     },
     {
       "Field": "allowDefine101",
       "Name": "Allow Site Type 101",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 101 (retail: Ruins) may stand here (1101 on the Great Hollow, 2101 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 101 (Ruins) may stand here (1101 on the Great Hollow, 2101 on the second pattern set)."
     },
     {
       "Field": "allowDefine102",
       "Name": "Allow Site Type 102",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 102 (retail: Ruins) may stand here (1102 on the Great Hollow, 2102 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 102 (Ruins) may stand here (1102 on the Great Hollow, 2102 on the second pattern set)."
     },
     {
       "Field": "allowDefine103",
       "Name": "Allow Site Type 103",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 103 (retail: Basement) may stand here (1103 on the Great Hollow, 2103 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 103 (Basement) may stand here (1103 on the Great Hollow, 2103 on the second pattern set)."
     },
     {
       "Field": "allowDefine104",
       "Name": "Allow Site Type 104",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 104 (retail: Field Boss) may stand here (1104 on the Great Hollow, 2104 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 104 (Field Boss) may stand here (1104 on the Great Hollow, 2104 on the second pattern set)."
     },
     {
       "Field": "allowDefine105",
       "Name": "Allow Site Type 105",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 105 (retail: Field Boss) may stand here (1105 on the Great Hollow, 2105 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 105 (Field Boss) may stand here (1105 on the Great Hollow, 2105 on the second pattern set)."
     },
     {
       "Field": "allowDefine106",
       "Name": "Allow Site Type 106",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 106 (retail: Field Boss) may stand here (1106 on the Great Hollow, 2106 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 106 (Field Boss) may stand here (1106 on the Great Hollow, 2106 on the second pattern set)."
     },
     {
       "Field": "allowDefine107",
       "Name": "Allow Site Type 107",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 107 (retail: Night Horde) may stand here (1107 on the Great Hollow, 2107 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 107 (Night Horde) may stand here (1107 on the Great Hollow, 2107 on the second pattern set)."
     },
     {
       "Field": "allowDefine108",
       "Name": "Allow Site Type 108",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 108 (retail: Night Boss, Day 1) may stand here (1108 on the Great Hollow, 2108 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 108 (Night Boss, Day 1) may stand here (1108 on the Great Hollow, 2108 on the second pattern set)."
     },
     {
       "Field": "allowDefine109",
       "Name": "Allow Site Type 109",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 109 (retail: Night Boss, Day 2) may stand here (1109 on the Great Hollow, 2109 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 109 (Night Boss, Day 2) may stand here (1109 on the Great Hollow, 2109 on the second pattern set)."
     },
     {
       "Field": "allowDefine122",
       "Name": "Allow Site Type 122",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 122 may stand here (1122 on the Great Hollow, 2122 on the second pattern set). Retail: never set."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 122 may stand here (1122 on the Great Hollow, 2122 on the second pattern set). No row in the base game sets it, so it is untested."
     },
     {
       "Field": "allowDefine123",
       "Name": "Allow Site Type 123",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 123 may stand here (1123 on the Great Hollow, 2123 on the second pattern set). Retail: never set."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 123 may stand here (1123 on the Great Hollow, 2123 on the second pattern set). No row in the base game sets it, so it is untested."
     },
     {
       "Field": "allowDefine200",
       "Name": "Allow Site Type 200",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 200 (retail: Sorcerer's Rise) may stand here (1200 on the Great Hollow, 2200 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 200 (Sorcerer's Rise) may stand here (1200 on the Great Hollow, 2200 on the second pattern set)."
     },
     {
       "Field": "allowDefine201",
       "Name": "Allow Site Type 201",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 201 (retail: Church) may stand here (1201 on the Great Hollow, 2201 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 201 (Church) may stand here (1201 on the Great Hollow, 2201 on the second pattern set)."
     },
     {
       "Field": "allowDefine202",
       "Name": "Allow Site Type 202",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 202 (retail: Maris) may stand here (1202 on the Great Hollow, 2202 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 202 (Maris) may stand here (1202 on the Great Hollow, 2202 on the second pattern set)."
     },
     {
       "Field": "allowDefine203",
       "Name": "Allow Site Type 203",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 203 (retail: Small Camp) may stand here (1203 on the Great Hollow, 2203 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 203 (Small Camp) may stand here (1203 on the Great Hollow, 2203 on the second pattern set)."
     },
     {
       "Field": "allowDefine204",
       "Name": "Allow Site Type 204",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 204 (retail: Township) may stand here (1204 on the Great Hollow, 2204 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 204 (Township) may stand here (1204 on the Great Hollow, 2204 on the second pattern set)."
     },
     {
       "Field": "allowDefine205",
       "Name": "Allow Site Type 205",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 205 (retail: Small Camp Caravans) may stand here (1205 on the Great Hollow, 2205 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 205 (Small Camp Caravans) may stand here (1205 on the Great Hollow, 2205 on the second pattern set)."
     },
     {
       "Field": "allowDefine206",
       "Name": "Allow Site Type 206",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 206 (retail: Ruined Sorcerer's Rise) may stand here (1206 on the Great Hollow, 2206 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 206 (Ruined Sorcerer's Rise) may stand here (1206 on the Great Hollow, 2206 on the second pattern set)."
     },
     {
       "Field": "allowDefine207",
       "Name": "Allow Site Type 207",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 207 (retail: Fell Omen) may stand here (1207 on the Great Hollow, 2207 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 207 (Fell Omen) may stand here (1207 on the Great Hollow, 2207 on the second pattern set)."
     },
     {
       "Field": "allowDefine208",
       "Name": "Allow Site Type 208",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 208 (retail: Small Camp) may stand here (1208 on the Great Hollow, 2208 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 208 (Small Camp) may stand here (1208 on the Great Hollow, 2208 on the second pattern set)."
     },
     {
       "Field": "allowDefine209",
       "Name": "Allow Site Type 209",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 209 (retail: Evergaol) may stand here (1209 on the Great Hollow, 2209 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 209 (Evergaol) may stand here (1209 on the Great Hollow, 2209 on the second pattern set)."
     },
     {
       "Field": "allowDefine222",
       "Name": "Allow Site Type 222",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 222 may stand here (1222 on the Great Hollow, 2222 on the second pattern set). Retail: never set."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 222 may stand here (1222 on the Great Hollow, 2222 on the second pattern set). No row in the base game sets it, so it is untested."
     },
     {
       "Field": "allowDefine223",
       "Name": "Allow Site Type 223",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 223 may stand here (1223 on the Great Hollow, 2223 on the second pattern set). Retail: never set."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 223 may stand here (1223 on the Great Hollow, 2223 on the second pattern set). No row in the base game sets it, so it is untested."
     },
     {
       "Field": "unknown_13",
       "Name": "Not Loaded With Pattern",
-      "Description": "Copied to the placed site. Set: the site's map is left out of the list of site maps requested when the expedition's map is set up (how such sites are loaded instead is not established). Retail: set on boss, event, Night Horde and Evergaol spots, clear on bases."
+      "Description": "Copied to the placed site. Set: the site's map is left out of the list of site maps requested when the expedition's map is set up (how such sites are loaded instead is not known)."
     },
     {
       "Field": "posX",
       "Name": "Placement Location: X",
-      "Description": "Appears unused by the game. A copy of the attach point region's X position, measured in the small tile the row names (Area, Grid X, Grid Z). When the region is in the large tile that covers it (map ID ending in 2), the region's position is this plus the small tile's offset in the large tile. Keep it equal to the region when moving one."
+      "Description": "Appears unused by the game. A copy of the attach point region's X position, measured in the small tile the row names (Area, Grid X, Grid Z).\n\nWhen the region is in the large tile that covers it (map ID ending in 2), the region's position is this plus the small tile's offset in the large tile. Keep it equal to the region when moving one."
     },
     {
       "Field": "posY",
@@ -212,32 +212,32 @@
     {
       "Field": "excludedModifier3",
       "Name": "Excluded Pattern Modifier 3",
-      "Description": "Not read by the game: a third excluded modifier for the offline map-pattern lottery, like Excluded Pattern Modifier 2. Retail: 703 or 705 on 6 rows."
+      "Description": "Not read by the game: a third excluded modifier for the offline map-pattern lottery, like Excluded Pattern Modifier 2."
     },
     {
       "Field": "allowDefine110",
       "Name": "Allow Site Type 110",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 110 (retail: Great Church) may stand here (1110 on the Great Hollow, 2110 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 110 (Great Church) may stand here (1110 on the Great Hollow, 2110 on the second pattern set)."
     },
     {
       "Field": "allowDefine111",
       "Name": "Allow Site Type 111",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 111 (retail: Fort) may stand here (1111 on the Great Hollow, 2111 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 111 (Fort) may stand here (1111 on the Great Hollow, 2111 on the second pattern set)."
     },
     {
       "Field": "allowDefine112",
       "Name": "Allow Site Type 112",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 112 (retail: Great Church) may stand here (1112 on the Great Hollow, 2112 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 112 (Great Church) may stand here (1112 on the Great Hollow, 2112 on the second pattern set)."
     },
     {
       "Field": "allowDefine113",
       "Name": "Allow Site Type 113",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 113 (retail: Castle) may stand here (1113 on the Great Hollow, 2113 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 113 (Castle) may stand here (1113 on the Great Hollow, 2113 on the second pattern set)."
     },
     {
       "Field": "allowDefine114",
       "Name": "Allow Site Type 114",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 114 (retail: Field Boss) may stand here (1114 on the Great Hollow, 2114 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 114 (Field Boss) may stand here (1114 on the Great Hollow, 2114 on the second pattern set)."
     },
     {
       "Field": "allowDefine115",
@@ -277,37 +277,37 @@
     {
       "Field": "allowDefine210",
       "Name": "Allow Site Type 210",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 210 (retail: Rotted Church) may stand here (1210 on the Great Hollow, 2210 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 210 (Rotted Church) may stand here (1210 on the Great Hollow, 2210 on the second pattern set)."
     },
     {
       "Field": "allowDefine211",
       "Name": "Allow Site Type 211",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 211 (retail: Rotted Small Camp) may stand here (1211 on the Great Hollow, 2211 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 211 (Rotted Small Camp) may stand here (1211 on the Great Hollow, 2211 on the second pattern set)."
     },
     {
       "Field": "allowDefine212",
       "Name": "Allow Site Type 212",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 212 (retail: Gnoster) may stand here (1212 on the Great Hollow, 2212 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 212 (Gnoster) may stand here (1212 on the Great Hollow, 2212 on the second pattern set)."
     },
     {
       "Field": "allowDefine213",
       "Name": "Allow Site Type 213",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 213 (retail: Libra) may stand here (1213 on the Great Hollow, 2213 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 213 (Libra) may stand here (1213 on the Great Hollow, 2213 on the second pattern set)."
     },
     {
       "Field": "allowDefine214",
       "Name": "Allow Site Type 214",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 214 (retail: Libra, Deal) may stand here (1214 on the Great Hollow, 2214 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 214 (Libra, Deal) may stand here (1214 on the Great Hollow, 2214 on the second pattern set)."
     },
     {
       "Field": "allowDefine215",
       "Name": "Allow Site Type 215",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 215 (retail: Evergaol) may stand here (1215 on the Great Hollow, 2215 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 215 (Evergaol) may stand here (1215 on the Great Hollow, 2215 on the second pattern set)."
     },
     {
       "Field": "allowDefine216",
       "Name": "Allow Site Type 216",
-      "Description": "Set: a site of SmallBaseAndSpotDefine row 216 (retail: Church) may stand here (1216 on the Great Hollow, 2216 on the second pattern set)."
+      "Description": "When on, a site of SmallBaseAndSpotDefine row 216 (Church) may stand here (1216 on the Great Hollow, 2216 on the second pattern set)."
     },
     {
       "Field": "allowDefine217",

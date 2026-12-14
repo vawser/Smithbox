@@ -27,7 +27,7 @@
     {
       "Field": "isUseOption",
       "Name": "Follows Camera Option",
-      "Description": "If ON, this camera effect is affected by the direction camera ON/OFF option in the game settings and does not play while the option is off. If OFF, the effect always plays."
+      "Description": "When on, this camera effect is affected by the direction camera ON/OFF option in the game settings and does not play while the option is off. When off, the effect always plays."
     },
     {
       "Field": "pad2",

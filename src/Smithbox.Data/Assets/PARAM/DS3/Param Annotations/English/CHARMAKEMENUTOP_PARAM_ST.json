@@ -32,7 +32,7 @@
     {
       "Field": "PreviewMode",
       "Name": "Preview Mode",
-      "Description": "Camera framing of the preview character while this entry is selected. 0: full body with armour. 1: full body without armour. 2: face close-up."
+      "Description": "Camera framing of the preview character while this entry is selected."
     },
     {
       "Field": "reserved",

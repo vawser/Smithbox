@@ -2,7 +2,7 @@
   "Param": "ASSET_MODEL_SFX_PARAM_ST",
   "Type": "ASSET_MODEL_SFX_PARAM_ST",
   "Name": "ASSET_MODEL_SFX_PARAM_ST",
-  "Description": "Effects attached to a placed asset's model. Row ID = asset model number × 1000 + state × 100 + relative ID: state is 0 before and 1 after the asset breaks (likely); the relative ID (0–99) is picked at random from the up-to-4 SFX relative IDs set on the MSB asset part (negative entries skipped). Up to 8 effects per row.",
+  "Description": "Effects attached to a placed asset's model. Up to 8 effects per row.\n\nRow ID = asset model number × 1000 + state × 100 + relative ID. State is 0 before and 1 after the asset breaks (likely). The relative ID (0–99) is picked at random from the up-to-4 SFX relative IDs set on the MSB asset part (negative entries skipped).",
   "Fields": [
     {
       "Field": "sfxId_0",
@@ -122,7 +122,7 @@
     {
       "Field": "isDisableIV",
       "Name": "Is Irradiance Volume Disabled",
-      "Description": "Sets a flag on every effect this row spawns. The flag's rendering effect isn't traced; the name suggests the effects are left out of irradiance volume capture. Retail never sets it."
+      "Description": "Sets a flag on every effect this row spawns. Its rendering effect is not known; the name suggests the effects are left out of irradiance volume capture. It is never set on existing rows, so turning it on is untested."
     },
     {
       "Field": "reserve_7",

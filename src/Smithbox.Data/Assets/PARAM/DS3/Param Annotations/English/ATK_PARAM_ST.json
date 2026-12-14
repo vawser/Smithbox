@@ -402,7 +402,7 @@
     {
       "Field": "0x81_1",
       "Name": "Unused Attack Flag",
-      "Description": "Not used by the game: no read of this bit was found. 0 on every retail attack."
+      "Description": "Not used by the game: no read of this bit was found."
     },
     {
       "Field": "atkBehaviorId",
@@ -412,12 +412,12 @@
     {
       "Field": "sameAttackJudgmentId",
       "Name": "Same Attack Judgment ID",
-      "Description": "Copied into the attack's hit data; its effect is not traced. Retail: 1 on 1,884 enemy attacks, 1 or 2 on 431 player attacks, 0 elsewhere."
+      "Description": "Copied into the attack's hit data; its effect is not known."
     },
     {
       "Field": "deathCauseId",
       "Name": "Death Cause ID",
-      "Description": "Left at 0 on every retail attack."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "decalId1",

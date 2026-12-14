@@ -32,7 +32,7 @@
     {
       "Field": "staminaRate",
       "Name": "Guard Stamina Damage Multiplier",
-      "Description": "Multiplies the stamina a guarding player loses to the attack in PvP; a guard breaks when this reaches the player's current stamina. 1: unchanged. Retail: 1.25 on almost every row."
+      "Description": "Multiplies the stamina a guarding player loses to the attack in PvP; a guard breaks when this reaches the player's current stamina. 1: unchanged."
     },
     {
       "Field": "saRate",

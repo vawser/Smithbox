@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail sets it on most rows, which work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game: rows with it set work normally."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,17 +22,17 @@
     {
       "Field": "itemId",
       "Name": "Goods ID",
-      "Description": "EquipParamGoods row of the gesture. The gesture menu takes the name and icon from this goods row, and unlocking the gesture adds this goods item if the player doesn't own it. Retail: 9000+ (base game), 2009000+ (DLC)."
+      "Description": "EquipParamGoods row of the gesture. The gesture menu takes the name and icon from this goods row, and unlocking the gesture adds this goods item if the player doesn't own it."
     },
     {
       "Field": "msgAnimId",
       "Name": "Message Animation ID",
-      "Description": "Animation played by the phantom of a player message left with this gesture attached. Retail: 80000 + 10 × gesture ID for most rows."
+      "Description": "Animation played by the phantom of a player message left with this gesture attached. Most gestures use 80000 + 10 × gesture ID."
     },
     {
       "Field": "cannotUseRiding",
       "Name": "Cannot Use while Riding",
-      "Description": "The gesture can't be used while riding Torrent. Retail: set on every row."
+      "Description": "When on, the gesture can't be used while riding Torrent."
     },
     {
       "Field": "pad2",

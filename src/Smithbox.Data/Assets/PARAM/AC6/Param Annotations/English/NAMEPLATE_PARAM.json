@@ -7,7 +7,7 @@
     {
       "Field": "catalogTextID",
       "Name": "Display Text ID",
-      "Description": "Menu text ID of the plate's name. 0: a default name is shown (retail uses 0 everywhere)."
+      "Description": "Menu text ID of the plate's name. 0: a default name is shown."
     },
     {
       "Field": "price",
@@ -17,7 +17,7 @@
     {
       "Field": "unk08",
       "Name": "Name plate group",
-      "Description": "Appears unused by the game. Retail groups the plates by price: 0 for 150-point plates, 1 for 350, 2 and 3 for 650, 4 for 1,000-1,500, 5 for plates that are not sold (price 0; unlocked by grade rank, win counts and similar)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "pad",

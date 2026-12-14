@@ -2,7 +2,7 @@
   "Param": "BUDDY_PARAM_ST",
   "Type": "BUDDY_PARAM_ST",
   "Name": "BUDDY_PARAM_ST",
-  "Description": "Spirit Ash summons. A spirit ash item (EquipParamGoods) applies a SpEffect; its ID rounded down to a multiple of 100 picks the rows (Trigger SpEffect ID), and the last two digits are the upgrade level (e.g. 200005 is Black Knife Tiche +5). Every row with that Trigger SpEffect ID spawns one character, so a group summon uses one row per member.",
+  "Description": "Spirit Ash summons.\n\nA spirit ash item (EquipParamGoods) applies a SpEffect; its ID rounded down to a multiple of 100 picks the rows (Trigger SpEffect ID), and the last two digits are the upgrade level (e.g. 200005 is Black Knife Tiche +5).\n\nEvery row with that Trigger SpEffect ID spawns one character, so a group summon uses one row per member.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -37,12 +37,12 @@
     {
       "Field": "npcParamId_ridden",
       "Name": "NPC Param ID - Mount",
-      "Description": "NpcParam of a mount for the summoned character; when set, this NpcParam is also used for the spawn clearance. -1: none. Retail -1 on every row."
+      "Description": "NpcParam of a mount for the summoned character; when set, this NpcParam is also used for the spawn clearance. -1: none."
     },
     {
       "Field": "npcThinkParamId_ridden",
       "Name": "NPC Think Param ID - Mount",
-      "Description": "NpcThinkParam of the mount set in NPC Param ID - Mount. -1: none. Retail -1 on every row."
+      "Description": "NpcThinkParam of the mount set in NPC Param ID - Mount. -1: none."
     },
     {
       "Field": "x_offset",
@@ -62,17 +62,17 @@
     {
       "Field": "appearOnAroundSekihi",
       "Name": "Appear around Summoning Stone",
-      "Description": "If any row of the summon has this set, the group appears around the area's summoning stone instead of beside the player. Ignored in the Colosseum. Retail: Putrid Corpse, Giant Rat and similar ashes."
+      "Description": "If any row of the summon has this set, the group appears around the area's summoning stone instead of beside the player. Ignored in the Colosseum."
     },
     {
       "Field": "disablePCTargetShare",
       "Name": "Disable Player Target Share",
-      "Description": "Leaves the summon out of target sharing with the player. Retail: Putrid Corpse, Giant Rat, Marionette Soldier and similar ashes."
+      "Description": "Leaves the summon out of target sharing with the player."
     },
     {
       "Field": "pcFollowType",
       "Name": "Player Follow Type",
-      "Description": "Follow behaviour read by the summon's AI script. Retail: 0 most ashes; 1 the ashes that appear around the stone (Putrid Corpse, Giant Rat, Marionette Soldier); 2 Latenna and the Mimic Tear."
+      "Description": "Follow behaviour used by the summon's AI script."
     },
     {
       "Field": "Reserve",
@@ -142,7 +142,7 @@
     {
       "Field": "generateAnimId",
       "Name": "Appear Animation ID",
-      "Description": "Animation the summon plays when it appears or is moved back beside the player. Retail 1830; 60500–60509 for player-model summons."
+      "Description": "Animation the summon plays when it appears or is moved back beside the player."
     },
     {
       "Field": "Reserve2",
@@ -202,7 +202,7 @@
     {
       "Field": "arenaHostileSpEffect_1",
       "Name": "Colosseum Hostile SpEffect 1",
-      "Description": "In the Colosseum, kept on the summon while it is hostile to the local player. -1: none. Retail 1400 on every row."
+      "Description": "In the Colosseum, kept on the summon while it is hostile to the local player. -1: none."
     },
     {
       "Field": "arenaHostileSpEffect_2",

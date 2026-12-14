@@ -7,12 +7,12 @@
     {
       "Field": "unknown_0",
       "Name": "Unknown",
-      "Description": "No reader found. Retail: 1 on both rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "getSoul",
       "Name": "Runes Awarded",
-      "Description": "Runes given to the player when a script awards this row. Retail: 1 on row 0, 0 on row 599999999."
+      "Description": "Runes given to the player when a script awards this row."
     }
   ]
 }

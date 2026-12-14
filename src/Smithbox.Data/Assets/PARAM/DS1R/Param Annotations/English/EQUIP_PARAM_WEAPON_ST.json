@@ -2,7 +2,7 @@
   "Param": "EQUIP_PARAM_WEAPON_ST",
   "Type": "EQUIP_PARAM_WEAPON_ST",
   "Name": "EQUIP_PARAM_WEAPON_ST",
-  "Description": "Defines weapon types and each affinity.\nIncludes arrows and bolts. Responsible for scaling shown on certain consumables.\nIDs not ending in a multiple of 100 are ignored.\nPermitting affinities on a weapon without affinity rows at the correct IDs will result in the nearest 10000 being used.\nSpEffects specified here can be modified by upgrades in ReinforceParamWeapon.",
+  "Description": "Defines weapon types and each affinity. Includes arrows and bolts. Responsible for scaling shown on certain consumables.\n\nIDs not ending in a multiple of 100 are ignored. Permitting affinities on a weapon without affinity rows at the correct IDs will result in the nearest 10000 being used.\n\nSpEffects specified here can be modified by upgrades in ReinforceParamWeapon.",
   "Fields": [
     {
       "Field": "behaviorVariationId",
@@ -27,7 +27,7 @@
     {
       "Field": "weaponWeightRate",
       "Name": "Equipment Weight Ratio",
-      "Description": "Affects animation recovery timing (such as dodging or follow-up attacks) via TAE event 300.\nHigher values mean slower recovery, lower values mean faster recovery.\nValues determine how much of the early recovery event (if present) is not active, from 0% to 100%.\nEffects of values will be dependent on the length of the early recovery event.\n1 = 100% (slowest), .5 = 50% (half), 0 = 0% (fastest)"
+      "Description": "Affects animation recovery timing (such as dodging or follow-up attacks) via TAE event 300. Higher values mean slower recovery, lower values mean faster recovery.\n\nValues determine how much of the early recovery event (if present) is not active, from 0% to 100%. The effect depends on the length of the early recovery event. 1 = 100% (slowest), 0.5 = 50% (half), 0 = 0% (fastest)."
     },
     {
       "Field": "fixPrice",

@@ -12,7 +12,7 @@
     {
       "Field": "conditionHp",
       "Name": "Trigger at HP Below %",
-      "Description": "The maximum percentage of HP required for effect to activate.\n-1 = no requirement, 40 = less than 40% HP, 80 = less than 80% HP"
+      "Description": "Maximum percentage of HP at which the effect activates. -1 means no requirement; for example, 40 means less than 40% HP."
     },
     {
       "Field": "effectEndurance",

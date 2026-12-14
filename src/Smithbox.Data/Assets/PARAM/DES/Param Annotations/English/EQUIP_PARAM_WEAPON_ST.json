@@ -2,7 +2,7 @@
   "Param": "EQUIP_PARAM_WEAPON_ST",
   "Type": "EQUIP_PARAM_WEAPON_ST",
   "Name": "EQUIP_PARAM_WEAPON_ST",
-  "Description": "Defines weapon types and each affinity.\nIncludes arrows and bolts. Responsible for scaling shown on certain consumables.\nIDs not ending in a multiple of 100 are ignored.\nPermitting affinities on a weapon without affinity rows at the correct IDs will result in the nearest 10000 being used.\nSpEffects specified here can be modified by upgrades in ReinforceParamWeapon.",
+  "Description": "Defines weapon types and each affinity. Includes arrows and bolts. Responsible for scaling shown on certain consumables.\n\nIDs not ending in a multiple of 100 are ignored. Permitting affinities on a weapon without affinity rows at the correct IDs will result in the nearest 10000 being used.\n\nSpEffects specified here can be modified by upgrades in ReinforceParamWeapon.",
   "Fields": [
     {
       "Field": "equipModelCategory",

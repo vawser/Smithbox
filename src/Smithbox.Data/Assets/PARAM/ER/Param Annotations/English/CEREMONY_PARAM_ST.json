@@ -2,32 +2,32 @@
   "Param": "CEREMONY_PARAM_ST",
   "Type": "CEREMONY_PARAM_ST",
   "Name": "CEREMONY_PARAM_ST",
-  "Description": "Ceremonies: alternate states of a map block. While a block's ceremony is active, its row can override the place name, the save data's map name and the multiplayer area (Play Region) of the player's location. Retail row IDs start with the map number and end in the ceremony number × 10 (11000020: ceremony 2 of a Leyndell block).",
+  "Description": "Ceremonies: alternate states of a map block. While a block's ceremony is active, its row can override the place name, the save data's map name and the multiplayer area (Play Region) of the player's location.\n\nRow IDs start with the map number and end in the ceremony number × 10 (11000020: ceremony 2 of a Leyndell block).",
   "Fields": [
     {
       "Field": "eventLayerId",
       "Name": "Event Layer ID",
-      "Description": "Event layer of the ceremony. No game read of this value was found. Retail: equals the ceremony number in the row ID."
+      "Description": "Event layer of the ceremony. Its effect is not known."
     },
     {
       "Field": "mapStudioLayerId",
       "Name": "Map Studio Layer ID",
-      "Description": "Map (MSB) layer of the ceremony. No game read of this value was found. Retail: equals the ceremony number in the row ID."
+      "Description": "Map (MSB) layer of the ceremony. Its effect is not known."
     },
     {
       "Field": "multiPlayAreaOffset",
       "Name": "Play Region ID Offset",
-      "Description": "Added to the multiplayer area (Play Region) ID found for the player's position, which is used for online play. 0: no change. Retail: set only on the test-map rows (18999, 4)."
+      "Description": "Added to the multiplayer area (Play Region) ID found for the player's position, which is used for online play. 0: no change."
     },
     {
       "Field": "overrideMapPlaceNameId",
       "Name": "Override Map Place Name ID",
-      "Description": "Replaces the place name (Place Name text) of the player's current location. -1: no override; any other value, including 0 and other negatives, replaces it. Retail: set only on the test-map rows."
+      "Description": "Replaces the place name (Place Name text) of the player's current location. -1: no override; any other value, including 0 and other negatives, replaces it."
     },
     {
       "Field": "overrideSaveMapNameId",
       "Name": "Override Save Map Name ID",
-      "Description": "Replaces the location name ID kept for the save data. -1: no override; any other value replaces it. Retail: set only on the test-map rows."
+      "Description": "Replaces the location name ID kept for the save data. -1: no override; any other value replaces it."
     },
     {
       "Field": "pad2",

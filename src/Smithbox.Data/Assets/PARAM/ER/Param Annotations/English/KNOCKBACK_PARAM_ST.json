@@ -2,7 +2,7 @@
   "Param": "KNOCKBACK_PARAM_ST",
   "Type": "KNOCKBACK_PARAM_ST",
   "Name": "KNOCKBACK_PARAM_ST",
-  "Description": "Timing of the knockback push a character gets from a hit. The hit sets the push direction and distance; when the damage or guard reaction starts the knockback, the row's entry for that reaction sets how the distance is covered: full speed for the Full Speed Time, then a linear slow-down to a stop over the Deceleration Time. The total distance stays the same, so the speed is distance ÷ (full speed time + deceleration time ÷ 2). Players use their body armour's Knockback Param ID (retail: row 1), NPCs their NpcParam Knockback Param ID (retail: row 0).",
+  "Description": "Timing of the knockback push a character gets from a hit. The hit sets the push direction and distance; when the damage or guard reaction starts the knockback, the row's entry for that reaction sets how the distance is covered: full speed for the Full Speed Time, then a linear slow-down to a stop over the Deceleration Time.\n\nThe total distance stays the same, so the speed is distance ÷ (full speed time + deceleration time ÷ 2).\n\nPlayers use their body armour's Knockback Param ID, NPCs their NpcParam Knockback Param ID.",
   "Fields": [
     {
       "Field": "damage_Min_ContTime",
@@ -52,12 +52,12 @@
     {
       "Field": "damage_Breath_ContTime",
       "Name": "Breath Damage - Full Speed Time",
-      "Description": "Seconds at full speed for the breath reaction. Retail leaves it at 0 in every row."
+      "Description": "Seconds at full speed for the breath reaction. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "damage_HeadShot_ContTime",
       "Name": "Headshot Damage - Full Speed Time",
-      "Description": "Seconds at full speed for the headshot reaction. Retail leaves it at 0 in every row."
+      "Description": "Seconds at full speed for the headshot reaction. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "guard_S_ContTime",
@@ -127,12 +127,12 @@
     {
       "Field": "damage_Breath_DecTime",
       "Name": "Breath Damage - Deceleration Time",
-      "Description": "Seconds of linear slow-down for the breath reaction. Retail leaves it at 0 in every row."
+      "Description": "Seconds of linear slow-down for the breath reaction. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "damage_HeadShot_DecTime",
       "Name": "Headshot Damage - Deceleration Time",
-      "Description": "Seconds of linear slow-down for the headshot reaction. Retail leaves it at 0 in every row."
+      "Description": "Seconds of linear slow-down for the headshot reaction. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "guard_S_DecTime",

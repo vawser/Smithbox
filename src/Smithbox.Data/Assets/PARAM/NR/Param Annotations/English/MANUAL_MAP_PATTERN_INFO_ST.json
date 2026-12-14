@@ -2,12 +2,12 @@
   "Param": "MANUAL_MAP_PATTERN_INFO_ST",
   "Type": "MANUAL_MAP_PATTERN_INFO_ST",
   "Name": "MANUAL_MAP_PATTERN_INFO_ST",
-  "Description": "Hand-made map patterns. Each pattern is a header row (Row Type 0: play areas and night bosses) followed by site rows (Row Type 1: which small-base map goes on which attach point) and flag rows (Row Type 2: event flags and modifiers), all sharing the Pattern ID.",
+  "Description": "Hand-made map patterns. All rows of a pattern share the Pattern ID.\n\nRow Type 0: header row (play areas and night bosses).\nRow Type 1: site row (which small-base map goes on which attach point).\nRow Type 2: flag row (event flags and modifiers).",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 1139 rows."
+      "Description": "Set: the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,7 +22,7 @@
     {
       "Field": "patternId",
       "Name": "Pattern ID",
-      "Description": "The pattern this row belongs to; the header row's own ID. Retail: 544 patterns."
+      "Description": "The pattern this row belongs to; the header row's own ID."
     },
     {
       "Field": "rowType",
@@ -32,12 +32,12 @@
     {
       "Field": "unknown_2b",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isInvasionSite",
       "Name": "Is Invasion Site",
-      "Description": "Row Type 1: set: this site gets the invaders in Invasion NPC 1 and 2. At most two sites per pattern get invaders; further flagged sites are ignored. Retail: set on every site row with an invader."
+      "Description": "Row Type 1: when on, this site gets the invaders in Invasion NPC 1 and 2. At most two sites per pattern get invaders; further flagged sites are ignored."
     },
     {
       "Field": "playArea1",
@@ -62,12 +62,12 @@
     {
       "Field": "mapIndex",
       "Name": "Map Index",
-      "Description": "Site rows: which of the small-base map's alternative maps is used (as LotResultSmallBaseAndSpot's Map Index). Retail 0-9."
+      "Description": "Site rows: which of the small-base map's alternative maps is used (as LotResultSmallBaseAndSpot's Map Index)."
     },
     {
       "Field": "variationId",
       "Name": "Variation ID",
-      "Description": "Site rows: the small-base map's variation (as LotResultSmallBaseAndSpot's Variation ID). Retail 0-9."
+      "Description": "Site rows: the small-base map's variation (as LotResultSmallBaseAndSpot's Variation ID)."
     },
     {
       "Field": "eventFlag1",
@@ -112,42 +112,42 @@
     {
       "Field": "modifierId",
       "Name": "Modifier ID 1",
-      "Description": "Row Type 2: modifier of pair 1; it joins the pattern's active modifiers (e.g. 14 Great Hollow, 120). A pair with Event Flag 1 and this both 0 is skipped. 0: none."
+      "Description": "Row Type 2: modifier of pair 1; it joins the pattern's active modifiers. A pair with Event Flag 1 and this both 0 is skipped. 0: none."
     },
     {
       "Field": "modifierId2",
       "Name": "Modifier ID 2",
-      "Description": "Row Type 2: modifier of pair 2 (with Event Flag 2), as Modifier ID 1. Retail: 13000 (Great Hollow start point), 1100, 800 (Buried Treasure Map set)."
+      "Description": "Row Type 2: modifier of pair 2 (with Event Flag 2), as Modifier ID 1."
     },
     {
       "Field": "modifierId3",
       "Name": "Modifier ID 3",
-      "Description": "Row Type 2: modifier of pair 3, as Modifier ID 1. Retail: 704 on 2 rows."
+      "Description": "Row Type 2: modifier of pair 3, as Modifier ID 1."
     },
     {
       "Field": "modifierId4",
       "Name": "Modifier ID 4",
-      "Description": "Row Type 2: modifier of pair 4, as Modifier ID 1. Retail 0 on every row."
+      "Description": "Row Type 2: modifier of pair 4, as Modifier ID 1."
     },
     {
       "Field": "modifierId5",
       "Name": "Modifier ID 5",
-      "Description": "Row Type 2: modifier of pair 5, as Modifier ID 1. Retail 0 on every row."
+      "Description": "Row Type 2: modifier of pair 5, as Modifier ID 1."
     },
     {
       "Field": "modifierId6",
       "Name": "Modifier ID 6",
-      "Description": "Row Type 2: modifier of pair 6, as Modifier ID 1. Retail 0 on every row."
+      "Description": "Row Type 2: modifier of pair 6, as Modifier ID 1."
     },
     {
       "Field": "modifierId7",
       "Name": "Modifier ID 7",
-      "Description": "Row Type 2: modifier of pair 7, as Modifier ID 1. Retail 0 on every row."
+      "Description": "Row Type 2: modifier of pair 7, as Modifier ID 1."
     },
     {
       "Field": "modifierId8",
       "Name": "Modifier ID 8",
-      "Description": "Row Type 2: modifier of pair 8, as Modifier ID 1. Retail 0 on every row."
+      "Description": "Row Type 2: modifier of pair 8, as Modifier ID 1."
     },
     {
       "Field": "bossId1",
@@ -172,7 +172,7 @@
     {
       "Field": "extraBossId1",
       "Name": "Extra Night 1 Boss ID",
-      "Description": "Header rows: an extra night 1 boss. Retail: set on 17 headers."
+      "Description": "Header rows: an extra night 1 boss."
     },
     {
       "Field": "extraBossId2",

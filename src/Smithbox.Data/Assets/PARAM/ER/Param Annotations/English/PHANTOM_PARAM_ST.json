@@ -2,32 +2,32 @@
   "Param": "PHANTOM_PARAM_ST",
   "Type": "PHANTOM_PARAM_ST",
   "Name": "PHANTOM_PARAM_ST",
-  "Description": "Phantom (ghost) look of a character: colours, rim glow and transparency of the phantom shader on its materials. A character's row is, in order: a scripted override, the SpEffectVfxParam Phantom Param Overwrite of an active effect, NpcParam Wander Ghost Phantom ID (one character type), then the RoleParam Phantom Param ID of its role (summons, invaders, ghosts). EnemyCommonParam's time-activated phantom ID and NetworkParam's bonfire replay IDs also point here. -1 or a missing row: no phantom look.",
+  "Description": "Phantom (ghost) look of a character: colours, rim glow and transparency of the phantom shader on its materials. -1 or a missing row: no phantom look.\n\nA character's row is, in order: a scripted override, the SpEffectVfxParam Phantom Param Overwrite of an active effect, NpcParam Wander Ghost Phantom ID (one character type), then the RoleParam Phantom Param ID of its role (summons, invaders, ghosts). EnemyCommonParam's time-activated phantom ID and NetworkParam's bonfire replay IDs also point here.",
   "Fields": [
     {
       "Field": "edgeColorA",
       "Name": "Edge Color: Alpha",
-      "Description": "Fourth component of the edge (rim) colour, sent to the phantom shader as is with Edge Color R/G/B. Retail 0-1."
+      "Description": "Fourth component of the edge (rim) colour, sent to the phantom shader as is with Edge Color R/G/B."
     },
     {
       "Field": "frontColorA",
       "Name": "Front Color: Alpha",
-      "Description": "Fourth component of the front (facing) colour, sent to the phantom shader as is with Front Color R/G/B. Retail 0-2."
+      "Description": "Fourth component of the front (facing) colour, sent to the phantom shader as is with Front Color R/G/B."
     },
     {
       "Field": "diffMulColorA",
       "Name": "Diffuse Color: Alpha",
-      "Description": "Fourth component of the diffuse multiplier colour, sent to the phantom shader as is. Retail 0-3, default 1."
+      "Description": "Fourth component of the diffuse multiplier colour, sent to the phantom shader as is. The usual value is 1."
     },
     {
       "Field": "specMulColorA",
       "Name": "Specular Color: Alpha",
-      "Description": "Fourth component of the specular multiplier colour, sent to the phantom shader as is. Retail 0 or 1."
+      "Description": "Fourth component of the specular multiplier colour, sent to the phantom shader as is."
     },
     {
       "Field": "lightColorA",
       "Name": "Light Color: Alpha",
-      "Description": "Fourth component of the light colour, sent to the phantom shader as is. Retail mostly 0."
+      "Description": "Fourth component of the light colour, sent to the phantom shader as is."
     },
     {
       "Field": "edgeColorR",
@@ -112,22 +112,22 @@
     {
       "Field": "alpha",
       "Name": "Overall Alpha",
-      "Description": "Overall opacity of the phantom, sent to the shader. 1: opaque, 0: invisible. Retail 0-1."
+      "Description": "Overall opacity of the phantom, sent to the shader. 1: opaque, 0: invisible."
     },
     {
       "Field": "blendRate",
       "Name": "Blend Rate",
-      "Description": "Appears unused by the game (retail always 1)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "blendType",
       "Name": "Blend Type",
-      "Description": "Blend mode of the phantom shader, 0-3. Other values aren't handled (retail row 290 uses 4)."
+      "Description": "Blend mode of the phantom shader. Unsupported values aren't handled."
     },
     {
       "Field": "isEdgeSubtract",
       "Name": "Perform Edge Color Subtraction",
-      "Description": "If set, the shader subtracts the edge colour instead of adding it. Retail: row 290 only."
+      "Description": "When on, the shader subtracts the edge colour instead of adding it."
     },
     {
       "Field": "isFrontSubtract",
@@ -137,17 +137,17 @@
     {
       "Field": "isNo2Pass",
       "Name": "Is 1 Pass Only",
-      "Description": "Appears unused by the game (retail always 0)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "edgePower",
       "Name": "Edge Power",
-      "Description": "Edge (rim) power sent to the phantom shader, which shapes the rim glow. Retail 0.1-8, default 1."
+      "Description": "Edge (rim) power sent to the phantom shader, which shapes the rim glow. The usual value is 1."
     },
     {
       "Field": "glowScale",
       "Name": "Glow Strength",
-      "Description": "Glow strength sent to the phantom shader. 0: no glow. Retail 0-10."
+      "Description": "Glow strength sent to the phantom shader. 0: no glow."
     }
   ]
 }

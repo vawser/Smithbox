@@ -47,17 +47,17 @@
     {
       "Field": "eventFlagId",
       "Name": "Required Event Flag ID",
-      "Description": "Event flag that must be on for the row to be eligible. 0: no condition. Retail: 9070–9099 on some table rows, 10001812/10001813 on Old Pocketwatch."
+      "Description": "Event flag that must be on for the row to be eligible. 0: no condition."
     },
     {
       "Field": "duplicateGroupId",
       "Name": "Duplicate Group ID",
-      "Description": "Used with No Duplicates: rows with the same group ID count as the same pick. -1 compares the item itself (category and ID). Retail: -1 on every row."
+      "Description": "Used with No Duplicates: rows with the same group ID count as the same pick. -1 compares the item itself (category and ID)."
     },
     {
       "Field": "isNoDuplicate",
       "Name": "No Duplicates",
-      "Description": "If set, this row can't be picked when a row with the same Duplicate Group ID (or the same item, when that is -1) was already picked earlier in the same roll through nested tables. Only bit 0 is read. Retail: set on 189 Permanent Buff table rows."
+      "Description": "When on, this row can't be picked when a row with the same Duplicate Group ID (or the same item, when that is -1) was already picked earlier in the same roll through nested tables. Only bit 0 is read."
     },
     {
       "Field": "excludeEventFlagId",

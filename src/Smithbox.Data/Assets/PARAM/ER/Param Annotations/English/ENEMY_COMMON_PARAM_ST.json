@@ -12,17 +12,17 @@
     {
       "Field": "soundTargetTryApproachTime",
       "Name": "Sound Target - Approach Time Limit",
-      "Description": "Seconds an enemy keeps going to a heard sound before giving up. After this time runs out, the sound target's own memory time starts counting down, and the target is forgotten when that reaches 0. Retail: 30."
+      "Description": "Seconds an enemy keeps going to a heard sound before giving up. After this time runs out, the sound target's own memory time starts counting down, and the target is forgotten when that reaches 0."
     },
     {
       "Field": "searchTargetTryApproachTime",
       "Name": "Search Target - Approach Time Limit",
-      "Description": "Seconds an enemy keeps going to a search target before giving up. After this time runs out, the search target's own memory time starts counting down, and the target is forgotten when that reaches 0. Retail: 30."
+      "Description": "Seconds an enemy keeps going to a search target before giving up. After this time runs out, the search target's own memory time starts counting down, and the target is forgotten when that reaches 0."
     },
     {
       "Field": "memoryTargetTryApproachTime",
       "Name": "Memory Target - Approach Time Limit",
-      "Description": "Seconds an enemy keeps going to a remembered target position before giving up. After this time runs out, the memory target's own memory time starts counting down, and the target is forgotten when that reaches 0. Retail: 30."
+      "Description": "Seconds an enemy keeps going to a remembered target position before giving up. After this time runs out, the memory target's own memory time starts counting down, and the target is forgotten when that reaches 0."
     },
     {
       "Field": "reserved5",
@@ -32,17 +32,17 @@
     {
       "Field": "activateChrByTime_PhantomId",
       "Name": "Time-of-Day Spawn - Fade Phantom ID",
-      "Description": "PhantomParam row used as the shader while enemies that only exist at certain times of day fade in or out. Retail: 40."
+      "Description": "PhantomParam row used as the shader while enemies that only exist at certain times of day fade in or out."
     },
     {
       "Field": "findUnfavorableFailedPointDist",
       "Name": "Unreachable Path End - Horizontal Distance",
-      "Description": "Metres. The end of an enemy's path counts as a failed approach when the target is within this horizontal distance of the path's last point and at least Unreachable Path End - Height above it (plus a steepness check). Retail: 10."
+      "Description": "Metres. The end of an enemy's path counts as a failed approach when the target is within this horizontal distance of the path's last point and at least Unreachable Path End - Height above it (plus a steepness check)."
     },
     {
       "Field": "findUnfavorableFailedPointHeight",
       "Name": "Unreachable Path End - Height",
-      "Description": "Metres. How far above the path's last point the target must be for the path end to count as a failed approach (see Unreachable Path End - Horizontal Distance). Retail: 3."
+      "Description": "Metres. How far above the path's last point the target must be for the path end to count as a failed approach (see Unreachable Path End - Horizontal Distance)."
     },
     {
       "Field": "reserved18",

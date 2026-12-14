@@ -1,0 +1,38 @@
+{
+  "Key": "LOT_BASE_DEFINE_CATEGORY",
+  "Names": [
+    {
+      "Language": "English",
+      "Text": "LOT_BASE_DEFINE_CATEGORY"
+    }
+  ],
+  "Options": [
+    {
+      "Key": "0",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Major Site"
+        }
+      ]
+    },
+    {
+      "Key": "1",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Minor Site"
+        }
+      ]
+    },
+    {
+      "Key": "2",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Event (No Define Row)"
+        }
+      ]
+    }
+  ]
+}

@@ -22,7 +22,7 @@
     {
       "Field": "motionInterval",
       "Name": "Trigger Interval",
-      "Description": "Seconds between triggers. The effect triggers as soon as it becomes active, then every interval; 0 triggers every frame. Per-trigger values (HP/FP/stamina change, Runes Granted, Cycle SpEffect ID, durability change, online requests) apply on each trigger. State Info 50, 52, 67 and 68 wait one interval before the first trigger."
+      "Description": "Seconds between triggers. The effect triggers as soon as it becomes active, then every interval; 0 triggers every frame.\n\nPer-trigger values (HP/FP/stamina change, Runes Granted, Cycle SpEffect ID, durability change, online requests) apply on each trigger. State Info 50, 52, 67 and 68 wait one interval before the first trigger."
     },
     {
       "Field": "maxHpRate",
@@ -77,7 +77,7 @@
     {
       "Field": "physicsAttackRate",
       "Name": "Damage Dealt %: Physical",
-      "Description": "Multiplier on the physical damage of the character's attacks, applied to the hit after attack power. Values from every active effect multiply; 0 is ignored. Combined with the per-type rate (Slash/Strike/Pierce/Standard) of the attack's physical type. Only effects whose Weapon Parameter Change and attack filters fit the attack count."
+      "Description": "Multiplier on the physical damage of the character's attacks, applied to the hit after attack power. Values from every active effect multiply; 0 is ignored.\n\nCombined with the per-type rate (Slash/Strike/Pierce/Standard) of the attack's physical type. Only effects whose Weapon Parameter Change and attack filters fit the attack count."
     },
     {
       "Field": "magicAttackRate",
@@ -97,7 +97,7 @@
     {
       "Field": "physicsAttackPowerRate",
       "Name": "Power %: Physical",
-      "Description": "Multiplier on the physical attack power of the character's attacks (before defence). Values from every active effect multiply, together with the per-type rate of the attack's physical type. With Is NG+ Scaling, also scaled by the NG+ cycle's correction. Only effects whose attack filters fit the attack count."
+      "Description": "Multiplier on the physical attack power of the character's attacks (before defence). Values from every active effect multiply, together with the per-type rate of the attack's physical type.\n\nWith Is NG+ Scaling, also scaled by the NG+ cycle's correction. Only effects whose attack filters fit the attack count."
     },
     {
       "Field": "magicAttackPowerRate",
@@ -182,17 +182,17 @@
     {
       "Field": "vitalSpotChangeRate",
       "Name": "Weak Point Damage %",
-      "Description": "Damage multiplier used for hits on a weak point of the character. Values of 0 or more from every active effect multiply. -1: no change. No retail row sets it."
+      "Description": "Damage multiplier used for hits on a weak point of the character. Values of 0 or more from every active effect multiply. -1: no change. Not used by the base game's data."
     },
     {
       "Field": "normalSpotChangeRate",
       "Name": "Normal Spot Damage %",
-      "Description": "Damage multiplier used for hits that aren't on a weak point. Values of 0 or more from every active effect multiply. -1: no change. No retail row sets it."
+      "Description": "Damage multiplier used for hits that aren't on a weak point. Values of 0 or more from every active effect multiply. -1: no change. Not used by the base game's data."
     },
     {
       "Field": "lookAtTargetPosOffset",
       "Name": "Look-At Target Position Offset",
-      "Description": "Height offset (m) of the point other characters look at and aim for on this character. Values from every active effect add up. Retail: crouching and mounted states."
+      "Description": "Height offset (m) of the point other characters look at and aim for on this character. Values from every active effect add up."
     },
     {
       "Field": "behaviorId",
@@ -202,7 +202,7 @@
     {
       "Field": "changeHpRate",
       "Name": "HP Change % per Trigger",
-      "Description": "Percentage of max HP lost on each trigger; negative values heal. Scaled by the stat corrections. Damage is multiplied by the ailment damage rates for blood loss, frostbite, sleep and madness effects; healing is multiplied by HP Recovery Effectiveness %. Values from all effects triggering in the same frame add up."
+      "Description": "Percentage of max HP lost on each trigger; negative values heal. Scaled by the stat corrections. Values from all effects triggering in the same frame add up.\n\nDamage is multiplied by the ailment damage rates for blood loss, frostbite, sleep and madness effects; healing is multiplied by HP Recovery Effectiveness %."
     },
     {
       "Field": "changeHpPoint",
@@ -222,7 +222,7 @@
     {
       "Field": "mpRecoverChangeSpeed",
       "Name": "FP Recovery Speed",
-      "Description": "Added to the FP recovery speed. Values from every active effect add up. No retail row sets it."
+      "Description": "Added to the FP recovery speed. Values from every active effect add up. Not used by the base game's data."
     },
     {
       "Field": "changeStaminaRate",
@@ -252,7 +252,7 @@
     {
       "Field": "maxDurability",
       "Name": "Max Durability",
-      "Description": "Added to max durability on each trigger. Values add up. No retail row sets it."
+      "Description": "Added to max durability on each trigger. Values add up. Not used by the base game's data."
     },
     {
       "Field": "staminaAttackRate",
@@ -297,7 +297,7 @@
     {
       "Field": "allItemWeightChangeRate",
       "Name": "Item Weight %",
-      "Description": "Multiplier on the total item weight limit. Values above 0 from every active effect multiply. No retail row sets a value other than 1."
+      "Description": "Multiplier on the total item weight limit. Values above 0 from every active effect multiply. Not used by the base game's data."
     },
     {
       "Field": "soul",
@@ -317,7 +317,7 @@
     {
       "Field": "targetPriority",
       "Name": "Target Priority",
-      "Description": "Added to this character's priority as an AI target. Values from every active effect add up. Retail uses -1 to 10."
+      "Description": "Added to this character's priority as an AI target. Values from every active effect add up."
     },
     {
       "Field": "sightSearchEnemyRate",
@@ -357,7 +357,7 @@
     {
       "Field": "soulStealRate",
       "Name": "Soul Steal Damage %",
-      "Description": "Multiplier on the HP loss of effects with State Info 14 (soul steal) on this character. Values from every active effect multiply. If the product is 0, the character awards no runes when killed. Retail: always 1 on used rows."
+      "Description": "Multiplier on the HP loss of effects with State Info 14 (soul steal) on this character. Values from every active effect multiply. If the product is 0, the character awards no runes when killed."
     },
     {
       "Field": "lifeReductionRate",
@@ -382,7 +382,7 @@
     {
       "Field": "atkOccurrenceSpEffectId",
       "Name": "Attack SpEffect ID",
-      "Description": "SpEffect used when the character's attack hits, read from the first active effect with State Info 152 or 153 that fits the attack (Weapon Parameter Change and attack filters). -1: none. Retail: weapon enchant buffs."
+      "Description": "SpEffect used when the character's attack hits, read from the first active effect with State Info 152 or 153 that fits the attack (Weapon Parameter Change and attack filters). -1: none."
     },
     {
       "Field": "guardDefFlickPowerRate",
@@ -417,7 +417,7 @@
     {
       "Field": "spCategory",
       "Name": "Effect Category",
-      "Description": "How the effect stacks with effects already on the character. 0 (and unlisted values): different IDs stack, re-applying the same ID while active is refused. 10: every application stacks. 20: re-applying the same ID refreshes it. 100, 200, 201: one per category and priority. 110, 130–180: one per category, the newest replaces. 1003–1006: one per category, a lower or equal Category Priority replaces, a higher one is refused. 1000, 1002: all stay, only the lowest Category Priority is active. 1001: supplies the damage level remap. 10000–10010: the first applied wins (ailments)."
+      "Description": "How the effect stacks with effects already on the character. Different IDs stack under the default rules.\n\nWith None (and unlisted values), re-applying the same ID while active is refused. Stack Self: every application stacks. Reset on Apply: re-applying the same ID refreshes it. Replace (Same Priority): one per category and priority. Replace Previous: one per category, the newest replaces. Replace If Higher Priority: one per category, a lower or equal Category Priority replaces, a higher one is refused. Only Highest Priority Active: all stay, only the lowest Category Priority is active. Damage Level Override (Highest Priority): supplies the damage level remap. Apply First: the first applied wins (ailments)."
     },
     {
       "Field": "categoryPriority",
@@ -427,12 +427,12 @@
     {
       "Field": "saveCategory",
       "Name": "Save Category",
-      "Description": "-1: the effect is removed at death. Any other value keeps it through death and stores it in the player's saved effects (10 is never stored). Retail: the ailment rows."
+      "Description": "-1: the effect is removed at death. Any other value keeps it through death and stores it in the player's saved effects (Slot 10 (Death Only) is never stored)."
     },
     {
       "Field": "changeMagicSlot",
       "Name": "Magic Attunement Slot",
-      "Description": "Extra memory slots. Values from every active effect add up. Retail: Moon of Nokstella (2)."
+      "Description": "Extra memory slots. Values from every active effect add up."
     },
     {
       "Field": "changeMiracleSlot",
@@ -537,7 +537,7 @@
     {
       "Field": "wepParamChange",
       "Name": "Weapon Parameter Change",
-      "Description": "Which of the character's attacks the effect's attack modifiers apply to. 0: all. 1: right-hand weapon attacks. 2: left-hand weapon attacks. 3: no weapon attack. 4: kicks only. 5 and 6: like 0, but ended when the right (5) or left (6) weapon is changed; 1 and 2 also end then. Sorcery, incantation and pyromancy attacks use Affects Sorcery/Incantation/Pyromancy instead."
+      "Description": "Which of the character's attacks the effect's attack modifiers apply to. The Ends on Change options also end the effect when that weapon is changed.\n\nSorcery, incantation and pyromancy attacks use Affects Sorcery/Incantation/Pyromancy instead."
     },
     {
       "Field": "moveType",
@@ -547,7 +547,7 @@
     {
       "Field": "lifeReductionType",
       "Name": "Duration Rate - Target State Info",
-      "Description": "State Info of the effects whose duration Duration Rate for Target State changes when they are applied. 0: none. No retail row sets it."
+      "Description": "State Info of the effects whose duration Duration Rate for Target State changes when they are applied. 0: none. Not used by the base game's data."
     },
     {
       "Field": "throwCondition",
@@ -567,37 +567,37 @@
     {
       "Field": "effectTargetSelf",
       "Name": "Target Self",
-      "Description": "Appears unused by the game. Retail sets it widely; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
+      "Description": "Appears unused by the game; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
     },
     {
       "Field": "effectTargetFriend",
       "Name": "Target Friend",
-      "Description": "Appears unused by the game. Retail sets it widely; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
+      "Description": "Appears unused by the game; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
     },
     {
       "Field": "effectTargetEnemy",
       "Name": "Target Enemy",
-      "Description": "Appears unused by the game. Retail sets it widely; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
+      "Description": "Appears unused by the game; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
     },
     {
       "Field": "effectTargetPlayer",
       "Name": "Target Player",
-      "Description": "Appears unused by the game. Retail sets it widely; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
+      "Description": "Appears unused by the game; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
     },
     {
       "Field": "effectTargetAI",
       "Name": "Target AI",
-      "Description": "Appears unused by the game. Retail sets it widely; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
+      "Description": "Appears unused by the game; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
     },
     {
       "Field": "effectTargetLive",
       "Name": "Target Live",
-      "Description": "Appears unused by the game. Retail sets it widely; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
+      "Description": "Appears unused by the game; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
     },
     {
       "Field": "effectTargetGhost",
       "Name": "Target Ghost",
-      "Description": "Appears unused by the game. Retail sets it widely; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
+      "Description": "Appears unused by the game; who an effect applies to is decided by the Applier Relation flags (Hostile/Friendly/Self) instead."
     },
     {
       "Field": "disableSleep",
@@ -637,7 +637,7 @@
     {
       "Field": "bGameClearBonus",
       "Name": "Is NG+ Scaling",
-      "Description": "Multiplies the effect's max HP/FP/stamina rates, attack power rates, defence rates, stamina attack rate, rune drop rate, resistance rates and ailment damage rates by the matching values of the current NG+ cycle's correction row (ClearCountCorrectParam). A correction value of 0 or less makes the effect's value count as 1, which is how the first playthrough cancels NG+ effects."
+      "Description": "Multiplies the effect's max HP/FP/stamina rates, attack power rates, defence rates, stamina attack rate, rune drop rate, resistance rates and ailment damage rates by the matching values of the current NG+ cycle's correction row (ClearCountCorrectParam).\n\nA correction value of 0 or less makes the effect's value count as 1, which is how the first playthrough cancels NG+ effects."
     },
     {
       "Field": "magParamChange",
@@ -772,7 +772,7 @@
     {
       "Field": "bAdjustAgilityAblity",
       "Name": "Use Dexterity Correction",
-      "Description": "Scales the effect's HP change and flat attack/defence values by a Dexterity-based factor supplied when the effect is applied. No retail row sets it."
+      "Description": "Scales the effect's HP change and flat attack/defence values by a Dexterity-based factor supplied when the effect is applied. Not used by the base game's data."
     },
     {
       "Field": "eraseOnBonfireRecover",
@@ -907,17 +907,17 @@
     {
       "Field": "effectTargetSelfTarget",
       "Name": "Applier Relation: Self",
-      "Description": "Who can receive the effect, relative to the character applying it: the applier itself. Works with Applier Relation: Hostile and Friendly. Set on most retail rows."
+      "Description": "Who can receive the effect, relative to the character applying it: the applier itself. Works with Applier Relation: Hostile and Friendly."
     },
     {
       "Field": "effectTargetPcHorse",
       "Name": "Torrent Only",
-      "Description": "If set, the effect only applies when the target is a player's horse (Torrent). Retail: Torrent's food and healing effects, e.g. Rowa Raisin."
+      "Description": "If set, the effect only applies when the target is a player's horse (Torrent)."
     },
     {
       "Field": "effectTargetPcDeceased",
       "Name": "Dead Player Only",
-      "Description": "If set, the effect's activation condition always fails, so it never becomes active (the dead-player state it checks doesn't exist in Elden Ring). Unused in retail."
+      "Description": "If set, the effect's activation condition always fails, so it never becomes active (the dead-player state it checks doesn't exist in Elden Ring)."
     },
     {
       "Field": "isContractSpEffectLife",
@@ -962,12 +962,12 @@
     {
       "Field": "accumuUnderFireId",
       "Name": "Accumulator - Under Value - SpEffect ID",
-      "Description": "Accumulator effects: SpEffect applied when the counter drops below Accumulator - Under Value. -1: none. Unused in retail."
+      "Description": "Accumulator effects: SpEffect applied when the counter drops below Accumulator - Under Value. -1: none. Not used by the base game's data."
     },
     {
       "Field": "accumuUnderVal",
       "Name": "Accumulator - Under Value",
-      "Description": "Accumulator effects: the under-value SpEffect is applied when the counter is below this value. -1: disabled. Unused in retail."
+      "Description": "Accumulator effects: the under-value SpEffect is applied when the counter is below this value. -1: disabled. Not used by the base game's data."
     },
     {
       "Field": "accumuVal",
@@ -1027,7 +1027,7 @@
     {
       "Field": "freezeAttackPower",
       "Name": "Aux Inflict +: Frostbite",
-      "Description": "Frostbite build-up dealt to the character the effect lands on (effects with state info 260). Scaled by the target's frostbite build-up multipliers; blocked while the target has an effect with Disable Frostbite. Negative values reduce the build-up (retail grace rows use -99999)."
+      "Description": "Frostbite build-up dealt to the character the effect lands on (effects with state info 260). Scaled by the target's frostbite build-up multipliers; blocked while the target has an effect with Disable Frostbite. Negative values reduce the build-up (a very large negative value such as -99999 suppresses it)."
     },
     {
       "Field": "AppearAiSoundId",
@@ -1042,7 +1042,7 @@
     {
       "Field": "dexterityCancelSystemOnlyAddDexterity",
       "Name": "Casting Speed Dexterity +",
-      "Description": "Added to Dexterity only for the casting-speed calculation (summed over active effects). Retail: Radagon Icon, Azur's Glintstone Staff."
+      "Description": "Added to Dexterity only for the casting-speed calculation (summed over active effects)."
     },
     {
       "Field": "teamOffenseEffectivity",
@@ -1062,12 +1062,12 @@
     {
       "Field": "weakDmgRateB",
       "Name": "Damage vs Weakness Type B",
-      "Description": "Damage multiplier for the character's attacks against targets with weakness type B (NpcParam weakness flags, or an effect with state info 508). Multiplied across active effects. 1: no change. Retail: anti-undead buffs."
+      "Description": "Damage multiplier for the character's attacks against targets with weakness type B (NpcParam weakness flags, or an effect with state info 508). Multiplied across active effects. 1: no change."
     },
     {
       "Field": "weakDmgRateC",
       "Name": "Damage vs Weakness Type C",
-      "Description": "Damage multiplier for the character's attacks against targets with weakness type C (NpcParam weakness flags, or an effect with state info 508). Multiplied across active effects. 1: no change. Retail: dragon greases."
+      "Description": "Damage multiplier for the character's attacks against targets with weakness type C (NpcParam weakness flags, or an effect with state info 508). Multiplied across active effects. 1: no change."
     },
     {
       "Field": "weakDmgRateD",
@@ -1097,7 +1097,7 @@
     {
       "Field": "darkDiffence",
       "Name": "Defence +: Holy",
-      "Description": "Flat holy defence added to the character (summed over active effects). Unused in retail."
+      "Description": "Flat holy defence added to the character (summed over active effects). Not used by the base game's data."
     },
     {
       "Field": "darkAttackRate",
@@ -1117,12 +1117,12 @@
     {
       "Field": "antiDarkSightRadius",
       "Name": "Full View in Darkness - Radius",
-      "Description": "Appears unused by the game. Retail sets it on the torch, lantern and Starlight effects."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "antiDarkSightDmypolyId",
       "Name": "Full View in Darkness - Dummy Poly ID",
-      "Description": "Appears unused by the game. Retail sets it on the torch effects."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "conditionHpRate",
@@ -1207,17 +1207,17 @@
     {
       "Field": "slashAttackPower",
       "Name": "Power +: Slash",
-      "Description": "Flat physical attack power added to the character's slash attacks (summed over active effects), after the multipliers. Unused in retail."
+      "Description": "Flat physical attack power added to the character's slash attacks (summed over active effects), after the multipliers. Not used by the base game's data."
     },
     {
       "Field": "blowAttackPower",
       "Name": "Power +: Strike",
-      "Description": "Flat physical attack power added to the character's strike attacks (summed over active effects), after the multipliers. Unused in retail."
+      "Description": "Flat physical attack power added to the character's strike attacks (summed over active effects), after the multipliers. Not used by the base game's data."
     },
     {
       "Field": "thrustAttackPower",
       "Name": "Power +: Pierce",
-      "Description": "Flat physical attack power added to the character's pierce attacks (summed over active effects), after the multipliers. Unused in retail."
+      "Description": "Flat physical attack power added to the character's pierce attacks (summed over active effects), after the multipliers. Not used by the base game's data."
     },
     {
       "Field": "neutralAttackPower",
@@ -1227,12 +1227,12 @@
     {
       "Field": "changeStrengthPoint",
       "Name": "Attack Scaling Stat +: STR",
-      "Description": "Added to Strength in the attack-power calculation only (summed over active effects). Retail: war cry buffs."
+      "Description": "Added to Strength in the attack-power calculation only (summed over active effects)."
     },
     {
       "Field": "changeAgilityPoint",
       "Name": "Attack Scaling Stat +: DEX",
-      "Description": "Added to Dexterity in the attack-power calculation only (summed over active effects). Unused in retail."
+      "Description": "Added to Dexterity in the attack-power calculation only (summed over active effects). Not used by the base game's data."
     },
     {
       "Field": "changeMagicPoint",
@@ -1242,12 +1242,12 @@
     {
       "Field": "changeFaithPoint",
       "Name": "Attack Scaling Stat +: FTH",
-      "Description": "Added to Faith in the attack-power calculation only (summed over active effects). Unused in retail."
+      "Description": "Added to Faith in the attack-power calculation only (summed over active effects). Not used by the base game's data."
     },
     {
       "Field": "changeLuckPoint",
       "Name": "Attack Scaling Stat +: ARC",
-      "Description": "Added to Arcane in the attack-power calculation only (summed over active effects). Unused in retail."
+      "Description": "Added to Arcane in the attack-power calculation only (summed over active effects). Not used by the base game's data."
     },
     {
       "Field": "recoverArtsPoint_Str",
@@ -1302,7 +1302,7 @@
     {
       "Field": "shamanParamChange",
       "Name": "Affects Pyromancy Attacks",
-      "Description": "The effect's attack modifiers apply to pyromancy attacks (BehaviorParam attack kind 10). No retail attack uses that kind."
+      "Description": "The effect's attack modifiers apply to pyromancy attacks (BehaviorParam attack kind 10). No attack in the base game uses that kind."
     },
     {
       "Field": "isStopSearchedNotify",
@@ -1312,7 +1312,7 @@
     {
       "Field": "isCheckAboveShadowTest",
       "Name": "Apply Only Outside Shelter",
-      "Description": "If set, the effect isn't applied while the character is sheltered from above (the rain shadow test). Retail: rain wetness effects."
+      "Description": "If set, the effect isn't applied while the character is sheltered from above (the rain shadow test)."
     },
     {
       "Field": "addBehaviorJudgeId_add",
@@ -1447,7 +1447,7 @@
     {
       "Field": "invocationConditionsStateChange3",
       "Name": "Trigger on State Info [3]",
-      "Description": "The effect is only active while the character has an active effect with this state info. 0: no condition. Unused in retail."
+      "Description": "The effect is only active while the character has an active effect with this state info. 0: no condition. Not used by the base game's data."
     },
     {
       "Field": "hearingAiSoundLevel",
@@ -1467,7 +1467,7 @@
     {
       "Field": "addAwarePointCorrectValue_forTarget",
       "Name": "Search Awareness - Addition Correction - Target",
-      "Description": "Added to the AI awareness gain when others search for this character (summed over active effects). Unused in retail."
+      "Description": "Added to the AI awareness gain when others search for this character (summed over active effects). Not used by the base game's data."
     },
     {
       "Field": "sightSearchEnemyAdd",
@@ -1492,12 +1492,12 @@
     {
       "Field": "hearingSearchEnemyAdd",
       "Name": "Listen Search - Enemy Addition",
-      "Description": "Added to how loud this character's AI sounds are to others (summed over active effects). Effects with state info 7 or 53 only count in the camouflage checks. Unused in retail."
+      "Description": "Added to how loud this character's AI sounds are to others (summed over active effects). Effects with state info 7 or 53 only count in the camouflage checks. Not used by the base game's data."
     },
     {
       "Field": "value_Magnification",
       "Name": "Item Value Multiplier",
-      "Description": "Multiplier passed to the item value (sale price) calculation in the menus. Multiplied across active effects. Retail: one test row (×10)."
+      "Description": "Multiplier passed to the item value (sale price) calculation in the menus. Multiplied across active effects."
     },
     {
       "Field": "artsConsumptionRate",
@@ -1512,7 +1512,7 @@
     {
       "Field": "shamanConsumptionRate",
       "Name": "Pyromancy FP Cost %",
-      "Description": "Multiplier on the FP cost of pyromancies (Magic rows of the pyromancy type, which retail doesn't use). Multiplied across active effects; negative values are ignored."
+      "Description": "Multiplier on the FP cost of pyromancies (Magic rows of the pyromancy type, which the base game doesn't use). Multiplied across active effects; negative values are ignored."
     },
     {
       "Field": "miracleConsumptionRate",
@@ -1522,22 +1522,22 @@
     {
       "Field": "changeHpEstusFlaskRate",
       "Name": "HP Flask - HP Restore %",
-      "Description": "HP change when the effect is applied, as a percentage of max HP (limited to ±100); negative values restore HP. Restoration is scaled by HP Flask - HP Restore Correction. Unused in retail."
+      "Description": "HP change when the effect is applied, as a percentage of max HP (limited to ±100); negative values restore HP. Restoration is scaled by HP Flask - HP Restore Correction. Not used by the base game's data."
     },
     {
       "Field": "changeHpEstusFlaskPoint",
       "Name": "HP Flask - HP Restore +",
-      "Description": "HP change when the effect is applied (limited to ±9999); negative values restore HP. Restoration is scaled by HP Flask - HP Restore Correction. Retail: the Flask of Crimson Tears effects."
+      "Description": "HP change when the effect is applied (limited to ±9999); negative values restore HP. Restoration is scaled by HP Flask - HP Restore Correction."
     },
     {
       "Field": "changeMpEstusFlaskRate",
       "Name": "FP Flask - FP Restore %",
-      "Description": "FP change when the effect is applied, as a percentage of max FP (limited to ±100); negative values restore FP. Restoration is scaled by FP Flask - FP Restore Correction. Unused in retail."
+      "Description": "FP change when the effect is applied, as a percentage of max FP (limited to ±100); negative values restore FP. Restoration is scaled by FP Flask - FP Restore Correction. Not used by the base game's data."
     },
     {
       "Field": "changeMpEstusFlaskPoint",
       "Name": "FP Flask - FP Restore +",
-      "Description": "FP change when the effect is applied (limited to ±9999); negative values restore FP. Restoration is scaled by FP Flask - FP Restore Correction. Retail: the Flask of Cerulean Tears effects."
+      "Description": "FP change when the effect is applied (limited to ±9999); negative values restore FP. Restoration is scaled by FP Flask - FP Restore Correction."
     },
     {
       "Field": "changeHpEstusFlaskCorrectRate",
@@ -1562,7 +1562,7 @@
     {
       "Field": "contractLifeRate",
       "Name": "Contract SpEffect Duration %",
-      "Description": "Requires state info 301. Speeds up the countdown of effects with Can Duration be Reduced: their duration is divided by 1 + the sum of (this value - 1). Retail: Law of Regression uses 9900 (ends them at once)."
+      "Description": "Requires state info 301. Speeds up the countdown of effects with Can Duration be Reduced: their duration is divided by 1 + the sum of (this value - 1). A very large value such as 9900 ends them at once."
     },
     {
       "Field": "defObjectAttackPowerRate",
@@ -1642,7 +1642,7 @@
     {
       "Field": "wetConditionDepth",
       "Name": "Wet Condition Depth",
-      "Description": "Limits the effect to the character's water contact level: 1 only at level 2, 2 at level 1 or 2. 0: no limit. Retail: wetness effects."
+      "Description": "Limits the effect to the character's water contact level: 1 only at level 2, 2 at level 1 or 2. 0: no limit."
     },
     {
       "Field": "changeSaRecoveryVelocity",
@@ -1652,7 +1652,7 @@
     {
       "Field": "regainRate",
       "Name": "HP Regain Correction %",
-      "Description": "Multiplier on HP regained by attacking (rally). Multiplied across active effects that apply to the attack. Unused in retail."
+      "Description": "Multiplier on HP regained by attacking (rally). Multiplied across active effects that apply to the attack. Not used by the base game's data."
     },
     {
       "Field": "saAttackPowerRate",
@@ -1662,12 +1662,12 @@
     {
       "Field": "sleepAttackPower",
       "Name": "Aux Inflict +: Sleep",
-      "Description": "Sleep build-up dealt to the character the effect lands on (effects with state info 436). Scaled by the target's sleep build-up multipliers. Negative values reduce the build-up (retail grace rows use -99999)."
+      "Description": "Sleep build-up dealt to the character the effect lands on (effects with state info 436). Scaled by the target's sleep build-up multipliers. Negative values reduce the build-up (a very large negative value such as -99999 suppresses it)."
     },
     {
       "Field": "madnessAttackPower",
       "Name": "Aux Inflict +: Madness",
-      "Description": "Madness build-up dealt to the character the effect lands on (effects with state info 437). Scaled by the target's madness build-up multipliers. Negative values reduce the build-up (retail grace rows use -99999)."
+      "Description": "Madness build-up dealt to the character the effect lands on (effects with state info 437). Scaled by the target's madness build-up multipliers. Negative values reduce the build-up (a very large negative value such as -99999 suppresses it)."
     },
     {
       "Field": "registSleepChangeRate",
@@ -1717,7 +1717,7 @@
     {
       "Field": "requestForceJoinBlackSOS_B",
       "Name": "Force Invasion",
-      "Description": "When the effect is applied to the player, sends a forced invasion request (type B). Retail: Recusant Finger."
+      "Description": "When the effect is applied to the player, sends a forced invasion request (type B)."
     },
     {
       "Field": "isMaxHpExpression",
@@ -1732,7 +1732,7 @@
     {
       "Field": "excludeSpecifiedNpcOnAttackApply",
       "Name": "Exclude Specified NPC on Attack Application",
-      "Description": "If set, the effect isn't applied by an attack to a character whose NpcParam has the SpEffect exclusion flag set. Retail: anti-undead effects."
+      "Description": "If set, the effect isn't applied by an attack to a character whose NpcParam has the SpEffect exclusion flag set."
     },
     {
       "Field": "isWeakA",
@@ -1852,7 +1852,7 @@
     {
       "Field": "spiritDeathSpEffectId",
       "Name": "Spirit Summon Death SpEffect ID",
-      "Description": "Requires state info 475. SpEffect applied to the summoner when their spirit summon dies. 0: none. Retail: Dried Bouquet."
+      "Description": "Requires state info 475. SpEffect applied to the summoner when their spirit summon dies. 0: none."
     },
     {
       "Field": "unk3",

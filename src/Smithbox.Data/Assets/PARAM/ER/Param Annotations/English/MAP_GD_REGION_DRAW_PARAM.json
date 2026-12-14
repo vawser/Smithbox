@@ -22,7 +22,7 @@
     {
       "Field": "overrideIVLocalLightScale",
       "Name": "Irradiance Volume Local Light Scale Override",
-      "Description": "Scale for local (SFX) lights when the irradiance volume is baked; 0 or less: no override. Appears unused by the game. Retail: -1 on every row."
+      "Description": "Scale for local (SFX) lights when the irradiance volume is baked; 0 or less: no override. Appears unused by the game."
     }
   ]
 }

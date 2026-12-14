@@ -1,0 +1,38 @@
+{
+  "Key": "GRAPHICS_CONFIG_DOF_FORCE_HIRESO_BLUR",
+  "Names": [
+    {
+      "Language": "English",
+      "Text": "GRAPHICS_CONFIG_DOF_FORCE_HIRESO_BLUR"
+    }
+  ],
+  "Options": [
+    {
+      "Key": "-1",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Forced Off"
+        }
+      ]
+    },
+    {
+      "Key": "0",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Unchanged"
+        }
+      ]
+    },
+    {
+      "Key": "1",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Forced On"
+        }
+      ]
+    }
+  ]
+}

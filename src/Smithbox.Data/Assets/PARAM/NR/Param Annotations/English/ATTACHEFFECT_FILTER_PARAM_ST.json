@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game. Retail: set on 19 of 426 rows."
+      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,7 +22,7 @@
     {
       "Field": "filterTextId",
       "Name": "Filter Entry Text ID",
-      "Description": "Text shown for this entry in the relic effect filter list (retail: usually the row ID, an attach effect text)."
+      "Description": "Text shown for this entry in the relic effect filter list."
     },
     {
       "Field": "attachEffectFilterCategory",
@@ -32,12 +32,12 @@
     {
       "Field": "filterValue",
       "Name": "Sort Order",
-      "Description": "Order of the entry inside its sub-category list (lower first). Retail: a different value on every row."
+      "Description": "Order of the entry inside its sub-category list (lower first)."
     },
     {
       "Field": "eventFlagForDisplay",
       "Name": "Display Event Flag",
-      "Description": "The entry is listed only while this event flag is on. 0 or -1: always listed. Retail: 131 on 75 rows, 6043 / 6044 / 6951 on DLC-related entries."
+      "Description": "The entry is listed only while this event flag is on. 0 or -1: always listed."
     }
   ]
 }

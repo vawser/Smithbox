@@ -2,12 +2,12 @@
   "Param": "ESTUS_FLASK_RECOVERY_PARAM_ST",
   "Type": "ESTUS_FLASK_RECOVERY_PARAM_ST",
   "Name": "ESTUS_FLASK_RECOVERY_PARAM_ST",
-  "Description": "Flask charges restored when an enemy is killed. The enemy's NpcParam Flask Recovery Param ID picks the row; the same ID is looked up in HPEstusFlaskRecoveryParam (Crimson Flask charges) and MPEstusFlaskRecoveryParam (Cerulean Flask charges). The column is picked by the local player's multiplayer role and how they joined. Charges are only given when the enemy's flask recovery chance (NpcParam) succeeds and the player holds fewer charges than their flask allotment. Shared by both params.",
+  "Description": "Flask charges restored when an enemy is killed. The enemy's NpcParam Flask Recovery Param ID picks the row; the same ID is looked up in HPEstusFlaskRecoveryParam (Crimson Flask charges) and MPEstusFlaskRecoveryParam (Cerulean Flask charges). Shared by both params.\n\nThe column is picked by the local player's multiplayer role and how they joined. Charges are only given when the enemy's flask recovery chance (NpcParam) succeeds and the player holds fewer charges than their flask allotment.",
   "Fields": [
     {
       "Field": "host",
       "Name": "Host",
-      "Description": "Flask charges restored to the host, or to any player who is neither a cooperator nor an invader (including offline play). Retail: 1 to 15."
+      "Description": "Flask charges restored to the host, or to any player who is neither a cooperator nor an invader (including offline play)."
     },
     {
       "Field": "invadeOrb_None",
@@ -67,7 +67,7 @@
     {
       "Field": "coopSign_None",
       "Name": "Coop Sign - None",
-      "Description": "Flask charges restored to a cooperator summoned by a summon sign (for example with a Furled Finger). Retail: 0 to 8."
+      "Description": "Flask charges restored to a cooperator summoned by a summon sign (for example with a Furled Finger)."
     },
     {
       "Field": "coopSign_Umbasa",
@@ -97,7 +97,7 @@
     {
       "Field": "paramReplaceRate",
       "Name": "Replacement Rate",
-      "Description": "Chance out of 10000 to use the Replacement ID row instead of this one, rolled on each kill (replaced when a 0–10000 roll is at or below this value, so 0 still has a 1 in 10001 chance). Only checked when Replace ID is 0 or more. Retail: 300 (HP) and 150 (FP) on the 10100–10600 and 20100–20600 chains."
+      "Description": "Chance out of 10000 to use the Replacement ID row instead of this one, rolled on each kill (replaced when a 0–10000 roll is at or below this value, so 0 still has a 1 in 10001 chance). Only checked when Replace ID is 0 or more."
     },
     {
       "Field": "paramReplaceId",

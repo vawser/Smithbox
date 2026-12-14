@@ -77,7 +77,7 @@
     {
       "Field": "ignoreAtkType",
       "Name": "Ignore Defender Attack Type",
-      "Description": "If ON, the defender's attack type defense can be ignored. Example) Slash attack → Enemy that is strong in slash defense. Normally, slash attacks are difficult to deal damage, but with this attack, the damage is not reduced. The result is a versatile attack that is unaffected by the enemy's attack type defense."
+      "Description": "When on, the defender's attack type defense is ignored. For example, a slash attack against an enemy that is strong against slash is normally reduced, but with this on the damage is not reduced."
     },
     {
       "Field": "atkSuperArmor",

@@ -2,7 +2,7 @@
   "Param": "CS_GRAPHICS_CONFIG_PARAM_ST",
   "Type": "CS_GRAPHICS_CONFIG_PARAM_ST",
   "Name": "CS_GRAPHICS_CONFIG_PARAM_ST",
-  "Description": "Graphics quality presets: each row sets the level (0 Off to 4 Maximum) of every graphics option, and each level picks one row of the matching GraphicsConfig quality param. Loaded from the GraphicsConfig param file, not regulation.bin. On PC the Low, Medium, High and Maximum presets use rows 1 to 4 (retail Win Low, Win Middle, Win High, Win Ultra) and the default settings normally use row 3; the other rows (Default and console presets) are not read on PC. A missing row sets every option to 3, except ray tracing (Off).",
+  "Description": "Graphics quality presets: each row sets the level (0 Off to 4 Maximum) of every graphics option, and each level picks one row of the matching GraphicsConfig quality param.\n\nLoaded from the GraphicsConfig param file, not regulation.bin. On PC the Low, Medium, High and Maximum presets use rows 1 to 4 and the default settings normally use row 3; the other rows (Default and console presets) are not read on PC.\n\nA missing row sets every option to 3, except ray tracing (Off).",
   "Fields": [
     {
       "Field": "textureFilterQuality",

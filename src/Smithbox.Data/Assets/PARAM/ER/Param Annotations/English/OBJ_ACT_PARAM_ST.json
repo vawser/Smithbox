@@ -2,7 +2,7 @@
   "Param": "OBJ_ACT_PARAM_ST",
   "Type": "OBJ_ACT_PARAM_ST",
   "Name": "OBJ_ACT_PARAM_ST",
-  "Description": "Object actions: the interactions on assets such as doors, levers, chests and elevators. The row is the ObjAct ID given when the action is set up on the asset; −1 uses the asset's own default, else row 10000. Holds the prompt and failure messages, the condition, the animations, the event timing and the pre-action SFX.",
+  "Description": "Object actions: the interactions on assets such as doors, levers, chests and elevators.\n\nThe row is the ObjAct ID given when the action is set up on the asset; −1 uses the asset's own default, else row 10000. Holds the prompt and failure messages, the condition, the animations, the event timing and the pre-action SFX.",
   "Fields": [
     {
       "Field": "actionEnableMsgId",
@@ -37,12 +37,12 @@
     {
       "Field": "spQualifiedId_old",
       "Name": "(DEPRECATED) Conditional Qualified ID [1]",
-      "Description": "Old 16-bit form of Conditional Qualified ID [1]. Only used when the param's data version is 2 or lower; retail is version 3, so Conditional Qualified ID [1] is used instead."
+      "Description": "Old 16-bit form of Conditional Qualified ID [1]. Only used when the param's data version is 2 or lower; the game uses version 3, so Conditional Qualified ID [1] is used instead."
     },
     {
       "Field": "spQualifiedId2_old",
       "Name": "(DEPRECATED) Conditional Qualified ID [2]",
-      "Description": "Old 16-bit form of Conditional Qualified ID [2]. Only used when the param's data version is 2 or lower; retail is version 3, so Conditional Qualified ID [2] is used instead."
+      "Description": "Old 16-bit form of Conditional Qualified ID [2]. Only used when the param's data version is 2 or lower; the game uses version 3, so Conditional Qualified ID [2] is used instead."
     },
     {
       "Field": "objDummyId",
@@ -52,7 +52,7 @@
     {
       "Field": "isEventKickSync",
       "Name": "Sync Event Trigger",
-      "Description": "When on, the action's event is triggered through the synchronised path at the Event Execution Timing. Retail sets it on 28 rows."
+      "Description": "When on, the action's event is triggered through the synchronised path at the Event Execution Timing."
     },
     {
       "Field": "objAnimId",
@@ -62,7 +62,7 @@
     {
       "Field": "validPlayerAngle",
       "Name": "Valid Player Angle",
-      "Description": "Appears unused by the game (retail 30 or 60 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "spQualifiedType",
@@ -77,7 +77,7 @@
     {
       "Field": "validObjAngle",
       "Name": "Valid Object Angle",
-      "Description": "Appears unused by the game (retail 30 or 60 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "chrSorbType",

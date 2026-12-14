@@ -7,17 +7,17 @@
     {
       "Field": "unk00",
       "Name": "Unused",
-      "Description": "Appears unused by the game. 0 in every retail row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableJointFollow",
       "Name": "Simulate trailing joints",
-      "Description": "Picks the effect type. 1: the joints trail behind the model, using the three rates below. 0: a plain jointed model; the rates are not used. Retail: 1 only on 83090 (Coral blade)."
+      "Description": "Picks the effect type. When on, the joints trail behind the model, using the three rates below. When off, it is a plain jointed model and the rates are not used."
     },
     {
       "Field": "jointNum",
       "Name": "Joint count",
-      "Description": "Number of joints in the effect model chain. Retail: 6 (Coral blade), 11 (test model), 21 (Coral Laser)."
+      "Description": "Number of joints in the effect model chain."
     },
     {
       "Field": "pad04",
@@ -27,32 +27,32 @@
     {
       "Field": "restShapeFollowRate",
       "Name": "Rest shape follow rate",
-      "Description": "Trailing joints only. Fraction of the gap to the model's rest shape that each joint closes per frame (at 30 fps), weighted toward the tip. Retail: 0.2 (Coral blade), 0.75 elsewhere."
+      "Description": "Trailing joints only. Fraction of the gap to the model's rest shape that each joint closes per frame (at 30 fps), weighted toward the tip. 0.75 is a typical value."
     },
     {
       "Field": "prevJointFollowRate",
       "Name": "Previous joint follow rate",
-      "Description": "Trailing joints only. Fraction of the gap to the previous joint that each joint closes per frame (at 30 fps), weighted toward the base of the chain. Retail: 0.2 (Coral blade), 0.75 elsewhere."
+      "Description": "Trailing joints only. Fraction of the gap to the previous joint that each joint closes per frame (at 30 fps), weighted toward the base of the chain. 0.75 is a typical value."
     },
     {
       "Field": "prevJointFollowMinWeight",
       "Name": "Previous joint follow min weight",
-      "Description": "Trailing joints only. Lowest weight the previous-joint follow rate falls to toward the tip (1 at the base, falling along the chain). 0.1 in every retail row."
+      "Description": "Trailing joints only. Lowest weight the previous-joint follow rate falls to toward the tip (1 at the base, falling along the chain)."
     },
     {
       "Field": "unk14",
       "Name": "Unused",
-      "Description": "Appears unused by the game. 0 in every retail row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unk18",
       "Name": "Unused",
-      "Description": "Appears unused by the game. 0 in every retail row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unk1c",
       "Name": "Unused",
-      "Description": "Appears unused by the game. 0 in every retail row."
+      "Description": "Appears unused by the game."
     }
   ]
 }

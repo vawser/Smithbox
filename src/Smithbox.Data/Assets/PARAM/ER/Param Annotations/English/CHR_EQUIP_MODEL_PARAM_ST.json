@@ -2,22 +2,22 @@
   "Param": "CHR_EQUIP_MODEL_PARAM_ST",
   "Type": "CHR_EQUIP_MODEL_PARAM_ST",
   "Name": "CHR_EQUIP_MODEL_PARAM_ST",
-  "Description": "Ray-tracing settings for equipment models worn by characters. A row is matched by its Equipment Model Type, Body Type and Equipment Model ID fields, not by its row ID; when several rows match the same model, the highest row ID wins. No matching row: registered for ray tracing with default culling and BLAS settings.",
+  "Description": "Ray-tracing settings for equipment models worn by characters.\n\nA row is matched by its Equipment Model Type, Body Type and Equipment Model ID fields, not by its row ID; when several rows match the same model, the highest row ID wins. With no matching row, the model is registered for ray tracing with default culling and BLAS settings.",
   "Fields": [
     {
       "Field": "equipModelType",
       "Name": "Equipment Model Type",
-      "Description": "Kind of model the row applies to. 0: weapon. 1: arms. 2: body. 3: head. 4: legs. 5: any armor piece (used when no row exists for the piece's own type). Retail: 0 on all rows."
+      "Description": "Kind of model the row applies to. With Any Armor, the row is used when no row exists for the piece's own type."
     },
     {
       "Field": "equipModelGenderType",
       "Name": "Equipment Model Body Type",
-      "Description": "0: both body types (used when no body-type row matches). 1 or 2: one body type only; used only for equipment whose model differs per body type (Equipment Model Gender 1-3). Retail: 0 on all rows."
+      "Description": "With Both Body Types, the row is used when no body-type row matches. The other values apply to one body type only, and only to equipment whose model differs per body type (Equipment Model Gender 1-3)."
     },
     {
       "Field": "isNoRayTracing",
       "Name": "Exclude from Ray Tracing",
-      "Description": "1: the model is not registered in the ray-tracing scene."
+      "Description": "When on, the model is not registered in the ray-tracing scene."
     },
     {
       "Field": "rayTracingCullingMode",
@@ -27,7 +27,7 @@
     {
       "Field": "rayTracingBLASRebuildType",
       "Name": "Ray Tracing BLAS Rebuild Type",
-      "Description": "How the model's ray-tracing geometry (BLAS) is rebuilt. 0: default. Retail: 4 on all rows (whips and other flexible weapons)."
+      "Description": "How the model's ray-tracing geometry (BLAS) is rebuilt. Use Flexible Geometry for whips and other flexible weapons."
     },
     {
       "Field": "reserve0",

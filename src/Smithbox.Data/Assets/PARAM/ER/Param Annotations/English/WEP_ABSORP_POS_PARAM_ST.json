@@ -2,12 +2,12 @@
   "Param": "WEP_ABSORP_POS_PARAM_ST",
   "Type": "WEP_ABSORP_POS_PARAM_ST",
   "Name": "WEP_ABSORP_POS_PARAM_ST",
-  "Description": "Where a weapon's models (up to four, Model 0-3) attach to the character in each hold state: one-handed in either hand, two-handed, or sheathed. A weapon's row is its EquipParamWeapon Absorp Param ID. Dummy poly values are dummy poly IDs on the character model (retail 20/21 for the hands, 2030 and up for sheath points).",
+  "Description": "Where a weapon's models (up to four, Model 0-3) attach to the character in each hold state: one-handed in either hand, two-handed, or sheathed. A weapon's row is its EquipParamWeapon Absorp Param ID.\n\nDummy poly values are dummy poly IDs on the character model (20 and 21 are the hands, 2030 and up are sheath points).",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param: Network Test",
-      "Description": "Appears unused by the game. Unset in retail."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,12 +22,12 @@
     {
       "Field": "hangPosType",
       "Name": "Sheathe Style",
-      "Description": "Sheathe style of the weapon, read by the character's behaviour script (HKS) to choose sheathe and draw animations. Retail 0-3."
+      "Description": "Sheathe style of the weapon, read by the character's behaviour script (HKS) to choose sheathe and draw animations."
     },
     {
       "Field": "isSkeletonBind",
       "Name": "Skeleton Bind",
-      "Description": "Set for weapons whose model follows the character's skeleton (retail: the Poisoned and Madding Hand, Dryleaf Arts and Beast Claw rows). While such a weapon is sheathed it gets no attachment point (the Sheathed dummy polys are ignored)."
+      "Description": "Set for weapons whose model follows the character's skeleton (for example the Poisoned and Madding Hand, Dryleaf Arts and Beast Claw rows). While such a weapon is sheathed it gets no attachment point (the Sheathed dummy polys are ignored)."
     },
     {
       "Field": "pad0",
@@ -137,22 +137,22 @@
     {
       "Field": "wepInvisibleType_0",
       "Name": "Hide Category: Model 0",
-      "Description": "Category of weapon model 0 for TAE weapon hide and move events: an event acts only on the models whose category matches. Retail 0 for model 0, 1 or 2 for the other models."
+      "Description": "Category of weapon model 0 for TAE weapon hide and move events: an event acts only on the models whose category matches."
     },
     {
       "Field": "wepInvisibleType_1",
       "Name": "Hide Category: Model 1",
-      "Description": "Category of weapon model 1 for TAE weapon hide and move events: an event acts only on the models whose category matches. Retail 0 for model 0, 1 or 2 for the other models."
+      "Description": "Category of weapon model 1 for TAE weapon hide and move events: an event acts only on the models whose category matches."
     },
     {
       "Field": "wepInvisibleType_2",
       "Name": "Hide Category: Model 2",
-      "Description": "Category of weapon model 2 for TAE weapon hide and move events: an event acts only on the models whose category matches. Retail 0 for model 0, 1 or 2 for the other models."
+      "Description": "Category of weapon model 2 for TAE weapon hide and move events: an event acts only on the models whose category matches."
     },
     {
       "Field": "wepInvisibleType_3",
       "Name": "Hide Category: Model 3",
-      "Description": "Category of weapon model 3 for TAE weapon hide and move events: an event acts only on the models whose category matches. Retail 0 for model 0, 1 or 2 for the other models."
+      "Description": "Category of weapon model 3 for TAE weapon hide and move events: an event acts only on the models whose category matches."
     },
     {
       "Field": "leftBoth_0",
@@ -177,122 +177,122 @@
     {
       "Field": "dispPosType_right_0",
       "Name": "Display Position: Right Hand, Model 0",
-      "Description": "Where weapon model 0 counts as displayed while held one-handed in the right hand: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 0 counts as displayed while held one-handed in the right hand. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_left_0",
       "Name": "Display Position: Left Hand, Model 0",
-      "Description": "Where weapon model 0 counts as displayed while held one-handed in the left hand: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 0 counts as displayed while held one-handed in the left hand. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_rightBoth_0",
       "Name": "Display Position: Right Two-Handed, Model 0",
-      "Description": "Where weapon model 0 counts as displayed while the right-hand weapon is held two-handed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 0 counts as displayed while the right-hand weapon is held two-handed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_leftBoth_0",
       "Name": "Display Position: Left Two-Handed, Model 0",
-      "Description": "Where weapon model 0 counts as displayed while the left-hand weapon is held two-handed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 0 counts as displayed while the left-hand weapon is held two-handed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_rightHang_0",
       "Name": "Display Position: Right Sheathed, Model 0",
-      "Description": "Where weapon model 0 counts as displayed while the right-hand weapon is sheathed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 0 counts as displayed while the right-hand weapon is sheathed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_leftHang_0",
       "Name": "Display Position: Left Sheathed, Model 0",
-      "Description": "Where weapon model 0 counts as displayed while the left-hand weapon is sheathed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 0 counts as displayed while the left-hand weapon is sheathed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_right_1",
       "Name": "Display Position: Right Hand, Model 1",
-      "Description": "Where weapon model 1 counts as displayed while held one-handed in the right hand: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 1 counts as displayed while held one-handed in the right hand. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_left_1",
       "Name": "Display Position: Left Hand, Model 1",
-      "Description": "Where weapon model 1 counts as displayed while held one-handed in the left hand: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 1 counts as displayed while held one-handed in the left hand. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_rightBoth_1",
       "Name": "Display Position: Right Two-Handed, Model 1",
-      "Description": "Where weapon model 1 counts as displayed while the right-hand weapon is held two-handed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 1 counts as displayed while the right-hand weapon is held two-handed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_leftBoth_1",
       "Name": "Display Position: Left Two-Handed, Model 1",
-      "Description": "Where weapon model 1 counts as displayed while the left-hand weapon is held two-handed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 1 counts as displayed while the left-hand weapon is held two-handed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_rightHang_1",
       "Name": "Display Position: Right Sheathed, Model 1",
-      "Description": "Where weapon model 1 counts as displayed while the right-hand weapon is sheathed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 1 counts as displayed while the right-hand weapon is sheathed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_leftHang_1",
       "Name": "Display Position: Left Sheathed, Model 1",
-      "Description": "Where weapon model 1 counts as displayed while the left-hand weapon is sheathed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 1 counts as displayed while the left-hand weapon is sheathed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_right_2",
       "Name": "Display Position: Right Hand, Model 2",
-      "Description": "Where weapon model 2 counts as displayed while held one-handed in the right hand: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 2 counts as displayed while held one-handed in the right hand. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_left_2",
       "Name": "Display Position: Left Hand, Model 2",
-      "Description": "Where weapon model 2 counts as displayed while held one-handed in the left hand: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 2 counts as displayed while held one-handed in the left hand. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_rightBoth_2",
       "Name": "Display Position: Right Two-Handed, Model 2",
-      "Description": "Where weapon model 2 counts as displayed while the right-hand weapon is held two-handed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 2 counts as displayed while the right-hand weapon is held two-handed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_leftBoth_2",
       "Name": "Display Position: Left Two-Handed, Model 2",
-      "Description": "Where weapon model 2 counts as displayed while the left-hand weapon is held two-handed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 2 counts as displayed while the left-hand weapon is held two-handed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_rightHang_2",
       "Name": "Display Position: Right Sheathed, Model 2",
-      "Description": "Where weapon model 2 counts as displayed while the right-hand weapon is sheathed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 2 counts as displayed while the right-hand weapon is sheathed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_leftHang_2",
       "Name": "Display Position: Left Sheathed, Model 2",
-      "Description": "Where weapon model 2 counts as displayed while the left-hand weapon is sheathed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 2 counts as displayed while the left-hand weapon is sheathed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_right_3",
       "Name": "Display Position: Right Hand, Model 3",
-      "Description": "Where weapon model 3 counts as displayed while held one-handed in the right hand: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 3 counts as displayed while held one-handed in the right hand. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_left_3",
       "Name": "Display Position: Left Hand, Model 3",
-      "Description": "Where weapon model 3 counts as displayed while held one-handed in the left hand: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 3 counts as displayed while held one-handed in the left hand. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_rightBoth_3",
       "Name": "Display Position: Right Two-Handed, Model 3",
-      "Description": "Where weapon model 3 counts as displayed while the right-hand weapon is held two-handed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 3 counts as displayed while the right-hand weapon is held two-handed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_leftBoth_3",
       "Name": "Display Position: Left Two-Handed, Model 3",
-      "Description": "Where weapon model 3 counts as displayed while the left-hand weapon is held two-handed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 3 counts as displayed while the left-hand weapon is held two-handed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_rightHang_3",
       "Name": "Display Position: Right Sheathed, Model 3",
-      "Description": "Where weapon model 3 counts as displayed while the right-hand weapon is sheathed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 3 counts as displayed while the right-hand weapon is sheathed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "dispPosType_leftHang_3",
       "Name": "Display Position: Left Sheathed, Model 3",
-      "Description": "Where weapon model 3 counts as displayed while the left-hand weapon is sheathed: 0 right hand, 1 left hand, 3 sheathed (retail values). It picks the Hand Model Mask fields (0 the Right ones, 1 the Left ones) and is kept for other weapon display checks."
+      "Description": "Where weapon model 3 counts as displayed while the left-hand weapon is sheathed. It picks the Hand Model Mask fields (Right Hand picks the Right ones, Left Hand the Left ones) and is kept for other weapon display checks."
     },
     {
       "Field": "reserve_old",
@@ -302,7 +302,7 @@
     {
       "Field": "primInvisibleMask_right_0",
       "Name": "Right Hand Model Mask 1",
-      "Description": "Model mask bit (0-127) hidden while a model of this weapon is displayed in right-hand position (Display Position 0). -1: none. Retail only on Beast Claws."
+      "Description": "Model mask bit (0-127) hidden while a model of this weapon is displayed in right-hand position (Display Position Right Hand). -1: none."
     },
     {
       "Field": "primInvisibleMask_right_1",
@@ -312,7 +312,7 @@
     {
       "Field": "primInvisibleMask_left_0",
       "Name": "Left Hand Model Mask 1",
-      "Description": "Model mask bit (0-127) hidden while a model of this weapon is displayed in left-hand position (Display Position 1). -1: none. Retail only on Beast Claws."
+      "Description": "Model mask bit (0-127) hidden while a model of this weapon is displayed in left-hand position (Display Position Left Hand). -1: none."
     },
     {
       "Field": "primInvisibleMask_left_1",

@@ -2,12 +2,12 @@
   "Param": "WORLD_MAP_LEGACY_CONV_PARAM_ST",
   "Type": "WORLD_MAP_LEGACY_CONV_PARAM_ST",
   "Name": "WORLD_MAP_LEGACY_CONV_PARAM_ST",
-  "Description": "Places maps that aren't overworld tiles (legacy dungeons, catacombs, underground maps) on the world map. Each base point row links a source map to a destination map by one matching point; positions in the source map are moved by (destination point − source point) before they're drawn, so map pins (such as graces) and place names land in the right place. A link works both ways, and a destination that isn't an overworld tile (area 50–88, e.g. m60/m61) is chained through that map's own link, so legacy maps can be linked to each other. Built when the world map is set up.",
+  "Description": "Places maps that aren't overworld tiles (legacy dungeons, catacombs, underground maps) on the world map.\n\nEach base point row links a source map to a destination map by one matching point. Positions in the source map are moved by (destination point − source point) before they're drawn, so map pins (such as graces) and place names land in the right place.\n\nA link works both ways, and a destination that isn't an overworld tile (area 50–88, e.g. m60/m61) is chained through that map's own link, so legacy maps can be linked to each other. Built when the world map is set up.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail sets it on most rows, which work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game: rows with it set work normally."
     },
     {
       "Field": "disableParamReserve1",

@@ -42,7 +42,7 @@
     {
       "Field": "weatherLogId",
       "Name": "Weather Lot ID",
-      "Description": "WeatherLotParam row used in this area. It applies only when no MSB weather-lot region contains the player and the player's map has no WeatherLotParam row of its own. IDs above 99,999,999 ending in 0 pick among rows ID to ID+9 as WeatherLotParam describes. -1 or a missing WeatherLotParam row: not used."
+      "Description": "WeatherLotParam row used in this area. It applies only when no MSB weather-lot region contains the player and the player's map has no WeatherLotParam row of its own.\n\nIDs above 99,999,999 ending in 0 pick among rows ID to ID+9 as WeatherLotParam describes. -1 or a missing WeatherLotParam row: not used."
     },
     {
       "Field": "pad2",

@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on the rows of 6 of 10 heroes."
+      "Description": "When on, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -42,12 +42,12 @@
     {
       "Field": "spEffectId",
       "Name": "Alternate Hint SpEffect ID",
-      "Description": "While the player has this SpEffect, the page shows Active Hint Text ID instead of Hint Text ID. -1: never. Retail: the \"[Character Guide - <hero>] Skill Active\" effects 603050-603090 (and 603071 Executor Ult Active)."
+      "Description": "While the player has this SpEffect, the page shows Active Hint Text ID instead of Hint Text ID. -1: never."
     },
     {
       "Field": "activeHintTextId",
       "Name": "Active Hint Text ID",
-      "Description": "Menu Text shown instead of Hint Text ID while the player has the Alternate Hint SpEffect. -1: none (both must be set). Retail: set on the Revenant, Recluse, Executor, Scholar and Undertaker skill rows and Executor's Ultimate Art row."
+      "Description": "Menu Text shown instead of Hint Text ID while the player has the Alternate Hint SpEffect. -1: none (both must be set)."
     }
   ]
 }

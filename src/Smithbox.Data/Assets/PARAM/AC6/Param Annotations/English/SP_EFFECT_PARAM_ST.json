@@ -12,7 +12,7 @@
     {
       "Field": "disableParam_Product",
       "Name": "Disable Param - Product",
-      "Description": "Exclude this row from the retail build. Set to ON to exclude."
+      "Description": "When on, this row is excluded from the release version of the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -407,7 +407,7 @@
     {
       "Field": "atkOccurrenceSpEffectId",
       "Name": "Attack SpEffect ID",
-      "Description": "SpEffect applied to the target when the owner's attack hits. Only works while this effect's State Info is 152 or 153, and only for attack types its Weapon Influence Type and related settings cover. -1: none. Retail: -1 on every row except the test row 0."
+      "Description": "SpEffect applied to the target when the owner's attack hits. Only works while this effect's State Info is 152 or 153, and only for attack types its Weapon Influence Type and related settings cover. -1: none."
     },
     {
       "Field": "guardDefFlickPowerRate",
@@ -1727,7 +1727,7 @@
     {
       "Field": "unk390",
       "Name": "Player reference point dummy poly",
-      "Description": "While this effect is on the player's AC, the game takes the AC's position from this dummy poly instead of its origin for certain position queries (probably navmesh/pathfinding). -1: none. With several effects, the first one found with a value of 0 or more applies. Retail: -1 except test rows 9991100 and 74009999 (210)."
+      "Description": "While this effect is on the player's AC, the game takes the AC's position from this dummy poly instead of its origin for certain position queries (probably navmesh/pathfinding).\n\n-1: none. With several effects, the first one found with a value of 0 or more applies."
     },
     {
       "Field": "pad8",

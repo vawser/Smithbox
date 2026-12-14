@@ -7,17 +7,17 @@
     {
       "Field": "baseRec_mp",
       "Name": "Base FP Recovery Time",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "baseRec_sp",
       "Name": "Base Stamina Recovery Time",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "red_Falldam",
       "Name": "Landed-On Damage Reduction",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "soul",
@@ -137,7 +137,7 @@
     {
       "Field": "elixir_material02",
       "Name": "Physick Tear: Slot 3",
-      "Description": "Appears unused by the game: the flask has two slots and only the first two tears are read. Set on 8 retail rows."
+      "Description": "Appears unused by the game: the flask has two slots and only the first two tears are read."
     },
     {
       "Field": "equip_Spell_01",
@@ -177,7 +177,7 @@
     {
       "Field": "item_01",
       "Name": "Quick Item: Slot 1",
-      "Description": "Item given at the start (EquipParamGoods ID), with the count from Quick Item: Slot 1 Count, and placed in quick-item slot 1. Containers (Cracked Pot, Ritual Pot, Perfume Bottle) are only added to the inventory. Ignored when the ID is -1 or the count is 0. On a keepsake row, only the first item above 0 is given, and only when the row has no talisman."
+      "Description": "Item given at the start (EquipParamGoods ID), with the count from Quick Item: Slot 1 Count, and placed in quick-item slot 1. Ignored when the ID is -1 or the count is 0.\n\nContainers (Cracked Pot, Ritual Pot, Perfume Bottle) are only added to the inventory. On a keepsake row, only the first item above 0 is given, and only when the row has no talisman."
     },
     {
       "Field": "item_02",
@@ -232,22 +232,22 @@
     {
       "Field": "npcPlayerThinkId",
       "Name": "NPC Player - Think ID",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "baseHp",
       "Name": "Base HP",
-      "Description": "Appears unused by the game: HP is calculated from Vigor. Retail: 0."
+      "Description": "Appears unused by the game: HP is calculated from Vigor."
     },
     {
       "Field": "baseMp",
       "Name": "Base FP",
-      "Description": "Appears unused by the game: FP is calculated from Mind. Retail: 0."
+      "Description": "Appears unused by the game: FP is calculated from Mind."
     },
     {
       "Field": "baseSp",
       "Name": "Base Stamina",
-      "Description": "Appears unused by the game: stamina is calculated from Endurance. Retail: 0."
+      "Description": "Appears unused by the game: stamina is calculated from Endurance."
     },
     {
       "Field": "arrowNum",
@@ -322,12 +322,12 @@
     {
       "Field": "baseHeroPoint",
       "Name": "Humanity",
-      "Description": "Leftover from earlier games. Stored with the attributes, but no effect in Elden Ring was found. Retail: 2 or 0."
+      "Description": "Leftover from earlier games. Stored with the attributes, but no effect in Elden Ring was found."
     },
     {
       "Field": "baseDurability",
       "Name": "Vitality",
-      "Description": "Leftover from earlier games. Stored with the attributes, but no effect in Elden Ring was found. Retail: mostly 50 or 0."
+      "Description": "Leftover from earlier games. Stored with the attributes, but no effect in Elden Ring was found."
     },
     {
       "Field": "itemNum_01",
@@ -422,27 +422,27 @@
     {
       "Field": "npcPlayerType",
       "Name": "NPC Player - Type",
-      "Description": "Sets the character type an NPC player is spawned as: 0 is the default, 1–3 pick other types. Retail: always 0."
+      "Description": "Sets the character type an NPC player is spawned as: 0 is the default, 1–3 pick other types."
     },
     {
       "Field": "npcPlayerDrawType",
       "Name": "NPC Player - Draw Type",
-      "Description": "Draw type for a character spawned from this row, used instead of the one it would otherwise get. Retail: always 0."
+      "Description": "Draw type for a character spawned from this row, used instead of the one it would otherwise get."
     },
     {
       "Field": "npcPlayerSex",
       "Name": "Body Type",
-      "Description": "Body type: 1 = Body Type A, 0 = Body Type B. Decides which armor models and part masks apply. Retail: 1 on the classes; 0 on the Body Type B face presets and about 490 NPC player rows."
+      "Description": "Decides which armor models and part masks apply."
     },
     {
       "Field": "vowType",
       "Name": "Covenant",
-      "Description": "Covenant the character starts in (0: none). Elden Ring has no covenants; retail always 0."
+      "Description": "Covenant the character starts in (0: none). Elden Ring has no covenants."
     },
     {
       "Field": "isSyncTarget",
       "Name": "Is Sync Target",
-      "Description": "Marks the character as a network send/receive target (for copied NPC players). Set on 61 retail rows, such as 20001."
+      "Description": "Marks the character as a network send/receive target (for copied NPC players)."
     },
     {
       "Field": "pad",
@@ -457,32 +457,32 @@
     {
       "Field": "wepParamType_Right1",
       "Name": "Weapon Param Type - Right Primary",
-      "Description": "Which param the Right Primary weapon ID refers to: 0 = EquipParamWeapon, 1 = EquipParamCustomWeapon (a preset weapon with its upgrade and Ash of War, used by NPC players)."
+      "Description": "Which param the Right Primary weapon ID refers to. With Custom Weapon, the ID is an EquipParamCustomWeapon row: a preset weapon with its upgrade and Ash of War, used by NPC players."
     },
     {
       "Field": "wepParamType_Right2",
       "Name": "Weapon Param Type - Right Secondary",
-      "Description": "Which param the Right Secondary weapon ID refers to: 0 = EquipParamWeapon, 1 = EquipParamCustomWeapon (a preset weapon with its upgrade and Ash of War, used by NPC players)."
+      "Description": "Which param the Right Secondary weapon ID refers to. With Custom Weapon, the ID is an EquipParamCustomWeapon row: a preset weapon with its upgrade and Ash of War, used by NPC players."
     },
     {
       "Field": "wepParamType_Right3",
       "Name": "Weapon Param Type - Right Tertiary",
-      "Description": "Which param the Right Tertiary weapon ID refers to: 0 = EquipParamWeapon, 1 = EquipParamCustomWeapon (a preset weapon with its upgrade and Ash of War, used by NPC players)."
+      "Description": "Which param the Right Tertiary weapon ID refers to. With Custom Weapon, the ID is an EquipParamCustomWeapon row: a preset weapon with its upgrade and Ash of War, used by NPC players."
     },
     {
       "Field": "wepParamType_Left1",
       "Name": "Weapon Param Type - Left Primary",
-      "Description": "Which param the Left Primary weapon ID refers to: 0 = EquipParamWeapon, 1 = EquipParamCustomWeapon (a preset weapon with its upgrade and Ash of War, used by NPC players)."
+      "Description": "Which param the Left Primary weapon ID refers to. With Custom Weapon, the ID is an EquipParamCustomWeapon row: a preset weapon with its upgrade and Ash of War, used by NPC players."
     },
     {
       "Field": "wepParamType_Left2",
       "Name": "Weapon Param Type - Left Secondary",
-      "Description": "Which param the Left Secondary weapon ID refers to: 0 = EquipParamWeapon, 1 = EquipParamCustomWeapon (a preset weapon with its upgrade and Ash of War, used by NPC players)."
+      "Description": "Which param the Left Secondary weapon ID refers to. With Custom Weapon, the ID is an EquipParamCustomWeapon row: a preset weapon with its upgrade and Ash of War, used by NPC players."
     },
     {
       "Field": "wepParamType_Left3",
       "Name": "Weapon Param Type - Left Tertiary",
-      "Description": "Which param the Left Tertiary weapon ID refers to: 0 = EquipParamWeapon, 1 = EquipParamCustomWeapon (a preset weapon with its upgrade and Ash of War, used by NPC players)."
+      "Description": "Which param the Left Tertiary weapon ID refers to. With Custom Weapon, the ID is an EquipParamCustomWeapon row: a preset weapon with its upgrade and Ash of War, used by NPC players."
     },
     {
       "Field": "pad2",
@@ -567,12 +567,12 @@
     {
       "Field": "HpEstMax",
       "Name": "Crimson Flask Allocation",
-      "Description": "Flask charges allocated to the Flask of Crimson Tears. -1 keeps the current allocation. Retail classes: 3."
+      "Description": "Flask charges allocated to the Flask of Crimson Tears. -1 keeps the current allocation."
     },
     {
       "Field": "MpEstMax",
       "Name": "Cerulean Flask Allocation",
-      "Description": "Flask charges allocated to the Flask of Cerulean Tears. -1 keeps the current allocation. Retail classes: 1."
+      "Description": "Flask charges allocated to the Flask of Cerulean Tears. -1 keeps the current allocation."
     },
     {
       "Field": "pad7",

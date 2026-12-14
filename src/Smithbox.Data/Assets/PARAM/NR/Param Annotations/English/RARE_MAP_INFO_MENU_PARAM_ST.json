@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 4 of 5 rows."
+      "Description": "When on, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -27,7 +27,7 @@
     {
       "Field": "mapFlag",
       "Name": "Map Flag",
-      "Description": "Event flag that selects this row: the first row whose flag is on supplies the map name. 0: never. Retail: 6070-6074."
+      "Description": "Event flag that selects this row: the first row whose flag is on supplies the map name. 0: never."
     }
   ]
 }

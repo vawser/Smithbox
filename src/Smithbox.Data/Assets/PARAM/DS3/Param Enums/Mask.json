@@ -12,7 +12,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Show Male / Show Female"
+          "Text": "Show Body Type A / Show Body Type B"
         }
       ]
     },
@@ -21,7 +21,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Hide Male / Hide Female"
+          "Text": "Hide Body Type A / Hide Body Type B"
         }
       ]
     },
@@ -30,7 +30,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Hide Male / Show Female"
+          "Text": "Hide Body Type A / Show Body Type B"
         }
       ]
     },
@@ -39,7 +39,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Show Male / Hide Female"
+          "Text": "Show Body Type A / Hide Body Type B"
         }
       ]
     }

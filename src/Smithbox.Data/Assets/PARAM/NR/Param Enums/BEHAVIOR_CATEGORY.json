@@ -17,6 +17,24 @@
       ]
     },
     {
+      "Key": "1",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Right-Hand Weapon"
+        }
+      ]
+    },
+    {
+      "Key": "2",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Left-Hand Weapon"
+        }
+      ]
+    },
+    {
       "Key": "3",
       "Names": [
         {
@@ -31,6 +49,24 @@
         {
           "Language": "English",
           "Text": "Incantation"
+        }
+      ]
+    },
+    {
+      "Key": "9",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Kick"
+        }
+      ]
+    },
+    {
+      "Key": "12",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Active Weapon"
         }
       ]
     }

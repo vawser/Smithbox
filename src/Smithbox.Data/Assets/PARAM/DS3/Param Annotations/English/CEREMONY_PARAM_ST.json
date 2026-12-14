@@ -17,12 +17,12 @@
     {
       "Field": "gparamId",
       "Name": "GParam ID",
-      "Description": "GParam (lighting and post-processing) variant applied while this ceremony layer is active. 0: none. Retail: 10, 20, 30 for Eclipse, Dusk and Night layers."
+      "Description": "GParam (lighting and post-processing) variant applied while this ceremony layer is active. 0: none."
     },
     {
       "Field": "overrideGparamId",
       "Name": "Override GParam ID",
-      "Description": "Override GParam ID applied while this ceremony layer is active. 0: none. Retail: 600 on one High Wall of Lothric layer."
+      "Description": "Override GParam ID applied while this ceremony layer is active. 0: none."
     },
     {
       "Field": "PointCloudID",

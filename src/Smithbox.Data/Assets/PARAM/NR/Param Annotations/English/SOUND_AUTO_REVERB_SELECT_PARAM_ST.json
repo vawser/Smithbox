@@ -17,7 +17,7 @@
     {
       "Field": "IndoorOutdoor",
       "Name": "Condition: Indoor/Outdoor",
-      "Description": "0: only matches outdoors. 1: only indoors (including half indoors). -1: either."
+      "Description": "Whether the row matches indoors, outdoors or either."
     },
     {
       "Field": "useDistNoA",

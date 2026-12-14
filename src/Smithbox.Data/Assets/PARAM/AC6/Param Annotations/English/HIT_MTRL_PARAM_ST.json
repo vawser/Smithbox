@@ -42,7 +42,7 @@
     {
       "Field": "isHardnessForSoundReverb",
       "Name": "Is Hard Material for Sound Reverb",
-      "Description": "If ON, this material counts as a hard surface for sound reverb. 0: soft. 1: hard."
+      "Description": "When on, this material counts as a hard surface for sound reverb. When off, it counts as soft."
     },
     {
       "Field": "hardnessType",

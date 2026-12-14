@@ -2,12 +2,12 @@
   "Param": "SMALLBASE_AND_SPOT_DEFINE_ST",
   "Type": "SMALLBASE_AND_SPOT_DEFINE_ST",
   "Name": "SMALLBASE_AND_SPOT_DEFINE_ST",
-  "Description": "Site types (Ruins, Field Boss, Night Horde, Evergaol...). Each row lists the SmallBaseMapVariationParam maps that belong to the type, its world map icons and its invader weight. Rows 1xx/2xx are used on the normal maps, 11xx/12xx on the Great Hollow, 21xx/22xx on the second pattern set; attach points say which types may stand on them.",
+  "Description": "Site types (Ruins, Field Boss, Night Horde, Evergaol...). Each row lists the SmallBaseMapVariationParam maps that belong to the type, its world map icons and its invader weight.\n\nRows 1xx/2xx are used on the normal maps, 11xx/12xx on the Great Hollow, 21xx/22xx on the second pattern set; attach points say which types may stand on them.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 73 of 107 rows."
+      "Description": "When on, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -112,7 +112,7 @@
     {
       "Field": "mapId19",
       "Name": "Map ID: 19",
-      "Description": "As Map ID 1. -1: empty slot. Retail: used only on row 1111."
+      "Description": "As Map ID 1. -1: empty slot."
     },
     {
       "Field": "mapId20",
@@ -127,7 +127,7 @@
     {
       "Field": "worldMapPointAltIconId",
       "Name": "World Map Point Alternate Icon ID",
-      "Description": "Second icon of the site's world map pin (a WorldMapPointIconParam row), shown instead of the main icon in one map display state (which state is not established). Replaces the WorldMapPointParam row's second icon. 0: keep the row's. Retail 0 on every row."
+      "Description": "Second icon of the site's world map pin (a WorldMapPointIconParam row), shown instead of the main icon in one map display state (which state is not established). Replaces the WorldMapPointParam row's second icon. 0: keep the row's."
     },
     {
       "Field": "detailIconId1",
@@ -147,42 +147,42 @@
     {
       "Field": "detailIconId4",
       "Name": "Detail Icon ID: 4",
-      "Description": "Fourth of the eight detail icons copied to the placed site with Detail Icon ID 1-3. 0: none. Retail 0 on every row."
+      "Description": "Fourth of the eight detail icons copied to the placed site with Detail Icon ID 1-3. 0: none."
     },
     {
       "Field": "detailIconId5",
       "Name": "Detail Icon ID: 5",
-      "Description": "Fifth detail icon, as Detail Icon ID 4. Retail 0 on every row."
+      "Description": "Fifth detail icon, as Detail Icon ID 4."
     },
     {
       "Field": "detailIconId6",
       "Name": "Detail Icon ID: 6",
-      "Description": "Sixth detail icon, as Detail Icon ID 4. Retail 0 on every row."
+      "Description": "Sixth detail icon, as Detail Icon ID 4."
     },
     {
       "Field": "detailIconId7",
       "Name": "Detail Icon ID: 7",
-      "Description": "Seventh detail icon, as Detail Icon ID 4. Retail 0 on every row."
+      "Description": "Seventh detail icon, as Detail Icon ID 4."
     },
     {
       "Field": "detailIconId8",
       "Name": "Detail Icon ID: 8",
-      "Description": "Eighth detail icon, as Detail Icon ID 4. Retail 0 on every row."
+      "Description": "Eighth detail icon, as Detail Icon ID 4."
     },
     {
       "Field": "isUnlockMapPoint",
       "Name": "Unlock Map Point",
-      "Description": "Set: the WorldMapPointParam rows linked to a site of this type are unlocked on the world map. Retail: set on buildings (Ruins, churches, forts, Sorcerer's Rise, Evergaol, Township, Castle), clear on bosses, events and Night Horde."
+      "Description": "When on, the WorldMapPointParam rows linked to a site of this type are unlocked on the world map."
     },
     {
       "Field": "invasionIcon",
       "Name": "Invasion Icon ID",
-      "Description": "Copied to the placed site with the detail icons; no use of it found. Retail 0 on every row."
+      "Description": "Copied to the placed site with the detail icons. Its effect is not known."
     },
     {
       "Field": "invasionWeight",
       "Name": "Invasion Weight",
-      "Description": "Weight of this site type in the draw for which placed site gets invaders (only types that have a placed site count). 0: never chosen. Retail: 100 on Ruins, Great Church and a few Great Hollow rows."
+      "Description": "Weight of this site type in the draw for which placed site gets invaders (only types that have a placed site count). 0: never chosen."
     },
     {
       "Field": "mapId21",
@@ -247,17 +247,17 @@
     {
       "Field": "worldMapPointIconFlag2",
       "Name": "World Map Point Icon Flag: 2",
-      "Description": "Set: when World Map Point Icon ID 2 (the pin's first state icon) becomes the pin's current state, the pin is shown on the map. Combined (OR) with the WorldMapPointParam row's State Icon 1 - Flag. Retail: set on Sorcerer's Rise and Evergaol rows."
+      "Description": "When on, the pin is shown on the map once World Map Point Icon ID 2 (the pin's first state icon) becomes the pin's current state. Combined (OR) with the WorldMapPointParam row's State Icon 1 - Flag."
     },
     {
       "Field": "worldMapPointIconFlag3",
       "Name": "World Map Point Icon Flag: 3",
-      "Description": "As World Map Point Icon Flag: 2, for World Map Point Icon ID 3 (combined with the row's State Icon 2 - Flag). Retail: set on the Evergaol rows."
+      "Description": "As World Map Point Icon Flag: 2, for World Map Point Icon ID 3 (combined with the row's State Icon 2 - Flag)."
     },
     {
       "Field": "missingIconId",
       "Name": "Missing Icon ID",
-      "Description": "Icon the site's pin shows while its world map point is missing: a WorldMapPointIconParam row, replacing the WorldMapPointParam row's Missing Icon ID. Only the low 16 bits are read. 0: keep the row's. Retail 0 on every row."
+      "Description": "Icon the site's pin shows while its world map point is missing: a WorldMapPointIconParam row, replacing the WorldMapPointParam row's Missing Icon ID. Only the low 16 bits are read. 0: keep the row's."
     }
   ]
 }

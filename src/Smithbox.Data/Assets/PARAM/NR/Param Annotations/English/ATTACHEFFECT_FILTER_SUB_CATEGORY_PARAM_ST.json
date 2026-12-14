@@ -17,12 +17,12 @@
     {
       "Field": "conditionalValue",
       "Name": "Conditional Value",
-      "Description": "Value the sub-category passes on for its filter; its use is not established. Retail: the hero number 1-10 (Wylder ... Undertaker) under Character-specific, 50-82 per armament type, 100-114 under General, the row ID under Demerits."
+      "Description": "Value the sub-category passes on for its filter; its use is not established. Under Character-specific it is the hero number (1-10, Wylder ... Undertaker), per armament type it is 50-82, under General it is 100-114, and under Demerits it is the row ID."
     },
     {
       "Field": "displayEventFlag",
       "Name": "Display Event Flag",
-      "Description": "The sub-category is shown only while this event flag is on. 0: always shown. Retail: 6031/6037/6038/6039 on the Duchess, Revenant, Scholar and Undertaker entries, 6043 on Greatbow/Crossbow/Ballista, 6951 and 131 on some General/Demerit entries."
+      "Description": "The sub-category is shown only while this event flag is on. 0: always shown."
     },
     {
       "Field": "endPadding",

@@ -2,7 +2,7 @@
   "Param": "CAMERA_FADE_PARAM_ST",
   "Type": "CAMERA_FADE_PARAM_ST",
   "Name": "CAMERA_FADE_PARAM_ST",
-  "Description": "Camera fade: models close to the camera fade out (dithered) so they don't block the view. Picked by ChrModelParam's Camera Fade Param ID for characters (-1 uses the model material's own fade ID, 0 none); row 0 can't be used. Distances are from the camera to the model, in metres. As the camera closes in: fully opaque beyond Far Fade: Start Distance, fading to Semi-Transparent Alpha by Far Fade: Semi-Transparent Distance, held there until Near Fade: Start Distance, then fading to invisible at Near Fade: Invisible Distance.\nLives in systemparam.parambnd, not regulation.bin, and is read once at startup. Retail: 1 and 2 semi-transparent tall and short parts, 100 player, 101 human-sized characters, 110 medium, 120 large characters.",
+  "Description": "Camera fade: models close to the camera fade out (dithered) so they don't block the view. Picked by ChrModelParam's Camera Fade Param ID for characters (-1 uses the model material's own fade ID, 0 none); row 0 can't be used.\n\nDistances are from the camera to the model, in metres. As the camera closes in: fully opaque beyond Far Fade: Start Distance, fading to Semi-Transparent Alpha by Far Fade: Semi-Transparent Distance, held there until Near Fade: Start Distance, then fading to invisible at Near Fade: Invisible Distance.\n\nLives in systemparam.parambnd, not regulation.bin, and is read once at startup.",
   "Fields": [
     {
       "Field": "NearMinDist",
@@ -27,7 +27,7 @@
     {
       "Field": "MiddleAlpha",
       "Name": "Semi-Transparent Alpha",
-      "Description": "Opacity (0-1) between the far and near fades. 1 = no far fade, only the near fade to invisible (retail player row 100)."
+      "Description": "Opacity (0-1) between the far and near fades. 1 means no far fade, only the near fade to invisible."
     },
     {
       "Field": "dummy",

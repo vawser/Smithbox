@@ -192,7 +192,7 @@
     {
       "Field": "poiseBonusHitSfxVariant",
       "Name": "Poise Bonus Hit SFX Variant",
-      "Description": "Which SFX plays at the hit when its poise damage gets a bonus: 0 = GameSystemCommonParam Poise Bonus Hit SFX (Variant 0), 1 = Poise Bonus Hit SFX (Variant 1), other values = none. Retail: 1 on 2 rows (Fire's Deadly Sin - Flame Aura), 0 elsewhere."
+      "Description": "Which SFX plays at the hit when its poise damage gets a bonus: 0 = GameSystemCommonParam Poise Bonus Hit SFX (Variant 0), 1 = Poise Bonus Hit SFX (Variant 1), other values = none."
     },
     {
       "Field": "isEnableCalcDamageForBushesObj",
@@ -407,7 +407,7 @@
     {
       "Field": "useHeroStatusAttackRate",
       "Name": "Use Hero Level Attack Rate",
-      "Description": "On: the attack's power is multiplied by the attacker's hero-level attack rates (HeroStatusParam Attack Correction and Attack Correction (Sub)), mixed by Hero Attack Rate Mix. Off: no hero-level multiplier. Retail: on for almost every row."
+      "Description": "When on, the attack's power is multiplied by the attacker's hero-level attack rates (HeroStatusParam Attack Correction and Attack Correction (Sub)), mixed by Hero Attack Rate Mix. Off: no hero-level multiplier."
     },
     {
       "Field": "atkBehaviorId",
@@ -912,7 +912,7 @@
     {
       "Field": "isChargeAtk",
       "Name": "Add Stored Damage",
-      "Description": "Set: the hit adds a value stored before the hit to its damage (divided by a global rate) and clears that value. Retail: set only on [Relic - Guardian] Successful guards send out shockwaves while ability is active."
+      "Description": "When on, the hit adds a value stored before the hit to its damage (divided by a global rate) and clears that value."
     },
     {
       "Field": "isDisableParry",
@@ -932,7 +932,7 @@
     {
       "Field": "isInvalidatedBySpecialNoDamage",
       "Name": "Is Invalidated by Special Invincibility",
-      "Description": "Set: the attack does no damage to a target in a special invincible state (a target with PlayerCommonParam Special Invincibility SpEffect, or under a matching animation flag). Works like Is Invalidated by No Damage in Air; with Is Disable No Damage set, the animation-flag state still blocks it. Retail: set on most player attacks (8,912 of 8,988 Pc rows)."
+      "Description": "When on, the attack does no damage to a target in a special invincible state (a target with PlayerCommonParam Special Invincibility SpEffect, or under a matching animation flag).\n\nWorks like Is Invalidated by No Damage in Air; with Is Disable No Damage set, the animation-flag state still blocks it."
     },
     {
       "Field": "pad_18A",
@@ -1042,22 +1042,22 @@
     {
       "Field": "spAttributeMixcraft",
       "Name": "Special Attribute for Magic Cocktail",
-      "Description": "Element (Magic, Fire, Lightning or Holy) the attack counts as for affinity residues (Recluse's Magic Cocktail), replacing what the weapon or effects give. 0: use Special Attribute when that is Magic-Holy. Other values: ignored. Retail: 10-13 on 104 Pc and 962 Npc rows."
+      "Description": "Element (Magic, Fire, Lightning or Holy) the attack counts as for affinity residues (Recluse's Magic Cocktail), replacing what the weapon or effects give. 0: use Special Attribute when that is Magic-Holy. Other values: ignored."
     },
     {
       "Field": "heroStatusAttackRateMix",
       "Name": "Hero Attack Rate Mix %",
-      "Description": "With Use Hero Level Attack Rate on: the percentage of the multiplier taken from HeroStatusParam Attack Correction; the rest (100 minus this) comes from its Attack Correction (Sub). Retail: 100 on every row, and both rates are 1, so the multiplier is 1."
+      "Description": "With Use Hero Level Attack Rate on: the percentage of the multiplier taken from HeroStatusParam Attack Correction; the rest (100 minus this) comes from its Attack Correction (Sub). It has no visible effect while both of those rates are 1."
     },
     {
       "Field": "ultimateChargeCorrection",
       "Name": "Attack Correction: Ultimate Art",
-      "Description": "Percentage applied to the Ultimate Art gauge charge this hit gives (the weapon's charge value x this / 100 x a global rate). 0: no charge. Retail: 100 on most rows; 0 on 843 Pc rows; 110-130 on many Pc rows."
+      "Description": "Percentage applied to the Ultimate Art gauge charge this hit gives (the weapon's charge value x this / 100 x a global rate). 0: no charge."
     },
     {
       "Field": "atkSa_JustGuard",
       "Name": "Damage: Poise - Deflected",
-      "Description": "Poise damage the attacker takes when this attack is guarded by a character with a just-guard effect active (retail: Executor's Cursed Sword deflect). Retail: 0 on Pc rows; 12 or 18 on most Npc rows."
+      "Description": "Poise damage the attacker takes when this attack is guarded by a character with a just-guard effect active (for example, the Executor's Cursed Sword deflect)."
     },
     {
       "Field": "reviveDamageCorrection",
@@ -1067,32 +1067,32 @@
     {
       "Field": "reviveDamage",
       "Name": "Damage: Revive",
-      "Description": "Flat revive damage of the hit, used when the attack has no weapon; with a weapon, the weapon's revive damage x Revive Damage % / 100 is used instead. Retail Npc: 10-20 on most rows."
+      "Description": "Flat revive damage of the hit, used when the attack has no weapon; with a weapon, the weapon's revive damage x Revive Damage % / 100 is used instead."
     },
     {
       "Field": "overrideAggro",
       "Name": "Override Aggro Value",
-      "Description": "Aggro the hit adds towards its attacker; 0 or more replaces the per-damage-level aggro of EnemyCommonParam (whole numbers only). -1: use that value. Retail: -1 except 300 on 2 Pc rows."
+      "Description": "Aggro the hit adds towards its attacker; 0 or more replaces the per-damage-level aggro of EnemyCommonParam (whole numbers only). -1: use that value."
     },
     {
       "Field": "subCategory3",
       "Name": "Conditional Category [3]",
-      "Description": "Attack category tag (0 = none), checked together with Conditional Category [1], [2], [4] and [5] by effects that boost or react to a category. Retail Pc: 124 (Two-handed Attack) on 364 rows."
+      "Description": "Attack category tag (0 = none), checked together with Conditional Category [1], [2], [4] and [5] by effects that boost or react to a category."
     },
     {
       "Field": "subCategory4",
       "Name": "Conditional Category [4]",
-      "Description": "Attack category tag (0 = none); see Conditional Category [3]. Retail Pc: 127-129 (Dash, Rolling, Backstep Attack) on 662 rows."
+      "Description": "Attack category tag (0 = none); see Conditional Category [3]."
     },
     {
       "Field": "subCategory5",
       "Name": "Conditional Category [5]",
-      "Description": "Attack category tag (0 = none); see Conditional Category [3]. Retail Pc: 130 (Melee Weapon Attack) on 6,567 rows."
+      "Description": "Attack category tag (0 = none); see Conditional Category [3]."
     },
     {
       "Field": "enableSpEffectWeaponTypeCheck",
       "Name": "Allow SpEffect Weapon Type Conditions",
-      "Description": "On: SpEffects that only apply to attacks of certain weapon types check the weapon behind this attack. Off: such SpEffects never apply to it. Retail: on for every row."
+      "Description": "When on, SpEffects that only apply to attacks of certain weapon types check the weapon behind this attack. Off: such SpEffects never apply to it."
     },
     {
       "Field": "pad7_old",

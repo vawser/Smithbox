@@ -27,7 +27,7 @@
     {
       "Field": "PlayMapId",
       "Name": "Play Map ID",
-      "Description": "Map the cutscene plays in, as an 8-digit number (m60_49_53_00 → 60495300). 0: taken from the cutscene ID (sAA_BB → mAA_BB_00_00). In multiplayer, a player who doesn't have this map and every Require Map ID loaded, or whose current map is overworld (m50–m88) when this map isn't (or the reverse), can't play the cutscene; with 0 here, no one in multiplayer can."
+      "Description": "Map the cutscene plays in, as an 8-digit number (m60_49_53_00 → 60495300). 0: taken from the cutscene ID (sAA_BB → mAA_BB_00_00).\n\nIn multiplayer, a player who doesn't have this map and every Require Map ID loaded, or whose current map is overworld (m50–m88) when this map isn't (or the reverse), can't play the cutscene; with 0 here, no one in multiplayer can."
     },
     {
       "Field": "RequireMapId0",

@@ -47,17 +47,17 @@
     {
       "Field": "weaponLevel",
       "Name": "Upgrade Level",
-      "Description": "Added to Base Weapon's ID: the upgrade level of the weapon given. Retail: 0 on most rows; 25, or 1–6 on some."
+      "Description": "Added to Base Weapon's ID: the upgrade level of the weapon given."
     },
     {
       "Field": "isCursed",
       "Name": "Is Unique Weapon",
-      "Description": "Marks the given weapon as unique (stored with the weapon, together with the flag the cursed roll sets). What it changes in play is not established. Retail: set on the 476 Unique rows."
+      "Description": "Marks the given weapon as unique (stored with the weapon, together with the flag the cursed roll sets). What it changes in play is not established."
     },
     {
       "Field": "unknown_1",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "magicTableId_1",

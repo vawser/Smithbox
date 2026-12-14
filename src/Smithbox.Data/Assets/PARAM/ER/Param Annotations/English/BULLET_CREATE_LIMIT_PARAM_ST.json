@@ -12,7 +12,7 @@
     {
       "Field": "isLimitEachOwner",
       "Name": "Limit Per Owner",
-      "Description": "If on, the cap counts only the bullets of this group fired by the same owner, and the oldest of the owner's bullets is the one ended. If off, every bullet of the group counts, whoever fired it. Retail: on for every row except 0."
+      "Description": "If on, the cap counts only the bullets of this group fired by the same owner, and the oldest of the owner's bullets is the one ended. If off, every bullet of the group counts, whoever fired it."
     },
     {
       "Field": "pad2",

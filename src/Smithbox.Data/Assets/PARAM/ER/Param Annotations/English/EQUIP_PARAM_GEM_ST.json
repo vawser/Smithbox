@@ -2,12 +2,12 @@
   "Param": "EQUIP_PARAM_GEM_ST",
   "Type": "EQUIP_PARAM_GEM_ST",
   "Name": "EQUIP_PARAM_GEM_ST",
-  "Description": "Defines Ashes of War: which weapon types and affinities each one fits, and the skill it gives. An Ash of War fits a weapon when the weapon's Ash of War Type is 1 or 2, this row allows the weapon's type, the chosen affinity is allowed (only Standard on weapons that disable affinities), the weapon's upgrade row allows this Ash of War Rank, and the weapon isn't a throwing weapon when Disable For Throwing Weapons is set. Once fitted, its skill replaces the weapon's own and its passive and on-hit SpEffects are added. Unique skills are set on the weapon, not here.",
+  "Description": "Defines Ashes of War: which weapon types and affinities each one fits, and the skill it gives.\n\nAn Ash of War fits a weapon when the weapon's Ash of War Type is 1 or 2, this row allows the weapon's type, the chosen affinity is allowed (only Standard on weapons that disable affinities), the weapon's upgrade row allows this Ash of War Rank, and the weapon isn't a throwing weapon when Disable For Throwing Weapons is set.\n\nOnce fitted, its skill replaces the weapon's own and its passive and on-hit SpEffects are added. Unique skills are set on the weapon, not here.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Development flag for network-test builds. Not read by the retail game."
+      "Description": "Development flag for network-test builds. Not read by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -27,7 +27,7 @@
     {
       "Field": "rank",
       "Name": "Ash of War Rank",
-      "Description": "The Ash of War only fits weapons whose upgrade row (ReinforceParamWeapon) has a Max Ash of War Rank of at least this value. Retail: always 0."
+      "Description": "The Ash of War only fits weapons whose upgrade row (ReinforceParamWeapon) has a Max Ash of War Rank of at least this value."
     },
     {
       "Field": "sortGroupId",
@@ -37,7 +37,7 @@
     {
       "Field": "spEffectId0",
       "Name": "Passive SpEffect ID [0]",
-      "Description": "SpEffect applied while a weapon with this Ash of War is held in the active right- or left-hand slot, alongside the weapon's own passive SpEffects. −1: none. Retail: only set on unused test rows."
+      "Description": "SpEffect applied while a weapon with this Ash of War is held in the active right- or left-hand slot, alongside the weapon's own passive SpEffects. -1: none."
     },
     {
       "Field": "spEffectId1",
@@ -52,7 +52,7 @@
     {
       "Field": "itemGetTutorialFlagId",
       "Name": "Item Get Tutorial Flag ID",
-      "Description": "Event flag set ON when the item is obtained, used to trigger a tutorial. 0 or −1: none. Retail: 710600 on the Ashes of War."
+      "Description": "Event flag set ON when the item is obtained, used to trigger a tutorial. 0 or -1: none."
     },
     {
       "Field": "swordArtsParamId",
@@ -62,17 +62,17 @@
     {
       "Field": "mountValue",
       "Name": "Application Cost",
-      "Description": "Appears unused by the game. Retail: always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "sellValue",
       "Name": "Sell Value",
-      "Description": "Runes received when selling the Ash of War. Retail: 300 on the playable Ashes of War."
+      "Description": "Runes received when selling the Ash of War."
     },
     {
       "Field": "saleValue",
       "Name": "Shop Price",
-      "Description": "Default shop price: a shop lineup row whose own price is negative uses this value instead (still scaled and offset by that row's price multiplier and addition). −1 also makes one shop menu check reject the item. Retail: 0."
+      "Description": "Default shop price: a shop lineup row whose own price is negative uses this value instead (still scaled and offset by that row's price multiplier and addition). -1 also makes one shop menu check reject the item."
     },
     {
       "Field": "sortId",
@@ -82,92 +82,92 @@
     {
       "Field": "compTrophySedId",
       "Name": "Completion Achievement ID",
-      "Description": "Appears unused by the game. Retail: always −1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "trophySeqId",
       "Name": "Trophy Sequence ID",
-      "Description": "Appears unused by the game. Retail: always −1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "configurableWepAttr00",
       "Name": "Affinity: Standard",
-      "Description": "The Ash of War can give the Standard affinity (affinity 0: the weapon's base row)."
+      "Description": "When on, the Ash of War can give the Standard affinity (affinity 0: the weapon's base row)."
     },
     {
       "Field": "configurableWepAttr01",
       "Name": "Affinity: Heavy",
-      "Description": "The Ash of War can give the Heavy affinity (affinity 1: weapon row + 100). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Heavy affinity (affinity 1: weapon row + 100). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr02",
       "Name": "Affinity: Keen",
-      "Description": "The Ash of War can give the Keen affinity (affinity 2: weapon row + 200). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Keen affinity (affinity 2: weapon row + 200). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr03",
       "Name": "Affinity: Quality",
-      "Description": "The Ash of War can give the Quality affinity (affinity 3: weapon row + 300). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Quality affinity (affinity 3: weapon row + 300). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr04",
       "Name": "Affinity: Fire",
-      "Description": "The Ash of War can give the Fire affinity (affinity 4: weapon row + 400). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Fire affinity (affinity 4: weapon row + 400). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr05",
       "Name": "Affinity: Flame Art",
-      "Description": "The Ash of War can give the Flame Art affinity (affinity 5: weapon row + 500). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Flame Art affinity (affinity 5: weapon row + 500). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr06",
       "Name": "Affinity: Lightning",
-      "Description": "The Ash of War can give the Lightning affinity (affinity 6: weapon row + 600). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Lightning affinity (affinity 6: weapon row + 600). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr07",
       "Name": "Affinity: Sacred",
-      "Description": "The Ash of War can give the Sacred affinity (affinity 7: weapon row + 700). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Sacred affinity (affinity 7: weapon row + 700). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr08",
       "Name": "Affinity: Magic",
-      "Description": "The Ash of War can give the Magic affinity (affinity 8: weapon row + 800). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Magic affinity (affinity 8: weapon row + 800). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr09",
       "Name": "Affinity: Cold",
-      "Description": "The Ash of War can give the Cold affinity (affinity 9: weapon row + 900). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Cold affinity (affinity 9: weapon row + 900). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr10",
       "Name": "Affinity: Poison",
-      "Description": "The Ash of War can give the Poison affinity (affinity 10: weapon row + 1000). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Poison affinity (affinity 10: weapon row + 1000). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr11",
       "Name": "Affinity: Blood",
-      "Description": "The Ash of War can give the Blood affinity (affinity 11: weapon row + 1100). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Blood affinity (affinity 11: weapon row + 1100). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr12",
       "Name": "Affinity: Occult",
-      "Description": "The Ash of War can give the Occult affinity (affinity 12: weapon row + 1200). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
+      "Description": "When on, the Ash of War can give the Occult affinity (affinity 12: weapon row + 1200). In the menu the affinity must also be unlocked, unless it is this row's Default Affinity."
     },
     {
       "Field": "configurableWepAttr13",
       "Name": "Affinity: 13",
-      "Description": "The Ash of War can give affinity 13 (weapon row + 1300). Retail has no affinity 13 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 13 (weapon row + 1300). The game has no affinity 13 weapon rows."
     },
     {
       "Field": "configurableWepAttr14",
       "Name": "Affinity: 14",
-      "Description": "The Ash of War can give affinity 14 (weapon row + 1400). Retail has no affinity 14 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 14 (weapon row + 1400). The game has no affinity 14 weapon rows."
     },
     {
       "Field": "configurableWepAttr15",
       "Name": "Affinity: 15",
-      "Description": "The Ash of War can give affinity 15 (weapon row + 1500). Retail has no affinity 15 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 15 (weapon row + 1500). The game has no affinity 15 weapon rows."
     },
     {
       "Field": "rarity",
@@ -177,42 +177,42 @@
     {
       "Field": "configurableWepAttr16",
       "Name": "Affinity: 16",
-      "Description": "The Ash of War can give affinity 16 (weapon row + 1600). Retail has no affinity 16 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 16 (weapon row + 1600). The game has no affinity 16 weapon rows."
     },
     {
       "Field": "configurableWepAttr17",
       "Name": "Affinity: 17",
-      "Description": "The Ash of War can give affinity 17 (weapon row + 1700). Retail has no affinity 17 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 17 (weapon row + 1700). The game has no affinity 17 weapon rows."
     },
     {
       "Field": "configurableWepAttr18",
       "Name": "Affinity: 18",
-      "Description": "The Ash of War can give affinity 18 (weapon row + 1800). Retail has no affinity 18 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 18 (weapon row + 1800). The game has no affinity 18 weapon rows."
     },
     {
       "Field": "configurableWepAttr19",
       "Name": "Affinity: 19",
-      "Description": "The Ash of War can give affinity 19 (weapon row + 1900). Retail has no affinity 19 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 19 (weapon row + 1900). The game has no affinity 19 weapon rows."
     },
     {
       "Field": "configurableWepAttr20",
       "Name": "Affinity: 20",
-      "Description": "The Ash of War can give affinity 20 (weapon row + 2000). Retail has no affinity 20 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 20 (weapon row + 2000). The game has no affinity 20 weapon rows."
     },
     {
       "Field": "configurableWepAttr21",
       "Name": "Affinity: 21",
-      "Description": "The Ash of War can give affinity 21 (weapon row + 2100). Retail has no affinity 21 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 21 (weapon row + 2100). The game has no affinity 21 weapon rows."
     },
     {
       "Field": "configurableWepAttr22",
       "Name": "Affinity: 22",
-      "Description": "The Ash of War can give affinity 22 (weapon row + 2200). Retail has no affinity 22 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 22 (weapon row + 2200). The game has no affinity 22 weapon rows."
     },
     {
       "Field": "configurableWepAttr23",
       "Name": "Affinity: 23",
-      "Description": "The Ash of War can give affinity 23 (weapon row + 2300). Retail has no affinity 23 weapon rows and never sets this."
+      "Description": "When on, the Ash of War can give affinity 23 (weapon row + 2300). The game has no affinity 23 weapon rows."
     },
     {
       "Field": "isDiscard",
@@ -222,7 +222,7 @@
     {
       "Field": "isDrop",
       "Name": "Can Drop",
-      "Description": "The item can be dropped on the ground. Retail: on for the playable Ashes of War."
+      "Description": "When on, the item can be dropped on the ground."
     },
     {
       "Field": "isDeposit",
@@ -232,22 +232,22 @@
     {
       "Field": "disableMultiDropShare",
       "Name": "Cannot Drop for Others",
-      "Description": "A dropped copy can't be shared with other players in multiplayer. Retail: always off."
+      "Description": "When on, a dropped copy can't be shared with other players in multiplayer."
     },
     {
       "Field": "showDialogCondType",
       "Name": "Acquisition Dialog Condition",
-      "Description": "Controls the pop-up shown when the item is obtained. Retail: always 2."
+      "Description": "Controls the pop-up shown when the item is obtained."
     },
     {
       "Field": "showLogCondType",
       "Name": "Show in Acquisition Log",
-      "Description": "The item appears in the item acquisition log when obtained. Retail: always on."
+      "Description": "When on, the item appears in the item acquisition log when obtained."
     },
     {
       "Field": "isDisableGet",
       "Name": "Cannot Be Obtained",
-      "Description": "The item can't be obtained, and copies already held are removed by the inventory check. Retail: always 0."
+      "Description": "When on, the item can't be obtained, and copies already held are removed by the inventory check."
     },
     {
       "Field": "defaultWepAttr",
@@ -262,7 +262,7 @@
     {
       "Field": "disableMount_ThrowingWep",
       "Name": "Disable For Throwing Weapons",
-      "Description": "The Ash of War can't be fitted to weapons marked Is Throwing Weapon, whatever their weapon type. Retail: set on 13 Ashes of War (mostly spell-like and buff skills)."
+      "Description": "When on, the Ash of War can't be fitted to weapons marked Is Throwing Weapon, whatever their weapon type."
     },
     {
       "Field": "pad3",
@@ -357,7 +357,7 @@
     {
       "Field": "canMountWep_SpearLarge",
       "Name": "Available: Large Spear",
-      "Description": "Fits weapon type 27. Retail: never set."
+      "Description": "When on, fits weapon type 27. No Ash of War sets it."
     },
     {
       "Field": "canMountWep_SpearHeavy",
@@ -427,7 +427,7 @@
     {
       "Field": "canMountWep_Sorcery",
       "Name": "Available: Unused Catalyst",
-      "Description": "Fits weapon type 59 (no retail weapons)."
+      "Description": "When on, fits weapon type 59. No weapons use that type."
     },
     {
       "Field": "canMountWep_Talisman",
@@ -527,7 +527,7 @@
     {
       "Field": "spEffectId_forAtk0",
       "Name": "On-Hit SpEffect ID [0]",
-      "Description": "SpEffect applied to targets hit by the player's attacks with a weapon carrying this Ash of War, in addition to the weapon's own on-hit SpEffects. −1: none. Retail: only set on an unused test row."
+      "Description": "SpEffect applied to targets hit by the player's attacks with a weapon carrying this Ash of War, in addition to the weapon's own on-hit SpEffects. -1: none."
     },
     {
       "Field": "spEffectId_forAtk1",

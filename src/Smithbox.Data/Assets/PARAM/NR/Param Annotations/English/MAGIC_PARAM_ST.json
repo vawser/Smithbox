@@ -122,7 +122,7 @@
     {
       "Field": "ezStateBehaviorType",
       "Name": "Spell Type",
-      "Description": "0 Sorcery, 1 Incantation, 2 Pyromancy, 3 Vow Magic (2 and 3 are leftovers). Sets which catalysts can cast it (armament flags Enables Sorcery / Incantations / Pyromancy / Vow Magic), which SpEffect FP cost rate applies, the type text in the menu, and the attack category used for some attack modifiers. 3 also requires the caster's covenant to be allowed by the Covenant flags."
+      "Description": "Spell category. Sets which catalysts can cast it (armament flags Enables Sorcery / Incantations / Pyromancy / Vow Magic), which SpEffect FP cost rate applies, the type text in the menu, and the attack category used for some attack modifiers.\n\nPyromancy and Vow Magic are leftovers. Vow Magic also requires the caster's covenant to be allowed by the Covenant flags."
     },
     {
       "Field": "refCategory3",
@@ -237,12 +237,12 @@
     {
       "Field": "enable_white",
       "Name": "Usable as Cooperator",
-      "Description": "The spell can be cast while the player is a cooperator (white phantom). Retail: set on every spell."
+      "Description": "The spell can be cast while the player is a cooperator (white phantom)."
     },
     {
       "Field": "enable_black",
       "Name": "Usable as Invader",
-      "Description": "The spell can be cast while the player is an invader (black phantom). Retail: set on every spell."
+      "Description": "The spell can be cast while the player is an invader (black phantom)."
     },
     {
       "Field": "disableOffline",
@@ -562,17 +562,17 @@
     {
       "Field": "sortGroupId",
       "Name": "Sort Group ID",
-      "Description": "Sort group: spells with the same group are listed together. Retail: 10–50 by sorcery family, 100 on Magic Cocktail spells. No reader was found in the game code."
+      "Description": "Sort group: spells with the same group are listed together. Its effect is not known."
     },
     {
       "Field": "enableSparringGrounds",
       "Name": "List in Sparring Grounds / Visual Codex",
-      "Description": "The spell is listed in the Sparring Grounds and the Visual Codex. Retail: set on 158 of 178 spells."
+      "Description": "The spell is listed in the Sparring Grounds and the Visual Codex."
     },
     {
       "Field": "unknown_1",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "atkParamId",
@@ -582,7 +582,7 @@
     {
       "Field": "sparringGroundsWeaponId",
       "Name": "Sparring Grounds Catalyst",
-      "Description": "Catalyst given with this spell when the spell is picked in the Sparring Grounds. −1: none. Retail: Glintstone Staff (33000000) for sorceries, Finger Seal (34000000) for incantations."
+      "Description": "Catalyst given with this spell when the spell is picked in the Sparring Grounds. −1: none."
     }
   ]
 }

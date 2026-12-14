@@ -7,7 +7,7 @@
     {
       "Field": "Expression",
       "Name": "Expression Operator",
-      "Description": "Bit flags: 4 opens a bracket before this row, 8 closes one after it, 1 and 2 are the AND/OR operators that join this row to the next. Retail uses 0, 1, 2, 4, 5, 8, 13 and 14."
+      "Description": "Bit flags: 4 opens a bracket before this row, 8 closes one after it, 1 and 2 are the AND/OR operators that join this row to the next."
     },
     {
       "Field": "RTPC_OnOff",

@@ -2,17 +2,17 @@
   "Param": "SUBSTORY_LINK_PARAM_ST",
   "Type": "SUBSTORY_LINK_PARAM_ST",
   "Name": "SUBSTORY_LINK_PARAM_ST",
-  "Description": "Appears unused by the game. Retail has one row.",
+  "Description": "Appears unused by the game.",
   "Fields": [
     {
       "Field": "unknown_0",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail: 1 on the only row (99999)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_1",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail: 720907 on the only row (99999)."
+      "Description": "Appears unused by the game."
     }
   ]
 }

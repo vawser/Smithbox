@@ -27,47 +27,47 @@
     {
       "Field": "timeout",
       "Name": "Timeout",
-      "Description": "Seconds the line stays up. Below 0: the default talk timeout from GameSystemCommonParam. The longer of this and the time the talk script asks for is used. Retail −1 on every row."
+      "Description": "Seconds the line stays up. Below 0: the default talk timeout from GameSystemCommonParam. The longer of this and the time the talk script asks for is used."
     },
     {
       "Field": "unknown_2",
       "Name": "",
-      "Description": "Appears unused by the game. Retail −1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_3",
       "Name": "",
-      "Description": "Appears unused by the game. Retail −1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_4",
       "Name": "",
-      "Description": "Appears unused by the game. Retail −1, 9991/9992 on two rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_5",
       "Name": "",
-      "Description": "Appears unused by the game. Retail −1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "returnPos",
       "Name": "Redirect Talk ID",
-      "Description": "Talk ID to start from instead of this row while Redirect Event Flag ID is on; the redirected row is checked again. Retail 0 on every row (never used, Redirect Event Flag ID is −1)."
+      "Description": "Talk ID to start from instead of this row while Redirect Event Flag ID is on; the redirected row is checked again."
     },
     {
       "Field": "unknown_7",
       "Name": "",
-      "Description": "Appears unused by the game. Retail −1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "eventId",
       "Name": "Redirect Event Flag ID",
-      "Description": "When this event flag is on, the conversation starts from Redirect Talk ID instead. −1: no redirect. Retail −1 on every row."
+      "Description": "When this event flag is on, the conversation starts from Redirect Talk ID instead. -1: no redirect."
     },
     {
       "Field": "isForceDisp",
       "Name": "Force Display",
-      "Description": "Passed to the subtitle as its force-display flag. Retail: never set."
+      "Description": "Passed to the subtitle as its force-display flag."
     },
     {
       "Field": "pad1",
@@ -77,22 +77,22 @@
     {
       "Field": "playerTalkTarget",
       "Name": "Player Talk Target",
-      "Description": "Who the player faces while this line plays: 0 the player, 1-8 participant 1-8 (1 is the main speaker), 9 and 10 no target. Retail 1 on most rows, 10 on 17 rows."
+      "Description": "Who the player faces while this line plays. Participant 1 is the main speaker; with Group Target or None the player has no target."
     },
     {
       "Field": "playerTalkScriptParamA",
       "Name": "Player Talk Script Value A",
-      "Description": "Value given to the player's behaviour script while this line plays. Its use in the script is not established. Retail 0 except 1 on one row."
+      "Description": "Value given to the player's behaviour script while this line plays. Its use in the script is not known."
     },
     {
       "Field": "playerTalkScriptParamB",
       "Name": "Player Talk Script Value B",
-      "Description": "Second value given to the player's behaviour script while this line plays. Its use in the script is not established. Retail 0 on every row."
+      "Description": "Second value given to the player's behaviour script while this line plays. Its use in the script is not known."
     },
     {
       "Field": "voiceId1",
       "Name": "Voice ID - Speaker 1",
-      "Description": "Voice line played by the main speaker (participant 1) with this line. In a group conversation each participant plays its own Voice ID. Retail −1: no voice on a handful of rows."
+      "Description": "Voice line played by the main speaker (participant 1) with this line. In a group conversation each participant plays its own Voice ID. -1: no voice."
     },
     {
       "Field": "voiceId2",
@@ -132,7 +132,7 @@
     {
       "Field": "talkTarget1",
       "Name": "Talk Target - Speaker 1",
-      "Description": "Who the main speaker faces while this line plays: 0 the player, 1-8 participant 1-8, 9 the group's own target (not established), 10 no target. Retail 0 on most rows."
+      "Description": "Who the main speaker faces while this line plays: 0 the player, 1-8 participant 1-8, 9 the group's own target (not known), 10 no target."
     },
     {
       "Field": "talkTarget2",
@@ -172,7 +172,7 @@
     {
       "Field": "playerTalkAnimationId",
       "Name": "Player Talk Animation ID",
-      "Description": "Talk animation value given to the player's behaviour script while this line plays. −1: none. Retail −1 on every row."
+      "Description": "Talk animation value given to the player's behaviour script while this line plays. -1: none."
     },
     {
       "Field": "talkAnimationId1",
@@ -217,7 +217,7 @@
     {
       "Field": "lipSyncStart1",
       "Name": "Lip Sync Start - Speaker 1",
-      "Description": "Seconds into the line when the main speaker's lip sync starts. −1: no lip sync. Retail 0 on most rows."
+      "Description": "Seconds into the line when the main speaker's lip sync starts. -1: no lip sync."
     },
     {
       "Field": "lipSyncStart2",
@@ -297,17 +297,17 @@
     {
       "Field": "playerTalkScriptRate",
       "Name": "Player Talk Script Rate",
-      "Description": "Value given to the player's behaviour script as a percentage (× 100, rounded) while this line plays. Its use in the script is not established. Retail 1 on every row."
+      "Description": "Value given to the player's behaviour script as a percentage (× 100, rounded) while this line plays. Its use in the script is not known."
     },
     {
       "Field": "unknown_37",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "talkScriptParamA1",
       "Name": "Talk Script Value A - Speaker 1",
-      "Description": "Value given to the main speaker's behaviour script while this line plays. Its use in the script is not established. Retail 0 mostly, 1-3 on some rows."
+      "Description": "Value given to the main speaker's behaviour script while this line plays. Its use in the script is not known."
     },
     {
       "Field": "talkScriptParamA2",
@@ -347,7 +347,7 @@
     {
       "Field": "talkScriptParamB1",
       "Name": "Talk Script Value B - Speaker 1",
-      "Description": "Second value given to the main speaker's behaviour script while this line plays. Its use in the script is not established. Retail 0 mostly; 1, 2 and 15 on a few rows."
+      "Description": "Second value given to the main speaker's behaviour script while this line plays. Its use in the script is not known."
     },
     {
       "Field": "talkScriptParamB2",
@@ -387,42 +387,42 @@
     {
       "Field": "talkScriptRate1",
       "Name": "Talk Script Rate - Speaker 1",
-      "Description": "Value given to the main speaker's behaviour script as a percentage (× 100, rounded) while this line plays. Its use in the script is not established. Retail 1, with 0.3-0.6 on a few rows."
+      "Description": "Value given to the main speaker's behaviour script as a percentage (× 100, rounded) while this line plays. Its use in the script is not known."
     },
     {
       "Field": "talkScriptRate2",
       "Name": "Talk Script Rate - Speaker 2",
-      "Description": "As Talk Script Rate - Speaker 1, for participant 2. Retail 1 on every row."
+      "Description": "As Talk Script Rate - Speaker 1, for participant 2."
     },
     {
       "Field": "talkScriptRate3",
       "Name": "Talk Script Rate - Speaker 3",
-      "Description": "As Talk Script Rate - Speaker 1, for participant 3. Retail 1 on every row."
+      "Description": "As Talk Script Rate - Speaker 1, for participant 3."
     },
     {
       "Field": "talkScriptRate4",
       "Name": "Talk Script Rate - Speaker 4",
-      "Description": "As Talk Script Rate - Speaker 1, for participant 4. Retail 1 on every row."
+      "Description": "As Talk Script Rate - Speaker 1, for participant 4."
     },
     {
       "Field": "talkScriptRate5",
       "Name": "Talk Script Rate - Speaker 5",
-      "Description": "As Talk Script Rate - Speaker 1, for participant 5. Retail 1 on every row."
+      "Description": "As Talk Script Rate - Speaker 1, for participant 5."
     },
     {
       "Field": "talkScriptRate6",
       "Name": "Talk Script Rate - Speaker 6",
-      "Description": "As Talk Script Rate - Speaker 1, for participant 6. Retail 1 on every row."
+      "Description": "As Talk Script Rate - Speaker 1, for participant 6."
     },
     {
       "Field": "talkScriptRate7",
       "Name": "Talk Script Rate - Speaker 7",
-      "Description": "As Talk Script Rate - Speaker 1, for participant 7. Retail 1 on every row."
+      "Description": "As Talk Script Rate - Speaker 1, for participant 7."
     },
     {
       "Field": "talkScriptRate8",
       "Name": "Talk Script Rate - Speaker 8",
-      "Description": "As Talk Script Rate - Speaker 1, for participant 8. Retail 1 on every row."
+      "Description": "As Talk Script Rate - Speaker 1, for participant 8."
     }
   ]
 }

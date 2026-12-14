@@ -7,12 +7,12 @@
     {
       "Field": "unknown_0",
       "Name": "",
-      "Description": "Read when the message box opens: 0 skips an extra menu step that otherwise runs (what the step does is not established). Retail: 0 or 1, never set together with the next byte."
+      "Description": "Read when the message box opens: 0 skips an extra menu step that otherwise runs (what the step does is not known)."
     },
     {
       "Field": "unknown_1",
       "Name": "",
-      "Description": "No reader found; its effect is not established. Retail: 0-3."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "pad0",

@@ -357,7 +357,7 @@
     {
       "Field": "targetDistCorrection",
       "Name": "Target Distance Correction",
-      "Description": "Metres added to the distance the AI measures to its target (negative: the target counts as nearer). An active SpEffect with its own non-zero correction replaces it. Retail 0; −20 Morgott, −10 Black Knife Assassin, −5 to −50 on a few large enemies."
+      "Description": "Metres added to the distance the AI measures to its target (negative: the target counts as nearer). An active SpEffect with its own non-zero correction replaces it."
     },
     {
       "Field": "pad4",
@@ -367,17 +367,17 @@
     {
       "Field": "unknown_80",
       "Name": "Unknown AI Target Radius",
-      "Description": "Read when the AI sets up its target tracking: when it passes a threshold check it is passed on as a distance (m) together with a fixed 20. Its effect is not established. Retail 5 (0 on 37 rows)."
+      "Description": "Used in the AI's target tracking as a distance (m). Its exact effect is not known."
     },
     {
       "Field": "unknown_84",
       "Name": "Unknown AI Target Value",
-      "Description": "Read and stored with the AI's target tracking next to the value above. Its effect is not established. Retail 2 (0 on 37 rows)."
+      "Description": "Used in the AI's target tracking alongside Unknown AI Target Radius. Its effect is not known."
     },
     {
       "Field": "unknown_88",
       "Name": "",
-      "Description": "No reader found. Retail 0 on every row."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "pad5",
@@ -477,7 +477,7 @@
     {
       "Field": "backToHomeStuckAct",
       "Name": "Back to Home Stuck Act",
-      "Description": "1: when the NPC is beyond Retreat Home - Max Distance or stuck returning home, it fades out and warps to its start position. 0: it walks back."
+      "Description": "What the NPC does when it is beyond Retreat Home - Max Distance or stuck returning home."
     },
     {
       "Field": "pad3",

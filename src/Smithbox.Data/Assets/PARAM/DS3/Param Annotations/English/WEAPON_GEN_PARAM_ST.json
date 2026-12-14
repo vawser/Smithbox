@@ -12,7 +12,7 @@
     {
       "Field": "gemSlotType_0",
       "Name": "Gem Slot Type [0]",
-      "Description": "Gem slot shape of slot [0]. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: mostly values with only the top bit set, or that plus a small number."
+      "Description": "Gem slot shape of slot [0]. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "gemGenId0",
@@ -22,7 +22,7 @@
     {
       "Field": "gemSlotType_1",
       "Name": "Gem Slot Type [1]",
-      "Description": "Gem slot shape of slot [1]. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: mostly values with only the top bit set, or that plus a small number."
+      "Description": "Gem slot shape of slot [1]. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "gemGenId1",
@@ -32,7 +32,7 @@
     {
       "Field": "gemSlotType_2",
       "Name": "Gem Slot Type [2]",
-      "Description": "Gem slot shape of slot [2]. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: mostly values with only the top bit set, or that plus a small number."
+      "Description": "Gem slot shape of slot [2]. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "gemGenId2",
@@ -42,7 +42,7 @@
     {
       "Field": "gemSlotType_3",
       "Name": "Gem Slot Type [3]",
-      "Description": "Gem slot shape of slot [3]. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: mostly values with only the top bit set, or that plus a small number."
+      "Description": "Gem slot shape of slot [3]. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "gemGenId3",
@@ -52,7 +52,7 @@
     {
       "Field": "gemSlotType_4",
       "Name": "Gem Slot Type [4]",
-      "Description": "Gem slot shape of slot [4]. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: mostly values with only the top bit set, or that plus a small number."
+      "Description": "Gem slot shape of slot [4]. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "gemGenId4",

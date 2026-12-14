@@ -27,12 +27,12 @@
     {
       "Field": "saleValue",
       "Name": "Sale Value",
-      "Description": "Shop price used when the shop lineup's own value is below 0: this value × the lineup's multiplier + its addition (same as weapons, armour and goods). Retail 0 on every talisman, −1 on one row."
+      "Description": "Shop price used when the shop lineup's own value is below 0: this value × the lineup's multiplier + its addition (same as weapons, armour and goods)."
     },
     {
       "Field": "sellValue",
       "Name": "Sell Value",
-      "Description": "Sell price of the talisman. Retail: 100, 500 or 1000 on most rows."
+      "Description": "Sell price of the talisman."
     },
     {
       "Field": "sortId",
@@ -47,17 +47,17 @@
     {
       "Field": "unknown_2",
       "Name": "",
-      "Description": "Appears unused by the game. Retail −1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "accessoryGroup",
       "Name": "Accessory Group",
-      "Description": "Two talismans with the same group (not −1) cannot be worn together. Retail: each talisman has its own group."
+      "Description": "Two talismans with the same group (not −1) cannot be worn together."
     },
     {
       "Field": "accessoryCategory",
       "Name": "Accessory Category",
-      "Description": "Item category: 0 is a talisman (gives the talisman item type in item handling); other values give the generic type. Retail 0 on every row."
+      "Description": "Item category: 0 is a talisman (gives the talisman item type in item handling); other values give the generic type."
     },
     {
       "Field": "rarity",
@@ -72,52 +72,52 @@
     {
       "Field": "unknown_4",
       "Name": "",
-      "Description": "Appears unused by the game. Retail −1, and 17 on the three Old Lord's Talisman rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isDeposit",
       "Name": "Can Be Stored",
-      "Description": "Set: the item can be stored (same flag as on weapons, armour and goods). Retail set on all used talismans."
+      "Description": "When on, the item can be stored (same flag as on weapons, armour and goods)."
     },
     {
       "Field": "unknown_5b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isDrop",
       "Name": "Can Drop",
-      "Description": "The talisman can be dropped on the ground. Retail: set on every talisman."
+      "Description": "The talisman can be dropped on the ground."
     },
     {
       "Field": "unknown_5d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_5e",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_5f",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_5g",
       "Name": "Removed by Inventory Cleanup",
-      "Description": "Set: the item is removed from the inventory by an inventory cleanup pass (the same check reads weapons' Disable Get and matching bits on armour and goods); when the pass runs is not established. Retail 0 on every row."
+      "Description": "When on, the item is removed from the inventory by an inventory cleanup pass (the same check reads weapons' Disable Get and matching bits on armour and goods); when the pass runs is not known."
     },
     {
       "Field": "enableVisualCodex",
       "Name": "List in Visual Codex",
-      "Description": "The talisman is listed in the Visual Codex. Retail: set on 61 rows."
+      "Description": "The talisman is listed in the Visual Codex."
     },
     {
       "Field": "unknown_6",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "attachEffectId_1",

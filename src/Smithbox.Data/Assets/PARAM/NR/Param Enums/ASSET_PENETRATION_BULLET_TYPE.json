@@ -12,7 +12,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Type 0"
+          "Text": "Map or Object Flag"
         }
       ]
     },
@@ -21,7 +21,25 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Type 1"
+          "Text": "Map Flag"
+        }
+      ]
+    },
+    {
+      "Key": "2",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Object Flag"
+        }
+      ]
+    },
+    {
+      "Key": "3",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Character Flag"
         }
       ]
     },
@@ -30,7 +48,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Type 4"
+          "Text": "Always Pass Through"
         }
       ]
     }

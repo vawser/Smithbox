@@ -52,7 +52,7 @@
     {
       "Field": "hudUpdateHighlightTime",
       "Name": "HUD Update Highlight Time",
-      "Description": "Seconds a HUD entry stays highlighted after its value changes. Read as a float, not an integer. Retail: 1."
+      "Description": "Seconds a HUD entry stays highlighted after its value changes. Read as a float, not an integer."
     },
     {
       "Field": "decalPosOffsetX",
@@ -147,17 +147,17 @@
     {
       "Field": "staffRollColorR",
       "Name": "Credits Colour: Red",
-      "Description": "Red component (0-255) of the colour used by the credits (staff roll) screen for most endings. Retail: 230."
+      "Description": "Red component (0-255) of the colour used by the credits (staff roll) screen for most endings."
     },
     {
       "Field": "staffRollColorG",
       "Name": "Credits Colour: Green",
-      "Description": "Green component (0-255) of the credits screen colour. Retail: 230."
+      "Description": "Green component (0-255) of the credits screen colour."
     },
     {
       "Field": "staffRollColorB",
       "Name": "Credits Colour: Blue",
-      "Description": "Blue component (0-255) of the credits screen colour. Retail: 230."
+      "Description": "Blue component (0-255) of the credits screen colour."
     },
     {
       "Field": "compassMemoDispDistance",
@@ -312,62 +312,62 @@
     {
       "Field": "worldMapZoomMin",
       "Name": "World Map Zoom Min",
-      "Description": "Lowest world map zoom scale; the zoom is kept between this and World Map Zoom Max. Retail: 0.48."
+      "Description": "Lowest world map zoom scale; the zoom is kept between this and World Map Zoom Max."
     },
     {
       "Field": "worldMapZoomMax",
       "Name": "World Map Zoom Max",
-      "Description": "Highest world map zoom scale. Retail: 1.5."
+      "Description": "Highest world map zoom scale."
     },
     {
       "Field": "unknown_3",
       "Name": "Scroll Bar Speed",
-      "Description": "Speed of a scrollable menu panel when scrolled with the stick or keys, in percent of the full length per second (the mouse wheel moves it in larger steps). Retail: 120."
+      "Description": "Speed of a scrollable menu panel when scrolled with the stick or keys, in percent of the full length per second (the mouse wheel moves it in larger steps)."
     },
     {
       "Field": "unknown_4",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0.5."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_5",
       "Name": "Map Marker Display Distance Max",
-      "Description": "HUD world markers farther than this many metres are hidden. -1: no limit. Retail: -1."
+      "Description": "HUD world markers farther than this many metres are hidden. -1: no limit."
     },
     {
       "Field": "unknown_6",
       "Name": "Map Marker Near Distance",
-      "Description": "Distance in m below which a HUD world marker uses its near display state. Retail: 25."
+      "Description": "Distance in m below which a HUD world marker uses its near display state."
     },
     {
       "Field": "unknown_7",
       "Name": "Map Marker Far Distance",
-      "Description": "Distance in m at or beyond which a HUD world marker uses its far display state (between Near and Far: middle state). Retail: 50."
+      "Description": "Distance in m at or beyond which a HUD world marker uses its far display state (between Near and Far: middle state)."
     },
     {
       "Field": "unknown_8",
       "Name": "Map Marker Distance Margin",
-      "Description": "Extra distance in m a marker must cross before switching back between near, middle and far states, so it does not flicker at a boundary. Retail: 5."
+      "Description": "Extra distance in m a marker must cross before switching back between near, middle and far states, so it does not flicker at a boundary."
     },
     {
       "Field": "tosScrollAccelTime",
       "Name": "Terms of Service Scroll Acceleration Time",
-      "Description": "Seconds of holding the scroll input in the Terms of Service text before scrolling reaches Max Speed (eased in, squared). Retail: 3."
+      "Description": "Seconds of holding the scroll input in the Terms of Service text before scrolling reaches Max Speed (eased in, squared)."
     },
     {
       "Field": "tosScrollSpeedMin",
       "Name": "Terms of Service Scroll Min Speed",
-      "Description": "Scroll speed of the Terms of Service text when the scroll input is first held. Retail: 30."
+      "Description": "Scroll speed of the Terms of Service text when the scroll input is first held."
     },
     {
       "Field": "tosScrollSpeedMax",
       "Name": "Terms of Service Scroll Max Speed",
-      "Description": "Scroll speed of the Terms of Service text after Acceleration Time of holding. Retail: 90."
+      "Description": "Scroll speed of the Terms of Service text after Acceleration Time of holding."
     },
     {
       "Field": "tosScrollWheelStep",
       "Name": "Terms of Service Mouse Wheel Step",
-      "Description": "Distance the Terms of Service text scrolls per mouse-wheel step (the stick and keys use the scroll speeds instead). Retail 30."
+      "Description": "Distance the Terms of Service text scrolls per mouse-wheel step (the stick and keys use the scroll speeds instead)."
     },
     {
       "Field": "pad_107",
@@ -377,17 +377,17 @@
     {
       "Field": "unknown_11",
       "Name": "HUD Character Marker Distance",
-      "Description": "Distance threshold for a HUD marker of a character: when the character is off screen and this far or more, the marker's edge state is cleared. Exact effect not established. Retail: 50."
+      "Description": "Distance threshold for a HUD marker of a character: when the character is off screen and this far or more, the marker's edge state is cleared. Exact effect not established."
     },
     {
       "Field": "worldMapCursorSpeedMin",
       "Name": "World Map Cursor Speed Min",
-      "Description": "World map cursor speed at the lowest speed setting (0); scaled by the zoom. The speed rises linearly to World Map Cursor Speed Max at setting 10. Retail: 100."
+      "Description": "World map cursor speed at the lowest speed setting (0); scaled by the zoom. The speed rises linearly to World Map Cursor Speed Max at setting 10."
     },
     {
       "Field": "worldMapCursorSpeedMax",
       "Name": "World Map Cursor Speed Max",
-      "Description": "World map cursor speed at the highest speed setting (10). Retail: 820."
+      "Description": "World map cursor speed at the highest speed setting (10)."
     },
     {
       "Field": "fh_unknown_00",

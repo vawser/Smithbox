@@ -102,7 +102,7 @@
     {
       "Field": "ezStateBehaviorType",
       "Name": "Spell Type",
-      "Description": "0 Sorcery, 1 Incantation, 2 Pyromancy, 3 Vow Magic (2 and 3 are leftovers). Sets which catalysts can cast it (armament flags Enables Sorcery / Incantations / Pyromancy / Vow Magic), which SpEffect FP cost rate applies, the type text in the menu, and the attack category used for some attack modifiers. 3 also requires the caster's covenant to be allowed by the Covenant flags."
+      "Description": "Sets which catalysts can cast the spell (armament flags Enables Sorcery / Incantations / Pyromancy / Vow Magic), which SpEffect FP cost rate applies, the type text in the menu, and the attack category used for some attack modifiers.\n\n0: Sorcery\n1: Incantation\n2: Pyromancy (leftover)\n3: Vow Magic (leftover); also requires the caster's covenant to be allowed by the Covenant flags"
     },
     {
       "Field": "refCategory",

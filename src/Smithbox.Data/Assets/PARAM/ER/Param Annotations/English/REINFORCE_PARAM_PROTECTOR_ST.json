@@ -2,7 +2,7 @@
   "Param": "REINFORCE_PARAM_PROTECTOR_ST",
   "Type": "REINFORCE_PARAM_PROTECTOR_ST",
   "Name": "REINFORCE_PARAM_PROTECTOR_ST",
-  "Description": "Defines armor reinforcement. An armor piece uses the row Reinforce Type ID + the last two digits of its ID, and its defences and resistances are multiplied by that row's rates. Armor can't be upgraded in Elden Ring: every retail armor uses row 0, whose rates are all 1. Keep that row: without a reinforce row, armor still gives its defences but no status resistance.",
+  "Description": "Defines armor reinforcement. An armor piece uses the row Reinforce Type ID + the last two digits of its ID, and its defences and resistances are multiplied by that row's rates.\n\nArmor can't be upgraded in Elden Ring, so every armor uses row 0, whose rates are all 1. Keep that row: without a reinforce row, armor still gives its defences but no status resistance.",
   "Fields": [
     {
       "Field": "physicsDefRate",
@@ -27,17 +27,17 @@
     {
       "Field": "slashDefRate",
       "Name": "Defence %: Slash",
-      "Description": "Appears unused by the game: the armor's slash bonus isn't scaled by the reinforce row. Retail: always 1."
+      "Description": "Appears unused by the game: the armor's slash bonus isn't scaled by the reinforce row."
     },
     {
       "Field": "blowDefRate",
       "Name": "Defence %: Strike",
-      "Description": "Appears unused by the game: the armor's strike bonus isn't scaled by the reinforce row. Retail: always 1."
+      "Description": "Appears unused by the game: the armor's strike bonus isn't scaled by the reinforce row."
     },
     {
       "Field": "thrustDefRate",
       "Name": "Defence %: Thrust",
-      "Description": "Appears unused by the game: the armor's pierce bonus isn't scaled by the reinforce row. Retail: always 1."
+      "Description": "Appears unused by the game: the armor's pierce bonus isn't scaled by the reinforce row."
     },
     {
       "Field": "resistPoisonRate",
@@ -62,17 +62,17 @@
     {
       "Field": "residentSpEffectId1",
       "Name": "Passive SpEffect ID [1] Offset",
-      "Description": "Added to the armor's Resident SpEffect ID [1]. Retail: always 0."
+      "Description": "Added to the armor's Resident SpEffect ID [1]."
     },
     {
       "Field": "residentSpEffectId2",
       "Name": "Passive SpEffect ID [2] Offset",
-      "Description": "Added to the armor's Resident SpEffect ID [2]. Retail: always 0."
+      "Description": "Added to the armor's Resident SpEffect ID [2]."
     },
     {
       "Field": "residentSpEffectId3",
       "Name": "Passive SpEffect ID [3] Offset",
-      "Description": "Added to the armor's Resident SpEffect ID [3]. Retail: always 0."
+      "Description": "Added to the armor's Resident SpEffect ID [3]."
     },
     {
       "Field": "materialSetId",
@@ -82,22 +82,22 @@
     {
       "Field": "darkDefRate",
       "Name": "Defence %: Holy",
-      "Description": "Appears unused by the game: holy defence is multiplied by Defence %: Lightning instead. Retail: always 1."
+      "Description": "Appears unused by the game: holy defence is multiplied by Defence %: Lightning instead."
     },
     {
       "Field": "resistFreezeRate",
       "Name": "Aux Resist %: Frostbite",
-      "Description": "Multiplier on the armor's frostbite resistance. Retail: always 1."
+      "Description": "Multiplier on the armor's frostbite resistance."
     },
     {
       "Field": "resistSleepRate",
       "Name": "Aux Resist %: Sleep",
-      "Description": "Multiplier on the armor's sleep resistance. Retail: always 1."
+      "Description": "Multiplier on the armor's sleep resistance."
     },
     {
       "Field": "resistMadnessRate",
       "Name": "Aux Resist %: Madness",
-      "Description": "Multiplier on the armor's madness resistance. Retail: always 1."
+      "Description": "Multiplier on the armor's madness resistance."
     }
   ]
 }

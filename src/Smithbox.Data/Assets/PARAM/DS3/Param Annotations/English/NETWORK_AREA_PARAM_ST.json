@@ -7,32 +7,32 @@
     {
       "Field": "cellSizeX",
       "Name": "Cell Size - X",
-      "Description": "Size of the cells this area is split into for online matching, along X. Retail: 30."
+      "Description": "Size of the cells this area is split into for online matching, along X."
     },
     {
       "Field": "cellSizeY",
       "Name": "Cell Size - Y",
-      "Description": "Size of the cells this area is split into for online matching, along Y (height). Retail: 20."
+      "Description": "Size of the cells this area is split into for online matching, along Y (height)."
     },
     {
       "Field": "cellSizeZ",
       "Name": "Cell Size - Z",
-      "Description": "Size of the cells this area is split into for online matching, along Z. Retail: 30."
+      "Description": "Size of the cells this area is split into for online matching, along Z."
     },
     {
       "Field": "cellOffsetX",
       "Name": "Cell Offset - X",
-      "Description": "Offset of the online matching cell grid along X. Retail: 0."
+      "Description": "Offset of the online matching cell grid along X."
     },
     {
       "Field": "cellOffsetY",
       "Name": "Cell Offset - Y",
-      "Description": "Offset of the online matching cell grid along Y. Retail: 0."
+      "Description": "Offset of the online matching cell grid along Y."
     },
     {
       "Field": "cellOffsetZ",
       "Name": "Cell Offset - Z",
-      "Description": "Offset of the online matching cell grid along Z. Retail: 0."
+      "Description": "Offset of the online matching cell grid along Z."
     },
     {
       "Field": "enableBloodstain",

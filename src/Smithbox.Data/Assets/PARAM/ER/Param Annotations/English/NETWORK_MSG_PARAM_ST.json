@@ -7,7 +7,7 @@
     {
       "Field": "priority",
       "Name": "Priority",
-      "Description": "Lower values win. A message is dropped while one with a lower value is showing or queued; a message with a lower value than the queued ones clears the queue. Retail uses 0–3."
+      "Description": "Lower values win. A message is dropped while one with a lower value is showing or queued; a message with a lower value than the queued ones clears the queue."
     },
     {
       "Field": "forcePlay",

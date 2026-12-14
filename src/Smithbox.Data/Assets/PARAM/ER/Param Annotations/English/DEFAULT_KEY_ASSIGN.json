@@ -2,167 +2,167 @@
   "Param": "DEFAULT_KEY_ASSIGN",
   "Type": "DEFAULT_KEY_ASSIGN",
   "Name": "DEFAULT_KEY_ASSIGN",
-  "Description": "Default low-level input map: physical pad, keyboard and mouse inputs for the debug tools and in-game input actions. Loaded from the system param file, not the regulation. Appears unused by the game: it is loaded, but the game's default bindings are built into the executable. Player rebinding uses KeyAssignParam_TypeA/B/C. Retail row groups: 0-40 Debug Menu, 1000 Pause, 2000 Debug Camera, 3000 In-Game, 4000 Boot Menu, 5000 Map Decal, 6000 Menu Viewer, 7000 Model Viewer.",
+  "Description": "Default low-level input map: physical pad, keyboard and mouse inputs for the debug tools and in-game input actions. Loaded from the system param file, not the regulation. Appears unused by the game: it is loaded, but the game's default bindings are defined elsewhere.\n\nPlayer rebinding uses KeyAssignParam_TypeA/B/C. Rows are grouped by ID: 0-40 Debug Menu, 1000 Pause, 2000 Debug Camera, 3000 In-Game, 4000 Boot Menu, 5000 Map Decal, 6000 Menu Viewer, 7000 Model Viewer.",
   "Fields": [
     {
       "Field": "priority0",
       "Name": "Suppression Priority 0",
-      "Description": "Appears unused by the game. Input-suppression priority layer 0 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 0 for this action."
     },
     {
       "Field": "priority1",
       "Name": "Suppression Priority 1 (GUI Framework)",
-      "Description": "Appears unused by the game. Input-suppression priority layer 1 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 1 for this action."
     },
     {
       "Field": "priority2",
       "Name": "Suppression Priority 2",
-      "Description": "Appears unused by the game. Input-suppression priority layer 2 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 2 for this action."
     },
     {
       "Field": "priority3",
       "Name": "Suppression Priority 3 (Debug Mode Switch)",
-      "Description": "Appears unused by the game. Input-suppression priority layer 3 for this action. Retail: set only on row 0 (Debug Menu mode switch)."
+      "Description": "Appears unused by the game. Input-suppression priority layer 3 for this action."
     },
     {
       "Field": "priority4",
       "Name": "Suppression Priority 4",
-      "Description": "Appears unused by the game. Input-suppression priority layer 4 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 4 for this action."
     },
     {
       "Field": "priority5",
       "Name": "Suppression Priority 5 (Debug Menu)",
-      "Description": "Appears unused by the game. Input-suppression priority layer 5 for this action. Retail: set on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 5 for this action."
     },
     {
       "Field": "priority6",
       "Name": "Suppression Priority 6",
-      "Description": "Appears unused by the game. Input-suppression priority layer 6 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 6 for this action."
     },
     {
       "Field": "priority7",
       "Name": "Suppression Priority 7",
-      "Description": "Appears unused by the game. Input-suppression priority layer 7 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 7 for this action."
     },
     {
       "Field": "priority8",
       "Name": "Suppression Priority 8",
-      "Description": "Appears unused by the game. Input-suppression priority layer 8 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 8 for this action."
     },
     {
       "Field": "priority9",
       "Name": "Suppression Priority 9",
-      "Description": "Appears unused by the game. Input-suppression priority layer 9 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 9 for this action."
     },
     {
       "Field": "priority10",
       "Name": "Suppression Priority 10",
-      "Description": "Appears unused by the game. Input-suppression priority layer 10 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 10 for this action."
     },
     {
       "Field": "priority11",
       "Name": "Suppression Priority 11",
-      "Description": "Appears unused by the game. Input-suppression priority layer 11 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 11 for this action."
     },
     {
       "Field": "priority12",
       "Name": "Suppression Priority 12",
-      "Description": "Appears unused by the game. Input-suppression priority layer 12 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 12 for this action."
     },
     {
       "Field": "priority13",
       "Name": "Suppression Priority 13",
-      "Description": "Appears unused by the game. Input-suppression priority layer 13 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 13 for this action."
     },
     {
       "Field": "priority14",
       "Name": "Suppression Priority 14",
-      "Description": "Appears unused by the game. Input-suppression priority layer 14 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 14 for this action."
     },
     {
       "Field": "priority15",
       "Name": "Suppression Priority 15",
-      "Description": "Appears unused by the game. Input-suppression priority layer 15 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 15 for this action."
     },
     {
       "Field": "priority16",
       "Name": "Suppression Priority 16",
-      "Description": "Appears unused by the game. Input-suppression priority layer 16 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 16 for this action."
     },
     {
       "Field": "priority17",
       "Name": "Suppression Priority 17",
-      "Description": "Appears unused by the game. Input-suppression priority layer 17 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 17 for this action."
     },
     {
       "Field": "priority18",
       "Name": "Suppression Priority 18",
-      "Description": "Appears unused by the game. Input-suppression priority layer 18 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 18 for this action."
     },
     {
       "Field": "priority19",
       "Name": "Suppression Priority 19",
-      "Description": "Appears unused by the game. Input-suppression priority layer 19 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 19 for this action."
     },
     {
       "Field": "priority20",
       "Name": "Suppression Priority 20",
-      "Description": "Appears unused by the game. Input-suppression priority layer 20 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 20 for this action."
     },
     {
       "Field": "priority21",
       "Name": "Suppression Priority 21",
-      "Description": "Appears unused by the game. Input-suppression priority layer 21 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 21 for this action."
     },
     {
       "Field": "priority22",
       "Name": "Suppression Priority 22",
-      "Description": "Appears unused by the game. Input-suppression priority layer 22 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 22 for this action."
     },
     {
       "Field": "priority23",
       "Name": "Suppression Priority 23",
-      "Description": "Appears unused by the game. Input-suppression priority layer 23 for this action. Retail: set on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 23 for this action."
     },
     {
       "Field": "priority24",
       "Name": "Suppression Priority 24",
-      "Description": "Appears unused by the game. Input-suppression priority layer 24 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 24 for this action."
     },
     {
       "Field": "priority25",
       "Name": "Suppression Priority 25",
-      "Description": "Appears unused by the game. Input-suppression priority layer 25 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 25 for this action."
     },
     {
       "Field": "priority26",
       "Name": "Suppression Priority 26",
-      "Description": "Appears unused by the game. Input-suppression priority layer 26 for this action. Retail: set on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 26 for this action."
     },
     {
       "Field": "priority27",
       "Name": "Suppression Priority 27",
-      "Description": "Appears unused by the game. Input-suppression priority layer 27 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 27 for this action."
     },
     {
       "Field": "priority28",
       "Name": "Suppression Priority 28",
-      "Description": "Appears unused by the game. Input-suppression priority layer 28 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 28 for this action."
     },
     {
       "Field": "priority29",
       "Name": "Suppression Priority 29",
-      "Description": "Appears unused by the game. Input-suppression priority layer 29 for this action. Retail: set on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 29 for this action."
     },
     {
       "Field": "priority30",
       "Name": "Suppression Priority 30",
-      "Description": "Appears unused by the game. Input-suppression priority layer 30 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 30 for this action."
     },
     {
       "Field": "priority31",
       "Name": "Suppression Priority 31",
-      "Description": "Appears unused by the game. Input-suppression priority layer 31 for this action. Retail: off on every row."
+      "Description": "Appears unused by the game. Input-suppression priority layer 31 for this action."
     },
     {
       "Field": "dummy",
@@ -172,442 +172,442 @@
     {
       "Field": "phyisicalKey_0",
       "Name": "Input 0 Physical Key",
-      "Description": "Appears unused by the game. Retail: the physical input for this action; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse. Pad: 3/4 left stick X/Y, 5/6 right stick X/Y, 7/8 L2/R2, 51-54 D-pad up/down/left/right, 55 Start, 56 Select/touchpad press, 57/58 L3/R3, 59/60 L1/R1, 61 Cross, 62 Circle, 63 Square, 64 Triangle, 65 confirm button, 66 cancel button, 97-109 PS4 motion gestures, 118/119 touchpad right/left. Mouse: 0/1 X/Y movement, 2 wheel, 35-37 left/right/middle button. Keys: 1000 Ctrl, 1001 Alt, 1002 Shift, 248/250/251/253 arrow up/left/right/down."
+      "Description": "Appears unused by the game. The physical input for this action; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse.\n\nPad values:\n3/4: left stick X/Y\n5/6: right stick X/Y\n7/8: L2/R2\n51-54: D-pad up/down/left/right\n55: Start\n56: Select/touchpad press\n57/58: L3/R3\n59/60: L1/R1\n61: Cross\n62: Circle\n63: Square\n64: Triangle\n65: confirm button\n66: cancel button\n97-109: PS4 motion gestures\n118/119: touchpad right/left\n\nMouse values:\n0/1: X/Y movement\n2: wheel\n35-37: left/right/middle button\n\nKey values:\n1000: Ctrl\n1001: Alt\n1002: Shift\n248/250/251/253: arrow up/left/right/down"
     },
     {
       "Field": "traitsType_0",
       "Name": "Input 0 Press Type",
-      "Description": "Appears unused by the game. Retail: 0 while held, 1 on press, 3 after holding for Input 0 Time (one row, 1 s), 4 repeating (first after Input 0 Time, then every Input 0 Repeat Interval)."
+      "Description": "Appears unused by the game. How the input is triggered. Hold waits for Input 0 Time; Repeat fires first after Input 0 Time, then every Input 0 Repeat Interval."
     },
     {
       "Field": "a2dOperator_0",
       "Name": "Input 0 Analog-to-Digital Mode",
-      "Description": "Appears unused by the game. Retail: 0 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "applyTarget_0",
       "Name": "Input 0 Apply Target",
-      "Description": "Appears unused by the game. Retail: 0, except one In-Game map menu slot set to 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isAnalog_0",
       "Name": "Input 0 Is Analog",
-      "Description": "Appears unused by the game. Retail: on for stick, trigger, mouse movement and wheel inputs."
+      "Description": "Appears unused by the game. On for stick, trigger, mouse movement and wheel inputs."
     },
     {
       "Field": "enableWin64_0",
       "Name": "Input 0 Enabled on PC",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enablePS4_0",
       "Name": "Input 0 Enabled on PS4",
-      "Description": "Appears unused by the game. Retail: on for every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableXboxOne_0",
       "Name": "Input 0 Enabled on Xbox One",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "time1_0",
       "Name": "Input 0 Time",
-      "Description": "Appears unused by the game. Retail: seconds; the hold time for press type 3, the first-repeat delay for type 4 (usually 0.2)."
+      "Description": "Appears unused by the game. Seconds; the hold time for press type 3, the first-repeat delay for type 4."
     },
     {
       "Field": "time2_0",
       "Name": "Input 0 Repeat Interval",
-      "Description": "Appears unused by the game. Retail: seconds between repeats for press type 4 (0.0665, or 0.0165 for fast scrolling)."
+      "Description": "Appears unused by the game. Seconds between repeats for press type 4."
     },
     {
       "Field": "a2dThreshold_0",
       "Name": "Input 0 Analog-to-Digital Threshold",
-      "Description": "Appears unused by the game. Retail: 0.5 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "phyisicalKey_1",
       "Name": "Input 1 Physical Key",
-      "Description": "Appears unused by the game. Retail: as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
+      "Description": "Appears unused by the game. Same values as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
     },
     {
       "Field": "traitsType_1",
       "Name": "Input 1 Press Type",
-      "Description": "Appears unused by the game. Retail: 0 while held, 1 on press, 3 after holding for Input 1 Time (one row, 1 s), 4 repeating (first after Input 1 Time, then every Input 1 Repeat Interval)."
+      "Description": "Appears unused by the game. How the input is triggered. Hold waits for Input 1 Time; Repeat fires first after Input 1 Time, then every Input 1 Repeat Interval."
     },
     {
       "Field": "a2dOperator_1",
       "Name": "Input 1 Analog-to-Digital Mode",
-      "Description": "Appears unused by the game. Retail: 0 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "applyTarget_1",
       "Name": "Input 1 Apply Target",
-      "Description": "Appears unused by the game. Retail: 0, except one In-Game map menu slot set to 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isAnalog_1",
       "Name": "Input 1 Is Analog",
-      "Description": "Appears unused by the game. Retail: on for stick, trigger, mouse movement and wheel inputs."
+      "Description": "Appears unused by the game. On for stick, trigger, mouse movement and wheel inputs."
     },
     {
       "Field": "enableWin64_1",
       "Name": "Input 1 Enabled on PC",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enablePS4_1",
       "Name": "Input 1 Enabled on PS4",
-      "Description": "Appears unused by the game. Retail: on for every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableXboxOne_1",
       "Name": "Input 1 Enabled on Xbox One",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "time1_1",
       "Name": "Input 1 Time",
-      "Description": "Appears unused by the game. Retail: seconds; the hold time for press type 3, the first-repeat delay for type 4 (usually 0.2)."
+      "Description": "Appears unused by the game. Seconds; the hold time for press type 3, the first-repeat delay for type 4."
     },
     {
       "Field": "time2_1",
       "Name": "Input 1 Repeat Interval",
-      "Description": "Appears unused by the game. Retail: seconds between repeats for press type 4 (0.0665, or 0.0165 for fast scrolling)."
+      "Description": "Appears unused by the game. Seconds between repeats for press type 4."
     },
     {
       "Field": "a2dThreshold_1",
       "Name": "Input 1 Analog-to-Digital Threshold",
-      "Description": "Appears unused by the game. Retail: 0.5 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "phyisicalKey_2",
       "Name": "Input 2 Physical Key",
-      "Description": "Appears unused by the game. Retail: as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
+      "Description": "Appears unused by the game. Same values as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
     },
     {
       "Field": "traitsType_2",
       "Name": "Input 2 Press Type",
-      "Description": "Appears unused by the game. Retail: 0 while held, 1 on press, 3 after holding for Input 2 Time (one row, 1 s), 4 repeating (first after Input 2 Time, then every Input 2 Repeat Interval)."
+      "Description": "Appears unused by the game. How the input is triggered. Hold waits for Input 2 Time; Repeat fires first after Input 2 Time, then every Input 2 Repeat Interval."
     },
     {
       "Field": "a2dOperator_2",
       "Name": "Input 2 Analog-to-Digital Mode",
-      "Description": "Appears unused by the game. Retail: 0 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "applyTarget_2",
       "Name": "Input 2 Apply Target",
-      "Description": "Appears unused by the game. Retail: 0, except one In-Game map menu slot set to 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isAnalog_2",
       "Name": "Input 2 Is Analog",
-      "Description": "Appears unused by the game. Retail: on for stick, trigger, mouse movement and wheel inputs."
+      "Description": "Appears unused by the game. On for stick, trigger, mouse movement and wheel inputs."
     },
     {
       "Field": "enableWin64_2",
       "Name": "Input 2 Enabled on PC",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enablePS4_2",
       "Name": "Input 2 Enabled on PS4",
-      "Description": "Appears unused by the game. Retail: on for every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableXboxOne_2",
       "Name": "Input 2 Enabled on Xbox One",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "time1_2",
       "Name": "Input 2 Time",
-      "Description": "Appears unused by the game. Retail: seconds; the hold time for press type 3, the first-repeat delay for type 4 (usually 0.2)."
+      "Description": "Appears unused by the game. Seconds; the hold time for press type 3, the first-repeat delay for type 4."
     },
     {
       "Field": "time2_2",
       "Name": "Input 2 Repeat Interval",
-      "Description": "Appears unused by the game. Retail: seconds between repeats for press type 4 (0.0665, or 0.0165 for fast scrolling)."
+      "Description": "Appears unused by the game. Seconds between repeats for press type 4."
     },
     {
       "Field": "a2dThreshold_2",
       "Name": "Input 2 Analog-to-Digital Threshold",
-      "Description": "Appears unused by the game. Retail: 0.5 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "phyisicalKey_3",
       "Name": "Input 3 Physical Key",
-      "Description": "Appears unused by the game. Retail: as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
+      "Description": "Appears unused by the game. Same values as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
     },
     {
       "Field": "traitsType_3",
       "Name": "Input 3 Press Type",
-      "Description": "Appears unused by the game. Retail: 0 while held, 1 on press, 3 after holding for Input 3 Time (one row, 1 s), 4 repeating (first after Input 3 Time, then every Input 3 Repeat Interval)."
+      "Description": "Appears unused by the game. How the input is triggered. Hold waits for Input 3 Time; Repeat fires first after Input 3 Time, then every Input 3 Repeat Interval."
     },
     {
       "Field": "a2dOperator_3",
       "Name": "Input 3 Analog-to-Digital Mode",
-      "Description": "Appears unused by the game. Retail: 0 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "applyTarget_3",
       "Name": "Input 3 Apply Target",
-      "Description": "Appears unused by the game. Retail: 0, except one In-Game map menu slot set to 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isAnalog_3",
       "Name": "Input 3 Is Analog",
-      "Description": "Appears unused by the game. Retail: on for stick, trigger, mouse movement and wheel inputs."
+      "Description": "Appears unused by the game. On for stick, trigger, mouse movement and wheel inputs."
     },
     {
       "Field": "enableWin64_3",
       "Name": "Input 3 Enabled on PC",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enablePS4_3",
       "Name": "Input 3 Enabled on PS4",
-      "Description": "Appears unused by the game. Retail: on for every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableXboxOne_3",
       "Name": "Input 3 Enabled on Xbox One",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "time1_3",
       "Name": "Input 3 Time",
-      "Description": "Appears unused by the game. Retail: seconds; the hold time for press type 3, the first-repeat delay for type 4 (usually 0.2)."
+      "Description": "Appears unused by the game. Seconds; the hold time for press type 3, the first-repeat delay for type 4."
     },
     {
       "Field": "time2_3",
       "Name": "Input 3 Repeat Interval",
-      "Description": "Appears unused by the game. Retail: seconds between repeats for press type 4 (0.0665, or 0.0165 for fast scrolling)."
+      "Description": "Appears unused by the game. Seconds between repeats for press type 4."
     },
     {
       "Field": "a2dThreshold_3",
       "Name": "Input 3 Analog-to-Digital Threshold",
-      "Description": "Appears unused by the game. Retail: 0.5 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "phyisicalKey_4",
       "Name": "Input 4 Physical Key",
-      "Description": "Appears unused by the game. Retail: as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
+      "Description": "Appears unused by the game. Same values as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
     },
     {
       "Field": "traitsType_4",
       "Name": "Input 4 Press Type",
-      "Description": "Appears unused by the game. Retail: 0 while held, 1 on press, 3 after holding for Input 4 Time (one row, 1 s), 4 repeating (first after Input 4 Time, then every Input 4 Repeat Interval)."
+      "Description": "Appears unused by the game. How the input is triggered. Hold waits for Input 4 Time; Repeat fires first after Input 4 Time, then every Input 4 Repeat Interval."
     },
     {
       "Field": "a2dOperator_4",
       "Name": "Input 4 Analog-to-Digital Mode",
-      "Description": "Appears unused by the game. Retail: 0 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "applyTarget_4",
       "Name": "Input 4 Apply Target",
-      "Description": "Appears unused by the game. Retail: 0, except one In-Game map menu slot set to 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isAnalog_4",
       "Name": "Input 4 Is Analog",
-      "Description": "Appears unused by the game. Retail: on for stick, trigger, mouse movement and wheel inputs."
+      "Description": "Appears unused by the game. On for stick, trigger, mouse movement and wheel inputs."
     },
     {
       "Field": "enableWin64_4",
       "Name": "Input 4 Enabled on PC",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enablePS4_4",
       "Name": "Input 4 Enabled on PS4",
-      "Description": "Appears unused by the game. Retail: on for every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableXboxOne_4",
       "Name": "Input 4 Enabled on Xbox One",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "time1_4",
       "Name": "Input 4 Time",
-      "Description": "Appears unused by the game. Retail: seconds; the hold time for press type 3, the first-repeat delay for type 4 (usually 0.2)."
+      "Description": "Appears unused by the game. Seconds; the hold time for press type 3, the first-repeat delay for type 4."
     },
     {
       "Field": "time2_4",
       "Name": "Input 4 Repeat Interval",
-      "Description": "Appears unused by the game. Retail: seconds between repeats for press type 4 (0.0665, or 0.0165 for fast scrolling)."
+      "Description": "Appears unused by the game. Seconds between repeats for press type 4."
     },
     {
       "Field": "a2dThreshold_4",
       "Name": "Input 4 Analog-to-Digital Threshold",
-      "Description": "Appears unused by the game. Retail: 0.5 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "phyisicalKey_5",
       "Name": "Input 5 Physical Key",
-      "Description": "Appears unused by the game. Retail: as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
+      "Description": "Appears unused by the game. Same values as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
     },
     {
       "Field": "traitsType_5",
       "Name": "Input 5 Press Type",
-      "Description": "Appears unused by the game. Retail: 0 while held, 1 on press, 3 after holding for Input 5 Time (one row, 1 s), 4 repeating (first after Input 5 Time, then every Input 5 Repeat Interval)."
+      "Description": "Appears unused by the game. How the input is triggered. Hold waits for Input 5 Time; Repeat fires first after Input 5 Time, then every Input 5 Repeat Interval."
     },
     {
       "Field": "a2dOperator_5",
       "Name": "Input 5 Analog-to-Digital Mode",
-      "Description": "Appears unused by the game. Retail: 0 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "applyTarget_5",
       "Name": "Input 5 Apply Target",
-      "Description": "Appears unused by the game. Retail: 0, except one In-Game map menu slot set to 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isAnalog_5",
       "Name": "Input 5 Is Analog",
-      "Description": "Appears unused by the game. Retail: on for stick, trigger, mouse movement and wheel inputs."
+      "Description": "Appears unused by the game. On for stick, trigger, mouse movement and wheel inputs."
     },
     {
       "Field": "enableWin64_5",
       "Name": "Input 5 Enabled on PC",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enablePS4_5",
       "Name": "Input 5 Enabled on PS4",
-      "Description": "Appears unused by the game. Retail: on for every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableXboxOne_5",
       "Name": "Input 5 Enabled on Xbox One",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "time1_5",
       "Name": "Input 5 Time",
-      "Description": "Appears unused by the game. Retail: seconds; the hold time for press type 3, the first-repeat delay for type 4 (usually 0.2)."
+      "Description": "Appears unused by the game. Seconds; the hold time for press type 3, the first-repeat delay for type 4."
     },
     {
       "Field": "time2_5",
       "Name": "Input 5 Repeat Interval",
-      "Description": "Appears unused by the game. Retail: seconds between repeats for press type 4 (0.0665, or 0.0165 for fast scrolling)."
+      "Description": "Appears unused by the game. Seconds between repeats for press type 4."
     },
     {
       "Field": "a2dThreshold_5",
       "Name": "Input 5 Analog-to-Digital Threshold",
-      "Description": "Appears unused by the game. Retail: 0.5 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "phyisicalKey_6",
       "Name": "Input 6 Physical Key",
-      "Description": "Appears unused by the game. Retail: as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
+      "Description": "Appears unused by the game. Same values as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
     },
     {
       "Field": "traitsType_6",
       "Name": "Input 6 Press Type",
-      "Description": "Appears unused by the game. Retail: 0 while held, 1 on press, 3 after holding for Input 6 Time (one row, 1 s), 4 repeating (first after Input 6 Time, then every Input 6 Repeat Interval)."
+      "Description": "Appears unused by the game. How the input is triggered. Hold waits for Input 6 Time; Repeat fires first after Input 6 Time, then every Input 6 Repeat Interval."
     },
     {
       "Field": "a2dOperator_6",
       "Name": "Input 6 Analog-to-Digital Mode",
-      "Description": "Appears unused by the game. Retail: 0 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "applyTarget_6",
       "Name": "Input 6 Apply Target",
-      "Description": "Appears unused by the game. Retail: 0, except one In-Game map menu slot set to 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isAnalog_6",
       "Name": "Input 6 Is Analog",
-      "Description": "Appears unused by the game. Retail: on for stick, trigger, mouse movement and wheel inputs."
+      "Description": "Appears unused by the game. On for stick, trigger, mouse movement and wheel inputs."
     },
     {
       "Field": "enableWin64_6",
       "Name": "Input 6 Enabled on PC",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enablePS4_6",
       "Name": "Input 6 Enabled on PS4",
-      "Description": "Appears unused by the game. Retail: on for every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableXboxOne_6",
       "Name": "Input 6 Enabled on Xbox One",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "time1_6",
       "Name": "Input 6 Time",
-      "Description": "Appears unused by the game. Retail: seconds; the hold time for press type 3, the first-repeat delay for type 4 (usually 0.2)."
+      "Description": "Appears unused by the game. Seconds; the hold time for press type 3, the first-repeat delay for type 4."
     },
     {
       "Field": "time2_6",
       "Name": "Input 6 Repeat Interval",
-      "Description": "Appears unused by the game. Retail: seconds between repeats for press type 4 (0.0665, or 0.0165 for fast scrolling)."
+      "Description": "Appears unused by the game. Seconds between repeats for press type 4."
     },
     {
       "Field": "a2dThreshold_6",
       "Name": "Input 6 Analog-to-Digital Threshold",
-      "Description": "Appears unused by the game. Retail: 0.5 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "phyisicalKey_7",
       "Name": "Input 7 Physical Key",
-      "Description": "Appears unused by the game. Retail: as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
+      "Description": "Appears unused by the game. Same values as Input 0 Physical Key; -1 = slot empty. Slots 0-3 hold pad inputs, 4-7 keyboard and mouse."
     },
     {
       "Field": "traitsType_7",
       "Name": "Input 7 Press Type",
-      "Description": "Appears unused by the game. Retail: 0 while held, 1 on press, 3 after holding for Input 7 Time (one row, 1 s), 4 repeating (first after Input 7 Time, then every Input 7 Repeat Interval)."
+      "Description": "Appears unused by the game. How the input is triggered. Hold waits for Input 7 Time; Repeat fires first after Input 7 Time, then every Input 7 Repeat Interval."
     },
     {
       "Field": "a2dOperator_7",
       "Name": "Input 7 Analog-to-Digital Mode",
-      "Description": "Appears unused by the game. Retail: 0 on every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "applyTarget_7",
       "Name": "Input 7 Apply Target",
-      "Description": "Appears unused by the game. Retail: 0, except one In-Game map menu slot set to 2."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isAnalog_7",
       "Name": "Input 7 Is Analog",
-      "Description": "Appears unused by the game. Retail: on for stick, trigger, mouse movement and wheel inputs."
+      "Description": "Appears unused by the game. On for stick, trigger, mouse movement and wheel inputs."
     },
     {
       "Field": "enableWin64_7",
       "Name": "Input 7 Enabled on PC",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enablePS4_7",
       "Name": "Input 7 Enabled on PS4",
-      "Description": "Appears unused by the game. Retail: on for every slot."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableXboxOne_7",
       "Name": "Input 7 Enabled on Xbox One",
-      "Description": "Appears unused by the game. Retail: on, except the PS4-only motion gesture rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "time1_7",
       "Name": "Input 7 Time",
-      "Description": "Appears unused by the game. Retail: seconds; the hold time for press type 3, the first-repeat delay for type 4 (usually 0.2)."
+      "Description": "Appears unused by the game. Seconds; the hold time for press type 3, the first-repeat delay for type 4."
     },
     {
       "Field": "time2_7",
       "Name": "Input 7 Repeat Interval",
-      "Description": "Appears unused by the game. Retail: seconds between repeats for press type 4 (0.0665, or 0.0165 for fast scrolling)."
+      "Description": "Appears unused by the game. Seconds between repeats for press type 4."
     },
     {
       "Field": "a2dThreshold_7",
       "Name": "Input 7 Analog-to-Digital Threshold",
-      "Description": "Appears unused by the game. Retail: 0.5 on every slot."
+      "Description": "Appears unused by the game."
     }
   ]
 }

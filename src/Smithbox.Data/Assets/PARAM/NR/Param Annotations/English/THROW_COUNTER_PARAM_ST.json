@@ -7,22 +7,22 @@
     {
       "Field": "attackerCharacterId",
       "Name": "Acting Character ID",
-      "Description": "The character that triggers the counter against the Character ID; both must match for the row to apply. Retail: 0 (the player) on every row."
+      "Description": "The character that triggers the counter against the Character ID; both must match for the row to apply. 0 is the player."
     },
     {
       "Field": "characterId",
       "Name": "Character ID",
-      "Description": "Character ID (model number) of the other character in the counter: the row applies when Acting Character ID and this both match. Retail: the enemy (for example 2100 Black Knife Assassin), with the player as the acting character."
+      "Description": "Character ID (model number) of the other character in the counter: the row applies when Acting Character ID and this both match."
     },
     {
       "Field": "unknown_2",
       "Name": "Acting Character Script Value",
-      "Description": "Value given to the acting character's behaviour script while the counter is active. Its use there is not established. Retail: 202600 on every row."
+      "Description": "Value given to the acting character's behaviour script while the counter is active. Its effect there is not known."
     },
     {
       "Field": "unknown_3",
       "Name": "Target Script Value",
-      "Description": "Value given to the other character's (Character ID's) behaviour script while the counter is active. Its use there is not established. Retail: 8550 on every row (an SpEffect ID exists with this number)."
+      "Description": "Value given to the other character's (Character ID's) behaviour script while the counter is active. Its effect there is not known."
     }
   ]
 }

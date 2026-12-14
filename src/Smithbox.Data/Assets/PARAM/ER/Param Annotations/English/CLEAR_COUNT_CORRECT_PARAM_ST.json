@@ -2,7 +2,7 @@
   "Param": "CLEAR_COUNT_CORRECT_PARAM_ST",
   "Type": "CLEAR_COUNT_CORRECT_PARAM_ST",
   "Name": "CLEAR_COUNT_CORRECT_PARAM_ST",
-  "Description": "NG+ cycle scaling for SpEffects with Is NG+ Scaling set. The row ID is the clear count, capped at 7: 0 first playthrough, 1 NG+, ... 7 NG+7 and later. Rows 100-107 are used instead in maps flagged on map load (likely the Shadow of the Erdtree areas; retail values match 0-7). Each rate multiplies the matching SpEffect value; a rate of 0 or less makes that SpEffect value count as 1 (no effect), which is how row 0 disables NG+ effects in the first playthrough.",
+  "Description": "NG+ cycle scaling for SpEffects with Is NG+ Scaling set. The row ID is the clear count, capped at 7: 0 first playthrough, 1 NG+, ... 7 NG+7 and later.\n\nRows 100-107 are used instead in maps flagged on map load (likely the Shadow of the Erdtree areas). Each rate multiplies the matching SpEffect value; a rate of 0 or less makes that SpEffect value count as 1 (no effect), which is how row 0 disables NG+ effects in the first playthrough.",
   "Fields": [
     {
       "Field": "MaxHpRate",
@@ -132,7 +132,7 @@
     {
       "Field": "SuperArmorDamageRate",
       "Name": "Poise Damage Multiplier",
-      "Description": "Multiplies the poise damage taken rate of NG+ scaling SpEffects. 0 or less: that rate is ignored (x1). Retail lowers it each cycle (0.95 at NG+2 to 0.6 at NG+7)."
+      "Description": "Multiplies the poise damage taken rate of NG+ scaling SpEffects. 0 or less: that rate is ignored (x1)."
     },
     {
       "Field": "FreezeDamageRate",

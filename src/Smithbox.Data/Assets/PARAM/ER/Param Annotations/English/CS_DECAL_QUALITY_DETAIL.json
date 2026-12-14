@@ -7,7 +7,7 @@
     {
       "Field": "enabled",
       "Name": "Decals Enabled",
-      "Description": "Turns decal drawing on for this level. Retail: off only on the Off row."
+      "Description": "Turns decal drawing on for this level."
     },
     {
       "Field": "dmy",

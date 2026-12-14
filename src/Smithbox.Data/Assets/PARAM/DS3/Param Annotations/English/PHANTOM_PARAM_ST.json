@@ -117,7 +117,7 @@
     {
       "Field": "blendRate",
       "Name": "Blend Rate",
-      "Description": "Appears unused by the game. Retail: 1, 0.75, 0.6, 0.5 or 0.3."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "blendType",

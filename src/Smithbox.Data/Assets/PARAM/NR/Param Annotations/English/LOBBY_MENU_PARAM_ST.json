@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 6 rows."
+      "Description": "When on, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -47,22 +47,22 @@
     {
       "Field": "MapLayer",
       "Name": "Is Underground Layer",
-      "Description": "1: the pin belongs to the map's lower layer. Retail: 1 only on Crypt, 0 elsewhere."
+      "Description": "1: the pin belongs to the map's lower layer."
     },
     {
       "Field": "unknown_1",
       "Name": "Flagged Warp Value",
-      "Description": "Passed to the warp when this destination is picked, but only while event flag 10000926 is on. What it changes is not established. Retail 1 (Expeditions, Character Selection, Relic Rites) or 2."
+      "Description": "Passed to the warp when this destination is picked, but only while event flag 10000926 is on. What it changes is not known."
     },
     {
       "Field": "mapPositionEntityId",
       "Name": "Map Position Entity ID",
-      "Description": "Entity ID that places the destination's map pin. 0: use Warp Point Entity ID. Retail: only Expeditions sets it."
+      "Description": "Entity ID that places the destination's map pin. 0: use Warp Point Entity ID."
     },
     {
       "Field": "unknown_7",
       "Name": "Unknown",
-      "Description": "No reader found. Retail 0 on every row."
+      "Description": "Its effect is not known."
     }
   ]
 }

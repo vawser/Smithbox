@@ -27,7 +27,7 @@
     {
       "Field": "DisplayCondition",
       "Name": "Display Conditions",
-      "Description": "When the entry is shown. 0: always. 1000 to 1999: only when the panel's current context matches the value minus 1000 (retail 1023: booster-only entries)."
+      "Description": "When the entry is shown. With None, it is always shown. Values 1000 to 1999 show it only when the panel's current context matches the value minus 1000 (1023 is booster-only entries)."
     },
     {
       "Field": "reserved",

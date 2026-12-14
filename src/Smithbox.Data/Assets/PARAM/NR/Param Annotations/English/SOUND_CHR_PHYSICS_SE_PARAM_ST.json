@@ -22,7 +22,7 @@
     {
       "Field": "ContactLandSeId",
       "Name": "Ground Contact - SE ID",
-      "Description": "Character sound (c) played at the contact point when a listed ragdoll body hits the ground or other non-character collision; the ground's material is passed to the sound. Plays only within 0.5 s of the body's first ground contact (of the character's, when counted per character), at most every 0.25 s. -1: no ground sound."
+      "Description": "Character sound (c) played at the contact point when a listed ragdoll body hits the ground or other non-character collision; the ground's material is passed to the sound. -1: no ground sound.\n\nPlays only within 0.5 s of the body's first ground contact (of the character's, when counted per character), at most every 0.25 s."
     },
     {
       "Field": "ContactLandAddSeId",

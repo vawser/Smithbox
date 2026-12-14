@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail rows with it set are still shown)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game: rows with it set are still shown."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,12 +22,12 @@
     {
       "Field": "unlockFlagId",
       "Name": "Unlock Event Flag ID",
-      "Description": "The tip can only be shown while this event flag is on. 0: always available. Unused in retail (all 0)."
+      "Description": "The tip can only be shown while this event flag is on. 0: always available."
     },
     {
       "Field": "invalidFlagId",
       "Name": "Disable Event Flag ID",
-      "Description": "The tip is never shown while this event flag is on; takes priority over the unlock flag. 0: never disabled. Unused in retail (all 0)."
+      "Description": "The tip is never shown while this event flag is on; takes priority over the unlock flag. 0: never disabled."
     },
     {
       "Field": "msgId",

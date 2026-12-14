@@ -2,7 +2,7 @@
   "Param": "EQUIP_PARAM_ACCESSORY_ST",
   "Type": "EQUIP_PARAM_ACCESSORY_ST",
   "Name": "EQUIP_PARAM_ACCESSORY_ST",
-  "Description": "Accessory items: SpEffects applied while equipped, equip group, prices and inventory flags. The game's item code still reads these rows (weight, sell value, sort order, icon, equipped SpEffects), but AC6 has no accessory items: the 43 retail rows are Dark Souls rings and no starting character equips one.",
+  "Description": "Accessory items: SpEffects applied while equipped, equip group, prices and inventory flags.\n\nThe game's item code still reads these rows (weight, sell value, sort order, icon, equipped SpEffects), but AC6 has no accessory items, and no starting character equips one.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -12,7 +12,7 @@
     {
       "Field": "disableParam_Product",
       "Name": "Disable Param: Release Version",
-      "Description": "Exclude this row from the retail build."
+      "Description": "When on, the row is excluded from the release version of the game."
     },
     {
       "Field": "disableParamReserve1",

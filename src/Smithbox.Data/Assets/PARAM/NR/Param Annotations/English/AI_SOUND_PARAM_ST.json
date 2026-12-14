@@ -7,7 +7,7 @@
     {
       "Field": "radius",
       "Name": "Radius",
-      "Description": "How far the sound carries, in metres. Scaled by Radius Rate Type and, if Use SpEffect Radius Modifiers is set, by the emitter's and listener's SpEffect modifiers. An NPC hears it when its distance to the sound is within the radius plus its own hearing range (NpcThinkParam ear distance and cut distance). 0: no sound is created."
+      "Description": "How far the sound carries, in metres. 0: no sound is created.\n\nScaled by Radius Rate Type and, if Use SpEffect Radius Modifiers is set, by the emitter's and listener's SpEffect modifiers. An NPC hears it when its distance to the sound is within the radius plus its own hearing range (NpcThinkParam ear distance and cut distance)."
     },
     {
       "Field": "lifeFrame",
@@ -47,7 +47,7 @@
     {
       "Field": "rank",
       "Name": "Sound Rank",
-      "Description": "Kind of sound. NPCs check ranks in a fixed order (0, 1, 7, 2, 4, 5, 8, 9, 6; rank 3 is never checked), and ranks 2, 4, 5, 8 and 9 can be switched off per NPC. 0 normal and 1 important: the NPC reacts with its NpcThinkParam caution goal (normal / important). 7: heard only by NPCs listed by Sound Behavior ID. A new sound of a different rank can make the NPC replan (Replanning State)."
+      "Description": "Kind of sound.\n\nNPCs check ranks in a fixed order (Normal Sound, Important Sound, Weak Soul Coin, Threat Sound, Soul Coin, Soul Coin (Immortality), Behavior ID Reference, Unknown, Soul Coin (Beast Type); Auditory Hallucination is never checked), and Threat Sound, Soul Coin, Soul Coin (Immortality), Behavior ID Reference and Unknown can be switched off per NPC.\n\nNormal Sound and Important Sound make the NPC react with its NpcThinkParam caution goal (normal / important). Weak Soul Coin is heard only by NPCs listed by Sound Behavior ID. A new sound of a different rank can make the NPC replan (Replanning State)."
     },
     {
       "Field": "forgetTime",
@@ -72,7 +72,7 @@
     {
       "Field": "replaningState",
       "Name": "Replanning State",
-      "Description": "Whether hearing this as a new sound makes the NPC drop its current plan and replan. 0: only when the NPC is in neither of two AI states. 1: also during the first. 2: always (the two states weren't identified)."
+      "Description": "Whether hearing this as a new sound makes the NPC drop its current plan and replan. The two AI states the options refer to were not identified."
     },
     {
       "Field": "pad1",

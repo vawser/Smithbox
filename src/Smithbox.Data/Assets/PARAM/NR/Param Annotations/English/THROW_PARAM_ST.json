@@ -2,7 +2,7 @@
   "Param": "THROW_PARAM_ST",
   "Type": "THROW_PARAM_ST",
   "Name": "THROW_PARAM_ST",
-  "Description": "Throws, grabs, backstabs and ripostes. When an attack with AtkParam Throw Flag hits, the game takes the first row (in ID order) whose Attacker and Defender Character IDs and Throw Type ID match, whose Throw Type matches both characters' throw states, and whose range, angle and wall checks pass. The row then sets both characters' animations and how they are joined.",
+  "Description": "Throws, grabs, backstabs and ripostes. When an attack with AtkParam Throw Flag hits, the game takes the first row (in ID order) whose Attacker and Defender Character IDs and Throw Type ID match, whose Throw Type matches both characters' throw states, and whose range, angle and wall checks pass.\n\nThe row then sets both characters' animations and how they are joined.",
   "Fields": [
     {
       "Field": "AtkChrId",
@@ -22,7 +22,7 @@
     {
       "Field": "DiffAngMin",
       "Name": "Facing Difference Min",
-      "Description": "Lowest allowed difference between the defender's and the attacker's facing, in degrees (−180 to 180; 0 = facing the same way, ±180 = facing each other). If Min is greater than Max the range wraps through 180: for example 90 and −90 accept every difference from 90 to 180 and from −180 to −90, as used by ripostes. Backstabs use −90 to 90."
+      "Description": "Lowest allowed difference between the defender's and the attacker's facing, in degrees (−180 to 180; 0 = facing the same way, ±180 = facing each other).\n\nIf Min is greater than Max the range wraps through 180: for example 90 and −90 accept every difference from 90 to 180 and from −180 to −90, as used by ripostes. Backstabs use −90 to 90."
     },
     {
       "Field": "DiffAngMax",
@@ -92,7 +92,7 @@
     {
       "Field": "throwFollowingType",
       "Name": "Follow Dummy Poly",
-      "Description": "0: the joined character is placed at the absorb dummy poly once. 1: it keeps following that dummy poly while the throw lasts."
+      "Description": "Whether the joined character keeps following the absorb dummy poly while the throw lasts."
     },
     {
       "Field": "pad2",
@@ -102,7 +102,7 @@
     {
       "Field": "throwType",
       "Name": "Throw Type",
-      "Description": "The throw-condition states both characters must be in (SpEffect Throw Condition). 0: normal throw or grab, neither character in a special state. 1: backstab, the same, but also allowed on a parried defender. 10/11: the attacker is in state 2/3 (10 is a jump-attack stab on the head). 20: the defender is parried (state 10). 21–25: the defender is in state 11–15 (22 fallen off a mount, 23 special backstab, 24 asleep, 25 stance broken). A character in state 1 can never throw or be thrown."
+      "Description": "The throw-condition states both characters must be in (SpEffect Throw Condition). A character in state 1 can never throw or be thrown.\n\nNormal needs neither character in a special state; Backstab is the same but also allowed on a parried defender. Head Stab needs the attacker in state 2 (a jump-attack stab on the head). Riposte (Parried) needs the defender in state 10. Fallen Off Mount, Special Backstab, Asleep and Stance Broken need the defender in state 12, 13, 14 and 15."
     },
     {
       "Field": "selfEscCycleCnt",
@@ -112,7 +112,7 @@
     {
       "Field": "dmyHasChrDirType",
       "Name": "Facing Without Absorb Dummy Poly",
-      "Description": "How a character is turned when no absorb dummy poly places it. 0: faces the other character. 1: faces away from it (180°). 255: keeps its own facing."
+      "Description": "How a character is turned when no absorb dummy poly places it."
     },
     {
       "Field": "isTurnAtker",

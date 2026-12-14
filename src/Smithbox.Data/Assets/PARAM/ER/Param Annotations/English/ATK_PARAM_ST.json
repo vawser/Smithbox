@@ -27,12 +27,12 @@
     {
       "Field": "knockbackDist",
       "Name": "Knockback Distance",
-      "Description": "Distance the target is pushed back, in metres. Negative values pull it toward the attacker. Retail: 0.3–1.8 on most rows."
+      "Description": "Distance the target is pushed back, in metres. Negative values pull it toward the attacker."
     },
     {
       "Field": "hitStopTime",
       "Name": "Hit Stop Time",
-      "Description": "Hit-stop length in seconds when this attack connects; 0 = none. Retail: player rows 0.02–0.08, NPC rows 0."
+      "Description": "Hit-stop length in seconds when this attack connects; 0 = none."
     },
     {
       "Field": "spEffectId0",
@@ -52,12 +52,12 @@
     {
       "Field": "spEffectId3",
       "Name": "Target SpEffect [3]",
-      "Description": "SpEffect applied by this attack's hits (-1 = none). See Target SpEffect [0]. Retail: 1665 on about 4,400 player rows."
+      "Description": "SpEffect applied by this attack's hits (-1 = none). See Target SpEffect [0]."
     },
     {
       "Field": "spEffectId4",
       "Name": "Target SpEffect [4]",
-      "Description": "SpEffect applied by this attack's hits (-1 = none). See Target SpEffect [0]. Retail: 1667 on about 3,400 player rows."
+      "Description": "SpEffect applied by this attack's hits (-1 = none). See Target SpEffect [0]."
     },
     {
       "Field": "hit0_DmyPoly1",
@@ -102,7 +102,7 @@
     {
       "Field": "blowingCorrection",
       "Name": "Attack Correction: Blowing",
-      "Description": "Percent correction stored on the target with the hit; its later use isn't confirmed. Retail: 0 on every row."
+      "Description": "Percent correction stored on the target with the hit. Its effect is not known."
     },
     {
       "Field": "atkPhysCorrection",
@@ -142,7 +142,7 @@
     {
       "Field": "atkThrowEscapeCorrection",
       "Name": "Attack Correction: Throw Escape",
-      "Description": "Weapon attacks only: percent of the weapon's throw escape value this attack uses. NPC attacks use Damage: Throw Escape instead. Retail: 100 on most player rows."
+      "Description": "Weapon attacks only: percent of the weapon's throw escape value this attack uses. NPC attacks use Damage: Throw Escape instead."
     },
     {
       "Field": "subCategory1",
@@ -187,7 +187,7 @@
     {
       "Field": "guardBreakRate",
       "Name": "Damage: Guard Break Rate",
-      "Description": "Appears unused by the game, although retail sets it on 55 NPC guard rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "pad6",
@@ -197,17 +197,17 @@
     {
       "Field": "isEnableCalcDamageForBushesObj",
       "Name": "Damages Bush-Break Assets",
-      "Description": "Lets this attack damage assets that only break from bush damage. Retail: 304 NPC rows."
+      "Description": "Lets this attack damage assets that only break from bush damage."
     },
     {
       "Field": "atkThrowEscape",
       "Name": "Damage: Throw Escape",
-      "Description": "Flat throw escape value for NPC attacks. Retail: 0 on every row."
+      "Description": "Flat throw escape value for NPC attacks."
     },
     {
       "Field": "atkObj",
       "Name": "Damage: Object",
-      "Description": "Damage dealt to breakable assets. Retail: 10–200."
+      "Description": "Damage dealt to breakable assets."
     },
     {
       "Field": "guardStaminaCutRate",
@@ -232,7 +232,7 @@
     {
       "Field": "hit1_hitType",
       "Name": "Hit 1: Hit Type",
-      "Description": "Which part of the weapon hit 1 represents. See Hit 0: Hit Type. Retail: 2 (Root) on many player rows."
+      "Description": "Which part of the weapon hit 1 represents. See Hit 0: Hit Type."
     },
     {
       "Field": "hit2_hitType",
@@ -247,22 +247,22 @@
     {
       "Field": "hti0_Priority",
       "Name": "Hit 0: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti1_Priority",
       "Name": "Hit 1: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti2_Priority",
       "Name": "Hit 2: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti3_Priority",
       "Name": "Hit 3: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "dmgLevel",
@@ -322,7 +322,7 @@
     {
       "Field": "disableGuard",
       "Name": "Disable Guard",
-      "Description": "The attack can't be guarded. Retail: 43 player and 423 NPC rows."
+      "Description": "The attack can't be guarded."
     },
     {
       "Field": "disableStaminaAttack",
@@ -337,22 +337,22 @@
     {
       "Field": "IgnoreNotifyMissSwingForAI",
       "Name": "Disable Missed Attack Notification For AI",
-      "Description": "Appears unused by the game, although retail sets it on 57 player and 226 NPC rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "repeatHitSfx",
       "Name": "Repeat Hit Sound FX",
-      "Description": "Changes whether repeated hits on a wall play the hit SFX again. Retail: 0 on every row."
+      "Description": "Changes whether repeated hits on a wall play the hit SFX again."
     },
     {
       "Field": "isArrowAtk",
       "Name": "Is Physical Projectile",
-      "Description": "Marks a projectile (arrow, bolt) attack; body parts can take a different damage rate from projectiles. Retail: arrows, bolts and similar."
+      "Description": "Marks a projectile (arrow, bolt) attack; body parts can take a different damage rate from projectiles."
     },
     {
       "Field": "isGhostAtk",
       "Name": "Is Attack By Ghost",
-      "Description": "Marks the hit as a spirit attack, which also makes it unguardable in most cases. Retail: 0 on every row."
+      "Description": "Marks the hit as a spirit attack, which also makes it unguardable in most cases."
     },
     {
       "Field": "isDisableNoDamage",
@@ -387,12 +387,12 @@
     {
       "Field": "isCheckDoorPenetration",
       "Name": "Is Target Hit Through Door",
-      "Description": "Checks whether the target is behind a door before the hit lands. Retail: 0 on every row."
+      "Description": "Checks whether the target is behind a door before the hit lands."
     },
     {
       "Field": "isVsRideAtk",
       "Name": "Is Mounted Attack",
-      "Description": "Mounted attack: its poise damage is multiplied by GameSystemCommonParam's mounted-attack poise rate (one for player targets, one for enemies). Retail: 216 player rows."
+      "Description": "Mounted attack: its poise damage is multiplied by GameSystemCommonParam's mounted-attack poise rate (one for player targets, one for enemies)."
     },
     {
       "Field": "isAddBaseAtk",
@@ -402,7 +402,7 @@
     {
       "Field": "excludeThreatLvNotify",
       "Name": "Is Excluded from Threat Level Notification",
-      "Description": "Hostile-targeting attacks normally flag their owner as a threat; set to exclude this attack. Retail: 0 on every row."
+      "Description": "Hostile-targeting attacks normally flag their owner as a threat; set to exclude this attack."
     },
     {
       "Field": "pad1",
@@ -467,32 +467,32 @@
     {
       "Field": "traceSfxId0",
       "Name": "Trace SFX ID [0]",
-      "Description": "Appears unused by the game, although retail sets it on many NPC rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "traceDmyIdHead0",
       "Name": "Trace SFX ID [0] - Head Dummy Poly",
-      "Description": "Appears unused by the game, although retail sets it on many NPC rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "traceDmyIdTail0",
       "Name": "Trace SFX ID [0] - Tail Dummy Poly",
-      "Description": "Appears unused by the game, although retail sets it on many NPC rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "traceSfxId1",
       "Name": "Trace SFX ID [1]",
-      "Description": "Appears unused by the game, although retail sets it on some NPC rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "traceDmyIdHead1",
       "Name": "Trace SFX ID [1] - Head Dummy Poly",
-      "Description": "Appears unused by the game, although retail sets it on some NPC rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "traceDmyIdTail1",
       "Name": "Trace SFX ID [1] - Tail Dummy Poly",
-      "Description": "Appears unused by the game, although retail sets it on some NPC rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "traceSfxId2",
@@ -827,62 +827,62 @@
     {
       "Field": "hti4_Priority",
       "Name": "Hit 4: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti5_Priority",
       "Name": "Hit 5: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti6_Priority",
       "Name": "Hit 6: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti7_Priority",
       "Name": "Hit 7: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti8_Priority",
       "Name": "Hit 8: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti9_Priority",
       "Name": "Hit 9: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti10_Priority",
       "Name": "Hit 10: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti11_Priority",
       "Name": "Hit 11: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti12_Priority",
       "Name": "Hit 12: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti13_Priority",
       "Name": "Hit 13: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti14_Priority",
       "Name": "Hit 14: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "hti15_Priority",
       "Name": "Hit 15: Priority",
-      "Description": "Appears unused by the game. Retail: 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "defSfxMaterial1",
@@ -892,12 +892,12 @@
     {
       "Field": "defSeMaterial2",
       "Name": "Defence SE Material [2]",
-      "Description": "Set on guard rows: the sound material of a blocked hit, slot 2. 255 uses the guarding weapon's second material. Retail: 139 (none) almost everywhere."
+      "Description": "Set on guard rows: the sound material of a blocked hit, slot 2. Use Weapon Material uses the guarding weapon's second material."
     },
     {
       "Field": "defSfxMaterial2",
       "Name": "Defence SFX Material [2]",
-      "Description": "Set on guard rows: the hit SFX material of a blocked hit, slot 2; both slots play. 255 uses the guarding weapon's second material. Retail: 139 (none) almost everywhere."
+      "Description": "Set on guard rows: the hit SFX material of a blocked hit, slot 2; both slots play. Use Weapon Material uses the guarding weapon's second material."
     },
     {
       "Field": "atkDarkCorrection",
@@ -917,12 +917,12 @@
     {
       "Field": "isDisableParry",
       "Name": "Disable Parry",
-      "Description": "The attack can't be parried. 0 lets a defender in a parry state parry it. Retail: 0 on about half the player rows and 3,701 NPC rows."
+      "Description": "The attack can't be parried. When off, a defender in a parry state can parry it."
     },
     {
       "Field": "isDisableBothHandsAtkBonus",
       "Name": "Is Disable 2H ATK Bonus",
-      "Description": "Two-handing doesn't raise STR (×1.5) for this attack's scaling. Retail: about 4,000 player rows."
+      "Description": "Two-handing doesn't raise STR (×1.5) for this attack's scaling."
     },
     {
       "Field": "isInvalidatedByNoDamageInAir",
@@ -967,7 +967,7 @@
     {
       "Field": "throwDamageAttribute",
       "Name": "Throw Damage Attribute",
-      "Description": "With Throw Flag 2 (throw damage): 1 applies the target's SpEffect throw-damage modifiers to this hit. Retail: 97 player rows."
+      "Description": "With Throw Flag 2 (throw damage), Apply Target Throw Damage Modifiers applies the target's SpEffect throw-damage modifiers to this hit."
     },
     {
       "Field": "statusAilmentAtkPowerCorrectRate_byPoint",
@@ -982,12 +982,12 @@
     {
       "Field": "decalBaseId1",
       "Name": "Decal Base ID [1]",
-      "Description": "Base of a decal chosen by the material of the hit surface (-1 = none). Retail: 0 on most rows."
+      "Description": "Base of a decal chosen by the material of the hit surface (-1 = none)."
     },
     {
       "Field": "decalBaseId2",
       "Name": "Decal Base ID [2]",
-      "Description": "Base of a second decal chosen by the material of the hit surface (-1 = none). Retail: 100 on most rows."
+      "Description": "Base of a second decal chosen by the material of the hit surface (-1 = none)."
     },
     {
       "Field": "wepRegainHpScale",
@@ -1002,17 +1002,17 @@
     {
       "Field": "regainableTimeScale",
       "Name": "HP Regain Time Scale",
-      "Description": "Multiplies how long the HP this hit takes stays regainable by the target. Retail: 1."
+      "Description": "Multiplies how long the HP this hit takes stays regainable by the target."
     },
     {
       "Field": "regainableHpRateScale",
       "Name": "HP Regain Rate Scale",
-      "Description": "Multiplies how much of the HP this hit takes the target can regain. Retail: 1 (0 on a few NPC rows)."
+      "Description": "Multiplies how much of the HP this hit takes the target can regain."
     },
     {
       "Field": "regainableSlotId",
       "Name": "HP Regain Same-Attack ID",
-      "Description": "Hits sharing an ID (0 or more) count as one attack for the target's regainable-HP record (-1 = none). Retail: -1 except 4 rows."
+      "Description": "Hits sharing an ID (0 or more) count as one attack for the target's regainable-HP record (-1 = none)."
     },
     {
       "Field": "spAttributeVariationValue",
@@ -1022,7 +1022,7 @@
     {
       "Field": "parryForwardOffset",
       "Name": "Parry Forward Offset",
-      "Description": "Offset in degrees to the attacker's forward angle in the parry check. Retail: set on some NPC rows (5–90)."
+      "Description": "Offset in degrees to the attacker's forward angle in the parry check."
     },
     {
       "Field": "atkSuperArmorCorrection",
@@ -1032,7 +1032,7 @@
     {
       "Field": "defSfxMaterialVariationValue",
       "Name": "Defence SFX Material Variation Offset",
-      "Description": "Set on guard rows: variation offset for the blocked-hit SFX and sound. Retail: 0 on every row."
+      "Description": "Set on guard rows: variation offset for the blocked-hit SFX and sound."
     },
     {
       "Field": "pad4",

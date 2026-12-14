@@ -7,12 +7,12 @@
     {
       "Field": "aiVolumeRate",
       "Name": "AI Sound Volume Multiplier",
-      "Description": "Appears unused by the game. Retail sets 1.75 on five water rows and 1 elsewhere."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "spEffectIdOnHit0",
       "Name": "On Hit [0] - SpEffect ID",
-      "Description": "SpEffect applied to a character for as long as it stands on this material (re-applied every update). Used in the first playthrough only: from NG+ on, the matching NG+ field below is used instead. -1 or 0: none. Retail uses these for the forced slow walk in deep water and swamps."
+      "Description": "SpEffect applied to a character for as long as it stands on this material (re-applied every update). Used in the first playthrough only: from NG+ on, the matching NG+ field below is used instead. -1 or 0: none."
     },
     {
       "Field": "spEffectIdOnHit1",
@@ -22,32 +22,32 @@
     {
       "Field": "footEffectHeightType",
       "Name": "Foot Effect Height Type",
-      "Description": "Height of the foot effects (FootSfxParam) spawned on this material. 0: follows the foot. 1: locked to the water surface height. 2: locked at the height where the effect spawned. Retail uses 1 for water and 2 for lava."
+      "Description": "Height of the foot effects (FootSfxParam) spawned on this material. With Force to Character Height, the effect stays at the height where it spawned."
     },
     {
       "Field": "footEffectDirType",
       "Name": "Foot Effect Direction Type",
-      "Description": "Orientation of the foot effects spawned on this material. 0: follows the foot. 1: kept upright (aligned to world up). Retail uses 1 for lava."
+      "Description": "Orientation of the foot effects spawned on this material. Force Upwards keeps them upright (aligned to world up)."
     },
     {
       "Field": "floorHeightType",
       "Name": "Floor Height Type",
-      "Description": "1: the floor is a water surface. The character's floor height becomes the water surface, which drives wading, splash placement and the other water-surface checks. 0: normal floor. Retail sets 1 on the water and swamp rows."
+      "Description": "Whether the floor counts as a water surface. With Force to Reflective Surface Height, the character's floor height becomes the water surface, which drives wading, splash placement and the other water-surface checks."
     },
     {
       "Field": "disableFallDamage",
       "Name": "Disable Fall Damage",
-      "Description": "If set, characters take no fall damage when landing on this material. No retail row sets it."
+      "Description": "When on, characters take no fall damage when landing on this material."
     },
     {
       "Field": "isHardnessForSoundReverb",
       "Name": "Hard Surface for Sound Reverb",
-      "Description": "If set, this material counts as a hard surface in the sound reverb (echo) probing around the listener. 0: soft. 1: hard."
+      "Description": "When on, this material counts as a hard surface in the sound reverb (echo) probing around the listener."
     },
     {
       "Field": "hardnessType",
       "Name": "Hardness Type",
-      "Description": "Appears unused by the game. Retail sets 0, 1 or 2 on most rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "pad2",
@@ -57,7 +57,7 @@
     {
       "Field": "spEffectIdOnHit0_ClearCount_2",
       "Name": "On Hit [0] - NG+1 - SpEffect ID",
-      "Description": "Replaces On Hit [0] in NG+1 (second playthrough). -1 or 0: none. Retail leaves every NG+ field at -1, so the On Hit SpEffects are not applied after the first playthrough."
+      "Description": "Replaces On Hit [0] in NG+1 (second playthrough). -1 or 0: none. If none, On Hit [0] is not applied after the first playthrough."
     },
     {
       "Field": "spEffectIdOnHit0_ClearCount_3",
@@ -92,7 +92,7 @@
     {
       "Field": "spEffectIdOnHit1_ClearCount_2",
       "Name": "On Hit [1] - NG+1 - SpEffect ID",
-      "Description": "Replaces On Hit [1] in NG+1 (second playthrough). -1 or 0: none. Retail leaves every NG+ field at -1."
+      "Description": "Replaces On Hit [1] in NG+1 (second playthrough). -1 or 0: none. If none, On Hit [1] is not applied after the first playthrough."
     },
     {
       "Field": "spEffectIdOnHit1_ClearCount_3",
@@ -127,7 +127,7 @@
     {
       "Field": "replaceMateiralId_Rain",
       "Name": "Rain Replacement Material ID",
-      "Description": "Material used instead of this one while the current weather is wet (WeatherParam Wet Time above 0). Must be 0–99; -1: no change. Retail turns sand, dirt and ore into material 44 in the rain."
+      "Description": "Material used instead of this one while the current weather is wet (WeatherParam Wet Time above 0). Must be 0–99; -1: no change."
     },
     {
       "Field": "pad4",
@@ -137,7 +137,7 @@
     {
       "Field": "spEffectId_forWet00",
       "Name": "Standing SpEffect [0] - SpEffect ID",
-      "Description": "SpEffect applied to a character for as long as it stands on this material, in every playthrough. The five entries are applied together. -1 or 0: none. Retail uses them for the wet and swamp states of water, poison, rot and blood swamps, and lava."
+      "Description": "SpEffect applied to a character for as long as it stands on this material, in every playthrough. The five entries are applied together. -1 or 0: none."
     },
     {
       "Field": "spEffectId_forWet01",
@@ -157,7 +157,7 @@
     {
       "Field": "spEffectId_forWet04",
       "Name": "Standing SpEffect [4] - SpEffect ID",
-      "Description": "As Standing SpEffect [0]. -1 or 0: none. Unused in retail."
+      "Description": "As Standing SpEffect [0]. -1 or 0: none."
     }
   ]
 }

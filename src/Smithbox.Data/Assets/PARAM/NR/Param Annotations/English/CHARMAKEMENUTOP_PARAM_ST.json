@@ -2,12 +2,12 @@
   "Param": "CHARMAKEMENUTOP_PARAM_ST",
   "Type": "CHARMAKEMENUTOP_PARAM_ST",
   "Name": "CHARMAKEMENUTOP_PARAM_ST",
-  "Description": "Entries of Elden Ring's character creator menus. NR has no character creator, but its menu code still reads the param (also from the status screen code); whether it shows anything in NR is not established. Retail: the 203 Elden Ring rows, unchanged.",
+  "Description": "Entries of Elden Ring's character creator menus. NR has no character creator, but its menu code still reads the param; whether it shows anything in NR is not established.",
   "Fields": [
     {
       "Field": "commandType",
       "Name": "Command Type",
-      "Description": "What the entry is. 0: blank line. 1: slider. 2: colour picker. 3: icon grid. 4: option list. 10: opens a submenu (the following rows up to the matching 11). 11: ends a submenu. 12: similar face. 14: load favourite. 15: save favourite. 20: body type. 21: age. 22: voice. 23: origin. 24: keepsake. 25: base template. 26: name. 99: finish. Other values are skipped."
+      "Description": "What the entry is. Submenu Start opens a submenu made of the following rows, up to the matching Submenu End. Other values are skipped."
     },
     {
       "Field": "captionId",
@@ -17,17 +17,17 @@
     {
       "Field": "faceParamId",
       "Name": "Creator Value ID",
-      "Description": "Creator value the entry shows and edits (not a FaceParam row). 0–99: face shape slider slots (FaceParam shape order). 1000–1007: part models (face, hair, eyes, eyebrows, beard, eyepatch, tattoo/mark, eyelashes). 1100/1101/1102: face model age, bone structure and musculature. 3000–3091: colour and cosmetic values in FaceParam order. 10000–10004: body type, voice, base template, origin, keepsake. 20000/20001: eye alteration, burn marks."
+      "Description": "Creator value the entry shows and edits (not a FaceParam row).\n\n0–99: face shape slider slots (FaceParam shape order)\n1000–1007: part models (face, hair, eyes, eyebrows, beard, eyepatch, tattoo/mark, eyelashes)\n1100/1101/1102: face model age, bone structure and musculature\n3000–3091: colour and cosmetic values in FaceParam order\n10000–10004: body type, voice, base template, origin, keepsake\n20000/20001: eye alteration, burn marks"
     },
     {
       "Field": "tableId",
       "Name": "Table ID - Body Type A",
-      "Description": "Depends on Command Type. Slider: menu text of the left label (the right label is this ID + 1). Colour picker: first MenuColorTableParam row of the palette. Icon grid, option list and types 20–25: first CharMakeMenuListItemParam row; the choices are that row and the rows with the following IDs. Also used for Body Type B when Table ID - Body Type B is -1."
+      "Description": "Depends on Command Type. Also used for Body Type B when Table ID - Body Type B is -1.\n\nSlider: menu text of the left label (the right label is this ID + 1).\nColour picker: first MenuColorTableParam row of the palette.\nIcon grid, option list and types 20–25: first CharMakeMenuListItemParam row; the choices are that row and the rows with the following IDs."
     },
     {
       "Field": "viewCondition",
       "Name": "View Condition",
-      "Description": "When the entry is shown. 0: always. 1: Body Type A only. 2: Body Type B only. 3: only when creating a new character. Other values: never."
+      "Description": "When the entry is shown. Other values: never."
     },
     {
       "Field": "previewMode",

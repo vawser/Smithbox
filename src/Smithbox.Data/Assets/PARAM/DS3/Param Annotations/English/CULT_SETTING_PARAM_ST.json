@@ -17,12 +17,12 @@
     {
       "Field": "EventFlagId",
       "Name": "Event Flag ID",
-      "Description": "Event flag turned on when this ritual is performed. -1: none (every retail row)."
+      "Description": "Event flag turned on when this ritual is performed. -1: none."
     },
     {
       "Field": "Coefficient",
       "Name": "Ritual Coefficient",
-      "Description": "Left at 0 on every retail ritual."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "CultState1",

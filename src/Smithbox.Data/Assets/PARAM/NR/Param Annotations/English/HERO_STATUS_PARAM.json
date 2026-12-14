@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: 0 on the Ironeye, Raider, Revenant, Executor and three Libra rows; set on the rest."
+      "Description": "When set, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,12 +22,12 @@
     {
       "Field": "totalLevel",
       "Name": "Hero Level",
-      "Description": "Hero level this row gives the stats for. A hero's rows have consecutive IDs from its HeroParam Hero Status ID, in rising level order; at a level between two rows, every stat is interpolated linearly between them (fractions dropped). Retail: rows for levels 1, 2, 12 and 15; the stat-shift rows (300000+) for levels 1 and 12."
+      "Description": "Hero level this row gives the stats for. A hero's rows have consecutive IDs from its HeroParam Hero Status ID, in rising level order.\n\nAt a level between two rows, every stat is interpolated linearly between them (fractions dropped)."
     },
     {
       "Field": "statVigor",
       "Name": "Vigor",
-      "Description": "Vigor at this hero level (interpolated between rows). Retail stat-shift rows (300000+) hold signed stat changes."
+      "Description": "Vigor at this hero level (interpolated between rows). Stat-shift rows (300000+) hold signed stat changes."
     },
     {
       "Field": "statMind",
@@ -67,27 +67,27 @@
     {
       "Field": "abilityReinforce",
       "Name": "Equipment Reinforce Level",
-      "Description": "Value passed, at this hero level, to the setup of the hero's CharaInitParam equipment as its reinforcement level. Retail: hero level - 1 (0-14)."
+      "Description": "Value passed, at this hero level, to the setup of the hero's CharaInitParam equipment as its reinforcement level."
     },
     {
       "Field": "revenantSpiritReinforce",
       "Name": "Revenant Summon Level",
-      "Description": "Added to the summon's BuddyParam Base Level SpEffect ID to pick the level SpEffect applied to Revenant's summoned family. Retail: hero level - 1 (0-14), so 290000 \"Spirit Stat Change - Level 1\" at hero level 1."
+      "Description": "Added to the summon's BuddyParam Base Level SpEffect ID to pick the level SpEffect applied to Revenant's summoned family."
     },
     {
       "Field": "attackRate",
       "Name": "Attack Correction",
-      "Description": "Attack multiplier at this hero level for attacks with Use Hero Level Attack Rate set; mixed with Attack Correction (Sub) by the attack's Hero Attack Rate Mix (multiplier = (mix x this + (100 - mix) x sub) / 100). Retail: 1 on every row."
+      "Description": "Attack multiplier at this hero level for attacks with Use Hero Level Attack Rate set; mixed with Attack Correction (Sub) by the attack's Hero Attack Rate Mix (multiplier = (mix x this + (100 - mix) x sub) / 100)."
     },
     {
       "Field": "attackRateSub",
       "Name": "Attack Correction (Sub)",
-      "Description": "Second attack multiplier at this hero level. Attacks with Use Hero Level Attack Rate on mix it with Attack Correction by their Hero Attack Rate Mix. Retail: 1 on every row."
+      "Description": "Second attack multiplier at this hero level. Attacks with Use Hero Level Attack Rate on mix it with Attack Correction by their Hero Attack Rate Mix."
     },
     {
       "Field": "executorBeastReinforce",
       "Name": "Executor Beast Level",
-      "Description": "Added to PlayerCommonParam Beast Form SpEffect Base ID to pick the SpEffect applied to Executor and the Beast when he transforms. Interpolated by hero level between rows like the stats. Retail: hero level - 1 (0-14)."
+      "Description": "Added to PlayerCommonParam Beast Form SpEffect Base ID to pick the SpEffect applied to Executor and the Beast when he transforms. Interpolated by hero level between rows like the stats."
     },
     {
       "Field": "pad_19",

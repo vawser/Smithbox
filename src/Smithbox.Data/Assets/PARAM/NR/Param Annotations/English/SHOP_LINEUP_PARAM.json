@@ -47,12 +47,12 @@
     {
       "Field": "sellQuantity",
       "Name": "Amount to Sell",
-      "Description": "Total that can be bought, counted in the Stock Counter flags. −1: unlimited. Retail: 1 on most rows."
+      "Description": "Total that can be bought, counted in the Stock Counter flags. −1: unlimited."
     },
     {
       "Field": "shopType",
       "Name": "Shop Type",
-      "Description": "Retail: 1 on 12 Small Jar Bazaar scene rows (No DLC), 0 elsewhere. No reader was located."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "equipType",
@@ -62,7 +62,7 @@
     {
       "Field": "costType",
       "Name": "Currency Type",
-      "Description": "Currency the Price is paid in. Read only when Price is set (0 or more). Retail: 0 on most rows; 4 and 5 on the scene shops (Small Jar Bazaar, Collector Signboard)."
+      "Description": "Currency the Price is paid in. Read only when Price is set (0 or more)."
     },
     {
       "Field": "pad1",
@@ -72,22 +72,22 @@
     {
       "Field": "setNum",
       "Name": "Amount on Purchase",
-      "Description": "Items received per purchase. Retail: 1 on every row."
+      "Description": "Items received per purchase."
     },
     {
       "Field": "value_Add",
       "Name": "Price Addition",
-      "Description": "Added to the item's sell value when Price is −1 (after Price Multiplier). Retail: 0 on every row."
+      "Description": "Added to the item's sell value when Price is −1 (after Price Multiplier)."
     },
     {
       "Field": "value_Magnification",
       "Name": "Price Multiplier",
-      "Description": "Multiplies the item's sell value when Price is −1. Ignored otherwise. Retail: 1 on every row."
+      "Description": "Multiplies the item's sell value when Price is −1. Ignored otherwise."
     },
     {
       "Field": "iconId",
       "Name": "Icon ID Override",
-      "Description": "Menu icon shown for the row in place of the item's own. −1: the item's icon. Retail: set on 7 rows."
+      "Description": "Menu icon shown for the row in place of the item's own. −1: the item's icon."
     },
     {
       "Field": "nameMsgId",

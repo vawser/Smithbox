@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 4 rows."
+      "Description": "When on, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -47,12 +47,12 @@
     {
       "Field": "unknown_0x12",
       "Name": "Unknown",
-      "Description": "Appears unused by the game: the function that reads this param's other fields does not read it. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "modifier",
       "Name": "Modifier",
-      "Description": "Modifier the site adds to the pattern's active modifiers (e.g. 424, 14000). 0: none. Retail: equals the map's SmallBaseMapVariationParam Modifier 3 on 23,791 of 23,797 rows."
+      "Description": "Modifier the site adds to the pattern's active modifiers (e.g. 424, 14000). 0: none."
     }
   ]
 }

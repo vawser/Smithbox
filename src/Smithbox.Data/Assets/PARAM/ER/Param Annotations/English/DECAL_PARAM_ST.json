@@ -12,7 +12,7 @@
     {
       "Field": "dmypolyId",
       "Name": "Dummy Poly ID",
-      "Description": "Dummy poly the decal is projected from when the spawner gives none (an animation decal event or SpEffect supplies its own dummy poly first). -1 = none. Retail always -1."
+      "Description": "Dummy poly the decal is projected from when the spawner gives none (an animation decal event or SpEffect supplies its own dummy poly first). -1 = none."
     },
     {
       "Field": "pitchAngle",
@@ -27,7 +27,7 @@
     {
       "Field": "nearDistance",
       "Name": "Projection Start Distance",
-      "Description": "Distance in metres along the projection direction where the projection box starts, measured from the spawn point. Negative values start it behind the point (retail mostly -0.5). The box depth is End Distance minus Start Distance."
+      "Description": "Distance in metres along the projection direction where the projection box starts, measured from the spawn point. Negative values start it behind the point. The box depth is End Distance minus Start Distance."
     },
     {
       "Field": "farDistance",
@@ -57,12 +57,12 @@
     {
       "Field": "replaceTextureId_byMaterial",
       "Name": "Replace Texture by Hit Material",
-      "Description": "If enabled, the digits from the ten-millions up of every texture ID are replaced by the material ID supplied by the spawner (the hit surface material for attack hit decals): ID = material × 10000000 + the lower 7 digits. Retail never uses it."
+      "Description": "If enabled, the digits from the ten-millions up of every texture ID are replaced by the material ID supplied by the spawner (the hit surface material for attack hit decals): ID = material × 10000000 + the lower 7 digits. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "dmypolyCategory",
       "Name": "Dummy Poly Source",
-      "Description": "Which model's dummy polys are searched for the dummy poly ID: 0 = character body, 1 and 2 = one of the two hand weapon models. Retail always 0."
+      "Description": "Which model's dummy polys are searched for the dummy poly ID."
     },
     {
       "Field": "pad_05",
@@ -172,12 +172,12 @@
     {
       "Field": "blendMode",
       "Name": "Blend Mode",
-      "Description": "Blend mode passed to the decal renderer. Retail 1 on almost every row, 2 on a few glowing rows (rifts, glintstone)."
+      "Description": "Blend mode passed to the decal renderer. Mode 2 is used by glowing decals (rifts, glintstone)."
     },
     {
       "Field": "appearDirType",
       "Name": "Appearance Direction Type",
-      "Description": "Which orientation the projection starts from. 0: the spawn point (dummy poly, or the hit point for attack hits). 1: world axes at the spawn point. 2: for attack hits, the attacking character's facing at the hit point; for animation and SpEffect decals the same as 0."
+      "Description": "Which orientation the projection starts from. The spawn point is the dummy poly, or the hit point for attack hits. With Attacker Facing (Hit Decals), attack hits use the attacking character's facing at the hit point; animation and SpEffect decals behave the same as Spawn Point."
     },
     {
       "Field": "emissiveValueBegin",
@@ -212,12 +212,12 @@
     {
       "Field": "beginIntpTextureId",
       "Name": "Interpolation Start - Texture ID",
-      "Description": "Texture ID used for every texture slot of the decal placed on the first frame of an interpolated animation event. -1 = the normal texture IDs. Retail always -1."
+      "Description": "Texture ID used for every texture slot of the decal placed on the first frame of an interpolated animation event. -1 = the normal texture IDs."
     },
     {
       "Field": "endIntpTextureId",
       "Name": "Interpolation End - Texture ID",
-      "Description": "Texture ID used for every texture slot of the decal placed on the last frame of an interpolated animation event. -1 = the normal texture IDs. Retail always -1."
+      "Description": "Texture ID used for every texture slot of the decal placed on the last frame of an interpolated animation event. -1 = the normal texture IDs."
     },
     {
       "Field": "appearSfxId",
@@ -257,7 +257,7 @@
     {
       "Field": "heightTextureId",
       "Name": "Height Texture ID",
-      "Description": "Appears unused by the game: the height texture slot is never filled. Retail always -1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "emissiveTextureId",
@@ -307,7 +307,7 @@
     {
       "Field": "siniScale",
       "Name": "Shininess Scale",
-      "Description": "Shininess strength passed to the decal renderer (retail 0–1)."
+      "Description": "Shininess strength passed to the decal renderer. Values are normally between 0 and 1."
     },
     {
       "Field": "lifeTimeSec",
@@ -337,22 +337,22 @@
     {
       "Field": "distThinOutCheckDist",
       "Name": "Decal Thin Out - Check Distance",
-      "Description": "Appears unused by the game (retail sets it on most rows; thinning uses the Thin Out radius fields instead)."
+      "Description": "Appears unused by the game; thinning uses the Thin Out radius fields instead."
     },
     {
       "Field": "distThinOutCheckAngleDeg",
       "Name": "Decal Thin Out - Check Angle",
-      "Description": "Appears unused by the game (retail sets it on most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "distThinOutMaxNum",
       "Name": "Decal Thin Out - Max Count",
-      "Description": "Appears unused by the game (retail sets it on most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "distThinOutCheckNum",
       "Name": "Decal Thin Out - Check Count",
-      "Description": "Appears unused by the game (retail sets it on most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "delayAppearFrame",
@@ -427,7 +427,7 @@
     {
       "Field": "thinOutMode",
       "Name": "Thin Out Mode",
-      "Description": "What happens when an overlap or neighbour limit is reached. 0: the new decal is placed and one of the old ones (an overlapping one first) fades out over its own fadeout time. 1: the new decal is not placed."
+      "Description": "What happens when an overlap or neighbour limit is reached. With Fade Out Old Decal, an overlapping old decal is chosen first and fades out over its own fadeout time."
     },
     {
       "Field": "emissiveColorR",

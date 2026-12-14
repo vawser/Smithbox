@@ -32,7 +32,7 @@
     {
       "Field": "targetBone2",
       "Name": "Target Joint 2",
-      "Description": "Bone name. Type 0: the second bone of the blend. Not used by type 1 (retail leaves it empty)."
+      "Description": "Bone name. Type 0: the second bone of the blend. Not used by type 1."
     }
   ]
 }

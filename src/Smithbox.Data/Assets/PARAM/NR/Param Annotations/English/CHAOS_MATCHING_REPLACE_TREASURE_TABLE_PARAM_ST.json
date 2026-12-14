@@ -7,7 +7,7 @@
     {
       "Field": "replaceGroupId",
       "Name": "Replacement Group",
-      "Description": "The row applies only when the session's drawn replacement group equals this value. The group is drawn once per session between the minimum and maximum set in ChaosMatchingReplaceTreasureCommon. Retail: 1-5 (0 on the empty row 0)."
+      "Description": "The row applies only when the session's drawn replacement group equals this value. The group is drawn once per session between the minimum and maximum set in ChaosMatchingReplaceTreasureCommon."
     },
     {
       "Field": "pad0",
@@ -22,7 +22,7 @@
     {
       "Field": "smallBaseVariationId",
       "Name": "Site Variation",
-      "Description": "Variation of the placed site the row applies to; -1 applies to every placed variation of the site map. Retail: -1 or 0-6."
+      "Description": "Variation of the placed site the row applies to; -1 applies to every placed variation of the site map."
     },
     {
       "Field": "pad1",
@@ -37,12 +37,12 @@
     {
       "Field": "conditionModifier",
       "Name": "Required Modifier",
-      "Description": "The row applies only if this map-pattern modifier is active in the session; for a Shifting Earth modifier (11-15) the session's Shifting Earth must be that one. 0: no condition. Retail: 0, 11-15 (field tiles), 14 (Great Hollow sites)."
+      "Description": "The row applies only if this map-pattern modifier is active in the session; for a Shifting Earth modifier (11-15) the session's Shifting Earth must be that one. 0: no condition."
     },
     {
       "Field": "treasureId1",
       "Name": "Treasure 1",
-      "Description": "Number of a treasure in the map, combined with the map and the site variation into the treasure's ID. That treasure is marked for replacement in Deep of Night. -1: none. Retail: 10, 20... 250 and 270-350."
+      "Description": "Number of a treasure in the map, combined with the map and the site variation into the treasure's ID. That treasure is marked for replacement in Deep of Night. -1: none."
     },
     {
       "Field": "treasureId2",
@@ -72,22 +72,22 @@
     {
       "Field": "treasureId7",
       "Name": "Treasure 7",
-      "Description": "As Treasure 1. -1: none. Retail: -1 on every row."
+      "Description": "As Treasure 1. -1: none."
     },
     {
       "Field": "treasureId8",
       "Name": "Treasure 8",
-      "Description": "As Treasure 1. -1: none. Retail: -1 on every row."
+      "Description": "As Treasure 1. -1: none."
     },
     {
       "Field": "treasureId9",
       "Name": "Treasure 9",
-      "Description": "As Treasure 1. -1: none. Retail: -1 on every row."
+      "Description": "As Treasure 1. -1: none."
     },
     {
       "Field": "treasureId10",
       "Name": "Treasure 10",
-      "Description": "As Treasure 1. -1: none. Retail: -1 on every row."
+      "Description": "As Treasure 1. -1: none."
     }
   ]
 }

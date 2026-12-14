@@ -2007,7 +2007,7 @@
     {
       "Field": "useAltTankWeightCorrect",
       "Name": "Use alternate tank weight curves",
-      "Description": "Legs only. When set, the tank movement stats that scale with weight (walk initial, max and normal speed, grounded boost max speed, inertia change, drift speed and traction) use calc correct graphs 220–227 instead of 270–277. Retail: set only on EL-TL-11 FORTALEZA."
+      "Description": "Legs only. When on, the tank movement stats that scale with weight (walk initial, max and normal speed, grounded boost max speed, inertia change, drift speed and traction) use calc correct graphs 220–227 instead of 270–277. Only EL-TL-11 FORTALEZA sets it."
     },
     {
       "Field": "pad13_1",
@@ -2082,7 +2082,7 @@
     {
       "Field": "heightLiftValue",
       "Name": "Height lift value",
-      "Description": "Cores and legs: the equipped core's and legs' values are added; the amount above the leg type's height lift threshold (TentativePlayerParam) raises the AC's physics body, capped at 2 m. Retail: about -0.42 to 1.02."
+      "Description": "Cores and legs: the equipped core's and legs' values are added. The amount above the leg type's height lift threshold (TentativePlayerParam) raises the AC's physics body, capped at 2 m."
     },
     {
       "Field": "pad_end",

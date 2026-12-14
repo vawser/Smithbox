@@ -7,7 +7,7 @@
     {
       "Field": "facePartsId",
       "Name": "Face Parts ID",
-      "Description": "Hundreds digit value is musculature type:\n  0 = Standard, 1 = Muscular\nTens value is body hair type:\n  0 = Standard, 1 = Thick\nOnes digit is age type:\n  0 = Young, 1 = Mature, 2 = Aged, 3 = Slave Knight Gael\nExamples:\n  110 = muscular, thick body hair, and young\n  12 = thick body hair and aged\n  1 = mature"
+      "Description": "Selects the face parts set by combining a musculature type, a body hair type and an age type, packed as the hundreds, tens and ones digits of the value."
     },
     {
       "Field": "skinColor_R",

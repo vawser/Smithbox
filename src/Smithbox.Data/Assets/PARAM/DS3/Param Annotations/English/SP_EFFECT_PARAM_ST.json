@@ -332,7 +332,7 @@
     {
       "Field": "grabityRate",
       "Name": "Gravity %",
-      "Description": "Gravity multiplier while the effect is active. 1 on every retail effect but one (0). Not confirmed to do anything in Dark Souls III."
+      "Description": "Gravity multiplier while the effect is active. Not confirmed to do anything in Dark Souls III."
     },
     {
       "Field": "registPoizonChangeRate",
@@ -1267,12 +1267,12 @@
     {
       "Field": "recoverArtsPoint_Magic",
       "Name": "Weapon Art Restore: INT",
-      "Description": "Arts points restored for INT-type arts. Only one retail effect sets it (99). Not confirmed to do anything in Dark Souls III."
+      "Description": "Arts points restored for INT-type arts. Not confirmed to do anything in Dark Souls III."
     },
     {
       "Field": "recoverArtsPoint_Miracle",
       "Name": "Weapon Art Restore: FTH",
-      "Description": "Arts points restored for FTH-type arts. Only one retail effect sets it (99). Not confirmed to do anything in Dark Souls III."
+      "Description": "Arts points restored for FTH-type arts. Not confirmed to do anything in Dark Souls III."
     },
     {
       "Field": "wetConditionDepth",
@@ -1322,12 +1322,12 @@
     {
       "Field": "eyeAngleUpper_around",
       "Name": "Eye Angle Upper - Around",
-      "Description": "Left at 0 on every retail effect."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "eyeAngleUpper_bottom",
       "Name": "Eye Angle Upper - Bottom",
-      "Description": "Left at 0 on every retail effect."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "saReceiveDamageRate",
@@ -1542,7 +1542,7 @@
     {
       "Field": "addBehaviorJudgeId_add",
       "Name": "Add Behavior Judgment ID - Addition Value",
-      "Description": "Enemies only: added to the enemy's behaviour judge ID while Add Behavior Judge ID - Trigger's condition holds. 0: none. Retail: 1, 10-30 and 100-400."
+      "Description": "Enemies only: added to the enemy's behaviour judge ID while Add Behavior Judge ID - Trigger's condition holds. 0: none."
     },
     {
       "Field": "effectEndDeleteDecalGroupId",

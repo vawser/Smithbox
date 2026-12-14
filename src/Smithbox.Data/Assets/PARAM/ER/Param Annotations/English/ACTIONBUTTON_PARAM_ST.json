@@ -2,17 +2,17 @@
   "Param": "ACTIONBUTTON_PARAM_ST",
   "Type": "ACTIONBUTTON_PARAM_ST",
   "Name": "ACTIONBUTTON_PARAM_ST",
-  "Description": "Interaction prompts (\"Open\", \"Talk\", \"Pick up item\"): the region the player must stand in, the facing check, the text shown and the conditions that hide or grey it out. Registered by objects (ObjActParam), characters, items and other sources; when several prompts are available they are ordered by Category.",
+  "Description": "Interaction prompts (\"Open\", \"Talk\", \"Pick up item\"): the region the player must stand in, the facing check, the text shown and the conditions that hide or grey it out.\n\nRegistered by objects (ObjActParam), characters, items and other sources; when several prompts are available they are ordered by Category.",
   "Fields": [
     {
       "Field": "regionType",
       "Name": "Region Type",
-      "Description": "Shape of the region the player must be in. 0 Cylinder: Radius, Region Angle, Height and Bottom Height Offset. 1 Prism: a box in front of Dummy Poly 1 (Depth, Width, Height, Bottom Height Offset). 2 Capsule: within Radius of the line between Dummy Poly 1 and 2 (height and facing are not checked). Other values: never shown."
+      "Description": "Shape of the region the player must be in.\n\nWith Cylinder, the region uses Radius, Region Angle, Height and Bottom Height Offset. With Prism, it is a box in front of Dummy Poly 1 (Depth, Width, Height, Bottom Height Offset). With Capsule, it is within Radius of the line between Dummy Poly 1 and 2 (height and facing are not checked).\n\nOther values: never shown."
     },
     {
       "Field": "category",
       "Name": "Category (Priority)",
-      "Description": "Prompt group. Only the nearest prompt of each category is kept, and categories are ordered by a fixed priority, highest first: 0, 1, 14, 2, 3, 4, 5, 6 and 7, 12, 13, 8 to 10, 11; equal priority goes to the nearer one. 15 and above: never shown. Retail: 0 lost runes, 2 materials and items on the ground, 3 pick up item, 4 talk, 5 open / examine / levers, 7 summon signs, 8 bloodstains, 10 messages, 12 ride."
+      "Description": "Prompt group. Only the nearest prompt of each category is kept, and categories are ordered by a fixed priority, highest first: 0, 1, 14, 2, 3, 4, 5, 6 and 7, 12, 13, 8 to 10, 11; equal priority goes to the nearer one.\n\n15 and above: never shown."
     },
     {
       "Field": "padding1",
@@ -57,7 +57,7 @@
     {
       "Field": "baseHeightOffset",
       "Name": "Bottom Height Offset",
-      "Description": "Cylinder and prism: raises (positive) or lowers (negative) the bottom of the region relative to the dummy poly, in metres. Retail rows usually start the region slightly below the dummy poly (-0.25 to -1)."
+      "Description": "Cylinder and prism: raises (positive) or lowers (negative) the bottom of the region relative to the dummy poly, in metres."
     },
     {
       "Field": "angleCheckType",
@@ -77,12 +77,12 @@
     {
       "Field": "spotDummyPoly",
       "Name": "Action Spot Dummy Poly",
-      "Description": "Appears unused by the game (retail sets it on 26 rows, mostly lever and corpse prompts)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "textBoxType",
       "Name": "Textbox Type",
-      "Description": "Prompt box style. Only 0 (Action Button) exists and retail always uses 0; stored with the prompt, no effect found."
+      "Description": "Prompt box style. Only Action Button exists; stored with the prompt, no effect found."
     },
     {
       "Field": "padding3",
@@ -142,7 +142,7 @@
     {
       "Field": "execInvalidTime",
       "Name": "Cooldown After Use",
-      "Description": "After the prompt is used, it stays unavailable for this many seconds. Negative: it doesn't come back while its source keeps it registered (retail -1 on one-time actions). 0: available again at once."
+      "Description": "After the prompt is used, it stays unavailable for this many seconds. Negative: it doesn't come back while its source keeps it registered (for one-time actions). 0: available again at once."
     },
     {
       "Field": "padding6",

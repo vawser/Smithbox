@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 72 of 164 rows."
+      "Description": "When set, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,12 +22,12 @@
     {
       "Field": "ParamStr",
       "Name": "BGM State Name",
-      "Description": "Name of the sound state switched to when this boss's music is requested; must match one of the sound bank's state names. Retail: e.g. _CL_Bgm_RareMap_Volcano, _CL_Scenario_05_Power_R1, c4800."
+      "Description": "Name of the sound state switched to when this boss's music is requested; must match one of the sound bank's state names."
     },
     {
       "Field": "unknown_1",
       "Name": "Boss BGM Value",
-      "Description": "Value passed along when this boss's BGM state is requested. Its effect on the music is not established. Retail: 80-90 on a boss's main row, 24-70 on its other rows, 0 on the 10000000+ rows."
+      "Description": "Value passed along when this boss's BGM state is requested. Its effect on the music is not known."
     },
     {
       "Field": "pad0",

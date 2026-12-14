@@ -10,8 +10,8 @@
     <unknown_4b />
     <rarity />
     <isDispPlayerIcon IsBool="" />
-    <historyRecordType />
-    <historyPosType />
+    <historyRecordType Enum="USER_DISP_LOG_HISTORY_RECORD_TYPE" />
+    <historyPosType Enum="USER_DISP_LOG_HISTORY_POS_TYPE" />
     <unknown_5c />
     <unknown_5d />
     <seId_1 SoundAlias="" />

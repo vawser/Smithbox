@@ -177,7 +177,7 @@
     {
       "Field": "appearDirType",
       "Name": "Appearance Direction Type",
-      "Description": "Which orientation the projection starts from. 0: the spawn point (dummy poly, or the hit point for attack hits). 1: world axes at the spawn point. 2: for attack hits, the attacking character's facing at the hit point; for animation and SpEffect decals the same as 0."
+      "Description": "Which orientation the projection starts from. The spawn point is a dummy poly, or the hit point for attack hits. With Attacker Facing (Hit Decals), attack hits use the attacking character's facing at the hit point, and animation and SpEffect decals behave like Spawn Point."
     },
     {
       "Field": "emissiveValueBegin",

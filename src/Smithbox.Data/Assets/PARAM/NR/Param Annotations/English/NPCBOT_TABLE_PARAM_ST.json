@@ -22,7 +22,7 @@
     {
       "Field": "lotWeight",
       "Name": "Draw Weight",
-      "Description": "Weight in the draw among rows sharing this row ID: up to two different rows are drawn, each by weight among the rows not drawn yet. 0: never drawn. Retail: 100 (200 on one row)."
+      "Description": "Weight in the draw among rows sharing this row ID: up to two different rows are drawn, each by weight among the rows not drawn yet. 0: never drawn."
     },
     {
       "Field": "pad0",

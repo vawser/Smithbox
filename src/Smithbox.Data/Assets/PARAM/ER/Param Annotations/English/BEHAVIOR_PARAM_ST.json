@@ -2,12 +2,12 @@
   "Param": "BEHAVIOR_PARAM_ST",
   "Type": "BEHAVIOR_PARAM_ST",
   "Name": "BEHAVIOR_PARAM_ST",
-  "Description": "What an animation's behaviour event does: the attack, bullet or SpEffect it starts, its stamina, poise and other costs, and which buffs apply to it. Players use BehaviorParam_PC (with AtkParam_Pc), other characters BehaviorParam (with AtkParam_Npc). The row ID is looked up from the event's behaviour judge ID: base × 100,000,000 + variation × 1,000 + judge ID (base 1 for players and 2 for NPC rows; a judge ID of 1000 or more supplies its own base digit). Players take the variation from the weapon's Behavior Variation ID (110000 Unarmed for fist actions); if that row is missing, the variation rounded down to a multiple of 100 is tried, then variation 0.",
+  "Description": "What an animation's behaviour event does: the attack, bullet or SpEffect it starts, its stamina, poise and other costs, and which buffs apply to it. Players use BehaviorParam_PC (with AtkParam_Pc), other characters BehaviorParam (with AtkParam_Npc).\n\nThe row ID is looked up from the event's behaviour judge ID: base × 100,000,000 + variation × 1,000 + judge ID (base 1 for players and 2 for NPC rows; a judge ID of 1000 or more supplies its own base digit).\n\nPlayers take the variation from the weapon's Behavior Variation ID (110000 Unarmed for fist actions); if that row is missing, the variation rounded down to a multiple of 100 is tried, then variation 0.",
   "Fields": [
     {
       "Field": "variationId",
       "Name": "Behavior Variation ID",
-      "Description": "Bookkeeping copy of the variation part of the row ID (the weapon's or NPC's Behavior Variation ID). The game doesn't read it: only the row ID matters. Retail rows match their ID (ID = base × 100,000,000 + this × 1,000 + Behavior Judge ID)."
+      "Description": "Bookkeeping copy of the variation part of the row ID (the weapon's or NPC's Behavior Variation ID). The game doesn't read it: only the row ID matters."
     },
     {
       "Field": "behaviorJudgeId",
@@ -17,7 +17,7 @@
     {
       "Field": "ezStateBehaviorType_old",
       "Name": "Behavior Table Type (Old)",
-      "Description": "Appears unused by the game. Retail: 1 on every BehaviorParam_PC row and 2 on every BehaviorParam row (one row has 3), a leftover tag for the player and NPC tables."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "refType",
@@ -37,27 +37,27 @@
     {
       "Field": "consumeSA",
       "Name": "Poise Cost",
-      "Description": "Poise the character loses when the behaviour runs, taken from its current poise. 0: none. Retail: only some skeleton enemy attacks (20)."
+      "Description": "Poise the character loses when the behaviour runs, taken from its current poise. 0: none."
     },
     {
       "Field": "stamina",
       "Name": "Stamina Cost",
-      "Description": "Stamina spent when the behaviour runs. Multiplied by the character's SpEffect stamina-cost rates, by the weapon's Stamina Consumption Rate for weapon attacks, and by the low-stat penalty rate when the player doesn't meet the weapon's requirements; the result is rounded down. For a guard behaviour it is also added as a flat amount to the stamina lost when blocking. Retail: 0 on NPC rows; most player attacks 8–30."
+      "Description": "Stamina spent when the behaviour runs.\n\nMultiplied by the character's SpEffect stamina-cost rates, by the weapon's Stamina Consumption Rate for weapon attacks, and by the low-stat penalty rate when the player doesn't meet the weapon's requirements; the result is rounded down. For a guard behaviour it is also added as a flat amount to the stamina lost when blocking."
     },
     {
       "Field": "consumeDurability",
       "Name": "Durability Cost",
-      "Description": "Weapon durability spent when the behaviour runs. When this is not 0 and the player's weapon has no durability left, the behaviour doesn't run. Retail: 0 on every row."
+      "Description": "Weapon durability spent when the behaviour runs. When this is not 0 and the player's weapon has no durability left, the behaviour doesn't run."
     },
     {
       "Field": "category",
       "Name": "Category",
-      "Description": "Which buffs and SpEffect attack-rate changes apply to this behaviour's attacks and bullets (the same kind as Goods and Magic SpEffect Category). 1 Right-Hand Weapon and 2 Left-Hand Weapon take buffs limited to that hand; 12 Active Weapon takes right-hand buffs, and left-hand buffs while the left weapon is two-handed; 9 Kick takes kick buffs; 3 Sorcery and 4 Incantation take sorcery or incantation buffs; 0, 5–8 take only unrestricted buffs. Retail: 1/2/12 player weapon attacks, 6/7 NPC attacks."
+      "Description": "Which buffs and SpEffect attack-rate changes apply to this behaviour's attacks and bullets (the same kind as Goods and Magic SpEffect Category).\n\nRight-Hand Weapon and Left-Hand Weapon take buffs limited to that hand. Active Weapon takes right-hand buffs, and left-hand buffs while the left weapon is two-handed. Kick takes kick buffs. Sorcery and Incantation take sorcery or incantation buffs. None, Body and the NPC Attack categories take only unrestricted buffs."
     },
     {
       "Field": "heroPoint",
       "Name": "Hero Point Cost",
-      "Description": "A legacy cost (Humanity in earlier games): the behaviour doesn't run when the player has fewer hero points than this. Retail: 0 on every row; leave at 0."
+      "Description": "A legacy cost (Humanity in earlier games): the behaviour doesn't run when the player has fewer hero points than this. Leave at 0."
     },
     {
       "Field": "pad1",

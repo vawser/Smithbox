@@ -7,7 +7,7 @@
     {
       "Field": "hitBulletDecalOffset_HitIns",
       "Name": "Bullet Hit Decal - Surface Offset",
-      "Description": "Metres. Decals from bullet hits are placed this far from the hit point along the surface normal, so they don't clip into the surface. Retail: 0.05."
+      "Description": "Metres. Decals from bullet hits are placed this far from the hit point along the surface normal, so they don't clip into the surface."
     },
     {
       "Field": "reserved02",
@@ -17,7 +17,7 @@
     {
       "Field": "charaWetDecalFadeRange",
       "Name": "Character Wet Decal Fade Range",
-      "Description": "Metres. Fade width used when a character's wetness clears its decals (blood and similar); passed to the decal system by the character wetness update. Retail: 0.6."
+      "Description": "Metres. Fade width used when a character's wetness clears its decals (blood and similar)."
     },
     {
       "Field": "reserved04",

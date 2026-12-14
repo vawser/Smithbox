@@ -12,7 +12,7 @@
     {
       "Field": "AiThinkId",
       "Name": "AI Think ID",
-      "Description": "Left at 0 on every retail NPC."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "nameId",
@@ -42,7 +42,7 @@
     {
       "Field": "hitOffset",
       "Name": "Hit Offset",
-      "Description": "Left at 0 on every retail NPC."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "hp",
@@ -952,12 +952,12 @@
     {
       "Field": "Unk6",
       "Name": "Unused Flag 6",
-      "Description": "Not used by the game: no read of this bit was found. 0 on every retail NPC."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "Unk7",
       "Name": "Unused Flag 7",
-      "Description": "Not used by the game: no read of this bit was found. 0 on every retail NPC."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "defDark",

@@ -42,7 +42,7 @@
     {
       "Field": "stamina",
       "Name": "Stamina Cost",
-      "Description": "Stamina spent when the behaviour runs. Multiplied by the character's SpEffect stamina-cost rates, by the weapon's Stamina Consumption Rate for weapon attacks, and by the low-stat penalty rate when the player doesn't meet the weapon's requirements; the result is rounded down. For a guard behaviour it is also added as a flat amount to the stamina lost when blocking."
+      "Description": "Stamina spent when the behaviour runs. For a guard behaviour it is also added as a flat amount to the stamina lost when blocking.\n\nMultiplied by the character's SpEffect stamina-cost rates, by the weapon's Stamina Consumption Rate for weapon attacks, and by the low-stat penalty rate when the player doesn't meet the weapon's requirements; the result is rounded down."
     },
     {
       "Field": "consumeDurability",
@@ -52,7 +52,7 @@
     {
       "Field": "category",
       "Name": "Category",
-      "Description": "Which buffs and SpEffect attack-rate changes apply to this behaviour's attacks and bullets (the same kind as Goods and Magic SpEffect Category). 1 Right-Hand Weapon and 2 Left-Hand Weapon take buffs limited to that hand; 12 Active Weapon takes right-hand buffs, and left-hand buffs while the left weapon is two-handed; 9 Kick takes kick buffs; 3 Sorcery and 4 Incantation take sorcery or incantation buffs; 0, 5–8 take only unrestricted buffs."
+      "Description": "Which buffs and SpEffect attack-rate changes apply to this behaviour's attacks and bullets (the same kind as Goods and Magic SpEffect Category).\n\nRight-Hand Weapon and Left-Hand Weapon take buffs limited to that hand. Active Weapon takes right-hand buffs, and left-hand buffs while the left weapon is two-handed. Kick takes kick buffs. Sorcery and Incantation take sorcery or incantation buffs. None and categories 5 to 8 take only unrestricted buffs."
     },
     {
       "Field": "heroPoint",

@@ -2,42 +2,42 @@
   "Param": "CS_MOTION_BLUR_QUALITY_DETAIL",
   "Type": "CS_MOTION_BLUR_QUALITY_DETAIL",
   "Name": "CS_MOTION_BLUR_QUALITY_DETAIL",
-  "Description": "Motion blur settings for each level of the Motion Blur option. Loaded from the system params, not regulation.bin. The first 5 rows in file order are the levels Off, Low, Medium, High and Maximum; row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 2.",
+  "Description": "Motion blur settings for each level of the Motion Blur option. Loaded from the system params, not regulation.bin.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum; row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 2.",
   "Fields": [
     {
       "Field": "enabled",
       "Name": "Motion Blur Enabled",
-      "Description": "Turns motion blur on for this level. Retail: off only on the Off row."
+      "Description": "Turns motion blur on for this level."
     },
     {
       "Field": "ombEnabled",
       "Name": "Object Motion Blur Enabled",
-      "Description": "Lets moving objects blur, not only camera motion. Retail: off on Off and Low."
+      "Description": "Lets moving objects blur, not only camera motion."
     },
     {
       "Field": "forceScaleVelocityBuffer",
       "Name": "Lower-Resolution Velocity Buffer",
-      "Description": "On: the velocity buffer used for the blur is drawn at reduced resolution. Retail: on up to High, off on Maximum."
+      "Description": "When on, the velocity buffer used for the blur is drawn at reduced resolution."
     },
     {
       "Field": "cheapFilterMode",
       "Name": "Cheap Filter Mode",
-      "Description": "On: the blur filter is limited to its cheaper mode instead of the full reconstruction filter. Retail: on for Off and Low."
+      "Description": "When on, the blur filter is limited to its cheaper mode instead of the full reconstruction filter."
     },
     {
       "Field": "sampleCountBias",
       "Name": "Sample Count Offset",
-      "Description": "Added to the blur sample count; the result is clamped to 2–32 and rounded down to an even number. Retail: -2 Low and Medium, 0 High, 2 Maximum."
+      "Description": "Added to the blur sample count; the result is clamped to 2–32 and rounded down to an even number."
     },
     {
       "Field": "recurrenceCountBias",
       "Name": "Blur Pass Count Offset",
-      "Description": "Added to the number of recursive blur passes; the result is clamped to 1–4. Retail: -1 Low, 0 Medium and High, 1 Maximum."
+      "Description": "Added to the number of recursive blur passes; the result is clamped to 1–4."
     },
     {
       "Field": "blurMaxLengthScale",
       "Name": "Maximum Blur Length Scale",
-      "Description": "Multiplier on the maximum blur length. Retail: 0.5 Low, 0.75 Medium, 1 High and Maximum."
+      "Description": "Multiplier on the maximum blur length."
     }
   ]
 }

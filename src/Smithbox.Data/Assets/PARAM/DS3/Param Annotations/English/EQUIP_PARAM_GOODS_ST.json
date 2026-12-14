@@ -17,7 +17,7 @@
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "Item weight in kg. Retail: 0 on every item."
+      "Description": "Item weight in kg."
     },
     {
       "Field": "basicPrice",
@@ -342,7 +342,7 @@
     {
       "Field": "syncNumVaryId",
       "Name": "Count Sync Group",
-      "Description": "Goods with the same non-zero value change count together: using or gaining one changes the others too. Retail: 1 on the Estus Flasks, 2 on the Ashen Estus Flasks. 0: not synchronised."
+      "Description": "Goods with the same non-zero value change count together: using or gaining one changes the others too. 0: not synchronised."
     },
     {
       "Field": "refId_1",
@@ -467,7 +467,7 @@
     {
       "Field": "useLimitCategory2",
       "Name": "Disabled by State Info",
-      "Description": "The item can't be used while any active special effect on the character has this State Info. 0: no restriction. Retail: 222 on Estus Flasks, 224 on the Red Sign Soapstone and red eye orbs."
+      "Description": "The item can't be used while any active special effect on the character has this State Info. 0: no restriction."
     },
     {
       "Field": "pad2",

@@ -162,7 +162,7 @@
     {
       "Field": "item_01",
       "Name": "Item 1",
-      "Description": "Item given at the start (EquipParamGoods ID), with the count from Quick Item: Slot 1 Count, and placed in quick-item slot 1. Containers (Cracked Pot, Ritual Pot, Perfume Bottle) are only added to the inventory. Ignored when the ID is -1 or the count is 0. On a keepsake row, only the first item above 0 is given, and only when the row has no talisman."
+      "Description": "Item given at the start (EquipParamGoods ID), with the count from Item 1 Amount, and placed in quick-item slot 1.\n\nIgnored when the ID is -1 or the count is 0. Containers (Cracked Pot, Ritual Pot, Perfume Bottle) are only added to the inventory.\n\nOn a keepsake row, only the first item above 0 is given, and only when the row has no talisman."
     },
     {
       "Field": "item_02",
@@ -317,7 +317,7 @@
     {
       "Field": "baseHeroPoint",
       "Name": "Humanity",
-      "Description": "Unused in vanilla, but still functional"
+      "Description": "Starting Humanity. Not set by the game's own rows, but it still works."
     },
     {
       "Field": "baseDurability",
@@ -447,7 +447,7 @@
     {
       "Field": "npcPlayerSex",
       "Name": "NPC Gender",
-      "Description": "Body type: 1 = Body Type A, 0 = Body Type B. Decides which armor models and part masks apply."
+      "Description": "Selects the body type, which decides which armor models and part masks apply."
     },
     {
       "Field": "vowType",

@@ -52,7 +52,7 @@
     {
       "Field": "targetAILockDmyPoly",
       "Name": "Aim for AI Target Lock Dummy Poly ID",
-      "Description": "Read by the AI as a yes/no setting; by its name it makes the AI aim at the target's lock-on dummy poly. Default on; 302 retail rows (e.g. Elden Beast) turn it off."
+      "Description": "Makes the AI aim at the target's lock-on dummy poly (judging by its name). Default on."
     },
     {
       "Field": "pad8",
@@ -167,17 +167,17 @@
     {
       "Field": "BattleStartDist",
       "Name": "Battle - Start Distance",
-      "Description": "Distance (m) at which battle should start. Available to scripts (GetExcelParam) but no Elden Ring script reads it; no other reader found, although retail sets it on most rows."
+      "Description": "Distance (m) at which battle should start. Appears unused by the game."
     },
     {
       "Field": "callHelp_MyPeerId",
       "Name": "Call Help - My Peer ID",
-      "Description": "This NPC answers calls for help from NPCs whose Call Help - Call Peer ID matches this. 0 in every retail row."
+      "Description": "This NPC answers calls for help from NPCs whose Call Help - Call Peer ID matches this."
     },
     {
       "Field": "callHelp_CallPeerId",
       "Name": "Call Help - Call Peer ID",
-      "Description": "Group this NPC calls for help (matched against helpers' Call Help - My Peer ID). 0: never calls. 0 in every retail row."
+      "Description": "Group this NPC calls for help (matched against helpers' Call Help - My Peer ID). 0: never calls."
     },
     {
       "Field": "targetSys_DmgEffectRate",
@@ -222,17 +222,17 @@
     {
       "Field": "callHelp_ForgetTimeByArrival",
       "Name": "Call Help - Forget Time by Arrival",
-      "Description": "Duration (s) of the reply-help goal the common AI scripts start when the NPC answers a call. 0 in every retail row."
+      "Description": "Duration (s) of the reply-help goal the common AI scripts start when the NPC answers a call."
     },
     {
       "Field": "callHelp_MinWaitTime",
       "Name": "Call Help - Min Wait Time",
-      "Description": "Minimum wait before answering a call for help, in tenths of a second (101 = 10.1 s). 0 in every retail row."
+      "Description": "Minimum wait before answering a call for help, in tenths of a second (101 = 10.1 s)."
     },
     {
       "Field": "callHelp_MaxWaitTime",
       "Name": "Call Help - Max Wait Time",
-      "Description": "Maximum wait before answering a call for help, in tenths of a second (101 = 10.1 s). 0 in every retail row."
+      "Description": "Maximum wait before answering a call for help, in tenths of a second (101 = 10.1 s)."
     },
     {
       "Field": "goalAction_ToCaution",
@@ -257,7 +257,7 @@
     {
       "Field": "skipArrivalVisibleCheck",
       "Name": "Skip Arrival Visibility Check",
-      "Description": "Meant to accept arrival without line of sight. No reader found; 0 in every retail row."
+      "Description": "Meant to accept arrival without line of sight. Appears unused by the game."
     },
     {
       "Field": "thinkAttr_doAdmirer",
@@ -282,17 +282,17 @@
     {
       "Field": "enableNaviFlg_Hole",
       "Name": "Navigation - Hole",
-      "Description": "Meant to allow navmesh holes. No reader found in Elden Ring; 0 in every retail row."
+      "Description": "Meant to allow navmesh holes. Appears unused by the game."
     },
     {
       "Field": "enableNaviFlg_Door",
       "Name": "Navigation - Door",
-      "Description": "Meant to allow navmesh doors. No reader found in Elden Ring (only Ladder and Lava are read), though many retail rows set it."
+      "Description": "Meant to allow navmesh doors. Appears unused by the game (only Ladder and Lava are read)."
     },
     {
       "Field": "enableNaviFlg_InSideWall",
       "Name": "Navigation - Ignore Navmesh Wall",
-      "Description": "Meant to allow navmesh inside walls. No reader found in Elden Ring; 0 in every retail row."
+      "Description": "Meant to allow navmesh inside walls. Appears unused by the game."
     },
     {
       "Field": "enableNaviFlg_Lava",
@@ -327,7 +327,7 @@
     {
       "Field": "platoonReplyAddRandomTime",
       "Name": "Platoon - Reply Add Random Time",
-      "Description": "Meant as a random extra delay (s) for platoon reactions. No reader found, although most retail rows set it."
+      "Description": "Meant as a random extra delay (s) for platoon reactions. Appears unused by the game."
     },
     {
       "Field": "searchEye_angX",
@@ -392,7 +392,7 @@
     {
       "Field": "isBuddyAI",
       "Name": "Is Spirit Summon AI",
-      "Description": "Marks the AI as a Spirit Ash (buddy); the senses treat it differently. Retail sets it on Spirit Ash rows."
+      "Description": "Marks the AI as a Spirit Ash (buddy); the senses treat it differently."
     },
     {
       "Field": "goalAction_ToSearchLv1",
@@ -422,7 +422,7 @@
     {
       "Field": "changeStateAction_ToNormal",
       "Name": "Change State Action - To Normal",
-      "Description": "Action when the NPC returns to normal state, from the common AI scripts: 1 play animation 1810 toward its start position (stay if nearer than 10 m), 2 turn first, then the same. 0: none (every retail row)."
+      "Description": "Action when the NPC returns to normal state, from the common AI scripts. Animation Toward Start plays animation 1810 toward its start position (the NPC stays if nearer than 10 m); Turn, then Animation turns first, then does the same."
     },
     {
       "Field": "MemoryTargetForgetTime",
@@ -452,7 +452,7 @@
     {
       "Field": "backToHomeStuckAct",
       "Name": "Back to Home Stuck Act",
-      "Description": "1: when the NPC is beyond Retreat Home - Max Distance or stuck returning home, it fades out and warps to its start position. 0: it walks back."
+      "Description": "What the NPC does when it is beyond Retreat Home - Max Distance or stuck returning home."
     },
     {
       "Field": "pad3",

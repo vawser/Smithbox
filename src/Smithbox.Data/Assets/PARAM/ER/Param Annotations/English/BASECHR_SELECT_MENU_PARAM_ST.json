@@ -22,17 +22,17 @@
     {
       "Field": "chrInitParam",
       "Name": "Chara Init Param ID - Appearance",
-      "Description": "CharaInitParam row applied in full when the class is picked (appearance, and everything else the row sets). The character's body type is added: this ID for Body Type A, this ID + 1 for Body Type B. Retail: the \"Face - <class>\" rows (3100, 3102 ...). The first listed row is also applied when character creation opens."
+      "Description": "CharaInitParam row applied in full when the class is picked (appearance, and everything else the row sets).\n\nThe character's body type is added: this ID for Body Type A, this ID + 1 for Body Type B. The first listed row is also applied when character creation opens."
     },
     {
       "Field": "originChrInitParam",
       "Name": "Chara Init Param ID - Class",
-      "Description": "CharaInitParam row of the class itself, applied after the appearance row. ID % 100 is saved as the character's class (origin). Retail: the \"Class - <class>\" rows 3000-3011."
+      "Description": "CharaInitParam row of the class itself, applied after the appearance row. ID % 100 is saved as the character's class (origin)."
     },
     {
       "Field": "imageId",
       "Name": "Image ID",
-      "Description": "Picture shown for the class in the selection list. Retail: 1-17."
+      "Description": "Picture shown for the class in the selection list."
     },
     {
       "Field": "textId",

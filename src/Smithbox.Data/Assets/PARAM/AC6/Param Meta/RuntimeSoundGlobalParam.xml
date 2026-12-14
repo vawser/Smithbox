@@ -6,7 +6,7 @@
     <disableParam_Product />
     <disableParamReserve1 />
     <disableParamReserve2 />
-    <ParamType />
+    <ParamType Enum="RUNTIME_SOUND_GLOBAL_PARAM_TYPE" />
     <dmy Padding="" />
     <RTPC_ID />
     <RTPC_MinValue />

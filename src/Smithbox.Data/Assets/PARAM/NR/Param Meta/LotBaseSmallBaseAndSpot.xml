@@ -6,7 +6,7 @@
     <disableParamReserve1 Padding="" />
     <disableParamReserve2 Padding="" />
     <unknown_1 />
-    <defineCategory />
+    <defineCategory Enum="LOT_BASE_DEFINE_CATEGORY" />
     <defineIndex />
     <placeNum />
     <addPlaceNumMax />

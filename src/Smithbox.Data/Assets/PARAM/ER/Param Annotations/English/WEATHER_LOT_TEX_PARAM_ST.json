@@ -2,7 +2,7 @@
   "Param": "WEATHER_LOT_TEX_PARAM_ST",
   "Type": "WEATHER_LOT_TEX_PARAM_ST",
   "Name": "WEATHER_LOT_TEX_PARAM_ST",
-  "Description": "Weather lot per part of the overworld (m60; m61 uses WeatherLotTexParam_m61). The game reads the map info texture of the 1024 m tile the player is on (256 × 256 pixels, 4 m per pixel, north up): the blue channel of the pixel under the player is the row ID (0–255). No row for that value: no lot from this param.",
+  "Description": "Weather lot per part of the overworld (m60; m61 uses WeatherLotTexParam_m61).\n\nThe game reads the map info texture of the 1024 m tile the player is on (256 × 256 pixels, 4 m per pixel, north up): the blue channel of the pixel under the player is the row ID (0–255). No row for that value: no lot from this param.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -42,7 +42,7 @@
     {
       "Field": "weatherLogId",
       "Name": "Weather Lot ID",
-      "Description": "WeatherLotParam row used in this area. It applies only when no MSB weather-lot region contains the player and the player's map has no WeatherLotParam row of its own. IDs above 99,999,999 ending in 0 pick among rows ID to ID+9 as WeatherLotParam describes. -1 or a missing WeatherLotParam row: not used."
+      "Description": "WeatherLotParam row used in this area.\n\nIt applies only when no MSB weather-lot region contains the player and the player's map has no WeatherLotParam row of its own. IDs above 99,999,999 ending in 0 pick among rows ID to ID+9 as WeatherLotParam describes.\n\n-1 or a missing WeatherLotParam row: not used."
     },
     {
       "Field": "pad2",

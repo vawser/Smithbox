@@ -17,7 +17,7 @@
     {
       "Field": "CreateConditionType",
       "Name": "Create Condition Type",
-      "Description": "0: on a weather change matching the Transition Source/Destination Weather. 1: after Elapsed Time Weather has lasted Elapsed Time seconds."
+      "Description": "With Weather Transition, the asset is created on a weather change matching the Transition Source/Destination Weather. With Weather Elapsed Time, it is created after Elapsed Time Weather has lasted Elapsed Time seconds."
     },
     {
       "Field": "padding0",
@@ -57,7 +57,7 @@
     {
       "Field": "CreateProbability",
       "Name": "Create Chance",
-      "Description": "Chance to create when the condition is met, as a percentage minus one: 100 gives 99%, 1 or 0 never (retail aurora rows use 0)."
+      "Description": "Chance to create when the condition is met, as a percentage minus one: 100 gives 99%, 1 or 0 never."
     },
     {
       "Field": "LifeTime",
@@ -72,7 +72,7 @@
     {
       "Field": "EnableCreateTimeMin",
       "Name": "Create Window Start Hour",
-      "Description": "In-game hour (0.0-24.0) from which the asset can be created and kept. A start after the end wraps past midnight (retail aurora 21 to 3). Either value below 0: any time."
+      "Description": "In-game hour (0.0-24.0) from which the asset can be created and kept. A start after the end wraps past midnight (for example 21 to 3). Either value below 0: any time."
     },
     {
       "Field": "EnableCreateTimeMax",

@@ -7,12 +7,12 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail sets it on most rows, which work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game: rows with it set work normally."
     },
     {
       "Field": "disableParam_Debug",
       "Name": "Disable Param - Debug",
-      "Description": "Marks debug-only rows. Appears unused by the game (off on every retail row)."
+      "Description": "Marks debug-only rows. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -27,12 +27,12 @@
     {
       "Field": "PlayMapId",
       "Name": "Play Map ID",
-      "Description": "Map the cutscene plays in, as an 8-digit number (m60_49_53_00 → 60495300). 0: taken from the cutscene ID (sAA_BB → mAA_BB_00_00). In multiplayer, a player who doesn't have this map and every Require Map ID loaded, or whose current map is overworld (m50–m88) when this map isn't (or the reverse), can't play the cutscene; with 0 here, no one in multiplayer can."
+      "Description": "Map the cutscene plays in, as an 8-digit number (m60_49_53_00 → 60495300). 0: taken from the cutscene ID (sAA_BB → mAA_BB_00_00).\n\nIn multiplayer, a player who doesn't have this map and every Require Map ID loaded, or whose current map is overworld (m50–m88) when this map isn't (or the reverse), can't play the cutscene; with 0 here, no one in multiplayer can."
     },
     {
       "Field": "RequireMapId0",
       "Name": "Require Map ID 0",
-      "Description": "Extra map that must be loaded for a player in multiplayer to play the cutscene (see Play Map ID), as an 8-digit number. 0: none. 0 on every retail row."
+      "Description": "Extra map that must be loaded for a player in multiplayer to play the cutscene (see Play Map ID), as an 8-digit number. 0: none."
     },
     {
       "Field": "RequireMapId1",
@@ -57,7 +57,7 @@
     {
       "Field": "GparamCopyMapId",
       "Name": "GPARAM Copy Map ID",
-      "Description": "Map ID (8-digit, m20_01_00_00 → 20010000) passed with the cutscene's settings; 0: none. Its effect was not traced (Japanese notes: the cutscene's GPARAM is also added to this map when the map's drawing settings allow it). Retail: only cutscene 61440000, with 20010000."
+      "Description": "Map ID (8-digit, m20_01_00_00 → 20010000) passed with the cutscene's settings; 0: none. Its effect is not known; original notes suggest the cutscene's GPARAM is also added to this map when the map's drawing settings allow it."
     },
     {
       "Field": "reserved_2",
@@ -67,7 +67,7 @@
     {
       "Field": "ClientDisableViewTimeForProgress",
       "Name": "Guest Progress Bar Time",
-      "Description": "Seconds, passed with the cutscene's settings; probably how long the progress bar runs on the screen shown to a multiplayer player who can't play the cutscene (see Play Map ID). Retail 0–114 (30 on most rows)."
+      "Description": "Seconds, passed with the cutscene's settings; probably how long the progress bar runs on the screen shown to a multiplayer player who can't play the cutscene (see Play Map ID)."
     },
     {
       "Field": "reserved",
@@ -82,7 +82,7 @@
     {
       "Field": "HitParts_1",
       "Name": "Wait-for Collision [1]",
-      "Description": "As Wait-for Collision [0]. -1 on every retail row."
+      "Description": "As Wait-for Collision [0]."
     }
   ]
 }

@@ -1657,7 +1657,7 @@
     {
       "Field": "behaviorRefFlag_checkAliveFlagForBehavior",
       "Name": "Behavior Reference Flag - Check Alive",
-      "Description": "Changes how behaviour (HKS) scripts see this effect when they check for it by HKS Reference ID. ON: the check is true only while the effect exists and its behaviour alive flag is true. OFF: the check is true whenever the effect exists. If several effects share the reference ID, the check is false only when all are ON and all have the alive flag false."
+      "Description": "Changes how behaviour (HKS) scripts see this effect when they check for it by HKS Reference ID.\n\nWhen on, the check is true only while the effect exists and its behaviour alive flag is true. When off, the check is true whenever the effect exists. If several effects share the reference ID, the check is false only when all are on and all have the alive flag false."
     },
     {
       "Field": "recoveRremainNinsatsuNum",

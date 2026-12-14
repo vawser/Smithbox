@@ -2,7 +2,7 @@
   "Param": "LOCK_CAM_PARAM_ST",
   "Type": "LOCK_CAM_PARAM_ST",
   "Name": "LOCK_CAM_PARAM_ST",
-  "Description": "Player camera settings, one row at a time. Free camera: a forced camera, else the camera IDs set by event scripts, else the default (row 0). Locked on: a forced camera, else the locked target's NpcParam Lock Camera Param ID, else the default. While riding, the difference between rows 1000 (free) / 1001 (locked) and row 0 is added on top. Changes blend in smoothly. Also holds the lock-on range and the auto-aim limits used when not locked on.",
+  "Description": "Player camera settings, one row at a time. Also holds the lock-on range and the auto-aim limits used when not locked on.\n\nFree camera: a forced camera, else the camera IDs set by event scripts, else the default (row 0). Locked on: a forced camera, else the locked target's NpcParam Lock Camera Param ID, else the default.\n\nWhile riding, the difference between rows 1000 (free) / 1001 (locked) and row 0 is added on top. Changes blend in smoothly.",
   "Fields": [
     {
       "Field": "camDistTarget",
@@ -12,7 +12,7 @@
     {
       "Field": "rotRangeMinX",
       "Name": "Rotation Range - Min X",
-      "Description": "Camera pitch limit in degrees (retail −40 on most rows)."
+      "Description": "Camera pitch limit in degrees."
     },
     {
       "Field": "lockRotXShiftRatio",
@@ -27,7 +27,7 @@
     {
       "Field": "chrLockRangeMaxRadius",
       "Name": "Character Lock Range - Max Radius",
-      "Description": "Maximum lock-on distance, in metres. Taken from the default camera row (row 0 in retail), not from event or target overrides; changes blend in smoothly."
+      "Description": "Maximum lock-on distance, in metres. Taken from the default camera row (row 0), not from event or target overrides; changes blend in smoothly."
     },
     {
       "Field": "camFovY",
@@ -97,12 +97,12 @@
     {
       "Field": "lockTgtKeepTime",
       "Name": "Lock Target Keep Time",
-      "Description": "Seconds the lock-on is kept while its conditions are not met before it drops; 0 or less never keeps it. Taken from the locked target's NpcParam Lock Camera Param ID row when it has one, else row 0. Retail: 2 (10 on a few rows)."
+      "Description": "Seconds the lock-on is kept while its conditions are not met before it drops; 0 or less never keeps it. Taken from the locked target's NpcParam Lock Camera Param ID row when it has one, else row 0."
     },
     {
       "Field": "chrTransChaseRateForNormal",
       "Name": "Camera Follow Rate",
-      "Description": "How quickly the camera follows the character's movement. Negative: keep the camera's default rate (retail −1 on most rows, 0.2 or 0.5 on six)."
+      "Description": "How quickly the camera follows the character's movement. Negative: keep the camera's default rate."
     },
     {
       "Field": "pad",

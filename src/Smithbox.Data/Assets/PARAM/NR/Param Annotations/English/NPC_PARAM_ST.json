@@ -107,7 +107,7 @@
     {
       "Field": "unknown_0",
       "Name": "Proximity Check Radius Override",
-      "Description": "When 0 or more, replaces the radius (m) that event-script proximity checks use for this character: the character counts as near a checked point within this distance. −1: the check's own radius. Retail 45 and 30 on two night bosses' random-encounter rows."
+      "Description": "When 0 or more, replaces the radius (m) that event-script proximity checks use for this character: the character counts as near a checked point within this distance. −1: the check's own radius."
     },
     {
       "Field": "footIkErrorHeightLimit",
@@ -162,7 +162,7 @@
     {
       "Field": "rewardItemLot_1",
       "Name": "Reward Item Lot (Shifting Earth)",
-      "Description": "Reward item lot (with the Dormant Power roll) used instead of Reward Item Lot when the character is flagged as part of a Shifting Earth (Cataclysm) map. -1: always use Reward Item Lot. Retail: the \"(Cataclysm)\" lots of field bosses (56 rows)."
+      "Description": "Reward item lot (with the Dormant Power roll) used instead of Reward Item Lot when the character is flagged as part of a Shifting Earth (Cataclysm) map. -1: always use Reward Item Lot."
     },
     {
       "Field": "physGuardCutRate",
@@ -1437,42 +1437,42 @@
     {
       "Field": "affectedByNecromancy",
       "Name": "Affected By Necromancy",
-      "Description": "Set: when killed, the character can rise as a ghost for Revenant's Necromancy (chance from PlayerCommonParam Necromancy Chance). Clear: never rises. Retail: set on 1,994 of 3,016 rows."
+      "Description": "Set: when killed, the character can rise as a ghost for Revenant's Necromancy (chance from PlayerCommonParam Necromancy Chance). Clear: never rises."
     },
     {
       "Field": "isAnalyzeTarget",
       "Name": "Can Be Analysed",
-      "Description": "Set: the character can be picked as the target of a hero's Analysis (the analyse camera), when it is alive, hostile and within its Lock-On Distance plus about 15 m. Retail: clear on interactable objects, invaders and lightning balls."
+      "Description": "Set: the character can be picked as the target of a hero's Analysis (the analyse camera), when it is alive, hostile and within its Lock-On Distance plus about 15 m."
     },
     {
       "Field": "enableSpKillId",
       "Name": "Use Special Kill SpEffect",
-      "Description": "Set: when this character is killed, the killer's on-kill effects apply their special kill SpEffect (SpEffectParam applyIdOnKillSp) instead of their usual one (applyIdOnGetSoul); a special ID of -1 falls back to the usual one. Retail: set on 8 rows."
+      "Description": "Set: when this character is killed, the killer's on-kill effects apply their special kill SpEffect (SpEffectParam applyIdOnKillSp) instead of their usual one (applyIdOnGetSoul); a special ID of -1 falls back to the usual one."
     },
     {
       "Field": "unknown_20d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_20e",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_20f",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_20g",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_20h",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "wheelRotType",
@@ -1632,7 +1632,7 @@
     {
       "Field": "day2SpEffectID",
       "Name": "Day 2 Scaling SpEffect ID",
-      "Description": "SpEffect for the character's Day 2 scaling. Retail: the \"[Day 2 Scaling]\" effects 7400-7467 (7410 on 864 rows), 0 on blank rows."
+      "Description": "SpEffect for the character's Day 2 scaling."
     },
     {
       "Field": "poiseBonusRate_Magic",
@@ -1647,7 +1647,7 @@
     {
       "Field": "poiseBonusRate_Lightning",
       "Name": "Poise Bonus %: Lightning",
-      "Description": "Poise damage multiplier for hits that deal lightning damage to this character. The highest applicable bonus rate is used; see Poise Bonus %: Magic. Quirk: it is only taken when Poise Bonus %: Magic is higher than the rates already applied to the hit (always true for a hit with no other damage type while Magic is above 0). 1: no bonus."
+      "Description": "Poise damage multiplier for hits that deal lightning damage to this character. 1: no bonus.\n\nThe highest applicable bonus rate is used; see Poise Bonus %: Magic.\n\nQuirk: it is only taken when Poise Bonus %: Magic is higher than the rates already applied to the hit (always true for a hit with no other damage type while Magic is above 0)."
     },
     {
       "Field": "poiseBonusRate_Holy",
@@ -1722,32 +1722,32 @@
     {
       "Field": "poiseBonusRate_WeakPart",
       "Name": "Poise Bonus %: Weak Part",
-      "Description": "Poise damage multiplier for hits that land on the character's weak part (the hitbox that uses Damage % Weak Part); multiplies with the other poise bonus rates. 1: no change. Retail 1 on every row."
+      "Description": "Poise damage multiplier for hits that land on the character's weak part (the hitbox that uses Damage % Weak Part); multiplies with the other poise bonus rates. 1: no change."
     },
     {
       "Field": "poiseBonusMax",
       "Name": "Max Poise Bonus",
-      "Description": "Cap on the extra poise damage the poise bonus rates can add to one hit. -1: no cap. Retail: 4 on most rows, 15 on 7."
+      "Description": "Cap on the extra poise damage the poise bonus rates can add to one hit. -1: no cap."
     },
     {
       "Field": "unknown_21",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_22",
       "Name": "AI Body Radius Override",
-      "Description": "When above 0, replaces the character's collision radius (m) in the radius its AI uses for its own body. −1: use the collision radius. Retail 1.5 on Draconic Tree Sentinel rows, 0.1 on a few Remembrance rows."
+      "Description": "When above 0, replaces the character's collision radius (m) in the radius its AI uses for its own body. −1: use the collision radius."
     },
     {
       "Field": "chaosMatchingCorrectParamId",
       "Name": "Chaos Matching: Correction ID",
-      "Description": "ChaosMatchingCorrectParam row with the character's Deep of Night scaling. Retail: 7700-7740 (\"Small Threat\" and similar threat tiers) on most enemies."
+      "Description": "ChaosMatchingCorrectParam row with the character's Deep of Night scaling."
     },
     {
       "Field": "chaosMatchingSpEffectSetParamId",
       "Name": "Chaos Matching: SpEffect Set ID",
-      "Description": "SpEffectSetParam row for the character when it is mutated in Deep of Night. Retail: 113000-113130 (\"Set: Deep Night Mutation - VFX + Scaling\"), -1 on 424 rows."
+      "Description": "SpEffectSetParam row for the character when it is mutated in Deep of Night."
     },
     {
       "Field": "chaosMatchingRewardLotId",
@@ -1762,12 +1762,12 @@
     {
       "Field": "chaosMatchingItemLotId_map",
       "Name": "Chaos Matching Item Lot ID - Map",
-      "Description": "Item lot used instead of Chaos Matching Item Lot ID when the character drops from a map item lot (Item Lot ID - Enemy below 0 and Item Lot ID - Map set) and its chaos-matching drop is active. −1: the normal item lot. Retail −1 on every row."
+      "Description": "Item lot used instead of Chaos Matching Item Lot ID when the character drops from a map item lot (Item Lot ID - Enemy below 0 and Item Lot ID - Map set) and its chaos-matching drop is active. −1: the normal item lot."
     },
     {
       "Field": "analyseDistCorrection",
       "Name": "Analysis Distance Correction",
-      "Description": "Metres subtracted from the distance to this character before Scholar's analysis distance graph is applied (never below 0), so larger characters count as closer. Retail: 0 on most rows; 0.1-17.5 on larger enemies."
+      "Description": "Metres subtracted from the distance to this character before Scholar's analysis distance graph is applied (never below 0), so larger characters count as closer."
     },
     {
       "Field": "endPadding",

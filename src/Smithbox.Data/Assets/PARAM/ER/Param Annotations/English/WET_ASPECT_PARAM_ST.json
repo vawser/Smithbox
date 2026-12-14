@@ -57,7 +57,7 @@
     {
       "Field": "shininessRate",
       "Name": "Shininess Override Rate",
-      "Description": "How strongly the wet shininess replaces the surface's own (0–1). 0: unchanged. Retail wet rows use 0.7."
+      "Description": "How strongly the wet shininess replaces the surface's own (0–1). 0: unchanged."
     },
     {
       "Field": "shininess",

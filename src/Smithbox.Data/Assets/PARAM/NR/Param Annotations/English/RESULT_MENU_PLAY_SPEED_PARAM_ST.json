@@ -7,7 +7,7 @@
     {
       "Field": "isDefault",
       "Name": "Is Default Speed",
-      "Description": "Set: this speed is selected when the replay speed menu opens. The first row with it set wins; with none, the speed starts at 1x. Retail: set on the 1x row."
+      "Description": "When on, this speed is selected when the replay speed menu opens. The first row with it on wins; with none, the speed starts at 1x."
     },
     {
       "Field": "pad0",
@@ -17,12 +17,12 @@
     {
       "Field": "playbackSpeed",
       "Name": "Playback Speed",
-      "Description": "Playback speed of this option on the expedition result screen; the default option's value is the starting speed. Retail: 2.5, 5, 10 (the default option), 15, 20."
+      "Description": "Playback speed of this option on the expedition result screen; the default option's value is the starting speed."
     },
     {
       "Field": "optionTextId",
       "Name": "Option Text ID",
-      "Description": "By its name, the text of this option (Menu Text) in the playback speed selector. Retail: 146510-146514."
+      "Description": "By its name, the text of this option (Menu Text) in the playback speed selector."
     }
   ]
 }

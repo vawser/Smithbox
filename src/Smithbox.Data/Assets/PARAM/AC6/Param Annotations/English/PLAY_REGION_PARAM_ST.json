@@ -47,22 +47,22 @@
     {
       "Field": "multiPlayStartLimitEventFlagId_targetFlagState",
       "Name": "Target Flag State - Multiplayer Start Limit",
-      "Description": "Flag state (on/off) of Multiplayer Start Limit that blocks multiplayer."
+      "Description": "When on, multiplayer is blocked while the Multiplayer Start Limit event flag is on. When off, it is blocked while the flag is off."
     },
     {
       "Field": "breakInLimitEventFlagId_targetFlagState",
       "Name": "Target Flag State - Invasion Limit",
-      "Description": "Flag state (ON/OFF) of the Invasion Limit event flag that applies the limit."
+      "Description": "When on, the invasion limit applies while the Invasion Limit event flag is on. When off, it applies while the flag is off."
     },
     {
       "Field": "whiteSignLimitEventFlagId_targetFlagState",
       "Name": "Target Flag State - White Sign Limit",
-      "Description": "Flag state (ON/OFF) of the White Sign Limit event flag that applies the limit."
+      "Description": "When on, the white sign limit applies while the White Sign Limit event flag is on. When off, it applies while the flag is off."
     },
     {
       "Field": "redSignLimitEventFlagId_targetFlagState",
       "Name": "Target Flag State - Red Sign Limit",
-      "Description": "Flag state (ON/OFF) of the Red Sign Limit event flag that applies the limit."
+      "Description": "When on, the red sign limit applies while the Red Sign Limit event flag is on. When off, it applies while the flag is off."
     },
     {
       "Field": "pad",

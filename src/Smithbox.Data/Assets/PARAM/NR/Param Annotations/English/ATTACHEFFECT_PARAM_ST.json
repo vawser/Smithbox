@@ -2,7 +2,7 @@
   "Param": "ATTACHEFFECT_PARAM_ST",
   "Type": "ATTACHEFFECT_PARAM_ST",
   "Name": "ATTACHEFFECT_PARAM_ST",
-  "Description": "Relic and weapon effects. Each row applies SpEffects while the relic or weapon is equipped and sets the effect's text, value display and sort order, which heroes it applies to, and the exclusivity and compatibility IDs that stop the same kind of effect being applied twice or rolled twice on one item.",
+  "Description": "Relic and weapon effects.\n\nEach row applies SpEffects while the relic or weapon is equipped and sets the effect's text, value display and sort order, which heroes it applies to, and the exclusivity and compatibility IDs that stop the same kind of effect being applied twice or rolled twice on one item.",
   "Fields": [
     {
       "Field": "onHitSpEffect",
@@ -12,12 +12,12 @@
     {
       "Field": "onHitSpEffect2",
       "Name": "On-Hit SpEffect ID: 2",
-      "Description": "Second on-hit SpEffect, added to the same list as On-Hit SpEffect ID. -1: none. Retail: -1 on every row."
+      "Description": "Second on-hit SpEffect, added to the same list as On-Hit SpEffect ID. -1: none."
     },
     {
       "Field": "onHitSpEffect3",
       "Name": "On-Hit SpEffect ID: 3",
-      "Description": "Third on-hit SpEffect, added to the same list as On-Hit SpEffect ID. -1: none. Retail: -1 on every row."
+      "Description": "Third on-hit SpEffect, added to the same list as On-Hit SpEffect ID. -1: none."
     },
     {
       "Field": "passiveSpEffectId_1",
@@ -47,7 +47,7 @@
     {
       "Field": "isPersistentEffect",
       "Name": "Is Persistent Effect",
-      "Description": "Stored with each passive SpEffect in the item's effect list. Clear: the status menu shows an extra active/inactive marker for the effect (its source must be in use). Retail: clear on 117 rows (weapon effects such as Magma upon Charge Attacks)."
+      "Description": "Stored with each passive SpEffect in the item's effect list. Clear: the status menu shows an extra active/inactive marker for the effect (its source must be in use)."
     },
     {
       "Field": "isNumericEffect",
@@ -57,7 +57,7 @@
     {
       "Field": "isStrongestEffect",
       "Name": "Is Highest Potency",
-      "Description": "Passed to the menu entry of the effect as a highlight flag. Retail: set on the highest potency of a weapon effect series (Potency 3, 84 rows)."
+      "Description": "Passed to the menu entry of the effect as a highlight flag."
     },
     {
       "Field": "unknown_8a4",
@@ -67,22 +67,22 @@
     {
       "Field": "isDebuff",
       "Name": "Is Debuff",
-      "Description": "No reader found (its accessor has no callers). Retail: set on 78 rows, the penalty effects (Impaired Damage Negation talismans, weapon effects that hurt the holder)."
+      "Description": "Marks penalty effects (Impaired Damage Negation talismans, weapon effects that hurt the holder), but appears unused by the game."
     },
     {
       "Field": "isLowerValueStronger",
       "Name": "Lower Value Is Stronger",
-      "Description": "When two effects with the same Override Base Effect ID are compared, the one with the lower Displayed Value counts as stronger (for reductions shown as negative values). 0: higher is stronger. Retail: set on Reduced Spell FP Cost, Less Likely to Be Targeted and Golden Retaliation (7 rows)."
+      "Description": "When on, of two effects with the same Override Base Effect ID, the one with the lower Displayed Value counts as stronger (for reductions shown as negative values). When off, the higher value is stronger."
     },
     {
       "Field": "ignoreDisplayedModifierValue",
       "Name": "Ignore Displayed Value",
-      "Description": "If set, the Displayed Value is treated as 0 (shown value and strength comparison). Retail: 0 on every row."
+      "Description": "If set, the Displayed Value is treated as 0 (shown value and strength comparison)."
     },
     {
       "Field": "displayPercentageSymbol",
       "Name": "Value Display Format",
-      "Description": "How the Displayed Value is written: 0 = signed number, 1 = signed with the first unit text (%), 2 = unsigned with that text, 3 = signed with the second unit text, 4 = unsigned with it, 5 = plain unsigned number. Retail 0 or 1 (1 on 314 rows, talismans and weapon effects)."
+      "Description": "How the Displayed Value is written. The first unit text is %."
     },
     {
       "Field": "allowWylder",
@@ -167,12 +167,12 @@
     {
       "Field": "attachFilterParamId",
       "Name": "Filter Entry ID",
-      "Description": "AttachEffectFilterParam row of the effect: the relic filter screen shows relics with an effect (or curse) whose entry matches the chosen filter. Retail: every value but one is an existing row."
+      "Description": "AttachEffectFilterParam row of the effect: the relic filter screen shows relics with an effect (or curse) whose entry matches the chosen filter."
     },
     {
       "Field": "exclusivityId",
       "Name": "Non-Stacking Group ID",
-      "Description": "Among the hero's equipped relics, only the first effect with a given value is applied; later effects with the same value are ignored. -1: always applied. Retail: 1000-1091 on the per-hero attribute relics, 100-900 on starting-armament, max HP/FP/stamina and similar groups."
+      "Description": "Among the hero's equipped relics, only the first effect with a given value is applied; later effects with the same value are ignored. -1: always applied."
     },
     {
       "Field": "permanentSpEffectId",

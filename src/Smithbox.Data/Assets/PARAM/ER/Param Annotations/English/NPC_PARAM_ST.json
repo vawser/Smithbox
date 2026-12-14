@@ -2,7 +2,7 @@
   "Param": "NPC_PARAM_ST",
   "Type": "NPC_PARAM_ST",
   "Name": "NPC_PARAM_ST",
-  "Description": "Core data of a character: HP, FP, stamina, runes and drops, defences, damage rates, resistances, poise, resident SpEffects, collision, lock-on, sounds and model settings. Enemies and NPCs (and NPC players) read their row when they spawn; the row ID comes from the map or the summon data. Area scaling is mostly done by the resident SpEffects.",
+  "Description": "Core data of a character: HP, FP, stamina, runes and drops, defences, damage rates, resistances, poise, resident SpEffects, collision, lock-on, sounds and model settings.\n\nEnemies and NPCs (and NPC players) read their row when they spawn; the row ID comes from the map or the summon data. Area scaling is mostly done by the resident SpEffects.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -62,12 +62,12 @@
     {
       "Field": "hp",
       "Name": "Base HP",
-      "Description": "Maximum HP when the character spawns. SpEffects (retail area scaling) multiply it."
+      "Description": "Maximum HP when the character spawns. SpEffects (area scaling) multiply it."
     },
     {
       "Field": "mp",
       "Name": "Base FP",
-      "Description": "Maximum FP when the character spawns; current FP is clamped to it. Retail sets it only for a few NPCs."
+      "Description": "Maximum FP when the character spawns; current FP is clamped to it."
     },
     {
       "Field": "getSoul",
@@ -92,22 +92,22 @@
     {
       "Field": "chrHitGroupAndNavimesh",
       "Name": "Character Hit Group",
-      "Description": "Collision group against other characters. Group 5 (retail: large bosses and carts) also switches one physics value from 0.3 to 1.5 when the character is created."
+      "Description": "Collision group against other characters. Group 5 also switches one physics value from 0.3 to 1.5 when the character is created."
     },
     {
       "Field": "faceIconId",
       "Name": "Face Icon ID",
-      "Description": "Face picture shown for this NPC in the multiplayer menus. 0: none, the model is shown instead. Retail uses 1–3 for a few summonable NPCs."
+      "Description": "Face picture shown for this NPC in the multiplayer menus. 0: none, the model is shown instead."
     },
     {
       "Field": "deactivateDist",
       "Name": "Deactivation Distance",
-      "Description": "Distance (metres) at which the character is deactivated. -1: default. Retail uses 110 for eagles."
+      "Description": "Distance (metres) at which the character is deactivated. -1: default."
     },
     {
       "Field": "chrActivateConditionParamId",
       "Name": "Chr Activate Condition Param ID",
-      "Description": "ChrActivateConditionParam row that decides when the character appears. 0: always. A value from the map placement overrides it. Retail never sets it."
+      "Description": "ChrActivateConditionParam row that decides when the character appears. 0: always. A value from the map placement overrides it. Not used by the base game's data."
     },
     {
       "Field": "footIkErrorHeightLimit",
@@ -117,12 +117,12 @@
     {
       "Field": "humanityLotId",
       "Name": "Humanity Lot ID",
-      "Description": "Appears unused by the game. Retail leaves it at -1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "spEffectID0",
       "Name": "SpEffect ID [0]",
-      "Description": "Resident SpEffect slot 0, applied while the character lives. Retail puts the area-scaling SpEffect here. 0 or -1: none."
+      "Description": "Resident SpEffect slot 0, applied while the character lives. The area-scaling SpEffect normally goes here. 0 or -1: none."
     },
     {
       "Field": "spEffectID1",
@@ -162,7 +162,7 @@
     {
       "Field": "GameClearSpEffectID",
       "Name": "New Game+ SpEffect ID",
-      "Description": "Resident SpEffect held in a separate one-slot set that the game adds to characters other than the player. Retail uses the New Game+ scaling SpEffects. 0 or -1: none."
+      "Description": "Resident SpEffect held in a separate one-slot set that the game adds to characters other than the player. Used for the New Game+ scaling SpEffects. 0 or -1: none."
     },
     {
       "Field": "physGuardCutRate",
@@ -187,7 +187,7 @@
     {
       "Field": "animIdOffset",
       "Name": "Anim ID Offset [1]",
-      "Description": "Animation ID offset for animation layer 1, set when the character's controller is created. Retail always uses 0."
+      "Description": "Animation ID offset for animation layer 1, set when the character's controller is created."
     },
     {
       "Field": "lockGazePoint0",
@@ -227,67 +227,67 @@
     {
       "Field": "dbgBehaviorR1",
       "Name": "Debug Action - R1",
-      "Description": "Appears unused by the game (debug control). Retail fills it with 3000."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorL1",
       "Name": "Debug Action - L1",
-      "Description": "Appears unused by the game (debug control). Retail fills it with 3001."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorR2",
       "Name": "Debug Action - R2",
-      "Description": "Appears unused by the game (debug control). Retail fills it with 3002."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorL2",
       "Name": "Debug Action - L2",
-      "Description": "Appears unused by the game (debug control). Retail fills it with 3003."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorRL",
       "Name": "Debug Action - Square",
-      "Description": "Appears unused by the game (debug control). Retail fills it with 3004."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorRR",
       "Name": "Debug Action - Circle",
-      "Description": "Appears unused by the game (debug control). Retail fills it with 3005."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorRD",
       "Name": "Debug Action - Cross",
-      "Description": "Appears unused by the game (debug control). Retail fills it with 3006."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorRU",
       "Name": "Debug Action - Triangle",
-      "Description": "Appears unused by the game (debug control). Retail fills it with 3007."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorLL",
       "Name": "Debug Action - Left D-Pad",
-      "Description": "Appears unused by the game (debug control). Retail fills most rows."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorLR",
       "Name": "Debug Action - Right D-Pad",
-      "Description": "Appears unused by the game (debug control). Retail fills most rows."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorLD",
       "Name": "Debug Action - Down D-Pad",
-      "Description": "Appears unused by the game (debug control). Retail fills most rows."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "dbgBehaviorLU",
       "Name": "Debug Action - Up D-Pad",
-      "Description": "Appears unused by the game (debug control). Retail fills most rows."
+      "Description": "Appears unused by the game (debug control)."
     },
     {
       "Field": "animIdOffset2",
       "Name": "Anim ID Offset [2]",
-      "Description": "Animation ID offset for animation layer 2, set when the character's controller is created. Retail always uses 0."
+      "Description": "Animation ID offset for animation layer 2, set when the character's controller is created."
     },
     {
       "Field": "partsDamageRate1",
@@ -332,17 +332,17 @@
     {
       "Field": "weakPartsDamageRate",
       "Name": "Damage % Weak Part",
-      "Description": "Damage multiplier for hits on the weak-point part (part 9, e.g. heads). Retail default 1.5."
+      "Description": "Damage multiplier for hits on the weak-point part (part 9, e.g. heads). The usual value is 1.5."
     },
     {
       "Field": "superArmorRecoverCorrection",
       "Name": "Poise Recovery Delay Modifier",
-      "Description": "Sets how long poise waits after a hit before it starts to recover: (1 + value) × 5 seconds. -1: recovers at once; retail commonly -0.5385 (about 2.3 s) or 0.5385 (about 7.7 s)."
+      "Description": "Sets how long poise waits after a hit before it starts to recover: (1 + value) × 5 seconds. -1: recovers at once."
     },
     {
       "Field": "superArmorBrakeKnockbackDist",
       "Name": "Poise Break Knockback Distance",
-      "Description": "Knockback distance used when this character's poise breaks. 0 or less: the default distance. Retail always uses 0."
+      "Description": "Knockback distance used when this character's poise breaks. 0 or less: the default distance."
     },
     {
       "Field": "stamina",
@@ -357,62 +357,62 @@
     {
       "Field": "def_phys",
       "Name": "Defence - Physical",
-      "Description": "Physical defence. Each physical type uses it × (100 + that type's modifier)/100, then the SpEffect defence rates and bonuses apply. Retail always uses 100."
+      "Description": "Physical defence. Each physical type uses it × (100 + that type's modifier)/100, then the SpEffect defence rates and bonuses apply. 100 is the normal value."
     },
     {
       "Field": "def_slash",
       "Name": "Defence Modifier % - Slash",
-      "Description": "Percentage added to physical defence against slash attacks (negative lowers it). Retail always uses 0."
+      "Description": "Percentage added to physical defence against slash attacks (negative lowers it)."
     },
     {
       "Field": "def_blow",
       "Name": "Defence Modifier % - Strike",
-      "Description": "Percentage added to physical defence against strike attacks (negative lowers it). Retail always uses 0."
+      "Description": "Percentage added to physical defence against strike attacks (negative lowers it)."
     },
     {
       "Field": "def_thrust",
       "Name": "Defence Modifier % - Thrust",
-      "Description": "Percentage added to physical defence against thrust attacks (negative lowers it). Retail always uses 0."
+      "Description": "Percentage added to physical defence against thrust attacks (negative lowers it)."
     },
     {
       "Field": "def_mag",
       "Name": "Defence - Magic",
-      "Description": "Magic defence, × the SpEffect defence rate plus bonuses. Retail always uses 100."
+      "Description": "Magic defence, × the SpEffect defence rate plus bonuses. 100 is the normal value."
     },
     {
       "Field": "def_fire",
       "Name": "Defence - Fire",
-      "Description": "Fire defence, × the SpEffect defence rate plus bonuses. Retail always uses 100."
+      "Description": "Fire defence, × the SpEffect defence rate plus bonuses. 100 is the normal value."
     },
     {
       "Field": "def_thunder",
       "Name": "Defence - Lightning",
-      "Description": "Lightning defence, × the SpEffect defence rate plus bonuses. Retail always uses 100."
+      "Description": "Lightning defence, × the SpEffect defence rate plus bonuses. 100 is the normal value."
     },
     {
       "Field": "defFlickPower",
       "Name": "Weapon Repel Power",
-      "Description": "Repel power: compared with the attacker's repel values to decide whether attacks bounce off this character. Retail sets it for stone or armoured enemies."
+      "Description": "Repel power: compared with the attacker's repel values to decide whether attacks bounce off this character."
     },
     {
       "Field": "resist_poison",
       "Name": "Resist - Poison",
-      "Description": "Poison resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 in retail means effectively immune."
+      "Description": "Poison resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 means effectively immune."
     },
     {
       "Field": "resist_desease",
       "Name": "Resist - Scarlet Rot",
-      "Description": "Scarlet Rot resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 in retail means effectively immune."
+      "Description": "Scarlet Rot resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 means effectively immune."
     },
     {
       "Field": "resist_blood",
       "Name": "Resist - Blood Loss",
-      "Description": "Blood Loss resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 in retail means effectively immune."
+      "Description": "Blood Loss resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 means effectively immune."
     },
     {
       "Field": "resist_curse",
       "Name": "Resist - Death Blight",
-      "Description": "Death Blight resistance: the buildup needed for a proc, × the SpEffect resist rate. Retail uses 999 for nearly every row."
+      "Description": "Death Blight resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 means effectively immune."
     },
     {
       "Field": "ghostModelId",
@@ -422,12 +422,12 @@
     {
       "Field": "normalChangeResouceId",
       "Name": "Override Resource Chr ID",
-      "Description": "Replacement resource character ID, set when the character spawns. -1: none. Retail never sets it."
+      "Description": "Replacement resource character ID, set when the character spawns. -1: none. Not used by the base game's data."
     },
     {
       "Field": "guardAngle",
       "Name": "Guard Angle",
-      "Description": "Guard angle of the character (degrees), read through the character's guard getter. Retail sets 30–60 for shield users."
+      "Description": "Guard angle of the character (degrees)."
     },
     {
       "Field": "slashGuardCutRate",
@@ -452,7 +452,7 @@
     {
       "Field": "normalChangeTexChrId",
       "Name": "Override Texture Chr ID",
-      "Description": "Replacement texture character ID, set when the character spawns. -1: none. Retail uses it for model variants that share textures."
+      "Description": "Replacement texture character ID, set when the character spawns. -1: none. Used for model variants that share textures."
     },
     {
       "Field": "dropType",
@@ -462,12 +462,12 @@
     {
       "Field": "knockbackRate",
       "Name": "Received Knockback %",
-      "Description": "Knockback rate (percent) read by the character's knockback handling as value/100. Retail uses 50 or 100 on a few rows; 0 elsewhere."
+      "Description": "Knockback rate (percent), used as value/100."
     },
     {
       "Field": "knockbackParamId",
       "Name": "Knockback Param ID",
-      "Description": "KnockBackParam row used for this character's knockback. Retail always uses 0."
+      "Description": "KnockBackParam row used for this character's knockback."
     },
     {
       "Field": "fallDamageDump",
@@ -482,12 +482,12 @@
     {
       "Field": "resist_sleep",
       "Name": "Resist - Sleep",
-      "Description": "Sleep resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 in retail means effectively immune."
+      "Description": "Sleep resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 means effectively immune."
     },
     {
       "Field": "resist_madness",
       "Name": "Resist - Madness",
-      "Description": "Madness resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 in retail means effectively immune."
+      "Description": "Madness resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 means effectively immune."
     },
     {
       "Field": "sleepGuardResist",
@@ -507,7 +507,7 @@
     {
       "Field": "mpRecoverBaseVel",
       "Name": "FP Recovery",
-      "Description": "Appears unused by the game. Retail sets 10 for most rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flickDamageCutRate",
@@ -522,12 +522,12 @@
     {
       "Field": "drawType",
       "Name": "Draw Type",
-      "Description": "Drawing type, read when the character's model is set up. Retail always uses 0."
+      "Description": "Drawing type, read when the character's model is set up."
     },
     {
       "Field": "npcType",
       "Name": "NPC Type",
-      "Description": "Character type used when the map placement leaves the default enemy type: 0 keeps the enemy type; 1 and 2 select two other character types (retail uses 1 for some bosses and NPCs, such as Rennala and Blaidd)."
+      "Description": "Character type used when the map placement leaves the default enemy type. With Enemy (Default), the enemy type is kept; Character Type 7 and Character Type 9 select two other character types (used for some bosses and NPCs)."
     },
     {
       "Field": "teamType",
@@ -557,12 +557,12 @@
     {
       "Field": "partsDamageType",
       "Name": "Parts Damage - Attack Type",
-      "Description": "Which attacks use the part damage rates: 0 only attacks that allow part damage (e.g. arrows for headshots), 1 all attacks. Without either, the part damage rate is ignored."
+      "Description": "Which attacks use the part damage rates. Part Hits Only covers attacks that allow part damage (e.g. arrows for headshots). With any other value, the part damage rate is ignored."
     },
     {
       "Field": "vowType",
       "Name": "Vow Type",
-      "Description": "Covenant type of the character, mapped to the covenant used by the game. Retail sets 1 only for merchants."
+      "Description": "Covenant type of the character, mapped to the covenant used by the game."
     },
     {
       "Field": "guardLevel",
@@ -597,12 +597,12 @@
     {
       "Field": "parryAttack",
       "Name": "Parry Attack Power",
-      "Description": "Parry power used when this character parries. Retail always uses 0."
+      "Description": "Parry power used when this character parries."
     },
     {
       "Field": "parryDefence",
       "Name": "Parry Defence Power",
-      "Description": "Parry resistance used when this character is parried. Retail always uses 0."
+      "Description": "Parry resistance used when this character is parried."
     },
     {
       "Field": "sfxSize",
@@ -617,7 +617,7 @@
     {
       "Field": "hitStopType",
       "Name": "Hit Stop Type",
-      "Description": "Hit-stop handling when this character is hit: 0, 1 or 2 pick different hit-stop setups. Retail uses 2 for large bosses."
+      "Description": "Hit-stop handling when this character is hit."
     },
     {
       "Field": "ladderEndChkOffsetTop",
@@ -637,7 +637,7 @@
     {
       "Field": "disableClothRigidHit",
       "Name": "Disable Cloth Rigid Hit",
-      "Description": "Appears unused by the game. Retail sets it on about 300 rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "useUndulationAddAnimFB",
@@ -652,7 +652,7 @@
     {
       "Field": "isGhost",
       "Name": "Is Ghost",
-      "Description": "Marks the character as a ghost. Retail never sets it."
+      "Description": "Marks the character as a ghost. Not used by the base game's data."
     },
     {
       "Field": "isNoDamageMotion",
@@ -762,12 +762,12 @@
     {
       "Field": "isMoveAnimWait",
       "Name": "Play Movement Anim until Over",
-      "Description": "Appears unused by the game. Retail never sets it."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isCrowd",
       "Name": "Reduce Processing Load during Crowds",
-      "Description": "Passed to the physics as a crowd character (cheaper processing). Retail never sets it."
+      "Description": "Passed to the physics as a crowd character (cheaper processing). Not used by the base game's data."
     },
     {
       "Field": "isWeakB",
@@ -787,7 +787,7 @@
     {
       "Field": "doesAlwaysUseSpecialTurn",
       "Name": "Always Use Special Turn",
-      "Description": "Appears unused by the game. Retail sets it on about 1000 rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isRideAtkTarget",
@@ -822,12 +822,12 @@
     {
       "Field": "isWeakE",
       "Name": "Weakness Type E",
-      "Description": "Marks the character as weakness type E: the weapon's Damage Rate vs Type E multiplies the damage it takes. Retail never sets it."
+      "Description": "Marks the character as weakness type E: the weapon's Damage Rate vs Type E multiplies the damage it takes. Not used by the base game's data."
     },
     {
       "Field": "isWeakF",
       "Name": "Weakness Type F",
-      "Description": "Marks the character as weakness type F: the weapon's Damage Rate vs Type F multiplies the damage it takes. Retail never sets it."
+      "Description": "Marks the character as weakness type F: the weapon's Damage Rate vs Type F multiplies the damage it takes. Not used by the base game's data."
     },
     {
       "Field": "modelDispMask16",
@@ -912,7 +912,7 @@
     {
       "Field": "itemSearchRadius",
       "Name": "Item Pickup Radius",
-      "Description": "Radius passed to the death drop when it is created, with the drop type. Retail always uses 0."
+      "Description": "Radius passed to the death drop when it is created, with the drop type."
     },
     {
       "Field": "chrHitHeight",
@@ -927,7 +927,7 @@
     {
       "Field": "specialTurnType",
       "Name": "Special Turn Type",
-      "Description": "Special turn type. Its effect could not be traced. Retail uses 1 and 2 for wolf-type enemies."
+      "Description": "Special turn type. Its effect is not known. Values 1 and 2 are used for wolf-type enemies."
     },
     {
       "Field": "isSoulGetByBoss",
@@ -947,7 +947,7 @@
     {
       "Field": "isCalculatePvPDamage",
       "Name": "Use PvP Damage Modifiers",
-      "Description": "Damage involving this character uses the player-versus-player damage rules. Retail sets it for player-like NPCs and spirit summons."
+      "Description": "Damage involving this character uses the player-versus-player damage rules."
     },
     {
       "Field": "isHostSyncChr",
@@ -967,17 +967,17 @@
     {
       "Field": "isSpCollide",
       "Name": "Is Special Collider",
-      "Description": "Passed to the physics as a special collider. Retail never sets it."
+      "Description": "Passed to the physics as a special collider. Not used by the base game's data."
     },
     {
       "Field": "def_dark",
       "Name": "Defence - Holy",
-      "Description": "Holy defence, × the SpEffect defence rate plus bonuses. Retail always uses 100."
+      "Description": "Holy defence, × the SpEffect defence rate plus bonuses. 100 is the normal value."
     },
     {
       "Field": "threatLv",
       "Name": "Threat Level",
-      "Description": "Threat level of the character, read through its getter (default 1). Retail 0 for summons and allies."
+      "Description": "Threat level of the character (default 1)."
     },
     {
       "Field": "specialTurnDistanceThreshold",
@@ -987,7 +987,7 @@
     {
       "Field": "autoFootEffectSfxId",
       "Name": "Automatic Foot Effect - SFX ID",
-      "Description": "Footstep effect set used by the automatic foot effects: most likely the FootSfxParam column (Foot Effect [NN]) read for the floor material. Retail uses 0–4, the columns retail FootSfxParam fills. -1: none."
+      "Description": "Footstep effect set used by the automatic foot effects: most likely the FootSfxParam column (Foot Effect [NN]) read for the floor material. -1: none."
     },
     {
       "Field": "materialSe1",
@@ -1067,7 +1067,7 @@
     {
       "Field": "toughness",
       "Name": "Toughness",
-      "Description": "Toughness of the character, read by its toughness handling. Retail uses 35 for armoured soldiers and 0 for most rows."
+      "Description": "Toughness of the character."
     },
     {
       "Field": "toughnessRecoverCorrection",
@@ -1132,7 +1132,7 @@
     {
       "Field": "normalChangeModelId",
       "Name": "Replacement Change - Model ID",
-      "Description": "Replacement model ID, set when the character spawns. -1: none. Retail never sets it."
+      "Description": "Replacement model ID, set when the character spawns. -1: none. Not used by the base game's data."
     },
     {
       "Field": "normalChangeAnimChrId",
@@ -1152,7 +1152,7 @@
     {
       "Field": "phantomShaderId",
       "Name": "Phantom Shader ID",
-      "Description": "Appears unused by the game. Retail sets 80 on two Melina rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "multiPlayCorrectionParamId",
@@ -1167,7 +1167,7 @@
     {
       "Field": "resist_freeze",
       "Name": "Resist - Frostbite",
-      "Description": "Frostbite resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 in retail means effectively immune."
+      "Description": "Frostbite resistance: the buildup needed for a proc, × the SpEffect resist rate. 999 means effectively immune."
     },
     {
       "Field": "freezeGuardResist",
@@ -1182,7 +1182,7 @@
     {
       "Field": "spEffectDamageCorrectRate",
       "Name": "SpEffect Damage %",
-      "Description": "Percentage applied to damage from SpEffects that are flagged to use it. Retail lowers it on some bosses (for example 50 or 35)."
+      "Description": "Percentage applied to damage from SpEffects that are flagged to use it."
     },
     {
       "Field": "lockCameraParamId",
@@ -1312,12 +1312,12 @@
     {
       "Field": "disableActivateOpen_xb1",
       "Name": "Disable Open Activation - XB1",
-      "Description": "Clears the character's activation in open-field maps (map areas 50–88). Retail never sets it."
+      "Description": "Clears the character's activation in open-field maps (map areas 50–88). Not used by the base game's data."
     },
     {
       "Field": "disableActivateLegacy_xb1",
       "Name": "Disable Legacy Activation - XB1",
-      "Description": "Clears the character's activation in maps outside the open-field range. Retail never sets it."
+      "Description": "Clears the character's activation in maps outside the open-field range. Not used by the base game's data."
     },
     {
       "Field": "estusFlaskRecoveryParamId",
@@ -1332,7 +1332,7 @@
     {
       "Field": "estusFlaskLotPoint",
       "Name": "HP/FP Flask Recovery Chance",
-      "Description": "Chance out of 10000 to refill both a Crimson and a Cerulean flask use on kill. Misses accumulate (see the miss bonus). Retail never sets it."
+      "Description": "Chance out of 10000 to refill both a Crimson and a Cerulean flask use on kill. Misses accumulate (see the miss bonus). Not used by the base game's data."
     },
     {
       "Field": "hpEstusFlaskLotPoint",
@@ -1367,7 +1367,7 @@
     {
       "Field": "hearingHeadSize",
       "Name": "Listen Head Size",
-      "Description": "Head size used for hearing checks instead of the capsule. Below 0: use the capsule. Retail always uses -1."
+      "Description": "Head size used for hearing checks instead of the capsule. Below 0: use the capsule."
     },
     {
       "Field": "SoundBankId",
@@ -1447,7 +1447,7 @@
     {
       "Field": "onAttackSpecialEffectSpecifiedExclude",
       "Name": "Special Effect upon Attack: Exclude Target Enemy",
-      "Description": "Excludes the character from attack SpEffects that target a specified kind of enemy (retail: anti-undead effects)."
+      "Description": "Excludes the character from attack SpEffects that target a specified kind of enemy (such as anti-undead effects)."
     },
     {
       "Field": "wheelRotType",
@@ -1477,7 +1477,7 @@
     {
       "Field": "overlapCameraDmypolyId",
       "Name": "Overlap Camera - Dummy Poly ID",
-      "Description": "Appears unused by the game. Retail sets 220 or 222 on a few large bosses."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "residentMaterialExParamId00",
@@ -1542,17 +1542,17 @@
     {
       "Field": "superArmorDurability",
       "Name": "Poise",
-      "Description": "Maximum poise (SpEffect bonuses are added on top). Retail uses -1 on about 700 rows."
+      "Description": "Maximum poise (SpEffect bonuses are added on top)."
     },
     {
       "Field": "saRecoveryRate",
       "Name": "Poise Recovery Rate",
-      "Description": "Poise recovery after the recovery delay: about value × 45 points per second, × SpEffect modifiers. Retail default 0.29 (about 13 per second)."
+      "Description": "Poise recovery after the recovery delay: about value × 45 points per second, × SpEffect modifiers. A value of 0.29 is about 13 per second."
     },
     {
       "Field": "saGuardCutRate",
       "Name": "Guard Absorption % - Poise Damage",
-      "Description": "Poise damage blocked (percent) when this character guards the hit. Retail 100: guarded hits deal no poise damage."
+      "Description": "Poise damage blocked (percent) when this character guards the hit. 100: guarded hits deal no poise damage."
     },
     {
       "Field": "resistCorrectId_blood",
@@ -1607,7 +1607,7 @@
     {
       "Field": "dlcGameClearSpEffectID",
       "Name": "DLC Completion SpEffect ID",
-      "Description": "Resident SpEffect held in a separate one-slot set, applied only while a game progress flag is set. Retail uses the DLC scaling SpEffects. -1: none."
+      "Description": "Resident SpEffect held in a separate one-slot set, applied only while a game progress flag is set. Used for the DLC scaling SpEffects. -1: none."
     },
     {
       "Field": "pad12",

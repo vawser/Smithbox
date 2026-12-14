@@ -7,7 +7,7 @@
     {
       "Field": "regionType",
       "Name": "Region Type",
-      "Description": "Shape of the region the player must be in. 0 Cylinder: Radius, Region Angle, Height and Bottom Height Offset. 1 Prism: a box in front of Dummy Poly 1 (Depth, Width, Height, Bottom Height Offset). 2 Capsule: within Radius of the line between Dummy Poly 1 and 2 (height and facing are not checked). Other values: never shown."
+      "Description": "Shape of the region the player must be in.\n\nWith Cylinder, Radius, Region Angle, Height and Bottom Height Offset apply. With Prism, a box in front of Dummy Poly 1 is used (Depth, Width, Height, Bottom Height Offset). With Capsule, the player must be within Radius of the line between Dummy Poly 1 and 2 (height and facing are not checked).\n\nOther values: the prompt is never shown."
     },
     {
       "Field": "category",
@@ -147,17 +147,17 @@
     {
       "Field": "interactIconOffset_X",
       "Name": "Interaction Icon Offset: X",
-      "Description": "No reader found; by its name, the X offset of the interaction icon from the button's position. Retail: 0 on 200 of 220 rows, otherwise -0.35 to 1.5."
+      "Description": "The X offset of the interaction icon from the button's position. Its effect is not known."
     },
     {
       "Field": "interactIconOffset_Y",
       "Name": "Interaction Icon Offset: Y",
-      "Description": "No reader found; by its name, the Y (height) offset of the interaction icon. Retail: 0 on 125 of 220 rows, often 0.7, up to 1."
+      "Description": "The Y (height) offset of the interaction icon. Its effect is not known."
     },
     {
       "Field": "interactIconOffset_Z",
       "Name": "Interaction Icon Offset: Z",
-      "Description": "No reader found; by its name, the Z offset of the interaction icon. Retail: 0 on 196 of 220 rows, otherwise -0.05 to 0.5."
+      "Description": "The Z offset of the interaction icon. Its effect is not known."
     },
     {
       "Field": "padding6",

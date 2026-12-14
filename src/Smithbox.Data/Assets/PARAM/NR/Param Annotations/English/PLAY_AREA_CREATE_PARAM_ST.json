@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game. Retail: set on every row."
+      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,7 +22,7 @@
     {
       "Field": "areaNo",
       "Name": "Map ID: AA",
-      "Description": "Map area of the play-area centre (with Map ID BB/CC and Placement Position X/Z). Copied with the row into the play-area state; retail 60."
+      "Description": "Map area of the play-area centre (with Map ID BB/CC and Placement Position X/Z). Copied with the row into the play-area state."
     },
     {
       "Field": "gridXNo",
@@ -37,7 +37,7 @@
     {
       "Field": "isForceFirstCirclePlacement",
       "Name": "Force First Circle Placement",
-      "Description": "Set: the circle placement for this play area accepts its first candidate position without retrying, even when it fails the checks (map edge margin, max shrink speed). Clear: up to 60 candidates are tried. Retail: set on 13 of 41 rows (Rotted Woods, Mountaintop, Crater, Noklateo, a Great Hollow row and the Divine Tower)."
+      "Description": "When on, the circle placement for this play area accepts its first candidate position without retrying, even when it fails the checks (map edge margin, max shrink speed).\n\nWhen off, up to 60 candidates are tried."
     },
     {
       "Field": "posX",
@@ -52,27 +52,27 @@
     {
       "Field": "day1Flag",
       "Name": "Day 1 Selected Event Flag",
-      "Description": "Event flag set ON when the expedition starts and this play area is the Day 1 area. 0: none. Retail 7650-7672."
+      "Description": "Event flag set ON when the expedition starts and this play area is the Day 1 area. 0: none."
     },
     {
       "Field": "day2Flag",
       "Name": "Day 2 Selected Event Flag",
-      "Description": "Event flag set ON when the expedition starts and this play area is the Day 2 area. 0: none. Retail 7675-7697."
+      "Description": "Event flag set ON when the expedition starts and this play area is the Day 2 area. 0: none."
     },
     {
       "Field": "requireModifier1",
       "Name": "Required Modifier: 1",
-      "Description": "No game reader found (offline pattern lottery input). Retail: the Shifting Earth modifier the area needs (11 Mountaintop, 12 Crater, 13 Rotted Woods, 14 Great Hollow, 15 Noklateo), 0 on the standard areas."
+      "Description": "Modifier the area requires, used as an offline pattern lottery input; the game itself does not read it. Shifting Earth modifiers are 11 Mountaintop, 12 Crater, 13 Rotted Woods, 14 Great Hollow and 15 Noklateo. 0: none."
     },
     {
       "Field": "excludeModifier1",
       "Name": "Excluded Modifier: 1",
-      "Description": "No game reader found (offline pattern lottery input). Retail: a Shifting Earth modifier (11-15) under which the standard area is not used; 13000/13002 on two Great Hollow rows."
+      "Description": "Modifier under which this area is not used (for example a Shifting Earth modifier, 11 to 15), used as an offline pattern lottery input; the game itself does not read it. 0: none."
     },
     {
       "Field": "excludeModifier2",
       "Name": "Excluded Modifier: 2",
-      "Description": "No game reader found. Retail: 12 on two rows, 13001 on one Great Hollow row, 0 elsewhere."
+      "Description": "Second excluded modifier, as Excluded Modifier: 1. The game does not appear to read it."
     },
     {
       "Field": "bossAttachPoint",
@@ -82,27 +82,27 @@
     {
       "Field": "connectColEntityId",
       "Name": "Connect Collision Entity ID",
-      "Description": "Entity ID of a collision, stored in the map pattern when this is the Day 2 area; its later use was not traced. Retail: a collision in the area's own tile (e.g. 1042364800)."
+      "Description": "Entity ID of a collision, stored in the map pattern when this is the Day 2 area. Its later use is not known."
     },
     {
       "Field": "requireModifier2",
       "Name": "Required Modifier: 2",
-      "Description": "No game reader found. Retail: equal to Required Modifier: 1 on the Shifting Earth and Divine Tower rows, 0 elsewhere."
+      "Description": "Second required modifier, as Required Modifier: 1. The game does not appear to read it."
     },
     {
       "Field": "unknown_12",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_13",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_14",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "extraBossAttachPoint",

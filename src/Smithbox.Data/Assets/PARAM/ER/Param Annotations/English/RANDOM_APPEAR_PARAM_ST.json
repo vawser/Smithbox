@@ -2,7 +2,7 @@
   "Param": "RANDOM_APPEAR_PARAM_ST",
   "Type": "RANDOM_APPEAR_PARAM_ST",
   "Name": "RANDOM_APPEAR_PARAM_ST",
-  "Description": "Random spawn tables for MSB GroupPlacementPoint regions (their RandomAppearParam ID). The game rolls one slot from 0 to 99 (equal chance) when a map loads; the characters and linked assets of a region appear only if that slot is on in the region's row. The roll is shared by every region, so rows with complementary slots (retail 100 and 101) are alternatives: exactly one appears. Region ID below 0: always appears. ID 0, or an ID with no row: row 0 is used (retail: every slot on).",
+  "Description": "Random spawn tables for MSB GroupPlacementPoint regions (their RandomAppearParam ID). The game rolls one slot from 0 to 99 (equal chance) when a map loads; the characters and linked assets of a region appear only if that slot is on in the region's row.\n\nThe roll is shared by every region, so rows with complementary slots are alternatives: exactly one appears.\n\nRegion ID below 0: always appears. ID 0, or an ID with no row: row 0 is used.",
   "Fields": [
     {
       "Field": "slot0",

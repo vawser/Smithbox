@@ -2,7 +2,7 @@
   "Param": "PLAY_REGION_PARAM_ST",
   "Type": "PLAY_REGION_PARAM_ST",
   "Name": "PLAY_REGION_PARAM_ST",
-  "Description": "Multiplayer and online rules for an area of a map. The current row is the Play Region ID of the collision the player stands on, or of an MSB Play Region they are inside (the higher priority wins). Controls whether multiplayer can start, invasions, white and red signs, summoning-pool signs, bloodstains, messages and phantoms, position saving, warp items, invasion point search and the world-map marker. A missing row uses row 0.",
+  "Description": "Multiplayer and online rules for an area of a map.\n\nThe current row is the Play Region ID of the collision the player stands on, or of an MSB Play Region they are inside (the higher priority wins). A missing row uses row 0.\n\nControls whether multiplayer can start, invasions, white and red signs, summoning-pool signs, bloodstains, messages and phantoms, position saving, warp items, invasion point search and the world-map marker.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -62,37 +62,37 @@
     {
       "Field": "multiPlayStartLimitEventFlagId_targetFlagState",
       "Name": "Target Flag State - Multiplayer Start Limit ID [1]",
-      "Description": "Flag state (on/off) of Multiplayer Start Limit that blocks multiplayer."
+      "Description": "When on, multiplayer is blocked while the Multiplayer Start Limit flag is on; when off, while it is off."
     },
     {
       "Field": "breakInLimitEventFlagId_1_targetFlagState",
       "Name": "Target Flag State - Invasion Start Limit ID [1]",
-      "Description": "Flag state (on/off) of Invasion Limit flag 1 that blocks invasions."
+      "Description": "When on, invasions are blocked while Invasion Limit flag 1 is on; when off, while it is off."
     },
     {
       "Field": "whiteSignLimitEventFlagId_1_targetFlagState",
       "Name": "Target Flag State - White Sign Start Limit ID [1]",
-      "Description": "Flag state (on/off) of White Sign Limit flag 1 that blocks white signs."
+      "Description": "When on, white signs are blocked while White Sign Limit flag 1 is on; when off, while it is off."
     },
     {
       "Field": "redSignLimitEventFlagId_1_targetFlagState",
       "Name": "Target Flag State - Red Sign Start Limit ID [1]",
-      "Description": "Flag state (on/off) of Red Sign Limit flag 1 that blocks red signs."
+      "Description": "When on, red signs are blocked while Red Sign Limit flag 1 is on; when off, while it is off."
     },
     {
       "Field": "breakInLimitEventFlagId_2_targetFlagState",
       "Name": "Target Flag State - Invasion Start Limit ID [2]",
-      "Description": "Flag state (on/off) of Invasion Limit flag 2 that blocks invasions."
+      "Description": "When on, invasions are blocked while Invasion Limit flag 2 is on; when off, while it is off."
     },
     {
       "Field": "breakInLimitEventFlagId_3_targetFlagState",
       "Name": "Target Flag State - Invasion Start Limit ID [3]",
-      "Description": "Flag state (on/off) of Invasion Limit flag 3 that blocks invasions."
+      "Description": "When on, invasions are blocked while Invasion Limit flag 3 is on; when off, while it is off."
     },
     {
       "Field": "whiteSignLimitEventFlagId_2_targetFlagState",
       "Name": "Target Flag State - White Sign Start Limit ID [2]",
-      "Description": "Flag state (on/off) of White Sign Limit flag 2 that blocks white signs."
+      "Description": "When on, white signs are blocked while White Sign Limit flag 2 is on; when off, while it is off."
     },
     {
       "Field": "warpItemUsePermitBonfireId_1",
@@ -172,17 +172,17 @@
     {
       "Field": "whiteSignLimitEventFlagId_3_targetFlagState",
       "Name": "Target Flag State - White Sign Start Limit ID [3]",
-      "Description": "Flag state (on/off) of White Sign Limit flag 3 that blocks white signs."
+      "Description": "When on, white signs are blocked while White Sign Limit flag 3 is on; when off, while it is off."
     },
     {
       "Field": "redSignLimitEventFlagId_2_targetFlagState",
       "Name": "Target Flag State - Red Sign Start Limit ID [2]",
-      "Description": "Flag state (on/off) of Red Sign Limit flag 2 that blocks red signs."
+      "Description": "When on, red signs are blocked while Red Sign Limit flag 2 is on; when off, while it is off."
     },
     {
       "Field": "redSignLimitEventFlagId_3_targetFlagState",
       "Name": "Target Flag State - Red Sign Start Limit ID [3]",
-      "Description": "Flag state (on/off) of Red Sign Limit flag 3 that blocks red signs."
+      "Description": "When on, red signs are blocked while Red Sign Limit flag 3 is on; when off, while it is off."
     },
     {
       "Field": "isAutoIntrudePoint",

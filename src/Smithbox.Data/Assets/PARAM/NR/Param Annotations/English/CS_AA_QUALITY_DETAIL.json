@@ -12,7 +12,7 @@
     {
       "Field": "forceFXAA2",
       "Name": "Force FXAA",
-      "Description": "On: the configured anti-aliasing mode is replaced with plain FXAA (no temporal anti-aliasing)."
+      "Description": "When on, the configured anti-aliasing mode is replaced with plain FXAA (no temporal anti-aliasing)."
     },
     {
       "Field": "dmy",

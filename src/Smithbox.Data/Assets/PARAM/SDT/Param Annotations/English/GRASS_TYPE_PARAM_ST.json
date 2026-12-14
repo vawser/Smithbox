@@ -32,7 +32,7 @@
     {
       "Field": "distributionType",
       "Name": "Placement Method",
-      "Description": "How instances are placed. 0: scattered at random, count set by Base Density. 1: on a regular grid set by Model Spacing, thinned by Dithering."
+      "Description": "How instances are placed. Random (Density) uses Base Density for the count; Grid (Spacing) places them on a regular grid set by Grid Spacing, thinned by Grid Dithering."
     },
     {
       "Field": "baseDensity",
@@ -177,7 +177,7 @@
     {
       "Field": "dithering",
       "Name": "Grid Dithering",
-      "Description": "Grid placement only: how the painted grass weight thins out the grid. 0: 8×8 ordered dither. 1: 4×4 ordered dither. 2: filled where the weight is at least 50%. 3: every grid point filled."
+      "Description": "Grid placement only: how the painted grass weight thins out the grid."
     },
     {
       "Field": "pad",

@@ -21,7 +21,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Weapon Slot A"
+          "Text": "Left-Hand Weapon"
         }
       ],
       "Descriptions": [
@@ -36,7 +36,7 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Weapon Slot B"
+          "Text": "Right-Hand Weapon"
         }
       ],
       "Descriptions": [

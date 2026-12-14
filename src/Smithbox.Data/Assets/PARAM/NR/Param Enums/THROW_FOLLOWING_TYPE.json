@@ -6,5 +6,24 @@
       "Text": "THROW_FOLLOWING_TYPE"
     }
   ],
-  "Options": []
+  "Options": [
+    {
+      "Key": "0",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Placed Once"
+        }
+      ]
+    },
+    {
+      "Key": "1",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Keeps Following"
+        }
+      ]
+    }
+  ]
 }

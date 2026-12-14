@@ -2,7 +2,7 @@
   "Param": "WWISE_VALUE_TO_STR_CONVERT_PARAM_ST",
   "Type": "WWISE_VALUE_TO_STR_CONVERT_PARAM_ST",
   "Name": "WWISE_VALUE_TO_STR_CONVERT_PARAM_ST",
-  "Description": "Converts a game value (the row ID) into a Wwise name. Switch_Material, Switch_BGMStatus, Switch_Weapon_Type, Switch_BulletGenerateType, Switch_ShootSeCategory, Switch_WeaponAtkAttribute, Switch_WeaponMaterial, Switch_AttackPowerType, Switch_DestroyedSeType and Switch_GeneratorType: the name is set as the value of that sound switch; a value with no row sets \"no_param\". ReverbAuxBusType and ReflectAuxBusType: the name is the Wwise aux bus (reverb or reflection send) used for the area or object. ReflectTextureType and RuntimeReflectTextureType: only the row IDs are read (as a list of choices); the name text is not used.",
+  "Description": "Converts a game value (the row ID) into a Wwise name.\n\nSwitch_Material, Switch_BGMStatus, Switch_Weapon_Type, Switch_BulletGenerateType, Switch_ShootSeCategory, Switch_WeaponAtkAttribute, Switch_WeaponMaterial, Switch_AttackPowerType, Switch_DestroyedSeType and Switch_GeneratorType: the name is set as the value of that sound switch. A value with no row sets \"no_param\".\n\nReverbAuxBusType and ReflectAuxBusType: the name is the Wwise aux bus (reverb or reflection send) used for the area or object.\n\nReflectTextureType and RuntimeReflectTextureType: only the row IDs are read (as a list of choices); the name text is not used.",
   "Fields": [
     {
       "Field": "ParamStr",

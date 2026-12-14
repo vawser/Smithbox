@@ -2,22 +2,22 @@
   "Param": "MAIN_SCENARIO_MENU_PARAM_ST",
   "Type": "MAIN_SCENARIO_MENU_PARAM_ST",
   "Name": "MAIN_SCENARIO_MENU_PARAM_ST",
-  "Description": "Appears unused by the game (no code found that loads it). One retail row.",
+  "Description": "Appears unused by the game.",
   "Fields": [
     {
       "Field": "unknown_0",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_1",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail -1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_2",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     }
   ]
 }

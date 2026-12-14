@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 6 of 10 heroes."
+      "Description": "Set: the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,7 +22,7 @@
     {
       "Field": "isSelectable",
       "Name": "Is Selectable",
-      "Description": "Set: the hero is listed in the hero archive dialog's hero list (it may still need its unlock flag). Clear: left out of that list. Retail: set on every hero."
+      "Description": "Set: the hero is listed in the hero archive dialog's hero list (it may still need its unlock flag). Clear: left out of that list."
     },
     {
       "Field": "isSelectableReserve",
@@ -37,22 +37,22 @@
     {
       "Field": "menuHeroIndex",
       "Name": "Menu Hero Index",
-      "Description": "Which hero picture and status graph the menus show for this hero (hero status, hero list, character creation). Retail: the hero number (1-10)."
+      "Description": "Which hero picture and status graph the menus show for this hero (hero status, hero list, character creation)."
     },
     {
       "Field": "properPortraitId",
       "Name": "Portrait ID",
-      "Description": "Menu icon of the hero's full portrait (menus and HUD). Retail: 41000 + 10 x (hero - 1)."
+      "Description": "Menu icon of the hero's full portrait (menus and HUD)."
     },
     {
       "Field": "simplePortraitId",
       "Name": "Icon Portrait ID",
-      "Description": "Menu icon of the hero's small portrait. Retail: 41600 + 10 x (hero - 1)."
+      "Description": "Menu icon of the hero's small portrait."
     },
     {
       "Field": "characterUnlockFlag",
       "Name": "Character Unlock Flag",
-      "Description": "Event flag that must be on for the hero to be available. 0 or -1: always available. Retail: 6031 Duchess, 6037 Revenant, 6038 Scholar, 6039 Undertaker; 0 for the others."
+      "Description": "Event flag that must be on for the hero to be available. 0 or -1: always available."
     },
     {
       "Field": "characterNameId",
@@ -102,37 +102,37 @@
     {
       "Field": "unknown_24",
       "Name": "Random Value 1",
-      "Description": "One of Random Value 1-3 (values below 0 are skipped) is picked at random for each party member playing this hero and kept with the member's spawn position. What it selects is not established. Retail 63500 on every hero."
+      "Description": "One of Random Value 1-3 (values below 0 are skipped) is picked at random for each party member playing this hero and kept with the member's spawn position. What it selects is not established."
     },
     {
       "Field": "unknown_25",
       "Name": "Random Value 2",
-      "Description": "See Random Value 1. Retail 63510 on every hero."
+      "Description": "See Random Value 1."
     },
     {
       "Field": "unknown_26",
       "Name": "Random Value 3",
-      "Description": "See Random Value 1. Retail 63520 on every hero."
+      "Description": "See Random Value 1."
     },
     {
       "Field": "heroStatusParamId",
       "Name": "Hero Status ID",
-      "Description": "First HeroStatusParam row of this hero. The hero's level picks among that row and the rows with the following IDs (see HeroStatusParam Total Level). Retail: hero number x 10000."
+      "Description": "First HeroStatusParam row of this hero. The hero's level picks among that row and the rows with the following IDs (see HeroStatusParam Total Level)."
     },
     {
       "Field": "ultimateArtCharge",
       "Name": "Ultimate Art Charge",
-      "Description": "Ultimate Art gauge charge needed to use the Ultimate Art (the gauge's maximum). Retail: 999.99 on every hero."
+      "Description": "Ultimate Art gauge charge needed to use the Ultimate Art (the gauge's maximum)."
     },
     {
       "Field": "characterAbilityCooldown",
       "Name": "Character Ability Cooldown",
-      "Description": "Cooldown of the character skill in seconds. Retail: 0 (Revenant, Recluse, Executor) to 14."
+      "Description": "Cooldown of the character skill in seconds."
     },
     {
       "Field": "characterAbilityUsageCount",
       "Name": "Character Skill Usage Count",
-      "Description": "Character skill uses that can be stored; the hero starts with this many (0-255). Retail: 1 on every hero."
+      "Description": "Character skill uses that can be stored; the hero starts with this many (0-255)."
     },
     {
       "Field": "pad_79",
@@ -157,7 +157,7 @@
     {
       "Field": "smallHudIconId",
       "Name": "Small Icon ID",
-      "Description": "Menu icon of the hero used in small item-style menu elements. Retail: 41130 + (hero - 1)."
+      "Description": "Menu icon of the hero used in small item-style menu elements."
     },
     {
       "Field": "characterSkillDescriptionId",
@@ -177,7 +177,7 @@
     {
       "Field": "defaultWeaponTypeDiscovery",
       "Name": "Default Weapon Type Discovery",
-      "Description": "Weapon Type Discovery value used in this hero's item rolls when no \"Dormant Power Helps Discover...\" effect sets one (those effects use weapon type numbers). Retail: 1000 + 100 x hero number (1100-2000); what these hero values select is not established."
+      "Description": "Weapon Type Discovery value used in this hero's item rolls when no \"Dormant Power Helps Discover...\" effect sets one (those effects use weapon type numbers). What these hero values select is not established."
     },
     {
       "Field": "passiveAbilityGuideTextId",

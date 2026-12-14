@@ -17,7 +17,7 @@
     {
       "Field": "0x04",
       "Name": "Unused Value",
-      "Description": "No read of this value was found: the game looks GemGenParam rows up for gem items, but none of those lookups reads it. -1 on every retail row."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "gemNameIdOffset",
@@ -37,27 +37,27 @@
     {
       "Field": "slotTypeRateB",
       "Name": "Slot Type B: Appearance Rate",
-      "Description": "Percent chance that a generated gem has slot shape B. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 100."
+      "Description": "Percent chance that a generated gem has slot shape B. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "slotTypeRateC",
       "Name": "Slot Type C: Appearance Rate",
-      "Description": "Percent chance that a generated gem has slot shape C. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 100."
+      "Description": "Percent chance that a generated gem has slot shape C. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "slotTypeRateD",
       "Name": "Slot Type D: Appearance Rate",
-      "Description": "Percent chance that a generated gem has slot shape D. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 100."
+      "Description": "Percent chance that a generated gem has slot shape D. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "slotTypeRateE",
       "Name": "Slot Type E: Appearance Rate",
-      "Description": "Percent chance that a generated gem has slot shape E. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 100."
+      "Description": "Percent chance that a generated gem has slot shape E. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "slotTypeRateF",
       "Name": "Slot Type F: Appearance Rate",
-      "Description": "Percent chance that a generated gem has slot shape F. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 100."
+      "Description": "Percent chance that a generated gem has slot shape F. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "gemRankDoping",

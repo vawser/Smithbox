@@ -682,7 +682,7 @@
     {
       "Field": "decalScale",
       "Name": "Decal Scale",
-      "Description": "Size of the face decal. 0 on every retail row."
+      "Description": "Size of the face decal."
     }
   ]
 }

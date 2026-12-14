@@ -2,72 +2,72 @@
   "Param": "CS_GRAPHICS_CONFIG_PARAM_ST",
   "Type": "CS_GRAPHICS_CONFIG_PARAM_ST",
   "Name": "CS_GRAPHICS_CONFIG_PARAM_ST",
-  "Description": "Graphics quality presets, one level per option (1 lowest – 4 highest). Appears unused by the game: the PC Low/Medium/High/Maximum presets are built in. Retail rows 0–8 differ mainly in texture filtering and ray tracing, and may be per-platform defaults.",
+  "Description": "Graphics quality presets, one level per option (1 lowest – 4 highest). Appears unused by the game: the PC Low/Medium/High/Maximum presets are built in.",
   "Fields": [
     {
       "Field": "m_textureFilterQuality",
       "Name": "Texture Filter Quality",
-      "Description": "Appears unused by the game. Retail: 2 on rows 0, 2, 3, 5, 7; 3 on rows 1, 6, 8; 1 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_aaQuality",
       "Name": "AA Quality",
-      "Description": "Appears unused by the game. Retail: 3 on all rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_ssaoQuality",
       "Name": "SSAO Quality",
-      "Description": "Appears unused by the game. Retail: 3, except 1 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_dofQuality",
       "Name": "Depth of Field Quality",
-      "Description": "Appears unused by the game. Retail: 3, except 1 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_motionBlurQuality",
       "Name": "Motion Blur Quality",
-      "Description": "Appears unused by the game. Retail: 3, except 2 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_shadowQuality",
       "Name": "Shadow Quality",
-      "Description": "Appears unused by the game. Retail: 3; 4 on rows 6 and 8; 2 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_lightingQuality",
       "Name": "Lighting Quality",
-      "Description": "Appears unused by the game. Retail: 3, except 2 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_effectQuality",
       "Name": "Effect Quality",
-      "Description": "Appears unused by the game. Retail: 3, except 2 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_decalQuality",
       "Name": "Decal Quality",
-      "Description": "Appears unused by the game. Retail: 3, except 2 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_reflectionQuality",
       "Name": "Reflection Quality",
-      "Description": "Appears unused by the game. Retail: 3; 4 on rows 6 and 8; 1 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_waterQuality",
       "Name": "Water Quality",
-      "Description": "Appears unused by the game. Retail: 3, except 2 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_shaderQuality",
       "Name": "Shader Quality",
-      "Description": "Appears unused by the game. Retail: 3, except 2 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_volumetricEffectQuality",
       "Name": "Volumetric Effect Quality",
-      "Description": "Appears unused by the game. Retail: 3; 4 on rows 6 and 8; 1 on row 4."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_dummy",
@@ -77,7 +77,7 @@
     {
       "Field": "m_RayTracingQuality",
       "Name": "Raytracing Quality",
-      "Description": "Appears unused by the game. Retail: 3 on rows 0 and 1; 2 on rows 6 and 8; 0 on the rest (0 is outside the 1–4 quality levels)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "m_dummy",

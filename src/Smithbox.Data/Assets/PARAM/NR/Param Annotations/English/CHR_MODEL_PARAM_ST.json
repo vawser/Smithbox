@@ -42,12 +42,12 @@
     {
       "Field": "isNoRayTracing",
       "Name": "Exclude from Ray Tracing",
-      "Description": "If set, the model isn't added to the ray-tracing scene. Unset on every retail row."
+      "Description": "If set, the model isn't added to the ray-tracing scene."
     },
     {
       "Field": "rayTracingCullingMode",
       "Name": "Ray Tracing Culling Mode",
-      "Description": "Culling mode used for the model in ray tracing; passed to the model setup. 0: default (same as no row). Retail: 0 on every row."
+      "Description": "Culling mode used for the model in ray tracing; passed to the model setup. 0: default (same as no row)."
     },
     {
       "Field": "reserve",

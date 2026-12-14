@@ -32,7 +32,7 @@
     {
       "Field": "abilityDummyPolyId",
       "Name": "Ability: Dummy Poly",
-      "Description": "No reader found. Retail: set only on the character-skill and Ultimate Art weapon rows (Claw Shot 450, Onslaught Stake 451, Magic Cocktail 453, Stowed Single Shot 470, Cursed Sword 2454…), -1 elsewhere."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "right_0",

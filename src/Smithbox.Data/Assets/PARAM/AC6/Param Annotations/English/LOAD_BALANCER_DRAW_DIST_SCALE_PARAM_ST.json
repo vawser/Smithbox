@@ -2,7 +2,7 @@
   "Param": "LOAD_BALANCER_DRAW_DIST_SCALE_PARAM_ST",
   "Type": "LOAD_BALANCER_DRAW_DIST_SCALE_PARAM_ST",
   "Name": "LOAD_BALANCER_DRAW_DIST_SCALE_PARAM_ST",
-  "Description": "Distance scales applied by the load balancer, one value per load level (Lv00 to Lv20; above 20 the scale is 1). Row ID = group x 100 + entry, entries 0 to 10; retail has group 0 (LOD distance) and group 1 (texture LOD distance), with entries for map/object sizes, character sizes, the local player, remote players and illusions. Groups 2 to 4 are also read but have no retail rows. In map mAA_BB, a row with ID + (AA x 100 + BB) x 10000 replaces the base row. A missing row leaves that scale unchanged. Retail values are all 1.",
+  "Description": "Distance scales applied by the load balancer, one value per load level (Lv00 to Lv20; above 20 the scale is 1). A missing row leaves that scale unchanged.\n\nRow ID = group x 100 + entry, entries 0 to 10. Group 0 is LOD distance and group 1 is texture LOD distance, with entries for map/object sizes, character sizes, the local player, remote players and illusions. Groups 2 to 4 are also read. In map mAA_BB, a row with ID + (AA x 100 + BB) x 10000 replaces the base row.",
   "Fields": [
     {
       "Field": "Lv00",

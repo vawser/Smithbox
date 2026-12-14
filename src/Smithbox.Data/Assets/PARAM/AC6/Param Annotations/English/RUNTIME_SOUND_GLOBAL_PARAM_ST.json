@@ -12,7 +12,7 @@
     {
       "Field": "disableParam_Product",
       "Name": "Disable Param: Release Version",
-      "Description": "Exclude this row from the retail build."
+      "Description": "Excludes this row from the release build."
     },
     {
       "Field": "disableParamReserve1",
@@ -27,7 +27,7 @@
     {
       "Field": "ParamType",
       "Name": "Measured Value",
-      "Description": "Value fed to the RTPC. 100: acceleration (retail rows, RTPC acceleration). 200: speed. 201: horizontal speed. 202: vertical speed. Other values give 0."
+      "Description": "Value fed to the RTPC. Other values give 0."
     },
     {
       "Field": "dmy",

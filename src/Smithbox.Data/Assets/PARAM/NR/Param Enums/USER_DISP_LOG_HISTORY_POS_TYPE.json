@@ -1,0 +1,38 @@
+{
+  "Key": "USER_DISP_LOG_HISTORY_POS_TYPE",
+  "Names": [
+    {
+      "Language": "English",
+      "Text": "USER_DISP_LOG_HISTORY_POS_TYPE"
+    }
+  ],
+  "Options": [
+    {
+      "Key": "0",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "None"
+        }
+      ]
+    },
+    {
+      "Key": "1",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "World Map Position"
+        }
+      ]
+    },
+    {
+      "Key": "2",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Event Position"
+        }
+      ]
+    }
+  ]
+}

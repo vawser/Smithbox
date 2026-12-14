@@ -27,7 +27,7 @@
     {
       "Field": "main_IsHorizontal",
       "Name": "Main: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "main_IsFollowDmyPoly",
@@ -92,7 +92,7 @@
     {
       "Field": "subFront_IsHorizontal",
       "Name": "Front: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "subFront_IsFollowDmyPoly",
@@ -157,7 +157,7 @@
     {
       "Field": "subBack_IsHorizontal",
       "Name": "Back: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "subBack_IsFollowDmyPoly",
@@ -222,7 +222,7 @@
     {
       "Field": "subLeft_IsHorizontal",
       "Name": "Left: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "subLeft_IsFollowDmyPoly",
@@ -287,7 +287,7 @@
     {
       "Field": "subRight_IsHorizontal",
       "Name": "Right: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "subRight_IsFollowDmyPoly",
@@ -352,7 +352,7 @@
     {
       "Field": "qbFront_IsHorizontal",
       "Name": "Quick Boost Front: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "qbFront_IsFollowDmyPoly",
@@ -417,7 +417,7 @@
     {
       "Field": "qbBack_IsHorizontal",
       "Name": "Quick Boost Back: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "qbBack_IsFollowDmyPoly",
@@ -482,7 +482,7 @@
     {
       "Field": "qbLeft_IsHorizontal",
       "Name": "Quick Boost Left: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "qbLeft_IsFollowDmyPoly",
@@ -547,7 +547,7 @@
     {
       "Field": "qbRight_IsHorizontal",
       "Name": "Quick Boost Right: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "qbRight_IsFollowDmyPoly",
@@ -612,7 +612,7 @@
     {
       "Field": "lift_IsHorizontal",
       "Name": "Lift: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "lift_IsFollowDmyPoly",
@@ -677,7 +677,7 @@
     {
       "Field": "unique01_IsHorizontal",
       "Name": "Unique 1: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "unique01_IsFollowDmyPoly",
@@ -742,7 +742,7 @@
     {
       "Field": "unique02_IsHorizontal",
       "Name": "Unique 2: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "unique02_IsFollowDmyPoly",
@@ -807,7 +807,7 @@
     {
       "Field": "unique03_IsHorizontal",
       "Name": "Unique 3: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "unique03_IsFollowDmyPoly",
@@ -872,7 +872,7 @@
     {
       "Field": "unique04_IsHorizontal",
       "Name": "Unique 4: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "unique04_IsFollowDmyPoly",
@@ -937,7 +937,7 @@
     {
       "Field": "unique05_IsHorizontal",
       "Name": "Unique 5: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "unique05_IsFollowDmyPoly",
@@ -1002,7 +1002,7 @@
     {
       "Field": "unique06_IsHorizontal",
       "Name": "Unique 6: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "unique06_IsFollowDmyPoly",
@@ -1067,7 +1067,7 @@
     {
       "Field": "unique07_IsHorizontal",
       "Name": "Unique 7: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "unique07_IsFollowDmyPoly",
@@ -1132,7 +1132,7 @@
     {
       "Field": "unique08_IsHorizontal",
       "Name": "Unique 8: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "unique08_IsFollowDmyPoly",
@@ -1197,7 +1197,7 @@
     {
       "Field": "unique09_IsHorizontal",
       "Name": "Unique 9: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "unique09_IsFollowDmyPoly",
@@ -1262,7 +1262,7 @@
     {
       "Field": "unique10_IsHorizontal",
       "Name": "Unique 10: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "unique10_IsFollowDmyPoly",
@@ -1327,7 +1327,7 @@
     {
       "Field": "brakeFront_IsHorizontal",
       "Name": "Brake Front: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "brakeFront_IsFollowDmyPoly",
@@ -1392,7 +1392,7 @@
     {
       "Field": "brakeBack_IsHorizontal",
       "Name": "Brake Back: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "brakeBack_IsFollowDmyPoly",
@@ -1457,7 +1457,7 @@
     {
       "Field": "brakeLeft_IsHorizontal",
       "Name": "Brake Left: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "brakeLeft_IsFollowDmyPoly",
@@ -1522,7 +1522,7 @@
     {
       "Field": "brakeRight_IsHorizontal",
       "Name": "Brake Right: Direction Mode",
-      "Description": "0: keep the dummy poly's direction. 1: align horizontally."
+      "Description": "How the effect is oriented relative to its dummy poly."
     },
     {
       "Field": "brakeRight_IsFollowDmyPoly",

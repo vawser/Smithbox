@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail sets it on most rows, which work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,7 +22,7 @@
     {
       "Field": "ReverbType",
       "Name": "Reverb Type",
-      "Description": "Reverb type used while the cutscene plays. Overrides the map's default reverb and the automatic reverb (same type numbers as MapDefaultInfoParam and SoundAutoReverbSelectParam). Retail: 1 for most cutscenes, 5 for the underground (m12), 6 for some m21 cutscenes."
+      "Description": "Reverb type used while the cutscene plays. Overrides the map's default reverb and the automatic reverb (same type numbers as MapDefaultInfoParam and SoundAutoReverbSelectParam)."
     },
     {
       "Field": "pad0",
@@ -32,12 +32,12 @@
     {
       "Field": "BgmBehaviorTypeOnStart",
       "Name": "BGM Behaviour on Start",
-      "Description": "Read when the cutscene starts and handed to the BGM handler; what each value does was not traced. Retail: 2 for almost every cutscene, 0 for 10 (row 0, 10000050, 20010010, 35000010/20, 60500000, 90000010, 90009999, 99999901/2)."
+      "Description": "Read when the cutscene starts and handed to the BGM handler. What each value does is not known."
     },
     {
       "Field": "OneShotBgmBehaviorOnStart",
       "Name": "One-Shot BGM Behaviour on Start",
-      "Description": "Read when the cutscene starts: 1 and 2 switch the one-shot BGM state off and on (the state is reset when the cutscene ends); any other value leaves it unchanged. The audible effect was not traced. Retail: 0 on every row."
+      "Description": "Read when the cutscene starts: 1 and 2 switch the one-shot BGM state off and on (the state is reset when the cutscene ends); any other value leaves it unchanged. The audible effect is not known."
     },
     {
       "Field": "PostPlaySeId",
@@ -52,7 +52,7 @@
     {
       "Field": "EnterMapMuteStopTimeOnDrawCutscene",
       "Name": "Map Entry Mute - Lift After Seconds",
-      "Description": "When the cutscene plays while the sound is still muted from entering the map, the mute is lifted after the cutscene has been showing for this many seconds. Below 0: the cutscene doesn't lift it. Retail: 1, or -1 for 27 rows."
+      "Description": "When the cutscene plays while the sound is still muted from entering the map, the mute is lifted after the cutscene has been showing for this many seconds. Below 0: the cutscene doesn't lift it."
     },
     {
       "Field": "reserved_old",
@@ -62,7 +62,7 @@
     {
       "Field": "IgnoreStopBgmEventOnPostCutsceneEnd",
       "Name": "Ignore BGM Stop After End",
-      "Description": "Seconds, read when the cutscene ends: values above 0 are kept for the BGM handler, meant to keep the BGM from being stopped for this long after the cutscene (the handler wasn't traced). 0 or less: off. Retail: -1 on every row."
+      "Description": "Seconds, read when the cutscene ends: values above 0 are kept for the BGM handler, meant to keep the BGM from being stopped for this long after the cutscene (how the handler uses it is not known). 0 or less: off."
     },
     {
       "Field": "reserved2",

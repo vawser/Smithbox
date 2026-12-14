@@ -2,12 +2,12 @@
   "Param": "MAP_GRID_CREATE_HEIGHT_LIMIT_DETAIL_INFO_PARAM_ST",
   "Type": "MAP_GRID_CREATE_HEIGHT_LIMIT_DETAIL_INFO_PARAM_ST",
   "Name": "MAP_GRID_CREATE_HEIGHT_LIMIT_DETAIL_INFO_PARAM_ST",
-  "Description": "While the player is in a given map grid block, marks listed LOD2 blocks as high or low ground. Each loaded block switches its assets between their high and low versions by this state; it's updated when the player moves into a block with a different row. Separate from MapGridCreateHeightLimitInfoParam (which decides by the player's height whether a grid loads). Retail: m61 (Land of Shadow) only.",
+  "Description": "While the player is in a given map grid block, marks listed LOD2 blocks as high or low ground. Each loaded block switches its assets between their high and low versions by this state; it's updated when the player moves into a block with a different row.\n\nSeparate from MapGridCreateHeightLimitInfoParam (which decides by the player's height whether a grid loads).",
   "Fields": [
     {
       "Field": "currentGridBlockId",
       "Name": "Current Grid Block ID",
-      "Description": "Block the player must be in for the row to apply, as 8 digits AAXXYYLL (m61_48_48_00: 61484800, m61_24_24_01: 61242401). The player's LOD0 block is tried first, then its LOD1 and LOD2 parents, so a LOD0 row wins over an overlapping LOD1 or LOD2 row. If several rows have the same value, the first is used."
+      "Description": "Block the player must be in for the row to apply, as 8 digits AAXXYYLL (m61_48_48_00: 61484800, m61_24_24_01: 61242401).\n\nThe player's LOD0 block is tried first, then its LOD1 and LOD2 parents, so a LOD0 row wins over an overlapping LOD1 or LOD2 row. If several rows have the same value, the first is used."
     },
     {
       "Field": "targetGridId00",
@@ -107,92 +107,92 @@
     {
       "Field": "isHeightPlace00",
       "Name": "Is High Place: Target Grid 00",
-      "Description": "1: Target LOD2 Grid 00 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 00 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace01",
       "Name": "Is High Place: Target Grid 01",
-      "Description": "1: Target LOD2 Grid 01 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 01 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace02",
       "Name": "Is High Place: Target Grid 02",
-      "Description": "1: Target LOD2 Grid 02 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 02 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace03",
       "Name": "Is High Place: Target Grid 03",
-      "Description": "1: Target LOD2 Grid 03 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 03 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace04",
       "Name": "Is High Place: Target Grid 04",
-      "Description": "1: Target LOD2 Grid 04 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 04 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace05",
       "Name": "Is High Place: Target Grid 05",
-      "Description": "1: Target LOD2 Grid 05 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 05 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace06",
       "Name": "Is High Place: Target Grid 06",
-      "Description": "1: Target LOD2 Grid 06 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 06 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace07",
       "Name": "Is High Place: Target Grid 07",
-      "Description": "1: Target LOD2 Grid 07 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 07 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace08",
       "Name": "Is High Place: Target Grid 08",
-      "Description": "1: Target LOD2 Grid 08 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 08 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace09",
       "Name": "Is High Place: Target Grid 09",
-      "Description": "1: Target LOD2 Grid 09 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 09 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace10",
       "Name": "Is High Place: Target Grid 10",
-      "Description": "1: Target LOD2 Grid 10 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 10 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace11",
       "Name": "Is High Place: Target Grid 11",
-      "Description": "1: Target LOD2 Grid 11 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 11 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace12",
       "Name": "Is High Place: Target Grid 12",
-      "Description": "1: Target LOD2 Grid 12 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 12 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace13",
       "Name": "Is High Place: Target Grid 13",
-      "Description": "1: Target LOD2 Grid 13 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 13 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace14",
       "Name": "Is High Place: Target Grid 14",
-      "Description": "1: Target LOD2 Grid 14 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 14 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace15",
       "Name": "Is High Place: Target Grid 15",
-      "Description": "1: Target LOD2 Grid 15 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 15 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace16",
       "Name": "Is High Place: Target Grid 16",
-      "Description": "1: Target LOD2 Grid 16 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 16 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "isHeightPlace17",
       "Name": "Is High Place: Target Grid 17",
-      "Description": "1: Target LOD2 Grid 17 is high ground while the player is in the current block; 0: low. Its blocks show their high or low asset versions accordingly."
+      "Description": "When on, Target LOD2 Grid 17 is high ground while the player is in the current block; when off, it is low ground. Its blocks show their high or low asset versions accordingly."
     },
     {
       "Field": "reservedFlag",

@@ -2,7 +2,7 @@
   "Param": "CACL_CORRECT_GRAPH_ST",
   "Type": "CACL_CORRECT_GRAPH_ST",
   "Name": "CACL_CORRECT_GRAPH_ST",
-  "Description": "Piecewise curves that turn an input value into an output. The stage whose range holds the input is found (stage n runs from Threshold Point [n] to [n+1]), and the output moves from Threshold Coefficient [n] to [n+1] along a curve shaped by Adjustment Factor [n]. Inputs above Threshold Point [4] give Threshold Coefficient [4].",
+  "Description": "Piecewise curves that turn an input value into an output.\n\nThe stage whose range holds the input is found (stage n runs from Threshold Point [n] to [n+1]), and the output moves from Threshold Coefficient [n] to [n+1] along a curve shaped by Adjustment Factor [n]. Inputs above Threshold Point [4] give Threshold Coefficient [4].",
   "Fields": [
     {
       "Field": "stageMaxVal0",
@@ -82,22 +82,22 @@
     {
       "Field": "init_inclination_soul",
       "Name": "Level-Up Cost - Base Multiplier",
-      "Description": "Level-up cost, row 200 only: the cost to reach level L is (L + 80)² × (this + Multiplier Growth × max(0, L + 80 − Growth Threshold)) + Flat Offset, rounded down. AC6 has no character levels; the game only reaches this formula from a talk-script query, so it has no known effect. Retail 0.1."
+      "Description": "Level-up cost, row 200 only: the cost to reach level L is (L + 80)² × (this + Multiplier Growth × max(0, L + 80 − Growth Threshold)) + Flat Offset, rounded down.\n\nAC6 has no character levels; the formula is only reached from a talk-script query, so it has no known effect."
     },
     {
       "Field": "adjustment_value",
       "Name": "Level-Up Cost - Flat Offset",
-      "Description": "Level-up cost, row 200 only: added to each level's cost after the curve (see Base Multiplier). No known effect in AC6. Retail 1."
+      "Description": "Level-up cost, row 200 only: added to each level's cost after the curve (see Base Multiplier). No known effect in AC6."
     },
     {
       "Field": "boundry_inclination_soul",
       "Name": "Level-Up Cost - Multiplier Growth",
-      "Description": "Level-up cost, row 200 only: added to the Base Multiplier for each level past the Growth Threshold (see Base Multiplier). No known effect in AC6. Retail 0.02."
+      "Description": "Level-up cost, row 200 only: added to the Base Multiplier for each level past the Growth Threshold (see Base Multiplier). No known effect in AC6."
     },
     {
       "Field": "boundry_value",
       "Name": "Level-Up Cost - Growth Threshold",
-      "Description": "Level-up cost, row 200 only: compared against level + 80; past it the multiplier grows by Multiplier Growth per level (see Base Multiplier). No known effect in AC6. Retail 92 (level 12)."
+      "Description": "Level-up cost, row 200 only: compared against level + 80; past it the multiplier grows by Multiplier Growth per level (see Base Multiplier). No known effect in AC6."
     },
     {
       "Field": "pad",

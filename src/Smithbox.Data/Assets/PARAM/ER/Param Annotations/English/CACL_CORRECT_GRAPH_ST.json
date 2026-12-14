@@ -2,12 +2,12 @@
   "Param": "CACL_CORRECT_GRAPH_ST",
   "Type": "CACL_CORRECT_GRAPH_ST",
   "Name": "CACL_CORRECT_GRAPH_ST",
-  "Description": "Piecewise curves that turn an input (a stat, level or other value) into an output. The input is clamped to Threshold Point [4]; the stage whose range holds it is found (stage n runs from Threshold Point [n] to [n+1]); the output is Threshold Output [n] plus (Threshold Output [n+1] − Threshold Output [n]) × t^e, where t is the input's position in the stage (0–1) and e is Adjustment Factor [n]. A negative e mirrors the curve: 1 − (1 − t)^|e|. The result is clamped between the two stage outputs. Inputs of 0 or less give Threshold Output [0]. Row 200 instead holds the level-up cost formula in the four Leveling Cost fields.",
+  "Description": "Piecewise curves that turn an input (a stat, level or other value) into an output. Row 200 instead holds the level-up cost formula in the four Leveling Cost fields.\n\nThe input is clamped to Threshold Point [4], and the stage whose range holds it is found (stage n runs from Threshold Point [n] to [n+1]).\n\nThe output is Threshold Output [n] plus (Threshold Output [n+1] − Threshold Output [n]) × t^e, where t is the input's position in the stage (0–1) and e is Adjustment Factor [n]. A negative e mirrors the curve: 1 − (1 − t)^|e|. The result is clamped between the two stage outputs. Inputs of 0 or less give Threshold Output [0].",
   "Fields": [
     {
       "Field": "stageMaxVal0",
       "Name": "Threshold Point [0]",
-      "Description": "Input at which stage 0 starts. Keep it at or below the smallest real input: inputs between 0 and this value fall outside the curve. Retail uses 0 or 1."
+      "Description": "Input at which stage 0 starts. Keep it at or below the smallest real input: inputs between 0 and this value fall outside the curve."
     },
     {
       "Field": "stageMaxVal1",
@@ -57,7 +57,7 @@
     {
       "Field": "adjPt_maxGrowVal0",
       "Name": "Adjustment Factor [0]",
-      "Description": "Curve exponent for stage 0. With t the input's position in the stage (0–1): 1 is linear, above 1 starts slow and speeds up (t^e), between 0 and 1 starts fast and slows down. Negative values mirror the curve (1 − (1 − t)^|e|), so −2 starts fast and flattens. 0 jumps straight to the stage's end output."
+      "Description": "Curve exponent for stage 0. With t the input's position in the stage (0–1), 1 is linear.\n\nAbove 1 the curve starts slow and speeds up (t^e); between 0 and 1 it starts fast and slows down. Negative values mirror the curve (1 − (1 − t)^|e|), so −2 starts fast and flattens. 0 jumps straight to the stage's end output."
     },
     {
       "Field": "adjPt_maxGrowVal1",
@@ -82,22 +82,22 @@
     {
       "Field": "init_inclination_soul",
       "Name": "Leveling Cost - Base Multiplier",
-      "Description": "Row 200 only. Level-up cost: with x = the level being bought + 80, cost = x² × (Base Multiplier + Multiplier Growth × max(0, x − Growth Threshold)) + Flat Offset, rounded down. Retail: 0.1."
+      "Description": "Row 200 only. Level-up cost: with x = the level being bought + 80, cost = x² × (Base Multiplier + Multiplier Growth × max(0, x − Growth Threshold)) + Flat Offset, rounded down."
     },
     {
       "Field": "adjustment_value",
       "Name": "Leveling Cost - Flat Offset",
-      "Description": "Row 200 only. Runes added to every level-up cost after the multiplier (see Base Multiplier). Retail: 1."
+      "Description": "Row 200 only. Runes added to every level-up cost after the multiplier (see Base Multiplier)."
     },
     {
       "Field": "boundry_inclination_soul",
       "Name": "Leveling Cost - Multiplier Growth",
-      "Description": "Row 200 only. Added to the Base Multiplier for each point x is above the Growth Threshold (x = the level being bought + 80). Retail: 0.02."
+      "Description": "Row 200 only. Added to the Base Multiplier for each point x is above the Growth Threshold (x = the level being bought + 80)."
     },
     {
       "Field": "boundry_value",
       "Name": "Leveling Cost - Growth Threshold",
-      "Description": "Row 200 only. Value of x (the level being bought + 80) above which Multiplier Growth starts to apply. Retail: 92, so the cost grows faster from level 13."
+      "Description": "Row 200 only. Value of x (the level being bought + 80) above which Multiplier Growth starts to apply. For example, 92 makes the cost grow faster from level 13."
     },
     {
       "Field": "pad",

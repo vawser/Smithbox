@@ -2,7 +2,7 @@
   "Param": "PARTS_DRAW_PARAM_ST",
   "Type": "PARTS_DRAW_PARAM_ST",
   "Name": "PARTS_DRAW_PARAM_ST",
-  "Description": "Draw settings for models: LOD switch distances, texture LOD, draw and shadow distances with fades, shadow and reflection flags, and the motion-blur range. Characters use NpcParam's Default LOD Param ID when above 0; otherwise players use row 6 (host) or 7 (client), and row 8 is used while the character loads. Assets use AssetEnvironmentGeometryParam's Draw Param ID. Distances are in metres. LOD Type and Load Balancer Scale ID choose the scale factors applied to them.",
+  "Description": "Draw settings for models: LOD switch distances, texture LOD, draw and shadow distances with fades, shadow and reflection flags, and the motion-blur range.\n\nCharacters use NpcParam's Default LOD Param ID when above 0; otherwise players use row 6 (host) or 7 (client), and row 8 is used while the character loads. Assets use AssetEnvironmentGeometryParam's Draw Param ID.\n\nDistances are in metres. LOD Type and Load Balancer Scale ID choose the scale factors applied to them.",
   "Fields": [
     {
       "Field": "lv01_BorderDist",
@@ -27,7 +27,7 @@
     {
       "Field": "lv23_BorderDist",
       "Name": "LOD 2-3 Border Distance",
-      "Description": "Distance (m) where the model switches from LOD 2 to LOD 3, times the LOD Type's scale. Works like LOD 0-1 Border Distance. 9999 = never (most retail rows)."
+      "Description": "Distance (m) where the model switches from LOD 2 to LOD 3, times the LOD Type's scale. Works like LOD 0-1 Border Distance. 9999 = never."
     },
     {
       "Field": "lv23_PlayDist",
@@ -37,7 +37,7 @@
     {
       "Field": "lv34_BorderDist",
       "Name": "LOD 3-4 Border Distance",
-      "Description": "Distance (m) where the model switches from LOD 3 to LOD 4, times the LOD Type's scale. Works like LOD 0-1 Border Distance. 9999 = never (most retail rows)."
+      "Description": "Distance (m) where the model switches from LOD 3 to LOD 4, times the LOD Type's scale. Works like LOD 0-1 Border Distance. 9999 = never."
     },
     {
       "Field": "lv34_PlayDist",
@@ -47,7 +47,7 @@
     {
       "Field": "lv45_BorderDist",
       "Name": "LOD 4-5 Border Distance",
-      "Description": "Distance (m) where the model switches from LOD 4 to LOD 5, times the LOD Type's scale. Works like LOD 0-1 Border Distance. 9999 = never (most retail rows)."
+      "Description": "Distance (m) where the model switches from LOD 4 to LOD 5, times the LOD Type's scale. Works like LOD 0-1 Border Distance. 9999 = never."
     },
     {
       "Field": "lv45_PlayDist",
@@ -112,52 +112,52 @@
     {
       "Field": "isShadowOnly",
       "Name": "Shadow Only",
-      "Description": "The model is drawn only as a shadow. An instance's own setting can override this. Off in every retail row."
+      "Description": "The model is drawn only as a shadow. An instance's own setting can override this."
     },
     {
       "Field": "drawByReflectCam",
       "Name": "Drawn in Reflections",
-      "Description": "The model is drawn by the reflection camera. An instance's own setting can override this. Off in every retail row."
+      "Description": "The model is drawn by the reflection camera. An instance's own setting can override this."
     },
     {
       "Field": "drawOnlyReflectCam",
       "Name": "Drawn Only in Reflections",
-      "Description": "The model is drawn only by the reflection camera. An instance's own setting can override this. Off in every retail row."
+      "Description": "The model is drawn only by the reflection camera. An instance's own setting can override this."
     },
     {
       "Field": "IncludeLodMapLv",
       "Name": "Include LOD Map Level",
-      "Description": "Appears unused by the game. Retail sets it widely (-1 to 2)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isNoFarClipDraw",
       "Name": "Ignore Far Clip",
-      "Description": "Read for assets. Retail sets it on the skydome rows (850–899) and a few others. The game reads it into the asset's draw settings; its rendering effect was not traced."
+      "Description": "Read for assets. Its effect is not known."
     },
     {
       "Field": "lodType",
       "Name": "LOD Type",
-      "Description": "Picks the LoadBalancerDrawDistScaleParam rows whose value at the current load level scales this model's distances. The row is LOD Type for the LOD borders, 100 + LOD Type for texture LOD, and 400 + LOD Type for motion blur. 0–10. Retail: 1 for most rows, 8/9/10 for player host/client/loading."
+      "Description": "Picks the LoadBalancerDrawDistScaleParam rows whose value at the current load level scales this model's distances. The row is LOD Type for the LOD borders, 100 + LOD Type for texture LOD, and 400 + LOD Type for motion blur."
     },
     {
       "Field": "shadowDrawLodOffset",
       "Name": "Shadow LOD Offset",
-      "Description": "LOD levels added when the model is drawn into shadows, so shadows can use a simpler LOD. Retail 0–2."
+      "Description": "LOD levels added when the model is drawn into shadows, so shadows can use a simpler LOD."
     },
     {
       "Field": "isTraceCameraXZ",
       "Name": "Follow Camera on XZ Plane",
-      "Description": "Read for assets. Retail sets it on the skydome rows (850–899) and a few others. The game reads it into the asset's draw settings; its effect was not traced."
+      "Description": "Read for assets. Its effect is not known."
     },
     {
       "Field": "isSkydomeDrawPhase",
       "Name": "Draw in Skydome Phase",
-      "Description": "Read for assets. Retail sets it on the skydome rows (840–899) and a few others. The game reads it into the asset's draw settings; its effect was not traced."
+      "Description": "Read for assets. Its effect is not known."
     },
     {
       "Field": "DistantViewModel_BorderDist",
       "Name": "Distant View Border Distance",
-      "Description": "Read for assets (m). The game reads it into the asset's draw settings (30 when no row is found); its effect was not traced. Retail sets it on a few rows (2060–3160)."
+      "Description": "Distance (m), read for assets. 30 is used when no row is found. Its effect is not known."
     },
     {
       "Field": "DistantViewModel_PlayDist",
@@ -167,7 +167,7 @@
     {
       "Field": "LimtedActivate_BorderDist_forGrid",
       "Name": "Grid Activation Limit Distance",
-      "Description": "Read for assets (m). The game reads it into the asset's draw settings (-1 when no row is found); its effect was not traced. -1 in most retail rows; set on some distant-view rows."
+      "Description": "Distance (m), read for assets. -1 is used when no row is found. Its effect is not known."
     },
     {
       "Field": "LimtedActivate_PlayDist_forGrid",
@@ -177,7 +177,7 @@
     {
       "Field": "zSortOffsetForNoFarClipDraw",
       "Name": "Z-Sort Offset (Ignore Far Clip)",
-      "Description": "Read for assets. The game reads it into the asset's draw settings; its effect was not traced. Retail sets 512–8000 on the skydome rows (850–899) and a few others."
+      "Description": "Read for assets. Its effect is not known."
     },
     {
       "Field": "shadowDrawAlphaTestDist",
@@ -187,12 +187,12 @@
     {
       "Field": "fowardDrawEnvmapBlendType",
       "Name": "Forward Draw Envmap Blend Type",
-      "Description": "Read for assets. The game reads only whether it is 0 into the asset's draw settings; its effect was not traced. 0 in every retail row."
+      "Description": "Read for assets; the game only checks whether it is 0. Its effect is not known."
     },
     {
       "Field": "LBDrawDistScaleParamID",
       "Name": "Load Balancer Scale ID",
-      "Description": "LoadBalancerNewDrawDistScaleParam row (0–47) that scales Draw Distance and Shadow Draw Distance as the load balancer lowers quality. A missing row or an ID of 48 or above means no scaling. Retail: 20 (scale 1) for most rows."
+      "Description": "LoadBalancerNewDrawDistScaleParam row (0–47) that scales Draw Distance and Shadow Draw Distance as the load balancer lowers quality. A missing row or an ID of 48 or above means no scaling."
     },
     {
       "Field": "resereve",

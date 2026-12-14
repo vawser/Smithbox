@@ -78,6 +78,15 @@
           "Text": "Category 7"
         }
       ]
+    },
+    {
+      "Key": "8",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Category 8"
+        }
+      ]
     }
   ]
 }

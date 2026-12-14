@@ -2,12 +2,12 @@
   "Param": "MAGIC_PARAM_ST",
   "Type": "MAGIC_PARAM_ST",
   "Name": "MAGIC_PARAM_ST",
-  "Description": "Defines spells (sorceries and incantations): costs, stat requirements, catalyst type, use restrictions, stat- and SpEffect-based replacement, and up to ten Attack, Bullet or SpEffect references that the casting animation fires. The spell's inventory entry (icon, sort order) is the EquipParamGoods row with the same ID.",
+  "Description": "Defines spells (sorceries and incantations): costs, stat requirements, catalyst type, use restrictions, stat- and SpEffect-based replacement, and up to ten Attack, Bullet or SpEffect references that the casting animation fires.\n\nThe spell's inventory entry (icon, sort order) is the EquipParamGoods row with the same ID.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Development flag for network-test builds. Not read by the retail game."
+      "Description": "Development flag for network-test builds. Not read by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,12 +22,12 @@
     {
       "Field": "yesNoDialogMessageId",
       "Name": "Confirmation Dialog Message ID",
-      "Description": "Text of the Yes/No confirmation used by the menu the spell opens (Menu Opened on Use). Retail: always 0."
+      "Description": "Text of the Yes/No confirmation used by the menu the spell opens (Menu Opened on Use)."
     },
     {
       "Field": "limitCancelSpEffectId",
       "Name": "Category Block Bypass SpEffect ID",
-      "Description": "While the caster has this SpEffect active, the Blocking SpEffect Category restriction is ignored. Other restrictions still apply. −1: none. Retail: always −1."
+      "Description": "While the caster has this SpEffect active, the Blocking SpEffect Category restriction is ignored. Other restrictions still apply. −1: none."
     },
     {
       "Field": "sortId",
@@ -42,7 +42,7 @@
     {
       "Field": "aiNotifyType",
       "Name": "AI Notification Type",
-      "Description": "Notification sent to the AI system when the spell activates: 1 and 2 send two different notifications (the AI reaction to each was not traced). 0: none. Retail: always 0."
+      "Description": "Notification sent to the AI system when the spell activates. Values 1 and 2 send two different notifications whose effects are not known."
     },
     {
       "Field": "mp",
@@ -57,27 +57,27 @@
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Appears unused by the game. The menu icon comes from the spell's EquipParamGoods row (same ID); retail values here don't match the icons shown."
+      "Description": "Appears unused by the game. The menu icon comes from the spell's EquipParamGoods row (same ID)."
     },
     {
       "Field": "behaviorId",
       "Name": "Behavior ID",
-      "Description": "Appears unused by the game. Retail: always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "mtrlItemId",
       "Name": "Material Item ID",
-      "Description": "Appears unused by the game. Retail: always −1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "replaceMagicId",
       "Name": "Replacement Spell ID - SpEffect State",
-      "Description": "Magic ID cast in place of this spell while the caster has an active SpEffect of the Replacement SpEffect State. Checked after the stat-based replacement, on the spell that results from it. −1 or 0: none. Retail: always −1."
+      "Description": "Magic ID cast in place of this spell while the caster has an active SpEffect of the Replacement SpEffect State. Checked after the stat-based replacement, on the spell that results from it. −1 or 0: none."
     },
     {
       "Field": "maxQuantity",
       "Name": "Casts per Memorised Copy",
-      "Description": "Leftover limited-casts system from earlier games. 0 or more: each memorised copy holds three times this many cast units and a cast uses 3 (2 or 6 under some SpEffect states), so the value is the number of casts. −1: unlimited. Retail: always −1."
+      "Description": "Leftover limited-casts system from earlier games. 0 or more: each memorised copy holds three times this many cast units and a cast uses 3 (2 or 6 under some SpEffect states), so the value is the number of casts. −1: unlimited."
     },
     {
       "Field": "refCategory1",
@@ -87,7 +87,7 @@
     {
       "Field": "overDexterity",
       "Name": "Dexterity over Start Value",
-      "Description": "Appears unused by the game. Retail: always 99."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "refCategory2",
@@ -112,17 +112,17 @@
     {
       "Field": "analogDexterityMin",
       "Name": "Casting Speed - DEX Start",
-      "Description": "DEX at which casting speed starts to improve. The cast animation's cancel point moves linearly from no speed-up at or below this DEX to the full speed-up at or above Casting Speed - DEX End. The DEX used includes SpEffect Cast Speed + bonuses. Retail: 10 on player spells, 1 on NPC spells."
+      "Description": "DEX at which casting speed starts to improve. The cast animation's cancel point moves linearly from no speed-up at or below this DEX to the full speed-up at or above Casting Speed - DEX End. The DEX used includes SpEffect Cast Speed + bonuses."
     },
     {
       "Field": "analogDexterityMax",
       "Name": "Casting Speed - DEX End",
-      "Description": "DEX at which casting speed reaches its full speed-up (see Casting Speed - DEX Start). A value below the start is raised to it; equal values give the full speed-up at any DEX. Retail: 70 on player spells, 20 on NPC spells."
+      "Description": "DEX at which casting speed reaches its full speed-up (see Casting Speed - DEX Start). A value below the start is raised to it; equal values give the full speed-up at any DEX."
     },
     {
       "Field": "ezStateBehaviorType",
       "Name": "Spell Type",
-      "Description": "0 Sorcery, 1 Incantation, 2 Pyromancy, 3 Vow Magic (2 and 3 are leftovers). Sets which catalysts can cast it (armament flags Enables Sorcery / Incantations / Pyromancy / Vow Magic), which SpEffect FP cost rate applies, the type text in the menu, and the attack category used for some attack modifiers. 3 also requires the caster's covenant to be allowed by the Covenant flags."
+      "Description": "Which kind of spell this is. Pyromancy and Vow Magic are leftovers from earlier games.\n\nIt sets which catalysts can cast the spell (armament flags Enables Sorcery / Incantations / Pyromancy / Vow Magic), which SpEffect FP cost rate applies, the type text in the menu, and the attack category used for some attack modifiers. Vow Magic also requires the caster's covenant to be allowed by the Covenant flags."
     },
     {
       "Field": "refCategory3",
@@ -132,7 +132,7 @@
     {
       "Field": "spEffectCategory",
       "Name": "Attack Behavior Category",
-      "Description": "Category of the spell's attacks, used to decide which SpEffect attack modifiers apply to them (same categories as the goods and accessory fields). Retail: 3 Sorcery or 4 Incantation."
+      "Description": "Category of the spell's attacks, used to decide which SpEffect attack modifiers apply to them (same categories as the goods and accessory fields)."
     },
     {
       "Field": "refType",
@@ -142,7 +142,7 @@
     {
       "Field": "opmeMenuType",
       "Name": "Menu Opened on Use",
-      "Description": "Menu opened when the spell is used (same options as goods). 0: none. A spell with a menu is blocked while that menu can't be opened. Retail: always 0."
+      "Description": "Menu opened when the spell is used (same options as goods). A spell with a menu is blocked while that menu can't be opened."
     },
     {
       "Field": "refCategory4",
@@ -152,77 +152,77 @@
     {
       "Field": "hasSpEffectType",
       "Name": "Replacement SpEffect State",
-      "Description": "SpEffect state type that triggers Replacement Spell ID - SpEffect State. 0: none. Retail: always 0."
+      "Description": "SpEffect state type that triggers Replacement Spell ID - SpEffect State. 0: none."
     },
     {
       "Field": "replaceCategory",
       "Name": "Replace Category",
-      "Description": "Adds a replace level to the Reference IDs while certain SpEffect states are active: 1 uses Replace Level 1/2 (+1/+2), 2 uses Item Replace Level 1–4 (+1 to +4). 0: none. Retail: always 0."
+      "Description": "Adds a replace level to the Reference IDs while certain SpEffect states are active: Replace by Level (2 Steps) uses Replace Level 1/2 (+1/+2), Replace by Level (4 Steps) uses Item Replace Level 1–4 (+1 to +4)."
     },
     {
       "Field": "useLimitCategory",
       "Name": "Blocking SpEffect Category",
-      "Description": "The spell can't be cast while the caster has an active SpEffect of the category this value stands for (some values cover several categories, as the option names show), unless the Category Block Bypass SpEffect is active. 0: no limit. Retail: always 0."
+      "Description": "The spell can't be cast while the caster has an active SpEffect of the category this value stands for (some values cover several categories, as the option names show), unless the Category Block Bypass SpEffect is active. 0: no limit."
     },
     {
       "Field": "vowType0",
       "Name": "Covenant 0 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 0. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 0. Elden Ring has no covenants."
     },
     {
       "Field": "vowType1",
       "Name": "Covenant 1 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 1. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 1. Elden Ring has no covenants."
     },
     {
       "Field": "vowType2",
       "Name": "Covenant 2 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 2. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 2. Elden Ring has no covenants."
     },
     {
       "Field": "vowType3",
       "Name": "Covenant 3 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 3. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 3. Elden Ring has no covenants."
     },
     {
       "Field": "vowType4",
       "Name": "Covenant 4 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 4. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 4. Elden Ring has no covenants."
     },
     {
       "Field": "vowType5",
       "Name": "Covenant 5 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 5. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 5. Elden Ring has no covenants."
     },
     {
       "Field": "vowType6",
       "Name": "Covenant 6 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 6. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 6. Elden Ring has no covenants."
     },
     {
       "Field": "vowType7",
       "Name": "Covenant 7 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 7. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 7. Elden Ring has no covenants."
     },
     {
       "Field": "enable_multi",
       "Name": "Usable During Multiplayer",
-      "Description": "The spell can be cast while a multiplayer session is active. Off: blocked during multiplayer (and in one further character state that was not identified). Retail: always on."
+      "Description": "The spell can be cast while a multiplayer session is active. Off: blocked during multiplayer (and in one further character state that was not identified)."
     },
     {
       "Field": "enable_multi_only",
       "Name": "Only Usable During Multiplayer",
-      "Description": "The spell is blocked unless an online multiplayer session is active. Retail: always off."
+      "Description": "The spell is blocked unless an online multiplayer session is active."
     },
     {
       "Field": "isEnchant",
       "Name": "Armament Buff Spell",
-      "Description": "The spell can only be cast when the armament it buffs is buffable (Is Buffable in EquipParamWeapon). Retail: the armament buffs such as Scholar's Armament."
+      "Description": "The spell can only be cast when the armament it buffs is buffable (Is Buffable in EquipParamWeapon). Used by the armament buffs, such as Scholar's Armament."
     },
     {
       "Field": "isShieldEnchant",
       "Name": "Shield Buff Spell",
-      "Description": "The spell can only be cast when the shield it buffs can guard (Enables Guard in EquipParamWeapon). Retail: Scholar's Shield."
+      "Description": "The spell can only be cast when the shield it buffs can guard (Enables Guard in EquipParamWeapon). Used by shield buffs, such as Scholar's Shield."
     },
     {
       "Field": "enable_live",
@@ -247,22 +247,22 @@
     {
       "Field": "disableOffline",
       "Name": "Blocked While Offline",
-      "Description": "The spell is blocked while the game isn't connected online. Retail: always off."
+      "Description": "The spell is blocked while the game isn't connected online."
     },
     {
       "Field": "castResonanceMagic",
       "Name": "Cast Resonance Magic",
-      "Description": "Appears unused by the game. Retail: always off."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isValidTough_ProtSADmg",
       "Name": "Toughness Check at Base Poise",
-      "Description": "Appears unused by the game. Retail: always off."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isWarpMagic",
       "Name": "Blocked by Warp Ban",
-      "Description": "The spell is blocked while the Warp Ban SpEffect state (278) is active. Retail: always off."
+      "Description": "The spell is blocked while the Warp Ban SpEffect state (278) is active."
     },
     {
       "Field": "enableRiding",
@@ -272,7 +272,7 @@
     {
       "Field": "disableRiding",
       "Name": "Only Usable While Riding",
-      "Description": "The spell is blocked while not mounted. Retail: always off."
+      "Description": "The spell is blocked while not mounted."
     },
     {
       "Field": "isUseNoAttackRegion",
@@ -287,42 +287,42 @@
     {
       "Field": "vowType8",
       "Name": "Covenant 8 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 8. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 8. Elden Ring has no covenants."
     },
     {
       "Field": "vowType9",
       "Name": "Covenant 9 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 9. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 9. Elden Ring has no covenants."
     },
     {
       "Field": "vowType10",
       "Name": "Covenant 10 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 10. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 10. Elden Ring has no covenants."
     },
     {
       "Field": "vowType11",
       "Name": "Covenant 11 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 11. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 11. Elden Ring has no covenants."
     },
     {
       "Field": "vowType12",
       "Name": "Covenant 12 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 12. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 12. Elden Ring has no covenants."
     },
     {
       "Field": "vowType13",
       "Name": "Covenant 13 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 13. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 13. Elden Ring has no covenants."
     },
     {
       "Field": "vowType14",
       "Name": "Covenant 14 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 14. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 14. Elden Ring has no covenants."
     },
     {
       "Field": "vowType15",
       "Name": "Covenant 15 Allowed",
-      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 15. Elden Ring has no covenants. Retail: always on."
+      "Description": "Leftover covenant filter: the spell can only be cast when the caster's covenant (vow) type has its flag on; this is the flag for type 15. Elden Ring has no covenants."
     },
     {
       "Field": "castSfxId",
@@ -342,12 +342,12 @@
     {
       "Field": "toughnessCorrectRate",
       "Name": "Toughness Correction",
-      "Description": "Appears unused by the game. Retail: always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "ReplacementStatusType",
       "Name": "Stat Replacement - Stat",
-      "Description": "Stat checked for the stat-based replacement: 0 STR, 1 DEX, 2 FTH, 3 INT. Slots are checked from 4 down to 1: the first Replacement Threshold the caster's stat is above picks that slot's Replacement Spell ID, and if that ID is −1 the spell isn't replaced. Retail: Carian Retaliation becomes 4641 above 34 INT and 4642 above 51 INT."
+      "Description": "Stat checked for the stat-based replacement.\n\nSlots are checked from 4 down to 1: the first Replacement Threshold the caster's stat is above picks that slot's Replacement Spell ID, and if that ID is −1 the spell isn't replaced."
     },
     {
       "Field": "ReplacementStatus1",
@@ -377,7 +377,7 @@
     {
       "Field": "consumeSA",
       "Name": "Poise Consumption",
-      "Description": "Super armor (poise) value stored with the cast when a reference slot with Consumption Type Default or Charged fires (0 for None); what then uses it was not traced. Retail: 1 on 17 spells (for example Dragonclaw), else 0."
+      "Description": "Super armor (poise) value stored with the cast when a reference slot with Consumption Type Default or Charged fires (0 for None). What uses it afterwards is not known."
     },
     {
       "Field": "ReplacementMagic1",
@@ -412,7 +412,7 @@
     {
       "Field": "createLimitGroupId",
       "Name": "Bullet Create Limit Group",
-      "Description": "Casting is blocked while the BulletCreateLimitParam group with this ID has reached its limit. 0: none. Retail: always 0."
+      "Description": "Casting is blocked while the BulletCreateLimitParam group with this ID has reached its limit. 0: none."
     },
     {
       "Field": "refCategory6",
@@ -427,7 +427,7 @@
     {
       "Field": "subCategory2",
       "Name": "Spell Sub-Category [2]",
-      "Description": "Second spell group tag, used like Spell Sub-Category [1]. Retail: 123 (Magma Attack) on the magma sorceries. 0: none."
+      "Description": "Second spell group tag, used like Spell Sub-Category [1]. 0: none."
     },
     {
       "Field": "refCategory7",

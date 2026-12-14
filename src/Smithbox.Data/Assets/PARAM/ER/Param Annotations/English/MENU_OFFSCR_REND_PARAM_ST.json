@@ -2,7 +2,7 @@
   "Param": "MENU_OFFSCR_REND_PARAM_ST",
   "Type": "MENU_OFFSCR_REND_PARAM_ST",
   "Name": "MENU_OFFSCR_REND_PARAM_ST",
-  "Description": "Camera and lighting for the menu's off-screen model renders. The game picks fixed row IDs per render: 0 character creation preview (body, also the nude and second previews), 1 character creation close-up camera, 2 status screen body, 3 ranking body, 10 character creation face grid, 11 \"KickFace\" portraits, 12 and 15 status screen face, 13 ranking face, 14 sign face, 20 profile portraits.",
+  "Description": "Camera and lighting for the menu's off-screen model renders. The game picks fixed row IDs per render:\n\n0: character creation preview (body, also the nude and second previews)\n1: character creation close-up camera\n2: status screen body\n3: ranking body\n10: character creation face grid\n11: \"KickFace\" portraits\n12 and 15: status screen face\n13: ranking face\n14: sign face\n20: profile portraits",
   "Fields": [
     {
       "Field": "camAtPosX",
@@ -12,7 +12,7 @@
     {
       "Field": "camAtPosY",
       "Name": "Camera Target Y",
-      "Description": "Height of the point the camera looks at, in metres in the model's space. Retail 0.85-0.98 for body views, about 1.55 for face views."
+      "Description": "Height of the point the camera looks at, in metres in the model's space."
     },
     {
       "Field": "camAtPosZ",

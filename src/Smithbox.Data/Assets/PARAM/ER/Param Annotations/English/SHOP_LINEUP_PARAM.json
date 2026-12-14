@@ -47,7 +47,7 @@
     {
       "Field": "costType",
       "Name": "Currency Type",
-      "Description": "Currency of the price: 0 Runes, 1 Dragon Heart, 2 Starlight Shards, 3 Goods 22000 (not in retail), 4 Lost Ashes of War, 5 Heart of Bayle. Applies to both the overridden and the computed price."
+      "Description": "Currency of the price. Applies to both the overridden and the computed price. Unknown (Goods 22000) is not used by any existing row."
     },
     {
       "Field": "pad1",
@@ -57,7 +57,7 @@
     {
       "Field": "setNum",
       "Name": "Amount on Purchase",
-      "Description": "Items received per purchase; above 1 the menu shows the set size. Retail crafting uses 5 and 10 for darts and arrows."
+      "Description": "Items received per purchase; above 1 the menu shows the set size."
     },
     {
       "Field": "value_Add",
@@ -77,7 +77,7 @@
     {
       "Field": "nameMsgId",
       "Name": "Name - Text ID",
-      "Description": "Text ID replacing the item's name, summary and description, from the text files of the Equipment Type. −1: the item's own texts. Retail uses it for the map notes."
+      "Description": "Text ID replacing the item's name, summary and description, from the text files of the Equipment Type. −1: the item's own texts."
     },
     {
       "Field": "menuTitleMsgId",

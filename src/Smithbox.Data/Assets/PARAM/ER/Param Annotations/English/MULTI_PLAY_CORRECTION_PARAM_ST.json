@@ -22,7 +22,7 @@
     {
       "Field": "client1SpEffectId",
       "Name": "SpEffect ID: 1 Other Player",
-      "Description": "SpEffect applied to the enemy while 1 other player is in the world. -1: remove the scaling effect instead. Retail uses SpEffects 7800-7882 (state 282)."
+      "Description": "SpEffect applied to the enemy while 1 other player is in the world. -1: remove the scaling effect instead."
     },
     {
       "Field": "client2SpEffectId",
@@ -37,7 +37,7 @@
     {
       "Field": "bOverrideSpEffect",
       "Name": "Update Mode",
-      "Description": "When the scaling SpEffect is (re)applied. 0: only when an event command applies it, using the player count recorded by the session (retail bosses such as Rennala); 1: follows the current player count, re-applied when it changes (regular enemies); 2: re-applied only when the player count rises above the highest count seen, so scaling never drops (e.g. Black Knife Assassin boss)."
+      "Description": "When the scaling SpEffect is (re)applied.\n\nWith Event Only, only when an event command applies it, using the player count recorded by the session. With Follow Player Count, it follows the current player count and is re-applied when it changes. With Increase Only, it is re-applied only when the player count rises above the highest count seen, so scaling never drops."
     },
     {
       "Field": "pad3",

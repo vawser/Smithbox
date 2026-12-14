@@ -1422,7 +1422,7 @@
     {
       "Field": "unk2a4",
       "Name": "Unused",
-      "Description": "Appears unused by the game. Retail: 0 except row 85305000 (Mining ship interceptor machine gun), where it holds 3.0 stored as a float."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "totalBulletNum",
@@ -1457,7 +1457,7 @@
     {
       "Field": "lockTimeSec",
       "Name": "Lock Time",
-      "Description": "Appears unused by the game. Retail sets 0.5 to 2.3 on some BAWS MT weapons."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "bladeHomingParamId",
@@ -1502,7 +1502,7 @@
     {
       "Field": "operationPartsId",
       "Name": "Operation Permission Type ID",
-      "Description": "Picks the AtkNpcOperationPartsParam row for this weapon's slot when the character is set up: row ID = the NPC's Operation Permission Type Offset × 10000 + this value. Retail: 0 on every row."
+      "Description": "Picks the AtkNpcOperationPartsParam row for this weapon's slot when the character is set up: row ID = the NPC's Operation Permission Type Offset × 10000 + this value."
     },
     {
       "Field": "bulletCost",

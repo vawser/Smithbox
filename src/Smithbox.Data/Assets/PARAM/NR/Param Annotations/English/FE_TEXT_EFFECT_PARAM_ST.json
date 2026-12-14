@@ -12,12 +12,12 @@
     {
       "Field": "dispQueueIndex",
       "Name": "Display Queue",
-      "Description": "Which of the HUD's text-effect queues the text is sent to (0-3). Retail: 3 for day, night and event banners, 2 for status ailment banners, 0 for enemy-felled and result banners, 1 on row 2110."
+      "Description": "Which of the HUD's text-effect queues the text is sent to (0-3)."
     },
     {
       "Field": "unknown_1",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "textId",
@@ -47,17 +47,17 @@
     {
       "Field": "dispTime",
       "Name": "Display Time",
-      "Description": "Seconds the text stays on screen before it ends. Negative: stays until the game closes it. Retail: 0 on most rows, -1 on Matchmaking... / Preparing... and the player-name rows, 6 on Matchmaking complete / cancelled, 7 on rows 8001-8006."
+      "Description": "Seconds the text stays on screen before it ends. Negative: stays until the game closes it."
     },
     {
       "Field": "textId2",
       "Name": "Text ID 2",
-      "Description": "Text used when the game shows the second variant of this effect. -1 falls back to Text ID. Retail: set on the Matchmaking and player-name rows."
+      "Description": "Text used when the game shows the second variant of this effect. -1 falls back to Text ID."
     },
     {
       "Field": "textId3",
       "Name": "Text ID 3",
-      "Description": "Text used when the game shows the third variant of this effect. -1 falls back to the second text. Retail: set only on row 10000."
+      "Description": "Text used when the game shows the third variant of this effect. -1 falls back to the second text."
     },
     {
       "Field": "pad4",

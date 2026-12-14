@@ -2,7 +2,7 @@
   "Param": "EQUIP_PARAM_WEAPON_ST",
   "Type": "EQUIP_PARAM_WEAPON_ST",
   "Name": "EQUIP_PARAM_WEAPON_ST",
-  "Description": "Defines weapon types and each affinity.\nIncludes arrows and bolts. Responsible for scaling shown on certain consumables.\nIDs not ending in a multiple of 100 are ignored.\nPermitting affinities on a weapon without affinity rows at the correct IDs will result in the nearest 10000 being used.\nSpEffects specified here can be modified by upgrades in ReinforceParamWeapon.",
+  "Description": "Defines weapon types and each affinity. Includes arrows and bolts. Responsible for scaling shown on certain consumables.\n\nIDs not ending in a multiple of 100 are ignored.\n\nPermitting affinities on a weapon without affinity rows at the correct IDs will result in the nearest 10000 being used.\n\nSpEffects specified here can be modified by upgrades in ReinforceParamWeapon.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -22,7 +22,7 @@
     {
       "Field": "behaviorVariationId",
       "Name": "Behavior Variation ID",
-      "Description": "Picks the BehaviorParam rows of the weapon's attacks. Row = P x 100000000 + this x 1000 + J, where J is the last three digits of the animation's behavior judge ID and P is that ID / 1000 (1 when it is below 1000). If that row is missing (judge IDs of 1000 and up), the value rounded down to a multiple of 100 is tried. Values above 99999 are ignored."
+      "Description": "Picks the BehaviorParam rows of the weapon's attacks.\n\nRow = P x 100000000 + this x 1000 + J, where J is the last three digits of the animation's behavior judge ID and P is that ID / 1000 (1 when it is below 1000).\n\nIf that row is missing (judge IDs of 1000 and up), the value rounded down to a multiple of 100 is tried. Values above 99999 are ignored."
     },
     {
       "Field": "sortId",
@@ -262,7 +262,7 @@
     {
       "Field": "ultimateCharge",
       "Name": "Ultimate Art Charge",
-      "Description": "Ultimate Art gauge gained per hit with this weapon, × the attack's Attack Correction: Ultimate Art / 100 × the global Ultimate Art Charge Rate (0.9). 0: none. Retail: 13 on most weapons, 20, 25 or 10 on others."
+      "Description": "Ultimate Art gauge gained per hit with this weapon, × the attack's Attack Correction: Ultimate Art / 100 × the global Ultimate Art Charge Rate (0.9). 0: none."
     },
     {
       "Field": "attackThrowEscape",
@@ -577,7 +577,7 @@
     {
       "Field": "isHeroStartWeapon",
       "Name": "Hero Starting Weapon",
-      "Description": "Set on each hero's starting weapon and its variants. Read when a special effect (such as a relic's) changes the weapon's skill, by the weapon buff slots set up at character start, and by the pickup, status and reinforce menus. Retail: set on the starting weapons of nine heroes and their variants (18 rows)."
+      "Description": "Set on each hero's starting weapon and its variants.\n\nRead when a special effect (such as a relic's) changes the weapon's skill, by the weapon buff slots set up at character start, and by the pickup, status and reinforce menus."
     },
     {
       "Field": "isCustom",
@@ -647,7 +647,7 @@
     {
       "Field": "affectedByCharacterScale",
       "Name": "Affected By Character Scale",
-      "Description": "Passed to the weapon model setup when the weapon model is loaded; its effect is not established. Retail: set on 36 rows (bows, crossbows, ballistas, Serpent-Hunter, One-Eyed Shield)."
+      "Description": "Passed to the weapon model setup when the weapon model is loaded; its effect is not established. Set on bows, crossbows, ballistas, Serpent-Hunter and One-Eyed Shield."
     },
     {
       "Field": "enableThrow",
@@ -662,7 +662,7 @@
     {
       "Field": "enableSparringGrounds",
       "Name": "List in Sparring Grounds / Visual Codex",
-      "Description": "The weapon is listed in the Sparring Grounds weapon list and the Visual Codex, while Appearance Event Flag ID allows it. Retail: set on 389 rows."
+      "Description": "The weapon is listed in the Sparring Grounds weapon list and the Visual Codex, while Appearance Event Flag ID allows it."
     },
     {
       "Field": "defSfxMaterial1",
@@ -867,7 +867,7 @@
     {
       "Field": "useSwordArtsTable",
       "Name": "Use Skill Table",
-      "Description": "Set: the weapon's skill is taken from its Sword Arts Table ID (SwordArtsTableParam) instead of its fixed skill; also read by the item menus. Retail set on 1,619 rows, clear on 698 (weapons with fixed skills)."
+      "Description": "Set: the weapon's skill is taken from its Sword Arts Table ID (SwordArtsTableParam) instead of its fixed skill; also read by the item menus. Clear for weapons with fixed skills."
     },
     {
       "Field": "correctType_Magic",
@@ -1327,12 +1327,12 @@
     {
       "Field": "saGuardCutRate",
       "Name": "Guard Poise Rate [%]",
-      "Description": "The player-side value of the super-armour query that reads Poise Guard Cut Rate from NpcParam for enemies: the current weapon's value × 0.01 (0 without a weapon). How the poise code uses it is not established. Retail 0 on most weapons; 100 on test straight swords, 10 on Unarmed."
+      "Description": "The player-side value of the super-armour query that reads Poise Guard Cut Rate from NpcParam for enemies: the current weapon's value × 0.01 (0 without a weapon). How the poise code uses it is not established."
     },
     {
       "Field": "defMaterialVariationValue",
       "Name": "Hit SFX Material Variation",
-      "Description": "Used for a player's hit when the attack's Defense SFX Material Variation is 255 (use weapon): picks the hit effect material variation. Retail 0 on every row."
+      "Description": "Used for a player's hit when the attack's Defense SFX Material Variation is 255 (use weapon): picks the hit effect material variation."
     },
     {
       "Field": "spAttributeVariationValue",
@@ -1342,7 +1342,7 @@
     {
       "Field": "unknown_5",
       "Name": "Hit Rate Modifier",
-      "Description": "Copied into the hit next to Critical Attack Rate as (100 + value) %; below 0 gives \"none\" (−1). Read for the player's weapon only; how the hit uses it is not established. Retail 0 on every row."
+      "Description": "Copied into the hit next to Critical Attack Rate as (100 + value) %; below 0 gives \"none\" (−1). Read for the player's weapon only; how the hit uses it is not established."
     },
     {
       "Field": "swordArtsTableId",
@@ -1352,12 +1352,12 @@
     {
       "Field": "sparringGroundsEventFlagId",
       "Name": "Appearance Event Flag ID",
-      "Description": "Event flag that must be on for the weapon to be listed in the Sparring Grounds and the Visual Codex. 0 or −1: always listed. Retail: 6951 on two Scholar's Thrusting Sword rows."
+      "Description": "Event flag that must be on for the weapon to be listed in the Sparring Grounds and the Visual Codex. 0 or −1: always listed."
     },
     {
       "Field": "heroMovesetOverrideID",
       "Name": "Hero Moveset Override",
-      "Description": "Animation set used for this weapon in place of its own when the hero given in Hero ID wields it. 0: none. Retail: 269 + the hero's number (270 Wylder … 280 Undertaker)."
+      "Description": "Animation set used for this weapon in place of its own when the hero given in Hero ID wields it. 0: none."
     },
     {
       "Field": "heroID",
@@ -1367,7 +1367,7 @@
     {
       "Field": "spAttributeMixcraft",
       "Name": "Magic Cocktail Element",
-      "Description": "Element the weapon's hits count as for elemental residue (10 Magic, 11 Fire, 12 Lightning, 13 Holy). 0: taken from the weapon's Special Attribute when that is Magic, Fire, Lightning or Holy, else none. Retail: 10 on Dark Moon Greatsword only."
+      "Description": "Element the weapon's hits count as for elemental residue (Magic, Fire, Lightning or Holy). 0: taken from the weapon's Special Attribute when that is Magic, Fire, Lightning or Holy, else none."
     },
     {
       "Field": "heroBehaviorVariationID",
@@ -1377,22 +1377,22 @@
     {
       "Field": "criticalAtkRate",
       "Name": "Critical Damage Multiplier",
-      "Description": "Multiplier on the damage of the weapon's critical attacks (backstabs and ripostes). Retail: 1; daggers 1.3, Black Knife 1.1, Misericorde 1.4, up to 1.5."
+      "Description": "Multiplier on the damage of the weapon's critical attacks (backstabs and ripostes). 1 is normal damage."
     },
     {
       "Field": "attachEffectId",
       "Name": "Fixed Attach Effect",
-      "Description": "Attach effect (AttachEffectParam) every copy of the weapon carries; its SpEffects are added with the weapon's others. −1: none. Retail: the unique effects of Legendary and Unique weapons."
+      "Description": "Attach effect (AttachEffectParam) every copy of the weapon carries; its SpEffects are added with the weapon's others. −1: none."
     },
     {
       "Field": "reviveDamage",
       "Name": "Revive Damage",
-      "Description": "Revive progress dealt to a downed ally per hit with this weapon, × the attack's Revive Damage % / 100. Retail: 14 or 20 on most weapons, 10 unarmed, 25 greatswords."
+      "Description": "Revive progress dealt to a downed ally per hit with this weapon, × the attack's Revive Damage % / 100."
     },
     {
       "Field": "unknown_11",
       "Name": "Menu Reference Attack ID Override",
-      "Description": "When 0 or more, the menus (item details and the character status screen) use this AtkParam ID as the weapon's reference attack when showing its values, instead of the one worked out from its behavior and bullet params. -1: work it out. Retail -1 on every row."
+      "Description": "When 0 or more, the menus (item details and the character status screen) use this AtkParam ID as the weapon's reference attack when showing its values, instead of the one worked out from its behavior and bullet params. -1: work it out."
     }
   ]
 }

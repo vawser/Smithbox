@@ -7,7 +7,7 @@
     {
       "Field": "spEffect00",
       "Name": "SpEffect: Depth 1",
-      "Description": "SpEffect applied to the enemy at Deep of Night depth 1. -1: none. Retail: rows 7700-7799 by threat level, five consecutive [Deep Night Scaling] effects per row (Depth 1-5)."
+      "Description": "SpEffect applied to the enemy at Deep of Night depth 1. -1: none."
     },
     {
       "Field": "spEffect01",

@@ -2,12 +2,12 @@
   "Param": "LOOK_AT_PARAM_ST",
   "Type": "LOOK_AT_PARAM_ST",
   "Name": "LOOK_AT_PARAM_ST",
-  "Description": "Turns weapon or body bones towards the target, with per-axis limits, turning speeds, aim corrections and lead. A LookAt ID (from an attack or an equipped part) selects a set of consecutive rows: row ID+k drives the k-th bone of the set, up to 24 rows. LookAtParam serves the player's AC and other AC-type characters and reads rows until the first missing ID; LookAtParam_Npc serves other enemies and checks all 24 IDs.",
+  "Description": "Turns weapon or body bones towards the target, with per-axis limits, turning speeds, aim corrections and lead.\n\nA LookAt ID (from an attack or an equipped part) selects a set of consecutive rows: row ID+k drives the k-th bone of the set, up to 24 rows. LookAtParam serves the player's AC and other AC-type characters and reads rows until the first missing ID; LookAtParam_Npc serves other enemies and checks all 24 IDs.",
   "Fields": [
     {
       "Field": "strCtrlBoneName",
       "Name": "Control Bone Name",
-      "Description": "Name of the bone this row turns, looked up in the character's model. If no bone has this name (\"-\" in most retail rows), the row applies only to a bone that the character's own data assigns to its slot in the set."
+      "Description": "Name of the bone this row turns, looked up in the character's model. If no bone has this name (for example \"-\"), the row applies only to a bone that the character's own data assigns to its slot in the set."
     },
     {
       "Field": "bRotEnableX",
@@ -22,7 +22,7 @@
     {
       "Field": "bRotInverse",
       "Name": "Flip Rotation",
-      "Description": "If ON, the bone's front is treated as facing backwards: the aim direction is reversed and the up and down limits swap. ON in nearly all retail rows."
+      "Description": "If ON, the bone's front is treated as facing backwards: the aim direction is reversed and the up and down limits swap."
     },
     {
       "Field": "bDirPosShootOffsetEnable",
@@ -87,17 +87,17 @@
     {
       "Field": "predictionShootObserveTime",
       "Name": "Target Prediction: Speed Observation Time",
-      "Description": "Appears unused by the game. Set in some retail rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "predictionBulletId",
       "Name": "Target Prediction: Bullet ID",
-      "Description": "Appears unused by the game: lead aiming uses the bullet of the weapon slot's attack. Set in most retail rows."
+      "Description": "Appears unused by the game: lead aiming uses the bullet of the weapon slot's attack."
     },
     {
       "Field": "predictionMaxTime",
       "Name": "Target Prediction: Maximum Duration",
-      "Description": "Appears unused by the game. Set in a few retail rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "predictionWepSlotIndex",

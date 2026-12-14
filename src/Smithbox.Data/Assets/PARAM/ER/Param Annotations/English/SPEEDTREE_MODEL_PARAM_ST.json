@@ -2,57 +2,57 @@
   "Param": "SPEEDTREE_MODEL_PARAM_ST",
   "Type": "SPEEDTREE_MODEL_PARAM_ST",
   "Name": "SPEEDTREE_MODEL_PARAM_ST",
-  "Description": "SpeedTree vegetation settings, apparently one row per tree asset (retail row IDs 801000 onward follow the AEG8xx asset IDs). Appears unused by the game: nothing reads this param.",
+  "Description": "SpeedTree vegetation settings, apparently one row per tree asset, with row IDs following the AEG8xx asset IDs. Appears unused by the game: nothing reads this param.",
   "Fields": [
     {
       "Field": "MinFadeLeaf",
       "Name": "Leaf - Min Fade",
-      "Description": "Appears unused by the game (retail 0 on all but 2 rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "MinFadeFrond",
       "Name": "Frond - Min Fade",
-      "Description": "Appears unused by the game (retail 0 on all but 2 rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "MinFadeBranch",
       "Name": "Branch - Min Fade",
-      "Description": "Appears unused by the game (retail 0.5 on most rows)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "MinTranslucencyLeaf",
       "Name": "Leaf - Min Translucency",
-      "Description": "Appears unused by the game (retail 10 on most rows, 0 on 14)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "MaxTranslucencyLeaf",
       "Name": "Leaf - Max Translucency",
-      "Description": "Appears unused by the game (retail 10 on most rows, 5 on 18)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "MinTranslucencyFrond",
       "Name": "Frond - Min Translucency",
-      "Description": "Appears unused by the game (retail 0 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "MaxTranslucencyFrond",
       "Name": "Frond - Max Translucency",
-      "Description": "Appears unused by the game (retail 5 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "MinTranslucencyBranch",
       "Name": "Branch - Min Translucency",
-      "Description": "Appears unused by the game (retail 0 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "MaxTranslucencyBranch",
       "Name": "Branch - Max Translucency",
-      "Description": "Appears unused by the game (retail 5 on every row)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "BillboardBackSpecularWeakenParam",
       "Name": "Billboard Specular Suppression Value",
-      "Description": "Appears unused by the game (retail 0.25 on all but 1 row)."
+      "Description": "Appears unused by the game."
     }
   ]
 }

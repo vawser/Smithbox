@@ -17,7 +17,7 @@
     {
       "Field": "compareType",
       "Name": "Compare Type",
-      "Description": "0: matches when the property equals Value. 1: matches when the property is Value or more. 2: always matches (catch-all). Other values never match."
+      "Description": "How the property is compared with Value. Other values never match."
     },
     {
       "Field": "pad1",

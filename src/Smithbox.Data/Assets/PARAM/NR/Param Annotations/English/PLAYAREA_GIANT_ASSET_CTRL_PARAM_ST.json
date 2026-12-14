@@ -7,97 +7,97 @@
     {
       "Field": "moveAssetId",
       "Name": "Moving Assets: Asset ID",
-      "Description": "Model number of the assets that move with the clock (AEG594_010 is 594010). Retail 594010."
+      "Description": "Model number of the assets that move with the clock (AEG594_010 is 594010)."
     },
     {
       "Field": "moveAssetInstanceNoMin",
       "Name": "Moving Assets: Instance Number - Min",
-      "Description": "Lowest instance number of the moving assets (Likely the number after the model in the placed asset's name). Retail 1000."
+      "Description": "Lowest instance number of the moving assets (likely the number after the model in the placed asset's name)."
     },
     {
       "Field": "moveAssetInstanceNoMax",
       "Name": "Moving Assets: Instance Number - Max",
-      "Description": "Highest instance number of the moving assets (inclusive). Retail 2000."
+      "Description": "Highest instance number of the moving assets (inclusive)."
     },
     {
       "Field": "fixedAssetId",
       "Name": "Fixed Assets: Asset ID",
-      "Description": "Model number of the assets that stay in place but share the visibility and material value (AEG594_011 is 594011). Retail 594011."
+      "Description": "Model number of the assets that stay in place but share the visibility and material value (AEG594_011 is 594011)."
     },
     {
       "Field": "fixedAssetInstanceNoMin",
       "Name": "Fixed Assets: Instance Number - Min",
-      "Description": "Lowest instance number of the fixed assets. Retail 1000."
+      "Description": "Lowest instance number of the fixed assets."
     },
     {
       "Field": "fixedAssetInstanceNoMax",
       "Name": "Fixed Assets: Instance Number - Max",
-      "Description": "Highest instance number of the fixed assets (inclusive). Retail 2000."
+      "Description": "Highest instance number of the fixed assets (inclusive)."
     },
     {
       "Field": "moveSpeed",
       "Name": "Moving Assets: Speed",
-      "Description": "How far the moving assets travel per in-game second, along a fixed horizontal direction taken from each asset's placement. Retail 0.1."
+      "Description": "How far the moving assets travel per in-game second, along a fixed horizontal direction taken from each asset's placement."
     },
     {
       "Field": "activeRange",
       "Name": "Moving Assets: Active Range",
-      "Description": "A moving asset farther than this from the reference point on the X or Z axis is turned off. Retail 99999 (never)."
+      "Description": "A moving asset farther than this from the reference point on the X or Z axis is turned off. A very large value (such as 99999) never turns it off."
     },
     {
       "Field": "materialExParamId",
       "Name": "Material Ex Param ID",
-      "Description": "MaterialExParam row that the time-of-day value drives on both asset groups. No row: nothing is set up. Retail 4000."
+      "Description": "MaterialExParam row that the time-of-day value drives on both asset groups. No row: nothing is set up."
     },
     {
       "Field": "materialStartHour",
       "Name": "Material Value: Start Hour",
-      "Description": "In-game hour at which the material value starts moving from its start value. Retail 10."
+      "Description": "In-game hour at which the material value starts moving from its start value."
     },
     {
       "Field": "materialStartMinute",
       "Name": "Material Value: Start Minute",
-      "Description": "Minutes added to the start hour. Retail 0."
+      "Description": "Minutes added to the start hour."
     },
     {
       "Field": "materialEndHour",
       "Name": "Material Value: End Hour",
-      "Description": "In-game hour at which the material value reaches its end value (0:00 counts as 24:00; a range past midnight wraps). Retail 19."
+      "Description": "In-game hour at which the material value reaches its end value (0:00 counts as 24:00; a range past midnight wraps)."
     },
     {
       "Field": "materialEndMinute",
       "Name": "Material Value: End Minute",
-      "Description": "Minutes added to the end hour. Retail 0."
+      "Description": "Minutes added to the end hour."
     },
     {
       "Field": "materialValueStart",
       "Name": "Material Value: Start",
-      "Description": "Material value up to the start time; it changes linearly to the end value by the end time. If the end value is not greater, this value is used all day. Retail 0.25."
+      "Description": "Material value up to the start time; it changes linearly to the end value by the end time. If the end value is not greater, this value is used all day."
     },
     {
       "Field": "materialValueEnd",
       "Name": "Material Value: End",
-      "Description": "Material value from the end time on. Retail 0.7."
+      "Description": "Material value from the end time on."
     },
     {
       "Field": "materialPosValueStart",
       "Name": "Position Material Value: Start",
-      "Description": "Added to each asset's time-of-day material value while the asset is at Position Z: Start; it changes linearly to the End value as the asset's Z position reaches Position Z: End. Equal Z ends: this value is always added. Retail 0.3."
+      "Description": "Added to each asset's time-of-day material value while the asset is at Position Z: Start; it changes linearly to the End value as the asset's Z position reaches Position Z: End. Equal Z ends: this value is always added."
     },
     {
       "Field": "materialPosValueEnd",
       "Name": "Position Material Value: End",
-      "Description": "Value added at Position Z: End and beyond (see Position Material Value: Start). Retail 0."
+      "Description": "Value added at Position Z: End and beyond (see Position Material Value: Start)."
     },
     {
       "Field": "materialPosZStart",
       "Name": "Position Z: Start",
-      "Description": "Z position (world coordinates) of the asset at which Position Material Value: Start is added; the value is held beyond this end. Retail 50000."
+      "Description": "Z position (world coordinates) of the asset at which Position Material Value: Start is added; the value is held beyond this end."
     },
     {
       "Field": "materialPosZEnd",
       "Name": "Position Z: End",
-      "Description": "Z position (world coordinates) of the asset at which Position Material Value: End is reached; the ends may be given in either order. Retail -25000."
+      "Description": "Z position (world coordinates) of the asset at which Position Material Value: End is reached; the ends may be given in either order."
     }
   ]
 }

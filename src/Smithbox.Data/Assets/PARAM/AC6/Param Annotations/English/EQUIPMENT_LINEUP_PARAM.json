@@ -22,7 +22,7 @@
     {
       "Field": "equipType",
       "Name": "Part Category",
-      "Description": "Kind of part Part ID refers to. 0: weapon. 1: frame part. 4: booster. 5: FCS. 6: generator. Other values: the row gives no part."
+      "Description": "Kind of part Part ID refers to. Other values: the row gives no part."
     },
     {
       "Field": "pad_0",

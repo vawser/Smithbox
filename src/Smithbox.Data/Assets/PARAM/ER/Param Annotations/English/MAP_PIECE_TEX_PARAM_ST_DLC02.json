@@ -2,7 +2,7 @@
   "Param": "MAP_PIECE_TEX_PARAM_ST_DLC02",
   "Type": "MAP_PIECE_TEX_PARAM_ST_DLC02",
   "Name": "MAP_PIECE_TEX_PARAM_ST_DLC02",
-  "Description": "Save location name and multiplayer area per part of the Realm of Shadow (m61; the overworld uses MapPieceTexParam). The game reads the map info texture of the 1024 m tile the player is on (256 × 256 pixels, 4 m per pixel, north up): the red channel of the pixel under the player is the row ID (0–255). Each row either sets one value for the whole area, or splits it into a low and a high part by the player's height (Separate by High and Low Altitudes). No row for that value: both values count as -1. The game ignores this param unless its data version is 2 or higher (retail: 2).",
+  "Description": "Save location name and multiplayer area per part of the Realm of Shadow (m61; the overworld uses MapPieceTexParam).\n\nThe game reads the map info texture of the 1024 m tile the player is on (256 × 256 pixels, 4 m per pixel, north up): the red channel of the pixel under the player is the row ID (0–255). Each row either sets one value for the whole area, or splits it into a low and a high part by the player's height (Separate by High and Low Altitudes). No row for that value: both values count as -1.\n\nThe game ignores this param unless its data version is 2 or higher.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -42,7 +42,7 @@
     {
       "Field": "saveMapNameId",
       "Name": "Save Map Name ID",
-      "Description": "PlaceName text recorded as the player's current location name while in this area (kept separately from the on-screen place-name banner). Used only while Separate by High and Low Altitudes is off. -1: uses the MapNameTexParam_m61 place name with its sign removed. A location name set by the game (event or map override) takes precedence. Retail: -1 on every row."
+      "Description": "PlaceName text recorded as the player's current location name while in this area (kept separately from the on-screen place-name banner). Used only while Separate by High and Low Altitudes is off.\n\n-1: uses the MapNameTexParam_m61 place name with its sign removed. A location name set by the game (event or map override) takes precedence."
     },
     {
       "Field": "multiPlayAreaId",
@@ -62,7 +62,7 @@
     {
       "Field": "borderHeight",
       "Name": "High / Low Altitude Boundary Height",
-      "Description": "Height in whole metres that splits the area when Separate by High and Low Altitudes is on. The player's height is their vertical position in the Realm of Shadow map's own coordinates: above this value the High Altitude fields apply, at or below it the Low Altitude fields. Can be negative (retail -200 to 530 on split rows)."
+      "Description": "Height in whole metres that splits the area when Separate by High and Low Altitudes is on. Can be negative.\n\nThe player's height is their vertical position in the Realm of Shadow map's own coordinates: above this value the High Altitude fields apply, at or below it the Low Altitude fields."
     },
     {
       "Field": "pad3",
@@ -72,12 +72,12 @@
     {
       "Field": "saveMapNameIdLowPlace",
       "Name": "Low Altitude: Save Map Name ID",
-      "Description": "Save Map Name ID used while the player is at or below the boundary height (Separate by High and Low Altitudes on). -1: uses the place name with its sign removed. Retail: -1 on every row."
+      "Description": "Save Map Name ID used while the player is at or below the boundary height (Separate by High and Low Altitudes on). -1: uses the place name with its sign removed."
     },
     {
       "Field": "saveMapNameIdHighPlace",
       "Name": "High Altitude: Save Map Name ID",
-      "Description": "Save Map Name ID used while the player is above the boundary height (Separate by High and Low Altitudes on). -1: uses the place name with its sign removed. Retail: -1 on every row."
+      "Description": "Save Map Name ID used while the player is above the boundary height (Separate by High and Low Altitudes on). -1: uses the place name with its sign removed."
     },
     {
       "Field": "multiPlayAreaIdLowPlace",

@@ -7,7 +7,7 @@
     {
       "Field": "facePartsId",
       "Name": "Face Parts ID",
-      "Description": "Hundreds digit value is musculature type:\n  0 = Standard, 1 = Muscular\nTens value is body hair type:\n  0 = Standard, 1 = Thick\nOnes digit is age type:\n  0 = Young, 1 = Mature, 2 = Aged, 3 = Slave Knight Gael\nExamples:\n  110 = muscular, thick body hair, and young\n  12 = thick body hair and aged\n  1 = mature"
+      "Description": "Body preset made of three digits: the hundreds digit sets the musculature, the tens digit the body hair and the ones digit the age."
     },
     {
       "Field": "skinColor_R",

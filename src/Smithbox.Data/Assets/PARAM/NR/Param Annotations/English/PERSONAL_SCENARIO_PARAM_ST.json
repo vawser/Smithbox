@@ -7,7 +7,7 @@
     {
       "Field": "unknown_0",
       "Name": "Unknown",
-      "Description": "No reader found. Retail: 1 on row 1000 (Wylder: Chapter 1) only."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "personalScenarioObjectiveId",
@@ -27,7 +27,7 @@
     {
       "Field": "personalScenarioBodyId",
       "Name": "Scenario Body ID",
-      "Description": "No reader found; by its name, the body text of this story entry. -1: none. Retail: set on 85 of 229 rows (101000…)."
+      "Description": "By its name, the body text of this story entry. -1: none. Its effect is not known."
     },
     {
       "Field": "personalScenarioImageId",
@@ -42,52 +42,52 @@
     {
       "Field": "isMatchingViewObjective",
       "Name": "Show on Matchmaking Screen",
-      "Description": "Set: while this is the hero's next objective, it is shown on the expedition matchmaking screen. Clear: nothing is shown there. Retail: set on the \"Find ... in Limveld\" objectives."
+      "Description": "When on, while this is the hero's next objective, it is shown on the expedition matchmaking screen. When off, nothing is shown there."
     },
     {
       "Field": "unknown_6b_1",
       "Name": "Unknown Flag",
-      "Description": "No reader found. Retail: set exactly on the rows that have a Flashback Flag ID."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_6b_2",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_6c",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_6d",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "flashbackFlagId",
       "Name": "Flashback Flag",
-      "Description": "No reader found. Retail: an event flag on 170 of 229 rows (e.g. 1029880), 0 elsewhere."
+      "Description": "Flashback event flag of this story entry. Its effect is not known."
     },
     {
       "Field": "unknown_8",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "spawnpointEntityId",
       "Name": "Spawn Point Entity ID",
-      "Description": "No reader found; by its name, the entity ID of the point the player starts at. Retail: 10004000 on 191 of 229 rows, a few other 1000xxxx points elsewhere."
+      "Description": "By its name, the entity ID of the point the player starts at. Its effect is not known."
     },
     {
       "Field": "unknown_10",
       "Name": "Unknown",
-      "Description": "No reader found. Retail: -1 except 107051 on row 7052 (Guardian: Chapter 6)."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "unknown_11",
       "Name": "Unknown Event Flag ID",
-      "Description": "No reader found. Retail: 0 except 10001961 (an event flag also used by Scenario Placement rows) on row 7052 (Guardian: Chapter 6)."
+      "Description": "Its effect is not known."
     }
   ]
 }

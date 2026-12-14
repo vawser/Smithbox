@@ -732,67 +732,67 @@
     {
       "Field": "eventTimeTable0_Base",
       "Name": "Time Table 0: Base Time",
-      "Description": "Seconds. Entry 0 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+      "Description": "Seconds. Entry 0 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum."
     },
     {
       "Field": "eventTimeTable0_Add",
       "Name": "Time Table 0: Added Time",
-      "Description": "Seconds added to Base Time for entry 0 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+      "Description": "Seconds added to Base Time for entry 0 of the time table. Event scripts that ask for an entry with no table value get 30."
     },
     {
       "Field": "eventTimeTable1_Base",
       "Name": "Time Table 1: Base Time",
-      "Description": "Seconds. Entry 1 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+      "Description": "Seconds. Entry 1 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum."
     },
     {
       "Field": "eventTimeTable1_Add",
       "Name": "Time Table 1: Added Time",
-      "Description": "Seconds added to Base Time for entry 1 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+      "Description": "Seconds added to Base Time for entry 1 of the time table. Event scripts that ask for an entry with no table value get 30."
     },
     {
       "Field": "eventTimeTable2_Base",
       "Name": "Time Table 2: Base Time",
-      "Description": "Seconds. Entry 2 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+      "Description": "Seconds. Entry 2 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum."
     },
     {
       "Field": "eventTimeTable2_Add",
       "Name": "Time Table 2: Added Time",
-      "Description": "Seconds added to Base Time for entry 2 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+      "Description": "Seconds added to Base Time for entry 2 of the time table. Event scripts that ask for an entry with no table value get 30."
     },
     {
       "Field": "eventTimeTable3_Base",
       "Name": "Time Table 3: Base Time",
-      "Description": "Seconds. Entry 3 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+      "Description": "Seconds. Entry 3 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum."
     },
     {
       "Field": "eventTimeTable3_Add",
       "Name": "Time Table 3: Added Time",
-      "Description": "Seconds added to Base Time for entry 3 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+      "Description": "Seconds added to Base Time for entry 3 of the time table. Event scripts that ask for an entry with no table value get 30."
     },
     {
       "Field": "eventTimeTable4_Base",
       "Name": "Time Table 4: Base Time",
-      "Description": "Seconds. Entry 4 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+      "Description": "Seconds. Entry 4 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum."
     },
     {
       "Field": "eventTimeTable4_Add",
       "Name": "Time Table 4: Added Time",
-      "Description": "Seconds added to Base Time for entry 4 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+      "Description": "Seconds added to Base Time for entry 4 of the time table. Event scripts that ask for an entry with no table value get 30."
     },
     {
       "Field": "eventTimeTable5_Base",
       "Name": "Time Table 5: Base Time",
-      "Description": "Seconds. Entry 5 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum. Retail: 150 for entry 0, 270 for the rest."
+      "Description": "Seconds. Entry 5 of a six-entry time table that event scripts read by index, as the base time, the added time or their sum. The menu shows the added time and the sum."
     },
     {
       "Field": "eventTimeTable5_Add",
       "Name": "Time Table 5: Added Time",
-      "Description": "Seconds added to Base Time for entry 5 of the time table (30 in retail). Event scripts that ask for an entry with no table value get 30."
+      "Description": "Seconds added to Base Time for entry 5 of the time table. Event scripts that ask for an entry with no table value get 30."
     },
     {
       "Field": "Unk16",
       "Name": "Unused Value",
-      "Description": "No read of this value was found in the game code. Retail: 9100."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "Reserved100",

@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 31 rows."
+      "Description": "When on, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,7 +22,7 @@
     {
       "Field": "modifierSet",
       "Name": "Modifier Set",
-      "Description": "Lottery group. The offline pattern lottery draws one row per group for each pattern and writes it as a LotResultMapPatternFlag row with this group number. Group 0 holds the base modifiers (Shifting Earth, day events, Night Boss Interference) that MapPatternSet hands out by count. Not read by the game."
+      "Description": "Lottery group. The offline pattern lottery draws one row per group for each pattern and writes it as a LotResultMapPatternFlag row with this group number.\n\nGroup 0 holds the base modifiers (Shifting Earth, day events, Night Boss Interference) that MapPatternSet hands out by count. Not read by the game."
     },
     {
       "Field": "requireModifier1",
@@ -52,12 +52,12 @@
     {
       "Field": "eventFlag",
       "Name": "Event Flag",
-      "Description": "Event flag the pattern gets when this row is drawn (copied to LotResultMapPatternFlag Event Flag). Retail: 7600-7605 Shifting Earth, 8000-8011 buried treasure groups, 7700-7727 day events. 0: none."
+      "Description": "Event flag the pattern gets when this row is drawn (copied to LotResultMapPatternFlag Event Flag). 0: none."
     },
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "Chance of this row against the other rows of its group that are allowed for the pattern. Retail: 100 on most rows; 875/125, 80/20 and 50/50 splits on the variant groups."
+      "Description": "Chance of this row against the other rows of its group that are allowed for the pattern."
     }
   ]
 }

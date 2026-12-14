@@ -2,17 +2,17 @@
   "Param": "CUTSCENE_TEXTURE_LOAD_PARAM_ST",
   "Type": "CUTSCENE_TEXTURE_LOAD_PARAM_ST",
   "Name": "CUTSCENE_TEXTURE_LOAD_PARAM_ST",
-  "Description": "Extra textures loaded with a cutscene. Row ID = cutscene ID (s12_06_0000 → 12060000); no row: nothing extra is loaded (there is no row 0 fallback). Retail loads one character's high-detail textures per row.",
+  "Description": "Extra textures loaded with a cutscene. Row ID = cutscene ID (s12_06_0000 → 12060000); no row: nothing extra is loaded (there is no row 0 fallback).",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail sets it on most rows, which work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game: rows with it on still work normally."
     },
     {
       "Field": "disableParam_Debug",
       "Name": "Disable Param - Debug",
-      "Description": "Marks debug-only rows. Appears unused by the game (off on every retail row)."
+      "Description": "Marks debug-only rows. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -27,7 +27,7 @@
     {
       "Field": "texName_00",
       "Name": "Texture Name [00]",
-      "Description": "Texture loaded with the cutscene. cNNNN (c or C and 4 digits): character NNNN's high-detail textures (cNNNN_h.texbnd). Any other name: the asset texture of that name from the aet folder. Empty: none. Retail uses only this slot, with characters (c2050, c3800 …)."
+      "Description": "Texture loaded with the cutscene. cNNNN (c or C and 4 digits): character NNNN's high-detail textures (cNNNN_h.texbnd). Any other name: the asset texture of that name from the aet folder. Empty: none."
     },
     {
       "Field": "texName_01",

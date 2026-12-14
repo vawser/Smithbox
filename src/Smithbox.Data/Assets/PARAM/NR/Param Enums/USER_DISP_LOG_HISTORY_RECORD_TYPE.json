@@ -1,0 +1,38 @@
+{
+  "Key": "USER_DISP_LOG_HISTORY_RECORD_TYPE",
+  "Names": [
+    {
+      "Language": "English",
+      "Text": "USER_DISP_LOG_HISTORY_RECORD_TYPE"
+    }
+  ],
+  "Options": [
+    {
+      "Key": "0",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Not Recorded"
+        }
+      ]
+    },
+    {
+      "Key": "1",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Once per Message"
+        }
+      ]
+    },
+    {
+      "Key": "2",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Once per Source"
+        }
+      ]
+    }
+  ]
+}

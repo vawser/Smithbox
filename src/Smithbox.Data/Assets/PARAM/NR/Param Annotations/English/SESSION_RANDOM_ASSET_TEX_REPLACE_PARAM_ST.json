@@ -7,7 +7,7 @@
     {
       "Field": "sessionKey",
       "Name": "Session Key",
-      "Description": "The row is a candidate only when this equals the session's texture key (998 in one special session type). Retail: 10-190, 998, 999."
+      "Description": "The row is a candidate only when this equals the session's texture key (998 in one special session type)."
     },
     {
       "Field": "pad0",
@@ -17,7 +17,7 @@
     {
       "Field": "lotGroupId",
       "Name": "Group",
-      "Description": "Candidate rows with the same value form a group; one group is drawn at random per session and all its rows apply. Retail: one group per key (0, or the key itself for keys 140 and 160-190), so retail never draws between groups."
+      "Description": "Candidate rows with the same value form a group; one group is drawn at random per session and all its rows apply."
     },
     {
       "Field": "assetTexNameA1",
@@ -27,17 +27,17 @@
     {
       "Field": "assetTexNameB1",
       "Name": "Texture Pair 1 - Replacement",
-      "Description": "Texture loaded in place of Texture Pair 1 - Replaced Texture (the rest of the texture name is kept). Same rules. Retail: always an AET550 texture."
+      "Description": "Texture loaded in place of Texture Pair 1 - Replaced Texture (the rest of the texture name is kept). Same rules."
     },
     {
       "Field": "assetTexNameA2",
       "Name": "Texture Pair 2 - Replaced Texture",
-      "Description": "A second swap applied by the same row, as pair 1. Retail: empty on every row."
+      "Description": "A second swap applied by the same row, as pair 1."
     },
     {
       "Field": "assetTexNameB2",
       "Name": "Texture Pair 2 - Replacement",
-      "Description": "Texture loaded in place of Texture Pair 2 - Replaced Texture. Retail: empty on every row."
+      "Description": "Texture loaded in place of Texture Pair 2 - Replaced Texture."
     },
     {
       "Field": "padding",

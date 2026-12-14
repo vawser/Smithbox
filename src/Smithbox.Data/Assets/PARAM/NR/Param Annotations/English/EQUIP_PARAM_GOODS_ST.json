@@ -77,7 +77,7 @@
     {
       "Field": "potGroupId",
       "Name": "Pot Group ID",
-      "Description": "Links pots and aromatics to their containers. On a normal item (Goods Type 0) it's the container group the item uses: how many you can hold is the number of containers of that group you own. On a container (Goods Type 11: Cracked Pot, Ritual Pot, Perfume Bottle, Hefty Cracked Pot) it's the group that container adds to. −1: none."
+      "Description": "Links pots and aromatics to their containers.\n\nOn a normal item (Goods Type 0) it's the container group the item uses: how many you can hold is the number of containers of that group you own. On a container (Goods Type 11: Cracked Pot, Ritual Pot, Perfume Bottle, Hefty Cracked Pot) it's the group that container adds to. −1: none."
     },
     {
       "Field": "pad",
@@ -142,7 +142,7 @@
     {
       "Field": "useItemConferBullets",
       "Name": "Confer Effect Reference Type",
-      "Description": "When the user has an \"Apply Item Effect to Allies\" effect active and this is not −1, using the item emits Item Confer Bullet ID instead of Reference ID, with this value as the reference type (1: Bullet). −1: not affected. Retail: 1 on six foods (Boiled Crab, Boiled Prawn, Pickled Turtle Neck…)."
+      "Description": "When the user has an \"Apply Item Effect to Allies\" effect active and this is not −1, using the item emits Item Confer Bullet ID instead of Reference ID, with this value as the reference type (1: Bullet). −1: not affected."
     },
     {
       "Field": "goodsUseAnim",
@@ -182,12 +182,12 @@
     {
       "Field": "enable_white",
       "Name": "Usable as Cooperator",
-      "Description": "The item can be used while the player is a cooperator (white phantom). Retail: set on 129 rows."
+      "Description": "The item can be used while the player is a cooperator (white phantom)."
     },
     {
       "Field": "enable_black",
       "Name": "Usable as Invader",
-      "Description": "The item can be used while the player is an invader (black phantom). Retail: set on the same 129 rows as Usable as Cooperator."
+      "Description": "The item can be used while the player is an invader (black phantom)."
     },
     {
       "Field": "enable_multi",
@@ -227,7 +227,7 @@
     {
       "Field": "enableSparringGrounds",
       "Name": "List in Sparring Grounds",
-      "Description": "The item is offered in the Sparring Grounds item list, while Appearance Event Flag ID allows it. Retail: set on 85 rows."
+      "Description": "The item is offered in the Sparring Grounds item list, while Appearance Event Flag ID allows it."
     },
     {
       "Field": "isDeposit",
@@ -267,7 +267,7 @@
     {
       "Field": "enableVisualCodex",
       "Name": "List in Visual Codex",
-      "Description": "The item is listed in the Visual Codex, while Appearance Event Flag ID allows it. Retail: set on 134 rows."
+      "Description": "The item is listed in the Visual Codex, while Appearance Event Flag ID allows it."
     },
     {
       "Field": "disableUseAtColiseum",
@@ -312,12 +312,12 @@
     {
       "Field": "carrySpEffectId",
       "Name": "Carry SpEffect ID",
-      "Description": "SpEffect applied to the player while at least one of this item is held (checked by the held-item effect slot; not reapplied while already active). −1: none. Retail: Wending Grace, Cord End."
+      "Description": "SpEffect applied to the player while at least one of this item is held (checked by the held-item effect slot; not reapplied while already active). −1: none."
     },
     {
       "Field": "emptySpEffectId",
       "Name": "Empty SpEffect ID",
-      "Description": "SpEffect applied once the player holds none of this item (typically to remove the Carry SpEffect, which is not removed on its own). −1: none. Retail: Wending Grace, Cord End."
+      "Description": "SpEffect applied once the player holds none of this item (typically to remove the Carry SpEffect, which is not removed on its own). −1: none."
     },
     {
       "Field": "castSfxId",
@@ -577,7 +577,7 @@
     {
       "Field": "bagcraftMaxNum",
       "Name": "Max Held (Scholar)",
-      "Description": "Maximum number held when playing as the Scholar. −1: use Max Amount (and 99 when that is 0 or less). Retail: 4, 2, 12 or 6 on 81 rows."
+      "Description": "Maximum number held when playing as the Scholar. −1: use Max Amount (and 99 when that is 0 or less)."
     },
     {
       "Field": "bagcraftCategory",
@@ -592,17 +592,17 @@
     {
       "Field": "characterInitId",
       "Name": "Garb: Character Setup",
-      "Description": "CharaInitParam row used for the hero's appearance when this garb is chosen in the garb menu. −1: not a garb. Retail: garbs 40000–40960 use CharaInitParam 50000–50960."
+      "Description": "CharaInitParam row used for the hero's appearance when this garb is chosen in the garb menu. −1: not a garb."
     },
     {
       "Field": "itemConferBulletId",
       "Name": "Confer Bullet ID",
-      "Description": "Bullet emitted instead of Reference ID while an \"Apply Item Effect to Allies\" effect is active, when Confer Effect Reference Type is set. −1: none. Retail: the six confer foods (900503020–900503060)."
+      "Description": "Bullet emitted instead of Reference ID while an \"Apply Item Effect to Allies\" effect is active, when Confer Effect Reference Type is set. −1: none."
     },
     {
       "Field": "itemConferBulletId_1",
       "Name": "Confer Bullet ID - Left Hand",
-      "Description": "As Confer Bullet ID, for the case where the item uses Reference ID - Left Hand. −1: none. Retail: −1 on every row."
+      "Description": "As Confer Bullet ID, for the case where the item uses Reference ID - Left Hand. −1: none."
     },
     {
       "Field": "reserve3",
@@ -612,7 +612,7 @@
     {
       "Field": "sparringGroundsEventFlagId",
       "Name": "Appearance Event Flag ID",
-      "Description": "Event flag that must be on for the item to be listed in the Sparring Grounds and the Visual Codex. 0 or −1: always listed. Retail: 6300 (Cord End), 6302 (Purifying Crystal Tear)."
+      "Description": "Event flag that must be on for the item to be listed in the Sparring Grounds and the Visual Codex. 0 or −1: always listed."
     },
     {
       "Field": "level2RefId",
@@ -642,7 +642,7 @@
     {
       "Field": "level2_itemConferBulletId_1",
       "Name": "Confer Bullet ID - Left Hand: Scholar Level 2",
-      "Description": "As Confer Bullet ID: Scholar Level 2, for the left-hand case. Retail: −1 on every row."
+      "Description": "As Confer Bullet ID: Scholar Level 2, for the left-hand case."
     },
     {
       "Field": "level3_itemConferBulletId",
@@ -652,17 +652,17 @@
     {
       "Field": "level3_itemConferBulletId_1",
       "Name": "Confer Bullet ID - Left Hand: Scholar Level 3",
-      "Description": "As Confer Bullet ID: Scholar Level 3, for the left-hand case. Retail: −1 on every row."
+      "Description": "As Confer Bullet ID: Scholar Level 3, for the left-hand case."
     },
     {
       "Field": "bagcraftCategoryXp",
       "Name": "Scholar Category XP",
-      "Description": "XP added to the item's Scholar Item Category when the Scholar uses it (unless No Category XP on Use is set; the item's projectile can also grant it). Retail: 20 on most category items, 40 or 10 on a few."
+      "Description": "XP added to the item's Scholar Item Category when the Scholar uses it (unless No Category XP on Use is set; the item's projectile can also grant it)."
     },
     {
       "Field": "disableBagcraftXpOnUse",
       "Name": "No Category XP on Use",
-      "Description": "Set: using the item does not add its Category XP; the XP comes from the item's projectile instead (the projectile code grants it without checking this flag). Retail: set on the 25 throwing and casting items (pots, knives, darts, glintstone scraps, bairns, Wraith Calling Bell, Spark Aromatic)."
+      "Description": "When on, using the item does not add its Category XP; the XP comes from the item's projectile instead (the projectile grants it regardless of this flag)."
     },
     {
       "Field": "pad_DB",

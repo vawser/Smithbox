@@ -17,7 +17,7 @@
     {
       "Field": "CreateConditionType",
       "Name": "Create Condition Type",
-      "Description": "0: on a weather change matching the Transition Source/Destination Weather. 1: after Elapsed Time Weather has lasted Elapsed Time seconds."
+      "Description": "How the row is triggered: a weather change matching the Transition Source/Destination Weather, or Elapsed Time Weather lasting Elapsed Time seconds."
     },
     {
       "Field": "padding0",

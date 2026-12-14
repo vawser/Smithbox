@@ -1,0 +1,47 @@
+{
+  "Key": "RUNTIME_SOUND_GLOBAL_PARAM_TYPE",
+  "Names": [
+    {
+      "Language": "English",
+      "Text": "RUNTIME_SOUND_GLOBAL_PARAM_TYPE"
+    }
+  ],
+  "Options": [
+    {
+      "Key": "100",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Acceleration"
+        }
+      ]
+    },
+    {
+      "Key": "200",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Speed"
+        }
+      ]
+    },
+    {
+      "Key": "201",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Horizontal Speed"
+        }
+      ]
+    },
+    {
+      "Key": "202",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Vertical Speed"
+        }
+      ]
+    }
+  ]
+}

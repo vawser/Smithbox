@@ -2,7 +2,7 @@
   "Param": "CUTSCENE_GPARAM_WEATHER_PARAM_ST",
   "Type": "CUTSCENE_GPARAM_WEATHER_PARAM_ST",
   "Name": "CUTSCENE_GPARAM_WEATHER_PARAM_ST",
-  "Description": "Appears unused by the game: the row for the cutscene ID (or row 0 when there is none) is looked up, but only checked to exist; none of its weather fields are read. Picks the weather shown during a cutscene from the in-game weather at the moment it starts. Each column gives the weather to use in the cutscene for one in-game weather type.",
+  "Description": "Picks the weather shown during a cutscene from the in-game weather at the moment it starts. Each column gives the weather to use in the cutscene for one in-game weather type.\n\nAppears unused by the game: the row for the cutscene ID (or row 0 when there is none) is looked up, but only checked to exist; none of its weather fields are read.",
   "Fields": [
     {
       "Field": "disableParam_NT",

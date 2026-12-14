@@ -32,37 +32,37 @@
     {
       "Field": "spEffectId0",
       "Name": "SpEffect ID [0]",
-      "Description": "Has no working effect: the game reads the SpEffect/motion pairs at older positions, so this value is taken as the motion of a pair keyed on Voice ID - Body Type A. -1 in retail; leave at -1."
+      "Description": "Has no working effect: the game reads the SpEffect/motion pairs at older positions, so this value is taken as the motion of a pair keyed on Voice ID - Body Type A. Leave at -1."
     },
     {
       "Field": "motionId0",
       "Name": "Motion ID [0]",
-      "Description": "Has no working effect: the game reads the SpEffect/motion pairs at older positions, so this value is taken as the SpEffect that triggers the motion in SpEffect ID [1]. -1 in retail; leave at -1."
+      "Description": "Has no working effect: the game reads the SpEffect/motion pairs at older positions, so this value is taken as the SpEffect that triggers the motion in SpEffect ID [1]. Leave at -1."
     },
     {
       "Field": "spEffectId1",
       "Name": "SpEffect ID [1]",
-      "Description": "Has no working effect: the game reads the SpEffect/motion pairs at older positions, so this value is taken as the motion played when the speaker has the SpEffect in Motion ID [0]. -1 in retail; leave at -1."
+      "Description": "Has no working effect: the game reads the SpEffect/motion pairs at older positions, so this value is taken as the motion played when the speaker has the SpEffect in Motion ID [0]. Leave at -1."
     },
     {
       "Field": "motionId1",
       "Name": "Motion ID [1]",
-      "Description": "Appears unused by the game. -1 in retail."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "returnPos",
       "Name": "Redirect Talk ID",
-      "Description": "Talk ID played instead of this line when Redirect Event Flag ID is on; the redirect is checked again on that row. Retail: 0 everywhere, with no redirect flag set."
+      "Description": "Talk ID played instead of this line when Redirect Event Flag ID is on; the redirect is checked again on that row."
     },
     {
       "Field": "reactionId",
       "Name": "Reaction ID",
-      "Description": "Appears unused by the game. -1 in retail."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "eventId",
       "Name": "Redirect Event Flag ID",
-      "Description": "Event flag checked when a conversation starts at this row: when it is on, the conversation starts from Redirect Talk ID instead. -1: none (every retail row)."
+      "Description": "Event flag checked when a conversation starts at this row: when it is on, the conversation starts from Redirect Talk ID instead. -1: none."
     },
     {
       "Field": "msgId_female",

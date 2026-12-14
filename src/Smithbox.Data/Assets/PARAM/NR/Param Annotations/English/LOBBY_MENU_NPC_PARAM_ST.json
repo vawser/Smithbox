@@ -7,7 +7,7 @@
     {
       "Field": "unknown_0",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 1 on the Wylder, Guardian, Duchess and Recluse rows."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "iconId",
@@ -17,7 +17,7 @@
     {
       "Field": "iconId_2",
       "Name": "Alternate Icon ID",
-      "Description": "Second icon of the pin, used together with Use Alt Map Icon Flag. 0: none. Retail: set on 2 of 39 rows."
+      "Description": "Second icon of the pin, used together with Use Alt Map Icon Flag. 0: none."
     },
     {
       "Field": "arrivalEventFlag",

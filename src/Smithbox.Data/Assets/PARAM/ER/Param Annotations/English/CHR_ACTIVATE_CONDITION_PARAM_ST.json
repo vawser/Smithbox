@@ -2,7 +2,7 @@
   "Param": "CHR_ACTIVATE_CONDITION_PARAM_ST",
   "Type": "CHR_ACTIVATE_CONDITION_PARAM_ST",
   "Name": "CHR_ACTIVATE_CONDITION_PARAM_ST",
-  "Description": "Weather and in-game time conditions under which a character is active (appears). The row is picked by the map placement's Character Appearance Condition (MSB Enemy), or by NpcParam's when the placement's is 0. The time window from the placement's Activate Time fields replaces this row's when any of them is non-zero. Characters with neither use row 0, so row 0 should allow every weather and have no time window. A character outside its conditions is hidden and fades in or out (see EnemyCommonParam's Time-of-Day Spawn - Fade Phantom ID).",
+  "Description": "Weather and in-game time conditions under which a character is active (appears). The row is picked by the map placement's Character Appearance Condition (MSB Enemy), or by NpcParam's when the placement's is 0.\n\nThe time window from the placement's Activate Time fields replaces this row's when any of them is non-zero. Characters with neither use row 0, so row 0 should allow every weather and have no time window.\n\nA character outside its conditions is hidden and fades in or out (see EnemyCommonParam's Time-of-Day Spawn - Fade Phantom ID).",
   "Fields": [
     {
       "Field": "weatherSunny",

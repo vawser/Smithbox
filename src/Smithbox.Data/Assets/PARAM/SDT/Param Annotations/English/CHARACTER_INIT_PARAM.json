@@ -162,7 +162,7 @@
     {
       "Field": "item_01",
       "Name": "Quick Item: Slot 1",
-      "Description": "Item given at the start (EquipParamGoods ID), with the count from Quick Item: Slot 1 Count, and placed in quick-item slot 1. Containers (Cracked Pot, Ritual Pot, Perfume Bottle) are only added to the inventory. Ignored when the ID is -1 or the count is 0. On a keepsake row, only the first item above 0 is given, and only when the row has no talisman."
+      "Description": "Item given at the start (EquipParamGoods ID), with the count from Quick Item: Slot 1 Count, and placed in quick-item slot 1. Containers (Cracked Pot, Ritual Pot, Perfume Bottle) are only added to the inventory.\n\nIgnored when the ID is -1 or the count is 0. On a keepsake row, only the first item above 0 is given, and only when the row has no talisman."
     },
     {
       "Field": "item_02",
@@ -447,7 +447,7 @@
     {
       "Field": "npcPlayerSex",
       "Name": "Body Type",
-      "Description": "Body type: 1 = Body Type A, 0 = Body Type B. Decides which armor models and part masks apply."
+      "Description": "Decides which armor models and part masks apply."
     },
     {
       "Field": "vowType",

@@ -2,12 +2,12 @@
   "Param": "MULTI_ESTUS_FLASK_BONUS_PARAM_ST",
   "Type": "MULTI_ESTUS_FLASK_BONUS_PARAM_ST",
   "Name": "MULTI_ESTUS_FLASK_BONUS_PARAM_ST",
-  "Description": "Flask charges restored when another player in the session is defeated. The row is picked by how the receiving player joined: 0 host or no join type (only while a session condition is met; otherwise nothing is given), 1000/1100/1200 cooperator by summon sign (None/Umbasa/Berserker), 2000/2100/2200 red summon sign invader, 3000/3500/3600 invader, 4000/4100 hunter 1/2, 5000 Forest guardian, 5100 Anor guardian, 6000 arena, 7000 Yellow Monk. The column is picked the same way for the defeated player. MultiHPEstusFlaskBonusParam gives Crimson Flask charges, MultiMPEstusFlaskBonusParam Cerulean Flask charges; charges are only given while the player holds fewer than their flask allotment. Shared by both params.",
+  "Description": "Flask charges restored when another player in the session is defeated. The row is picked by how the receiving player joined, and the column is picked the same way for the defeated player. Shared by both params: MultiHPEstusFlaskBonusParam gives Crimson Flask charges, MultiMPEstusFlaskBonusParam gives Cerulean Flask charges. Charges are only given while the player holds fewer than their flask allotment.\n\nRow IDs:\n0: host or no join type (only while a session condition is met; otherwise nothing is given)\n1000: cooperator by summon sign (None)\n1100: cooperator by summon sign (Umbasa)\n1200: cooperator by summon sign (Berserker)\n2000: red summon sign invader (None)\n2100: red summon sign invader (Umbasa)\n2200: red summon sign invader (Berserker)\n3000: invader (None)\n3500: invader (Umbasa)\n3600: invader (Berserker)\n4000: hunter 1\n4100: hunter 2\n5000: Forest guardian\n5100: Anor guardian\n6000: arena\n7000: Yellow Monk",
   "Fields": [
     {
       "Field": "host",
       "Name": "Flask Recovery - Host",
-      "Description": "Flask charges restored when the defeated player is the host (or has no join type). Retail: 0."
+      "Description": "Flask charges restored when the defeated player is the host (or has no join type)."
     },
     {
       "Field": "WhiteGhost_None",
@@ -42,7 +42,7 @@
     {
       "Field": "BlackGhost_None_Invade",
       "Name": "Flask Recovery - Black Phantom - None - Invasion",
-      "Description": "Flask charges restored when the defeated player is an invader who invaded. Retail: 2 for the host, 1 in the other rows except the arena."
+      "Description": "Flask charges restored when the defeated player is an invader who invaded."
     },
     {
       "Field": "BlackGhost_Umbasa_Invade",
@@ -82,7 +82,7 @@
     {
       "Field": "YellowMonk",
       "Name": "Flask Recovery - Yellow Monk",
-      "Description": "Flask charges restored when the defeated player is a Yellow Monk phantom. Retail: 0."
+      "Description": "Flask charges restored when the defeated player is a Yellow Monk phantom."
     },
     {
       "Field": "pad1",

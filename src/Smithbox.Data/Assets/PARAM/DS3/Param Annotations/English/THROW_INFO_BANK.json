@@ -82,7 +82,7 @@
     {
       "Field": "PadType",
       "Name": "Operation Type",
-      "Description": "Input handling for the throw. Retail: 1 on throws the player starts (backstabs, ripostes), 3 on throws enemies perform on the player, 0 on three rows."
+      "Description": "Input handling for the throw."
     },
     {
       "Field": "AtkEnableState",

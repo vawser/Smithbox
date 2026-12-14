@@ -77,7 +77,7 @@
     {
       "Field": "physicsAttackRate",
       "Name": "Damage Dealt %: Physical",
-      "Description": "Multiplier on the physical damage of the character's attacks, applied to the hit after attack power. Values from every active effect multiply; 0 is ignored. Combined with the per-type rate (Slash/Strike/Pierce/Standard) of the attack's physical type. Only effects whose Weapon Parameter Change and attack filters fit the attack count."
+      "Description": "Multiplier on the physical damage of the character's attacks, applied to the hit after attack power. Values from every active effect multiply; 0 is ignored.\n\nCombined with the per-type rate (Slash/Strike/Pierce/Standard) of the attack's physical type. Only effects whose Weapon Parameter Change and attack filters fit the attack count."
     },
     {
       "Field": "magicAttackRate",
@@ -97,7 +97,7 @@
     {
       "Field": "physicsAttackPowerRate",
       "Name": "Power %: Physical",
-      "Description": "Multiplier on the physical attack power of the character's attacks (before defence). Values from every active effect multiply, together with the per-type rate of the attack's physical type. With Is NG+ Scaling, also scaled by the NG+ cycle's correction. Only effects whose attack filters fit the attack count."
+      "Description": "Multiplier on the physical attack power of the character's attacks (before defence). Values from every active effect multiply, together with the per-type rate of the attack's physical type.\n\nWith Is NG+ Scaling, also scaled by the NG+ cycle's correction. Only effects whose attack filters fit the attack count."
     },
     {
       "Field": "magicAttackPowerRate",
@@ -157,37 +157,37 @@
     {
       "Field": "subSaBonusRate_WeakA",
       "Name": "Temporary Poise Bonus %: Weakness A",
-      "Description": "Temporary poise rate for hits whose Damage Rate vs Type A is above 1, while the character is weakness type A (NpcParam). The hit uses the largest of the matching Temporary Poise Bonus rates; see Temporary Poise. Only read on temporary poise effects (state info 610-618). Retail 1."
+      "Description": "Temporary poise rate for hits whose Damage Rate vs Type A is above 1, while the character is weakness type A (NpcParam). The hit uses the largest of the matching Temporary Poise Bonus rates; see Temporary Poise. Only read on temporary poise effects (state info 610-618)."
     },
     {
       "Field": "subSaBonusRate_WeakB",
       "Name": "Temporary Poise Bonus %: Weakness B",
-      "Description": "As Weakness A, for weakness type B and the hit's Damage Rate vs Type B. Retail 1."
+      "Description": "As Weakness A, for weakness type B and the hit's Damage Rate vs Type B."
     },
     {
       "Field": "subSaBonusRate_WeakC",
       "Name": "Temporary Poise Bonus %: Weakness C",
-      "Description": "As Weakness A, for weakness type C and the hit's Damage Rate vs Type C. Retail 1."
+      "Description": "As Weakness A, for weakness type C and the hit's Damage Rate vs Type C."
     },
     {
       "Field": "subSaBonusRate_WeakD",
       "Name": "Temporary Poise Bonus %: Weakness D",
-      "Description": "As Weakness A, for weakness type D and the hit's Damage Rate vs Type D. Retail 1, 1.1 on three Adel rows."
+      "Description": "As Weakness A, for weakness type D and the hit's Damage Rate vs Type D."
     },
     {
       "Field": "subSaBonusRate_WeakE",
       "Name": "Temporary Poise Bonus %: Weakness E",
-      "Description": "As Weakness A, for weakness type E and the hit's Damage Rate vs Type E. Retail 1."
+      "Description": "As Weakness A, for weakness type E and the hit's Damage Rate vs Type E."
     },
     {
       "Field": "subSaBonusRate_WeakF",
       "Name": "Temporary Poise Bonus %: Weakness F",
-      "Description": "As Weakness A, for weakness type F and the hit's Damage Rate vs Type F. Retail 1."
+      "Description": "As Weakness A, for weakness type F and the hit's Damage Rate vs Type F."
     },
     {
       "Field": "poisonInflictRate",
       "Name": "Inflict %: Poison",
-      "Description": "Multiplier on the poison buildup of the character's attacks; active effects whose attack conditions match multiply together. Retail 1."
+      "Description": "Multiplier on the poison buildup of the character's attacks; active effects whose attack conditions match multiply together."
     },
     {
       "Field": "lookAtTargetPosOffset",
@@ -202,7 +202,7 @@
     {
       "Field": "changeHpRate",
       "Name": "HP Change % per Trigger",
-      "Description": "Percentage of max HP lost on each trigger; negative values heal. Scaled by the stat corrections. Damage is multiplied by the ailment damage rates for blood loss, frostbite, sleep and madness effects; healing is multiplied by HP Recovery Effectiveness %. Values from all effects triggering in the same frame add up."
+      "Description": "Percentage of max HP lost on each trigger; negative values heal. Scaled by the stat corrections.\n\nDamage is multiplied by the ailment damage rates for blood loss, frostbite, sleep and madness effects; healing is multiplied by HP Recovery Effectiveness %. Values from all effects triggering in the same frame add up."
     },
     {
       "Field": "changeHpPoint",
@@ -247,12 +247,12 @@
     {
       "Field": "diseaseInflictRate",
       "Name": "Inflict %: Scarlet Rot",
-      "Description": "Multiplier on the scarlet rot buildup of the character's attacks (product over matching effects). Retail 1, 1.3 on one row."
+      "Description": "Multiplier on the scarlet rot buildup of the character's attacks (product over matching effects)."
     },
     {
       "Field": "frostInflictRate",
       "Name": "Inflict %: Frostbite",
-      "Description": "Multiplier on the frostbite buildup of the character's attacks (product over matching effects). Retail 1."
+      "Description": "Multiplier on the frostbite buildup of the character's attacks (product over matching effects)."
     },
     {
       "Field": "staminaAttackRate",
@@ -292,12 +292,12 @@
     {
       "Field": "sleepInflictRate",
       "Name": "Inflict %: Sleep",
-      "Description": "Multiplier on the sleep buildup of the character's attacks (product over matching effects). Retail 1, 1.5 on one row."
+      "Description": "Multiplier on the sleep buildup of the character's attacks (product over matching effects)."
     },
     {
       "Field": "madnessInflictRate",
       "Name": "Inflict %: Madness",
-      "Description": "Multiplier on the madness buildup of the character's attacks (product over matching effects). Retail 1."
+      "Description": "Multiplier on the madness buildup of the character's attacks (product over matching effects)."
     },
     {
       "Field": "soul",
@@ -537,7 +537,7 @@
     {
       "Field": "wepParamChange",
       "Name": "Weapon Parameter Change",
-      "Description": "Which of the character's attacks the effect's attack modifiers apply to. 0: all. 1: right-hand weapon attacks. 2: left-hand weapon attacks. 3: no weapon attack. 4: kicks only. 5 and 6: like 0, but ended when the right (5) or left (6) weapon is changed; 1 and 2 also end then. Sorcery, incantation and pyromancy attacks use Affects Sorcery/Incantation/Pyromancy instead."
+      "Description": "Which of the character's attacks the effect's attack modifiers apply to. The Ends on Change options end the effect when that weapon is changed; Right Weapon and Left Weapon also end then.\n\nSorcery, incantation and pyromancy attacks use Affects Sorcery/Incantation/Pyromancy instead."
     },
     {
       "Field": "moveType",
@@ -637,7 +637,7 @@
     {
       "Field": "bGameClearBonus",
       "Name": "Is Day Scaling",
-      "Description": "Set: the effect's values are multiplied by the current AcrossDayCorrectParam row (by day). A rate of 0 or less, or no matching row, ignores the value. Retail: the Day 2 scaling effects."
+      "Description": "Set: the effect's values are multiplied by the current AcrossDayCorrectParam row (by day). A rate of 0 or less, or no matching row, ignores the value."
     },
     {
       "Field": "magParamChange",
@@ -1117,12 +1117,12 @@
     {
       "Field": "bloodInflictRate",
       "Name": "Inflict %: Blood Loss",
-      "Description": "Multiplier on the blood loss buildup of the character's attacks (product over matching effects). Retail 1."
+      "Description": "Multiplier on the blood loss buildup of the character's attacks (product over matching effects)."
     },
     {
       "Field": "curseInflictRate",
       "Name": "Inflict %: Death Blight",
-      "Description": "Multiplier on the death blight buildup of the character's attacks (product over matching effects). Retail 1."
+      "Description": "Multiplier on the death blight buildup of the character's attacks (product over matching effects)."
     },
     {
       "Field": "conditionHpRate",
@@ -1237,22 +1237,22 @@
     {
       "Field": "subSaBonusRate_Magic",
       "Name": "Temporary Poise Bonus %: Magic",
-      "Description": "Temporary poise rate for hits that deal magic damage. A hit uses the largest rate among the types it matches (damage types, status ailments it applies, the character's weakness types); the extra over 1 adds to its temporary poise damage, capped by Max Temporary Poise Bonus. Retail 1."
+      "Description": "Temporary poise rate for hits that deal magic damage. A hit uses the largest rate among the types it matches (damage types, status ailments it applies, the character's weakness types); the extra over 1 adds to its temporary poise damage, capped by Max Temporary Poise Bonus."
     },
     {
       "Field": "subSaBonusRate_Fire",
       "Name": "Temporary Poise Bonus %: Fire",
-      "Description": "Temporary poise rate for hits that deal fire damage (see Temporary Poise Bonus %: Magic). Retail 1."
+      "Description": "Temporary poise rate for hits that deal fire damage (see Temporary Poise Bonus %: Magic)."
     },
     {
       "Field": "subSaBonusRate_Lightning",
       "Name": "Temporary Poise Bonus %: Lightning",
-      "Description": "Temporary poise rate for hits that deal lightning damage (see Temporary Poise Bonus %: Magic). Retail 1, 2 on Fulghor."
+      "Description": "Temporary poise rate for hits that deal lightning damage (see Temporary Poise Bonus %: Magic)."
     },
     {
       "Field": "subSaBonusRate_Holy",
       "Name": "Temporary Poise Bonus %: Holy",
-      "Description": "Temporary poise rate for hits that deal holy damage (see Temporary Poise Bonus %: Magic). Retail 1, 2 on Gladius, 4.5 on Tibia Mariner."
+      "Description": "Temporary poise rate for hits that deal holy damage (see Temporary Poise Bonus %: Magic)."
     },
     {
       "Field": "tertiaryIconId",
@@ -1317,17 +1317,17 @@
     {
       "Field": "changeGuardAngle",
       "Name": "Guard Angle Change",
-      "Description": "Guard angle override: the first active effect with a value of 0 or more supplies it. -1: no change. Retail 85 on one row."
+      "Description": "Guard angle override: the first active effect with a value of 0 or more supplies it. -1: no change."
     },
     {
       "Field": "wepTypeTrigger",
       "Name": "Weapon Type Trigger",
-      "Description": "On effects of state info 2100: armament type to count among the character's equipped armaments (with Weapon Type Trigger Count). Retail: 1 by default; armament types (9, 7, 65, 67, 69...) on the \"3+ equipped\" rows."
+      "Description": "On effects of state info 2100: armament type to count among the character's equipped armaments (with Weapon Type Trigger Count)."
     },
     {
       "Field": "wepTypeTriggerCount",
       "Name": "Weapon Type Trigger Count",
-      "Description": "On effects of state info 2100: how many equipped armaments of Weapon Type Trigger are needed. 0: the check is skipped. Retail 3 on 29 rows."
+      "Description": "On effects of state info 2100: how many equipped armaments of Weapon Type Trigger are needed. 0: the check is skipped."
     },
     {
       "Field": "startingItemAmount",
@@ -1337,7 +1337,7 @@
     {
       "Field": "enemyStateInfoTrigger",
       "Name": "Enemy State Info Trigger",
-      "Description": "On effects of state info 2110: the effect's attack multipliers apply only to hits on a target that has an active effect of this state info. Retail: 2, 5, 260 (poison, rot, frost) on 9 rows."
+      "Description": "On effects of state info 2110: the effect's attack multipliers apply only to hits on a target that has an active effect of this state info."
     },
     {
       "Field": "startGoodsId",
@@ -1387,37 +1387,37 @@
     {
       "Field": "subSaBonusRate_Poison",
       "Name": "Temporary Poise Bonus %: Poison",
-      "Description": "Temporary poise rate for hits that apply poison (see Temporary Poise Bonus %: Magic). Retail 1."
+      "Description": "Temporary poise rate for hits that apply poison (see Temporary Poise Bonus %: Magic)."
     },
     {
       "Field": "subSaBonusRate_ScarletRot",
       "Name": "Temporary Poise Bonus %: Scarlet Rot",
-      "Description": "Temporary poise rate for hits that apply scarlet rot (see Temporary Poise Bonus %: Magic). Retail 1."
+      "Description": "Temporary poise rate for hits that apply scarlet rot (see Temporary Poise Bonus %: Magic)."
     },
     {
       "Field": "subSaBonusRate_Bleed",
       "Name": "Temporary Poise Bonus %: Bleed",
-      "Description": "Temporary poise rate for hits that apply blood loss (see Temporary Poise Bonus %: Magic). Retail 1."
+      "Description": "Temporary poise rate for hits that apply blood loss (see Temporary Poise Bonus %: Magic)."
     },
     {
       "Field": "subSaBonusRate_Blight",
       "Name": "Temporary Poise Bonus %: Death Blight",
-      "Description": "Temporary poise rate for hits that apply death blight (see Temporary Poise Bonus %: Magic). Retail 1."
+      "Description": "Temporary poise rate for hits that apply death blight (see Temporary Poise Bonus %: Magic)."
     },
     {
       "Field": "subSaBonusRate_Frostbite",
       "Name": "Temporary Poise Bonus %: Frostbite",
-      "Description": "Temporary poise rate for hits that apply frostbite (see Temporary Poise Bonus %: Magic). Retail 1."
+      "Description": "Temporary poise rate for hits that apply frostbite (see Temporary Poise Bonus %: Magic)."
     },
     {
       "Field": "subSaBonusRate_Sleep",
       "Name": "Temporary Poise Bonus %: Sleep",
-      "Description": "Temporary poise rate for hits that apply sleep (see Temporary Poise Bonus %: Magic). Retail 1."
+      "Description": "Temporary poise rate for hits that apply sleep (see Temporary Poise Bonus %: Magic)."
     },
     {
       "Field": "subSaBonusRate_Madness",
       "Name": "Temporary Poise Bonus %: Madness",
-      "Description": "Temporary poise rate for hits that apply madness (see Temporary Poise Bonus %: Magic). Retail 1, 3 on Libra."
+      "Description": "Temporary poise rate for hits that apply madness (see Temporary Poise Bonus %: Magic)."
     },
     {
       "Field": "spEffectTextId_2",
@@ -1727,62 +1727,62 @@
     {
       "Field": "isDestinedDeathHpMult",
       "Name": "Is Destined Death HP Mult",
-      "Description": "Set: when the max HP rate is computed in the mode that leaves such effects out (chosen by the caller), this effect's max HP multiplier counts as 1. Retail: the Destined Death max HP debuffs and Libra's reduced max HP deals."
+      "Description": "Set: when the max HP rate is computed in the mode that leaves such effects out (chosen by the caller), this effect's max HP multiplier counts as 1."
     },
     {
       "Field": "isHpBurnEffect",
       "Name": "Is HP Burn Effect",
-      "Description": "Read when an item's attached effects are gathered: an effect with this set is put in the on-hit SpEffect list rather than the holder's list. Retail: 2 rows (Increased rune acquisition for self and allies, Revenant family heal). The visible effect was not established."
+      "Description": "Read when an item's attached effects are gathered: an effect with this set is put in the on-hit SpEffect list rather than the holder's list. Its visible effect is not known."
     },
     {
       "Field": "unknown_0x352_6",
       "Name": "Apply Through Hit Restrictions",
-      "Description": "Clear: when a hit applies this effect, it is skipped for hits carrying a particular hit flag and for targets carrying a particular character flag (set when certain characters are created); the same check blocks applying it to such characters. Which hits and characters these are is not established. Retail set on all but 31 rows (Libra deals, weapon passives such as Periodical Glintblades)."
+      "Description": "Clear: when a hit applies this effect, it is skipped for hits carrying a particular hit flag and for targets carrying a particular character flag (set when certain characters are created).\n\nThe same check blocks applying it to such characters. Which hits and characters these are is not known."
     },
     {
       "Field": "isPeriodicEffect",
       "Name": "Is Periodic Effect",
-      "Description": "Set: the effect is suspended (kept but inactive) while a state of the character's modules is on, and resumes when it is off; the state was not identified. Retail: 33 rows (Freja's webbing, Boss Force Target, Libra's Demon effects...)."
+      "Description": "Set: the effect is suspended (kept but inactive) while a certain character state is on, and resumes when it is off; the state is not known."
     },
     {
       "Field": "isStartingWeaponLevelEffect",
       "Name": "Potency by Starting Armament Level",
-      "Description": "Set: the effect only counts for the hero's starting armament (Is Hero Start Weapon), and only the row whose ID is the attack's base ID + 1 + the weapon's upgrade level. In retail the base is the matching \"Apply State Info\" row (for example 7120000), so rows 7120001-7120004 are Potency 1-4 for upgrade levels 0-3."
+      "Description": "Set: the effect only counts for the hero's starting armament (Is Hero Start Weapon), and only the row whose ID is the attack's base ID + 1 + the weapon's upgrade level.\n\nThe base is the matching \"Apply State Info\" row (for example 7120000), so rows 7120001-7120004 are Potency 1-4 for upgrade levels 0-3."
     },
     {
       "Field": "isOnlyOutsideSafeZone",
       "Name": "Only Outside the Safe Zone",
-      "Description": "Set: the effect only works while the character is outside the shrinking Night circle (the character flag set each frame from the circle's centre and radius). Retail on the Night's Tide damage and instant-death rows."
+      "Description": "Set: the effect only works while the character is outside the shrinking Night circle."
     },
     {
       "Field": "eraseOnNearDeath",
       "Name": "Remove When Downed",
-      "Description": "Set: the effect is removed when the character is downed (falls into the near-death state that allies revive from). Retail on Libra deal, forced-target and boss buff rows."
+      "Description": "Set: the effect is removed when the character is downed (falls into the near-death state that allies revive from)."
     },
     {
       "Field": "displayIconForPermamentEffect",
       "Name": "Display Icon for Permanent Effect",
-      "Description": "Read only by the icon list that also needs Display Dart Debuff Stacks: an effect with no remaining duration is listed only when this is set. Retail: 157 rows."
+      "Description": "Read only by the icon list that also needs Display Dart Debuff Stacks: an effect with no remaining duration is listed only when this is set."
     },
     {
       "Field": "unknown_239e",
       "Name": "Keep on Character Reset",
-      "Description": "Set: the effect survives the character reset that clears every other effect (a player/enemy routine that clears effects before re-placing the character). Retail on the Revenant spirit stat-change rows."
+      "Description": "Set: the effect survives the character reset that clears every other effect (a player/enemy routine that clears effects before re-placing the character)."
     },
     {
       "Field": "stopAccumuAutoGain",
       "Name": "Pause Accumulator Gain",
-      "Description": "Set: while an active effect of an accumulator type (Special Effect Type 303-312) has this flag, that accumulator stops gaining its automatic per-update amount (the Accumulation Value of active type 314 effects), so it cannot reach its Overflow Value that way; amounts added directly still count. Retail on the Storm Ruler and Cursed Sword accumulator rows."
+      "Description": "Set: while an active effect of an accumulator type (Special Effect Type 303-312) has this flag, that accumulator stops gaining its automatic per-update amount (the Accumulation Value of active type 314 effects), so it cannot reach its Overflow Value that way.\n\nAmounts added directly still count."
     },
     {
       "Field": "requireBuffableWeapon",
       "Name": "Require Buffable Weapon",
-      "Description": "Set: the effect needs a weapon that can be buffed (Is Enhance set): with Weapon Param Change 1 or 2 the right or left weapon is checked when the effect is applied, and in the attack condition check the attacking weapon is checked. Retail on the \"Switching weapons adds an affinity attack\" buff rows."
+      "Description": "Set: the effect needs a weapon that can be buffed (Is Enhance set): with Weapon Param Change 1 or 2 the right or left weapon is checked when the effect is applied, and in the attack condition check the attacking weapon is checked."
     },
     {
       "Field": "isIgnoreSpecialNoDamage",
       "Name": "Ignore Special Invincibility",
-      "Description": "Set: this effect's HP change (Change HP %/Point) still applies while the character is protected by Special Invincibility (the Cold Mirage invulnerability effect), the same way Ignore No Damage lets it through ordinary no-damage states. Retail: set on the status vicinity rows and on most rows that also set Ignore No Damage (Libra deals and similar)."
+      "Description": "Set: this effect's HP change (Change HP %/Point) still applies while the character is protected by Special Invincibility (the Cold Mirage invulnerability effect), the same way Ignore No Damage lets it through ordinary no-damage states."
     },
     {
       "Field": "changeSuperArmorPoint",
@@ -1867,32 +1867,32 @@
     {
       "Field": "ultimateArtGaugeRate",
       "Name": "Ultimate Art Gauge Recovery Correction %",
-      "Description": "Multiplier on the ultimate art gauge's base recovery; active effects multiply together. Retail 1 (0.85-3 on a few rows)."
+      "Description": "Multiplier on the ultimate art gauge's base recovery; active effects multiply together."
     },
     {
       "Field": "characterSkillCooldownReduction",
       "Name": "Character Skill Cooldown Correction %",
-      "Description": "Multiplier on character skill cooldown; active effects with a value of 0 or more multiply together (negative values are ignored). Retail 1, 0.9 / 0.925 / 0.95 on relic rows."
+      "Description": "Multiplier on character skill cooldown; active effects with a value of 0 or more multiply together (negative values are ignored)."
     },
     {
       "Field": "ultimateArtGauge",
       "Name": "Ultimate Art Gauge +",
-      "Description": "Ultimate art gauge added; values of active effects add up. Retail 0, 5-100 on a few rows."
+      "Description": "Ultimate art gauge added; values of active effects add up."
     },
     {
       "Field": "ultimateArtGaugeRecovery",
       "Name": "Ultimate Art Gauge Recovery +",
-      "Description": "Ultimate art gauge time-based recovery added; values of active effects add up. Retail 0."
+      "Description": "Ultimate art gauge time-based recovery added; values of active effects add up."
     },
     {
       "Field": "arrowBehaviorOffset",
       "Name": "Arrow Behavior Offset",
-      "Description": "Value read through the effect's accessor; its use was not traced. Retail: 20-24 on about 190 rows."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "playerHandValue",
       "Name": "Player Handiness",
-      "Description": "Value read through the effect's accessor; its use was not traced. Retail: 3 by default, 0/1/2 on about 190 rows."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "spEffectTextId_1",
@@ -1902,22 +1902,22 @@
     {
       "Field": "currentHealthAttackRate",
       "Name": "Current Health Attack %",
-      "Description": "For effects of its state info that pass their attack conditions: multiplied by a character value (scaled) and used when the result is above 1; the exact formula was not traced. Retail 5 on one row."
+      "Description": "For effects of its state info that pass their attack conditions: multiplied by a character value (scaled) and used when the result is above 1; the exact formula is not known."
     },
     {
       "Field": "triggerOnWepType",
       "Name": "Trigger on Held Weapon Type",
-      "Description": "No SpEffect reader found. Retail: armament type values (5, 7, 9, 41, 51...) on 125 rows; 0 elsewhere."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "triggerAttachedWeapon",
       "Name": "Trigger for Attached Weapon",
-      "Description": "Ties the effect to the armament it comes from: 0 none; 1 and 2 select two different checks on the armament (2 also queries the character's state). Retail 1 on 86 rows, 2 on 2 rows."
+      "Description": "Ties the effect to the armament it comes from: 0 none; 1 and 2 select two different checks on the armament (2 also queries the character's state)."
     },
     {
       "Field": "additionalCharacterSkillUse",
       "Name": "Additional Character Skill Use",
-      "Description": "Extra character skill uses; values of active effects add up (total capped at 99). Retail 1 on 2 rows."
+      "Description": "Extra character skill uses; values of active effects add up (total capped at 99)."
     },
     {
       "Field": "triggerEffectOnKnockback_unk",
@@ -1927,12 +1927,12 @@
     {
       "Field": "weakPointValue",
       "Name": "Weak Point Duration",
-      "Description": "On effects of state info 2112: Ironeye's weak point duration (seconds) instead of PlayerCommonParam's. 0 / no effect: the default. Retail 22 on one row."
+      "Description": "On effects of state info 2112: Ironeye's weak point duration (seconds) instead of PlayerCommonParam's. 0 / no effect: the default."
     },
     {
       "Field": "runeDiscountValue",
       "Name": "Rune Discount at Merchants",
-      "Description": "On effects of state info 2116: merchant price reduction in percent; each active effect multiplies the price by (1 - value / 100). Retail 10 and 20."
+      "Description": "On effects of state info 2116: merchant price reduction in percent; each active effect multiplies the price by (1 - value / 100)."
     },
     {
       "Field": "modifyPlayerLevel",
@@ -1942,47 +1942,47 @@
     {
       "Field": "ultimateArtDuration",
       "Name": "Ultimate Art Duration",
-      "Description": "On effects of state info 2113: the ultimate art duration value given by the first such effect. -1: none (default). Retail 30 on one row."
+      "Description": "On effects of state info 2113: the ultimate art duration value given by the first such effect. -1: none (default)."
     },
     {
       "Field": "restageAttackRate",
       "Name": "Restage Attack %",
-      "Description": "On effects of state info 601: passed to Duchess's Restage when the effect is applied, as the rate of damage the replay deals (PlayerCommonParam's default 0.5). Retail 0.4 / 0.6 on two rows, -1 elsewhere."
+      "Description": "On effects of state info 601: passed to Duchess's Restage when the effect is applied, as the rate of damage the replay deals (PlayerCommonParam's default 0.5)."
     },
     {
       "Field": "categoryPriorityGroup",
       "Name": "Category Priority Group",
-      "Description": "Used with Special Effect Category 203: among active effects of category 203 with the same group value, only those with the highest Category Priority stay active; the others are suspended until they are highest again. −1: no group. Retail 600/601 on Deep Night scaling and mutation rows, 100-1000 on a few others."
+      "Description": "Used with Special Effect Category 203: among active effects of category 203 with the same group value, only those with the highest Category Priority stay active; the others are suspended until they are highest again. −1: no group."
     },
     {
       "Field": "revenantFamily_spEffectId_1",
       "Name": "Revenant: Summon 1: SpEffect ID",
-      "Description": "No SpEffect reader followed (offset too common). Retail: only row 7220100 (Family Restores HP while Summoned, marked unused): 7220101."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "revenantFamily_spEffectId_2",
       "Name": "Revenant: Summon 2: SpEffect ID",
-      "Description": "As Revenant: Summon 1: SpEffect ID. Retail: 7220102 on row 7220100 only."
+      "Description": "As Revenant: Summon 1: SpEffect ID."
     },
     {
       "Field": "revenantFamily_spEffectId_3",
       "Name": "Revenant: Summon 3: SpEffect ID",
-      "Description": "As Revenant: Summon 1: SpEffect ID. Retail: 7220103 on row 7220100 only."
+      "Description": "As Revenant: Summon 1: SpEffect ID."
     },
     {
       "Field": "triggerDamageType",
       "Name": "Trigger Damage Type",
-      "Description": "On-hit trigger: the hit must deal this damage type for the effect to trigger. 0: any hit; 1: physical; 2: magic; 3: fire; 4: lightning; 5: holy. Retail 0 on every row."
+      "Description": "On-hit trigger: the hit must deal this damage type for the effect to trigger. Any: any hit."
     },
     {
       "Field": "unknown_241b_1",
       "Name": "Scale Build-up by Attack Status Rates",
-      "Description": "Set: the status build-up this effect adds is multiplied by the hit's per-status rate for that ailment; clear: × 1. Retail set on every row."
+      "Description": "Set: the status build-up this effect adds is multiplied by the hit's per-status rate for that ailment; clear: × 1."
     },
     {
       "Field": "isSubSaUseMultiplayCorrect",
       "Name": "Temporary Poise: Multiplayer Correction",
-      "Description": "Passed with Temporary Poise when the pool is set up: set applies the multiplayer correction to the pool. Retail: clear on 4 temporary poise rows (Gladius, Fulghor, Royal Revenant)."
+      "Description": "Passed with Temporary Poise when the pool is set up: set applies the multiplayer correction to the pool."
     },
     {
       "Field": "dedupeAccumuTrigger",
@@ -1992,32 +1992,32 @@
     {
       "Field": "syncTotalHp",
       "Name": "Sync to Total HP Bar",
-      "Description": "Set: the effect's HP changes are also added to a second total kept by the HP-change code (used for a shared total HP bar). Retail: set on every row except 9."
+      "Description": "Set: the effect's HP changes are also added to a second total (used for a shared total HP bar)."
     },
     {
       "Field": "unknown_241b_6",
       "Name": "End Handling While Suspended",
-      "Description": "Set: when the effect is suspended (e.g. outranked in its Category Priority Group), its end handling still runs (replacement effect and state-specific end processing). Retail on 8 rows, two of them Deep Night category-203 rows."
+      "Description": "Set: when the effect is suspended (e.g. outranked in its Category Priority Group), its end handling still runs (replacement effect and state-specific end processing)."
     },
     {
       "Field": "dispDartDebuffStacks",
       "Name": "Display Dart Debuff Stacks",
-      "Description": "Required for the effect to appear in that icon list at all (timed or permanent). Retail: only the 10 Dart Defense Debuff stack rows."
+      "Description": "Required for the effect to appear in that icon list at all (timed or permanent)."
     },
     {
       "Field": "unknown_241b_8",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "randomChanceValue",
       "Name": "Random Chance Value",
-      "Description": "For effects of its state info that pass their attack conditions: the effect triggers when a random 0-99 roll is below this value (percent). Retail 3 and 5."
+      "Description": "For effects of its state info that pass their attack conditions: the effect triggers when a random 0-99 roll is below this value (percent)."
     },
     {
       "Field": "unknown_241d",
       "Name": "AI Target Sort Distance Offset [m]",
-      "Description": "When not 0, AI characters sorting their candidate targets by distance treat this character as this many metres farther away (negative: closer), in place of its Think Param Target Distance Correction; the first active effect with a value wins. Retail ±20, ±50 and ±99 on a few rows."
+      "Description": "When not 0, AI characters sorting their candidate targets by distance treat this character as this many metres farther away (negative: closer), in place of its Think Param Target Distance Correction; the first active effect with a value wins."
     },
     {
       "Field": "endPadding",
@@ -2027,7 +2027,7 @@
     {
       "Field": "unk_00",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "necromancyActivationSpEffectId",
@@ -2037,7 +2037,7 @@
     {
       "Field": "ultimateArtGaugeChargeRate",
       "Name": "Ultimate Art Gauge Charge %",
-      "Description": "Multiplier on the ultimate art gauge gained from hits; active effects multiply together. Retail 1."
+      "Description": "Multiplier on the ultimate art gauge gained from hits; active effects multiply together."
     },
     {
       "Field": "conditionStamina",
@@ -2047,32 +2047,32 @@
     {
       "Field": "conditionStaminaMin",
       "Name": "Stamina Condition: Min %",
-      "Description": "Active only while current stamina is at least this % of max (re-checked each frame); pairs with the stamina condition above, which is the upper limit. −1: no lower limit. Retail −1 on every row."
+      "Description": "Active only while current stamina is at least this % of max (re-checked each frame); pairs with the stamina condition above, which is the upper limit. −1: no lower limit."
     },
     {
       "Field": "poisonDamageRate",
       "Name": "Damage Correction %: Poison",
-      "Description": "Poison damage correction in percent (read as value / 100). Retail 100, 125-135 on a few rows."
+      "Description": "Poison damage correction in percent (read as value / 100)."
     },
     {
       "Field": "diseaseDamageRate",
       "Name": "Damage Correction %: Scarlet Rot",
-      "Description": "Scarlet rot damage correction in percent (read as value / 100). Retail 100, 125-135 on a few rows."
+      "Description": "Scarlet rot damage correction in percent (read as value / 100)."
     },
     {
       "Field": "unk_05",
       "Name": "",
-      "Description": "Appears unused by the game. Retail 30 on one row (Prevent slowing of Character Skill progress), 0 elsewhere."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "rainDamageCorrection",
       "Name": "Night's Tide Damage Correction %",
-      "Description": "Night's Tide damage correction read through the effect's accessor (default 1). Retail 1, 0 / 2 / 2.5 on a few rows."
+      "Description": "Night's Tide damage correction. Default 1."
     },
     {
       "Field": "weaponTypeDiscovery",
       "Name": "Weapon Type Discovery",
-      "Description": "On effects of state info 2122: armament type returned by the first such effect; its use was not traced. Retail: armament types on the \"Dormant Power Helps Discover ...\" relic effects. -1: none."
+      "Description": "On effects of state info 2122: armament type returned by the first such effect; what uses it is not known. -1: none."
     },
     {
       "Field": "heroStatusModifier",
@@ -2102,7 +2102,7 @@
     {
       "Field": "startMagicId",
       "Name": "Starting Magic ID",
-      "Description": "Sorcery or incantation (Magic row) given at the start of the expedition, for effects of its state info that pass two checks on the character (not traced; retail rows are staff / seal relics). -1: none."
+      "Description": "Sorcery or incantation (Magic row) given at the start of the expedition, for effects of its state info that pass two checks on the character (which checks is not known). -1: none."
     },
     {
       "Field": "frostInflictRate_old",

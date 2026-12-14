@@ -62,7 +62,7 @@
     {
       "Field": "dmypolyCategory",
       "Name": "Dummy Poly Source",
-      "Description": "Which model's dummy polys are searched for the dummy poly ID: 0 = character body, 1 and 2 = one of the two hand weapon models."
+      "Description": "Which model's dummy polys are searched for the dummy poly ID: the character body or one of the two hand weapon models."
     },
     {
       "Field": "pad_05",
@@ -177,7 +177,7 @@
     {
       "Field": "appearDirType",
       "Name": "Appearance Direction Type",
-      "Description": "Which orientation the projection starts from. 0: the spawn point (dummy poly, or the hit point for attack hits). 1: world axes at the spawn point. 2: for attack hits, the attacking character's facing at the hit point; for animation and SpEffect decals the same as 0."
+      "Description": "Which orientation the projection starts from. Spawn Point is the dummy poly, or the hit point for attack hits. Attacker Facing applies to attack hits only; for animation and SpEffect decals it acts as Spawn Point."
     },
     {
       "Field": "emissiveValueBegin",
@@ -427,7 +427,7 @@
     {
       "Field": "thinOutMode",
       "Name": "Thin Out Mode",
-      "Description": "What happens when an overlap or neighbour limit is reached. 0: the new decal is placed and one of the old ones (an overlapping one first) fades out over its own fadeout time. 1: the new decal is not placed."
+      "Description": "What happens when an overlap or neighbour limit is reached. With Replace Old Decal, one of the old decals (an overlapping one first) fades out over its own fadeout time."
     },
     {
       "Field": "emissiveColorR",

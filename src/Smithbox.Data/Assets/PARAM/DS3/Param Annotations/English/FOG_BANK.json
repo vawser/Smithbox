@@ -17,7 +17,7 @@
     {
       "Field": "degRotZ",
       "Name": "Z Rotation (Obsolete)",
-      "Description": "Obsolete (marked discontinued in FromSoftware's field list). Retail: 0."
+      "Description": "Obsolete (marked discontinued in FromSoftware's field list)."
     },
     {
       "Field": "degRotW",
@@ -57,7 +57,7 @@
     {
       "Field": "isUpper",
       "Name": "Height Fog Is Upper",
-      "Description": "Obsolete (marked discontinued in FromSoftware's field list). Retail: 1."
+      "Description": "Obsolete (marked discontinued in FromSoftware's field list)."
     },
     {
       "Field": "pad",
@@ -127,7 +127,7 @@
     {
       "Field": "HeightOffset",
       "Name": "Height Fog Offset",
-      "Description": "Vertical offset applied to the height fog. Retail: 0, once -100."
+      "Description": "Vertical offset applied to the height fog."
     },
     {
       "Field": "HeightDensity2",
@@ -137,7 +137,7 @@
     {
       "Field": "IsUpper2",
       "Name": "Height Fog Is Upper 2",
-      "Description": "Probably whether the height fog lies above rather than below its height, paired with Height Fog Density 2. 1 in every retail row."
+      "Description": "Probably whether the height fog lies above rather than below its height, paired with Height Fog Density 2."
     },
     {
       "Field": "pad2",

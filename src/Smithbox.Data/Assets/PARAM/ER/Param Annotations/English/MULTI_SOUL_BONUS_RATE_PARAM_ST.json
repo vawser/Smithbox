@@ -2,12 +2,12 @@
   "Param": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
   "Type": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
   "Name": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
-  "Description": "Runes awarded when another player in the session is defeated: runes = value × the rune cost of the defeated player's current level (the level-up cost formula), rounded down, added to the receiving player's runes (a negative value takes runes, never below 0). The row is picked by how the receiving player joined: 0 host or no join type (only while a session condition is met; otherwise nothing is given), 1000/1100/1200 cooperator by summon sign (None/Umbasa/Berserker), 2000/2100/2200 red summon sign invader, 3000/3500/3600 invader, 4000/4100 hunter 1/2, 5000 Forest guardian, 5100 Anor guardian, 6000 arena, 7000 Yellow Monk. The column is picked the same way for the defeated player.",
+  "Description": "Runes awarded when another player in the session is defeated: runes = value × the rune cost of the defeated player's current level (the level-up cost formula), rounded down, added to the receiving player's runes (a negative value takes runes, never below 0).\n\nThe row is picked by how the receiving player joined: 0 host or no join type (only while a session condition is met; otherwise nothing is given), 1000/1100/1200 cooperator by summon sign (None/Umbasa/Berserker), 2000/2100/2200 red summon sign invader, 3000/3500/3600 invader, 4000/4100 hunter 1/2, 5000 Forest guardian, 5100 Anor guardian, 6000 arena, 7000 Yellow Monk. The column is picked the same way for the defeated player.",
   "Fields": [
     {
       "Field": "host",
       "Name": "Rune Reward Multiplier - Host",
-      "Description": "Rune multiplier when the defeated player is the host (or has no join type). Retail: 0.04 for an invader, 0.01 for a red summon sign invader."
+      "Description": "Rune multiplier when the defeated player is the host (or has no join type)."
     },
     {
       "Field": "WhiteGhost_None",
@@ -42,7 +42,7 @@
     {
       "Field": "BlackGhost_None_Invade",
       "Name": "Rune Reward Multiplier - Black Phantom - None - Invade",
-      "Description": "Rune multiplier when the defeated player is an invader who invaded. Retail: 0.15 for the host, 0.05 for a cooperator."
+      "Description": "Rune multiplier when the defeated player is an invader who invaded."
     },
     {
       "Field": "BlackGhost_Umbasa_Invade",
@@ -77,12 +77,12 @@
     {
       "Field": "BattleRoyal",
       "Name": "Rune Reward Multiplier - Arena",
-      "Description": "Rune multiplier when the defeated player is an arena opponent. Retail: 0."
+      "Description": "Rune multiplier when the defeated player is an arena opponent."
     },
     {
       "Field": "YellowMonk",
       "Name": "Rune Reward Multiplier - Yellow Monk",
-      "Description": "Rune multiplier when the defeated player is a Yellow Monk phantom. Retail: 0."
+      "Description": "Rune multiplier when the defeated player is a Yellow Monk phantom."
     },
     {
       "Field": "pad1",

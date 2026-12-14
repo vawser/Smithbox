@@ -2,7 +2,7 @@
   "Param": "HIT_EFFECT_SFX_PARAM_ST",
   "Type": "HIT_EFFECT_SFX_PARAM_ST",
   "Name": "HIT_EFFECT_SFX_PARAM_ST",
-  "Description": "Hit-spark SFX sets. HitEffectSfxConceptParam picks the row (its cell plus the attack's Hit SFX Direction 0–4, when that row exists). The attack's Hit Effect Type picks the group (Slash, Strike, Thrust, Neutral) and its Hit SFX Strength the column (0 Normal, 1 Small, 2 Large, 3 Special 1, 4 Special 2); other values play nothing. Each value is an SFX ID, spawned at the hit with the target's SFX material variation.",
+  "Description": "Hit-spark SFX sets. HitEffectSfxConceptParam picks the row (its cell plus the attack's Hit SFX Direction 0–4, when that row exists).\n\nThe attack's Hit Effect Type picks the group (Slash, Strike, Thrust, Neutral) and its Hit SFX Strength the column (0 Normal, 1 Small, 2 Large, 3 Special 1, 4 Special 2); other values play nothing. Each value is an SFX ID, spawned at the hit with the target's SFX material variation.",
   "Fields": [
     {
       "Field": "Slash_Normal",
@@ -82,27 +82,27 @@
     {
       "Field": "Neutral_Normal",
       "Name": "Neutral: Normal",
-      "Description": "SFX ID for a hit with Hit Effect Type Standard (Neutral) and Hit SFX Strength 0. 0 on every retail row."
+      "Description": "SFX ID for a hit with Hit Effect Type Standard (Neutral) and Hit SFX Strength 0."
     },
     {
       "Field": "Neutral_S",
       "Name": "Neutral: Small",
-      "Description": "SFX ID for a Neutral hit with Hit SFX Strength 1. 0 on every retail row."
+      "Description": "SFX ID for a Neutral hit with Hit SFX Strength 1."
     },
     {
       "Field": "Neutral_L",
       "Name": "Neutral: Large",
-      "Description": "SFX ID for a Neutral hit with Hit SFX Strength 2. 0 on every retail row."
+      "Description": "SFX ID for a Neutral hit with Hit SFX Strength 2."
     },
     {
       "Field": "Neutral_Specific1",
       "Name": "Neutral: Special 1",
-      "Description": "SFX ID for a Neutral hit with Hit SFX Strength 3. 0 on every retail row."
+      "Description": "SFX ID for a Neutral hit with Hit SFX Strength 3."
     },
     {
       "Field": "Neutral_Specific2",
       "Name": "Neutral: Special 2",
-      "Description": "SFX ID for a Neutral hit with Hit SFX Strength 4. 0 on every retail row."
+      "Description": "SFX ID for a Neutral hit with Hit SFX Strength 4."
     }
   ]
 }

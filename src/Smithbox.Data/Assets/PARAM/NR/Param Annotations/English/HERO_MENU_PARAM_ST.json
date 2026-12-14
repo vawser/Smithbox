@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 6 of 10 heroes."
+      "Description": "Set: the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,67 +22,67 @@
     {
       "Field": "charaInitParamId",
       "Name": "Hero CharaInitParam ID",
-      "Description": "CharaInitParam row of the hero this menu row belongs to; the menus find a hero's row by the hero of this CharaInitParam. Retail: 50000 + 100 x (hero - 1)."
+      "Description": "CharaInitParam row of the hero this menu row belongs to; the menus find a hero's row by the hero of this CharaInitParam."
     },
     {
       "Field": "characterSelectPoseAnim",
       "Name": "Character Select Pose",
-      "Description": "Animation the hero plays at hero selection. Retail: 99910-99919, one per hero."
+      "Description": "Animation the hero plays at hero selection."
     },
     {
       "Field": "characterSelectCameraId",
       "Name": "Character Select Camera ID",
-      "Description": "HeroMenuCameraParam row used for the hero at hero selection (rows 1-3: tall, standard, short hero). Retail: 1-3."
+      "Description": "HeroMenuCameraParam row used for the hero at hero selection (rows 1-3: tall, standard, short hero)."
     },
     {
       "Field": "changeGarbCameraId",
       "Name": "Change Garb Camera ID",
-      "Description": "HeroMenuCameraParam row used for the hero in Change Garb (rows 4-6: tall, standard, short hero). Retail: 4-6."
+      "Description": "HeroMenuCameraParam row used for the hero in Change Garb (rows 4-6: tall, standard, short hero)."
     },
     {
       "Field": "changeGarbPoseAnim",
       "Name": "Change Garb Pose",
-      "Description": "Animation the hero plays in Change Garb. Retail: 99920-99929, one per hero."
+      "Description": "Animation the hero plays in Change Garb."
     },
     {
       "Field": "hpGrade",
       "Name": "HP Grade",
-      "Description": "Letter grade for HP shown in the hero's menu stats (0 S, 1 A, 2 B, 3 C, 4 D, 5 E). Retail: 0-4."
+      "Description": "Letter grade for HP shown in the hero's menu stats."
     },
     {
       "Field": "fpGrade",
       "Name": "FP Grade",
-      "Description": "Letter grade for FP shown in the hero's menu stats (0 S ... 5 E). Retail: 1-4."
+      "Description": "Letter grade for FP shown in the hero's menu stats."
     },
     {
       "Field": "staminaGrade",
       "Name": "Stamina Grade",
-      "Description": "Letter grade for stamina shown in the hero's menu stats (0 S ... 5 E). Retail: 1-4."
+      "Description": "Letter grade for stamina shown in the hero's menu stats."
     },
     {
       "Field": "strengthGrade",
       "Name": "Strength Grade",
-      "Description": "Letter grade for Strength shown in the hero's menu stats (0 S ... 5 E). Retail: 0-4."
+      "Description": "Letter grade for Strength shown in the hero's menu stats."
     },
     {
       "Field": "dexterityGrade",
       "Name": "Dexterity Grade",
-      "Description": "Letter grade for Dexterity shown in the hero's menu stats (0 S ... 5 E). Retail: 0-4."
+      "Description": "Letter grade for Dexterity shown in the hero's menu stats."
     },
     {
       "Field": "intelligenceGrade",
       "Name": "Intelligence Grade",
-      "Description": "Letter grade for Intelligence shown in the hero's menu stats (0 S ... 5 E). Retail: 0-4."
+      "Description": "Letter grade for Intelligence shown in the hero's menu stats."
     },
     {
       "Field": "faithGrade",
       "Name": "Faith Grade",
-      "Description": "Letter grade for Faith shown in the hero's menu stats (0 S ... 5 E). Retail: 0-4."
+      "Description": "Letter grade for Faith shown in the hero's menu stats."
     },
     {
       "Field": "arcaneGrade",
       "Name": "Arcane Grade",
-      "Description": "Letter grade for Arcane shown in the hero's menu stats (0 S ... 5 E). Retail: 0-3."
+      "Description": "Letter grade for Arcane shown in the hero's menu stats."
     }
   ]
 }

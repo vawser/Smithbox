@@ -2,7 +2,7 @@
   "Param": "ROLE_PARAM_ST",
   "Type": "ROLE_PARAM_ST",
   "Name": "ROLE_PARAM_ST",
-  "Description": "Multiplayer roles: host, cooperators, invaders, ghosts and NPC phantoms. A character's row ID is vow x 10000 + role type (role types 0-22, vow 0-15 from the player's multiplayer state; retail 'Vow 1'-'Vow 9' rows), plus 1000000 for group-password signs and ghosts (retail 1000001+). Scripted characters can be given a row ID directly (retail 1000000001+). The four-entry 'vow rank' lists inside a row are always read at rank 0, so only Phantom Param ID and SpEffect ID: Vow Rank 0 are used from them.",
+  "Description": "Multiplayer roles: host, cooperators, invaders, ghosts and NPC phantoms.\n\nA character's row ID is vow x 10000 + role type (role types 0-22, vow 0-15 from the player's multiplayer state), plus 1000000 for group-password signs and ghosts. Scripted characters can be given a row ID directly.\n\nThe four-entry 'vow rank' lists inside a row are always read at rank 0, so only Phantom Param ID and SpEffect ID: Vow Rank 0 are used from them.",
   "Fields": [
     {
       "Field": "teamType",
@@ -22,77 +22,77 @@
     {
       "Field": "spEffectID0",
       "Name": "Role SpEffect 1",
-      "Description": "SpEffect applied to your player character when it takes this role, together with the other nine Role SpEffects. -1: none. Retail 4700 for invader roles, 8800 for hunters."
+      "Description": "SpEffect applied to your player character when it takes this role, together with the other nine Role SpEffects. -1: none."
     },
     {
       "Field": "spEffectID1",
       "Name": "Role SpEffect 2",
-      "Description": "See Role SpEffect 1. Retail 9721 for Bloody Finger roles."
+      "Description": "See Role SpEffect 1."
     },
     {
       "Field": "spEffectID2",
       "Name": "Role SpEffect 3",
-      "Description": "See Role SpEffect 1. Unset (-1) in retail."
+      "Description": "See Role SpEffect 1."
     },
     {
       "Field": "spEffectID3",
       "Name": "Role SpEffect 4",
-      "Description": "See Role SpEffect 1. Unset (-1) in retail."
+      "Description": "See Role SpEffect 1."
     },
     {
       "Field": "spEffectID4",
       "Name": "Role SpEffect 5",
-      "Description": "See Role SpEffect 1. Unset (-1) in retail."
+      "Description": "See Role SpEffect 1."
     },
     {
       "Field": "spEffectID5",
       "Name": "Role SpEffect 6",
-      "Description": "See Role SpEffect 1. Unset (-1) in retail."
+      "Description": "See Role SpEffect 1."
     },
     {
       "Field": "spEffectID6",
       "Name": "Role SpEffect 7",
-      "Description": "See Role SpEffect 1. Unset (-1) in retail."
+      "Description": "See Role SpEffect 1."
     },
     {
       "Field": "spEffectID7",
       "Name": "Role SpEffect 8",
-      "Description": "See Role SpEffect 1. Unset (-1) in retail."
+      "Description": "See Role SpEffect 1."
     },
     {
       "Field": "spEffectID8",
       "Name": "Role SpEffect 9",
-      "Description": "See Role SpEffect 1. Unset (-1) in retail."
+      "Description": "See Role SpEffect 1."
     },
     {
       "Field": "spEffectID9",
       "Name": "Role SpEffect 10",
-      "Description": "See Role SpEffect 1. Unset (-1) in retail."
+      "Description": "See Role SpEffect 1."
     },
     {
       "Field": "sosSignSfxId",
       "Name": "Summon Sign SFX ID",
-      "Description": "Effect (FXR) of summon signs with this role as other players see them; group-password signs use this field of their group-password row. 0: none. Retail 30001 (cooperation), 30011 (duel), 30003/30013 (group password)."
+      "Description": "Effect (FXR) of summon signs with this role as other players see them; group-password signs use this field of their group-password row. 0: none."
     },
     {
       "Field": "mySosSignSfxId",
       "Name": "Own Summon Sign SFX ID",
-      "Description": "Effect (FXR) of your own summon sign with this role. 0: none. Retail one less than Summon Sign SFX ID (30000, 30010)."
+      "Description": "Effect (FXR) of your own summon sign with this role. 0: none."
     },
     {
       "Field": "summonStartAnimId",
       "Name": "Summon Arrival Animation ID",
-      "Description": "Animation a player character with this role plays on arriving in another world (retail 63010, or 63020 for 'Vow 2' rows). 0: none."
+      "Description": "Animation a player character with this role plays on arriving in another world. 0: none."
     },
     {
       "Field": "itemlotParamId",
       "Name": "Reward Item Lot",
-      "Description": "ItemLotParam_map row given to a player with this role at the end of a multiplayer session (retail Rune Arc lots for cooperators and invaders). -1: none."
+      "Description": "ItemLotParam_map row given to a player with this role at the end of a multiplayer session. -1: none."
     },
     {
       "Field": "voiceChatGroup",
       "Name": "Voice Chat Group",
-      "Description": "Bit mask: two players can voice chat only if their roles' groups share a bit (and voice chat is enabled in the options). Retail 1 for the host and some cooperator rows, 0 otherwise."
+      "Description": "Bit mask: two players can voice chat only if their roles' groups share a bit (and voice chat is enabled in the options)."
     },
     {
       "Field": "roleNameColor",
@@ -107,47 +107,47 @@
     {
       "Field": "roleNameId",
       "Name": "Role Name Text ID",
-      "Description": "Menu text shown as the role name of characters with this role (retail 331100+). 0: none."
+      "Description": "Menu text shown as the role name of characters with this role. 0: none."
     },
     {
       "Field": "threatLv",
       "Name": "Threat Level",
-      "Description": "Threat level slot (0-31) set while a character with this role is in the world; its effect isn't established. Retail 2-4 on invader roles, 0 otherwise."
+      "Description": "Threat level slot (0-31) set while a character with this role is in the world; its effect isn't established."
     },
     {
       "Field": "phantomParamId_vowRank1",
       "Name": "Phantom Param ID: Vow Rank 1",
-      "Description": "Appears unused by the game: the vow rank is always 0, so Phantom Param ID is used instead. Retail copies Phantom Param ID."
+      "Description": "Appears unused by the game: the vow rank is always 0, so Phantom Param ID is used instead."
     },
     {
       "Field": "phantomParamId_vowRank2",
       "Name": "Phantom Param ID: Vow Rank 2",
-      "Description": "Appears unused by the game: the vow rank is always 0, so Phantom Param ID is used instead. Retail copies Phantom Param ID."
+      "Description": "Appears unused by the game: the vow rank is always 0, so Phantom Param ID is used instead."
     },
     {
       "Field": "phantomParamId_vowRank3",
       "Name": "Phantom Param ID: Vow Rank 3",
-      "Description": "Appears unused by the game: the vow rank is always 0, so Phantom Param ID is used instead. Retail copies Phantom Param ID."
+      "Description": "Appears unused by the game: the vow rank is always 0, so Phantom Param ID is used instead."
     },
     {
       "Field": "spEffectID_vowRank0",
       "Name": "SpEffect ID: Vow Rank 0",
-      "Description": "Extra SpEffect applied to your player character with the Role SpEffects when it takes this role (the vow rank is always 0). -1: none. Retail 8801 on cooperator rows."
+      "Description": "Extra SpEffect applied to your player character with the Role SpEffects when it takes this role (the vow rank is always 0). -1: none."
     },
     {
       "Field": "spEffectID_vowRank1",
       "Name": "SpEffect ID: Vow Rank 1",
-      "Description": "Appears unused by the game: the vow rank is always 0. Unset (-1) in retail."
+      "Description": "Appears unused by the game: the vow rank is always 0."
     },
     {
       "Field": "spEffectID_vowRank2",
       "Name": "SpEffect ID: Vow Rank 2",
-      "Description": "Appears unused by the game: the vow rank is always 0. Unset (-1) in retail."
+      "Description": "Appears unused by the game: the vow rank is always 0."
     },
     {
       "Field": "spEffectID_vowRank3",
       "Name": "SpEffect ID: Vow Rank 3",
-      "Description": "Appears unused by the game: the vow rank is always 0. Unset (-1) in retail."
+      "Description": "Appears unused by the game: the vow rank is always 0."
     },
     {
       "Field": "signPhantomId",
@@ -157,7 +157,7 @@
     {
       "Field": "nonPlayerSummonStartAnimId",
       "Name": "NPC Summon Arrival Animation ID",
-      "Description": "Like Summon Arrival Animation ID, for summoned characters that aren't player characters (NPC phantoms). Retail 20039 on cooperator rows. 0: none."
+      "Description": "Like Summon Arrival Animation ID, for summoned characters that aren't player characters (NPC phantoms). 0: none."
     },
     {
       "Field": "pad2",

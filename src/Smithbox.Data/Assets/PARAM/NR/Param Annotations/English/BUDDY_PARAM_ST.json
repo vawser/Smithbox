@@ -37,12 +37,12 @@
     {
       "Field": "activeSpEffectId",
       "Name": "Active SpEffect ID",
-      "Description": "SpEffect applied when the summon is called out. Retail: Revenant's \"<name> (Active)\" effects 705060 / 705070 / 705080."
+      "Description": "SpEffect applied when the summon is called out."
     },
     {
       "Field": "inactiveSpEffectId",
       "Name": "Inactive SpEffect ID",
-      "Description": "SpEffect applied when the summon is dismissed or leaves. Retail: the \"<name> (Inactive)\" effects 705061 / 705071 / 705081."
+      "Description": "SpEffect applied when the summon is dismissed or leaves."
     },
     {
       "Field": "x_offset",
@@ -147,22 +147,22 @@
     {
       "Field": "usageShortcutTextId",
       "Name": "Summon Key Guide Text ID",
-      "Description": "Menu Text shown next to the summon's HUD entry when key guides are displayed. Retail: 332001-332003."
+      "Description": "Menu Text shown next to the summon's HUD entry when key guides are displayed."
     },
     {
       "Field": "unknown_2",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail: 41300-41302 on the three Revenant summons (their Icon IDs are 41400-41402), -1 on row 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Menu icon of the summon in its HUD entry. Retail: 41400-41402."
+      "Description": "Menu icon of the summon in its HUD entry."
     },
     {
       "Field": "baseDopingSpEffectId",
       "Name": "Base Level SpEffect ID",
-      "Description": "Base SpEffect for the summon's level: the hero's HeroStatusParam Revenant Summon Level is added to this ID, and the result is applied to the summon (again whenever the level changes). Retail: 290000 ([Skill - Revenant] Spirit Stat Change - Level 1)."
+      "Description": "Base SpEffect for the summon's level: the hero's HeroStatusParam Revenant Summon Level is added to this ID, and the result is applied to the summon (again whenever the level changes)."
     },
     {
       "Field": "padding",

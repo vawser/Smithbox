@@ -67,7 +67,7 @@
     {
       "Field": "effectType",
       "Name": "Effect Type",
-      "Description": "What the VFX applies to. 0: the character (SFX, sounds, decals). 1: right-hand weapon enchant. 2: left-hand weapon enchant. Weapon enchants work on player characters only, use the enchant dummy polys, and are hidden during Mimic's Veil. The other fields (camouflage, transformation, material, wetness) apply for every type."
+      "Description": "What the VFX applies to. Character covers SFX, sounds and decals. Weapon enchants work on player characters only, use the enchant dummy polys, and are hidden during Mimic's Veil.\n\nThe other fields (camouflage, transformation, material, wetness) apply for every type."
     },
     {
       "Field": "soulParamIdForWepEnchant",
@@ -282,7 +282,7 @@
     {
       "Field": "phantomParamOverwriteType",
       "Name": "Phantom Param Overwrite Type",
-      "Description": "Overrides the character's phantom look while the effect is active. 0: no change. 1: no phantom param. 2: uses the Phantom Param Overwrite ID. Re-evaluated every frame, so it ends with the effect."
+      "Description": "Overrides the character's phantom look while the effect is active. With Use Overwrite ID, the Phantom Param Overwrite ID is used. Re-evaluated every frame, so it ends with the effect."
     },
     {
       "Field": "camouflageMinAlpha",

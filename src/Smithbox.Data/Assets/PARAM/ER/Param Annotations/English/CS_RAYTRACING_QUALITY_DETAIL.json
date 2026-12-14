@@ -2,12 +2,12 @@
   "Param": "CS_RAYTRACING_QUALITY_DETAIL",
   "Type": "CS_RAYTRACING_QUALITY_DETAIL",
   "Name": "CS_RAYTRACING_QUALITY_DETAIL",
-  "Description": "Ray tracing settings for each level of the Ray Tracing Quality option. Loaded from the system params, not regulation.bin. The first 5 rows in file order are the levels Off, Low, Medium, High and Maximum; row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 2.",
+  "Description": "Ray tracing settings for each level of the Ray Tracing Quality option. Loaded from the system params, not regulation.bin.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum. Row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 2.",
   "Fields": [
     {
       "Field": "enabled",
       "Name": "Ray Tracing Enabled",
-      "Description": "Turns ray tracing on for this level. Retail: off only on the Off row."
+      "Description": "Turns ray tracing on for this level."
     },
     {
       "Field": "dirLightShadowEnabled",
@@ -27,32 +27,32 @@
     {
       "Field": "dirLightShadowRaySampleScale",
       "Name": "Sun Shadow Ray Count Scale",
-      "Description": "Sun shadow ray count = base count × Scale + Offset, rounded and clamped to 1–16. Retail: 0.5 Low, 0.75 Medium, 1 High, 2 Maximum."
+      "Description": "Sun shadow ray count = base count × Scale + Offset, rounded and clamped to 1–16."
     },
     {
       "Field": "dirLightShadowRaySampleOffset",
       "Name": "Sun Shadow Ray Count Offset",
-      "Description": "Added to the scaled sun shadow ray count (see Sun Shadow Ray Count Scale). Retail: 0."
+      "Description": "Added to the scaled sun shadow ray count (see Sun Shadow Ray Count Scale)."
     },
     {
       "Field": "aoRaySampleScale",
       "Name": "AO Ray Count Scale",
-      "Description": "Ambient occlusion ray count = base count × Scale + Offset, rounded and clamped to 1–32. Retail: 0.5 Low and Medium, 1 High, 2 Maximum."
+      "Description": "Ambient occlusion ray count = base count × Scale + Offset, rounded and clamped to 1–32."
     },
     {
       "Field": "aoRaySampleOffset",
       "Name": "AO Ray Count Offset",
-      "Description": "Added to the scaled ambient occlusion ray count (see AO Ray Count Scale). Retail: 0."
+      "Description": "Added to the scaled ambient occlusion ray count (see AO Ray Count Scale)."
     },
     {
       "Field": "dirLightShadowConeScale",
       "Name": "Sun Shadow Cone Scale",
-      "Description": "Multiplier on the cone size of ray-traced sun shadows (shadow softness). Retail: 0.2 Low, 1 otherwise."
+      "Description": "Multiplier on the cone size of ray-traced sun shadows (shadow softness)."
     },
     {
       "Field": "compositeDistScale",
       "Name": "Ray Tracing Distance Scale",
-      "Description": "Multiplier on the distances at which ray tracing hands over to screen-space ambient occlusion and shadow maps. Retail: 0.8 Off and Low, 0.9 Medium, 1 High and Maximum."
+      "Description": "Multiplier on the distances at which ray tracing hands over to screen-space ambient occlusion and shadow maps."
     }
   ]
 }

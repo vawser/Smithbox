@@ -2,17 +2,17 @@
   "Param": "CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
   "Type": "CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
   "Name": "CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
-  "Description": "Volumetric fog settings for each level of the Volumetric Quality option. Loaded from the system params, not regulation.bin. The first 5 rows in file order are the levels Off, Low, Medium, High and Maximum; row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 2.",
+  "Description": "Volumetric fog settings for each level of the Volumetric Quality option. Loaded from the system params, not regulation.bin.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum; row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 2.",
   "Fields": [
     {
       "Field": "fogEnabled",
       "Name": "Volumetric Fog Enabled",
-      "Description": "Turns volumetric fog on for this level. Retail: off only on the Off row."
+      "Description": "When on, volumetric fog is turned on for this level."
     },
     {
       "Field": "fogShadowEnabled",
       "Name": "Fog Shadow Enabled",
-      "Description": "Appears unused by the game. Retail: off only on the Off row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "dmy",
@@ -22,17 +22,17 @@
     {
       "Field": "fogShadowSampleCountBias",
       "Name": "Fog Shadow Sample Offset",
-      "Description": "Added to the fog shadow sample count; the result is clamped to 1–32. Retail: -2 up to Medium, 0 High, 2 Maximum."
+      "Description": "Added to the fog shadow sample count; the result is clamped to 1–32."
     },
     {
       "Field": "fogLocalLightDistScale",
       "Name": "Fog Local Light Distance Scale",
-      "Description": "Multiplier on the distance over which local lights light the fog; 0 leaves local lights out of the fog. Retail: 0 Off, 1 otherwise."
+      "Description": "Multiplier on the distance over which local lights light the fog; 0 leaves local lights out of the fog."
     },
     {
       "Field": "fogVolueSizeScaler",
       "Name": "Fog Grid Size Multiplier",
-      "Description": "Fog grid width and height = base size × Multiplier ÷ Divider, at least 16. Retail: Low 5/8, Medium 3/4, High 1/1, Maximum 3/2."
+      "Description": "Fog grid width and height = base size × Multiplier ÷ Divider, at least 16."
     },
     {
       "Field": "fogVolueSizeDivider",
@@ -42,7 +42,7 @@
     {
       "Field": "fogVolumeDepthScaler",
       "Name": "Fog Depth Slice Multiplier",
-      "Description": "Number of fog depth slices = base count × Multiplier ÷ Divider, at least 4. Retail: Low 2/3, Medium 5/6, High 1/1, Maximum 3/2."
+      "Description": "Number of fog depth slices = base count × Multiplier ÷ Divider, at least 4."
     },
     {
       "Field": "fogVolumeDepthDivider",
@@ -52,37 +52,37 @@
     {
       "Field": "fogVolumeEnabled",
       "Name": "Placed Fog Volumes Enabled",
-      "Description": "Enables the fog volumes placed in maps, where the scene allows them. Retail: off only on the Off row."
+      "Description": "When on, the fog volumes placed in maps are enabled, where the scene allows them."
     },
     {
       "Field": "fogVolumeUpScaleType",
       "Name": "Fog Volume Upscale Type",
-      "Description": "Upscale method of placed fog volumes. 2 selects the alternative method; 0 and 1 behave the same. Retail: 2 Off, 1 Low to High, 0 Maximum."
+      "Description": "Upscale method of placed fog volumes. 2 selects the alternative method; 0 and 1 behave the same."
     },
     {
       "Field": "fogVolumeEdgeCorrectionLevel",
       "Name": "Edge Correction Level",
-      "Description": "Edge redraw level used with bilateral upscaling: 0 off, 1 half-resolution edges, 2 half- and full-resolution edges with reduced parameters, 3 half- and full-resolution edges. Retail: 0 Off and Low, 2 Medium, 3 High and Maximum."
+      "Description": "Edge redraw level used with bilateral upscaling: 0 off, 1 half-resolution edges, 2 half- and full-resolution edges with reduced parameters, 3 half- and full-resolution edges."
     },
     {
       "Field": "fogVolumeRayMarcingSampleCountOffset",
       "Name": "Extra Ray March Samples",
-      "Description": "Only zero versus non-zero matters: any non-zero value turns on the extra ray-marching samples. Retail: 32 on Maximum, 0 otherwise."
+      "Description": "Only zero versus non-zero matters: any non-zero value turns on the extra ray-marching samples."
     },
     {
       "Field": "fogVolumeShadowEnabled",
       "Name": "Fog Volume Shadows Enabled",
-      "Description": "Allows shadows and density shading in placed fog volumes. Retail: off only on the Off row."
+      "Description": "When on, shadows and density shading are allowed in placed fog volumes."
     },
     {
       "Field": "fogVolumeForceShadowing",
       "Name": "Force Fog Volume Shadows",
-      "Description": "On: shadows are always cast into fog volumes when fog volume shadows are allowed, whatever the volume's own setting. Retail: off on every row."
+      "Description": "When on, shadows are always cast into fog volumes when fog volume shadows are allowed, whatever the volume's own setting."
     },
     {
       "Field": "fogVolumeResolution",
       "Name": "Fog Volume Resolution",
-      "Description": "Resolution step of the fog volume upscale, 0–2. Retail: 2, 1 on Maximum."
+      "Description": "Resolution step of the fog volume upscale, 0–2."
     },
     {
       "Field": "pad2",

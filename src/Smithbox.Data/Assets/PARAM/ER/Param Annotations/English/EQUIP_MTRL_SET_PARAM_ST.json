@@ -2,7 +2,7 @@
   "Param": "EQUIP_MTRL_SET_PARAM_ST",
   "Type": "EQUIP_MTRL_SET_PARAM_ST",
   "Name": "EQUIP_MTRL_SET_PARAM_ST",
-  "Description": "Material costs: up to six items with amounts. Used for weapon upgrades (the weapon's Reinforcement Material Set ID + the ReinforceParamWeapon offset of the level), goods upgrades such as Spirit Ashes (EquipParamGoods Upgrade Material Set ID) and shop or crafting trades (ShopLineupParam Required Material ID). A slot counts only when its ID is set, its category isn't 15 and its amount is above 0.",
+  "Description": "Material costs: up to six items with amounts. Used for weapon upgrades (the weapon's Reinforcement Material Set ID + the ReinforceParamWeapon offset of the level), goods upgrades such as Spirit Ashes (EquipParamGoods Upgrade Material Set ID) and shop or crafting trades (ShopLineupParam Required Material ID).\n\nA slot counts only when its ID is set, its category isn't 15 and its amount is above 0.",
   "Fields": [
     {
       "Field": "materialId01",
@@ -77,32 +77,32 @@
     {
       "Field": "materialCate01",
       "Name": "Material Category [1]",
-      "Description": "Item type of material 1, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty. Retail uses 1 and 4."
+      "Description": "Item type of material 1, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty."
     },
     {
       "Field": "materialCate02",
       "Name": "Material Category [2]",
-      "Description": "Item type of material 2, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty. Retail uses 1 and 4."
+      "Description": "Item type of material 2, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty."
     },
     {
       "Field": "materialCate03",
       "Name": "Material Category [3]",
-      "Description": "Item type of material 3, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty. Retail uses 1 and 4."
+      "Description": "Item type of material 3, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty."
     },
     {
       "Field": "materialCate04",
       "Name": "Material Category [4]",
-      "Description": "Item type of material 4, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty. Retail uses 1 and 4."
+      "Description": "Item type of material 4, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty."
     },
     {
       "Field": "materialCate05",
       "Name": "Material Category [5]",
-      "Description": "Item type of material 5, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty. Retail uses 1 and 4."
+      "Description": "Item type of material 5, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty."
     },
     {
       "Field": "materialCate06",
       "Name": "Material Category [6]",
-      "Description": "Item type of material 6, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty. Retail uses 1 and 4."
+      "Description": "Item type of material 6, as in item IDs: 0 Weapon, 1 Armor, 2 Talisman, 4 Goods, 8 Ash of War. 15: slot empty."
     },
     {
       "Field": "pad_cate",
@@ -112,32 +112,32 @@
     {
       "Field": "isDisableDispNum01",
       "Name": "Disable Display Number [1]",
-      "Description": "Appears unused by the game. 0 in retail."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isDisableDispNum02",
       "Name": "Disable Display Number [2]",
-      "Description": "Appears unused by the game. 0 in retail."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isDisableDispNum03",
       "Name": "Disable Display Number [3]",
-      "Description": "Appears unused by the game. 0 in retail."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isDisableDispNum04",
       "Name": "Disable Display Number [4]",
-      "Description": "Appears unused by the game. 0 in retail."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isDisableDispNum05",
       "Name": "Disable Display Number [5]",
-      "Description": "Appears unused by the game. 0 in retail."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isDisableDispNum06",
       "Name": "Disable Display Number [6]",
-      "Description": "Appears unused by the game. 0 in retail."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "pad",

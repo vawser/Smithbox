@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail rows with it set work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game: rows with it set work normally."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,12 +22,12 @@
     {
       "Field": "eventFlagId",
       "Name": "Open Event Flag ID",
-      "Description": "The point is shown on the map while this event flag is on. The event command that opens a map point turns this flag on. 0: always open. The point also counts as open while its Distant View event flag is on. Retail: 6001 on points that are open from the start."
+      "Description": "The point is shown on the map while this event flag is on. The event command that opens a map point turns this flag on. 0: always open. The point also counts as open while its Distant View event flag is on."
     },
     {
       "Field": "distViewEventFlagId",
       "Name": "Distant View Event Flag ID",
-      "Description": "Turned on when the point is discovered as a distant-view mark (seen from afar). While it's on, the point counts as open even if its Open flag is off, and shows the Distant View icon instead of the normal one. 0: none. Unused in retail."
+      "Description": "Turned on when the point is discovered as a distant-view mark (seen from afar). While it's on, the point counts as open even if its Open flag is off, and shows the Distant View icon instead of the normal one. 0: none. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "iconId",
@@ -37,17 +37,17 @@
     {
       "Field": "bgmPlaceType",
       "Name": "BGM Place Type",
-      "Description": "When the player enters this point's area (an MSB map-point region), the background music switches to this place type. 999: no change (most retail rows)."
+      "Description": "When the player enters this point's area (an MSB map-point region), the background music switches to this place type."
     },
     {
       "Field": "isAreaIcon",
       "Name": "Is Area Icon",
-      "Description": "The icon marks an area rather than a spot: it's drawn in the map's area-icon layer, and the point is shown even without visible text. Unused in retail."
+      "Description": "When on, the icon marks an area rather than a spot: it's drawn in the map's area-icon layer, and the point is shown even without visible text. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "isOverrideDistViewMarkPos",
       "Name": "Override Distant View Mark Position",
-      "Description": "If set, the distant-view mark is placed at the Distant View Marker map and coordinates instead of the point's own map and position. Unused in retail."
+      "Description": "When on, the distant-view mark is placed at the Distant View Marker map and coordinates instead of the point's own map and position. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "isEnableNoText",
@@ -77,7 +77,7 @@
     {
       "Field": "clearedEventFlagId",
       "Name": "Cleared Event Flag ID",
-      "Description": "While this event flag is on, the pin shows its \"cleared\" mark. 0: never shows it. Unused in retail."
+      "Description": "While this event flag is on, the pin shows its \"cleared\" mark. 0: never shows it. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "dispMask00",
@@ -112,7 +112,7 @@
     {
       "Field": "distViewIconId",
       "Name": "Distant View Icon ID",
-      "Description": "Icon shown instead of Icon ID while the point is open only through its Distant View event flag (its Open flag is still off). Unused in retail."
+      "Description": "Icon shown instead of Icon ID while the point is open only through its Distant View event flag (its Open flag is still off). No row in the base game sets it, so it is untested."
     },
     {
       "Field": "angle",
@@ -317,7 +317,7 @@
     {
       "Field": "distViewId",
       "Name": "Distant View ID 1",
-      "Description": "The point becomes a distant-view mark while this distant view is active. Any of the four Distant View IDs can match. -1: none. Unused in retail."
+      "Description": "The point becomes a distant-view mark while this distant view is active. Any of the four Distant View IDs can match. -1: none. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "posX_forDistViewMark",
@@ -357,12 +357,12 @@
     {
       "Field": "selectMinZoomStep",
       "Name": "Selection Min Zoom Step",
-      "Description": "The point can be selected only when the map zoom step is at least this (0 is fully zoomed out, +1 per zoom level). Retail: 1 on every row."
+      "Description": "The point can be selected only when the map zoom step is at least this (0 is fully zoomed out, +1 per zoom level)."
     },
     {
       "Field": "entryFEType",
       "Name": "Area Name Priority",
-      "Description": "When the player stands in several map-point regions at once, the point with the lowest value (0 before 1) supplies the current area name: its Text ID 1 (which must be set). Values above 1 are never picked. Retail uses 0 and 1."
+      "Description": "When the player stands in several map-point regions at once, the point with the lowest value (0 before 1) supplies the current area name: its Text ID 1 (which must be set). Values above 1 are never picked."
     },
     {
       "Field": "pad4_old",

@@ -752,7 +752,7 @@
     {
       "Field": "wanderGhostIntervalLifeTime",
       "Name": "Ghost Addition - Wandering Ghost Interval Lifetime",
-      "Description": "Limit for wandering ghost data: an entry whose stored interval value is above this is rejected, and new entries are given this value. Unit not established (retail 240)."
+      "Description": "Limit for wandering ghost data: an entry whose stored interval value is above this is rejected, and new entries are given this value. The unit is not known."
     },
     {
       "Field": "pad13",

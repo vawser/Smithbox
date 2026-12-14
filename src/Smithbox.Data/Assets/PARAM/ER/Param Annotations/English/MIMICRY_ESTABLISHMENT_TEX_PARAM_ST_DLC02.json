@@ -2,7 +2,7 @@
   "Param": "MIMICRY_ESTABLISHMENT_TEX_PARAM_ST_DLC02",
   "Type": "MIMICRY_ESTABLISHMENT_TEX_PARAM_ST_DLC02",
   "Name": "MIMICRY_ESTABLISHMENT_TEX_PARAM_ST_DLC02",
-  "Description": "Mimic's Veil disguise restrictions per part of the Realm of Shadow (m61), from the second map info texture's red channel (row ID 0–255 = channel value). Each row says which of the three disguise slots are blocked there; a blocked slot gives the player the matching GameSystemCommonParam block-transform SpEffect, and leaving the area (or any non-m61 map) removes it. Rows can split the area into a low and a high part by the player's height (Separate by High and Low Altitudes). No row: no slot blocked. The game ignores this param unless its data version is 3 or higher (retail: 3).",
+  "Description": "Mimic's Veil disguise restrictions per part of the Realm of Shadow (m61), from the second map info texture's red channel (row ID 0–255 = channel value).\n\nEach row says which of the three disguise slots are blocked there; a blocked slot gives the player the matching GameSystemCommonParam block-transform SpEffect, and leaving the area (or any non-m61 map) removes it. Rows can split the area into a low and a high part by the player's height (Separate by High and Low Altitudes). No row: no slot blocked.\n\nThe game ignores this param unless its data version is 3 or higher.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -42,22 +42,22 @@
     {
       "Field": "mimicryEstablishmentParamId",
       "Name": "Map Mimicry Establishment Param ID",
-      "Description": "Appears unused by the game. The disguise slot weights come from the MapMimicryEstablishmentParam row of the current play region. Retail: -1 on every row."
+      "Description": "Appears unused by the game. The disguise slot weights come from the MapMimicryEstablishmentParam row of the current play region."
     },
     {
       "Field": "mimicryEstablishmentParamIdLowPlace",
       "Name": "Low Altitude: Map Mimicry Establishment Param ID",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "mimicryEstablishmentParamIdHighPlace",
       "Name": "High Altitude: Map Mimicry Establishment Param ID",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "borderHeight",
       "Name": "High / Low Altitude Boundary Height",
-      "Description": "Height in whole metres that splits the area when Separate by High and Low Altitudes is on. The player's height is their vertical position in the Realm of Shadow map's own coordinates: above this value the High Altitude flags apply, at or below it the Low Altitude flags. Can be negative (retail -200 to 530 on split rows)."
+      "Description": "Height in whole metres that splits the area when Separate by High and Low Altitudes is on. Can be negative.\n\nThe player's height is their vertical position in the Realm of Shadow map's own coordinates: above this value the High Altitude flags apply, at or below it the Low Altitude flags."
     },
     {
       "Field": "isUseHeightInfo",
@@ -67,17 +67,17 @@
     {
       "Field": "isApplyMimicryLotLimitSpEffect0",
       "Name": "Block Disguise Slot 0",
-      "Description": "On: while the player is in this area, they have GameSystemCommonParam Block Chameleon Transform: Type 0 SpEffect (retail 20004270), which stops Mimic's Veil picking disguise slot 0 (unless all three slots are blocked); off removes it. 0 or -1 SpEffect ID: nothing happens. A per-slot state set by the game can replace this flag. Used only while Separate by High and Low Altitudes is off."
+      "Description": "When on, while the player is in this area, they have GameSystemCommonParam Block Chameleon Transform: Type 0 SpEffect, which stops Mimic's Veil picking disguise slot 0 (unless all three slots are blocked); when off, it is removed.\n\nIf the SpEffect ID there is 0 or -1, nothing happens. A per-slot state set by the game can replace this flag. Used only while Separate by High and Low Altitudes is off."
     },
     {
       "Field": "isApplyMimicryLotLimitSpEffect1",
       "Name": "Block Disguise Slot 1",
-      "Description": "On: while the player is in this area, they have GameSystemCommonParam Block Chameleon Transform: Type 1 SpEffect (retail 20004271), which stops Mimic's Veil picking disguise slot 1 (unless all three slots are blocked); off removes it. 0 or -1 SpEffect ID: nothing happens. A per-slot state set by the game can replace this flag. Used only while Separate by High and Low Altitudes is off."
+      "Description": "When on, while the player is in this area, they have GameSystemCommonParam Block Chameleon Transform: Type 1 SpEffect, which stops Mimic's Veil picking disguise slot 1 (unless all three slots are blocked); when off, it is removed.\n\nIf the SpEffect ID there is 0 or -1, nothing happens. A per-slot state set by the game can replace this flag. Used only while Separate by High and Low Altitudes is off."
     },
     {
       "Field": "isApplyMimicryLotLimitSpEffect2",
       "Name": "Block Disguise Slot 2",
-      "Description": "On: while the player is in this area, they have GameSystemCommonParam Block Chameleon Transform: Type 2 SpEffect (retail 20004272), which stops Mimic's Veil picking disguise slot 2 (unless all three slots are blocked); off removes it. 0 or -1 SpEffect ID: nothing happens. A per-slot state set by the game can replace this flag. Used only while Separate by High and Low Altitudes is off."
+      "Description": "When on, while the player is in this area, they have GameSystemCommonParam Block Chameleon Transform: Type 2 SpEffect, which stops Mimic's Veil picking disguise slot 2 (unless all three slots are blocked); when off, it is removed.\n\nIf the SpEffect ID there is 0 or -1, nothing happens. A per-slot state set by the game can replace this flag. Used only while Separate by High and Low Altitudes is off."
     },
     {
       "Field": "isApplyMimicryLotLimitSpEffect0Low",

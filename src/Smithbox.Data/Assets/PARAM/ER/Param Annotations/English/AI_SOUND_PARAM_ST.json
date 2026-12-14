@@ -7,7 +7,7 @@
     {
       "Field": "radius",
       "Name": "Radius",
-      "Description": "How far the sound carries, in metres. Scaled by Radius Rate Type and, if Use SpEffect Radius Modifiers is set, by the emitter's and listener's SpEffect modifiers. An NPC hears it when its distance to the sound is within the radius plus its own hearing range (NpcThinkParam ear distance and cut distance). 0: no sound is created."
+      "Description": "How far the sound carries, in metres. 0: no sound is created.\n\nScaled by Radius Rate Type and, if Use SpEffect Radius Modifiers is set, by the emitter's and listener's SpEffect modifiers. An NPC hears the sound when its distance to it is within the radius plus its own hearing range (NpcThinkParam ear distance and cut distance)."
     },
     {
       "Field": "lifeFrame",
@@ -22,7 +22,7 @@
     {
       "Field": "type",
       "Name": "Radius Rate Type",
-      "Description": "Rate applied to the radius. 0 Direct: none. 1 Moving: ×1 (no change in retail). 2 Attack: ×1.5 or ×1, depending on the attack that emits it."
+      "Description": "Rate applied to the radius. Direct Sound applies none, Moving Sound applies x1 (no change), and Attack Sound applies x1.5 or x1, depending on the attack that emits it."
     },
     {
       "Field": "opposeTarget",
@@ -42,12 +42,12 @@
     {
       "Field": "disableOnTargetPCompany",
       "Name": "Disable on Targeting Player",
-      "Description": "If set, the sound is ignored by an NPC while a check on the NPC's current target passes (paramdef: while it is targeting the player's side; the check wasn't identified). Retail: 7 rows, mostly 99999-priority lure sounds."
+      "Description": "When on, the sound is ignored by an NPC while it is targeting the player's side. The exact condition is not confirmed."
     },
     {
       "Field": "rank",
       "Name": "Sound Rank",
-      "Description": "Kind of sound. NPCs check ranks in a fixed order (0, 1, 7, 2, 4, 5, 8, 9, 6; rank 3 is never checked), and ranks 2, 4, 5, 8 and 9 can be switched off per NPC. 0 normal and 1 important: the NPC reacts with its NpcThinkParam caution goal (normal / important). 7: heard only by NPCs listed by Sound Behavior ID. A new sound of a different rank can make the NPC replan (Replanning State)."
+      "Description": "Kind of sound. With Normal Sound or Important Sound, the NPC reacts with its NpcThinkParam caution goal (normal / important). Sound Behavior ID is heard only by NPCs listed by the Sound Behavior ID field.\n\nNPCs check ranks in a fixed order (0, 1, 7, 2, 4, 5, 8, 9, 6; rank 3 is never checked), and ranks 2, 4, 5, 8 and 9 can be switched off per NPC. A new sound of a different rank can make the NPC replan (Replanning State)."
     },
     {
       "Field": "forgetTime",
@@ -72,7 +72,7 @@
     {
       "Field": "replaningState",
       "Name": "Replanning State",
-      "Description": "Whether hearing this as a new sound makes the NPC drop its current plan and replan. 0: only when the NPC is in neither of two AI states. 1: also during the first. 2: always (the two states weren't identified). Retail 2 on short cue sounds, 1 on rows 7000/8000."
+      "Description": "Whether hearing this as a new sound makes the NPC drop its current plan and replan. Rarely Replan: only when the NPC is in neither of two AI states. Sometimes Replan: also during the first of them. Always Replan: always. The two AI states are not identified."
     },
     {
       "Field": "pad1",

@@ -17,7 +17,7 @@
     {
       "Field": "effectRank",
       "Name": "Effect Rank",
-      "Description": "Rank of this gem effect. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems. Retail: 0 or 1."
+      "Description": "Rank of this gem effect. Part of Bloodborne's blood gem system, which Dark Souls III keeps in code but gives no gems."
     },
     {
       "Field": "rankMin",

@@ -232,12 +232,12 @@
     {
       "Field": "windEffectType_0",
       "Name": "Wind Effect Type - Before Destruction",
-      "Description": "How wind affects the asset before it breaks. 0: not affected, 1: affected, 2: affected, decided per asset."
+      "Description": "How wind affects the asset before it breaks. With Valid (Individual Judgment), each asset decides."
     },
     {
       "Field": "windEffectType_1",
       "Name": "Wind Effect Type - After Destruction",
-      "Description": "How wind affects the asset after it breaks. 0: not affected, 1: affected, 2: affected, decided per asset."
+      "Description": "How wind affects the asset after it breaks. With Valid (Individual Judgment), each asset decides."
     },
     {
       "Field": "overrideMaterialId",
@@ -582,7 +582,7 @@
     {
       "Field": "particle_shape",
       "Name": "Particle: Shape",
-      "Description": "Shape of the particles. 0: sphere, 1: box."
+      "Description": "Shape of the particles."
     },
     {
       "Field": "particle_Reserve_0",

@@ -8,6 +8,15 @@
   ],
   "Options": [
     {
+      "Key": "0",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Default"
+        }
+      ]
+    },
+    {
       "Key": "1",
       "Names": [
         {

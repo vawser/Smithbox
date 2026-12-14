@@ -2,7 +2,7 @@
   "Param": "KEY_ASSIGN_PARAM_ST",
   "Type": "KEY_ASSIGN_PARAM_ST",
   "Name": "KEY_ASSIGN_PARAM_ST",
-  "Description": "Default control bindings (KeyAssignParam_TypeA/B/C share this layout). The row ID is the game action (the Key of KeyAssignMenuItemParam); rows 0-53 are read when the controls are reset to default, and only one of the three presets is used, picked by the game itself. TypeA rows 26-53 are also the fixed keys a group 1 or 2 action is checked against when it's rebound on the keyboard (a clash marks it as a conflict). A missing row keeps the action's current binding.",
+  "Description": "Default control bindings (KeyAssignParam_TypeA/B/C share this layout). The row ID is the game action (the Key of KeyAssignMenuItemParam); rows 0-53 are read when the controls are reset to default, and only one of the three presets is used, picked by the game itself.\n\nTypeA rows 26-53 are also the fixed keys a group 1 or 2 action is checked against when it's rebound on the keyboard (a clash marks it as a conflict). A missing row keeps the action's current binding.",
   "Fields": [
     {
       "Field": "padKeyId",
@@ -32,27 +32,27 @@
     {
       "Field": "shortcutNameId",
       "Name": "Name Text ID",
-      "Description": "No reader found; by its name, the text (Menu Text) naming this action in the key settings. -1: none. Retail: 280400-280600 range, -1 on 30 of 72 rows."
+      "Description": "Presumably the text (Menu Text) naming this action in the key settings; this is unconfirmed. -1: none."
     },
     {
       "Field": "shortcutHelpID",
       "Name": "Help Text ID",
-      "Description": "No reader found; by its name, the help text (Menu Text) for this action in the key settings. -1: none. Retail: -1 on 53 of 72 rows."
+      "Description": "Presumably the help text (Menu Text) for this action in the key settings; this is unconfirmed. -1: none."
     },
     {
       "Field": "conflictGroupMask",
       "Name": "Conflict Group Mask",
-      "Description": "Bits 0-2: groups of actions that cannot share a key. Two bindings conflict in the key settings when their masks share a bit. Retail: 1 in-game, 2 menus, 4 map, 5 movement (in-game and map), 7 Main Menu and Map."
+      "Description": "Bits 0-2 are groups of actions that cannot share a key (1 in-game, 2 menus, 4 map). Two bindings conflict in the key settings when their masks share a bit."
     },
     {
       "Field": "direction",
       "Name": "Stick Direction",
-      "Description": "No reader found. Retail: 100 or -100 only on the stick rows (forward, right and camera up 100; backward, left and camera down -100), 0 elsewhere."
+      "Description": "Stick direction of the action: 100 for forward, right and camera up; -100 for backward, left and camera down. Its effect is not known."
     },
     {
       "Field": "unknown_3c",
       "Name": "Unknown",
-      "Description": "No reader found. Retail 0-15 (likely bit flags): 3 on most in-game actions, 11 on Map, Reset Camera and the item and armament switches, 7 on most menu rows."
+      "Description": "Its effect is not known. Possibly bit flags."
     },
     {
       "Field": "enableKeyConfig",
@@ -62,12 +62,12 @@
     {
       "Field": "unknown_3d_1",
       "Name": "Unknown Flag",
-      "Description": "No reader found. Retail: set on most reassignable bindings, clear on Main Menu, Map and Event Action."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "enablePadConfig",
       "Name": "Reassignable on Pad",
-      "Description": "Set: the binding can be changed for the gamepad. Retail: clear on stick movement and on actions without a pad key."
+      "Description": "When on, the binding can be changed for the gamepad."
     },
     {
       "Field": "enableKeyboardConfig",
@@ -77,32 +77,32 @@
     {
       "Field": "enableMouseConfig",
       "Name": "Reassignable on Mouse",
-      "Description": "Set: the binding can be changed for the mouse. Retail: clear on Main Menu, movement and map zoom."
+      "Description": "When on, the binding can be changed for the mouse."
     },
     {
       "Field": "useLinkedKeyPad",
       "Name": "Pad: Use Linked Key",
-      "Description": "Set: the gamepad input of this action is taken from the row in Linked Key. Retail: rows 123, 1002 and 1004."
+      "Description": "When on, the gamepad input of this action is taken from the row in Linked Key."
     },
     {
       "Field": "useLinkedKeyKeyboard",
       "Name": "Keyboard: Use Linked Key",
-      "Description": "Set: the keyboard input of this action is taken from the row in Linked Key. Retail: never set."
+      "Description": "When on, the keyboard input of this action is taken from the row in Linked Key. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "useLinkedKeyMouse",
       "Name": "Mouse: Use Linked Key",
-      "Description": "Set: the mouse input of this action is taken from the row in Linked Key. Retail: never set."
+      "Description": "When on, the mouse input of this action is taken from the row in Linked Key. No row in the base game sets it, so it is untested."
     },
     {
       "Field": "linkedKeyId",
       "Name": "Linked Key",
-      "Description": "Another row of this param whose binding is used for the devices whose Use Linked Key flag is set. -1: none. Retail: 123 -> 122 (Event Action), 1002 -> 204, 1004 -> 205 (the swappable confirm/cancel pad buttons)."
+      "Description": "Another row of this param whose binding is used for the devices whose Use Linked Key flag is set. -1: none."
     },
     {
       "Field": "sharedKey",
       "Name": "Combined With Key",
-      "Description": "Row whose binding is pressed together with the combination modifier (row 123, which on the pad uses the Event Action button) to perform this action, e.g. Two-Hand RH Armament = modifier + row 117. Used only while the modifier has a binding on the device; otherwise this row's own binding is used. -1: none."
+      "Description": "Row whose binding is pressed together with the combination modifier (row 123, which on the pad uses the Event Action button) to perform this action, e.g. Two-Hand RH Armament = modifier + row 117.\n\nUsed only while the modifier has a binding on the device; otherwise this row's own binding is used. -1: none."
     },
     {
       "Field": "reserved",

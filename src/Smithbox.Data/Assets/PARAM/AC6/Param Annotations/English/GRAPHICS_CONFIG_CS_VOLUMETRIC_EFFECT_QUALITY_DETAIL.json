@@ -2,7 +2,7 @@
   "Param": "GRAPHICS_CONFIG_CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
   "Type": "GRAPHICS_CONFIG_CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
   "Name": "GRAPHICS_CONFIG_CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
-  "Description": "Volumetric effect settings (volumetric fog and placeable fog volumes) for each level of the Volumetric Effect Quality option. Loaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin. The first 5 rows in file order are the levels Off, Low, Medium, High and Maximum (retail rows Disable, Low, Middle, High, Ultra); row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
+  "Description": "Volumetric effect settings (volumetric fog and placeable fog volumes) for each level of the Volumetric Effect Quality option.\n\nLoaded from the GraphicsConfig param file (param/graphicsconfig), not regulation.bin. The first 5 rows in file order are the levels Off, Low, Medium, High and Maximum; row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "fogEnabled",
@@ -62,7 +62,7 @@
     {
       "Field": "fogVolumeUpScaleType",
       "Name": "Fog Upscaling",
-      "Description": "How fog volumes are upscaled to the screen. 0: always draw at high resolution, 1: bilateral upscaling, 2: linear upscaling."
+      "Description": "How fog volumes are upscaled to the screen."
     },
     {
       "Field": "fogVolumeUpScaleInTwoStageEnabled",

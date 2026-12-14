@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Development flag for network-test builds. Not read by the retail game."
+      "Description": "Development flag for network-test builds. Not read by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,17 +22,17 @@
     {
       "Field": "ContactLandSeId",
       "Name": "Ground Contact - SE ID",
-      "Description": "Character sound (c) played at the contact point when a listed ragdoll body hits the ground or other non-character collision; the ground's material is passed to the sound. Plays only within 0.5 s of the body's first ground contact (of the character's, when counted per character), at most every 0.25 s. -1: no ground sound."
+      "Description": "Character sound (c) played at the contact point when a listed ragdoll body hits the ground or other non-character collision; the ground's material is passed to the sound. -1: no ground sound.\n\nPlays only within 0.5 s of the body's first ground contact (of the character's, when counted per character), at most every 0.25 s."
     },
     {
       "Field": "ContactLandAddSeId",
       "Name": "Ground Contact - Additional SE ID",
-      "Description": "Second character sound (c) played on the same emitter together with the ground contact sound. -1: none. Retail: 99903000 on most rows."
+      "Description": "Second character sound (c) played on the same emitter together with the ground contact sound. -1: none."
     },
     {
       "Field": "ContactLandPlayNum",
       "Name": "Ground Contact - Play Count",
-      "Description": "How many times the ground contact sound can play: per listed body, or for the whole character (at most 16), see Count Plays per Body. Retail: 1–3."
+      "Description": "How many times the ground contact sound can play: per listed body, or for the whole character (at most 16), see Count Plays per Body."
     },
     {
       "Field": "IsEnablePlayCountPerRigid",
@@ -47,12 +47,12 @@
     {
       "Field": "ContactLandMinImpuse",
       "Name": "Ground Contact - Min Impulse",
-      "Description": "Smallest contact impulse that plays the ground sound (the largest impulse among the contact points is compared). Retail: 0–90, mostly 10."
+      "Description": "Smallest contact impulse that plays the ground sound (the largest impulse among the contact points is compared)."
     },
     {
       "Field": "ContactLandMinSpeed",
       "Name": "Ground Contact - Min Speed",
-      "Description": "Smallest body speed (m/s) at the contact that plays the ground sound. Retail: 0 or 1."
+      "Description": "Smallest body speed (m/s) at the contact that plays the ground sound."
     },
     {
       "Field": "ContactPlayerSeId",
@@ -62,12 +62,12 @@
     {
       "Field": "ContactPlayerMinImpuse",
       "Name": "Player Contact - Min Impulse",
-      "Description": "Smallest contact impulse that plays the player contact sound (the largest impulse among the contact points is compared). Retail: 5–20."
+      "Description": "Smallest contact impulse that plays the player contact sound (the largest impulse among the contact points is compared)."
     },
     {
       "Field": "ContactPlayerMinSpeed",
       "Name": "Player Contact - Min Speed",
-      "Description": "Smallest body speed (m/s) at the contact that plays the player contact sound. Retail: 0 on all rows."
+      "Description": "Smallest body speed (m/s) at the contact that plays the player contact sound."
     },
     {
       "Field": "ContactCheckRigidIdx0",

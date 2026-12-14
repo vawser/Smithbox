@@ -32,7 +32,7 @@
     {
       "Field": "cameraDitherFadeId",
       "Name": "Camera Fade Param ID",
-      "Description": "CameraFadeParam row that fades (dithers) the model out when the camera gets close. -1: use the material's setting; 0: never fades. Retail 101, 110 or 120 for most enemies."
+      "Description": "CameraFadeParam row that fades (dithers) the model out when the camera gets close. -1: use the material's setting; 0: never fades."
     },
     {
       "Field": "reportAnimMemSizeMb",
@@ -41,17 +41,17 @@
     },{
       "Field": "isNoRayTracing",
       "Name": "Exclude from Ray Tracing",
-      "Description": "If set, the model isn't added to the ray-tracing scene. Unset in retail."
+      "Description": "When on, the model isn't added to the ray-tracing scene."
     },
     {
       "Field": "rayTracingCullingMode",
       "Name": "Ray Tracing Culling Mode",
-      "Description": "Culling mode used for the model in ray tracing. 0: default (same as no row). Retail 3 on 53 models, 2 on one."
+      "Description": "Culling mode used for the model in ray tracing. Default is the same as having no row."
     },
     {
       "Field": "rayTracingBLASRebuildType",
       "Name": "Ray Tracing BLAS Rebuild Type",
-      "Description": "Ray tracing BLAS rebuild setting for the model. 0: default (same as no row). Retail 4 on 31 models (bosses and large enemies), 5 on 3 (e.g. Radahn, Fire Giant)."
+      "Description": "Ray tracing BLAS rebuild setting for the model. Default is the same as having no row."
     },
     {
       "Field": "reserve",

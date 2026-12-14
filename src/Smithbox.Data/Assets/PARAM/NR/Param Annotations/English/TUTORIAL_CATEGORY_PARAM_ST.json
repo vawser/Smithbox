@@ -7,12 +7,12 @@
     {
       "Field": "categoryTextId",
       "Name": "Category Text ID",
-      "Description": "By its name, the heading text (Menu Text) of this category in the tutorial list. Retail: 139300-139313."
+      "Description": "Heading text (Menu Text) of this category in the tutorial list."
     },
     {
       "Field": "sortId",
       "Name": "Sort ID",
-      "Description": "Order of this category in the tutorial list, lowest first. Tutorials inside a category are ordered by their own TutorialParam sort value. Retail: equals the row ID."
+      "Description": "Order of this category in the tutorial list, lowest first. Tutorials inside a category are ordered by their own TutorialParam sort value."
     },
     {
       "Field": "endPadding",

@@ -12,12 +12,12 @@
     {
       "Field": "manifestRate",
       "Name": "Appearance Rate by Category",
-      "Description": "Chance that a gem of this category appears. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 0 or 100."
+      "Description": "Chance that a gem of this category appears. Appears unused by the game (a Bloodborne leftover)."
     },
     {
       "Field": "directionalId",
       "Name": "Directional ID",
-      "Description": "Directional gem group of this category. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: 0-3."
+      "Description": "Directional gem group of this category. Appears unused by the game (a Bloodborne leftover)."
     },
     {
       "Field": "cateGroupId",
@@ -67,7 +67,7 @@
     {
       "Field": "holygrailTypeGroup",
       "Name": "Holy Grail Type Group",
-      "Description": "Chalice dungeon gem group flag. Appears unused by the game: nothing in Dark Souls III looks up this param (a Bloodborne leftover). Retail: always off."
+      "Description": "Chalice dungeon gem group flag. Appears unused by the game (a Bloodborne leftover)."
     },
     {
       "Field": "pad1",

@@ -7,12 +7,12 @@
     {
       "Field": "textId",
       "Name": "Category Text ID",
-      "Description": "Menu text shown for this top-level filter tab. Retail: 136050-136053 (Character-specific, Armament-specific, General, Demerits)."
+      "Description": "Menu text shown for this top-level filter tab."
     },
     {
       "Field": "category",
       "Name": "Category ID",
-      "Description": "No reader of the value found. Retail: 1-4, a different value per tab (General 1, Character-specific 2, Armament-specific 3, Demerits 4; 0 on the unused row 1000)."
+      "Description": "Its effect is not known."
     }
   ]
 }

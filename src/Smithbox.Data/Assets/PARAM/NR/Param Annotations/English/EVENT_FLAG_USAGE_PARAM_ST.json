@@ -7,7 +7,7 @@
     {
       "Field": "usageType",
       "Name": "Usage Type",
-      "Description": "0: the row's flag range is collected by the game's flag-usage pass. 1: the row is handled in a separate pass together with Play Log Category. What either pass does with the flags is not established. This param is loaded from its own files, not from regulation.bin."
+      "Description": "Selects how the game processes the row's flag range. ON/OFF rows are handled in a separate pass together with Play Log Category. What either pass does with the flags is not known."
     },
     {
       "Field": "playlogCategory",

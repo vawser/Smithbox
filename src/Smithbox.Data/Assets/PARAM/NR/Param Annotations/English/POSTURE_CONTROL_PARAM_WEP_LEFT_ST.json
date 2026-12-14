@@ -2,7 +2,7 @@
   "Param": "POSTURE_CONTROL_PARAM_WEP_LEFT_ST",
   "Type": "POSTURE_CONTROL_PARAM_WEP_LEFT_ST",
   "Name": "POSTURE_CONTROL_PARAM_WEP_LEFT_ST",
-  "Description": "Weapon posture twist for the left-hand weapon while not two-handing (every value counts as 0 while two-handing; PostureControlParam_WepRight then drives the left arm). Each aNNN group is picked by the right-hand weapon's one-handed motion category (0, 2 or 3; other categories get no twist), and a missing row gives 0. Values are the maximum twist: the behaviour script scales them by a weight set by the current animation's TimeAct events and eases toward the result (up to 90 per second).",
+  "Description": "Weapon posture twist for the left-hand weapon while not two-handing (every value counts as 0 while two-handing; PostureControlParam_WepRight then drives the left arm).\n\nEach aNNN group is picked by the right-hand weapon's one-handed motion category (0, 2 or 3; other categories get no twist), and a missing row gives 0. Values are the maximum twist: the behaviour script scales them by a weight set by the current animation's TimeAct events and eases toward the result (up to 90 per second).",
   "Fields": [
     {
       "Field": "a000_leftArmFB",

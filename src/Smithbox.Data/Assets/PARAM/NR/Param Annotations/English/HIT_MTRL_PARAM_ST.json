@@ -22,17 +22,17 @@
     {
       "Field": "footEffectHeightType",
       "Name": "Foot Effect Height Type",
-      "Description": "Height of the foot effects (FootSfxParam) spawned on this material. 0: follows the foot. 1: locked to the water surface height. 2: locked at the height where the effect spawned."
+      "Description": "Height of the foot effects (FootSfxParam) spawned on this material. With Force to Reflective Surface Height they lock to the water surface height; with Force to Character Height they lock at the height where the effect spawned."
     },
     {
       "Field": "footEffectDirType",
       "Name": "Foot Effect Direction Type",
-      "Description": "Orientation of the foot effects spawned on this material. 0: follows the foot. 1: kept upright (aligned to world up)."
+      "Description": "Orientation of the foot effects spawned on this material. With Force Upwards they are kept upright (aligned to world up)."
     },
     {
       "Field": "floorHeightType",
       "Name": "Floor Height Type",
-      "Description": "1: the floor is a water surface. The character's floor height becomes the water surface, which drives wading, splash placement and the other water-surface checks. 0: normal floor."
+      "Description": "With Force to Reflective Surface Height, the floor is a water surface: the character's floor height becomes the water surface, which drives wading, splash placement and the other water-surface checks."
     },
     {
       "Field": "disableFallDamage",
@@ -42,7 +42,7 @@
     {
       "Field": "isHardnessForSoundReverb",
       "Name": "Hard Surface for Sound Reverb",
-      "Description": "If set, this material counts as a hard surface in the sound reverb (echo) probing around the listener. 0: soft. 1: hard."
+      "Description": "When on, this material counts as a hard surface in the sound reverb (echo) probing around the listener. When off, it counts as soft."
     },
     {
       "Field": "hardnessType",

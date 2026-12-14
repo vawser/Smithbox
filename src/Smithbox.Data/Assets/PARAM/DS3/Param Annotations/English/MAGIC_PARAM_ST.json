@@ -142,17 +142,17 @@
     {
       "Field": "replaceCategory",
       "Name": "Replace Category",
-      "Description": "Extra condition under which the spell's reference IDs are swapped. 0: none; retail uses 6 on 18 spells."
+      "Description": "Extra condition under which the spell's reference IDs are swapped. 0: none."
     },
     {
       "Field": "useLimitCategory",
       "Name": "Blocking SpEffect Category",
-      "Description": "SpEffect category that blocks casting the spell while it is active. 0: no limit; retail uses 2 on two spells."
+      "Description": "SpEffect category that blocks casting the spell while it is active. 0: no limit."
     },
     {
       "Field": "vowType0",
       "Name": "Covenant 0 Allowed",
-      "Description": "Covenant filter flag for covenant type 0. On in every retail row."
+      "Description": "Covenant filter flag for covenant type 0."
     },
     {
       "Field": "vowType1",
@@ -237,7 +237,7 @@
     {
       "Field": "castResonanceMagic",
       "Name": "Broadcast as Resonance Spell",
-      "Description": "Marks the spell as one whose cast is broadcast as a resonance spell. Off in every retail row."
+      "Description": "Marks the spell as one whose cast is broadcast as a resonance spell."
     },
     {
       "Field": "isValidTough_ProtSADmg",
@@ -247,7 +247,7 @@
     {
       "Field": "isWarpMagic",
       "Name": "Blocked by Warp Ban",
-      "Description": "The spell can't be cast while a SpEffect that bans warping is active. On for two retail spells (3521000, 7521000), which also have Multiplayer: Allowed off."
+      "Description": "The spell can't be cast while a SpEffect that bans warping is active."
     },
     {
       "Field": "pad_1",
@@ -312,7 +312,7 @@
     {
       "Field": "toughnessCorrectRate",
       "Name": "Toughness Correction",
-      "Description": "Left at 0 on every retail spell."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "ReplacementStatusType",
@@ -382,7 +382,7 @@
     {
       "Field": "createLimitGroupId",
       "Name": "Bullet Create Limit Group",
-      "Description": "Casting is blocked while the BulletCreateLimitParam group with this ID has reached its limit. 0: none (every retail spell)."
+      "Description": "Casting is blocked while the BulletCreateLimitParam group with this ID has reached its limit. 0: none."
     },
     {
       "Field": "refCategory3",

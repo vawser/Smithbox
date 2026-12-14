@@ -2,7 +2,7 @@
   "Param": "SIGN_PUDDLE_PARAM_ST",
   "Type": "SIGN_PUDDLE_PARAM_ST",
   "Name": "SIGN_PUDDLE_PARAM_ST",
-  "Description": "Appears unused by the game (Elden Ring's summoning pools). Retail: 163 rows keyed by Elden Ring map entity IDs (for example 1046400040), each giving only a Match Area ID.",
+  "Description": "Appears unused by the game (Elden Ring's summoning pools). Rows are keyed by Elden Ring map entity IDs (for example 1046400040), each giving only a Match Area ID.",
   "Fields": [
     {
       "Field": "disableParam_NT",
@@ -22,7 +22,7 @@
     {
       "Field": "matchAreaId",
       "Name": "Match Area ID",
-      "Description": "Matchmaking area of the pool. A sign is sent with its area and the set of that area's pools that are activated and switched on; a player at a pool of the same area finds it only if that pool is in the set. Only the first 64 pools of an area (in row order) can be in the set. An area is in the list of areas a sign is sent to only if it's above 0, one of its pools is activated and switched on, and a PlayRegionParam row has the same Match Area ID."
+      "Description": "Matchmaking area of the pool. A sign is sent with its area and the set of that area's pools that are activated and switched on; a player at a pool of the same area finds it only if that pool is in the set. Only the first 64 pools of an area (in row order) can be in the set.\n\nAn area is in the list of areas a sign is sent to only if it's above 0, one of its pools is activated and switched on, and a PlayRegionParam row has the same Match Area ID."
     },
     {
       "Field": "pad1",

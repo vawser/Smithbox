@@ -7,7 +7,7 @@
     {
       "Field": "soul",
       "Name": "Runes",
-      "Description": "Runes the character starts with. Negative values give 0; capped at 999,999,999. Retail: 0 on most rows, 9,999,999 on test rows."
+      "Description": "Runes the character starts with. Negative values give 0; capped at 999,999,999."
     },
     {
       "Field": "equip_Wep_Right_1",
@@ -92,17 +92,17 @@
     {
       "Field": "equip_Accessory03",
       "Name": "Equipped Talisman: Slot 3",
-      "Description": "Talisman equipped in slot 3 (EquipParamAccessory ID). Only applied when the character has that many talisman slots. -1: empty. Retail: -1 on every row."
+      "Description": "Talisman equipped in slot 3 (EquipParamAccessory ID). Only applied when the character has that many talisman slots. -1: empty."
     },
     {
       "Field": "equip_Accessory04",
       "Name": "Equipped Talisman: Slot 4",
-      "Description": "Talisman equipped in slot 4 (EquipParamAccessory ID). Only applied when the character has that many talisman slots. -1: empty. Retail: -1 on every row."
+      "Description": "Talisman equipped in slot 4 (EquipParamAccessory ID). Only applied when the character has that many talisman slots. -1: empty."
     },
     {
       "Field": "characterSkillWeapon",
       "Name": "Character Skill Weapon",
-      "Description": "Weapon (EquipParamWeapon ID) put in the hidden character-skill equipment slot; the skill is performed with it. Retail: one per hero (60000000 on the Wylder rows…)."
+      "Description": "Weapon (EquipParamWeapon ID) put in the hidden character-skill equipment slot; the skill is performed with it."
     },
     {
       "Field": "ultimateArtWeapon",
@@ -112,57 +112,57 @@
     {
       "Field": "extraHelperWeapon",
       "Name": "Extra Helper Weapon",
-      "Description": "Weapon (EquipParamWeapon ID) put in a third hidden equipment slot for kits that need one more model or attack set. -1: none. Retail: set only for Ironeye (60220000) and Revenant (60520000)."
+      "Description": "Weapon (EquipParamWeapon ID) put in a third hidden equipment slot for kits that need one more model or attack set. -1: none."
     },
     {
       "Field": "elixir_material00",
       "Name": "Elixir Material: Slot 1",
-      "Description": "No reader found. Retail: EquipParamGoods 11008 or 11019 on some test rows, -1 elsewhere."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "elixir_material01",
       "Name": "Elixir Material: Slot 2",
-      "Description": "No reader found. Retail: EquipParamGoods 11018 on some test rows, -1 elsewhere."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "elixir_material02",
       "Name": "Elixir Material: Slot 3",
-      "Description": "No reader found. Retail: EquipParamGoods 11002 on two rows, -1 elsewhere."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "equip_Spell_01",
       "Name": "Memorized Spell: Slot 1",
-      "Description": "No reader found (NR characters have no spell slots). Retail: set on a few NPC and test rows (4000, 4040…)."
+      "Description": "NR characters have no spell slots; its effect is not known."
     },
     {
       "Field": "equip_Spell_02",
       "Name": "Memorized Spell: Slot 2",
-      "Description": "No reader found (NR characters have no spell slots). Retail: set on a few NPC and test rows."
+      "Description": "NR characters have no spell slots; its effect is not known."
     },
     {
       "Field": "equip_Spell_03",
       "Name": "Memorized Spell: Slot 3",
-      "Description": "No reader found (NR characters have no spell slots). Retail: set on a few NPC and test rows."
+      "Description": "NR characters have no spell slots; its effect is not known."
     },
     {
       "Field": "equip_Spell_04",
       "Name": "Memorized Spell: Slot 4",
-      "Description": "No reader found (NR characters have no spell slots). Retail: set on a few NPC and test rows."
+      "Description": "NR characters have no spell slots; its effect is not known."
     },
     {
       "Field": "equip_Spell_05",
       "Name": "Memorized Spell: Slot 5",
-      "Description": "No reader found (NR characters have no spell slots). Retail: set on a few NPC and test rows."
+      "Description": "NR characters have no spell slots; its effect is not known."
     },
     {
       "Field": "equip_Spell_06",
       "Name": "Memorized Spell: Slot 6",
-      "Description": "No reader found (NR characters have no spell slots). Retail: 4701 on 19 rows."
+      "Description": "NR characters have no spell slots; its effect is not known."
     },
     {
       "Field": "equip_Spell_07",
       "Name": "Equipped Spell: Slot 7",
-      "Description": "No reader found (NR characters have no spell slots). Retail: -1 on every row."
+      "Description": "NR characters have no spell slots; its effect is not known."
     },
     {
       "Field": "item_01",
@@ -242,7 +242,7 @@
     {
       "Field": "soulLv",
       "Name": "Level",
-      "Description": "Starting level. Also picks the HeroStatusParam row of that level for the character. Retail: 1 to 15 on hero rows."
+      "Description": "Starting level. Also picks the HeroStatusParam row of that level for the character."
     },
     {
       "Field": "baseVit",
@@ -287,7 +287,7 @@
     {
       "Field": "tUnknown_6c",
       "Name": "Unknown Character Value",
-      "Description": "Copied into the character's data when the row is applied (as a current and a base value); what uses it was not found. Retail: 2 on 29 rows (test and Wylder variant rows), 0 elsewhere."
+      "Description": "Copied into the character's data when the row is applied (as a current and a base value); its effect is not known."
     },
     {
       "Field": "itemNum_01",
@@ -342,62 +342,62 @@
     {
       "Field": "gestureId0",
       "Name": "Gesture: Slot 1",
-      "Description": "Gesture registered in gesture slot 1 (GestureParam ID). -1: none. Retail: -1 on every row."
+      "Description": "Gesture registered in gesture slot 1 (GestureParam ID). -1: none."
     },
     {
       "Field": "gestureId1",
       "Name": "Gesture: Slot 2",
-      "Description": "Gesture registered in gesture slot 2 (GestureParam ID). -1: none. Retail: -1 on every row."
+      "Description": "Gesture registered in gesture slot 2 (GestureParam ID). -1: none."
     },
     {
       "Field": "gestureId2",
       "Name": "Gesture: Slot 3",
-      "Description": "Gesture registered in gesture slot 3 (GestureParam ID). -1: none. Retail: -1 on every row."
+      "Description": "Gesture registered in gesture slot 3 (GestureParam ID). -1: none."
     },
     {
       "Field": "gestureId3",
       "Name": "Gesture: Slot 4",
-      "Description": "Gesture registered in gesture slot 4 (GestureParam ID). -1: none. Retail: -1 on every row."
+      "Description": "Gesture registered in gesture slot 4 (GestureParam ID). -1: none."
     },
     {
       "Field": "gestureId4",
       "Name": "Gesture: Slot 5",
-      "Description": "Gesture registered in gesture slot 5 (GestureParam ID). -1: none. Retail: -1 on every row."
+      "Description": "Gesture registered in gesture slot 5 (GestureParam ID). -1: none."
     },
     {
       "Field": "gestureId5",
       "Name": "Gesture: Slot 6",
-      "Description": "Gesture registered in gesture slot 6 (GestureParam ID). -1: none. Retail: -1 on every row."
+      "Description": "Gesture registered in gesture slot 6 (GestureParam ID). -1: none."
     },
     {
       "Field": "gestureId6",
       "Name": "Gesture: Slot 7",
-      "Description": "Not read: the game registers gesture slots 1-6 only. Retail: -1 on every row."
+      "Description": "Not read: the game registers gesture slots 1-6 only."
     },
     {
       "Field": "tUnknown_13a",
       "Name": "Unknown",
-      "Description": "No reader found. Retail: 0 on every row."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "tUnknown_13b",
       "Name": "Unknown",
-      "Description": "No reader found. Retail: 0 on every row."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "npcPlayerSex",
       "Name": "Body Type",
-      "Description": "1: Body Type A, any other value: Body Type B. Retail: 0 on the Duchess, Revenant and Recluse rows, 1 on the others."
+      "Description": "1: Body Type A, any other value: Body Type B."
     },
     {
       "Field": "vowType",
       "Name": "Vow Type",
-      "Description": "Stored with the character's data when the row is applied; what uses it was not found. Retail: 0 on every row."
+      "Description": "Stored with the character's data when the row is applied; its effect is not known."
     },
     {
       "Field": "isSyncTarget",
       "Name": "Is Sync Target",
-      "Description": "Stored with the character's data when the row is applied; what uses it was not found. Retail: 0 on every row."
+      "Description": "Stored with the character's data when the row is applied; its effect is not known."
     },
     {
       "Field": "pad",
@@ -407,37 +407,37 @@
     {
       "Field": "heroStatusParamId",
       "Name": "Hero Status Param ID",
-      "Description": "HeroStatusParam ID used for the character's level stats, replacing the one in its hero's HeroParam row. -1: use the HeroParam value. Retail: -1 except 0 on rows 25020-25036."
+      "Description": "HeroStatusParam ID used for the character's level stats, replacing the one in its hero's HeroParam row. -1: use the HeroParam value."
     },
     {
       "Field": "wepParamType_Right1",
       "Name": "Weapon Type: Right 1",
-      "Description": "Which param Right-hand Weapon: Primary refers to. 0: EquipParamWeapon, 1: EquipParamCustomWeapon."
+      "Description": "Which param Right-hand Weapon: Primary refers to."
     },
     {
       "Field": "wepParamType_Right2",
       "Name": "Weapon Type: Right 2",
-      "Description": "Which param Right-hand Weapon: Secondary refers to. 0: EquipParamWeapon, 1: EquipParamCustomWeapon."
+      "Description": "Which param Right-hand Weapon: Secondary refers to."
     },
     {
       "Field": "wepParamType_Right3",
       "Name": "Weapon Type: Right 3",
-      "Description": "Which param Right-hand Weapon: Tertiary refers to. 0: EquipParamWeapon, 1: EquipParamCustomWeapon."
+      "Description": "Which param Right-hand Weapon: Tertiary refers to."
     },
     {
       "Field": "wepParamType_Left1",
       "Name": "Weapon Type: Left 1",
-      "Description": "Which param Left-hand Weapon: Primary refers to. 0: EquipParamWeapon, 1: EquipParamCustomWeapon."
+      "Description": "Which param Left-hand Weapon: Primary refers to."
     },
     {
       "Field": "wepParamType_Left2",
       "Name": "Weapon Type: Left 2",
-      "Description": "Which param Left-hand Weapon: Secondary refers to. 0: EquipParamWeapon, 1: EquipParamCustomWeapon."
+      "Description": "Which param Left-hand Weapon: Secondary refers to."
     },
     {
       "Field": "wepParamType_Left3",
       "Name": "Weapon Type: Left 3",
-      "Description": "Which param Left-hand Weapon: Tertiary refers to. 0: EquipParamWeapon, 1: EquipParamCustomWeapon."
+      "Description": "Which param Left-hand Weapon: Tertiary refers to."
     },
     {
       "Field": "heroId",
@@ -447,7 +447,7 @@
     {
       "Field": "voiceType",
       "Name": "Voice Type",
-      "Description": "Voice set of the character. Retail: 0, 2, 4 or 5 (on the main hero rows: Guardian 5, Raider 4, Ironeye and Revenant 2, the others 0)."
+      "Description": "Voice set of the character."
     },
     {
       "Field": "secondaryItem_01",
@@ -512,227 +512,227 @@
     {
       "Field": "HpEstMax",
       "Name": "Crimson Flask Max Charges",
-      "Description": "Maximum charges of the Flask of Crimson Tears (capped at 14); extra charges are removed. 255 keeps the current value. Retail: 3 on most rows, 10 on 336 rows (e.g. 7400)."
+      "Description": "Maximum charges of the Flask of Crimson Tears (capped at 14); extra charges are removed. 255 keeps the current value."
     },
     {
       "Field": "MpEstMax",
       "Name": "FP Flask Max Charges",
-      "Description": "Maximum charges of FP flasks (goods with Supple Type 2), applied like Crimson Flask Max Charges. 255 keeps the current value. Retail has no such flask."
+      "Description": "Maximum charges of FP flasks (goods with Supple Type 2), applied like Crimson Flask Max Charges. 255 keeps the current value."
     },
     {
       "Field": "addAccSlotNum",
       "Name": "Additional Talisman Slots",
-      "Description": "Talisman slots added to the base count from PlayerCommonParam; the total is capped at 4. Retail: 1 on rows 53500, 60000-60009 and 60800; 2 on 44 rows from 60100."
+      "Description": "Talisman slots added to the base count from PlayerCommonParam; the total is capped at 4."
     },
     {
       "Field": "unknown_16b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 4 on 262 rows (e.g. 52000), 6 on 53 rows (e.g. 8500), 0 elsewhere."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "HpEstNum",
       "Name": "Starting Crimson Flask Charges",
-      "Description": "Flask of Crimson Tears given at the start: above 0 a filled flask with this many charges, 0 an empty flask, -1 none. Retail: 3 on 599 rows (e.g. 50), -1 on most others."
+      "Description": "Flask of Crimson Tears given at the start: above 0 a filled flask with this many charges, 0 an empty flask, -1 none."
     },
     {
       "Field": "unknown_16d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_17a",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_17b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_17c",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_17d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_18a",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_18b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_18c",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_18d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "CharacterScale",
       "Name": "Character Scale",
-      "Description": "Scale of the character's model; 1 is normal size. Retail: 0.85 (Revenant) to 1.15 (Guardian)."
+      "Description": "Scale of the character's model; 1 is normal size."
     },
     {
       "Field": "unknown_20a",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_20b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_20c",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_20d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_21a",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_21b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_21c",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_21d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_22a",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_22b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_22c",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_22d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_23a",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_23b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_23c",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_23d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 255 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "spectralHawkWeaponId",
       "Name": "Spectral Hawk Weapon ID",
-      "Description": "Weapon (EquipParamWeapon ID) put in a fourth hidden equipment slot. Retail: 65000000 on every row except three NPC rows (-1)."
+      "Description": "Weapon (EquipParamWeapon ID) put in a fourth hidden equipment slot."
     },
     {
       "Field": "heroSelectionBackgroundId",
       "Name": "Hero Selection Background ID",
-      "Description": "Background shown for this character in the hero selection menu. -1: default. Retail: set only on the skin rows 35000-50960 (49000, 49010…)."
+      "Description": "Background shown for this character in the hero selection menu. -1: default."
     },
     {
       "Field": "unknown_24a",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_24b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_24c",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_24d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_25a",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_25b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_25c",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_25d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_26a",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_26b",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_26c",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_26d",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: -1 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "reserve",

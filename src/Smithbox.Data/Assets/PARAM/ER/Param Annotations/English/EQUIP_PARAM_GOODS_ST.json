@@ -2,12 +2,12 @@
   "Param": "EQUIP_PARAM_GOODS_ST",
   "Type": "EQUIP_PARAM_GOODS_ST",
   "Name": "EQUIP_PARAM_GOODS_ST",
-  "Description": "Defines goods: consumables, key items, crafting materials, spirit ashes, spells' inventory entries and other non-equipment items. Most use restrictions (multiplayer, riding, ladders, Great Rune, SpEffect states) are flags here. Many key items do nothing on their own: their effect comes from event scripts, and passive effects from merely owning an item are not defined here.",
+  "Description": "Defines goods: consumables, key items, crafting materials, spirit ashes, spells' inventory entries and other non-equipment items.\n\nMost use restrictions (multiplayer, riding, ladders, Great Rune, SpEffect states) are flags here. Many key items do nothing on their own: their effect comes from event scripts, and passive effects from merely owning an item are not defined here.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Development flag for network-test builds. Not read by the retail game."
+      "Description": "Development flag for network-test builds. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -32,22 +32,22 @@
     {
       "Field": "weight",
       "Name": "Weight",
-      "Description": "Item weight. Retail: 0 on every named item."
+      "Description": "Item weight."
     },
     {
       "Field": "basicPrice",
       "Name": "Basic Price",
-      "Description": "Appears unused by the game. Retail: always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "sellValue",
       "Name": "Sell Value",
-      "Description": "Runes received when selling the item to a merchant. −1 (the retail default for most items): can't be sold."
+      "Description": "Runes received when selling the item to a merchant. −1: can't be sold."
     },
     {
       "Field": "behaviorId",
       "Name": "Behavior ID",
-      "Description": "Appears unused by the game. Retail: always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "replaceItemId",
@@ -62,22 +62,22 @@
     {
       "Field": "appearanceReplaceItemId",
       "Name": "Alternate Appearance Goods ID",
-      "Description": "Goods row whose icon and name are shown instead while the item's effect is active, for example a placed summon sign (Furled Fingers, Cipher Rings, Effigies) or the steed whistle while Torrent is out. Only the multiplayer items and horse whistles the game checks switch; the real item ID doesn't change. −1: none."
+      "Description": "Goods row whose icon and name are shown instead while the item's effect is active, for example a placed summon sign (Furled Fingers, Cipher Rings, Effigies) or the steed whistle while Torrent is out.\n\nOnly the multiplayer items and horse whistles the game checks switch; the real item ID doesn't change. −1: none."
     },
     {
       "Field": "yesNoDialogMessageId",
       "Name": "Confirmation Dialog Message ID",
-      "Description": "Dialog text for the Yes/No confirmation shown before the item is used. −1: no confirmation. Retail: 20000610 on all spirit ashes."
+      "Description": "Dialog text for the Yes/No confirmation shown before the item is used. −1: no confirmation."
     },
     {
       "Field": "useEnableSpEffectType",
       "Name": "Required SpEffect State Type",
-      "Description": "The item can only be used while a SpEffect with this state type is active. 0: no requirement. Retail: only Miquella's Needle (468)."
+      "Description": "The item can only be used while a SpEffect with this state type is active. 0: no requirement."
     },
     {
       "Field": "potGroupId",
       "Name": "Pot Group ID",
-      "Description": "Links pots and aromatics to their containers. On a normal item (Goods Type 0) it's the container group the item uses: how many you can hold is the number of containers of that group you own. On a container (Goods Type 11: Cracked Pot, Ritual Pot, Perfume Bottle, Hefty Cracked Pot) it's the group that container adds to. −1: none."
+      "Description": "Links pots and aromatics to their containers.\n\nOn a normal item (Goods Type 0) it's the container group the item uses: how many you can hold is the number of containers of that group you own. On a container (Goods Type 11: Cracked Pot, Ritual Pot, Perfume Bottle, Hefty Cracked Pot) it's the group that container adds to. −1: none."
     },
     {
       "Field": "pad",
@@ -92,7 +92,7 @@
     {
       "Field": "modelId",
       "Name": "Model ID",
-      "Description": "Appears unused by the game. Retail: always 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "shopLv",
@@ -107,7 +107,7 @@
     {
       "Field": "trophySeqId",
       "Name": "Achievement ID",
-      "Description": "Appears unused by the game. Retail: always −1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "maxNum",
@@ -117,7 +117,7 @@
     {
       "Field": "consumeHeroPoint",
       "Name": "Humanity Cost",
-      "Description": "Leftover from earlier games: the item can't be used unless a player counter (humanity in Dark Souls) is at least this value, and using it subtracts the value. Elden Ring has no such resource. Retail: always 0."
+      "Description": "Leftover from earlier games: the item can't be used unless a player counter (humanity in Dark Souls) is at least this value, and using it subtracts the value. Elden Ring has no such resource."
     },
     {
       "Field": "overDexterity",
@@ -127,17 +127,17 @@
     {
       "Field": "goodsType",
       "Name": "Goods Type",
-      "Description": "Kind of item. Sets the inventory category and switches type-specific rules: Key Items (1), Crafting Materials (2), sorceries (5), incantations (16) and containers (11) can't be used from the item slots. Pots and aromatics of type 0 are capped by their containers (11). Spirit ashes (7, 8) follow the spirit summon rules. Wondrous Physick (9) and its Crystal Tears (10) and Great Runes (15) have their own handling."
+      "Description": "Kind of item. Sets the inventory category and switches type-specific rules.\n\nKey Items (1), Crafting Materials (2), sorceries (5), incantations (16) and containers (11) can't be used from the item slots. Pots and aromatics of type 0 are capped by their containers (11). Spirit ashes (7, 8) follow the spirit summon rules. Wondrous Physick (9) and its Crystal Tears (10) and Great Runes (15) have their own handling."
     },
     {
       "Field": "refCategory",
       "Name": "Reference Type",
-      "Description": "What the Reference IDs point to: 1 Bullet (thrown items, pots), 2 SpEffect (consumables, buffs). Retail rows with 0 have no reference."
+      "Description": "What the Reference IDs point to: Bullet (thrown items, pots) or SpEffect (consumables, buffs). Attack rows have no reference."
     },
     {
       "Field": "spEffectCategory",
       "Name": "Attack Behavior Category",
-      "Description": "Category of the attacks the item creates, used to decide which SpEffect attack modifiers apply to them (same categories as the magic and accessory fields). 0: none. Retail: 5 (unarmed and thrown items) on throwables such as Ruin Fragment."
+      "Description": "Category of the attacks the item creates, used to decide which SpEffect attack modifiers apply to them (same categories as the magic and accessory fields). 0: none."
     },
     {
       "Field": "pad3",
@@ -147,7 +147,7 @@
     {
       "Field": "quickMatchUseRestriction",
       "Name": "Quick Match Use Restriction",
-      "Description": "Colosseum modes in which the item can't be used; no effect outside the Colosseum. 0: no restriction; 1: Duel; 2: United Combat; 3: Combat Ordeal; 4: Duel and Combat Ordeal; 5: Duel and United Combat; 6: United Combat and Combat Ordeal; 7: every mode. Retail: 1 on Flasks of Crimson Tears and Wondrous Physick, 7 on the multiplayer fingers, effigies, Great Runes and similar items."
+      "Description": "Colosseum modes in which the item can't be used; no effect outside the Colosseum."
     },
     {
       "Field": "goodsUseAnim",
@@ -162,12 +162,12 @@
     {
       "Field": "useLimitCategory",
       "Name": "Blocking SpEffect Category",
-      "Description": "The item can't be used while the player has an active SpEffect of the category this value stands for (some values cover several categories, as the option names show). 0: no limit. Retail: only row 99 (2)."
+      "Description": "The item can't be used while the player has an active SpEffect of the category this value stands for (some values cover several categories, as the option names show). 0: no limit."
     },
     {
       "Field": "replaceCategory",
       "Name": "Replace Category",
-      "Description": "Adds a replace level to the Reference ID while certain SpEffect states are active: 1 uses Replace Level 1/2 (+1/+2), 2 uses Item Replace Level 1–4 (+1 to +4). 0: none. Retail: always 0."
+      "Description": "Adds a replace level to the Reference ID while certain SpEffect states are active: Replace by Level (2 Steps) uses Replace Level 1/2 (+1/+2), Replace by Level (4 Steps) uses Item Replace Level 1–4 (+1 to +4). 0: none."
     },
     {
       "Field": "reserve4",
@@ -222,7 +222,7 @@
     {
       "Field": "isEstablishment",
       "Name": "Is Placed Object",
-      "Description": "Marks items that place an object in the world. Retail: Rainbow Stone, Glowstone, Grace Mimic and Polter Stone."
+      "Description": "Marks items that place an object in the world."
     },
     {
       "Field": "isOnlyOne",
@@ -242,7 +242,7 @@
     {
       "Field": "isDisableHand",
       "Name": "Blocked if Target Hand Unarmed",
-      "Description": "The item can't be used while the armament it targets is Unarmed (the right hand, or the left when two-handing it). Retail: greases."
+      "Description": "The item can't be used while the armament it targets is Unarmed (the right hand, or the left when two-handing it)."
     },
     {
       "Field": "isRemoveItem_forGameClear",
@@ -267,7 +267,7 @@
     {
       "Field": "isFixItem",
       "Name": "Is Repair Item",
-      "Description": "Repair item: blocked when the target armament can't be repaired (its Disable Repair flag). Retail: always 0."
+      "Description": "Repair item: blocked when the target armament can't be repaired (its Disable Repair flag)."
     },
     {
       "Field": "disableMultiDropShare",
@@ -282,22 +282,22 @@
     {
       "Field": "disableUseAtOutOfColiseum",
       "Name": "Only Usable in Colosseum",
-      "Description": "The item can only be used while the Colosseum Area SpEffect state (232) is active. Retail: always 0."
+      "Description": "The item can only be used while the Colosseum Area SpEffect state (232) is active."
     },
     {
       "Field": "isEnableFastUseItem",
       "Name": "Can Cancel Use Early",
-      "Description": "The use animation can be cancelled early. Retail: drawstring greases and throwing items."
+      "Description": "The use animation can be cancelled early."
     },
     {
       "Field": "isApplySpecialEffect",
       "Name": "Apply User's SpEffect Modifiers",
-      "Description": "The item's bullet gets the user's active SpEffect attack modifiers (buffs). Retail: most pots and thrown items."
+      "Description": "The item's bullet gets the user's active SpEffect attack modifiers (buffs)."
     },
     {
       "Field": "syncNumVaryId",
       "Name": "Shared Count Group",
-      "Description": "When the count of an item in this group changes, every held item with the same value changes with it (used so all upgrade levels of a flask share charges). 0: not shared. Retail: 1 Crimson Tears, 2 Cerulean Tears."
+      "Description": "When the count of an item in this group changes, every held item with the same value changes with it (used so all upgrade levels of a flask share charges). 0: not shared."
     },
     {
       "Field": "refId_1",
@@ -342,12 +342,12 @@
     {
       "Field": "enable_ActiveBigRune",
       "Name": "Usable with Great Rune Active",
-      "Description": "The item can be used while a Great Rune is active. Off: blocked while it's active (retail: Rune Arc, the Great Runes and the Crystal Tears)."
+      "Description": "The item can be used while a Great Rune is active. Off: blocked while it's active."
     },
     {
       "Field": "isBonfireWarpItem",
       "Name": "Checks Region Warp Permit Graces",
-      "Description": "Warp item check against the current play region's Warp Item Use Permit Bonfire IDs (PlayRegionParam): the item is blocked when that check fails. Retail: always 0."
+      "Description": "Warp item check against the current play region's Warp Item Use Permit Bonfire IDs (PlayRegionParam): the item is blocked when that check fails."
     },
     {
       "Field": "enable_Ladder",
@@ -362,7 +362,7 @@
     {
       "Field": "canMultiUse",
       "Name": "Can Use Several at Once",
-      "Description": "The inventory menu allows using several at once. Retail: rune items."
+      "Description": "The inventory menu allows using several at once."
     },
     {
       "Field": "isShieldEnchant",
@@ -372,12 +372,12 @@
     {
       "Field": "isWarpProhibited",
       "Name": "Blocked by Warp Ban",
-      "Description": "The item is blocked while the Warp Ban SpEffect state (278) is active, and when the current play region's Warp Item Prohibition event flags (PlayRegionParam) forbid it. Retail: Pureblood Knight's Medal."
+      "Description": "The item is blocked while the Warp Ban SpEffect state (278) is active, and when the current play region's Warp Item Prohibition event flags (PlayRegionParam) forbid it."
     },
     {
       "Field": "isUseMultiPenaltyOnly",
       "Name": "Only Usable with Disconnect Penalty",
-      "Description": "The item can only be used while a multiplayer disconnect penalty is in effect. Retail: always 0."
+      "Description": "The item can only be used while a multiplayer disconnect penalty is in effect."
     },
     {
       "Field": "suppleType",
@@ -387,7 +387,7 @@
     {
       "Field": "autoReplenishType",
       "Name": "Auto Replenish Type",
-      "Description": "Group used by automatic replenishment of carried items from storage. 0: none. Retail: 1 on runes and materials, 2 on consumables."
+      "Description": "Group used by automatic replenishment of carried items from storage. 0: none."
     },
     {
       "Field": "isDrop",
@@ -397,7 +397,7 @@
     {
       "Field": "showLogCondType",
       "Name": "Show in Acquisition Log",
-      "Description": "The item appears in the item acquisition log when obtained. Retail: on, except 6 hidden rows such as 9006 Warm Welcome."
+      "Description": "The item appears in the item acquisition log when obtained."
     },
     {
       "Field": "isSummonHorse",
@@ -407,12 +407,12 @@
     {
       "Field": "showDialogCondType",
       "Name": "Acquisition Dialog Condition",
-      "Description": "Controls the pop-up shown when the item is obtained. Retail: 2 on almost every item, 0 on the same hidden rows that skip the log."
+      "Description": "Controls the pop-up shown when the item is obtained."
     },
     {
       "Field": "isSleepCollectionItem",
       "Name": "Is Sleep Collection Item",
-      "Description": "Leftover collection-item flag: the game can check whether such items are held, and blocks their use unless a related game state is active. Retail: always 0."
+      "Description": "Leftover collection-item flag: the game can check whether such items are held, and blocks their use unless a related game state is active."
     },
     {
       "Field": "enableRiding",
@@ -422,7 +422,7 @@
     {
       "Field": "disableRiding",
       "Name": "Only Usable While Riding",
-      "Description": "The item is blocked while not mounted. Retail: the Rowa Raisin horse feed items."
+      "Description": "The item is blocked while not mounted."
     },
     {
       "Field": "maxRepositoryNum",
@@ -447,7 +447,7 @@
     {
       "Field": "isDisableGet",
       "Name": "Cannot Be Obtained",
-      "Description": "The item can't be obtained, and copies already held are removed by the inventory check. Retail: always 0."
+      "Description": "The item can't be obtained, and copies already held are removed by the inventory check."
     },
     {
       "Field": "quickMatchReplenish",
@@ -462,7 +462,7 @@
     {
       "Field": "saleValue",
       "Name": "Sale Value",
-      "Description": "Price-like value checked by a shop menu: −1 excludes the item from that menu's list. Retail: 0 on every named item; other values only on unnamed test rows."
+      "Description": "Price-like value checked by a shop menu: −1 excludes the item from that menu's list."
     },
     {
       "Field": "rarity",
@@ -472,12 +472,12 @@
     {
       "Field": "useLimitSummonBuddy",
       "Name": "Requires Spirit Summon Area",
-      "Description": "1: the item can only be used where spirit ashes can be summoned (near a Rebirth Monument). Retail: 1 on all spirit ashes."
+      "Description": "When set to Requires Spirit Summon Area, the item can only be used where spirit ashes can be summoned (near a Rebirth Monument)."
     },
     {
       "Field": "useLimitSpEffectType",
       "Name": "Blocking SpEffect State Type",
-      "Description": "The item can't be used while a SpEffect with this state type is active. 0: no limit. Retail: the steed whistle (433), Memory of Grace (465) and the transformation items (477–479)."
+      "Description": "The item can't be used while a SpEffect with this state type is active. 0: no limit."
     },
     {
       "Field": "aiUseJudgeId",
@@ -512,87 +512,87 @@
     {
       "Field": "useLevel_vowType0",
       "Name": "Covenant Level Required - Vow Type 0",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 0, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 0, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType1",
       "Name": "Covenant Level Required - Vow Type 1",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 1, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 1, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType2",
       "Name": "Covenant Level Required - Vow Type 2",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 2, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 2, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType3",
       "Name": "Covenant Level Required - Vow Type 3",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 3, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 3, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType4",
       "Name": "Covenant Level Required - Vow Type 4",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 4, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 4, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType5",
       "Name": "Covenant Level Required - Vow Type 5",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 5, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 5, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType6",
       "Name": "Covenant Level Required - Vow Type 6",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 6, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 6, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType7",
       "Name": "Covenant Level Required - Vow Type 7",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 7, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 7, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType8",
       "Name": "Covenant Level Required - Vow Type 8",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 8, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 8, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType9",
       "Name": "Covenant Level Required - Vow Type 9",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 9, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 9, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType10",
       "Name": "Covenant Level Required - Vow Type 10",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 10, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 10, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType11",
       "Name": "Covenant Level Required - Vow Type 11",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 11, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 11, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType12",
       "Name": "Covenant Level Required - Vow Type 12",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 12, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 12, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType13",
       "Name": "Covenant Level Required - Vow Type 13",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 13, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 13, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType14",
       "Name": "Covenant Level Required - Vow Type 14",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 14, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 14, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel_vowType15",
       "Name": "Covenant Level Required - Vow Type 15",
-      "Description": "Leftover covenant check: when the player's covenant (vow) type is 15, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants. Retail: always 0."
+      "Description": "Leftover covenant check: when the player's covenant (vow) type is 15, the item needs at least this covenant level, and a negative value blocks it. Elden Ring has no covenants."
     },
     {
       "Field": "useLevel",
       "Name": "Required Character Level",
-      "Description": "Minimum character level needed to use the item. Spirit ashes skip it in some summon states. Retail: always 0."
+      "Description": "Minimum character level needed to use the item. Spirit ashes skip it in some summon states."
     },
     {
       "Field": "reserve5",

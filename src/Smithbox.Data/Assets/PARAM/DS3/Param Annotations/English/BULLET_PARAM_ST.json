@@ -427,7 +427,7 @@
     {
       "Field": "sfxPostureType",
       "Name": "SFX Orientation Type",
-      "Description": "Initial orientation of SFX and child bullets created from this bullet. 0: same as the parent. 1: upright, along the global Y axis (tornadoes, spin-slash and held-blade hits). 2: from the impact (Black Serpent's flames)."
+      "Description": "Initial orientation of SFX and child bullets created from this bullet. With Global Y Axis they stand upright (tornadoes, spin-slash and held-blade hits). With Impact they follow the impact (Black Serpent's flames)."
     },
     {
       "Field": "createLimitGroupId",
@@ -437,7 +437,7 @@
     {
       "Field": "guardRangeType",
       "Name": "Guard Check Position",
-      "Description": "Position a guard is checked against when this bullet is blocked. 0: the bullet's position. 1: the shooter's position, following parent bullets back to the character."
+      "Description": "Position a guard is checked against when this bullet is blocked. With Shooter position, parent bullets are followed back to the character."
     },
     {
       "Field": "isInheritSpeedToChild",
@@ -467,7 +467,7 @@
     {
       "Field": "IsSpCorrection2",
       "Name": "Is Special Correction [2]",
-      "Description": "Probably Sekiro's 'Use Parent Bullet Direction for Limit Angle' (same bit): the lock-on limit angle is measured from the parent bullet's direction. Not confirmed for Dark Souls III. Retail: on for 119 bullets."
+      "Description": "Probably Sekiro's 'Use Parent Bullet Direction for Limit Angle' (same bit): the lock-on limit angle is measured from the parent bullet's direction. Not confirmed for Dark Souls III."
     },
     {
       "Field": "isNonDependenceMagicForFunnleNum",
@@ -507,7 +507,7 @@
     {
       "Field": "lockShootCorrectionAng",
       "Name": "Lock Direction Limit Correction",
-      "Description": "Turns the launch direction of a bullet spawned by its parent bullet (Emitter Source Type 5) by this angle. 0: no correction. Retail: 0.4-3 on Judicator Greatsword child bullets."
+      "Description": "Turns the launch direction of a bullet spawned by its parent bullet (Emitter Source Type 5) by this angle. 0: no correction."
     },
     {
       "Field": "pad2",

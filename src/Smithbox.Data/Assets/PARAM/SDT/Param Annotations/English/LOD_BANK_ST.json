@@ -67,7 +67,7 @@
     {
       "Field": "lodCrossFadeEnable",
       "Name": "LOD Cross-Fade Enabled",
-      "Description": "Cross-fades between LOD levels. 1: enabled, 0: disabled."
+      "Description": "When on, the game cross-fades between LOD levels."
     },
     {
       "Field": "dummy",

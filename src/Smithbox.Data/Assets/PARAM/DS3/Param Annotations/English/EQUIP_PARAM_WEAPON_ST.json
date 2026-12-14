@@ -227,7 +227,7 @@
     {
       "Field": "vagrantBonuseneDropItemLotId",
       "Name": "Vagrant Bonus Drop Itemlot ID",
-      "Description": "Item lot of the vagrant this item can turn into when dropped, a Demon's Souls online feature that Dark Souls III doesn't have. Retail: -1 on almost every weapon."
+      "Description": "Item lot of the vagrant this item can turn into when dropped, a Demon's Souls online feature that Dark Souls III doesn't have."
     },
     {
       "Field": "vagrantItemEneDropItemLotId",

@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game. Retail: set on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -27,7 +27,7 @@
     {
       "Field": "chanceWeight",
       "Name": "Roll Weight",
-      "Description": "Weight of this row in the roll, against the sum of the table's rows. 0: never rolled. Retail: 100, 50 on a few."
+      "Description": "Weight of this row in the roll, against the sum of the table's rows. 0: never rolled."
     },
     {
       "Field": "pad_0A",

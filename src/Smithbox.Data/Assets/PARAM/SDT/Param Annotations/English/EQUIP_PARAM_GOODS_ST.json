@@ -112,7 +112,7 @@
     {
       "Field": "spEffectCategory",
       "Name": "Attack Behavior Category",
-      "Description": "There are effects whose parameters change depending on skills, magic, items, etc. (enchantment weapons, etc.), so the fixed effect should be set for each action so that it can correspond to an effect such as 'powering up only weapon attacks'. Set 'None' for items that do not require settings, such as baristas."
+      "Description": "Fixed effect category for this item's action. Some effects have parameters that change depending on the skill, magic or item used (such as weapon enchantments), so each action sets a fixed category so that it can match an effect such as 'powering up only weapon attacks'.\n\nSet None for items that do not need a setting."
     },
     {
       "Field": "goodsCategory",

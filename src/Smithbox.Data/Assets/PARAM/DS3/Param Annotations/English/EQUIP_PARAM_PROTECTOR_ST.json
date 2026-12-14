@@ -22,7 +22,7 @@
     {
       "Field": "vagrantBonuseneDropItemLotId",
       "Name": "Vagrant Bonus Drop Itemlot ID",
-      "Description": "Item lot of the vagrant this item can turn into when dropped, a Demon's Souls online feature that Dark Souls III doesn't have. Retail: -1 or 0."
+      "Description": "Item lot of the vagrant this item can turn into when dropped, a Demon's Souls online feature that Dark Souls III doesn't have."
     },
     {
       "Field": "vagrantItemEneDropItemLotId",
@@ -37,7 +37,7 @@
     {
       "Field": "basicPrice",
       "Name": "Basic Price",
-      "Description": "Read by the item menu along with the armour's name and caption. Retail: 200 on most armour, 0 on the rest."
+      "Description": "Read by the item menu along with the armour's name and caption."
     },
     {
       "Field": "sellValue",
@@ -202,7 +202,7 @@
     {
       "Field": "qwcId",
       "Name": "QWC ID",
-      "Description": "Appears unused by the game. Retail: -1 on most armour, 0 on the rest."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "equipModelId",
@@ -222,12 +222,12 @@
     {
       "Field": "Knockback",
       "Name": "Armour Knockback",
-      "Description": "Left at 0 on every retail armour piece."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "KnockbackBounceRate",
       "Name": "Knockback Bounce Rate",
-      "Description": "Left at 0 on every retail armour piece."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "durability",
@@ -402,242 +402,242 @@
     {
       "Field": "InvisibleFlag00",
       "Name": "Legacy Hide Flag 00",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag01",
       "Name": "Legacy Hide Flag 01",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag02",
       "Name": "Legacy Hide Flag 02",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag03",
       "Name": "Legacy Hide Flag 03",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag04",
       "Name": "Legacy Hide Flag 04",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag05",
       "Name": "Legacy Hide Flag 05",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag06",
       "Name": "Legacy Hide Flag 06",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag07",
       "Name": "Legacy Hide Flag 07",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag08",
       "Name": "Legacy Hide Flag 08",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag09",
       "Name": "Legacy Hide Flag 09",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag10",
       "Name": "Legacy Hide Flag 10",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag11",
       "Name": "Legacy Hide Flag 11",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag12",
       "Name": "Legacy Hide Flag 12",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag13",
       "Name": "Legacy Hide Flag 13",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag14",
       "Name": "Legacy Hide Flag 14",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag15",
       "Name": "Legacy Hide Flag 15",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag16",
       "Name": "Legacy Hide Flag 16",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag17",
       "Name": "Legacy Hide Flag 17",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag18",
       "Name": "Legacy Hide Flag 18",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag19",
       "Name": "Legacy Hide Flag 19",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag20",
       "Name": "Legacy Hide Flag 20",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag21",
       "Name": "Legacy Hide Flag 21",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag22",
       "Name": "Legacy Hide Flag 22",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag23",
       "Name": "Legacy Hide Flag 23",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag24",
       "Name": "Legacy Hide Flag 24",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag25",
       "Name": "Legacy Hide Flag 25",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag26",
       "Name": "Legacy Hide Flag 26",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag27",
       "Name": "Legacy Hide Flag 27",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag28",
       "Name": "Legacy Hide Flag 28",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag29",
       "Name": "Legacy Hide Flag 29",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag30",
       "Name": "Legacy Hide Flag 30",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag31",
       "Name": "Legacy Hide Flag 31",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag32",
       "Name": "Legacy Hide Flag 32",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag33",
       "Name": "Legacy Hide Flag 33",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag34",
       "Name": "Legacy Hide Flag 34",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag35",
       "Name": "Legacy Hide Flag 35",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag36",
       "Name": "Legacy Hide Flag 36",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag37",
       "Name": "Legacy Hide Flag 37",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag38",
       "Name": "Legacy Hide Flag 38",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag39",
       "Name": "Legacy Hide Flag 39",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag40",
       "Name": "Legacy Hide Flag 40",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag41",
       "Name": "Legacy Hide Flag 41",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag42",
       "Name": "Legacy Hide Flag 42",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag43",
       "Name": "Legacy Hide Flag 43",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag44",
       "Name": "Legacy Hide Flag 44",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag45",
       "Name": "Legacy Hide Flag 45",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag46",
       "Name": "Legacy Hide Flag 46",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "InvisibleFlag47",
       "Name": "Legacy Hide Flag 47",
-      "Description": "Left at 0 on every retail armour piece. Dark Souls III hides model parts with the Mask 00-97 fields instead."
+      "Description": "Legacy flag for hiding a model part. Dark Souls III hides model parts with the Mask 00-97 fields instead."
     },
     {
       "Field": "disableMultiDropShare",
@@ -672,22 +672,22 @@
     {
       "Field": "Unk2",
       "Name": "Unused Flag 2",
-      "Description": "Not used by the game: no read of this bit was found. 0 on every retail armour piece."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "Unk3",
       "Name": "Unused Flag 3",
-      "Description": "Not used by the game: no read of this bit was found. 0 on every retail armour piece."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "Unk4",
       "Name": "Unused Flag 4",
-      "Description": "Not used by the game: no read of this bit was found. 0 on every retail armour piece."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "Unk5",
       "Name": "Unused Flag 5",
-      "Description": "Not used by the game: no read of this bit was found. 0 on every retail armour piece."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "PhysDamageCutRate",
@@ -792,17 +792,17 @@
     {
       "Field": "Unk6",
       "Name": "Unused Byte 6",
-      "Description": "Not read by the game. 0 on every retail armour piece."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "Unk7",
       "Name": "Unused Byte 7",
-      "Description": "Not read by the game. 0 on every retail armour piece."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "Unk8",
       "Name": "Unused Value 8",
-      "Description": "Not read by the game. 0 on every retail armour piece."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "postureControlId",
@@ -822,492 +822,492 @@
     {
       "Field": "Mask00",
       "Name": "Mask 00 - Upper Face",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask01",
       "Name": "Mask 01 - Lower Face",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask02",
       "Name": "Mask 02 - Jaw/Beard",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask03",
       "Name": "Mask 03 - Head/Back of head",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask04",
       "Name": "Mask 04 - Upper Neck",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask05",
       "Name": "Mask 05 - Lower Neck",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask06",
       "Name": "Mask 06 - Chest",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask07",
       "Name": "Mask 07 - Chest Strap",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask08",
       "Name": "Mask 08 - Shoulders",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask09",
       "Name": "Mask 09 - Elbows",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask10",
       "Name": "Mask 10 - Wrists",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask11",
       "Name": "Mask 11 - Hands",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask12",
       "Name": "Mask 12 - Waist",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask13",
       "Name": "Mask 13 - Pants",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask14",
       "Name": "Mask 14 - Calves",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask15",
       "Name": "Mask 15 - Shins",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask16",
       "Name": "Mask 16 - Feet",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask17",
       "Name": "Mask 17 - Bra",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask18",
       "Name": "Mask 18 - Pants Knot",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask19",
       "Name": "Mask 19 - Pants Belt",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask20",
       "Name": "Mask 20 - Gauntlet Short",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask21",
       "Name": "Mask 21 - Gauntlet Long",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask22",
       "Name": "Mask 22",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask23",
       "Name": "Mask 23",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask24",
       "Name": "Mask 24",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask25",
       "Name": "Mask 25 - Gauntlet Sleeve Short",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask26",
       "Name": "Mask 26 - Gauntlet Sleeve Long",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask27",
       "Name": "Mask 27 - Armor Sleeve Short",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask28",
       "Name": "Mask 28 - Armor Sleeve Long",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask29",
       "Name": "Mask 29",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask30",
       "Name": "Mask 30 - Armor Neck Compressed",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask31",
       "Name": "Mask 31 - Armor Neck Normal",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask32",
       "Name": "Mask 32 - Armor Scarf Small",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask33",
       "Name": "Mask 33 - Armor Scarf Normal",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask34",
       "Name": "Mask 34 - Armor Lowered Hood",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask35",
       "Name": "Mask 35 - Armor Raised Hood",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask36",
       "Name": "Mask 36",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask37",
       "Name": "Mask 37",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask38",
       "Name": "Mask 38",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask39",
       "Name": "Mask 39",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask40",
       "Name": "Mask 40",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask41",
       "Name": "Mask 41 - Head Cowl Tucked In",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask42",
       "Name": "Mask 42 - Cowl while Naked",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask43",
       "Name": "Mask 43 - Cowl with Armor",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask44",
       "Name": "Mask 44",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask45",
       "Name": "Mask 45",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask46",
       "Name": "Mask 46",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask47",
       "Name": "Mask 47",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask48",
       "Name": "Mask 48",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask49",
       "Name": "Mask 49",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask50",
       "Name": "Mask 50",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask51",
       "Name": "Mask 51 - Small Legs",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask52",
       "Name": "Mask 52 - Normal Legs",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask53",
       "Name": "Mask 53",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask54",
       "Name": "Mask 54 - Skirt Top Small",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask55",
       "Name": "Mask 55 - Skirt Top Normal",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask56",
       "Name": "Mask 56 - Leg Armor",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask57",
       "Name": "Mask 57 - Small Skirt",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask58",
       "Name": "Mask 58 - Normal Skirt",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask59",
       "Name": "Mask 59",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask60",
       "Name": "Mask 60 - Hair Scalp",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask61",
       "Name": "Mask 61 - Hair Back (In)",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask62",
       "Name": "Mask 62 - Hair Back (Out)",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask63",
       "Name": "Mask 63 - Hair Top (In)",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask64",
       "Name": "Mask 64 - Hair Top (Out)",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask65",
       "Name": "Mask 65 - Hair Front (In)",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask66",
       "Name": "Mask 66 - Hair Front (Out)",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask67",
       "Name": "Mask 67 - Hair Sides",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask68",
       "Name": "Mask 68 - Hair Back",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask69",
       "Name": "Mask 69 - Hair Ponytail",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask70",
       "Name": "Mask 70",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask71",
       "Name": "Mask 71",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask72",
       "Name": "Mask 72",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask73",
       "Name": "Mask 73",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask74",
       "Name": "Mask 74",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask75",
       "Name": "Mask 75",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask76",
       "Name": "Mask 76",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask77",
       "Name": "Mask 77",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask78",
       "Name": "Mask 78 - Back of Torso",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask79",
       "Name": "Mask 79 - Push Up Breasts",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask80",
       "Name": "Mask 80",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask81",
       "Name": "Mask 81",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask82",
       "Name": "Mask 82",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask83",
       "Name": "Mask 83",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask84",
       "Name": "Mask 84",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask85",
       "Name": "Mask 85",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask86",
       "Name": "Mask 86",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask87",
       "Name": "Mask 87",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask88",
       "Name": "Mask 88",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask89",
       "Name": "Mask 89",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask90",
       "Name": "Mask 90",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask91",
       "Name": "Mask 91",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask92",
       "Name": "Mask 92",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask93",
       "Name": "Mask 93",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask94",
       "Name": "Mask 94",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask95",
       "Name": "Mask 95",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask96",
       "Name": "Mask 96",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     },
     {
       "Field": "Mask97",
       "Name": "Mask 97",
-      "Description": "Hides this part of the character model while the armour is worn. 0: shown. 1: hidden. 2: hidden on Body Type A only. 3: hidden on Body Type B only."
+      "Description": "Whether this part of the character model is hidden while the armour is worn, set separately for Body Type A and Body Type B."
     }
   ]
 }

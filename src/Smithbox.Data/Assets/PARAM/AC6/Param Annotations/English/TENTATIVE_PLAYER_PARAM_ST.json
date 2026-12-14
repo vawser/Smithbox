@@ -852,7 +852,7 @@
     {
       "Field": "unk200",
       "Name": "Obstacle check ray length",
-      "Description": "Length (m) of a ray cast straight out from the AC's body along its facing axis to detect an obstacle; the game keeps a yes/no result. 0 turns the check off. Retail: 15 in row 0, 0 in row 1."
+      "Description": "Length (m) of a ray cast straight out from the AC's body along its facing axis to detect an obstacle; the game keeps a yes/no result. 0 turns the check off."
     },
     {
       "Field": "bladeBrakeTimeScale",
@@ -1142,52 +1142,52 @@
     {
       "Field": "legTypeCorrectionLockOn_Biped",
       "Name": "Leg correction with a lock target: bipedal",
-      "Description": "Per-leg-type correction for bipedal legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+      "Description": "Per-leg-type correction for bipedal legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established."
     },
     {
       "Field": "legTypeCorrectionLockOn_ReverseJoint",
       "Name": "Leg correction with a lock target: reverse-joint",
-      "Description": "Per-leg-type correction for reverse-joint legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+      "Description": "Per-leg-type correction for reverse-joint legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established."
     },
     {
       "Field": "legTypeCorrectionLockOn_Tank",
       "Name": "Leg correction with a lock target: tank",
-      "Description": "Per-leg-type correction for tank legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+      "Description": "Per-leg-type correction for tank legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established."
     },
     {
       "Field": "legTypeCorrectionLockOn_Tetrapod",
       "Name": "Leg correction with a lock target: tetrapod",
-      "Description": "Per-leg-type correction for tetrapod legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+      "Description": "Per-leg-type correction for tetrapod legs, used with a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established."
     },
     {
       "Field": "legTypeCorrectionNoLockOn_Biped",
       "Name": "Leg correction without a lock target: bipedal",
-      "Description": "Per-leg-type correction for bipedal legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+      "Description": "Per-leg-type correction for bipedal legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established."
     },
     {
       "Field": "legTypeCorrectionNoLockOn_ReverseJoint",
       "Name": "Leg correction without a lock target: reverse-joint",
-      "Description": "Per-leg-type correction for reverse-joint legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+      "Description": "Per-leg-type correction for reverse-joint legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established."
     },
     {
       "Field": "legTypeCorrectionNoLockOn_Tank",
       "Name": "Leg correction without a lock target: tank",
-      "Description": "Per-leg-type correction for tank legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+      "Description": "Per-leg-type correction for tank legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established."
     },
     {
       "Field": "legTypeCorrectionNoLockOn_Tetrapod",
       "Name": "Leg correction without a lock target: tetrapod",
-      "Description": "Per-leg-type correction for tetrapod legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established. Retail: 0."
+      "Description": "Per-leg-type correction for tetrapod legs, used without a lock target. Doubled and subtracted from a value the game builds from the AC's angles; the exact effect is not established."
     },
     {
       "Field": "unk30c",
       "Name": "Unused",
-      "Description": "Appears unused by the game. Retail sets 0.5 in row 0 (stored as float bits)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "isLockOnReleaseHoldAlways",
       "Name": "Always apply lock-on release hold",
-      "Description": "1: the lock-on release hold time always applies when lock-on ends. 0: it is skipped when the lock is dropped in one game-set case (not established). Retail: 0."
+      "Description": "When on, the lock-on release hold time always applies when lock-on ends. When off, it is skipped when the lock is dropped in one game-set case (not established)."
     },
     {
       "Field": "reserve_53_2",
@@ -1527,7 +1527,7 @@
     {
       "Field": "lockOnReleaseHoldTime",
       "Name": "Lock-on release hold time",
-      "Description": "Time (s) after lock-on is switched off during which the game still treats the player as locked on. Retail: 0.5."
+      "Description": "Time (s) after lock-on is switched off during which the game still treats the player as locked on."
     },
     {
       "Field": "tankTexScroll_FowardScale",
@@ -2397,22 +2397,22 @@
     {
       "Field": "heightOffsetThreshold_Biped",
       "Name": "Height lift threshold: bipedal legs",
-      "Description": "Bipedal legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body. Retail: 0.4."
+      "Description": "Bipedal legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body."
     },
     {
       "Field": "heightOffsetThreshold_ReverseJoint",
       "Name": "Height lift threshold: reverse-joint legs",
-      "Description": "Reverse-joint legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body. Retail: 10 (never reached)."
+      "Description": "Reverse-joint legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body."
     },
     {
       "Field": "heightOffsetThreshold_Tetrapod",
       "Name": "Height lift threshold: tetrapod legs",
-      "Description": "Tetrapod legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body. Retail: 0.6."
+      "Description": "Tetrapod legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body."
     },
     {
       "Field": "heightOffsetThreshold_Tank",
       "Name": "Height lift threshold: tank legs",
-      "Description": "Tank legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body. Retail: 10 (never reached)."
+      "Description": "Tank legs: the equipped core's and legs' height values are added; the amount above this threshold (capped at 2 m) raises the AC's physics body."
     },
     {
       "Field": "reserve_999",

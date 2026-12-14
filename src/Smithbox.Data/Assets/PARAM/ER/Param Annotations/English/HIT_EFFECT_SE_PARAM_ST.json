@@ -2,7 +2,7 @@
   "Param": "HIT_EFFECT_SE_PARAM_ST",
   "Type": "HIT_EFFECT_SE_PARAM_ST",
   "Name": "HIT_EFFECT_SE_PARAM_ST",
-  "Description": "Legacy hit sound table: row ID = the struck SE material (1-98), fields = attacker material x attack type x strength. Elden Ring does not load this param, so editing it has no effect: hit sounds are chosen by Wwise switches (see WwiseValueToStrParam: OffensiveMaterial, DeffensiveMaterial, AttackType, AttackStrength, DamageAmount, HitStop). Retail values follow a pattern: last two digits = an SE material, thousands digit 1 = large/giant, ten-thousands digit 0 slash / 1 thrust / 2 strike.",
+  "Description": "Legacy hit sound table: row ID = the struck SE material (1-98), fields = attacker material x attack type x strength.\n\nElden Ring does not load this param, so editing it has no effect: hit sounds are chosen by Wwise switches (see WwiseValueToStrParam: OffensiveMaterial, DeffensiveMaterial, AttackType, AttackStrength, DamageAmount, HitStop).\n\nValues follow a pattern: last two digits = an SE material, thousands digit 1 = large/giant, ten-thousands digit 0 slash / 1 thrust / 2 strike.",
   "Fields": [
     {
       "Field": "Iron_Slash_S",
@@ -277,182 +277,182 @@
     {
       "Field": "None_Slash_S",
       "Name": "None - Slash - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "None_Slash_L",
       "Name": "None - Slash - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "None_Slash_LL",
       "Name": "None - Slash - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "None_Thrust_S",
       "Name": "None - Thrust - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "None_Thrust_L",
       "Name": "None - Thrust - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "None_Thrust_LL",
       "Name": "None - Thrust - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "None_Blow_S",
       "Name": "None - Strike - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "None_Blow_L",
       "Name": "None - Strike - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "None_Blow_LL",
       "Name": "None - Strike - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy1_Slash_S",
       "Name": "Dummy 1 - Slash - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy1_Slash_L",
       "Name": "Dummy 1 - Slash - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy1_Slash_LL",
       "Name": "Dummy 1 - Slash - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy1_Thrust_S",
       "Name": "Dummy 1 - Thrust - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy1_Thrust_L",
       "Name": "Dummy 1 - Thrust - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy1_Thrust_LL",
       "Name": "Dummy 1 - Thrust - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy1_Blow_S",
       "Name": "Dummy 1 - Strike - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy1_Blow_L",
       "Name": "Dummy 1 - Strike - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy1_Blow_LL",
       "Name": "Dummy 1 - Strike - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy2_Slash_S",
       "Name": "Dummy 2 - Slash - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy2_Slash_L",
       "Name": "Dummy 2 - Slash - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy2_Slash_LL",
       "Name": "Dummy 2 - Slash - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy2_Thrust_S",
       "Name": "Dummy 2 - Thrust - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy2_Thrust_L",
       "Name": "Dummy 2 - Thrust - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy2_Thrust_LL",
       "Name": "Dummy 2 - Thrust - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy2_Blow_S",
       "Name": "Dummy 2 - Strike - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy2_Blow_L",
       "Name": "Dummy 2 - Strike - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy2_Blow_LL",
       "Name": "Dummy 2 - Strike - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy3_Slash_S",
       "Name": "Dummy 3 - Slash - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy3_Slash_L",
       "Name": "Dummy 3 - Slash - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy3_Slash_LL",
       "Name": "Dummy 3 - Slash - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy3_Thrust_S",
       "Name": "Dummy 3 - Thrust - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy3_Thrust_L",
       "Name": "Dummy 3 - Thrust - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy3_Thrust_LL",
       "Name": "Dummy 3 - Thrust - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy3_Blow_S",
       "Name": "Dummy 3 - Strike - Small",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy3_Blow_L",
       "Name": "Dummy 3 - Strike - Large",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Dmy3_Blow_LL",
       "Name": "Dummy 3 - Strike - Giant",
-      "Description": "Appears unused by the game: Elden Ring does not load this param. 0 in all retail rows."
+      "Description": "Appears unused by the game: Elden Ring does not load this param."
     },
     {
       "Field": "Maggot_Slash_S",

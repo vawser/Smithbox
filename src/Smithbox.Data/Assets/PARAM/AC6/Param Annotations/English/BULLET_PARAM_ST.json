@@ -52,7 +52,7 @@
     {
       "Field": "dist",
       "Name": "Attenuation Range",
-      "Description": "Effective range in metres. Once the bullet's flight distance exceeds this, the falloff set by the other fields applies. How the distance is measured depends on Apply Curved Shot Correction: if OFF, it is the distance the bullet has travelled; if ON, it is the horizontal distance from the firing position to the bullet's current position."
+      "Description": "Effective range in metres. Once the bullet's flight distance exceeds this, the falloff set by the other fields applies.\n\nHow the distance is measured depends on Apply Curved Shot Correction: when off, it is the distance the bullet has travelled; when on, it is the horizontal distance from the firing position to the bullet's current position."
     },
     {
       "Field": "lifeAddRand",
@@ -562,7 +562,7 @@
     {
       "Field": "shapeType",
       "Name": "Hit Shape Type",
-      "Description": "Shape of the bullet's hit. 0: sphere, 1: capsule."
+      "Description": "Shape of the bullet's hit."
     },
     {
       "Field": "randomCreateRadius",
@@ -1492,7 +1492,7 @@
     {
       "Field": "unk323_5",
       "Name": "Linked copies hit only once",
-      "Description": "When on, linked copies of this bullet hit only once: either by their own impact or at the point where the original bullet hit, whichever comes first, and are then removed. Retail: on for bazookas, grenades and charged plasma/coral shots."
+      "Description": "When on, linked copies of this bullet hit only once: either by their own impact or at the point where the original bullet hit, whichever comes first, and are then removed."
     },
     {
       "Field": "pad03",
@@ -1552,27 +1552,27 @@
     {
       "Field": "isSeparateVerticalHoming",
       "Name": "Separate vertical homing",
-      "Description": "When on, homing turns the bullet only horizontally; its climb and dive are controlled separately by the four vertical homing fields below. Retail: on only for the Delivery Boy cluster missiles."
+      "Description": "When on, homing turns the bullet only horizontally; its climb and dive are controlled separately by the four vertical homing fields below."
     },
     {
       "Field": "verticalHomingMaxUpAngle",
       "Name": "Vertical homing max climb angle [deg]",
-      "Description": "With separate vertical homing, the steepest upward pitch the bullet may take, in degrees. Retail: 60."
+      "Description": "With separate vertical homing, the steepest upward pitch the bullet may take, in degrees."
     },
     {
       "Field": "verticalHomingMaxDownAngle",
       "Name": "Vertical homing max dive angle [deg]",
-      "Description": "With separate vertical homing, the steepest downward pitch the bullet may take, in degrees (enter a positive value). Retail: 60."
+      "Description": "With separate vertical homing, the steepest downward pitch the bullet may take, in degrees (enter a positive value)."
     },
     {
       "Field": "verticalHomingPitchSpeed",
       "Name": "Vertical homing pitch speed [deg/s]",
-      "Description": "With separate vertical homing, how fast the bullet changes its pitch, in degrees per second. 0 (below about 0.6) turns vertical homing off. Retail: 60."
+      "Description": "With separate vertical homing, how fast the bullet changes its pitch, in degrees per second. 0 (below about 0.6) turns vertical homing off."
     },
     {
       "Field": "verticalHomingStartHeightDiff",
       "Name": "Vertical homing start height difference [m]",
-      "Description": "With separate vertical homing, the bullet starts climbing or diving towards the target only when the height difference exceeds this many metres; otherwise it levels out. Retail: 20."
+      "Description": "With separate vertical homing, the bullet starts climbing or diving towards the target only when the height difference exceeds this many metres; otherwise it levels out."
     },
     {
       "Field": "pad_end",

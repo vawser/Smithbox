@@ -27,7 +27,7 @@
     {
       "Field": "textureLod",
       "Name": "Texture LOD",
-      "Description": "Texture level-of-detail setting for this row. Likely an on/off switch: retail rows use only 0 and 1."
+      "Description": "Texture level-of-detail setting for this row. Likely an on/off switch."
     }
   ]
 }

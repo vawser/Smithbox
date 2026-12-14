@@ -12,27 +12,27 @@
     {
       "Field": "instanceNoMin",
       "Name": "Instance Number - Min",
-      "Description": "Lowest instance number of the matching assets (Likely the number after the model in the placed asset's name). Retail 8900."
+      "Description": "Lowest instance number of the matching assets (likely the number after the model in the placed asset's name)."
     },
     {
       "Field": "instanceNoMax",
       "Name": "Instance Number - Max",
-      "Description": "Highest instance number of the matching assets (inclusive). Retail 8900."
+      "Description": "Highest instance number of the matching assets (inclusive)."
     },
     {
       "Field": "isActiveDay",
       "Name": "Active - Day",
-      "Description": "Set: the assets are active during the normal (day) phase; clear: they are turned off then. Retail: clear."
+      "Description": "When on, the assets are active during the normal (day) phase; when off, they are turned off then."
     },
     {
       "Field": "isActiveNight",
       "Name": "Active - Night",
-      "Description": "Set: the assets are active while the night state is on (the same state that switches the weather to its night lighting); clear: they are turned off then. Retail: set on the one row (AEG596_571)."
+      "Description": "When on, the assets are active while the night state is on (the same state that switches the weather to its night lighting); when off, they are turned off then."
     },
     {
       "Field": "isActiveFinal",
       "Name": "Active - Final Battle",
-      "Description": "Set: the assets are active after the play area's final warp (Likely the Nightlord battle); clear: they are turned off then. Retail: clear."
+      "Description": "When on, the assets are active after the play area's final warp (likely the Nightlord battle); when off, they are turned off then."
     },
     {
       "Field": "pad",
@@ -42,62 +42,62 @@
     {
       "Field": "unknown_4",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_5",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_6",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_7",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_8",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_9",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_10",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_11",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_12",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_13",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_14",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_15",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0."
+      "Description": "Appears unused by the game."
     }
   ]
 }

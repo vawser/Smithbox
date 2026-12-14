@@ -2,7 +2,7 @@
   "Param": "WEATHER_ASSET_REPLACE_PARAM_ST",
   "Type": "WEATHER_ASSET_REPLACE_PARAM_ST",
   "Name": "WEATHER_ASSET_REPLACE_PARAM_ST",
-  "Description": "Weather-dependent assets in sky maps. When a map with rows here loads, each of its assets whose model is listed in a row is shown only while the current weather (and asset limit ID) matches one of the rows listing it; other assets are unaffected. Retail row ID = AA × 100000 + DD × 1000 + (ashen state + 1) × 100 + weather.",
+  "Description": "Weather-dependent assets in sky maps.\n\nWhen a map with rows here loads, each of its assets whose model is listed in a row is shown only while the current weather (and asset limit ID) matches one of the rows listing it; other assets are unaffected. Row IDs are conventionally AA × 100000 + DD × 1000 + (ashen state + 1) × 100 + weather.",
   "Fields": [
     {
       "Field": "mapId",
@@ -22,7 +22,7 @@
     {
       "Field": "FireAshEventType",
       "Name": "Ashen State Condition",
-      "Description": "0: row applies only before the ashen state. 1: only during it (retail Leyndell, Ashen Capital rows). 2: always."
+      "Description": "Whether the row applies before or during the ashen state."
     },
     {
       "Field": "padding1",
@@ -32,7 +32,7 @@
     {
       "Field": "reserved2",
       "Name": "reserved2",
-      "Description": "Appears unused by the game (0 in retail)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "AssetId0",
@@ -82,22 +82,22 @@
     {
       "Field": "CreateAssetLimitId0",
       "Name": "Asset Limit ID",
-      "Description": "The row applies only when the current weather asset limit ID equals this; -1 counts as 0, and so does a map without a limit ID (retail open-world rows use 0-4, 21-42, 50-78 by region)."
+      "Description": "The row applies only when the current weather asset limit ID equals this; -1 counts as 0, and so does a map without a limit ID."
     },
     {
       "Field": "CreateAssetLimitId1",
       "Name": "Create Asset Limit ID [1]",
-      "Description": "Appears unused by the game (-1 in retail)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "CreateAssetLimitId2",
       "Name": "Create Asset Limit ID [2]",
-      "Description": "Appears unused by the game (-1 in retail)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "CreateAssetLimitId3",
       "Name": "Create Asset Limit ID [3]",
-      "Description": "Appears unused by the game (-1 in retail)."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "reserved1",

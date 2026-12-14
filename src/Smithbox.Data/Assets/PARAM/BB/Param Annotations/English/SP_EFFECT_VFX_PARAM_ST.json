@@ -127,12 +127,12 @@
     {
       "Field": "isInvisibleWeapon",
       "Name": "Is Invisible Weapon",
-      "Description": "Invisible Weapon for Weapon Enchantment (0: Weapon Show, 1: Weapon Hide)"
+      "Description": "When on, the weapon is hidden while the Weapon Enchantment effect is active."
     },
     {
       "Field": "isSilence",
       "Name": "Is Silent",
-      "Description": "Is it silence? (0: No, 1: Yes)"
+      "Description": "When on, the effect applies silence."
     },
     {
       "Field": "transformGauntlet",

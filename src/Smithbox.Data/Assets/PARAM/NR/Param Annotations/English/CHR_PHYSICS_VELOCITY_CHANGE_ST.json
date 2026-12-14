@@ -7,7 +7,7 @@
     {
       "Field": "horizontalVelocityScale",
       "Name": "Horizontal Velocity Scale",
-      "Description": "Multiplier on the character's current horizontal velocity when this change is applied, before Horizontal Velocity Change is added. 1: keep it; 0: drop it. Retail: 0 on most jump rows."
+      "Description": "Multiplier on the character's current horizontal velocity when this change is applied, before Horizontal Velocity Change is added. 1: keep it; 0: drop it."
     },
     {
       "Field": "verticalVelocityScale",
@@ -17,12 +17,12 @@
     {
       "Field": "horizontalVelocityChange",
       "Name": "Horizontal Velocity Change",
-      "Description": "Horizontal speed in m/s added in the direction set by Horizontal Velocity Change Direction (after the current velocity is scaled). With Aim at Target, also the speed limit for reaching the target. Retail: 1.8-8 on jumps, 15 on Executor's moving jump."
+      "Description": "Horizontal speed in m/s added in the direction set by Horizontal Velocity Change Direction (after the current velocity is scaled). With Aim at Target, also the speed limit for reaching the target."
     },
     {
       "Field": "verticalVelocityChange",
       "Name": "Vertical Velocity Change",
-      "Description": "Vertical speed in m/s added (positive is up) after the current velocity is scaled. Retail: about 9 on jumps, 21-25 on high jumps."
+      "Description": "Vertical speed in m/s added (positive is up) after the current velocity is scaled."
     },
     {
       "Field": "horizontalVelocityAngle",
@@ -32,22 +32,22 @@
     {
       "Field": "isAimAtTarget",
       "Name": "Aim at Target",
-      "Description": "1: when the character has a target position, the jump's horizontal speed is set to reach it, as long as that speed is below Horizontal Velocity Change. 0: normal jump. Retail: set on rows 2, 102, 112 and 10091."
+      "Description": "When on and the character has a target position, the jump's horizontal speed is set to reach it, as long as that speed is below Horizontal Velocity Change."
     },
     {
       "Field": "unknown_2",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_3",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_4",
       "Name": "Unknown",
-      "Description": "Appears unused by the game. Retail 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "fallControlParamId",

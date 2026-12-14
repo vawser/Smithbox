@@ -17,7 +17,7 @@
     {
       "Field": "isTeamMutation",
       "Name": "Is Team Mutation",
-      "Description": "Retail: 1 on 55 of about 3,000 rows (enemy groups). No reader was located."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "mutationId",
@@ -42,22 +42,22 @@
     {
       "Field": "randomAppearId",
       "Name": "Random Appear ID",
-      "Description": "Retail: 0 on most rows; 4 and 60061–60063 on a few. No reader was located."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "modifierMapId1",
       "Name": "Required Modifier 1",
-      "Description": "With Required Modifier 2: if either is set, at least one of them must be an active map-pattern modifier for the row to be used. On a field-tile row, a Shifting Earth modifier (11-15) also makes the row match only that Shifting Earth version of the tile. 0: none."
+      "Description": "With Required Modifier 2: if either is set, at least one of them must be an active map-pattern modifier for the row to be used. On a field-tile row, a Shifting Earth (Map) modifier also makes the row match only that Shifting Earth version of the tile. 0: none."
     },
     {
       "Field": "requiredModifier2",
       "Name": "Required Modifier 2",
-      "Description": "With Modifier ID 1: if either is set, at least one of them must be an active map-pattern modifier for the row to be used. 0: none. Retail: 0 on every row."
+      "Description": "With Required Modifier 1: if either is set, at least one of them must be an active map-pattern modifier for the row to be used. 0: none."
     },
     {
       "Field": "modifierMapId2",
       "Name": "Excluded Modifier 1",
-      "Description": "The row is not used while this map-pattern modifier is active. 0: none. Retail: the Shifting Earth (11-15) that reshapes the row's field tile."
+      "Description": "The row is not used while this map-pattern modifier is active. 0: none. Normally the Shifting Earth modifier that reshapes the row's field tile."
     },
     {
       "Field": "modifierMapId3",
@@ -67,17 +67,17 @@
     {
       "Field": "excludedModifier3",
       "Name": "Excluded Modifier 3",
-      "Description": "The row is not used while this map-pattern modifier is active (like Modifier ID 2 and 3). 0: none. Retail: 0 on every row."
+      "Description": "The row is not used while this map-pattern modifier is active (like Excluded Modifier 1 and 2). 0: none."
     },
     {
       "Field": "excludedModifier4",
       "Name": "Excluded Modifier 4",
-      "Description": "As Excluded Modifier 3. 0: none. Retail: 0 on every row."
+      "Description": "As Excluded Modifier 3. 0: none."
     },
     {
       "Field": "excludedModifier5",
       "Name": "Excluded Modifier 5",
-      "Description": "As Excluded Modifier 3. 0: none. Retail: 0 on every row."
+      "Description": "As Excluded Modifier 3. 0: none."
     }
   ]
 }

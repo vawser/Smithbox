@@ -2,7 +2,7 @@
   "Param": "REINFORCE_PARAM_WEAPON_ST",
   "Type": "REINFORCE_PARAM_WEAPON_ST",
   "Name": "REINFORCE_PARAM_WEAPON_ST",
-  "Description": "Defines weapon upgrade levels. A weapon uses the row Reinforce Type ID + its upgrade level (the last two digits of the weapon ID). The row scales the weapon's attack, scaling and guard values at that level, and gives the materials and rune cost of the upgrade to that level. Rates are multipliers: 1 leaves the weapon's value unchanged.",
+  "Description": "Defines weapon upgrade levels. A weapon uses the row Reinforce Type ID + its upgrade level (the last two digits of the weapon ID).\n\nThe row scales the weapon's attack, scaling and guard values at that level, and gives the materials and rune cost of the upgrade to that level. Rates are multipliers: 1 leaves the weapon's value unchanged.",
   "Fields": [
     {
       "Field": "physicsAtkRate",
@@ -32,117 +32,117 @@
     {
       "Field": "saWeaponAtkRate",
       "Name": "Damage %: Poise",
-      "Description": "Multiplier on the weapon's poise damage at this level. Retail: always 1."
+      "Description": "Multiplier on the weapon's poise damage at this level."
     },
     {
       "Field": "saDurabilityRate",
       "Name": "Poise Durability",
-      "Description": "Appears unused by the game (the weapon's own poise durability isn't read either). Retail: always 1."
+      "Description": "Appears unused by the game (the weapon's own poise durability isn't read either)."
     },
     {
       "Field": "correctStrengthRate",
       "Name": "Correction %: STR",
-      "Description": "Multiplier on the weapon's Strength scaling at this level. An affinity's scaling override (AttackElementCorrectParam) is multiplied by it too. 0 removes the scaling: retail crossbow and ballista rows use 0."
+      "Description": "Multiplier on the weapon's Strength scaling at this level. An affinity's scaling override (AttackElementCorrectParam) is multiplied by it too. 0 removes the scaling."
     },
     {
       "Field": "correctAgilityRate",
       "Name": "Correction %: DEX",
-      "Description": "Multiplier on the weapon's Dexterity scaling at this level. An affinity's scaling override (AttackElementCorrectParam) is multiplied by it too. 0 removes the scaling: retail Heavy and crossbow/ballista rows use 0."
+      "Description": "Multiplier on the weapon's Dexterity scaling at this level. An affinity's scaling override (AttackElementCorrectParam) is multiplied by it too. 0 removes the scaling."
     },
     {
       "Field": "correctMagicRate",
       "Name": "Correction %: INT",
-      "Description": "Multiplier on the weapon's Intelligence scaling at this level. An affinity's scaling override (AttackElementCorrectParam) is multiplied by it too. 0 removes the scaling: retail crossbow and ballista rows use 0."
+      "Description": "Multiplier on the weapon's Intelligence scaling at this level. An affinity's scaling override (AttackElementCorrectParam) is multiplied by it too. 0 removes the scaling."
     },
     {
       "Field": "correctFaithRate",
       "Name": "Correction %: FTH",
-      "Description": "Multiplier on the weapon's Faith scaling at this level. An affinity's scaling override (AttackElementCorrectParam) is multiplied by it too. 0 removes the scaling: retail crossbow and ballista rows use 0."
+      "Description": "Multiplier on the weapon's Faith scaling at this level. An affinity's scaling override (AttackElementCorrectParam) is multiplied by it too. 0 removes the scaling."
     },
     {
       "Field": "physicsGuardCutRate",
       "Name": "Guard Absorption %: Physical",
-      "Description": "Multiplier on the weapon's physical guard damage negation at this level. Retail: 0.95 on some affinities, otherwise 1."
+      "Description": "Multiplier on the weapon's physical guard damage negation at this level."
     },
     {
       "Field": "magicGuardCutRate",
       "Name": "Guard Absorption %: Magic",
-      "Description": "Multiplier on the weapon's magic guard damage negation at this level. Retail: 0.95 to 1.25 depending on affinity."
+      "Description": "Multiplier on the weapon's magic guard damage negation at this level."
     },
     {
       "Field": "fireGuardCutRate",
       "Name": "Guard Absorption %: Fire",
-      "Description": "Multiplier on the weapon's fire guard damage negation at this level. Retail: 0.95 to 1.25 depending on affinity (highest on Fire rows)."
+      "Description": "Multiplier on the weapon's fire guard damage negation at this level."
     },
     {
       "Field": "thunderGuardCutRate",
       "Name": "Guard Absorption %: Lightning",
-      "Description": "Multiplier on the weapon's lightning guard damage negation at this level. Retail: 0.95 to 1.25 depending on affinity."
+      "Description": "Multiplier on the weapon's lightning guard damage negation at this level."
     },
     {
       "Field": "poisonGuardResistRate",
       "Name": "Guard Resist %: Poison",
-      "Description": "Multiplier on the weapon's poison guard resistance (how much buildup is blocked when guarding) at this level. Retail: 0.95 on some affinities, otherwise 1."
+      "Description": "Multiplier on the weapon's poison guard resistance (how much buildup is blocked when guarding) at this level."
     },
     {
       "Field": "diseaseGuardResistRate",
       "Name": "Guard Resist %: Scarlet Rot",
-      "Description": "Multiplier on the weapon's scarlet rot guard resistance at this level. Retail: 0.95 on some affinities, otherwise 1."
+      "Description": "Multiplier on the weapon's scarlet rot guard resistance at this level."
     },
     {
       "Field": "bloodGuardResistRate",
       "Name": "Guard Resist %: Blood Loss",
-      "Description": "Multiplier on the weapon's blood loss guard resistance at this level. Retail: 0.95 on some affinities, otherwise 1."
+      "Description": "Multiplier on the weapon's blood loss guard resistance at this level."
     },
     {
       "Field": "curseGuardResistRate",
       "Name": "Guard Resist %: Death Blight",
-      "Description": "Multiplier on the weapon's death blight guard resistance at this level. Retail: 0.95 on some affinities, otherwise 1."
+      "Description": "Multiplier on the weapon's death blight guard resistance at this level."
     },
     {
       "Field": "staminaGuardDefRate",
       "Name": "Guard Boost %",
-      "Description": "Multiplier on the weapon's guard boost (stamina defence when guarding) at this level. Retail: 1 to 1.32."
+      "Description": "Multiplier on the weapon's guard boost (stamina defence when guarding) at this level."
     },
     {
       "Field": "spEffectId1",
       "Name": "Behavior SpEffect [1] Offset",
-      "Description": "Added to the weapon's Behavior SpEffect 1 ID at this level, so each level can use its own SpEffect row. Retail: Blood rows add the level (1-25)."
+      "Description": "Added to the weapon's Behavior SpEffect 1 ID at this level, so each level can use its own SpEffect row."
     },
     {
       "Field": "spEffectId2",
       "Name": "Behavior SpEffect [2] Offset",
-      "Description": "Added to the weapon's Behavior SpEffect 2 ID at this level. Retail: Cold and Poison rows add the level (1-25)."
+      "Description": "Added to the weapon's Behavior SpEffect 2 ID at this level."
     },
     {
       "Field": "spEffectId3",
       "Name": "Behavior SpEffect [3] Offset",
-      "Description": "Added to the weapon's Behavior SpEffect 3 ID at this level. Retail: always 0."
+      "Description": "Added to the weapon's Behavior SpEffect 3 ID at this level."
     },
     {
       "Field": "residentSpEffectId1",
       "Name": "Passive SpEffect [1] Offset",
-      "Description": "Added to the weapon's Passive SpEffect 1 ID at this level. Retail: always 0."
+      "Description": "Added to the weapon's Passive SpEffect 1 ID at this level."
     },
     {
       "Field": "residentSpEffectId2",
       "Name": "Passive SpEffect [2] Offset",
-      "Description": "Added to the weapon's Passive SpEffect 2 ID at this level. Retail: always 0."
+      "Description": "Added to the weapon's Passive SpEffect 2 ID at this level."
     },
     {
       "Field": "residentSpEffectId3",
       "Name": "Passive SpEffect [3] Offset",
-      "Description": "Added to the weapon's Passive SpEffect 3 ID at this level. Retail: always 0."
+      "Description": "Added to the weapon's Passive SpEffect 3 ID at this level."
     },
     {
       "Field": "materialSetId",
       "Name": "Reinforcement Material Set Offset",
-      "Description": "Added to the weapon's Reinforcement Material Set ID to pick the EquipMtrlSetParam row of materials needed to upgrade to this level. Retail: rows use their own level, so the regular set asks 2 Smithing Stone [1] for +1 and an Ancient Dragon Smithing Stone for +25."
+      "Description": "Added to the weapon's Reinforcement Material Set ID to pick the EquipMtrlSetParam row of materials needed to upgrade to this level."
     },
     {
       "Field": "maxReinforceLevel",
       "Name": "Matchmaking Upgrade Level",
-      "Description": "The level this row counts as on the regular 0-25 scale. The game records the highest value among the weapons the player has obtained and uses it (capped at 25) for multiplayer matchmaking against GameSystemCommonParam's weapon-level limits. Retail: equal to the level on regular rows; somber rows map +1 to +10 onto 2, 5, 7, 10, 12, 15, 17, 20, 22 and 25."
+      "Description": "The level this row counts as on the regular 0-25 scale. Somber weapons map +1 to +10 onto 2, 5, 7, 10, 12, 15, 17, 20, 22 and 25.\n\nThe game records the highest value among the weapons the player has obtained and uses it (capped at 25) for multiplayer matchmaking against GameSystemCommonParam's weapon-level limits."
     },
     {
       "Field": "darkAtkRate",
@@ -152,17 +152,17 @@
     {
       "Field": "darkGuardCutRate",
       "Name": "Guard Absorption %: Holy",
-      "Description": "Multiplier on the weapon's holy guard damage negation at this level. Retail: 0.95 to 1.25 depending on affinity."
+      "Description": "Multiplier on the weapon's holy guard damage negation at this level."
     },
     {
       "Field": "correctLuckRate",
       "Name": "Correction %: ARC",
-      "Description": "Multiplier on the weapon's Arcane scaling at this level. An affinity's scaling override (AttackElementCorrectParam) is multiplied by it too. 0 removes the scaling: retail crossbow and ballista rows use 0."
+      "Description": "Multiplier on the weapon's Arcane scaling at this level. An affinity's scaling override (AttackElementCorrectParam) is multiplied by it too. 0 removes the scaling."
     },
     {
       "Field": "freezeGuardDefRate",
       "Name": "Guard Resist %: Frostbite",
-      "Description": "Multiplier on the weapon's frostbite guard resistance at this level. Retail: 0.95 on some affinities, otherwise 1."
+      "Description": "Multiplier on the weapon's frostbite guard resistance at this level."
     },
     {
       "Field": "reinforcePriceRate",
@@ -172,12 +172,12 @@
     {
       "Field": "baseChangePriceRate",
       "Name": "Base Change Price Rate",
-      "Description": "Appears unused by the game. Retail: always 1."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "enableGemRank",
       "Name": "Max Ash of War Rank",
-      "Description": "An Ash of War can be applied only when its rank is not above this value (on weapons whose Ash of War Type allows one). Retail: always 0, as is every Ash of War's rank."
+      "Description": "An Ash of War can be applied only when its rank is not above this value (on weapons whose Ash of War Type allows one)."
     },
     {
       "Field": "pad2",
@@ -187,17 +187,17 @@
     {
       "Field": "sleepGuardDefRate",
       "Name": "Guard Resist %: Sleep",
-      "Description": "Multiplier on the weapon's sleep guard resistance at this level. Retail: 0.95 on some affinities, otherwise 1."
+      "Description": "Multiplier on the weapon's sleep guard resistance at this level."
     },
     {
       "Field": "madnessGuardDefRate",
       "Name": "Guard Resist %: Madness",
-      "Description": "Multiplier on the weapon's madness guard resistance at this level. Retail: 0.95 on some affinities, otherwise 1."
+      "Description": "Multiplier on the weapon's madness guard resistance at this level."
     },
     {
       "Field": "baseAtkRate",
       "Name": "Damage %: BaseAtk",
-      "Description": "Multiplier on the flat attack that AtkParam rows with Is Base Attack Added set add on top of the weapon's (typically Ash of War attacks), at this level. Retail: 1 at +0 rising to 4 at +25 on regular rows."
+      "Description": "Multiplier on the flat attack that AtkParam rows with Is Base Attack Added set add on top of the weapon's (typically Ash of War attacks), at this level."
     }
   ]
 }

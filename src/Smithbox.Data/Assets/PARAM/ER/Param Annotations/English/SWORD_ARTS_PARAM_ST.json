@@ -2,12 +2,12 @@
   "Param": "SWORD_ARTS_PARAM_ST",
   "Type": "SWORD_ARTS_PARAM_ST",
   "Name": "SWORD_ARTS_PARAM_ST",
-  "Description": "Defines weapon skills. A weapon's skill is the fitted Ash of War's Skill ID when it has an Ash of War, otherwise the weapon's own Sword Arts Param ID. The skill's animations are the a(600 + Sword Arts Type) section of the character's TAE; most of a skill's behaviour lives in those animations, the behaviour script and BehaviorParam.",
+  "Description": "Defines weapon skills. A weapon's skill is the fitted Ash of War's Skill ID when it has an Ash of War, otherwise the weapon's own Sword Arts Param ID.\n\nThe skill's animations are the a(600 + Sword Arts Type) section of the character's TAE; most of a skill's behaviour lives in those animations, the behaviour script and BehaviorParam.",
   "Fields": [
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Development flag for network-test builds. Not read by the retail game."
+      "Description": "Development flag for network-test builds. Not read by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,12 +22,12 @@
     {
       "Field": "artsSpeedType",
       "Name": "Skill Speed Type",
-      "Description": "Value handed to the behaviour script (HKS env 121) for the skill of the given hand. Per the developer notes it picks the skill's cancel timing: 0 normal (left-hand attack), 1 early, 2 slow. Retail: 1 or 2 on every skill."
+      "Description": "Picks the skill's cancel timing; the value is passed to the behaviour script for the skill of the given hand. Normal is used for the left-hand attack."
     },
     {
       "Field": "isRefRightArts",
       "Name": "Use Right-hand Skill in Left Hand",
-      "Description": "When the weapon with this skill is in the left hand and neither weapon is two-handed, the right-hand weapon's skill is used instead (for animations and the skill shown in the HUD). Retail: on for most weapon skills, off for shield, bow and a few left-hand skills."
+      "Description": "When the weapon with this skill is in the left hand and neither weapon is two-handed, the right-hand weapon's skill is used instead (for animations and the skill shown in the HUD)."
     },
     {
       "Field": "isGrayoutLeftHand",
@@ -37,12 +37,12 @@
     {
       "Field": "isGrayoutRightHand",
       "Name": "Grey Out in Right Hand",
-      "Description": "Greys out the HUD skill name when this skill is used from the right-hand weapon while one-handed (via Use Right-hand Skill in Left Hand). Retail: only Torch Attack."
+      "Description": "Greys out the HUD skill name when this skill is used from the right-hand weapon while one-handed (via Use Right-hand Skill in Left Hand)."
     },
     {
       "Field": "isGrayoutBothHand",
       "Name": "Grey Out When Two-handed",
-      "Description": "Greys out the HUD skill name while the weapon with this skill is two-handed. Retail: only Torch Attack."
+      "Description": "Greys out the HUD skill name while the weapon with this skill is two-handed."
     },
     {
       "Field": "pad1",
@@ -62,22 +62,22 @@
     {
       "Field": "useMagicPoint_L1",
       "Name": "FP Cost: L1",
-      "Description": "FP cost of the skill when used with L1. The cost is multiplied by the active SpEffects' Skill FP Consumption % and rounded up. Retail: −1 on every skill."
+      "Description": "FP cost of the skill when used with L1. The cost is multiplied by the active SpEffects' Skill FP Consumption % and rounded up."
     },
     {
       "Field": "useMagicPoint_L2",
       "Name": "FP Cost: L2",
-      "Description": "FP cost of the skill's main use (L2). The cost is multiplied by the active SpEffects' Skill FP Consumption % and rounded up. The skill counts as short of FP when current FP is 0 or below half the cost. The HUD and menus show this cost (the HUD marks the skill when FP is below half of it); when it is 0 or less they show the lower positive one of R1/R2. −1: not used (retail)."
+      "Description": "FP cost of the skill's main use (L2). The cost is multiplied by the active SpEffects' Skill FP Consumption % and rounded up. -1: not used.\n\nThe skill counts as short of FP when current FP is 0 or below half the cost. The HUD and menus show this cost (the HUD marks the skill when FP is below half of it); when it is 0 or less they show the lower positive one of R1/R2."
     },
     {
       "Field": "useMagicPoint_R1",
       "Name": "FP Cost: R1",
-      "Description": "FP cost of a skill use or follow-up on R1 (for example bow skills, stance follow-ups). Scaled and checked like FP Cost: L2. −1: not used (retail)."
+      "Description": "FP cost of a skill use or follow-up on R1 (for example bow skills, stance follow-ups). Scaled and checked like FP Cost: L2. -1: not used."
     },
     {
       "Field": "useMagicPoint_R2",
       "Name": "FP Cost: R2",
-      "Description": "FP cost of a skill use or follow-up on R2. Scaled and checked like FP Cost: L2. −1: not used (retail)."
+      "Description": "FP cost of a skill use or follow-up on R2. Scaled and checked like FP Cost: L2. -1: not used."
     },
     {
       "Field": "shieldIconType",
@@ -92,12 +92,12 @@
     {
       "Field": "swordArtsTypeNew",
       "Name": "Sword Arts Type",
-      "Description": "Animation section of the skill: its animations are a(600 + value)_xxxxxx in the character's TAE. Retail: 0–399 (a600–a999), 255 for No Skill; mostly unique per skill."
+      "Description": "Animation section of the skill: its animations are a(600 + value)_xxxxxx in the character's TAE. 255 is No Skill."
     },
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Skill icon shown in the HUD. Retail: 0 on many skills."
+      "Description": "Skill icon shown in the HUD."
     },
     {
       "Field": "aiUsageId",

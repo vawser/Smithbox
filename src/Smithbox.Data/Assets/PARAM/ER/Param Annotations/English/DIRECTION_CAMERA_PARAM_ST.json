@@ -7,7 +7,7 @@
     {
       "Field": "isUseOption",
       "Name": "Follows Camera Option",
-      "Description": "If enabled, this camera effect is suppressed when the player turns the matching camera option off in the game settings (the option is on by default). If disabled, the effect always plays. All retail rows enable it."
+      "Description": "When on, this camera effect is suppressed when the player turns the matching camera option off in the game settings (the option is on by default). When off, the effect always plays."
     },
     {
       "Field": "pad2",

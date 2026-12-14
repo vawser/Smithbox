@@ -2,22 +2,22 @@
   "Param": "CS_SHADER_QUALITY_DETAIL",
   "Type": "CS_SHADER_QUALITY_DETAIL",
   "Name": "CS_SHADER_QUALITY_DETAIL",
-  "Description": "Shader feature settings for each level of the Shader Quality option. Loaded from the system params, not regulation.bin. The first 5 rows in file order are the levels Off, Low, Medium, High and Maximum; row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
+  "Description": "Shader feature settings for each level of the Shader Quality option. Loaded from the system params, not regulation.bin.\n\nThe first 5 rows in file order are the levels Off, Low, Medium, High and Maximum. Row IDs are ignored and further rows are not read. The whole param is ignored if its data version is not 1.",
   "Fields": [
     {
       "Field": "sssEnabled",
       "Name": "Subsurface Scattering Enabled",
-      "Description": "Enables subsurface scattering (light passing through skin and similar materials). Retail: off on Off and Low."
+      "Description": "Enables subsurface scattering (light passing through skin and similar materials)."
     },
     {
       "Field": "tessellationEnabled",
       "Name": "Tessellation Enabled",
-      "Description": "Enables tessellation. Retail: on for High and Maximum."
+      "Description": "Enables tessellation."
     },
     {
       "Field": "highPrecisionNormalEnabled",
       "Name": "High-Precision Normals",
-      "Description": "Stores surface normals in the G-buffer at higher precision. Retail: on for Maximum only."
+      "Description": "Stores surface normals in the G-buffer at higher precision."
     },
     {
       "Field": "dmy",

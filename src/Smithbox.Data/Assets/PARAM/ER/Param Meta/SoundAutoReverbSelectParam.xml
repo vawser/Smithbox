@@ -4,7 +4,7 @@
   <Field>
     <reverbType Refs="ReverbAuxSendBusParam" />
     <AreaNo />
-    <IndoorOutdoor />
+    <IndoorOutdoor Enum="SOUND_AUTO_REVERB_INDOOR_OUTDOOR" />
     <useDistNoA />
     <useDistNoB />
     <pad0 Padding="" />

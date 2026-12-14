@@ -22,7 +22,7 @@
     {
       "Field": "CompareType",
       "Name": "Compare Type",
-      "Description": "How the value is judged when two items are compared. 1: higher is better. 2: lower is better. 0: not compared."
+      "Description": "How the value is judged when two items are compared."
     },
     {
       "Field": "FormatType",

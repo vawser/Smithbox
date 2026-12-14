@@ -2,7 +2,7 @@
   "Param": "LOAD_BALANCER_PARAM_ST",
   "Type": "LOAD_BALANCER_PARAM_ST",
   "Name": "LOAD_BALANCER_PARAM_ST",
-  "Description": "Graphics load balancer. While the frame rate stays low, a load level (0–20) rises one step at a time; while it stays high, the level drops again. Each effect below has a level value: it is on while the load level is below that value and fades off over 0.5 s once the level reaches it. 0 = always off, 21 or more = never turned off. The PC game reads row 2 (row 12 in one graphics mode). The draw-distance scale params use a separate load level and are not driven by this param.",
+  "Description": "Graphics load balancer.\n\nWhile the frame rate stays low, a load level (0–20) rises one step at a time; while it stays high, the level drops again. Each effect below has a level value: it is on while the load level is below that value and fades off over 0.5 s once the level reaches it. 0 = always off, 21 or more = never turned off.\n\nThe PC game reads row 2 (row 12 in one graphics mode). The draw-distance scale params use a separate load level and are not driven by this param.",
   "Fields": [
     {
       "Field": "lowerFpsThreshold",
@@ -127,7 +127,7 @@
     {
       "Field": "dynamicResolution",
       "Name": "Dynamic Resolution Level",
-      "Description": "Load level at which dynamic resolution works. Below it the resolution stays at Dynamic Resolution Maximum %; at it the resolution moves in 1% steps between the minimum and maximum to keep the frame rate between the two FPS thresholds, and the load level only rises once the minimum is reached (and only drops once back at the maximum); above it the resolution stays at the minimum."
+      "Description": "Load level at which dynamic resolution works. Below it the resolution stays at Dynamic Resolution Maximum %; above it the resolution stays at the minimum.\n\nAt it, the resolution moves in 1% steps between the minimum and maximum to keep the frame rate between the two FPS thresholds. The load level only rises once the minimum is reached, and only drops once back at the maximum."
     },
     {
       "Field": "shadowCascade0ResolutionHalf",

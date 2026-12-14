@@ -2,7 +2,7 @@
   "Param": "ASSET_MATERIAL_SFX_PARAM_ST",
   "Type": "ASSET_MATERIAL_SFX_PARAM_ST",
   "Name": "ASSET_MATERIAL_SFX_PARAM_ST",
-  "Description": "Effects played when a broken asset first lands. The row is the material ID of what it lands on (likely the surface hit material); the column is the asset's Break Landing SFX Column (AssetEnvironmentGeometryParam). Retail: only column 00 is set, and no asset uses a landing column.",
+  "Description": "Effects played when a broken asset first lands. The row is the material ID of what it lands on (likely the surface hit material); the column is the asset's Break Landing SFX Column (AssetEnvironmentGeometryParam).",
   "Fields": [
     {
       "Field": "sfxId_00",

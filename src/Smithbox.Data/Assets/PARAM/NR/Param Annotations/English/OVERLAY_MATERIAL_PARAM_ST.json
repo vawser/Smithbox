@@ -7,22 +7,22 @@
     {
       "Field": "paramName",
       "Name": "Overlay Material Name",
-      "Description": "Overlay material name (up to 31 characters); no reader found. Retail: C_Ov_ names such as C_Ov_Night_Scale01, C_Ov[c7500]_Burn, C_Ov_PalyerDead."
+      "Description": "Overlay material name (up to 31 characters). Its effect is not known."
     },
     {
       "Field": "materialId",
       "Name": "Material ID",
-      "Description": "No reader found. Retail: 10 (27 rows), 100 (the Night/Chaos scale overlays), 11, 20, 90, 0 on the test row."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "materialParamValue0",
       "Name": "Material Param Value 0",
-      "Description": "No reader found. Retail: 1 on every row."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "materialParamValue1",
       "Name": "Material Param Value 1",
-      "Description": "No reader found. Retail: 1 on every row except C_Ov_TempleGhost (0.5)."
+      "Description": "Its effect is not known."
     },
     {
       "Field": "endPadding",

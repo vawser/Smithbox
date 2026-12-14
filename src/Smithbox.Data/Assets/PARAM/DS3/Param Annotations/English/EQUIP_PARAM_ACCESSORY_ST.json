@@ -22,12 +22,12 @@
     {
       "Field": "behaviorId",
       "Name": "Behavior ID",
-      "Description": "Behavior ID (skill) used by the item. Unused in the retail game: every row is 0."
+      "Description": "Behavior ID (skill) used by the item. Appears unused by the game."
     },
     {
       "Field": "basicPrice",
       "Name": "Basic Price",
-      "Description": "Base price of the item. Unused in the retail game: every row is 0."
+      "Description": "Base price of the item. Appears unused by the game."
     },
     {
       "Field": "sellValue",

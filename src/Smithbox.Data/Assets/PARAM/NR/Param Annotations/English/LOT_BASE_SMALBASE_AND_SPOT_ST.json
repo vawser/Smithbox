@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 64 rows."
+      "Description": "Set: the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -27,7 +27,7 @@
     {
       "Field": "defineCategory",
       "Name": "Site Category",
-      "Description": "Which SmallBaseAndSpotDefine block the site comes from: 0 = rows 1xx (major sites: ruins, forts, castles, field bosses, night horde), 1 = rows 2xx (minor sites: churches, camps, townships, evergaols, raids), 2 = an event with no Define row (Modifier 1 names the event). The Define row is (Site Category + 1) x 100 + Site Index."
+      "Description": "Which SmallBaseAndSpotDefine block the site comes from. The Define row is (Site Category + 1) x 100 + Site Index: major sites (ruins, forts, castles, field bosses, night horde) are rows 1xx, minor sites (churches, camps, townships, evergaols, raids) rows 2xx. For an event, Modifier 1 names the event."
     },
     {
       "Field": "defineIndex",
@@ -47,22 +47,22 @@
     {
       "Field": "unknown_3a",
       "Name": "Unknown",
-      "Description": "Not read by the game (offline lottery input). Retail: 0, 1 or 2; mostly 2 on rows with Extra Sites above 0."
+      "Description": "Not read by the game (offline lottery input)."
     },
     {
       "Field": "unknown_3b",
       "Name": "Unknown",
-      "Description": "Not read by the game (offline lottery input). Retail 0 on every row."
+      "Description": "Not read by the game (offline lottery input)."
     },
     {
       "Field": "unknown_3c",
       "Name": "Unknown",
-      "Description": "Not read by the game (offline lottery input). Retail 1, 2 or 3, always equal to the next field."
+      "Description": "Not read by the game (offline lottery input)."
     },
     {
       "Field": "unknown_3d",
       "Name": "Unknown",
-      "Description": "Not read by the game (offline lottery input). Retail 1, 2 or 3, always equal to the previous field."
+      "Description": "Not read by the game (offline lottery input)."
     },
     {
       "Field": "modifier1",
@@ -72,7 +72,7 @@
     {
       "Field": "modifier2",
       "Name": "Modifier 2",
-      "Description": "A second modifier condition for the row, used by the offline lottery only (not read by the game). Retail: 0 on most rows; 15 on rows 20000-20020, 12002 or 12003 on the Shifting Earth series 201900-202004, also 424, 1102, 9000 and 9001."
+      "Description": "A second modifier condition for the row, used by the offline lottery only (not read by the game)."
     }
   ]
 }

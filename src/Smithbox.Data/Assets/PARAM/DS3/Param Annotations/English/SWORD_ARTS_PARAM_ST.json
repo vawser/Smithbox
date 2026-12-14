@@ -12,7 +12,7 @@
     {
       "Field": "artsSpeedType",
       "Name": "Arts Speed Type",
-      "Description": "Which cancellation timing do you see? 0: Normal (left hand attack) / 1: Early / 2: Slow"
+      "Description": "Which cancellation timing the art uses. Normal matches the left-hand attack timing."
     },
     {
       "Field": "refStatus",

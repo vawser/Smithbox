@@ -2,12 +2,12 @@
   "Param": "MENU_PARAM_COLOR_TABLE_ST",
   "Type": "MENU_PARAM_COLOR_TABLE_ST",
   "Name": "MENU_PARAM_COLOR_TABLE_ST",
-  "Description": "Colour palettes of the character-creation colour pickers (skin, hair, eyes, make-up, tattoo and so on). A picker's Table ID (CharMakeMenuTopParam) names its first row; that row and the following row IDs give up to 13 columns, each a column of 11 shades built from the row's HSV points. Missing columns show a default colour. Retail palettes start at 1001, 1101, 1201, 1301, 1401, 1421, 1441, 1461 and 1481.",
+  "Description": "Colour palettes of the character-creation colour pickers (skin, hair, eyes, make-up, tattoo and so on).\n\nA picker's Table ID (CharMakeMenuTopParam) names its first row; that row and the following row IDs give up to 13 columns, each a column of 11 shades built from the row's HSV points. Missing columns show a default colour.",
   "Fields": [
     {
       "Field": "lerpMode",
       "Name": "Gradient Mode",
-      "Description": "How the column's 11 shades (top to bottom) are made. 1: shade 1 is point 1, shade 6 point 2 and shade 11 point 3, with even blends between. 2: shades blend from point 1 toward point 2 in steps of 1/11 (point 3 unused). 0 or other: every shade is the default colour."
+      "Description": "How the column's 11 shades (top to bottom) are made. With Three Points, shade 1 is point 1, shade 6 point 2 and shade 11 point 3, with even blends between. With Two Points, shades blend from point 1 toward point 2 in steps of 1/11 (point 3 unused). With Default Colour, or any other value, every shade is the default colour."
     },
     {
       "Field": "pad1",

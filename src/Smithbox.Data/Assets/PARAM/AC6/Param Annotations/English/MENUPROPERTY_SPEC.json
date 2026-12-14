@@ -17,17 +17,17 @@
     {
       "Field": "RequiredPropertyID",
       "Name": "Requirement Property ID",
-      "Description": "When set, this value is a requirement checked against the current value of the given property (not met when this value is higher), instead of being compared between items. 0: normal comparison. Unused in retail."
+      "Description": "When set, this value is a requirement checked against the current value of the given property (not met when this value is higher), instead of being compared between items. 0: normal comparison."
     },
     {
       "Field": "CompareType",
       "Name": "Compare Type",
-      "Description": "How the value is judged when two items are compared. 0: not compared. 1: higher is better. 2: lower is better. Ignored when Requirement Property ID is set."
+      "Description": "How the value is judged when two items are compared. Ignored when Requirement Property ID is set."
     },
     {
       "Field": "FormatType",
       "Name": "Format Type",
-      "Description": "How the value is written. 0: by value type (1 decimal for decimals, whole number otherwise). 1: no decimals, + sign when 0 or above. 2: placeholder text when 0 or below. 3: (1 - value) x 1000 as a whole number. 4: placeholder text when below 0. 8, 13: whole number with digit grouping. 9: no decimals. 10/11/12: 1/2/3 decimals. 20/21/22: (1 - value) x 100 with 1/2/3 decimals. 30: part spec text picked by the value (none text when below 0). 80: screen resolution. 81: value x 100 + 500. Any other value: Menu Value Table Param rows starting at this ID turn values into texts."
+      "Description": "How the value is written in the menu.\n\nWith None, the format follows the value type (1 decimal for decimals, whole number otherwise). The ±number and hyphen options show a sign or placeholder text for zero or negative values. 30 picks the part spec text by the value (none text when below 0). 81 shows value x 100 + 500.\n\nAny value not listed makes the Menu Value Table Param rows starting at this ID turn values into texts."
     },
     {
       "Field": "AdhocCaption",
@@ -42,12 +42,12 @@
     {
       "Field": "EditType",
       "Name": "Edit Control",
-      "Description": "How the property is edited in option menus. 0: display only. 1: list of choices (from the Menu Value Table Param rows given by Format Type). 2: slider using the Slider fields. 3: button that opens its own screen or dialog."
+      "Description": "How the property is edited in option menus. With List selection, the choices come from the Menu Value Table Param rows given by Format Type. With Slider, the Slider fields apply."
     },
     {
       "Field": "EditParamBool",
       "Name": "Slider: Wrap Around",
-      "Description": "If ON, the slider likely wraps from one end to the other (retail: Tilt -180 to 180 and Hue 0 to 360)."
+      "Description": "When on, the slider likely wraps from one end to the other (for example Tilt -180 to 180 and Hue 0 to 360)."
     },
     {
       "Field": "IndexRefParamID",
@@ -57,7 +57,7 @@
     {
       "Field": "ExtractedParamOperaion",
       "Name": "Overall Operation Type",
-      "Description": "How the X and Y values are combined. 0: X only. 1: X x Y. 2: X / Y (no value when Y is 0). 3: X + Y. 4: X - Y. If Y gives no value, the property has no value."
+      "Description": "How the X and Y values are combined. With None, only X is used. With X / Y, there is no value when Y is 0. If Y gives no value, the property has no value."
     },
     {
       "Field": "reserved1",
@@ -82,17 +82,17 @@
     {
       "Field": "extract0_Target",
       "Name": "X: Target Type",
-      "Description": "Param the X value is read from. 0: none. 1: weapon. 2: frame part. 3: booster (for legs with a built-in booster, the legs' booster). 4: FCS. 5: generator. 6: weapon Behavior Param. 7: weapon Atk Param. 8: weapon Bullet Param. 100: its hit bullet. 101: the hit bullet's Atk Param. 110: the hit bullet's own hit bullet. 111: that bullet's Atk Param."
+      "Description": "Param the X value is read from. With Booster, legs with a built-in booster use the legs' booster. The Hit Bullet options follow the weapon's hit bullet, then that bullet's own hit bullet, ending on the bullet or its Atk Param as the label says."
     },
     {
       "Field": "extract0_MemberType",
       "Name": "X: Primitive Type",
-      "Description": "Data type of the field read for X. 1: s8. 2: u8. 3: s16. 4: u16. 5: s32. 6: u32. 7: f32. 0: no value. Normally filled in automatically with the Parameter Offset."
+      "Description": "Data type of the field read for X. Normally filled in automatically with X: Parameter Offset."
     },
     {
       "Field": "extract0_Operation",
       "Name": "X: Operation Type",
-      "Description": "Adjustment applied to the X value. 0: none. 1: value x Constant 0 + Constant 1. 2: Constant 0 / value + Constant 1."
+      "Description": "Adjustment applied to the X value, using X: Constant 0 and X: Constant 1."
     },
     {
       "Field": "extract0_MemberTailOffset",
@@ -122,12 +122,12 @@
     {
       "Field": "extract1_MemberType",
       "Name": "Y: Primitive Type",
-      "Description": "Data type of the field read for Y. 1: s8. 2: u8. 3: s16. 4: u16. 5: s32. 6: u32. 7: f32. 0: no value. Normally filled in automatically with the Parameter Offset."
+      "Description": "Data type of the field read for Y. Normally filled in automatically with Y: Parameter Offset."
     },
     {
       "Field": "extract1_Operation",
       "Name": "Y: Operation Type",
-      "Description": "Adjustment applied to the Y value. 0: none. 1: value x Constant 0 + Constant 1. 2: Constant 0 / value + Constant 1."
+      "Description": "Adjustment applied to the Y value, using Y: Constant 0 and Y: Constant 1."
     },
     {
       "Field": "extract1_MemberTailOffset",

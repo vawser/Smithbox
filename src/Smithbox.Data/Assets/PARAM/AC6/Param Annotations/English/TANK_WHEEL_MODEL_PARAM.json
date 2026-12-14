@@ -22,7 +22,7 @@
     {
       "Field": "BoneAxis",
       "Name": "Bone Axis For Vertical Movement",
-      "Description": "Axis along which the wheel model joint moves up and down. 0: X. 1: Y. 2: Z."
+      "Description": "Axis along which the wheel model joint moves up and down."
     },
     {
       "Field": "pad1",

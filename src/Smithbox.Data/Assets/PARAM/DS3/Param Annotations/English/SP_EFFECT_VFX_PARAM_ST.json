@@ -67,7 +67,7 @@
     {
       "Field": "effectType",
       "Name": "Effect Type",
-      "Description": "What the VFX applies to. 0: the character (SFX, sounds, decals). 1: right-hand weapon enchant. 2: left-hand weapon enchant."
+      "Description": "What the VFX applies to. Body covers the character's SFX, sounds and decals; the weapon options are weapon enchants."
     },
     {
       "Field": "soulParamIdForWepEnchant",
@@ -127,7 +127,7 @@
     {
       "Field": "isInvisibleWeapon",
       "Name": "Is Invisible Weapon",
-      "Description": "Invisible Weapon for Weapon Enchantment (0: Weapon Show, 1: Weapon Hide)"
+      "Description": "Weapon enchants only: when on, the weapon model is hidden."
     },
     {
       "Field": "isSilence",
@@ -277,7 +277,7 @@
     {
       "Field": "SfxIdOffsetType",
       "Name": "SFX ID Source",
-      "Description": "Where the effect's SFX IDs come from. 0: the IDs in this row. 2: the start, loop and end SFX of the character's current disguise (MapMimicryEstablishmentParam). 1: taken from another character component (not identified)."
+      "Description": "Where the effect's SFX IDs come from. No Change uses this row's IDs. Disguise SFX uses the start, loop and end SFX of the character's current disguise (MapMimicryEstablishmentParam). Value 1 takes them from another character component (not identified)."
     },
     {
       "Field": "phantomParamOverwriteType",
@@ -322,7 +322,7 @@
     {
       "Field": "emberEffectGlow",
       "Name": "Ember Effect Glow",
-      "Description": "Glow strength this effect gives the character's model, faded in over Emissive Fade Time. Only values above 0 apply. Retail: 1 on a few effects."
+      "Description": "Glow strength this effect gives the character's model, faded in over Emissive Fade Time. Only values above 0 apply."
     },
     {
       "Field": "pad1",

@@ -67,12 +67,12 @@
     {
       "Field": "spQualifiedType",
       "Name": "Qualified ID Type [1]",
-      "Description": "Type of special condition 1. 0: none, the action is always allowed. 1: the player owns the goods item (other characters fail). 2: the SpEffect is active on the character. The action is allowed if condition 1 or condition 2 passes."
+      "Description": "Type of special condition 1. With None, the action is always allowed. With Goods, the player must own the goods item (other characters fail). With SpEffect, the SpEffect must be active on the character. The action is allowed if condition 1 or condition 2 passes."
     },
     {
       "Field": "spQualifiedType2",
       "Name": "Qualified ID Type [2]",
-      "Description": "Type of special condition 2, checked when condition 1 fails. 0: none, condition 1 decides. 1: the player owns the goods item. 2: the SpEffect is active on the character."
+      "Description": "Type of special condition 2, checked when condition 1 fails. With None, condition 1 decides. Goods and SpEffect work as for Qualified ID Type [1]."
     },
     {
       "Field": "validObjAngle",

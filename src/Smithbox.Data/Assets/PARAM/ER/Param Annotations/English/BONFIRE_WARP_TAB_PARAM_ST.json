@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Marks rows left out of the Network Test build. Appears unused by the game (retail sets it on most rows, which work normally)."
+      "Description": "Marks rows left out of the Network Test build. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -27,12 +27,12 @@
     {
       "Field": "sortId",
       "Name": "Sort ID",
-      "Description": "Order of the tabs, ascending from the left. Retail: -1 on Roundtable Hold, so it comes first."
+      "Description": "Order of the tabs, ascending from the left."
     },
     {
       "Field": "iconId",
       "Name": "Icon ID",
-      "Description": "Icon of the tab. Retail: a distinct icon per tab (1-69)."
+      "Description": "Icon of the tab."
     },
     {
       "Field": "pad",

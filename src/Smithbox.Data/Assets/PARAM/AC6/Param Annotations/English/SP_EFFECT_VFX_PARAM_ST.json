@@ -12,7 +12,7 @@
     {
       "Field": "disableParam_Product",
       "Name": "Disable Param: Release Version",
-      "Description": "Exclude this row from the retail build."
+      "Description": "When on, this row is excluded from the final game build."
     },
     {
       "Field": "disableParamReserve1",
@@ -87,7 +87,7 @@
     {
       "Field": "effectType",
       "Name": "Effect Type",
-      "Description": "What the VFX applies to. 0: normal (the character), 1: right-hand weapon enchant, 2: left-hand weapon enchant."
+      "Description": "What the VFX applies to."
     },
     {
       "Field": "soulParamIdForWepEnchant",
@@ -147,7 +147,7 @@
     {
       "Field": "isInvisibleWeapon",
       "Name": "Is Invisible Weapon",
-      "Description": "Weapon enchants: if ON, the weapon model is hidden. 0: weapon shown. 1: weapon hidden."
+      "Description": "Weapon enchants only: when on, the weapon model is hidden."
     },
     {
       "Field": "isSilence",
@@ -297,7 +297,7 @@
     {
       "Field": "SfxIdOffsetType",
       "Name": "SFX ID Offset Type",
-      "Description": "How the SFX IDs of this row are offset. 0: none, 1: map offset, 2: per-map variation."
+      "Description": "How the SFX IDs of this row are offset. Value 1 (not in the dropdown) is a map offset."
     },
     {
       "Field": "phantomParamOverwriteType",

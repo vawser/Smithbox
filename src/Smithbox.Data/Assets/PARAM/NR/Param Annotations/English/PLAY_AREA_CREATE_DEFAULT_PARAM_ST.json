@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game. Retail: set on every row."
+      "Description": "Standard row header flag: set rows are left out of the network test build. Appears unused by the game."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,12 +22,12 @@
     {
       "Field": "posY",
       "Name": "Position Y",
-      "Description": "Height of the default position in metres, used with Position X and Z. Retail: 367.7 (370 on row 12001)."
+      "Description": "Height of the default position in metres, used with Position X and Z."
     },
     {
       "Field": "areaNo",
       "Name": "Map ID: AA",
-      "Description": "Map area of the default position. Not used by the position conversion; retail 60 on every row."
+      "Description": "Map area of the default position. Not used by the position conversion."
     },
     {
       "Field": "gridXNo",

@@ -7,7 +7,7 @@
     {
       "Field": "disableParam_NT",
       "Name": "Disable Param - Network Test",
-      "Description": "Set: the row is left out of the network test build. Retail: set on 158 of 362 rows."
+      "Description": "When on, the row is left out of the network test build."
     },
     {
       "Field": "disableParamReserve1",
@@ -22,22 +22,22 @@
     {
       "Field": "unknown_1a",
       "Name": "Unknown Value",
-      "Description": "Appears unused by the game. Retail: 10 on most rows, 5 on encampments and ruins, 7 on Night Horde, 1 on castles and Great Hollow buildings, 0 on some boss maps."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "unknown_1b",
       "Name": "Map-Setup Draw Candidate",
-      "Description": "Set: a placed site of this map joins a random draw made when the expedition's map is set up, together with the pattern's modifier-set 190 entry (retail modifiers 701-708). What the drawn site is used for is not established. Retail: set on the Night Horde maps and Sorcerer's Rise B."
+      "Description": "When on, a placed site of this map joins a random draw made when the expedition's map is set up, together with the pattern's modifier-set 190 entry. What the drawn site is used for is not established."
     },
     {
       "Field": "invasionNpcNum",
       "Name": "Invader Count",
-      "Description": "Number of invaders (SmallbaseInvationNpcParam) placed at this site when it is chosen for invaders. Values above 2 count as 2. Retail: 2 on encampments, ruins and some Great Hollow buildings, 1 on 10 rows, 0 elsewhere."
+      "Description": "Number of invaders (SmallbaseInvationNpcParam) placed at this site when it is chosen for invaders. Values above 2 count as 2."
     },
     {
       "Field": "variationValue_1",
       "Name": "Variation Value: 1",
-      "Description": "Weight of variation 1 (Variation ID 0) when the offline pattern lottery places this map. 0: the variation is never used. Retail 10 on every available variation. Not read by the game."
+      "Description": "Weight of variation 1 (Variation ID 0) when the offline pattern lottery places this map. 0: the variation is never used. Not read by the game."
     },
     {
       "Field": "variationValue_2",
@@ -92,7 +92,7 @@
     {
       "Field": "modifier2",
       "Name": "Excluded Modifier",
-      "Description": "Offline lottery input: the map is not placed in a pattern whose night 1 or night 2 boss has this modifier. Retail: night boss modifiers (400-449) on boss maps. 0: none. Not read by the game."
+      "Description": "Offline lottery input: the map is not placed in a pattern whose night 1 or night 2 boss has this modifier. 0: none. Not read by the game."
     },
     {
       "Field": "modifier3",
@@ -102,7 +102,7 @@
     {
       "Field": "variationIconId_1",
       "Name": "Variation Icon ID: 1",
-      "Description": "World map icon shown on the site's pin when variation 1 (Variation ID 0) is placed. 0: none. Retail 42600-42610."
+      "Description": "World map icon shown on the site's pin when variation 1 (Variation ID 0) is placed. 0: none."
     },
     {
       "Field": "variationIconId_2",

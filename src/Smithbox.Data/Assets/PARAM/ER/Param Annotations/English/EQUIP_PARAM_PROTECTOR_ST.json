@@ -27,7 +27,7 @@
     {
       "Field": "wanderingEquipId",
       "Name": "Wandering Equip ID",
-      "Description": "Armor shown on wandering ghosts in place of this one. Retail: always 0."
+      "Description": "Armor shown on wandering ghosts in place of this one."
     },
     {
       "Field": "resistSleep",
@@ -42,7 +42,7 @@
     {
       "Field": "saDurability",
       "Name": "Poise Durability",
-      "Description": "Super armor durability. Summed over the worn pieces, weighted per slot. Retail: 100 on body armor, 0 elsewhere."
+      "Description": "Super armor durability. Summed over the worn pieces, weighted per slot."
     },
     {
       "Field": "toughnessCorrectRate",
@@ -92,12 +92,12 @@
     {
       "Field": "partsDamageRate",
       "Name": "Weak Parts Damage %",
-      "Description": "Damage multiplier for hits on the body part this armor covers. Retail: 1.5 on head armor, 1.1 on arm armor."
+      "Description": "Damage multiplier for hits on the body part this armor covers."
     },
     {
       "Field": "corectSARecover",
       "Name": "Poise Recovery Correction",
-      "Description": "Super armor recovery time modifier: each worn piece multiplies recovery time by (1 + value). Retail: -0.4 on body armor."
+      "Description": "Super armor recovery time modifier: each worn piece multiplies recovery time by (1 + value)."
     },
     {
       "Field": "originEquipPro",
@@ -242,7 +242,7 @@
     {
       "Field": "knockBack",
       "Name": "Knockback",
-      "Description": "Knockback reduction, in percent. Summed over the worn pieces. Retail: always 0."
+      "Description": "Knockback reduction, in percent. Summed over the worn pieces."
     },
     {
       "Field": "knockbackBounceRate",
@@ -252,12 +252,12 @@
     {
       "Field": "durability",
       "Name": "Durability",
-      "Description": "Starting durability. Retail: 0, armor has no durability."
+      "Description": "Starting durability. Armor has no durability, so this stays 0."
     },
     {
       "Field": "durabilityMax",
       "Name": "Max Durability",
-      "Description": "Maximum durability. Retail: 0, armor has no durability."
+      "Description": "Maximum durability. Armor has no durability, so this stays 0."
     },
     {
       "Field": "pad03",
@@ -267,7 +267,7 @@
     {
       "Field": "defFlickPower",
       "Name": "Weapon Repel Power",
-      "Description": "Repel power against attacks while guarding. Retail: always 0."
+      "Description": "Repel power against attacks while guarding."
     },
     {
       "Field": "defensePhysics",
@@ -342,12 +342,12 @@
     {
       "Field": "knockbackParamId",
       "Name": "Knockback Param ID",
-      "Description": "KnockBackParam row used for the player's knockback reactions. Only the body armor counts. Retail: 1 on every armor."
+      "Description": "KnockBackParam row used for the player's knockback reactions. Only the body armor counts."
     },
     {
       "Field": "flickDamageCutRate",
       "Name": "Weapon Repel Damage %",
-      "Description": "Damage reduction when repelling, in percent. Summed over the worn pieces. Retail: always 0."
+      "Description": "Damage reduction when repelling, in percent. Summed over the worn pieces."
     },
     {
       "Field": "equipModelCategory",
@@ -377,7 +377,7 @@
     {
       "Field": "partsDmgType",
       "Name": "Parts Damage Type",
-      "Description": "Attack type that counts as a part hit for Weak Parts Damage %. 0: only hits the game already treats as part hits. Retail: always 0."
+      "Description": "Attack type that counts as a part hit for Weak Parts Damage %."
     },
     {
       "Field": "pad04",
@@ -422,7 +422,7 @@
     {
       "Field": "isDisableGet",
       "Name": "Disable Availability",
-      "Description": "Is it unavailable in the retail version?"
+      "Description": "When on, the armor is unavailable in the release version of the game."
     },
     {
       "Field": "defenseMaterialVariationValue_Weak",
@@ -562,12 +562,12 @@
     {
       "Field": "toughnessDamageCutRate",
       "Name": "Toughness Absorption",
-      "Description": "Multiplier on poise damage taken. Worn pieces multiply together. Retail: always 1."
+      "Description": "Multiplier on poise damage taken. Worn pieces multiply together."
     },
     {
       "Field": "toughnessRecoverCorrection",
       "Name": "Toughness Recovery Correction",
-      "Description": "Poise recovery time modifier. Worn pieces combine multiplicatively. Retail: always 0."
+      "Description": "Poise recovery time modifier. Worn pieces combine multiplicatively."
     },
     {
       "Field": "darkDamageCutRate",
@@ -762,7 +762,7 @@
     {
       "Field": "saleValue",
       "Name": "Shop Price",
-      "Description": "Shop price. Retail: always 0."
+      "Description": "Shop price."
     },
     {
       "Field": "resistFreeze",

@@ -47,7 +47,7 @@
     {
       "Field": "BoneAxis",
       "Name": "Bone Axis",
-      "Description": "Axis the joint tilts around. 0: X. 1: Y. 2: Z."
+      "Description": "Axis the joint tilts around."
     },
     {
       "Field": "pad7",

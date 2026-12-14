@@ -12,7 +12,7 @@
     {
       "Field": "disableParam_Product",
       "Name": "Disable Param: Release Version",
-      "Description": "Exclude this row from the retail build."
+      "Description": "When on, the row is excluded from the release version of the game."
     },
     {
       "Field": "disableParamReserve1",

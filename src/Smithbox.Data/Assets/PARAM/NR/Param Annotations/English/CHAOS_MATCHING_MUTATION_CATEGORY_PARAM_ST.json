@@ -7,37 +7,37 @@
     {
       "Field": "depth1Count",
       "Name": "Depth 1 Count",
-      "Description": "Retail: the number of mutations of this category at depth 1 (26 for Standard Enemy A, 40 for B; 0 for Field and Evergaol bosses). No reader was located."
+      "Description": "Number of mutations of this category at depth 1. Its effect is not known."
     },
     {
       "Field": "depth2Count",
       "Name": "Depth 2 Count",
-      "Description": "Retail: the number of mutations of this category at depth 2. No reader was located."
+      "Description": "Number of mutations of this category at depth 2. Its effect is not known."
     },
     {
       "Field": "depth3Count",
       "Name": "Depth 3 Count",
-      "Description": "Retail: the number of mutations of this category at depth 3. No reader was located."
+      "Description": "Number of mutations of this category at depth 3. Its effect is not known."
     },
     {
       "Field": "depth4Count",
       "Name": "Depth 4 Count",
-      "Description": "Retail: the number of mutations of this category at depth 4 (higher than depths 1–3 for Base Bosses). No reader was located."
+      "Description": "Number of mutations of this category at depth 4. Its effect is not known."
     },
     {
       "Field": "depth5Count",
       "Name": "Depth 5 Count",
-      "Description": "Retail: the number of mutations of this category at depth 5. No reader was located."
+      "Description": "Number of mutations of this category at depth 5. Its effect is not known."
     },
     {
       "Field": "unk_02c",
       "Name": "",
-      "Description": "Appears unused by the game. Retail: 0 on every row."
+      "Description": "Appears unused by the game."
     },
     {
       "Field": "categoryId",
       "Name": "Category ID",
-      "Description": "Mutation category of this row (MUTATION_CATEGORY), matching the Category ID of ChaosMatchingMutationEnemyTableParam rows. Retail: one category per row, repeated per Shifting Earth modifier. No reader was located."
+      "Description": "Mutation category of this row, matching the Category ID of ChaosMatchingMutationEnemyTableParam rows. Its effect is not known."
     },
     {
       "Field": "modifierMapId",
@@ -47,7 +47,7 @@
     {
       "Field": "requiredModifier2",
       "Name": "Required Modifier 2",
-      "Description": "Map-pattern modifier that must also be active for this category to be used, together with Required Modifier. 0: no condition. Retail: 0 on every row."
+      "Description": "Map-pattern modifier that must also be active for this category to be used, together with Required Modifier. 0: no condition."
     }
   ]
 }

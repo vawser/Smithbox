@@ -2,7 +2,7 @@
   "Param": "ASSET_MODEL_SFX_PARAM_ST",
   "Type": "ASSET_MODEL_SFX_PARAM_ST",
   "Name": "ASSET_MODEL_SFX_PARAM_ST",
-  "Description": "Particle effects attached to a placed asset's model. Up to 8 effects per row, each spawned at every dummy poly with the matching dummy poly ID. Row ID = asset model number x 1000 + state x 100 + relative ID (0-99); e.g. AEG101_050 uses rows 101050000-101050099. State is 0 or 1 (all retail rows use 0). When an asset has several candidate relative IDs, one is picked at random.",
+  "Description": "Particle effects attached to a placed asset's model. Up to 8 effects per row, each spawned at every dummy poly with the matching dummy poly ID.\n\nRow ID = asset model number x 1000 + state x 100 + relative ID (0-99); e.g. AEG101_050 uses rows 101050000-101050099. State is 0 or 1. When an asset has several candidate relative IDs, one is picked at random.",
   "Fields": [
     {
       "Field": "sfxId_0",
