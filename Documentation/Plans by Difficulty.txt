@@ -9,8 +9,6 @@
 #----------------------------------------------------
 # Easy (small change, the supporting code is already there)
 #----------------------------------------------------
-- [Lua] Facing on target entity is inverse
-    - Likely a sign flip in LuaTargetGizmo / the facing check in LuaSituation
 - [Lua] Add reference outline: quick links to used SpEffects/animations
     - LuaOutline lists functions; LuaDefinitionIndex and the parser exist
 - [Animation] Add option to add collapsible categories for each aXXX group in the Clips list

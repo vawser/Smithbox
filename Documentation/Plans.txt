@@ -106,7 +106,6 @@
 - Add option for Lua compile on save
 - Improve accuracy of Battle Sim: currently a bit janky
 - Add reference outline: quick links to used SpEffects/animations
-- Facing on target entity is inverse
 
 #----------------------------------------------------
 # Rendering
