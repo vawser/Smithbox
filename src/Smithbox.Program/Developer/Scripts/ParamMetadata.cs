@@ -311,7 +311,8 @@ public static class ParamMetadata
 
             var output = SerializeToXmlWithoutAltNameAndWiki(meta);
 
-            File.WriteAllText(outputPath, output, Encoding.Unicode);
+            // UTF-8 (with BOM): UTF-16 files are treated as binary by git, so they show no diff
+            File.WriteAllText(outputPath, output, new UTF8Encoding(true));
         }
     }
 
@@ -522,11 +523,17 @@ public static class ParamMetadata
         }
 
         // Pretty-print
-        using var sw = new StringWriter();
+        // UTF-8 writer so the declaration says utf-8 (a plain StringWriter declares utf-16)
+        using var sw = new Utf8StringWriter();
         using var xw = XmlWriter.Create(sw, new XmlWriterSettings { Indent = true });
         doc.WriteTo(xw);
         xw.Flush();
         return sw.ToString();
+    }
+
+    private sealed class Utf8StringWriter : StringWriter
+    {
+        public override Encoding Encoding => Encoding.UTF8;
     }
 
     private static string SanitizeFieldName(string internalName)

@@ -28,7 +28,6 @@ Retain window focus for multi-dock spaces (i.e. Properties + Tools, switching ed
 #----------------------------------------------------
 # Param Editor TODO
 #----------------------------------------------------
-- DS3: param RE for param def/meta sweep
 - DB_NT: param RE via the main file
 
 #----------------------------------------------------
