@@ -1602,12 +1602,12 @@
     {
       "Field": "changeEnRate",
       "Name": "Change Energy %",
-      "Description": "Percentage of max EN lost on each trigger. Negative values restore EN."
+      "Description": "Percentage of max EN lost each time the effect triggers. Negative values restore EN.\n\nWith a Trigger Interval of 0 the effect triggers every frame, so even small values drain EN quickly for the whole Duration. Set Duration to 0 for a single change, or set a Trigger Interval for a repeating one. Scaled by any active Energy Consumption %."
     },
     {
       "Field": "changeEnPoint",
       "Name": "Change Energy",
-      "Description": "EN lost on each trigger. Negative values restore EN."
+      "Description": "EN points lost each time the effect triggers. Negative values restore EN.\n\nWith a Trigger Interval of 0 the effect triggers every frame, so a value of 1 drains 1 EN every frame for the whole Duration. Set Duration to 0 for a single change, or set a Trigger Interval for a repeating one. Scaled by any active Energy Consumption %."
     },
     {
       "Field": "energyLastRecoverRate",
