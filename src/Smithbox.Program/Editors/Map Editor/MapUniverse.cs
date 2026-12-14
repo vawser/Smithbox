@@ -797,9 +797,11 @@ public class MapUniverse : IUniverse
 
     private static void CollectGarbage()
     {
-        GC.Collect();
-        GC.WaitForPendingFinalizers();
-        GC.Collect();
+        // Non-blocking: a blocking collection of the heap a loaded map leaves (gigabytes in ER), plus waiting for the
+        // finalizers, stalled the UI on every unload. Unload disposes the map's entities and their GPU handles
+        // itself; the finalizers only catch handles that leaked, and run on the finalizer thread when they're found.
+        // ResourceManager.ReleaseMemoryAfterLoad gives the freed memory back to the OS once loading is idle.
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, blocking: false);
     }
 
     public void LoadLights(MapContainer map)

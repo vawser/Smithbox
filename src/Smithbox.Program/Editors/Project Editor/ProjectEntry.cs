@@ -175,6 +175,13 @@ public class ProjectEntry
         Initialized = false;
         IsInitializing = true;
 
+        // Everything above stays on the caller's thread: Dispose releases the previous editors' viewports, GPU meshes,
+        // audio device and preview cache, which belong to the main thread. The rest (constructing the parts, mounting
+        // the game archives) is file work, and ran on the UI thread until the first real await, freezing the program
+        // while the archive headers were read. Nothing draws or updates this project until Initialized is set, and
+        // the work that has to happen on the main thread afterwards already goes through RunOnMainThread.
+        await Task.Yield();
+
         // Project load log (LoadTrace): kept on disk, so a load that closes the program still shows where it stopped
         var traceName = $"Project \"{Descriptor.ProjectName}\" ({Descriptor.ProjectType}, {initType}{(silent ? ", silent" : "")})";
         LoadTrace.Write($"{traceName}: init start");

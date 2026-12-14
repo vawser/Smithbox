@@ -527,33 +527,70 @@ public class TexContainerList
         if (TargetDict == null)
             return;
 
+        // The container is read on a pool thread; it used to be waited for here, which froze the program while a
+        // large texbnd or packed tpfbhd was read. Its selection is made once the read finishes.
+        if (_loadTask != null)
+        {
+            if (!_loadTask.IsCompleted)
+                return;
+
+            FinishLoad();
+        }
+
         if (LoadTextureBinder)
         {
             // A texture container leaves the GFx mode
             View.Movie.Close();
             View.Selection.ResetSelection();
 
-            if (TargetTextureBinderEntry.Extension == "tpfbhd")
-            {
-                Task<bool> loadTask = Project.Handler.TextureData.PrimaryBank.LoadPackedTextureBinder(TargetTextureBinderEntry);
-                Task.WaitAll(loadTask);
-            }
-            else
-            {
-                Task<bool> loadTask = Project.Handler.TextureData.PrimaryBank.LoadTextureBinder(TargetTextureBinderEntry);
-                Task.WaitAll(loadTask);
-            }
-
-            var targetBinder = TargetDict.FirstOrDefault(e => e.Key.Path == TargetTextureBinderEntry.Path);
-
-            if (targetBinder.Key != null)
-            {
-                View.Selection.SelectTextureFile(targetBinder.Key, targetBinder.Value);
-            }
+            // One load at a time: the bank's loads write its entry dictionaries, which aren't safe to write from two
+            // threads. A request made meanwhile (another click, or arrow keys held down) waits here, and only the
+            // latest one is loaded.
+            _loadingEntry = TargetTextureBinderEntry;
+            _loadingDict = TargetDict;
+            _loadTask = TargetTextureBinderEntry.Extension == "tpfbhd"
+                ? Project.Handler.TextureData.PrimaryBank.LoadPackedTextureBinder(TargetTextureBinderEntry)
+                : Project.Handler.TextureData.PrimaryBank.LoadTextureBinder(TargetTextureBinderEntry);
 
             LoadTextureBinder = false;
-            View.Selection.AutoSelectTpf = true;
         }
+    }
+
+    private Task<bool> _loadTask;
+    private FileDictionaryEntry _loadingEntry;
+    private Dictionary<FileDictionaryEntry, BinderContents> _loadingDict;
+
+    /// <summary>
+    /// Selects the container a finished load read, unless another has been asked for since (that one is loaded next).
+    /// </summary>
+    private void FinishLoad()
+    {
+        var task = _loadTask;
+        var entry = _loadingEntry;
+        var dict = _loadingDict;
+
+        _loadTask = null;
+        _loadingEntry = null;
+        _loadingDict = null;
+
+        // The loads log their own read errors and return false; a fault here would be a bug in them
+        if (task.IsFaulted)
+        {
+            Smithbox.LogError(this, task.Exception?.GetBaseException().Message ?? "", task.Exception);
+            return;
+        }
+
+        if (LoadTextureBinder || entry != TargetTextureBinderEntry)
+            return;
+
+        var targetBinder = dict.FirstOrDefault(e => e.Key.Path == entry.Path);
+
+        if (targetBinder.Key != null)
+        {
+            View.Selection.SelectTextureFile(targetBinder.Key, targetBinder.Value);
+        }
+
+        View.Selection.AutoSelectTpf = true;
     }
 
     public void DisplayFileCategories_DES()

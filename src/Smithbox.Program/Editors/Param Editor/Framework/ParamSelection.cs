@@ -147,7 +147,7 @@ public class ParamSelection
 
     public bool RowSelectionExists()
     {
-        return _activeParam != null && _paramStates[_activeParam].selectionRows.Count > 0;
+        return _activeParam != null && _paramStates[_activeParam].GetRows().Count > 0;
     }
 
     public Param.Row GetActiveRow()
@@ -197,12 +197,12 @@ public class ParamSelection
             }
 
             s.activeRow = row;
-            s.selectionRows.Clear();
+            s.ClearRows();
 
             // A null row means "no active row": never put null into the selection, or every
             // selection-based operation (copy, duplicate, delete) would act on it
             if (row != null)
-                s.selectionRows.Add(row);
+                s.AddRow(row);
 
             if (s.activeRow != null)
                 Editor.Project.Handler.ParamData.PrimaryBank.RefreshParamRowDiffs(Editor, s.activeRow, _activeParam);
@@ -260,13 +260,9 @@ public class ParamSelection
         {
             ParamSelectionState s = _paramStates[_activeParam];
 
-            if (s.selectionRows.Contains(row))
+            if (!s.RemoveRow(row))
             {
-                s.selectionRows.Remove(row);
-            }
-            else
-            {
-                s.selectionRows.Add(row);
+                s.AddRow(row);
             }
 
             s.selectionCacheDirty = true;
@@ -280,7 +276,7 @@ public class ParamSelection
         {
             ParamSelectionState s = _paramStates[_activeParam];
 
-            s.selectionRows.Clear();
+            s.ClearRows();
             s.selectionCacheDirty = true;
         }
     }
@@ -291,9 +287,8 @@ public class ParamSelection
         {
             ParamSelectionState s = _paramStates[_activeParam];
 
-            if (!s.selectionRows.Contains(row))
+            if (s.AddRow(row))
             {
-                s.selectionRows.Add(row);
                 s.selectionCacheDirty = true;
             }
         }
@@ -304,7 +299,7 @@ public class ParamSelection
     {
         if (_activeParam != null)
         {
-            _paramStates[_activeParam].selectionRows.Remove(row);
+            _paramStates[_activeParam].RemoveRow(row);
             _paramStates[_activeParam].selectionCacheDirty = true;
         }
     }
@@ -313,7 +308,7 @@ public class ParamSelection
     {
         foreach (ParamSelectionState state in _paramStates.Values)
         {
-            state.selectionRows.Remove(row);
+            state.RemoveRow(row);
 
             if (state.activeRow == row)
             {
@@ -336,19 +331,8 @@ public class ParamSelection
 
         foreach (ParamSelectionState state in _paramStates.Values)
         {
-            var index = state.selectionRows.IndexOf(oldRow);
-
-            if (index >= 0)
+            if (state.ReplaceRow(oldRow, newRow))
             {
-                if (state.selectionRows.Contains(newRow))
-                {
-                    state.selectionRows.RemoveAt(index);
-                }
-                else
-                {
-                    state.selectionRows[index] = newRow;
-                }
-
                 state.selectionCacheDirty = true;
             }
 
@@ -371,7 +355,7 @@ public class ParamSelection
             return null;
         }
 
-        return _paramStates[_activeParam].selectionRows;
+        return _paramStates[_activeParam].GetRows();
     }
 
     public bool[] GetSelectionCache(List<Param.Row> rows, string cacheVer)
@@ -391,7 +375,9 @@ public class ParamSelection
         return CacheBank.GetCached(Editor, s, "selectionCache" + cacheVer, () =>
         {
             s.selectionCacheDirty = false;
-            return rows.Select(x => GetSelectedRows().Contains(x)).ToArray();
+            // A set lookup per row: List.Contains here made a large selection cost rows x selected
+            HashSet<Param.Row> selected = s.GetRowSet();
+            return rows.Select(x => selected.Contains(x)).ToArray();
         });
     }
 
@@ -400,10 +386,10 @@ public class ParamSelection
         if (_activeParam != null)
         {
             ParamSelectionState s = _paramStates[_activeParam];
-            s.selectionRows.Clear();
+            s.ClearRows();
             if (s.activeRow != null)
             {
-                s.selectionRows.Add(s.activeRow);
+                s.AddRow(s.activeRow);
             }
 
             s.selectionCacheDirty = true;
@@ -427,7 +413,17 @@ public class ParamSelection
         {
             ParamSelectionState s = _paramStates[_activeParam];
             Param p = Editor.Project.Handler.ParamData.PrimaryBank.Params[_activeParam];
-            s.selectionRows.Sort((a, b) => { return p.IndexOfRow(a) - p.IndexOfRow(b); });
+            // Index the param once: IndexOfRow is a linear search, so calling it from the comparer made sorting a large
+            // selection quadratic in the param size. A row that isn't in the param still throws, as IndexOfRow did.
+            var indices = new Dictionary<Param.Row, int>(p.Rows.Count);
+            for (var i = 0; i < p.Rows.Count; i++)
+            {
+                indices[p.Rows[i]] = i;
+            }
+
+            int IndexOf(Param.Row r) => r != null && indices.TryGetValue(r, out var i) ? i : p.IndexOfRow(r);
+
+            s.GetRows().Sort((a, b) => IndexOf(a) - IndexOf(b));
         }
     }
 }
@@ -441,5 +437,88 @@ internal class ParamSelectionState
     internal string currentRowSearchString = "";
     internal bool selectionCacheDirty = true;
 
-    internal List<Param.Row> selectionRows = new();
+    // The selection in order, with a set of the same rows beside it for lookups: List.Contains made Ctrl+A,
+    // Shift ranges and the selection cache quadratic on large params. Change the selection only through the methods
+    // below, so the two stay the same.
+    private readonly List<Param.Row> selectionRows = new();
+    private readonly HashSet<Param.Row> selectionSet = new();
+
+    /// <summary>
+    /// The selected rows, in selection order. Callers read it; GetRowSet rebuilds the set if one changed it anyway.
+    /// </summary>
+    internal List<Param.Row> GetRows() => selectionRows;
+
+    internal HashSet<Param.Row> GetRowSet()
+    {
+        SyncSet();
+        return selectionSet;
+    }
+
+    internal bool AddRow(Param.Row row)
+    {
+        SyncSet();
+        if (!selectionSet.Add(row))
+            return false;
+
+        selectionRows.Add(row);
+        return true;
+    }
+
+    internal bool RemoveRow(Param.Row row)
+    {
+        SyncSet();
+        if (!selectionSet.Remove(row))
+            return false;
+
+        selectionRows.Remove(row);
+        return true;
+    }
+
+    internal void ClearRows()
+    {
+        selectionRows.Clear();
+        selectionSet.Clear();
+    }
+
+    /// <summary>
+    /// Puts <paramref name="newRow"/> where <paramref name="oldRow"/> was, or just drops oldRow if newRow is already
+    /// selected. False if oldRow wasn't selected.
+    /// </summary>
+    internal bool ReplaceRow(Param.Row oldRow, Param.Row newRow)
+    {
+        SyncSet();
+        var index = selectionRows.IndexOf(oldRow);
+        if (index < 0)
+            return false;
+
+        selectionSet.Remove(oldRow);
+        if (selectionSet.Add(newRow))
+        {
+            selectionRows[index] = newRow;
+        }
+        else
+        {
+            selectionRows.RemoveAt(index);
+        }
+
+        return true;
+    }
+
+    // GetRows hands out the list itself, so a caller could add or remove rows behind the set's back. A count
+    // mismatch catches that (the list never holds duplicates); sorting the list in place leaves the set valid.
+    private void SyncSet()
+    {
+        if (selectionSet.Count == selectionRows.Count)
+            return;
+
+        selectionSet.Clear();
+        selectionSet.UnionWith(selectionRows);
+
+        if (selectionSet.Count != selectionRows.Count)
+        {
+            // Duplicates came in from outside: keep the first of each, as AddRow would have
+            var seen = new HashSet<Param.Row>();
+            selectionRows.RemoveAll(r => !seen.Add(r));
+        }
+    }
 }

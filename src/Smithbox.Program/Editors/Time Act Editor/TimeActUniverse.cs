@@ -396,9 +396,9 @@ public class TimeActUniverse : IUniverse
             modelWrapper.Container = null;
         }
 
-        GC.Collect();
-        GC.WaitForPendingFinalizers();
-        GC.Collect();
+        // Non-blocking, as MapUniverse.CollectGarbage: Unload disposed the model's entities and GPU handles, so a
+        // blocking collection and finalizer wait on every model switch only stalled the UI
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, blocking: false);
     }
 
     public void ScheduleTextureRefresh()

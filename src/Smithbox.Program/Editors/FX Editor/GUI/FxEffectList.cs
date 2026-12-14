@@ -292,10 +292,21 @@ public partial class FxEffectList
 
         CacheKey = key;
         CacheTime = DateTime.Now;
-        var entries = Bank.Entries.Values
-            .Where(e => EditorFilters.IsMatch(Filter, e.Id.ToString(), ExactFilter, () => e.Vanilla.ToStatus(), e.Alias, false, true,
-                string.Join(" ", e.Binders.Select(b => b.Binder.Filename))))
-            .Where(PassesMode);
+        // The rebuild runs every couple of seconds even when nothing changed (see the timer above), over every effect.
+        // With no filter text every entry matches, so the match strings aren't built at all; with one, each entry's
+        // binder names are joined once and reused until its binder list changes.
+        IEnumerable<FxEntry> entries = Bank.Entries.Values;
+
+        // Entries the bank dropped (deleted, reloaded) would otherwise stay in the name cache
+        if (BinderNameCache.Count > Bank.Entries.Count + 256)
+            BinderNameCache.Clear();
+
+        if (!string.IsNullOrEmpty(Filter))
+        {
+            entries = entries.Where(e => EditorFilters.IsMatch(Filter, e.Id.ToString(), ExactFilter,
+                () => e.Vanilla.ToStatus(), e.Alias, false, true, BinderNames(e)));
+        }
+        entries = entries.Where(PassesMode);
 
         // Recent lists most recent first
         Cache = Mode == FxListFilter.Recent
@@ -312,6 +323,21 @@ public partial class FxEffectList
 
         // Picked effects that left the bank (deleted, or an undone duplicate) aren't picked any more
         Picked.RemoveWhere(e => !Bank.Entries.TryGetValue(e.Id, out var x) || x != e);
+    }
+
+    // Each entry's binder file names joined for the filter, with the list (and its size) they were joined from: the
+    // bank either replaces an entry's list or adds to it, so either change is caught
+    private readonly Dictionary<FxEntry, (List<FxBinderRef> list, int count, string names)> BinderNameCache = new();
+
+    private string BinderNames(FxEntry e)
+    {
+        var binders = e.Binders;
+        if (BinderNameCache.TryGetValue(e, out var c) && c.list == binders && c.count == binders.Count)
+            return c.names;
+
+        var names = string.Join(" ", binders.Select(b => b.Binder.Filename));
+        BinderNameCache[e] = (binders, binders.Count, names);
+        return names;
     }
 
     private string PreviousFilter;

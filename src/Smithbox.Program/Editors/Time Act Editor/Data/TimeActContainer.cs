@@ -331,7 +331,10 @@ public class TimeActContainer : ObjectContainer
     }
 
     /// <summary>
-    ///     Loads the file that holds the resource, unless it is already loaded, and waits for it to be read.
+    ///     Starts loading the file that holds the resource, unless it is already loaded. The drawable is bound to the
+    ///     resource handle and fills in once the load finishes; the viewport frames the model once its mesh bounds exist.
+    ///     Waiting here read the FLVER and its textures on the UI thread. The load is the whole container (no name
+    ///     filter), so a second request for the same file joins the one in flight.
     /// </summary>
     private void LoadResource<T>(ResourceDescriptor resource, ResourcePool pool, ResourceType types,
         bool isConnectCollision, string onlyName = null) where T : class, IResource, IDisposable, new()
@@ -345,6 +348,6 @@ public class TimeActContainer : ObjectContainer
             OnlyNames = onlyName == null ? null : new[] { onlyName }
         };
 
-        pool.LoadAsset<T>(Project, resource, options).Wait();
+        _ = pool.LoadAsset<T>(Project, resource, options);
     }
 }
