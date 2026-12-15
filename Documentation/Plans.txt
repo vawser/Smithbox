@@ -50,7 +50,6 @@
 #----------------------------------------------------
 # Animation Editor TODO
 #----------------------------------------------------
-- Add option to add collapsible categories for each aXXX group in the Clips list
 - Add Character Preview (replace Weapon Assignment)
 - Add direct conversion tool so clips can be converted to other Havok formats
 
