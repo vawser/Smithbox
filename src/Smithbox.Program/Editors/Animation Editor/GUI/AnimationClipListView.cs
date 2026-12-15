@@ -56,6 +56,8 @@ public class AnimationClipListView
         {
             Aliases.Clear();
             AliasesFor = character;
+            CollapsedGroups.Clear();
+            LastSelected = null;
         }
 
         GUI.TitleHeader(LOC.Get("ANIM_Window_Clips"), LOC.Get("ANIM_Clips_Header_TT"));
@@ -92,15 +94,37 @@ public class AnimationClipListView
         if (usedOnly)
             ImGui.TextDisabled(LOC.Get("ANIM_Clips_Used_Shown", shown.Count));
 
+        // With categories, the rows are a header per aXXX group and the clips of the groups open; the clips in view are
+        // what a Shift+click range covers
+        var grouped = CFG.Current.Interface.Interface_AnimationEditor_Clips_Group_By_Category;
+        var visible = grouped ? new List<AnimationClipSource>(shown.Count) : shown;
+        var rows = grouped ? BuildGroupRows(shown, visible) : null;
+
         var clipper = new ImGuiListClipper();
-        clipper.Begin(shown.Count);
+        clipper.Begin(rows?.Count ?? shown.Count);
 
         // A clip deleted from its context menu is taken from the list after the loop, which a delete would change
         while (clipper.Step())
         {
-            for (var i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
+            for (var row = clipper.DisplayStart; row < clipper.DisplayEnd; row++)
             {
-                var clip = shown[i];
+                var i = row;
+
+                if (rows != null)
+                {
+                    var entry = rows[row];
+
+                    if (entry.Clip == null)
+                    {
+                        GroupHeader(entry.Group, entry.Count);
+                        continue;
+                    }
+
+                    i = entry.Index;
+                    ImGui.Indent();
+                }
+
+                var clip = visible[i];
 
                 // * not saved, + saved but not exported to the anibnd
                 var label = clip.IsNew ? $"{clip.Name} {LOC.Get("ANIM_Clips_New_Marker")}" : clip.Name;
@@ -110,7 +134,7 @@ public class AnimationClipListView
                     label += " +";
 
                 if (ImGui.Selectable($"{label}##animationClip_{clip.BinderId}", View.SelectedClip == clip || View.BatchClips.Contains(clip)))
-                    Click(shown, i, clip);
+                    Click(visible, i, clip);
 
                 if (ImGui.IsItemHovered())
                     GUI.Tooltip($"{clip.BinderPath}\n{AnimationClipView.StateText(bank, clip)}");
@@ -122,6 +146,9 @@ public class AnimationClipListView
                     CFG.Current.Interface.Interface_AnimationEditor_Clips_Display_Aliases,
                     CFG.Current.Interface.Interface_AnimationEditor_Clips_Truncate_Aliases,
                     CFG.Current.Interface.Interface_Alias_Wordwrap_General);
+
+                if (rows != null)
+                    ImGui.Unindent();
             }
         }
 
@@ -180,6 +207,17 @@ public class AnimationClipListView
                 ImGui.Checkbox($"{LOC.Get("ANIM_Clips_Used_Only")}##animationClipsUsedOnlyMenu", ref CFG.Current.Interface.Interface_AnimationEditor_Clips_Used_Only);
                 GUI.Tooltip(usedOnlyTip);
 
+                ImGui.Checkbox($"{LOC.Get("ANIM_Clips_Group_By_Category")}##animationClipsGroupMenu", ref CFG.Current.Interface.Interface_AnimationEditor_Clips_Group_By_Category);
+                GUI.Tooltip(LOC.Get("ANIM_Clips_Group_By_Category_TT"));
+
+                var grouped = CFG.Current.Interface.Interface_AnimationEditor_Clips_Group_By_Category;
+
+                if (ImGui.MenuItem($"{LOC.Get("ANIM_Clips_Expand_All")}##animationClipsExpandAll", "", false, grouped))
+                    SetAllGroups(character, open: true);
+
+                if (ImGui.MenuItem($"{LOC.Get("ANIM_Clips_Collapse_All")}##animationClipsCollapseAll", "", false, grouped))
+                    SetAllGroups(character, open: false);
+
                 ImGui.Separator();
 
                 EditorQuickBar.AliasToggles("animationClipList",
@@ -220,6 +258,10 @@ public class AnimationClipListView
         ImGui.SameLine();
         AnimationQuickBar.Toggle(Icons.Filter, "animationClipQuickUsedOnly",
             ref CFG.Current.Interface.Interface_AnimationEditor_Clips_Used_Only, usedOnlyTip);
+
+        ImGui.SameLine();
+        AnimationQuickBar.Toggle(Icons.Folder, "animationClipQuickGroup",
+            ref CFG.Current.Interface.Interface_AnimationEditor_Clips_Group_By_Category, LOC.Get("ANIM_Clips_Group_By_Category_TT"));
 
         AnimationQuickBar.EndHeader();
 
@@ -269,6 +311,93 @@ public class AnimationClipListView
         batch.Clear();
         Anchor = clip;
         View.SelectClip(clip);
+    }
+
+    // ---- categories
+
+    // A row of the grouped list: a category's header (Clip null) or a clip, by its index in the clips in view
+    private readonly record struct GroupRow(string Group, int Count, AnimationClipSource? Clip, int Index);
+
+    // The categories closed, by name (aXXX); all start open
+    private readonly HashSet<string> CollapsedGroups = new(StringComparer.OrdinalIgnoreCase);
+
+    // The clip selected when the list was last drawn: a clip selected since (from another window) opens its category
+    private AnimationClipSource? LastSelected;
+
+    /// <summary>The category a clip is in: its name up to the first _ (a000 of a000_003000), else from its ID</summary>
+    private static string GroupOf(AnimationClipSource clip)
+    {
+        var split = clip.Name.IndexOf('_');
+        return split > 0 ? clip.Name[..split] : $"a{clip.AnimationId / 1_000_000:D3}";
+    }
+
+    /// <summary>
+    /// The rows of the grouped list: each category in order, its header then its clips if open. Fills
+    /// <paramref name="visible" /> with the clips of the open categories, in the order drawn.
+    /// </summary>
+    private List<GroupRow> BuildGroupRows(List<AnimationClipSource> shown, List<AnimationClipSource> visible)
+    {
+        var groups = new SortedDictionary<string, List<AnimationClipSource>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var clip in shown)
+        {
+            var group = GroupOf(clip);
+            if (!groups.TryGetValue(group, out var clips))
+                groups[group] = clips = new List<AnimationClipSource>();
+            clips.Add(clip);
+        }
+
+        if (View.SelectedClip != LastSelected)
+        {
+            LastSelected = View.SelectedClip;
+            if (LastSelected != null)
+                CollapsedGroups.Remove(GroupOf(LastSelected));
+        }
+
+        var rows = new List<GroupRow>(shown.Count + groups.Count);
+        foreach (var (group, clips) in groups)
+        {
+            rows.Add(new GroupRow(group, clips.Count, null, -1));
+
+            if (CollapsedGroups.Contains(group))
+                continue;
+
+            foreach (var clip in clips)
+            {
+                rows.Add(new GroupRow(group, 0, clip, visible.Count));
+                visible.Add(clip);
+            }
+        }
+
+        return rows;
+    }
+
+    /// <summary>A category's header, with its clip count; a click opens or closes it</summary>
+    private void GroupHeader(string group, int count)
+    {
+        var open = !CollapsedGroups.Contains(group);
+        ImGui.SetNextItemOpen(open);
+
+        var nowOpen = ImGui.TreeNodeEx($"{group} ({count})##animationClipGroup_{group}",
+            ImGuiTreeNodeFlags.SpanAvailWidth | ImGuiTreeNodeFlags.NoTreePushOnOpen);
+
+        if (nowOpen != open)
+        {
+            if (nowOpen)
+                CollapsedGroups.Remove(group);
+            else
+                CollapsedGroups.Add(group);
+        }
+    }
+
+    /// <summary>Opens or closes every category of the open character's clips</summary>
+    private void SetAllGroups(AnimationCharacter character, bool open)
+    {
+        CollapsedGroups.Clear();
+        if (open)
+            return;
+
+        foreach (var clip in character.Clips)
+            CollapsedGroups.Add(GroupOf(clip));
     }
 
     private string AliasOf(AnimationCharacter character, AnimationClipSource clip)

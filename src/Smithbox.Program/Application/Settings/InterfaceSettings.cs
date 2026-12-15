@@ -132,6 +132,9 @@ public sealed class InterfaceSettings : ICfgSection
 
     // The Clips list shows only clips the time acts or behaviors use (and clips with work)
     public bool Interface_AnimationEditor_Clips_Used_Only = false;
+
+    // The Clips list groups clips under a collapsible header per category (aXXX)
+    public bool Interface_AnimationEditor_Clips_Group_By_Category = false;
     public bool Interface_AnimationEditor_Characters_Display_Aliases = true;
     public bool Interface_AnimationEditor_Characters_Truncate_Aliases = false;
     public bool Interface_AnimationEditor_Clips_Display_Aliases = true;
