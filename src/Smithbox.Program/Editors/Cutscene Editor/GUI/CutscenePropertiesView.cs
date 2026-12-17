@@ -964,6 +964,12 @@ public class CutscenePropertiesView
 
         ImGui.SeparatorText(LOC.Get("CUTSCENE_Properties_Cut", scene.Cut.Name, scene.FrameCount));
 
+        ImGui.TextDisabled(LOC.Get("CUTSCENE_Length_Current_Short", scene.FrameCount, scene.Cut.Duration, (scene.Cut.Duration / scene.Framerate).ToString("0.00")));
+        ImGui.SameLine();
+        if (ImGui.Button($"{LOC.Get("CUTSCENE_Length_Change")}##cutsceneLengthOpen"))
+            Editor.LengthDialog.Open(scene.File, scene.CutIndex);
+        GUI.Tooltip(LOC.Get("CUTSCENE_Length_Change_TT"));
+
         foreach (var problem in scene.Problems)
             ImGui.TextColored(UI.Current.ImGui_Warning_Text_Color, problem);
 

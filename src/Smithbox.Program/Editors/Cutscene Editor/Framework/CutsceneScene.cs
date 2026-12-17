@@ -81,7 +81,11 @@ public sealed class CutsceneScene : IDisposable
     /// <summary>What went wrong building it, shown in the editor; empty if nothing did</summary>
     public List<string> Problems = new();
 
-    public int FrameCount => Math.Max(1, Cut.Duration);
+    /// <summary>
+    /// Frames 0 to Cut.Duration: <c>Duration</c> is the cut's last frame, and the events that span the cut run
+    /// <c>0 + (Duration + 1)</c> (Cutscene Cut Length Plan.md §2.1)
+    /// </summary>
+    public int FrameCount => Math.Max(1, Cut.Duration + 1);
 
     private CutsceneScene(CutsceneFile file, int cutIndex)
     {
@@ -193,6 +197,7 @@ public sealed class CutsceneScene : IDisposable
         HavokVersionRead = File.HavokVersion;
         ActorClipVersionRead = File.ActorClipVersion;
         LookVersionRead = File.LookVersion;
+        RebuildVersionRead = File.RebuildVersion;
         var mqb = File.Mqb!;
         var resources = mqb.Resources;
 
@@ -301,6 +306,7 @@ public sealed class CutsceneScene : IDisposable
             var track = TrackOf(camera.Resource);
             camera.Skeleton = track?.Skeleton;
             camera.Clip = track?.Clip;
+            camera.CutFrameCount = FrameCount;
             camera.FindFovSlot();
             camera.ReadEventParameters();
             if (track == null)
@@ -406,6 +412,9 @@ public sealed class CutsceneScene : IDisposable
         foreach (var actor in Actors)
             actor.Update(frame, actor.PreviewOffset * RootOf(actor.Resource, frame));
     }
+
+    /// <summary>The file's <see cref="CutsceneFile.RebuildVersion" /> the cut was built at</summary>
+    public int RebuildVersionRead { get; private set; }
 
     /// <summary>The file's <see cref="CutsceneFile.LookVersion" /> the actors were dressed at</summary>
     public int LookVersionRead { get; private set; }

@@ -45,6 +45,9 @@ public class CutsceneFile
     /// <summary>Bumped when what an actor wears is changed (equipDispType), so the shown cut is built again to dress it</summary>
     public int LookVersion { get; set; }
 
+    /// <summary>Bumped when a cut's length changes (or the change is undone), so the shown cut is built again</summary>
+    public int RebuildVersion { get; set; }
+
     // The cut Havok files as they were read from the project, and the ones camera keys apply to: as the game has them
     // (read when first needed), or carried over from the cutscene a new one was copied or renamed from
     private readonly Dictionary<string, byte[]> LoadedHavokFiles = new(StringComparer.OrdinalIgnoreCase);
@@ -383,6 +386,97 @@ public class CutsceneFile
         HavokVersion++;
         KeysVersion++;
     }
+
+    /// <summary>
+    /// A cut folder's Havok files, the bases a camera bake starts from, and its cameras' keys, as they are now: for
+    /// undoing an edit that rewrites all of them (a cut length change). Unlike <see cref="TakeCut" /> it records which
+    /// bases were the game's own, so <see cref="RestoreFolder" /> puts back exactly what was there.
+    /// </summary>
+    public sealed class FolderState
+    {
+        public required string Folder;
+        public List<(string Key, byte[] Bytes, byte[]? Base, bool Modified)> Files = new();
+        public Dictionary<string, CutsceneCameraKeys> Keys = new(StringComparer.OrdinalIgnoreCase);
+    }
+
+    public FolderState CaptureFolder(ProjectEntry project, string folder)
+    {
+        folder = folder.ToLowerInvariant();
+        VanillaHavokFiles ??= ReadVanillaHavokFiles(project);
+
+        var state = new FolderState { Folder = folder };
+        foreach (var (key, bytes) in HavokFiles.Where(p => InFolder(p.Key, folder)))
+            state.Files.Add((key, bytes, VanillaHavokFiles.GetValueOrDefault(key), ModifiedHavok.Contains(key)));
+        foreach (var (id, keys) in CameraKeys.Cameras.Where(p => InFolder(p.Key, folder)))
+            state.Keys[id] = keys.Clone();
+        return state;
+    }
+
+    public void RestoreFolder(FolderState state)
+    {
+        VanillaHavokFiles ??= new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var (key, bytes, baseFile, modified) in state.Files)
+        {
+            HavokFiles[key] = bytes;
+            if (baseFile != null)
+                VanillaHavokFiles[key] = baseFile;
+            else
+                VanillaHavokFiles.Remove(key);
+            if (modified)
+                ModifiedHavok.Add(key);
+            else
+                ModifiedHavok.Remove(key);
+        }
+
+        foreach (var id in CameraKeys.Cameras.Keys.Where(k => InFolder(k, state.Folder)).ToList())
+            CameraKeys.Cameras.Remove(id);
+        foreach (var (id, keys) in state.Keys)
+            CameraKeys.Cameras[id] = keys.Clone();
+
+        HavokVersion++;
+        KeysVersion++;
+    }
+
+    /// <summary>
+    /// Every Havok file of a cut folder: as worked on, and the base a save's camera bake starts from (the game's file,
+    /// else the project's as read).
+    /// </summary>
+    public List<(string Key, byte[] Working, byte[] Base)> FolderFiles(ProjectEntry project, string folder)
+    {
+        folder = folder.ToLowerInvariant();
+        VanillaHavokFiles ??= ReadVanillaHavokFiles(project);
+
+        return HavokFiles.Where(p => InFolder(p.Key, folder))
+            .Select(p => (p.Key, p.Value, VanillaHavokFiles.TryGetValue(p.Key, out var v) ? v : LoadedHavokFiles.GetValueOrDefault(p.Key) ?? p.Value))
+            .ToList();
+    }
+
+    /// <summary>
+    /// Replaces Havok files of the binder, both as worked on and as the base a save's camera bake starts from (in
+    /// memory: the game's file is not touched), so a bake keeps the change. Undo through <see cref="RestoreFolder" />.
+    /// </summary>
+    public void SetFolderFiles(IEnumerable<(string Key, byte[] Working, byte[] Base)> files)
+    {
+        VanillaHavokFiles ??= new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (key, working, baseFile) in files)
+        {
+            if (!HavokFiles.ContainsKey(key))
+                throw new InvalidOperationException($"The binder has no Havok file {key}.");
+            HavokFiles[key] = working;
+            VanillaHavokFiles[key] = baseFile;
+            ModifiedHavok.Add(key);
+        }
+
+        HavokVersion++;
+    }
+
+    /// <summary>The camera keys of a cut folder, by key ID (cutNNNN/aNNNN/camNNNN)</summary>
+    public IEnumerable<(string Id, CutsceneCameraKeys Keys)> CameraKeysIn(string folder) =>
+        CameraKeys.Cameras.Where(p => InFolder(p.Key, folder)).Select(p => (p.Key, p.Value));
+
+    /// <summary>Bumps <see cref="KeysVersion" /> after keys were changed in place</summary>
+    public void KeysChanged() => KeysVersion++;
 
     /// <summary>Whether a cut folder has Havok files</summary>
     public bool HasCutFolder(string folder) => HavokFiles.Keys.Any(k => InFolder(k, folder));

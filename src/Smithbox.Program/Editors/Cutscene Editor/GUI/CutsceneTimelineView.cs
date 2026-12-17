@@ -33,6 +33,10 @@ public class CutsceneTimelineView
     private int DragStart, DragDuration, DragUnk18;
     private bool DragMoved;
 
+    // The cut's end being dragged on the ruler, and the frame count it is at: released, it opens Change Length
+    private bool EndDragging;
+    private int EndDragFrames;
+
     // The bar right-clicked, for its menu
     private MQB.Event? MenuEvent;
 
@@ -369,13 +373,29 @@ public class CutsceneTimelineView
         var playX = FrameToX(Editor.Playback.Frame);
         drawList.AddLine(new Vector2(playX, origin.Y), new Vector2(playX, origin.Y + size.Y), selectedColor, 2 * scale);
 
+        // The cut's end: a handle on the ruler at its last frame
+        var endX = FrameToX(frames);
+        var hoveredEnd = hovered && DragEvent == null && !Scrubbing && mouse.Y < origin.Y + ruler && MathF.Abs(mouse.X - endX) < 8 * scale;
+        var handleColor = hoveredEnd || EndDragging ? selectedColor : textColor;
+        drawList.AddTriangleFilled(new Vector2(endX - 7 * scale, origin.Y + 1), new Vector2(endX, origin.Y + 1),
+            new Vector2(endX, origin.Y + ruler - 1), handleColor);
+
         if (hoveredEdge && DragEvent == null)
             ImGui.SetMouseCursor(ImGuiMouseCursor.ResizeEw);
+        if (hoveredEnd || EndDragging)
+            ImGui.SetMouseCursor(ImGuiMouseCursor.ResizeEw);
+        if (hoveredEnd && !EndDragging)
+            ImGui.SetTooltip(LOC.Get("CUTSCENE_Length_Drag_TT"));
 
         // Input: a click on a bar selects its event and starts dragging it; anywhere else in the tracks scrubs
         if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
         {
-            if (hoveredEvent != null)
+            if (hoveredEnd)
+            {
+                EndDragging = true;
+                EndDragFrames = frames;
+            }
+            else if (hoveredEvent != null)
             {
                 Editor.SelectEvent(hoveredEvent, hoveredTimeline);
 
@@ -435,6 +455,23 @@ public class CutsceneTimelineView
             else
             {
                 EndDrag();
+            }
+        }
+
+        if (EndDragging)
+        {
+            if (active)
+            {
+                EndDragFrames = Math.Max(2, (int)MathF.Round(XToFrame(mouse.X)));
+                var ghostX = Math.Clamp(FrameToX(EndDragFrames), origin.X + gutter, origin.X + width);
+                drawList.AddLine(new Vector2(ghostX, origin.Y), new Vector2(ghostX, origin.Y + size.Y), handleColor, 2 * scale);
+                ImGui.SetTooltip(LOC.Get("CUTSCENE_Length_Drag_Frames", EndDragFrames, ((EndDragFrames - 1) / scene.Framerate).ToString("0.00"), frames));
+            }
+            else
+            {
+                EndDragging = false;
+                if (EndDragFrames != frames)
+                    Editor.LengthDialog.Open(scene.File, scene.CutIndex, EndDragFrames);
             }
         }
 

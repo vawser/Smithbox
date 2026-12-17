@@ -106,6 +106,7 @@ public class CutsceneEditorView : IEditorView
     public CutsceneListView ListView;
     public CutsceneTimelineView TimelineView;
     public CutscenePropertiesView PropertiesView;
+    public CutsceneLengthDialog LengthDialog;
     public CutsceneToolWindow ToolWindow;
     public CutsceneViewportControls ViewportControls;
 
@@ -165,6 +166,7 @@ public class CutsceneEditorView : IEditorView
         ListView = new CutsceneListView(this);
         TimelineView = new CutsceneTimelineView(this);
         PropertiesView = new CutscenePropertiesView(this);
+        LengthDialog = new CutsceneLengthDialog(this);
         ToolWindow = new CutsceneToolWindow(this);
         ViewportControls = new CutsceneViewportControls(this);
     }
@@ -358,7 +360,8 @@ public class CutsceneEditorView : IEditorView
         RefreshCameras();
 
         // What an actor wears was changed: the cut is built again, so it is dressed anew
-        if (Scene != null && Scene.LookVersionRead != Scene.File.LookVersion)
+        // ... or the cut's length changed: its clips, cameras and events were all rewritten
+        if (Scene != null && (Scene.LookVersionRead != Scene.File.LookVersion || Scene.RebuildVersionRead != Scene.File.RebuildVersion))
         {
             RebuildAt(SelectedCut);
             return;
@@ -550,6 +553,8 @@ public class CutsceneEditorView : IEditorView
 
         // The viewport window sets the focus (and the active view) itself
         ViewportWindow.Display(dockspaceId);
+
+        LengthDialog.Draw();
     }
 
     private void Window(string title, uint dockspace, EditorFocusContext focus, Action draw, ImGuiWindowFlags? flags = null)

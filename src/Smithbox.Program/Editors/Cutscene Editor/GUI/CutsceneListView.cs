@@ -199,7 +199,7 @@ public class CutsceneListView
             {
                 var cut = mqb.Cuts[i];
                 var seconds = cut.Duration / (mqb.Framerate > 0 ? mqb.Framerate : 30);
-                if (ImGui.Selectable($"{cut.Name}  ({cut.Duration} f, {seconds:0.0} s)##cut{i}", i == Editor.SelectedCut))
+                if (ImGui.Selectable($"{cut.Name}  ({cut.Duration + 1} f, {seconds:0.0} s)##cut{i}", i == Editor.SelectedCut))
                 {
                     Editor.SelectCut(i);
                     Section = ListSection.Cuts;
@@ -355,6 +355,10 @@ public class CutsceneListView
         if (ImGui.MenuItem(LOC.Get("CUTSCENE_Cut_Rename")))
             AskName(NameMode.RenameCut, file, index, cut.Name);
         GUI.Tooltip(LOC.Get("CUTSCENE_Cut_Rename_TT"));
+
+        if (ImGui.MenuItem(LOC.Get("CUTSCENE_Length_Change")))
+            Editor.LengthDialog.Open(file, index);
+        GUI.Tooltip(LOC.Get("CUTSCENE_Length_Change_TT"));
 
         var deleteRefusal = CutsceneCutOps.DeleteRefusal(file);
         if (ImGui.MenuItem(LOC.Get("CUTSCENE_Cut_Delete"), InputManager.GetHint(KeybindID.Delete), false, deleteRefusal == null))

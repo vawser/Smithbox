@@ -76,12 +76,17 @@ public static class CutsceneMqbOps
     /// <summary>The new Unk18/Unk1C for a new duration: carried along if they equalled the old one, else kept.</summary>
     public static int Unk18For(MQB.Event e, int newDuration) => e.Unk18 == e.Duration ? newDuration : e.Unk18;
 
+    /// <summary>
+    /// Sets an event's duration, carrying Unk18 and Unk1C along each where it equalled the old one. Each is carried on
+    /// its own: a few vanilla events have them differ (101 and 41), which a length change and its reverse must keep.
+    /// </summary>
     public static void SetDuration(MQB.Event e, int duration)
     {
-        var unk = Unk18For(e, duration);
+        var unk18 = Unk18For(e, duration);
+        var unk1C = e.Unk1C == e.Duration ? duration : e.Unk1C;
         e.Duration = duration;
-        e.Unk18 = unk;
-        e.Unk1C = unk;
+        e.Unk18 = unk18;
+        e.Unk1C = unk1C;
     }
 
     /// <summary>The timeline holding an event in a cut, -1 if none</summary>

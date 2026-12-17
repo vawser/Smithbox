@@ -111,7 +111,14 @@ public sealed class CutsceneCamera
     public bool PlaysKeys => Keys is { Applies: true } && BaseSkeleton != null && BaseSkeleton.BoneCount > 0 &&
                              BaseSkeleton.Parents[0] < 0;
 
-    public int FrameCount => Math.Max(1, (BaseClip ?? Clip)?.FrameCount ?? 1);
+    /// <summary>The cut's frame count (D + 1), set by the scene; keys go on frames 0 to FrameCount - 1</summary>
+    public int CutFrameCount;
+
+    /// <summary>
+    /// The frames keys can go on: the cut's, not the clip's (SDT and DS3 clips have one more, and a length change
+    /// leaves the clip read before it until the cut is built again)
+    /// </summary>
+    public int FrameCount => CutFrameCount > 0 ? CutFrameCount : Math.Max(1, (BaseClip ?? Clip)?.FrameCount ?? 1);
 
     /// <summary>The base camera's bone (local, which is the cut's space for a root) at a frame</summary>
     public HavokTransformData BaseBone(float frame)
