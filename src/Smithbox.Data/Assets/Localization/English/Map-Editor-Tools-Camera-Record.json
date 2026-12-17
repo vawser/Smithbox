@@ -1,0 +1,53 @@
+{
+  "Entries": [
+    { "Key": "MAP_CameraRecord_Header", "Text": "Record Camera" },
+    { "Key": "MAP_CameraRecord_Description", "Text": "Record the viewport camera as you fly it, to use as a camera's movement in the Cutscene Editor. Turn on Record Mode, then press the shortcut to start a clip and press it again to stop. Clips are saved in the Smithbox folder, so every project of this game can use them." },
+
+    { "Key": "MAP_CameraRecord_Record_Header", "Text": "Record" },
+    { "Key": "MAP_CameraRecord_Record_Header_TT", "Text": "Turn record mode on and see the state of the current clip." },
+    { "Key": "MAP_CameraRecord_Record_Mode", "Text": "Record Mode" },
+    { "Key": "MAP_CameraRecord_Record_Mode_TT", "Text": "While on, {0} starts recording the viewport camera, and pressing it again stops and saves the clip. Turning this off while recording saves the clip." },
+
+    { "Key": "MAP_CameraRecord_Overlay_Ready", "Text": "Record Mode: press {0} to start" },
+    { "Key": "MAP_CameraRecord_Overlay_Recording", "Text": "Recording {0} s: press {1} to stop" },
+
+    { "Key": "MAP_CameraRecord_Status_No_Viewport", "Text": "No viewport to record from." },
+    { "Key": "MAP_CameraRecord_Status_Recording", "Text": "Recording." },
+    { "Key": "MAP_CameraRecord_Status_Not_Perspective", "Text": "Recording, but the viewport isn't in perspective view: the clip records where the camera is, not how the orthographic view looks." },
+    { "Key": "MAP_CameraRecord_Status_Recording_Time", "Text": "Recording: {0} s, {1} samples." },
+    { "Key": "MAP_CameraRecord_Status_Too_Short", "Text": "The clip was too short to keep." },
+    { "Key": "MAP_CameraRecord_Status_Saved", "Text": "Saved clip {0}: {1} s, {2} samples." },
+    { "Key": "MAP_CameraRecord_Status_Map_Not_Loaded", "Text": "The clip was recorded over {0}, which isn't loaded: it plays as if that map sat at the world's origin." },
+
+    { "Key": "MAP_CameraRecord_Settings_Header", "Text": "Settings" },
+    { "Key": "MAP_CameraRecord_Settings_Header_TT", "Text": "How clips are recorded. These apply to the next clip." },
+    { "Key": "MAP_CameraRecord_Capture_Rate_Format", "Text": "%.0f samples per second" },
+    { "Key": "MAP_CameraRecord_Capture_Rate_TT", "Text": "How often the camera's position and facing are recorded. Cutscenes run at 30 frames per second, so 30 keeps every frame; lower rates give fewer camera keys and a smoother curve between them. At most one sample is taken per drawn frame." },
+    { "Key": "MAP_CameraRecord_Auto_Smooth", "Text": "Auto-Smooth" },
+    { "Key": "MAP_CameraRecord_Auto_Smooth_TT", "Text": "Smooth the clip when it is saved, to take out the small jolts of flying by hand. The start and end stay where they were." },
+    { "Key": "MAP_CameraRecord_Smooth_Seconds_Format", "Text": "Smooth over %.2f s" },
+    { "Key": "MAP_CameraRecord_Smooth_Seconds_TT", "Text": "How much time each sample is averaged over. Longer is smoother, but rounds off quick turns." },
+
+    { "Key": "MAP_CameraRecord_Clips_Header", "Text": "Clips" },
+    { "Key": "MAP_CameraRecord_Clips_Header_TT", "Text": "The clips recorded for this game, newest first. They are kept in:\n{0}" },
+    { "Key": "MAP_CameraRecord_No_Clips", "Text": "No clips recorded for this game yet." },
+    { "Key": "MAP_CameraRecord_Refresh", "Text": "Refresh" },
+    { "Key": "MAP_CameraRecord_Refresh_TT", "Text": "Read the clips folder again, to pick up clips added or removed outside Smithbox." },
+    { "Key": "MAP_CameraRecord_Stop_Playback", "Text": "Stop Playback" },
+    { "Key": "MAP_CameraRecord_Column_Name", "Text": "Name" },
+    { "Key": "MAP_CameraRecord_Column_Length", "Text": "Length" },
+    { "Key": "MAP_CameraRecord_Clip_TT", "Text": "Map: {0}\nRecorded: {1}\nRate: {2} samples per second, {3} samples\nSmoothed over: {4} s" },
+    { "Key": "MAP_CameraRecord_Play", "Text": "Play" },
+    { "Key": "MAP_CameraRecord_Stop", "Text": "Stop" },
+    { "Key": "MAP_CameraRecord_Play_TT", "Text": "Move the viewport camera along the clip, to check it. The camera can't be flown while it plays." },
+    { "Key": "MAP_CameraRecord_Rename", "Text": "Rename" },
+    { "Key": "MAP_CameraRecord_Delete", "Text": "Delete" },
+    { "Key": "MAP_CameraRecord_Delete_Confirm", "Text": "Confirm" },
+    { "Key": "MAP_CameraRecord_Delete_TT", "Text": "Delete the clip's file. Press again to confirm." },
+
+    { "Key": "CAMERA_CLIP_Load_Failed", "Text": "Couldn't read the camera clip {0}." },
+    { "Key": "CAMERA_CLIP_Save_Failed", "Text": "Couldn't save the camera clip {0}." },
+    { "Key": "CAMERA_CLIP_Delete_Failed", "Text": "Couldn't delete the camera clip {0}." },
+    { "Key": "CAMERA_CLIP_Rename_Taken", "Text": "A camera clip named {0} already exists." }
+  ]
+}

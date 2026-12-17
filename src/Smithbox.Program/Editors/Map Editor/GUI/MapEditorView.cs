@@ -157,6 +157,7 @@ public class MapEditorView : IEditorView
     public MfrEditorTool MfrEditorTool;
     public FirstPersonCollisionWorld FirstPersonCollision;
     public FirstPersonTool FirstPersonTool;
+    public CameraRecordTool CameraRecordTool;
     public MapExtractionTool MapExtractionTool;
     public MapPortTool MapPortTool;
     public MapTextureTransferTool TextureTransferTool;
@@ -282,6 +283,7 @@ public class MapEditorView : IEditorView
         MfrEditorTool = new MfrEditorTool(this, project);
         FirstPersonCollision = new FirstPersonCollisionWorld(this, project);
         FirstPersonTool = new FirstPersonTool(this, project);
+        CameraRecordTool = new CameraRecordTool(this, project);
         MapExtractionTool = new MapExtractionTool(this, project);
         MapPortTool = new MapPortTool(this, project);
         TextureTransferTool = new MapTextureTransferTool(this, project);
@@ -348,6 +350,9 @@ public class MapEditorView : IEditorView
         // Picks up a finished first person collision build, and checks the walk is still where it can run
         FirstPersonCollision.Update();
         FirstPersonTool.UpdateSession();
+
+        // Record Camera: its shortcut, sampling the camera while recording, and playing a clip back
+        CameraRecordTool.Update(isActiveView);
 
         // The popups that context menus, shortcuts and the Tools window open. Drawn here rather than in the
         // Tools window so they don't depend on it being shown.

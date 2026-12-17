@@ -248,6 +248,10 @@ public sealed class MapEditorSettings : ICfgSection
     public Vector3 MapEditor_Ruler_Color = new Vector3(255, 200, 40);
     public Vector3 MapEditor_Ruler_Selected_Color = new Vector3(255, 255, 255);
     public bool MapEditor_Ruler_Show_Label = true;
+    // Record Camera: samples per second, and whether a clip is smoothed (over this many seconds) when it is saved
+    public float MapEditor_CameraRecord_Capture_Rate = 30f;
+    public bool MapEditor_CameraRecord_Auto_Smooth = true;
+    public float MapEditor_CameraRecord_Smooth_Seconds = 0.3f;
     // First person mode: what the player collides with (Low or High; fall protection and assets on top)
     public HavokCollisionType MapEditor_FirstPerson_Layer = HavokCollisionType.Low;
     public bool MapEditor_FirstPerson_Fall_Protection = false;

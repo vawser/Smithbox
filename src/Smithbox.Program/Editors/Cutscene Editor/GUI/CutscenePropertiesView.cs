@@ -374,6 +374,8 @@ public class CutscenePropertiesView
         }
         GUI.Tooltip(LOC.Get("CUTSCENE_Keys_Convert_TT"));
 
+        DisplayRecordedClips(file, camera, keys);
+
         if (keys is not { Applies: true })
         {
             ImGui.TextWrapped(LOC.Get("CUTSCENE_Keys_Vanilla_Hint"));
@@ -570,6 +572,133 @@ public class CutscenePropertiesView
         after.Sort();
         Commit(file, camera, keys, after);
         SelectedKey = after.Keys.FindIndex(k => k.Frame == key.Frame);
+    }
+
+    // ---- recorded clips (Map Editor > Record Camera): one as the camera's motion, as Keyed keys
+
+    private string RecordedClipPath = "";
+    private int RecordedClipStart;
+    private bool RecordedClipFit;
+
+    // 0: one key per recorded sample
+    private int RecordedClipKeyStep;
+    private string RecordedClipStatus = "";
+
+    private void DisplayRecordedClips(CutsceneFile file, CutsceneCamera camera, CutsceneCameraKeys? keys)
+    {
+        ImGui.SeparatorText(LOC.Get("CUTSCENE_Clip_Header"));
+
+        var clips = CameraClipStore.Clips(Editor.Project.Descriptor.ProjectType);
+        if (clips.Count == 0)
+        {
+            ImGui.TextWrapped(LOC.Get("CUTSCENE_Clip_None"));
+            if (ImGui.Button($"{LOC.Get("CUTSCENE_Clip_Refresh")}##cutsceneClipRefresh"))
+                CameraClipStore.Refresh();
+            GUI.Tooltip(LOC.Get("CUTSCENE_Clip_Refresh_TT"));
+            return;
+        }
+
+        CameraClip? selected = null;
+        foreach (var c in clips)
+        {
+            if (string.Equals(c.FilePath, RecordedClipPath, StringComparison.OrdinalIgnoreCase))
+                selected = c;
+        }
+
+        string Label(CameraClip c) => string.IsNullOrEmpty(c.MapId)
+            ? LOC.Get("CUTSCENE_Clip_Label", c.Name, $"{c.Duration:0.0}")
+            : LOC.Get("CUTSCENE_Clip_Label_Map", c.Name, $"{c.Duration:0.0}", c.MapId);
+
+        ImGui.TextDisabled(LOC.Get("CUTSCENE_Clip_Clip"));
+        ImGui.SameLine(140 * DPI.UIScale());
+        ImGui.SetNextItemWidth(-1);
+        if (ImGui.BeginCombo("##cutsceneClipCombo", selected != null ? Label(selected) : LOC.Get("CUTSCENE_Clip_Choose")))
+        {
+            foreach (var c in clips)
+            {
+                if (ImGui.Selectable($"{Label(c)}##{c.FilePath}", c == selected))
+                {
+                    RecordedClipPath = c.FilePath;
+                    selected = c;
+                    RecordedClipStatus = "";
+                }
+            }
+
+            ImGui.EndCombo();
+        }
+        GUI.Tooltip(LOC.Get("CUTSCENE_Clip_Clip_TT"));
+
+        ImGui.SameLine();
+        if (ImGui.Button($"{LOC.Get("CUTSCENE_Clip_Refresh")}##cutsceneClipRefreshSmall"))
+            CameraClipStore.Refresh();
+        GUI.Tooltip(LOC.Get("CUTSCENE_Clip_Refresh_TT"));
+
+        var last = Math.Max(0, camera.FrameCount - 1);
+
+        // Start frame, with a button to take the playhead
+        ImGui.TextDisabled(LOC.Get("CUTSCENE_Clip_Start"));
+        ImGui.SameLine(140 * DPI.UIScale());
+        ImGui.SetNextItemWidth(120 * DPI.UIScale());
+        ImGui.InputInt("##cutsceneClipStart", ref RecordedClipStart);
+        RecordedClipStart = Math.Clamp(RecordedClipStart, 0, last);
+        GUI.Tooltip(LOC.Get("CUTSCENE_Clip_Start_TT"));
+        ImGui.SameLine();
+        if (ImGui.Button($"{LOC.Get("CUTSCENE_Clip_Start_Playhead")}##cutsceneClipStartPlayhead"))
+            RecordedClipStart = Math.Clamp((int)MathF.Round(Editor.Playback.Frame), 0, last);
+        GUI.Tooltip(LOC.Get("CUTSCENE_Clip_Start_Playhead_TT"));
+
+        // Keys every N frames (0: one per recorded sample)
+        ImGui.TextDisabled(LOC.Get("CUTSCENE_Clip_Key_Step"));
+        ImGui.SameLine(140 * DPI.UIScale());
+        ImGui.SetNextItemWidth(120 * DPI.UIScale());
+        ImGui.InputInt("##cutsceneClipStep", ref RecordedClipKeyStep);
+        RecordedClipKeyStep = Math.Clamp(RecordedClipKeyStep, 0, 300);
+        GUI.Tooltip(LOC.Get("CUTSCENE_Clip_Key_Step_TT"));
+
+        ImGui.Checkbox($"{LOC.Get("CUTSCENE_Clip_Fit")}##cutsceneClipFit", ref RecordedClipFit);
+        GUI.Tooltip(LOC.Get("CUTSCENE_Clip_Fit_TT"));
+
+        if (selected != null)
+        {
+            var framerate = Editor.Scene is { Framerate: > 0 } shown ? shown.Framerate : 30f;
+            var clipFrames = selected.Duration * framerate;
+            var room = last - RecordedClipStart;
+
+            if (!RecordedClipFit && clipFrames > room + 0.5f)
+                ImGui.TextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("CUTSCENE_Clip_Too_Long", $"{clipFrames:0}", room));
+            else if (!RecordedClipFit && clipFrames < room - 0.5f)
+                ImGui.TextWrapped(LOC.Get("CUTSCENE_Clip_Too_Short", $"{clipFrames:0}", room));
+
+            var shownMap = Editor.Backdrop.LoadedMapId;
+            if (!string.IsNullOrEmpty(selected.MapId) && !string.IsNullOrEmpty(shownMap) &&
+                !string.Equals(selected.MapId, shownMap, StringComparison.OrdinalIgnoreCase))
+            {
+                ImGui.TextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("CUTSCENE_Clip_Other_Map", selected.MapId, shownMap));
+            }
+        }
+
+        var canApply = selected != null && Editor.Scene != null && !string.IsNullOrEmpty(camera.KeyId);
+        ImGui.BeginDisabled(!canApply);
+        if (ImGui.Button($"{LOC.Get("CUTSCENE_Clip_Apply")}##cutsceneClipApply") && canApply)
+        {
+            var step = RecordedClipKeyStep > 0
+                ? RecordedClipKeyStep
+                : CutsceneCameraClipImport.DefaultKeyStep(selected!, Editor.Scene!.Framerate);
+
+            var result = CutsceneCameraClipImport.Build(selected!, Editor.Scene!, camera, keys, RecordedClipStart,
+                RecordedClipFit, step);
+
+            Commit(file, camera, keys, result.Keys);
+            SelectedKey = -1;
+
+            RecordedClipStatus = LOC.Get(result.Truncated ? "CUTSCENE_Clip_Applied_Truncated" : "CUTSCENE_Clip_Applied",
+                selected!.Name, result.Keys.Keys.Count, result.FirstFrame, result.LastFrame);
+        }
+        ImGui.EndDisabled();
+        GUI.Tooltip(LOC.Get("CUTSCENE_Clip_Apply_TT"));
+
+        if (!string.IsNullOrEmpty(RecordedClipStatus))
+            ImGui.TextWrapped(RecordedClipStatus);
     }
 
     private void Commit(CutsceneFile file, CutsceneCamera camera, CutsceneCameraKeys? before, CutsceneCameraKeys after)

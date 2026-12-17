@@ -227,6 +227,11 @@ public class MapToolWindow
             }
         }
 
+        if (ToolSections.Header($"{LOC.Get("MAP_CameraRecord_Header")}##cameraRecordToolHeader"))
+        {
+            View.CameraRecordTool.OnToolWindow();
+        }
+
         // A viewport overlay, so it is listed with the previews rather than the checks
         if (ToolSections.Header($"{LOC.Get("MAP_AI_Visualization_Header")}##aiVisToolHeader"))
         {

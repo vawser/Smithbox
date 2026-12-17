@@ -243,6 +243,9 @@ public enum KeybindID
     [Display(Name = "KEY_MapEditor_FirstPerson_Release", Description = "KEY_MapEditor_FirstPerson_Release_TT")]
     MapEditor_FirstPerson_Release,
 
+    [Display(Name = "KEY_MapEditor_Camera_Record_Toggle", Description = "KEY_MapEditor_Camera_Record_Toggle_TT")]
+    MapEditor_Camera_Record_Toggle,
+
     [Display(Name = "KEY_MapEditor_FirstPerson_Noclip", Description = "KEY_MapEditor_FirstPerson_Noclip_TT")]
     MapEditor_FirstPerson_Noclip,
 
@@ -634,6 +637,7 @@ public static class DefaultKeyBindings
         InputManager.Bind(KeybindID.MapEditor_FirstPerson_Jump, new() { Key = Key.Space });
         InputManager.Bind(KeybindID.MapEditor_FirstPerson_Run, new() { Key = Key.ShiftLeft });
         InputManager.Bind(KeybindID.MapEditor_FirstPerson_Release, new() { Key = Key.Escape });
+        InputManager.Bind(KeybindID.MapEditor_Camera_Record_Toggle, new() { Key = Key.Number1 });
         InputManager.Bind(KeybindID.MapEditor_FirstPerson_Noclip, new() { Key = Key.N });
         InputManager.Bind(KeybindID.MapEditor_FirstPerson_Teleport, new() { Key = Key.T });
         InputManager.Bind(KeybindID.LuaEditor_FirstPerson_Roll, new() { Key = Key.F });
@@ -849,6 +853,7 @@ public static class KeybindMetadata
         { KeybindID.MapEditor_FirstPerson_Jump, InputCategory.MapEditor },
         { KeybindID.MapEditor_FirstPerson_Run, InputCategory.MapEditor },
         { KeybindID.MapEditor_FirstPerson_Release, InputCategory.MapEditor },
+        { KeybindID.MapEditor_Camera_Record_Toggle, InputCategory.MapEditor },
         { KeybindID.MapEditor_FirstPerson_Noclip, InputCategory.MapEditor },
         { KeybindID.MapEditor_FirstPerson_Teleport, InputCategory.MapEditor },
         { KeybindID.LuaEditor_FirstPerson_Roll, InputCategory.Viewport },

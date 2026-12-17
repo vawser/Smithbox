@@ -521,6 +521,14 @@
       "Text": "While walking in first person, release the mouse to the editor and pause. Press again while paused to leave first person. Click in the viewport to resume walking."
     },
     {
+      "Key": "KEY_MapEditor_Camera_Record_Toggle",
+      "Text": "Record Camera: Start / Stop Clip"
+    },
+    {
+      "Key": "KEY_MapEditor_Camera_Record_Toggle_TT",
+      "Text": "While the Record Camera tool's record mode is on, start recording the viewport camera's movement, and press again to stop and save the clip."
+    },
+    {
       "Key": "KEY_MapEditor_FirstPerson_Noclip",
       "Text": "First Person: Noclip"
     },
