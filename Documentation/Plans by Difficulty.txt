@@ -5,18 +5,9 @@
 #----------------------------------------------------
 
 
-
-#----------------------------------------------------
-# Easy (small change, the supporting code is already there)
-#----------------------------------------------------
-- [FX] Assets/Resouces tool section doesn't work for DS2
-    - Bug fix: FxResourcesTool already has DS2 code paths
-
 #----------------------------------------------------
 # Easy-Medium
 #----------------------------------------------------
-- [EMEVD] Add auto-fill value ranges for templates (i.e. disable enemies with entity IDs between X and Y)
-    - Template library and tool exist; needs repeated instances over an ID range
 - [Cutscene] Add 'Record Camera' tool that allows for a user's camera movement to be recorded as a camera path
     - Camera keys, editing and save-to-Havok exist; only sampling the viewport camera is new
 - [Havok/Behavior] Script lines should stay in Edit mode

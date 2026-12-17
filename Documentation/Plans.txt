@@ -15,6 +15,7 @@
 #----------------------------------------------------
 - Variant tool: add support for Objects
 - Character Port: support porting characters
+- Snap to Floor: add option to snap to last mesh/col that the trace touches, rather than only the first
 
 #----------------------------------------------------
 # Model Editor TODO
@@ -78,12 +79,10 @@
 # FX Editor TODO
 #----------------------------------------------------
 - Add conversion tool to convert between FX types
-- Assets/Resouces tool section doesn't work for DS2
 
 #----------------------------------------------------
 # EMEVD Editor TODO
 #----------------------------------------------------
-- Add auto-fill value ranges for templates (i.e. disable enemies with entity IDs between X and Y)
 
 #----------------------------------------------------
 # ESD Editor TODO

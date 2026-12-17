@@ -181,9 +181,12 @@ public static class EmevdTemplates
     public static EMEVD.Event MakeEvent(EmevdTemplate t, long id, IReadOnlyList<double> values, out string problem)
     {
         var lines = Build(t, values, out problem);
-        if (lines == null)
-            return null;
+        return lines == null ? null : MakeEvent(t, id, lines);
+    }
 
+    /// <summary>Built lines (one copy, or several from EmevdTemplateFill.BuildAll) as a whole new event</summary>
+    public static EMEVD.Event MakeEvent(EmevdTemplate t, long id, List<EmevdClipLine> lines)
+    {
         var ev = new EMEVD.Event(id, (EMEVD.Event.RestBehaviorType)t.RestBehavior)
         {
             Instructions = lines.Select(l => l.Make()).ToList(),

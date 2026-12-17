@@ -337,21 +337,7 @@ public class EmevdRolePicker
     /// </summary>
     private List<(long, string)> MapEntities(string map)
     {
-        var container = MapBankEntry(map)?.MapContainer;
-        if (container == null)
-            return null;
-
-        var list = new List<(long, string)>();
-
-        foreach (var ent in container.Objects)
-        {
-            if (ent.WrappedObject == null || !MsbEntityIds.TryGet(ent.WrappedObject, out var id) || id <= 0)
-                continue;
-
-            list.Add((id, $"{ent.Name} [{ent.WrappedObject.GetType().Name}]"));
-        }
-
-        return list.OrderBy(e => e.Item1).ToList();
+        return EmevdMapEntities.Read(Project, map)?.Select(e => (e.Id, $"{e.Name} [{e.Type}]")).ToList();
     }
 
     /// <summary>The named event flags: the project's Event Flag aliases</summary>
@@ -400,12 +386,6 @@ public class EmevdRolePicker
         }
 
         return found.OrderBy(e => e.Key).Select(e => (e.Key, e.Value)).ToList();
-    }
-
-    private MapWrapper MapBankEntry(string map)
-    {
-        var maps = Project.Handler.MapData?.PrimaryBank?.Maps;
-        return maps?.FirstOrDefault(e => e.Key.Filename == map).Value;
     }
 
     /// <summary>mAA_BB_CC_DD as the MapId value AABBCCDD, or null for another name</summary>
