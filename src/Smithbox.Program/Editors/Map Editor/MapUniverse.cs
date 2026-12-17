@@ -1448,18 +1448,24 @@ public class MapUniverse : IUniverse
     }
 
     /// <summary>
-    /// Reads a DS2 per-map param with its paramdef applied, returning it with the path it should be written to
+    /// Makes an empty copy of a DS2 per-map param (header and paramdef kept), returning it with the path it
+    /// should be written to. The template is the param bank's copy, which LoadDS2Generators loaded the map from:
+    /// it is read through the VFS, so it exists even when the game is not unpacked and the param is only in the
+    /// archives (reading the loose file from disk instead failed with a null path there).
     /// </summary>
     private (Param Param, string WritePath) ReadDS2Param(Func<ProjectEntry, string, bool, ResourceDescriptor> locate, string mapId)
     {
-        ResourceDescriptor readDescriptor = locate(View.Project, mapId, false);
         ResourceDescriptor writeDescriptor = locate(View.Project, mapId, true);
 
-        Param param = Param.Read(readDescriptor.AssetPath);
-        PARAMDEF layout = ParamLocator.GetParamdefForParam(View.Project, param.ParamType);
-        param.ApplyParamdef(layout);
+        var paramName = Path.GetFileNameWithoutExtension(writeDescriptor.AssetPath);
 
-        return (param, writeDescriptor.AssetPath);
+        if (Project.Handler.ParamData?.PrimaryBank?.Params == null
+            || !Project.Handler.ParamData.PrimaryBank.Params.TryGetValue(paramName, out var source))
+        {
+            throw new FileNotFoundException(LOC.Get("MAP_Universe_DS2_Generator_Params_Missing", mapId, paramName));
+        }
+
+        return (new Param(source), writeDescriptor.AssetPath);
     }
 
     /// <summary>

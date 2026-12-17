@@ -8,8 +8,6 @@
 #----------------------------------------------------
 # Easy-Medium
 #----------------------------------------------------
-- [Cutscene] Add 'Record Camera' tool that allows for a user's camera movement to be recorded as a camera path
-    - Camera keys, editing and save-to-Havok exist; only sampling the viewport camera is new
 - [Havok/Behavior] Script lines should stay in Edit mode
     - Edit mode is switched off on purpose because the edit box can't scroll to a line; needs scroll-to-line
 - [Animation] Add Character Preview (replace Weapon Assignment)
