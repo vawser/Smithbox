@@ -37,8 +37,8 @@ public class TexturePool
     public const byte SrgbBC7Format = 38;
 
     /// <summary>
-    ///     Number of Frame() ticks a freed slot / replaced texture is kept alive before its descriptor is
-    ///     reset and the GPU resource is destroyed. Must be larger than the number of frames in flight.
+    ///     Number of Frame() ticks a freed slot / replaced texture is kept before its descriptors are reset. It
+    ///     is then released once every copy of the set has been rewritten without it (ReleaseDue).
     /// </summary>
     private const int RetireDelayFrames = 5;
 
@@ -50,16 +50,28 @@ public class TexturePool
     private readonly object _disposalLock = new();
     private readonly List<RetiredEntry> _retired = new();
 
-    // Guards _dirtySlots and _fullRebuildRequired
+    // Retired entries whose descriptors are being pointed back at the fallback, one copy of the set at a time
+    // (render thread only)
+    private readonly List<RetiredEntry> _resetting = new();
+
+    // The descriptor set has one copy per frame in flight (SceneRenderer.BUFFER_COUNT), and a frame binds the copy of
+    // its slot (SceneRenderer.RecordingSlot). A copy is only written once the last frame that used it has finished, so
+    // no descriptor is ever rewritten while a pending frame may read it, which UpdateUnusedWhilePending doesn't allow
+    // and which AMD GPUs fault on (a half-written descriptor; Claude/Documentation/AMD GPU Crash Plan.md §3.1).
+    private const int CopyCount = SceneRenderer.BUFFER_COUNT;
+
+    // Guards _dirtySlots: per copy, the slots whose descriptor that copy has yet to be given
     private readonly object _stateLock = new();
-    private HashSet<uint> _dirtySlots = new();
-    private bool _fullRebuildRequired = true;
+    private readonly HashSet<uint>[] _dirtySlots = Enumerable.Range(0, CopyCount).Select(_ => new HashSet<uint>()).ToArray();
 
     private readonly List<TextureHandle> _handles = new();
 
     private readonly ResourceLayout _poolLayout;
     private readonly string _resourceName;
-    private ResourceSet _poolResourceSet;
+
+    // The owner's copies of the set, null until first built
+    private readonly ResourceSet[] _poolResourceSets = new ResourceSet[CopyCount];
+    private long _lastUpdateFrame = -1;
 
     // A pool can share its descriptor set with a second pool, as binding 1, so another kind of texture array
     // doesn't need a descriptor set of its own. The owner keeps the set; the secondary only has slots.
@@ -79,6 +91,10 @@ public class TexturePool
         public readonly int Slot; // -1 if only a texture (no pool slot) is being retired
         public readonly Texture Texture;
         public int Age;
+
+        // Once due: the copies (bits) still to be rewritten without it, then the updates since all were
+        public int PendingCopies = (1 << CopyCount) - 1;
+        public int Settled;
 
         public RetiredEntry(int slot, Texture texture)
         {
@@ -158,18 +174,34 @@ public class TexturePool
                 return true;
             }
 
-            lock (_stateLock)
+            if (HasOwnPendingWrites())
             {
-                if (_fullRebuildRequired || _dirtySlots.Count > 0)
-                {
-                    return true;
-                }
+                return true;
+            }
+
+            if (_resetting.Count > 0)
+            {
+                return true;
             }
 
             lock (_disposalLock)
             {
                 return _retired.Count > 0;
             }
+        }
+    }
+
+    // A copy of the set not yet built, or a descriptor some copy has yet to be given
+    private bool HasOwnPendingWrites()
+    {
+        if (_owner == null && _poolResourceSets.Any(s => s == null))
+        {
+            return true;
+        }
+
+        lock (_stateLock)
+        {
+            return _dirtySlots.Any(s => s.Count > 0);
         }
     }
 
@@ -186,33 +218,21 @@ public class TexturePool
                 return true;
             }
 
-            lock (_stateLock)
-            {
-                return _fullRebuildRequired || _dirtySlots.Count > 0;
-            }
+            return HasOwnPendingWrites();
         }
     }
 
     /// <summary>
-    ///     Queue a single descriptor to be rewritten next frame.
+    ///     Queue a single descriptor to be rewritten, in each copy of the set when its frame slot comes round.
     /// </summary>
     internal void MarkSlotDirty(uint slot)
     {
         lock (_stateLock)
         {
-            _dirtySlots.Add(slot);
-        }
-    }
-
-    /// <summary>
-    ///     Force the whole set to be recreated next frame. Only needed when a descriptor that may be in use
-    ///     by in-flight frames is replaced, since that can't safely be rewritten in place.
-    /// </summary>
-    internal void MarkFullRebuild()
-    {
-        lock (_stateLock)
-        {
-            _fullRebuildRequired = true;
+            foreach (var dirty in _dirtySlots)
+            {
+                dirty.Add(slot);
+            }
         }
     }
 
@@ -400,9 +420,9 @@ public class TexturePool
     }
 
     /// <summary>
-    ///     Schedules the pool's descriptors to be brought up to date. Normally this only rewrites the
-    ///     descriptors that changed; the whole set is only recreated on first use or when an in-use
-    ///     descriptor was replaced.
+    ///     Schedules the pool's descriptors to be brought up to date: the copy of the set for the frame being
+    ///     recorded is given the descriptors that changed since that copy was last written. The copies are only
+    ///     created from scratch the first time.
     /// </summary>
     public void RegenerateDescriptorTables()
     {
@@ -417,13 +437,12 @@ public class TexturePool
     }
 
     /// <summary>
-    ///     The descriptor work a pool has queued up, taken in one go so it can be applied to a shared set
+    ///     The descriptor work a pool has queued up for one copy of the set, taken in one go so it can be applied to a
+    ///     shared set
     /// </summary>
     private sealed class PendingWork
     {
-        public bool Rebuild;
         public HashSet<uint> Dirty;
-        public List<RetiredEntry> Due;
         public Texture Fallback;
     }
 
@@ -438,58 +457,72 @@ public class TexturePool
         }
     }
 
-    private PendingWork TakeWork(Texture fallback)
+    private PendingWork TakeWork(Texture fallback, int copy)
     {
-        var work = new PendingWork { Fallback = fallback };
-
-        lock (_stateLock)
-        {
-            work.Rebuild = _fullRebuildRequired;
-            _fullRebuildRequired = false;
-            work.Dirty = _dirtySlots;
-            _dirtySlots = new HashSet<uint>();
-        }
-
-        // Retired slots whose grace period is over: reset their descriptor to the fallback, then release.
+        // Retired slots and textures whose grace period is over: every copy's descriptor goes back to the fallback
+        // (a texture only retired was replaced, and its slot already has the new one queued), then they are released
+        // once no copy, and no frame that used one, can reach them (ReleaseDue)
+        List<RetiredEntry> due = null;
         lock (_disposalLock)
         {
             for (var i = _retired.Count - 1; i >= 0; i--)
             {
                 if (_retired[i].Age >= RetireDelayFrames)
                 {
-                    work.Due ??= new List<RetiredEntry>();
-                    work.Due.Add(_retired[i]);
+                    due ??= new List<RetiredEntry>();
+                    due.Add(_retired[i]);
                     _retired.RemoveAt(i);
                 }
             }
         }
 
-        if (work.Due != null)
+        if (due != null)
         {
-            foreach (RetiredEntry e in work.Due)
+            foreach (RetiredEntry e in due)
             {
                 if (e.Slot >= 0)
                 {
-                    work.Dirty.Add((uint)e.Slot);
+                    MarkSlotDirty((uint)e.Slot);
                 }
             }
+
+            _resetting.AddRange(due);
+        }
+
+        var work = new PendingWork { Fallback = fallback };
+
+        lock (_stateLock)
+        {
+            work.Dirty = _dirtySlots[copy];
+            _dirtySlots[copy] = new HashSet<uint>();
         }
 
         return work;
     }
 
     /// <summary>
-    ///     Only once no descriptor references them anymore is it safe to destroy textures / reuse slots
+    ///     Called once a copy of the set has been brought up to date. A retired slot or texture is released once every
+    ///     copy has been written without it, and then CopyCount more updates have passed: each update first waits for
+    ///     the frame BUFFER_COUNT before it, so by then no frame that used an older copy can still be running.
     /// </summary>
-    private void ReleaseDue(PendingWork work)
+    private void ReleaseDue(int copy)
     {
-        if (work.Due == null)
+        for (var i = _resetting.Count - 1; i >= 0; i--)
         {
-            return;
-        }
+            RetiredEntry e = _resetting[i];
 
-        foreach (RetiredEntry e in work.Due)
-        {
+            if (e.PendingCopies != 0)
+            {
+                e.PendingCopies &= ~(1 << copy);
+                continue;
+            }
+
+            if (++e.Settled < CopyCount)
+            {
+                continue;
+            }
+
+            _resetting.RemoveAt(i);
             e.Texture?.Dispose();
             if (e.Slot >= 0)
             {
@@ -508,6 +541,12 @@ public class TexturePool
             return;
         }
 
+        // Once per frame: ReleaseDue counts updates as frames
+        if (_lastUpdateFrame == SceneRenderer.FrameIndex)
+        {
+            return;
+        }
+
         // The set can only be filled once every pool in it has its default texture. Until then nothing is
         // consumed, so we stay dirty and retry.
         Texture fallback = GetFallback();
@@ -518,31 +557,39 @@ public class TexturePool
             return;
         }
 
-        PendingWork work = TakeWork(fallback);
-        PendingWork secondaryWork = Secondary?.TakeWork(secondaryFallback);
+        _lastUpdateFrame = SceneRenderer.FrameIndex;
+        var copy = SceneRenderer.RecordingSlot;
 
-        var rebuild = work.Rebuild || secondaryWork?.Rebuild == true || _poolResourceSet == null;
+        // This frame's copy was last bound by the frame BUFFER_COUNT before it: wait for that to finish before
+        // writing the copy. Frame waits for it at its end anyway, so this rarely stalls.
+        SceneRenderer.WaitForRecordingSlot();
 
-        if (rebuild)
+        PendingWork work = TakeWork(fallback, copy);
+        PendingWork secondaryWork = Secondary?.TakeWork(secondaryFallback, copy);
+
+        if (_poolResourceSets[copy] == null)
         {
-            RebuildResourceSet(d, secondaryWork);
+            // First use: a copy that was never built was never bound, so all of them can be built now
+            for (var c = 0; c < CopyCount; c++)
+            {
+                if (_poolResourceSets[c] == null)
+                {
+                    _poolResourceSets[c] = BuildResourceSet(d, fallback, secondaryFallback);
+                }
+            }
         }
         else
         {
-            WriteDirtyDescriptors(_poolResourceSet, 0, work);
+            WriteDirtyDescriptors(_poolResourceSets[copy], 0, work);
 
             if (secondaryWork != null)
             {
-                Secondary.WriteDirtyDescriptors(_poolResourceSet, 1, secondaryWork);
+                Secondary.WriteDirtyDescriptors(_poolResourceSets[copy], 1, secondaryWork);
             }
         }
 
-        ReleaseDue(work);
-
-        if (secondaryWork != null)
-        {
-            Secondary.ReleaseDue(secondaryWork);
-        }
+        ReleaseDue(copy);
+        Secondary?.ReleaseDue(copy);
     }
 
     private void FillResources(BindableResource[] resources, int start, Texture fallback)
@@ -556,17 +603,17 @@ public class TexturePool
         }
     }
 
-    private void RebuildResourceSet(GraphicsDevice d, PendingWork secondaryWork)
+    private ResourceSet BuildResourceSet(GraphicsDevice d, Texture fallback, Texture secondaryFallback)
     {
         // The resources of each binding, one after another
         var resources = new BindableResource[TextureCount + (Secondary?.TextureCount ?? 0)];
 
-        FillResources(resources, 0, GetFallback());
-        Secondary?.FillResources(resources, (int)TextureCount, secondaryWork.Fallback);
+        FillResources(resources, 0, fallback);
+        Secondary?.FillResources(resources, (int)TextureCount, secondaryFallback);
 
-        ResourceSet old = _poolResourceSet;
-        _poolResourceSet = d.ResourceFactory.CreateResourceSet(new ResourceSetDescription(_poolLayout, resources));
-        old?.Dispose();
+        ResourceSet set = d.ResourceFactory.CreateResourceSet(new ResourceSetDescription(_poolLayout, resources));
+        set.Name = _resourceName;
+        return set;
     }
 
     private void WriteDirtyDescriptors(ResourceSet set, uint binding, PendingWork work)
@@ -608,6 +655,9 @@ public class TexturePool
         return _owner?.GetLayout() ?? _poolLayout;
     }
 
+    /// <summary>
+    ///     Binds the copy of the set for the frame being recorded
+    /// </summary>
     public void BindTexturePool(CommandList cl, uint slot)
     {
         // A secondary pool is bound with its owner's set
@@ -617,9 +667,10 @@ public class TexturePool
             return;
         }
 
-        if (_poolResourceSet != null)
+        ResourceSet set = _poolResourceSets[SceneRenderer.RecordingSlot];
+        if (set != null)
         {
-            cl.SetGraphicsResourceSet(slot, _poolResourceSet);
+            cl.SetGraphicsResourceSet(slot, set);
         }
     }
 
@@ -1679,22 +1730,18 @@ public class TexturePool
         }
 
         /// <summary>
-        ///     Tells the pool this handle's texture changed. A fresh handle only needs its own descriptor
-        ///     written. If the handle already had a texture, that descriptor may be sampled by frames that are
-        ///     still executing, so the whole set is recreated (the old one is retired by the device) and the
-        ///     old texture is destroyed after a grace period instead of immediately.
+        ///     Tells the pool this handle's texture changed: each copy of the set is given the new descriptor when
+        ///     its frame slot comes round. A texture it replaces may still be sampled by running frames, or through
+        ///     copies not yet rewritten, so it is destroyed only after a grace period, once no copy can reach it.
         /// </summary>
         private void PublishTexture(Texture previousTexture)
         {
             if (previousTexture != null && !ReferenceEquals(previousTexture, _texture))
             {
                 _pool.RetireTexture(previousTexture);
-                _pool.MarkFullRebuild();
             }
-            else
-            {
-                _pool.MarkSlotDirty(TexHandle);
-            }
+
+            _pool.MarkSlotDirty(TexHandle);
         }
 
         public void Clean()

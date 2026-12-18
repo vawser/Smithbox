@@ -61,7 +61,8 @@ public static class SceneRenderer
     private static bool _readyForReadback;
     private static int _readbackPendingFence = -1;
 
-    private const int BUFFER_COUNT = 3;
+    // Frames in flight: each has its draw fence, and its own copy of the texture pools' descriptor sets
+    internal const int BUFFER_COUNT = 3;
 
     // The bindless texture pools' sizes. The shaders clamp every index to these (Assets/Shaders/TexturePools.glsl), so
     // the two must match: a unit test checks them.
@@ -74,6 +75,27 @@ public static class SceneRenderer
     private const uint MaxBoneLimit = 4 * 1024 * 1024;
     private static readonly List<Fence> _drawFences = new();
     private static int _currentBuffer;
+
+    // The frame slot being recorded, from the start of the context's Draw to its submission. Unlike _currentBuffer, which
+    // Frame moves on before the UI is recorded, it is the same for everything the frame records, and the main list is
+    // submitted with _drawFences[_recordingSlot].
+    private static int _recordingSlot;
+    private static long _frameIndex;
+
+    /// <summary>The frame slot (0 to BUFFER_COUNT - 1) of the frame being recorded</summary>
+    internal static int RecordingSlot => _recordingSlot;
+
+    /// <summary>Counts submitted frames: it changes once per frame</summary>
+    internal static long FrameIndex => _frameIndex;
+
+    /// <summary>
+    ///     Waits until the last frame recorded in this frame's slot (BUFFER_COUNT frames ago) has finished on the GPU, so
+    ///     what only that frame used, such as the slot's copy of a descriptor set, can be rewritten.
+    /// </summary>
+    internal static void WaitForRecordingSlot()
+    {
+        Device.WaitForFence(_drawFences[_recordingSlot]);
+    }
 
     private static readonly List<(CommandList, Fence)> _postDrawCommandLists = new(2);
 
@@ -270,6 +292,7 @@ public static class SceneRenderer
         _readyForReadback = false;
         _readbackPendingFence = -1;
         _currentBuffer = 0;
+        _recordingSlot = 0;
         _loadInProgress = false;
         SuspendSceneDraws = false;
 
@@ -848,6 +871,10 @@ public static class SceneRenderer
         }
 
         _postDrawCommandLists.Clear();
+
+        // The frame is submitted: the next one records in the slot Frame moved on to
+        _recordingSlot = _currentBuffer;
+        _frameIndex++;
     }
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
