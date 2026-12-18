@@ -898,6 +898,9 @@ public sealed partial class CodeEditorWidget
         // Folded lines' "..." boxes
         DrawFoldBoxes(draw, m, first, last, textOffsetY);
 
+        // The bracket pair at the caret
+        DrawBrackets(draw, m);
+
         // Carets
         if (Active && (ImGui.GetTime() - CaretTime) % 1.0 < 0.55)
         {
@@ -1017,6 +1020,7 @@ public sealed partial class CodeEditorWidget
             OpenFind(false);
         if (canEdit && ImGui.MenuItem(LOC.Get("CODE_Menu_Replace"), "Ctrl+H"))
             OpenFind(true);
+        DrawBracketMenuItem();
         DrawFoldMenuItems();
 
         ImGui.EndPopup();
@@ -1554,6 +1558,7 @@ public sealed partial class CodeEditorWidget
         if (Pressed(ImGuiKey.RightArrow)) Run(() => { State.MoveRight(shift, true); StepOverFolds(true); });
         if (shift && Pressed(ImGuiKey.LeftBracket, false)) FoldAt(State.Primary.Caret.Line);
         if (shift && Pressed(ImGuiKey.RightBracket, false)) UnfoldAt(State.Primary.Caret.Line);
+        if (shift && Pressed(ImGuiKey.Backslash, false)) GoToMatchingBracket();
         if (Pressed(ImGuiKey.Home)) Run(() => State.MoveDocumentStart(shift));
         if (Pressed(ImGuiKey.End)) Run(() => State.MoveDocumentEnd(shift));
 
