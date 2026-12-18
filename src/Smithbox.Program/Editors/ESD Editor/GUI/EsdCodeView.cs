@@ -50,6 +50,7 @@ public class EsdCodeView
         View = view;
         CodeBox.ShowCurrentLine = true;
         CodeBox.AutoComplete = true;
+        CodeBox.Folding = true;
         CodeBox.Completions = Suggest;
         CodeBox.IsLink = IsLink;
         CodeBox.LinkClicked = FollowLink;
@@ -182,7 +183,8 @@ public class EsdCodeView
         var check = EsdScript.Read(Written.Text, file.Esd, EditCatalog, comments != null ? CommentOf : null, ScriptCache);
         Inexact = check.Error ?? (check.Changed || check.Comments.Count > 0 ? new EsdScriptError(0, 0, "ESD_Code_Inexact_Detail", check.Rebuilt, check.Comments.Count) : null);
 
-        CodeBox.SetText(Written.Text);
+        // The same file written again (after an edit): its folds stay
+        CodeBox.SetText(Written.Text, keepFolds: sameFile);
         // What reads but looks wrong in the text as written (a goto to a missing state), and why it's read-only
         CodeBox.SetMarkers(check.Warnings.Select(w => Marker(w, CodeMarkerKind.Warning))
             .Concat(check.Error != null ? new[] { Marker(check.Error, CodeMarkerKind.Error) } : Array.Empty<CodeMarker>()));

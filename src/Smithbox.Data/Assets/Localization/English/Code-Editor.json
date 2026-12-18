@@ -9,6 +9,10 @@
     { "Key": "CODE_Menu_Toggle_Comment", "Text": "Toggle Comment" },
     { "Key": "CODE_Menu_Find", "Text": "Find" },
     { "Key": "CODE_Menu_Replace", "Text": "Replace" },
+    { "Key": "CODE_Menu_Fold", "Text": "Fold" },
+    { "Key": "CODE_Menu_Unfold", "Text": "Unfold" },
+    { "Key": "CODE_Menu_Fold_All", "Text": "Fold all" },
+    { "Key": "CODE_Menu_Unfold_All", "Text": "Unfold all" },
 
     { "Key": "CODE_Find_Hint", "Text": "Find" },
     { "Key": "CODE_Replace_Hint", "Text": "Replace with" },

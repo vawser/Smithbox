@@ -34,6 +34,7 @@ public class LuaScriptView
         Editor = editor;
         CodeBox.ShowCurrentLine = true;
         CodeBox.AutoComplete = true;
+        CodeBox.Folding = true;
         CodeBox.Completions = ctx => Editor.Completion.Suggest(EditScript ?? Editor.SelectedScript, ctx);
         CodeBox.IsLink = IsDefinitionLink;
         CodeBox.LinkClicked = FollowDefinition;
@@ -58,8 +59,10 @@ public class LuaScriptView
     /// <summary>Fills the editor from a script (its undo history starts again)</summary>
     private void FillEditor(LuaScript script)
     {
+        // The same script again (a revert, a save): its folds stay
+        var same = ReferenceEquals(EditScript, script);
         EditScript = script;
-        CodeBox.SetText(script.Text);
+        CodeBox.SetText(script.Text, keepFolds: same);
         MarkedRevision = -1;
         EditRevision = script.Revision;
         SyncedBoxRevision = CodeBox.State.Document.Revision;

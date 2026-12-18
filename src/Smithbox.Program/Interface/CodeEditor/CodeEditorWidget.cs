@@ -181,10 +181,15 @@ public sealed partial class CodeEditorWidget
 
     /// <summary>
     /// Replaces the text and clears the undo history. Leaves the editor if it was active, without committing.
+    /// keepFolds: the folded lines stay folded where the same line text is found again (the same file written
+    /// again); else nothing is folded.
     /// </summary>
-    public void SetText(string text)
+    public void SetText(string text, bool keepFolds = false)
     {
+        var folds = keepFolds && FoldsModel != null ? FoldsModel.Keys() : null;
         State.SetText(text);
+        if (FoldsModel != null)
+            FoldsModel.Restore(folds);
         MarkerList.Clear();
         Active = false;
         PendingLeave = false;
@@ -533,7 +538,13 @@ public sealed partial class CodeEditorWidget
         var charWidth = CodepointWidth('0');
         var pad = MathF.Round(charWidth * 0.75f);
 
-        var gutterWidth = ShowLineNumbers ? charWidth * Math.Max(3, Digits(doc.LineCount)) + pad * 2 : 0f;
+        var foldWidth = FoldColumnWidth(charWidth);
+        var gutterWidth = (ShowLineNumbers ? charWidth * Math.Max(3, Digits(doc.LineCount)) + pad * 2 : 0f) + foldWidth;
+        GutterWidthNow = gutterWidth;
+        FoldWidthNow = foldWidth;
+
+        // A jump or Find since the last frame may have put a caret in a folded line
+        RevealCarets();
         var textLeft = gutterWidth + pad;
 
         var view = ImGui.GetContentRegionAvail();
@@ -585,8 +596,12 @@ public sealed partial class CodeEditorWidget
         }
 
         // The word a right-click opens the menu on
-        if (ContextMenuItems != null && ImGui.IsItemClicked(ImGuiMouseButton.Right))
-            MenuWord = WordAt(metrics, ImGui.GetMousePos());
+        if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
+        {
+            MenuLine = HitTest(metrics, ImGui.GetMousePos()).Line;
+            if (ContextMenuItems != null)
+                MenuWord = WordAt(metrics, ImGui.GetMousePos());
+        }
 
         var contextOpen = DrawContextMenu();
 
@@ -595,6 +610,8 @@ public sealed partial class CodeEditorWidget
         // While a find bar field has the keyboard, the keys are its own
         if (Active && !FindInputActive)
             HandleKeyboard(metrics);
+
+        RevealCarets();
 
         UpdateCompletion();
 
@@ -722,7 +739,7 @@ public sealed partial class CodeEditorWidget
         foreach (var mk in MarkerList.OrderBy(k => k.Kind == CodeMarkerKind.Error))
         {
             var l = Math.Clamp(mk.Line, 0, doc.LineCount - 1);
-            if (l < first || l > last)
+            if (l < first || l > last || IsHidden(l))
                 continue;
             var y0 = RowTop(l, 0);
             var y1 = RowTop(l, RowsIn(l));
@@ -878,6 +895,9 @@ public sealed partial class CodeEditorWidget
                 DrawSquiggle(draw, textX + x0, textX + x1, RowTop(l, sub) + m.LineHeight - drop, color));
         }
 
+        // Folded lines' "..." boxes
+        DrawFoldBoxes(draw, m, first, last, textOffsetY);
+
         // Carets
         if (Active && (ImGui.GetTime() - CaretTime) % 1.0 < 0.55)
         {
@@ -894,7 +914,8 @@ public sealed partial class CodeEditorWidget
         }
 
         // Gutter, drawn last so text scrolled sideways passes under it. A wrapped line is numbered on its first row.
-        if (ShowLineNumbers)
+        // The fold toggles are in its right-hand column.
+        if (gutterWidth > 0f)
         {
             var gx = m.Origin.X + scrollX;
             var top = m.Origin.Y + scrollY;
@@ -906,8 +927,10 @@ public sealed partial class CodeEditorWidget
             var numberColor = ImGui.GetColorU32(ImGuiCol.TextDisabled);
             var caretLines = Active ? State.Cursors.Select(c => c.Caret.Line).ToHashSet() : null;
             var bar = MathF.Max(2f, MathF.Round(ImGui.GetFontSize() / 7f));
-            for (var l = first; l <= last; l++)
+            for (var l = first; l <= last && ShowLineNumbers; l++)
             {
+                if (IsHidden(l))
+                    continue;
                 var label = (l + 1).ToString();
                 var w = ImGui.CalcTextSize(label).X;
                 var y = RowTop(l, 0) + textOffsetY;
@@ -924,8 +947,10 @@ public sealed partial class CodeEditorWidget
                     draw.AddRectFilled(new Vector2(gx, RowTop(l, 0)), new Vector2(gx + bar, RowTop(l, RowsIn(l))), color);
                 }
 
-                draw.AddText(new Vector2(gx + gutterWidth - pad - w, y), color, label);
+                draw.AddText(new Vector2(gx + gutterWidth - FoldWidthNow - pad - w, y), color, label);
             }
+
+            DrawFolds(draw, m, first, last, gx + gutterWidth, textOffsetY);
         }
     }
 
@@ -992,6 +1017,7 @@ public sealed partial class CodeEditorWidget
             OpenFind(false);
         if (canEdit && ImGui.MenuItem(LOC.Get("CODE_Menu_Replace"), "Ctrl+H"))
             OpenFind(true);
+        DrawFoldMenuItems();
 
         ImGui.EndPopup();
         return true;
@@ -1298,6 +1324,9 @@ public sealed partial class CodeEditorWidget
         var io = ImGui.GetIO();
         var mouse = ImGui.GetMousePos();
 
+        if (pressed && HandleFoldClick(m, mouse))
+            return;
+
         if (pressed)
         {
             var wasActive = Active;
@@ -1477,12 +1506,12 @@ public sealed partial class CodeEditorWidget
             }
             Run(() => State.Tab(shift));
         }
-        if (Pressed(ImGuiKey.LeftArrow)) Run(() => State.MoveLeft(shift, false));
-        if (Pressed(ImGuiKey.RightArrow)) Run(() => State.MoveRight(shift, false));
+        if (Pressed(ImGuiKey.LeftArrow)) Run(() => { State.MoveLeft(shift, false); StepOverFolds(false); });
+        if (Pressed(ImGuiKey.RightArrow)) Run(() => { State.MoveRight(shift, false); StepOverFolds(true); });
         // Wrapped, these move by row
         void Vertical(int n) => Run(() =>
         {
-            if (Wrapping)
+            if (RowMapped)
                 MoveRows(n, shift, m.LineHeight);
             else
                 State.MoveVertical(n, shift);
@@ -1521,8 +1550,10 @@ public sealed partial class CodeEditorWidget
         if (Pressed(ImGuiKey.Slash, false) || Pressed(ImGuiKey.KeypadDivide, false)) Run(State.ToggleLineComment);
         if (Pressed(ImGuiKey.Backspace)) Run(() => State.Backspace(true));
         if (Pressed(ImGuiKey.Delete)) Run(() => State.Delete(true));
-        if (Pressed(ImGuiKey.LeftArrow)) Run(() => State.MoveLeft(shift, true));
-        if (Pressed(ImGuiKey.RightArrow)) Run(() => State.MoveRight(shift, true));
+        if (Pressed(ImGuiKey.LeftArrow)) Run(() => { State.MoveLeft(shift, true); StepOverFolds(false); });
+        if (Pressed(ImGuiKey.RightArrow)) Run(() => { State.MoveRight(shift, true); StepOverFolds(true); });
+        if (shift && Pressed(ImGuiKey.LeftBracket, false)) FoldAt(State.Primary.Caret.Line);
+        if (shift && Pressed(ImGuiKey.RightBracket, false)) UnfoldAt(State.Primary.Caret.Line);
         if (Pressed(ImGuiKey.Home)) Run(() => State.MoveDocumentStart(shift));
         if (Pressed(ImGuiKey.End)) Run(() => State.MoveDocumentEnd(shift));
 
@@ -1772,8 +1803,13 @@ public sealed partial class CodeEditorWidget
             RowsDirty = true;
         }
 
+        if (FoldsChanged)
+            RowsDirty = true;
+
         if (!RowsDirty)
             return;
+
+        UpdateHidden();
 
         if (LineFirstRow.Length != lineCount + 1)
             LineFirstRow = new int[lineCount + 1];
@@ -1782,7 +1818,11 @@ public sealed partial class CodeEditorWidget
         for (var l = 0; l < lineCount; l++)
         {
             LineFirstRow[l] = row;
-            if (Wrapping)
+            if (Hidden != null && Hidden[l])
+            {
+                // A folded line takes no rows
+            }
+            else if (Wrapping)
             {
                 RowBreaks[l] ??= ComputeBreaks(State.Document.GetLine(l), WrapWidth);
                 row += RowBreaks[l].Length + 1;
@@ -1849,7 +1889,7 @@ public sealed partial class CodeEditorWidget
     /// </summary>
     private void EnsureRows()
     {
-        if (RowsDirty || RowBreaks.Count != State.Document.LineCount)
+        if (RowsDirty || FoldsChanged || RowBreaks.Count != State.Document.LineCount)
             UpdateRows(WrapWidth);
     }
 
@@ -1864,17 +1904,19 @@ public sealed partial class CodeEditorWidget
 
     private int RowsIn(int line)
     {
+        EnsureRows();
+        if (IsHidden(line))
+            return 0;
         if (!Wrapping)
             return 1;
-        EnsureRows();
         return RowBreaks[line].Length + 1;
     }
 
     private int FirstRow(int line)
     {
-        if (!Wrapping)
-            return line;
         EnsureRows();
+        if (!RowMapped)
+            return line;
         return LineFirstRow[line];
     }
 
@@ -1894,9 +1936,9 @@ public sealed partial class CodeEditorWidget
     /// </summary>
     private (int Line, int Sub) LineOfRow(int row)
     {
-        if (!Wrapping)
-            return (row, 0);
         EnsureRows();
+        if (!RowMapped)
+            return (row, 0);
 
         // The last line whose first row is at or before the row
         int lo = 0, hi = State.Document.LineCount - 1;

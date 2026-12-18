@@ -220,8 +220,10 @@ public class HavokScriptView
     /// <summary>Fills the editor from a script (its undo history starts again)</summary>
     private void FillEditor(HavokScript script)
     {
+        // The same script again (a revert, a save): its folds stay
+        var same = ReferenceEquals(EditScript, script);
         EditScript = script;
-        CodeBox.SetText(script.Text);
+        CodeBox.SetText(script.Text, keepFolds: same);
         MarkedResult = null;
         EditRevision = script.Revision;
         SyncedBoxRevision = CodeBox.State.Document.Revision;
@@ -264,6 +266,7 @@ public class HavokScriptView
         CodeBox.ReadOnly = !Editing;
         CodeBox.ShowCurrentLine = true;
         CodeBox.AutoComplete = true;
+        CodeBox.Folding = true;
         CodeBox.Draw("##havokScriptEdit", new System.Numerics.Vector2(-1, -1));
 
         if (CodeBox.Committed)
