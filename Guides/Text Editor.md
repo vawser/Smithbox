@@ -93,8 +93,10 @@ Ctrl+H find and replace in the box, and Ctrl+C / Ctrl+V copy and paste text.
 ## Tips
 
 - Add new entries to the **Base** file, not the DLC files: an entry with the same ID in the Base file wins.
-- Text can contain colour tags such as `<font color="#FF0000">`. Tags are coloured in the text box, so they stand out from the text. The editor can show a preview under each box and warns
-  about unclosed tags.
+- Text can contain colour tags such as `<font color="#FF0000">`. Tags are coloured in the text box, so they stand out
+  from the text. The editor can show a preview under each box and warns about unclosed tags.
+- Long lines wrap to fit the text box. Turn this off with **Wrap Text** in the Contents panel's settings menu to
+  scroll sideways instead. Wrapping only changes how the text is shown; it adds no line breaks.
 - Deleting two or more entries asks first, and can be undone.
 - In the [Param Editor](Param%20Editor.md), fields that point at text offer **Go to Text Entry**, which opens the entry
   here.

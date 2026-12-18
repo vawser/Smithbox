@@ -70,6 +70,9 @@ public sealed class TextEditorSettings : ICfgSection
     // Wrapped, markup-highlighted preview under each Contents text box
     public bool TextEditor_Contents_Show_Text_Preview = true;
 
+    // Wrap long lines in the text boxes (RtlTextInput's code editor) instead of scrolling sideways
+    public bool TextEditor_Contents_Wrap_Text = true;
+
     // Read-only reference column in the Contents panel: the same entry from vanilla, or from another language
     public bool TextEditor_Contents_Show_Reference = false;
     public bool TextEditor_Contents_Reference_Use_Vanilla = true;

@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Numerics;
 using System.Text;
 using Hexa.NET.ImGui;
+using StudioCore.Application;
 using StudioCore.Interface.CodeEditor;
 
 namespace StudioCore.Editors.TextEditor;
@@ -28,6 +29,44 @@ public static class RtlTextInput
     /// Draws the box and returns true when the text changed this frame. The caller commits on
     /// <see cref="Deactivated"/>, which fires on the frame the box is left.
     /// </summary>
+    /// <summary>
+    /// The height of a box showing <paramref name="rows"/> rows (for a box's smallest height).
+    /// </summary>
+    public static float RowsHeight(int rows) =>
+        rows * ImGui.GetTextLineHeightWithSpacing() + ImGui.GetStyle().FramePadding.Y * 2 + 1f;
+
+    /// <summary>
+    /// The most a box grows to fit its text: half the window (at least 150px), so a long description doesn't push the
+    /// other fields off screen. The box scrolls inside past that.
+    /// </summary>
+    public static float MaxFitHeight() => Math.Max(150f * DPI.UIScale(), ImGui.GetWindowHeight() * 0.5f);
+
+    /// <summary>
+    /// Draws the box at the height that shows all of its text without a vertical scrollbar, kept between
+    /// <paramref name="minHeight"/> and <paramref name="maxHeight"/> (past that it scrolls). A width of 0 or less fills the
+    /// space available. Otherwise as <see cref="Draw"/>.
+    /// </summary>
+    public static bool DrawFit(string id, ref string text, float width, float minHeight, float maxHeight)
+    {
+        var state = GetState(id);
+        var incoming = text ?? "";
+
+        float fit;
+        if (!state.Active && !state.PendingCommit && !TextShaper.ContainsRtl(incoming))
+        {
+            // The code editor: its own rows (adopting a newly selected entry first, so it is measured this frame)
+            fit = PreparePlainBox(state, incoming).FitHeight();
+        }
+        else
+        {
+            // The shaped box wraps too; estimate from the wrapped text
+            fit = TextHeight(incoming) + ImGui.GetStyle().WindowPadding.Y * 2;
+        }
+
+        var height = Math.Clamp(fit, minHeight, Math.Max(minHeight, maxHeight));
+        return Draw(id, ref text, new Vector2(width > 0 ? width : -1, height));
+    }
+
     public static bool Draw(string id, ref string text, Vector2 size)
     {
         var state = GetState(id);
@@ -95,6 +134,21 @@ public static class RtlTextInput
         state.Deactivated = false;
 
         return true;
+    }
+
+    /// <summary>
+    /// The height a text takes in a box (for sizing the box): its rows, wrapped at the width available when Wrap Text
+    /// is on, at the code editor's row height.
+    /// </summary>
+    public static float TextHeight(string text)
+    {
+        text ??= "";
+        var style = ImGui.GetStyle();
+        var size = CFG.Current.TextEditor.TextEditor_Contents_Wrap_Text
+            ? ImGui.CalcTextSize(text, false, MathF.Max(1f, ImGui.GetContentRegionAvail().X - style.ScrollbarSize - style.WindowPadding.X * 2))
+            : ImGui.CalcTextSize(text);
+        var rows = MathF.Max(1f, MathF.Round(size.Y / ImGui.GetFontSize()));
+        return rows * ImGui.GetTextLineHeightWithSpacing();
     }
 
     /// <summary>Whether the mouse is over the box, for tooltips.</summary>
@@ -204,15 +258,7 @@ public static class RtlTextInput
     private static bool DrawPlain(string id, State state, ref string text, Vector2 size)
     {
         var before = text ?? "";
-        var box = state.Box ??= new CodeEditorWidget(HtmlLanguage.Instance) { ShowLineNumbers = false, TabTypesTab = false, EscapeReverts = true };
-
-        // Another entry was selected, or the text changed outside the box (undo, a tool): adopt it while not in use
-        if (!box.IsActive && before != state.BoxText)
-        {
-            box.SetText(before);
-            state.BoxText = before;
-            state.BoxRevision = box.State.Document.Revision;
-        }
+        var box = PreparePlainBox(state, before);
 
         var wasActive = box.IsActive;
         box.Draw(id, size);
@@ -260,6 +306,31 @@ public static class RtlTextInput
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// The code editor for a box (made on first use), set up as an input box, with the caller's text adopted while it isn't
+    /// in use: another entry was selected, or the text changed outside the box (undo, a tool).
+    /// </summary>
+    private static CodeEditorWidget PreparePlainBox(State state, string text)
+    {
+        var box = state.Box ??= new CodeEditorWidget(HtmlLanguage.Instance)
+        {
+            ShowLineNumbers = false,
+            TabTypesTab = false,
+            EscapeReverts = true,
+            InputStyle = true,
+            ScrollPastEnd = false,
+        };
+        box.WordWrap = CFG.Current.TextEditor.TextEditor_Contents_Wrap_Text;
+
+        if (!box.IsActive && text != state.BoxText)
+        {
+            box.SetText(text);
+            state.BoxText = text;
+            state.BoxRevision = box.State.Document.Revision;
+        }
+        return box;
     }
 
     /// <summary>Where an edit ended: the end of what differs between the two texts.</summary>

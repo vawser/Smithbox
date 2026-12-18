@@ -86,7 +86,15 @@
     },
     {
       "Key": "TEXT_CogMenu_Show_Text_Preview_TT",
-      "Text": "Show a wrapped preview under each text box, with markup tags dimmed and <font color> text in its colour. The text boxes themselves can't wrap."
+      "Text": "Show a wrapped preview under each text box, with markup tags dimmed and <font color> text in its colour."
+    },
+    {
+      "Key": "TEXT_CogMenu_Wrap_Text",
+      "Text": "Wrap Text"
+    },
+    {
+      "Key": "TEXT_CogMenu_Wrap_Text_TT",
+      "Text": "Wrap long lines in the text boxes at their width, instead of scrolling sideways. Only the display wraps: no line breaks are added to the text."
     },
     {
       "Key": "TEXT_CogMenu_Show_Reference",

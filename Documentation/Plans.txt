@@ -63,7 +63,6 @@
 # Havok/Behavior Editor TODO
 #----------------------------------------------------
 - Character Reloader: add support for DS2S / DS1R
-- Script lines should stay in Edit mode
 
 #----------------------------------------------------
 # Cutscene Editor

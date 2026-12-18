@@ -172,8 +172,6 @@ public class TextEntryCreatorTool
         if (fmgEntryGroup == null)
             return;
 
-        var textboxHeight = 30;
-
         GUI.SimpleHeader(
             LOC.Get("TEXT_Creator_Header_Actions"),
             LOC.Get("TEXT_Creator_Header_Actions_TT"));
@@ -235,10 +233,8 @@ public class TextEntryCreatorTool
                     ImGui.Checkbox($"{LOC.Get("TEXT_Creator_Checkbox_Create_Slot", slot.Label)}##createSlot{i}", ref NewEntry_CreateSlot[i]);
                     GUI.Tooltip(LOC.Get("TEXT_Creator_Checkbox_Create_Slot_TT", slot.Label));
 
-                    var height = textboxHeight * DPI.UIScale() + ImGui.CalcTextSize(NewEntry_SlotText[i]).Y;
-
-                    // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
-                    RtlTextInput.Draw($"newEntryText_Slot{i}", ref NewEntry_SlotText[i], new Vector2(-1, height));
+                    // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text. It grows to fit.
+                    RtlTextInput.DrawFit($"newEntryText_Slot{i}", ref NewEntry_SlotText[i], -1, RtlTextInput.RowsHeight(2), RtlTextInput.MaxFitHeight());
                 }
             }
             else
@@ -248,10 +244,8 @@ public class TextEntryCreatorTool
                         LOC.Get("TEXT_Creator_Header_Basic"),
                         LOC.Get("TEXT_Creator_Header_Basic_TT"));
 
-                var height = textboxHeight * DPI.UIScale() + ImGui.CalcTextSize(NewEntry_BasicText).Y;
-
-                // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
-                RtlTextInput.Draw("newEntryText_BasicText", ref NewEntry_BasicText, new Vector2(-1, height));
+                // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text. It grows to fit.
+                RtlTextInput.DrawFit("newEntryText_BasicText", ref NewEntry_BasicText, -1, RtlTextInput.RowsHeight(2), RtlTextInput.MaxFitHeight());
             }
         }
 

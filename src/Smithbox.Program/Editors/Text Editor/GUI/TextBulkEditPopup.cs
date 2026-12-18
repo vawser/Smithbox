@@ -83,8 +83,8 @@ public class TextBulkEditPopup
                 ImGui.Text(LOC.Get("TEXT_BulkEdit_Label_Text"));
 
                 // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
-                RtlTextInput.Draw("bulkEditValueRtl", ref ValueText,
-                    new Vector2(400f * DPI.UIScale(), 100f * DPI.UIScale()));
+                RtlTextInput.DrawFit("bulkEditValueRtl", ref ValueText, 400f * DPI.UIScale(),
+                    RtlTextInput.RowsHeight(3), 300f * DPI.UIScale());
                 break;
 
             case BulkEditMode.AddPrefix:

@@ -55,6 +55,10 @@ public class TextContents
                 ref CFG.Current.TextEditor.TextEditor_Contents_Show_Text_Preview);
             GUI.Tooltip(LOC.Get("TEXT_CogMenu_Show_Text_Preview_TT"));
 
+            ImGui.Checkbox($"{LOC.Get("TEXT_CogMenu_Wrap_Text")}##wrapTextToggle",
+                ref CFG.Current.TextEditor.TextEditor_Contents_Wrap_Text);
+            GUI.Tooltip(LOC.Get("TEXT_CogMenu_Wrap_Text_TT"));
+
             ImGui.Checkbox($"{LOC.Get("TEXT_CogMenu_Show_Reference")}##referenceToggle",
                 ref CFG.Current.TextEditor.TextEditor_Contents_Show_Reference);
             GUI.Tooltip(LOC.Get("TEXT_Reference_Toggle_TT"));
@@ -261,17 +265,6 @@ public class TextContents
     }
 
     /// <summary>
-    /// Limit a text box's grown height to half the panel (at least 150px), so a long description
-    /// doesn't push the other fields off screen. The box scrolls inside past that.
-    /// </summary>
-    private static float CapBoxHeight(float height)
-    {
-        var max = Math.Max(150f * DPI.UIScale(), ImGui.GetWindowHeight() * 0.5f);
-
-        return Math.Min(height, max);
-    }
-
-    /// <summary>
     /// Apply the committed text box edit to the entry. Skipped when the text ends up as it
     /// was (typed then deleted again): that used to add an undo step and mark the file modified.
     /// A null entry and an empty box count as the same, since the box shows null as "".
@@ -405,15 +398,13 @@ public class TextContents
 
                 var curText = slot.Entry.Text ?? "";
 
-                // A title is one line (growing for multi-line titles); other slots start taller
-                var height = slot.IsTitle
-                    ? CapBoxHeight(Math.Max(32f * DPI.UIScale(), ImGui.CalcTextSize(curText).Y + 16f * DPI.UIScale()))
-                    : CapBoxHeight(100 * DPI.UIScale() + ImGui.CalcTextSize(curText).Y);
+                // The box grows to fit its text (up to half the panel); a title starts at one row, other slots at three
+                var minHeight = RtlTextInput.RowsHeight(slot.IsTitle ? 1 : 3);
 
                 // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
                 var textId = $"fmgTextInput_Slot{i}";
 
-                if (RtlTextInput.Draw(textId, ref curText, new Vector2(-1, height)))
+                if (RtlTextInput.DrawFit(textId, ref curText, -1, minHeight, RtlTextInput.MaxFitHeight()))
                 {
                     _textCache = curText;
                 }
@@ -438,7 +429,6 @@ public class TextContents
     /// </summary>
     public void DisplayBasicTextInput(FMG.Entry entry)
     {
-        var textboxHeight = 100;
         var textboxWidth = ImGui.GetWindowWidth() * 0.92f;
 
         if (ImGui.BeginTable($"fmgEditTableBasic", ColumnCount, ImGuiTableFlags.SizingFixedFit))
@@ -478,8 +468,6 @@ public class TextContents
             if (curText == null)
                 curText = "";
 
-            var height = CapBoxHeight(textboxHeight * DPI.UIScale() + ImGui.CalcTextSize(curText).Y);
-
             ImGui.TableNextRow();
 
             ImGui.TableSetColumnIndex(0);
@@ -491,7 +479,7 @@ public class TextContents
             // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
             const string textId = "fmgTextInputBasic";
 
-            if (RtlTextInput.Draw(textId, ref curText, new Vector2(-1, height)))
+            if (RtlTextInput.DrawFit(textId, ref curText, -1, RtlTextInput.RowsHeight(3), RtlTextInput.MaxFitHeight()))
             {
                 _textCache = curText;
             }

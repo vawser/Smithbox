@@ -8,8 +8,6 @@
 #----------------------------------------------------
 # Easy-Medium
 #----------------------------------------------------
-- [Havok/Behavior] Script lines should stay in Edit mode
-    - Edit mode is switched off on purpose because the edit box can't scroll to a line; needs scroll-to-line
 - [Animation] Add Character Preview (replace Weapon Assignment)
     - Reuse the Model Editor's ModelCharacterPreview
 - [Lua] Add option for Lua compile on save

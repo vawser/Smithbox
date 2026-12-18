@@ -6,7 +6,7 @@
     },
     {
       "Key": "TEXT_Contents_Preview_Toggle_TT",
-      "Text": "Show a wrapped preview under each text box, with markup tags dimmed and <font color> text in its colour. The text boxes themselves can't wrap.\n\nCurrent mode:\n{0}"
+      "Text": "Show a wrapped preview under each text box, with markup tags dimmed and <font color> text in its colour.\n\nCurrent mode:\n{0}"
     },
     {
       "Key": "TEXT_Contents_Preview_Shown",

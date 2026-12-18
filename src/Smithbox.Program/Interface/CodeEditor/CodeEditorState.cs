@@ -337,6 +337,12 @@ public sealed class CodeEditorState
         return new CodePosition(p.Line, i);
     }
 
+    /// <summary>
+    /// Moves every cursor with <paramref name="move"/>, then merges cursors that meet (the view's own moves, such as by
+    /// wrapped row, use this).
+    /// </summary>
+    public void MoveCursors(Func<CodeCursor, CodeCursor> move) => MoveEach(move);
+
     private void MoveEach(Func<CodeCursor, CodeCursor> move)
     {
         for (var i = 0; i < CursorList.Count; i++)

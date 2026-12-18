@@ -69,6 +69,25 @@ public sealed class CodeEditorWidget
     public bool ShowCurrentLine { get; set; }
 
     /// <summary>
+    /// Wraps lines at the editor's width, at spaces where it can (a word wider than the editor is split), instead of
+    /// scrolling sideways. Up, Down, Home and End then move by wrapped row. Line numbers are shown on a line's first
+    /// row.
+    /// </summary>
+    public bool WordWrap { get; set; }
+
+    /// <summary>
+    /// Looks like ImGui's own text boxes: the input background (FrameBg), frame rounding, frame border and frame padding,
+    /// instead of a bordered panel.
+    /// </summary>
+    public bool InputStyle { get; set; }
+
+    /// <summary>
+    /// Lets the last line scroll up near the top of the view (as in a code editor). Off: the scroll ends at the last line,
+    /// so a box sized by <see cref="FitHeight"/> needs no scrollbar.
+    /// </summary>
+    public bool ScrollPastEnd { get; set; } = true;
+
+    /// <summary>
     /// Tab types a tab (or spaces). Off: Tab leaves the editor, applying the edit, as in a plain text box.
     /// </summary>
     public bool TabTypesTab { get; set; } = true;
@@ -172,6 +191,25 @@ public sealed class CodeEditorWidget
     }
 
     public string GetText() => State.GetText();
+
+    /// <summary>
+    /// The height that shows every row without a vertical scrollbar (as laid out last frame, so at the last width), the
+    /// find bar included. Pass it, capped, as the height to <see cref="Draw"/>.
+    /// </summary>
+    public float FitHeight()
+    {
+        var style = ImGui.GetStyle();
+        var padding = InputStyle ? style.FramePadding.Y : style.WindowPadding.Y;
+        var height = Math.Max(1, RowCount) * ImGui.GetTextLineHeightWithSpacing() + padding * 2 + 1f;
+        if (HadHorizontalScrollbar)
+            height += style.ScrollbarSize;
+        if (FindOpen)
+            height += BarHeight;
+        return height;
+    }
+
+    private bool HadHorizontalScrollbar;
+    private Vector2 ChildPadding;
 
     /// <summary>
     /// Gives up the keyboard without committing (another box takes the edit over from here).
@@ -315,14 +353,35 @@ public sealed class CodeEditorWidget
         if (FindOpen && size.Y > 0)
             childSize.Y = Math.Max(ImGui.GetTextLineHeightWithSpacing() * 3, size.Y - BarHeight);
 
+        // As an input box: what ImGui pushes for InputTextMultiline's child. Read by BeginChild only, so popped right
+        // after it (the right-click menu keeps the usual padding).
+        var style = ImGui.GetStyle();
+        ChildPadding = InputStyle ? style.FramePadding : style.WindowPadding;
+        if (InputStyle)
+        {
+            ImGui.PushStyleColor(ImGuiCol.ChildBg, ImGui.GetColorU32(ImGuiCol.FrameBg));
+            ImGui.PushStyleVar(ImGuiStyleVar.ChildRounding, style.FrameRounding);
+            ImGui.PushStyleVar(ImGuiStyleVar.ChildBorderSize, style.FrameBorderSize);
+            ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, style.FramePadding);
+        }
+
         // NoNavInputs: the arrow keys move the caret, not ImGui's keyboard navigation
+        // Wrapped text never scrolls sideways
         ImGui.BeginChild("##codeEditor", childSize, ImGuiChildFlags.Borders,
-            ImGuiWindowFlags.NoNavInputs | ImGuiWindowFlags.HorizontalScrollbar);
+            ImGuiWindowFlags.NoNavInputs | (WordWrap ? ImGuiWindowFlags.None : ImGuiWindowFlags.HorizontalScrollbar));
+
+        if (InputStyle)
+        {
+            ImGui.PopStyleVar(3);
+            ImGui.PopStyleColor();
+        }
 
         // Anywhere over the editor, its scrollbars included (even while one is being dragged), or over its find bar
         Hovered = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) || BarHovered;
 
         DrawContents();
+
+        HadHorizontalScrollbar = ImGui.GetScrollMaxX() > 0f;
 
         ImGui.EndChild();
         ImGui.PopID();
@@ -338,11 +397,25 @@ public sealed class CodeEditorWidget
         var gutterWidth = ShowLineNumbers ? charWidth * Math.Max(3, Digits(doc.LineCount)) + pad * 2 : 0f;
         var textLeft = gutterWidth + pad;
 
-        UpdateLineWidths();
-
         var view = ImGui.GetContentRegionAvail();
-        var contentWidth = textLeft + MaxLineWidth + charWidth * 4;
-        var contentHeight = doc.LineCount * lineHeight + Math.Max(0f, view.Y - lineHeight * 2);
+
+        // Wrapping: the rows fit the width left of a vertical scrollbar whether or not one is shown, so it appearing
+        // doesn't re-wrap the text (which could hide it again)
+        float contentWidth;
+        if (WordWrap)
+        {
+            var style = ImGui.GetStyle();
+            var inner = ImGui.GetWindowWidth() - ChildPadding.X * 2 - style.ScrollbarSize;
+            UpdateRows(MathF.Max(charWidth * 4, inner - textLeft - pad));
+            contentWidth = view.X;
+        }
+        else
+        {
+            UpdateRows(0f);
+            UpdateLineWidths();
+            contentWidth = textLeft + MaxLineWidth + charWidth * 4;
+        }
+        var contentHeight = RowCount * lineHeight + (ScrollPastEnd ? Math.Max(0f, view.Y - lineHeight * 2) : 0f);
 
         // An item over the whole text: it sizes the scroll area and takes the mouse, so a drag selects text
         ImGui.PushItemFlag(ImGuiItemFlags.NoNav | ImGuiItemFlags.NoTabStop, true);
@@ -391,13 +464,17 @@ public sealed class CodeEditorWidget
 
         DrawText(metrics, gutterWidth, pad);
 
-        // A Ctrl+hovered link is underlined
+        // A Ctrl+hovered link is underlined (on each row it covers)
         if (HoverLink is { } link)
         {
-            var y = origin.Y + (link.Start.Line + 1) * lineHeight - MathF.Max(1f, lineHeight * 0.12f);
-            var x0 = origin.X + textLeft + XOf(link.Start.Line, link.Start.Column);
-            var x1 = origin.X + textLeft + XOf(link.End.Line, link.End.Column);
-            ImGui.GetWindowDrawList().AddLine(new Vector2(x0, y), new Vector2(x1, y), ImGui.GetColorU32(ImGuiCol.Text));
+            var draw = ImGui.GetWindowDrawList();
+            var color = ImGui.GetColorU32(ImGuiCol.Text);
+            var lift = MathF.Max(1f, lineHeight * 0.12f);
+            ForEachRowPiece(link.Start, link.End, link.Start.Line, link.End.Line, 0f, (l, sub, x0, x1) =>
+            {
+                var y = origin.Y + (FirstRow(l) + sub + 1) * lineHeight - lift;
+                draw.AddLine(new Vector2(origin.X + textLeft + x0, y), new Vector2(origin.X + textLeft + x1, y), color);
+            });
         }
     }
 
@@ -411,9 +488,10 @@ public sealed class CodeEditorWidget
     private CodeWordHit? WordAt(Metrics m, Vector2 mouse)
     {
         var doc = State.Document;
-        var line = (int)MathF.Floor((mouse.Y - m.Origin.Y) / m.LineHeight);
-        if (line < 0 || line >= doc.LineCount)
+        var row = (int)MathF.Floor((mouse.Y - m.Origin.Y) / m.LineHeight);
+        if (row < 0 || row >= RowCount)
             return null;
+        var (line, sub) = LineOfRow(row);
 
         // The character under the mouse (not the nearest caret position)
         var text = doc.GetLine(line);
@@ -422,7 +500,8 @@ public sealed class CodeEditorWidget
             return null;
         var x = 0f;
         var index = -1;
-        for (var i = 0; i < text.Length; i++)
+        var rowEnd = RowEnd(line, sub);
+        for (var i = RowStart(line, sub); i < rowEnd; i++)
         {
             var next = text[i] == '\t' ? NextTabStop(x) : x + WidthAt(text, i);
             if (target < next)
@@ -462,8 +541,12 @@ public sealed class CodeEditorWidget
         var scrollX = ImGui.GetScrollX();
         var scrollY = ImGui.GetScrollY();
 
-        var first = Math.Max(0, (int)(scrollY / m.LineHeight));
-        var last = Math.Min(doc.LineCount - 1, (int)((scrollY + m.View.Y) / m.LineHeight) + 1);
+        // The visible rows, and the lines they belong to
+        var rowCount = RowCount;
+        var firstRow = Math.Clamp((int)(scrollY / m.LineHeight), 0, Math.Max(0, rowCount - 1));
+        var lastRow = Math.Min(rowCount - 1, (int)((scrollY + m.View.Y) / m.LineHeight) + 1);
+        var first = LineOfRow(firstRow).Line;
+        var last = LineOfRow(Math.Max(firstRow, lastRow)).Line;
 
         var textColor = ImGui.GetColorU32(ImGuiCol.Text);
         var selectColor = ImGui.GetColorU32(ImGuiCol.TextSelectedBg);
@@ -472,7 +555,9 @@ public sealed class CodeEditorWidget
         var textX = m.Origin.X + m.TextLeft;
         var rightEdge = m.Origin.X + scrollX + m.View.X;
 
-        // Current line of each caret, when it has no selection (of the primary caret only while inactive, when kept)
+        float RowTop(int line, int sub) => m.Origin.Y + (FirstRow(line) + sub) * m.LineHeight;
+
+        // Current row of each caret, when it has no selection (of the primary caret only while inactive, when kept)
         if (Active || ShowCurrentLine)
         {
             foreach (var c in State.Cursors)
@@ -481,7 +566,7 @@ public sealed class CodeEditorWidget
                     continue;
                 if (c.HasSelection || c.Caret.Line < first || c.Caret.Line > last)
                     continue;
-                var y = m.Origin.Y + c.Caret.Line * m.LineHeight;
+                var y = RowTop(c.Caret.Line, SubRowOf(c.Caret));
                 draw.AddRectFilled(new Vector2(m.Origin.X + scrollX, y), new Vector2(rightEdge, y + m.LineHeight), currentLineColor);
             }
         }
@@ -495,11 +580,14 @@ public sealed class CodeEditorWidget
             for (var k = CodeSearch.LowerBound(matches, new CodePosition(first, 0)); k < matches.Count && matches[k].Start.Line <= last; k++)
             {
                 var match = matches[k];
-                var y = m.Origin.Y + match.Start.Line * m.LineHeight;
-                var a = new Vector2(textX + XOf(match.Start.Line, match.Start.Column), y);
-                var b = new Vector2(textX + XOf(match.End.Line, match.End.Column), y + m.LineHeight);
-                draw.AddRectFilled(a, b, matchColor);
-                draw.AddRect(a, b, outlineColor);
+                ForEachRowPiece(match.Start, match.End, first, last, 0f, (l, sub, x0, x1) =>
+                {
+                    var y = RowTop(l, sub);
+                    var a = new Vector2(textX + x0, y);
+                    var b = new Vector2(textX + x1, y + m.LineHeight);
+                    draw.AddRectFilled(a, b, matchColor);
+                    draw.AddRect(a, b, outlineColor);
+                });
             }
         }
 
@@ -508,26 +596,24 @@ public sealed class CodeEditorWidget
         {
             if (!c.HasSelection || c.End.Line < first || c.Start.Line > last)
                 continue;
-
-            var from = Math.Max(first, c.Start.Line);
-            var to = Math.Min(last, c.End.Line);
-            for (var l = from; l <= to; l++)
+            ForEachRowPiece(c.Start, c.End, first, last, newlineWidth, (l, sub, x0, x1) =>
             {
-                var x0 = l == c.Start.Line ? XOf(l, c.Start.Column) : 0f;
-                var x1 = l == c.End.Line ? XOf(l, c.End.Column) : LineWidth(l) + newlineWidth;
-                var y = m.Origin.Y + l * m.LineHeight;
+                var y = RowTop(l, sub);
                 draw.AddRectFilled(new Vector2(textX + x0, y), new Vector2(textX + x1, y + m.LineHeight), selectColor);
-            }
+            });
         }
 
         // Text, in runs of one colour. Tabs split runs too: they are placed on tab stops here, as ImGui draws a tab as
         // a fixed-width glyph.
         var textOffsetY = (m.LineHeight - ImGui.GetFontSize()) * 0.5f;
         var tokenColors = TokenColors(textColor);
-        for (var l = first; l <= last; l++)
+        for (var row = firstRow; row <= lastRow; row++)
         {
+            var (l, sub) = LineOfRow(row);
             var line = doc.GetLine(l);
-            if (line.Length == 0)
+            var start = RowStart(l, sub);
+            var end = RowEnd(l, sub);
+            if (end <= start)
                 continue;
 
             var tokens = Highlighter.GetTokens(l);
@@ -541,14 +627,14 @@ public sealed class CodeEditorWidget
                     : textColor;
             }
 
-            var y = m.Origin.Y + l * m.LineHeight + textOffsetY;
+            var y = m.Origin.Y + row * m.LineHeight + textOffsetY;
             var x = 0f;
-            var runStart = 0;
+            var runStart = start;
             var runX = 0f;
-            var runColor = ColorAt(0);
-            for (var i = 0; i <= line.Length; i++)
+            var runColor = ColorAt(start);
+            for (var i = start; i <= end; i++)
             {
-                var atEnd = i == line.Length;
+                var atEnd = i == end;
                 var isTab = !atEnd && line[i] == '\t';
                 var color = atEnd || isTab ? runColor : ColorAt(i);
 
@@ -557,7 +643,7 @@ public sealed class CodeEditorWidget
                     if (i > runStart)
                         draw.AddText(new Vector2(textX + runX, y), runColor, line.Substring(runStart, i - runStart));
 
-                    // Nothing further on this line is visible
+                    // Nothing further on this row is visible
                     if (atEnd || textX + x > rightEdge)
                         break;
 
@@ -566,7 +652,7 @@ public sealed class CodeEditorWidget
                         x = NextTabStop(x);
                         runStart = i + 1;
                         runX = x;
-                        if (i + 1 < line.Length)
+                        if (i + 1 < end)
                             runColor = ColorAt(i + 1);
                         continue;
                     }
@@ -585,12 +671,14 @@ public sealed class CodeEditorWidget
         {
             var markColor = ImGui.GetColorU32(ImGuiCol.TextDisabled, 0.6f);
             var dot = MathF.Max(1f, MathF.Round(ImGui.GetFontSize() / 12f));
-            for (var l = first; l <= last; l++)
+            for (var row = firstRow; row <= lastRow; row++)
             {
+                var (l, sub) = LineOfRow(row);
                 var line = doc.GetLine(l);
-                var midY = m.Origin.Y + l * m.LineHeight + m.LineHeight * 0.5f;
+                var end = RowEnd(l, sub);
+                var midY = m.Origin.Y + row * m.LineHeight + m.LineHeight * 0.5f;
                 var x = 0f;
-                for (var i = 0; i < line.Length; i++)
+                for (var i = RowStart(l, sub); i < end; i++)
                 {
                     var c = line[i];
                     if (c == '\t')
@@ -631,13 +719,14 @@ public sealed class CodeEditorWidget
             {
                 if (c.Caret.Line < first || c.Caret.Line > last)
                     continue;
-                var x = textX + XOf(c.Caret.Line, c.Caret.Column);
-                var y = m.Origin.Y + c.Caret.Line * m.LineHeight;
+                var p = PointOf(c.Caret, m.LineHeight);
+                var x = textX + p.X;
+                var y = m.Origin.Y + p.Y;
                 draw.AddRectFilled(new Vector2(x, y), new Vector2(x + caretWidth, y + m.LineHeight), textColor);
             }
         }
 
-        // Gutter, drawn last so text scrolled sideways passes under it
+        // Gutter, drawn last so text scrolled sideways passes under it. A wrapped line is numbered on its first row.
         if (ShowLineNumbers)
         {
             var gx = m.Origin.X + scrollX;
@@ -653,7 +742,7 @@ public sealed class CodeEditorWidget
             {
                 var label = (l + 1).ToString();
                 var w = ImGui.CalcTextSize(label).X;
-                var y = m.Origin.Y + l * m.LineHeight + textOffsetY;
+                var y = RowTop(l, 0) + textOffsetY;
                 var color = caretLines != null && caretLines.Contains(l) ? textColor : numberColor;
                 draw.AddText(new Vector2(gx + gutterWidth - pad - w, y), color, label);
             }
@@ -1202,18 +1291,27 @@ public sealed class CodeEditorWidget
         }
         if (Pressed(ImGuiKey.LeftArrow)) Run(() => State.MoveLeft(shift, false));
         if (Pressed(ImGuiKey.RightArrow)) Run(() => State.MoveRight(shift, false));
-        if (Pressed(ImGuiKey.UpArrow)) Run(() => State.MoveVertical(-1, shift));
-        if (Pressed(ImGuiKey.DownArrow)) Run(() => State.MoveVertical(1, shift));
-        if (Pressed(ImGuiKey.Home)) Run(() => State.MoveHome(shift));
-        if (Pressed(ImGuiKey.End)) Run(() => State.MoveEnd(shift));
+        // Wrapped, these move by row
+        void Vertical(int n) => Run(() =>
+        {
+            if (Wrapping)
+                MoveRows(n, shift, m.LineHeight);
+            else
+                State.MoveVertical(n, shift);
+        });
+
+        if (Pressed(ImGuiKey.UpArrow)) Vertical(-1);
+        if (Pressed(ImGuiKey.DownArrow)) Vertical(1);
+        if (Pressed(ImGuiKey.Home)) Run(() => { if (Wrapping) MoveRowEdge(false, shift); else State.MoveHome(shift); });
+        if (Pressed(ImGuiKey.End)) Run(() => { if (Wrapping) MoveRowEdge(true, shift); else State.MoveEnd(shift); });
         if (Pressed(ImGuiKey.PageUp))
         {
-            Run(() => State.MoveVertical(-pageLines, shift));
+            Vertical(-pageLines);
             ImGui.SetScrollY(Math.Max(0f, ImGui.GetScrollY() - pageLines * m.LineHeight));
         }
         if (Pressed(ImGuiKey.PageDown))
         {
-            Run(() => State.MoveVertical(pageLines, shift));
+            Vertical(pageLines);
             ImGui.SetScrollY(Math.Min(ImGui.GetScrollMaxY(), ImGui.GetScrollY() + pageLines * m.LineHeight));
         }
     }
@@ -1349,7 +1447,8 @@ public sealed class CodeEditorWidget
         var scrollY = ImGui.GetScrollY();
         var scrollX = ImGui.GetScrollX();
 
-        var top = caret.Line * m.LineHeight;
+        var point = PointOf(caret, m.LineHeight);
+        var top = point.Y;
         if (CenterCaret)
         {
             ImGui.SetScrollY(Math.Max(0f, top - m.View.Y * 0.4f));
@@ -1360,7 +1459,10 @@ public sealed class CodeEditorWidget
         else if (top + m.LineHeight > scrollY + m.View.Y)
             ImGui.SetScrollY(top + m.LineHeight - m.View.Y);
 
-        var x = m.TextLeft + XOf(caret.Line, caret.Column);
+        if (Wrapping)
+            return;
+
+        var x = m.TextLeft + point.X;
         var margin = charWidth * 4;
         if (x - margin < scrollX + m.TextLeft)
             ImGui.SetScrollX(Math.Max(0f, x - m.TextLeft - margin));
@@ -1371,26 +1473,14 @@ public sealed class CodeEditorWidget
     private CodePosition HitTest(Metrics m, Vector2 mouse)
     {
         var doc = State.Document;
-        var line = (int)MathF.Floor((mouse.Y - m.Origin.Y) / m.LineHeight);
-        if (line < 0)
+        var row = (int)MathF.Floor((mouse.Y - m.Origin.Y) / m.LineHeight);
+        if (row < 0)
             return doc.Start;
-        if (line >= doc.LineCount)
+        if (row >= RowCount)
             return doc.End;
 
-        var target = mouse.X - (m.Origin.X + m.TextLeft);
-        var text = doc.GetLine(line);
-        var x = 0f;
-        var i = 0;
-        while (i < text.Length)
-        {
-            var step = char.IsHighSurrogate(text[i]) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]) ? 2 : 1;
-            var next = text[i] == '\t' ? NextTabStop(x) : x + WidthAt(text, i);
-            if (next > target)
-                return new CodePosition(line, target - x < next - target ? i : i + step);
-            x = next;
-            i += step;
-        }
-        return new CodePosition(line, text.Length);
+        var (line, sub) = LineOfRow(row);
+        return ColumnAtX(line, sub, mouse.X - (m.Origin.X + m.TextLeft));
     }
 
     // ------------------------------------------------------------------
@@ -1414,13 +1504,6 @@ public sealed class CodeEditorWidget
     {
         var tab = CodepointWidth(' ') * Math.Max(1, State.TabSize);
         return (MathF.Floor(x / tab + 0.001f) + 1) * tab;
-    }
-
-    private float LineWidth(int line)
-    {
-        if (line < LineWidths.Count && LineWidths[line] >= 0)
-            return LineWidths[line];
-        return XOf(line, State.Document.GetLineLength(line));
     }
 
     /// <summary>
@@ -1460,8 +1543,341 @@ public sealed class CodeEditorWidget
         return d;
     }
 
+    // ------------------------------------------------------------------
+    // Rows: each line is one row, or several when wrapped
+    // ------------------------------------------------------------------
+
+    // The width rows wrap at (0: no wrapping), and for each line the columns its second and later rows start at (null:
+    // not measured yet). LineFirstRow[l] is the row line l starts on; LineFirstRow[LineCount] is the row count.
+    private float WrapWidth;
+    private readonly List<int[]> RowBreaks = new();
+    private int[] LineFirstRow = Array.Empty<int>();
+    private bool RowsDirty = true;
+    private float RowsFontSize = -1f;
+    private int RowsTabSize = -1;
+    private static readonly int[] NoBreaks = Array.Empty<int>();
+
+    private bool Wrapping => WrapWidth > 0f;
+
+    /// <summary>
+    /// Brings the wrapped rows up to date for a wrap width (0 for none). Called once a frame before anything is laid out.
+    /// </summary>
+    private void UpdateRows(float wrapWidth)
+    {
+        var fontSize = ImGui.GetFontSize();
+        var lineCount = State.Document.LineCount;
+        if (wrapWidth != WrapWidth || fontSize != RowsFontSize || State.TabSize != RowsTabSize || RowBreaks.Count != lineCount)
+        {
+            WrapWidth = wrapWidth;
+            RowsFontSize = fontSize;
+            RowsTabSize = State.TabSize;
+            RowBreaks.Clear();
+            RowBreaks.AddRange(Enumerable.Repeat<int[]>(null, lineCount));
+            RowsDirty = true;
+        }
+
+        if (!RowsDirty)
+            return;
+
+        if (LineFirstRow.Length != lineCount + 1)
+            LineFirstRow = new int[lineCount + 1];
+
+        var row = 0;
+        for (var l = 0; l < lineCount; l++)
+        {
+            LineFirstRow[l] = row;
+            if (Wrapping)
+            {
+                RowBreaks[l] ??= ComputeBreaks(State.Document.GetLine(l), WrapWidth);
+                row += RowBreaks[l].Length + 1;
+            }
+            else
+            {
+                row++;
+            }
+        }
+        LineFirstRow[lineCount] = row;
+        RowsDirty = false;
+    }
+
+    /// <summary>
+    /// Where a line wraps: a row ends after the last space that fits, or (a word wider than the row) before the
+    /// character that doesn't fit. Spaces at the end of a row may run past the edge, so a row never starts with the space
+    /// it broke at.
+    /// </summary>
+    private int[] ComputeBreaks(string text, float width)
+    {
+        List<int> breaks = null;
+        var x = 0f;
+        var rowStart = 0;
+        var lastBreak = -1;
+        var i = 0;
+        while (i < text.Length)
+        {
+            var c = text[i];
+            var step = char.IsHighSurrogate(c) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]) ? 2 : 1;
+            var next = c == '\t' ? NextTabStop(x) : x + WidthAt(text, i);
+
+            if (next > width && i > rowStart && !char.IsWhiteSpace(c))
+            {
+                var brk = lastBreak > rowStart ? lastBreak : i;
+                (breaks ??= new List<int>()).Add(brk);
+                rowStart = brk;
+                lastBreak = -1;
+                x = MeasureRange(text, brk, i);
+                continue;
+            }
+
+            if (char.IsWhiteSpace(c))
+                lastBreak = i + step;
+            x = next;
+            i += step;
+        }
+        return breaks == null ? NoBreaks : breaks.ToArray();
+    }
+
+    /// <summary>
+    /// The width of text[from..to), with tab stops counted from <paramref name="from"/> (a row's start).
+    /// </summary>
+    private float MeasureRange(string text, int from, int to)
+    {
+        var x = 0f;
+        to = Math.Min(to, text.Length);
+        for (var i = from; i < to; i++)
+            x = text[i] == '\t' ? NextTabStop(x) : x + WidthAt(text, i);
+        return x;
+    }
+
+    /// <summary>
+    /// Re-measures after an edit made earlier this frame (a key typed before an arrow key, say).
+    /// </summary>
+    private void EnsureRows()
+    {
+        if (RowsDirty || RowBreaks.Count != State.Document.LineCount)
+            UpdateRows(WrapWidth);
+    }
+
+    private int RowCount
+    {
+        get
+        {
+            EnsureRows();
+            return LineFirstRow[^1];
+        }
+    }
+
+    private int RowsIn(int line)
+    {
+        if (!Wrapping)
+            return 1;
+        EnsureRows();
+        return RowBreaks[line].Length + 1;
+    }
+
+    private int FirstRow(int line)
+    {
+        if (!Wrapping)
+            return line;
+        EnsureRows();
+        return LineFirstRow[line];
+    }
+
+    private int RowStart(int line, int sub) => sub == 0 ? 0 : RowsBreaksOf(line)[sub - 1];
+
+    private int[] RowsBreaksOf(int line)
+    {
+        EnsureRows();
+        return RowBreaks[line];
+    }
+
+    private int RowEnd(int line, int sub) =>
+        sub + 1 < RowsIn(line) ? RowsBreaksOf(line)[sub] : State.Document.GetLineLength(line);
+
+    /// <summary>
+    /// The line a row belongs to, and which of the line's rows it is.
+    /// </summary>
+    private (int Line, int Sub) LineOfRow(int row)
+    {
+        if (!Wrapping)
+            return (row, 0);
+        EnsureRows();
+
+        // The last line whose first row is at or before the row
+        int lo = 0, hi = State.Document.LineCount - 1;
+        while (lo < hi)
+        {
+            var mid = (lo + hi + 1) / 2;
+            if (LineFirstRow[mid] <= row)
+                lo = mid;
+            else
+                hi = mid - 1;
+        }
+        return (lo, Math.Min(row - LineFirstRow[lo], RowsIn(lo) - 1));
+    }
+
+    /// <summary>
+    /// Which of its line's rows a position is on. A position at a wrap point is at the start of the next row.
+    /// </summary>
+    private int SubRowOf(CodePosition p)
+    {
+        if (!Wrapping)
+            return 0;
+        var breaks = RowsBreaksOf(p.Line);
+        var sub = 0;
+        while (sub < breaks.Length && breaks[sub] <= p.Column)
+            sub++;
+        return sub;
+    }
+
+    /// <summary>
+    /// A position's place relative to the text's top left: the x within its row, and the top of its row.
+    /// </summary>
+    private Vector2 PointOf(CodePosition p, float lineHeight)
+    {
+        var sub = SubRowOf(p);
+        var x = MeasureRange(State.Document.GetLine(p.Line), RowStart(p.Line, sub), p.Column);
+        return new Vector2(x, (FirstRow(p.Line) + sub) * lineHeight);
+    }
+
+    /// <summary>
+    /// The caret position nearest an x within a row. On a row that wraps, the caret stays before the wrap point (else it
+    /// would be shown at the start of the next row).
+    /// </summary>
+    private CodePosition ColumnAtX(int line, int sub, float target)
+    {
+        var text = State.Document.GetLine(line);
+        var start = RowStart(line, sub);
+        var end = RowEnd(line, sub);
+        var wraps = sub + 1 < RowsIn(line);
+        var last = wraps ? Math.Max(start, end - 1) : end;
+        if (wraps && last > start && char.IsLowSurrogate(text[last]) && char.IsHighSurrogate(text[last - 1]))
+            last--;
+
+        var x = 0f;
+        var i = start;
+        while (i < end)
+        {
+            var step = char.IsHighSurrogate(text[i]) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]) ? 2 : 1;
+            var next = text[i] == '\t' ? NextTabStop(x) : x + WidthAt(text, i);
+            if (next > target)
+                return new CodePosition(line, Math.Min(target - x < next - target ? i : i + step, last));
+            x = next;
+            i += step;
+        }
+        return new CodePosition(line, Math.Min(end, last));
+    }
+
+    /// <summary>
+    /// Calls <paramref name="segment"/> with the line, row, and x range of each row piece a text range covers, for the
+    /// lines in [firstLine, lastLine]. A range that goes on past a line's end gets a little extra width there (its line
+    /// break).
+    /// </summary>
+    private void ForEachRowPiece(CodePosition start, CodePosition end, int firstLine, int lastLine, float newlineWidth,
+        Action<int, int, float, float> segment)
+    {
+        var doc = State.Document;
+        var from = Math.Max(start.Line, firstLine);
+        var to = Math.Min(end.Line, lastLine);
+        for (var l = from; l <= to; l++)
+        {
+            var text = doc.GetLine(l);
+            var lineStart = l == start.Line ? start.Column : 0;
+            var lineEnd = l == end.Line ? end.Column : text.Length;
+            var rows = RowsIn(l);
+            for (var sub = 0; sub < rows; sub++)
+            {
+                var rs = RowStart(l, sub);
+                var re = RowEnd(l, sub);
+                var s = Math.Max(rs, lineStart);
+                var e = Math.Min(re, lineEnd);
+                if (s > e || (s == e && s == re && sub + 1 < rows))
+                    continue;
+
+                var x0 = MeasureRange(text, rs, s);
+                var x1 = MeasureRange(text, rs, e);
+                if (l != end.Line && sub == rows - 1)
+                    x1 += newlineWidth;
+                if (x1 > x0)
+                    segment(l, sub, x0, x1);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Up and Down by wrapped row: each caret keeps its x (held in PreferredColumn, in pixels while wrapping).
+    /// </summary>
+    private void MoveRows(int rows, bool extend, float lineHeight)
+    {
+        var doc = State.Document;
+        State.MoveCursors(c =>
+        {
+            var from = !extend && c.HasSelection ? (rows < 0 ? c.Start : c.End) : c.Caret;
+            var x = c.PreferredColumn >= 0 ? c.PreferredColumn : (int)MathF.Round(PointOf(from, lineHeight).X);
+            var target = FirstRow(from.Line) + SubRowOf(from) + rows;
+
+            CodePosition p;
+            if (target < 0)
+                p = doc.Start;
+            else if (target >= RowCount)
+                p = doc.End;
+            else
+            {
+                var (line, sub) = LineOfRow(target);
+                p = ColumnAtX(line, sub, x);
+            }
+
+            return extend ? new CodeCursor(c.Anchor, p, x) : new CodeCursor(p, p, x);
+        });
+    }
+
+    /// <summary>
+    /// Home and End on a wrapped row: to the row's start or end. Home on a line's first row is the usual smart home.
+    /// </summary>
+    private void MoveRowEdge(bool end, bool extend)
+    {
+        var doc = State.Document;
+        State.MoveCursors(c =>
+        {
+            var line = c.Caret.Line;
+            var sub = SubRowOf(c.Caret);
+
+            int col;
+            if (!end && sub == 0)
+            {
+                // Smart home, as without wrapping: to the indent, or to column 0 from there
+                var indent = CodeText.LeadingWhitespace(doc.GetLine(line)).Length;
+                col = c.Caret.Column == indent ? 0 : indent;
+            }
+            else if (end)
+            {
+                col = RowEnd(line, sub);
+                // Before the space a wrapped row ends with, so the caret stays on this row
+                if (sub + 1 < RowsIn(line) && col > RowStart(line, sub) && char.IsWhiteSpace(doc.GetLine(line)[col - 1]))
+                    col--;
+            }
+            else
+            {
+                col = RowStart(line, sub);
+            }
+
+            var p = new CodePosition(line, col);
+            return extend ? new CodeCursor(c.Anchor, p) : new CodeCursor(p);
+        });
+    }
+
     private void OnDocumentChanged(CodeChange change)
     {
+        RowsDirty = true;
+        if (change.FirstLine + change.RemovedLines <= RowBreaks.Count)
+        {
+            RowBreaks.RemoveRange(change.FirstLine, change.RemovedLines);
+            RowBreaks.InsertRange(change.FirstLine, Enumerable.Repeat<int[]>(null, change.InsertedLines));
+        }
+        else
+        {
+            RowBreaks.Clear();
+        }
+
         MaxLineWidthDirty = true;
         if (change.FirstLine + change.RemovedLines > LineWidths.Count)
         {
