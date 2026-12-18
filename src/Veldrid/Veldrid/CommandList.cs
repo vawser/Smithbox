@@ -1589,6 +1589,56 @@ namespace Veldrid
             }
         }
 
+        /// <summary>
+        /// Fills every mip level of <paramref name="destination"/> by a linear blit from all of <paramref name="source"/>'s
+        /// first level, as <see cref="GenerateMipmaps"/> fills levels 1 and on from level 0: a chain whose level 0 is
+        /// the source's level 1, without copying the source first. Both are left readable by shaders.
+        /// </summary>
+        public void BlitDownsample(Texture source, Texture destination)
+        {
+            EnsureNoRenderPass();
+            source.TransitionImageLayout(_cb, 0, 1, 0, 1, VkImageLayout.TransferSrcOptimal);
+            destination.TransitionImageLayout(_cb, 0, destination.MipLevels, 0, 1, VkImageLayout.TransferDstOptimal);
+
+            uint blitCount = destination.MipLevels;
+            VkImageBlit* regions = stackalloc VkImageBlit[(int)blitCount];
+
+            for (uint level = 0; level < blitCount; level++)
+            {
+                regions[level].srcSubresource = new VkImageSubresourceLayers
+                {
+                    aspectMask = VkImageAspectFlags.Color,
+                    baseArrayLayer = 0,
+                    layerCount = 1,
+                    mipLevel = 0
+                };
+                regions[level].srcOffsets[0] = new VkOffset3D();
+                regions[level].srcOffsets[1] = new VkOffset3D { x = (int)source.Width, y = (int)source.Height, z = 1 };
+                regions[level].dstOffsets[0] = new VkOffset3D();
+
+                regions[level].dstSubresource = new VkImageSubresourceLayers
+                {
+                    aspectMask = VkImageAspectFlags.Color,
+                    baseArrayLayer = 0,
+                    layerCount = 1,
+                    mipLevel = level
+                };
+
+                Util.GetMipDimensions(destination, level, out uint mipWidth, out uint mipHeight, out _);
+                regions[level].dstOffsets[1] = new VkOffset3D { x = (int)mipWidth, y = (int)mipHeight, z = 1 };
+            }
+
+            vkCmdBlitImage(
+                _cb,
+                source.OptimalDeviceImage, VkImageLayout.TransferSrcOptimal,
+                destination.OptimalDeviceImage, VkImageLayout.TransferDstOptimal,
+                blitCount, regions,
+                _gd.GetFormatFilter(destination.VkFormat));
+
+            source.TransitionImageLayout(_cb, 0, 1, 0, 1, VkImageLayout.ShaderReadOnlyOptimal);
+            destination.TransitionImageLayout(_cb, 0, destination.MipLevels, 0, 1, VkImageLayout.ShaderReadOnlyOptimal);
+        }
+
         public void FullBarrier()
         {
             Barrier(VkPipelineStageFlags2.AllCommands,

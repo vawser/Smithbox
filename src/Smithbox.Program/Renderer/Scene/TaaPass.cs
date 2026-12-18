@@ -55,29 +55,42 @@ public class TaaPass : PostProcessPass
 
     private readonly SceneRenderPipeline Owner;
 
-    private Texture History;
+    // The history, written beside the output (Taa.frag's second output) into Histories[Write] while the other is
+    // read, then swapped: no copy afterwards. A framebuffer and a resource set for each way round.
+    private readonly Texture[] Histories = new Texture[2];
+    private readonly Framebuffer[] Framebuffers = new Framebuffer[2];
+    private readonly ResourceSet[] ResourceSets = new ResourceSet[2];
+    private readonly Texture[] BoundHistories = new Texture[2];
+    private int Write;
 
-    // The scene's depth as it was when the history was written, to tell where something moved; there are no motion
-    // vectors to say so
-    private readonly SceneDepth PreviousDepth = new();
-    private bool HasPreviousDepth;
+    // The scene's depth as it was when the history was written, to tell where something moved (there are no motion
+    // vectors to say so): the scene depth copy's previous capture, Owner.SceneDepth.PreviousTextureIndex, so the
+    // same opaque depth as this frame's, and no second copy
 
     private DeviceBuffer ParamBuffer;
-    private ResourceSet ResourceSet;
+
+    /// <summary>The outputs of TAA's framebuffers: the chain's image, and the history</summary>
+    private static readonly OutputDescription Outputs = new(null,
+        new OutputAttachmentDescription(SceneTarget.ColorFormat), new OutputAttachmentDescription(SceneTarget.ColorFormat));
 
     public override void Dispose()
     {
-        SceneRenderer.DisposeAllAfterFramesInFlight(ResourceSet, ParamBuffer, History);
-        ResourceSet = null;
+        SceneRenderer.DisposeAllAfterFramesInFlight(ResourceSets);
+        SceneRenderer.DisposeAllAfterFramesInFlight(Framebuffers);
+        SceneRenderer.DisposeAllAfterFramesInFlight(Histories);
+        SceneRenderer.DisposeAllAfterFramesInFlight(ParamBuffer);
+        Array.Clear(ResourceSets);
+        Array.Clear(Framebuffers);
+        Array.Clear(Histories);
+        Array.Clear(BoundHistories);
         ParamBuffer = null;
-        History = null;
         BoundSource = null;
-        BoundHistory = null;
+        BoundDestination = null;
     }
 
     // What the resource set was made for
     private Texture BoundSource;
-    private Texture BoundHistory;
+    private Texture BoundDestination;
 
     // The last frame's unjittered view and projection, and whether the history holds it
     private Matrix4x4 PreviousViewProjection;
@@ -149,8 +162,8 @@ public class TaaPass : PostProcessPass
 
         // A history from another size, or from before TAA was off, would smear what is no longer there
         var useHistory = HasHistory && RanLastFrame && !resized;
-        var usePreviousDepth = useHistory && HasPreviousDepth && PreviousDepth.TextureIndex != 0 &&
-            Owner.SceneDepth.TextureIndex != 0;
+        var previousDepth = Owner.SceneDepth.PreviousTextureIndex;
+        var usePreviousDepth = useHistory && previousDepth != 0 && Owner.SceneDepth.TextureIndex != 0;
 
         // The jitter the scene was drawn with, from the two projections it was uploaded with, so it is the one
         // this frame's image has whatever frame the pipeline's counter is on. See SceneRenderPipeline's jitter.
@@ -171,30 +184,23 @@ public class TaaPass : PostProcessPass
             // GLSL reads the matrix as uploaded, so its [c][r] is M(c+1)(r+1) here
             Depth = new Vector4(projection.M33, projection.M43, projection.M34, Owner.SceneDepth.TextureIndex),
             Sizes = new Vector4(target.Width, target.Height, 0.0f, 0.0f),
-            Jitter = new Vector4(jitter, PreviousDepth.TextureIndex, usePreviousDepth ? 1.0f : 0.0f)
+            Jitter = new Vector4(jitter, previousDepth, usePreviousDepth ? 1.0f : 0.0f)
         };
 
         cl.UpdateBuffer(ParamBuffer, 0, ref param, (uint)sizeof(TaaParam));
         cl.Barrier(VkPipelineStageFlags2.Transfer, VkAccessFlags2.TransferWrite,
             VkPipelineStageFlags2.FragmentShader, VkAccessFlags2.UniformRead);
 
-        cl.SetFramebuffer(frame.DestinationFramebuffer);
+        cl.SetFramebuffer(Framebuffers[Write]);
         cl.SetFullViewport(0);
+        cl.SetFullViewport(1);
         cl.SetPipeline(Pipeline);
-        cl.SetGraphicsResourceSet(0, ResourceSet);
+        cl.SetGraphicsResourceSet(0, ResourceSets[Write]);
         SceneRenderer.GlobalTexturePool.BindTexturePool(cl, 1);
         cl.Draw(3, 1, 0, 0);
 
-        // This frame is next frame's history. The copy ends the render pass, and leaves both textures readable.
-        cl.CopyTexture(frame.Destination, 0, 0, 0, 0, 0, History, 0, 0, 0, 0, 0, target.Width, target.Height, 1, 1);
-
-        // And this frame's depth is next frame's, to find what moved. The scene's own, as the copy it reads this
-        // frame is left readable and would be taken out of that.
-        if (target.Depth != null)
-        {
-            PreviousDepth.Capture(gd, cl, target.Depth);
-            HasPreviousDepth = PreviousDepth.TextureIndex != 0;
-        }
+        // What was just written beside the output is next frame's history
+        Write ^= 1;
 
         PreviousViewProjection = viewProjection;
         HasHistory = true;
@@ -226,14 +232,15 @@ public class TaaPass : PostProcessPass
             (Shader vs, Shader fs) = StaticResourceCache.GetShaders(gd, factory, "Taa");
 
             GraphicsPipelineDescription description = new(
-                BlendStateDescription.SingleOverrideBlend,
+                new BlendStateDescription(RgbaFloat.Black, BlendAttachmentDescription.OverrideBlend,
+                    BlendAttachmentDescription.OverrideBlend),
                 DepthStencilStateDescription.Disabled,
                 new RasterizerStateDescription(VkCullModeFlags.None, VkPolygonMode.Fill, VkFrontFace.Clockwise, true, false),
                 VkPrimitiveTopology.TriangleList,
                 new ShaderSetDescription(Array.Empty<VertexLayoutDescription>(), new[] { vs, fs },
                     ShaderHelper.GetSpecializations(gd)),
                 new[] { Layout, SceneRenderer.GlobalTexturePool.GetLayout() },
-                PostProcessChain.Outputs);
+                Outputs);
 
             Pipeline = factory.CreateGraphicsPipeline(ref description);
             Pipeline.Name = "TAA";
@@ -245,45 +252,67 @@ public class TaaPass : PostProcessPass
         var target = frame.Target;
         var resized = false;
 
-        if (History == null || History.Width != target.Width || History.Height != target.Height)
+        if (Histories[0] == null || Histories[0].Width != target.Width || Histories[0].Height != target.Height)
         {
-            // A frame that is still executing can be reading the old history
-            if (History != null)
+            // A frame that is still executing can be reading the old ones
+            SceneRenderer.DisposeAllAfterFramesInFlight(ResourceSets);
+            SceneRenderer.DisposeAllAfterFramesInFlight(Framebuffers);
+            SceneRenderer.DisposeAllAfterFramesInFlight(Histories);
+            Array.Clear(ResourceSets);
+            Array.Clear(Framebuffers);
+            Array.Clear(BoundHistories);
+            BoundDestination = null;
+
+            for (var i = 0; i < Histories.Length; i++)
             {
-                SceneRenderer.DisposeAfterFramesInFlight(History);
+                TextureDescription description = TextureDescription.Texture2D(target.Width, target.Height, 1, 1,
+                    SceneTarget.ColorFormat, VkImageUsageFlags.ColorAttachment | VkImageUsageFlags.Sampled,
+                    VkImageCreateFlags.None, VkImageTiling.Optimal, VkSampleCountFlags.Count1);
+                Histories[i] = factory.CreateTexture(ref description);
+                Histories[i].Name = $"TAA History {i}";
             }
 
-            // Filled from this frame's result before anything reads it, so it starts out cleared to nothing
-            TextureDescription description = TextureDescription.Texture2D(target.Width, target.Height, 1, 1,
-                SceneTarget.ColorFormat, VkImageUsageFlags.Sampled | VkImageUsageFlags.TransferDst,
-                VkImageCreateFlags.None, VkImageTiling.Optimal, VkSampleCountFlags.Count1);
-            History = factory.CreateTexture(ref description);
-            History.Name = "TAA History";
-
+            Write = 0;
             HasHistory = false;
-            HasPreviousDepth = false;
             resized = true;
         }
 
-        // Until the history has been written it isn't in a layout that can be read; the source stands in, and the
-        // shader is told not to read it
-        var historyBinding = HasHistory ? History : frame.Source;
-
-        if (ReferenceEquals(BoundSource, frame.Source) && ReferenceEquals(BoundHistory, historyBinding) &&
-            ResourceSet != null)
+        // The chain's image and the history being written
+        if (!ReferenceEquals(BoundDestination, frame.Destination) || Framebuffers[0] == null)
         {
-            return resized;
+            SceneRenderer.DisposeAllAfterFramesInFlight(Framebuffers);
+
+            for (var i = 0; i < Framebuffers.Length; i++)
+            {
+                Framebuffers[i] = factory.CreateFramebuffer(new FramebufferDescription(null, frame.Destination, Histories[i]));
+            }
+
+            BoundDestination = frame.Destination;
         }
 
-        if (ResourceSet != null)
-        {
-            SceneRenderer.DisposeAfterFramesInFlight(ResourceSet);
-        }
-
-        ResourceSet = factory.CreateResourceSet(new ResourceSetDescription(Layout, ParamBuffer, frame.Source,
-            historyBinding, LinearClamp));
+        var sourceChanged = !ReferenceEquals(BoundSource, frame.Source);
         BoundSource = frame.Source;
-        BoundHistory = historyBinding;
+
+        for (var i = 0; i < ResourceSets.Length; i++)
+        {
+            // Writing Histories[i], reading the other. Until a history has been written it isn't in a layout that
+            // can be read; the source stands in, and the shader is told not to read it.
+            var historyBinding = HasHistory ? Histories[i ^ 1] : frame.Source;
+
+            if (!sourceChanged && ReferenceEquals(BoundHistories[i], historyBinding) && ResourceSets[i] != null)
+            {
+                continue;
+            }
+
+            if (ResourceSets[i] != null)
+            {
+                SceneRenderer.DisposeAfterFramesInFlight(ResourceSets[i]);
+            }
+
+            ResourceSets[i] = factory.CreateResourceSet(new ResourceSetDescription(Layout, ParamBuffer, frame.Source,
+                historyBinding, LinearClamp));
+            BoundHistories[i] = historyBinding;
+        }
 
         return resized;
     }

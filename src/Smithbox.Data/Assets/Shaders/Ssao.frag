@@ -9,6 +9,8 @@
 //   Kernel Scale Max) pixels at 1080p. The occlusion is then saturate(raw x AO Scale + AO Offset), and faded out
 //   from DepthFadeStart over DepthFadeRange, and gone past PrecisionDepth.
 // 1, 2 blur: across, then down, weighted down where the depth differs by more than Depth Reject Rate of it
+// 4 depth, first: the view depth at each half size texel's top left full size pixel, -1 where nothing was drawn,
+//   which the blurs and the composite's upsample read instead of the full size depth (the same pixels they read)
 // 3 composite: the scene less the indirect diffuse light the occlusion covers, read from the Indirect attachment,
 //   so the sun's light is left alone
 //
@@ -18,6 +20,7 @@
 #define MODE_BLUR_X 1
 #define MODE_BLUR_Y 2
 #define MODE_COMPOSITE 3
+#define MODE_DEPTH 4
 #define TAPS 16
 #define BLUR_RADIUS 4
 
@@ -40,6 +43,7 @@ layout(set = 0, binding = 2) uniform texture2D surface;   // SceneTarget.Surface
 layout(set = 0, binding = 3) uniform texture2D indirect;  // SceneTarget.Indirect
 layout(set = 0, binding = 4) uniform texture2D scene;     // the image to darken
 layout(set = 0, binding = 5) uniform sampler linearClamp;
+layout(set = 0, binding = 6) uniform texture2D halfDepth; // MODE_DEPTH's output: view depth, -1 where nothing was drawn
 
 layout(set = 1, binding = 0) uniform texture2D globalTextures[];
 #include "TexturePools.glsl"
@@ -64,7 +68,13 @@ float StoredDepth(ivec2 pixel)
 		return 0.0;
 
 	pixel = clamp(pixel, ivec2(0), ivec2(params.sizes.xy) - 1);
-	return texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(index))], linearClamp), pixel, 0).r;
+	return texelFetch(sampler2D(globalTextures[TextureIndex(index)], linearClamp), pixel, 0).r;
+}
+
+// The view depth of the full size pixel at halfPixel * 2, from MODE_DEPTH's texture; -1 where nothing was drawn
+float HalfViewDepth(ivec2 halfPixel)
+{
+	return texelFetch(sampler2D(halfDepth, linearClamp), halfPixel, 0).r;
 }
 
 vec3 WorldPosition(ivec2 pixel, float stored)
@@ -165,13 +175,12 @@ float Visibility(ivec2 halfPixel)
 
 float Blur(ivec2 halfPixel, ivec2 direction)
 {
-	float stored = StoredDepth(halfPixel * 2);
+	float depth = HalfViewDepth(halfPixel);
 	float center = texelFetch(sampler2D(occlusion, linearClamp), halfPixel, 0).r;
 
-	if (stored <= 0.0)
+	if (depth < 0.0)
 		return center;
 
-	float depth = ViewDepth(stored);
 	float tolerance = max(params.shape.w, 1e-3) * depth;
 	ivec2 size = ivec2(params.sizes.zw);
 
@@ -183,11 +192,11 @@ float Blur(ivec2 halfPixel, ivec2 direction)
 		for (int side = -1; side <= 1; side += 2)
 		{
 			ivec2 tap = clamp(halfPixel + direction * i * side, ivec2(0), size - 1);
-			float tapStored = StoredDepth(tap * 2);
-			if (tapStored <= 0.0)
+			float tapDepth = HalfViewDepth(tap);
+			if (tapDepth < 0.0)
 				continue;
 
-			float difference = abs(ViewDepth(tapStored) - depth);
+			float difference = abs(tapDepth - depth);
 			float weight = exp(-float(i * i) / 8.0) * exp(-difference / tolerance);
 			total += texelFetch(sampler2D(occlusion, linearClamp), tap, 0).r * weight;
 			weights += weight;
@@ -215,8 +224,8 @@ float Upsample(ivec2 pixel, float depth)
 		{
 			ivec2 tap = clamp(base + ivec2(x, y), ivec2(0), halfSize - 1);
 			float bilinear = (x == 0 ? 1.0 - f.x : f.x) * (y == 0 ? 1.0 - f.y : f.y);
-			float tapStored = StoredDepth(tap * 2);
-			float difference = tapStored > 0.0 ? abs(ViewDepth(tapStored) - depth) : 1e6;
+			float tapDepth = HalfViewDepth(tap);
+			float difference = tapDepth >= 0.0 ? abs(tapDepth - depth) : 1e6;
 			float weight = bilinear * exp(-difference / tolerance) + 1e-5 * bilinear;
 
 			total += texelFetch(sampler2D(occlusion, linearClamp), tap, 0).r * weight;
@@ -232,7 +241,12 @@ void main()
 	ivec2 pixel = ivec2(gl_FragCoord.xy);
 	int mode = int(params.settings.x + 0.5);
 
-	if (mode == MODE_OCCLUSION)
+	if (mode == MODE_DEPTH)
+	{
+		float stored = StoredDepth(pixel * 2);
+		fsout_color = vec4(stored > 0.0 ? ViewDepth(stored) : -1.0, 0.0, 0.0, 1.0);
+	}
+	else if (mode == MODE_OCCLUSION)
 	{
 		fsout_color = vec4(Visibility(pixel), 0.0, 0.0, 1.0);
 	}

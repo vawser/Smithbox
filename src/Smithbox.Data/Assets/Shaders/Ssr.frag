@@ -37,7 +37,7 @@ layout(set = 0, binding = 0) uniform SsrParams
 	vec4 strength;     // x: the viewport's scale on the reflections
 } params;
 
-layout(set = 0, binding = 1) uniform texture2D colorMips;  // the image before the reflections, with mips
+layout(set = 0, binding = 1) uniform texture2D colorMips;  // the image's mips below its first level, half size and down
 layout(set = 0, binding = 2) uniform texture2D surface;    // SceneTarget.Surface
 layout(set = 0, binding = 3) uniform texture2D reflection; // SceneTarget.Reflection
 layout(set = 0, binding = 4) uniform texture2D scene;      // the image to put the reflections in
@@ -66,7 +66,7 @@ float StoredDepth(ivec2 pixel)
 		return 0.0;
 
 	pixel = clamp(pixel, ivec2(0), ivec2(params.sizes.xy) - 1);
-	return texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(index))], linearClamp), pixel, 0).r;
+	return texelFetch(sampler2D(globalTextures[TextureIndex(index)], linearClamp), pixel, 0).r;
 }
 
 vec3 WorldPosition(vec2 pixel, float stored)
@@ -266,7 +266,19 @@ vec4 Trace(ivec2 halfPixel)
 	weight *= 1.0 - smoothstep(0.5, 1.0, t);
 
 	float mip = clamp(params.mip.y + params.mip.x * FLVER_MIP_RANGE * p.roughness, 0.0, params.mip.z);
-	vec3 color = max(textureLod(sampler2D(colorMips, linearClamp), uv, mip).rgb, vec3(0.0));
+	// Level 0 is the image itself (scene), the levels below it colorMips from its level 0 (SsrPass), so the trilinear
+	// read is put together here between the first two, as the sampler did when they were one texture
+	vec3 color;
+	if (mip < 1.0)
+	{
+		color = mix(textureLod(sampler2D(scene, linearClamp), uv, 0.0).rgb,
+			textureLod(sampler2D(colorMips, linearClamp), uv, 0.0).rgb, mip);
+	}
+	else
+	{
+		color = textureLod(sampler2D(colorMips, linearClamp), uv, mip - 1.0).rgb;
+	}
+	color = max(color, vec3(0.0));
 
 	return vec4(color * weight, weight);
 }

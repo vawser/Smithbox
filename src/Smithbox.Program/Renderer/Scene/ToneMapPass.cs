@@ -60,6 +60,9 @@ public struct ToneMapParam
 
     /// <summary>xyz the contrast, w the hue rotation in degrees. All 1 (and hue 0) leaves the colour as it is.</summary>
     public Vector4 CorrectionB;
+
+    /// <summary>x, y: the scales of the two textures added to the scene first (<see cref="PostProcessChain.Additions" />)</summary>
+    public Vector4 Additions;
 }
 
 /// <summary>
@@ -87,8 +90,21 @@ public class ToneMapPass
     private static Texture NoLuts;
     private static Sampler LutSampler;
 
+    // Bound in place of an addition there isn't, at a scale of 0, and the linear sampler the additions are read with
+    private static Texture NoAddition;
+    private static Sampler AdditionSampler;
+
     private DeviceBuffer ParamBuffer;
     private ResourceSet ResourceSet;
+
+    /// <summary>
+    ///     The pipeline's chain: when the source drawn is its output, the light its deferred passes left (bloom, glow)
+    ///     is added here, before the exposure, as their own composites added it
+    /// </summary>
+    public PostProcessChain Chain { get; set; }
+
+    private Texture BoundAdditionA;
+    private Texture BoundAdditionB;
 
     /// <summary>Releases this pass's own buffer and set; the layout, LUTs and sampler are shared</summary>
     public void Dispose()
@@ -168,8 +184,17 @@ public class ToneMapPass
         var slot = grade ? grading.Slot >= 0 ? grading.Slot : grading.NextSlot : 0;
         var nextSlot = grade ? grading.NextSlot >= 0 ? grading.NextSlot : slot : 0;
 
+        // The chain's deferred additions belong to its output only
+        var additions = Chain != null && ReferenceEquals(source, Chain.Output) ? Chain.Additions : null;
+        var additionA = additions is { Count: > 0 } ? additions[0] : default;
+        var additionB = additions is { Count: > 1 } ? additions[1] : default;
+
         EnsureResources(gd, source, applyAutoExposure ? autoExposure.StateBuffer : AutoExposurePass.GetNeutralState(gd),
-            grade ? GetLutAtlas(gd, grading.Luts) : GetNoLuts(gd));
+            grade ? GetLutAtlas(gd, grading.Luts) : GetNoLuts(gd),
+            additionA.Texture ?? GetNoAddition(gd), additionB.Texture ?? GetNoAddition(gd));
+
+        Params.Additions = new Vector4(additionA.Texture != null ? additionA.Scale : 0.0f,
+            additionB.Texture != null ? additionB.Scale : 0.0f, 0.0f, 0.0f);
 
         var (op, whitePoint) = passThrough ? (ToneMapOperator.Clamp, 1.0f) : Resolve(lighting);
         var exposure = passThrough ? 1.0f : Math.Max(RenderSettings.Viewport.Viewport_ToneMap_Exposure, 0.0f);
@@ -202,7 +227,8 @@ public class ToneMapPass
         cl.Draw(3, 1, 0, 0);
     }
 
-    private unsafe void EnsureResources(GraphicsDevice gd, Texture source, DeviceBuffer exposureState, Texture luts)
+    private unsafe void EnsureResources(GraphicsDevice gd, Texture source, DeviceBuffer exposureState, Texture luts,
+        Texture additionA, Texture additionB)
     {
         ResourceFactory factory = gd.ResourceFactory;
 
@@ -210,7 +236,8 @@ public class ToneMapPass
             VkBufferUsageFlags.UniformBuffer | VkBufferUsageFlags.TransferDst, VmaMemoryUsage.Auto, 0));
 
         if (ReferenceEquals(BoundSource, source) && ReferenceEquals(BoundExposureState, exposureState) &&
-            ReferenceEquals(BoundLuts, luts) && ResourceSet != null)
+            ReferenceEquals(BoundLuts, luts) && ReferenceEquals(BoundAdditionA, additionA) &&
+            ReferenceEquals(BoundAdditionB, additionB) && ResourceSet != null)
         {
             return;
         }
@@ -221,10 +248,32 @@ public class ToneMapPass
         }
 
         ResourceSet = factory.CreateResourceSet(new ResourceSetDescription(GetLayout(factory), ParamBuffer, source,
-            gd.PointSampler, exposureState, luts, LutSampler));
+            gd.PointSampler, exposureState, luts, LutSampler, additionA, additionB, GetAdditionSampler(factory)));
         BoundSource = source;
         BoundExposureState = exposureState;
         BoundLuts = luts;
+        BoundAdditionA = additionA;
+        BoundAdditionB = additionB;
+    }
+
+    private static Sampler GetAdditionSampler(ResourceFactory factory)
+    {
+        if (AdditionSampler == null)
+        {
+            // As Bloom.frag's linearClamp
+            SamplerDescription description = SamplerDescription.Linear;
+            description.AddressModeU = VkSamplerAddressMode.ClampToEdge;
+            description.AddressModeV = VkSamplerAddressMode.ClampToEdge;
+            description.AddressModeW = VkSamplerAddressMode.ClampToEdge;
+            AdditionSampler = factory.CreateSampler(ref description);
+        }
+
+        return AdditionSampler;
+    }
+
+    private static Texture GetNoAddition(GraphicsDevice gd)
+    {
+        return NoAddition ??= CreateLutTexture(gd, new byte[] { 0, 0, 0, 0 }, 1, 1, "No Tone Map Addition");
     }
 
     private static ResourceLayout GetLayout(ResourceFactory factory)
@@ -241,6 +290,12 @@ public class ToneMapPass
             new ResourceLayoutElementDescription("LutAtlas", VkDescriptorType.SampledImage,
                 VkShaderStageFlags.Fragment),
             new ResourceLayoutElementDescription("LutSampler", VkDescriptorType.Sampler,
+                VkShaderStageFlags.Fragment),
+            new ResourceLayoutElementDescription("AdditionA", VkDescriptorType.SampledImage,
+                VkShaderStageFlags.Fragment),
+            new ResourceLayoutElementDescription("AdditionB", VkDescriptorType.SampledImage,
+                VkShaderStageFlags.Fragment),
+            new ResourceLayoutElementDescription("AdditionSampler", VkDescriptorType.Sampler,
                 VkShaderStageFlags.Fragment)));
 
         return Layout;

@@ -1185,6 +1185,14 @@
       "Text": "Cull objects outside the camera frustum in the viewport."
     },
     {
+      "Key": "VIEWPORT_Menubar_Setting_Depth_Prepass",
+      "Text": "Depth Prepass"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Depth_Prepass_TT",
+      "Text": "In Game mode, works out which surfaces are in front before lighting them, so hidden surfaces aren't lit for nothing. Faster on busy maps, with the same image.\n\nTurn it off to compare speed, or if surfaces flicker or go missing."
+    },
+    {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Global_Illumination",
       "Text": "Enable Global Illumination"
     },

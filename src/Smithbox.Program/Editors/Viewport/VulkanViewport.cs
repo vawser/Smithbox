@@ -498,6 +498,17 @@ public class VulkanViewport : IViewport
 
     public void Draw(GraphicsDevice device, CommandList cl)
     {
+        // A viewport not shown this frame (a tab behind another, a collapsed window) submits no scene, so its queues
+        // run empty and its shadows aren't drawn; the post effects already skip it. It keeps drawing while a material
+        // capture or a Snap to Floor is under way, as those read its scene. IsViewportVisible is this frame's, set
+        // when the window was displayed, before this.
+        if (!IsViewportVisible && !ViewPipeline.Oracle.Pending && ViewPipeline.SnapDepth?.Busy != true)
+        {
+            ViewPipeline.LightClusters.Skip();
+            Gizmos.CameraPosition = ViewportCamera.CameraTransform.Position;
+            return;
+        }
+
         ViewportCamera.UpdateProjectionMatrix(true);
 
         // An orthographic view's shadows are centred on the focus

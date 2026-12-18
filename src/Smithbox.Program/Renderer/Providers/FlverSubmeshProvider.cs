@@ -84,6 +84,15 @@ public unsafe class FlverSubmeshProvider : MeshProvider
 
     public override bool IsDecal => _resource.Get().GPUMeshes[_meshIndex].Material.MeshDecal;
 
+    public override bool MayGlow
+    {
+        get
+        {
+            var meshes = _resource?.Get()?.GPUMeshes;
+            return meshes != null && _meshIndex < meshes.Length && meshes[_meshIndex]?.Material?.MayGlow == true;
+        }
+    }
+
     public override VkFrontFace FrontFace => VkFrontFace.CounterClockwise;
 
     public override VkPrimitiveTopology Topology =>

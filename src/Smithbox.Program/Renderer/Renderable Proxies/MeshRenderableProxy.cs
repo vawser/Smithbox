@@ -49,6 +49,16 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
     public WeakReference<ISelectable>? _selectable;
     public Pipeline? _selectedPipeline;
     public int _selectionOutlineRenderable = -1;
+
+    /// <summary>
+    ///     The mesh's depth prepass: the same draw with a depth-only pipeline, sorted ahead of the opaque draws, so they
+    ///     shade only the pixels left in front (MeshRenderables.cDepthPrepass). -1 for a mesh that has none: only opaque
+    ///     flver meshes that write depth, aren't decals and aren't selected, out of focus or fading do, as those
+    ///     discard pixels after the alpha test or draw over what is behind them.
+    /// </summary>
+    public int _depthPrepassRenderable = -1;
+
+    private Pipeline? _prepassPipeline;
     public Shader[]? _shaders;
 
     public bool _visible = true;
@@ -287,6 +297,15 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         {
             _renderablesSet.cVisible[outlineRenderable]._visible = visible;
         }
+
+        // Only while the mesh itself is drawn as it was built: a depth-only draw with nothing over it would hide what
+        // is behind. Selection and focus hide it at once, as the mesh keeps its old renderables until it is rebuilt
+        // with their pipelines (which then have no prepass).
+        var prepassRenderable = _depthPrepassRenderable;
+        if (prepassRenderable != -1)
+        {
+            _renderablesSet.cVisible[prepassRenderable]._visible = visible && !_renderOutline && !_renderFocusGhost;
+        }
     }
 
     private MeshRenderableProxy[] SnapshotSubmeshes()
@@ -308,6 +327,11 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
                 _renderablesSet.cSceneVis[_renderable]._renderFilter = value;
             }
 
+            if (_depthPrepassRenderable != -1)
+            {
+                _renderablesSet.cSceneVis[_depthPrepassRenderable]._renderFilter = value;
+            }
+
             foreach (MeshRenderableProxy sm in SnapshotSubmeshes())
             {
                 sm.DrawFilter = _drawfilter;
@@ -326,6 +350,11 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
                 _renderablesSet.cSceneVis[_renderable]._drawGroup = value;
             }
 
+            if (_depthPrepassRenderable != -1)
+            {
+                _renderablesSet.cSceneVis[_depthPrepassRenderable]._drawGroup = value;
+            }
+
             foreach (MeshRenderableProxy sm in SnapshotSubmeshes())
             {
                 sm.DrawGroups = _drawgroups;
@@ -339,6 +368,10 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         set
         {
             _renderOutline = value;
+
+            // The prepass goes before the rebuild, see ApplyVisibilityToRenderables
+            ApplyVisibilityToRenderables();
+
             if (_registered)
             {
                 ScheduleRenderableConstruction();
@@ -358,6 +391,7 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         {
             var old = _renderFocusGhost;
             _renderFocusGhost = value;
+            ApplyVisibilityToRenderables();
             if (_registered && old != value)
             {
                 ScheduleRenderableConstruction();
@@ -865,6 +899,12 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
                 _renderablesSet.RemoveRenderable(_selectionOutlineRenderable);
                 _selectionOutlineRenderable = -1;
             }
+
+            if (_depthPrepassRenderable != -1)
+            {
+                _renderablesSet.RemoveRenderable(_depthPrepassRenderable);
+                _depthPrepassRenderable = -1;
+            }
         }
 
         if (!_meshProvider.IsAvailable() || !_meshProvider.HasMeshData())
@@ -1047,6 +1087,7 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         // Build the shadow map pipeline: depth alone, from the shader without the selection or focus effects. Both
         // faces are drawn, as map pieces are often open on their far side, which would let the sun through.
         Pipeline? shadowPipeline = null;
+        Pipeline? prepassPipeline = null;
         if (_renderablesSet.RenderableSystemIndex == 0 && UsesFlverShader && !_meshProvider.IsTransparent)
         {
             Tuple<Shader, Shader> shadowShaders =
@@ -1064,6 +1105,32 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
                 new[] { shadowShaders.Item1, shadowShaders.Item2 }, shadowSpecializationConstants);
             shadowDescription.Outputs = ShadowCascades.Outputs;
             shadowPipeline = GetPipeline(ref shadowDescription);
+
+            // The depth prepass: the shadow pass's fragment stage (the camera clip and the alpha test, then nothing
+            // written), into the scene target's depth alone, culled as the mesh is. Its depth is the one the mesh's own
+            // draw then writes, as FlverShader.vert's position is invariant, so that draw passes the GreaterEqual test
+            // where it is in front and the hidden pixels behind it are rejected before they are shaded. Not for a mesh
+            // that discards more than the alpha test (selected, out of focus) or draws over what is behind it
+            // (fading, decals), nor for one that doesn't write depth.
+            var prepass = _meshProvider.DepthWrite && !IsFading && !_meshProvider.IsDecal && !_renderOutline &&
+                          !_renderFocusGhost &&
+                          _meshProvider.Topology is VkPrimitiveTopology.TriangleList or VkPrimitiveTopology.TriangleStrip;
+
+            if (prepass)
+            {
+                GraphicsPipelineDescription prepassDescription = shadowDescription;
+                prepassDescription.BlendState = SceneTarget.BlendFor(_renderablesSet,
+                    new BlendStateDescription(RgbaFloat.Black, BlendAttachmentDescription.NoWrite));
+                prepassDescription.DepthStencilState = DepthStencilStateDescription.DepthOnlyGreaterEqual;
+                prepassDescription.RasterizerState = new RasterizerStateDescription(
+                    MaterialOracleCapture.CullFor(_meshProvider.CullMode),
+                    _meshProvider.FillMode,
+                    _meshProvider.FrontFace,
+                    true,
+                    false);
+                prepassDescription.Outputs = SceneTarget.OutputsFor(gd, _renderablesSet);
+                prepassPipeline = GetPipeline(ref prepassDescription);
+            }
         }
 
         // Collision casts no shadow, but Snap to Floor can land on it: depth alone, from its own shader without the
@@ -1125,6 +1192,7 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         _pickingPipeline = pickingPipeline;
         _shadowPipeline = shadowPipeline;
         _depthPipeline = depthPipeline;
+        _prepassPipeline = prepassPipeline;
 
         // Create draw call arguments
         MeshDrawParametersComponent meshcomp = new();
@@ -1157,6 +1225,9 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         _renderablesSet.cShadowPipelines[_renderable] = _castsShadow && !IsFading ? _shadowPipeline : null;
         _renderablesSet.cDepthPipelines[_renderable] = _depthPipeline;
 
+        // Asked each frame whether its material can glow, so the Glow filter runs only when something drawn does
+        _renderablesSet.cGlowSources[_renderable] = _meshProvider;
+
         if (wireframeDescription is GraphicsPipelineDescription wireDescription)
         {
             _renderablesSet.SetWireframePipeline(_renderable, ref wireDescription);
@@ -1174,6 +1245,23 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         _renderablesSet.cSceneVis[_renderable]._renderFilter = _drawfilter;
         _renderablesSet.cSceneVis[_renderable]._drawGroup = _drawgroups;
 
+        // The depth prepass: the same draw, kept in step with the mesh's own (bounds, filter, draw groups and
+        // visibility), so it never leaves depth where the mesh isn't drawn
+        if (prepassPipeline != null)
+        {
+            _depthPrepassRenderable = _renderablesSet.CreateMesh(ref bounds, ref meshcomp);
+            _renderablesSet.cRenderKeys[_depthPrepassRenderable] = GetRenderKey(0.0f, true);
+            _renderablesSet.cPipelines[_depthPrepassRenderable] = prepassPipeline;
+            _renderablesSet.cSelectionPipelines[_depthPrepassRenderable] = prepassPipeline;
+            _renderablesSet.cDepthPrepass[_depthPrepassRenderable] = true;
+
+            // The wireframe view can leave the surfaces out, and their depth would hide the lines behind them
+            _renderablesSet.cHiddenInWireframe[_depthPrepassRenderable] = true;
+
+            _renderablesSet.cSceneVis[_depthPrepassRenderable]._renderFilter = _drawfilter;
+            _renderablesSet.cSceneVis[_depthPrepassRenderable]._drawGroup = _drawgroups;
+        }
+
         if (outlinePipeline != null)
         {
             _selectedPipeline = outlinePipeline;
@@ -1184,6 +1272,7 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
             // Pipelines
             _renderablesSet.cPipelines[_selectionOutlineRenderable] = _selectedPipeline;
             _renderablesSet.cSelectionPipelines[_selectionOutlineRenderable] = _selectedPipeline;
+            _renderablesSet.cGlowSources[_selectionOutlineRenderable] = _meshProvider;
 
             // The wireframe view shows the selection by the color of the lines; the outline would fill in the
             // silhouette where the surfaces are left out
@@ -1220,6 +1309,11 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         if (_selectionOutlineRenderable != -1)
         {
             _renderablesSet.cBounds[_selectionOutlineRenderable] = GetWorldBounds();
+        }
+
+        if (_depthPrepassRenderable != -1)
+        {
+            _renderablesSet.cBounds[_depthPrepassRenderable] = GetWorldBounds();
         }
     }
 
@@ -1370,6 +1464,12 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
             _selectionOutlineRenderable = -1;
         }
 
+        if (_depthPrepassRenderable != -1)
+        {
+            _renderablesSet.RemoveRenderable(_depthPrepassRenderable);
+            _depthPrepassRenderable = -1;
+        }
+
         foreach (MeshRenderableProxy c in SnapshotSubmeshes())
         {
             c.DestroyRenderables();
@@ -1390,9 +1490,11 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         }
     }
 
-    public RenderKey GetRenderKey(float distance)
+    /// <param name="prepass">The key of the mesh's depth prepass, which sorts ahead of the opaque meshes' own draws</param>
+    public RenderKey GetRenderKey(float distance, bool prepass = false)
     {
-        var code = _pipeline != null ? (ulong)(uint)_pipeline.GetHashCode() : 0;
+        Pipeline? keyPipeline = prepass ? _prepassPipeline : _pipeline;
+        var code = keyPipeline != null ? (ulong)(uint)keyPipeline.GetHashCode() : 0;
         ulong index = 0;
 
         var cameraDistanceInt = (uint)Math.Min(uint.MaxValue, distance * 1000f);
@@ -1410,7 +1512,12 @@ public class MeshRenderableProxy : RenderableProxy, IMeshProviderEventListener
         // a batch at every change, which can be enough to run out of batches
         var instanced = _worldBufferInstances > 0 ? 1ul << 63 : 0;
 
-        return new RenderKey(instanced | (code << 41 & ~(1ul << 63)) | index << 40 |
+        // Below the instanced bit, the mesh's own draws set bit 62 and its prepass doesn't, so the prepass of the
+        // non-instanced meshes is drawn before any of them (and the instanced meshes' before theirs). The order is only
+        // for speed: a draw before the prepass is drawn as without one.
+        var afterPrepass = prepass ? 0 : 1ul << 62;
+
+        return new RenderKey(instanced | afterPrepass | (code << 41 & ((1ul << 62) - 1)) | index << 40 |
                              ((ulong)(_renderablesSet.cDrawParameters[_renderable]._bufferIndex & 0xFF) << 32) +
                               cameraDistanceInt);
     }

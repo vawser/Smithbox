@@ -292,6 +292,10 @@ public class ViewportMenu
                 ImGui.Checkbox($"{LOC.Get("VIEWPORT_Menubar_Setting_Enable_Culling")}##cullingToggle", ref CFG.Current.Viewport.Viewport_Enable_Culling);
                 GUI.Tooltip(LOC.Get("VIEWPORT_Menubar_Setting_Enable_Culling_TT"));
 
+                // Toggle Depth Prepass (read in Game mode only)
+                ImGui.Checkbox($"{LOC.Get("VIEWPORT_Menubar_Setting_Depth_Prepass")}##depthPrepassToggle", ref CFG.Current.Viewport.Viewport_Depth_Prepass);
+                GUI.Tooltip(LOC.Get("VIEWPORT_Menubar_Setting_Depth_Prepass_TT"));
+
                 // The same switches as the Rendering tool's tabs; the pipeline reads them every frame. GI and map
                 // lighting are only offered where the viewport has them (AC6, ER, NR). Editor mode overrides them all,
                 // so they are shown but can't be changed there.

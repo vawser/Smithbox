@@ -55,6 +55,9 @@ public class BloomPass : PostProcessPass
     private readonly List<Texture> Up = new();
     private readonly List<Framebuffer> UpFramebuffers = new();
 
+    // The texture holding every level's sum, which the composite adds
+    private Texture Sum;
+
     private readonly DeviceBuffer[] ParamBuffers = new DeviceBuffer[MaxLevels * 2];
     private readonly List<Step> Steps = new();
 
@@ -82,6 +85,8 @@ public class BloomPass : PostProcessPass
         BoundDestination = null;
         BoundExposureState = null;
         BoundGlow = null;
+        Sum = null;
+        DeferredAddition = default;
     }
 
     // What the steps' resource sets were made for
@@ -97,23 +102,41 @@ public class BloomPass : PostProcessPass
     ///     added at Blur RgbScale over the levels, which matched the game by eye. FinalColorScale and Blur AlphaScale
     ///     aren't used. A reading of the values, not the game's code.
     /// </param>
-    public BloomPass(AutoExposurePass autoExposure, bool glow = false)
+    /// <param name="drawsGlow">
+    ///     For the Glow Filter: whether anything drawn this frame can write the glow. When not, the glow is black and
+    ///     the chain would add nothing, so the pass is left out (SceneRenderPipeline.GlowDrawn).
+    /// </param>
+    public BloomPass(AutoExposurePass autoExposure, bool glow = false, Func<bool> drawsGlow = null)
     {
         AutoExposure = autoExposure;
         IsGlow = glow;
+        DrawsGlow = drawsGlow;
     }
 
+    private readonly Func<bool> DrawsGlow;
+
     public override string Name => IsGlow ? "Glow" : "Bloom";
+
+    public override bool AddsOnly => true;
+
+    public override PostProcessAddition Addition => DeferredAddition;
+
+    // What a deferred run left to the tone map: the sum of the levels (Up[0], or the one level), at the composite's scale
+    private PostProcessAddition DeferredAddition;
+    private bool BoundDeferred;
 
     public override bool IsActive(GparamLighting lighting)
     {
         return IsGlow
-            ? RenderSettings.Viewport.Viewport_Post_Glow && lighting is { PostEffects.Glow.Enabled: true }
+            ? RenderSettings.Viewport.Viewport_Post_Glow && lighting is { PostEffects.Glow.Enabled: true } &&
+              DrawsGlow?.Invoke() != false
             : RenderSettings.Viewport.Viewport_Post_Bloom && lighting is { PostEffects.Bloom.Enabled: true };
     }
 
     public override unsafe void Run(GraphicsDevice gd, CommandList cl, PostProcessFrame frame)
     {
+        DeferredAddition = default;
+
         int levels;
         Vector4 settings;
         Vector4 shape;
@@ -149,6 +172,12 @@ public class BloomPass : PostProcessPass
         }
 
         EnsureResources(gd, frame, levels);
+
+        if (frame.Deferred)
+        {
+            // The composite step's SampleB(uv) * shape.z * shape.w, which ToneMap.frag adds instead
+            DeferredAddition = new PostProcessAddition(Sum, shape.Z * shape.W);
+        }
 
         // Every step's parameters first: each update is a copy, which can't happen inside the render passes below
         for (var i = 0; i < Steps.Count; i++)
@@ -239,7 +268,8 @@ public class BloomPass : PostProcessPass
             CreateLevels(gd, target.Width, target.Height, levels);
         }
         else if (ReferenceEquals(BoundSource, frame.Source) && ReferenceEquals(BoundDestination, frame.Destination) &&
-                 ReferenceEquals(BoundExposureState, exposureState) && ReferenceEquals(BoundGlow, target.Glow))
+                 ReferenceEquals(BoundExposureState, exposureState) && ReferenceEquals(BoundGlow, target.Glow) &&
+                 BoundDeferred == frame.Deferred)
         {
             return;
         }
@@ -282,13 +312,20 @@ public class BloomPass : PostProcessPass
             below = Up[i];
         }
 
-        AddStep(ModeComposite, frame.DestinationFramebuffer, frame.Destination.Width, frame.Destination.Height,
-            frame.Source, below, below);
+        Sum = below;
+
+        // Deferred, the tone map adds the sum instead (PostProcessChain.Additions), and there is no destination
+        if (!frame.Deferred)
+        {
+            AddStep(ModeComposite, frame.DestinationFramebuffer, frame.Destination.Width, frame.Destination.Height,
+                frame.Source, below, below);
+        }
 
         BoundSource = frame.Source;
         BoundDestination = frame.Destination;
         BoundExposureState = exposureState;
         BoundGlow = target.Glow;
+        BoundDeferred = frame.Deferred;
     }
 
     private void CreateLevels(GraphicsDevice gd, uint width, uint height, int levels)

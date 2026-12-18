@@ -230,6 +230,18 @@ public class MeshRenderables : Renderables
     /// <summary>Left out of the wireframe view, as the selection outline is: its lines show the selection there</summary>
     public bool[] cHiddenInWireframe;
 
+    /// <summary>
+    ///     A mesh's depth prepass (MeshRenderableProxy._depthPrepassRenderable): drawn only in Game mode with
+    ///     ViewportSettings.Viewport_Depth_Prepass on, see <see cref="SubmitRenderables" />
+    /// </summary>
+    public bool[] cDepthPrepass;
+
+    /// <summary>
+    ///     The mesh a renderable draws, asked each frame whether it can write the scene target's glow
+    ///     (MeshProvider.MayGlow); null for one that never does. See <see cref="SubmitRenderables" />.
+    /// </summary>
+    public MeshProvider[] cGlowSources;
+
     // Whether any wireframe pipeline is still to be built, so the view only looks for them after a mesh is added
     private bool _anyWireframePending;
 
@@ -251,6 +263,8 @@ public class MeshRenderables : Renderables
         cWireframeDescriptions = new GraphicsPipelineDescription[Capacity];
         cWireframePending = new bool[Capacity];
         cHiddenInWireframe = new bool[Capacity];
+        cDepthPrepass = new bool[Capacity];
+        cGlowSources = new MeshProvider[Capacity];
     }
 
     protected override void ResizeArrays(int newCapacity)
@@ -271,6 +285,8 @@ public class MeshRenderables : Renderables
         Array.Resize(ref cWireframeDescriptions, newCapacity);
         Array.Resize(ref cWireframePending, newCapacity);
         Array.Resize(ref cHiddenInWireframe, newCapacity);
+        Array.Resize(ref cDepthPrepass, newCapacity);
+        Array.Resize(ref cGlowSources, newCapacity);
     }
 
     public int CreateMesh(ref BoundingBox bounds, ref MeshDrawParametersComponent drawArgs)
@@ -285,6 +301,8 @@ public class MeshRenderables : Renderables
         cWireframeDescriptions[idx] = default;
         cWireframePending[idx] = false;
         cHiddenInWireframe[idx] = false;
+        cDepthPrepass[idx] = false;
+        cGlowSources[idx] = null;
         return idx;
     }
 
@@ -362,6 +380,53 @@ public class MeshRenderables : Renderables
             }
 
             queue.Add(i, cRenderKeys[i]);
+        }
+    }
+
+    /// <summary>
+    ///     <see cref="SubmitShadowCasters(SceneRenderer.RenderQueue, BoundingFrustum, RenderFilter, DrawGroup)" /> for
+    ///     the first <paramref name="count" /> cascades at once: one pass over the renderables, the filters and draw
+    ///     groups checked once per caster, then its bounds against each cascade's frustum. It was a whole pass per
+    ///     cascade.
+    /// </summary>
+    public void SubmitShadowCasters(SceneRenderer.RenderQueue[] queues, BoundingFrustum[] frustums, int count,
+        RenderFilter filter, DrawGroup dispGroup)
+    {
+        count = Math.Min(count, Math.Min(queues.Length, frustums.Length));
+        if (count <= 0)
+        {
+            return;
+        }
+
+        var alwaysVis = dispGroup == null || dispGroup.AlwaysVisible;
+        var culling = RenderSettings.Viewport.Viewport_Enable_Culling;
+
+        for (var i = 0; i < _topIndex; i++)
+        {
+            if (!cVisible[i]._valid || !cVisible[i]._visible || cShadowPipelines[i] == null)
+            {
+                continue;
+            }
+
+            if ((cSceneVis[i]._renderFilter & filter) == 0)
+            {
+                continue;
+            }
+
+            if (!alwaysVis && cSceneVis[i]._drawGroup != null && !cSceneVis[i]._drawGroup.IsInDisplayGroup(dispGroup))
+            {
+                continue;
+            }
+
+            for (var c = 0; c < count; c++)
+            {
+                if (culling && frustums[c].Contains(ref cBounds[i]) == ContainmentType.Disjoint)
+                {
+                    continue;
+                }
+
+                queues[c].Add(i, cRenderKeys[i]);
+            }
         }
     }
 
@@ -491,10 +556,23 @@ public class MeshRenderables : Renderables
         }
     }
 
-    public void SubmitRenderables(SceneRenderer.RenderQueue queue, Vector3 eye)
+    /// <summary>
+    ///     Puts the visible renderables in <paramref name="queue" />. True if any of them can write the scene target's
+    ///     glow (<see cref="cGlowSources" />).
+    /// </summary>
+    public bool SubmitRenderables(SceneRenderer.RenderQueue queue, Vector3 eye)
     {
+        // Editor mode's shading is cheap enough that the prepass would cost more than it saves
+        var prepass = RenderSettings.Viewport.Viewport_Depth_Prepass && RenderMode.IsGame;
+        var glow = false;
+
         for (var i = 0; i < _topIndex; i++)
         {
+            if (cDepthPrepass[i] && !prepass)
+            {
+                continue;
+            }
+
             if (cVisible[i]._valid && !cCulled[i])
             {
                 // These depend on where the camera is, so can't be stored
@@ -503,8 +581,15 @@ public class MeshRenderables : Renderables
                     : cRenderKeys[i];
 
                 queue.Add(i, key);
+
+                if (!glow && cGlowSources[i]?.MayGlow == true)
+                {
+                    glow = true;
+                }
             }
         }
+
+        return glow;
     }
 
     public override void Compact()
@@ -540,6 +625,8 @@ public class MeshRenderables : Renderables
                     cWireframeDescriptions[writeIndex] = cWireframeDescriptions[readIndex];
                     cWireframePending[writeIndex] = cWireframePending[readIndex];
                     cHiddenInWireframe[writeIndex] = cHiddenInWireframe[readIndex];
+                    cDepthPrepass[writeIndex] = cDepthPrepass[readIndex];
+                    cGlowSources[writeIndex] = cGlowSources[readIndex];
                 }
                 writeIndex++;
             }

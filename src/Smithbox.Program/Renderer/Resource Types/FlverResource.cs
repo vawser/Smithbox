@@ -5385,6 +5385,14 @@ public class FlverResource : IResource, IDisposable
 
         public MaterialDefinition? Definition;
 
+        /// <summary>
+        ///     Whether the material can write the scene target's glow (FlverShader.frag, fsout_glow): an emissive
+        ///     texture is bound, or it is a magma material. False means its glow is black, so a frame drawing only such
+        ///     materials needs no Glow filter (SceneRenderPipeline.GlowDrawn). Read each frame, as the emissive
+        ///     texture is bound once it loads.
+        /// </summary>
+        public bool MayGlow => MaterialData.emissiveTex != BlackTexture || Definition?.Magma != null;
+
         // A cutscene's vertex animation (MaterialDeformer.VatFrame), see SetVertexAnimation
         private ResourceHandle<TextureResource>? _vatFramePosition;
         private ResourceHandle<TextureResource>? _vatFrameNormal;

@@ -50,6 +50,10 @@ layout(set = 1, binding = 0) uniform texture2D globalTextures[];
 
 layout(location = 0) out vec4 fsout_color;
 
+// The same colour, into the history texture next frame reads (TaaPass keeps two, and swaps them each frame), which
+// saves copying the output there afterwards
+layout(location = 1) out vec4 fsout_history;
+
 float ViewDepth(float stored)
 {
 	if (abs(params.depth.z) < 1e-6)
@@ -66,14 +70,14 @@ float StoredDepth(ivec2 pixel)
 	if (index == 0u || index >= 32768u)
 		return 0.0;
 
-	return texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(index))], linearClamp), pixel, 0).r;
+	return texelFetch(sampler2D(globalTextures[TextureIndex(index)], linearClamp), pixel, 0).r;
 }
 
 // Last frame's scene depth, as a view depth; nothing drawn is far away
 float PreviousViewDepth(ivec2 pixel)
 {
 	uint index = uint(params.jitter.z + 0.5);
-	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(index))], linearClamp), pixel, 0).r;
+	float stored = texelFetch(sampler2D(globalTextures[TextureIndex(index)], linearClamp), pixel, 0).r;
 	return stored > 0.0 ? ViewDepth(stored) : 1e6;
 }
 
@@ -152,7 +156,7 @@ float DepthFeedbackScale(float depth)
 	return clamp(1.0 - cancel, 0.0, 1.0);
 }
 
-void main()
+vec4 Resolve()
 {
 	ivec2 pixel = ivec2(gl_FragCoord.xy);
 	ivec2 size = ivec2(params.sizes.xy);
@@ -215,8 +219,7 @@ void main()
 
 	if (params.settings.y < 0.5)
 	{
-		fsout_color = vec4(sharpened, alpha);
-		return;
+		return vec4(sharpened, alpha);
 	}
 
 	// Where this pixel's point was last frame; pixels with nothing drawn are taken at the far plane
@@ -233,8 +236,7 @@ void main()
 
 	if (previousClip.w <= 0.0 || any(lessThan(previousUv, vec2(0.0))) || any(greaterThan(previousUv, vec2(1.0))))
 	{
-		fsout_color = vec4(sharpened, alpha);
-		return;
+		return vec4(sharpened, alpha);
 	}
 
 	float depth = stored > 0.0 ? ViewDepth(stored) : 1e6;
@@ -259,8 +261,7 @@ void main()
 
 		if (nearest > expected * c_depthTolerance)
 		{
-			fsout_color = vec4(sharpened, alpha);
-			return;
+			return vec4(sharpened, alpha);
 		}
 	}
 
@@ -274,5 +275,12 @@ void main()
 	float historyWeight = feedback / (1.0 + Luminance(previous));
 	vec3 blended = (sharpened * currentWeight + previous * historyWeight) / max(currentWeight + historyWeight, 1e-6);
 
-	fsout_color = vec4(blended, alpha);
+	return vec4(blended, alpha);
+}
+
+void main()
+{
+	vec4 color = Resolve();
+	fsout_color = color;
+	fsout_history = color;
 }

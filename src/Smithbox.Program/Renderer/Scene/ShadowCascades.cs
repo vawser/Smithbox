@@ -295,13 +295,11 @@ public class ShadowCascades
     /// </summary>
     public void Submit(MeshRenderables renderables, RenderFilter filter, DrawGroup displayGroup)
     {
+        // The active cascades in one pass over the scene
+        renderables.SubmitShadowCasters(Queues, Frustums, ActiveCount, filter, displayGroup);
+
         for (var i = 0; i < MaxCascades; i++)
         {
-            if (i < ActiveCount)
-            {
-                renderables.SubmitShadowCasters(Queues[i], Frustums[i], filter, displayGroup);
-            }
-
             Queues[i].SetDrawParameters(renderables.cDrawParameters, renderables.cShadowPipelines);
         }
     }

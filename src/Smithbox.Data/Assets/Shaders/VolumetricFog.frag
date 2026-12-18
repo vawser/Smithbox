@@ -142,7 +142,9 @@ vec4 MarchFar(vec2 ndc, float fromDepth, float toDepth)
 
 void main()
 {
-	vec2 uv = gl_FragCoord.xy / fog.flags.zw;
+	// The target's size, from its depth copy when there is one: the parameters are uploaded before the scene's
+	// draws, ahead of a resize that frame, while the copy is taken from the target as drawn
+	vec2 size = fog.flags.zw;
 
 	float far = fog.depthRange.y;
 	float fogEnd = fog.flags.y > 0.5 ? max(fog.depthRange.w, far) : far;
@@ -150,8 +152,10 @@ void main()
 
 	if (sceneparam.sceneDepthTexture != 0u)
 	{
-		float stored = texelFetch(
-			sampler2D(globalTextures[nonuniformEXT(TextureIndex(sceneparam.sceneDepthTexture))], linearClamp),
+		uint depthIndex = TextureIndex(sceneparam.sceneDepthTexture);
+		size = vec2(textureSize(sampler2D(globalTextures[depthIndex], linearClamp), 0));
+
+		float stored = texelFetch(sampler2D(globalTextures[depthIndex], linearClamp),
 			ivec2(gl_FragCoord.xy), 0).r;
 
 		// Reverse depth clears to 0, where there is nothing but sky
@@ -161,6 +165,7 @@ void main()
 		}
 	}
 
+	vec2 uv = gl_FragCoord.xy / size;
 	vec4 fogged = SampleVolume(uv, min(depth, far));
 
 	if (depth > far)

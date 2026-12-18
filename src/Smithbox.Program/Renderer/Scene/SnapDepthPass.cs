@@ -106,6 +106,9 @@ public class SnapDepthPass
     private float Range;
     private int GroupCount;
 
+    /// <summary>Whether a request is waiting, being drawn or being read back, so the viewport must keep drawing</summary>
+    public bool Busy => Pending != null || Phase >= 0 || Reading;
+
     // Which frame of the request this is, from 0, or -1 for none; and whether its result is being read back
     private int Phase = -1;
     private bool Reading;

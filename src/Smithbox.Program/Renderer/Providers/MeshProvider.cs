@@ -89,6 +89,12 @@ public abstract class MeshProvider
     /// </summary>
     public virtual bool IsDecal => false;
 
+    /// <summary>
+    ///     Whether this mesh can write the scene target's glow, which only FLVER materials with an emissive texture or
+    ///     magma do; read each frame, see SceneRenderPipeline.GlowDrawn
+    /// </summary>
+    public virtual bool MayGlow => false;
+
     // Mesh data
     public virtual bool Is32Bit => false;
 

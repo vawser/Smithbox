@@ -1500,6 +1500,16 @@ public static class SceneRenderer
                 Pipeline?.LightClusters.Dispatch(Device, drawCommandList);
             }
 
+            // The volumetric fog's fill, ahead of the setup too, so the depth copy after the opaque draws is all that
+            // ends the scene's render pass; its draw stays there
+            if (CapturesSceneDepth)
+            {
+                Pipeline?.Fog.Build(Device, drawCommandList, Pipeline);
+
+                // What is encoded below is drawn the next frame, and what the last frame encoded is drawn now
+                Pipeline?.AdvanceGlow(!SuspendSceneDraws);
+            }
+
             resourceUpdateCommandList.PushDebugGroup($@"{Name}: Update resources");
             PreDrawSetup.Invoke(Device, drawCommandList);
             resourceUpdateCommandList.PopDebugGroup();

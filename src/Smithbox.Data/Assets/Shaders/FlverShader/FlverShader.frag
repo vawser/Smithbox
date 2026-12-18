@@ -569,6 +569,7 @@ layout(set = 4, binding = 0, std140) buffer materialLayerDetailExtra
 
 layout(set = 5, binding = 0) uniform sampler linearSampler;
 layout(set = 5, binding = 1) uniform sampler anisoLinearSampler;
+layout(set = 5, binding = 2) uniform sampler pointClampSampler; // nearest, clamped: gathers from the D32 shadow map
 
 float Epsilon = 0.00001;
 
@@ -2462,26 +2463,24 @@ bool IsFur()
 }
 
 // 1 if the shadow map texel is no nearer the sun than depth, kept within the cascade's square of the map
-float ShadowCompare(ivec2 texel, ivec2 low, ivec2 high, float depth)
+// Also kept within the texture's size, passed in as the callers query it once (the index is the same for the whole
+// draw, so it needs no nonuniformEXT). The slot can hold the 1x1 default until the map's descriptor is written, and
+// fetching outside an image reads past it, which loses the device.
+float ShadowCompare(ivec2 texel, ivec2 low, ivec2 high, ivec2 size, float depth)
 {
-	// Also kept within the texture bound. Its slot can hold the 1x1 default until the map's descriptor is written,
-	// and fetching outside an image reads past it, which loses the device
-	ivec2 size = textureSize(sampler2D(globalTextures[nonuniformEXT(TextureIndex(sceneparam.shadowTexture))], linearSampler), 0);
 	texel = clamp(clamp(texel, low, high), ivec2(0), size - 1);
-	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(sceneparam.shadowTexture))], linearSampler),
+	float stored = texelFetch(sampler2D(globalTextures[TextureIndex(sceneparam.shadowTexture)], linearSampler),
 		texel, 0).r;
 
 	return depth >= stored ? 1.0 : 0.0;
 }
 
-// 1 if the rain map's texel is no higher than depth: nothing above the point
-float RainCompare(ivec2 texel, float depth)
+// 1 if the rain map's texel is no higher than depth: nothing above the point. last: the last texel that may be read,
+// within both the map and the texture, see ShadowCompare
+float RainCompare(ivec2 texel, ivec2 last, float depth)
 {
-	// Kept within the texture bound as well as the map, see ShadowCompare
-	ivec2 size = textureSize(sampler2D(globalTextures[nonuniformEXT(TextureIndex(sceneparam.rainTexture))], linearSampler), 0);
-	ivec2 last = min(ivec2(int(sceneparam.rainMapSize) - 1), size - 1);
 	texel = clamp(texel, ivec2(0), last);
-	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(sceneparam.rainTexture))], linearSampler),
+	float stored = texelFetch(sampler2D(globalTextures[TextureIndex(sceneparam.rainTexture)], linearSampler),
 		texel, 0).r;
 
 	return depth >= stored ? 1.0 : 0.0;
@@ -2516,9 +2515,12 @@ float RainExposure(vec3 worldPos, vec3 faceNormal)
 	ivec2 base = ivec2(floor(coord));
 	vec2 f = coord - vec2(base);
 
+	ivec2 size = textureSize(sampler2D(globalTextures[TextureIndex(sceneparam.rainTexture)], linearSampler), 0);
+	ivec2 last = min(ivec2(int(sceneparam.rainMapSize) - 1), size - 1);
+
 	float exposed = mix(
-		mix(RainCompare(base, depth), RainCompare(base + ivec2(1, 0), depth), f.x),
-		mix(RainCompare(base + ivec2(0, 1), depth), RainCompare(base + ivec2(1, 1), depth), f.x),
+		mix(RainCompare(base, last, depth), RainCompare(base + ivec2(1, 0), last, depth), f.x),
+		mix(RainCompare(base + ivec2(0, 1), last, depth), RainCompare(base + ivec2(1, 1), last, depth), f.x),
 		f.y);
 
 	return mix(exposed, 1.0, smoothstep(0.9, 1.0, edge));
@@ -2550,11 +2552,38 @@ float SampleCascade(int cascade, vec3 worldPos, float bias)
 	float depth = ndc.z + bias;
 	float lit = 0.0;
 
+	ivec2 mapSize = textureSize(sampler2D(globalTextures[TextureIndex(sceneparam.shadowTexture)], pointClampSampler), 0);
+
+	// The 4x4 texels from base - 1, as four gathers of 2x2 when they all lie inside the cascade's square (and so the
+	// texture): the same texels and weights as the fetches below, a quarter of the reads. A gather at the corner its
+	// four texels share returns them as w (0, 0), z (1, 0), x (0, 1), y (1, 1).
+	if (all(greaterThanEqual(base - 1, low)) && all(lessThanEqual(base + 2, high)) && all(lessThan(high, mapSize)))
+	{
+		vec2 texelSize = 1.0 / vec2(mapSize);
+
+		for (int by = 0; by < 2; by++)
+		{
+			for (int bx = 0; bx < 2; bx++)
+			{
+				ivec2 corner = base + ivec2(bx * 2, by * 2);
+				vec4 stored = textureGather(sampler2D(globalTextures[TextureIndex(sceneparam.shadowTexture)],
+					pointClampSampler), vec2(corner) * texelSize, 0);
+
+				int x = bx * 2;
+				int y = by * 2;
+				lit += wx[x] * wy[y] * step(stored.w, depth) + wx[x + 1] * wy[y] * step(stored.z, depth) +
+					wx[x] * wy[y + 1] * step(stored.x, depth) + wx[x + 1] * wy[y + 1] * step(stored.y, depth);
+			}
+		}
+
+		return lit / 9.0;
+	}
+
 	for (int y = 0; y < 4; y++)
 	{
 		for (int x = 0; x < 4; x++)
 		{
-			lit += wx[x] * wy[y] * ShadowCompare(base + ivec2(x - 1, y - 1), low, high, depth);
+			lit += wx[x] * wy[y] * ShadowCompare(base + ivec2(x - 1, y - 1), low, high, mapSize, depth);
 		}
 	}
 
@@ -2913,6 +2942,15 @@ void main()
 		return;
 	}
 #endif
+
+	// The shadow pass (and the depth prepass, which shares it) only needs the alpha test, and a material without one
+	// (threshold 0: an alpha is never below it) keeps every pixel, so the albedo below, worked out only for that test,
+	// is skipped. The threshold is read from the material each time, so an edit to it takes effect at once.
+	if (c_shadowPass && shadingdata[g_mat + 1u].diffuseAlpha.w <= 0.0)
+	{
+		fsout_color = vec4(0.0);
+		return;
+	}
 
 	vec3 sunDir = SunTravel();
 

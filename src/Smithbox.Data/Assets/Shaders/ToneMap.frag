@@ -22,6 +22,7 @@ layout(set = 0, binding = 0) uniform ToneMapParams
 	vec4 grading;  // x: 1 to grade, y: the first LUT's slot in the atlas, z: the second's, w: how far towards it
 	vec4 correctionA; // xyz: brightness, w: saturation (all 1: none)
 	vec4 correctionB; // xyz: contrast, w: hue rotation in degrees (1, 1, 1, 0: none)
+	vec4 additions;   // x, y: the scales of additionA and additionB (0: nothing to add)
 } params;
 
 layout(set = 0, binding = 1) uniform texture2D sceneColor;
@@ -38,6 +39,12 @@ layout(set = 0, binding = 3, std430) readonly buffer ExposureState
 
 layout(set = 0, binding = 4) uniform texture2D lutAtlas; // 16 x 256 per LUT, side by side
 layout(set = 0, binding = 5) uniform sampler lutSampler; // linear, clamped
+
+// What the chain's deferred passes leave to add onto the scene (bloom, then glow; PostProcessChain.Additions), each the
+// sum of its levels, read as their own composite step read it (Bloom.frag's SampleB): linearly at the pixel's centre
+layout(set = 0, binding = 6) uniform texture2D additionA;
+layout(set = 0, binding = 7) uniform texture2D additionB;
+layout(set = 0, binding = 8) uniform sampler additionSampler; // linear, clamped
 
 #define LUT_SIZE 16.0
 
@@ -135,7 +142,19 @@ void main()
 		exposure *= exp2(exposureState.ev);
 	}
 
-	vec3 color = max(texelFetch(sampler2D(sceneColor, sceneSampler), pixel, 0).rgb, vec3(0.0)) * exposure;
+	vec3 color = max(texelFetch(sampler2D(sceneColor, sceneSampler), pixel, 0).rgb, vec3(0.0));
+
+	vec2 uv = (vec2(pixel) + 0.5) / vec2(size);
+	if (params.additions.x > 0.0)
+	{
+		color += max(textureLod(sampler2D(additionA, additionSampler), uv, 0.0).rgb, vec3(0.0)) * params.additions.x;
+	}
+	if (params.additions.y > 0.0)
+	{
+		color += max(textureLod(sampler2D(additionB, additionSampler), uv, 0.0).rgb, vec3(0.0)) * params.additions.y;
+	}
+
+	color *= exposure;
 
 	int op = int(params.settings.y + 0.5);
 

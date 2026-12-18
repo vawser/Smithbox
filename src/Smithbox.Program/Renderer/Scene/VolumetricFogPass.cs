@@ -49,9 +49,10 @@ public struct VolumetricFogParam
 ///     The GPARAM VolumetricFog group, which is Elden Ring's distance and height fog (its Fog group has no fields).
 ///     A compute pass fills a froxel volume over the camera's view (VolumeWidth across, VolumeDepth slices out to
 ///     FarDepth) with the light the fog scatters and lets through, lit by the sky, the sun through its shadow
-///     cascades, and the map's lights; then a fullscreen draw lays it over the scene. Both run where the scene's depth
-///     is copied after its opaque draws (<see cref="SceneRenderPipeline.CaptureSceneDepth" />), so the fog is under
-///     the transparent draws, which aren't fogged yet. See VolumetricFog.comp for how the values are read, which is
+///     cascades, and the map's lights; then a fullscreen draw lays it over the scene. The fill runs ahead of the
+///     scene's draws (<see cref="Build" />), outside its render pass; the draw runs where the scene's depth is copied
+///     after its opaque draws (<see cref="SceneRenderPipeline.CaptureSceneDepth" />), so the fog is under the
+///     transparent draws, which aren't fogged yet. See VolumetricFog.comp for how the values are read, which is
 ///     a reading of them, not the game's code.
 /// </summary>
 public class VolumetricFogPass
@@ -174,15 +175,17 @@ public class VolumetricFogPass
     }
 
     /// <summary>
-    ///     Fills the volume and lays it over <paramref name="pipeline" />'s target, which is bound with its opaque
-    ///     draws done and their depth copied. The dispatch ends the target's render pass; the draw after it carries
-    ///     on with what the target holds.
+    ///     Fills the volume for this frame, on <paramref name="cl" /> ahead of the scene's draws: the fill reads no
+    ///     scene depth, so it runs outside the target's render pass, which the depth copy alone now ends
+    ///     (<see cref="Draw" /> lays it over). Before the viewport's setup, so the target may still be resized: the
+    ///     draw takes its size from the depth copy.
     /// </summary>
-    public unsafe void Apply(GraphicsDevice gd, CommandList cl, SceneRenderPipeline pipeline)
+    public unsafe void Build(GraphicsDevice gd, CommandList cl, SceneRenderPipeline pipeline)
     {
+        Built = false;
+
         if (!Pending)
         {
-            Drawn = false;
             return;
         }
 
@@ -192,12 +195,14 @@ public class VolumetricFogPass
 
         if (target.Width == 0 || target.Height == 0)
         {
-            Drawn = false;
             return;
         }
 
         var size = ((int)Params.Volume.X, (int)Params.Volume.Y, (int)Params.Volume.Z);
         EnsureResources(gd, pipeline, size);
+
+        // An earlier queue on this list may have left its framebuffer's pass open, and a barrier can't be recorded in one
+        cl.EndActiveRenderPass();
 
         Params.Flags.Z = target.Width;
         Params.Flags.W = target.Height;
@@ -214,15 +219,34 @@ public class VolumetricFogPass
         cl.Barrier(VkPipelineStageFlags2.ComputeShader, VkAccessFlags2.ShaderWrite,
             VkPipelineStageFlags2.FragmentShader, VkAccessFlags2.ShaderRead);
 
+        VolumeSize = size;
+        Built = true;
+    }
+
+    /// <summary>
+    ///     Lays the volume <see cref="Build" /> filled this frame over <paramref name="pipeline" />'s target, which is
+    ///     bound with its opaque draws done and their depth copied
+    /// </summary>
+    public void Draw(CommandList cl, SceneRenderPipeline pipeline)
+    {
+        Drawn = Built;
+
+        if (!Built)
+        {
+            return;
+        }
+
+        Built = false;
+
         cl.SetPipeline(DrawPipeline);
         cl.SetGraphicsResourceSet(0, pipeline.SceneParamResourceSet);
         SceneRenderer.GlobalTexturePool.BindTexturePool(cl, 1);
         cl.SetGraphicsResourceSet(2, DrawSet);
         cl.Draw(3, 1, 0, 0);
-
-        VolumeSize = size;
-        Drawn = true;
     }
+
+    // Filled this frame by Build, for Draw
+    private bool Built;
 
     private unsafe void EnsureResources(GraphicsDevice gd, SceneRenderPipeline pipeline, (int, int, int) size)
     {

@@ -97,6 +97,10 @@ layout(location = 5) in uvec4 color;
 	layout(location = 9) in vec4 texcoord3;
 #endif
 
+// The same position whatever pipeline the vertex stage is built into: the depth prepass (MeshRenderableProxy) writes
+// the depth the mesh's own draw then tests against, so the two must match exactly
+invariant gl_Position;
+
 // The varyings fit in locations 0 to 15 (the flat uints, and the first two UV sets, share a location by component):
 // the wireframe's geometry stage reads them all, and some GPUs take only 64 components (16 locations) into it.
 // 9 is free; 18 is the wireframe's barycentrics, which only the geometry stage writes.

@@ -111,7 +111,7 @@ public class RenderScene
         Profiler.TracyCZoneEnd(ctx);
 
         ctx = Profiler.TracyCZoneN(1, "Submit");
-        OpaqueRenderables.SubmitRenderables(queue, pipeline.Eye);
+        pipeline.GlowSubmitted |= OpaqueRenderables.SubmitRenderables(queue, pipeline.Eye);
         Profiler.TracyCZoneEnd(ctx);
 
         // The wireframe view swaps in the meshes' _wire pipelines; picking keeps the usual ones, so a surface can

@@ -62,6 +62,14 @@ public sealed class LightClusterPass : IDisposable
     public bool Built { get; private set; }
 
     /// <summary>
+    ///     For a frame whose viewport draws nothing (hidden): no dispatch, until <see cref="Prepare" /> wants the grid again
+    /// </summary>
+    public void Skip()
+    {
+        Built = false;
+    }
+
+    /// <summary>
     ///     Sets the grid's scene params for this frame, on the upload, once the tables' counts in
     ///     <paramref name="sceneParams" /> are set. Allocates the grid the first time it is needed.
     /// </summary>

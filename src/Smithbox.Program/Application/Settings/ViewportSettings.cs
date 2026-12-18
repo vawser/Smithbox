@@ -474,6 +474,10 @@ public sealed class ViewportSettings : ICfgSection
     // LightClusterPass; off, it loops over all of them
     public bool Viewport_Light_Clusters = true;
 
+    // In Game mode, the opaque meshes' depth is drawn first, so their shading only runs on the pixels left in front,
+    // see MeshRenderableProxy._depthPrepassRenderable
+    public bool Viewport_Depth_Prepass = true;
+
     public Vector3 Viewport_Auto_Invade_Marker_Base_Color = Utils.GetDecimalColor(Color.Red);
     public Vector3 Viewport_Auto_Invade_Marker_Highlight_Color = Utils.GetDecimalColor(Color.DarkRed);
     public Vector3 Viewport_MultiPlayer_Wall_Base_Color = Utils.GetDecimalColor(Color.Gold);

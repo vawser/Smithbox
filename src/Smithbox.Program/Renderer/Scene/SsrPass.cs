@@ -61,7 +61,17 @@ public class SsrPass : PostProcessPass
 
     private readonly SceneRenderPipeline Owner;
 
+    // The image's mips from the second level on, level 0 here being half the image: the shader reads the image itself
+    // (frame.Source, bound as the scene) for the first. Each is blitted from the image, as GenerateMipmaps filled
+    // them from a copy of it, so the same texels without the full size copy.
     private Texture ColorMips;
+
+    // How many of the image's levels below it there are, ColorMips' levels; 0 for a 1 pixel image, whose ColorMips
+    // is only there to be bound
+    private uint ChainLevels;
+
+    // The image size ColorMips was made for, as it is half that
+    private (uint Width, uint Height) MipsFor;
     private Texture Traced;
     private Framebuffer TracedFramebuffer;
 
@@ -121,9 +131,9 @@ public class SsrPass : PostProcessPass
 
         EnsureResources(gd, frame);
 
-        // The image as it is now, with mips for the rough surfaces. The copy and the mips are outside any render pass.
-        cl.CopyTexture(frame.Source, 0, 0, 0, 0, 0, ColorMips, 0, 0, 0, 0, 0, target.Width, target.Height, 1, 1);
-        cl.GenerateMipmaps(ColorMips);
+        // The image's mips for the rough surfaces, outside any render pass
+        // Always, so it is never bound unwritten, though a 1 pixel image's isn't read (ChainLevels 0)
+        cl.BlitDownsample(frame.Source, ColorMips);
 
         var scene = Owner.SceneParams;
         var view = scene.View;
@@ -140,7 +150,7 @@ public class SsrPass : PostProcessPass
             Trace = new Vector4(Math.Max(ssr.StepScaleMin, 0.5f) * pixelScale,
                 Math.Max(ssr.StepScaleMax, ssr.StepScaleMin) * pixelScale, Math.Max(ssr.DepthFadeRange, 0.1f),
                 Math.Max(ssr.CrackDetectFactor, 1.0f)),
-            Mip = new Vector4(ssr.MipScale, ssr.MipOffset, ColorMips.MipLevels - 1, ssr.DepthRejectThreshold),
+            Mip = new Vector4(ssr.MipScale, ssr.MipOffset, ChainLevels, ssr.DepthRejectThreshold),
             // GLSL reads the matrix as uploaded, so its [c][r] is M(c+1)(r+1) here
             Depth = new Vector4(projection.M33, projection.M43, projection.M34, Owner.SceneDepth.TextureIndex),
             Eye = scene.EyePosition,
@@ -225,7 +235,7 @@ public class SsrPass : PostProcessPass
 
         var target = frame.Target;
 
-        if (ColorMips == null || ColorMips.Width != target.Width || ColorMips.Height != target.Height)
+        if (ColorMips == null || MipsFor != (target.Width, target.Height))
         {
             CreateTextures(gd, target.Width, target.Height);
         }
@@ -265,9 +275,12 @@ public class SsrPass : PostProcessPass
         }
 
         var mips = Math.Min(MaxMips, (uint)Math.Floor(Math.Log2(Math.Max(width, height))) + 1);
+        ChainLevels = mips - 1;
+        MipsFor = (width, height);
 
-        TextureDescription mipDescription = TextureDescription.Texture2D(width, height, mips, 1, SceneTarget.ColorFormat,
-            VkImageUsageFlags.Sampled | VkImageUsageFlags.TransferSrc | VkImageUsageFlags.TransferDst,
+        TextureDescription mipDescription = TextureDescription.Texture2D(Math.Max(width / 2, 1u), Math.Max(height / 2, 1u),
+            Math.Max(ChainLevels, 1u), 1, SceneTarget.ColorFormat,
+            VkImageUsageFlags.Sampled | VkImageUsageFlags.TransferDst,
             VkImageCreateFlags.None, VkImageTiling.Optimal, VkSampleCountFlags.Count1);
         ColorMips = gd.ResourceFactory.CreateTexture(ref mipDescription);
         ColorMips.Name = "SSR Color Mips";

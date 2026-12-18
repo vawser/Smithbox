@@ -67,6 +67,29 @@ public class SceneRenderPipeline
     /// <summary>The anti-aliasing after the tone map, see <see cref="FxaaPass" /></summary>
     public FxaaPass Fxaa { get; } = new();
 
+    /// <summary>
+    ///     Whether this frame's submission to the scene queue had a mesh that can write the target's glow
+    ///     (MeshProvider.MayGlow). Set by RenderScene.Render, taken on by the queue's Execute.
+    /// </summary>
+    public bool GlowSubmitted { get; set; }
+
+    // What the queue encoded this frame, which it draws the next
+    private bool GlowEncoded = true;
+
+    /// <summary>
+    ///     Whether the draws on the target this frame (encoded the frame before) can have written its glow. False
+    ///     means the glow is all black, so the Glow filter would add nothing and is skipped.
+    /// </summary>
+    public bool GlowDrawn { get; private set; } = true;
+
+    /// <summary>Moves the glow flags on a frame, at the scene queue's encode, see <see cref="GlowDrawn" /></summary>
+    public void AdvanceGlow(bool encoded)
+    {
+        GlowDrawn = GlowEncoded;
+        GlowEncoded = encoded && GlowSubmitted;
+        GlowSubmitted = false;
+    }
+
     /// <summary>The copy of <see cref="Target" />'s depth that transparent draws read</summary>
     public SceneDepth SceneDepth { get; } = new();
 
@@ -280,6 +303,9 @@ public class SceneRenderPipeline
 
         // SSAO and SSR change the scene's own light, so they go before the auto exposure measures it. Auto exposure
         // next, so the passes after it see this frame's adjustment.
+        // The bloom and glow at the end of the chain are added by the tone map, see PostProcessChain.Additions
+        ToneMap.Chain = PostProcess;
+
         PostProcess.Add(Ssao);
         PostProcess.Add(Ssr);
 
@@ -290,7 +316,7 @@ public class SceneRenderPipeline
         PostProcess.Add(new BloomPass(AutoExposure));
 
         // The Glow Filter, the same chain fed by what surfaces give off themselves
-        PostProcess.Add(new BloomPass(AutoExposure, glow: true));
+        PostProcess.Add(new BloomPass(AutoExposure, glow: true, drawsGlow: () => GlowDrawn));
 
         // Last, as it replaces the image
         PostProcess.Add(SurfaceView);
@@ -471,9 +497,10 @@ public class SceneRenderPipeline
         SceneDepth.Capture(Device, cl, Target.Depth);
 
         // Before the volumetric fog's draw: the copy has ended the target's render pass, and the distance fog's
-        // parameters can only be written outside one (the two fogs are never on for the same game)
+        // parameters can only be written outside one (the two fogs are never on for the same game). The volumetric
+        // fog's volume was filled ahead of the scene's draws (VolumetricFogPass.Build), so only its draw is here.
         DistanceFog.Apply(Device, cl, this);
-        Fog.Apply(Device, cl, this);
+        Fog.Draw(cl, this);
     }
 
     /// <summary>

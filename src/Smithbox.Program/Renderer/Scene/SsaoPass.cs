@@ -51,6 +51,7 @@ public class SsaoPass : PostProcessPass
     private const int ModeBlurX = 1;
     private const int ModeBlurY = 2;
     private const int ModeComposite = 3;
+    private const int ModeDepth = 4;
 
     /// <summary>The height the kernel's pixel sizes are taken to be for</summary>
     private const float ReferenceHeight = 1080.0f;
@@ -59,6 +60,19 @@ public class SsaoPass : PostProcessPass
 
     private static ResourceLayout Layout;
     private static Pipeline Pipeline;
+
+    // The occlusion and blur steps write one value at half size, so their targets are R16 (a quarter of the colour
+    // format's bandwidth), with this pipeline built for that format
+    private const VkFormat HalfFormat = VkFormat.R16Sfloat;
+    private static Pipeline HalfPipeline;
+
+    // The view depth at each half size texel's own full size pixel (its top left, where the occlusion, the blurs and
+    // the composite's upsample already read), worked out once instead of from the full size depth at every read:
+    // the same values, from a texture a quarter of the size. -1 where nothing was drawn.
+    private const VkFormat DepthFormat = VkFormat.R32Sfloat;
+    private static Pipeline DepthPipeline;
+    private Texture HalfDepth;
+    private Framebuffer HalfDepthFramebuffer;
     private static Sampler LinearClamp;
 
     private readonly SceneRenderPipeline Owner;
@@ -67,7 +81,7 @@ public class SsaoPass : PostProcessPass
     private readonly Texture[] Half = new Texture[2];
     private readonly Framebuffer[] HalfFramebuffers = new Framebuffer[2];
 
-    private readonly DeviceBuffer[] ParamBuffers = new DeviceBuffer[4];
+    private readonly DeviceBuffer[] ParamBuffers = new DeviceBuffer[5];
     private readonly List<Step> Steps = new();
 
     public override void Dispose()
@@ -81,6 +95,9 @@ public class SsaoPass : PostProcessPass
         SceneRenderer.DisposeAllAfterFramesInFlight(ParamBuffers);
         SceneRenderer.DisposeAllAfterFramesInFlight(HalfFramebuffers);
         SceneRenderer.DisposeAllAfterFramesInFlight(Half);
+        SceneRenderer.DisposeAllAfterFramesInFlight(HalfDepthFramebuffer, HalfDepth);
+        HalfDepthFramebuffer = null;
+        HalfDepth = null;
 
         Array.Clear(ParamBuffers);
         Array.Clear(HalfFramebuffers);
@@ -183,7 +200,7 @@ public class SsaoPass : PostProcessPass
         {
             cl.SetFramebuffer(step.Framebuffer);
             cl.SetFullViewport(0);
-            cl.SetPipeline(Pipeline);
+            cl.SetPipeline(step.Draw);
             cl.SetGraphicsResourceSet(0, step.ResourceSet);
             SceneRenderer.GlobalTexturePool.BindTexturePool(cl, 1);
             cl.Draw(3, 1, 0, 0);
@@ -202,7 +219,8 @@ public class SsaoPass : PostProcessPass
             new ResourceLayoutElementDescription("Surface", VkDescriptorType.SampledImage, VkShaderStageFlags.Fragment),
             new ResourceLayoutElementDescription("Indirect", VkDescriptorType.SampledImage, VkShaderStageFlags.Fragment),
             new ResourceLayoutElementDescription("Scene", VkDescriptorType.SampledImage, VkShaderStageFlags.Fragment),
-            new ResourceLayoutElementDescription("LinearClamp", VkDescriptorType.Sampler, VkShaderStageFlags.Fragment)));
+            new ResourceLayoutElementDescription("LinearClamp", VkDescriptorType.Sampler, VkShaderStageFlags.Fragment),
+            new ResourceLayoutElementDescription("HalfDepth", VkDescriptorType.SampledImage, VkShaderStageFlags.Fragment)));
 
         if (LinearClamp == null)
         {
@@ -229,6 +247,14 @@ public class SsaoPass : PostProcessPass
 
             Pipeline = factory.CreateGraphicsPipeline(ref description);
             Pipeline.Name = "SSAO";
+
+            description.Outputs = new OutputDescription(null, new OutputAttachmentDescription(HalfFormat));
+            HalfPipeline = factory.CreateGraphicsPipeline(ref description);
+            HalfPipeline.Name = "SSAO Half";
+
+            description.Outputs = new OutputDescription(null, new OutputAttachmentDescription(DepthFormat));
+            DepthPipeline = factory.CreateGraphicsPipeline(ref description);
+            DepthPipeline.Name = "SSAO Depth";
         }
 
         for (var i = 0; i < ParamBuffers.Length; i++)
@@ -258,13 +284,17 @@ public class SsaoPass : PostProcessPass
 
         Steps.Clear();
 
-        void AddStep(int mode, Framebuffer framebuffer, Texture drawn, Texture occlusion)
+        void AddStep(int mode, Framebuffer framebuffer, Texture drawn, Texture occlusion, Texture halfDepth = null)
         {
             var index = Steps.Count;
             var set = factory.CreateResourceSet(new ResourceSetDescription(Layout, ParamBuffers[index], occlusion,
-                target.Surface, target.Indirect, frame.Source, LinearClamp));
-            Steps.Add(new Step(mode, framebuffer, drawn.Width, drawn.Height, set));
+                target.Surface, target.Indirect, frame.Source, LinearClamp, halfDepth ?? HalfDepth));
+            var draw = drawn.Format == HalfFormat ? HalfPipeline : drawn.Format == DepthFormat ? DepthPipeline : Pipeline;
+            Steps.Add(new Step(mode, framebuffer, drawn.Width, drawn.Height, set, draw));
         }
+
+        // The half size depth first; it can't read itself, so something already drawn stands in, as for the occlusion
+        AddStep(ModeDepth, HalfDepthFramebuffer, HalfDepth, target.Indirect, target.Indirect);
 
         // The occlusion step reads no occlusion. Something already drawn this frame is bound in its place, as B
         // hasn't been on the first frame, and a texture never drawn isn't in a layout that can be read.
@@ -291,7 +321,7 @@ public class SsaoPass : PostProcessPass
             }
 
             TextureDescription description = TextureDescription.Texture2D(Math.Max(width / 2, 1u),
-                Math.Max(height / 2, 1u), 1, 1, SceneTarget.ColorFormat,
+                Math.Max(height / 2, 1u), 1, 1, HalfFormat,
                 VkImageUsageFlags.ColorAttachment | VkImageUsageFlags.Sampled,
                 VkImageCreateFlags.None, VkImageTiling.Optimal, VkSampleCountFlags.Count1);
 
@@ -299,8 +329,19 @@ public class SsaoPass : PostProcessPass
             Half[i].Name = $"SSAO {i}";
             HalfFramebuffers[i] = gd.ResourceFactory.CreateFramebuffer(new FramebufferDescription(null, Half[i]));
         }
+
+        SceneRenderer.DisposeAllAfterFramesInFlight(HalfDepthFramebuffer, HalfDepth);
+
+        TextureDescription depthDescription = TextureDescription.Texture2D(Math.Max(width / 2, 1u),
+            Math.Max(height / 2, 1u), 1, 1, DepthFormat, VkImageUsageFlags.ColorAttachment | VkImageUsageFlags.Sampled,
+            VkImageCreateFlags.None, VkImageTiling.Optimal, VkSampleCountFlags.Count1);
+
+        HalfDepth = gd.ResourceFactory.CreateTexture(ref depthDescription);
+        HalfDepth.Name = "SSAO Depth";
+        HalfDepthFramebuffer = gd.ResourceFactory.CreateFramebuffer(new FramebufferDescription(null, HalfDepth));
     }
 
     /// <summary>One draw: where it goes, its size, and what it reads</summary>
-    private readonly record struct Step(int Mode, Framebuffer Framebuffer, uint Width, uint Height, ResourceSet ResourceSet);
+    private readonly record struct Step(int Mode, Framebuffer Framebuffer, uint Width, uint Height, ResourceSet ResourceSet,
+        Pipeline Draw);
 }

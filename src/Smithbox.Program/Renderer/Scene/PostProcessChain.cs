@@ -25,8 +25,18 @@ public readonly struct PostProcessFrame
 
     public GparamLighting Lighting { get; init; }
 
+    /// <summary>
+    ///     For a pass that only adds light (<see cref="PostProcessPass.AddsOnly" />): leave the image alone and say what
+    ///     to add in <see cref="PostProcessPass.Addition" />, as the tone map adds it. Only set when no later pass
+    ///     rewrites the image this frame, so the image every pass reads is as it was.
+    /// </summary>
+    public bool Deferred { get; init; }
+
     public GparamPostEffects Effects => Lighting?.PostEffects;
 }
+
+/// <summary>A texture a deferred pass leaves to the tone map to add, sampled linearly over the scene, times Scale</summary>
+public readonly record struct PostProcessAddition(Texture Texture, float Scale);
 
 /// <summary>
 ///     One step of a <see cref="PostProcessChain" />. A pass reads <see cref="PostProcessFrame.Source" /> and writes all
@@ -44,6 +54,16 @@ public abstract class PostProcessPass
     ///     pass reads the same source
     /// </summary>
     public virtual bool WritesImage => true;
+
+    /// <summary>
+    ///     True for a pass whose last step only adds a texture onto the image (bloom, glow). When nothing after it
+    ///     rewrites the image, it is run <see cref="PostProcessFrame.Deferred" />: that step is left to the tone map,
+    ///     a full-size pass saved.
+    /// </summary>
+    public virtual bool AddsOnly => false;
+
+    /// <summary>After a deferred run: the texture to add, sampled linearly over the scene, and its scale</summary>
+    public virtual PostProcessAddition Addition => default;
 
     /// <summary>Called on every pass at the start of each frame's <see cref="PostProcessChain.Run" />, active or not</summary>
     public virtual void BeginFrame()
@@ -88,6 +108,21 @@ public class PostProcessChain
 
     public IReadOnlyList<PostProcessPass> AllPasses => Passes;
 
+    /// <summary>The texture <see cref="Run" /> last returned</summary>
+    public Texture Output { get; private set; }
+
+    /// <summary>
+    ///     What the deferred passes of the last <see cref="Run" /> leave to the tone map to add onto
+    ///     <see cref="Output" />, at most <see cref="MaxAdditions" />
+    /// </summary>
+    public IReadOnlyList<PostProcessAddition> Additions => AdditionList;
+
+    /// <summary>As many as ToneMap.frag has textures for</summary>
+    public const int MaxAdditions = 2;
+
+    private readonly List<PostProcessAddition> AdditionList = new();
+    private readonly List<PostProcessPass> ActivePasses = new();
+
     public void Add(PostProcessPass pass)
     {
         Passes.Add(pass);
@@ -117,6 +152,8 @@ public class PostProcessChain
     public Texture Run(GraphicsDevice gd, CommandList cl, SceneTarget target, GparamLighting lighting, bool effects)
     {
         LastActive.Clear();
+        AdditionList.Clear();
+        Output = null;
 
         foreach (var pass in Passes)
         {
@@ -134,12 +171,29 @@ public class PostProcessChain
         // say: Texturing (Normal) is it, and is offered in Editor mode too
         var next = 0;
 
+        ActivePasses.Clear();
         foreach (var pass in Passes)
         {
-            if (!(effects || pass is SurfaceViewPass) || !pass.IsActive(lighting))
+            if ((effects || pass is SurfaceViewPass) && pass.IsActive(lighting))
             {
-                continue;
+                ActivePasses.Add(pass);
             }
+        }
+
+        // The adding passes after the last pass that rewrites the image leave their adding to the tone map; one
+        // before it (none now) adds as before, so that pass reads the image with it in
+        var lastRewrite = -1;
+        for (var i = 0; i < ActivePasses.Count; i++)
+        {
+            if (ActivePasses[i].WritesImage && !ActivePasses[i].AddsOnly)
+            {
+                lastRewrite = i;
+            }
+        }
+
+        for (var i = 0; i < ActivePasses.Count; i++)
+        {
+            var pass = ActivePasses[i];
 
             cl.SetCheckpoint($"Post process: {pass.Name}");
 
@@ -147,6 +201,22 @@ public class PostProcessChain
             {
                 pass.Run(gd, cl, new PostProcessFrame { Target = target, Source = source, Lighting = lighting });
                 LastActive.Add(pass.Name);
+                continue;
+            }
+
+            if (pass.AddsOnly && i > lastRewrite && AdditionList.Count < MaxAdditions)
+            {
+                pass.Run(gd, cl, new PostProcessFrame
+                {
+                    Target = target, Source = source, Lighting = lighting, Deferred = true
+                });
+                LastActive.Add(pass.Name);
+
+                if (pass.Addition.Texture != null)
+                {
+                    AdditionList.Add(pass.Addition);
+                }
+
                 continue;
             }
 
@@ -166,6 +236,7 @@ public class PostProcessChain
             next ^= 1;
         }
 
+        Output = source;
         return source;
     }
 
@@ -186,8 +257,7 @@ public class PostProcessChain
             }
 
             TextureDescription description = TextureDescription.Texture2D(width, height, 1, 1, SceneTarget.ColorFormat,
-                VkImageUsageFlags.ColorAttachment | VkImageUsageFlags.Sampled | VkImageUsageFlags.Storage |
-                VkImageUsageFlags.TransferSrc,
+                VkImageUsageFlags.ColorAttachment | VkImageUsageFlags.Sampled | VkImageUsageFlags.TransferSrc,
                 VkImageCreateFlags.None, VkImageTiling.Optimal, VkSampleCountFlags.Count1);
 
             Textures[i] = gd.ResourceFactory.CreateTexture(ref description);
