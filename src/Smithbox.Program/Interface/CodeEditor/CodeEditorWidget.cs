@@ -13,12 +13,12 @@ namespace StudioCore.Interface.CodeEditor;
 /// <see cref="DeactivateAll"/>, used by the Save keybind) leaves it. <see cref="Committed"/> is true on the frame it is left
 /// after its text changed, so callers apply the edit then, as they do with <c>GUI.InputCommitted()</c> for an InputText.
 /// Escape never reverts: it drops extra cursors, then the selection, then leaves the editor
-/// (Code Editor Widget Plan.md §5 A).
+/// (Claude/Documentation/Code Editor.md, decision A).
 ///
 /// Keys go to the editor only while it is active. <see cref="UpdateFrameState"/>, called once a frame after NewFrame,
 /// then sets io.WantTextInput so editor shortcuts that check it leave the keys alone.
 /// </summary>
-public sealed class CodeEditorWidget
+public sealed partial class CodeEditorWidget
 {
     private enum DragMode
     {
@@ -94,7 +94,7 @@ public sealed class CodeEditorWidget
 
     /// <summary>
     /// Escape puts back the text the editor had when it became active and leaves without committing (as ImGui's text box
-    /// does). Off: Escape keeps the typing (Code Editor Widget Plan.md §5 A). The find bar still closes first.
+    /// does). Off: Escape keeps the typing (Claude/Documentation/Code Editor.md, decision A). The find bar still closes first.
     /// </summary>
     public bool EscapeReverts { get; set; }
 
@@ -188,6 +188,7 @@ public sealed class CodeEditorWidget
         Active = false;
         PendingLeave = false;
         TextAtActivation = null;
+        CloseCompletion();
     }
 
     public string GetText() => State.GetText();
@@ -216,6 +217,7 @@ public sealed class CodeEditorWidget
     /// </summary>
     public void Release()
     {
+        CloseCompletion();
         Active = false;
         PendingLeave = false;
         Drag = DragMode.None;
@@ -377,7 +379,7 @@ public sealed class CodeEditorWidget
         }
 
         // Anywhere over the editor, its scrollbars included (even while one is being dragged), or over its find bar
-        Hovered = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) || BarHovered;
+        Hovered = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) || BarHovered || CompletionHovered;
 
         DrawContents();
 
@@ -456,6 +458,8 @@ public sealed class CodeEditorWidget
         if (Active && !FindInputActive)
             HandleKeyboard(metrics);
 
+        UpdateCompletion();
+
         if (ScrollToCaret)
         {
             ScrollCaretIntoView(metrics, charWidth);
@@ -463,6 +467,7 @@ public sealed class CodeEditorWidget
         }
 
         DrawText(metrics, gutterWidth, pad);
+        DrawCompletion(metrics);
 
         // A Ctrl+hovered link is underlined (on each row it covers)
         if (HoverLink is { } link)
@@ -1121,6 +1126,7 @@ public sealed class CodeEditorWidget
         if (pressed)
         {
             var wasActive = Active;
+            CloseCompletion();
             if (!Active)
                 Activate();
 
@@ -1240,6 +1246,13 @@ public sealed class CodeEditorWidget
         // Ctrl without Alt: AltGr arrives as Ctrl+Alt, and it types characters (@, {, €, ...)
         var ctrl = io.KeyCtrl && !io.KeyAlt;
 
+        // The suggestion list has the arrows, Tab, Enter and Escape while it is shown
+        if (!ctrl && HandleCompletionKeys())
+        {
+            Touched();
+            return;
+        }
+
         if (ImGui.IsKeyPressed(ImGuiKey.Escape, false))
         {
             if (FindOpen)
@@ -1318,6 +1331,8 @@ public sealed class CodeEditorWidget
 
     private void HandleShortcuts(Metrics m, bool shift)
     {
+        if (Pressed(ImGuiKey.Space, false) && CompletionEnabled)
+            RefreshCompletion(allowOpen: true, force: true);
         if (Pressed(ImGuiKey.F, false)) OpenFind(false);
         if (Pressed(ImGuiKey.H, false)) OpenFind(true);
         if (Pressed(ImGuiKey.A, false)) Run(State.SelectAll);
@@ -1367,7 +1382,11 @@ public sealed class CodeEditorWidget
         queue.Clear();
 
         if (typed.Length > 0)
-            Run(() => State.InsertText(typed.ToString()));
+        {
+            var text = typed.ToString();
+            Run(() => State.InsertText(text));
+            CompletionAfterTyping(text);
+        }
     }
 
     private static bool Pressed(ImGuiKey key, bool repeat = true) => ImGui.IsKeyPressed(key, repeat);
@@ -1416,6 +1435,7 @@ public sealed class CodeEditorWidget
     /// </summary>
     private void RevertAndLeave()
     {
+        CloseCompletion();
         var original = TextAtActivation;
         if (original != null && State.GetText() != original)
         {
@@ -1432,6 +1452,7 @@ public sealed class CodeEditorWidget
 
     private void Deactivate()
     {
+        CloseCompletion();
         Active = false;
         Drag = DragMode.None;
         State.UndoStack.Seal();

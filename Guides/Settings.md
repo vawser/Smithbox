@@ -26,7 +26,7 @@ The tabs are:
 - **System**: **Program Language** and the logs shown in the menu bar.
 - **Project**: auto-loading your last project, default folders for new projects, backups and automatic saving.
 - **Interface**: **Interface Scale**, **Font Size**, fonts, the editor rail and **Theme Selection**, and the
-  **Script Editor** (tab width, spaces or tabs, and showing spaces and tabs).
+  **Script Editor** (tab width, spaces or tabs, showing spaces and tabs, and autocomplete).
 - **Viewport**: the 3D views used by the map and model editors.
 - One tab per editor (for example **Map Editor**, **Param Editor**, **Text Editor**). An editor's tab only appears while
   a project that uses that editor is loaded.

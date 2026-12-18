@@ -34,6 +34,8 @@
     { "Key": "PREF_Code_Editor_Insert_Spaces", "Text": "Tab Types Spaces" },
     { "Key": "PREF_Code_Editor_Insert_Spaces_TT", "Text": "Pressing Tab types spaces up to the next tab stop instead of a tab character. Existing tabs are kept." },
     { "Key": "PREF_Code_Editor_Show_Whitespace", "Text": "Show Spaces and Tabs" },
-    { "Key": "PREF_Code_Editor_Show_Whitespace_TT", "Text": "Show a faint dot for each space and an arrow for each tab in the script editors." }
+    { "Key": "PREF_Code_Editor_Show_Whitespace_TT", "Text": "Show a faint dot for each space and an arrow for each tab in the script editors." },
+    { "Key": "PREF_Code_Editor_AutoComplete", "Text": "Autocomplete" },
+    { "Key": "PREF_Code_Editor_AutoComplete_TT", "Text": "While typing a name in the script editors, show a list of names that match. Up and Down choose, Tab or Enter inserts, Escape closes. Ctrl+Space shows the list at any time." }
   ]
 }

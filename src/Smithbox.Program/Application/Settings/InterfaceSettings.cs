@@ -67,6 +67,7 @@ public sealed class InterfaceSettings : ICfgSection
     public int Interface_CodeEditor_TabSize = 4;
     public bool Interface_CodeEditor_InsertSpaces = false;
     public bool Interface_CodeEditor_ShowWhitespace = false;
+    public bool Interface_CodeEditor_AutoComplete = true;
     public bool Interface_Display_Searchbar_Minimize = true;
     public bool Interface_Searchbar_Fixed_Width = true;
 

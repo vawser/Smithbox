@@ -33,6 +33,8 @@ public class LuaScriptView
     {
         Editor = editor;
         CodeBox.ShowCurrentLine = true;
+        CodeBox.AutoComplete = true;
+        CodeBox.Completions = ctx => Editor.Completion.Suggest(EditScript ?? Editor.SelectedScript, ctx);
         CodeBox.IsLink = IsDefinitionLink;
         CodeBox.LinkClicked = FollowDefinition;
         CodeBox.ContextMenuItems = TokenMenu;

@@ -485,6 +485,25 @@ public class InterfacePrefs
         };
     }
 
+    public static PreferenceItem Interface_CodeEditor_AutoComplete()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 3,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+
+            Section = SectionCategory.CodeEditor,
+
+            Title = "PREF_Code_Editor_AutoComplete",
+            Description = "PREF_Code_Editor_AutoComplete_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_CodeEditor_AutoComplete);
+            }
+        };
+    }
+
     #endregion
 
     #region Fonts

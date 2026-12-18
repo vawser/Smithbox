@@ -22,6 +22,7 @@ public class LuaEditorScreen : EditorScreen
     public LuaToolWindow ToolWindow;
     public LuaViewer Viewer;
     public LuaDefinitionIndex Definitions;
+    public LuaCompletionSource Completion;
     public LuaScriptCommands Commands;
 
     public LuaContainer SelectedContainer { get; private set; }
@@ -36,6 +37,7 @@ public class LuaEditorScreen : EditorScreen
         ToolWindow = new(this);
         Viewer = new(this);
         Definitions = new(this);
+        Completion = new(this);
         Commands = new(this);
     }
 

@@ -30,7 +30,10 @@ A few words you will see:
 - **Script** shows the selected script as coloured text. Click in it to select and copy text, or press Ctrl+F to find.
   Ctrl+click a name to jump to where it is defined. Right-click a word to search every script for it. Switch to editing with the **Edit** button, or **Edit** >
   **Edit Script**; your change is applied when you click out of the editor or press Escape. While editing, Ctrl+F
-  finds and replaces, and Ctrl+Z undoes your typing word by word.
+  finds and replaces, and Ctrl+Z undoes your typing word by word. As you type a name, a list of matching names
+  appears: Up and Down choose, Tab or Enter inserts, Escape closes it. It offers the script's words, the
+  functions of the scripts in the same file and of aicommon, aicommon's constants with their values, and after `ai:`
+  or `goal:` the methods the game's scripts call, with notes on what some of them do.
 - **Tools** (**View** > **Tools Window**) holds the outline, search and simulation tools below.
 - The **viewport** shows the enemy and its target while the Battle Simulation runs.
 
@@ -74,6 +77,7 @@ mistake in it (a syntax error) is not saved: the Script window shows the problem
 | Comment or uncomment lines (while editing) | Ctrl+/ |
 | Duplicate / delete lines (while editing) | Ctrl+D / Ctrl+Shift+K |
 | Add a cursor (while editing) | Alt+click |
+| Show name suggestions (while editing) | Ctrl+Space |
 
 ## Tips
 

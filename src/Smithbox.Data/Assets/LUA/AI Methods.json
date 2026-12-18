@@ -1,0 +1,32 @@
+{
+  "Methods": [
+    { "Receiver": "ai", "Name": "GetDist", "Args": "target", "Returns": "number", "Description": "Distance to the target. Whether it includes the characters' hit radius is not confirmed." },
+    { "Receiver": "ai", "Name": "GetDistXZ", "Args": "target", "Returns": "number", "Description": "Distance to the target on the ground plane, ignoring height." },
+    { "Receiver": "ai", "Name": "GetDistY", "Args": "target", "Returns": "number", "Description": "Height difference to the target." },
+    { "Receiver": "ai", "Name": "GetDistYSigned", "Args": "target", "Returns": "number", "Description": "Height difference to the target, negative when it is below." },
+    { "Receiver": "ai", "Name": "GetOriginDist", "Args": "target", "Returns": "number", "Description": "Distance between the characters' origins.", "Games": [ "AC6" ] },
+    { "Receiver": "ai", "Name": "GetToTargetAngle", "Args": "target", "Returns": "number", "Description": "Angle to the target from where this character faces, 0 to 360 degrees clockwise." },
+    { "Receiver": "ai", "Name": "GetRelativeAngleFromTarget", "Args": "target", "Returns": "number", "Description": "Angle to this character from where the target faces, 0 to 360 degrees clockwise." },
+    { "Receiver": "ai", "Name": "IsInsideTarget", "Args": "target, direction, angle", "Returns": "boolean", "Description": "Whether the target is in a sector in front of, behind or beside this character. Direction is an AI_DIR_TYPE_* value; angle is the sector's width in degrees." },
+    { "Receiver": "ai", "Name": "IsInsideTargetEx", "Args": "looker, target, direction, angle, range", "Returns": "boolean", "Description": "Whether one character is in a sector seen from the looker, within range. Direction is an AI_DIR_TYPE_* value; angle is the sector's width in degrees." },
+    { "Receiver": "ai", "Name": "IsInsideTargetCustom", "Args": "looker, target, direction, angle, ?, range", "Returns": "boolean", "Description": "Whether one character is in a sector seen from the looker, within range. Direction is an AI_DIR_TYPE_* value; angle is the sector's width in degrees." },
+    { "Receiver": "ai", "Name": "HasSpecialEffectId", "Args": "target, spEffectId", "Returns": "boolean", "Description": "Whether the character has the SpEffect on." },
+    { "Receiver": "ai", "Name": "AddObserveSpecialEffectAttribute", "Args": "target, spEffectId", "Description": "Fires an interrupt when the character gets the SpEffect." },
+    { "Receiver": "ai", "Name": "DeleteObserveSpecialEffectAttribute", "Args": "target, spEffectId", "Description": "Stops the interrupt for the SpEffect." },
+    { "Receiver": "ai", "Name": "GetSpecialEffectActivateInterruptId", "Args": "spEffectId" },
+    { "Receiver": "ai", "Name": "IsInterupt", "Args": "INTERUPT_*", "Returns": "boolean", "Description": "In an interrupt, whether it is of this type." },
+    { "Receiver": "ai", "Name": "GetMapHitRadius", "Args": "?", "Returns": "number", "Description": "The character's hit radius (the NpcParam hitRadius field)." },
+    { "Receiver": "ai", "Name": "IsTargetGuard", "Args": "?", "Returns": "boolean", "Description": "Whether the target is guarding." },
+    { "Receiver": "ai", "Name": "GetTeamOrder", "Args": "ORDER_TYPE_*", "Returns": "number", "Description": "With ORDER_TYPE_Role, this character's role in its team (a ROLE_TYPE_* value)." },
+    { "Receiver": "ai", "Name": "GetExcelParam", "Args": "AI_EXCEL_THINK_PARAM_TYPE__*", "Description": "A field of the character's NpcThinkParam row." },
+    { "Receiver": "ai", "Name": "GetRandam_Int", "Args": "min, max", "Returns": "number", "Description": "A random whole number from min to max." },
+    { "Receiver": "ai", "Name": "GetRandam_Float", "Args": "min, max", "Returns": "number", "Description": "A random number from min to max." },
+    { "Receiver": "ai", "Name": "GetStringIndexedNumber", "Args": "name", "Returns": "number", "Description": "A number the AI keeps under a name (set with SetStringIndexedNumber)." },
+    { "Receiver": "ai", "Name": "SetStringIndexedNumber", "Args": "name, value", "Description": "Keeps a number under a name (read with GetStringIndexedNumber)." },
+    { "Receiver": "ai", "Name": "Replaning", "Args": "", "Description": "Makes the AI choose its goals again." },
+    { "Receiver": "goal", "Name": "AddSubGoal", "Args": "goal, life, ...", "Description": "Adds a sub-goal (a GOAL_* ID); life is how long it may run, in seconds. For attack goals the third argument is the animation ID." },
+    { "Receiver": "goal", "Name": "AddSubGoal_Front", "Args": "goal, life, ...", "Description": "Adds a sub-goal before the ones already there. For attack goals the third argument is the animation ID." },
+    { "Receiver": "goal", "Name": "AddTopGoal", "Args": "goal, life, ...", "Description": "Adds a top-level goal. For attack goals the third argument is the animation ID." },
+    { "Receiver": "goal", "Name": "ClearSubGoal", "Args": "", "Description": "Removes the goal's sub-goals." }
+  ]
+}

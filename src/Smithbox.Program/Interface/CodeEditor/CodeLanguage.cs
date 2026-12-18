@@ -35,6 +35,11 @@ public abstract class CodeLanguage
     public virtual string LineCommentPrefix => null;
 
     /// <summary>
+    /// Words autocomplete always offers (keywords, standard library names), or null.
+    /// </summary>
+    public virtual IReadOnlyList<CodeCompletionItem> CompletionItems => null;
+
+    /// <summary>
     /// Adds the line's tokens, in order and not overlapping, to <paramref name="tokens"/> and returns the state the line
     /// ends in. Must not depend on anything but the line and the start state, so cached results stay valid.
     /// </summary>

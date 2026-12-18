@@ -32,6 +32,13 @@ public sealed class LuaLanguage : CodeLanguage
         "coroutine", "debug", "io", "math", "os", "package", "string", "table"
     };
 
+    private IReadOnlyList<CodeCompletionItem> Completions;
+
+    public override IReadOnlyList<CodeCompletionItem> CompletionItems => Completions ??=
+        Keywords.Select(k => new CodeCompletionItem(k, CodeCompletionKind.Keyword))
+            .Concat(Builtins.Select(b => new CodeCompletionItem(b, CodeCompletionKind.Builtin)))
+            .ToList();
+
     public override int Tokenize(string line, int state, List<CodeToken> tokens)
     {
         var len = line.Length;

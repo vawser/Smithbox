@@ -29,6 +29,12 @@ public class HavokScriptAnnotations
     private readonly Dictionary<int, Entry> Env = new();
     private readonly Dictionary<int, Entry> Act = new();
 
+    /// <summary>The env( … ) IDs with a known name or note</summary>
+    public IEnumerable<Entry> EnvEntries => Env.Values;
+
+    /// <summary>The act( … ) IDs with a known name or note</summary>
+    public IEnumerable<Entry> ActEntries => Act.Values;
+
     /// <summary>Where the names came from (the file's Source)</summary>
     public string Source { get; private set; }
 

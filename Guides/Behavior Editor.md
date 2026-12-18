@@ -33,7 +33,10 @@ Click **Behavior Editor** in the Animation group of the editor rail. If it isn't
 - **Properties**: the fields of what you selected. Change a value and click away to apply it. Fields that refer to an
   event, variable or animation show its name and have a searchable list.
 - **Script**: the behavior's scripts, which the game runs alongside it. You can read and edit them here. While
-  editing, Ctrl+F finds and replaces, and Ctrl+Z undoes your typing word by word.
+  editing, Ctrl+F finds and replaces, and Ctrl+Z undoes your typing word by word. As you type a name, a list of
+  matching names appears (Ctrl+Space shows it at any time): Up and Down choose, Tab or Enter inserts. It lists
+  the env and act names with what they take and return, the scripts' functions, and inside the quotes of
+  `hkbFireEvent("…")` or `hkbGetVariable("…")` the behavior's event or variable names.
 - **Viewport**: the character playing the clips of what you selected. Choose the character in the **Character
   Selector** tool. For camera controls, see [Viewport camera](Map%20Editor.md#viewport-camera) in the Map Editor guide.
 - **Tools**: the editor's tool window. Open and close it with **View** > **Tools**.

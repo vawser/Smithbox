@@ -1490,6 +1490,16 @@
     { "Key": "HAVOK_MassEdit_Applied_Stale", "Text": "{0} object(s) were left alone, as they changed after Find." },
     { "Key": "HAVOK_MassEdit_Applied_Save", "Text": "Save to keep the changes. Undo takes them all back." },
     { "Key": "HAVOK_MassEdit_Applied_Find_Again", "Text": "Click Find again to make more changes." },
-    { "Key": "HAVOK_MassEdit_Applied_Log", "Text": "Mass Edit: changed {0} object(s) in {1} file(s), {2} left alone as they had changed." }
+    { "Key": "HAVOK_MassEdit_Applied_Log", "Text": "Mass Edit: changed {0} object(s) in {1} file(s), {2} left alone as they had changed." },
+    { "Key": "HAVOK_Completion_Event", "Text": "Event {0} of this behavior" },
+    { "Key": "HAVOK_Completion_Variable", "Text": "Variable {0} of this behavior" },
+    { "Key": "HAVOK_Completion_Function", "Text": "Function in {0}, line {1}" },
+    { "Key": "HAVOK_Completion_Env", "Text": "Condition: env( {0}, ... )" },
+    { "Key": "HAVOK_Completion_Act", "Text": "Command: act( {0}, ... )" },
+    { "Key": "HAVOK_Completion_Takes", "Text": "Takes: {0}" },
+    { "Key": "HAVOK_Completion_Returns", "Text": "Returns: {0}" },
+    { "Key": "HAVOK_Completion_Official", "Text": "Official name: {0}" },
+    { "Key": "HAVOK_Completion_Not_Handled", "Text": "The game ignores this ID." },
+    { "Key": "HAVOK_Completion_Inserts_Id", "Text": "This script does not define the name, so its ID is inserted." }
   ]
 }

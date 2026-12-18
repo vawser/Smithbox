@@ -523,6 +523,11 @@
     { "Key": "LUA_Struct_Delete_Reverting", "Text": "This binder already reverts to the game's copy when you save." },
     { "Key": "LUA_Struct_Delete_Vanilla", "Text": "Only the game has this binder. Deleting it wouldn't work, as the game would still load its own copy." },
     { "Key": "LUA_Struct_Log_Added", "Text": "Lua Editor: added {0} to {1} (written on save)." },
-    { "Key": "LUA_Struct_Log_Deleted", "Text": "Lua Editor: deleted {0} from {1} (written on save)." }
+    { "Key": "LUA_Struct_Log_Deleted", "Text": "Lua Editor: deleted {0} from {1} (written on save)." },
+    { "Key": "LUA_Completion_Function", "Text": "{0}({1})  in {2}" },
+    { "Key": "LUA_Completion_Constant", "Text": "{0} = {1}" },
+    { "Key": "LUA_Completion_Method_Uses", "Text": "Called {0} times in these scripts" },
+    { "Key": "LUA_Completion_Collect_Failed", "Text": "Lua Editor: could not collect names from {0} for autocomplete." },
+    { "Key": "LUA_AI_Methods_Load_Failed", "Text": "Lua Editor: could not read the AI method notes ({0})." }
   ]
 }

@@ -56,6 +56,8 @@ public class HavokScriptView
     {
         View = view;
         Owner = owner;
+        CodeBox.Completions = ctx => HavokCompletionSource.Suggest(ctx, View.Project.Descriptor.ProjectType,
+            CurrentScripts(), Owner.Symbols);
     }
 
     /// <summary>The scripts paired with the shown behavior file</summary>
@@ -255,6 +257,7 @@ public class HavokScriptView
 
         CodeBox.ReadOnly = !Editing;
         CodeBox.ShowCurrentLine = true;
+        CodeBox.AutoComplete = true;
         CodeBox.Draw("##havokScriptEdit", new System.Numerics.Vector2(-1, -1));
 
         if (CodeBox.Committed)
