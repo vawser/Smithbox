@@ -62,6 +62,11 @@ public sealed class InterfaceSettings : ICfgSection
 
     // Every editor colours and marks items that differ from, or aren't in, the game's data (VanillaMarkers)
     public bool Interface_Vanilla_Highlight = true;
+
+    // Script editors (CodeEditorWidget: Lua and Havok scripts)
+    public int Interface_CodeEditor_TabSize = 4;
+    public bool Interface_CodeEditor_InsertSpaces = false;
+    public bool Interface_CodeEditor_ShowWhitespace = false;
     public bool Interface_Display_Searchbar_Minimize = true;
     public bool Interface_Searchbar_Fixed_Width = true;
 

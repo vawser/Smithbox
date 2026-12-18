@@ -994,7 +994,7 @@
     { "Key": "HAVOK_Script_Reload_TT", "Text": "Read the scripts again after changing them outside Smithbox. Scripts with unsaved edits are kept as they are." },
     { "Key": "HAVOK_Script_Edit", "Text": "Edit" },
     { "Key": "HAVOK_Script_Read", "Text": "Done" },
-    { "Key": "HAVOK_Script_Edit_TT", "Text": "Edit the script's text. Your changes are applied when you click out of the text box (Escape undoes what you typed since you clicked in), and are written to the project when you save in the editor. A compiled script is saved as text, which the game also loads." },
+    { "Key": "HAVOK_Script_Edit_TT", "Text": "Edit the script's text. Your changes are applied when you click out of the editor or press Escape, and are written to the project when you save in the editor. Inside it, Ctrl+Z undoes what you typed word by word, and Ctrl+F finds and replaces. A compiled script is saved as text, which the game also loads." },
     { "Key": "HAVOK_Script_Unsaved", "Text": "Unsaved" },
     { "Key": "HAVOK_Script_Unsaved_TT", "Text": "The script has been edited. Save in the editor to write it to the project." },
     { "Key": "HAVOK_Script_Revert", "Text": "Revert" },

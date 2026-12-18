@@ -103,6 +103,16 @@ public class UI
     public Vector4 ImGui_Vanilla_Modified_Text = new Vector4(0.7f, 1, 0.7f, 1);
     public Vector4 ImGui_Vanilla_Added_Text = new Vector4(0.7f, 0.7f, 1, 1);
 
+    // Code editor syntax colours (CodeEditorWidget). Text no token covers uses the normal text colour.
+    public Vector4 ImGui_Code_Keyword = new Vector4(0.337f, 0.612f, 0.839f, 1.0f);
+    public Vector4 ImGui_Code_Builtin = new Vector4(0.306f, 0.788f, 0.690f, 1.0f);
+    public Vector4 ImGui_Code_Function = new Vector4(0.863f, 0.863f, 0.667f, 1.0f);
+    public Vector4 ImGui_Code_Constant = new Vector4(0.773f, 0.525f, 0.753f, 1.0f);
+    public Vector4 ImGui_Code_Number = new Vector4(0.710f, 0.808f, 0.659f, 1.0f);
+    public Vector4 ImGui_Code_String = new Vector4(0.808f, 0.569f, 0.471f, 1.0f);
+    public Vector4 ImGui_Code_Comment = new Vector4(0.416f, 0.600f, 0.333f, 1.0f);
+    public Vector4 ImGui_Code_Operator = new Vector4(0.706f, 0.706f, 0.706f, 1.0f);
+
     // Map Editor vanilla compare: objects that differ from, or aren't in, the vanilla map (as PrimaryChanged / AuxAdded)
     // Superseded by ImGui_Vanilla_Modified_Text / ImGui_Vanilla_Added_Text; kept so saved themes still load.
     public Vector4 ImGui_MapEditor_VanillaModified_Text = new Vector4(0.7f, 1, 0.7f, 1);

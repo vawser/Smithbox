@@ -4,17 +4,18 @@ using System.Globalization;
 using System.Numerics;
 using System.Text;
 using Hexa.NET.ImGui;
+using StudioCore.Interface.CodeEditor;
 
 namespace StudioCore.Editors.TextEditor;
 
 /// <summary>
 /// A multiline text box that can show and edit Arabic-script text.
 ///
-/// Text without Arabic script is edited in ImGui's own InputTextMultiline, so it keeps every
-/// editing key ImGui offers. Only when the text holds Arabic script (or the first such character
-/// is typed) does this box take over: ImGui's InputText draws codepoints left to right with no
-/// shaping, so Persian text there reads as isolated letters in reverse order, and that cannot be
-/// fixed from outside the widget.
+/// Text without Arabic script is edited in the code editor (CodeEditorWidget: undo, find and
+/// replace, tags coloured as HTML). Only when the text holds Arabic script (or the first such
+/// character is typed) does the shaped box take over: the code editor and ImGui's InputText draw
+/// codepoints left to right with no shaping, so Persian text there reads as isolated letters in
+/// reverse order.
 ///
 /// The shaped box keeps the logical string as its text (so what is written to the FMG never
 /// changes) and does its own layout: each line is shaped by TextShaper into visual order, then
@@ -49,7 +50,7 @@ public static class RtlTextInput
 
         var incoming = text ?? "";
 
-        // Text without Arabic script keeps ImGui's own text box
+        // Text without Arabic script is edited in the code editor
         if (!state.Active && !requested && !TextShaper.ContainsRtl(incoming))
             return DrawPlain(id, state, ref text, size);
 
@@ -136,6 +137,9 @@ public static class RtlTextInput
     /// </summary>
     public static void DeactivateAll()
     {
+        // The plain boxes (code editors) leave on their next draw, which commits their edits
+        CodeEditorWidget.DeactivateAll();
+
         foreach (var state in States.Values)
         {
             if (!state.Active)
@@ -152,7 +156,9 @@ public static class RtlTextInput
     {
         public string Text = "";
         public string Original = "";
-        public string PlainPrevious = "";
+        public CodeEditorWidget Box;      // the plain text box (text without Arabic script)
+        public string BoxText;            // the text the box was last filled with or handed back
+        public int BoxRevision = -1;
         public int Cursor;
         public int Anchor;
         public bool Active;
@@ -191,46 +197,57 @@ public static class RtlTextInput
     #region Plain text box
 
     /// <summary>
-    /// ImGui's own text box, for text without Arabic script. When the first Arabic-script
-    /// character is typed, the edit carries on in the shaped box.
+    /// The code editor (CodeEditorWidget, with game text markup coloured as HTML), for text without Arabic script.
+    /// When the first Arabic-script character is typed, the edit carries on in the shaped box. Tab leaves the box and Escape
+    /// cancels the edit, as in ImGui's text box. Ctrl+Z undoes while in the box.
     /// </summary>
     private static bool DrawPlain(string id, State state, ref string text, Vector2 size)
     {
         var before = text ?? "";
-        var value = before;
+        var box = state.Box ??= new CodeEditorWidget(HtmlLanguage.Instance) { ShowLineNumbers = false, TabTypesTab = false, EscapeReverts = true };
 
-        var changed = ImGui.InputTextMultiline($"##{id}", ref value, TextContents.GetEditBufferSize(value), size);
-        var active = ImGui.IsItemActive();
-
-        if (ImGui.IsItemActivated())
+        // Another entry was selected, or the text changed outside the box (undo, a tool): adopt it while not in use
+        if (!box.IsActive && before != state.BoxText)
         {
-            state.Original = before;
-            state.PlainPrevious = before;
+            box.SetText(before);
+            state.BoxText = before;
+            state.BoxRevision = box.State.Document.Revision;
         }
 
-        state.Hovered = ImGui.IsItemHovered();
-        state.Deactivated = GUI.InputCommitted();
+        var wasActive = box.IsActive;
+        box.Draw(id, size);
+
+        if (box.IsActive && !wasActive)
+            state.Original = before;
+
+        state.Hovered = box.IsHovered;
+        state.Deactivated = box.Committed;
+        state.Text = state.BoxText;
+
+        // Only join the text when the box's document changed
+        var revision = box.State.Document.Revision;
+        if (revision == state.BoxRevision)
+            return false;
+
+        var previous = state.BoxText;
+        var value = box.GetText();
+        state.BoxRevision = revision;
+        state.BoxText = value;
         state.Text = value;
 
-        if (!changed)
-        {
-            if (active)
-                state.PlainPrevious = value;
-
+        if (value == before)
             return false;
-        }
 
         text = value;
         state.Changed = true;
 
-        if (active && TextShaper.ContainsRtl(value))
+        if (box.IsActive && TextShaper.ContainsRtl(value))
         {
-            // Carry on in the shaped box, with the caret where the edit happened. Original stays the
-            // text from before the edit, so Escape still goes back to it.
-            var previous = state.PlainPrevious;
+            // Carry on in the shaped box, with the caret where the edit happened. Original stays the text from before
+            // the box was entered.
             var caret = EditEnd(previous, value);
 
-            ImGuiP.ClearActiveID();
+            box.Release();
 
             state.Active = true;
             state.Cursor = caret;
@@ -241,8 +258,6 @@ public static class RtlTextInput
             state.Redo.Clear();
             state.Undo.Add((previous, Math.Min(caret, previous.Length), Math.Min(caret, previous.Length)));
         }
-
-        state.PlainPrevious = value;
 
         return true;
     }

@@ -90,6 +90,9 @@ public enum SectionCategory
     [Display(Name = "PREF_Category_UI_Theme_Builder")]
     ThemeBuilder = 304,
 
+    [Display(Name = "PREF_Category_UI_Code_Editor")]
+    CodeEditor = 305,
+
     // Viewport
     [Display(Name = "PREF_Category_Viewport_Rendering")]
     Rendering = 400,

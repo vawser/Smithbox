@@ -359,6 +359,54 @@
     "Z": 0.251,
     "W": 1
   },
+  "ImGui_Code_Keyword": {
+    "X": 0.478,
+    "Y": 0.69,
+    "Z": 1,
+    "W": 1
+  },
+  "ImGui_Code_Builtin": {
+    "X": 0.331,
+    "Y": 0.971,
+    "Z": 0.739,
+    "W": 1
+  },
+  "ImGui_Code_Function": {
+    "X": 1,
+    "Y": 0.929,
+    "Z": 0.581,
+    "W": 1
+  },
+  "ImGui_Code_Constant": {
+    "X": 0.856,
+    "Y": 0.689,
+    "Z": 1,
+    "W": 1
+  },
+  "ImGui_Code_Number": {
+    "X": 0.68,
+    "Y": 1,
+    "Z": 0.739,
+    "W": 1
+  },
+  "ImGui_Code_String": {
+    "X": 1,
+    "Y": 0.585,
+    "Z": 0.585,
+    "W": 1
+  },
+  "ImGui_Code_Comment": {
+    "X": 0.551,
+    "Y": 0.903,
+    "Z": 0.616,
+    "W": 1
+  },
+  "ImGui_Code_Operator": {
+    "X": 0.892,
+    "Y": 0.892,
+    "Z": 0.892,
+    "W": 1
+  },
   "ImGui_MapEditor_VanillaModified_Text": {
     "X": 0.585,
     "Y": 1,

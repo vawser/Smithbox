@@ -1,13 +1,14 @@
 using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
+using StudioCore.Interface.CodeEditor;
 
 namespace StudioCore.Editors.HavokEditor;
 
 /// <summary>
 /// The Script window: the shown behavior file's paired action scripts (HavokScriptIndex), with line numbers, a
-/// function list, find, and Back. Call sites and callbacks elsewhere jump here (ShowLine). Edit swaps the lines for a
-/// text box over the whole script, applied when it is left (a click elsewhere, a save, a jump; Escape undoes the
-/// typing since the box was entered); the editor's Save writes the edited scripts to the project as source text.
+/// function list, find, and Back. Call sites and callbacks elsewhere jump here (ShowLine). The script is shown in a
+/// code editor (CodeEditorWidget), read-only until Edit; then typing is applied when the editor is left (a click
+/// elsewhere, Escape, a save), and inside it Ctrl+Z undoes word by word. The editor's Save writes the edited scripts to the project as source text.
 /// See Claude/Documentation/Behavior.md (Havok behavior views).
 /// </summary>
 public class HavokScriptView
@@ -17,12 +18,13 @@ public class HavokScriptView
 
     private HavokScript Script;
 
-    // Editing: the script the edit box's text belongs to (it can differ from Script for the frame another script is
-    // picked: the box applies to its own script first), and the revision of the text it was filled from
+    // Editing: the script the editor's text belongs to (it can differ from Script for the frame another script is
+    // picked: the editor applies to its own script first), and the revision of the text it was filled from
     private bool Editing;
     private HavokScript EditScript;
-    private string EditBuffer = "";
     private int EditRevision = -1;
+    private int SyncedBoxRevision = -1;
+    private readonly CodeEditorWidget CodeBox = new(LuaLanguage.Instance);
     private int HighlightLine = -1;
     private bool ScrollToHighlight;
 
@@ -68,10 +70,6 @@ public class HavokScriptView
         if (script == null)
             return;
 
-        // The edit box can't scroll to a line: back to reading
-        if (Editing)
-            SetEditing(false);
-
         if (Script != null)
             History.Push((Script, HighlightLine));
 
@@ -81,13 +79,14 @@ public class HavokScriptView
         FocusRequested = true;
     }
 
-    /// <summary>The edit box holds text not yet applied to its script</summary>
-    public bool HasPendingEdit => Editing && EditScript != null && EditScript.IsReady && EditBuffer != EditScript.Text;
+    /// <summary>The editor holds text not yet applied to its script</summary>
+    public bool HasPendingEdit => Editing && EditScript != null && EditScript.IsReady
+        && CodeBox.State.Document.Revision != SyncedBoxRevision && CodeBox.GetText() != EditScript.Text;
 
-    /// <summary>The script the edit box holds unapplied text for, or null</summary>
+    /// <summary>The script the editor holds unapplied text for, or null</summary>
     public HavokScript PendingScript => HasPendingEdit ? EditScript : null;
 
-    /// <summary>Applies the edit box's text to its script (before a save, or when it is left)</summary>
+    /// <summary>Applies the editor's text to its script (before a save, or when it is left)</summary>
     public void CommitPending()
     {
         if (HasPendingEdit)
@@ -96,8 +95,9 @@ public class HavokScriptView
 
     private void ApplyEdit()
     {
-        EditScript.Commit(EditBuffer);
+        EditScript.Commit(CodeBox.GetText());
         EditRevision = EditScript.Revision;
+        SyncedBoxRevision = CodeBox.State.Document.Revision;
 
         // The line numbers moved: the find, the check and the highlight are for the old text
         FindFor = null;
@@ -142,7 +142,7 @@ public class HavokScriptView
         if (annotations == null || !Script.IsReady || Script.Error != null)
             return;
 
-        // The edit box's typing first, so the replacement works on it (and the box then fills from the result)
+        // The editor's typing first, so the replacement works on it (and the editor then fills from the result)
         CommitPending();
         EditScript = null;
 
@@ -170,7 +170,6 @@ public class HavokScriptView
             CommitPending();
 
         Editing = editing;
-        EditScript = null;
     }
 
     public void DisplayWindow()
@@ -210,44 +209,60 @@ public class HavokScriptView
 
         DisplayCheck();
 
-        if (Editing)
-            DisplayEditor();
-        else
-            DisplayLines();
+        DisplayScript();
     }
 
-    private void DisplayEditor()
+    /// <summary>Fills the editor from a script (its undo history starts again)</summary>
+    private void FillEditor(HavokScript script)
+    {
+        EditScript = script;
+        CodeBox.SetText(script.Text);
+        EditRevision = script.Revision;
+        SyncedBoxRevision = CodeBox.State.Document.Revision;
+    }
+
+    /// <summary>
+    /// The script in the code editor: read-only while reading, editable in Edit mode. One editor serves both, so
+    /// switching modes keeps the caret and scroll position. The caret's line is the highlighted line (Back returns to it).
+    /// </summary>
+    private void DisplayScript()
     {
         if (EditScript == null)
         {
-            EditScript = Script;
-            EditBuffer = Script.Text;
-            EditRevision = Script.Revision;
+            FillEditor(Script);
         }
-
-        var bufferSize = (nuint)(System.Text.Encoding.UTF8.GetByteCount(EditBuffer) + 65536);
-        ImGui.InputTextMultiline("##havokScriptEdit", ref EditBuffer, bufferSize, new System.Numerics.Vector2(-1, -1), ImGuiInputTextFlags.AllowTabInput);
-
-        if (GUI.InputCommitted())
-            ApplyEdit();
-
-        if (!ImGui.IsItemActive())
+        else if (!CodeBox.IsActive || !Editing)
         {
-            // Another script was picked: the box follows it
+            // Another script was picked: the editor follows it
             if (!ReferenceEquals(EditScript, Script))
             {
                 CommitPending();
-                EditScript = Script;
-                EditBuffer = Script.Text;
-                EditRevision = Script.Revision;
+                FillEditor(Script);
             }
-            // The text changed outside the box (Revert, a save)
+            // The text changed outside the editor (Revert, a save)
             else if (EditRevision != Script.Revision)
             {
-                EditBuffer = Script.Text;
-                EditRevision = Script.Revision;
+                FillEditor(Script);
             }
         }
+
+        // A jump (call site, Back, function list) moves the caret there
+        if (ScrollToHighlight && HighlightLine >= 0 && ReferenceEquals(EditScript, Script))
+        {
+            CodeBox.GoToLine(HighlightLine);
+            ScrollToHighlight = false;
+        }
+
+        CodeBox.ReadOnly = !Editing;
+        CodeBox.ShowCurrentLine = true;
+        CodeBox.Draw("##havokScriptEdit", new System.Numerics.Vector2(-1, -1));
+
+        if (CodeBox.Committed)
+            CommitPending();
+
+        // A click in the script moves the highlighted line
+        if (!ScrollToHighlight && ReferenceEquals(EditScript, Script))
+            HighlightLine = CodeBox.State.Primary.Caret.Line;
     }
 
     private void StartCheck(List<HavokScript> scripts)
@@ -483,7 +498,7 @@ public class HavokScriptView
             Owner.Scripts.Changed();
             FindFor = null;
 
-            // The box fills again from the reverted text (its deactivation this frame then applies that)
+            // The editor fills again from the reverted text, leaving it without applying its typing
             EditScript = null;
         }
 
@@ -585,48 +600,10 @@ public class HavokScriptView
         if (FindMatches.Count == 0)
             return;
 
-        // The edit box can't scroll to a line: back to reading
-        if (Editing)
-            SetEditing(false);
-
+        // In the editor this moves the caret (the matches are for the applied text; the editor's own Ctrl+F searches
+        // what is typed)
         FindIndex = ((FindIndex + step) % FindMatches.Count + FindMatches.Count) % FindMatches.Count;
         HighlightLine = FindMatches[FindIndex];
         ScrollToHighlight = true;
-    }
-
-    private void DisplayLines()
-    {
-        ImGui.BeginChild("havokScriptLines", new System.Numerics.Vector2(0, 0), ImGuiChildFlags.None, ImGuiWindowFlags.HorizontalScrollbar);
-
-        var lines = Script.Lines;
-        var lineHeight = ImGui.GetTextLineHeightWithSpacing();
-
-        if (ScrollToHighlight && HighlightLine >= 0)
-        {
-            ImGui.SetScrollY(Math.Max(0, HighlightLine * lineHeight - ImGui.GetWindowHeight() * 0.4f));
-            ScrollToHighlight = false;
-        }
-
-        var digits = lines.Length.ToString().Length;
-        var clipper = new ImGuiListClipper();
-        clipper.Begin(lines.Length, lineHeight);
-
-        while (clipper.Step())
-        {
-            for (var i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
-            {
-                if (ImGui.Selectable($"##scriptLine{i}", i == HighlightLine, ImGuiSelectableFlags.AllowOverlap))
-                    HighlightLine = i;
-
-                ImGui.SameLine(0, 0);
-                ImGui.TextDisabled((i + 1).ToString().PadLeft(digits));
-                ImGui.SameLine();
-                ImGui.TextUnformatted(lines[i]);
-            }
-        }
-
-        clipper.End();
-
-        ImGui.EndChild();
     }
 }

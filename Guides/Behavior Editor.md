@@ -32,7 +32,8 @@ Click **Behavior Editor** in the Animation group of the editor rail. If it isn't
   another). Double-click a box to go into a nested state machine.
 - **Properties**: the fields of what you selected. Change a value and click away to apply it. Fields that refer to an
   event, variable or animation show its name and have a searchable list.
-- **Script**: the behavior's scripts, which the game runs alongside it. You can read and edit them here.
+- **Script**: the behavior's scripts, which the game runs alongside it. You can read and edit them here. While
+  editing, Ctrl+F finds and replaces, and Ctrl+Z undoes your typing word by word.
 - **Viewport**: the character playing the clips of what you selected. Choose the character in the **Character
   Selector** tool. For camera controls, see [Viewport camera](Map%20Editor.md#viewport-camera) in the Map Editor guide.
 - **Tools**: the editor's tool window. Open and close it with **View** > **Tools**.

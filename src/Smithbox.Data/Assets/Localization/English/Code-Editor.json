@@ -1,0 +1,39 @@
+{
+  "Entries": [
+    { "Key": "CODE_Menu_Undo", "Text": "Undo" },
+    { "Key": "CODE_Menu_Redo", "Text": "Redo" },
+    { "Key": "CODE_Menu_Cut", "Text": "Cut" },
+    { "Key": "CODE_Menu_Copy", "Text": "Copy" },
+    { "Key": "CODE_Menu_Paste", "Text": "Paste" },
+    { "Key": "CODE_Menu_Select_All", "Text": "Select All" },
+    { "Key": "CODE_Menu_Toggle_Comment", "Text": "Toggle Comment" },
+    { "Key": "CODE_Menu_Find", "Text": "Find" },
+    { "Key": "CODE_Menu_Replace", "Text": "Replace" },
+
+    { "Key": "CODE_Find_Hint", "Text": "Find" },
+    { "Key": "CODE_Replace_Hint", "Text": "Replace with" },
+    { "Key": "CODE_Find_Match_Case_TT", "Text": "Match case" },
+    { "Key": "CODE_Find_Whole_Word_TT", "Text": "Whole word only" },
+    { "Key": "CODE_Find_Regex_TT", "Text": "Regular expression. In the replacement, $1 inserts the first bracketed group." },
+    { "Key": "CODE_Find_Previous_TT", "Text": "Previous match (Shift+F3, or Shift+Enter in the search box)" },
+    { "Key": "CODE_Find_Next_TT", "Text": "Next match (F3, or Enter in the search box)" },
+    { "Key": "CODE_Find_Close_TT", "Text": "Close (Escape)" },
+    { "Key": "CODE_Replace_One", "Text": "Replace" },
+    { "Key": "CODE_Replace_One_TT", "Text": "Replace this match and go to the next one (Enter in the replace box)" },
+    { "Key": "CODE_Replace_All", "Text": "Replace All" },
+    { "Key": "CODE_Find_Status_Current", "Text": "{0} of {1}" },
+    { "Key": "CODE_Find_Status_Found", "Text": "{0} found" },
+    { "Key": "CODE_Find_Status_None", "Text": "No results" },
+    { "Key": "CODE_Find_Status_Invalid", "Text": "Invalid" },
+    { "Key": "CODE_Find_Status_Replaced", "Text": "{0} replaced" },
+    { "Key": "CODE_Find_Too_Slow", "Text": "The expression took too long." },
+
+    { "Key": "PREF_Category_UI_Code_Editor", "Text": "Script Editor" },
+    { "Key": "PREF_Code_Editor_Tab_Size", "Text": "Tab Width" },
+    { "Key": "PREF_Code_Editor_Tab_Size_TT", "Text": "How many spaces wide a tab is shown, and how far Tab indents." },
+    { "Key": "PREF_Code_Editor_Insert_Spaces", "Text": "Tab Types Spaces" },
+    { "Key": "PREF_Code_Editor_Insert_Spaces_TT", "Text": "Pressing Tab types spaces up to the next tab stop instead of a tab character. Existing tabs are kept." },
+    { "Key": "PREF_Code_Editor_Show_Whitespace", "Text": "Show Spaces and Tabs" },
+    { "Key": "PREF_Code_Editor_Show_Whitespace_TT", "Text": "Show a faint dot for each space and an arrow for each tab in the script editors." }
+  ]
+}

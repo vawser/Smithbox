@@ -877,6 +877,9 @@ public class Smithbox
         // A shaped Text Editor box being edited reports text input like ImGui's own text boxes
         StudioCore.Editors.TextEditor.RtlTextInput.UpdateFrameState();
 
+        // So does a code editor (Lua and Havok scripts)
+        StudioCore.Interface.CodeEditor.CodeEditorWidget.UpdateFrameState();
+
         // MCP tool calls run here, between frames, so they never race the editors or their actions
         StudioCore.Utilities.MCP.McpMainThread.Drain();
 

@@ -659,6 +659,46 @@
     {
       "Key": "PREF_CE_ImGui_Vanilla_Added_Text",
       "Text": "Added (not in vanilla)"
+    },
+    {
+      "Key": "PREF_Theme_Editor_Code",
+      "Text": "Script Editor"
+    },
+    {
+      "Key": "PREF_Theme_Editor_Code_TT",
+      "Text": "The colours of the script editors (Lua and Havok scripts). Text that is none of these uses the normal text colour."
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Keyword",
+      "Text": "Keywords (if, then, local)"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Builtin",
+      "Text": "Built-in names (self, math, pairs)"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Function",
+      "Text": "Function calls"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Constant",
+      "Text": "Constants (TARGET_ENE_0)"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Number",
+      "Text": "Numbers"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_String",
+      "Text": "Text in quotes"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Comment",
+      "Text": "Comments"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Operator",
+      "Text": "Symbols (= + ( ) ,)"
     }
   ]
 }

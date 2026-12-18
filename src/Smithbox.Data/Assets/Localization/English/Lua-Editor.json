@@ -239,7 +239,7 @@
 
     { "Key": "LUA_Menubar_Save_TT", "Text": "Write the {0} Lua binders with unsaved changes into the project. Edited scripts are saved as text (the game loads text Lua), the binder's .luagnl is rebuilt, and every other entry keeps its bytes. Scripts with syntax errors aren't saved." },
     { "Key": "LUA_Edit_Toggle_Editing", "Text": "Edit Script" },
-    { "Key": "LUA_Edit_Toggle_Editing_TT", "Text": "Switch the Script window between reading (coloured; Ctrl+click a name to go to its definition) and editing (a text box). An edit is applied when you leave the box, and each applied edit is one undo step." },
+    { "Key": "LUA_Edit_Toggle_Editing_TT", "Text": "Switch the Script window between reading (coloured; Ctrl+click a name to go to its definition) and editing (a code editor with find and replace, Ctrl+F). An edit is applied when you leave the editor, and each applied edit is one undo step; inside the editor, Ctrl+Z undoes word by word." },
     { "Key": "LUA_View_Toggle_Tools", "Text": "Tools Window" },
     { "Key": "LUA_View_Line_Numbers", "Text": "Line Numbers" },
     { "Key": "LUA_View_Users", "Text": "NpcThinkParam Users" },

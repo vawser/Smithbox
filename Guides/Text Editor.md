@@ -31,7 +31,7 @@ A **Tools** window holds the editor's extra tools. Show or hide it from **View**
 1. In **Container List**, open your language and select the item text container (for example `item`).
 2. In **File List**, select the weapon names file.
 3. In **Text Entries**, type part of a weapon's name in the filter box and select the entry.
-4. In **Text Content**, change the text, then press Enter, press Tab or click elsewhere. Press Escape to cancel.
+4. In **Text Content**, change the text, then press Tab or click elsewhere. Press Escape to cancel.
 5. Press **Ctrl+S** to save.
 
 ## Adding entries
@@ -88,10 +88,12 @@ All of these are in the **Tools** window, except **Edit Selection...**.
 | Ctrl+Shift+V | Paste as new entries |
 | Delete | Delete the selected entries |
 
+While you type in a text box, the keys work on the text instead: Ctrl+Z / Ctrl+Y undo and redo your typing, Ctrl+F /
+Ctrl+H find and replace in the box, and Ctrl+C / Ctrl+V copy and paste text.
 ## Tips
 
 - Add new entries to the **Base** file, not the DLC files: an entry with the same ID in the Base file wins.
-- Text can contain colour tags such as `<font color="#FF0000">`. The editor can show a preview under each box and warns
+- Text can contain colour tags such as `<font color="#FF0000">`. Tags are coloured in the text box, so they stand out from the text. The editor can show a preview under each box and warns
   about unclosed tags.
 - Deleting two or more entries asks first, and can be undone.
 - In the [Param Editor](Param%20Editor.md), fields that point at text offer **Go to Text Entry**, which opens the entry

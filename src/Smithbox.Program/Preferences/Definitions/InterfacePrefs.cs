@@ -425,6 +425,68 @@ public class InterfacePrefs
 
     #endregion
 
+    #region Script Editor
+    public static PreferenceItem Interface_CodeEditor_TabSize()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 0,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+
+            Section = SectionCategory.CodeEditor,
+
+            Title = "PREF_Code_Editor_Tab_Size",
+            Description = "PREF_Code_Editor_Tab_Size_TT",
+
+            Draw = () => {
+                DPI.ApplyInputWidth();
+                if (ImGui.InputInt("##inputValue", ref CFG.Current.Interface.Interface_CodeEditor_TabSize))
+                    CFG.Current.Interface.Interface_CodeEditor_TabSize = Math.Clamp(CFG.Current.Interface.Interface_CodeEditor_TabSize, 1, 16);
+            }
+        };
+    }
+
+    public static PreferenceItem Interface_CodeEditor_InsertSpaces()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 1,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+
+            Section = SectionCategory.CodeEditor,
+
+            Title = "PREF_Code_Editor_Insert_Spaces",
+            Description = "PREF_Code_Editor_Insert_Spaces_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_CodeEditor_InsertSpaces);
+            }
+        };
+    }
+
+    public static PreferenceItem Interface_CodeEditor_ShowWhitespace()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 2,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+
+            Section = SectionCategory.CodeEditor,
+
+            Title = "PREF_Code_Editor_Show_Whitespace",
+            Description = "PREF_Code_Editor_Show_Whitespace_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_CodeEditor_ShowWhitespace);
+            }
+        };
+    }
+
+    #endregion
+
     #region Fonts
     public static PreferenceItem Interface_English_Font()
     {
@@ -951,6 +1013,43 @@ public class InterfacePrefs
                 ImGui.ColorEdit4(
                     $"{LOC.Get("PREF_CE_ImGui_Vanilla_Added_Text")}##ImGui_Vanilla_Added_Text",
                     ref UI.Current.ImGui_Vanilla_Added_Text, flags);
+
+                // Code Editor
+                GUI.SimpleHeader(
+                    LOC.Get("PREF_Theme_Editor_Code"),
+                    LOC.Get("PREF_Theme_Editor_Code_TT"));
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_Code_Keyword")}##ImGui_Code_Keyword",
+                    ref UI.Current.ImGui_Code_Keyword, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_Code_Builtin")}##ImGui_Code_Builtin",
+                    ref UI.Current.ImGui_Code_Builtin, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_Code_Function")}##ImGui_Code_Function",
+                    ref UI.Current.ImGui_Code_Function, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_Code_Constant")}##ImGui_Code_Constant",
+                    ref UI.Current.ImGui_Code_Constant, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_Code_Number")}##ImGui_Code_Number",
+                    ref UI.Current.ImGui_Code_Number, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_Code_String")}##ImGui_Code_String",
+                    ref UI.Current.ImGui_Code_String, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_Code_Comment")}##ImGui_Code_Comment",
+                    ref UI.Current.ImGui_Code_Comment, flags);
+
+                ImGui.ColorEdit4(
+                    $"{LOC.Get("PREF_CE_ImGui_Code_Operator")}##ImGui_Code_Operator",
+                    ref UI.Current.ImGui_Code_Operator, flags);
 
                 // Backgrounds
                 GUI.SimpleHeader(

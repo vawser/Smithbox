@@ -27,9 +27,10 @@ A few words you will see:
 - **Binders** (the Files window) lists the script archives (`.luabnd`), grouped as **Battle Goals**, **Logic**,
   **Common** (shared helper scripts), **Maps** (in games that keep many scripts per map) and **Other**. Green means the
   project has its own copy. Right-click for **New Script...**, **Duplicate Script...** and **Delete Script**.
-- **Script** shows the selected script as coloured text. Ctrl+click a name to jump to where it is defined.
-  Right-click a word to search every script for it. Switch to editing with the **Edit** button, or **Edit** >
-  **Edit Script**; your change is applied when you click out of the text box.
+- **Script** shows the selected script as coloured text. Click in it to select and copy text, or press Ctrl+F to find.
+  Ctrl+click a name to jump to where it is defined. Right-click a word to search every script for it. Switch to editing with the **Edit** button, or **Edit** >
+  **Edit Script**; your change is applied when you click out of the editor or press Escape. While editing, Ctrl+F
+  finds and replaces, and Ctrl+Z undoes your typing word by word.
 - **Tools** (**View** > **Tools Window**) holds the outline, search and simulation tools below.
 - The **viewport** shows the enemy and its target while the Battle Simulation runs.
 
@@ -43,7 +44,7 @@ is first shown. **View** > **NpcThinkParam Users** shows which param rows use ea
    table lists each act with its chance of being picked.
 3. Change the **Situation** inputs, such as the distance to the target, to see how the chances change.
 4. Double-click an act to show its function in the script. Click **Edit**, change a number (for example an act's
-   weight or a distance), and click out of the text box to apply it.
+   weight or a distance), and click out of the editor to apply it.
 5. Check the **Acts** table again, or click an act to watch the enemy play it. **Play** runs the goal as the game would.
 6. Press Ctrl+S to save.
 
@@ -69,6 +70,10 @@ mistake in it (a syntax error) is not saved: the Script window shows the problem
 | Save | Ctrl+S |
 | Undo / Redo | Ctrl+Z / Ctrl+Y |
 | Go to a definition | Ctrl+click a name |
+| Find in the script / replace (while editing) | Ctrl+F / Ctrl+H |
+| Comment or uncomment lines (while editing) | Ctrl+/ |
+| Duplicate / delete lines (while editing) | Ctrl+D / Ctrl+Shift+K |
+| Add a cursor (while editing) | Alt+click |
 
 ## Tips
 
