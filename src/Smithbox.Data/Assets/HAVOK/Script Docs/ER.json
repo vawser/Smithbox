@@ -1,0 +1,4988 @@
+{
+  "Game": "ER",
+  "Source": "",
+  "Entries": [
+    {
+      "Type": "Env",
+      "Id": 0,
+      "Name": "IsGeneralAnimEnd",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1,
+      "Name": "IsAttackAnimEnd",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 9,
+      "Name": "AnimIDOffset",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 10,
+      "Name": "AdditiveBlendAnim",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 11,
+      "Name": "AdditiveBlendAnimOfSlot",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 100,
+      "Name": "IsAtkRequest",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0. Attack input is read through ActionRequest (1106) instead.",
+      "Params": [
+        {
+          "Name": "requestIndex",
+          "Format": "integer",
+          "Description": "Attack request index (older games).",
+          "Optional": true
+        }
+      ],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 101,
+      "Name": "IsAtkReleaseRequest",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 102,
+      "Name": "IsChainAtkRequest",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 103,
+      "Name": "GetAtkDuration",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0. Use ActionDuration (1108) for how long a button has been held.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 104,
+      "Name": "GetWeaponSwitchRequest",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 105,
+      "Name": "GetCommandIDFromEvent",
+      "Description": "Gets the command ID handed to the character by an event (an EzState or map event that drives the character, such as a ladder). The player script reads it when an event animation can be moved out of, and to pick the ladder command.",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "integer, 0 in vanilla",
+          "Description": "Which event command slot to read. Vanilla scripts always pass 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The event's command ID as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 106,
+      "Name": "GetAIActionType",
+      "Description": "Gets the action the character's AI is asking for this frame. Enemy and NPC behavior scripts compare it with action numbers (for example 3019) to pick which attack or move to start.\n\nThe numbers are the ones the AI script requests (its attack and action IDs), not animation IDs.",
+      "Params": [],
+      "Returns": "The requested AI action number as an integer; 0 or -1 when nothing is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 107,
+      "Name": "GetAIChainActionType",
+      "Description": "Gets the follow-up (combo) action the AI has queued while the current action can still be cancelled. Used in the AI cancel handling to chain one attack into the next.",
+      "Params": [],
+      "Returns": "The queued AI action number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 108,
+      "Name": "HasChainEvadeRequest",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 109,
+      "Name": "GetWeaponChangeRequest",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 110,
+      "Name": "GetAnimIDFromMoveParam",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 111,
+      "Name": "IsThereAnyAtkRequest",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 112,
+      "Name": "IsThereAnyChainAtkRequest",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 113,
+      "Name": "IsItemUseMenuOpening",
+      "Description": "Checks whether the item use request is starting this frame (the item button was just pressed). The player script checks it before starting an item animation.",
+      "Params": [],
+      "Returns": "TRUE when an item use is being requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 114,
+      "Name": "IsMagicUseMenuOpening",
+      "Description": "Checks whether a spell cast is being requested this frame for the given hand.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand holding the catalyst. Defaults to 1 when left out.",
+          "Optional": true
+        }
+      ],
+      "Returns": "TRUE when a cast is being requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 115,
+      "Name": "IsItemUseMenuOpened",
+      "Description": "Checks whether an item use request is active (the request has been accepted and is still held). Checked together with IsItemUseMenuOpening before using an item.",
+      "Params": [],
+      "Returns": "TRUE while an item use is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 116,
+      "Name": "IsMagicUseMenuOpened",
+      "Description": "Checks whether a spell cast request is active. Checked before casting on the ground, mid-jump or while falling.",
+      "Params": [],
+      "Returns": "TRUE while a cast is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 117,
+      "Name": "GetBlendAnimIDFromMoveParam",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 118,
+      "Name": "GetAIChainStepType",
+      "Description": "Gets the step (dodge) action the AI has queued to chain out of the current action. Used in the AI cancel handling.",
+      "Params": [],
+      "Returns": "The queued AI step action number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 119,
+      "Name": "GetTransitionToSpecialStayAnimID",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 120,
+      "Name": "GetAIAtkCancelType",
+      "Description": "Gets the attack the AI wants to cancel the current action into. Used in the AI cancel handling.",
+      "Params": [],
+      "Returns": "The AI action number to cancel into, as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 121,
+      "Name": "GetWeaponCancelType",
+      "Description": "Gets the cancel type of the weapon skill (Ash of War) on the given hand. The player script passes the result straight to act(2011) to set how the skill can be cancelled.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand whose skill to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The skill's cancel type as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 122,
+      "Name": "IsWeaponCancelPossible",
+      "Description": "Checks whether the current animation is at a point where it may be cancelled into a weapon skill stance.",
+      "Params": [],
+      "Returns": "TRUE when a skill cancel is allowed now.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 123,
+      "Name": "GetAIEndureCancelType",
+      "Description": "Gets the action the AI wants to use to cancel out of an endured (poise) hit. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "The AI action number, as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 124,
+      "Name": "GetAIVersusBackstabCancelType",
+      "Description": "Gets the action the AI wants to use to cancel against a backstab. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "The AI action number, as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 200,
+      "Name": "IsFalling",
+      "Description": "Checks whether the character is falling (in the air and moving down).",
+      "Params": [],
+      "Returns": "TRUE while falling.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 201,
+      "Name": "IsLanding",
+      "Description": "Checks whether the character is on the ground. Used to end jump and fall states.\n\nSee also IsTruelyLanding (248), which the jump code uses for a stricter landing check.",
+      "Params": [],
+      "Returns": "TRUE when on the ground.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 202,
+      "Name": "GetReceivedDamageType",
+      "Description": "Gets the type of the hit the character just received: death, guard, parry, guard break and so on. Compared with the DAMAGE_TYPE_* constants (DAMAGE_TYPE_DEATH = 2, DAMAGE_TYPE_GUARD = 3, DAMAGE_TYPE_PARRY = 5, DAMAGE_TYPE_GUARDBREAK = 1001…).",
+      "Params": [],
+      "Returns": "A DAMAGE_TYPE_* value as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 203,
+      "Name": "IsActiveActionValid",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 204,
+      "Name": "GetActionEventNumber",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 205,
+      "Name": "IsNormalDmgPassThroughDuringThrow",
+      "Description": "Checks whether ordinary damage still gets through while the character is in a throw (grab). No vanilla script calls it.",
+      "Params": [],
+      "Returns": "Non-zero when normal damage passes through during the throw.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 206,
+      "Name": "IsThrowing",
+      "Description": "Checks whether the character is in a throw (a grab attack or being grabbed). The throw state code leaves the state when this turns FALSE.",
+      "Params": [],
+      "Returns": "TRUE while a throw is in progress.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 207,
+      "Name": "GetWeaponSwitchState",
+      "Description": "Gets how the character holds its weapons: one-handed, or two-handing the right or left weapon. The player script stores it as c_Style.",
+      "Params": [],
+      "Returns": "HAND_RIGHT (1) one-handed, HAND_LEFT_BOTH (2) two-handing the left weapon, HAND_RIGHT_BOTH (3) two-handing the right weapon.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 209,
+      "Name": "IsEquipmentSwitchPossible",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 210,
+      "Name": "IsAnimCancelPossibleInAtkRelease",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 211,
+      "Name": "IsEmergencyStopAnimPlaying",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 212,
+      "Name": "GetLockRangeState",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 213,
+      "Name": "GetLockAngleState",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 214,
+      "Name": "IsAnimCancelPossibleInDamageHit",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 215,
+      "Name": "IsChangeToScrapeAtk",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 216,
+      "Name": "IsChangeToDeflectAtk",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 217,
+      "Name": "IsChangeToAfterParrySuccess",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 218,
+      "Name": "IsChangeFromNormalToBigAtk",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 219,
+      "Name": "GetMovementType",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 220,
+      "Name": "IsLargeAtkComboPossible",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 221,
+      "Name": "IsMapActionPossible",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 222,
+      "Name": "GetReceivedDamageDirection",
+      "Description": "Gets the side the last hit came from, relative to the character. Used to pick the damage, stagger and fall animations.",
+      "Params": [],
+      "Returns": "DAMAGE_DIR_LEFT (0), DAMAGE_DIR_RIGHT (1), DAMAGE_DIR_FRONT (2) or DAMAGE_DIR_BACK (3).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 223,
+      "Name": "GetReceivedDamageDirectionFrontBack",
+      "Description": "Gets whether the last hit came from the front or the back, ignoring left and right. Used by enemy weak-point damage animations.",
+      "Params": [],
+      "Returns": "DAMAGE_DIR_FRONT (2) or DAMAGE_DIR_BACK (3).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 224,
+      "Name": "GetFallHeight",
+      "Description": "Gets how far the character has fallen since leaving the ground. Used to pick a hard landing, fall damage or fall death.\n\nThe value is in hundredths of a metre (env returns an integer): 150 means 1.5 m.",
+      "Params": [],
+      "Returns": "Fall height in centimetres (metres × 100).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 225,
+      "Name": "GetEquipWeaponCategory",
+      "Description": "Gets the weapon category of the weapon in the given hand: bow, crossbow, staff, seal, shield and so on. Compared with the WEAPON_CATEGORY_* constants to pick animations.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The weapon category number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 226,
+      "Name": "IsHoldingBow",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0. Check the weapon category with GetEquipWeaponCategory (225) instead.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 227,
+      "Name": "GetMagicAnimType",
+      "Description": "Gets the animation type of the spell being cast (set in its Magic param row). Compared with the MAGIC_REQUEST_* constants to choose the cast animation, and to tell charged, combo, quick and weapon-buff spells apart.",
+      "Params": [],
+      "Returns": "A MAGIC_REQUEST_* value as an integer (0-255).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 228,
+      "Name": "WasNotLargeAtk",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 229,
+      "Name": "IsBackAtkPossible",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 230,
+      "Name": "IsAfterParryAtkPossible",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 231,
+      "Name": "GetItemAnimType",
+      "Description": "Gets the animation type of the item being used (set in its EquipParamGoods row). Compared with the ITEM_* constants (ITEM_RECOVER = 0, ITEM_DRINK = 10, ITEM_THROW_KNIFE = 2…) to choose the use animation.",
+      "Params": [],
+      "Returns": "An ITEM_* value as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 232,
+      "Name": "IsMagicUseable",
+      "Description": "Checks whether the spell in the given hand can be cast now (enough FP and stats, a catalyst that fits). The player script stops the cast when it is FALSE.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand holding the catalyst. Defaults to 1.",
+          "Optional": true
+        },
+        {
+          "Name": "mode",
+          "Format": "integer, 0 in vanilla",
+          "Description": "Its meaning is not known. Vanilla scripts always pass 0.",
+          "Optional": true
+        }
+      ],
+      "Returns": "TRUE when the spell can be cast.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 233,
+      "Name": "IsItemUseable",
+      "Description": "Checks whether the selected item can be used now. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when the item can be used.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 234,
+      "Name": "IsPrecisionShoot",
+      "Description": "Checks whether the character is aiming a bow in precision (zoomed) aim.",
+      "Params": [],
+      "Returns": "TRUE while aiming.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 235,
+      "Name": "IsInLookoutMode",
+      "Description": "Checks whether the character is in lookout mode (the telescope or a lookout point). No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while in lookout mode.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 236,
+      "Name": "GetDamageLevel",
+      "Description": "Gets the stagger level of the hit just received. Compared with the DAMAGE_LEVEL_* constants (NONE 0, SMALL 1, MIDDLE 2, LARGE 3, EXLARGE 4, PUSH 5, FLING 6, SMALL_BLOW 7, MINIMUM 8, UPPER 9, EX_BLAST 10, BREATH 11) to pick the damage animation.",
+      "Params": [],
+      "Returns": "A DAMAGE_LEVEL_* value; 0 when the hit causes no reaction.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 237,
+      "Name": "GetGuardLevelAction",
+      "Description": "Gets the guard reaction level of a blocked hit: how heavily the guard is knocked back. Compared with the GUARD_LEVEL_* constants (NONE 0, SMALL 1, MIDDLE 2, LARGE 3, EXLARGE 4).",
+      "Params": [],
+      "Returns": "A GUARD_LEVEL_* value as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 238,
+      "Name": "IsNewLeftHandAtkFromStay",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 239,
+      "Name": "IsParryFromIdle",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 240,
+      "Name": "IsGuardFromIdle",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 241,
+      "Name": "IsNewLeftHandAtkFromAtkCancel",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 242,
+      "Name": "IsParryFromAtkCancel",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 243,
+      "Name": "IsGuardFromAtkCancel",
+      "Description": "Checks whether the current attack may be cancelled into a guard. The player script skips the guard when it is FALSE.",
+      "Params": [],
+      "Returns": "TRUE when guarding out of the attack is allowed.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 244,
+      "Name": "IsTiedUp",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 245,
+      "Name": "IsOutOfAmmo",
+      "Description": "Checks whether the arrow or bolt slot used by a bow or crossbow is empty. The player script blocks firing when it is TRUE.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1",
+          "Description": "Ammo slot: 0 is the right-hand weapon's ammo, 1 the left-hand weapon's (community reading).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when there is no ammo in the slot.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 246,
+      "Name": "IsUseCatLanding",
+      "Description": "Checks whether the character currently lands without fall damage, as with a cat-ring style effect. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when cat landing is on.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 247,
+      "Name": "GetHoverOptionState",
+      "Description": "Gets the state of a hover option. No vanilla script calls it; its effect is not known.",
+      "Params": [],
+      "Returns": "An integer state (0-255).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 248,
+      "Name": "IsTruelyLanding",
+      "Description": "Checks whether the character has really touched the ground, a stricter check than IsLanding (201). The jump and fall code uses it to leave the air states.",
+      "Params": [],
+      "Returns": "TRUE when the character has landed.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 249,
+      "Name": "IsRightHandMagic",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 250,
+      "Name": "IsChangeToSpecialStayAnim",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 251,
+      "Name": "GetSpecialStayAnimID",
+      "Description": "Gets the animation ID of the character's special idle (a unique idle set for the character, for example by its NpcParam row or map placement). Enemy scripts play it in their unique-idle state.",
+      "Params": [],
+      "Returns": "An animation ID as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 252,
+      "Name": "AcquireSpecialDamageAnimationID",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 253,
+      "Name": "IsRunTurnAnimPlaying",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 254,
+      "Name": "IsGenerateAction",
+      "Description": "Checks whether the character should play its spawn (generate) animation as it appears. Enemy scripts play ANIME_ID_GENERATE when this is TRUE and the animation exists.",
+      "Params": [],
+      "Returns": "TRUE when the spawn animation should play.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 255,
+      "Name": "IsBuddySpawning",
+      "Description": "Checks whether the character is a spirit ash summon (buddy) that is being spawned. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while the buddy is spawning.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 256,
+      "Name": "HasReceivedAnyDamage",
+      "Description": "Checks whether the character took a hit this frame, however small. Damage handling starts from this check.",
+      "Params": [],
+      "Returns": "TRUE when a hit was received.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 257,
+      "Name": "GetMoveAnimParamID",
+      "Description": "Gets the ID of the movement animation setting in use, which encodes the equip-load class. The player script takes it modulo 20 to get the weight class (WEIGHT_LIGHT, WEIGHT_NORMAL, WEIGHT_HEAVY, WEIGHT_OVERWEIGHT, WEIGHT_SUPERLIGHT).",
+      "Params": [],
+      "Returns": "The movement setting ID as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 258,
+      "Name": "GetGuardLevel",
+      "Description": "Gets the guard level of the character's current guard. No vanilla script calls it; see GetGuardLevelAction (237) for the reaction to a blocked hit.",
+      "Params": [],
+      "Returns": "A GUARD_LEVEL_* value as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 259,
+      "Name": "IsRequestTurnAnimStart",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 260,
+      "Name": "IsTurningWithAnim",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 261,
+      "Name": "IsFlying",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 262,
+      "Name": "IsAbilityInsufficient",
+      "Description": "Checks whether the character lacks the stats needed for the weapon skill on the given hand. The player script uses it to decide whether the skill can be used.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand whose weapon to check.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the stats are not enough.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 263,
+      "Name": "GetEquipWeightRatioForFalling",
+      "Description": "Gets the equip-load ratio used for falling. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "The ratio as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 264,
+      "Name": "GetFlightMotionState",
+      "Description": "Checks whether the character is in flying movement. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while flying.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 265,
+      "Name": "ShouldPlayWeakPointAnim",
+      "Description": "Checks whether the hit just received struck a weak point, so the weak-point damage or death animation should play.",
+      "Params": [],
+      "Returns": "TRUE when the weak-point animation should play.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 266,
+      "Name": "GetMoveAnimBlendRatio",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 267,
+      "Name": "GetLadderActionState",
+      "Description": "Gets the character's ladder action state. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "The ladder state as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 268,
+      "Name": "IsInDisguise",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 269,
+      "Name": "IsCoopWait",
+      "Description": "Checks whether the character is waiting for co-op (a summon sign is out). No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while waiting for co-op.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 270,
+      "Name": "IsCoop",
+      "Description": "Checks whether the session is in co-op. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE in co-op.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 271,
+      "Name": "IsSpecialTransitionPossible",
+      "Description": "Checks whether a special transition out of the current attack is allowed now (set by the animation). The player script checks it when choosing the next attack.",
+      "Params": [],
+      "Returns": "TRUE when the special transition is allowed.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 272,
+      "Name": "GetLandingAnimBlendRatio",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 273,
+      "Name": "GetThrowAnimID",
+      "Description": "Gets the animation ID of the throw (grab) the character is taking part in, from the throw's ThrowParam row. The throw state plays it.",
+      "Params": [],
+      "Returns": "An animation ID as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 274,
+      "Name": "DidOpponentDieFromThrow",
+      "Description": "For the grabbing side: checks whether the grabbed character died from the throw. Enemy scripts then play the throw animation ID + 1 if it exists.",
+      "Params": [],
+      "Returns": "TRUE when the opponent died.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 275,
+      "Name": "WasThrowEscaped",
+      "Description": "For the grabbing side: checks whether the grabbed character broke free. Enemy scripts then play the throw animation ID + 2 if it exists.",
+      "Params": [],
+      "Returns": "TRUE when the throw was escaped.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 276,
+      "Name": "IsThrowSelfDeath",
+      "Description": "For the grabbed side: checks whether this character died from the throw.",
+      "Params": [],
+      "Returns": "TRUE when the character died in the throw.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 277,
+      "Name": "IsThrowEscapeSuccess",
+      "Description": "For the grabbed side: checks whether this character escaped the throw.",
+      "Params": [],
+      "Returns": "TRUE when the escape succeeded.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 278,
+      "Name": "GetGuardMotionCategory",
+      "Description": "Gets the guard animation style of the weapon or shield in the given hand. Compared with the GUARD_STYLE_* constants (DEFAULT 0, SMALL 1, LARGE 2, TORCH 3, DUELINGSHIELD 4) to pick the guard animations.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand holding the guarding item.",
+          "Optional": false
+        }
+      ],
+      "Returns": "A GUARD_STYLE_* value as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 279,
+      "Name": "IsBeingThrown",
+      "Description": "Checks whether this character is the one being grabbed in a throw. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while being thrown.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 280,
+      "Name": "IsSelfThrow",
+      "Description": "Checks whether this character is the one doing the grab in a throw. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while throwing.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 281,
+      "Name": "IsThrowDeathState",
+      "Description": "Checks whether the character is in the death state of a throw. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE in the throw death state.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 282,
+      "Name": "GetNewLockState",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 283,
+      "Name": "IsOnLadder",
+      "Description": "Checks whether the character is on a ladder. Used to pick the ladder death animation.",
+      "Params": [],
+      "Returns": "TRUE while on a ladder.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 284,
+      "Name": "GetPhysicalAttribute",
+      "Description": "Gets the physical damage type (slash, thrust, blunt) of the hit just received. Compared with the DAMAGE_PHYSICAL_* constants to pick death animations.",
+      "Params": [],
+      "Returns": "A DAMAGE_PHYSICAL_* value (0-255).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 285,
+      "Name": "GetSpecialAttribute",
+      "Description": "Gets the element or status of the hit just received. Compared with the DAMAGE_ELEMENT_* constants (MAGIC 10, FIRE 11, LIGHTNING 12, DARK 13, POISON 20, BLIGHT 21, BLOOD 22, FROSTBITE 23, SLEEP 24, MAD 25, CURSE 26; NONE 254) to pick burning, poison and similar reactions.",
+      "Params": [],
+      "Returns": "A DAMAGE_ELEMENT_* value (0-255).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 286,
+      "Name": "GetSpecialStayDeathAnimID",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 287,
+      "Name": "HasReceivedAnyDamage_AnimEnd",
+      "Description": "Like HasReceivedAnyDamage (256), but for damage counted at the end of the animation. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a hit was received.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 288,
+      "Name": "EggGrowth_IsHeadScratch",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 289,
+      "Name": "EggGrowth_IsBecomeEggHead",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 290,
+      "Name": "IsStop",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 291,
+      "Name": "IsSomeoneOnLadder",
+      "Description": "Checks whether another character is on the ladder above this one, within the given distance. The ladder code stops climbing up when it is TRUE.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "decimal, metres",
+          "Description": "How far above to check. Vanilla uses LADDER_UP_CHECK_DIST (0.5).",
+          "Optional": false
+        },
+        {
+          "Name": "unknown",
+          "Format": "decimal, 0 in vanilla",
+          "Description": "Its meaning is not known. Vanilla scripts always pass 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when someone is in the way above.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 292,
+      "Name": "IsSomeoneUnderLadder",
+      "Description": "Checks whether another character is on the ladder below this one, within the given distance. The ladder code stops climbing or sliding down when it is TRUE.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "decimal, metres",
+          "Description": "How far below to check. Vanilla uses 0.3 (LADDER_DOWN_CHECK_DIST, CONFLICT_DIST_CHR) or 3 (CONFLICT_DIST_COAST, while sliding).",
+          "Optional": false
+        },
+        {
+          "Name": "unknown",
+          "Format": "decimal, 0 in vanilla",
+          "Description": "Its meaning is not known. Vanilla scripts always pass 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when someone is in the way below.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 293,
+      "Name": "GetLadderHandState",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 294,
+      "Name": "DoesLadderHaveCharacters",
+      "Description": "Checks whether characters of a given kind are on the ladder above or below, within the given distance.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "decimal, metres",
+          "Description": "How far to check (vanilla 0, 0.3 or 0.5).",
+          "Optional": false
+        },
+        {
+          "Name": "side",
+          "Format": "UPSIDE (1) / DOWNSIDE (0)",
+          "Description": "Which side of the character to check.",
+          "Optional": false
+        },
+        {
+          "Name": "kind",
+          "Format": "PLAYER (1) / ENEMY (0)",
+          "Description": "Which kind of character to look for.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when such a character is on the ladder there.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 295,
+      "Name": "IsLadderRightHandStayState",
+      "Description": "Checks whether the character is resting on the ladder with the right hand up. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE in the right-hand rest state.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 296,
+      "Name": "IsDescendingToFloor",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 297,
+      "Name": "IsInputDirectionMatch",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 298,
+      "Name": "IsSpecialTransition2Possible",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 299,
+      "Name": "IsVersusDivineDamage",
+      "Description": "Checks whether the character is under a divine (holy-weakness) effect, such as the reaction undead enemies have to holy damage. Enemy scripts use it to stop them reviving or to change landing and throw handling.",
+      "Params": [],
+      "Returns": "TRUE while the effect is active.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 300,
+      "Name": "IsGeneralAnimCancelPossible",
+      "Description": "Checks whether the current animation can be cancelled by a general action, as set by its animation events. Checked before switching weapons or speeding up on Torrent.",
+      "Params": [],
+      "Returns": "TRUE when a general cancel is allowed now.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 301,
+      "Name": "GetEventEzStateFlag",
+      "Description": "Checks one of the event flags the current animation raises for the state machine (animation events). Vanilla scripts mostly read flag 0, which marks the window where the next action may start; flags 1-5 are used in a few attack and arrow states.",
+      "Params": [
+        {
+          "Name": "flag",
+          "Format": "integer, 0-5 in vanilla",
+          "Description": "Which flag to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE while the flag is raised.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 302,
+      "Name": "IsLadderEventEnd",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 303,
+      "Name": "IsReachBottomOfLadder",
+      "Description": "Checks whether the character has reached the bottom of the ladder, so it should step off.",
+      "Params": [],
+      "Returns": "TRUE at the bottom.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 304,
+      "Name": "IsReachTopOfLadder",
+      "Description": "Checks whether the character has reached the top of the ladder, so it should climb off.",
+      "Params": [],
+      "Returns": "TRUE at the top.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 305,
+      "Name": "GetStateChangeType",
+      "Description": "Checks whether the character has an active special effect of the given state type (the SpEffectParam stateInfo field). Used for effects such as no-flask, stone or crystal states, cat landing and holy.",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo value; CONDITION_TYPE_* / SP_EFFECT_TYPE_* constants",
+          "Description": "The state type to look for. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when an effect of that type is active.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 306,
+      "Name": "IsOnLastRungOfLadder",
+      "Description": "Checks whether the character is on the last rung of the ladder. The ladder code uses it to decide whether a jump off is allowed.",
+      "Params": [],
+      "Returns": "TRUE on the last rung.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 311,
+      "Name": "GetWeaponDurability",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 312,
+      "Name": "IsWeaponBroken",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 313,
+      "Name": "IsAnimEndBySkillCancel",
+      "Description": "Checks whether the current animation has reached the point where it may end early through a cancel (as the spell cast states use it to let the cast finish).",
+      "Params": [],
+      "Returns": "TRUE when the animation may end now.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 314,
+      "Name": "EggGrowth_IsBecomeEgghead_SecondStage",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 315,
+      "Name": "IsHamariFallDeath",
+      "Description": "Checks whether the character should be killed for being stuck falling (for example caught falling in a gap) longer than the given time.",
+      "Params": [
+        {
+          "Name": "time",
+          "Format": "decimal, seconds (vanilla 20)",
+          "Description": "How long the fall may last before the character is killed.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the character should die.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 316,
+      "Name": "IsClient",
+      "Description": "Checks whether the game is a client (a visitor in another player's world) in online play. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a client.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 317,
+      "Name": "IsSlope",
+      "Description": "Checks whether the character is standing on a slope. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE on a slope.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 318,
+      "Name": "IsSwitchState",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 319,
+      "Name": "IsPressUpKey",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 320,
+      "Name": "IsSpecialTurning",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 321,
+      "Name": "GetIntValueForTest",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 322,
+      "Name": "IsObjActInterpolatedMotion",
+      "Description": "Checks whether an object action (ObjAct, such as getting onto a ladder) is still moving the character into position.",
+      "Params": [],
+      "Returns": "TRUE while the move into position runs.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 323,
+      "Name": "GetObjActTargetDirection",
+      "Description": "Gets the direction the character must face for the current object action (ObjAct).",
+      "Params": [],
+      "Returns": "An angle in degrees.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 324,
+      "Name": "GetObjActRemainingInterpolateTime",
+      "Description": "Gets how long is left of the object action's (ObjAct) move into position.",
+      "Params": [],
+      "Returns": "Time in milliseconds (seconds × 1000).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 325,
+      "Name": "IsGap",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 326,
+      "Name": "GetSwordArtID",
+      "Description": "Gets the weapon skill (Ash of War) ID of the weapon in the given hand, which the player script uses to pick the skill's animations.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The skill's ID (SwordArtsParam row) as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 327,
+      "Name": "IsMovingLaterally",
+      "Description": "Checks whether the character is moving sideways (strafing) rather than forward.",
+      "Params": [],
+      "Returns": "TRUE while strafing.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 328,
+      "Name": "IsNet",
+      "Description": "Checks whether the game is in online play. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when online.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 329,
+      "Name": "HasBrokenSA",
+      "Description": "Checks whether the hit just received broke the character's poise (super armour).",
+      "Params": [],
+      "Returns": "TRUE when poise was broken.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 330,
+      "Name": "IsEmergencyQuickTurnActivated",
+      "Description": "Checks whether an emergency quick turn is allowed (an enemy may snap round to face its target). Enemy turn states read it.",
+      "Params": [],
+      "Returns": "TRUE while the quick turn is allowed.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 331,
+      "Name": "IsDoubleChantPossible",
+      "Description": "Checks whether a double cast (casting again straight after a spell) is allowed now. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a double cast is allowed.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 332,
+      "Name": "IsAnimOver",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 333,
+      "Name": "GetFrameDeltaTime",
+      "Description": "Gets the time since the last frame. Divide by 1000 for seconds, as the scripts' GetDeltaTime does.",
+      "Params": [],
+      "Returns": "Frame time in milliseconds (seconds × 1000).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 334,
+      "Name": "GetBehaviorID",
+      "Description": "Checks whether the attack that hit the character carries the given behavior identifier, a tag set on the attack for special reactions (rolling, no additive blend, insect, golem confusion, Mariques parry, Morgott or greater demon trauma…).",
+      "Params": [
+        {
+          "Name": "identifier",
+          "Format": "BEH_IDENTIFIER_* (ROLLING 1, NO_ADD_BLEND 2, INSECT 4, GOLEM_CONFUSION 5, MARIQUES_PARRY 6, TRAUMA_MORGOTT 7, TRAUMA_GREATER_DEMON 8; 3, 9, 10, 13-15 also used)",
+          "Description": "The identifier to test for.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the hit has that identifier.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 335,
+      "Name": "IsTwoHandPossible",
+      "Description": "Checks whether the weapon in the given hand can be two-handed (the character has the strength for it).",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand whose weapon to check.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when two-handing is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 336,
+      "Name": "IsPartDamageAdditiveBlendInvalid",
+      "Description": "Checks whether the small additive flinch for part or chip damage is turned off for this character, so no additive damage animation should play.",
+      "Params": [],
+      "Returns": "TRUE when the additive flinch is off.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 337,
+      "Name": "IsThrowPosRealign",
+      "Description": "Checks whether the characters are being lined up for a throw. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while aligning.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 338,
+      "Name": "IsBoltLoaded",
+      "Description": "Checks whether the crossbow in the given slot has a bolt loaded. When FALSE the attack plays a reload first.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1 (hand index)",
+          "Description": "The weapon slot holding the crossbow.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when a bolt is loaded.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 339,
+      "Name": "IsAnimEnd",
+      "Description": "Checks whether the current animation has finished. This is the most used env call: nearly every state's onUpdate checks it to go back to idle or on to the next state.",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "integer, usually 1",
+          "Description": "Which animation to check. Vanilla passes 1 almost everywhere, 0 in some full-body attack and stance states, and 2 once (quick turn). Its exact meaning is not confirmed.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the animation has ended.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 340,
+      "Name": "IsTwinSwords",
+      "Description": "Checks whether the weapon in the given slot is a paired weapon (twinblade pairs such as dual katanas, which power-stance as one weapon).",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1",
+          "Description": "Vanilla passes 0 for the left hand and 1 for the right.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE (non-zero) when it is a paired weapon.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 341,
+      "Name": "GetTurnAngleForDelayedTurn",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0. See GetDelayTurnAngleDifference (348).",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 342,
+      "Name": "GetThrowEscapeResistCount",
+      "Description": "Gets how many times the grabbed character has struggled against the throw. Used to blend the struggle animation.",
+      "Params": [],
+      "Returns": "A count as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 343,
+      "Name": "IsEmergencyEvasionPossible",
+      "Description": "Checks whether an emergency step (the dodge out of a guard or stance) is available. The player script checks both 0 and 1 before taking the step.",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "0 or 1",
+          "Description": "Which check to make; vanilla tries both. Its exact meaning is not known (likely the hand).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the emergency step is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 344,
+      "Name": "HasEnoughArtsPoints",
+      "Description": "Checks whether the character has enough FP for the weapon skill bound to the given button and hand.",
+      "Params": [
+        {
+          "Name": "button",
+          "Format": "ACTION_ARM_* (ACTION_ARM_L2 = 3, ACTION_ARM_R2 = 1)",
+          "Description": "The button that triggers the skill.",
+          "Optional": false
+        },
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand whose skill to check.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when there is enough FP.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 345,
+      "Name": "GetEquipWeaponSpecialCategoryNumber",
+      "Description": "Gets the special category number of the weapon in the given hand: a finer animation grouping than the weapon category, used to pick weapon-specific attacks, stances and casts.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The special category number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 346,
+      "Name": "CheckForEventAnimPlaybackRequest",
+      "Description": "Checks whether an event (EzState or map event) has asked the character to play an animation. The scripts then read it with GetEventAnimID (364).",
+      "Params": [],
+      "Returns": "TRUE when an event animation is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 347,
+      "Name": "IsFemale",
+      "Description": "Checks whether the player character's body type is female (body type B).",
+      "Params": [],
+      "Returns": "TRUE for the female body.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 348,
+      "Name": "GetDelayTurnAngleDifference",
+      "Description": "Gets the angle left to turn for a delayed turn. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "An angle in degrees.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 349,
+      "Name": "IsDamageMotionOff",
+      "Description": "Checks whether damage animations are turned off for the character (it takes hits without flinching).",
+      "Params": [],
+      "Returns": "TRUE when damage animations are off.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 350,
+      "Name": "HasReachedStatsNeededForWeapon",
+      "Description": "Checks whether the character meets the stat thresholds set in the weapon's EquipParamWeapon attainmentWepStatus fields, which unlock weapon behavior.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand whose weapon to check.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the stats are reached.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 351,
+      "Name": "UpperArmControlOuterAngle",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 352,
+      "Name": "UpperArmControlTopAndBottomAngle",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 353,
+      "Name": "CompleteLadderSlideDown",
+      "Description": "Checks whether a slide down the ladder has finished. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when the slide is over.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 354,
+      "Name": "GetLadderRungCount",
+      "Description": "Gets the number of rungs of the ladder. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "A rung count.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 355,
+      "Name": "GetNumberOfRungsBelowOnLadder",
+      "Description": "Gets the rung where a slide down the ladder will stop. The ladder code checks whether it is even or odd to pick which hand ends up on top.",
+      "Params": [],
+      "Returns": "A rung number.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 356,
+      "Name": "GetBowAndArrowSlot",
+      "Description": "Gets the ammo slot in use for a bow. No vanilla script calls it.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "integer",
+          "Description": "The hand or slot to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The ammo slot as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 357,
+      "Name": "GetWeaponStorageSpotType",
+      "Description": "Gets where the weapon in the given hand is stowed when sheathed (back, hip and so on). Used to pick the weapon switch and two-hand animations.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The storage spot type as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 358,
+      "Name": "GetStayAnimCategory",
+      "Description": "Gets the idle animation category of the equipped weapons, the base category the scripts use to pick idle, guard and skill animations.",
+      "Params": [],
+      "Returns": "The idle category number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 359,
+      "Name": "GetWeaponSwitchStatus",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 360,
+      "Name": "IsEquipmentMenuOpen",
+      "Description": "Checks whether the equipment menu is open. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while the menu is open.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 361,
+      "Name": "GetRemainingArrowCount",
+      "Description": "Gets how many arrows or bolts are left. No vanilla script calls it.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "integer",
+          "Description": "The ammo slot to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The ammo count.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 362,
+      "Name": "HasSpEffectType",
+      "Description": "Checks whether any special effect on the character has the given state type (the SpEffectParam stateInfo field), such as poison, sleep or plague.",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo value; SP_EFFECT_TYPE_* constants",
+          "Description": "The state type to look for. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when an effect of that type is active.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 363,
+      "Name": "IsPlayerInRangeOfMount",
+      "Description": "Checks whether the player is within the given distance of the mount (Torrent).",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "metres (vanilla 6)",
+          "Description": "The range to test.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the player is in range.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 364,
+      "Name": "GetEventAnimID",
+      "Description": "Gets the animation ID an event (EzState or map event) has asked the character to play. Checked after CheckForEventAnimPlaybackRequest (346).",
+      "Params": [],
+      "Returns": "An animation ID as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 365,
+      "Name": "IsMultiplayer",
+      "Description": "Checks whether the session is in multiplayer (other players present).",
+      "Params": [],
+      "Returns": "TRUE in multiplayer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 366,
+      "Name": "GetSpiritspringJumpHeight",
+      "Description": "Gets the height of a spiritspring jump (the big jump on Torrent). Above 0 while one is active.\n\nThe value is in hundredths of a metre.",
+      "Params": [],
+      "Returns": "Height in centimetres (metres × 100); 0 when there is none.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 367,
+      "Name": "GetTwistMaxAngle",
+      "Description": "Gets the maximum twist angle allowed for a body part in the given posture. The common twist code uses it to limit arm, wrist and body twisting.",
+      "Params": [
+        {
+          "Name": "part",
+          "Format": "integer, 0 and up",
+          "Description": "Which twist part to read (for example 0 for the right arm side).",
+          "Optional": false
+        },
+        {
+          "Name": "posture",
+          "Format": "integer",
+          "Description": "The posture type the scripts work out for the current stance.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The maximum angle as an integer (degrees).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 368,
+      "Name": "IsAutomaticTesting",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0. It would tell whether the game is running automated tests.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 400,
+      "Name": "GetPoise",
+      "Description": "Gets the character's current poise (super armour). At 0 or below, the next hit staggers.",
+      "Params": [],
+      "Returns": "Current poise, rounded down to a whole number.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 402,
+      "Name": "GetMaxPoise",
+      "Description": "Gets the character's maximum poise. The scripts divide GetPoise (400) by it for a ratio.",
+      "Params": [],
+      "Returns": "Maximum poise, rounded down.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 403,
+      "Name": "GetSpEffectEventAnimID",
+      "Description": "Meant to give the animation a special effect asks the character to play. In Elden Ring it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 404,
+      "Name": "GetNpcAIAttackRequestID",
+      "Description": "Gets the unique ID of the attack the NPC AI is requesting now. The player-type script hands it back to the game with act(2025) when it starts the action.",
+      "Params": [],
+      "Returns": "The request's unique ID (0-255).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 405,
+      "Name": "GetNpcAIAttackRequestIDAfterBlend",
+      "Description": "Gets the unique ID of the NPC AI attack request at the moment the transition is confirmed. Passed to act(9103).",
+      "Params": [],
+      "Returns": "The request's unique ID (0-255).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 406,
+      "Name": "GetRollAngle",
+      "Description": "Gets the direction of the requested roll relative to the character. The script multiplies it by 0.01.",
+      "Params": [],
+      "Returns": "Angle in degrees × 100.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 407,
+      "Name": "GetJumpAngle",
+      "Description": "Gets the direction of the requested jump relative to the character. The script multiplies it by 0.01.",
+      "Params": [],
+      "Returns": "Angle in degrees × 100.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 408,
+      "Name": "GetSwordArtsRollAngle",
+      "Description": "Gets the direction input for a weapon skill that moves (such as a quickstep). The script multiplies it by 0.01.",
+      "Params": [],
+      "Returns": "Angle in degrees × 100.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 409,
+      "Name": "IsStatusEffectTriggered",
+      "Description": "Checks whether a status buildup has just triggered on the character (for example bleed or frostbite proc). Used to play the status reaction.",
+      "Params": [
+        {
+          "Name": "status",
+          "Format": "STATUS_EFFECT_* (POISON 0, DEADLY_POISON 1, BLOOD 2, CURSE 3, COLD 4, SLEEP 5, MADNESS 6)",
+          "Description": "The status to check.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when that status triggered.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 500,
+      "Name": "IsOnMount",
+      "Description": "Checks whether the character is riding (on Torrent or another mount).",
+      "Params": [],
+      "Returns": "TRUE while riding.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 502,
+      "Name": "IsMount",
+      "Description": "Checks whether the character is itself a mount (a rideable creature).",
+      "Params": [],
+      "Returns": "TRUE for a mount.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 504,
+      "Name": "HasMountRequest",
+      "Description": "Checks whether there is a request to get on the mount.",
+      "Params": [],
+      "Returns": "TRUE when mounting is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 505,
+      "Name": "IsMountAlignSuccess",
+      "Description": "Checks whether lining up with the mount for mounting succeeded, so the mount animation can play.",
+      "Params": [],
+      "Returns": "TRUE when alignment succeeded.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 506,
+      "Name": "IsMountAlignFailed",
+      "Description": "Checks whether lining up with the mount for mounting failed, so the attempt is cancelled.",
+      "Params": [],
+      "Returns": "TRUE when alignment failed.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 507,
+      "Name": "GetMountRidingAnimID",
+      "Description": "Gets the animation ID for getting on the mount. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "An animation ID.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 520,
+      "Name": "GetDismountingDirection",
+      "Description": "Gets the side to dismount to. No vanilla script calls it; the scripts test sides with IsDismountDirectionSafe (522).",
+      "Params": [],
+      "Returns": "A dismount direction as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 521,
+      "Name": "GetDismountingDirectionRun",
+      "Description": "Gets the side to dismount to while running. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "A dismount direction as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 522,
+      "Name": "IsDismountDirectionSafe",
+      "Description": "Checks whether there is room to dismount in the given direction. The player script tries 2, then 3, then 1, and cancels the dismount when none is safe.",
+      "Params": [
+        {
+          "Name": "direction",
+          "Format": "1, 2 or 3",
+          "Description": "The dismount direction to test (2 is the default side). Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when that direction is clear.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 530,
+      "Name": "GetMountDamageLevel",
+      "Description": "Gets the stagger level of the hit the mount received, like GetDamageLevel (236) for the mount. Uses the DAMAGE_LEVEL_* constants.",
+      "Params": [],
+      "Returns": "A DAMAGE_LEVEL_* value.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 531,
+      "Name": "GetMountGuardLevel",
+      "Description": "Gets the mount's guard level. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "A GUARD_LEVEL_* value.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 532,
+      "Name": "GetMountAttackDirection",
+      "Description": "Gets the direction of the attack that hit the mount. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "An ATTACK_DIR_* value.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 533,
+      "Name": "GetMountRecievedDamageAngle",
+      "Description": "Gets the side the hit on the mount came from, like GetReceivedDamageDirection (222).",
+      "Params": [],
+      "Returns": "DAMAGE_DIR_LEFT (0), DAMAGE_DIR_RIGHT (1), DAMAGE_DIR_FRONT (2) or DAMAGE_DIR_BACK (3).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 534,
+      "Name": "GetMountRecievedDamageType",
+      "Description": "Gets the type of the hit the mount received, like GetReceivedDamageType (202). Uses the DAMAGE_TYPE_* constants.",
+      "Params": [],
+      "Returns": "A DAMAGE_TYPE_* value.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 535,
+      "Name": "HasMountReceivedAnyDamage",
+      "Description": "Checks whether the mount took a hit this frame, however small.",
+      "Params": [],
+      "Returns": "TRUE when the mount was hit.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 536,
+      "Name": "GetMountGuardLevelAction",
+      "Description": "Gets the guard reaction level of a hit the mount blocked. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "A GUARD_LEVEL_* value.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 537,
+      "Name": "IsMountFalling",
+      "Description": "Checks whether the mount is falling.",
+      "Params": [],
+      "Returns": "TRUE while the mount falls.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 538,
+      "Name": "GetMountFallHeight",
+      "Description": "Gets how far the mount has fallen. The scripts divide it by 100 for metres.",
+      "Params": [],
+      "Returns": "Fall height in centimetres (metres × 100).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 539,
+      "Name": "IsMountLanding",
+      "Description": "Checks whether the mount is on the ground.",
+      "Params": [],
+      "Returns": "TRUE when on the ground.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 540,
+      "Name": "IsMountTrulyLanding",
+      "Description": "Checks whether the mount has really touched the ground, a stricter check than IsMountLanding (539).",
+      "Params": [],
+      "Returns": "TRUE when landed.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 541,
+      "Name": "IsMountFallingDeadly",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0. It would tell whether the mount should die from being stuck falling.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 542,
+      "Name": "GetPhysicalAttributeMount",
+      "Description": "Gets the physical damage type of the hit the mount received, like GetPhysicalAttribute (284). No vanilla script calls it.",
+      "Params": [],
+      "Returns": "A DAMAGE_PHYSICAL_* value (0-255).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 543,
+      "Name": "GetMountSpecialAttribute",
+      "Description": "Gets the element or status of the hit the mount received, like GetSpecialAttribute (285). Uses the DAMAGE_ELEMENT_* values.",
+      "Params": [],
+      "Returns": "A DAMAGE_ELEMENT_* value (0-255).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 544,
+      "Name": "GetSlope",
+      "Description": "Gets the slope of the ground under the character. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "An angle in degrees.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 545,
+      "Name": "GetMountHP",
+      "Description": "Gets the mount's current HP. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "HP as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 546,
+      "Name": "ShouldMountPlayWeakPointAnim",
+      "Description": "Checks whether the hit on the mount struck a weak point, so the weak-point damage animation should play. The mount's counterpart of ShouldPlayWeakPointAnim (265).",
+      "Params": [],
+      "Returns": "TRUE when the weak-point animation should play.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 547,
+      "Name": "DoesMountAnimExist",
+      "Description": "Checks whether the mount (the character being ridden) has the given animation. Used with DoesAnimExist (1114) to make sure both rider and mount have an animation before playing it.",
+      "Params": [
+        {
+          "Name": "animId",
+          "Format": "animation ID",
+          "Description": "The animation to look for. Defaults to -1.",
+          "Optional": false
+        },
+        {
+          "Name": "animId2",
+          "Format": "animation ID",
+          "Description": "A second form of the ID, as for DoesAnimExist. Defaults to -1.",
+          "Optional": true
+        }
+      ],
+      "Returns": "TRUE when the animation exists.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 548,
+      "Name": "InNoRidingArea",
+      "Description": "Checks whether the character is in an area where riding is not allowed (Torrent is dismissed there).",
+      "Params": [],
+      "Returns": "TRUE inside a no-riding area.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 549,
+      "Name": "HasMountSpEffect",
+      "Description": "Checks whether the mount has the given special effect active. The mount's counterpart of HasSpEffect (1116), used for Torrent's states.",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "The effect to look for. Defaults to -1.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the mount has the effect.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 550,
+      "Name": "HasMountSpEffectType",
+      "Description": "Checks whether the mount has an active special effect of the given state type. The mount's counterpart of GetStateChangeType (305).",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo value; SP_EFFECT_TYPE_* constants",
+          "Description": "The state type to look for. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when an effect of that type is active.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 551,
+      "Name": "GetMountStateInfo",
+      "Description": "Checks whether the mount has any special effect of the given state type, such as sleep. The mount's counterpart of HasSpEffectType (362).",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo value; SP_EFFECT_TYPE_* constants",
+          "Description": "The state type to look for. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when an effect of that type is active.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 552,
+      "Name": "IsNewRidingTest",
+      "Description": "A development switch for a newer riding setup. The player script checks it in item-use states that can mount.",
+      "Params": [],
+      "Returns": "TRUE when the test mode is on.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 553,
+      "Name": "GetMountBehaviorID",
+      "Description": "Checks whether the attack that hit the mount carries the given behavior identifier. The mount's counterpart of GetBehaviorID (334).",
+      "Params": [
+        {
+          "Name": "identifier",
+          "Format": "BEH_IDENTIFIER_* (ROLLING 1, …)",
+          "Description": "The identifier to test for.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the hit has that identifier.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 554,
+      "Name": "HasMountStatusEffect",
+      "Description": "Checks whether a status buildup has just triggered on the mount. The mount's counterpart of IsStatusEffectTriggered (409).",
+      "Params": [
+        {
+          "Name": "status",
+          "Format": "STATUS_EFFECT_* (POISON 0, DEADLY_POISON 1, BLOOD 2, CURSE 3, COLD 4, SLEEP 5, MADNESS 6)",
+          "Description": "The status to check.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when that status triggered.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 555,
+      "Name": "IsRidingPcMount",
+      "Description": "Checks whether the character is riding the player's own mount (Torrent), not another rideable creature.",
+      "Params": [],
+      "Returns": "TRUE when on Torrent.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 600,
+      "Name": "GetFlyRouteState",
+      "Description": "Gets the state of a flying enemy's patrol route. Used by flying enemies (dragons and the like) to pick cruise, descent, landing and take-off movement.",
+      "Params": [],
+      "Returns": "An AI_FLY_ROUTE_STATE_* value: NOT_USE_FLY_ROUTE -1, NOMAL_CRUISE 0, NOMAL_CRUISE_LAND_REQUESTED 1, NOMAL_CRUISE_TO_DESCENT 10, DESCENR 11, ON_GROUND 20, ON_GROUND_TAKEOFF_REQUESTED 21, CLIMB 30, CLIMB_TO_NOMAL_CRUISE 31.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 700,
+      "Name": "IsAIJumpRequested",
+      "Description": "Checks whether the AI is asking the character to start a jump.",
+      "Params": [],
+      "Returns": "TRUE when an AI jump is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 701,
+      "Name": "IsAIJumping",
+      "Description": "Checks whether the character is in an AI-driven jump.",
+      "Params": [],
+      "Returns": "TRUE during an AI jump.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1000,
+      "Name": "GetHP",
+      "Description": "Gets the character's current HP. At 0 or below the character is dead.",
+      "Params": [],
+      "Returns": "Current HP as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1001,
+      "Name": "GetStamina",
+      "Description": "Gets the character's current stamina. Many actions are refused at 0 or below.",
+      "Params": [],
+      "Returns": "Current stamina as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1002,
+      "Name": "IsGhost",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1003,
+      "Name": "GetRandomInt",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0. Use Lua's math.random instead.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1004,
+      "Name": "GetRandomFloat",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0. Use Lua's math.random instead.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1005,
+      "Name": "IsUnableToDie",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1006,
+      "Name": "IsResurrectionPossible",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1007,
+      "Name": "IsCOMPlayer",
+      "Description": "Checks whether the character is a computer-controlled player-type character (an NPC or summon using the player's script) rather than the human player.",
+      "Params": [],
+      "Returns": "TRUE for an AI-controlled player character.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1008,
+      "Name": "GetAITargetAwareState",
+      "Description": "Gets the AI's awareness of its target: idle or in battle. Enemy scripts use it to switch between their normal and battle idle and movement.",
+      "Params": [],
+      "Returns": "AI_STATE_DEFAULT (0) or AI_STATE_BATTLE (1); other values for in-between states.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1009,
+      "Name": "IsAIChangeToAwareState",
+      "Description": "Checks whether the AI's awareness state changed this frame. No vanilla script calls it; they compare GetAITargetAwareState (1008) with GetAITargetAwareStatePreviousFrame (1010).",
+      "Params": [],
+      "Returns": "Non-zero when the state changed.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1010,
+      "Name": "GetAITargetAwareStatePreviousFrame",
+      "Description": "Gets the AI's awareness state from the previous frame, to detect a change against GetAITargetAwareState (1008).",
+      "Params": [],
+      "Returns": "An AI_STATE_* value.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1100,
+      "Name": "GetTestDamageAnimID",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1101,
+      "Name": "IsInvincibleDebugMode",
+      "Description": "Checks whether the debug invincibility mode is on. The death code skips fall death when it is.",
+      "Params": [],
+      "Returns": "TRUE in debug invincibility; always FALSE in normal play.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1102,
+      "Name": "WasGameLaunchedInPGTestMode",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1103,
+      "Name": "IsTiltingStick",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0. Use MovementRequest (1110).",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1104,
+      "Name": "GetGestureRequestNumber",
+      "Description": "Gets the gesture the player asked to perform. The gesture code plays the matching animation.",
+      "Params": [],
+      "Returns": "The requested gesture number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1105,
+      "Name": "IsStayState",
+      "Description": "Checks whether the character is in an idle (standing still) state.",
+      "Params": [],
+      "Returns": "TRUE while idle.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1106,
+      "Name": "ActionRequest",
+      "Description": "Checks whether the button for the given action was pressed this frame (the input buffer holds it for a short time). This is how scripts read attack, roll, jump, guard and other inputs.\n\nFor how long a button has been held, use ActionDuration (1108).",
+      "Params": [
+        {
+          "Name": "action",
+          "Format": "ACTION_ARM_* (R1 0, R2 1, L1 2, L2 3, ACTION 4, SP_MOVE 5, CHANGE_STYLE 6, USE_ITEM 7, ROLLING 17, BACKSTEP 16, GESTURE 21, GUARD 24, EMERGENCYSTEP 25…)",
+          "Description": "The action to test. Defaults to 0 (R1).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the action is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1107,
+      "Name": "ActionCancelRequest",
+      "Description": "Checks whether the button for the given action was released, ending a held action such as a guard or a charged stance.",
+      "Params": [
+        {
+          "Name": "action",
+          "Format": "ACTION_ARM_* constants",
+          "Description": "The action to test. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the button was released.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1108,
+      "Name": "ActionDuration",
+      "Description": "Gets how long the button for the given action has been held. Above 0 means it is held now; scripts compare it with a time to tell a tap from a hold.",
+      "Params": [
+        {
+          "Name": "action",
+          "Format": "ACTION_ARM_* constants",
+          "Description": "The action to test. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "Held time in milliseconds (seconds × 1000); 0 or less when not held.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1109,
+      "Name": "HasActionRequest",
+      "Description": "Checks whether any action button was pressed this frame.",
+      "Params": [],
+      "Returns": "TRUE when some action is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1110,
+      "Name": "MovementRequest",
+      "Description": "Checks whether the player (or AI) is asking to move: the stick is tilted. States use it to break out into movement.",
+      "Params": [],
+      "Returns": "TRUE while movement is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1111,
+      "Name": "MovementRequestDuration",
+      "Description": "Gets how long movement has been requested (the stick held).",
+      "Params": [],
+      "Returns": "Time in milliseconds (seconds × 1000); 0 or less when not requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1112,
+      "Name": "HasThrowRequest",
+      "Description": "Checks whether a throw (grab, backstab, riposte) has been started on this character, so the script should move into the throw state.",
+      "Params": [],
+      "Returns": "TRUE when a throw is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1113,
+      "Name": "IsGuardCancelPossible",
+      "Description": "Checks whether the current animation may be cancelled into a guard. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a guard cancel is allowed.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1114,
+      "Name": "DoesAnimExist",
+      "Description": "Checks whether the character has the given animation, so a script can fall back when a character lacks it.\n\nWith one argument it takes a full animation ID. With two, the first is the animation category (TAE section, for example 400 + spell type) and the second the animation within it.",
+      "Params": [
+        {
+          "Name": "animId",
+          "Format": "animation ID, or a category with the second argument",
+          "Description": "The animation (or category) to look for. Defaults to -1.",
+          "Optional": false
+        },
+        {
+          "Name": "subId",
+          "Format": "animation ID within the category",
+          "Description": "The animation within the category given first. Defaults to -1.",
+          "Optional": true
+        }
+      ],
+      "Returns": "TRUE when the animation exists.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1115,
+      "Name": "GetAIMovementType",
+      "Description": "Gets the movement type the AI is asking for (walk, run and so on). No vanilla script calls it.",
+      "Params": [],
+      "Returns": "A movement type (0-255).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1116,
+      "Name": "HasSpEffect",
+      "Description": "Checks whether the character has the given special effect active. The most common way behavior scripts react to game state: weapons, talismans, buffs and TAE events apply effects, and scripts test for their IDs.",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "The effect to look for. Defaults to -1.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the effect is active.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1117,
+      "Name": "IsConversationEnd",
+      "Description": "Checks whether the character's conversation has ended. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when the conversation is over.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1118,
+      "Name": "IsLocked",
+      "Description": "Checks whether the character is locked on to a target. No vanilla script calls it; the player script reads the IsLockon variable instead.",
+      "Params": [],
+      "Returns": "TRUE while locked on.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1119,
+      "Name": "GetAtkDirection",
+      "Description": "Gets the direction of the attack that hit the character (the swing direction set on the attack). Used with the damage side to pick damage animations.",
+      "Params": [],
+      "Returns": "An ATTACK_DIR_* value: FRONT 0, UP 1, DOWN 2, LEFT 3, RIGHT 4.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1120,
+      "Name": "GetPartGroup",
+      "Description": "Gets the body part group that was hit. Enemy scripts use it to play part-specific damage animations.",
+      "Params": [],
+      "Returns": "The part group number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1121,
+      "Name": "GetKnockbackDistance",
+      "Description": "Gets the knockback distance of the hit just received. A negative value means the character is pulled towards the attacker, and the scripts flip the damage direction.",
+      "Params": [],
+      "Returns": "The distance, rounded down; negative for a pull.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2000,
+      "Name": "IsMoveCancelPossible",
+      "Description": "Checks whether the current animation may be cancelled by moving, as set by its animation events. Most states check it with MovementRequest (1110) to return to movement.",
+      "Params": [],
+      "Returns": "TRUE when a move cancel is allowed now.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2002,
+      "Name": "GetSpecialMovementType",
+      "Description": "Gets the character's special movement type. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "The type as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 2003,
+      "Name": "GetGeneralTAEFlag",
+      "Description": "Checks a general-purpose flag that the current animation sets through its TAE events. Scripts use it for timing windows such as guard cancel, charging and backstep.",
+      "Params": [
+        {
+          "Name": "flag",
+          "Format": "TAE_FLAG_* (GUARD_CANCEL 0, STATE_END 2, DISENABLE_GUARD 4, CHARGING 5, THROWING 10, ENABLE_POWER_RAGDOLL 20, BACKSTEP 50, WEAPONCHANGE_END 51…)",
+          "Description": "The flag to read. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE while the flag is set.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2004,
+      "Name": "IsSwingHitTarget",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2005,
+      "Name": "GetCeremonyState",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2006,
+      "Name": "GetSuccessiveGuardCount",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2007,
+      "Name": "GetMinLuck",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2008,
+      "Name": "GetAccumulatedLuck",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2009,
+      "Name": "GetMaxLuck",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2010,
+      "Name": "GetMaxStamina",
+      "Description": "Gets the character's maximum stamina. The scripts divide GetStamina (1001) by it for a ratio.",
+      "Params": [],
+      "Returns": "Maximum stamina as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2011,
+      "Name": "GetGeneralMSBParameter",
+      "Description": "Gets a general-purpose value set on the character's map (MSB) placement. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "The value as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 2012,
+      "Name": "IsHitWall",
+      "Description": "Checks whether the character is up against a wall. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when touching a wall.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 2013,
+      "Name": "GetMaxHP",
+      "Description": "Gets the character's maximum HP. The scripts divide GetHP (1000) by it for a ratio.",
+      "Params": [],
+      "Returns": "Maximum HP as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2014,
+      "Name": "IsInCeremony",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2015,
+      "Name": "IsDoingCorpseCarryKeyframe",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2016,
+      "Name": "GetFP",
+      "Description": "Gets the character's current FP (focus points, called MP in the game's data).",
+      "Params": [],
+      "Returns": "Current FP as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2017,
+      "Name": "IsCeremonyComplete",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2018,
+      "Name": "IsCeremonyInterrupt",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3000,
+      "Name": "IsSpeaking",
+      "Description": "Checks whether the character is speaking a line, so the mouth (lip-sync) and talk head animations should play. Used by the talk scripts (c0000_talk).",
+      "Params": [],
+      "Returns": "TRUE while speaking.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3001,
+      "Name": "GetTalkBehavior",
+      "Description": "Gets the behavior ID set in the current line's TalkParam row, which the talk script uses to pick the talking animation.",
+      "Params": [],
+      "Returns": "The talk behavior ID as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3002,
+      "Name": "GetTalkEzStateBehaviourID",
+      "Description": "Gets the talk behavior ID requested by the conversation's EzState (ESD) script, which the talk script uses to pick the talking animation.",
+      "Params": [],
+      "Returns": "The talk behavior ID as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 9999,
+      "Name": "Unknown9999",
+      "Description": "The game ignores this ID in Elden Ring: it always returns 0. A few enemy scripts still compare it with a number, so those checks always see 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 0,
+      "Name": "ChangeGeneralAnim",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing. The name comes from older games, where it changed the full-body animation.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1,
+      "Name": "ChangeUpperBodyAnim",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing. The name comes from older games, where it changed the upper-body animation.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2,
+      "Name": "ChangeStayAnim",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3,
+      "Name": "ChangeGeneralAnimCategorized",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.\n\nThe argument list (animation category, animation ID, layer, blend, loop) comes from older games. In Elden Ring, change animations by firing behavior events (hkbFireEvent, or the script's ExecEvent helpers) instead.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 4,
+      "Name": "ChangeUpperBodyAnimCategorized",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 5,
+      "Name": "ChangeGeneralAnimAdditiveCategorized",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 6,
+      "Name": "ChangeUpperBodyAnimAdditiveCategorized",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 7,
+      "Name": "ChangeGeneralAnimCategorizedMatchPlaybackTime",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 8,
+      "Name": "ChangeUpperBodyAnimCategorizedMatchPlaybackTime",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9,
+      "Name": "SetAnimIDOffset",
+      "Description": "Sets an offset for animation IDs (official name: animation ID offset setting).\n\nNo vanilla Elden Ring script calls it, so how the offset is applied is not known.",
+      "Params": [
+        {
+          "Name": "offset",
+          "Format": "integer",
+          "Description": "The animation ID offset.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 10,
+      "Name": "SetAdditiveBlendAnimation",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 11,
+      "Name": "SetAdditiveBlendAnimationSlotted",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 12,
+      "Name": "ChangeBlendAnimationCategorized",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 13,
+      "Name": "ChangeUpperAndLowerBodySyncedAnimCategorized",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 100,
+      "Name": "SetActiveActionState",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 101,
+      "Name": "SwitchMotion",
+      "Description": "Switches the character into movement (official name: movement switch).\n\nVanilla scripts pass TRUE when the walk/run states activate and again on every update of them (Move, stealth move, landing into a run). Keep calling it each update while the character should count as moving.",
+      "Params": [
+        {
+          "Name": "enabled",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE to switch movement on. Vanilla only passes TRUE.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 102,
+      "Name": "SetAllowedThrowAttackType",
+      "Description": "Sets which kind of throw (grab, backstab, riposte) this character may start from the current state.\n\nVanilla scripts set it on every update of a state, usually through the SetThrowAtkInvalid helper. Pass THROW_STATE_INVALID (255) to block throws while the state runs.",
+      "Params": [
+        {
+          "Name": "throwState",
+          "Format": "THROW_STATE_* constant: 0 default, 1, 2 stealth, 255 invalid",
+          "Description": "The allowed throw type. 255 means no throw can be started.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 103,
+      "Name": "SetAllowedThrowDefenseType",
+      "Description": "Sets which kind of throw (grab, backstab, riposte) other characters may perform on this character in the current state.\n\nVanilla scripts set it on every update of a state, for example 255 while praying or dashing with an item, and 0 in bind damage. Pass THROW_STATE_INVALID (255) to make the character immune to throws for the state.",
+      "Params": [
+        {
+          "Name": "throwState",
+          "Format": "THROW_STATE_* constant: 0 default, 2 stealth, 255 invalid",
+          "Description": "The throw type that can be received. 255 means the character cannot be thrown.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 104,
+      "Name": "SwitchEquippedWeapon",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 105,
+      "Name": "SetReadyForAtkFinish",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 106,
+      "Name": "SetEquipmentChangeable",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing. Use SetCanChangeEquipmentOn / SetCanChangeEquipmentOff instead.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 107,
+      "Name": "SetUnableToFall",
+      "Description": "Sets whether the character is prevented from falling (official name: set whether falling is impossible).\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE to prevent falling.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 108,
+      "Name": "SendMessageIDToEvents",
+      "Description": "Sends a message ID to the event system (official name: issue message ID to event).\n\nVanilla scripts use it only on ladders: LadderSendCommand passes the ladder command so the event side knows whether the character climbs up or down.",
+      "Params": [
+        {
+          "Name": "messageId",
+          "Format": "integer; on ladders LADDER_COMMAND_UP (0) or LADDER_COMMAND_DOWN (1)",
+          "Description": "The message sent to the event. Vanilla never sends LADDER_COMMAND_INVALID (-1).",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 109,
+      "Name": "SetAttackType",
+      "Description": "Sets the attack type (official name: attack type setting).\n\nVanilla Elden Ring scripts no longer call it: FromSoftware removed every call in an early patch, so what the type affects now is not known.",
+      "Params": [
+        {
+          "Name": "attackType",
+          "Format": "integer; -1 for none",
+          "Description": "The attack type. The last vanilla call passed -1.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 110,
+      "Name": "SetStaminaRecoveryDisabled",
+      "Description": "Stops stamina from regenerating (official name: set stamina recovery disabled).\n\nVanilla scripts call it on every update of the guard-damage states, and in AddStamina just before stamina is spent, so regeneration does not refill what was just used. Call it each update for as long as regeneration should stay off.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 111,
+      "Name": "SetAIBusyDoingAction",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 112,
+      "Name": "BowTurn",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 113,
+      "Name": "SetBowStance",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 114,
+      "Name": "SetPreciseAimMode",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing. Use SetIsPreciseShootingPossible instead.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 115,
+      "Name": "SetSpecialMovement",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing. Its official name means special movement switch.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 116,
+      "Name": "SetIsWeaponChanging",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 117,
+      "Name": "SetIsItemInUse",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing. Use SetIsItemAnimationPlaying instead.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 118,
+      "Name": "SetIsMagicInUse",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.\n\nVanilla scripts still call it in the magic and bind-damage states (a leftover from older games); removing those calls changes nothing.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "Ignored.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 119,
+      "Name": "SetHoverState",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 120,
+      "Name": "RemoveBinoculars",
+      "Description": "Takes the spyglass down (official name: remove glasses).\n\nVanilla scripts call it in the spyglass start and loop states when the character leaves them for another action, so the spyglass view ends.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 121,
+      "Name": "ChangeToSpecialStay",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 122,
+      "Name": "SetIsHeadTurnPossible",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 123,
+      "Name": "OpenMenuWhenUsingItem",
+      "Description": "Opens the menu an item brings up when it is used, instead of playing a use animation (official name: open the menu when using an item).\n\nVanilla ExecItem calls it when env(IsItemUseMenuOpening) is TRUE, after ResetRequest, and then stops handling the item request.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 124,
+      "Name": "OpenMenuWhenUsingMagic",
+      "Description": "Opens the menu a spell brings up when it is cast, instead of playing a cast animation (official name: open the menu when using magic).\n\nVanilla ExecMagic calls it when env(IsMagicUseMenuOpening) is TRUE for the casting hand, after ResetRequest.",
+      "Params": [
+        {
+          "Name": "actionArm",
+          "Format": "ACTION_ARM_MAGIC_* constant (R, R2, L, L2); default 19",
+          "Description": "The action request (button) the spell was cast with.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 125,
+      "Name": "BlowDamageTurn",
+      "Description": "Turns the character for a blow-away (knockback) damage reaction (official name: blow-away damage turn).\n\nNo vanilla Elden Ring script calls it, so the exact turn is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 126,
+      "Name": "SetDeathStay",
+      "Description": "Sets whether the character is in the death-idle (lying dead) state (official name: death standby setting).\n\nVanilla scripts pass TRUE when a death-idle state activates (also on ladders and on horseback) and FALSE when it deactivates.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE; default FALSE",
+          "Description": "TRUE on entering death idle, FALSE on leaving it.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 127,
+      "Name": "CloseMenuWhenUsingItem",
+      "Description": "Closes the menu an item opened when it was used (official name: close the menu when using an item). The counterpart of OpenMenuWhenUsingItem.\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 128,
+      "Name": "CloseMenuWhenUsingMagic",
+      "Description": "Closes the menu a spell opened when it was cast (official name: close the menu when using magic). The counterpart of OpenMenuWhenUsingMagic.\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 129,
+      "Name": "DisallowAdditiveTurning",
+      "Description": "Turns the extra (additive) turning off or back on (official name: additional turn not allowed).\n\nVanilla scripts pass TRUE on every update of states where the character must not keep turning toward the input or target (rolls, backsteps, guard start and end, idle) and FALSE when such a state deactivates.",
+      "Params": [
+        {
+          "Name": "disallow",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE to block additive turning, FALSE to allow it again.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 130,
+      "Name": "ChangeFlightStatus",
+      "Description": "Switches the character's flight state (official name: flight state switch).\n\nNo vanilla Elden Ring script calls it, so the accepted values are not known.",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "integer",
+          "Description": "The flight state.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 131,
+      "Name": "ShowFixedYAxisDirectionDisplay",
+      "Description": "Fixes the character's displayed facing so it only rotates around the vertical (Y) axis (official name: fix display direction around the Y axis).\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer (probably TRUE/FALSE)",
+          "Description": "Whether the fix is on.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 132,
+      "Name": "WhiffPossibility",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing. Its official name means whiff (missed swing) possible.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 133,
+      "Name": "SetLadderActionState",
+      "Description": "Tells the game which ladder action the character is doing (official name: ladder action state setting).\n\nVanilla scripts call it through the LadderSetActionState helper from each ladder state (start, climb up/down, idle, slide, attack, damage, end).",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "LADDER_ACTION_* constant: -1 invalid, 0 start bottom, 1 start top, 2-5 up/down right/left, 6-7 end top/bottom, 8-9 idle, 10-13 attacks, 14-20 slide (coast), 21-22 damage",
+          "Description": "The current ladder action.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 134,
+      "Name": "NotifyLadderActionReadyState",
+      "Description": "Tells the game the character is ready to start climbing (official name: ladder action ready state notification).\n\nVanilla scripts call it on every update of the states that put the weapons away at the top or bottom of a ladder.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 135,
+      "Name": "ForceCancelThrowAnim",
+      "Description": "Forcibly stops the throw (grab, backstab, riposte) animation (official name: throw animation forced stop). RequestThrowAnimInterrupt is the softer request vanilla uses.\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 136,
+      "Name": "SetThrowState",
+      "Description": "Sets the character's throw state (official name: throw state setting).\n\nVanilla scripts set THROW_TYPE_DEATH when a throw kills the character, THROW_TYPE_INVALID in the throw death idles, and THROW_STATE_NONE (0) when the throw state deactivates.",
+      "Params": [
+        {
+          "Name": "throwType",
+          "Format": "THROW_TYPE_* constant: 0 invalid / none, 6 death",
+          "Description": "The throw state.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 137,
+      "Name": "StartSlidingDownLadder",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 138,
+      "Name": "SetIsEventActionPossible",
+      "Description": "Sets whether event actions (interactions) are possible during the current event animation (official name: set whether an event action is possible).\n\nVanilla event states (EventXXXX, mostly in c0000_talk) pass TRUE on every update and FALSE once EventCommonFunction moves the character on or the state deactivates. Always pair a TRUE with a FALSE on the way out.",
+      "Params": [
+        {
+          "Name": "possible",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE while the event animation allows event actions.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 139,
+      "Name": "RequestThrowAnimInterrupt",
+      "Description": "Asks the game to stop the throw (grab, backstab, riposte) animation (official name: throw animation stop request).\n\nVanilla scripts call it when idle activates, when the throw state deactivates, and in the throw attack, defense and escape updates.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 140,
+      "Name": "SetHandStateOfLadder",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 141,
+      "Name": "SetDamageAnimType",
+      "Description": "Sets the size of the damage reaction being played (official name: damage animation type setting), so the game knows how hard the character was hit.\n\nVanilla scripts call it in the damage, guard and repel handlers just before firing the matching damage event (DAMAGE_FLAG_SMALL before W_Repelled_Small, and so on).",
+      "Params": [
+        {
+          "Name": "damageFlag",
+          "Format": "DAMAGE_FLAG_* constant: 0 minimum, 1 small, 2 middle, 3 large, 4 small blow, 5 large blow, 6 fling, 7 upper, 8 push, 10 weak, 11-13 guard small/large/exlarge, 14 guard break",
+          "Description": "The damage reaction size.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 142,
+      "Name": "DownwardSlideTurn",
+      "Description": "Turns the character while sliding down (official name: slide-down turn).\n\nNo vanilla Elden Ring script calls it, so the argument's meaning is not known.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "Not known.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 143,
+      "Name": "InterruptAttack",
+      "Description": "Tells the game the attack was interrupted (official name: the attack was interrupted).\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 144,
+      "Name": "SkyDeathWarp",
+      "Description": "Warps a character that died in mid-air (official name: mid-air death warp).\n\nNo vanilla Elden Ring script calls it, so the argument's meaning is not known.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "Not known.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 145,
+      "Name": "ClearSlopeInfo",
+      "Description": "Clears the slope information the character keeps about the ground under it (official name: clear slope info).\n\nVanilla scripts call it when getting on a ladder (ladder start, top and bottom), where the ground slope no longer applies.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 146,
+      "Name": "ReceiveStateInput",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 147,
+      "Name": "SetCanChangeEquipmentOn",
+      "Description": "Allows equipment to be changed from the menu during the current state (official name: equipment change from the menu possible).\n\nVanilla scripts call it on every update of states where changing gear is fine: grace (bonfire) states, ladder idle and slide, and event animations through EventCommonFunction. SetCanChangeEquipmentOff blocks it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 148,
+      "Name": "SetHavokVariable",
+      "Description": "Sets a behavior variable on the character's Havok behavior graph (official name: variable setting).\n\nVanilla scripts call it only through the SetVariable(name, value) helper. The variable must exist in the character's behavior file; numbers, TRUE/FALSE and hkVector4 values are passed.",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name",
+          "Description": "The variable to set, as named in the behavior file (e.g. \"MoveSpeedIndex\").",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "number, boolean or hkVector4, matching the variable's type",
+          "Description": "The new value.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 149,
+      "Name": "AimAtSelfPosition",
+      "Description": "Its effect is not known. The official name reads as aim at one's own base.\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 150,
+      "Name": "SetIsItemAnimationPlaying",
+      "Description": "Marks that an item-use animation is playing (official name: set whether in an item animation).\n\nVanilla scripts call it in the item states and helpers right after firing the item-use event, together with SetNpcAIAttackRequestIDAfterBlend.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 151,
+      "Name": "DoAIReplanningAtCancelTiming",
+      "Description": "Asks an NPC's AI to replan its next action now that the animation has reached its cancel timing (official name: replanning request to the AI at the cancel timing).\n\nVanilla scripts call it through the Replanning helper. It only matters for AI-driven characters.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 152,
+      "Name": "DenyEventAnimPlaybackRequest",
+      "Description": "Refuses requests to play event animations while the current state runs (official name: event animation playback request refusal).\n\nVanilla scripts call it on activation and every update of damage, death and event states, so a scripted event animation cannot cut into them. Call it each update while requests should be refused.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 153,
+      "Name": "InvokeBackstab",
+      "Description": "Starts the backstab (official name: backstab activation).\n\nVanilla scripts call it once, when the backstab throw state activates.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 154,
+      "Name": "WeaponParameterReference",
+      "Description": "Sets which hand's weapon the attack uses for its parameters, such as damage and attack behavior (official name: weapon parameter reference).\n\nVanilla scripts call it through the SetAttackHand helper when an attack starts.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_* constant: 0 left, 1 right, 2 left two-handed, 3 right two-handed",
+          "Description": "The attacking hand.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 155,
+      "Name": "AINotifyAttackType",
+      "Description": "Tells nearby AI what kind of action this character is starting (official name: AI notification attack type), so enemies' AI interrupts can react to it.\n\nVanilla scripts call it through the SetInterruptType helper when an attack or item use starts.",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "INTERRUPT_* constant: 0 INTERRUPT_FINDATTACK, 1 INTERRUPT_USEITEM",
+          "Description": "Attack or item use.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 156,
+      "Name": "SetAutoCaptureTarget",
+      "Description": "Sets the automatic capture (auto-target) target (official name: automatic capture target setting).\n\nNo vanilla Elden Ring script calls it, so which target it picks is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 157,
+      "Name": "ClearAutoCaptureTarget",
+      "Description": "Clears the automatic capture (auto-target) target (official name: automatic capture target clear).\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 158,
+      "Name": "RequestAIReplanning",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing. Use DoAIReplanningAtCancelTiming instead.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 159,
+      "Name": "TurnTowardAttacker",
+      "Description": "Turns the character to face whoever hit it (official name: face the attacker's direction).\n\nVanilla scripts call it when damage and death reactions activate. Most pass 0; c9997 passes 180 for hits that must play facing away.",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "degrees; vanilla uses 0 or 180",
+          "Description": "Angle added to the facing: 0 faces the attacker, 180 turns the back to it.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 160,
+      "Name": "SetGuardWeaponParameterReference",
+      "Description": "Sets which hand's weapon or shield is used for guarding (official name: guard weapon parameter reference), for guard stats such as damage cut and guard boost.\n\nVanilla scripts call it through the SetGuardHand helper.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_* constant: 0 left, 1 right, 2 left two-handed, 3 right two-handed",
+          "Description": "The guarding hand.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 161,
+      "Name": "PlayAdditionalWeaponAnim",
+      "Description": "Plays an additional animation on the weapon (official name: additional weapon animation playback).\n\nVanilla scripts call it with 400000 when a paired (dual-wield) attack starts.",
+      "Params": [
+        {
+          "Name": "animId",
+          "Format": "animation ID",
+          "Description": "The weapon animation to play. Vanilla only passes 400000.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 162,
+      "Name": "NotifyAIMagicCast",
+      "Description": "Tells nearby AI that a spell is being cast (official name: AI notification on magic activation), so enemies can react.\n\nVanilla ExecMagic, ExecJumpMagic and ExecFallMagic call it when a cast starts.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 163,
+      "Name": "SetCanChangeEquipmentOff",
+      "Description": "Blocks equipment changes from the menu during the current state (official name: equipment change from the menu not possible). SetCanChangeEquipmentOn allows them.\n\nVanilla scripts call it in attack, ash of war, item, gesture, backstep and ladder-end helpers.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 200,
+      "Name": "StateIdentifier",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1000,
+      "Name": "ChangeHP",
+      "Description": "Adds to the character's HP (official name: HP addition). A negative value takes HP away.\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "integer HP; default 0",
+          "Description": "HP to add; negative to remove.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 1001,
+      "Name": "ChangeStamina",
+      "Description": "Adds to the character's stamina (official name: stamina addition). Vanilla passes negative values to spend stamina.\n\nVanilla scripts call it through the AddStamina helper, which first calls SetStaminaRecoveryDisabled, and directly for ladder damage, ladder climbing and Torrent's dash and jump.",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "integer stamina; STAMINA_REDUCE_* constants (e.g. -12 rolling, -10 jump, -20 Torrent dash)",
+          "Description": "Stamina to add; negative to spend.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1100,
+      "Name": "SyncAtInit_Active",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1101,
+      "Name": "SyncAtInit_Passive",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2001,
+      "Name": "SetMovementScaleMult",
+      "Description": "Scales how far the current animation moves the character (official name: movement amount multiplier setting). 1 is normal, 0 stops the animation from moving the character.\n\nVanilla scripts set it on every update: 0 in the damage states, about 0.96 while walking, and a random 1.6 to 2.0 when dropping off a ladder. Call it each update while the scale should apply.",
+      "Params": [
+        {
+          "Name": "multiplier",
+          "Format": "float multiplier; 1 = normal",
+          "Description": "The movement scale.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2002,
+      "Name": "AddSpEffect",
+      "Description": "Applies a special effect to the character (official name: special effect application).\n\nVanilla scripts often call it in onUpdate functions for effects that only last while a state runs: an effect with a short lifetime ends unless it is applied again each update. Effects with a lasting duration only need one call.",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "The special effect to apply.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2003,
+      "Name": "SetFastStealthThrowEnabled",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2004,
+      "Name": "SetTurnSpeed",
+      "Description": "Sets how fast the character can turn (official name: turn speed setting). 0 stops turning.\n\nVanilla scripts call it through the SetTurnSpeed and SetNpcTurnSpeed helpers (the latter only for computer-controlled player characters) and for charged ash of war shots. In annotated c0000 the name clashes with the script's own SetTurnSpeed function, so the annotation calls the ID SetTurnSpeed_Act there.",
+      "Params": [
+        {
+          "Name": "speed",
+          "Format": "float, degrees per second",
+          "Description": "The turn speed. Vanilla uses values such as 0 and 360.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2005,
+      "Name": "SetCeremonyState",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2006,
+      "Name": "SetDamageMotionBlendRatio",
+      "Description": "Sets how strongly damage motion is blended over the current animation (official name: damage motion blend ratio setting).\n\nVanilla ExecAttack sets it to 0 when an attack starts.",
+      "Params": [
+        {
+          "Name": "ratio",
+          "Format": "float, 0 to 1",
+          "Description": "The blend ratio. Vanilla only passes 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2007,
+      "Name": "SetForceTurnTarget",
+      "Description": "Sets the target of a forced turn (official name: forced turn target setting), used by ForceTurn.\n\nNo vanilla Elden Ring script calls it, so the value's meaning (probably an angle) is not known.",
+      "Params": [
+        {
+          "Name": "target",
+          "Format": "float",
+          "Description": "The forced turn target.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2008,
+      "Name": "ForceTurn",
+      "Description": "Forces the character to turn (official name: forced turn), toward the target set with SetForceTurnTarget.\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2009,
+      "Name": "SpecialTurn",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2010,
+      "Name": "SetInSpecialGuard",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2011,
+      "Name": "SetWeaponCancelType",
+      "Description": "Sets the cancel type of the equipped ash of war (official name: sword-art cancel type setting), which decides how the ash of war can cancel attacks.\n\nVanilla scripts call it through the SetArtCancelType helper: the value from env(GetWeaponCancelType) for the ash of war's hand, or 0 when the ash of war can't be used.",
+      "Params": [
+        {
+          "Name": "cancelType",
+          "Format": "integer; the value of env(GetWeaponCancelType, hand); 0 for none",
+          "Description": "The cancel type.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2012,
+      "Name": "SetIsPreciseShootingPossible",
+      "Description": "Allows precise aiming with a bow, crossbow or ballista (official name: precise shooting possible).\n\nVanilla scripts call it on every update of the bow and crossbow states, and in idle or move only when a ranged weapon is in the active hand. Call it each update while aiming should be allowed.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2013,
+      "Name": "ChooseBowAndArrowSlot",
+      "Description": "Chooses which ammunition slot the next shot uses (official name: bow and arrow slot selection).\n\nVanilla scripts pick slot 0 for R1 shots and slot 1 for R2 shots, keeping the choice in g_ArrowSlot.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1",
+          "Description": "The arrow or bolt slot: 0 the first, 1 the second.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2014,
+      "Name": "Set4DirectionMovementThreshold",
+      "Description": "Sets the angles where directional walking switches between its forward, sideways and backward animations (official name: 4-direction movement threshold setting).\n\nVanilla scripts call it on every update of the move and crossbow reload states, with fixed numbers or the MagicRight/LeftWalkAngle variables. The community annotation lists the order as front right, front left, back left, back right; vanilla passes the FrontLeft variable first, so the first two may be the other way round.",
+      "Params": [
+        {
+          "Name": "frontLeft",
+          "Format": "degrees",
+          "Description": "First front threshold (front left in vanilla's variable names).",
+          "Optional": false
+        },
+        {
+          "Name": "frontRight",
+          "Format": "degrees",
+          "Description": "Second front threshold (front right in vanilla's variable names).",
+          "Optional": false
+        },
+        {
+          "Name": "backLeft",
+          "Format": "degrees",
+          "Description": "Back left threshold.",
+          "Optional": false
+        },
+        {
+          "Name": "backRight",
+          "Format": "degrees",
+          "Description": "Back right threshold.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2015,
+      "Name": "LockonSystemUnableToTurnAngle",
+      "Description": "While locked on, sets the angles within which the system does not turn the character toward the target (official name: system turn-impossible angle when locked on).\n\nVanilla scripts set it on every update, mostly to 45, 45; 15, 15 for computer-controlled player characters in idle, and 0, 0 or 180, 180 when a dash stops. Call it each update while the angles should apply.",
+      "Params": [
+        {
+          "Name": "angle1",
+          "Format": "degrees, 0 to 180",
+          "Description": "First angle (probably one side of the facing).",
+          "Optional": false
+        },
+        {
+          "Name": "angle2",
+          "Format": "degrees, 0 to 180",
+          "Description": "Second angle (probably the other side). Vanilla always passes the same value as angle1.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2016,
+      "Name": "ReserveArtsPointsUse",
+      "Description": "Reserves the FP cost of an ash of war so it is spent when the skill goes off (official name: arts point use reservation).\n\nVanilla scripts call it through SetSwordArtsPointInfo and RequestArtPointConsumption when an ash of war starts.",
+      "Params": [
+        {
+          "Name": "button",
+          "Format": "ACTION_ARM_* constant (e.g. ACTION_ARM_L2, ACTION_ARM_R1, ACTION_ARM_R2)",
+          "Description": "The button the skill was used with.",
+          "Optional": false
+        },
+        {
+          "Name": "hand",
+          "Format": "HAND_* constant: 0 left, 1 right, 2 left two-handed, 3 right two-handed",
+          "Description": "The hand whose ash of war is used (vanilla passes c_SwordArtsHand).",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2017,
+      "Name": "SetArtsPointFEDisplayState",
+      "Description": "Sets how the ash of war is shown on the HUD (official name: arts point FE display state setting; FE is the front-end HUD).\n\nVanilla GreyOutSwordArtFE passes 1 to grey the skill out when it can't be used (or is a parry) and 0 otherwise.",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "0 normal, 1 greyed out",
+          "Description": "The HUD state of the skill.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2018,
+      "Name": "LockonFixedAngleCancel",
+      "Description": "Releases the fixed facing a locked-on character keeps toward its target (official name: lock-on angle fix release), so it can face its movement direction.\n\nVanilla scripts call it in jump, item-dash and attack helpers, often only while particular special effects are active.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2019,
+      "Name": "TurnToLockonTargetImmediately",
+      "Description": "Snaps the character's facing toward its lock-on target at once (official name: turn to the lock-on target immediately).\n\nVanilla ExecAttack, ExecEvasion and ExecJump call it when locked on, and FaceDirection otherwise, with an angle built from the stick direction (GetRollAngle) plus 0, ±90 or 180 to suit the directional animation.",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "float, degrees",
+          "Description": "Angle offset of the facing from the target direction.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2020,
+      "Name": "SetSpecialInterpolation",
+      "Description": "Sets special interpolation (blending) for the next animation (official name: special interpolation setting).\n\nVanilla attack states pass 0, TRUE just before chaining into the next attack (when the animation's event flag or end is reached), and 0, FALSE in the heavy-attack start update.",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "integer; vanilla passes 0",
+          "Description": "The interpolation type.",
+          "Optional": false
+        },
+        {
+          "Name": "enabled",
+          "Format": "TRUE/FALSE",
+          "Description": "Whether the special interpolation is on.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2021,
+      "Name": "LadderSlideDownCancel",
+      "Description": "Stops sliding down a ladder (official name: ladder slide-down release).\n\nVanilla LadderCoastCommonFunction calls it when the slide button is released, stamina runs out, another ladder command comes in or the bottom is near, then fires the slide-stop event.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2022,
+      "Name": "DisableMagicIDSwitching",
+      "Description": "Prevents the selected spell from being switched (official name: magic ID switching disabled).\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2023,
+      "Name": "DisableToolIDSwitching",
+      "Description": "Prevents the selected item (tool) from being switched (official name: tool ID switching disabled).\n\nNo vanilla Elden Ring script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2024,
+      "Name": "UseItemDecision",
+      "Description": "Commits the item about to be used (official name: item to use decided), fixing the selection before the use animation.\n\nVanilla ExecItem, ExecLadderItem and ExecRideItem call it once an item use is accepted, before reading the item's animation type.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2025,
+      "Name": "SetNpcAIAttackRequestIDAfterBlend",
+      "Description": "Stores the NPC AI's attack request ID at the moment a transition is confirmed (official name: save NpcAI attack request unique ID at transition confirmation). env(GetNpcAIAttackRequestIDAfterBlend) reads it back.\n\nVanilla scripts call it with env(GetNpcAIAttackRequestID) in every Exec function that starts an action (attack, evasion, item, magic, jump, weapon change).",
+      "Params": [
+        {
+          "Name": "requestId",
+          "Format": "integer; the value of env(GetNpcAIAttackRequestID)",
+          "Description": "The AI attack request being acted on.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2026,
+      "Name": "DecideMagicUse",
+      "Description": "Commits the spell about to be cast (official name: magic to use decided).\n\nVanilla ExecMagic, ExecJumpMagic and ExecFallMagic call it once a cast is accepted.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2027,
+      "Name": "FallPreventionAssist",
+      "Description": "Turns on the assist that keeps the character from moving off a ledge (official name: fall prevention assist).\n\nVanilla scripts call it on every update of attacks, items and spells, and while walking very slowly. Call it each update while the assist should apply.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2029,
+      "Name": "FaceDirection",
+      "Description": "Turns the character to face a given direction at once (official name: face the specified direction).\n\nVanilla ExecAttack, ExecEvasion and ExecJump call it when not locked on (TurnToLockonTargetImmediately otherwise), with an angle built from the stick direction (GetRollAngle) plus 0, ±90 or 180 to suit the directional animation.",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "float, degrees relative to the current facing",
+          "Description": "The direction to face.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2030,
+      "Name": "RequestBuddyRemoval",
+      "Description": "Asks the game to remove this summoned spirit (buddy) (official name: buddy removal request).\n\nVanilla scripts call it in c9997's buddy generate and disappear states and when c0000's Event60505 ends.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2031,
+      "Name": "PlayEventSync",
+      "Description": "Fires a behavior event and syncs it to other players online (official name: event issue with sync).\n\nVanilla scripts call it through the ExecEventSync and ExecEventSyncNoReset helpers; ExecEventSync calls ResetRequest first.",
+      "Params": [
+        {
+          "Name": "event",
+          "Format": "string: behavior event name",
+          "Description": "The event to fire, as named in the behavior file (e.g. \"W_Idle\").",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2040,
+      "Name": "AllowBuddyWarp",
+      "Description": "Lets summoned spirits (buddies) warp to the character during the current state (official name: set whether buddy warp is possible).\n\nVanilla scripts call it on every update of idle, move, turn and quick-turn, so spirits only catch up by warping while the player is not doing anything busy.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2050,
+      "Name": "NotifyAIOfBehaviourState",
+      "Description": "Tells the AI about the character's current behavior state (official name: Behavior state notification to the AI), as an index and a value. Enemy AI and the character's own AI can read it.\n\nVanilla scripts send the stance (index 0) from idle, move and turn, and the state type (index 1) while charging a spell or jumping without attacking.",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "IDX_AINOTE_* constant: 0 IDX_AINOTE_STYLE, 1 IDX_AINOTE_STATETYPE",
+          "Description": "Which note is set.",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "for STYLE: IDX_AINOTE_STYLE_DEFAULT 0, GUARD 1, PARRY 2; for STATETYPE: IDX_AINOTE_STATETYPE_CHARGEMAGIC 1, JUMP_NONATTACK 2",
+          "Description": "The note's value.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3000,
+      "Name": "Mounting",
+      "Description": "Mounts Torrent (official name: riding).\n\nVanilla ExecRide calls it once the mount animation's event flag is reached, and the item dash and pray states call it too.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3003,
+      "Name": "FireMountEvent",
+      "Description": "Fires a behavior event on the mount, Torrent (official name: issue event to the horse).\n\nVanilla scripts call it through FireRideEvent and FireRideEventNoReset when only the horse (lower body) should change animation.",
+      "Params": [
+        {
+          "Name": "event",
+          "Format": "string: behavior event name in the mount's behavior",
+          "Description": "The event to fire on the horse.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3004,
+      "Name": "SetMountVariable",
+      "Description": "Sets a behavior variable on the mount, Torrent (official name: set the horse's variable). The rider's own variables are set with SetHavokVariable (the SetVariable helper).\n\nVanilla scripts use it for Torrent's blends and indexes, e.g. \"Ride_Feed_AddBlend\", while riding.",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name in the mount's behavior",
+          "Description": "The variable to set.",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "number or TRUE/FALSE, matching the variable's type",
+          "Description": "The new value.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3005,
+      "Name": "Dismount",
+      "Description": "Gets off Torrent (official name: riding release).\n\nVanilla scripts call it when dismounting, when the ride states deactivate and when the rider is knocked off.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3006,
+      "Name": "AllowMounting",
+      "Description": "Allows mounting during the current state (official name: set whether riding is possible).\n\nVanilla scripts call it each update from the idle and move helpers (only in the default stance) and when getting off a ridden enemy. Call it each update while mounting should be possible.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3007,
+      "Name": "SetMountDamageAnimType",
+      "Description": "Sets the size of the damage reaction for the mount, Torrent (official name: set damage animation type on the horse). The mounted counterpart of SetDamageAnimType.\n\nVanilla ExecRideDamage and ExecRideWeakDamage call it before firing the ride damage event.",
+      "Params": [
+        {
+          "Name": "damageFlag",
+          "Format": "DAMAGE_FLAG_* constant: 0 minimum, 1 small, 2 middle, 3 large, 5 large blow, 10 weak",
+          "Description": "The damage reaction size.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 4000,
+      "Name": "RequestAIJumpInterupt",
+      "Description": "Asks the AI to stop its jump (official name: AI jump interruption request).\n\nVanilla damage and sleep-resist handlers call it when an AI-driven character is hit hard during a jump.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 4001,
+      "Name": "NotifyAIOfJumpState",
+      "Description": "Tells the AI that the character has moved into its jump (official name: AI jump state transition notification).\n\nVanilla ExecJump calls it when env(IsAIJumpRequested) is TRUE; the passive ride and transition helpers call it too.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 4002,
+      "Name": "AIJumpState",
+      "Description": "Marks the character as being in a jump for the AI (official name: AI jump state).\n\nVanilla scripts call it on activation and every update of the jump and jump-attack states.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9000,
+      "Name": "DebugLogOutput",
+      "Description": "Writes a message to the game's debug log (official name: debug log output).\n\nVanilla scripts log ash of war and spell requests with it. The retail game does not show the log, so it has no visible effect.",
+      "Params": [
+        {
+          "Name": "message",
+          "Format": "string",
+          "Description": "The text to log; build it with .. to include values.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 9001,
+      "Name": "ClearSpEffect",
+      "Description": "Removes a special effect from the character (official name: [test] special effect deletion). The opposite of AddSpEffect.\n\nNo vanilla Elden Ring script calls it; FromSoftware marked it as a test command.",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "The special effect to remove.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9002,
+      "Name": "Test_SpEffectTypeSpecifyDelete",
+      "Description": "Removes the character's special effects of one type (official name: [test] special effect deletion by type).\n\nNo vanilla Elden Ring script calls it; FromSoftware marked it as a test command.",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo (effect type) value",
+          "Description": "The effect type to remove.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 9003,
+      "Name": "MarkerStart",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9004,
+      "Name": "MarkerEnd",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9100,
+      "Name": "Wait",
+      "Description": "Marks the character as standing by (official name: standby).\n\nVanilla scripts call it on every update of idle, the stop states and the guard states. Call it each update while the character should count as idle.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 9101,
+      "Name": "ResetInputQueue",
+      "Description": "Clears the buffered input requests (official name: input acceptance reset), so a button pressed earlier does not trigger another action.\n\nVanilla scripts call it through the ResetRequest helper, which the ExecEvent helpers call before firing an event, and directly when a shot or jump attack starts.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9102,
+      "Name": "SetIsEventAnim",
+      "Description": "Marks the character as playing an event animation (official name: set whether in an event animation).\n\nVanilla EventCommonFunction calls it on every update until the animation's event flag is reached, and the grace (bonfire) states call it each update.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9103,
+      "Name": "SetAIAttackState",
+      "Description": "Tells the AI which of its attack requests the current state carries out (official name: AI attack state).\n\nVanilla scripts call it through SetAIActionState with env(GetNpcAIAttackRequestIDAfterBlend), the ID stored by SetNpcAIAttackRequestIDAfterBlend, on every update of action states.",
+      "Params": [
+        {
+          "Name": "requestId",
+          "Format": "integer; the value of env(GetNpcAIAttackRequestIDAfterBlend); default 0",
+          "Description": "The AI attack request being carried out.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9104,
+      "Name": "SetIsTurnAnimInProgress",
+      "Description": "Marks the character as playing a turn animation (official name: set whether in a turn animation).\n\nVanilla scripts call it on activation and every update of the turn states (quick 180 turns, turn events, Torrent's turns).",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9105,
+      "Name": "SetTurnAnimCorrectionRate",
+      "Description": "Makes the game work out how much to correct a turn animation's rotation (official name: calculate the turn animation correction rate), so the character ends facing the wanted direction.\n\nVanilla ExecTurn, ExecRideTurn and the turn events call it when the turn starts, with the angle the animation turns through.",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "degrees; vanilla uses 90 or 180; default 90",
+          "Description": "The rotation the turn animation was made for.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9999,
+      "Name": "Unknown9999",
+      "Description": "Elden Ring ignores this ID: the game's act handler has no case for it, so the call does nothing.\n\nVanilla scripts still call it with 1, 2 or 3 in the hand-change and fall helpers.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "1, 2 or 3",
+          "Description": "Ignored.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "env",
+      "Description": "Asks the game engine a question about the character: its state, equipment, special effects, input, surroundings. Each query has a number; annotated scripts name them (env(HasSpEffect, 100)).\n\nThe answer is always an integer. Yes/no queries give TRUE (1) or FALSE (0), so compare with TRUE/FALSE, not true/false. Decimal values arrive scaled up and are divided back in the script (e.g. env(GetRollAngle) * 0.01). An ID the game doesn't handle answers 0.\n\nThe official Japanese name of the query can be passed as a string instead of the number.",
+      "Params": [
+        {
+          "Name": "id",
+          "Format": "env ID (integer) or its official name string",
+          "Description": "The query to run.",
+          "Optional": false
+        },
+        {
+          "Name": "...",
+          "Format": "depends on the query",
+          "Description": "The query's arguments, such as a hand, a SpEffectParam row ID or a button.",
+          "Optional": true
+        }
+      ],
+      "Returns": "integer (TRUE/FALSE for yes/no queries)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "act",
+      "Description": "Tells the game engine to do something for the character: apply a special effect, set turn speed, allow or block actions, notify the AI. Each command has a number; annotated scripts name them (act(AddSpEffect, 100)).\n\nMany commands are flags that only hold for the current frame, which is why vanilla scripts repeat them in onUpdate functions. An ID the game doesn't handle does nothing.\n\nThe official Japanese name of the command can be passed as a string instead of the number.",
+      "Params": [
+        {
+          "Name": "id",
+          "Format": "act ID (integer) or its official name string",
+          "Description": "The command to run.",
+          "Optional": false
+        },
+        {
+          "Name": "...",
+          "Format": "depends on the command",
+          "Description": "The command's arguments.",
+          "Optional": true
+        }
+      ],
+      "Returns": "nothing",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetVariable",
+      "Description": "Reads a variable of the character's Havok behavior graph.\n\nVanilla scripts read it through the GetVariable helper. Boolean variables come back as Lua true/false, so compare them with true (GetVariable(\"IsLockon\") == true), not TRUE.",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name",
+          "Description": "The variable to read, as named in the behavior file (e.g. \"MoveSpeedLevel\").",
+          "Optional": false
+        }
+      ],
+      "Returns": "the variable's value: number, boolean or vector",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbSetVariable",
+      "Description": "Sets a variable of the character's Havok behavior graph directly.\n\nVanilla scripts mostly use the SetVariable helper (act SetHavokVariable) instead; in Elden Ring hkbSetVariable appears only in modifier.lua, for its ragdoll switches. The variable must exist in the character's behavior file.",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name",
+          "Description": "The variable to set.",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "number, boolean or hkVector4, matching the variable's type",
+          "Description": "The new value.",
+          "Optional": false
+        }
+      ],
+      "Returns": "nothing",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbFireEvent",
+      "Description": "Fires a behavior event on the character's Havok behavior graph, which usually starts the state or animation listening for it.\n\nVanilla scripts fire most events through the ExecEvent helpers, which call ResetRequest first to clear buffered input. The event must exist in the behavior file; an unknown name does nothing.",
+      "Params": [
+        {
+          "Name": "event",
+          "Format": "string: behavior event name",
+          "Description": "The event to fire (e.g. \"W_Idle\").",
+          "Optional": false
+        }
+      ],
+      "Returns": "nothing",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbIsNodeActive",
+      "Description": "Checks whether a node (state, generator) of the character's behavior graph is currently active.\n\nIt answers a Lua boolean, so use it directly in an if, not compared with TRUE. Vanilla scripts call it through the IsNodeActive helper, which accepts several names and answers TRUE if any is active.",
+      "Params": [
+        {
+          "Name": "node",
+          "Format": "string: behavior node name",
+          "Description": "The node to check, as named in the behavior file.",
+          "Optional": false
+        }
+      ],
+      "Returns": "boolean (true/false)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbIsBoneValid",
+      "Description": "Checks whether the character's skeleton has a bone with this name.\n\nIt answers a Lua boolean. Use it before reading or writing a bone that not every skeleton has. No vanilla Elden Ring script calls it; Sekiro's scripts check \"RootPos\" with it.",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to look for.",
+          "Optional": false
+        }
+      ],
+      "Returns": "boolean (true/false)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetBoneLocalSpace",
+      "Description": "Reads a bone's transform relative to its parent bone, from the pose being built.\n\nVanilla scripts only call the bone functions from onGenerate callbacks (e.g. ModifiersLayer_onGenerate), while the pose is being generated. Pair it with hkbSetBoneLocalSpace to copy one bone onto another.",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to read (e.g. \"Neck\").",
+          "Optional": false
+        }
+      ],
+      "Returns": "hkQsTransform (translation, rotation, scale)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetBoneModelSpace",
+      "Description": "Reads a bone's transform relative to the character's model (root), from the pose being built.\n\nVanilla scripts call it from onGenerate callbacks, for example to copy foot bones onto IK targets: hkbGetBoneModelSpace(\"L_Foot\"):getTranslation() gives the position as an hkVector4.",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to read (e.g. \"L_Foot\").",
+          "Optional": false
+        }
+      ],
+      "Returns": "hkQsTransform (translation, rotation, scale)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetOldBoneModelSpace",
+      "Description": "Reads a bone's model-space transform from the previous pose, before the current generation changed it (probably the last frame's result).\n\nVanilla enemy scripts use it for aiming bones (e.g. \"Head_Target\") in onGenerate callbacks.",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "hkQsTransform (translation, rotation, scale)",
+      "Verified": false
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetWorldFromModel",
+      "Description": "Gets the character's transform in the world, for turning model-space bone transforms into world positions: hkbGetWorldFromModel() * hkbGetBoneModelSpace(\"R_Foot\").\n\nNo vanilla Elden Ring script calls it; DS3 scripts do.",
+      "Params": [],
+      "Returns": "hkQsTransform (translation, rotation, scale)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbSetBoneLocalSpace",
+      "Description": "Overwrites a bone's transform relative to its parent bone in the pose being built.\n\nVanilla scripts call it only from onGenerate callbacks, where the pose is being generated; outside them the change has nothing to apply to.",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to set.",
+          "Optional": false
+        },
+        {
+          "Name": "transform",
+          "Format": "hkQsTransform",
+          "Description": "The new local transform, e.g. from hkbGetBoneLocalSpace.",
+          "Optional": false
+        }
+      ],
+      "Returns": "nothing",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbSetBoneModelSpace",
+      "Description": "Overwrites a bone's transform relative to the character's model (root) in the pose being built.\n\nVanilla scripts call it from onGenerate callbacks to place IK targets (foot targets) and aiming bones (e.g. \"Eye_Laser\").",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to set.",
+          "Optional": false
+        },
+        {
+          "Name": "transform",
+          "Format": "hkQsTransform",
+          "Description": "The new model-space transform.",
+          "Optional": false
+        }
+      ],
+      "Returns": "nothing",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkVector4",
+      "Description": "Havok's 4-component vector type. Create one with hkVector4.new(x, y, z, w); with no arguments every component is 0.\n\nComponents are indexed from 0 (v[0] = x, v[1] = y, v[2] = z). Vectors support +, - and * by a number, and methods such as normalize3, setCross, dot3 and setRotatedDir. Use w = 0 for directions.",
+      "Params": [
+        {
+          "Name": "x",
+          "Format": "float",
+          "Description": "X component.",
+          "Optional": true
+        },
+        {
+          "Name": "y",
+          "Format": "float",
+          "Description": "Y component (up).",
+          "Optional": true
+        },
+        {
+          "Name": "z",
+          "Format": "float",
+          "Description": "Z component.",
+          "Optional": true
+        },
+        {
+          "Name": "w",
+          "Format": "float",
+          "Description": "W component; 0 for directions.",
+          "Optional": true
+        }
+      ],
+      "Returns": "hkVector4 (from .new)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkQuaternion",
+      "Description": "Havok's rotation quaternion type. Create one with hkQuaternion.new(x, y, z, w); with no arguments it is the identity (no rotation).\n\nComponents are indexed from 0, with w at index 3. Use it with hkQsTransform:setRotation; setSlerp blends between two rotations.",
+      "Params": [
+        {
+          "Name": "x",
+          "Format": "float",
+          "Description": "X of the rotation axis part.",
+          "Optional": true
+        },
+        {
+          "Name": "y",
+          "Format": "float",
+          "Description": "Y of the rotation axis part.",
+          "Optional": true
+        },
+        {
+          "Name": "z",
+          "Format": "float",
+          "Description": "Z of the rotation axis part.",
+          "Optional": true
+        },
+        {
+          "Name": "w",
+          "Format": "float",
+          "Description": "Real (angle) part.",
+          "Optional": true
+        }
+      ],
+      "Returns": "hkQuaternion (from .new)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkQsTransform",
+      "Description": "Havok's bone transform type: translation, rotation and scale. Create one with hkQsTransform.new() (identity).\n\nMethods: getTranslation / setTranslation (hkVector4), getRotation / setRotation (hkQuaternion), setInverse, setMul. Two transforms multiply with *. The bone getters return this type and the bone setters take it.",
+      "Params": [],
+      "Returns": "hkQsTransform (from .new)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetHandleEventName",
+      "Description": "Gives the name of the behavior event being handled, inside a script's HandleEvent callback; an empty string when there is none.\n\nNo vanilla Elden Ring script calls it; DS3 scripts check it in HandleEvent.",
+      "Params": [],
+      "Returns": "string: event name, or \"\"",
+      "Verified": false
+    }
+  ]
+}

@@ -133,6 +133,25 @@ public static class EsdScript
         return id < 0 ? $"c{bank}_n{-(long)id}" : $"c{bank}_{id}";
     }
 
+    /// <summary>
+    /// The command a script name stands for: c&lt;bank&gt;_&lt;id&gt; / c&lt;bank&gt;_n&lt;id&gt;, or a catalogue name that names only one
+    /// command. Null for anything else (a machine name, an unknown or ambiguous name).
+    /// </summary>
+    public static (int Bank, int Id)? CommandKey(EsdKindCatalog cat, string name)
+    {
+        if (RawCommandPattern.Match(name) is { Success: true } raw)
+        {
+            if (!int.TryParse(raw.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var bank)
+                || !long.TryParse(raw.Groups[3].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var rawId))
+                return null;
+            var signed = raw.Groups[2].Value == "n" ? -rawId : rawId;
+            return signed is >= int.MinValue and <= int.MaxValue ? (bank, (int)signed) : null;
+        }
+        if (cat != null && NamesOf(cat).Unique.TryGetValue(name, out var key))
+            return key;
+        return null;
+    }
+
     /// <summary>The commands the script can name (for autocomplete)</summary>
     public static IEnumerable<(string Name, EsdCallDef Def)> NamedCommands(EsdKindCatalog cat)
     {

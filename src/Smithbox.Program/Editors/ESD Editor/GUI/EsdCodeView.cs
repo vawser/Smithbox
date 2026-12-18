@@ -54,6 +54,7 @@ public class EsdCodeView
         CodeBox.Completions = Suggest;
         CodeBox.IsLink = IsLink;
         CodeBox.LinkClicked = FollowLink;
+        CodeBox.HoverDoc = w => EsdHoverDocs.For(w, CodeBox.State.Document, View.Project.Descriptor.ProjectType, EditCatalog);
     }
 
     private EsdSelection Selection => View.Selection;

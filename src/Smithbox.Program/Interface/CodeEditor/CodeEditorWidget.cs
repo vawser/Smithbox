@@ -293,15 +293,18 @@ public sealed partial class CodeEditorWidget
         }
     }
 
-    /// <summary>The messages of the markers under the mouse: on their underline, or anywhere on their line in the gutter</summary>
-    private void MarkerTooltip(Metrics m, float gutterWidth)
+    /// <summary>
+    /// The messages of the markers under the mouse (on their underline, or anywhere on their line in the gutter), or null.
+    /// Drawn by <see cref="DrawHoverTooltip"/>.
+    /// </summary>
+    private List<string> MarkerMessages(Metrics m, float gutterWidth)
     {
         if (MarkerList.Count == 0)
-            return;
+            return null;
         var mouse = ImGui.GetMousePos();
         var row = (int)MathF.Floor((mouse.Y - m.Origin.Y) / m.LineHeight);
         if (row < 0 || row >= RowCount)
-            return;
+            return null;
         var (line, sub) = LineOfRow(row);
         var inGutter = mouse.X - (m.Origin.X + ImGui.GetScrollX()) < gutterWidth;
         var x = mouse.X - (m.Origin.X + m.TextLeft);
@@ -323,16 +326,7 @@ public sealed partial class CodeEditorWidget
             if (hit)
                 (messages ??= new()).Add(mk.Message);
         }
-        if (messages == null)
-            return;
-
-        // Not SetTooltip: that formats its text like printf, and the message may hold a %
-        ImGui.BeginTooltip();
-        ImGui.PushTextWrapPos(ImGui.GetFontSize() * 35f);
-        foreach (var msg in messages)
-            ImGui.TextUnformatted(msg);
-        ImGui.PopTextWrapPos();
-        ImGui.EndTooltip();
+        return messages;
     }
 
     /// <summary>
@@ -624,9 +618,11 @@ public sealed partial class CodeEditorWidget
         DrawText(metrics, gutterWidth, pad);
         DrawCompletion(metrics);
 
-        // A marker's message, over its underline or its line number
+        // The hovered word's description, and any marker's message over its underline or its line number
         if (areaHovered && HoverLink == null && !contextOpen)
-            MarkerTooltip(metrics, gutterWidth);
+            DrawHoverTooltip(metrics, gutterWidth);
+        else
+            ClearHover();
 
         // A Ctrl+hovered link is underlined (on each row it covers)
         if (HoverLink is { } link)

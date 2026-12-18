@@ -41,6 +41,14 @@
     { "Key": "PREF_Code_Editor_Show_Whitespace", "Text": "Show Spaces and Tabs" },
     { "Key": "PREF_Code_Editor_Show_Whitespace_TT", "Text": "Show a faint dot for each space and an arrow for each tab in the script editors." },
     { "Key": "PREF_Code_Editor_AutoComplete", "Text": "Autocomplete" },
-    { "Key": "PREF_Code_Editor_AutoComplete_TT", "Text": "While typing a name in the script editors, show a list of names that match. Up and Down choose, Tab or Enter inserts, Escape closes. Ctrl+Space shows the list at any time." }
+    { "Key": "PREF_Code_Editor_AutoComplete_TT", "Text": "While typing a name in the script editors, show a list of names that match. Up and Down choose, Tab or Enter inserts, Escape closes. Ctrl+Space shows the list at any time." },
+    { "Key": "PREF_Code_Editor_HoverDocs", "Text": "Hover descriptions" },
+    { "Key": "PREF_Code_Editor_HoverDocs_TT", "Text": "When the mouse rests on a function, command or condition in the script editors, show what it does and the values it takes." },
+    { "Key": "CODE_Hover_Parameters", "Text": "Parameters" },
+    { "Key": "CODE_Hover_Optional", "Text": "optional" },
+    { "Key": "CODE_Hover_Returns", "Text": "Returns: {0}" },
+    { "Key": "CODE_Hover_Unverified", "Text": "Not confirmed in game: treat this description as a best reading." },
+    { "Key": "CODE_Hover_Failed", "Text": "Couldn't look up the description of {0}." },
+    { "Key": "SCRIPT_Docs_Load_Failed", "Text": "Couldn't read the script descriptions in {0}." }
   ]
 }

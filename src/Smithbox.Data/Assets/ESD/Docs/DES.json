@@ -1,0 +1,2066 @@
+{
+  "Game": "DES",
+  "Source": "",
+  "Entries": [
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 0,
+      "Name": "DebugEvent",
+      "Description": "Writes a label to the developers' debug output. It has no effect in the game.\n\nVanilla scripts use it to name states (in Japanese), which makes them easier to follow.",
+      "Params": [
+        {
+          "Name": "label",
+          "Format": "Text in double quotes",
+          "Description": "Any text."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 1,
+      "Name": "TalkToPlayer",
+      "Description": "Plays a line of dialogue: the voice and subtitle of a TalkParam row. Wait for it with HasTalkEnded (or CanIGoToNextTalkBlock to chain the next line) before moving on.",
+      "Params": [
+        {
+          "Name": "talkParamRow",
+          "Format": "",
+          "Description": "The TalkParam row to play."
+        },
+        {
+          "Name": "unk1",
+          "Format": "",
+          "Description": "Unknown. Use -1. A test script passes 2."
+        },
+        {
+          "Name": "eventFlagId",
+          "Format": "Event flag ID, or -1",
+          "Description": "An event flag tied to the line, -1 for none. Vanilla often passes the flag that records the line was heard (it also sets that flag itself with SetEventFlag). Its exact effect is not known."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 2,
+      "Name": "InvokeEvent",
+      "Description": "Triggers a numbered event for the map's event scripts. Vanilla calls it alongside dialogue, for example right after a line or once a choice is made, so the event side can react to the conversation.",
+      "Params": [
+        {
+          "Name": "eventId",
+          "Format": "Number",
+          "Description": "The event to trigger. Vanilla uses numbers such as 91, 113, 362 or 801."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 3,
+      "Name": "StopAttacking",
+      "Description": "Makes this character stop fighting. Vanilla uses it once, in a test script, when no enemies are near (see GetWhetherEnemiesAreNearby).",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 4,
+      "Name": "Attack",
+      "Description": "Makes this character turn on the player and fight. Vanilla uses it once, in a test script, when the character is attacked during a line. StopAttacking ends it.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 5,
+      "Name": "RemoveMyAggro",
+      "Description": "Clears this character's hostility, so it stops treating the player as an attacker.\n\nVanilla calls it when a conversation is reset, after ForceEndTalk and ClearTalkDisabledState.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 6,
+      "Name": "DisplayOneLineHelp",
+      "Description": "Shows the action prompt at the bottom of the screen, such as \"Talk\" (10010200) or \"Touch Archstone\" (10010180). The prompt stays until it is replaced or hidden.\n\nCall it with -1 to hide the prompt when the player walks away or the conversation starts.",
+      "Params": [
+        {
+          "Name": "actionTextId",
+          "Format": "",
+          "Description": "The action button text to show. -1 hides the prompt."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 8,
+      "Name": "ForceEndTalk",
+      "Description": "Ends the current conversation at once, including a line that is still playing.",
+      "Params": [
+        {
+          "Name": "unk",
+          "Format": "",
+          "Description": "Unknown. Vanilla mostly uses 0 or 3, and 1 in a few scripts."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 9,
+      "Name": "ClearTalkProgressData",
+      "Description": "Resets the conversation's progress data, so the next talk starts clean. Vanilla calls it when leaving a menu or ending a talk, usually with CloseShopMessage.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 10,
+      "Name": "ShowShopMessage",
+      "Description": "Opens the conversation menu: the list of options added with AddTalkListData. Read the player's choice with GetTalkListEntryResult, and close it with CloseShopMessage.\n\nClear and fill the list (ClearTalkListData, AddTalkListData) before opening it.",
+      "Params": [
+        {
+          "Name": "optionsType",
+          "Format": "",
+          "Description": "The menu layout. Vanilla always uses Old."
+        },
+        {
+          "Name": "unk1",
+          "Format": "",
+          "Description": "Unknown. Vanilla always uses 0."
+        },
+        {
+          "Name": "unk2",
+          "Format": "",
+          "Description": "Unknown. Vanilla always uses 0."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 11,
+      "Name": "SetEventFlag",
+      "Description": "Turns an event flag on or off. Talk scripts use flags to remember dialogue progress and to tell the map's event scripts what happened.",
+      "Params": [
+        {
+          "Name": "eventFlagId",
+          "Format": "",
+          "Description": "The flag to change."
+        },
+        {
+          "Name": "newFlagState",
+          "Format": "",
+          "Description": "On or Off."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 12,
+      "Name": "CloseShopMessage",
+      "Description": "Closes the conversation menu opened by ShowShopMessage.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 13,
+      "Name": "OpenCampMenu",
+      "Description": "Opens a \"camp\" menu. Vanilla calls it only in two test scripts, then waits on IsCampMenuOpen and closes it with CloseCampMenu. Its exact effect is not known.",
+      "Params": [
+        {
+          "Name": "unk",
+          "Format": "Number",
+          "Description": "Unknown. Vanilla always uses 26."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 14,
+      "Name": "CloseCampMenu",
+      "Description": "Closes the menu opened by OpenCampMenu. Vanilla calls it only in a test script, when the player walks away.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 17,
+      "Name": "OpenGenericDialog",
+      "Description": "Opens a message box, such as a YES/NO question (\"Accept the offer?\"). Read the button pressed with GetGenericDialogButtonResult.\n\nIn Demon's Souls the third and fourth arguments are text IDs (the button labels), not the result and style names the catalogue shows.",
+      "Params": [
+        {
+          "Name": "boxType",
+          "Format": "",
+          "Description": "Where the box appears and whether the screen is dimmed. Vanilla mostly uses CenterBottom2."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The message to show, such as 10020050 \"Accept the offer?\"."
+        },
+        {
+          "Name": "leftButtonText",
+          "Format": "Text ID",
+          "Description": "The left button's label. Vanilla always uses 10020000 (\"YES\")."
+        },
+        {
+          "Name": "rightButtonText",
+          "Format": "Text ID",
+          "Description": "The right button's label. Vanilla always uses 10020001 (\"NO\")."
+        },
+        {
+          "Name": "unk",
+          "Format": "",
+          "Description": "Unknown. Vanilla always uses 2."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 18,
+      "Name": "ForceCloseGenericDialog",
+      "Description": "Closes the message box opened by OpenGenericDialog, if one is open. Vanilla calls it when a conversation is interrupted.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 19,
+      "Name": "AddTalkListData",
+      "Description": "Adds an option to the conversation menu. Add every option after ClearTalkListData and before ShowShopMessage. GetTalkListEntryResult then returns the slot of the option the player chose.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "Number, 1 or more",
+          "Description": "The number GetTalkListEntryResult returns when this option is chosen. Options are listed in the order they are added."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The option's label, such as 15000000 \"Talk\", 15000005 \"Leave\" or 15000010 \"Buy Item\"."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 20,
+      "Name": "ClearTalkListData",
+      "Description": "Removes every option from the conversation menu. Call it before adding the options with AddTalkListData.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 22,
+      "Name": "OpenRegularShop",
+      "Description": "Opens a shop that sells the ShopLineupParam rows from the first ID to the last, inclusive (\"Buy Item\"). Wait with IsMenuOpen(11) until it closes; that menu number is named Talk in the list.",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "The first ShopLineupParam row of the shop."
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "The last ShopLineupParam row of the shop."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 23,
+      "Name": "OpenRepairShop",
+      "Description": "Opens the repair menu for weapons and armor.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 24,
+      "Name": "OpenEnhanceShop",
+      "Description": "Opens the upgrade menu (\"Upgrade Weapon\"). Wait with IsMenuOpen(Reinforcement) until it closes.",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "",
+          "Description": "Which upgrades are offered. Vanilla blacksmiths use 0 (Normal), 1 and 2; the difference between them is not known."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 25,
+      "Name": "OpenHumanityMenu",
+      "Description": "Opens a menu named for humanity. Vanilla calls it once, from a character's \"Seek information\" option, then waits on IsMenuOpen(43). Its exact effect is not known.",
+      "Params": [
+        {
+          "Name": "unk1",
+          "Format": "Number",
+          "Description": "Unknown. Vanilla uses 1."
+        },
+        {
+          "Name": "unk2",
+          "Format": "Number",
+          "Description": "Unknown. Vanilla uses 17."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 26,
+      "Name": "OpenMagicShop",
+      "Description": "Opens the menu for learning spells (\"Learn Spell\"), offering the shop rows from the first ID to the last. Wait with IsMenuOpen(24) until it closes.",
+      "Params": [
+        {
+          "Name": "startId",
+          "Format": "ShopLineupParam row",
+          "Description": "The first row of the spell shop. Vanilla uses ranges in the 7000s, such as 7000 to 7049."
+        },
+        {
+          "Name": "endId",
+          "Format": "ShopLineupParam row",
+          "Description": "The last row of the spell shop, inclusive."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 27,
+      "Name": "OpenMiracleShop",
+      "Description": "Opens the menu for learning miracles (\"Learn Miracle\"), offering the shop rows from the first ID to the last. Wait with IsMenuOpen(46) until it closes.",
+      "Params": [
+        {
+          "Name": "startId",
+          "Format": "ShopLineupParam row",
+          "Description": "The first row of the miracle shop. Vanilla uses ranges in the 8000s, such as 8000 to 8049."
+        },
+        {
+          "Name": "endId",
+          "Format": "ShopLineupParam row",
+          "Description": "The last row of the miracle shop, inclusive."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 28,
+      "Name": "OpenMagicEquip",
+      "Description": "Opens the menu for setting the spells the player remembers (\"Remember Spell\"). Wait with IsMenuOpen(Attunement) until it closes.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 29,
+      "Name": "OpenMiracleEquip",
+      "Description": "Opens the menu for setting the miracles the player remembers (\"Remember Miracle\"). Wait with IsMenuOpen(45) until it closes.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 30,
+      "Name": "OpenRepository",
+      "Description": "Opens storage for taking out items the player deposited (\"Take Item\"). OpenDepository is the matching menu for depositing. Wait with IsMenuOpen(Storage) until it closes.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 31,
+      "Name": "OpenSoul",
+      "Description": "Opens the level up menu (\"Seek Soul Power\"), where the player spends souls on attributes. Wait with IsMenuOpen(LevelUp) until it closes.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 32,
+      "Name": "CloseMenu",
+      "Description": "Closes the menu the script opened, such as a shop.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 34,
+      "Name": "OpenDepository",
+      "Description": "Opens storage for depositing items (\"Deposit Item\"). OpenRepository is the matching menu for taking them out. Wait with IsMenuOpen(49) until it closes.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 35,
+      "Name": "ClearTalkActionState",
+      "Description": "Clears the state left by the player pressing the talk button, so a new press can be detected.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 36,
+      "Name": "ClearTalkDisabledState",
+      "Description": "Clears the timer that stops the player from talking again right after a conversation (see HasDisableTalkPeriodElapsed).",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 38,
+      "Name": "SetUpdateDistance",
+      "Description": "Sets how close the player must be for this talk script to keep running its checks.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "Meters",
+          "Description": "The distance. Vanilla mostly uses 20 or 25, and up to 110 for characters seen from afar."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 39,
+      "Name": "ClearPlayerDamageInfo",
+      "Description": "Forgets that the player was hit, so HasPlayerBeenAttacked starts over.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 40,
+      "Name": "OfferHumanity",
+      "Description": "Demon's Souls talk scripts do not use it. The name comes from Dark Souls, where it performs a humanity offering at a bonfire.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 41,
+      "Name": "StartWarpMenuInit",
+      "Description": "Demon's Souls talk scripts do not use it. The name comes from Dark Souls, where it opens the bonfire warp menu.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 43,
+      "Name": "EndBonfireKindleAnimLoop",
+      "Description": "Demon's Souls talk scripts do not use it. The name comes from Dark Souls, where it ends the resting animation at a bonfire.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 53,
+      "Name": "RequestUnlockTrophy",
+      "Description": "Unlocks a trophy for the player. Demon's Souls talk scripts do not use it; the name comes from Dark Souls.",
+      "Params": [
+        {
+          "Name": "achievement",
+          "Format": "",
+          "Description": "The trophy to unlock."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 64,
+      "Name": "AddIzalithRankingPoints",
+      "Description": "Demon's Souls talk scripts do not use it. The name comes from Dark Souls, where it adds points to a covenant's online ranking.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 66,
+      "Name": "AcquireGesture",
+      "Description": "Teaches the player a gesture. Demon's Souls talk scripts do not use it; the name comes from Dark Souls.",
+      "Params": [
+        {
+          "Name": "gestureId",
+          "Format": "",
+          "Description": "The gesture to learn."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 71,
+      "Name": "ReportConversationEndToHavokBehavior",
+      "Description": "Demon's Souls talk scripts do not use it. In later games it tells the character's animation that the conversation has ended.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 72,
+      "Name": "SetDungeonIndexNumber",
+      "Description": "Demon's Souls talk scripts do not use it. The name comes from Dark Souls, where bonfires call it when the player sits down; its exact effect is not known.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 76,
+      "Name": "OpenConversationChoicesMenu",
+      "Description": "Demon's Souls talk scripts do not use it; they open the conversation menu with ShowShopMessage. The name comes from later games.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 81,
+      "Name": "OpenCharaMakeMenu",
+      "Description": "Opens the character creation menu. Demon's Souls talk scripts do not use it; the name comes from Dark Souls.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 82,
+      "Name": "OpenChooseQuantityDialog",
+      "Description": "Opens a dialog where the player picks how many of an item to use or hand over. Demon's Souls talk scripts do not use it; the name comes from later games.",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "The item's type."
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "The item's ID in its param."
+        },
+        {
+          "Name": "textId",
+          "Format": "Text ID",
+          "Description": "The message shown with the dialog."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 103,
+      "Name": "TurnCharacterToFaceEntity",
+      "Description": "Turns a character to face the player, optionally playing an animation as it turns. Demon's Souls talk scripts do not use it; the name comes from later games.",
+      "Params": [
+        {
+          "Name": "animationId",
+          "Format": "",
+          "Description": "The animation to play while turning. -1 for none."
+        },
+        {
+          "Name": "CharacterEntityId",
+          "Format": "Entity ID",
+          "Description": "The character to turn."
+        },
+        {
+          "Name": "unk",
+          "Format": "",
+          "Description": "Unknown. Usually -1."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 110,
+      "Name": "MainBonfireMenuFlag",
+      "Description": "Its effect is not known. Demon's Souls talk scripts do not use it; the name comes from Dark Souls.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 0,
+      "Name": "GetWhetherEnemiesAreNearby",
+      "Description": "Whether there are enemies close to this character. Vanilla uses it once, in a test script, to stop a fight (StopAttacking) when no enemies are near.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "Number",
+          "Description": "Likely the search radius in meters. Vanilla passes 5."
+        }
+      ],
+      "Returns": "1 when enemies are nearby, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 1,
+      "Name": "GetDistanceToPlayer",
+      "Description": "The distance from this character to the player, measured flat (height is ignored; see GetPlayerYDistance). Talk scripts use it to show the talk prompt when the player is close and to end the conversation when they walk away.",
+      "Returns": "The horizontal distance in meters.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 2,
+      "Name": "HasTalkEnded",
+      "Description": "Whether the line started with TalkToPlayer has finished playing.",
+      "Returns": "1 when the line has finished, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 3,
+      "Name": "CheckSelfDeath",
+      "Description": "Whether this character is dead. Talk scripts check it to stop talking.",
+      "Returns": "1 when dead, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 4,
+      "Name": "IsPlayerTalkingToMe",
+      "Description": "Whether the player has pressed the talk button at this character.",
+      "Returns": "1 when the player is talking to this character, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 5,
+      "Name": "IsAttackedBySomeone",
+      "Description": "Whether this character has been attacked. Vanilla uses it to interrupt the conversation and turn hostile.",
+      "Returns": "1 when attacked, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 6,
+      "Name": "GetSelfHP",
+      "Description": "This character's current HP.",
+      "Returns": "The HP value.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 8,
+      "Name": "GetRelativeAngleBetweenPlayerAndSelf",
+      "Description": "The angle between the way the player is facing and the direction to this character. Talk scripts use it so the talk prompt shows only when the player is looking at the character (vanilla allows 45 degrees, and ends the talk past 120).",
+      "Returns": "The angle in degrees.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 9,
+      "Name": "IsPlayerAttacking",
+      "Description": "Whether the player is in the middle of an attack.",
+      "Returns": "1 when attacking, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 13,
+      "Name": "GetShopCondition",
+      "Description": "The state of the shop menu the script opened. Vanilla uses it only in a test script, after opening the upgrade or repair menu, to wait until the menu closes. Normal scripts use IsMenuOpen instead.",
+      "Returns": "A state number; it appears to be 0 once the menu has closed.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 14,
+      "Name": "GetOneLineHelpStatus",
+      "Description": "Whether the action prompt can be shown now. Vanilla checks it before showing the talk prompt with DisplayOneLineHelp, so the prompt does not clash with another one.",
+      "Returns": "A true/false result.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 15,
+      "Name": "GetEventFlag",
+      "Description": "Reads an event flag. Talk scripts use flags to remember dialogue progress and to learn what the map's event scripts did.",
+      "Params": [
+        {
+          "Name": "eventFlagId",
+          "Format": "",
+          "Description": "The flag to read."
+        }
+      ],
+      "Returns": "1 (On) when the flag is set, else 0 (Off).",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 16,
+      "Name": "DoesPlayerHaveItem",
+      "Description": "Whether the player has at least one of an item.",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "The item's type."
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "The item's ID in its param."
+        }
+      ],
+      "Returns": "1 when the player has the item, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 17,
+      "Name": "DoesPlayerHaveItemEquipped",
+      "Description": "Whether the player is wearing or wielding an item. Vanilla checks weapons and armor this way, for example before asking the player to hand one over.",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "The item's type."
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "The item's ID in its param."
+        }
+      ],
+      "Returns": "1 when equipped, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 19,
+      "Name": "IsClientPlayer",
+      "Description": "Whether the player is in someone else's world (a summon or an invader). Talk scripts use it so only the world's host can talk to characters.",
+      "Returns": "1 when the player is not in their own world, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 20,
+      "Name": "IsCampMenuOpen",
+      "Description": "Whether the menu opened by OpenCampMenu is open. Vanilla uses it only in test scripts.",
+      "Returns": "1 while open, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 22,
+      "Name": "GetGenericDialogButtonResult",
+      "Description": "The button the player pressed in the message box opened by OpenGenericDialog. Vanilla checks it right after opening the box, and branches on 1 (the left button, YES) and 2 (the right button, NO); it also checks 0.",
+      "Returns": "The button pressed: 1 left, 2 right. The names in the list come from Dark Souls.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 23,
+      "Name": "GetTalkListEntryResult",
+      "Description": "The option the player chose in the conversation menu (ShowShopMessage).",
+      "Returns": "The slot number given to the option in AddTalkListData.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 25,
+      "Name": "IsMenuOpen",
+      "Description": "Whether a menu of the given type is open. Talk scripts wait on it after opening a shop or other menu.\n\nThe names in the list come from Dark Souls. Numbers Demon's Souls vanilla uses: 11 shop (named Talk), 12 repair, 13 upgrade, 23 level up, 24 learn spell, 25 remember spell, 26 take item, 43 OpenHumanityMenu, 45 remember miracle, 46 learn miracle, 49 deposit item.",
+      "Params": [
+        {
+          "Name": "menu",
+          "Format": "",
+          "Description": "The menu to check."
+        }
+      ],
+      "Returns": "1 when the menu is open, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 26,
+      "Name": "IsCharacterDisabled",
+      "Description": "Whether this character is disabled (hidden or switched off by an event). Talk scripts check it so a hidden character can't be talked to.",
+      "Returns": "1 when disabled, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 27,
+      "Name": "IsPlayerDead",
+      "Description": "Whether the player is dead.",
+      "Returns": "1 when dead, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 28,
+      "Name": "DidYouDoSomethingInTheMenu",
+      "Description": "Whether the player did something in a menu, such as buying, repairing or choosing an option, rather than closing it straight away. It takes the same menu numbers as IsMenuOpen.",
+      "Params": [
+        {
+          "Name": "menu",
+          "Format": "",
+          "Description": "The menu to check."
+        }
+      ],
+      "Returns": "1 when the player did something, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 29,
+      "Name": "GetStatus",
+      "Description": "Reads one of the player's stats or counters. Vanilla checks Faith before teaching miracles and the souls the player carries.\n\nThe names in the list come from Dark Souls and may not match Demon's Souls: vanilla checks value 5 (named Intelligence) under a \"magic is low\" label, so it appears to be Magic here.",
+      "Params": [
+        {
+          "Name": "stat",
+          "Format": "",
+          "Description": "The stat to read."
+        }
+      ],
+      "Returns": "The stat's value.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 30,
+      "Name": "IsPlayerMovingACertainDistance",
+      "Description": "Whether the player has moved away by the given distance. Vanilla uses it after closing a menu to decide whether to say goodbye or wait.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "Meters",
+          "Description": "The distance. Vanilla uses 1."
+        }
+      ],
+      "Returns": "A true/false result.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 31,
+      "Name": "IsTalkingToSomeoneElse",
+      "Description": "Whether the player is already in a conversation with another character.",
+      "Returns": "1 when the player is talking to someone else, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 32,
+      "Name": "HasDisableTalkPeriodElapsed",
+      "Description": "Whether the short pause after a conversation, during which the character can't be talked to again, is over. ClearTalkDisabledState ends the pause early.",
+      "Returns": "1 when the pause is over, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 33,
+      "Name": "HasPlayerBeenAttacked",
+      "Description": "Whether the player was hit since the last ClearPlayerDamageInfo. Vanilla uses it to close a menu or conversation when the player is hit.",
+      "Returns": "1 when the player was hit, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 34,
+      "Name": "GetPlayerYDistance",
+      "Description": "The difference in height between the player and this character. Use it with GetDistanceToPlayer, which ignores height.",
+      "Returns": "The vertical distance in meters.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 35,
+      "Name": "GetPlayerChrType",
+      "Description": "The player's character type. Vanilla checks 0, 1 and 8, for example to react differently to the player in body form or soul form.\n\nThe names in the list come from Dark Souls, where 8 is Hollow; in Demon's Souls 0 appears to be body form and 8 soul form.",
+      "Returns": "The character type.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 36,
+      "Name": "CanIGoToNextTalkBlock",
+      "Description": "Whether the line started with TalkToPlayer has reached the point where the next line can follow. Vanilla checks it to chain the lines of a longer speech, where HasTalkEnded would wait for the line to finish.",
+      "Returns": "1 when the next line can start, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 56,
+      "Name": "CheckActionButtonArea",
+      "Description": "Demon's Souls talk scripts do not use it. In later games it checks whether the player pressed the action button inside the area an ActionButtonParam row defines around this character.",
+      "Params": [
+        {
+          "Name": "actionButtonParamRow",
+          "Format": "",
+          "Description": "The ActionButtonParam row, in later games."
+        }
+      ],
+      "Returns": "A true/false result.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 58,
+      "Name": "CheckSpecificPersonGenericDialogIsOpen",
+      "Description": "Demon's Souls talk scripts do not use it. In later games it checks whether a message box opened with OpenGenericDialog is still open.",
+      "Params": [
+        {
+          "Name": "unk",
+          "Format": "Number",
+          "Description": "Unknown. Later games pass 0."
+        }
+      ],
+      "Returns": "A true/false result.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 59,
+      "Name": "CheckSpecificPersonMenuIsOpen",
+      "Description": "Demon's Souls talk scripts do not use it; they wait on IsMenuOpen instead. In later games it checks whether a menu opened by the talk script is still open.",
+      "Params": [
+        {
+          "Name": "unk1",
+          "Format": "Number",
+          "Description": "In later games, the menu number to check; -1 for any."
+        },
+        {
+          "Name": "unk2",
+          "Format": "Number",
+          "Description": "Usually 0 in later games."
+        }
+      ],
+      "Returns": "A true/false result.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 60,
+      "Name": "DoesSelfHaveSpEffect",
+      "Description": "Demon's Souls talk scripts do not use it. In later games it checks whether this character has a SpEffect active.",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "The SpEffectParam row to look for, in later games."
+        }
+      ],
+      "Returns": "A true/false result.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 61,
+      "Name": "DoesPlayerHaveSpEffect",
+      "Description": "Demon's Souls talk scripts do not use it. In later games it checks whether the player has a SpEffect active.",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "The SpEffectParam row to look for, in later games."
+        }
+      ],
+      "Returns": "A true/false result.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 0,
+      "Name": "ChangeGeneralAnim",
+      "Description": "Plays an animation on the whole body.\n\nThe catalogue lists no arguments, but vanilla passes four: the animation ID (-1 seems to use the one the game chose for the state), the animation layer (as in ChangeGeneralAnimCategorized, such as 6 SpecialAttack, 7 Action or 9 DamageL), the blend time (such as 0.05 or 0.2) and whether it loops (0 or 1).",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 1,
+      "Name": "ChangeUpperBodyAnim",
+      "Description": "Plays an animation on the upper body only, so the legs can keep moving.\n\nThe catalogue lists no arguments, but vanilla passes five: the animation ID (-1 seems to use the game's choice), the animation layer (vanilla uses 5, Attack), the blend time, whether it loops (0 or 1), and a last value of 1 or 2 whose meaning is not known.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 3,
+      "Name": "ChangeGeneralAnimCategorized",
+      "Description": "Plays an animation on the whole body, with the ID read relative to a category: an exact ID, or an offset chosen by the weapon in a hand or by the current movement.\n\nVanilla often adds a function result to the ID, such as 2004 + GetReceivedDamageDirection(), to pick a variant.",
+      "Params": [
+        {
+          "Name": "AnimCategory",
+          "Format": "",
+          "Description": "How AnimID is read. AbsoluteAnimationID plays the ID as given."
+        },
+        {
+          "Name": "AnimID",
+          "Format": "Animation ID, or -1",
+          "Description": "The animation to play. -1 seems to use the one the game chose for the state."
+        },
+        {
+          "Name": "AnimLayerIndex",
+          "Format": "",
+          "Description": "The animation layer to play it on."
+        },
+        {
+          "Name": "Blend",
+          "Format": "Seconds",
+          "Description": "How long to blend from the previous animation. Vanilla uses 0 to 0.2."
+        },
+        {
+          "Name": "IsLoop",
+          "Format": "0 or 1",
+          "Description": "1 to loop the animation, 0 to stop on its last frame."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 4,
+      "Name": "ChangeUpperBodyAnimCategorized",
+      "Description": "Plays an upper-body animation, with the ID read relative to a category as in ChangeGeneralAnimCategorized.\n\nThe catalogue lists no arguments, but vanilla passes six: the category (vanilla uses 2, BasedOnCurrentMoveParam), the animation ID (-1 for the game's choice), the layer (vanilla uses 4, Guard), the blend time, whether it loops, and a last value of 1 or 2 whose meaning is not known.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 7,
+      "Name": "ChangeGeneralAnimCategorizedMatchPlaybackTime",
+      "Description": "Like ChangeGeneralAnimCategorized, but the new animation starts at the same point in time as the one it replaces, so the switch is seamless.\n\nThe catalogue lists no arguments; vanilla passes five (category, animation ID, layer, blend, and a last value of 4). Vanilla uses it in one place, to switch weapon animations.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 9,
+      "Name": "SetAnimIDOffset",
+      "Description": "Adds an offset to the IDs of the animations played after it, to switch to another set of animations. Vanilla sets 10000 and then 0 to switch back.\n\nThe catalogue lists no arguments; vanilla passes the offset.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 100,
+      "Name": "SwitchActiveActionState",
+      "Description": "Turns a character state on (1) or off (0). Vanilla turns it on when a state starts and off when it ends, which suggests it marks the character as busy in an action. Its exact effect is not known.\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 101,
+      "Name": "SwitchMotion",
+      "Description": "Turns movement control off (0) or back on (1), for example while an action animation plays.\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 102,
+      "Name": "SetThrowAttackTypePossible",
+      "Description": "Sets which throws (grabs, backstabs, ripostes) this character can perform now.\n\nThe catalogue lists no arguments; vanilla passes a type number: 0 for none, 255 seemingly for all, and a few others (3, 5).",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 103,
+      "Name": "SetThrowDefenseTypePossible",
+      "Description": "Sets which throws (grabs, backstabs, ripostes) can be performed on this character now.\n\nThe catalogue lists no arguments; vanilla passes a type number: 0 for none, 255 seemingly for all, and 4.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 104,
+      "Name": "SwitchEquippedWeapon",
+      "Description": "Switches the equipped weapon, as the weapon swap animation reaches the point of change.\n\nThe catalogue lists no arguments; vanilla passes 1, 2 or 3, likely which hand or slot to switch.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 107,
+      "Name": "SetUnableToDrop",
+      "Description": "Turns on (1) or off (0) a state that stops the character from falling off ledges, as during some actions.\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 108,
+      "Name": "IssueMessageIDToEvents",
+      "Description": "Sends a message number to the game's event side, telling it which action the character is in.\n\nThe catalogue lists no arguments; vanilla passes the message number (0 to about 650, such as 250, 301 or 550).",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 109,
+      "Name": "SetAttackType",
+      "Description": "Records the type of attack being performed, for the game's combat logic.\n\nThe catalogue lists no arguments; vanilla passes a type number, -1 for none.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 110,
+      "Name": "SetNoStaminaRecover",
+      "Description": "Stops (1) or restarts (0) stamina recovery.\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 112,
+      "Name": "SetAIBusyDoingAction",
+      "Description": "Tells the character's AI that it is busy with an action (1) or free again (0).\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 113,
+      "Name": "BowTurn",
+      "Description": "Lets the character turn while aiming a bow (1), or stops it (0).\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 114,
+      "Name": "SetIsHoldingBow",
+      "Description": "Marks the character as holding a drawn bow, for this frame of the state. Vanilla calls it with no arguments in bow states.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 115,
+      "Name": "SwitchSpecificRangeMode",
+      "Description": "Turns a special mode on or off, likely the aiming view of bows and crossbows.\n\nThe catalogue lists no arguments; vanilla passes two: 1 and a mode number (1 or 2) to turn it on, or 0 and -1 to turn it off.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 116,
+      "Name": "SwitchSpecialMotion",
+      "Description": "Turns a special movement mode on (1) or off (0). Its exact effect is not known.\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 117,
+      "Name": "SetIsWeaponChanging",
+      "Description": "Marks the character as in the middle of a weapon swap (1), or done (0).\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 118,
+      "Name": "SetIsItemInUse",
+      "Description": "Marks the character as using an item (1), or done (0). Vanilla sets it on entering an item use state and clears it on leaving.\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 119,
+      "Name": "SetIsItemAnimPlaying",
+      "Description": "Marks an item use animation as playing (1), or done (0).\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 120,
+      "Name": "RemoveBinoculars",
+      "Description": "Takes the character out of the binoculars view.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 121,
+      "Name": "SetIsMagicInUse",
+      "Description": "Marks the character as casting a spell, for this frame of the state. Vanilla calls it with no arguments in casting states.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 122,
+      "Name": "IsHeadTurnPossible",
+      "Description": "Despite its name this is a command: it lets the character's head turn to look at things (1) or stops it (0).\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 123,
+      "Name": "ChangeHoveringState",
+      "Description": "Updates the character's hovering state, for flying characters. Vanilla calls it with no arguments.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 124,
+      "Name": "ChangeToSpecialStay",
+      "Description": "Switches the character to its special idle (stay) animation. Vanilla calls it with no arguments.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 125,
+      "Name": "OpenMenuWhenUsingItem",
+      "Description": "Opens the menu tied to the item being used, for items that need a choice. Vanilla calls it with no arguments in item use states.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 126,
+      "Name": "OpenMenuWhenUsingMagic",
+      "Description": "Allows (1) or stops (0) opening the menu tied to the spell being cast.\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 129,
+      "Name": "CloseMenuWhenUsingItem",
+      "Description": "Sets whether the item menu closes when an item is used (1) or not (0).\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 1001,
+      "Name": "AddStamina",
+      "Description": "Adds stamina to the character. A negative amount spends it, as vanilla does for actions such as rolls.",
+      "Params": [
+        {
+          "Name": "StaminaToAdd",
+          "Format": "Number",
+          "Description": "The amount to add; negative to spend."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 1100,
+      "Name": "SyncAtInit_Active",
+      "Description": "Turns on (1) or off (0) a sync state for online play. Its exact effect is not known.\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Chr",
+      "Bank": 1,
+      "Id": 1101,
+      "Name": "SyncAtInit_Passive",
+      "Description": "Turns on (1) or off (0) a sync state for online play. Its exact effect is not known.\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 0,
+      "Name": "IsGeneralAnimEnd",
+      "Description": "Whether the whole-body animation started by this state has finished. States use it to return to idle when an action is over.\n\nThe catalogue lists no arguments; vanilla always passes 0.",
+      "Returns": "1 when the animation has ended, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 1,
+      "Name": "IsAttackAnimEnd",
+      "Description": "Whether the current attack animation has finished.\n\nThe catalogue lists no arguments; vanilla always passes 0.",
+      "Returns": "1 when the animation has ended, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 100,
+      "Name": "IsAtkRequest",
+      "Description": "Whether a given input request was received this frame, such as an R1 attack, a gesture or using an item. Used from idle and movement states to start an action.",
+      "Params": [
+        {
+          "Name": "RequestType",
+          "Format": "",
+          "Description": "The request to check for."
+        }
+      ],
+      "Returns": "1 when the request was received, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 101,
+      "Name": "IsAtkReleaseRequest",
+      "Description": "Whether the button of an attack request was released, for attacks that charge while held.\n\nThe catalogue lists no arguments; vanilla passes a request type as in IsAtkRequest (mostly 1, L1).",
+      "Returns": "1 when released, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 102,
+      "Name": "IsChainAtkRequest",
+      "Description": "Whether a request to chain into the next action was received during the current one, inside the window where combos are allowed.\n\nThe catalogue lists no arguments; vanilla passes a request type as in IsAtkRequest (such as 0 R1, 2 and 3 casting, 14 UseGoods).",
+      "Returns": "1 when the request was received, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 103,
+      "Name": "GetAtkDuration",
+      "Description": "How long the button of an attack request has been held, for charged attacks.\n\nThe catalogue lists no arguments; vanilla passes a request type as in IsAtkRequest (mostly 0, R1).",
+      "Returns": "The time the button has been held.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 104,
+      "Name": "GetWeaponSwitchRequest",
+      "Description": "Whether a request to switch weapons was received.",
+      "Returns": "The kind of switch requested, or 0 for none.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 105,
+      "Name": "GetCommandIDFromEvent",
+      "Description": "The action number an event (or the game) has requested of this character, such as an event animation. States compare it with fixed numbers (vanilla uses 31 to 901) to start the matching action.\n\nThe catalogue lists no arguments; vanilla passes 0, and 1 in a few places.",
+      "Returns": "The requested action number; negative when there is none.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 106,
+      "Name": "GetAIActionType",
+      "Description": "The action the character's AI has requested, for AI-driven characters.",
+      "Returns": "The requested action number (such as 3040 or 9010).",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 107,
+      "Name": "GetAIChainActionType",
+      "Description": "The next action the character's AI wants to chain into from the current one.",
+      "Returns": "The requested action number.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 108,
+      "Name": "GetChainEvadeRequest",
+      "Description": "Whether a request to chain into an evade (backstep or roll) was received during the current action.\n\nThe catalogue lists no arguments; vanilla passes a request type as in IsAtkRequest (10 Backstep, 15 to 18 rolls).",
+      "Returns": "1 when the request was received, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 109,
+      "Name": "GetWeaponChangeRequest",
+      "Description": "Whether a request to change the equipped weapon was received.",
+      "Returns": "The kind of change requested, or 0 for none.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 110,
+      "Name": "GetAnimIDFromMoveParam",
+      "Description": "An animation ID taken from the character's current movement settings.\n\nThe catalogue lists no arguments; vanilla passes an index from 0 to 4, picking which of the animations to read.",
+      "Returns": "An animation ID.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 111,
+      "Name": "IsThereAnyAtkRequest",
+      "Description": "Whether any attack request was received this frame.",
+      "Returns": "1 when there is a request, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 112,
+      "Name": "IsThereAnyChainAtkRequest",
+      "Description": "Whether any request to chain into another attack was received during the current action.",
+      "Returns": "1 when there is a request, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 113,
+      "Name": "IsItemUseMenuOpening",
+      "Description": "Whether the menu of the item being used is opening.",
+      "Returns": "1 while opening, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 114,
+      "Name": "IsMagicUseMenuOpening",
+      "Description": "Whether the menu of the spell being cast is opening.",
+      "Returns": "1 while opening, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 115,
+      "Name": "IsItemUseMenuOpened",
+      "Description": "Whether the menu of the item being used is open.",
+      "Returns": "1 when open, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 116,
+      "Name": "IsMagicUseMenuOpened",
+      "Description": "Whether the menu of the spell being cast is open. Vanilla checks it before chaining into another cast.",
+      "Returns": "1 when open, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 200,
+      "Name": "IsFalling",
+      "Description": "Whether the character is falling (not on the ground).",
+      "Returns": "1 while falling, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 201,
+      "Name": "IsLanding",
+      "Description": "Whether the character is landing after a fall.",
+      "Returns": "1 while landing, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 202,
+      "Name": "GetReceivedDamageType",
+      "Description": "The type of the hit the character just received. Damage states compare it with fixed numbers to pick the reaction (vanilla checks 2 and 3).",
+      "Returns": "A damage type number.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 205,
+      "Name": "IsNormalDmgPassThroughDuringThrow",
+      "Description": "Whether normal hits get through while the character is in a throw (grab, backstab or riposte).",
+      "Returns": "1 when they get through, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 206,
+      "Name": "IsThrowing",
+      "Description": "Whether the character is performing a throw (grab, backstab or riposte).",
+      "Returns": "1 while throwing, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 207,
+      "Name": "GetWeaponSwitchState",
+      "Description": "How the character holds their weapons, such as one-handed or two-handed.",
+      "Returns": "A state number (vanilla compares it with 1, 2 and 3).",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 210,
+      "Name": "IsAnimCancelPossibleInAtkRelease",
+      "Description": "Whether the animation can be cancelled now by releasing the attack button.\n\nThe catalogue lists no arguments; vanilla passes 1.",
+      "Returns": "1 when it can be cancelled, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 211,
+      "Name": "IsEmergencyStopAnimPlaying",
+      "Description": "Whether the emergency stop animation (stopping sharply at a ledge or obstacle) is playing.",
+      "Returns": "1 while playing, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 212,
+      "Name": "GetLockRangeState",
+      "Description": "Whether the lock-on target is within range.",
+      "Returns": "A state number (vanilla compares it with 1).",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 213,
+      "Name": "GetLockAngleState",
+      "Description": "Where the lock-on target is, relative to the way the character faces. Vanilla uses it to pick directional attack variants.",
+      "Returns": "A direction number (vanilla compares it with 1 and 3).",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 216,
+      "Name": "IsChangeToDeflectAtk",
+      "Description": "Whether the current attack should turn into a deflected (bounced off) attack.\n\nThe catalogue lists no arguments; vanilla passes 0 or 1.",
+      "Returns": "1 when it should, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 217,
+      "Name": "IsChangeToAfterParrySuccess",
+      "Description": "Whether the character should move to the follow-up of a successful parry.",
+      "Returns": "1 when it should, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 219,
+      "Name": "GetMovementType",
+      "Description": "How the character is moving, such as walking, running or dashing.",
+      "Returns": "A movement type number (vanilla compares it with 0 to 3).",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 220,
+      "Name": "IsLargeAtkComboPossible",
+      "Description": "Whether a strong (R2) attack can follow in a combo now.\n\nThe catalogue lists no arguments; vanilla passes 5.",
+      "Returns": "1 when possible, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 222,
+      "Name": "GetReceivedDamageDirection",
+      "Description": "The direction the last hit came from. Vanilla adds it to a base animation ID to pick the matching flinch, such as 2004 + GetReceivedDamageDirection().",
+      "Returns": "A small direction number, used as an offset.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 224,
+      "Name": "GetFallHeight",
+      "Description": "How far the character has fallen. Vanilla compares it with heights (2 to 15) to pick the landing.",
+      "Returns": "The fall height in meters.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 225,
+      "Name": "GetEquipWeaponCategory",
+      "Description": "The category of the weapon in a hand, such as a bow or a catalyst. Vanilla compares it with weapon category numbers, and adds it to animation IDs to pick a weapon's animation.\n\nThe catalogue lists no arguments; vanilla passes the hand: 0 or 1 (likely left and right), -1 or 2.",
+      "Returns": "A weapon category number.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 226,
+      "Name": "IsHoldingBow",
+      "Description": "Whether the character is holding a drawn bow.",
+      "Returns": "1 when holding one, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 227,
+      "Name": "GetMagicAnimType",
+      "Description": "The animation type of the spell being cast. Vanilla compares it with fixed numbers to pick the casting animation.",
+      "Returns": "An animation type number.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 228,
+      "Name": "WasNotLargeAtk",
+      "Description": "Whether the last attack was not a strong (R2) attack.\n\nThe catalogue lists no arguments; vanilla passes 1.",
+      "Returns": "A true/false result.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 231,
+      "Name": "GetItemAnimType",
+      "Description": "The animation type of the item being used. Vanilla compares it with fixed numbers to pick the item animation.",
+      "Returns": "An animation type number.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 232,
+      "Name": "IsMagicUseable",
+      "Description": "Whether the selected spell can be cast now (for example, uses left and the right catalyst).",
+      "Returns": "1 when it can be cast, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 233,
+      "Name": "IsItemUseable",
+      "Description": "Whether the selected item can be used now.",
+      "Returns": "1 when it can be used, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 236,
+      "Name": "GetDamageLevel",
+      "Description": "How strong the last hit was, which picks the size of the flinch or knockdown.",
+      "Returns": "A damage level number (vanilla compares it with 0, 1 and 4).",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 237,
+      "Name": "GetGuardLevelAction",
+      "Description": "The guard reaction to the last blocked hit, such as a small or large guard recoil or a guard break.",
+      "Returns": "A reaction number; vanilla compares it with 0, 1 and 3.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 238,
+      "Name": "IsNewLeftHandAtkFromStay",
+      "Description": "Whether a new left-hand attack was requested from idle.",
+      "Returns": "1 when requested, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 239,
+      "Name": "IsParryFromIdle",
+      "Description": "Whether a parry was requested from idle.",
+      "Returns": "1 when requested, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 240,
+      "Name": "IsGuardFromIdle",
+      "Description": "Whether a guard (block) was requested from idle.",
+      "Returns": "1 when requested, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 241,
+      "Name": "IsNewLeftHandAtkFromAtkCancel",
+      "Description": "Whether a new left-hand attack was requested while the current attack can be cancelled.",
+      "Returns": "1 when requested, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 242,
+      "Name": "IsParryFromAtkCancel",
+      "Description": "Whether a parry was requested while the current attack can be cancelled.",
+      "Returns": "1 when requested, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 243,
+      "Name": "IsGuardFromAtkCancel",
+      "Description": "Whether a guard (block) was requested while the current attack can be cancelled.",
+      "Returns": "1 when requested, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 245,
+      "Name": "IsOutOfAmmo",
+      "Description": "Whether the weapon in a hand has no ammunition left (arrows or bolts).\n\nThe catalogue lists no arguments; vanilla passes the hand: 0, 1 or -1, as in GetEquipWeaponCategory.",
+      "Returns": "1 when out of ammunition, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 247,
+      "Name": "GetHoverMoveState",
+      "Description": "The hovering movement state of a flying character.",
+      "Returns": "A state number; vanilla compares it with 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 248,
+      "Name": "IsTruelyLanding",
+      "Description": "Whether the character has truly landed, rather than touching ground briefly during a fall.",
+      "Returns": "1 when landed, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 249,
+      "Name": "IsRightHandMagic",
+      "Description": "Whether the spell is being cast with the right hand.",
+      "Returns": "1 for the right hand, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 250,
+      "Name": "IsChangeToSpecialStayAnim",
+      "Description": "Whether the character should switch to its special idle (stay) animation.",
+      "Returns": "1 when it should, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 251,
+      "Name": "GetSpecialStayAnimID",
+      "Description": "The character's special idle (stay) animation.",
+      "Returns": "An animation ID.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 252,
+      "Name": "AcquireSpecialDamageAnimationID",
+      "Description": "The damage animation to play for a special hit.",
+      "Returns": "An animation ID.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 253,
+      "Name": "IsRunTurnAnimPlaying",
+      "Description": "Whether the turn-while-running animation is playing.",
+      "Returns": "1 while playing, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 254,
+      "Name": "IsGenerateAction",
+      "Description": "Whether the character is in its spawn (generation) action, as when it first appears.",
+      "Returns": "1 when it is, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 255,
+      "Name": "GetSpecialStayCancelAnimID",
+      "Description": "The animation that leaves the character's special idle (stay).",
+      "Returns": "An animation ID.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 256,
+      "Name": "HasReceivedAnyDamage",
+      "Description": "Whether the character was hit by anything.",
+      "Returns": "1 when hit, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 257,
+      "Name": "GetMoveAnimParamID",
+      "Description": "The ID of the movement animation settings the character uses now.",
+      "Returns": "A settings ID.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 259,
+      "Name": "IsRequestTurnAnimStart",
+      "Description": "Whether a turning animation was requested.",
+      "Returns": "1 when requested, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 260,
+      "Name": "IsTurningWithAnim",
+      "Description": "Whether the character is turning with a turn animation.",
+      "Returns": "1 while turning, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 261,
+      "Name": "IsFlying",
+      "Description": "Whether the character is flying.",
+      "Returns": "1 while flying, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 300,
+      "Name": "IsGeneralAnimCancelPossible",
+      "Description": "Whether the current whole-body animation can be cancelled into another action now.",
+      "Returns": "1 when it can, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 301,
+      "Name": "GetEventEzStateFlag",
+      "Description": "Reads a flag an event set for this character's state machine.\n\nThe catalogue lists no arguments; vanilla passes 1.",
+      "Returns": "The flag's state.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 1000,
+      "Name": "GetHP",
+      "Description": "The character's current HP. Vanilla checks it to choose between a damage reaction and death.",
+      "Returns": "The HP value.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 1001,
+      "Name": "GetStamina",
+      "Description": "The character's current stamina.",
+      "Returns": "The stamina value.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 1003,
+      "Name": "GetRandomInt",
+      "Description": "A random whole number in a range. Vanilla adds it to animation IDs to pick a random variant.\n\nThe catalogue lists no arguments; vanilla passes the lowest and highest numbers (always 0 and 1).",
+      "Returns": "A random number between the two, likely including both.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Chr",
+      "Id": 1101,
+      "Name": "IsInvincibleDebugMode",
+      "Description": "Whether the developers' invincibility debug mode is on.",
+      "Returns": "1 when on, else 0.",
+      "Verified": false
+    }
+  ]
+}

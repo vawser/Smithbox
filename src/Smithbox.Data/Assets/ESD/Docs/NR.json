@@ -1,0 +1,2230 @@
+{
+  "Game": "NR",
+  "Source": "",
+  "Entries": [
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 1,
+      "Name": "TalkToPlayer",
+      "Description": "Makes this character speak a line of dialogue (voice and subtitle) to the player.\n\nVanilla scripts wait for the line to finish with CheckSpecificPersonTalkHasEnded(0) before moving on, and call ReportConversationEndToHavokBehavior afterwards so the character's talk animation stops.",
+      "Params": [
+        {
+          "Name": "talkParamRow",
+          "Format": "",
+          "Description": "The TalkParam row of the line to speak."
+        },
+        {
+          "Name": "unknown1",
+          "Format": "-1",
+          "Description": "Always -1 in vanilla scripts."
+        },
+        {
+          "Name": "unknown2",
+          "Format": "-1",
+          "Description": "Always -1 in vanilla scripts."
+        },
+        {
+          "Name": "mode",
+          "Format": "0 or 1",
+          "Description": "Not an event flag despite the old name. Vanilla passes 0 for normal lines and 1 for lines spoken while a menu is opening or open (for example right after OpenSoul), where the script does not wait for the line."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 5,
+      "Name": "RemoveMyAggro",
+      "Description": "Makes this character stop being hostile to the player.\n\nVanilla scripts run it when leaving the 'I was attacked' branch, so a character that was hit can calm down and talk again.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 9,
+      "Name": "ClearTalkProgressData",
+      "Description": "Resets the conversation state, ending any dialogue in progress.\n\nPart of the standard clean-up block that vanilla scripts run when a conversation is interrupted or ends (with StopEventAnimWithoutForcingConversationEnd, ForceCloseGenericDialog, ForceCloseMenu and ReportConversationEndToHavokBehavior).",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 10,
+      "Name": "ShowShopMessage",
+      "Description": "Opens the talk menu (the list of options) built with AddTalkListData.\n\nCall ClearTalkListData and AddTalkListData first, then wait for the menu to close and read the choice with GetTalkListEntryResult.",
+      "Params": [
+        {
+          "Name": "optionsType",
+          "Format": "",
+          "Description": "The menu style. Vanilla almost always uses Regular."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 11,
+      "Name": "SetEventFlag",
+      "Description": "Turns an event flag on or off.",
+      "Params": [
+        {
+          "Name": "eventFlagId",
+          "Format": "",
+          "Description": "The event flag to change."
+        },
+        {
+          "Name": "newFlagState",
+          "Format": "",
+          "Description": "On or Off."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 17,
+      "Name": "OpenGenericDialog",
+      "Description": "Shows a message box with text and optional buttons.\n\nRead the button the player pressed with GetGenericDialogButtonResult. Vanilla waits with CheckSpecificPersonGenericDialogIsOpen(0) until it closes.",
+      "Params": [
+        {
+          "Name": "boxType",
+          "Format": "",
+          "Description": "Where and how the box is drawn."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The text to show, from the Event Text for Talk FMG."
+        },
+        {
+          "Name": "defaultResult",
+          "Format": "",
+          "Description": "The result used when the box is left without a choice."
+        },
+        {
+          "Name": "boxStyle",
+          "Format": "",
+          "Description": "The box frame and which buttons it has."
+        },
+        {
+          "Name": "unknown",
+          "Format": "1 or 2",
+          "Description": "Vanilla passes 1 with OrnateNoOptions boxes and 2 with the CenterBottom2 boxes."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 18,
+      "Name": "ForceCloseGenericDialog",
+      "Description": "Closes any message box opened with OpenGenericDialog.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 19,
+      "Name": "AddTalkListData",
+      "Description": "Adds one option to the talk menu.\n\nCall ClearTalkListData first, add the options, then open the menu with ShowShopMessage or OpenConversationChoicesMenu. GetTalkListEntryResult returns the slot of the chosen option.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "",
+          "Description": "The number returned by GetTalkListEntryResult when this option is chosen. Options are listed in slot order. Vanilla uses 99 for 'Leave'."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The option's text, from the Event Text for Talk FMG."
+        },
+        {
+          "Name": "unknown",
+          "Format": "-1",
+          "Description": "Always -1 in vanilla scripts."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 20,
+      "Name": "ClearTalkListData",
+      "Description": "Removes all options from the talk menu. Call it before adding a new set with AddTalkListData.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 22,
+      "Name": "OpenRegularShop",
+      "Description": "Opens a shop menu for buying items, listing the ShopLineupParam rows in a range.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(5, 0) until the menu closes.",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "The first ShopLineupParam row to list."
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "The last ShopLineupParam row to list (inclusive)."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 24,
+      "Name": "OpenEnhanceShop",
+      "Description": "Opens the weapon upgrade (smithing) menu.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen until it closes (menu 9 for UnlimitedRange, 25 for LimitedRange).",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "",
+          "Description": "Which upgrade menu to open: UnlimitedRange is the full smith, LimitedRange the limited one."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 31,
+      "Name": "OpenSoul",
+      "Description": "Opens the level up menu.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(10, 0) until it closes.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 35,
+      "Name": "ClearTalkActionState",
+      "Description": "Clears the talk interaction state. Vanilla scripts call it just before opening a menu from a conversation.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 38,
+      "Name": "SetUpdateDistance",
+      "Description": "Sets how far away the player can be for this talk script to keep running.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "metres",
+          "Description": "The distance from this character. Vanilla uses values from 10 to 200, and 9999 for no limit in practice."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 39,
+      "Name": "ClearPlayerDamageInfo",
+      "Description": "Clears the record of damage the player took. Vanilla calls it when the player rests at a site of grace.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 40,
+      "Name": "OfferHumanity",
+      "Description": "Activates (discovers) the site of grace this script belongs to.\n\nVanilla calls it at a grace that is not yet active (CompareBonfireLevel(LessOrEqual, 0)), followed by UpdatePlayerRespawnPoint.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 42,
+      "Name": "StartBonfireAnimLoop",
+      "Description": "Starts the player's sit-and-rest loop at a site of grace, optionally resetting the world and refilling the player.",
+      "Params": [
+        {
+          "Name": "resetWorld",
+          "Format": "0 or 1",
+          "Description": "1 respawns enemies."
+        },
+        {
+          "Name": "resetMainCharacter",
+          "Format": "0 or 1",
+          "Description": "1 restores the player's HP and FP."
+        },
+        {
+          "Name": "resetMagicCharges",
+          "Format": "0 or 1",
+          "Description": "1 restores spell uses."
+        },
+        {
+          "Name": "restoreEstus",
+          "Format": "0 or 1",
+          "Description": "1 refills the flasks."
+        },
+        {
+          "Name": "animationIdOffset",
+          "Format": "",
+          "Description": "Offset added to the rest animation IDs. Vanilla passes a stored work value."
+        },
+        {
+          "Name": "worldResetDelayS",
+          "Format": "seconds",
+          "Description": "Delay before the world reset happens."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 43,
+      "Name": "EndBonfireKindleAnimLoop",
+      "Description": "Ends the player's rest loop at a site of grace (stands the player up).",
+      "Params": [
+        {
+          "Name": "animationIdOffset",
+          "Format": "",
+          "Description": "The same offset passed to StartBonfireAnimLoop. Vanilla passes the same stored work value."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 47,
+      "Name": "ChangePlayerStat",
+      "Description": "Changes one of the player's stats by a value, for example adding or taking runes.",
+      "Params": [
+        {
+          "Name": "stat",
+          "Format": "",
+          "Description": "The stat to change. Vanilla only changes RunesCollected (the runes held)."
+        },
+        {
+          "Name": "operation",
+          "Format": "",
+          "Description": "How the value is applied."
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "The amount."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 50,
+      "Name": "RequestSave",
+      "Description": "Asks the game to save.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 52,
+      "Name": "PlayerEquipmentQuantityChange",
+      "Description": "Adds items to or removes items from the player's inventory.",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "The item's type."
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "The item's row ID in the param of that type."
+        },
+        {
+          "Name": "quantityChange",
+          "Format": "",
+          "Description": "How many to add. Negative removes, for example -1 takes one."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 57,
+      "Name": "ShuffleRNGSeed",
+      "Description": "Rolls a new random number for CompareRNGValue to test.\n\nVanilla calls SetRNGSeed and then ShuffleRNGSeed before testing with CompareRNGValue.",
+      "Params": [
+        {
+          "Name": "maxValue",
+          "Format": "0-100",
+          "Description": "The number of possible values. Vanilla uses values such as 4, 5, 7 and 100."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 58,
+      "Name": "SetRNGSeed",
+      "Description": "Seeds the random number used by ShuffleRNGSeed and CompareRNGValue.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 59,
+      "Name": "ReplaceTool",
+      "Description": "Replaces a goods item in the player's inventory with another.\n\nVanilla uses it at sites of grace to swap a flask for its upgraded version.",
+      "Params": [
+        {
+          "Name": "itemIdToReplace",
+          "Format": "",
+          "Description": "The EquipParamGoods row to remove."
+        },
+        {
+          "Name": "newItemId",
+          "Format": "",
+          "Description": "The EquipParamGoods row to give instead."
+        },
+        {
+          "Name": "newItemQuantity",
+          "Format": "",
+          "Description": "How many of the new item to give. Vanilla uses 1."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 62,
+      "Name": "GiveSpEffectToPlayer",
+      "Description": "Applies a SpEffect to the player.\n\nVanilla often runs it every frame in a while block while a conversation or menu is open, to keep a temporary effect on the player.",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "The SpEffectParam row to apply."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 67,
+      "Name": "ForceCloseMenu",
+      "Description": "Closes any menu opened by this talk script.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 68,
+      "Name": "SetTalkTime",
+      "Description": "Sets a talk timer. Vanilla sets 0.5 when a conversation ends, 0 before a talk menu opens, and 1 after resting at a site of grace. Its exact effect is not known.",
+      "Params": [
+        {
+          "Name": "time",
+          "Format": "seconds",
+          "Description": "The time to set. Vanilla uses 0, 0.5 and 1."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 71,
+      "Name": "ReportConversationEndToHavokBehavior",
+      "Description": "Tells the character's animation (behaviour) that the conversation has ended, so it returns from its talking animation.\n\nVanilla calls it after a line ends and in the standard clean-up block.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 76,
+      "Name": "OpenConversationChoicesMenu",
+      "Description": "Opens a choice list inside the conversation (for example yes / no answers), using the options added with AddTalkListData.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(12, 0) and then reads the choice with GetTalkListEntryResult.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "Always 0 in vanilla scripts."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 80,
+      "Name": "StopEventAnimWithoutForcingConversationEnd",
+      "Description": "Stops the character's event animation without ending the conversation.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "Always 0 in vanilla scripts."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 100,
+      "Name": "SetWorkValue",
+      "Description": "Stores a number in one of the talk script's work slots, to read back later with GetWorkValue.\n\nUseful for remembering a value (a choice, a cost, a counter) between states.",
+      "Params": [
+        {
+          "Name": "workValueIndex",
+          "Format": "0-3",
+          "Description": "The slot to write."
+        },
+        {
+          "Name": "valueToStore",
+          "Format": "",
+          "Description": "The value to store."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 101,
+      "Name": "UpdatePlayerRespawnPoint",
+      "Description": "Makes the current site of grace the player's respawn point.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 102,
+      "Name": "SetMessageTagValue",
+      "Description": "Sets a number to fill into a tag in the next message text, such as a price shown in a talk option.",
+      "Params": [
+        {
+          "Name": "tagIndex",
+          "Format": "0",
+          "Description": "Which tag to fill. 0 in vanilla scripts."
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "The number to show."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 103,
+      "Name": "TurnCharacterToFaceEntity",
+      "Description": "Turns this character to face another character, optionally playing an animation.\n\nVanilla checks GetWhetherChrEventAnimHasEnded to wait for the animation.",
+      "Params": [
+        {
+          "Name": "animationId",
+          "Format": "-1 for none",
+          "Description": "The animation to play while turning."
+        },
+        {
+          "Name": "CharacterEntityId",
+          "Format": "",
+          "Description": "The character to face. 10000 is the player."
+        },
+        {
+          "Name": "unknown1",
+          "Format": "-1",
+          "Description": "Usually -1. Its meaning is not known."
+        },
+        {
+          "Name": "unknown2",
+          "Format": "-1",
+          "Description": "Always -1 in vanilla scripts."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 108,
+      "Name": "EstusAllocationUpdate",
+      "Description": "Sets how many flask charges go to the Crimson Tears (HP) flask. Vanilla adds one charge after the player uses an upgrade item at a site of grace.",
+      "Params": [
+        {
+          "Name": "newFlaskCount",
+          "Format": "",
+          "Description": "The new number of HP flask charges."
+        },
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 109,
+      "Name": "BonfireActivation",
+      "Description": "Sets the player's total number of flask charges (the value GetTotalBonfireLevel returns).\n\nVanilla adds one after taking the upgrade item at a site of grace.",
+      "Params": [
+        {
+          "Name": "newBonfireLevelTotal",
+          "Format": "",
+          "Description": "The new total. Vanilla checks the total against 13 before allowing another upgrade."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 110,
+      "Name": "ClearPreviousMenuSelection",
+      "Description": "Forgets the last choice made in the talk menu, so GetTalkListEntryResult does not return an old answer. Vanilla calls it before building a new menu.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 117,
+      "Name": null,
+      "Description": "Probably Elden Ring's FadeOutAndPassTime (fade out, move the clock forward, fade back in), which has the same arguments.\n\nIn Nightreign it is used once, in the site of grace script left over from Elden Ring, with no time added.",
+      "Params": [
+        {
+          "Name": "resetWorld",
+          "Format": "0 or 1",
+          "Description": "1 respawns enemies (Elden Ring meaning)."
+        },
+        {
+          "Name": "resetMainCharacter",
+          "Format": "0 or 1",
+          "Description": "1 restores the player's HP and FP (Elden Ring meaning)."
+        },
+        {
+          "Name": "resetMagicCharges",
+          "Format": "0 or 1",
+          "Description": "1 restores spell uses (Elden Ring meaning)."
+        },
+        {
+          "Name": "restoreEstus",
+          "Format": "0 or 1",
+          "Description": "1 refills the flasks (Elden Ring meaning)."
+        },
+        {
+          "Name": "addHours",
+          "Format": "",
+          "Description": "Hours to add to the clock."
+        },
+        {
+          "Name": "addMinutes",
+          "Format": "",
+          "Description": "Minutes to add."
+        },
+        {
+          "Name": "addSeconds",
+          "Format": "",
+          "Description": "Seconds to add."
+        },
+        {
+          "Name": "blackScreenTime",
+          "Format": "seconds",
+          "Description": "How long the screen stays black."
+        },
+        {
+          "Name": "clockStartupDelayS",
+          "Format": "seconds",
+          "Description": "Delay before the clock starts moving."
+        },
+        {
+          "Name": "clockMoveTimeS",
+          "Format": "seconds",
+          "Description": "How long the clock takes to move."
+        },
+        {
+          "Name": "clockFinishDelayS",
+          "Format": "seconds",
+          "Description": "Delay after the clock stops."
+        },
+        {
+          "Name": "fadeOutTime",
+          "Format": "seconds",
+          "Description": "Length of the fade to black."
+        },
+        {
+          "Name": "fadeInTime",
+          "Format": "seconds",
+          "Description": "Length of the fade back in."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 119,
+      "Name": "RunMachine",
+      "Description": "Runs another state machine (m...) of this ESD file.\n\nVanilla runs it every frame in a while block after checking MachineExists, and reads the machine's return value with GetMachineResult.",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "The ID of the machine to run."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 120,
+      "Name": "EndMachine",
+      "Description": "Stops a state machine of this ESD file that is running.",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "The ID of the machine to stop."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 121,
+      "Name": "GiveSpEffectToSelf",
+      "Description": "Applies a SpEffect to this character (the one the talk script runs on).",
+      "Params": [
+        {
+          "Name": "speffectId",
+          "Format": "",
+          "Description": "The SpEffectParam row to apply."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 123,
+      "Name": "RequestAnimation",
+      "Description": "Asks a character to play an animation.\n\nVanilla usually runs it every frame in a while block, so the animation keeps playing while that state is active.",
+      "Params": [
+        {
+          "Name": "animationId",
+          "Format": "",
+          "Description": "The animation ID (TAE ID), for example 90300."
+        },
+        {
+          "Name": "entityId",
+          "Format": "-1 for this character",
+          "Description": "Usually -1. A few vanilla scripts pass another character's entity ID, which probably plays the animation on that character."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 138,
+      "Name": "ChangeCamera",
+      "Description": "Switches the camera used during a conversation.\n\nVanilla sets 1000000 when a conversation starts and -1 when it ends.",
+      "Params": [
+        {
+          "Name": "cameraId",
+          "Format": "-1 for default",
+          "Description": "The camera setting to use. Vanilla only uses 1000000 and -1."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 139,
+      "Name": "SetLookAtEntityForTalk",
+      "Description": "Makes a character look at another entity while talking. Vanilla runs it every frame in a while block, and (-1, -1) clears it.",
+      "Params": [
+        {
+          "Name": "lookerEntityId",
+          "Format": "-1 for this character",
+          "Description": "Usually an entity ID or -1. Probably the character that turns its head; its exact meaning is not known."
+        },
+        {
+          "Name": "entityId",
+          "Format": "",
+          "Description": "The entity to look at, -1 or 0 for none. 10000 is the player."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 140,
+      "Name": "SetCanOpenMap",
+      "Description": "Allows or blocks opening the map. Vanilla turns it on while the site of grace menu is open and off when it closes.",
+      "Params": [
+        {
+          "Name": "canOpen",
+          "Format": "0 or 1",
+          "Description": "1 allows the map, 0 blocks it."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 149,
+      "Name": "AddTalkListDataAlt",
+      "Description": "Adds one option to the talk menu, with a sort key and an optional 'new' marker. Use with ShowShopMessageAlt so options are ordered by the sort key.\n\nVanilla often passes GetEquipmentSortID of an item as the sort key, so the options follow the inventory order.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "",
+          "Description": "The number returned by GetTalkListEntryResult when this option is chosen. Vanilla uses 99 for 'Leave'."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The option's text, from the Event Text for Talk FMG."
+        },
+        {
+          "Name": "unknown",
+          "Format": "-1",
+          "Description": "Always -1 in vanilla scripts."
+        },
+        {
+          "Name": "sortId",
+          "Format": "",
+          "Description": "The sort key. Vanilla often passes the slot number, for example 99 for 'Leave' so it comes last, or 0."
+        },
+        {
+          "Name": "addIndicator",
+          "Format": "0 or 1",
+          "Description": "1 marks the option as new."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 150,
+      "Name": "ShowShopMessageAlt",
+      "Description": "Opens the talk menu like ShowShopMessage, optionally ordering the options by the sort key given to AddTalkListDataAlt.",
+      "Params": [
+        {
+          "Name": "optionsType",
+          "Format": "",
+          "Description": "The menu style. Vanilla mostly uses Regular."
+        },
+        {
+          "Name": "useSortId",
+          "Format": "0 or 1",
+          "Description": "1 orders the options by sort key. Vanilla always passes 1."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 151,
+      "Name": "OpenCommenceExpeditionMenu",
+      "Description": "Opens the menu for setting out on an expedition.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(34, 0) until it closes.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 152,
+      "Name": "OpenChangeCharacterMenu",
+      "Description": "Opens the menu for choosing which Nightfarer to play.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(35, 0) until it closes, then checks DidYouDoSomethingInTheMenu(6) to see whether the character was changed.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 153,
+      "Name": "OpenVisualCodex",
+      "Description": "Opens the Visual Codex (the menu for changing a Nightfarer's look).\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(36, 0) until it closes.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 154,
+      "Name": "OpenRelicMenu",
+      "Description": "Opens the relic menu (equipping relics on a vessel).\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(37, 0) until it closes.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 155,
+      "Name": "OpenJarShop",
+      "Description": "Opens a shop menu listing the ShopLineupParam rows in a range, like OpenRegularShop, for the Roundtable shops that use it.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(38, 0) until it closes.",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "The first ShopLineupParam row to list."
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "The last ShopLineupParam row to list (inclusive)."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 156,
+      "Name": null,
+      "Description": "Used once, in the site of grace script left over from Elden Ring, each time the player comes within range. Its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 157,
+      "Name": "OpenJournal",
+      "Description": "Opens the journal menu.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(39, 0) until it closes.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 158,
+      "Name": "UnlockGarb",
+      "Description": "Unlocks a garb (an outfit) for the player.\n\nVanilla calls it when a Roundtable character hands over an outfit, after setting the event flag that records it.",
+      "Params": [
+        {
+          "Name": "garbId",
+          "Format": "",
+          "Description": "The garb to unlock, for example 101000."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 159,
+      "Name": "OpenSparringEquipmentMenu",
+      "Description": "Opens the equipment menu for the sparring grounds.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(40, 0) until it closes.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 160,
+      "Name": "OpenReplicateArmamentMenu",
+      "Description": "Opens the menu for replicating an armament.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(41, 0) until it closes.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 162,
+      "Name": "AddMurk",
+      "Description": "Gives the player Murk (the Roundtable currency).\n\nVanilla uses it once, when a character rewards the player.",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "",
+          "Description": "The amount of Murk to give. A negative value probably takes Murk away."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 163,
+      "Name": null,
+      "Description": "Probably sets the state of a mission or quest entry. f304 reads the same IDs back, and vanilla often calls RequestSave right after.",
+      "Params": [
+        {
+          "Name": "entryId",
+          "Format": "",
+          "Description": "The entry, for example 1010."
+        },
+        {
+          "Name": "state",
+          "Format": "",
+          "Description": "The state to set. Vanilla uses 1 to 3."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 164,
+      "Name": null,
+      "Description": "Starts a request that vanilla waits on with f305 before doing something that changes the player's progress (for example ConcludeRemembrance). Its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 166,
+      "Name": null,
+      "Description": "Records a progress step. Vanilla's progress scripts call it with c1_169 and the same two numbers each time a step is reached, for example (0, 0), (0, 1) and so on. Its effect is not known.",
+      "Params": [
+        {
+          "Name": "stage",
+          "Format": "",
+          "Description": "The first number. Vanilla uses 0 to 8."
+        },
+        {
+          "Name": "step",
+          "Format": "",
+          "Description": "The second number. Vanilla uses 0 to 4."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 167,
+      "Name": "OpenGarbShop",
+      "Description": "Opens the shop for buying garbs (outfits), listing ShopLineupParam rows.\n\nVanilla passes two more values after the range: a second range of rows, or -1, -1 for none. Vanilla waits with CheckSpecificPersonMenuIsOpen(43, 0) until it closes.",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "The first ShopLineupParam row to list."
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "The last ShopLineupParam row to list (inclusive)."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 169,
+      "Name": null,
+      "Description": "Records a progress step, always called together with c1_166 and the same two numbers. Its effect is not known.",
+      "Params": [
+        {
+          "Name": "stage",
+          "Format": "",
+          "Description": "The first number. Vanilla uses 0 to 8."
+        },
+        {
+          "Name": "step",
+          "Format": "",
+          "Description": "The second number. Vanilla uses 0 to 4."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 170,
+      "Name": "OpenLegendaryEnhanceShop",
+      "Description": "Opens an upgrade menu for legendary armaments.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(44, 0) until it closes.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 171,
+      "Name": null,
+      "Description": "Vanilla runs it every frame in a while block in the main talk state of almost every character, after RemoveMyAggro. Its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 172,
+      "Name": null,
+      "Description": "Vanilla runs it every frame in a while block during some conversations, with the camera changed. Its effect is not known.",
+      "Params": [
+        {
+          "Name": "unknown1",
+          "Format": "",
+          "Description": "Vanilla uses 1, 2, 3 or 9."
+        },
+        {
+          "Name": "unknown2",
+          "Format": "",
+          "Description": "Vanilla uses 0, 2, 3 or 9."
+        },
+        {
+          "Name": "unknown3",
+          "Format": "",
+          "Description": "Usually 9."
+        },
+        {
+          "Name": "unknown4",
+          "Format": "",
+          "Description": "Usually 9."
+        },
+        {
+          "Name": "unknown5",
+          "Format": "",
+          "Description": "Usually 9."
+        },
+        {
+          "Name": "unknown6",
+          "Format": "",
+          "Description": "Usually 9."
+        },
+        {
+          "Name": "unknown7",
+          "Format": "",
+          "Description": "Usually 9."
+        },
+        {
+          "Name": "unknown8",
+          "Format": "",
+          "Description": "Usually 9."
+        },
+        {
+          "Name": "unknown9",
+          "Format": "",
+          "Description": "Usually 9."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 173,
+      "Name": "AwardItemLotEquipment",
+      "Description": "Gives the player the items of an item lot and shows them in a menu.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(45, 0) until it closes.",
+      "Params": [
+        {
+          "Name": "itemLotParamRow",
+          "Format": "",
+          "Description": "The item lot row to award."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 174,
+      "Name": "ShowShopMessageWithTalk",
+      "Description": "Opens a choice list built with AddTalkListData or AddTalkListDataAlt while a character speaks a line.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(12, 0) and then reads the choice with GetTalkListEntryResult.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "Always 0 in vanilla scripts."
+        },
+        {
+          "Name": "talkParamRow",
+          "Format": "",
+          "Description": "The TalkParam row of the line spoken with the choices."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 176,
+      "Name": "OpenSparringSettingsMenu",
+      "Description": "Opens the settings menu for the sparring grounds.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(46, 0) until it closes.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 178,
+      "Name": null,
+      "Description": "Used twice in one progress script, with 0, before an event flag is set. Its effect is not known.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 180,
+      "Name": "ConcludeRemembrance",
+      "Description": "Ends the current Remembrance (a Nightfarer's personal story).\n\nVanilla calls it once, after c1_164 and waiting for f305.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 181,
+      "Name": null,
+      "Description": "Used once, after c1_164 and waiting for f305. It may warp the player to a Remembrance encounter. Its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 182,
+      "Name": "AddSovereignSigils",
+      "Description": "Changes how many Sovereign Sigils the player has. Read the count with CompareSovereignSigils.",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "",
+          "Description": "The number to add. Negative takes sigils away: vanilla uses -1 and -3 as the price of an exchange."
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 183,
+      "Name": "OpenCatalogShop",
+      "Description": "Opens a shop paid in its own currency, listing the ShopLineupParam rows in a range.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(47, 0) until it closes.",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "The first ShopLineupParam row to list."
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "The last ShopLineupParam row to list (inclusive)."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 184,
+      "Name": "ExchangeAntiques",
+      "Description": "Exchanges one antique for another.\n\nVanilla takes the Sovereign Sigils first with AddSovereignSigils, then calls this.",
+      "Params": [
+        {
+          "Name": "givenItem",
+          "Format": "",
+          "Description": "The antique the player gives."
+        },
+        {
+          "Name": "receivedItems",
+          "Format": "",
+          "Description": "The antique the player receives."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 1,
+      "Name": "GetDistanceToPlayer",
+      "Description": "Gets the distance between this character and the player.\n\nVanilla compares it against a range to start talking and against a larger range to end the conversation when the player walks away.",
+      "Returns": "The horizontal distance in metres.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 3,
+      "Name": "CheckSelfDeath",
+      "Description": "Checks whether this character is dead.",
+      "Returns": "1 when this character is dead, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 5,
+      "Name": "IsAttackedBySomeone",
+      "Description": "Checks whether this character has been attacked. Vanilla uses it to switch to the hostile branch of a talk script; RemoveMyAggro calms the character again.",
+      "Returns": "1 when this character has been attacked, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 9,
+      "Name": "IsPlayerAttacking",
+      "Description": "Checks whether the player is attacking (swinging a weapon or casting).",
+      "Returns": "1 when the player is attacking, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 10,
+      "Name": "GetRelativeAngleBetweenSelfAndPlayer",
+      "Description": "Gets the angle between the direction this character faces and the direction from this character to the player. Small values mean this character is facing the player.",
+      "Returns": "The angle in degrees (0-180).",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 12,
+      "Name": "GetTalkInterruptReason",
+      "Description": "Gets a code for why the conversation was interrupted.\n\nVanilla only compares it with 6, next to the 'player walked away' distance check, and ends the conversation when it matches.",
+      "Returns": "An interrupt reason code. The meaning of the codes other than 6 is not known.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 14,
+      "Name": "GetOneLineHelpStatus",
+      "Description": "Checks whether the action prompt (the one-line help shown at the bottom of the screen) can be shown.\n\nVanilla tests it together with IsClientPlayer, IsPlayerDead and IsCharacterDisabled before allowing the player to start a conversation.",
+      "Returns": "A status flag (0 or 1).",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 15,
+      "Name": "GetEventFlag",
+      "Description": "Reads an event flag.",
+      "Params": [
+        {
+          "Name": "eventFlagId",
+          "Format": "",
+          "Description": "The event flag to read."
+        }
+      ],
+      "Returns": "1 (On) when the flag is set, else 0 (Off).",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 16,
+      "Name": "DoesPlayerHaveItem",
+      "Description": "Checks whether the player has at least one of an item in their inventory.",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "The item's type."
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "The item's row ID in the param of that type."
+        }
+      ],
+      "Returns": "1 when the player has the item, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 19,
+      "Name": "IsClientPlayer",
+      "Description": "Checks whether the player is in someone else's world (summoned or invading). Vanilla blocks talking in that case.",
+      "Returns": "1 when the player is not in their own world, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 22,
+      "Name": "GetGenericDialogButtonResult",
+      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog.",
+      "Returns": "The button pressed, as a DialogResult value.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 23,
+      "Name": "GetTalkListEntryResult",
+      "Description": "Gets the option the player chose in the talk menu (ShowShopMessage, ShowShopMessageAlt or OpenConversationChoicesMenu).\n\nCall ClearPreviousMenuSelection before opening a new menu so an old choice is not read again.",
+      "Returns": "The slot number given to AddTalkListData for the chosen option. 0 is probably returned when the menu was closed without a choice.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 25,
+      "Name": "IsMenuOpen",
+      "Description": "Checks whether a menu is open. Vanilla only uses it with Bonfire, to check for the site of grace menu.\n\nThe other enum names come from Dark Souls III and may not match Nightreign's menus.",
+      "Params": [
+        {
+          "Name": "menu",
+          "Format": "",
+          "Description": "The menu to check."
+        }
+      ],
+      "Returns": "1 when the menu is open, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 26,
+      "Name": "IsCharacterDisabled",
+      "Description": "Checks whether this character is disabled (hidden or switched off by an event). Vanilla blocks talking in that case.",
+      "Returns": "1 when this character is disabled, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 27,
+      "Name": "IsPlayerDead",
+      "Description": "Checks whether the player is dead.",
+      "Returns": "1 when the player is dead, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 28,
+      "Name": "DidYouDoSomethingInTheMenu",
+      "Description": "Checks whether the player did something in the menu that just closed, for example changed their Nightfarer. Vanilla uses it to pick the line the character says afterwards.",
+      "Params": [
+        {
+          "Name": "actionType",
+          "Format": "",
+          "Description": "Which kind of action to check. Not a menu number. Vanilla uses 6 after the change character menu, and 8, 9 and 10 elsewhere."
+        }
+      ],
+      "Returns": "1 when the player did that action, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 29,
+      "Name": "GetStatus",
+      "Description": "Gets one of the player's stats, like GetPlayerStat. Vanilla uses it with RuneLevel to work out the level up cost with GetLevelUpSoulCost.",
+      "Params": [
+        {
+          "Name": "stat",
+          "Format": "",
+          "Description": "The stat to read."
+        }
+      ],
+      "Returns": "The stat's value.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 34,
+      "Name": "GetPlayerYDistance",
+      "Description": "Gets the vertical distance between this character and the player. Vanilla checks it with IsCharacterDisabled before letting a character talk.",
+      "Returns": "The vertical distance, probably in metres.",
+      "Verified": false,
+      "Params": []
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 37,
+      "Name": "CompareBonfireState",
+      "Description": "Checks the state of the site of grace this script belongs to.\n\nVanilla only allows using the grace while the state is 1, and stands the player up from resting when it becomes 0, so 1 probably means usable (for example no enemies nearby).",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "0 or 1",
+          "Description": "The state to compare with."
+        }
+      ],
+      "Returns": "1 when the grace is in that state, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 38,
+      "Name": "CompareBonfireLevel",
+      "Description": "Compares the level of the site of grace this script belongs to with a value. Vanilla checks it against 0 to see whether the grace has not been activated yet (see OfferHumanity).",
+      "Params": [
+        {
+          "Name": "comparison",
+          "Format": "",
+          "Description": "How to compare."
+        },
+        {
+          "Name": "level",
+          "Format": "",
+          "Description": "The value to compare with."
+        }
+      ],
+      "Returns": "1 when the comparison holds, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 45,
+      "Name": "ComparePlayerStat",
+      "Description": "Compares one of the player's stats with a value.",
+      "Params": [
+        {
+          "Name": "stat",
+          "Format": "",
+          "Description": "The stat to compare. Vanilla uses RunesCollected (runes held) and RuneLevel (the player's level)."
+        },
+        {
+          "Name": "comparison",
+          "Format": "",
+          "Description": "How to compare."
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "The value to compare with."
+        }
+      ],
+      "Returns": "1 when the comparison holds, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 47,
+      "Name": "ComparePlayerInventoryNumber",
+      "Description": "Compares how many of an item the player has with a value.",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "The item's type."
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "The item's row ID in the param of that type."
+        },
+        {
+          "Name": "comparison",
+          "Format": "",
+          "Description": "How to compare."
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "The count to compare with."
+        },
+        {
+          "Name": "checkStorage",
+          "Format": "0 or 1",
+          "Description": "1 probably also counts the items in storage. Vanilla often tests the same item with 0 and with 1."
+        }
+      ],
+      "Returns": "1 when the comparison holds, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 50,
+      "Name": "CompareRNGValue",
+      "Description": "Compares the random number rolled by ShuffleRNGSeed with a value, to pick random dialogue.",
+      "Params": [
+        {
+          "Name": "comparison",
+          "Format": "",
+          "Description": "How to compare."
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "The value to compare with. Must be below the maximum given to ShuffleRNGSeed."
+        }
+      ],
+      "Returns": "1 when the comparison holds, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 52,
+      "Name": "IsMultiplayerInProgress",
+      "Description": "Checks whether another player is in the world (co-op or invasion).",
+      "Returns": "1 during multiplayer, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 56,
+      "Name": "CheckActionButtonArea",
+      "Description": "Checks whether the player pressed the action button to talk, inside the area an ActionButtonParam row defines around this character. This is how vanilla starts a conversation.",
+      "Params": [
+        {
+          "Name": "actionButtonParamRow",
+          "Format": "",
+          "Description": "The ActionButtonParam row (range, angle and prompt text)."
+        }
+      ],
+      "Returns": "1 when the action button was pressed in the area, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 57,
+      "Name": "CheckSpecificPersonTalkHasEnded",
+      "Description": "Checks whether the line started with TalkToPlayer has finished. Vanilla checks it after every line before moving on.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "Almost always 0 in vanilla scripts (1 or 2 in a few). Its meaning is not known."
+        }
+      ],
+      "Returns": "1 when the line has ended, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 58,
+      "Name": "CheckSpecificPersonGenericDialogIsOpen",
+      "Description": "Checks whether a message box opened with OpenGenericDialog is still open.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "Always 0 in vanilla scripts."
+        }
+      ],
+      "Returns": "1 while a message box is open, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 59,
+      "Name": "CheckSpecificPersonMenuIsOpen",
+      "Description": "Checks whether a menu opened by this talk script is still open. Vanilla checks it after opening a menu, together with CheckSpecificPersonGenericDialogIsOpen(0), to wait until the player closes it.\n\nMenu numbers seen in vanilla: 1 talk menu, 5 shop, 9 upgrade, 10 level up, 12 conversation choices, 34 expedition, 35 change Nightfarer, 36 Visual Codex, 37 relics, 38 jar shop, 39 journal, 40 sparring equipment, 41 replicate armament, 43 garb shop, 44 legendary upgrade, 45 item lot reward, 46 sparring settings, 47 catalog shop.",
+      "Params": [
+        {
+          "Name": "menuType",
+          "Format": "-1 for any",
+          "Description": "The menu number to check."
+        },
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "Always 0 in vanilla scripts."
+        }
+      ],
+      "Returns": "1 while the menu is open, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 60,
+      "Name": "DoesSelfHaveSpEffect",
+      "Description": "Checks whether this character has a SpEffect active.",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "The SpEffectParam row to look for."
+        }
+      ],
+      "Returns": "1 when the effect is active, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 61,
+      "Name": "DoesPlayerHaveSpEffect",
+      "Description": "Checks whether the player has a SpEffect active.",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "The SpEffectParam row to look for."
+        }
+      ],
+      "Returns": "1 when the effect is active, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 100,
+      "Name": "GetWorkValue",
+      "Description": "Reads a number stored with SetWorkValue.",
+      "Params": [
+        {
+          "Name": "workValueIndex",
+          "Format": "0-3",
+          "Description": "The slot to read."
+        }
+      ],
+      "Returns": "The stored value.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 102,
+      "Name": "GetCurrentStateElapsedFrames",
+      "Description": "Gets how many frames the current state has been running. Vanilla often tests it against 1 to wait one frame, for example before checking that an animation has ended.",
+      "Returns": "The number of frames since the state was entered.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 103,
+      "Name": "GetCurrentStateElapsedTime",
+      "Description": "Gets how long the current state has been running. Use it to wait a set time.",
+      "Returns": "The time in seconds since the state was entered.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 104,
+      "Name": "GetPlayerStat",
+      "Description": "Gets one of the player's stats. Vanilla uses it with RuneLevel (the player's level).",
+      "Params": [
+        {
+          "Name": "stat",
+          "Format": "",
+          "Description": "The stat to read."
+        }
+      ],
+      "Returns": "The stat's value.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 105,
+      "Name": "GetLevelUpSoulCost",
+      "Description": "Gets the number of runes needed to go from one level to another.\n\nVanilla passes the current level and the level plus one, stores the result with SetWorkValue and shows it with SetMessageTagValue.",
+      "Params": [
+        {
+          "Name": "currentLevel",
+          "Format": "",
+          "Description": "The level to start from."
+        },
+        {
+          "Name": "newLevel",
+          "Format": "",
+          "Description": "The level to reach."
+        }
+      ],
+      "Returns": "The rune cost.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 107,
+      "Name": "GetWhetherChrEventAnimHasEnded",
+      "Description": "Checks whether a character's event animation (for example the one started by TurnCharacterToFaceEntity) has finished.",
+      "Params": [
+        {
+          "Name": "CharacterEntityId",
+          "Format": "",
+          "Description": "The character's entity ID. 10000 is the player."
+        }
+      ],
+      "Returns": "1 when the animation has ended, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 109,
+      "Name": "GetEstusAllocation",
+      "Description": "Gets how many flask charges are given to one flask.",
+      "Params": [
+        {
+          "Name": "flaskToCheck",
+          "Format": "",
+          "Description": "HP for the Crimson Tears flask, FP for the Cerulean Tears flask."
+        }
+      ],
+      "Returns": "The number of charges allotted to that flask.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 110,
+      "Name": "GetTotalBonfireLevel",
+      "Description": "Gets the player's total number of flask charges (set with BonfireActivation).",
+      "Returns": "The total number of flask charges.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 202,
+      "Name": "GetMachineResult",
+      "Description": "Gets the value returned by the state machine run with RunMachine.",
+      "Returns": "The machine's return value.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 203,
+      "Name": "MachineExists",
+      "Description": "Checks whether this ESD file has a state machine with an ID. Vanilla checks it before RunMachine.",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "The machine ID to look for."
+        }
+      ],
+      "Returns": "1 when the machine exists, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 228,
+      "Name": "PlayerDiedFromFallInstantly",
+      "Description": "Checks whether the player died by falling from a height that kills outright. Vanilla tests it with PlayerDiedFromFallDamage to skip lines after a fall death.",
+      "Returns": "1 when the player died that way, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 229,
+      "Name": "PlayerDiedFromFallDamage",
+      "Description": "Checks whether the player died from fall damage.",
+      "Returns": "1 when the player died that way, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 236,
+      "Name": "GetEquipmentSortID",
+      "Description": "Gets an item's sort ID, its position in inventory order. Vanilla passes it to AddTalkListDataAlt so options follow the inventory order.",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "The item's type."
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "The item's row ID in the param of that type."
+        }
+      ],
+      "Returns": "The item's sort ID.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 300,
+      "Name": "GetMaxRuneLevel",
+      "Description": "Gets the highest level the player can reach. Vanilla compares GetPlayerStat(RuneLevel) with it before offering to level up.",
+      "Params": [],
+      "Returns": "The maximum level.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 301,
+      "Name": null,
+      "Description": "Reads a progress value selected by a number. Vanilla uses many keys (1 to 24, 51, 52, and -1) and compares the result with small numbers such as 1 to 7, or 51 for key 15. Its meaning is not known.",
+      "Params": [
+        {
+          "Name": "key",
+          "Format": "",
+          "Description": "Which value to read."
+        }
+      ],
+      "Returns": "A number. Its meaning is not known.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 302,
+      "Name": null,
+      "Description": "Reads a progress count. Vanilla mostly passes -1 and compares the result with 1 to 4; it may be the number of Nightlords defeated, or part of the personal story progress.",
+      "Params": [
+        {
+          "Name": "key",
+          "Format": "",
+          "Description": "Usually -1. Vanilla also uses 1, 3, 7 and 10."
+        }
+      ],
+      "Returns": "A number. Its meaning is not known.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 303,
+      "Name": "GetHeroExpeditionCount",
+      "Description": "Gets how many expeditions the player has made with a Nightfarer. Vanilla checks it against 1 or 2 to pick that Nightfarer's first lines.",
+      "Params": [
+        {
+          "Name": "hero",
+          "Format": "",
+          "Description": "The Nightfarer."
+        }
+      ],
+      "Returns": "The number of expeditions.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 304,
+      "Name": null,
+      "Description": "Probably reads the state of a mission or quest entry, set by c1_163 with the same IDs.",
+      "Params": [
+        {
+          "Name": "entryId",
+          "Format": "",
+          "Description": "The entry, for example 101 or 602."
+        }
+      ],
+      "Returns": "The entry's state. Vanilla compares it with 1, 2 and 3.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 305,
+      "Name": null,
+      "Description": "Checks whether the request started with c1_164 has finished. Vanilla waits on it after c1_164 before going on.",
+      "Returns": "Non-zero when done, probably.",
+      "Verified": false,
+      "Params": []
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 308,
+      "Name": null,
+      "Description": "Vanilla only calls it with 4 and compares the result with 20300. Its effect is not known.",
+      "Params": [
+        {
+          "Name": "key",
+          "Format": "4",
+          "Description": "4 in vanilla scripts."
+        }
+      ],
+      "Returns": "A number. Its meaning is not known.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 309,
+      "Name": "GetChrHero",
+      "Description": "Gets which Nightfarer the player is playing. Vanilla uses it to pick lines for that character.",
+      "Params": [],
+      "Returns": "The Nightfarer, as a Hero value.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 310,
+      "Name": null,
+      "Description": "Used twice in vanilla (with 0 and 6). Its effect is not known.",
+      "Params": [
+        {
+          "Name": "key",
+          "Format": "",
+          "Description": "Vanilla uses 0 and 6."
+        }
+      ],
+      "Returns": "A number. Vanilla compares it with 1 and 2.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 312,
+      "Name": null,
+      "Description": "Used twice in vanilla. Its effect is not known.",
+      "Returns": "A number. Vanilla compares it with 1 and 6.",
+      "Verified": false,
+      "Params": []
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 314,
+      "Name": "CountEventFlags",
+      "Description": "Counts how many event flags in a range are on.",
+      "Params": [
+        {
+          "Name": "startingFlagId",
+          "Format": "",
+          "Description": "The first event flag of the range."
+        },
+        {
+          "Name": "endingFlagId",
+          "Format": "",
+          "Description": "The last event flag of the range (inclusive)."
+        }
+      ],
+      "Returns": "The number of flags that are on.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 315,
+      "Name": null,
+      "Description": "Used three times in vanilla, with 7. Its effect is not known.",
+      "Params": [
+        {
+          "Name": "key",
+          "Format": "7",
+          "Description": "7 in vanilla scripts."
+        }
+      ],
+      "Returns": "A number. Vanilla compares it with 5, 6 and 7.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 316,
+      "Name": null,
+      "Description": "Used in a few vanilla scripts to choose a branch after a conversation. Its effect is not known.",
+      "Returns": "A number, tested as 0 or not 0.",
+      "Verified": false,
+      "Params": []
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 317,
+      "Name": "GetCurrentScenarioSection",
+      "Description": "Gets the current section of the story. Vanilla compares it with values such as 0, 2, 4, 7 and 51 to pick lines.",
+      "Params": [],
+      "Returns": "The section number. It is not a Hero value despite the catalogue type.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 318,
+      "Name": "GetHeroWinCount",
+      "Description": "Gets how many expeditions the player has won with a Nightfarer.",
+      "Params": [
+        {
+          "Name": "hero",
+          "Format": "",
+          "Description": "The Nightfarer."
+        }
+      ],
+      "Returns": "The number of wins.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 319,
+      "Name": "GetRequestGameMode",
+      "Description": "Gets the game mode the player has asked for. Vanilla compares it with 2 next to the 'player walked away' check, ending the conversation when it matches.",
+      "Params": [],
+      "Returns": "A game mode number.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 320,
+      "Name": "CompareSovereignSigils",
+      "Description": "Compares how many Sovereign Sigils the player has with a value. Vanilla checks it before taking sigils with AddSovereignSigils.",
+      "Params": [
+        {
+          "Name": "comparison",
+          "Format": "",
+          "Description": "How to compare."
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "The value to compare with."
+        }
+      ],
+      "Returns": "1 when the comparison holds, else 0.",
+      "Verified": true
+    }
+  ]
+}

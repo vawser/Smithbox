@@ -61,6 +61,8 @@ public class HavokScriptView
         Owner = owner;
         CodeBox.Completions = ctx => HavokCompletionSource.Suggest(ctx, View.Project.Descriptor.ProjectType,
             CurrentScripts(), Owner.Symbols);
+        CodeBox.HoverDoc = w => HavokHoverDocs.For(w, CodeBox.State.Document, View.Project.Descriptor.ProjectType,
+            CurrentScripts());
     }
 
     /// <summary>The scripts paired with the shown behavior file</summary>

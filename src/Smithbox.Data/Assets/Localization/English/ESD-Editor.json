@@ -505,6 +505,10 @@
     { "Key": "ESD_Reference_Missing_All", "Text": "{0}: no talk script holds this" },
     { "Key": "ESD_Reference_No_Param_Row", "Text": "{0} has no row {1}" },
     { "Key": "ESD_Reference_Search_All", "Text": "Search every talk script" },
-    { "Key": "ESD_Reference_Search_All_TT", "Text": "Read every talk script binder in the project to find this ID, and open it in the ESD Editor if one holds it. Can take a moment the first time." }
+    { "Key": "ESD_Reference_Search_All_TT", "Text": "Read every talk script binder in the project to find this ID, and open it in the ESD Editor if one holds it. Can take a moment the first time." },
+    { "Key": "ESD_Hover_Command_Id", "Text": "Command {0}:{1}" },
+    { "Key": "ESD_Hover_Function_Id", "Text": "Function {0}" },
+    { "Key": "ESD_Hover_Old_Names", "Text": "Also known as: {0}" },
+    { "Key": "ESD_Hover_Role", "Text": "refers to: {0}" }
   ]
 }

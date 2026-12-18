@@ -59,6 +59,16 @@ public static class EsdExprText
     private static bool IsIdentifier(string s) =>
         s.Length > 0 && (char.IsLetter(s[0]) || s[0] == '_') && s.All(ch => char.IsLetterOrDigit(ch) || ch == '_');
 
+    /// <summary>The function a name in text stands for: f&lt;id&gt;, or a catalogue name that names only one function; else null</summary>
+    public static long? FunctionId(EsdKindCatalog cat, string name)
+    {
+        if (name.Length > 1 && name[0] == 'f' && long.TryParse(name[1..], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var fid))
+            return fid;
+        if (cat != null && NamesOf(cat).Functions.TryGetValue(name, out var named))
+            return named;
+        return null;
+    }
+
     /// <summary>A function's name in text: its catalogue name when that names only it, else f&lt;id&gt;</summary>
     public static string FunctionName(EsdKindCatalog cat, long id)
     {

@@ -1,0 +1,2117 @@
+{
+  "Game": "AC6",
+  "Source": "",
+  "Entries": [
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 1,
+      "Name": "TalkToPlayer",
+      "Description": "Plays a line of dialogue (voice and subtitle), such as a radio line during a mission.\n\nVanilla scripts wait for the line to finish with CheckSpecificPersonTalkHasEnded(0) before moving on.",
+      "Params": [
+        {
+          "Name": "talkParamRow",
+          "Format": "",
+          "Description": "The TalkParam row of the line to speak."
+        },
+        {
+          "Name": "unknown1",
+          "Format": "-1",
+          "Description": "Always -1 in vanilla scripts."
+        },
+        {
+          "Name": "unknown2",
+          "Format": "-1",
+          "Description": "Always -1 in vanilla scripts."
+        },
+        {
+          "Name": "mode",
+          "Format": "0 or 1",
+          "Description": "Not an event flag despite the old name. Vanilla almost always passes 1. Its meaning is not known."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 5,
+      "Name": "RemoveMyAggro",
+      "Description": "Makes this character stop being hostile to the player.\n\nVanilla scripts run it when leaving the 'I was attacked' branch, so a character that was hit can calm down and talk again.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 8,
+      "Name": "ForceEndTalk",
+      "Description": "Ends the current conversation at once. Vanilla calls it right after ClearTalkProgressData.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 9,
+      "Name": "ClearTalkProgressData",
+      "Description": "Resets the conversation state, ending any dialogue in progress.\n\nPart of the standard clean-up block that vanilla scripts run when a conversation is interrupted or ends (with StopEventAnimWithoutForcingConversationEnd, ForceCloseGenericDialog, ForceCloseMenu and ReportConversationEndToHavokBehavior).",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 10,
+      "Name": "ShowShopMessage",
+      "Description": "Opens the talk menu (the list of options) built with AddTalkListData, in older games. Not used in Armored Core VI's vanilla scripts.",
+      "Params": [
+        {
+          "Name": "optionsType",
+          "Format": "",
+          "Description": "The menu style."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 11,
+      "Name": "SetEventFlag",
+      "Description": "Turns an event flag on or off.",
+      "Params": [
+        {
+          "Name": "eventFlagId",
+          "Format": "",
+          "Description": "The event flag to change."
+        },
+        {
+          "Name": "newFlagState",
+          "Format": "",
+          "Description": "On or Off."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 17,
+      "Name": "OpenGenericDialog",
+      "Description": "Shows a message box with text and optional buttons.\n\nRead the button the player pressed with GetGenericDialogButtonResult. Vanilla waits with CheckSpecificPersonGenericDialogIsOpen(0) until it closes.",
+      "Params": [
+        {
+          "Name": "boxType",
+          "Format": "",
+          "Description": "Where and how the box is drawn."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The text to show, from the Event Text for Talk FMG."
+        },
+        {
+          "Name": "defaultResult",
+          "Format": "",
+          "Description": "The result used when the box is left without a choice."
+        },
+        {
+          "Name": "boxStyle",
+          "Format": "",
+          "Description": "The box frame and which buttons it has."
+        },
+        {
+          "Name": "unknown",
+          "Format": "1 or 2",
+          "Description": "Vanilla passes 1 with OrnateNoOptions boxes and 2 with the CenterBottom2 boxes."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 18,
+      "Name": "ForceCloseGenericDialog",
+      "Description": "Closes any message box opened with OpenGenericDialog.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 19,
+      "Name": "AddTalkListData",
+      "Description": "Adds one option to the talk menu, in older games. Not used in Armored Core VI's vanilla scripts.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "",
+          "Description": "The number returned when this option is chosen."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The option's text."
+        },
+        {
+          "Name": "unknown",
+          "Format": "-1",
+          "Description": "-1 in older games."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 21,
+      "Name": "RequestMoviePlayback",
+      "Description": "Plays a movie. Vanilla uses it once, after a fade, and then checks IsMoviePlaying.",
+      "Params": [
+        {
+          "Name": "movieId",
+          "Format": "",
+          "Description": "The movie to play, for example 20100."
+        },
+        {
+          "Name": "unknown",
+          "Format": "1",
+          "Description": "1 in vanilla scripts. Its meaning is not known."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 28,
+      "Name": "OpenMagicEquip",
+      "Description": "Opens the spell memorizing menu in Elden Ring. Not used in Armored Core VI's vanilla scripts.",
+      "Params": [
+        {
+          "Name": "startId",
+          "Format": "-1",
+          "Description": "-1 in Elden Ring."
+        },
+        {
+          "Name": "endId",
+          "Format": "-1",
+          "Description": "-1 in Elden Ring."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 38,
+      "Name": "SetUpdateDistance",
+      "Description": "Sets how far away the player can be for this talk script to keep running.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "metres",
+          "Description": "The distance from the script's owner. Vanilla uses 5000 and 1000, so the script keeps running across the whole map."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 41,
+      "Name": "StartWarpMenuInit",
+      "Description": "Opens the fast travel menu in older games. Armored Core VI's vanilla scripts use it once, in a test map script, with 0. Its effect here is not known.",
+      "Params": [
+        {
+          "Name": "bonfireWarpId",
+          "Format": "",
+          "Description": "The warp point to start on, or -1. The one vanilla call passes 0."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 43,
+      "Name": "EndBonfireKindleAnimLoop",
+      "Description": "Ends the player's resting loop in older games. Not used in Armored Core VI's vanilla scripts.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "",
+          "Description": "An animation offset in older games."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 53,
+      "Name": "RequestUnlockTrophy",
+      "Description": "Unlocks an achievement. Not used in Armored Core VI's vanilla talk scripts.",
+      "Params": [
+        {
+          "Name": "achievementId",
+          "Format": "",
+          "Description": "The achievement to unlock."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 62,
+      "Name": "GiveSpEffectToPlayer",
+      "Description": "Applies a SpEffect to the player.\n\nVanilla often runs it every frame in a while block while a conversation or menu is open, to keep a temporary effect on the player.",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "The SpEffectParam row to apply."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 63,
+      "Name": "ShowTextEffect",
+      "Description": "Shows a large on-screen text effect, such as a mission start or result banner.\n\nHide it with HideTextEffect.",
+      "Params": [
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The text effect to show, for example 10000032."
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 64,
+      "Name": "AddIzalithRankingPoints",
+      "Description": "Left over from Dark Souls. Not used in Armored Core VI's vanilla scripts. Its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 66,
+      "Name": "AcquireGestureOld",
+      "Description": "An older form of AcquireGesture. Not used in vanilla scripts. Its effect is not known.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 67,
+      "Name": "ForceCloseMenu",
+      "Description": "Closes any menu opened by this talk script.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 71,
+      "Name": "ReportConversationEndToHavokBehavior",
+      "Description": "Tells the character's animation (behaviour) that the conversation has ended, so it returns from its talking animation.\n\nVanilla calls it after a line ends and in the standard clean-up block.",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 76,
+      "Name": "OpenConversationChoicesMenu",
+      "Description": "Opens a choice list inside a conversation, in older games. Not used in Armored Core VI's vanilla scripts.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "0 in older games."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 80,
+      "Name": "StopEventAnimWithoutForcingConversationEnd",
+      "Description": "Stops the character's event animation without ending the conversation.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "Always 0 in vanilla scripts."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 81,
+      "Name": "OpenCharaMakeMenu",
+      "Description": "Opens the character appearance menu in Elden Ring. Not used in Armored Core VI's vanilla scripts.",
+      "Params": [
+        {
+          "Name": "mode",
+          "Format": "",
+          "Description": "Which version of the menu to open."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 82,
+      "Name": "OpenChooseQuantityDialog",
+      "Description": "Opens a dialog for picking how many of an item to hand over, in Elden Ring. Not used in Armored Core VI's vanilla scripts.",
+      "Params": [
+        {
+          "Name": "goodsId",
+          "Format": "",
+          "Description": "The goods item whose quantity is chosen."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The dialog's text."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 103,
+      "Name": "TurnCharacterToFaceEntity",
+      "Description": "The name comes from older games, where it turns a character to face another. Armored Core VI's vanilla scripts call it with (100, -1, -1) right after ResupplyPlayer, and with 0 or 10 elsewhere, so it probably does something else here. Its effect is not known.",
+      "Params": [
+        {
+          "Name": "unknown1",
+          "Format": "",
+          "Description": "Vanilla uses 0, 10 and 100."
+        },
+        {
+          "Name": "unknown2",
+          "Format": "-1",
+          "Description": "Always -1 in vanilla scripts."
+        },
+        {
+          "Name": "unknown3",
+          "Format": "-1",
+          "Description": "Always -1 in vanilla scripts."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 117,
+      "Name": "FadeOutAndPassTime",
+      "Description": "Fades the screen. Vanilla scripts leave the first nine values at 0 and set only the last three: a mode, a time and a third value. They then wait for the time with GetCurrentStateElapsedTime, or for IsTimePassComplete.\n\nMode 2 is used before a mission ends (probably fade to black); 1 and 3 elsewhere (probably fade in). The exact meanings are not known.",
+      "Params": [
+        {
+          "Name": "unknown1",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        },
+        {
+          "Name": "unknown2",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        },
+        {
+          "Name": "unknown3",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        },
+        {
+          "Name": "unknown4",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        },
+        {
+          "Name": "unknown5",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        },
+        {
+          "Name": "unknown6",
+          "Format": "",
+          "Description": "0 in vanilla scripts, 6 once."
+        },
+        {
+          "Name": "unknown7",
+          "Format": "",
+          "Description": "0 in vanilla scripts, 30 once."
+        },
+        {
+          "Name": "unknown8",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        },
+        {
+          "Name": "unknown9",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        },
+        {
+          "Name": "mode",
+          "Format": "1, 2 or 3",
+          "Description": "The kind of fade."
+        },
+        {
+          "Name": "time",
+          "Format": "seconds",
+          "Description": "Probably the length of the fade. Vanilla uses 0 to 8."
+        },
+        {
+          "Name": "unknown12",
+          "Format": "0 or 2",
+          "Description": "Usually 2. Its meaning is not known."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 118,
+      "Name": "RunMachine",
+      "Description": "Runs another state machine (m...) of this ESD file.\n\nVanilla runs it every frame in a while block after checking MachineExists, and reads the machine's return value with GetMachineResult.",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "The ID of the machine to run."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 119,
+      "Name": "EndMachine",
+      "Description": "Stops a state machine of this ESD file that is running.",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "The ID of the machine to stop."
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 120,
+      "Name": "GiveSpEffectToSelf",
+      "Description": "Applies a SpEffect to this character (the one the talk script runs on).",
+      "Params": [
+        {
+          "Name": "speffectId",
+          "Format": "",
+          "Description": "The SpEffectParam row to apply."
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 123,
+      "Name": "RequestAnimation",
+      "Description": "Asks this character to play an animation, in older games. Not used in Armored Core VI's vanilla scripts.",
+      "Params": [
+        {
+          "Name": "animationId",
+          "Format": "",
+          "Description": "The animation ID."
+        },
+        {
+          "Name": "unknown",
+          "Format": "-1",
+          "Description": "-1 in older games."
+        }
+      ],
+      "Verified": false,
+      "Returns": ""
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 205,
+      "Name": "LoadMission",
+      "Description": "The name is a guess. Vanilla passes a small number and an ID in the range of the map event IDs, often the same ID with 0, 1 or 2 in different branches, so it may set a value for a map event. Its effect is not known.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "Usually 0. Vanilla also uses 1 to 10 and 99."
+        },
+        {
+          "Name": "id",
+          "Format": "",
+          "Description": "An ID such as 2900 or 5280."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 206,
+      "Name": "UnloadMission",
+      "Description": "The name is a guess. Used a few times in vanilla, with (7, 0), (8, 0), (99, 1) and (99, 2). Its effect is not known.",
+      "Params": [
+        {
+          "Name": "unknown1",
+          "Format": "",
+          "Description": "Vanilla uses 7, 8 and 99."
+        },
+        {
+          "Name": "unknown2",
+          "Format": "",
+          "Description": "Vanilla uses 0, 1 and 2."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 207,
+      "Name": "OpenFreeDialog",
+      "Description": "Shows a dialog box with a text, used in the garage tutorial scripts. Close it with CloseFreeDialog.",
+      "Params": [
+        {
+          "Name": "dialogType",
+          "Format": "",
+          "Description": "Which box to use. Vanilla uses numbers such as 101, 102 and 103."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The text to show."
+        },
+        {
+          "Name": "unknown",
+          "Format": "-1",
+          "Description": "Always -1 in vanilla scripts."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 208,
+      "Name": "CloseFreeDialog",
+      "Description": "Closes a dialog box opened with OpenFreeDialog. Used once in vanilla, with 7.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "",
+          "Description": "7 in the one vanilla call."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 209,
+      "Name": "ShowMapHighlight",
+      "Description": "Highlights an element of the garage screen with a text, to guide the player in the tutorial. Remove it with HideMapHighlight.",
+      "Params": [
+        {
+          "Name": "highlightId",
+          "Format": "",
+          "Description": "What to highlight, for example 60000100."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The text shown with it."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 210,
+      "Name": "HideMapHighlight",
+      "Description": "Removes a highlight shown with ShowMapHighlight.",
+      "Params": [
+        {
+          "Name": "highlightId",
+          "Format": "",
+          "Description": "The same ID passed to ShowMapHighlight."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 212,
+      "Name": "LoadMissionByID",
+      "Description": "Loads a mission by its ID. Used a few times in vanilla, paired with UnloadMissionByID. Its exact effect is not known.",
+      "Params": [
+        {
+          "Name": "missionId",
+          "Format": "",
+          "Description": "The mission."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 213,
+      "Name": "UnloadMissionByID",
+      "Description": "Unloads a mission loaded with LoadMissionByID. Its exact effect is not known.",
+      "Params": [
+        {
+          "Name": "missionId",
+          "Format": "",
+          "Description": "The mission."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 214,
+      "Name": "StartEvent",
+      "Description": "Starts an event script of the current map.\n\nVanilla often waits afterwards with GetMapEventFlag on a related ID.",
+      "Params": [
+        {
+          "Name": "eventSlot",
+          "Format": "0",
+          "Description": "Always 0 in vanilla scripts."
+        },
+        {
+          "Name": "eventId",
+          "Format": "",
+          "Description": "The event to start, for example 2000."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 215,
+      "Name": "StartCommonEvent",
+      "Description": "Starts a common event script (shared by all maps), such as the mission end events.\n\nVanilla often waits afterwards with GetMapEventFlag on the same ID.",
+      "Params": [
+        {
+          "Name": "eventSlot",
+          "Format": "0",
+          "Description": "Always 0 in vanilla scripts."
+        },
+        {
+          "Name": "eventId",
+          "Format": "",
+          "Description": "The event to start, for example 5405."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 216,
+      "Name": "RunParallelMachine",
+      "Description": "Starts another state machine (m...) of this ESD file, running alongside the current one. Stop it with EndParallelMachine.",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "The ID of the machine to run."
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 217,
+      "Name": "EndParallelMachine",
+      "Description": "Stops a state machine started with RunParallelMachine. A machine often ends itself this way.",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "The ID of the machine to stop."
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 218,
+      "Name": "StartMission",
+      "Description": "Starts the mission (sortie). Its exact effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 219,
+      "Name": "EndMission",
+      "Description": "Ends the current mission. Vanilla calls it after EndMissionWithResult and a fade.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 220,
+      "Name": "ReturnFromMission",
+      "Description": "Returns the player from the mission. Used twice in vanilla. Its exact effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 221,
+      "Name": "SetMissionFlag",
+      "Description": "Sets a mission's Unlocked or Complete flag. Read it with GetMissionFlag.\n\nVanilla marks the current mission complete with SetMissionFlag(-1, Complete, On) when it succeeds, and unlocks the next missions.",
+      "Params": [
+        {
+          "Name": "missionId",
+          "Format": "-1 for the current mission",
+          "Description": "The mission."
+        },
+        {
+          "Name": "flag",
+          "Format": "",
+          "Description": "Which flag to set."
+        },
+        {
+          "Name": "flagStatus",
+          "Format": "",
+          "Description": "On or Off."
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 222,
+      "Name": "SendMail",
+      "Description": "Sends an email to the player (read in the garage).",
+      "Params": [
+        {
+          "Name": "mailId",
+          "Format": "",
+          "Description": "The email, for example 99990000. Vanilla also passes GetMailIDForMission."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 224,
+      "Name": "PlayBGM",
+      "Description": "Changes the music. Vanilla passes 0 often, probably to stop the music.",
+      "Params": [
+        {
+          "Name": "bgmId",
+          "Format": "",
+          "Description": "The music to play, for example 40030, or 0."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 225,
+      "Name": "EndMissionWithResult",
+      "Description": "Ends the mission with a result and shows the results screen. Vanilla calls EndMission afterwards.",
+      "Params": [
+        {
+          "Name": "result",
+          "Format": "0 or 1",
+          "Description": "Vanilla uses 0 on success (after SetMissionFlag(-1, Complete, On)) and 1 for the other outcome, after setting only the Unlocked flag (probably failure)."
+        },
+        {
+          "Name": "debriefingId",
+          "Format": "",
+          "Description": "The debriefing to show."
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "A text shown with it."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 226,
+      "Name": "ShowTutorialMessage",
+      "Description": "Shows a tutorial message. Hide it with HideTutorialMessage or HideAllTutorialMessages.",
+      "Params": [
+        {
+          "Name": "tutorialId",
+          "Format": "",
+          "Description": "The tutorial to show, for example 1600000."
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 227,
+      "Name": "StartTalkForTopMenu",
+      "Description": "Not used in Armored Core VI's vanilla scripts. Its effect is not known.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "",
+          "Description": "Its meaning is not known."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 228,
+      "Name": "EndTalkForTopMenu",
+      "Description": "Used once in vanilla. Its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 229,
+      "Name": "HideTextEffect",
+      "Description": "Hides a text effect shown with ShowTextEffect.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "",
+          "Description": "Vanilla passes small numbers (0 to 7), not text IDs, so this is probably the display slot or kind of text effect to hide."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 230,
+      "Name": "PreventPlayerMovement",
+      "Description": "Stops or allows the player's movement.",
+      "Params": [
+        {
+          "Name": "prevent",
+          "Format": "0 or 1",
+          "Description": "1 stops the player moving, 0 allows it again."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 234,
+      "Name": "ShowGenericLogNotification",
+      "Description": "Shows a short notification message in the on-screen log.",
+      "Params": [
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The text to show, for example 110005120."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 235,
+      "Name": "OpenMail",
+      "Description": "Opens an email. Used once in vanilla.",
+      "Params": [
+        {
+          "Name": "mailId",
+          "Format": "",
+          "Description": "The email to open."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 236,
+      "Name": "SetMessageVariationID",
+      "Description": "Selects a variation for later messages, probably so the same script plays different lines. Its exact effect is not known.",
+      "Params": [
+        {
+          "Name": "variationId",
+          "Format": "",
+          "Description": "Vanilla uses 0 to 4."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 237,
+      "Name": "AddArchive",
+      "Description": "Adds an entry to the player's archives. Used once in vanilla.",
+      "Params": [
+        {
+          "Name": "archiveId",
+          "Format": "",
+          "Description": "The archive entry."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 238,
+      "Name": "PlaySE",
+      "Description": "Plays a sound effect.",
+      "Params": [
+        {
+          "Name": "entityId",
+          "Format": "",
+          "Description": "Probably where the sound plays. Vanilla uses 0, 10000 (the player) and 20000."
+        },
+        {
+          "Name": "soundType",
+          "Format": "",
+          "Description": "Probably the sound category. Vanilla uses 0 and 2."
+        },
+        {
+          "Name": "soundId",
+          "Format": "",
+          "Description": "The sound, for example 999991000."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 239,
+      "Name": "ResupplyPlayer",
+      "Description": "Resupplies the player's AC (repair and ammunition), as at a checkpoint.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 240,
+      "Name": "EnableAmmoAndRepairCosts",
+      "Description": "Turns the ammunition and repair costs of the mission on or off. Vanilla only passes 0.",
+      "Params": [
+        {
+          "Name": "costsEnabled",
+          "Format": "0 or 1",
+          "Description": "0 makes ammunition and repairs free."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 241,
+      "Name": "ShowTextEffectWithCounter",
+      "Description": "Shows a text effect with a number in it, such as a count of remaining targets.",
+      "Params": [
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "The text effect to show."
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "The number to show."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 242,
+      "Name": "ShowCharacterInfoOverlay",
+      "Description": "Shows the name and information overlay of a character, such as a named enemy. Hide it with HideCharacterInfoOverlay.",
+      "Params": [
+        {
+          "Name": "entityId",
+          "Format": "",
+          "Description": "The character's entity ID."
+        },
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 243,
+      "Name": "HideCharacterInfoOverlay",
+      "Description": "Hides the overlay shown with ShowCharacterInfoOverlay.",
+      "Params": [
+        {
+          "Name": "entityId",
+          "Format": "",
+          "Description": "The same entity ID."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 244,
+      "Name": "SetSoundState",
+      "Description": "Sets a sound state, probably to switch the music or ambience. Its exact effect is not known.",
+      "Params": [
+        {
+          "Name": "stateId",
+          "Format": "",
+          "Description": "Vanilla uses IDs from 30000100 upwards."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 245,
+      "Name": "HideTutorialMessage",
+      "Description": "Hides a tutorial message shown with ShowTutorialMessage.",
+      "Params": [
+        {
+          "Name": "tutorialId",
+          "Format": "",
+          "Description": "The tutorial to hide."
+        },
+        {
+          "Name": "unknown",
+          "Format": "",
+          "Description": "Usually 1. Its meaning is not known."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 246,
+      "Name": "PlayCutsceneAndWarpPlayer",
+      "Description": "Plays a cutscene and moves the player afterwards. Check IsCutscenePlaying to wait for it.",
+      "Params": [
+        {
+          "Name": "cutsceneId",
+          "Format": "",
+          "Description": "The cutscene, for example 500000."
+        },
+        {
+          "Name": "unknown1",
+          "Format": "0",
+          "Description": "0 in vanilla scripts."
+        },
+        {
+          "Name": "unknown2",
+          "Format": "-1",
+          "Description": "-1 in vanilla scripts."
+        },
+        {
+          "Name": "unknown3",
+          "Format": "-1",
+          "Description": "-1 in vanilla scripts."
+        },
+        {
+          "Name": "unknown4",
+          "Format": "",
+          "Description": "Vanilla uses 172 to 175. Probably the place to move the player to."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 247,
+      "Name": "HideAllTutorialMessages",
+      "Description": "Hides every tutorial message on screen.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 248,
+      "Name": "PlayEndCredits",
+      "Description": "Plays the end credits. Check IsEndCreditsPlaying to wait for them.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "",
+          "Description": "Vanilla uses 0, 1 and 2, probably for the different endings."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 249,
+      "Name": "RunHacking",
+      "Description": "Starts hacking. Check IsHackingComplete and GetHackingDurability while it runs.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 250,
+      "Name": "GiveItemDirectly",
+      "Description": "Gives the player an item (a part) without the item lot.",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "The item's type."
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "The item's row ID in the param of that type."
+        },
+        {
+          "Name": "quantity",
+          "Format": "",
+          "Description": "How many to give. Vanilla uses 1."
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 251,
+      "Name": "ResetHackingDurability",
+      "Description": "Resets the durability read with GetHackingDurability. Used once in vanilla.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 252,
+      "Name": "UnlockOSTuning",
+      "Description": "Unlocks OS Tuning in the garage. Used once in vanilla.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 253,
+      "Name": "DisplayResultsAndForceSortie",
+      "Description": "Shows the results screen and then sends the player straight into another mission. Used once in vanilla.",
+      "Params": [
+        {
+          "Name": "missionId",
+          "Format": "",
+          "Description": "The mission to sortie into, for example 4200."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 254,
+      "Name": "DisplayResultsAndIncrementGameCycle",
+      "Description": "Shows the results screen and then starts the next playthrough (the game cycle read with GetGameCycle).",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 255,
+      "Name": "StopMovieLoop",
+      "Description": "Stops a looping movie. Used a few times in vanilla, after a line has finished.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 256,
+      "Name": "MuteGenericCOM",
+      "Description": "Mutes or unmutes the generic COM voice (the system announcements).",
+      "Params": [
+        {
+          "Name": "mute",
+          "Format": "0 or 1",
+          "Description": "1 mutes, 0 unmutes."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 259,
+      "Name": "UnlockDecal",
+      "Description": "Unlocks a decal (emblem image) for the player.",
+      "Params": [
+        {
+          "Name": "decalId",
+          "Format": "",
+          "Description": "The decal, for example 6604."
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 0,
+      "Name": "GetWhetherEnemiesAreNearby",
+      "Description": "Checks whether there are enemies close to this character, in older games. Not used in Armored Core VI's vanilla scripts.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "metres",
+          "Description": "The search radius."
+        }
+      ],
+      "Returns": "1 when enemies are nearby, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 1,
+      "Name": "GetDistanceToPlayer",
+      "Description": "Gets the distance between this character and the player.\n\nVanilla compares it against a range to start talking and against a larger range to end the conversation when the player walks away.",
+      "Returns": "The horizontal distance in metres.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 3,
+      "Name": "CheckSelfDeath",
+      "Description": "Checks whether this character is dead.",
+      "Returns": "1 when this character is dead, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 6,
+      "Name": "GetSelfHP",
+      "Description": "Gets the HP of the script's owner. Used once in vanilla, compared with 50, so it is probably a percentage of max HP.",
+      "Returns": "The HP, probably as a percentage (0-100).",
+      "Verified": false,
+      "Params": []
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 9,
+      "Name": "IsPlayerAttacking",
+      "Description": "Checks whether the player is attacking. Used twice in vanilla.",
+      "Returns": "1 when the player is attacking, else 0.",
+      "Verified": false,
+      "Params": []
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 14,
+      "Name": "GetOneLineHelpStatus",
+      "Description": "Checks whether the action prompt (the one-line help shown at the bottom of the screen) can be shown.\n\nVanilla tests it together with IsClientPlayer, IsPlayerDead and IsCharacterDisabled before allowing the player to start a conversation.",
+      "Returns": "A status flag (0 or 1).",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 15,
+      "Name": "GetEventFlag",
+      "Description": "Reads an event flag.",
+      "Params": [
+        {
+          "Name": "eventFlagId",
+          "Format": "",
+          "Description": "The event flag to read."
+        }
+      ],
+      "Returns": "1 (On) when the flag is set, else 0 (Off).",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 18,
+      "Name": "IsFightingAlone",
+      "Description": "Used a few times in vanilla, next to distance checks. Probably checks whether the player is fighting without allies. Its exact meaning is not known.",
+      "Params": [],
+      "Returns": "1 or 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 19,
+      "Name": "IsClientPlayer",
+      "Description": "Checks whether the player is a guest in another player's session. Vanilla blocks starting an interaction in that case.",
+      "Returns": "1 when the player is not in their own world, else 0.",
+      "Verified": false,
+      "Params": []
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 22,
+      "Name": "GetGenericDialogButtonResult",
+      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog.",
+      "Returns": "The button pressed, as a DialogResult value.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 24,
+      "Name": "IsMoviePlaying",
+      "Description": "Checks whether the movie started with RequestMoviePlayback is playing.",
+      "Params": [],
+      "Returns": "1 while it plays, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 26,
+      "Name": "IsCharacterDisabled",
+      "Description": "Checks whether this character is disabled (hidden or switched off by an event). Vanilla blocks talking in that case.",
+      "Returns": "1 when this character is disabled, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 27,
+      "Name": "IsPlayerDead",
+      "Description": "Checks whether the player is dead.",
+      "Returns": "1 when the player is dead, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 31,
+      "Name": "IsTalkingToSomeoneElse",
+      "Description": "Checks whether the player is already talking to someone else. Vanilla blocks starting a new interaction in that case, with IsClientPlayer, IsPlayerDead and IsCharacterDisabled.",
+      "Params": [],
+      "Returns": "1 when the player is talking to someone else, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 47,
+      "Name": "ComparePlayerInventoryNumber",
+      "Description": "Compares how many of an item the player has with a value.",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "The item's type."
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "The item's row ID in the param of that type."
+        },
+        {
+          "Name": "comparison",
+          "Format": "",
+          "Description": "How to compare."
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "The count to compare with."
+        },
+        {
+          "Name": "checkStorage",
+          "Format": "0 or 1",
+          "Description": "1 probably also counts the items in storage. Vanilla often tests the same item with 0 and with 1."
+        }
+      ],
+      "Returns": "1 when the comparison holds, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 55,
+      "Name": "GetPlayerRemainingHP",
+      "Description": "Gets the player's remaining HP (AP). Used once in vanilla, compared with 0 during hacking.",
+      "Returns": "The player's HP, probably as a percentage (0-100).",
+      "Verified": false,
+      "Params": []
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 56,
+      "Name": "CheckActionButtonArea",
+      "Description": "Checks whether the player pressed the action button inside the area an ActionButtonParam row defines. Vanilla uses it for interactions such as terminals.",
+      "Params": [
+        {
+          "Name": "actionButtonParamRow",
+          "Format": "",
+          "Description": "The ActionButtonParam row (range, angle and prompt text)."
+        }
+      ],
+      "Returns": "1 when the action button was pressed in the area, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 57,
+      "Name": "CheckSpecificPersonTalkHasEnded",
+      "Description": "Checks whether the line started with TalkToPlayer has finished. Vanilla checks it after every line before moving on.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "Almost always 0 in vanilla scripts (1 or 2 in a few). Its meaning is not known."
+        }
+      ],
+      "Returns": "1 when the line has ended, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 58,
+      "Name": "CheckSpecificPersonGenericDialogIsOpen",
+      "Description": "Checks whether a message box opened with OpenGenericDialog is still open.",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "Always 0 in vanilla scripts."
+        }
+      ],
+      "Returns": "1 while a message box is open, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 59,
+      "Name": "CheckSpecificPersonMenuIsOpen",
+      "Description": "Checks whether a menu opened by this talk script is still open. Vanilla only passes -1 (any menu), together with CheckSpecificPersonGenericDialogIsOpen(0), to wait until the player closes it.",
+      "Params": [
+        {
+          "Name": "menuType",
+          "Format": "-1 for any",
+          "Description": "The menu number to check."
+        },
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "Always 0 in vanilla scripts."
+        }
+      ],
+      "Returns": "1 while the menu is open, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 60,
+      "Name": "DoesSelfHaveSpEffect",
+      "Description": "Checks whether this character has a SpEffect active.",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "The SpEffectParam row to look for."
+        }
+      ],
+      "Returns": "1 when the effect is active, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 61,
+      "Name": "DoesPlayerHaveSpEffect",
+      "Description": "Checks whether the player has a SpEffect active.",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "The SpEffectParam row to look for."
+        }
+      ],
+      "Returns": "1 when the effect is active, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 102,
+      "Name": "GetCurrentStateElapsedFrames",
+      "Description": "Gets how many frames the current state has been running. Vanilla often tests it against 1 to wait one frame, for example before checking that an animation has ended.",
+      "Returns": "The number of frames since the state was entered.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 103,
+      "Name": "GetCurrentStateElapsedTime",
+      "Description": "Gets how long the current state has been running. Use it to wait a set time.",
+      "Returns": "The time in seconds since the state was entered.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 202,
+      "Name": "GetMachineResult",
+      "Description": "Gets the value returned by the state machine run with RunMachine.",
+      "Returns": "The machine's return value.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 203,
+      "Name": "MachineExists",
+      "Description": "Checks whether this ESD file has a state machine with an ID. Vanilla checks it before RunMachine.",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "The machine ID to look for."
+        }
+      ],
+      "Returns": "1 when the machine exists, else 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 310,
+      "Name": "GetHackingDurability",
+      "Description": "Gets the durability of the hacking started with RunHacking. Vanilla compares it with 100, 1, 0.1 and 0.",
+      "Params": [],
+      "Returns": "The durability, probably as a percentage (0-100).",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 312,
+      "Name": "GetMapEventFlag",
+      "Description": "Reads a flag of the current map's events. Vanilla often checks it after StartEvent or StartCommonEvent to wait for the event.",
+      "Params": [
+        {
+          "Name": "flagId",
+          "Format": "",
+          "Description": "The map event flag, for example 5424."
+        }
+      ],
+      "Returns": "The flag's state.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 313,
+      "Name": "GetGimmickEventFlag",
+      "Description": "Reads a gimmick (map object) event flag.",
+      "Params": [
+        {
+          "Name": "flagId",
+          "Format": "",
+          "Description": "The flag, for example 2004."
+        }
+      ],
+      "Returns": "The flag's state.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 314,
+      "Name": "GetMissionFlag",
+      "Description": "Reads a mission's Unlocked or Complete flag (set with SetMissionFlag).",
+      "Params": [
+        {
+          "Name": "missionId",
+          "Format": "",
+          "Description": "The mission."
+        },
+        {
+          "Name": "flag",
+          "Format": "",
+          "Description": "Which flag to read."
+        }
+      ],
+      "Returns": "The flag's state.",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 315,
+      "Name": "GetMailStatus",
+      "Description": "Gets the state of an email. Used twice in vanilla, compared with 2.",
+      "Params": [
+        {
+          "Name": "mailId",
+          "Format": "",
+          "Description": "The email."
+        }
+      ],
+      "Returns": "The email's state. Its values are not known.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 316,
+      "Name": "GetMailIDForMission",
+      "Description": "Gets the email that goes with a mission. Vanilla passes the result to SendMail.",
+      "Params": [
+        {
+          "Name": "missionId",
+          "Format": "-1 for the current mission",
+          "Description": "Probably the mission."
+        },
+        {
+          "Name": "index",
+          "Format": "",
+          "Description": "Which email. Vanilla uses 0, 1 and 3."
+        }
+      ],
+      "Returns": "The email ID, or -1 when there is none.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 318,
+      "Name": "GetCompanyContributionAmount",
+      "Description": "Gets the player's contribution to a company. Used once in vanilla, compared with 100.",
+      "Params": [
+        {
+          "Name": "companyId",
+          "Format": "",
+          "Description": "Probably the company. 0 in the one vanilla call."
+        }
+      ],
+      "Returns": "The contribution amount.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 319,
+      "Name": "DoesPlayerHaveStateInfo",
+      "Description": "Checks whether the player has an effect with a given state info (the SpEffect state type). Vanilla only checks 116, next to IsPlayerDead, to end a mission.",
+      "Params": [
+        {
+          "Name": "stateInfo",
+          "Format": "",
+          "Description": "The state info to look for."
+        }
+      ],
+      "Returns": "1 when the player has it, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 320,
+      "Name": "IsTextEffectDone",
+      "Description": "Checks whether a text effect has finished. Vanilla only passes 7.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "",
+          "Description": "Probably the same small number HideTextEffect takes, not a text ID."
+        }
+      ],
+      "Returns": "1 when done, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 321,
+      "Name": "IsCutscenePlaying",
+      "Description": "Checks whether a cutscene is playing, for example one started with PlayCutsceneAndWarpPlayer.",
+      "Params": [],
+      "Returns": "1 while it plays, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 322,
+      "Name": "GetGameCycle",
+      "Description": "Gets the current playthrough. Vanilla compares it with 1 and 2 to pick the story branch.",
+      "Params": [],
+      "Returns": "The playthrough number.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 324,
+      "Name": "IsEndCreditsPlaying",
+      "Description": "Checks whether the end credits started with PlayEndCredits are playing.",
+      "Params": [],
+      "Returns": "1 while they play, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 325,
+      "Name": "IsInHackingStartArea",
+      "Description": "Checks whether the player is in the area where hacking can start.",
+      "Params": [],
+      "Returns": "1 when inside, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 326,
+      "Name": "IsInHackingArea",
+      "Description": "Checks whether the player is in the area where hacking continues.",
+      "Params": [],
+      "Returns": "1 when inside, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 327,
+      "Name": "GetCurrentChapter",
+      "Description": "Gets the current story chapter. Vanilla compares it with 0, 3 and 4.",
+      "Params": [],
+      "Returns": "The chapter number.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 328,
+      "Name": "IsFreeMission",
+      "Description": "Checks whether the mission is being replayed from the mission list rather than played in the story.",
+      "Params": [],
+      "Returns": "1 for a replay, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 329,
+      "Name": "IsHardcoreMission",
+      "Description": "Checks whether the mission is played in hardcore mode. Used once in vanilla.",
+      "Params": [],
+      "Returns": "1 in hardcore mode, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 331,
+      "Name": "IsArenaComplete",
+      "Description": "Checks whether the player has beaten an Arena opponent.",
+      "Params": [
+        {
+          "Name": "arenaId",
+          "Format": "",
+          "Description": "The Arena entry, for example 203."
+        }
+      ],
+      "Returns": "1 when beaten, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 332,
+      "Name": "IsHackingComplete",
+      "Description": "Checks whether the hacking started with RunHacking has finished.",
+      "Params": [],
+      "Returns": "1 when finished, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 333,
+      "Name": "GetMissionAltType",
+      "Description": "Gets whether the mission is the original or the alternative version (missions that change on later playthroughs).",
+      "Params": [],
+      "Returns": "A MissionAltType value.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 334,
+      "Name": "GetACTestEnemySetting",
+      "Description": "Gets the enemy chosen for the AC Test in the garage.",
+      "Params": [],
+      "Returns": "The setting. Vanilla compares it with 0 to 3.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 335,
+      "Name": "GetACTestAISetting",
+      "Description": "Gets the enemy behaviour chosen for the AC Test in the garage.",
+      "Params": [],
+      "Returns": "The setting. Vanilla compares it with 0 and 1.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 336,
+      "Name": "IsTimePassComplete",
+      "Description": "Checks whether the fade started with FadeOutAndPassTime has finished.",
+      "Params": [],
+      "Returns": "1 when finished, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 337,
+      "Name": "GetMercenaryRank",
+      "Description": "Gets the player's mercenary rank. Vanilla compares it with values up to 15.",
+      "Params": [],
+      "Returns": "The rank.",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 338,
+      "Name": "IsPopupDialogClosed",
+      "Description": "Checks whether a pop-up dialog (such as a notice of items received) has been closed. Vanilla waits on it after giving items.",
+      "Params": [],
+      "Returns": "1 when closed, else 0.",
+      "Verified": false
+    }
+  ]
+}

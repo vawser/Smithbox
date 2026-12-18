@@ -504,6 +504,25 @@ public class InterfacePrefs
         };
     }
 
+    public static PreferenceItem Interface_CodeEditor_HoverDocs()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 4,
+            Category = PreferenceCategory.Interface,
+            Spacer = true,
+
+            Section = SectionCategory.CodeEditor,
+
+            Title = "PREF_Code_Editor_HoverDocs",
+            Description = "PREF_Code_Editor_HoverDocs_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Interface.Interface_CodeEditor_HoverDocs);
+            }
+        };
+    }
+
     #endregion
 
     #region Fonts

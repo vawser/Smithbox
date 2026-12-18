@@ -1,0 +1,4812 @@
+{
+  "Game": "SDT",
+  "Source": "",
+  "Entries": [
+    {
+      "Type": "Env",
+      "Id": 104,
+      "Name": "GetWeaponSwitchRequest",
+      "Description": "Gets the weapon switch request (official name: get weapon switch request).\n\nNo vanilla Sekiro script calls it, so what the value holds is not known.",
+      "Params": [],
+      "Returns": "An integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 105,
+      "Name": "GetCommandIDFromEvent",
+      "Description": "Gets the command ID handed to the character by an event (an EzState or map event that drives the character, such as a ladder). The player script reads it when an event animation can be moved out of, and to pick the ladder command.",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "integer, 0 in vanilla",
+          "Description": "Which event command slot to read. Vanilla scripts always pass 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The event's command ID as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 106,
+      "Name": "GetAIActionType",
+      "Description": "Gets the action the character's AI is asking for this frame. Enemy and NPC behavior scripts compare it with action numbers (for example 3019) to pick which attack or move to start.\n\nThe numbers are the ones the AI script requests (its attack and action IDs), not animation IDs.",
+      "Params": [],
+      "Returns": "The requested AI action number as an integer; 0 or -1 when nothing is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 107,
+      "Name": "GetAIChainActionType",
+      "Description": "Gets the follow-up (combo) action the AI has queued while the current action can still be cancelled. Used in the AI cancel handling to chain one attack into the next.",
+      "Params": [],
+      "Returns": "The queued AI action number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 108,
+      "Name": "HasChainEvadeRequest",
+      "Description": "Checks whether a follow-up (chained) evade has been requested (official name: has a chained emergency evade request come).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer; default 0",
+          "Description": "Its meaning is not known.",
+          "Optional": true
+        }
+      ],
+      "Returns": "TRUE when a chained evade was requested.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 113,
+      "Name": "IsItemUseMenuOpening",
+      "Description": "Checks whether the item use request is starting this frame (the item button was just pressed). The player script checks it before starting an item animation.",
+      "Params": [],
+      "Returns": "TRUE when an item use is being requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 114,
+      "Name": "IsMagicUseMenuOpening",
+      "Description": "Checks whether a spell cast is being requested this frame (official name: does the magic use menu open). Sekiro has no spells.\n\nSekiro's handler reads no argument. No vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a cast is being requested.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 115,
+      "Name": "IsItemUseMenuOpened",
+      "Description": "Checks whether an item use request is active (the request has been accepted and is still held). Checked together with IsItemUseMenuOpening before using an item.",
+      "Params": [],
+      "Returns": "TRUE while an item use is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 116,
+      "Name": "IsMagicUseMenuOpened",
+      "Description": "Checks whether a spell cast request is active (official name: is the magic use menu open). Sekiro has no spells.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE while a cast is requested.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 118,
+      "Name": "GetAIChainStepType",
+      "Description": "Gets the step (dodge) action the AI has queued to chain out of the current action. Used in the AI cancel handling.",
+      "Params": [],
+      "Returns": "The queued AI step action number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 119,
+      "Name": "GetTransitionToSpecialStayAnimID",
+      "Description": "Gets the animation that leads into the character's special idle (official name: get the transition animation ID into special stay).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "An animation ID as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 120,
+      "Name": "GetAIAtkCancelType",
+      "Description": "Gets the attack the AI wants to cancel the current action into. Used in the AI cancel handling.",
+      "Params": [],
+      "Returns": "The AI action number to cancel into, as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 121,
+      "Name": "GetWeaponCancelType",
+      "Description": "Gets the cancel type of the weapon art on the given hand (official name: get sword-art cancel type), the value SetWeaponCancelType (act 2011) takes.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand whose skill to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The skill's cancel type as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 122,
+      "Name": "IsWeaponCancelPossible",
+      "Description": "Checks whether the current animation is at a point where it may be cancelled into a weapon skill stance.",
+      "Params": [],
+      "Returns": "TRUE when a skill cancel is allowed now.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 123,
+      "Name": "GetAIEndureCancelType",
+      "Description": "Gets the action the AI wants to use to cancel out of an endured hit (official name: get AI endure cancel type).\n\nEnemy scripts read it in their AI action handling: a value above 0 replaces the requested action.",
+      "Params": [],
+      "Returns": "The AI action number, as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 124,
+      "Name": "GetAIVersusBackstabCancelType",
+      "Description": "Gets the action the AI wants to use to cancel against a backstab (official name: get AI versus-backstab cancel type).\n\nEnemy scripts read it in their AI action handling: a value above 0 replaces the requested action.",
+      "Params": [],
+      "Returns": "The AI action number, as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 125,
+      "Name": "GetAIImmediateActionType",
+      "Description": "Gets the action the AI wants to start immediately, as a reaction that interrupts what the character is doing (official name: get AI immediate action type).\n\nEnemy scripts read it in their AI action handling, beside the other AI action types (GetAIActionType 106, GetAIChainActionType 107).",
+      "Params": [],
+      "Returns": "The AI action number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 200,
+      "Name": "IsFalling",
+      "Description": "Checks whether the character is falling (in the air and moving down).",
+      "Params": [],
+      "Returns": "TRUE while falling.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 201,
+      "Name": "IsLanding",
+      "Description": "Checks whether the character is on the ground. Used to end jump and fall states.\n\nSee also IsTruelyLanding (248), which the jump code uses for a stricter landing check.",
+      "Params": [],
+      "Returns": "TRUE when on the ground.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 202,
+      "Name": "GetReceivedDamageType",
+      "Description": "Gets the type of the hit the character just received: death, guard, parry, guard break and so on. Compared with the DAMAGE_TYPE_* constants (DAMAGE_TYPE_DEATH = 2, DAMAGE_TYPE_GUARD = 3, DAMAGE_TYPE_PARRY = 5, DAMAGE_TYPE_GUARDBREAK = 1001…).",
+      "Params": [],
+      "Returns": "A DAMAGE_TYPE_* value as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 205,
+      "Name": "IsNormalDmgPassThroughDuringThrow",
+      "Description": "Checks whether ordinary damage still gets through while the character is in a throw (grab) (official name).\n\nThe player script lets a hit's reaction play during a throw when this is TRUE.",
+      "Params": [],
+      "Returns": "Non-zero when normal damage passes through during the throw.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 206,
+      "Name": "IsThrowing",
+      "Description": "Checks whether the character is in a throw (a grab attack or being grabbed). The throw state code leaves the state when this turns FALSE.",
+      "Params": [],
+      "Returns": "TRUE while a throw is in progress.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 207,
+      "Name": "GetWeaponSwitchState",
+      "Description": "Gets how the character holds its weapons. In Sekiro ARM_STYLE_SAFE means the sword is put away, as in non-combat areas; the player script checks it against SP_EF_REF_IN_NON_COMBAT_AREA.",
+      "Params": [],
+      "Returns": "ARM_STYLE_SAFE (0), ARM_STYLE_ONE_HAND (1), ARM_STYLE_TWO_HAND_LEFT (2) or ARM_STYLE_TWO_HAND_RIGHT (3).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 209,
+      "Name": "IsEquipmentSwitchPossible",
+      "Description": "Checks whether the character may switch equipment now (official name: is it a state where equipment can be switched).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when switching is possible.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 210,
+      "Name": "IsAnimCancelPossibleInAtkRelease",
+      "Description": "Checks whether releasing the attack button may cancel the current animation (official name: can the animation be cancelled by attack release).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "Its meaning is not known (probably a hand or attack index).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the cancel is possible.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 212,
+      "Name": "GetLockRangeState",
+      "Description": "Meant to get the lock-on range state (official name), but in Sekiro it always returns 0.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 213,
+      "Name": "GetLockAngleState",
+      "Description": "Gets the lock-on angle state (official name: get lock angle state).\n\nNo vanilla Sekiro script calls it, so its values are not known.",
+      "Params": [],
+      "Returns": "An integer state.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 216,
+      "Name": "IsChangeToDeflectAtk",
+      "Description": "Checks whether the current action may change into a deflecting attack (official name: can it change to a deflect attack).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "Its meaning is not known.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the change is possible.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 217,
+      "Name": "IsChangeToAfterParrySuccess",
+      "Description": "Checks whether the current action may change into the follow-up after a successful parry (official name: can it change to after parry success).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when the change is possible.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 220,
+      "Name": "IsLargeAtkComboPossible",
+      "Description": "Checks whether a heavy attack can continue the combo now (official name: can a large attack combo).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "Its meaning is not known (probably a hand index).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the combo is possible.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 222,
+      "Name": "GetReceivedDamageDirection",
+      "Description": "Gets the side the last hit came from, relative to the character. Used to pick the damage, stagger and fall animations.",
+      "Params": [],
+      "Returns": "DAMAGE_DIR_LEFT (0), DAMAGE_DIR_RIGHT (1), DAMAGE_DIR_FRONT (2) or DAMAGE_DIR_BACK (3).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 224,
+      "Name": "GetFallHeight",
+      "Description": "Gets how far the character has fallen since leaving the ground. Used to pick a hard landing, fall damage or fall death.\n\nThe value is in hundredths of a metre (env returns an integer): 150 means 1.5 m.",
+      "Params": [],
+      "Returns": "Fall height in centimetres (metres × 100).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 225,
+      "Name": "GetEquipWeaponCategory",
+      "Description": "Gets the weapon category of the weapon in the given hand. Sekiro's player script reads HAND_LEFT for the prosthetic tool and compares it with the WEP_MOTION_CATEGORY_* constants to pick animations.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The weapon category number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 226,
+      "Name": "IsHoldingBow",
+      "Description": "Checks whether the character is holding a bow at the ready (official name: is a bow drawn).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE while a bow is held ready.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 227,
+      "Name": "GetMagicAnimType",
+      "Description": "Gets the animation type of the spell being cast (set in its Magic param row). Sekiro has no spells.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "An integer (0-255).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 231,
+      "Name": "GetItemAnimType",
+      "Description": "Gets the animation type of the item being used (set in its EquipParamGoods row). Compared with the ITEM_* constants (ITEM_GOURD_RECOVER = 0 for the Healing Gourd, ITEM_GOURD_RECOVER_EMPTY = 10, and many more) to choose the use animation.",
+      "Params": [],
+      "Returns": "An ITEM_* value as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 232,
+      "Name": "IsMagicUseable",
+      "Description": "Checks whether a spell can be cast now (official name: can magic be used). Sekiro has no spells.\n\nSekiro's handler reads no argument. No vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a spell can be cast.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 233,
+      "Name": "IsItemUseable",
+      "Description": "Checks whether the selected item can be used now (official name: can an item be used).\n\nThe player script reads it when an item use is requested.",
+      "Params": [],
+      "Returns": "TRUE when the item can be used.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 234,
+      "Name": "IsPrecisionShoot",
+      "Description": "Checks whether the character is aiming a bow in precision (zoomed) aim.",
+      "Params": [],
+      "Returns": "TRUE while aiming.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 236,
+      "Name": "GetDamageLevel",
+      "Description": "Gets the stagger level of the hit just received. Compared with the DAMAGE_LEVEL_* constants (NONE 0, SMALL 1, MIDDLE 2, LARGE 3, EXLARGE 4, PUSH 5, FLING 6, SMALL_BLOW 7, MINIMUM 8, UPPER 9, EX_BLAST 10, BREATH 11) to pick the damage animation.",
+      "Params": [],
+      "Returns": "A DAMAGE_LEVEL_* value; 0 when the hit causes no reaction.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 237,
+      "Name": "GetGuardLevelAction",
+      "Description": "Gets the guard reaction level of a blocked hit: how heavily the guard is knocked back. Compared with the GUARD_LEVEL_* constants (NONE 0, SMALL 1, MIDDLE 2, LARGE 3, EXLARGE 4, ADD 5).",
+      "Params": [],
+      "Returns": "A GUARD_LEVEL_* value as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 238,
+      "Name": "IsNewLeftHandAtkFromStay",
+      "Description": "Checks whether the new left-hand attack is enabled from idle (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when enabled.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 239,
+      "Name": "IsParryFromIdle",
+      "Description": "Checks whether a parry attack may start from idle (official name: is a parry attack from idle enabled).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when enabled.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 240,
+      "Name": "IsGuardFromIdle",
+      "Description": "Checks whether guarding may start from idle (official name: is guard from idle enabled).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when enabled.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 241,
+      "Name": "IsNewLeftHandAtkFromAtkCancel",
+      "Description": "Checks whether the new left-hand attack may start by cancelling an attack (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when enabled.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 242,
+      "Name": "IsParryFromAtkCancel",
+      "Description": "Checks whether a parry attack may start by cancelling an attack (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when enabled.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 243,
+      "Name": "IsGuardFromAtkCancel",
+      "Description": "Checks whether the current attack may be cancelled into a guard (official name: is guard from attack cancel enabled).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when guarding out of the attack is allowed.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 244,
+      "Name": "IsTiedUp",
+      "Description": "Checks whether the character is held in place by a binding (paralysis-like) effect (official name: is it bound).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE while bound.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 245,
+      "Name": "IsOutOfAmmo",
+      "Description": "Checks whether the arrow or bolt slot used by a bow or crossbow is empty (official name: no arrows).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1",
+          "Description": "Ammo slot: 0 is the right-hand weapon's ammo, 1 the left-hand weapon's (community reading).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when there is no ammo in the slot.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 246,
+      "Name": "IsUseCatLanding",
+      "Description": "Checks whether the character currently lands without fall damage, as with a cat-ring style effect. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when cat landing is on.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 247,
+      "Name": "GetHoverMoveState",
+      "Description": "Gets the character's hover movement state (official name: get hover move state).\n\nNo vanilla Sekiro script calls it, so its values are not known.",
+      "Params": [],
+      "Returns": "An integer state.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 248,
+      "Name": "IsTruelyLanding",
+      "Description": "Checks whether the character has really touched the ground, a stricter check than IsLanding (201). The jump and fall code uses it to leave the air states.",
+      "Params": [],
+      "Returns": "TRUE when the character has landed.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 249,
+      "Name": "IsRightHandMagic",
+      "Description": "Checks whether the right hand holds a spell catalyst (official name: is the right hand magic). Sekiro has no spells.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when it does.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 250,
+      "Name": "IsChangeToSpecialStayAnim",
+      "Description": "Checks whether the character should change to its special idle animation (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when it should.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 251,
+      "Name": "GetSpecialStayAnimID",
+      "Description": "Gets the animation ID of the character's special idle (a unique idle set for the character, for example by its NpcParam row or map placement). Enemy scripts play it in their unique-idle state.",
+      "Params": [],
+      "Returns": "An animation ID as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 252,
+      "Name": "AcquireSpecialDamageAnimationID",
+      "Description": "Gets the animation ID of a special damage reaction (official name: get special damage animation ID).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "An animation ID as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 253,
+      "Name": "IsRunTurnAnimPlaying",
+      "Description": "The game ignores this ID in Sekiro: it always returns 0. The name means whether a running turn animation should play.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 254,
+      "Name": "IsGenerateAction",
+      "Description": "Checks whether the character should play its spawn (generate) animation as it appears. Enemy scripts play ANIME_ID_GENERATE when this is TRUE and the animation exists.",
+      "Params": [],
+      "Returns": "TRUE when the spawn animation should play.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 255,
+      "Name": "GetSpecialStayCancelAnimID",
+      "Description": "Gets the animation that leaves the character's special idle (official name: get special stay cancel animation ID).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "An animation ID as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 256,
+      "Name": "HasReceivedAnyDamage",
+      "Description": "Checks whether the character took a hit this frame, however small. Damage handling starts from this check.",
+      "Params": [],
+      "Returns": "TRUE when a hit was received.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 257,
+      "Name": "GetMoveAnimParamID",
+      "Description": "Gets the ID of the movement animation setting in use. In Elden Ring it encodes the equip-load class (the ID modulo 20).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "The movement setting ID as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 258,
+      "Name": "GetGuardLevel",
+      "Description": "Gets the guard level of the character's current guard (official name: get guard level).\n\nEnemy scripts look up their guard reaction with it and the damage level, in their guard damage table. See also GetGuardLevelAction (237).",
+      "Params": [],
+      "Returns": "A GUARD_LEVEL_* value as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 259,
+      "Name": "IsRequestTurnAnimStart",
+      "Description": "Checks whether a turn animation has been requested to start (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a turn animation is requested.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 260,
+      "Name": "IsTurningWithAnim",
+      "Description": "The game ignores this ID in Sekiro: it always returns 0. The name means whether the character is turning by an animation.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 261,
+      "Name": "IsFlying",
+      "Description": "Checks whether the character is flying (official name: is it flying).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE while flying.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 262,
+      "Name": "IsAbilityInsufficient",
+      "Description": "Checks whether the character lacks the stats needed for the weapon in the given hand (official name: is ability insufficient).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand whose weapon to check.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the stats are not enough.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 263,
+      "Name": "GetEquipWeightRatioForFalling",
+      "Description": "Gets the equip-load ratio used for falling. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "The ratio as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 264,
+      "Name": "GetFlightMotionState",
+      "Description": "Checks whether the character is in flying movement. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while flying.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 265,
+      "Name": "IsWeakPoint",
+      "Description": "Checks whether the hit just received struck the character's weak point (official name: get whether it is a weak point).\n\nEnemy scripts check it in their death and weak-point damage handling to play the weak-point animations.",
+      "Params": [],
+      "Returns": "TRUE when the weak point was hit.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 267,
+      "Name": "GetLadderActionState",
+      "Description": "Gets the character's ladder action state. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "The ladder state as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 269,
+      "Name": "IsCoopWait",
+      "Description": "Checks whether the character is waiting for co-op (a summon sign is out). No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while waiting for co-op.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 270,
+      "Name": "IsCoop",
+      "Description": "Checks whether the session is in co-op. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE in co-op.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 271,
+      "Name": "IsSpecialTransitionPossible",
+      "Description": "Checks whether a special transition out of the current attack is allowed now (set by the animation) (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when the special transition is allowed.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 273,
+      "Name": "GetThrowAnimID",
+      "Description": "Gets the animation ID of the throw (grab) the character is taking part in, from the throw's ThrowParam row. The throw state plays it.",
+      "Params": [],
+      "Returns": "An animation ID as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 274,
+      "Name": "DidOpponentDieFromThrow",
+      "Description": "For the grabbing side: checks whether the grabbed character died from the throw. Enemy scripts then play the throw animation ID + 1 if it exists.",
+      "Params": [],
+      "Returns": "TRUE when the opponent died.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 275,
+      "Name": "WasThrowEscaped",
+      "Description": "For the grabbing side: checks whether the grabbed character broke free. Enemy scripts then play the throw animation ID + 2 if it exists.",
+      "Params": [],
+      "Returns": "TRUE when the throw was escaped.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 276,
+      "Name": "IsThrowSelfDeath",
+      "Description": "For the grabbed side: checks whether this character died from the throw.",
+      "Params": [],
+      "Returns": "TRUE when the character died in the throw.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 277,
+      "Name": "IsThrowEscapeSuccess",
+      "Description": "For the grabbed side: checks whether this character escaped the throw.",
+      "Params": [],
+      "Returns": "TRUE when the escape succeeded.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 278,
+      "Name": "GetGuardMotionCategory",
+      "Description": "Gets the guard animation style of the weapon or shield in the given hand (official name: get guard motion category).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand holding the guarding item.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The guard style as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 279,
+      "Name": "IsBeingThrown",
+      "Description": "Checks whether this character is the one being grabbed in a throw. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while being thrown.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 280,
+      "Name": "IsSelfThrow",
+      "Description": "Checks whether this character is the one doing the grab in a throw. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while throwing.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 281,
+      "Name": "IsThrowDeathState",
+      "Description": "Checks whether the character is in the death state of a throw. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE in the throw death state.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 282,
+      "Name": "GetNewLockState",
+      "Description": "Gets the new lock-on state (official name: get new lock state).\n\nNo vanilla Sekiro script calls it, so its values are not known.",
+      "Params": [],
+      "Returns": "An integer state.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 283,
+      "Name": "IsOnLadder",
+      "Description": "Checks whether the character is on a ladder.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE while on a ladder.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 284,
+      "Name": "GetPhysicalAttribute",
+      "Description": "Gets the physical attack type of the hit just received. Compared with the DAMAGE_PHYSICAL_* constants to pick damage and death animations.",
+      "Params": [],
+      "Returns": "A DAMAGE_PHYSICAL_* value: DEFAULT 0, SLASH 1, LIGHT_KNOCK 2, STING 3, NO_ABILITY 4, HEAVY_KNOCK 6, ANTI_GROUND 7, ANTI_AIR 8, LIGHT_SHOT 9, BURST 10.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 285,
+      "Name": "GetSpecialAttribute",
+      "Description": "Gets the element of the hit just received. Compared with the DAMAGE_ELEMENT_* constants (DEFAULT 0, NONE 1, FIRE 2, GHOST 3, LIGHTNING 6, BLUE_LIGHTNING 10) to pick burning, lightning and similar reactions.",
+      "Params": [],
+      "Returns": "A DAMAGE_ELEMENT_* value (0-255).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 286,
+      "Name": "GetSpecialStayDeathAnimID",
+      "Description": "Gets the death animation to use while the character is in its special idle (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "An animation ID as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 287,
+      "Name": "HasReceivedAnyDamage_AnimEnd",
+      "Description": "Like HasReceivedAnyDamage (256), but for damage counted at the end of the animation. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a hit was received.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 290,
+      "Name": "IsStop",
+      "Description": "Checks whether the character is standing still (official name: is it stopped).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when stopped.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 291,
+      "Name": "IsSomeoneOnLadder",
+      "Description": "Checks whether another character is on the ladder above this one, within the given distance. The ladder code stops climbing up when it is TRUE.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "decimal, metres",
+          "Description": "How far above to check. Vanilla uses LADDER_UP_CHECK_DIST (0.5).",
+          "Optional": false
+        },
+        {
+          "Name": "unknown",
+          "Format": "decimal, 0 in vanilla",
+          "Description": "Its meaning is not known. Vanilla scripts always pass 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when someone is in the way above.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 292,
+      "Name": "IsSomeoneUnderLadder",
+      "Description": "Checks whether another character is on the ladder below this one, within the given distance. The ladder code stops climbing or sliding down when it is TRUE.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "decimal, metres",
+          "Description": "How far below to check. Vanilla uses 0.3 (LADDER_DOWN_CHECK_DIST, CONFLICT_DIST_CHR) or 3 (CONFLICT_DIST_COAST, while sliding).",
+          "Optional": false
+        },
+        {
+          "Name": "unknown",
+          "Format": "decimal, 0 in vanilla",
+          "Description": "Its meaning is not known. Vanilla scripts always pass 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when someone is in the way below.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 293,
+      "Name": "GetLadderHandState",
+      "Description": "Gets which hand leads on the ladder (official name: get the ladder hand state).\n\nNo vanilla Sekiro script calls it; SetHandStateOfLadder (act 140) is its setter.",
+      "Params": [],
+      "Returns": "An integer state (0-255).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 294,
+      "Name": "DoesLadderHaveCharacters",
+      "Description": "Checks whether characters of a given kind are on the ladder above or below, within the given distance.",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "decimal, metres",
+          "Description": "How far to check (vanilla 0, 0.3 or 0.5).",
+          "Optional": false
+        },
+        {
+          "Name": "side",
+          "Format": "UPSIDE (1) / DOWNSIDE (0)",
+          "Description": "Which side of the character to check.",
+          "Optional": false
+        },
+        {
+          "Name": "kind",
+          "Format": "PLAYER (1) / ENEMY (0)",
+          "Description": "Which kind of character to look for.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when such a character is on the ladder there.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 295,
+      "Name": "IsLadderRightHandStayState",
+      "Description": "Checks whether the character is resting on the ladder with the right hand up. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE in the right-hand rest state.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 296,
+      "Name": "IsDescendingToFloor",
+      "Description": "Checks whether the character is sliding down to the floor (official name: floor slide-down).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE while sliding down.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 297,
+      "Name": "IsInputDirectionMatch",
+      "Description": "Checks whether the stick input matches a direction (official name: does the input direction match).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "direction",
+          "Format": "integer; default 0",
+          "Description": "The direction to compare with; its values are not known.",
+          "Optional": true
+        }
+      ],
+      "Returns": "TRUE when the input matches.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 298,
+      "Name": "IsSpecialTransition2Possible",
+      "Description": "Checks whether the second special transition out of the current animation is allowed now (official name). See IsSpecialTransitionPossible (271).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when allowed.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 299,
+      "Name": "IsVersusDivineDamage",
+      "Description": "Checks whether the character is under a divine (holy-weakness) effect (official name: is it versus divine damage).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE while the effect is active.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 300,
+      "Name": "IsGeneralAnimCancelPossible",
+      "Description": "Checks whether the current animation can be cancelled by a general action, as set by its animation events.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a general cancel is allowed now.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 301,
+      "Name": "GetEventEzStateFlag",
+      "Description": "Checks one of the event flags the current animation raises for the state machine (animation events). In Elden Ring flag 0 marks the window where the next action may start.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "flag",
+          "Format": "integer, 0-5 in vanilla",
+          "Description": "Which flag to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE while the flag is raised.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 302,
+      "Name": "IsLadderEventEnd",
+      "Description": "Checks whether the ladder event (getting on or off) has ended (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when it has ended.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 303,
+      "Name": "IsReachBottomOfLadder",
+      "Description": "Checks whether the character has reached the bottom of the ladder, so it should step off.",
+      "Params": [],
+      "Returns": "TRUE at the bottom.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 304,
+      "Name": "IsReachTopOfLadder",
+      "Description": "Checks whether the character has reached the top of the ladder, so it should climb off.",
+      "Params": [],
+      "Returns": "TRUE at the top.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 305,
+      "Name": "GetStateChangeType",
+      "Description": "Checks whether the character has an active special effect of the given state type (the SpEffectParam stateInfo field).\n\nSekiro's enemy scripts check SP_EFFECT_NO_DEAD with it before dying, so an effect can keep them alive at 1 HP.",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo value; CONDITION_TYPE_* / SP_EFFECT_TYPE_* constants",
+          "Description": "The state type to look for. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when an effect of that type is active.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 306,
+      "Name": "IsOnLastRungOfLadder",
+      "Description": "Checks whether the character is on the last rung of the ladder.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE on the last rung.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 313,
+      "Name": "IsAnimEndBySkillCancel",
+      "Description": "Checks whether the current animation has reached the point where it may end early through a cancel.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when the animation may end now.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 315,
+      "Name": "IsHamariFallDeath",
+      "Description": "Checks whether the character should be killed for being stuck falling (for example caught falling in a gap) longer than the given time.",
+      "Params": [
+        {
+          "Name": "time",
+          "Format": "decimal, seconds (vanilla 20)",
+          "Description": "How long the fall may last before the character is killed.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the character should die.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 316,
+      "Name": "IsClient",
+      "Description": "The game ignores this ID in Sekiro: it always returns 0. The name means whether the game is an online client.",
+      "Params": [],
+      "Returns": "Always 0.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 317,
+      "Name": "IsSlope",
+      "Description": "Checks whether the character is standing on a slope. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE on a slope.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 320,
+      "Name": "IsSpecialTurning",
+      "Description": "Checks whether the character is in a special turn (official name). See SpecialTurn (act 2009).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE while turning.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 321,
+      "Name": "GetIntValueForTest",
+      "Description": "A developer test query that returns an integer (official name: get int value for testing).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "Its meaning is not known.",
+          "Optional": false
+        }
+      ],
+      "Returns": "An integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 322,
+      "Name": "IsObjActInterpolatedMotion",
+      "Description": "Checks whether an object action (ObjAct, such as getting onto a ladder) is still moving the character into position.",
+      "Params": [],
+      "Returns": "TRUE while the move into position runs.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 323,
+      "Name": "GetObjActTargetDirection",
+      "Description": "Gets the direction the character must face for the current object action (ObjAct).",
+      "Params": [],
+      "Returns": "An angle in degrees.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 324,
+      "Name": "GetObjActRemainingInterpolateTime",
+      "Description": "Gets how long is left of the object action's (ObjAct) move into position.",
+      "Params": [],
+      "Returns": "Time in milliseconds (seconds × 1000).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 325,
+      "Name": "IsGap",
+      "Description": "Checks whether the character is in an opening (a vulnerable moment) (official name: is it an opening).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE during an opening.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 326,
+      "Name": "GetSwordArtID",
+      "Description": "Gets the weapon art ID of the weapon in the given hand (official name: get sword art ID).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The weapon art ID as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 327,
+      "Name": "IsMovingLaterally",
+      "Description": "Checks whether the character is moving sideways (strafing) rather than forward.",
+      "Params": [],
+      "Returns": "TRUE while strafing.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 328,
+      "Name": "IsNet",
+      "Description": "Checks whether the game is in online play. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when online.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 329,
+      "Name": "HasBrokenSA",
+      "Description": "Checks whether the hit just received broke the character's poise (super armour).",
+      "Params": [],
+      "Returns": "TRUE when poise was broken.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 330,
+      "Name": "IsEmergencyQuickTurnActivated",
+      "Description": "Checks whether an emergency quick turn is allowed (an enemy may snap round to face its target). Enemy turn states read it.",
+      "Params": [],
+      "Returns": "TRUE while the quick turn is allowed.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 331,
+      "Name": "IsDoubleChantPossible",
+      "Description": "Checks whether a double cast (casting again straight after a spell) is allowed now. Sekiro has no spells.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a double cast is allowed.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 332,
+      "Name": "IsAnimOver",
+      "Description": "Checks whether the current animation has finished (official name: has the animation ended).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when it has finished.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 333,
+      "Name": "GetFrameDeltaTime",
+      "Description": "Gets the time since the last frame. Divide by 1000 for seconds, as the scripts' GetDeltaTime does.",
+      "Params": [],
+      "Returns": "Frame time in milliseconds (seconds × 1000).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 334,
+      "Name": "GetBehaviorID",
+      "Description": "Checks whether the attack that hit the character carries the given behavior identifier, a tag set on the attack for special reactions (rolling, no additive blend, insect, golem confusion, Mariques parry, Morgott or greater demon trauma…).",
+      "Params": [
+        {
+          "Name": "identifier",
+          "Format": "BEH_IDENTIFIER_* (ROLLING 1, NO_ADD_BLEND 2, INSECT 4, GOLEM_CONFUSION 5, MARIQUES_PARRY 6, TRAUMA_MORGOTT 7, TRAUMA_GREATER_DEMON 8; 3, 9, 10, 13-15 also used)",
+          "Description": "The identifier to test for.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the hit has that identifier.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 335,
+      "Name": "IsTwoHandPossible",
+      "Description": "Checks whether the weapon in the given hand can be two-handed (the character has the strength for it).",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand whose weapon to check.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when two-handing is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 336,
+      "Name": "IsPartDamageAdditiveBlendInvalid",
+      "Description": "Checks whether the small additive flinch for part or chip damage is turned off for this character, so no additive damage animation should play.",
+      "Params": [],
+      "Returns": "TRUE when the additive flinch is off.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 337,
+      "Name": "IsThrowPosRealign",
+      "Description": "Checks whether the characters are being lined up for a throw (official name: is the throw position being realigned).\n\nThe player script holds off landing, state ends and throw cleanup while it is TRUE.",
+      "Params": [],
+      "Returns": "TRUE while aligning.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 338,
+      "Name": "IsBoltLoaded",
+      "Description": "Checks whether the crossbow in the given slot has a bolt loaded.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1 (hand index)",
+          "Description": "The weapon slot holding the crossbow.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when a bolt is loaded.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 339,
+      "Name": "IsAnimEnd",
+      "Description": "Checks whether the current animation has finished. This is the most used env call: nearly every state's onUpdate checks it to go back to idle or on to the next state.",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "integer, usually 1",
+          "Description": "Which animation to check. Vanilla passes 1 almost everywhere, 0 in some full-body attack and stance states, and 2 once (quick turn). Its exact meaning is not confirmed.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the animation has ended.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 340,
+      "Name": "IsTwinSwords",
+      "Description": "Checks whether the weapon in the given slot is a paired weapon (a pair that is wielded together as one weapon).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1",
+          "Description": "Vanilla passes 0 for the left hand and 1 for the right.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE (non-zero) when it is a paired weapon.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 342,
+      "Name": "GetThrowEscapeResistCount",
+      "Description": "Gets how many times the grabbed character has struggled against the throw. Used to blend the struggle animation.",
+      "Params": [],
+      "Returns": "A count as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 343,
+      "Name": "IsEmergencyEvasionPossible",
+      "Description": "Checks whether an emergency step (the dodge out of a guard or stance) is available (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "0 or 1",
+          "Description": "Which check to make; its exact meaning is not known (likely the hand).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the emergency step is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 344,
+      "Name": "HasEnoughArtsPoints",
+      "Description": "Checks whether the character has enough points for the weapon art bound to the given button and hand (official name: are there enough arts points). In Elden Ring these are FP; what Sekiro checks is not known.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "button",
+          "Format": "ACTION_ARM_* constant",
+          "Description": "The button that triggers the art.",
+          "Optional": false
+        },
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand whose art to check.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when there are enough points.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 345,
+      "Name": "GetEquipWeaponSpecialCategoryNumber",
+      "Description": "Gets the special category number of the weapon in the given hand: a finer animation grouping than the weapon category, used to pick weapon-specific attacks, stances and casts.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The special category number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 346,
+      "Name": "CheckForEventAnimPlaybackRequest",
+      "Description": "Checks whether an event (EzState or map event) has asked the character to play an animation. The scripts then read it with GetEventAnimID (364).",
+      "Params": [],
+      "Returns": "TRUE when an event animation is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 347,
+      "Name": "IsFemale",
+      "Description": "Checks whether the player character's body type is female (body type B).",
+      "Params": [],
+      "Returns": "TRUE for the female body.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 348,
+      "Name": "GetDelayTurnAngleDifference",
+      "Description": "Gets the angle left to turn for a delayed turn. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "An angle in degrees.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 349,
+      "Name": "IsDamageMotionOff",
+      "Description": "Checks whether damage animations are turned off for the character (it takes hits without flinching).",
+      "Params": [],
+      "Returns": "TRUE when damage animations are off.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 350,
+      "Name": "HasReachedStatsNeededForWeapon",
+      "Description": "Checks whether the character meets the stat thresholds set in the weapon's EquipParamWeapon attainmentWepStatus fields, which unlock weapon behavior.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand whose weapon to check.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the stats are reached.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 351,
+      "Name": "UpperArmControlOuterAngle",
+      "Description": "Gets the outward angle of the upper-arm control (official name: upper arm control outer angle).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "The angle, rounded down to an integer (probably degrees).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 352,
+      "Name": "UpperArmControlTopAndBottomAngle",
+      "Description": "Gets the up/down angle of the upper-arm control (official name: upper arm control vertical angle).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "The angle, rounded down to an integer (probably degrees).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 353,
+      "Name": "CompleteLadderSlideDown",
+      "Description": "Checks whether a slide down the ladder has finished. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when the slide is over.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 354,
+      "Name": "GetLadderRungCount",
+      "Description": "Gets the number of rungs of the ladder. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "A rung count.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 355,
+      "Name": "GetNumberOfRungsBelowOnLadder",
+      "Description": "Gets the rung where a slide down the ladder will stop.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "A rung number.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 356,
+      "Name": "GetBowAndArrowSlot",
+      "Description": "Gets the ammo slot in use for a bow. No vanilla script calls it.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "integer",
+          "Description": "The hand or slot to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The ammo slot as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 357,
+      "Name": "GetWeaponStorageSpotType",
+      "Description": "Gets where the weapon in the given hand is stowed when sheathed (back, hip and so on).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "The hand to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The storage spot type as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 358,
+      "Name": "GetStayAnimCategory",
+      "Description": "Gets the idle animation category of the equipped weapons (official name: get stay animation category).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "The idle category number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 360,
+      "Name": "IsEquipmentMenuOpen",
+      "Description": "Checks whether the equipment menu is open. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE while the menu is open.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 361,
+      "Name": "GetRemainingArrowCount",
+      "Description": "Gets how many arrows or bolts are left. No vanilla script calls it.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "integer",
+          "Description": "The ammo slot to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The ammo count.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1000,
+      "Name": "GetHP",
+      "Description": "Gets the character's current HP. At 0 or below the character is dead.",
+      "Params": [],
+      "Returns": "Current HP as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1001,
+      "Name": "GetStamina",
+      "Description": "Gets the character's current stamina. Many actions are refused at 0 or below.",
+      "Params": [],
+      "Returns": "Current stamina as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1002,
+      "Name": "IsGhost",
+      "Description": "Checks whether the character is a ghost (an online phantom) (official name: is it a ghost).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a ghost.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1003,
+      "Name": "GetRandomInt",
+      "Description": "Gets a random integer (official name: get integer random value).\n\nNo vanilla Sekiro script calls it; the scripts use Lua's math.random. Whether the upper bound is included is not known.",
+      "Params": [
+        {
+          "Name": "min",
+          "Format": "integer",
+          "Description": "The lowest value.",
+          "Optional": false
+        },
+        {
+          "Name": "max",
+          "Format": "integer",
+          "Description": "The highest value.",
+          "Optional": false
+        }
+      ],
+      "Returns": "A random integer between min and max.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1007,
+      "Name": "IsCOMPlayer",
+      "Description": "Checks whether the character is a computer-controlled player-type character (an NPC using the player's script) rather than the human player.",
+      "Params": [],
+      "Returns": "TRUE for an AI-controlled player character.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1008,
+      "Name": "GetAITargetAwareState",
+      "Description": "Gets the AI's awareness of its target, from relaxed to in battle (official name: get AI target awareness state).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "An AI_STATE_* value: DEFAULT (0), CAUTION_BATTLE (1), BATTLE (2) or CAUTION_NO_BATTLE (3).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1009,
+      "Name": "IsAIChangeToAwareState",
+      "Description": "Checks whether the AI's awareness state changed this frame. No vanilla script calls it; they compare GetAITargetAwareState (1008) with GetAITargetAwareStatePreviousFrame (1010).",
+      "Params": [],
+      "Returns": "Non-zero when the state changed.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1010,
+      "Name": "GetAITargetAwareStatePreviousFrame",
+      "Description": "Gets the AI's awareness state from the previous frame, to detect a change against GetAITargetAwareState (1008).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "An AI_STATE_* value.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1100,
+      "Name": "GetTestDamageAnimID",
+      "Description": "A developer test query for a damage animation ID (official name: get damage animation ID for testing).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "An animation ID as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1101,
+      "Name": "IsInvincibleDebugMode",
+      "Description": "Checks whether the debug invincibility mode is on.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE in debug invincibility; always FALSE in normal play.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1104,
+      "Name": "GetGestureRequestNumber",
+      "Description": "Gets the gesture the player asked to perform.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "The requested gesture number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1105,
+      "Name": "IsStayState",
+      "Description": "Checks whether the character is in an idle (standing still) state.",
+      "Params": [],
+      "Returns": "TRUE while idle.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1106,
+      "Name": "ActionRequest",
+      "Description": "Checks whether the button for the given action was pressed this frame (the input buffer holds it for a short time). This is how scripts read attack, roll, jump, guard and other inputs.\n\nFor how long a button has been held, use ActionDuration (1108).",
+      "Params": [
+        {
+          "Name": "action",
+          "Format": "ACTION_ARM_* constant (ATTACK 0, SUB_ATTACK 1, GUARD 2, WIRE_SHOOT 3, JUMP 4, SP_MOVE 5, USE_ITEM 7, CHANGE_WEAPON_L 10, WALL_HANG 12, BACKSTEP 13, ROLLING 14, CROUCH 15, SHINOBI_WEP_ACTION 18, SWIM_ACCELERATION 28, SWIM_UP 29, SWIM_DOWN 30, EAVESDROP 31, SPECIAL_ATTACK 32)",
+          "Description": "The action to test. Defaults to 0 (ATTACK).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the action is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1107,
+      "Name": "ActionCancelRequest",
+      "Description": "Checks whether the button for the given action was released, ending a held action such as a guard or a charged stance.",
+      "Params": [
+        {
+          "Name": "action",
+          "Format": "ACTION_ARM_* constants",
+          "Description": "The action to test. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the button was released.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1108,
+      "Name": "ActionDuration",
+      "Description": "Gets how long the button for the given action has been held. Above 0 means it is held now; scripts compare it with a time to tell a tap from a hold.",
+      "Params": [
+        {
+          "Name": "action",
+          "Format": "ACTION_ARM_* constants",
+          "Description": "The action to test. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "Held time in milliseconds (seconds × 1000); 0 or less when not held.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1109,
+      "Name": "HasActionRequest",
+      "Description": "Checks whether any action button was pressed this frame.",
+      "Params": [],
+      "Returns": "TRUE when some action is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1110,
+      "Name": "MovementRequest",
+      "Description": "Checks whether the player (or AI) is asking to move: the stick is tilted. States use it to break out into movement.",
+      "Params": [],
+      "Returns": "TRUE while movement is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1111,
+      "Name": "MovementRequestDuration",
+      "Description": "Gets how long movement has been requested (the stick held).",
+      "Params": [],
+      "Returns": "Time in milliseconds (seconds × 1000); 0 or less when not requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1112,
+      "Name": "HasThrowRequest",
+      "Description": "Checks whether a throw (grab, backstab, riposte) has been started on this character, so the script should move into the throw state.",
+      "Params": [],
+      "Returns": "TRUE when a throw is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1113,
+      "Name": "IsGuardCancelPossible",
+      "Description": "Checks whether the current animation may be cancelled into a guard. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when a guard cancel is allowed.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1114,
+      "Name": "DoesAnimExist",
+      "Description": "Checks whether the character has the given animation, so a script can fall back when a character lacks it.\n\nSekiro's handler reads one argument. Enemy scripts call it through the IsExistAnime helper.",
+      "Params": [
+        {
+          "Name": "animId",
+          "Format": "animation ID; default -1",
+          "Description": "The full animation ID to look for.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the animation exists.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1115,
+      "Name": "GetAIMovementType",
+      "Description": "Gets the movement type the AI is asking for (walk, run and so on). No vanilla script calls it.",
+      "Params": [],
+      "Returns": "A movement type (0-255).",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1116,
+      "Name": "HasSpEffect",
+      "Description": "Checks whether the character has the given special effect active. The most common way behavior scripts react to game state: weapons, talismans, buffs and TAE events apply effects, and scripts test for their IDs.",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "The effect to look for. Defaults to -1.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the effect is active.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1117,
+      "Name": "IsConversationEnd",
+      "Description": "Checks whether the character's conversation has ended. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when the conversation is over.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1118,
+      "Name": "IsLocked",
+      "Description": "Checks whether the character is locked on to a target.\n\nThe player script checks it to choose locked-on steps, jumps, movement direction and auto-aim.",
+      "Params": [],
+      "Returns": "TRUE while locked on.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1119,
+      "Name": "GetAtkDirection",
+      "Description": "Gets the direction of the attack that hit the character (the swing direction set on the attack). Used with the damage side to pick damage animations.",
+      "Params": [],
+      "Returns": "An ATTACK_DIR_* value: FRONT 0, UP 1, DOWN 2, LEFT 3, RIGHT 4.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1120,
+      "Name": "GetPartGroup",
+      "Description": "Gets the body part group that was hit. Enemy scripts use it to play part-specific damage animations.",
+      "Params": [],
+      "Returns": "The part group number as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1121,
+      "Name": "GetKnockbackDistance",
+      "Description": "Gets the knockback distance of the hit just received. A negative value means the character is pulled towards the attacker, and the scripts flip the damage direction.",
+      "Params": [],
+      "Returns": "The distance, rounded down; negative for a pull.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2000,
+      "Name": "IsMoveCancelPossible",
+      "Description": "Checks whether the current animation may be cancelled by moving, as set by its animation events. Most states check it with MovementRequest (1110) to return to movement.",
+      "Params": [],
+      "Returns": "TRUE when a move cancel is allowed now.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2002,
+      "Name": "GetSpecialMovementType",
+      "Description": "Gets the character's special movement type. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "The type as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 2003,
+      "Name": "GetGeneralTAEFlag",
+      "Description": "Checks a general-purpose flag that the current animation sets through its TAE events. Scripts use it for timing windows such as guard cancel, charging and backstep.",
+      "Params": [
+        {
+          "Name": "flag",
+          "Format": "TAE_FLAG_* (GUARD_CANCEL 0, STATE_END 2, DISENABLE_GUARD 4, CHARGING 5, THROWING 10, ENABLE_POWER_RAGDOLL 20, BACKSTEP 50, WEAPONCHANGE_END 51…)",
+          "Description": "The flag to read. Defaults to 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE while the flag is set.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2004,
+      "Name": "IsSwingHitTarget",
+      "Description": "Checks whether the current swing has hit something (official name: is the swing hitting).\n\nThe player script checks it with the TAE flag SP_EF_REF_TAE_ENABLE_KICK_ENEMY_JUMP, to allow jumping off an enemy after a kick connects.",
+      "Params": [],
+      "Returns": "TRUE when the swing has hit.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2010,
+      "Name": "GetMaxStamina",
+      "Description": "Gets the character's maximum stamina. The scripts divide GetStamina (1001) by it for a ratio.",
+      "Params": [],
+      "Returns": "Maximum stamina as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2011,
+      "Name": "GetGeneralMSBParameter",
+      "Description": "Gets a general-purpose value set on the character's map (MSB) placement. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "The value as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 2012,
+      "Name": "IsHitWall",
+      "Description": "Checks whether the character is up against a wall. No vanilla script calls it.",
+      "Params": [],
+      "Returns": "TRUE when touching a wall.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 2016,
+      "Name": "GetFP",
+      "Description": "Gets the character's current FP (MP in the game's data). Sekiro shows no FP, so what it holds there is not known.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "Current FP as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 2017,
+      "Name": "IsCeremonyComplete",
+      "Description": "Checks whether a ceremony (a scripted ritual state) has completed (official name). See SetCeremonyState (act 2005).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when complete.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 2018,
+      "Name": "IsCeremonyInterrupt",
+      "Description": "Checks whether a ceremony (a scripted ritual state) was interrupted (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "TRUE when interrupted.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3000,
+      "Name": "CanShootWire",
+      "Description": "Checks whether the grappling hook can be fired now: a grapple point is in reach (official name: can the wire be shot).\n\nThe player script fires the hook only when the wire-shoot input (ACTION_ARM_WIRE_SHOOT) is pressed and this is TRUE; otherwise it drops the request.",
+      "Params": [],
+      "Returns": "TRUE when the hook can be fired.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3002,
+      "Name": "GetHorizontalMoveSpeed",
+      "Description": "Gets the character's horizontal movement speed (official name: get horizontal move speed).\n\nNo vanilla Sekiro script calls it. The value is scaled by 1000, so divide by 1000.",
+      "Params": [],
+      "Returns": "Speed × 1000, as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3003,
+      "Name": "GetVerticalMoveSpeed",
+      "Description": "Gets the character's vertical movement speed (official name: get vertical move speed). Negative while moving down.\n\nThe player script checks it is 0 or below before landing, and below 0 before a wall jump. The value is scaled by 1000.",
+      "Params": [],
+      "Returns": "Vertical speed × 1000, as an integer; negative when moving down.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3007,
+      "Name": "IsWallDirectionInput",
+      "Description": "Checks whether the stick is pushed toward a wall (official name: is it wall-direction input).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "float",
+          "Description": "Its meaning is not known (probably the allowed angle).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the input points at the wall.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3008,
+      "Name": "IsDebugDashMoving",
+      "Description": "Checks whether the developer debug dash (a free-move mode) is on (official name: is it debug dash moving).\n\nThe player script blocks hanging, wall hugging, diving and fall protection while it is TRUE. In normal play it is FALSE.",
+      "Params": [],
+      "Returns": "TRUE while debug dash is on.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3011,
+      "Name": "IsOnDockingTargetEnd",
+      "Description": "Checks whether the character is at an end of the edge it is docked to (official name: is it on an end point of the docking target). Docking is attaching to a wall for wall hugging, or to a ledge for hanging.\n\nThe player script stops sideways movement past an end, and picks the side to peek from when wall hugging.",
+      "Params": [],
+      "Returns": "DOCKING_TGT_END_TYPE_NONE (0), DOCKING_TGT_END_TYPE_LEFT (1) or DOCKING_TGT_END_TYPE_RIGHT (2).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3014,
+      "Name": "HasCrouchRequest",
+      "Description": "Checks whether the AI has asked the character to crouch (official name: is there a crouch request).\n\nEnemy scripts then go from standing to crouching.",
+      "Params": [],
+      "Returns": "TRUE when a crouch is requested.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3017,
+      "Name": "GetDockingEdgeVariationID",
+      "Description": "Gets the variation of the edge the character is docked to (official name: get docking edge variation ID).\n\nFor a wall hug it is a COVER_EDGE_TYPE_* value (which sides allow peeking, and whether it is a corner peek); for a ledge hang it says whether there is a foothold.",
+      "Params": [],
+      "Returns": "Wall hug: COVER_EDGE_TYPE_DISABLE_LOOK (0), FREE_LOOK (1), LEFT_LOOK_ONLY (2), RIGHT_LOOK_ONLY (3), or 10-13 for the PEAK_MOVE versions. Ledge hang: HANG_EDGE_TYPE_DISABLE_HOLD_FOOT (0) or HANG_EDGE_TYPE_ENABLE_HOLD_FOOT (1).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3018,
+      "Name": "GetGuardDeflectedReaction",
+      "Description": "Gets how the character recoils when its attack is blocked (official name: get guard-deflected behavior).\n\nThe player script picks the attack-bounce animation from it.",
+      "Params": [],
+      "Returns": "DEFLECTED_REACTION_TYPE_NONE (0), RIGHT (1), LEFT (2), ADD (11) or INVALID (255).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3019,
+      "Name": "GetJustGuardDeflectedReaction",
+      "Description": "Gets how the character recoils when its attack is deflected by a perfectly timed guard (official name: get just-guard-deflected behavior).\n\nThe player script picks the attack-bounce animation from it.",
+      "Params": [],
+      "Returns": "DEFLECTED_REACTION_TYPE_NONE (0), RIGHT (1), LEFT (2), ADD (11) or INVALID (255).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3020,
+      "Name": "IsTouchingWallJumpWall",
+      "Description": "Checks whether the character is touching a wall that allows a wall jump (official name).\n\nThe player script needs it, with the wall-jump TAE flag and a downward speed, to start a wall jump.",
+      "Params": [],
+      "Returns": "TRUE when touching such a wall.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3021,
+      "Name": "GetDirectionFromCharaPoint",
+      "Description": "Gets the direction from a reference point of a given character (official name: get the direction from the specified character's reference point).\n\nNo vanilla Sekiro script calls it, so the arguments are not known.",
+      "Params": [
+        {
+          "Name": "character",
+          "Format": "integer; default 0",
+          "Description": "Which character; its values are not known.",
+          "Optional": true
+        },
+        {
+          "Name": "point",
+          "Format": "integer; default 0",
+          "Description": "Which reference point; its values are not known.",
+          "Optional": true
+        }
+      ],
+      "Returns": "An angle in degrees, as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3022,
+      "Name": "GetAngleDiffToCharaPoint",
+      "Description": "Gets the angle between the character's facing and a reference point of a given character (official name).\n\nNo vanilla Sekiro script calls it, so the arguments are not known.",
+      "Params": [
+        {
+          "Name": "character",
+          "Format": "integer; default 0",
+          "Description": "Which character; its values are not known.",
+          "Optional": true
+        },
+        {
+          "Name": "point",
+          "Format": "integer; default 0",
+          "Description": "Which reference point; its values are not known.",
+          "Optional": true
+        }
+      ],
+      "Returns": "An angle in degrees, as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3023,
+      "Name": "GetHorizontalDistanceToCharaPoint",
+      "Description": "Gets the horizontal distance to a reference point of a given character (official name).\n\nNo vanilla Sekiro script calls it, so the arguments are not known.",
+      "Params": [
+        {
+          "Name": "character",
+          "Format": "integer; default 0",
+          "Description": "Which character; its values are not known.",
+          "Optional": true
+        },
+        {
+          "Name": "point",
+          "Format": "integer; default 0",
+          "Description": "Which reference point; its values are not known.",
+          "Optional": true
+        }
+      ],
+      "Returns": "Distance × 1000, as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3024,
+      "Name": "GetVerticalDistanceToCharaPoint",
+      "Description": "Gets the vertical distance to a reference point of a given character (official name).\n\nNo vanilla Sekiro script calls it, so the arguments are not known.",
+      "Params": [
+        {
+          "Name": "character",
+          "Format": "integer; default 0",
+          "Description": "Which character; its values are not known.",
+          "Optional": true
+        },
+        {
+          "Name": "point",
+          "Format": "integer; default 0",
+          "Description": "Which reference point; its values are not known.",
+          "Optional": true
+        }
+      ],
+      "Returns": "Distance × 1000, as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3025,
+      "Name": "IsTouchingSwimArea",
+      "Description": "Checks whether the character is touching swimmable water (official name: is it touching the swim hit area).\n\nThe player script uses it to enter swimming.",
+      "Params": [],
+      "Returns": "TRUE when in swimmable water.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3026,
+      "Name": "Test_IsTouchingAnything",
+      "Description": "A developer test: checks whether a shape touches anything (official name: test - is it touching something).\n\nNo vanilla Sekiro script calls it, so the arguments are not known.",
+      "Params": [
+        {
+          "Name": "a",
+          "Format": "float",
+          "Description": "Not known.",
+          "Optional": true
+        },
+        {
+          "Name": "b",
+          "Format": "float",
+          "Description": "Not known.",
+          "Optional": true
+        },
+        {
+          "Name": "c",
+          "Format": "float",
+          "Description": "Not known.",
+          "Optional": true
+        },
+        {
+          "Name": "d",
+          "Format": "float",
+          "Description": "Not known.",
+          "Optional": true
+        },
+        {
+          "Name": "e",
+          "Format": "integer; default 0",
+          "Description": "Not known.",
+          "Optional": true
+        },
+        {
+          "Name": "f",
+          "Format": "integer; default 0",
+          "Description": "Not known.",
+          "Optional": true
+        }
+      ],
+      "Returns": "TRUE when touching something.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3027,
+      "Name": "GetNextSlotWeaponCategory",
+      "Description": "Gets the weapon category of the next slot in the given hand (official name: get next slot weapon category number). For the left hand this is the next prosthetic tool.\n\nThe player script reads it when switching prosthetic tools, to pick the switch animation.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1); default -1",
+          "Description": "The hand to read. Vanilla passes HAND_LEFT.",
+          "Optional": true
+        }
+      ],
+      "Returns": "The weapon category as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3028,
+      "Name": "IsFullyDead",
+      "Description": "Checks whether the character is fully dead, with no resurrection to come (official name: has it fully died).\n\nThe player script checks it while waiting in the resurrection pose, to go on to the final death.",
+      "Params": [],
+      "Returns": "TRUE when fully dead.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3029,
+      "Name": "IsDockingEdgeInvalid",
+      "Description": "Checks whether the edge the character is docked to (for hanging or wall hugging) has become invalid (official name).\n\nThe player script lets go of the edge when it is TRUE.",
+      "Params": [],
+      "Returns": "TRUE when the edge is invalid.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3030,
+      "Name": "IsFallPreventionAssistActive",
+      "Description": "Checks whether the fall prevention assist, which keeps the character from walking off ledges, is acting now (official name). It is turned on with SetFallPreventionAssist (act 3016).\n\nUsed in the grabbed-side throw code.",
+      "Params": [],
+      "Returns": "TRUE while the assist is acting.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3031,
+      "Name": "IsThrowEventFrame",
+      "Description": "Checks whether this is the frame a throw (grab) event is issued (official name: is it the throw event issue frame).\n\nThe player script holds off landing and state changes while it is TRUE.",
+      "Params": [],
+      "Returns": "TRUE on that frame.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3032,
+      "Name": "GetReceivedDamageDirectionFrontBack",
+      "Description": "Gets whether the last hit came from the front or the back (official name: get the received damage direction as front/back).\n\nUsed to pick damage, guard break and death animations. GetReceivedDamageDirection (222) gives four directions.",
+      "Params": [],
+      "Returns": "DIRECTION_FB_FORWARD (0) or DIRECTION_FB_BACK (1).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3033,
+      "Name": "IsActionUnlocked",
+      "Description": "Checks whether an action has been unlocked by the player's progress (skills and upgrades), such as diving, the mid-air deflect or the grapple attack (official name: is the action unlocked).",
+      "Params": [
+        {
+          "Name": "unlockType",
+          "Format": "ACTION_UNLOCK_TYPE_* constant; default -1",
+          "Description": "The action: e.g. DIVE (0), NIGHTVISION (1), SUB_WEAPONE (4), MAIN_WEAPONE (5), WIRE_MOVE_ATTACK (14), AIR_DEFLECT_GUARD (15), AIR_ATTACK (24), SPRINT_TO_CROUCH (26).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when unlocked.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3034,
+      "Name": "HasUserEdgeJumpRequest",
+      "Description": "Checks whether the AI has asked to jump along a user edge (official name: is there a user edge jump request); a user edge is probably a jump link placed in the map's navigation data.\n\nEnemy scripts then start their jump-move animation.",
+      "Params": [],
+      "Returns": "TRUE when a jump is requested.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3035,
+      "Name": "CanActivateAction",
+      "Description": "Checks whether the action bound to an action input can be used now (official name: can the action be activated).\n\nThe player script checks it before shinobi tool, item and special attack actions.",
+      "Params": [
+        {
+          "Name": "actionArm",
+          "Format": "ACTION_ARM_* constant; default 0",
+          "Description": "The action input: e.g. ACTION_ARM_SUB_ATTACK (1), ACTION_ARM_USE_ITEM (7), ACTION_ARM_SHINOBI_WEP_ACTION (18), ACTION_ARM_SPECIAL_ATTACK (32).",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when the action can be used.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3036,
+      "Name": "HasSpEffectByBehaviorRefID",
+      "Description": "Checks whether the character has an active special effect whose Behavior reference ID (behaviorRefId in SpEffectParam) is the given value. Many effects can share one ID, so a script tests a group with one call. The most used query in Sekiro's scripts; TAE events apply many of these effects as flags (the SP_EF_REF_TAE_* constants).\n\nAn effect whose behaviorRefFlag_checkAliveFlagForBehavior is on counts only while its behavior alive flag is set, which stops a TAE-set effect from being seen one frame too long.",
+      "Params": [
+        {
+          "Name": "behaviorRefId",
+          "Format": "SpEffectParam behaviorRefId (SP_EF_REF_* / SP_EFFECT_REF_* constant); default 0",
+          "Description": "The reference ID to look for.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when such an effect is active.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3037,
+      "Name": "CanReleaseCrouchCollision",
+      "Description": "Checks whether the character can leave its crouching collision and stand up, i.e. there is room above (official name).\n\nThe player script stands the character up only when this is TRUE and no forced crouch is on.",
+      "Params": [],
+      "Returns": "TRUE when standing up is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3038,
+      "Name": "CanDiveUnderwater",
+      "Description": "Checks whether the character can dive from the water surface here (official name: can it dive underwater).\n\nChecked with the dive input and the DIVE unlock (IsActionUnlocked 3033).",
+      "Params": [],
+      "Returns": "TRUE when diving is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3039,
+      "Name": "CanSurface",
+      "Description": "Checks whether the diving character can come up to the water surface here (official name: can it surface).",
+      "Params": [],
+      "Returns": "TRUE when surfacing is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3040,
+      "Name": "GetMapVisibilityType",
+      "Description": "Gets how dark the current area is (official name: get map visibility type).\n\nThe player script turns on night vision (when unlocked) in pitch-dark areas.",
+      "Params": [],
+      "Returns": "MAP_VISIBILITY_TYPE_GOOD (0), DARK (1) or PICHDARK (2).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3041,
+      "Name": "GetStatusEffectTiming",
+      "Description": "Checks whether a status effect triggered on the character just now (official name: get status effect trigger timing).\n\nEnemy scripts use it to play burning or poison reactions.",
+      "Params": [
+        {
+          "Name": "status",
+          "Format": "STATUS_* constant",
+          "Description": "The status effect: STATUS_SPECIAL_POISON (0) or STATUS_BURNING (2) in vanilla.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when it triggered.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3043,
+      "Name": "CanStartWallHug",
+      "Description": "Checks whether a wall hug can start here (official name: can a wall cling start). Run the check first with CheckWallHugStart (act 3026).\n\nThe player script then shows the action guide and starts the wall hug on input.",
+      "Params": [],
+      "Returns": "TRUE when a wall hug can start.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3044,
+      "Name": "CanStartGroundHang",
+      "Description": "Checks whether the character can drop from the ground to hang from the ledge here (official name: can a ground hang start). Run the check first with CheckGroundHangStart (act 3027).",
+      "Params": [],
+      "Returns": "TRUE when the hang can start.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3045,
+      "Name": "CanStartAirHang",
+      "Description": "Checks whether the falling or jumping character can grab a ledge here, and how far it reaches (official name: can an air hang start). Run the check first with CheckAirHangStart (act 3028).",
+      "Params": [],
+      "Returns": "AIR_HANG_TYPE_DISABLE (0), AIR_HANG_TYPE_SHORT_LANGE (1) or AIR_HANG_TYPE_LONG_LANGE (2).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3046,
+      "Name": "GetDockingCandidateEdgeVariationID",
+      "Description": "Gets the variation of the edge the character could dock to next, before docking (official name: get docking candidate edge variation ID). Values as in GetDockingEdgeVariationID (3017).\n\nThe player script uses it to pick the ledge-grab animation.",
+      "Params": [
+        {
+          "Name": "edgeType",
+          "Format": "DOCKING_TGT_EDGE_TYPE_COVER (0) / DOCKING_TGT_EDGE_TYPE_HANG (1); default 0",
+          "Description": "Which kind of edge to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The edge variation as an integer.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3047,
+      "Name": "IsOnDockingTargetCorner",
+      "Description": "Checks whether the character is at a corner of the edge it is docked to (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "An integer; non-zero at a corner.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3048,
+      "Name": "CanHangMoveOuterCornerLeft",
+      "Description": "Checks whether the hanging character can move left around an outer corner of the ledge (official name).",
+      "Params": [],
+      "Returns": "TRUE when the move is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3049,
+      "Name": "CanHangMoveOuterCornerRight",
+      "Description": "Checks whether the hanging character can move right around an outer corner of the ledge (official name).",
+      "Params": [],
+      "Returns": "TRUE when the move is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3050,
+      "Name": "CanHangClimbUp",
+      "Description": "Checks whether the hanging character can climb up onto the ledge (official name).",
+      "Params": [],
+      "Returns": "TRUE when climbing up is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3051,
+      "Name": "HasObstacleAtDockingStart",
+      "Description": "Checks whether something blocks movement toward the start (left) end of the docked edge (official name).\n\nThe player script blocks sideways movement to the left while it is TRUE.",
+      "Params": [],
+      "Returns": "TRUE when blocked.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3052,
+      "Name": "HasObstacleAtDockingEnd",
+      "Description": "Checks whether something blocks movement toward the end (right) end of the docked edge (official name).\n\nThe player script blocks sideways movement to the right while it is TRUE.",
+      "Params": [],
+      "Returns": "TRUE when blocked.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3053,
+      "Name": "GetTalkParamBehaviorRefID",
+      "Description": "Gets the Behavior reference ID set in the TalkParam row of the line being spoken to the player (official name). The player script picks its reaction animation during a conversation from it.",
+      "Params": [],
+      "Returns": "A TALK_PARAM_REF_RCV_* value; -1 (NONE) when there is none.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3054,
+      "Name": "GetTalkEzStateBehaviorRefID",
+      "Description": "Gets the Behavior reference ID that the conversation's EzState (ESD) script sends to the character (official name). Talk and event states compare it to choose their animation.\n\nThe character's own side is set with SetTalkAnimState (act 3029).",
+      "Params": [],
+      "Returns": "An EZ_STATE_REF_RCV_* value; -1 (NONE) when there is none.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3055,
+      "Name": "GetSavedState",
+      "Description": "Gets the pose saved with the game, so the player can be restored to it on load (official name: get saved state).",
+      "Params": [],
+      "Returns": "LOAD_INIT_POSE_NONE (-1), STAND (0), CROUCH (1), SWIM (2) or DIVE (3).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3056,
+      "Name": "GetGuardDeflectReaction",
+      "Description": "Gets the side of the character's guard reaction when it blocks a hit (official name: get guard-deflect behavior).\n\nThe player script picks the guard animation direction from it.",
+      "Params": [],
+      "Returns": "DEFLECT_DIR_L (1), DEFLECT_DIR_R (2) or DEFLECT_DIR_NONE (-1).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3057,
+      "Name": "GetJustGuardDeflectReaction",
+      "Description": "Gets the side of the character's deflect reaction when it deflects a hit with a perfectly timed guard (official name: get just-guard-deflect behavior).\n\nThe player script picks the deflect animation direction from it.",
+      "Params": [],
+      "Returns": "DEFLECT_DIR_L (1), DEFLECT_DIR_R (2) or DEFLECT_DIR_NONE (-1).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3058,
+      "Name": "GetLipSyncRequest",
+      "Description": "Checks whether the character should move its mouth for speech (official name: lip-sync request).\n\nThe scripts fade the speaking additive blend in and out from it.",
+      "Params": [],
+      "Returns": "ADD_BLEND_SPEAK_PLAY (1) while speaking, ADD_BLEND_SPEAK_NONE (0) otherwise.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3059,
+      "Name": "CanHangMoveInnerCornerLeft",
+      "Description": "Checks whether the hanging character can move left around an inner corner of the ledge (official name).",
+      "Params": [],
+      "Returns": "TRUE when the move is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3060,
+      "Name": "CanHangMoveInnerCornerRight",
+      "Description": "Checks whether the hanging character can move right around an inner corner of the ledge (official name).",
+      "Params": [],
+      "Returns": "TRUE when the move is possible.",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3061,
+      "Name": "GetSafePositionReturnState",
+      "Description": "Gets the pose the player returns in after being put back at a safe position (official name: get safe position return state).\n\nThe player script reads it on initialisation to start in that pose.",
+      "Params": [],
+      "Returns": "SAFE_POS_RETURN_TYPE_NONE (-1), STAND (0), CROUCH (1), SWIM (2) or DIVE (3).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3062,
+      "Name": "GetThrowAITargetRecognitionState",
+      "Description": "Gets how aware the enemy's AI is of its target, for throws (official name: get the target recognition state of the AI for throws). Enemy scripts use it to decide which kind of deathblow the player can do on them (unaware or in battle).",
+      "Params": [],
+      "Returns": "An AI_RECOGNITION_FOR_THROW__* value: INVALID (-1), NONE (0), CAUTION (1), FIND_INCLUDE_PC (2), FIND_NOT_INCLUDE_PC (3), BATTLE_INCLUDE_PC (4), BATTLE_NOT_INCLUDE_PC (5).",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3063,
+      "Name": "GetVariableChangeValue",
+      "Description": "Gets a stored value used to change a behavior variable (official name: get variable change value).\n\nVanilla scripts only read index 0, divide it by 1000, and use it as the start time of a landing animation after a mid-air hit (StartTime_00). Where the value comes from is not known.",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "integer",
+          "Description": "Which value; vanilla passes 0.",
+          "Optional": false
+        }
+      ],
+      "Returns": "The value × 1000, as an integer.",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 3064,
+      "Name": "HasSpEffectByBehaviorRefIDStrict",
+      "Description": "Like HasSpEffectByBehaviorRefID (3036), but strict about effects kept alive by a lifetime extension (official name: is a special effect active, by Behavior reference ID, getting lifetime extension strictly).\n\nVanilla scripts call it by its Japanese official name, with SP_EF_REF_AGING. How the strict check differs exactly is not known.",
+      "Params": [
+        {
+          "Name": "behaviorRefId",
+          "Format": "SpEffectParam behaviorRefId; default 0",
+          "Description": "The reference ID to look for.",
+          "Optional": false
+        }
+      ],
+      "Returns": "TRUE when such an effect is active.",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 0,
+      "Name": "ChangeGeneralAnim",
+      "Description": "The game ignores this ID in Sekiro. The name comes from older games, where it changed the full-body animation.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1,
+      "Name": "ChangeUpperBodyAnim",
+      "Description": "The game ignores this ID in Sekiro. The name comes from older games, where it changed the upper-body animation.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3,
+      "Name": "ChangeGeneralAnimCategorized",
+      "Description": "The game ignores this ID in Sekiro. Change animations by firing behavior events (hkbFireEvent, or the script's Fire / FireEvent helpers) instead.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 4,
+      "Name": "ChangeUpperBodyAnimCategorized",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 5,
+      "Name": "ChangeGeneralAnimAdditiveCategorized",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 6,
+      "Name": "ChangeUpperBodyAnimAdditiveCategorized",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 7,
+      "Name": "ChangeGeneralAnimCategorizedMatchPlaybackTime",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 8,
+      "Name": "ChangeUpperBodyAnimCategorizedMatchPlaybackTime",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9,
+      "Name": "SetAnimIDOffset",
+      "Description": "Sets an offset for animation IDs (official name: animation ID offset setting).\n\nNo vanilla Sekiro script calls it, so how the offset is applied is not known.",
+      "Params": [
+        {
+          "Name": "offset",
+          "Format": "integer",
+          "Description": "The animation ID offset.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 10,
+      "Name": "SetAdditiveBlendAnimation",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 11,
+      "Name": "SetAdditiveBlendAnimationSlotted",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 12,
+      "Name": "ChangeBlendAnimationCategorized",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 13,
+      "Name": "ChangeUpperAndLowerBodySyncedAnimCategorized",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 100,
+      "Name": "SetActiveActionState",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 101,
+      "Name": "SwitchMotion",
+      "Description": "Switches the character's movement on or off (official name: movement switch).\n\nSekiro's player script calls it every update, with TRUE in most states and FALSE in some (such as swimming guards and death).",
+      "Params": [
+        {
+          "Name": "enabled",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE to switch movement on, FALSE off.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 102,
+      "Name": "SetAllowedThrowAttackType",
+      "Description": "Sets which kind of throw this character may start from the current state (official name).\n\nNo vanilla Sekiro script calls it; Sekiro's scripts use SetThrowPossibilityState_Attacker (160).",
+      "Params": [
+        {
+          "Name": "throwState",
+          "Format": "integer: THROW_DEFAULT (0), THROW_INVALID (255)",
+          "Description": "The allowed throw type. 255 means no throw can be started.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 103,
+      "Name": "SetAllowedThrowDefenseType",
+      "Description": "Sets which kind of throw other characters may perform on this character in the current state (official name).\n\nNo vanilla Sekiro script calls it; Sekiro's scripts use SetThrowPossibilityState_Defender (161).",
+      "Params": [
+        {
+          "Name": "throwState",
+          "Format": "integer: THROW_DEFAULT (0), THROW_INVALID (255)",
+          "Description": "The throw type that can be received. 255 means the character cannot be thrown.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 104,
+      "Name": "SwitchEquippedWeapon",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 106,
+      "Name": "SetEquipmentChangeable",
+      "Description": "Sets whether the character may change equipment (official name: set whether equipment can be changed).\n\nNo vanilla Sekiro script calls it; the scripts use SetCanChangeEquipmentOn (147).",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE to allow changing equipment.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 107,
+      "Name": "SetUnableToFall",
+      "Description": "Sets whether the character is prevented from falling (official name: set whether falling is impossible).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE to prevent falling.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 108,
+      "Name": "SendMessageIDToEvents",
+      "Description": "Sends a message ID to the event system (official name: issue message ID to event).\n\nVanilla scripts use it only on ladders: LadderSendCommand passes the ladder command so the event side knows whether the character climbs up or down.",
+      "Params": [
+        {
+          "Name": "messageId",
+          "Format": "integer; on ladders LADDER_COMMAND_UP (0) or LADDER_COMMAND_DOWN (1)",
+          "Description": "The message sent to the event. Vanilla never sends LADDER_COMMAND_INVALID (-1).",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 109,
+      "Name": "SetAttackType",
+      "Description": "Sets the attack type (official name: attack type setting).\n\nNo vanilla Sekiro script calls it, so what the type affects is not known.",
+      "Params": [
+        {
+          "Name": "attackType",
+          "Format": "integer; -1 for none",
+          "Description": "The attack type.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 110,
+      "Name": "SetStaminaRecoveryDisabled",
+      "Description": "Stops stamina from regenerating (official name: set stamina recovery disabled). Call it each update for as long as regeneration should stay off.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 111,
+      "Name": "SetAIBusyDoingAction",
+      "Description": "Tells the AI whether the character is busy with an action (official name: set whether the AI is acting).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE while busy.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 112,
+      "Name": "BowTurn",
+      "Description": "The game ignores this ID in Sekiro. The name means a turn for bow aiming.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 113,
+      "Name": "SetBowStance",
+      "Description": "Sets whether the character is holding a bow at the ready (official name: set whether a bow is drawn).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE while the bow is held ready.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 115,
+      "Name": "SetSpecialMovement",
+      "Description": "Switches the character's special movement (official name: special movement switch).\n\nNo vanilla Sekiro script calls it, so the values are not known. GetSpecialMovementType (env 2002) reads it.",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "integer",
+          "Description": "The special movement type; values not known.",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "Not known.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 116,
+      "Name": "SetIsWeaponChanging",
+      "Description": "Sets whether the character is changing weapons (official name: set whether a weapon change is in progress).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE while changing.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 117,
+      "Name": "SetIsItemInUse",
+      "Description": "Sets whether the character is using an item (official name: set whether an item is in use).\n\nNo vanilla Sekiro script calls it; the scripts use SetIsItemAnimationPlaying (150).",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE while an item is in use.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 118,
+      "Name": "SetIsMagicInUse",
+      "Description": "Sets whether the character is casting a spell (official name: set whether magic is in use). Sekiro has no spells.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE while casting.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 119,
+      "Name": "SetHoverState",
+      "Description": "Switches the character's hovering state (official name: hovering state switch).\n\nNo vanilla Sekiro script calls it, so the values are not known.",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "integer",
+          "Description": "The hover state.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 120,
+      "Name": "RemoveBinoculars",
+      "Description": "Takes the spyglass down (official name: remove glasses), so the spyglass view ends.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 121,
+      "Name": "ChangeToSpecialStay",
+      "Description": "Tells the game the character has changed to its special idle (official name: changed to special stay).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 122,
+      "Name": "SetIsHeadTurnPossible",
+      "Description": "Sets whether the character may turn its head (look-at) (official name: can the head turn).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE to allow head turning.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 123,
+      "Name": "OpenMenuWhenUsingItem",
+      "Description": "Opens the menu an item brings up when it is used, instead of playing a use animation (official name: open the menu when using an item).\n\nThe player script calls it when IsItemUseMenuOpening (env 113) is TRUE.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 124,
+      "Name": "OpenMenuWhenUsingMagic",
+      "Description": "Opens the menu a spell brings up when it is cast (official name: open the menu when using magic). Sekiro has no spells.\n\nSekiro's handler reads no argument. No vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 125,
+      "Name": "BlowDamageTurn",
+      "Description": "Turns the character for a blow-away (knockback) damage reaction (official name: blow-away damage turn).\n\nNo vanilla Sekiro script calls it, so the exact turn is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 126,
+      "Name": "SetDeathStay",
+      "Description": "Sets whether the character is in the death-idle (lying dead) state (official name: death standby setting).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE; default FALSE",
+          "Description": "TRUE on entering death idle, FALSE on leaving it.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 127,
+      "Name": "CloseMenuWhenUsingItem",
+      "Description": "Closes the menu an item opened when it was used (official name: close the menu when using an item). The counterpart of OpenMenuWhenUsingItem (123).\n\nThe player script calls it as many actions start (wall-hug peeking, throws and others), so an open item menu doesn't stay up.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 128,
+      "Name": "CloseMenuWhenUsingMagic",
+      "Description": "Closes the menu a spell opened when it was cast (official name: close the menu when using magic). Sekiro has no spells.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 129,
+      "Name": "DisallowAdditiveTurning",
+      "Description": "Turns the extra (additive) turning off or back on (official name: additional turn not allowed).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "disallow",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE to block additive turning, FALSE to allow it again.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 130,
+      "Name": "ChangeFlightStatus",
+      "Description": "Switches the character's flight state (official name: flight state switch).\n\nNo vanilla Sekiro script calls it, so the accepted values are not known.",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "integer",
+          "Description": "The flight state.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 131,
+      "Name": "ShowFixedYAxisDirectionDisplay",
+      "Description": "Fixes the character's displayed facing so it only rotates around the vertical (Y) axis (official name: fix display direction around the Y axis).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer (probably TRUE/FALSE)",
+          "Description": "Whether the fix is on.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 132,
+      "Name": "WhiffPossibility",
+      "Description": "Marks the current attack as able to whiff (miss) (official name: whiff possible).\n\nNo vanilla Sekiro script calls it, so its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 133,
+      "Name": "SetLadderActionState",
+      "Description": "Tells the game which ladder action the character is doing (official name: ladder action state setting).\n\nVanilla scripts call it through the LadderSetActionState helper from each ladder state (start, climb up/down, idle, slide, attack, damage, end).",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "LADDER_ACTION_* constant: -1 invalid, 0 start bottom, 1 start top, 2-5 up/down right/left, 6-7 end top/bottom, 8-9 idle, 10-13 attacks, 14-20 slide (coast), 21-22 damage",
+          "Description": "The current ladder action.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 134,
+      "Name": "SetInsufficientStrengthAnimID",
+      "Description": "Sets the animation to play when the character lacks the strength for its weapon (official name: insufficient strength animation setting).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "animId",
+          "Format": "animation ID",
+          "Description": "The animation to use.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 135,
+      "Name": "ForceCancelThrowAnim",
+      "Description": "Forcibly stops the throw (grab or deathblow) animation (official name: throw animation forced stop).\n\nVanilla scripts call it when the grabbed side's throw states end (ThrowDef…_onDeactivate). RequestThrowAnimInterrupt (139) is the softer request.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 136,
+      "Name": "SetThrowState",
+      "Description": "Sets the character's throw state (official name: throw state setting).\n\nSekiro's scripts only pass THROW_STATE_NONE (0), on initialisation and when throw states end.",
+      "Params": [
+        {
+          "Name": "throwState",
+          "Format": "integer; THROW_STATE_NONE (0)",
+          "Description": "The throw state.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 137,
+      "Name": "StartSlidingDownLadder",
+      "Description": "The game ignores this ID in Sekiro. The name means starting to slide down a ladder.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 138,
+      "Name": "SetIsEventActionPossible",
+      "Description": "Allows event actions (interactions) during the current event animation, for this frame (official name: set whether an event action is possible).\n\nSekiro's handler reads no argument. The player script calls it every update of its talk and event states.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 139,
+      "Name": "RequestThrowAnimInterrupt",
+      "Description": "Asks the game to stop the throw (grab, backstab, riposte) animation (official name: throw animation stop request).\n\nVanilla scripts call it when idle activates, when the throw state deactivates, and in the throw attack, defense and escape updates.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 140,
+      "Name": "SetHandStateOfLadder",
+      "Description": "Sets which hand leads on the ladder (official name: set the ladder hand state). GetLadderHandState (env 293) reads it.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "integer",
+          "Description": "The hand state; values not known.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 141,
+      "Name": "SetDamageAnimType",
+      "Description": "Sets the size of the damage reaction being played (official name: damage animation type setting), so the game knows how hard the character was hit.\n\nVanilla scripts call it in the damage, guard and repel handlers just before firing the matching damage event (DAMAGE_FLAG_SMALL before W_Repelled_Small, and so on).",
+      "Params": [
+        {
+          "Name": "damageFlag",
+          "Format": "DAMAGE_FLAG_* constant: 0 minimum, 1 small, 2 middle, 3 large, 4 small blow, 5 large blow, 6 fling, 7 upper, 8 push, 10 weak, 11-13 guard small/large/exlarge, 14 guard break",
+          "Description": "The damage reaction size.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 142,
+      "Name": "DownwardSlideTurn",
+      "Description": "Turns the character while sliding down (official name: slide-down turn).\n\nNo vanilla Sekiro script calls it, so the argument's meaning is not known.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "Not known.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 143,
+      "Name": "InterruptAttack",
+      "Description": "Tells the game the attack was interrupted (official name: the attack was interrupted).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 144,
+      "Name": "SkyDeathWarp",
+      "Description": "Its effect is not known. The official name reads as mid-air death warp.\n\nEnemy scripts call it with 211 as nearly every damage, death and landing reaction starts.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "Not known; vanilla always passes 211.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 145,
+      "Name": "ClearSlopeInfo",
+      "Description": "Clears the slope information the character keeps about the ground under it (official name: clear slope info).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 146,
+      "Name": "ReceiveStateInput",
+      "Description": "Opens the current state to input (official name: state input acceptance).\n\nNo vanilla Sekiro script calls it, so its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 147,
+      "Name": "SetCanChangeEquipmentOn",
+      "Description": "Allows equipment to be changed from the menu during the current state (official name: equipment change from the menu possible). Call it each update while changing should be allowed.\n\nSekiro's player script calls it every update in idle-like states, unless effects disable item use or the menu.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 148,
+      "Name": "SetHavokVariable",
+      "Description": "Sets a behavior variable on the character's Havok behavior graph (official name: variable setting).\n\nVanilla scripts call it only through the SetVariable(name, value) helper. The variable must exist in the character's behavior file; numbers, TRUE/FALSE and hkVector4 values are passed.",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name",
+          "Description": "The variable to set, as named in the behavior file (e.g. \"MoveSpeedIndex\").",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "number, boolean or hkVector4, matching the variable's type",
+          "Description": "The new value.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 149,
+      "Name": "AimAtSelfPosition",
+      "Description": "Its effect is not known. The official name reads as aim at one's own base.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 150,
+      "Name": "SetIsItemAnimationPlaying",
+      "Description": "Marks that an item-use animation is playing (official name: set whether in an item animation).\n\nThe player script calls it as an item use starts.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 151,
+      "Name": "DoAIReplanningAtCancelTiming",
+      "Description": "Asks an NPC's AI to replan its next action now that the animation has reached its cancel timing (official name: replanning request to the AI at the cancel timing).\n\nVanilla scripts call it through the Replanning helper. It only matters for AI-driven characters.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 152,
+      "Name": "DenyEventAnimPlaybackRequest",
+      "Description": "Refuses requests to play event animations while the current state runs (official name: event animation playback request refusal).\n\nVanilla scripts call it on activation and every update of damage, death and event states, so a scripted event animation cannot cut into them. Call it each update while requests should be refused.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 153,
+      "Name": "InvokeBackstab",
+      "Description": "Starts the backstab (official name: backstab activation).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 154,
+      "Name": "WeaponParameterReference",
+      "Description": "Sets which hand's weapon the attack uses for its parameters, such as damage and attack behavior (official name: weapon parameter reference).\n\nSekiro's scripts call it as attacks and throws start.",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_* constant: 0 left, 1 right, 2 left two-handed, 3 right two-handed",
+          "Description": "The attacking hand.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 155,
+      "Name": "AINotifyAttackType",
+      "Description": "Tells nearby AI what kind of action this character is starting (official name: AI notification attack type), so enemies' AI interrupts can react to it.\n\nSekiro's player script calls it when an item use starts.",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "AI_INTERUPT_FIND_ATTACK (0) / AI_INTERUPT_USE_ITEM (1)",
+          "Description": "Attack or item use.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 156,
+      "Name": "SetAutoCaptureTarget",
+      "Description": "Picks a target for automatic aiming (official name: automatic capture target setting).\n\nThe player script calls it every update while its auto-aim is on (_UpdateAutoAim); ClearAutoCaptureTarget (157) ends it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 157,
+      "Name": "ClearAutoCaptureTarget",
+      "Description": "Clears the automatic aiming target (official name: automatic capture target clear).\n\nThe player script calls it when its auto-aim stops (_StopAutoAim).",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 158,
+      "Name": "RequestAIReplanning",
+      "Description": "Asks the character's AI to plan its next action again (official name: replanning request to the AI).\n\nEnemy scripts call it when a landing starts.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 159,
+      "Name": "TurnTowardAttacker",
+      "Description": "Turns the character to face whoever hit it (official name: face the attacker's direction).\n\nVanilla scripts call it when damage and death reactions activate. Most pass 0; c9997 passes 180 for hits that must play facing away.",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "degrees; vanilla uses 0 or 180",
+          "Description": "Angle added to the facing: 0 faces the attacker, 180 turns the back to it.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 160,
+      "Name": "SetThrowPossibilityState_Attacker",
+      "Description": "Sets which throws (grabs and deathblows) this character can perform right now, as the grabbing side (official name: throwable state (thrower side) setting). The value is matched against the throw definitions.\n\nThe scripts set it every update from the character's state: standing, crouching, hanging, falling, swimming and so on.",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "THROWABLE_STATE_ATK_* constant",
+          "Description": "e.g. COMMON_THROWABLE (0), PC_STAND (1), PC_CROUCH (2), PC_HANG (6), PC_WIRE_FALL (8), PC_SWIM (12), ENE_BASE (101), COMMON_IMPOSSIBLE (255) for none.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 161,
+      "Name": "SetThrowPossibilityState_Defender",
+      "Description": "Sets which throws (grabs and deathblows) can be done to this character right now, as the grabbed side (official name: throwable state (receiver side) setting).\n\nThe scripts set it every update from the character's state. For enemies it depends on their awareness (GetThrowAITargetRecognitionState, env 3062), which separates stealth deathblows from battle ones.",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "THROWABLE_STATE_DEF_* constant",
+          "Description": "e.g. COMMON_THROWABLE (0), PC_GROUND (1), PC_AIR (2), ENE_LAND_NORMAL_CAUTION (101), ENE_LAND_FOUND_BATTLE (102), ENE_IN_AIR (106), ENE_UNDERWATER (110), COMMON_IMPOSSIBLE (255) for none.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 162,
+      "Name": "NotifyAIMagicCast",
+      "Description": "Tells nearby AI that a spell is being cast (official name: AI notification on magic activation). Sekiro has no spells.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 200,
+      "Name": "StateIdentifier",
+      "Description": "Sets a state identifier (official name: state identifier).\n\nNo vanilla Sekiro script calls it, so its effect is not known.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "The identifier.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 1000,
+      "Name": "ChangeHP",
+      "Description": "Adds to the character's HP (official name: HP addition). A negative value takes HP away.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "integer HP",
+          "Description": "HP to add; negative to remove.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 1001,
+      "Name": "ChangeStamina",
+      "Description": "Adds to the character's stamina (official name: stamina addition). Negative values spend it.\n\nSekiro's enemy scripts call it for ladder damage and ladder climbing.",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "integer stamina",
+          "Description": "Stamina to add; negative to spend (e.g. LADDER_LARGE_DAMAGE_STAMINA_CONSUME).",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1100,
+      "Name": "SyncAtInit_Active",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1101,
+      "Name": "SyncAtInit_Passive",
+      "Description": "The game ignores this ID in Sekiro.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2000,
+      "Name": "SetStealthState",
+      "Description": "Puts the character in its stealth state (official name: stealth state setting).\n\nNo vanilla Sekiro script calls it, so its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2001,
+      "Name": "SetMovementScaleMult",
+      "Description": "Scales how far the current animation moves the character (official name: movement amount multiplier setting). 1 is normal, 0 stops the animation from moving the character. Call it each update while the scale should apply.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "multiplier",
+          "Format": "float multiplier; 1 = normal",
+          "Description": "The movement scale.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2002,
+      "Name": "AddSpEffect",
+      "Description": "Applies a special effect to the character (official name: special effect application).\n\nVanilla scripts often call it in onUpdate functions for effects that only last while a state runs: an effect with a short lifetime ends unless it is applied again each update. Effects with a lasting duration only need one call.",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "The special effect to apply.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2003,
+      "Name": "SetFastStealthThrowEnabled",
+      "Description": "Enables the fast stealth throw (official name: stealth fast throw enabled).\n\nNo vanilla Sekiro script calls it, so its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2004,
+      "Name": "SetTurnSpeed",
+      "Description": "Sets how fast the character can turn (official name: turn speed setting). 0 stops turning.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "speed",
+          "Format": "float, degrees per second",
+          "Description": "The turn speed. Vanilla uses values such as 0 and 360.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2005,
+      "Name": "SetCeremonyState",
+      "Description": "Sets the ceremony state (official name: ceremony state setting). IsCeremonyComplete / IsCeremonyInterrupt (env 2017 / 2018) read the outcome.\n\nNo vanilla Sekiro script calls it, so the values are not known.",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "integer",
+          "Description": "The ceremony state.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2006,
+      "Name": "SetDamageMotionBlendRatio",
+      "Description": "Sets how strongly damage motion is blended over the current animation (official name: damage motion blend ratio setting).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "ratio",
+          "Format": "float, 0 to 1",
+          "Description": "The blend ratio.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2007,
+      "Name": "SetForceTurnTarget",
+      "Description": "Sets the target of a forced turn (official name: forced turn target setting), used by ForceTurn (2008).\n\nNo vanilla Sekiro script calls it, so the value's meaning (probably an angle) is not known.",
+      "Params": [
+        {
+          "Name": "target",
+          "Format": "float",
+          "Description": "The forced turn target.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2008,
+      "Name": "ForceTurn",
+      "Description": "Forces the character to turn (official name: forced turn), toward the target set with SetForceTurnTarget (2007).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2009,
+      "Name": "SpecialTurn",
+      "Description": "Starts a special turn (official name: special turn). IsSpecialTurning (env 320) reads it.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2010,
+      "Name": "SetInSpecialGuard",
+      "Description": "Marks the character as in a special guard (official name: in special guard).\n\nNo vanilla Sekiro script calls it, so its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2011,
+      "Name": "SetWeaponCancelType",
+      "Description": "Sets the cancel type of the weapon art (official name: sword-art cancel type setting), which decides how the art can cancel attacks. The value comes from GetWeaponCancelType (env 121).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "cancelType",
+          "Format": "integer; the value of env(GetWeaponCancelType, hand); 0 for none",
+          "Description": "The cancel type.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2012,
+      "Name": "SetIsPreciseShootingPossible",
+      "Description": "Allows precise aiming with a bow or crossbow (official name: precise shooting possible). Call it each update while aiming should be allowed.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2013,
+      "Name": "ChooseBowAndArrowSlot",
+      "Description": "Chooses which ammunition slot the next shot uses (official name: bow and arrow slot selection).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1",
+          "Description": "The arrow or bolt slot: 0 the first, 1 the second.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2014,
+      "Name": "Set4DirectionMovementThreshold",
+      "Description": "Sets the angles where directional walking switches between its forward, sideways and backward animations (official name: 4-direction movement threshold setting). Call it each update while they should apply.\n\nNo vanilla Sekiro script calls it. The order of the first two angles is not certain.",
+      "Params": [
+        {
+          "Name": "frontLeft",
+          "Format": "degrees",
+          "Description": "First front threshold (front left in vanilla's variable names).",
+          "Optional": false
+        },
+        {
+          "Name": "frontRight",
+          "Format": "degrees",
+          "Description": "Second front threshold (front right in vanilla's variable names).",
+          "Optional": false
+        },
+        {
+          "Name": "backLeft",
+          "Format": "degrees",
+          "Description": "Back left threshold.",
+          "Optional": false
+        },
+        {
+          "Name": "backRight",
+          "Format": "degrees",
+          "Description": "Back right threshold.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2015,
+      "Name": "LockonSystemUnableToTurnAngle",
+      "Description": "While locked on, sets the angles within which the system does not turn the character toward the target (official name: system turn-impossible angle when locked on).\n\nVanilla scripts set it on every update, mostly to 45, 45; 15, 15 for computer-controlled player characters in idle, and 0, 0 or 180, 180 when a dash stops. Call it each update while the angles should apply.",
+      "Params": [
+        {
+          "Name": "angle1",
+          "Format": "degrees, 0 to 180",
+          "Description": "First angle (probably one side of the facing).",
+          "Optional": false
+        },
+        {
+          "Name": "angle2",
+          "Format": "degrees, 0 to 180",
+          "Description": "Second angle (probably the other side). Vanilla always passes the same value as angle1.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2016,
+      "Name": "ReserveArtsPointsUse",
+      "Description": "Reserves the point cost of a weapon art so it is spent when the art goes off (official name: arts point use reservation). In Elden Ring these are FP.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "button",
+          "Format": "ACTION_ARM_* constant",
+          "Description": "The button the art was used with.",
+          "Optional": false
+        },
+        {
+          "Name": "hand",
+          "Format": "HAND_* constant: 0 left, 1 right, 2 left two-handed, 3 right two-handed",
+          "Description": "The hand whose art is used.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2017,
+      "Name": "SetArtsPointFEDisplayState",
+      "Description": "Sets how the weapon art is shown on the HUD (official name: arts point FE display state setting; FE is the front-end HUD): 1 greys it out.\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "0 normal, 1 greyed out",
+          "Description": "The HUD state of the skill.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2018,
+      "Name": "LockonFixedAngleCancel",
+      "Description": "Releases the fixed facing a locked-on character keeps toward its target (official name: lock-on angle fix release), so it can face its movement direction.\n\nSekiro's player script calls it in some states (wall jumps, swimming attacks), often only while particular special effects are active.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2019,
+      "Name": "TurnToLockonTargetImmediately",
+      "Description": "Snaps the character's facing toward its lock-on target at once (official name: turn to the lock-on target immediately).\n\nSekiro's handler reads no argument. The player script calls it as steps and other actions start.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2020,
+      "Name": "SetSpecialInterpolation",
+      "Description": "Sets special interpolation (blending) for the next animation (official name: special interpolation setting).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "integer; vanilla passes 0",
+          "Description": "The interpolation type.",
+          "Optional": false
+        },
+        {
+          "Name": "enabled",
+          "Format": "TRUE/FALSE",
+          "Description": "Whether the special interpolation is on.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2021,
+      "Name": "LadderSlideDownCancel",
+      "Description": "Stops sliding down a ladder (official name: ladder slide-down release).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2022,
+      "Name": "DisableMagicIDSwitching",
+      "Description": "Prevents the selected spell from being switched (official name: magic ID switching disabled).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2023,
+      "Name": "DisableToolIDSwitching",
+      "Description": "Prevents the selected item (tool) from being switched (official name: tool ID switching disabled).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2024,
+      "Name": "UseItemDecision",
+      "Description": "Commits the item about to be used (official name: item to use decided), fixing the selection before the use animation.\n\nThe player script calls it once an item use is accepted, before reading the item's animation type.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3002,
+      "Name": "ExecAirControl",
+      "Description": "Runs mid-air control for the character this frame (official name: execute air control).\n\nNo vanilla Sekiro script calls it, so its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3003,
+      "Name": "FaceNearestWirePoint",
+      "Description": "Turns the character toward the nearest grapple point (official name: face the nearest wire point).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3004,
+      "Name": "ApplySpEffectToLockTarget",
+      "Description": "Applies a special effect to the character's lock-on target (official name: apply special effect to the lock target).\n\nThe player script uses it, on a TAE flag, to put a sound-shot effect on the target.",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "The effect to apply.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3009,
+      "Name": "ResetSA",
+      "Description": "Resets the character's super armor (poise) (official name: SA reset).\n\nEnemy scripts call it when their posture breaks (damage break).",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3011,
+      "Name": "SetUnderwater",
+      "Description": "Marks the character as underwater (official name: underwater).\n\nThe player script calls it every update while diving.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3014,
+      "Name": "SwitchBGMState",
+      "Description": "Switches the BGM state (official name: BGM state switch).\n\nEnemy scripts call it as they move between their relaxed, cautious and battle states, as they attack, land and die. What it changes is not known; probably the battle music.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3015,
+      "Name": "FaceParriedTarget",
+      "Description": "Turns the character toward the opponent it parried (official name: face the direction of the parried opponent).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3016,
+      "Name": "SetFallPreventionAssist",
+      "Description": "Turns on the fall prevention assist for this frame, which keeps the character from walking off ledges (official name: fall prevention assist). IsFallPreventionAssistActive (env 3030) tells when it acts.\n\nThe player script calls it every update in the states that allow it.",
+      "Params": [
+        {
+          "Name": "strength",
+          "Format": "0 or 1",
+          "Description": "0 for the strong wall assist, 1 for the weak one (from the states' ENABLE_FALL_PROTECT_WALL_STRONG / _WEAK settings).",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3018,
+      "Name": "SetWireActionActive",
+      "Description": "Marks whether the character is in a grappling hook action (official name: wire action in-progress setting).\n\nThe player script sets 1 while shooting or riding the wire and 0 when firing a new one.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "0 or 1",
+          "Description": "1 while in a wire action.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3019,
+      "Name": "SetLockHomingActionActive",
+      "Description": "Marks whether the character is in an action that homes in on its lock-on target (official name: lock homing action in-progress setting).\n\nThe player script sets it around jumps.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "0 or 1",
+          "Description": "1 while homing.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3020,
+      "Name": "AllowAnimSpeedChange",
+      "Description": "Allows the game to change the animation playback speed this frame (official name: allow animation playback speed change processing).\n\nEnemy scripts call it every update of their walk and turn states.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3021,
+      "Name": "SetAITargetHomingActionActive",
+      "Description": "Marks whether the enemy is in an action that homes in on its AI target (official name: AI target homing action in-progress setting).\n\nEnemy scripts set 1 every update of their jump attacks.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "0 or 1",
+          "Description": "1 while homing.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3022,
+      "Name": "SetUserEdgeHomingActionActive",
+      "Description": "Marks whether the enemy is in a jump that follows a user edge (official name: user edge homing action in-progress setting). See HasUserEdgeJumpRequest (env 3034).\n\nEnemy scripts set it in their jump-move states.",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "0 or 1",
+          "Description": "1 while jumping along the edge.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3023,
+      "Name": "SetMoveDistancePreCalcAnimID",
+      "Description": "Tells the game which animation to measure in advance for a movement, so it can check the move fits before it starts (official name: movement distance pre-calculation animation ID setting).\n\nThe player script sets it for grappling, diving and climbing moves.",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "MOVE_DISTANCE_PRE_CALCULATE_TYPE_* constant",
+          "Description": "The movement: SWIM_TO_DIVE (0), DIVE_TO_SWIM (1), GROUND_WIRE_MOVE_START (2), AIR_WIRE_SHOOT (3), AIR_BREAK_FALL_WIRE_SHOOT (4), WIRE_MOVE_WIRE_SHOOT (5), SWIM_WIRE_MOVE_START (6), HANG_TO_STAND (11).",
+          "Optional": false
+        },
+        {
+          "Name": "animId",
+          "Format": "animation ID",
+          "Description": "The animation to measure (e.g. 202100).",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3024,
+      "Name": "SetAlwaysCancelable",
+      "Description": "Makes the current state cancellable at any time this frame (official name: always cancellable).\n\nEnemy scripts call it every update of their idle and move states.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3025,
+      "Name": "TurnToDirection",
+      "Description": "Turns the character to face a direction (official name: face the specified direction).\n\nThe player script turns to the stick angle before jumps, steps and hang jumps.",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "float, degrees",
+          "Description": "The direction, relative to the current facing (the stick angle in vanilla use).",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3026,
+      "Name": "CheckWallHugStart",
+      "Description": "Runs the check for starting a wall hug this frame (official name: execute wall cling start check). Read the result with CanStartWallHug (env 3043).",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3027,
+      "Name": "CheckGroundHangStart",
+      "Description": "Runs the check for dropping to hang from a ledge this frame (official name: execute ground hang start check). Read the result with CanStartGroundHang (env 3044).",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3028,
+      "Name": "CheckAirHangStart",
+      "Description": "Runs the check for grabbing a ledge in the air this frame (official name: execute air hang start check). Read the result with CanStartAirHang (env 3045).",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3029,
+      "Name": "SetTalkAnimState",
+      "Description": "Tells the conversation's EzState (ESD) script which talk animation state the character is in (official name: conversation animation state setting). The other direction is GetTalkEzStateBehaviorRefID (env 3054).\n\nThe scripts set it every update of the talk, eavesdrop and event states.",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "EZ_STATE_REF_SND_* constant",
+          "Description": "e.g. NPC_TALK_LOOP (1), NPC_TALK_END (2), EAVESDROP_LOOP (10), EAVESDROP_END (11), NPC_TALK_ENGRAVER (20), NPC_TALK_INTERRUPT (90).",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3030,
+      "Name": "ShowActionGuide",
+      "Description": "Shows the on-screen button prompt for an action this frame (official name: action guide display).\n\nThe player script shows it when a wall hug, hang, dive or swim action is available.",
+      "Params": [
+        {
+          "Name": "guide",
+          "Format": "ACTION_GUIDE_* constant",
+          "Description": "The prompt: COVER_START (10), COVER_END (11), HANG_START (20), HAMG_TO_STAND (21), HAMG_TO_FALL (22), SWIM_TO_DIVE (30), SWIM_KICK_MOVE (40), DIVE_MOVE_UP (41), DIVE_MOVE_DOWN (42), DIVE_TO_SWIM (43).",
+          "Optional": false
+        },
+        {
+          "Name": "actionArm",
+          "Format": "ACTION_ARM_* constant",
+          "Description": "The input the prompt shows (e.g. ACTION_ARM_WALL_HANG, ACTION_ARM_JUMP).",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3031,
+      "Name": "DisableUpdateLevel30",
+      "Description": "Its effect is not known. The official name reads as update level 30 disabled.\n\nEnemy scripts call it every update of their jump-move states.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3032,
+      "Name": "DisablePull",
+      "Description": "Turns off pulling (suction) on the character for this frame (official name: pull disabled); probably attacks and effects that draw the character in.\n\nThe player script calls it while dead, in events, falling and riding the grappling hook.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3033,
+      "Name": "SetTurnDisabled",
+      "Description": "Stops the character from turning (official name: turn disabled setting).\n\nEnemy scripts call it while a spin effect holds them (IsAffectedSpin).",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3034,
+      "Name": "SetActionButtonExecutable",
+      "Description": "Allows an action-button use of a given kind this frame (official name: action button executable).\n\nThe player script allows skipping talk during conversations, and the basic actions in some events.",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "ACTION_BUTTON_EXEC_TYPE_* constant",
+          "Description": "BASE (0), ITEM_PICK (1), EAVESDROP (2), TALK_SKIP (3) or DIVE_BASE (4).",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3035,
+      "Name": "PreferWireEdges",
+      "Description": "Makes ledge detection prefer edges that can be reached with the grappling hook (official name: prioritise wire-able edges).\n\nThe player script calls it every update while falling or riding the wire.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3036,
+      "Name": "DisableHighSpeedFloorSnapExtension",
+      "Description": "Turns off the longer floor snapping used during fast movement, for this frame (official name: floor adhesion extension during high-speed movement disabled).\n\nCalled in the move states and when the fall protection doesn't apply.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3037,
+      "Name": "SetOnWaterSurface",
+      "Description": "Marks the character as on the water surface (official name: on water).\n\nThe player script calls it every update while swimming.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3038,
+      "Name": "ShowProstheticToolUnusable",
+      "Description": "Shows that the prosthetic tool can't be used (official name: prosthetic shinobi tool unusable display).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3039,
+      "Name": "ShowCombatArtUnusable",
+      "Description": "Shows that the combat art can't be used (official name: special sword art unusable display).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3040,
+      "Name": "ShowNinjutsuUnusable",
+      "Description": "Shows that the ninjutsu can't be used (official name: deathblow ninjutsu unusable display).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3041,
+      "Name": "ResetWarpTypeInput",
+      "Description": "Resets the accepted warp-type input (official name: warp type input acceptance reset).\n\nNo vanilla Sekiro script calls it, so its effect is not known.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3900,
+      "Name": "Test_AddAirStickMove",
+      "Description": "A developer test: adds horizontal mid-air movement in the stick direction (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "float",
+          "Description": "The movement to add.",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "integer",
+          "Description": "Not known.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3901,
+      "Name": "Test_AddAirMoveDirection",
+      "Description": "A developer test: adds horizontal mid-air movement in the movement direction (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "float",
+          "Description": "The movement to add.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3902,
+      "Name": "Test_AddAirVerticalMove",
+      "Description": "A developer test: adds vertical mid-air movement (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "float",
+          "Description": "The movement to add.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 3903,
+      "Name": "Test_ResetAirMove",
+      "Description": "A developer test: resets the added mid-air movement (official name).\n\nNo vanilla Sekiro script calls it.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 9000,
+      "Name": "DebugLogOutput",
+      "Description": "Writes a message to the game's debug log (official name: debug log output).\n\nSekiro's scripts call it only through the PrintString helper. The retail game does not show the log, so it has no visible effect.",
+      "Params": [
+        {
+          "Name": "message",
+          "Format": "string",
+          "Description": "The text to log; build it with .. to include values.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 9001,
+      "Name": "ClearSpEffect",
+      "Description": "Removes a special effect from the character (official name: [test] special effect deletion). The opposite of AddSpEffect (2002).\n\nNo vanilla Sekiro script calls it; FromSoftware marked it as a test command.",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "The special effect to remove.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 9002,
+      "Name": "Test_SpEffectTypeSpecifyDelete",
+      "Description": "Removes the character's special effects of one type (official name: [test] special effect deletion by type).\n\nNo vanilla Sekiro script calls it; FromSoftware marked it as a test command.",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo (effect type) value",
+          "Description": "The effect type to remove.",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 9100,
+      "Name": "Wait",
+      "Description": "Marks the character as standing by (official name: standby).\n\nVanilla scripts call it on every update of idle, the stop states and the guard states. Call it each update while the character should count as idle.",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 9101,
+      "Name": "ResetInputQueue",
+      "Description": "Clears the buffered input requests (official name: input acceptance reset), so a button pressed earlier does not trigger another action.\n\nVanilla scripts call it through the ResetRequest helper, which the ExecEvent helpers call before firing an event, and directly when a shot or jump attack starts.",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9102,
+      "Name": "SetIsEventAnim",
+      "Description": "Marks the character as playing an event animation (official name: set whether in an event animation).\n\nSekiro's player script calls it each update of event animations (Control and EventCommonFunction).",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9103,
+      "Name": "SetAIAttackState",
+      "Description": "Tells the AI which of its attack requests the current state carries out (official name: AI attack state).\n\nVanilla scripts call it through SetAIActionState with env(GetNpcAIAttackRequestIDAfterBlend), the ID stored by SetNpcAIAttackRequestIDAfterBlend, on every update of action states.",
+      "Params": [
+        {
+          "Name": "requestId",
+          "Format": "integer; the value of env(GetNpcAIAttackRequestIDAfterBlend); default 0",
+          "Description": "The AI attack request being carried out.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9104,
+      "Name": "SetIsTurnAnimInProgress",
+      "Description": "Marks the character as playing a turn animation (official name: set whether in a turn animation).\n\nEnemy scripts call it in their turn states (ExecTurn, TurnCommonFunction).",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9105,
+      "Name": "SetTurnAnimCorrectionRate",
+      "Description": "Makes the game work out how much to correct a turn animation's rotation (official name: calculate the turn animation correction rate), so the character ends facing the wanted direction.\n\nEnemy scripts' ExecTurn calls it when a turn starts, with the angle the animation turns through.",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "degrees; vanilla uses 90 or 180; default 90",
+          "Description": "The rotation the turn animation was made for.",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "env",
+      "Description": "Asks the game engine a question about the character: its state, equipment, special effects, input, surroundings. Each query has a number; annotated scripts name them (env(HasSpEffect, 100)).\n\nThe answer is always an integer. Yes/no queries give TRUE (1) or FALSE (0), so compare with TRUE/FALSE, not true/false. Decimal values arrive scaled up and are divided back in the script (e.g. env(GetRollAngle) * 0.01). An ID the game doesn't handle answers 0.\n\nThe official Japanese name of the query can be passed as a string instead of the number.",
+      "Params": [
+        {
+          "Name": "id",
+          "Format": "env ID (integer) or its official name string",
+          "Description": "The query to run.",
+          "Optional": false
+        },
+        {
+          "Name": "...",
+          "Format": "depends on the query",
+          "Description": "The query's arguments, such as a hand, a SpEffectParam row ID or a button.",
+          "Optional": true
+        }
+      ],
+      "Returns": "integer (TRUE/FALSE for yes/no queries)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "act",
+      "Description": "Tells the game engine to do something for the character: apply a special effect, set turn speed, allow or block actions, notify the AI. Each command has a number; annotated scripts name them (act(AddSpEffect, 100)).\n\nMany commands are flags that only hold for the current frame, which is why vanilla scripts repeat them in onUpdate functions. An ID the game doesn't handle does nothing.\n\nThe official Japanese name of the command can be passed as a string instead of the number.",
+      "Params": [
+        {
+          "Name": "id",
+          "Format": "act ID (integer) or its official name string",
+          "Description": "The command to run.",
+          "Optional": false
+        },
+        {
+          "Name": "...",
+          "Format": "depends on the command",
+          "Description": "The command's arguments.",
+          "Optional": true
+        }
+      ],
+      "Returns": "nothing",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetVariable",
+      "Description": "Reads a variable of the character's Havok behavior graph.\n\nVanilla scripts read it through the GetVariable helper. Boolean variables come back as Lua true/false, so compare them with true (GetVariable(\"IsLockon\") == true), not TRUE.",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name",
+          "Description": "The variable to read, as named in the behavior file (e.g. \"MoveSpeedLevel\").",
+          "Optional": false
+        }
+      ],
+      "Returns": "the variable's value: number, boolean or vector",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbSetVariable",
+      "Description": "Sets a variable of the character's Havok behavior graph directly.\n\nVanilla scripts mostly use the SetVariable helper (act SetHavokVariable) instead; in Sekiro hkbSetVariable appears only in modifier.lua and c0000_define.lua, for ragdoll switches. The variable must exist in the character's behavior file.",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name",
+          "Description": "The variable to set.",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "number, boolean or hkVector4, matching the variable's type",
+          "Description": "The new value.",
+          "Optional": false
+        }
+      ],
+      "Returns": "nothing",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbFireEvent",
+      "Description": "Fires a behavior event on the character's Havok behavior graph, which usually starts the state or animation listening for it.\n\nVanilla scripts fire most events through the ExecEvent helpers, which call ResetRequest first to clear buffered input. The event must exist in the behavior file; an unknown name does nothing.",
+      "Params": [
+        {
+          "Name": "event",
+          "Format": "string: behavior event name",
+          "Description": "The event to fire (e.g. \"W_Idle\").",
+          "Optional": false
+        }
+      ],
+      "Returns": "nothing",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbIsNodeActive",
+      "Description": "Checks whether a node (state, generator) of the character's behavior graph is currently active.\n\nIt answers a Lua boolean, so use it directly in an if, not compared with TRUE. Vanilla scripts call it through the IsNodeActive helper, which accepts several names and answers TRUE if any is active.",
+      "Params": [
+        {
+          "Name": "node",
+          "Format": "string: behavior node name",
+          "Description": "The node to check, as named in the behavior file.",
+          "Optional": false
+        }
+      ],
+      "Returns": "boolean (true/false)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbIsBoneValid",
+      "Description": "Checks whether the character's skeleton has a bone with this name.\n\nIt answers a Lua boolean. Use it before reading or writing a bone that not every skeleton has; Sekiro's scripts check \"RootPos\" with it.",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to look for.",
+          "Optional": false
+        }
+      ],
+      "Returns": "boolean (true/false)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetBoneLocalSpace",
+      "Description": "Reads a bone's transform relative to its parent bone, from the pose being built.\n\nVanilla scripts only call the bone functions from onGenerate callbacks (e.g. ModifiersLayer_onGenerate), while the pose is being generated. Pair it with hkbSetBoneLocalSpace to copy one bone onto another.",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to read (e.g. \"Neck\").",
+          "Optional": false
+        }
+      ],
+      "Returns": "hkQsTransform (translation, rotation, scale)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetBoneModelSpace",
+      "Description": "Reads a bone's transform relative to the character's model (root), from the pose being built.\n\nVanilla scripts call it from onGenerate callbacks, for example to copy foot bones onto IK targets: hkbGetBoneModelSpace(\"L_Foot\"):getTranslation() gives the position as an hkVector4.",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to read (e.g. \"L_Foot\").",
+          "Optional": false
+        }
+      ],
+      "Returns": "hkQsTransform (translation, rotation, scale)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetOldBoneModelSpace",
+      "Description": "Reads a bone's model-space transform from the previous pose, before the current generation changed it (probably the last frame's result).\n\nVanilla enemy scripts use it for aiming bones (e.g. \"Head_Target\") in onGenerate callbacks.",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to read.",
+          "Optional": false
+        }
+      ],
+      "Returns": "hkQsTransform (translation, rotation, scale)",
+      "Verified": false
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetWorldFromModel",
+      "Description": "Gets the character's transform in the world, for turning model-space bone transforms into world positions: hkbGetWorldFromModel() * hkbGetBoneModelSpace(\"R_Foot\").\n\nNo vanilla Sekiro script calls it; DS3 scripts do.",
+      "Params": [],
+      "Returns": "hkQsTransform (translation, rotation, scale)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbSetBoneLocalSpace",
+      "Description": "Overwrites a bone's transform relative to its parent bone in the pose being built.\n\nVanilla scripts call it only from onGenerate callbacks, where the pose is being generated; outside them the change has nothing to apply to.",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to set.",
+          "Optional": false
+        },
+        {
+          "Name": "transform",
+          "Format": "hkQsTransform",
+          "Description": "The new local transform, e.g. from hkbGetBoneLocalSpace.",
+          "Optional": false
+        }
+      ],
+      "Returns": "nothing",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbSetBoneModelSpace",
+      "Description": "Overwrites a bone's transform relative to the character's model (root) in the pose being built.\n\nVanilla scripts call it from onGenerate callbacks to place IK targets (foot targets) and aiming bones (e.g. \"Eye_Laser\").",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "The bone to set.",
+          "Optional": false
+        },
+        {
+          "Name": "transform",
+          "Format": "hkQsTransform",
+          "Description": "The new model-space transform.",
+          "Optional": false
+        }
+      ],
+      "Returns": "nothing",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkVector4",
+      "Description": "Havok's 4-component vector type. Create one with hkVector4.new(x, y, z, w); with no arguments every component is 0.\n\nComponents are indexed from 0 (v[0] = x, v[1] = y, v[2] = z). Vectors support +, - and * by a number, and methods such as normalize3, setCross, dot3 and setRotatedDir. Use w = 0 for directions.",
+      "Params": [
+        {
+          "Name": "x",
+          "Format": "float",
+          "Description": "X component.",
+          "Optional": true
+        },
+        {
+          "Name": "y",
+          "Format": "float",
+          "Description": "Y component (up).",
+          "Optional": true
+        },
+        {
+          "Name": "z",
+          "Format": "float",
+          "Description": "Z component.",
+          "Optional": true
+        },
+        {
+          "Name": "w",
+          "Format": "float",
+          "Description": "W component; 0 for directions.",
+          "Optional": true
+        }
+      ],
+      "Returns": "hkVector4 (from .new)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkQuaternion",
+      "Description": "Havok's rotation quaternion type. Create one with hkQuaternion.new(x, y, z, w); with no arguments it is the identity (no rotation).\n\nComponents are indexed from 0, with w at index 3. Use it with hkQsTransform:setRotation; setSlerp blends between two rotations.",
+      "Params": [
+        {
+          "Name": "x",
+          "Format": "float",
+          "Description": "X of the rotation axis part.",
+          "Optional": true
+        },
+        {
+          "Name": "y",
+          "Format": "float",
+          "Description": "Y of the rotation axis part.",
+          "Optional": true
+        },
+        {
+          "Name": "z",
+          "Format": "float",
+          "Description": "Z of the rotation axis part.",
+          "Optional": true
+        },
+        {
+          "Name": "w",
+          "Format": "float",
+          "Description": "Real (angle) part.",
+          "Optional": true
+        }
+      ],
+      "Returns": "hkQuaternion (from .new)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkQsTransform",
+      "Description": "Havok's bone transform type: translation, rotation and scale. Create one with hkQsTransform.new() (identity).\n\nMethods: getTranslation / setTranslation (hkVector4), getRotation / setRotation (hkQuaternion), setInverse, setMul. Two transforms multiply with *. The bone getters return this type and the bone setters take it.",
+      "Params": [],
+      "Returns": "hkQsTransform (from .new)",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetHandleEventName",
+      "Description": "Gives the name of the behavior event being handled, inside a script's HandleEvent callback; an empty string when there is none.\n\nNo vanilla Sekiro script calls it; DS3 scripts check it in HandleEvent.",
+      "Params": [],
+      "Returns": "string: event name, or \"\"",
+      "Verified": false
+    }
+  ]
+}

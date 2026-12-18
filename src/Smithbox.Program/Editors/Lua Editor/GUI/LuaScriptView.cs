@@ -39,6 +39,8 @@ public class LuaScriptView
         CodeBox.IsLink = IsDefinitionLink;
         CodeBox.LinkClicked = FollowDefinition;
         CodeBox.ContextMenuItems = TokenMenu;
+        CodeBox.HoverDoc = w => LuaHoverDocs.For(w, CodeBox.State.Document, Editor.Project.Descriptor.ProjectType,
+            Editor.Definitions);
     }
 
     /// <summary>The editor holds text not yet applied to its script</summary>
