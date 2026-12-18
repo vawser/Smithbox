@@ -1,0 +1,185 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+// Builds the light cluster grid (LightClusters.glsl) for one view: a thread per cluster finds the world box round the
+// cluster's piece of the view, then lists the map's lights whose range reaches the box and the irradiance volumes
+// whose bounds overlap it. A list is a superset of what any pixel in the cluster is lit by, so the flver shader,
+// which still makes its own range and bounds tests, lights every pixel as it would looping over the whole tables.
+// See LightClusterPass.cs.
+
+layout(local_size_x = 64) in;
+
+#include "SceneParams.glsl"
+
+layout(set = 0, binding = 0) uniform SceneParamBuffer
+{
+	sceneParams sceneparam;
+};
+
+#include "MapLight.glsl"
+
+// The map's lights, the volumes and the grid, all in the material buffer, see SceneLightTable,
+// IrradianceVolumeTable and LightClusterPass
+layout(set = 0, binding = 1, std140) readonly buffer mapLights
+{
+	mapLight maplightdata[];
+};
+
+// An irradiance volume's bounds. The rest of the entry (irradianceVolumeData in FlverShader.frag, 256 bytes) isn't
+// read here.
+struct volumeBounds
+{
+	vec4 boundsMin;
+	vec4 boundsMax;
+	vec4 rest[14];
+};
+
+layout(set = 0, binding = 1, std140) readonly buffer irradianceVolumes
+{
+	volumeBounds volumedata[];
+};
+
+layout(set = 0, binding = 1, std140) writeonly buffer lightClusters
+{
+	uvec4 clusterdata[];
+};
+
+#include "LightClusters.glsl"
+
+#define LIGHT_DIRECTIONAL 0
+
+// How far each cluster's box is widened: across the screen, in NDC, for TAA's jitter (the overlays draw unjittered)
+// and the rounding at a tile's edge; along the view, as a share of the depth, for the rounding of the slice
+const float TileMargin = 0.02;
+const float DepthMargin = 0.02;
+
+void main()
+{
+	uint cluster = gl_GlobalInvocationID.x;
+	if (cluster >= LIGHT_CLUSTER_COUNT)
+		return;
+
+	uint tileX = cluster % LIGHT_CLUSTERS_X;
+	uint tileY = (cluster / LIGHT_CLUSTERS_X) % LIGHT_CLUSTERS_Y;
+	uint slice = cluster / (LIGHT_CLUSTERS_X * LIGHT_CLUSTERS_Y);
+
+	vec4 depthParams = sceneparam.lightClusterDepth;
+	mat4 viewProjection = sceneparam.projection * sceneparam.view;
+	mat4 clipToWorld = inverse(viewProjection);
+	vec3 eye = (inverse(sceneparam.view) * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+
+	vec2 grid = vec2(float(LIGHT_CLUSTERS_X), float(LIGHT_CLUSTERS_Y));
+	vec2 ndcMin = vec2(float(tileX), float(tileY)) / grid * 2.0 - 1.0 - TileMargin;
+	vec2 ndcMax = vec2(float(tileX + 1u), float(tileY + 1u)) / grid * 2.0 - 1.0 + TileMargin;
+
+	// The first slice reaches back to the eye, the last out to the grid's far depth
+	float nearDepth = slice == 0u ? 0.0 : LightClusterSliceDepth(slice, depthParams) * (1.0 - DepthMargin);
+	float farDepth = slice == LIGHT_CLUSTERS_Z - 1u
+		? depthParams.z
+		: LightClusterSliceDepth(slice + 1u, depthParams) * (1.0 + DepthMargin);
+
+	// The corners of the cluster's piece of the view. A point of the screen is a line from the eye; its view depth,
+	// the clip w, grows along it in step with the distance, from 0 at the eye.
+	vec3 boxMin = vec3(1e30);
+	vec3 boxMax = vec3(-1e30);
+
+	for (uint c = 0u; c < 4u; c++)
+	{
+		vec2 ndc = vec2((c & 1u) == 0u ? ndcMin.x : ndcMax.x, (c & 2u) == 0u ? ndcMin.y : ndcMax.y);
+		vec4 point = clipToWorld * vec4(ndc, 0.5, 1.0);
+		point.xyz /= point.w;
+
+		float w = (viewProjection * vec4(point.xyz, 1.0)).w;
+		vec3 along = (point.xyz - eye) / max(w, 1e-6);
+
+		vec3 a = eye + along * nearDepth;
+		vec3 b = eye + along * farDepth;
+		boxMin = min(boxMin, min(a, b));
+		boxMax = max(boxMax, max(a, b));
+	}
+
+	uint base = sceneparam.lightClusters.x + cluster * LIGHT_CLUSTER_STRIDE;
+
+	// The lights, as the flver shader skips them: one without a range, or a directional one, reaches everywhere
+	uint lightCount = 0u;
+	bool lightOverflow = false;
+	uvec4 row = uvec4(0u);
+
+	for (uint i = 0u; i < sceneparam.mapLightCount; i++)
+	{
+		uint index = sceneparam.mapLightStart + i;
+		vec4 positionRange = maplightdata[index].light.positionRange;
+
+		bool reaches = positionRange.w <= 0.0 ||
+			int(maplightdata[index].light.directionType.w + 0.5) == LIGHT_DIRECTIONAL;
+
+		if (!reaches)
+		{
+			vec3 away = positionRange.xyz - clamp(positionRange.xyz, boxMin, boxMax);
+			reaches = dot(away, away) <= positionRange.w * positionRange.w;
+		}
+
+		if (!reaches)
+			continue;
+
+		if (lightCount == LIGHT_CLUSTER_MAX_LIGHTS)
+		{
+			lightOverflow = true;
+			break;
+		}
+
+		uint slot = lightCount & 7u;
+		row[slot >> 1u] |= (i & 0xFFFFu) << ((slot & 1u) * 16u);
+		lightCount++;
+
+		if ((lightCount & 7u) == 0u)
+		{
+			clusterdata[base + 1u + (lightCount >> 3u) - 1u] = row;
+			row = uvec4(0u);
+		}
+	}
+
+	if (!lightOverflow && (lightCount & 7u) != 0u)
+	{
+		clusterdata[base + 1u + (lightCount >> 3u)] = row;
+	}
+
+	// The volumes whose bounds overlap the box, in table order
+	uint volumeCount = 0u;
+	bool volumeOverflow = false;
+	row = uvec4(0u);
+	uint volumeBase = base + 1u + LIGHT_CLUSTER_LIGHT_ROWS;
+
+	for (uint i = 0u; i < sceneparam.irradianceVolumeCount; i++)
+	{
+		uint index = sceneparam.irradianceVolumeStart + i;
+
+		if (any(greaterThan(volumedata[index].boundsMin.xyz, boxMax)) ||
+			any(lessThan(volumedata[index].boundsMax.xyz, boxMin)))
+			continue;
+
+		if (volumeCount == LIGHT_CLUSTER_MAX_VOLUMES)
+		{
+			volumeOverflow = true;
+			break;
+		}
+
+		uint slot = volumeCount & 7u;
+		row[slot >> 1u] |= (i & 0xFFFFu) << ((slot & 1u) * 16u);
+		volumeCount++;
+
+		if ((volumeCount & 7u) == 0u)
+		{
+			clusterdata[volumeBase + (volumeCount >> 3u) - 1u] = row;
+			row = uvec4(0u);
+		}
+	}
+
+	if (!volumeOverflow && (volumeCount & 7u) != 0u)
+	{
+		clusterdata[volumeBase + (volumeCount >> 3u)] = row;
+	}
+
+	clusterdata[base] = uvec4(lightOverflow ? LIGHT_CLUSTER_OVERFLOW : lightCount,
+		volumeOverflow ? LIGHT_CLUSTER_OVERFLOW : volumeCount, 0u, 0u);
+}

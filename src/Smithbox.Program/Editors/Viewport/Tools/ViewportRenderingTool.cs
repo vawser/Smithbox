@@ -280,6 +280,10 @@ public class ViewportRenderingTool
             ref CFG.Current.Viewport.Viewport_BTL_Light_Max_Count, 0, SceneLightTable.Capacity);
         GUI.Tooltip(LOC.Get("VIEWPORT_Rendering_BTL_Max_Count_TT"));
 
+        ImGui.Checkbox($"{LOC.Get("VIEWPORT_Rendering_Light_Clusters")}##lightClusters",
+            ref CFG.Current.Viewport.Viewport_Light_Clusters);
+        GUI.Tooltip(LOC.Get("VIEWPORT_Rendering_Light_Clusters_TT"));
+
         GUI.Spacer();
         GUI.SimpleHeader(LOC.Get("VIEWPORT_Rendering_Section_Intensity"), LOC.Get("VIEWPORT_Rendering_Section_Intensity_TT"));
 

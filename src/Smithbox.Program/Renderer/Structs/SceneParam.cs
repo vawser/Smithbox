@@ -225,6 +225,21 @@ public unsafe struct SceneParam
 
     /// <summary>x: the lines' width in pixels, y: 1 to leave the surfaces out, so only the lines show</summary>
     public Vector4 WireframeParams;
+
+    // The light cluster grid, see LightClusterPass: the map's lights and irradiance volumes that reach each cluster
+    // of the view, so a pixel only loops over those
+
+    /// <summary>The grid's first row in the material buffer, counted in 16 byte rows</summary>
+    public uint LightClusterStart;
+
+    /// <summary>1 when the grid is built this frame, so the shaders read it; 0 to loop over the whole tables</summary>
+    public uint LightClustersBuilt;
+
+    private uint LightClusterPad0;
+    private uint LightClusterPad1;
+
+    /// <summary>x: the grid's near depth, y: its slices per doubling of the depth, z: the depth its last slice reaches</summary>
+    public Vector4 LightClusterDepth;
 }
 
 /// <summary>A directional light of the map's GPARAM, as the shaders read it</summary>

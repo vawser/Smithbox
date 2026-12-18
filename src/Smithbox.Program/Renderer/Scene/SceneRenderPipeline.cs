@@ -79,6 +79,9 @@ public class SceneRenderPipeline
     /// <summary>The GPARAM's distance and height fog, laid over the scene when its depth is copied</summary>
     public VolumetricFogPass Fog { get; } = new();
 
+    /// <summary>The light cluster grid, built before the scene's draws, see <see cref="LightClusterPass" /></summary>
+    public LightClusterPass LightClusters { get; }
+
     /// <summary>The older games' distance fog (Demon's Souls' FogBank)</summary>
     public DistanceFogPass DistanceFog { get; } = new();
 
@@ -268,6 +271,7 @@ public class SceneRenderPipeline
     {
         Scene = scene;
         Device = device;
+        LightClusters = new LightClusterPass(this);
 
         Ssao = new SsaoPass(this);
         Ssr = new SsrPass(this);
@@ -393,7 +397,8 @@ public class SceneRenderPipeline
         _renderQueue = new SceneRenderer.RenderQueue("Viewport Render", device, this)
         {
             CapturesSceneDepth = true,
-            IsOffscreen = true
+            IsOffscreen = true,
+            BuildsLightClusters = true
         };
         SceneRenderer.RegisterRenderQueue(_renderQueue);
 
@@ -441,6 +446,7 @@ public class SceneRenderPipeline
         Fxaa.Dispose();
         Fog.Dispose();
         DistanceFog.Dispose();
+        LightClusters.Dispose();
         SceneDepth.Dispose();
         SceneColor.Dispose();
         Target.Dispose();
@@ -830,6 +836,9 @@ public class SceneRenderPipeline
             SceneParams.FogDirect = fog.Direct;
             SceneParams.FogOpposite = fog.Opposite;
             SceneParams.FogSun = fog.Sun;
+
+            // Once the tables' counts above are set: the grid lists their entries
+            LightClusters.Prepare(ref SceneParams, orthographic);
 
             var uploaded = SceneParams;
 

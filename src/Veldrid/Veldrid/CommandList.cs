@@ -1927,6 +1927,15 @@ namespace Veldrid
             }
         }
 
+        /// <summary>
+        ///     Ends the render pass the framebuffer's draws began, if one is open, so a barrier or compute work can be
+        ///     recorded; the next draw begins it again, keeping what the framebuffer holds
+        /// </summary>
+        public void EndActiveRenderPass()
+        {
+            EnsureNoRenderPass();
+        }
+
         private void EnsureNoRenderPass()
         {
             if (_activeRenderPass != VkRenderPass.Null)

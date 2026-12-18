@@ -896,6 +896,9 @@ public static class SceneRenderer
         private const uint INITIAL_CALL_COUNT = 10000;
         private const float GROWTH_FACTOR = 1.5f;
 
+        // The bytes of one draw's arguments, as the buffers are sized (capacity x 20)
+        private static readonly uint ArgumentsSize = (uint)Unsafe.SizeOf<IndirectDrawIndexedArgumentsPacked>();
+
         /// <summary>
         /// If set to true, a fallback that uses direct draw calls instead of
         /// indirect will be used
@@ -1171,9 +1174,27 @@ public static class SceneRenderer
             }
             else
             {
-                // Copy the indirect buffer to the gpu. The copy writes the buffer, so its writes are what the barrier
-                // makes visible to the draws; a TransferRead source here let them read older arguments
-                cl.UpdateBuffer(_indirectBuffer, 0, _indirectStagingBuffer);
+                // Copy the indirect buffer to the gpu. Only the entries a draw can read: those of the set being staged
+                // and of the set being drawn (render set -1 has drawn nothing yet). The whole array was copied before,
+                // its full capacity (Viewport_Limit_Buffer_Indirect_Draw, 1 MB by default) for every queue every frame,
+                // empty ones included. The entries past these keep what was copied before, which no batch reads.
+                var count = _indirectDrawCount[_stagingSet];
+                if (_renderSet >= 0)
+                {
+                    count = Math.Max(count, _indirectDrawCount[_renderSet]);
+                }
+
+                count = Math.Min(count, (uint)_indirectStagingBuffer.Length);
+                var size = count * ArgumentsSize;
+
+                if (size == 0 || _indirectBuffer == null || size > _indirectBuffer.SizeInBytes)
+                {
+                    return;
+                }
+
+                // The copy writes the buffer, so its writes are what the barrier makes visible to the draws; a
+                // TransferRead source here let them read older arguments
+                cl.UpdateBuffer(_indirectBuffer, 0, ref _indirectStagingBuffer[0], size);
                 cl.Barrier(VkPipelineStageFlags2.Transfer,
                     VkAccessFlags2.TransferWrite,
                     VkPipelineStageFlags2.DrawIndirect,
@@ -1331,6 +1352,11 @@ public static class SceneRenderer
         public bool CapturesSceneDepth { get; set; }
 
         /// <summary>
+        ///     Builds its pipeline's light cluster grid before its draws, which read it, see <see cref="LightClusterPass" />
+        /// </summary>
+        public bool BuildsLightClusters { get; set; }
+
+        /// <summary>
         ///     The scene parameters this queue draws with, in place of its pipeline's: a shadow cascade's view of the
         ///     scene from the sun. Null for the pipeline's own.
         /// </summary>
@@ -1468,6 +1494,12 @@ public static class SceneRenderer
             ctx = Profiler.TracyCZoneN(1, "RenderQueue::Execute pre-draw");
             CommandList resourceUpdateCommandList = Factory.CreateCommandList(QueueType.Graphics);
             resourceUpdateCommandList.Name = "ResourceUpdate";
+            // Ahead of the setup, which binds the framebuffer the draws go to: the build runs outside it
+            if (BuildsLightClusters)
+            {
+                Pipeline?.LightClusters.Dispatch(Device, drawCommandList);
+            }
+
             resourceUpdateCommandList.PushDebugGroup($@"{Name}: Update resources");
             PreDrawSetup.Invoke(Device, drawCommandList);
             resourceUpdateCommandList.PopDebugGroup();

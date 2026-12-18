@@ -123,6 +123,10 @@ struct sceneParams
 	// The wireframe view, see SceneParam.WireframeColor: read by the _wire variants alone (Wireframe.glsl)
 	vec4 wireframeColor;     // rgb: the lines' display color, a: how opaque they are over the surfaces
 	vec4 wireframeParams;    // x: the lines' width in pixels, y: 1 to leave the surfaces out, so only the lines show
+
+	// The light cluster grid, see LightClusters.glsl and LightClusterPass.cs
+	uvec4 lightClusters;     // x: its first row in the material buffer (16 byte rows), y: 1 when it is built this frame
+	vec4 lightClusterDepth;  // x: the near depth, y: slices per doubling of the depth, z: the far depth
 };
 
 

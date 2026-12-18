@@ -470,6 +470,10 @@ public sealed class ViewportSettings : ICfgSection
     public bool Viewport_BTL_Light_Use_Enable_Distance = true;
     public int Viewport_BTL_Light_Max_Count = 256;
 
+    // Each pixel loops over only the map's lights and irradiance volumes that reach its cluster of the view, see
+    // LightClusterPass; off, it loops over all of them
+    public bool Viewport_Light_Clusters = true;
+
     public Vector3 Viewport_Auto_Invade_Marker_Base_Color = Utils.GetDecimalColor(Color.Red);
     public Vector3 Viewport_Auto_Invade_Marker_Highlight_Color = Utils.GetDecimalColor(Color.DarkRed);
     public Vector3 Viewport_MultiPlayer_Wall_Base_Color = Utils.GetDecimalColor(Color.Gold);

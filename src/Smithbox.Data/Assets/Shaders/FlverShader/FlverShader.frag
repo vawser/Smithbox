@@ -241,6 +241,26 @@ layout(set = 4, binding = 0, std140) buffer mapLights
     readonly mapLight maplightdata[];
 };
 
+// The light cluster grid, in the same buffer: the lights and volumes that may reach each cluster of the view, see
+// LightClusterPass
+#include "../LightClusters.glsl"
+
+layout(set = 4, binding = 0, std140) buffer lightClusters
+{
+    readonly uvec4 clusterdata[];
+};
+
+// The first row of the cluster a point lies in, in clusterdata, or LIGHT_CLUSTER_NONE when the grid isn't built
+// this frame or the point is outside the view: then the whole tables are looped over
+uint LightClusterRow(vec3 P)
+{
+	if (sceneparam.lightClusters.y == 0u)
+		return LIGHT_CLUSTER_NONE;
+
+	uint cluster = LightClusterAt(sceneparam.projection, sceneparam.view, sceneparam.lightClusterDepth, P);
+	return cluster == LIGHT_CLUSTER_NONE ? LIGHT_CLUSTER_NONE : sceneparam.lightClusters.x + cluster * LIGHT_CLUSTER_STRIDE;
+}
+
 // The entry after a material in the same buffer
 struct shadingData
 {
@@ -1738,8 +1758,19 @@ vec3 VolumeIrradiance(vec3 P, vec3 N, out float coverage, out float reflectionSc
 	coverage = 0.0;
 	reflectionScale = 1.0;
 
-	for (uint i = 0u; i < sceneparam.irradianceVolumeCount; i++)
+	// Only the volumes listed for the point's cluster, where it has a list, in the same order
+	uint clusterRow = LightClusterRow(P);
+	uint clusterVolumes = clusterRow != LIGHT_CLUSTER_NONE ? clusterdata[clusterRow].y : LIGHT_CLUSTER_OVERFLOW;
+	bool clustered = clusterVolumes != LIGHT_CLUSTER_OVERFLOW;
+	uint volumeLoop = clustered ? min(clusterVolumes, LIGHT_CLUSTER_MAX_VOLUMES) : sceneparam.irradianceVolumeCount;
+	uint volumeRows = clusterRow + 1u + LIGHT_CLUSTER_LIGHT_ROWS;
+
+	for (uint n = 0u; n < volumeLoop; n++)
 	{
+		uvec4 listRow = clustered ? clusterdata[volumeRows + (n >> 3u)] : uvec4(0u);
+		uint i = clustered ? LightClusterUnpack(listRow, n) : n;
+		if (i >= sceneparam.irradianceVolumeCount)
+			continue;
 		uint index = sceneparam.irradianceVolumeStart + i;
 
 		// Most volumes are far from any given point, so only their bounds are read for those
@@ -3423,10 +3454,19 @@ void main()
 		}
 	}
 
-	// The map's lights near the camera. Most are out of range of any given pixel, so only their position and
-	// range are read for those.
-	for (uint i = 0u; i < sceneparam.mapLightCount; i++)
+	// The map's lights near the camera: those listed for the pixel's cluster, where it has a list, otherwise all of
+	// them. Most are still out of range of any given pixel, so only their position and range are read for those.
+	uint clusterRow = LightClusterRow(fsin_worldpos);
+	uint clusterLights = clusterRow != LIGHT_CLUSTER_NONE ? clusterdata[clusterRow].x : LIGHT_CLUSTER_OVERFLOW;
+	bool clustered = clusterLights != LIGHT_CLUSTER_OVERFLOW;
+	uint mapLightLoop = clustered ? min(clusterLights, LIGHT_CLUSTER_MAX_LIGHTS) : sceneparam.mapLightCount;
+
+	for (uint n = 0u; n < mapLightLoop; n++)
 	{
+		uvec4 listRow = clustered ? clusterdata[clusterRow + 1u + (n >> 3u)] : uvec4(0u);
+		uint i = clustered ? LightClusterUnpack(listRow, n) : n;
+		if (i >= sceneparam.mapLightCount)
+			continue;
 		uint index = sceneparam.mapLightStart + i;
 		vec4 positionRange = maplightdata[index].light.positionRange;
 		vec3 toLight = positionRange.xyz - fsin_worldpos;

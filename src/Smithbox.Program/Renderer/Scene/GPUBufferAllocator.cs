@@ -176,6 +176,20 @@ public class GPUBufferAllocator
         });
     }
 
+    /// <summary>
+    ///     Records work that writes the backing buffer from a shader (a compute dispatch), as the handles' fills do for
+    ///     transfers: under the lock, after any pending migration copy, so the copy can't later overwrite what it
+    ///     writes. <paramref name="record" /> gets the backing buffer to bind.
+    /// </summary>
+    public void RecordShaderWrite(CommandList cl, Action<DeviceBuffer> record)
+    {
+        lock (_allocationLock)
+        {
+            MigrateIfPending(cl);
+            record(_backingBuffer);
+        }
+    }
+
     private void ResizeBuffer(uint newSize)
     {
         lock (_allocationLock)

@@ -786,7 +786,15 @@
     },
     {
       "Key": "VIEWPORT_Rendering_BTL_Max_Count_TT",
-      "Text": "The maximum number of lights shaded at once, keeping the nearest. Every pixel checks each of them, so lower this if the viewport slows down."
+      "Text": "The maximum number of lights shaded at once, keeping the nearest. With Light Clusters off, every pixel checks each of them, so lower this if the viewport slows down."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Light_Clusters",
+      "Text": "Light Clusters"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Light_Clusters_TT",
+      "Text": "Each pixel only checks the lights and lighting volumes near it, instead of all of them. Faster in Game mode, with the same image.\n\nTurn it off to compare speed, or if lighting looks wrong."
     },
     {
       "Key": "VIEWPORT_Rendering_BTL_Intensity_Map_TT",
