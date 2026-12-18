@@ -46,6 +46,7 @@ layout(set = 0, binding = 2) uniform texture2D history;
 layout(set = 0, binding = 3) uniform sampler linearClamp;
 
 layout(set = 1, binding = 0) uniform texture2D globalTextures[];
+#include "TexturePools.glsl"
 
 layout(location = 0) out vec4 fsout_color;
 
@@ -65,14 +66,14 @@ float StoredDepth(ivec2 pixel)
 	if (index == 0u || index >= 32768u)
 		return 0.0;
 
-	return texelFetch(sampler2D(globalTextures[nonuniformEXT(index)], linearClamp), pixel, 0).r;
+	return texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(index))], linearClamp), pixel, 0).r;
 }
 
 // Last frame's scene depth, as a view depth; nothing drawn is far away
 float PreviousViewDepth(ivec2 pixel)
 {
 	uint index = uint(params.jitter.z + 0.5);
-	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(index)], linearClamp), pixel, 0).r;
+	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(index))], linearClamp), pixel, 0).r;
 	return stored > 0.0 ? ViewDepth(stored) : 1e6;
 }
 

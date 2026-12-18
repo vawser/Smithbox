@@ -48,6 +48,7 @@ layout(set = 0, binding = 4, std430) readonly buffer ExposureState
 } exposureState;
 
 layout(set = 1, binding = 0) uniform texture2D globalTextures[];
+#include "TexturePools.glsl"
 
 layout(location = 0) out vec4 fsout_color;
 
@@ -88,9 +89,9 @@ bool IsSky(vec2 uv)
 		return true;
 	}
 
-	ivec2 size = textureSize(sampler2D(globalTextures[nonuniformEXT(index)], linearClamp), 0);
+	ivec2 size = textureSize(sampler2D(globalTextures[nonuniformEXT(TextureIndex(index))], linearClamp), 0);
 	ivec2 texel = clamp(ivec2(uv * vec2(size)), ivec2(0), size - 1);
-	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(index)], linearClamp), texel, 0).r;
+	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(index))], linearClamp), texel, 0).r;
 
 	// Reverse depth clears to 0
 	return stored <= 0.0 || ViewDepth(stored) > params.settings.y;

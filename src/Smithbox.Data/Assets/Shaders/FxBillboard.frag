@@ -62,10 +62,7 @@ const uint FlagDistortion = 64u;
 const uint FlagRadialBlur = 128u;
 const uint FlagLensFlare = 256u;
 
-int TextureIndex(uint tex)
-{
-	return tex < 32768u ? int(tex) : 0;
-}
+#include "TexturePools.glsl"
 
 // A texture, or a soft round spot when it isn't loaded
 vec4 Sample(uint tex, vec2 uv, vec2 spotUv)

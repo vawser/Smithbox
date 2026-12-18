@@ -29,10 +29,7 @@ layout(set = 2, binding = 0) uniform FogParamBuffer
 
 layout(set = 2, binding = 1) uniform sampler pointClamp;
 
-int TextureIndex(uint tex)
-{
-	return tex < 32768u ? int(tex) : 0;
-}
+#include "TexturePools.glsl"
 
 // Distance from the camera along its axis of a value in the depth buffer, as VolumetricFog.frag finds it
 float ViewDepth(float depth)

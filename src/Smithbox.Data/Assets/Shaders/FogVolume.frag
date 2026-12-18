@@ -59,10 +59,7 @@ layout(set = 4, binding = 0, std140) buffer materials
 
 layout(set = 5, binding = 0) uniform sampler linearSampler;
 
-int TextureIndex(uint tex)
-{
-	return tex < 32768u ? int(tex) : 0;
-}
+#include "TexturePools.glsl"
 
 // Distance from the camera along its axis of a value in the depth buffer
 float ViewDepth(float depth)

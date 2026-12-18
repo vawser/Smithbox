@@ -97,34 +97,37 @@ layout(location = 5) in uvec4 color;
 	layout(location = 9) in vec4 texcoord3;
 #endif
 
+// The varyings fit in locations 0 to 15 (the flat uints, and the first two UV sets, share a location by component):
+// the wireframe's geometry stage reads them all, and some GPUs take only 64 components (16 locations) into it.
+// 9 is free; 18 is the wireframe's barycentrics, which only the geometry stage writes.
 layout(location = 0) out vec2 fsin_texcoord;
 layout(location = 1) out vec3 fsin_worldpos;
 layout(location = 2) out mat3 fsin_worldToTangent;
 layout(location = 7) out vec4 fsin_color;
-layout(location = 8) flat out uint fsin_mat;
-layout(location = 9) flat out uint fsin_entityid;
+layout(location = 8, component = 0) flat out uint fsin_mat;
+layout(location = 8, component = 1) flat out uint fsin_entityid;
 #ifdef MATERIAL_BLEND
-	layout(location = 10) out vec2 fsin_texcoord2;
+	layout(location = 0, component = 2) out vec2 fsin_texcoord2;
 #endif
 #ifdef MATERIAL_DEFORM
 	// xyz: TEXCOORD1, w: the x of TEXCOORD2 (or of the second attribute a blend recipe reads, see FlverResource.GetTexCoordIndex)
-	layout(location = 11) out vec4 fsin_vertexBlend;
+	layout(location = 10) out vec4 fsin_vertexBlend;
 	// An AC6 energy effect's (c_surface 6, FlverShader.frag's LaserSurface): xyz TEXCOORD3, w the instance's scale
-	layout(location = 20) out vec4 fsin_laser;
+	layout(location = 11) out vec4 fsin_laser;
 #endif
 // 1: the instance receives no shadows
-layout(location = 12) flat out uint fsin_flags;
+layout(location = 8, component = 2) flat out uint fsin_flags;
 #ifdef MATERIAL_BLEND
 	// DS3's lightmaps (the variants with the second UV set): the instance's entry in the lightmap table plus 1, 0
 	// for none, and its rotation from the model's space to the world's, for the lightmap's light direction
-	layout(location = 13) flat out uint fsin_lightmap;
-	layout(location = 14) flat out mat3 fsin_modelToWorld;
+	layout(location = 8, component = 3) flat out uint fsin_lightmap;
+	layout(location = 12) flat out mat3 fsin_modelToWorld;
 #endif
 // The lighting set the instance is lit by (instanceData.lighting.x, SceneLighting.glsl), 0 for the view's own
-layout(location = 17) flat out uvec4 fsin_lightingSet; // x: lighting set, y: fade, zw: tint (InstanceData.glsl)
+layout(location = 15) flat out uvec4 fsin_lightingSet; // x: lighting set, y: fade, zw: tint (InstanceData.glsl)
 #ifdef MATERIAL_UV3
 	// The third UV set: a DES multi texture material's lightmap UV (18 is the wireframe's barycentrics)
-	layout(location = 19) out vec2 fsin_texcoord3;
+	layout(location = 6) out vec2 fsin_texcoord3;
 #endif
 // The instance's origin in the world, where Bloodborne samples its light probe for the whole object
 layout(location = 5) flat out vec3 fsin_instanceOrigin;
@@ -196,10 +199,7 @@ mat4 GetBoneMatrix()
 #ifdef MATERIAL_DEFORM
 // Freed material memory can be reused for anything, and a texture past the pool loses the device.
 // Same as the size of GlobalTexturePool in SceneRenderer
-int TextureIndex(uint tex)
-{
-	return tex < 32768u ? int(tex) : 0;
-}
+#include "../TexturePools.glsl"
 
 // One frame of a vertex animation. Columns are vertices and rows are frames.
 // The position works out where to read, but a texture can be the 1x1 default until it is uploaded
@@ -527,9 +527,11 @@ void main()
 #ifdef MATERIAL_DEFORM
 	// Stale instance data can hold any material, and reading past the material buffer loses the device
 	uint deformIndex = (idata[gl_InstanceIndex].materialID.x & MATERIAL_ID_MASK) + 3u;
-	deformData deform = deformIndex < uint(deformdata.length())
-		? deformdata[deformIndex]
-		: deformData(vec4(0.0), vec4(0.0), uvec2(0u), vec2(0.0));
+	// Assigned rather than chosen by a ternary: glslang stores the buffer's struct straight into the local of the
+	// shader's own struct type for a ternary, which is invalid SPIR-V (an OpStore type mismatch)
+	deformData deform = deformData(vec4(0.0), vec4(0.0), uvec2(0u), vec2(0.0));
+	if (deformIndex < uint(deformdata.length()))
+		deform = deformdata[deformIndex];
 
 	if (c_deformer == DEFORM_VAT && HasFeature(FEATURE_VERTEX_ANIMATION))
 	{

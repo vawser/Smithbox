@@ -63,6 +63,12 @@ public static class SceneRenderer
 
     private const int BUFFER_COUNT = 3;
 
+    // The bindless texture pools' sizes. The shaders clamp every index to these (Assets/Shaders/TexturePools.glsl), so
+    // the two must match: a unit test checks them.
+    public const uint TexturePoolSize = 32768;
+    public const uint CubeTexturePoolSize = 500;
+    public const uint VolumeTexturePoolSize = 2048;
+
     // The range of the FLVER bone buffer limit, in bones of 64 bytes: 64 KiB to 256 MiB
     private const uint MinBoneLimit = 1024;
     private const uint MaxBoneLimit = 4 * 1024 * 1024;
@@ -175,11 +181,12 @@ public static class SceneRenderer
             VkBufferUsageFlags.StorageBuffer, 64, VkShaderStageFlags.Vertex);
         // Material texture indices are 16 bit, so this can go up to TexturePool.MaxTextureCount (65536).
         // Individual descriptors are updated in place, so a larger pool no longer makes texture loads costlier.
-        GlobalTexturePool = new TexturePool(device, "globalTextures", 32768);
+        GlobalTexturePool = new TexturePool(device, "globalTextures", TexturePoolSize);
         // The volumes share the cube textures' descriptor set, as binding 1, so the flver pipelines stay within
         // 8 descriptor sets, the most some GPUs allow. Each volume has four textures per bake, and ER maps have
         // around 130 volumes.
-        GlobalCubeTexturePool = new TexturePool(device, "globalCubeTextures", 500, "globalVolumeTextures", 2048);
+        GlobalCubeTexturePool = new TexturePool(device, "globalCubeTextures", CubeTexturePoolSize, "globalVolumeTextures",
+            VolumeTexturePoolSize);
         GlobalVolumeTexturePool = GlobalCubeTexturePool.Secondary;
 
         GraphicsDevice.DeviceLostContext = DescribeLoad;

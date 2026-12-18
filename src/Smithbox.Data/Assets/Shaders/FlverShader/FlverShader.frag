@@ -110,28 +110,28 @@ layout(location = 0) in vec2 fsin_texcoord;
 layout(location = 1) in vec3 fsin_worldpos;
 layout(location = 2) in mat3 fsin_worldToTangent;
 layout(location = 7) in vec4 fsin_color;
-layout(location = 8) flat in uint fsin_mat;
-layout(location = 9) flat in uint fsin_entityid;
+layout(location = 8, component = 0) flat in uint fsin_mat;
+layout(location = 8, component = 1) flat in uint fsin_entityid;
 #ifdef MATERIAL_BLEND
-	layout(location = 10) in vec2 fsin_texcoord2;
+	layout(location = 0, component = 2) in vec2 fsin_texcoord2;
 #endif
 #ifdef MATERIAL_DEFORM
-	layout(location = 11) in vec4 fsin_vertexBlend;
+	layout(location = 10) in vec4 fsin_vertexBlend;
 	// An AC6 energy effect's (LaserSurface): xyz TEXCOORD3, w the instance's scale
-	layout(location = 20) in vec4 fsin_laser;
+	layout(location = 11) in vec4 fsin_laser;
 #endif
 // 1: the instance receives no shadows, an MSB part's IsShadowDest
-layout(location = 12) flat in uint fsin_flags;
+layout(location = 8, component = 2) flat in uint fsin_flags;
 #ifdef MATERIAL_BLEND
 	// DS3's lightmaps: the entry in lightmapdata plus 1 (0 for none), and the model's rotation into the world
-	layout(location = 13) flat in uint fsin_lightmap;
-	layout(location = 14) flat in mat3 fsin_modelToWorld;
+	layout(location = 8, component = 3) flat in uint fsin_lightmap;
+	layout(location = 12) flat in mat3 fsin_modelToWorld;
 #endif
 // The lighting set the instance is lit by, see g_lightingSet
-layout(location = 17) flat in uvec4 fsin_lightingSet; // x: the lighting set, y: the fade, zw: the tint (InstanceData.glsl)
+layout(location = 15) flat in uvec4 fsin_lightingSet; // x: the lighting set, y: the fade, zw: the tint (InstanceData.glsl)
 #ifdef MATERIAL_UV3
 	// The third UV set, a DES multi texture material's lightmap UV (FlverResource.LookupDesLightmap)
-	layout(location = 19) in vec2 fsin_texcoord3;
+	layout(location = 6) in vec2 fsin_texcoord3;
 #endif
 // The instance's origin in the world, where Bloodborne samples its light probe for the whole object
 layout(location = 5) flat in vec3 fsin_instanceOrigin;
@@ -649,19 +649,18 @@ bool HasFeature(uint feature)
 	return (sceneparam.materialFeatures & feature) != 0u;
 }
 
-// Freed material memory can be reused for anything, and a texture past the pool loses the device.
-// Same as the size of GlobalTexturePool in SceneRenderer
-int TextureIndex(uint tex)
-{
-	return tex < 32768u ? int(tex) : 0;
-}
+// TextureIndex, CubeTextureIndex, VolumeTextureIndex
+#include "../TexturePools.glsl"
 
 // Samples with explicit derivatives, so a layer can be skipped without making derivatives undefined
 vec4 SampleAt(uint tex, int uvSet, vec2 tiling, vec2 scroll)
 {
+	// Worked out before the sampler is made: a ternary among the arguments puts the sampled image and its use in
+	// different blocks, which is invalid SPIR-V (VUID 08737), and some drivers compile it wrongly
+	vec2 uv = (g_uv[uvSet] + (HasFeature(FEATURE_UV_SCROLL) ? scroll * sceneparam.materialTime : vec2(0.0))) * tiling;
 	return textureGrad(
 		sampler2D(globalTextures[nonuniformEXT(TextureIndex(tex))], anisoLinearSampler),
-		(g_uv[uvSet] + (HasFeature(FEATURE_UV_SCROLL) ? scroll * sceneparam.materialTime : vec2(0.0))) * tiling, g_dx[uvSet] * tiling, g_dy[uvSet] * tiling);
+		uv, g_dx[uvSet] * tiling, g_dy[uvSet] * tiling);
 }
 
 // One makeup layer of a material: rgb its colour, w its amount
@@ -1679,7 +1678,7 @@ vec3 DecodeVolumeTexel(vec4 t)
 
 vec4 SampleVolume(uint tex, vec3 uvw)
 {
-	return textureLod(sampler3D(globalTexturesVolume[nonuniformEXT(tex)], linearSampler), uvw, 0.0);
+	return textureLod(sampler3D(globalTexturesVolume[nonuniformEXT(VolumeTextureIndex(tex))], linearSampler), uvw, 0.0);
 }
 
 // The game's non-linear evaluation of L1 spherical harmonics for one channel, which stays positive and
@@ -1893,7 +1892,7 @@ vec3 EnvCube(uint index, vec3 D)
 	if (index == 0xFFFFFFFFu)
 		return vec3(0.0);
 
-	return textureLod(samplerCube(globalTexturesCube[nonuniformEXT(int(index))], linearSampler), D * vec3(1, 1, -1), 0.0).rgb;
+	return textureLod(samplerCube(globalTexturesCube[nonuniformEXT(CubeTextureIndex(index))], linearSampler), D * vec3(1, 1, -1), 0.0).rgb;
 }
 
 // The env light of a HemEnv material: EnvDif towards N, and the specular cubemap its MTD's g_EnvSpcSlotNo names
@@ -1923,7 +1922,7 @@ vec3 AmbientBase(vec3 N)
 		return Hemisphere(N);
 
 	return textureLod(
-		samplerCube(globalTexturesCube[nonuniformEXT(int(sceneparam.envmap))], linearSampler),
+		samplerCube(globalTexturesCube[nonuniformEXT(CubeTextureIndex(sceneparam.envmap))], linearSampler),
 		vec3(N * vec3(1, 1, -1)), 5).xyz;
 }
 
@@ -2061,7 +2060,7 @@ vec3 IndirectLight(Surface s)
 	else
 	{
 		ambientSpec = textureLod(
-			samplerCube(globalTexturesCube[nonuniformEXT(int(sceneparam.envmap))], linearSampler),
+			samplerCube(globalTexturesCube[nonuniformEXT(CubeTextureIndex(sceneparam.envmap))], linearSampler),
 			vec3(reflectVec * vec3(1, 1, -1)), envMip).xyz;
 	}
 
@@ -2135,11 +2134,11 @@ vec4 FogAtPixel(vec3 worldPos)
 	float s = log(max(min(depth, far), sceneparam.fogNear) / sceneparam.fogNear) / max(sceneparam.fogLogRatio, 1e-6) * slices;
 	float sliceIndex = clamp(s - 1.0, 0.0, slices - 1.0);
 
-	vec3 size = vec3(textureSize(sampler3D(globalTexturesVolume[nonuniformEXT(index)], linearSampler), 0));
+	vec3 size = vec3(textureSize(sampler3D(globalTexturesVolume[nonuniformEXT(VolumeTextureIndex(index))], linearSampler), 0));
 	vec3 uvw = vec3(gl_FragCoord.xy / max(sceneparam.fogRange.zw, vec2(1.0)), (sliceIndex + 0.5) / slices);
 	uvw = clamp(uvw, 0.5 / size, 1.0 - 0.5 / size);
 
-	vec4 fog = textureLod(sampler3D(globalTexturesVolume[nonuniformEXT(index)], linearSampler), uvw, 0.0);
+	vec4 fog = textureLod(sampler3D(globalTexturesVolume[nonuniformEXT(VolumeTextureIndex(index))], linearSampler), uvw, 0.0);
 	fog = s < 1.0 ? mix(vec4(0.0, 0.0, 0.0, 1.0), fog, clamp(s, 0.0, 1.0)) : fog;
 
 	// With EnableAnalyticalFog, marched on from the far depth to the pixel, lit by the sky and the unshadowed sun
@@ -2436,9 +2435,9 @@ float ShadowCompare(ivec2 texel, ivec2 low, ivec2 high, float depth)
 {
 	// Also kept within the texture bound. Its slot can hold the 1x1 default until the map's descriptor is written,
 	// and fetching outside an image reads past it, which loses the device
-	ivec2 size = textureSize(sampler2D(globalTextures[nonuniformEXT(sceneparam.shadowTexture)], linearSampler), 0);
+	ivec2 size = textureSize(sampler2D(globalTextures[nonuniformEXT(TextureIndex(sceneparam.shadowTexture))], linearSampler), 0);
 	texel = clamp(clamp(texel, low, high), ivec2(0), size - 1);
-	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(sceneparam.shadowTexture)], linearSampler),
+	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(sceneparam.shadowTexture))], linearSampler),
 		texel, 0).r;
 
 	return depth >= stored ? 1.0 : 0.0;
@@ -2448,10 +2447,10 @@ float ShadowCompare(ivec2 texel, ivec2 low, ivec2 high, float depth)
 float RainCompare(ivec2 texel, float depth)
 {
 	// Kept within the texture bound as well as the map, see ShadowCompare
-	ivec2 size = textureSize(sampler2D(globalTextures[nonuniformEXT(sceneparam.rainTexture)], linearSampler), 0);
+	ivec2 size = textureSize(sampler2D(globalTextures[nonuniformEXT(TextureIndex(sceneparam.rainTexture))], linearSampler), 0);
 	ivec2 last = min(ivec2(int(sceneparam.rainMapSize) - 1), size - 1);
 	texel = clamp(texel, ivec2(0), last);
-	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(sceneparam.rainTexture)], linearSampler),
+	float stored = texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(sceneparam.rainTexture))], linearSampler),
 		texel, 0).r;
 
 	return depth >= stored ? 1.0 : 0.0;

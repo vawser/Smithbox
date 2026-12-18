@@ -51,10 +51,7 @@ layout(set = 5, binding = 0) uniform sampler linearSampler;
 
 const uint FlagLit = 1u;
 
-int TextureIndex(uint tex)
-{
-	return tex < 32768u ? int(tex) : 0;
-}
+#include "TexturePools.glsl"
 
 void main()
 {

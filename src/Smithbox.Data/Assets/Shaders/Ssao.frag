@@ -42,6 +42,7 @@ layout(set = 0, binding = 4) uniform texture2D scene;     // the image to darken
 layout(set = 0, binding = 5) uniform sampler linearClamp;
 
 layout(set = 1, binding = 0) uniform texture2D globalTextures[];
+#include "TexturePools.glsl"
 
 layout(location = 0) out vec4 fsout_color;
 
@@ -63,7 +64,7 @@ float StoredDepth(ivec2 pixel)
 		return 0.0;
 
 	pixel = clamp(pixel, ivec2(0), ivec2(params.sizes.xy) - 1);
-	return texelFetch(sampler2D(globalTextures[nonuniformEXT(index)], linearClamp), pixel, 0).r;
+	return texelFetch(sampler2D(globalTextures[nonuniformEXT(TextureIndex(index))], linearClamp), pixel, 0).r;
 }
 
 vec3 WorldPosition(ivec2 pixel, float stored)

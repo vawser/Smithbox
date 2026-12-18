@@ -5,7 +5,8 @@
 // vertices between triangles, so the vertex stage can't give them.
 //
 // The inputs are FlverShader.vert's outputs and the outputs FlverShader.frag's inputs, under the same macros
-// (MATERIAL_BLEND, MATERIAL_DEFORM, MATERIAL_UV3), so a varying added there is added here as well.
+// (MATERIAL_BLEND, MATERIAL_DEFORM, MATERIAL_UV3), so a varying added there is added here as well. They fit in locations 0
+// to 15 (FlverShader.vert says how): some GPUs take only 64 components into a geometry stage.
 
 layout(triangles) in;
 layout(triangle_strip, max_vertices = 3) out;
@@ -14,23 +15,23 @@ layout(location = 0) in vec2 gsin_texcoord[];
 layout(location = 1) in vec3 gsin_worldpos[];
 layout(location = 2) in mat3 gsin_worldToTangent[];
 layout(location = 7) in vec4 gsin_color[];
-layout(location = 8) flat in uint gsin_mat[];
-layout(location = 9) flat in uint gsin_entityid[];
+layout(location = 8, component = 0) flat in uint gsin_mat[];
+layout(location = 8, component = 1) flat in uint gsin_entityid[];
 #ifdef MATERIAL_BLEND
-	layout(location = 10) in vec2 gsin_texcoord2[];
+	layout(location = 0, component = 2) in vec2 gsin_texcoord2[];
 #endif
 #ifdef MATERIAL_DEFORM
-	layout(location = 11) in vec4 gsin_vertexBlend[];
-	layout(location = 20) in vec4 gsin_laser[];
+	layout(location = 10) in vec4 gsin_vertexBlend[];
+	layout(location = 11) in vec4 gsin_laser[];
 #endif
-layout(location = 12) flat in uint gsin_flags[];
+layout(location = 8, component = 2) flat in uint gsin_flags[];
 #ifdef MATERIAL_BLEND
-	layout(location = 13) flat in uint gsin_lightmap[];
-	layout(location = 14) flat in mat3 gsin_modelToWorld[];
+	layout(location = 8, component = 3) flat in uint gsin_lightmap[];
+	layout(location = 12) flat in mat3 gsin_modelToWorld[];
 #endif
-layout(location = 17) flat in uvec4 gsin_lightingSet[];
+layout(location = 15) flat in uvec4 gsin_lightingSet[];
 #ifdef MATERIAL_UV3
-	layout(location = 19) in vec2 gsin_texcoord3[];
+	layout(location = 6) in vec2 gsin_texcoord3[];
 #endif
 layout(location = 5) flat in vec3 gsin_instanceOrigin[];
 
@@ -38,23 +39,23 @@ layout(location = 0) out vec2 fsin_texcoord;
 layout(location = 1) out vec3 fsin_worldpos;
 layout(location = 2) out mat3 fsin_worldToTangent;
 layout(location = 7) out vec4 fsin_color;
-layout(location = 8) flat out uint fsin_mat;
-layout(location = 9) flat out uint fsin_entityid;
+layout(location = 8, component = 0) flat out uint fsin_mat;
+layout(location = 8, component = 1) flat out uint fsin_entityid;
 #ifdef MATERIAL_BLEND
-	layout(location = 10) out vec2 fsin_texcoord2;
+	layout(location = 0, component = 2) out vec2 fsin_texcoord2;
 #endif
 #ifdef MATERIAL_DEFORM
-	layout(location = 11) out vec4 fsin_vertexBlend;
-	layout(location = 20) out vec4 fsin_laser;
+	layout(location = 10) out vec4 fsin_vertexBlend;
+	layout(location = 11) out vec4 fsin_laser;
 #endif
-layout(location = 12) flat out uint fsin_flags;
+layout(location = 8, component = 2) flat out uint fsin_flags;
 #ifdef MATERIAL_BLEND
-	layout(location = 13) flat out uint fsin_lightmap;
-	layout(location = 14) flat out mat3 fsin_modelToWorld;
+	layout(location = 8, component = 3) flat out uint fsin_lightmap;
+	layout(location = 12) flat out mat3 fsin_modelToWorld;
 #endif
-layout(location = 17) flat out uvec4 fsin_lightingSet;
+layout(location = 15) flat out uvec4 fsin_lightingSet;
 #ifdef MATERIAL_UV3
-	layout(location = 19) out vec2 fsin_texcoord3;
+	layout(location = 6) out vec2 fsin_texcoord3;
 #endif
 layout(location = 5) flat out vec3 fsin_instanceOrigin;
 
