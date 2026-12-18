@@ -49,6 +49,14 @@
       "Text": "The maximum size of the FLVER bone buffer. Exceeding it throws an exception."
     },
     {
+      "Key": "PREF_Viewport_GPU_Wait_After_Submit",
+      "Text": "GPU Crash Diagnostics"
+    },
+    {
+      "Key": "PREF_Viewport_GPU_Wait_After_Submit_TT",
+      "Text": "Makes the crash log name the exact step that crashed the graphics card. Turn this on only if Smithbox crashes with a \"graphics device was lost\" error, then repeat what caused the crash and send the crash log. It makes the viewport much slower, so turn it off again afterwards."
+    },
+    {
       "Key": "PREF_Viewport_Enable_Model_Masks",
       "Text": "Enable Model Masks"
     },

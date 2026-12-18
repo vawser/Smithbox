@@ -52,6 +52,9 @@ namespace Veldrid
         
         private readonly object _submitLock = new object();
         private VkDebugUtilsMessengerEXT _debugMessengerHandle = VkDebugUtilsMessengerEXT.Null;
+        // Address binding reports (VK_EXT_device_address_binding_report) for the device lost report, in every build
+        private VkDebugUtilsMessengerEXT _addressBindingMessenger = VkDebugUtilsMessengerEXT.Null;
+        private bool _debugUtilsAvailable;
         private bool _debugLabelEnabled;
         
         private readonly ConcurrentDictionary<VkFormat, VkFilter> _filters = new ConcurrentDictionary<VkFormat, VkFilter>();
@@ -92,6 +95,17 @@ namespace Veldrid
 
         private DeviceLostDiagnostics _deviceLostDiagnostics;
         internal DeviceLostDiagnostics DeviceLostDiagnostics => _deviceLostDiagnostics;
+
+        /// <summary>
+        /// Waits for each submission to finish before returning. Very slow, for pinning a device lost to the submission that
+        /// caused it: the crash then happens inside that submission, and the checkpoints are exact.
+        /// </summary>
+        public static bool WaitAfterEachSubmit { get; set; }
+
+        private long _frameNumber;
+
+        /// <summary>The number of frames begun so far</summary>
+        internal long FrameNumber => Interlocked.Read(ref _frameNumber);
 
         /// <summary>
         /// Describes what the application was doing, for the report of a lost device.
@@ -398,6 +412,7 @@ namespace Veldrid
         private object _destroyBufferLock = new object();
         internal void DestroyBuffer(VkBuffer buffer, VmaAllocation allocation)
         {
+            _deviceLostDiagnostics?.NoteDestroy("Buffer", buffer.Handle);
             lock (_destroyBufferLock)
             {
                 _perFrameData[_currentFrame].DestroyedBuffers.Add(new BufferInfo(buffer, allocation));
@@ -407,6 +422,7 @@ namespace Veldrid
         private object _destroyImageLock = new object();
         internal void DestroyImage(VkImage image, VmaAllocation allocation)
         {
+            _deviceLostDiagnostics?.NoteDestroy("Image", image.Handle);
             lock (_destroyImageLock)
             {
                 _perFrameData[_currentFrame].DestroyedImages.Add(new ImageInfo(image, allocation));
@@ -454,6 +470,7 @@ namespace Veldrid
                 next = 0;
             _perFrameData[next].Reset(this);
             Volatile.Write(ref _currentFrame, next);
+            Interlocked.Increment(ref _frameNumber);
         }
         
         /// <summary>
@@ -1386,6 +1403,13 @@ namespace Veldrid
                 vkDestroyDebugUtilsMessengerEXT(_instance, _debugMessengerHandle, null);
             }
 
+            if (_addressBindingMessenger != VkDebugUtilsMessengerEXT.Null)
+            {
+                vkDestroyDebugUtilsMessengerEXT(_instance, _addressBindingMessenger, null);
+            }
+
+            _deviceLostDiagnostics?.DestroyMarkerBuffer();
+
             _descriptorPoolManager.DestroyAll();
 
             Vma.vmaDestroyAllocator(_vmaAllocator);
@@ -1512,6 +1536,11 @@ namespace Veldrid
                 VkResult result = UseKhr13 ? vkQueueSubmit2KHR(queue, 1, &si, vkFence) : vkQueueSubmit2(queue, 1, &si, vkFence);
                 CheckDeviceLost(result);
                 CheckResult(result);
+                if (WaitAfterEachSubmit)
+                {
+                    // The device lost then surfaces here, at the submission that caused it
+                    CheckDeviceLost(vkQueueWaitIdle(queue));
+                }
                 if (useExtraFence)
                 {
                     result = UseKhr13 ? vkQueueSubmit2KHR(queue, 0, null, submissionFence) : vkQueueSubmit2(queue, 0, null, submissionFence);
@@ -1544,6 +1573,12 @@ namespace Veldrid
 
         internal void SetResourceName(DeviceResource resource, string name)
         {
+            // Kept in every build, to name buffers and images in the device lost report
+            if (resource is DeviceBuffer namedBuffer)
+                _deviceLostDiagnostics?.NoteName(namedBuffer.Buffer.Handle, name);
+            else if (resource is Texture namedTexture)
+                _deviceLostDiagnostics?.NoteName(namedTexture.OptimalDeviceImage.Handle, name);
+
             if (_debugLabelEnabled)
             {
                 switch (resource)
@@ -1713,13 +1748,16 @@ namespace Veldrid
             }
 
             bool debugUtilsExtensionAvailable = false;
+            // Enabled in every build: the device lost report uses its address binding reports
+            if (availableInstanceExtensions.Contains(CommonStrings.VK_EXT_DEBUG_UTILS_EXTENSION_NAME))
+            {
+                debugUtilsExtensionAvailable = true;
+                _debugUtilsAvailable = true;
+                instanceExtensions.Add(CommonStrings.VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
+            }
+
             if (debug)
             {
-                if (availableInstanceExtensions.Contains(CommonStrings.VK_EXT_DEBUG_UTILS_EXTENSION_NAME))
-                {
-                    debugUtilsExtensionAvailable = true;
-                    instanceExtensions.Add(CommonStrings.VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
-                }
                 if (availableInstanceLayers.Contains(CommonStrings.StandardValidationLayerName))
                 {
                     _standardValidationSupported = true;
@@ -1761,6 +1799,20 @@ namespace Veldrid
             }
 
             vkLoadInstanceOnly(_instance);
+
+            if (debugUtilsExtensionAvailable)
+            {
+                // Only address binding messages; nothing arrives unless the device enables reportAddressBinding
+                var bindingCI = new VkDebugUtilsMessengerCreateInfoEXT
+                {
+                    messageSeverity = VkDebugUtilsMessageSeverityFlagsEXT.Verbose | VkDebugUtilsMessageSeverityFlagsEXT.Info |
+                                      VkDebugUtilsMessageSeverityFlagsEXT.Warning | VkDebugUtilsMessageSeverityFlagsEXT.Error,
+                    messageType = VkDebugUtilsMessageTypeFlagsEXT.DeviceAddressBinding,
+                    pfnUserCallback = &DeviceLostDiagnostics.AddressBindingCallback
+                };
+                if (vkCreateDebugUtilsMessengerEXT(_instance, &bindingCI, null, out _addressBindingMessenger) != VkResult.Success)
+                    _addressBindingMessenger = VkDebugUtilsMessengerEXT.Null;
+            }
 
             if (debug && debugUtilsExtensionAvailable)
             {
@@ -2217,6 +2269,9 @@ namespace Veldrid
             bool hasCheckpoints = false;
             bool hasDeviceFault = false;
             bool hasMemoryBudget = false;
+            bool hasBufferMarker = false;
+            bool hasCoherentMemory = false;
+            bool hasAddressBinding = false;
             var extensionNames = new StackList<IntPtr>();
             for (int property = 0; property < propertyCount; property++)
             {
@@ -2254,6 +2309,24 @@ namespace Veldrid
                     extensionNames.Add((IntPtr)properties[property].extensionName);
                     requiredInstanceExtensions.Remove(extensionName);
                     hasCheckpoints = true;
+                }
+                else if (extensionName == "VK_AMD_buffer_marker")
+                {
+                    extensionNames.Add((IntPtr)properties[property].extensionName);
+                    requiredInstanceExtensions.Remove(extensionName);
+                    hasBufferMarker = true;
+                }
+                else if (extensionName == "VK_AMD_device_coherent_memory")
+                {
+                    extensionNames.Add((IntPtr)properties[property].extensionName);
+                    requiredInstanceExtensions.Remove(extensionName);
+                    hasCoherentMemory = true;
+                }
+                else if (extensionName == "VK_EXT_device_address_binding_report" && _debugUtilsAvailable)
+                {
+                    extensionNames.Add((IntPtr)properties[property].extensionName);
+                    requiredInstanceExtensions.Remove(extensionName);
+                    hasAddressBinding = true;
                 }
                 else if (extensionName == "VK_EXT_device_fault")
                 {
@@ -2302,6 +2375,35 @@ namespace Veldrid
                 }
             }
 
+            // Device coherent memory for the buffer markers, so they survive a hang (DeviceLostDiagnostics)
+            var coherentMemoryFeatures = new VkPhysicalDeviceCoherentMemoryFeaturesAMD();
+            if (hasCoherentMemory)
+            {
+                var queriedFeatures = new VkPhysicalDeviceFeatures2 { pNext = &coherentMemoryFeatures };
+                vkGetPhysicalDeviceFeatures2(_physicalDevice, &queriedFeatures);
+
+                hasCoherentMemory = coherentMemoryFeatures.deviceCoherentMemory;
+                if (hasCoherentMemory)
+                {
+                    *featureChainEnd = &coherentMemoryFeatures;
+                    featureChainEnd = &coherentMemoryFeatures.pNext;
+                }
+            }
+
+            var addressBindingFeatures = new VkPhysicalDeviceAddressBindingReportFeaturesEXT();
+            if (hasAddressBinding)
+            {
+                var queriedFeatures = new VkPhysicalDeviceFeatures2 { pNext = &addressBindingFeatures };
+                vkGetPhysicalDeviceFeatures2(_physicalDevice, &queriedFeatures);
+
+                hasAddressBinding = addressBindingFeatures.reportAddressBinding;
+                if (hasAddressBinding)
+                {
+                    *featureChainEnd = &addressBindingFeatures;
+                    featureChainEnd = &addressBindingFeatures.pNext;
+                }
+            }
+
             var physicalDeviceFeatures2 = new VkPhysicalDeviceFeatures2
             {
                 features = deviceFeatures,
@@ -2330,7 +2432,8 @@ namespace Veldrid
                 vkGetDeviceQueue(_device, _queueFamilyIndices[i], _queueIndices[i], out _queues[i]);
             }
 
-            _deviceLostDiagnostics = new DeviceLostDiagnostics(this, _queues, hasCheckpoints, hasDeviceFault, hasMemoryBudget);
+            _deviceLostDiagnostics = new DeviceLostDiagnostics(this, _queues, hasCheckpoints, hasBufferMarker,
+                hasCoherentMemory, hasDeviceFault, hasMemoryBudget, hasAddressBinding);
             DeviceLostReport = _deviceLostDiagnostics.GetReport;
 
             if (_debugLabelEnabled)

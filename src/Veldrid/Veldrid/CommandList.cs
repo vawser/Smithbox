@@ -1757,7 +1757,7 @@ namespace Veldrid
         /// <param name="name">What the commands after this point are doing.</param>
         public void SetCheckpoint(string name)
         {
-            _gd.DeviceLostDiagnostics.SetCheckpoint(_cb, name);
+            _gd.DeviceLostDiagnostics.SetCheckpoint(_cb, _submissionQueue, name);
         }
 
         private void PopDebugGroupCore()

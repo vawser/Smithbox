@@ -88,6 +88,7 @@ public class GPUBufferAllocator
             0,
             _stride);
         _backingBuffer = SceneRenderer.Factory.CreateBuffer(desc);
+        _backingBuffer.Name = $"{_name} (pool buffer)"; // names it in the device lost report
 
         desc = new BufferDescription(
             size,
@@ -191,6 +192,7 @@ public class GPUBufferAllocator
                 0,
                 _stride);
             _backingBuffer = SceneRenderer.Factory.CreateBuffer(desc);
+            _backingBuffer.Name = $"{_name} (pool buffer)"; // names it in the device lost report
 
             desc = new BufferDescription(
                 newSize,
@@ -954,6 +956,8 @@ public class VertexIndexBufferAllocator
                         0);
                     _backingVertBuffer = d.ResourceFactory.CreateBuffer(ref vd);
                     _backingIndexBuffer = d.ResourceFactory.CreateBuffer(ref id);
+                    _backingVertBuffer.Name = "Geometry vertices"; // names them in the device lost report
+                    _backingIndexBuffer.Name = "Geometry indices";
 
                     _device.Unmap(_stagingBufferVerts);
                     _device.Unmap(_stagingBufferIndices);

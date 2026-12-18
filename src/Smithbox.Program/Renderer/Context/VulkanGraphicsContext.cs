@@ -87,6 +87,7 @@ public class VulkanGraphicsContext : IGraphicsContext
         var y = _window.Y;
 
         _gd.NextFrame();
+        GraphicsDevice.WaitAfterEachSubmit = CFG.Current.Viewport.Viewport_GPU_Wait_After_Submit;
 
         if (_windowResized)
         {

@@ -33,6 +33,7 @@ public static class PreferencesUtil
         CFG.Current.Viewport.Viewport_Enable_Culling = CFG.Default.Viewport.Viewport_Enable_Culling;
         CFG.Current.Viewport.Viewport_Limit_Buffer_Indirect_Draw = CFG.Default.Viewport.Viewport_Limit_Buffer_Indirect_Draw;
         CFG.Current.Viewport.Viewport_Limit_Buffer_Flver_Bone = CFG.Default.Viewport.Viewport_Limit_Buffer_Flver_Bone;
+        CFG.Current.Viewport.Viewport_GPU_Wait_After_Submit = CFG.Default.Viewport.Viewport_GPU_Wait_After_Submit;
     }
 
     public static void ResetViewportModelRenderingCFG()

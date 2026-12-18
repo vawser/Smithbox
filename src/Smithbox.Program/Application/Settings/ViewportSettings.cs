@@ -135,6 +135,10 @@ public sealed class ViewportSettings : ICfgSection
     public uint Viewport_Limit_Buffer_Flver_Bone = 65536;
     public uint Viewport_Limit_Buffer_Indirect_Draw = 50000;
 
+    // Waits for the GPU after every submission, so a lost graphics device is reported at the submission that caused it
+    // (GraphicsDevice.WaitAfterEachSubmit). Very slow; for crash reports only.
+    public bool Viewport_GPU_Wait_After_Submit = false;
+
     // Wireframe Coloring
     public float Viewport_Wireframe_Color_Variance = 0.11f;
 

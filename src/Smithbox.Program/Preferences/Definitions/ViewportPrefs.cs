@@ -92,6 +92,27 @@ public class ViewportPrefs
         };
     }
 
+    public static PreferenceItem Viewport_GPU_Wait_After_Submit()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 6,
+            Category = PreferenceCategory.Viewport,
+            Spacer = true,
+            InlineName = false,
+
+            Section = SectionCategory.Rendering,
+
+            Title = "PREF_Viewport_GPU_Wait_After_Submit",
+            Description = "PREF_Viewport_GPU_Wait_After_Submit_TT",
+
+            Draw = () =>
+            {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Viewport.Viewport_GPU_Wait_After_Submit);
+            }
+        };
+    }
+
     #endregion
 
     #region Resource Loading
