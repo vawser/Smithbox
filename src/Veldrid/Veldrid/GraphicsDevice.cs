@@ -508,7 +508,8 @@ namespace Veldrid
         {
             if (!WaitForFence(fence, ulong.MaxValue))
             {
-                throw new VeldridException("The operation timed out before the Fence was signaled.");
+                // An unbounded wait that times out means the GPU hung (a driver timeout, as in #567): report it like a lost device
+                throw new VeldridException("The operation timed out before the Fence was signaled.\n\n" + DeviceLostReport?.Invoke());
             }
         }
 
@@ -546,7 +547,7 @@ namespace Veldrid
         {
             if (!WaitForFences(fences, waitAll, ulong.MaxValue))
             {
-                throw new VeldridException("The operation timed out before the Fence(s) were signaled.");
+                throw new VeldridException("The operation timed out before the Fence(s) were signaled.\n\n" + DeviceLostReport?.Invoke());
             }
         }
 
@@ -1255,8 +1256,17 @@ namespace Veldrid
 
             if (!isPersistentMapped)
             {
-                var cb = GetCommandList(QueueType.Transfer);
+                // On the graphics queue, between barriers: on the transfer queue (a separate DMA engine on AMD) the copy
+                // ran alongside frames reading the buffer, with nothing ordering the two, and the buffer is Exclusive to
+                // the graphics family. Here it waits for earlier reads of the range, and later submissions wait for it.
+                // See Claude/Documentation/AMD GPU Crash Plan.md §3.4.
+                var cb = GetCommandList(QueueType.Graphics);
                 cb.Name = "BufferUpdate";
+
+                cb.BufferBarrier(vkBuffer,
+                    VkPipelineStageFlags2.AllCommands, VkAccessFlags2.MemoryRead | VkAccessFlags2.MemoryWrite,
+                    VkPipelineStageFlags2.Transfer, VkAccessFlags2.TransferWrite,
+                    bufferOffsetInBytes, sizeInBytes);
 
                 VkBufferCopy copyRegion = new VkBufferCopy
                 {
@@ -1265,6 +1275,11 @@ namespace Veldrid
                     size = sizeInBytes
                 };
                 vkCmdCopyBuffer(cb.CommandBuffer, copySrcVkBuffer.Buffer, vkBuffer.Buffer, 1, &copyRegion);
+
+                cb.BufferBarrier(vkBuffer,
+                    VkPipelineStageFlags2.Transfer, VkAccessFlags2.TransferWrite,
+                    VkPipelineStageFlags2.AllCommands, VkAccessFlags2.MemoryRead | VkAccessFlags2.MemoryWrite,
+                    bufferOffsetInBytes, sizeInBytes);
 
                 SubmitCommandsCore(cb, null);
             }
@@ -2192,6 +2207,9 @@ namespace Veldrid
                 geometryShader = _physicalDeviceFeatures.geometryShader,
                 depthClamp = _physicalDeviceFeatures.depthClamp,
                 multiViewport = _physicalDeviceFeatures.multiViewport,
+                // The scene passes that write the surface target blend each attachment differently
+                // (SceneTarget.WithSurface); without this their pipelines are invalid (#558)
+                independentBlend = _physicalDeviceFeatures.independentBlend,
                 textureCompressionBC = _physicalDeviceFeatures.textureCompressionBC,
                 textureCompressionETC2 = _physicalDeviceFeatures.textureCompressionETC2,
                 multiDrawIndirect = _physicalDeviceFeatures.multiDrawIndirect,
