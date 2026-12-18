@@ -42,6 +42,9 @@ public class HavokScriptView
     private HavokScript CheckedScript;
     private Task<HavokScriptCheck.Result> CheckTask;
     private HavokScriptCheck.Result CheckResult;
+    // The checked script's revision when the check ran, and the result its markers show (null: none)
+    private int CheckedRevision = -1;
+    private HavokScriptCheck.Result MarkedResult;
 
     // Name official strings: how many env("…") / act("…") calls in OfficialScript (at OfficialRevision) pass an
     // official (Japanese) name, counted when the cog menu is open and the text changed
@@ -219,6 +222,7 @@ public class HavokScriptView
     {
         EditScript = script;
         CodeBox.SetText(script.Text);
+        MarkedResult = null;
         EditRevision = script.Revision;
         SyncedBoxRevision = CodeBox.State.Document.Revision;
     }
@@ -255,6 +259,8 @@ public class HavokScriptView
             ScrollToHighlight = false;
         }
 
+        UpdateMarkers();
+
         CodeBox.ReadOnly = !Editing;
         CodeBox.ShowCurrentLine = true;
         CodeBox.AutoComplete = true;
@@ -266,6 +272,27 @@ public class HavokScriptView
         // A click in the script moves the highlighted line
         if (!ScrollToHighlight && ReferenceEquals(EditScript, Script))
             HighlightLine = CodeBox.State.Primary.Caret.Line;
+    }
+
+    /// <summary>
+    /// The check's problems as markers on their lines, while the text is the one checked (an applied edit makes the
+    /// result stale, and Close clears it)
+    /// </summary>
+    private void UpdateMarkers()
+    {
+        var result = CheckResult != null && ReferenceEquals(CheckedScript, EditScript) && EditScript.Revision == CheckedRevision ? CheckResult : null;
+        if (ReferenceEquals(result, MarkedResult))
+            return;
+        MarkedResult = result;
+
+        var lines = EditScript?.Lines ?? Array.Empty<string>();
+        CodeBox.SetMarkers(result?.Problems.Where(p => p.Line > 0 && p.Line <= lines.Length).Select(p =>
+        {
+            var text = lines[p.Line - 1];
+            var indent = text.Length - text.TrimStart().Length;
+            var kind = p.Severity == HavokScriptCheck.Severity.Error ? CodeMarkerKind.Error : CodeMarkerKind.Warning;
+            return new CodeMarker(p.Line - 1, indent, Math.Max(indent + 1, text.TrimEnd().Length), kind, p.Message);
+        }));
     }
 
     private void StartCheck(List<HavokScript> scripts)
@@ -284,6 +311,7 @@ public class HavokScriptView
 
         CheckedScript = script;
         CheckResult = null;
+        CheckedRevision = script.Revision;
         CheckTask = Task.Run(() => HavokScriptCheck.Run(text, script.Name, companions));
     }
 

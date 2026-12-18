@@ -36,6 +36,23 @@ public class EsdEditCommands
         Pending.Add(new EsdEditAction(Container, op, what) { File = Selection.SelectedFile });
     }
 
+    /// <summary>Queues a ready-made edit (the Code window's applied script) to run once every window is drawn</summary>
+    public void Queue(EsdEditAction edit)
+    {
+        if (edit != null)
+            Pending.Add(edit);
+    }
+
+    /// <summary>Runs a ready-made edit now (outside drawing: before a save or an undo). False if DES refused it.</summary>
+    public bool RunNow(EsdEditAction edit)
+    {
+        if (edit == null || RefusedByDes(edit))
+            return false;
+        View.ActionManager.ExecuteAction(edit);
+        edit.AfterExecute?.Invoke();
+        return true;
+    }
+
     /// <summary>The selected ESD is a Demon's Souls one (saved as DLSE, with DES's limits)</summary>
     public bool IsDes => Selection.SelectedFile?.IsDlse == true;
 
@@ -51,6 +68,7 @@ public class EsdEditCommands
             if (RefusedByDes(e))
                 continue;
             View.ActionManager.ExecuteAction(e);
+            e.AfterExecute?.Invoke();
         }
 
         if (PendingSelectContainer != null)

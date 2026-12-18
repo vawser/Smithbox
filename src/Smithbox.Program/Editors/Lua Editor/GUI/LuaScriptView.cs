@@ -60,6 +60,7 @@ public class LuaScriptView
     {
         EditScript = script;
         CodeBox.SetText(script.Text);
+        MarkedRevision = -1;
         EditRevision = script.Revision;
         SyncedBoxRevision = CodeBox.State.Document.Revision;
     }
@@ -262,12 +263,35 @@ public class LuaScriptView
             PendingJump = null;
         }
 
+        UpdateMarkers();
+
         CodeBox.ReadOnly = !Editing;
         CodeBox.ShowLineNumbers = CFG.Current.LuaEditor.LuaEditor_Show_Line_Numbers;
         CodeBox.Draw("##luaScriptEdit", new Vector2(-1, -1));
 
         if (CodeBox.Committed)
             CommitPending();
+    }
+
+    // The applied text the markers were made for (its script revision): the editor shows that text unless typing moved
+    // on, and the markers follow the typing's line changes
+    private int MarkedRevision = -1;
+
+    /// <summary>The applied script's syntax problems, and a character Shift-JIS can't hold, as markers in the editor</summary>
+    private void UpdateMarkers()
+    {
+        if (EditScript?.Text == null || MarkedRevision == EditScript.Revision)
+            return;
+        MarkedRevision = EditScript.Revision;
+
+        var markers = new List<CodeMarker>();
+        var parse = EditScript.Parse;
+        if (parse != null)
+            foreach (var p in parse.Problems)
+                markers.Add(new CodeMarker(p.Line - 1, p.Column - 1, p.Column - 1, CodeMarkerKind.Error, p.Message));
+        if (LuaLexer.FindUnencodable(EditScript.Text) is { } bad)
+            markers.Add(new CodeMarker(bad.Line - 1, bad.Column - 1, bad.Column, CodeMarkerKind.Error, LOC.Get("LUA_Data_Unencodable", bad.Line, bad.Column, bad.Char)));
+        CodeBox.SetMarkers(markers);
     }
 
     // Ctrl+click: a name (not a keyword, string, number or comment) goes to its definition

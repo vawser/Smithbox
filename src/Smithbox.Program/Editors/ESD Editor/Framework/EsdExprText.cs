@@ -97,10 +97,13 @@ public static class EsdExprText
     };
 
     /// <summary>The expression as editable text (markers left out)</summary>
-    public static string Format(EsdExprNode n, EsdKindCatalog cat)
+    public static string Format(EsdExprNode n, EsdKindCatalog cat) => Format(n, cat, null);
+
+    /// <summary>The expression as editable text, as an arg of a call (an int in an enum arg's place by its value name)</summary>
+    public static string Format(EsdExprNode n, EsdKindCatalog cat, EsdArgDef argDef)
     {
         var sb = new StringBuilder();
-        Write(sb, n, cat, null);
+        Write(sb, n, cat, argDef);
         return sb.ToString();
     }
 
@@ -315,7 +318,10 @@ public static class EsdExprText
     };
 
     /// <summary>Text into a tree (no markers, ints in their shortest form). Null with an error when it doesn't parse.</summary>
-    public static EsdExprNode Parse(string text, EsdKindCatalog cat, out EsdParseError error)
+    public static EsdExprNode Parse(string text, EsdKindCatalog cat, out EsdParseError error) => Parse(text, cat, null, out error);
+
+    /// <summary>Text into a tree, as an arg of a call (an enum arg's value names are known)</summary>
+    public static EsdExprNode Parse(string text, EsdKindCatalog cat, EsdArgDef argDef, out EsdParseError error)
     {
         var tokens = Lex(text ?? "", out error);
         if (tokens == null)
@@ -323,7 +329,7 @@ public static class EsdExprText
         var p = new Parser { Tokens = tokens, Cat = cat };
         try
         {
-            var node = p.Expression(1);
+            var node = p.Expression(1, argDef);
             if (p.Peek.Kind != Tok.End)
                 throw new ParseException("ESD_Text_Unexpected", p.Peek.Pos);
             return node;

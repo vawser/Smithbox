@@ -4,7 +4,7 @@ using StudioCore.Editors.Common;
 namespace StudioCore.Editors.EsdEditor;
 
 /// <summary>
-/// The editor's windows: Files, Machines, States (the block view) and Properties
+/// The editor's windows: Files, Machines, States (the block view), Code (the file as a script) and Properties
 /// </summary>
 public class EsdEditorView
 {
@@ -18,6 +18,7 @@ public class EsdEditorView
     public EsdStateView StateView;
     public EsdProperties Properties;
     public EsdToolWindow ToolWindow;
+    public EsdCodeView CodeView;
     public EsdRoleLinks Links;
 
     public ActionManager ActionManager = new();
@@ -38,6 +39,7 @@ public class EsdEditorView
         StateView = new(this);
         Properties = new(this);
         Commands = new(this);
+        CodeView = new(this);
         Links = new(this);
         // Before the Tools window: its Merge tool (P5) subscribes to the analyser
         MergeAnalyser = new(project);
@@ -69,6 +71,7 @@ public class EsdEditorView
         DockLayout.Dock($"###esdEditor_Files_{ViewIndex}", filesId);
         DockLayout.Dock($"###esdEditor_Machines_{ViewIndex}", machinesId);
         DockLayout.Dock($"###esdEditor_States_{ViewIndex}", statesId);
+        DockLayout.Dock($"###esdEditor_CodeWindow_{ViewIndex}", statesId);
         DockLayout.Dock($"###esdEditor_Properties_{ViewIndex}", propertiesId);
         DockLayout.Dock($"###esdEditor_Tools_{ViewIndex}", toolsId);
 
@@ -100,6 +103,8 @@ public class EsdEditorView
         Window("ESD_Window_Files", "esdEditor_Files", EditorFocusContext.EsdEditor_FileList, dockspaceId, FileList.Draw);
         Window("ESD_Window_Machines", "esdEditor_Machines", EditorFocusContext.EsdEditor_MachineList, dockspaceId, MachineList.Draw);
         Window("ESD_Window_States", "esdEditor_States", EditorFocusContext.EsdEditor_States, dockspaceId, StateView.Draw);
+        if (CFG.Current.Interface.Interface_EsdEditor_CodeWindow)
+            Window("ESD_Window_Code", "esdEditor_CodeWindow", EditorFocusContext.EsdEditor_Code, StatesDockId != 0 ? StatesDockId : dockspaceId, CodeView.Draw);
         Window("ESD_Window_Properties", "esdEditor_Properties", EditorFocusContext.EsdEditor_Properties, dockspaceId, Properties.Draw);
         if (CFG.Current.Interface.Interface_EsdEditor_ToolWindow)
             Window("ESD_Window_Tools", "esdEditor_Tools", EditorFocusContext.EsdEditor_Tools, dockspaceId, ToolWindow.Draw, GUI.GetInnerWindowFlags());
@@ -108,12 +113,25 @@ public class EsdEditorView
         Commands.Flush();
     }
 
-    private void Window(string titleKey, string id, EditorFocusContext focus, uint dockspaceId, Action draw, ImGuiWindowFlags? flags = null)
+    /// <summary>
+    /// The dock node the States window is in (0 when it floats), as of this frame: the Code window docks there, as a
+    /// tab beside it, the first time it is shown (also when the layout was made before the Code window existed). Its id
+    /// is esdEditor_CodeWindow, not esdEditor_Code, so a first build's saved position for it (in the dockspace root) is
+    /// not reused.
+    /// </summary>
+    private uint StatesDockId;
+
+    private void Window(string titleKey, string id, EditorFocusContext focus, uint dockId, Action draw, ImGuiWindowFlags? flags = null)
     {
-        ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
+        // Only when the window has no saved place yet
+        ImGui.SetNextWindowDockID(dockId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_EsdEditorView);
 
-        if (ImGui.Begin($"{LOC.Get(titleKey)}###{id}_{ViewIndex}", flags ?? GUI.GetInnerWindowFlags()))
+        var open = ImGui.Begin($"{LOC.Get(titleKey)}###{id}_{ViewIndex}", flags ?? GUI.GetInnerWindowFlags());
+        if (id == "esdEditor_States")
+            StatesDockId = ImGui.GetWindowDockID();
+
+        if (open)
         {
             if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
             {

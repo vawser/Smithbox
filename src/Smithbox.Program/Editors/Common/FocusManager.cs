@@ -237,7 +237,8 @@ public static class FocusManager
             or EditorFocusContext.EsdEditor_MachineList
             or EditorFocusContext.EsdEditor_States
             or EditorFocusContext.EsdEditor_Properties
-            or EditorFocusContext.EsdEditor_Tools;
+            or EditorFocusContext.EsdEditor_Tools
+            or EditorFocusContext.EsdEditor_Code;
     }
 
     public static bool IsInLuaEditor()
@@ -389,6 +390,7 @@ public enum EditorFocusContext
     EsdEditor_States,
     EsdEditor_Properties,
     EsdEditor_Tools,
+    EsdEditor_Code,
 
     LuaEditor_None,
     LuaEditor_FileList,

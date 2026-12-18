@@ -17,6 +17,9 @@ public class EsdEditAction : EditorAction
     /// <summary>The ESD the edit changes (null for file-level edits), so a format's limits can be checked first</summary>
     public EsdFileWrapper File { get; init; }
 
+    /// <summary>Run once the edit is done (not on redo), e.g. to set comments on the blocks it made</summary>
+    public Action AfterExecute { get; init; }
+
     public IEsdOp Operation => Op;
 
     public EsdEditAction(EsdContainer container, IEsdOp op, string description)

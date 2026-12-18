@@ -185,6 +185,7 @@ public sealed partial class CodeEditorWidget
     public void SetText(string text)
     {
         State.SetText(text);
+        MarkerList.Clear();
         Active = false;
         PendingLeave = false;
         TextAtActivation = null;
@@ -192,6 +193,142 @@ public sealed partial class CodeEditorWidget
     }
 
     public string GetText() => State.GetText();
+
+    // ------------------------------------------------------------------
+    // Markers
+    // ------------------------------------------------------------------
+
+    private readonly List<CodeMarker> MarkerList = new();
+
+    /// <summary>
+    /// The problems shown in the text (see <see cref="CodeMarker"/>). They move with lines inserted or removed above
+    /// them; an edit on a marked line keeps the marker there. SetText clears them.
+    /// </summary>
+    public IReadOnlyList<CodeMarker> Markers => MarkerList;
+
+    /// <summary>Replaces the shown problems (none for null)</summary>
+    public void SetMarkers(IEnumerable<CodeMarker> markers)
+    {
+        MarkerList.Clear();
+        if (markers != null)
+            MarkerList.AddRange(markers);
+    }
+
+    /// <summary>Moves markers with a document change: below it by the lines it added or removed, inside it to its first line</summary>
+    private void ShiftMarkers(CodeChange change)
+    {
+        if (MarkerList.Count == 0)
+            return;
+        var removedEnd = change.FirstLine + change.RemovedLines;
+        var delta = change.InsertedLines - change.RemovedLines;
+        for (var i = 0; i < MarkerList.Count; i++)
+        {
+            var mk = MarkerList[i];
+            if (mk.Line >= removedEnd)
+                MarkerList[i] = mk with { Line = mk.Line + delta };
+            else if (mk.Line >= change.FirstLine && mk.Line - change.FirstLine >= change.InsertedLines)
+                MarkerList[i] = mk with { Line = change.FirstLine + Math.Max(0, change.InsertedLines - 1) };
+        }
+    }
+
+    /// <summary>A marker's range in the current text: its columns clamped, an empty one widened to the word there</summary>
+    private (CodePosition Start, CodePosition End) MarkerRange(CodeMarker mk)
+    {
+        var doc = State.Document;
+        var line = Math.Clamp(mk.Line, 0, doc.LineCount - 1);
+        var length = doc.GetLineLength(line);
+        var start = Math.Clamp(mk.StartColumn, 0, length);
+        var end = Math.Clamp(mk.EndColumn, 0, length);
+        if (end <= start && start < length)
+        {
+            var (ws, we) = State.WordRangeAt(new CodePosition(line, start));
+            end = we.Line == line && we.Column > start ? we.Column : Math.Min(length, start + 1);
+        }
+        return (new CodePosition(line, start), new CodePosition(line, Math.Max(start, end)));
+    }
+
+    private static uint MarkerColor(CodeMarkerKind kind, float alpha = 1f)
+    {
+        var ui = StudioCore.Application.UI.Current;
+        var c = kind == CodeMarkerKind.Error ? ui.ImGui_Invalid_Text_Color : ui.ImGui_Warning_Text_Color;
+        return ImGui.GetColorU32(new Vector4(c.X, c.Y, c.Z, c.W * alpha));
+    }
+
+    /// <summary>
+    /// Calls segment with the row and x range (from the text's left) of each piece of a marker's underline; past the
+    /// end of the text, one character's width there
+    /// </summary>
+    private void ForEachMarkerPiece(CodeMarker mk, int first, int last, float lineHeight, Action<int, int, float, float> segment)
+    {
+        var (s, e) = MarkerRange(mk);
+        if (s.Line < first || s.Line > last)
+            return;
+        if (e.Column > s.Column)
+        {
+            ForEachRowPiece(s, e, first, last, 0f, segment);
+            return;
+        }
+        var x = PointOf(s, lineHeight).X;
+        segment(s.Line, SubRowOf(s), x, x + CodepointWidth('0'));
+    }
+
+    /// <summary>A wavy line from x0 to x1 just under a row</summary>
+    private static void DrawSquiggle(ImDrawListPtr draw, float x0, float x1, float y, uint color)
+    {
+        var step = MathF.Max(2f, MathF.Round(ImGui.GetFontSize() / 6f));
+        var amp = step * 0.6f;
+        var x = x0;
+        var up = true;
+        while (x < x1)
+        {
+            var nx = MathF.Min(x1, x + step);
+            draw.AddLine(new Vector2(x, y + (up ? 0 : amp)), new Vector2(nx, y + (up ? amp : 0)), color, 1f);
+            x = nx;
+            up = !up;
+        }
+    }
+
+    /// <summary>The messages of the markers under the mouse: on their underline, or anywhere on their line in the gutter</summary>
+    private void MarkerTooltip(Metrics m, float gutterWidth)
+    {
+        if (MarkerList.Count == 0)
+            return;
+        var mouse = ImGui.GetMousePos();
+        var row = (int)MathF.Floor((mouse.Y - m.Origin.Y) / m.LineHeight);
+        if (row < 0 || row >= RowCount)
+            return;
+        var (line, sub) = LineOfRow(row);
+        var inGutter = mouse.X - (m.Origin.X + ImGui.GetScrollX()) < gutterWidth;
+        var x = mouse.X - (m.Origin.X + m.TextLeft);
+
+        List<string> messages = null;
+        foreach (var mk in MarkerList)
+        {
+            if (Math.Clamp(mk.Line, 0, State.Document.LineCount - 1) != line || string.IsNullOrEmpty(mk.Message))
+                continue;
+            var hit = inGutter;
+            if (!hit)
+            {
+                ForEachMarkerPiece(mk, line, line, m.LineHeight, (l, s, x0, x1) =>
+                {
+                    if (s == sub && x >= x0 - 2f && x <= x1 + 2f)
+                        hit = true;
+                });
+            }
+            if (hit)
+                (messages ??= new()).Add(mk.Message);
+        }
+        if (messages == null)
+            return;
+
+        // Not SetTooltip: that formats its text like printf, and the message may hold a %
+        ImGui.BeginTooltip();
+        ImGui.PushTextWrapPos(ImGui.GetFontSize() * 35f);
+        foreach (var msg in messages)
+            ImGui.TextUnformatted(msg);
+        ImGui.PopTextWrapPos();
+        ImGui.EndTooltip();
+    }
 
     /// <summary>
     /// The height that shows every row without a vertical scrollbar (as laid out last frame, so at the last width), the
@@ -432,7 +569,8 @@ public sealed partial class CodeEditorWidget
 
         // The word under a Ctrl+hover, when it is a link
         HoverLink = null;
-        if (ImGui.IsItemHovered())
+        var areaHovered = ImGui.IsItemHovered();
+        if (areaHovered)
         {
             var io = ImGui.GetIO();
             if (IsLink != null && io.KeyCtrl && !io.KeyAlt && WordAt(metrics, ImGui.GetMousePos()) is { } word && IsLink(word))
@@ -468,6 +606,10 @@ public sealed partial class CodeEditorWidget
 
         DrawText(metrics, gutterWidth, pad);
         DrawCompletion(metrics);
+
+        // A marker's message, over its underline or its line number
+        if (areaHovered && HoverLink == null && !contextOpen)
+            MarkerTooltip(metrics, gutterWidth);
 
         // A Ctrl+hovered link is underlined (on each row it covers)
         if (HoverLink is { } link)
@@ -574,6 +716,17 @@ public sealed partial class CodeEditorWidget
                 var y = RowTop(c.Caret.Line, SubRowOf(c.Caret));
                 draw.AddRectFilled(new Vector2(m.Origin.X + scrollX, y), new Vector2(rightEdge, y + m.LineHeight), currentLineColor);
             }
+        }
+
+        // Marked lines: a light wash of the marker's colour (errors over warnings)
+        foreach (var mk in MarkerList.OrderBy(k => k.Kind == CodeMarkerKind.Error))
+        {
+            var l = Math.Clamp(mk.Line, 0, doc.LineCount - 1);
+            if (l < first || l > last)
+                continue;
+            var y0 = RowTop(l, 0);
+            var y1 = RowTop(l, RowsIn(l));
+            draw.AddRectFilled(new Vector2(m.Origin.X + scrollX, y0), new Vector2(rightEdge, y1), MarkerColor(mk.Kind, 0.10f));
         }
 
         // Find matches: a wash with an outline, under the selections (the current match is the selection)
@@ -716,6 +869,15 @@ public sealed partial class CodeEditorWidget
             }
         }
 
+        // Markers' wavy underlines
+        foreach (var mk in MarkerList)
+        {
+            var color = MarkerColor(mk.Kind);
+            var drop = MathF.Max(2f, MathF.Round(ImGui.GetFontSize() / 6f)) * 0.6f + 1f;
+            ForEachMarkerPiece(mk, first, last, m.LineHeight, (l, sub, x0, x1) =>
+                DrawSquiggle(draw, textX + x0, textX + x1, RowTop(l, sub) + m.LineHeight - drop, color));
+        }
+
         // Carets
         if (Active && (ImGui.GetTime() - CaretTime) % 1.0 < 0.55)
         {
@@ -743,12 +905,25 @@ public sealed partial class CodeEditorWidget
 
             var numberColor = ImGui.GetColorU32(ImGuiCol.TextDisabled);
             var caretLines = Active ? State.Cursors.Select(c => c.Caret.Line).ToHashSet() : null;
+            var bar = MathF.Max(2f, MathF.Round(ImGui.GetFontSize() / 7f));
             for (var l = first; l <= last; l++)
             {
                 var label = (l + 1).ToString();
                 var w = ImGui.CalcTextSize(label).X;
                 var y = RowTop(l, 0) + textOffsetY;
                 var color = caretLines != null && caretLines.Contains(l) ? textColor : numberColor;
+
+                // A marked line: its number in the marker's colour, with a bar at the gutter's edge
+                CodeMarkerKind? marked = null;
+                foreach (var mk in MarkerList)
+                    if (Math.Clamp(mk.Line, 0, doc.LineCount - 1) == l && (marked == null || mk.Kind == CodeMarkerKind.Error))
+                        marked = mk.Kind;
+                if (marked is { } kind)
+                {
+                    color = MarkerColor(kind);
+                    draw.AddRectFilled(new Vector2(gx, RowTop(l, 0)), new Vector2(gx + bar, RowTop(l, RowsIn(l))), color);
+                }
+
                 draw.AddText(new Vector2(gx + gutterWidth - pad - w, y), color, label);
             }
         }
@@ -1888,6 +2063,7 @@ public sealed partial class CodeEditorWidget
 
     private void OnDocumentChanged(CodeChange change)
     {
+        ShiftMarkers(change);
         RowsDirty = true;
         if (change.FirstLine + change.RemovedLines <= RowBreaks.Count)
         {
