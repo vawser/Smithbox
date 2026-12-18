@@ -1,6 +1,7 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
 using StudioCore.Application;
+using StudioCore.Interface.CodeEditor;
 using StudioCore.Logger;
 using StudioCore.Renderer;
 using System;
@@ -46,6 +47,7 @@ public class FilePreview
         public PreviewKind Kind;
         public string Text = "";
         public TPF Tpf;
+        public CodeLanguage Language;
         public int TextureIndex = -1;
     }
 
@@ -53,6 +55,7 @@ public class FilePreview
     private int Request = 0;
 
     private PreviewKind Kind = PreviewKind.None;
+    private CodeLanguage TextLanguage;
     private string Text = "";
     private TextureResource Texture;
     private string TextureInfo = "";
@@ -103,9 +106,14 @@ public class FilePreview
 
             case PreviewKind.Text:
             case PreviewKind.Hex:
+                // The code editor, read-only: select, copy, Ctrl+F; Lua and XML coloured. A hex dump has its own offsets.
                 var size = new Vector2(-1, Math.Max(ImGui.GetContentRegionAvail().Y, 120 * DPI.UIScale()));
-                ImGui.InputTextMultiline("##filePreviewText", ref Text, GUI.GetTextInputBuffer(Text), size,
-                    ImGuiInputTextFlags.ReadOnly);
+                CodeTextInput.Draw("filePreviewText", ref Text, size, new CodeTextOptions
+                {
+                    ReadOnly = true,
+                    Language = Kind == PreviewKind.Text ? TextLanguage : null,
+                    LineNumbers = Kind == PreviewKind.Text,
+                });
                 break;
         }
     }
@@ -145,6 +153,7 @@ public class FilePreview
 
             Kind = result.Kind;
             Text = result.Text;
+            TextLanguage = result.Language;
 
             if (result.Kind != PreviewKind.Texture)
                 continue;
@@ -289,6 +298,9 @@ public class FilePreview
             var length = Math.Min(span.Length, MaxTextBytes);
             result.Kind = PreviewKind.Text;
             result.Text = Encoding.UTF8.GetString(span[..length]);
+            result.Language = lower.EndsWith(".lua") || lower.EndsWith(".hks") ? LuaLanguage.Instance
+                : lower.EndsWith(".xml") || lower.EndsWith(".htm") || lower.EndsWith(".html") ? HtmlLanguage.Instance
+                : null;
 
             if (span.Length > MaxTextBytes)
                 result.Text += $"\n\n{LOC.Get("FILE_ItemViewer_Preview_Truncated", MaxTextBytes / 1024)}";

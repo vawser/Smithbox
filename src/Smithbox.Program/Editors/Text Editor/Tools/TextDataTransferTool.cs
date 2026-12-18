@@ -1,6 +1,7 @@
 ﻿using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Utilities;
+using StudioCore.Interface.CodeEditor;
 using System.Diagnostics;
 using System.Numerics;
 
@@ -27,43 +28,13 @@ public class TextDataTransferTool
     public string ExportFilename = "";
 
     // Lines of the last export shown in Export Output; Copy to Clipboard copies all of it
-    private const int PreviewLineLimit = 200;
-
     private string _exportString = "";
-    private string _exportPreview = "";
 
-    /// <summary>The JSON of the last export. Setting it also builds the shortened preview, once.</summary>
+    /// <summary>The JSON of the last export</summary>
     public string ExportString
     {
         get => _exportString;
-        set
-        {
-            _exportString = value ?? "";
-            _exportPreview = BuildPreview(_exportString);
-        }
-    }
-
-    private static string BuildPreview(string text)
-    {
-        // Count lines without splitting the whole (possibly huge) string
-        var index = 0;
-        for (var line = 0; line < PreviewLineLimit; line++)
-        {
-            index = text.IndexOf('\n', index);
-            if (index < 0)
-                return text; // Short enough to show whole
-
-            index++;
-        }
-
-        var remaining = 1;
-        for (var i = index; i < text.Length; i++)
-        {
-            if (text[i] == '\n')
-                remaining++;
-        }
-
-        return text[..index] + LOC.Get("TEXT_DataTransfer_Output_Truncated", remaining);
+        set => _exportString = value ?? "";
     }
 
     // The Import tab's table of stored exports (selection, rename, archive)
@@ -381,11 +352,10 @@ public class TextDataTransferTool
                 LOC.Get("TEXT_DataTransfer_Header_Output"),
                 LOC.Get("TEXT_DataTransfer_Header_Output_TT"));
 
-            // TextUnformatted, as the output can exceed InputTextMultiline's buffers; and only the first
-            // lines, as drawing a whole-container export every frame is slow
-            ImGui.BeginChild("OutputTextSection", new Vector2(0, 250), ImGuiChildFlags.Borders);
-            ImGui.TextUnformatted(_exportPreview);
-            ImGui.EndChild();
+            // The whole export in the code editor, read-only (select, copy, Ctrl+F): it draws only the visible lines,
+            // so a whole-container export stays fast
+            var output = _exportString;
+            CodeTextInput.Draw("textExportOutput", ref output, new Vector2(0, 250), new CodeTextOptions { ReadOnly = true });
 
             GUI.MultiButtonInput("csvOutputActions",
                 "copyToClipboard",

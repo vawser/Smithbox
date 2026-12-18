@@ -2,6 +2,7 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
 using StudioCore.Utilities;
+using StudioCore.Interface.CodeEditor;
 using System.Numerics;
 using System.Text;
 
@@ -802,7 +803,8 @@ public class ParamComparisonTool
             if (size.Y < 0)
                 size.Y = 250f;
 
-            ImGui.InputTextMultiline("##reportText", ref ReportText, GUI.GetTextInputBuffer(ReportText), size, ImGuiInputTextFlags.ReadOnly);
+            // The code editor, read-only (select, copy, Ctrl+F); it has no size limit and draws only the visible lines
+            CodeTextInput.Draw("reportText", ref ReportText, size, new CodeTextOptions { ReadOnly = true });
         }
         else if (IsGeneratingReport)
         {

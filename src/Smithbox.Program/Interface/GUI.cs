@@ -1,5 +1,6 @@
 ﻿using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
+using StudioCore.Interface.CodeEditor;
 using StudioCore.Utilities;
 using System.Numerics;
 using System.Text;
@@ -1100,6 +1101,10 @@ public static class GUI
         }
     }
 
+    /// <summary>
+    /// A multi-line text box (the code editor: undo, find and replace, line numbers, no size limit) bound to a string,
+    /// which is updated as it is typed.
+    /// </summary>
     public static void MultilineTextInput(string id, ref string input, bool readOnly = false)
     {
         var tblFlags = ImGuiTableFlags.SizingFixedFit;
@@ -1113,13 +1118,7 @@ public static class GUI
 
             var inputSize = GetMultilineTextSize();
 
-            var contentBytes = input != null ? Encoding.UTF8.GetByteCount(input) : 0;
-            uint bufferSize = readOnly ? (uint)(contentBytes + 1) : (uint)Math.Max(contentBytes * 2 + 4096, 65536);
-            var flags = ImGuiInputTextFlags.NoUndoRedo;
-            if (readOnly)
-                flags = flags | ImGuiInputTextFlags.ReadOnly;
-
-            ImGui.InputTextMultiline($"##{id}_input", ref input, bufferSize, inputSize, flags);
+            CodeTextInput.Draw($"{id}_input", ref input, inputSize, new CodeTextOptions { ReadOnly = readOnly });
 
             ImGui.EndTable();
         }

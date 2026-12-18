@@ -1,6 +1,7 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
 using StudioCore.Application;
+using StudioCore.Interface.CodeEditor;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -358,9 +359,8 @@ public class LoadListTool
 
         GUI.WrappedText("Edit the file as text. Changes apply to the Entries tab as they are typed.");
 
-        var maxLength = (uint)(Encoding.UTF8.GetByteCount(RawText) + 65536);
-
-        if (ImGui.InputTextMultiline("##loadListRawText", ref RawText, maxLength, new Vector2(-1, ImGui.GetTextLineHeightWithSpacing() * 24)))
+        // The code editor (undo, Ctrl+F find and replace, line numbers); each edit is handed back as it is typed
+        if (CodeTextInput.Draw("loadListRawText", ref RawText, new Vector2(-1, ImGui.GetTextLineHeightWithSpacing() * 24)))
         {
             var list = LoadList.Parse(RawText);
             list.CopyFormat(file.List);

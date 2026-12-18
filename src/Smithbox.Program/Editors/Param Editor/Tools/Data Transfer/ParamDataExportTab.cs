@@ -1,5 +1,6 @@
 ﻿using Hexa.NET.ImGui;
 using StudioCore.Utilities;
+using StudioCore.Interface.CodeEditor;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -146,11 +147,10 @@ public class ParamDataExportTab
             LOC.Get("PARAM_DataTransfer_Header_Export_Window"),
             LOC.Get("PARAM_DataTransfer_Header_Export_Window_TT"));
 
-        // Has to use TextUnformatted as the CSV output string can be massive,
-        // and it exceeds the internal buffers used by InputTextMultiline
-        ImGui.BeginChild("OutputTextSection", new Vector2(0, 250), ImGuiChildFlags.Borders);
-        ImGui.TextUnformatted(Parent.ExportString);
-        ImGui.EndChild();
+        // The code editor, read-only (select, copy, Ctrl+F): the CSV can be massive, and it has no size limit and
+        // draws only the visible lines
+        var output = Parent.ExportString;
+        CodeTextInput.Draw("csvExportOutput", ref output, new Vector2(0, 250), new CodeTextOptions { ReadOnly = true });
 
         GUI.MultiButtonInput("csvOutputActions",
             "copyToClipboard",
@@ -262,11 +262,10 @@ public class ParamDataExportTab
                 LOC.Get("PARAM_DataTransfer_Header_Export_Output"),
                 LOC.Get("PARAM_DataTransfer_Header_Export_Output_TT"));
 
-            // Has to use TextUnformatted as the CSV output string can be massive,
-            // and it exceeds the internal buffers used by InputTextMultiline
-            ImGui.BeginChild("OutputTextSection", new Vector2(0, 250), ImGuiChildFlags.Borders);
-            ImGui.TextUnformatted(Parent.ExportString);
-            ImGui.EndChild();
+            // The code editor, read-only (select, copy, Ctrl+F): the CSV can be massive, and it has no size limit and
+            // draws only the visible lines
+            var output = Parent.ExportString;
+            CodeTextInput.Draw("csvExportOutput", ref output, new Vector2(0, 250), new CodeTextOptions { ReadOnly = true });
 
             GUI.MultiButtonInput("csvOutputActions",
                 "copyToClipboard",
