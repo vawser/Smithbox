@@ -130,7 +130,7 @@ public class EsdPaletteTool
         // Operators
         if (Group("ESD_PaletteTool_Operators"))
         {
-            foreach (byte op in new byte[] { 0x94, 0x95, 0x92, 0x90, 0x93, 0x91, 0x98, 0x99, 0x8C, 0x8D, 0x8E, 0x8F })
+            foreach (byte op in new byte[] { 0x95, 0x96, 0x93, 0x91, 0x94, 0x92, 0x98, 0x99, 0x8C, 0x8E, 0x8F, 0x90 })
                 ExprItem($"x {EsdExpr.BinaryName(op)} {EsdExprText.WrapDefault(op)}", "", null, op, LOC.Get("ESD_PaletteTool_Operator_TT"));
             ImGui.TreePop();
         }

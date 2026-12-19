@@ -25,7 +25,7 @@
       "Bank": 1,
       "Id": 1,
       "Name": "TalkToPlayer",
-      "Description": "Makes this character speak a line of dialogue (voice and subtitle) to the player.\n\nVanilla scripts wait for the line to finish with CheckSpecificPersonTalkHasEnded(0) before moving on, and call ReportConversationEndToHavokBehavior afterwards so the character's talk animation stops.",
+      "Description": "Makes this character speak a line of dialogue (voice and subtitle) to the player.\n\nIt does nothing while any talk script already has a line playing (see IsTalkingToSomeoneElse), whatever the last argument is.\n\nVanilla scripts wait for the line to finish with CheckSpecificPersonTalkHasEnded(0) before moving on, and call ReportConversationEndToHavokBehavior afterwards so the character's talk animation stops.",
       "Params": [
         {
           "Name": "talkParamRow",
@@ -48,7 +48,7 @@
         {
           "Name": "unknown3",
           "Format": "0 or 1",
-          "Description": "Not an event flag despite the old name. Vanilla almost always passes 0 (rarely 1), and older-style scripts leave it out. Its meaning is not known.",
+          "Description": "Not an event flag despite the old name. The game reads it as true or false (any value other than 0 is true) and passes it on with the line. Its meaning is not known.\n\nLeft out, it counts as 0. Vanilla almost always passes 0 (rarely 1), and older-style scripts leave it out.",
           "Optional": true
         }
       ],
@@ -86,16 +86,15 @@
       "Bank": 1,
       "Id": 8,
       "Name": "ForceEndTalk",
-      "Description": "Ends the current conversation at once.\n\nVanilla calls it when a conversation is cut short, for example when the character is attacked or dies.",
+      "Description": "Interrupts this character's conversation and forces it to end.\n\nIt does nothing when no conversation is running. StopEventAnimWithoutForcingConversationEnd is the same without the forced end.",
       "Params": [
         {
           "Name": "unknown",
           "Format": "0",
-          "Description": "0 in vanilla scripts.",
-          "Optional": false
+          "Description": "The interrupt reason to record. GetTalkInterruptReason returns it afterwards. Always 0 in vanilla scripts."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -150,8 +149,8 @@
       "Bank": 1,
       "Id": 12,
       "Name": "CloseShopMessage",
-      "Description": "Closes the talk menu opened with ShowShopMessage.",
-      "Verified": false
+      "Description": "Clears this character's talk menu state: it releases the menu and sets the stored number of the open menu back to 0.",
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -280,11 +279,10 @@
         {
           "Name": "type",
           "Format": "",
-          "Description": "Normal opens weapon reinforcement. The other value (Unk) is labelled armor reinforcement in vanilla scripts, left over from earlier games.",
-          "Optional": false
+          "Description": "Normal opens weapon reinforcement. The other value (Unk, 10) is labelled armor reinforcement in vanilla scripts, left over from earlier games.\n\nBoth values open the same menu (number 9); the value is passed to it."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -297,17 +295,15 @@
         {
           "Name": "startId",
           "Format": "",
-          "Description": "The start of a range. Bonfires pass 1000 and 1000; a few older-style scripts pass 10000 and 10099. Its exact meaning is not known.",
-          "Optional": false
+          "Description": "The start of a range, stored for the menu. Bonfires pass 1000 and 1000; a few older-style scripts pass 10000 and 10099. Its exact meaning is not known."
         },
         {
           "Name": "endId",
           "Format": "",
-          "Description": "The end of the range.",
-          "Optional": false
+          "Description": "The end of the range, stored for the menu."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -344,18 +340,18 @@
       "Bank": 1,
       "Id": 35,
       "Name": "ClearTalkActionState",
-      "Description": "Clears the talk interaction state. Vanilla scripts call it just before opening a menu from a conversation.",
-      "Verified": false
+      "Description": "Resets every result DidYouDoSomethingInTheMenu can read, so a later check only sees what happens after this call.",
+      "Verified": true
     },
     {
       "Type": "Command",
       "Kind": "Talk",
       "Bank": 1,
       "Id": 36,
-      "Name": "ClearTalkDisabledState",
-      "Description": "Ends the short pause after a conversation during which the character can't be talked to again (see HasDisableTalkPeriodElapsed).\n\nVanilla bonfire scripts call it after the player makes a choice, so the prompt comes back at once.",
+      "Name": "RestartTalkDisabledTimer",
+      "Description": "Restarts this character's talk timer from 0. HasDisableTalkPeriodElapsed stays false until the timer has run long enough again, so this starts the short pause during which the character can't be talked to.\n\nIn vanilla bonfire scripts the debug text next to it reads \"conversation timer clear\".",
       "Params": [],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -363,13 +359,12 @@
       "Bank": 1,
       "Id": 38,
       "Name": "SetUpdateDistance",
-      "Description": "Sets how far away the player can be for this talk script to keep running.",
+      "Description": "Sets how far away the player can be for this talk script to keep running.\n\nThe game stores the value on this character's talk data; where it is read was not traced.",
       "Params": [
         {
           "Name": "distance",
           "Format": "metres",
-          "Description": "The distance from this character. Vanilla uses 10, 50 and 100.",
-          "Optional": false
+          "Description": "The distance from this character, read as a decimal number. Vanilla uses 10, 50 and 100."
         }
       ],
       "Verified": false
@@ -380,7 +375,7 @@
       "Bank": 1,
       "Id": 39,
       "Name": "ClearPlayerDamageInfo",
-      "Description": "Clears the record of damage the player took. Vanilla calls it when the player sits at a bonfire, so HasPlayerBeenAttacked can stand them up if they are hit while resting.",
+      "Description": "Clears the flag HasPlayerBeenAttacked returns. What sets the flag was not traced.\n\nVanilla calls it as the player sits down at a bonfire, together with SetTalkTime(1).",
       "Verified": false,
       "Params": []
     },
@@ -390,8 +385,8 @@
       "Bank": 1,
       "Id": 40,
       "Name": "OfferHumanity",
-      "Description": "Lights (activates) the bonfire this script belongs to.\n\nVanilla calls it at a bonfire that is not yet lit (CompareBonfireLevel(LessOrEqual, 0)), followed by RequestUnlockTrophy(Enkindle) and UpdatePlayerRespawnPoint.",
-      "Verified": false,
+      "Description": "Lights the bonfire this script belongs to: it runs the game's first-lighting bonfire event (Lua_BonfireFirstInjectAnim) for it.\n\nThe bonfire is found from this character's entity ID (the bonfire's ID is this character's plus 1000).\n\nVanilla calls it at a bonfire that is not yet lit, followed by RequestUnlockTrophy(Enkindle) and UpdatePlayerRespawnPoint.",
+      "Verified": true,
       "Params": []
     },
     {
@@ -417,9 +412,9 @@
       "Bank": 1,
       "Id": 42,
       "Name": "StartBonfireAnimLoop",
-      "Description": "Sits the player down at the bonfire and starts the resting loop.",
+      "Description": "Starts the player's rest at the bonfire this script belongs to: it runs the game's bonfire rest event (Lua_BonfireLoopAnimBegin) and marks the rest as active.\n\nEndBonfireKindleAnimLoop ends it.",
       "Params": [],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -427,9 +422,9 @@
       "Bank": 1,
       "Id": 43,
       "Name": "EndBonfireKindleAnimLoop",
-      "Description": "Ends the player's rest loop at a bonfire (stands the player up).",
+      "Description": "Ends the player's rest at a bonfire (stands the player up): it runs the game's end-of-rest event (Lua_BonfireLoopAnimEnd) and clears the rest marker set by StartBonfireAnimLoop.",
       "Params": [],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -487,8 +482,8 @@
       "Bank": 1,
       "Id": 48,
       "Name": "OpenEquipmentChangeOfPurposeShop",
-      "Description": "Opens the weapon infusion menu, for infusing a weapon with a gem.\n\nVanilla runs CombineMenuFlagAndEventFlag first to unlock the infusions the player has, then waits with CheckSpecificPersonMenuIsOpen(7, 0) until the menu closes.",
-      "Verified": false,
+      "Description": "Opens the weapon infusion menu, for infusing a weapon with a gem.\n\nVanilla runs CopyEventFlagToMenuFlag first to unlock the infusions the player has, then waits with CheckSpecificPersonMenuIsOpen(7, 0) until the menu closes.",
+      "Verified": true,
       "Params": []
     },
     {
@@ -496,23 +491,21 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 49,
-      "Name": "CombineMenuFlagAndEventFlag",
-      "Description": "Links a menu flag to an event flag, so a menu feature is available while the event flag is on.\n\nVanilla runs a list of these just before opening the upgrade or infusion menu, one per unlocked option (for example an infusion given by a coal).",
+      "Name": "CopyEventFlagToMenuFlag",
+      "Description": "Copies an event flag's current state into a menu flag, which a menu reads to decide whether an option is available.\n\nIt is a one-time copy: later changes to the event flag are not followed. Vanilla runs a list of these just before opening the upgrade or infusion menu, one per option that can be unlocked (for example an infusion given by a coal).",
       "Params": [
-        {
-          "Name": "menuFlagId",
-          "Format": "",
-          "Description": "The menu flag. Vanilla uses 253, 303, 6000 and 6001.",
-          "Optional": false
-        },
         {
           "Name": "eventFlagId",
           "Format": "",
-          "Description": "The event flag to link.",
-          "Optional": false
+          "Description": "The event flag to read. Vanilla uses 303, 6000 and 6001, among others."
+        },
+        {
+          "Name": "menuFlagId",
+          "Format": "0-499",
+          "Description": "The menu flag to set: 1 when the event flag is on, 0 when it is off. Values above 499 are ignored."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -525,7 +518,7 @@
         {
           "Name": "unknown",
           "Format": "0",
-          "Description": "0 in vanilla scripts."
+          "Description": "0 in vanilla scripts. The game treats 1 differently from every other value; what 1 changes is not known."
         }
       ],
       "Verified": false
@@ -579,22 +572,20 @@
       "Bank": 1,
       "Id": 55,
       "Name": "SetAquittalCostMessageTag",
-      "Description": "Puts the soul cost of absolution (pardoning the player's sins) into the text of the next message, so the message can show the price.",
+      "Description": "Puts the soul cost of absolution (pardoning the player's sins) into the text of the next message, so the message can show the price.\n\nThe cost is the base cost times the player's soul level times the multiplier, rounded down. It fills message tag 0, the same tag as SetMessageTagValue(0, ...).",
       "Params": [
         {
           "Name": "baseAcquittalCost",
           "Format": "Souls",
-          "Description": "The base cost. The game scales it to the player (see ComparePlayerAcquittalPrice). Vanilla uses 500.",
-          "Optional": false
+          "Description": "The base cost per soul level. Vanilla uses 500."
         },
         {
           "Name": "unk",
-          "Format": "1",
-          "Description": "Unknown. Use 1.",
-          "Optional": false
+          "Format": "decimal",
+          "Description": "A multiplier for the cost. Vanilla uses 1."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -602,48 +593,45 @@
       "Bank": 1,
       "Id": 56,
       "Name": "SubtractAcquittalCostFromPlayerSouls",
-      "Description": "Takes the soul cost of absolution from the player. Use the same arguments as SetAquittalCostMessageTag and ComparePlayerAcquittalPrice.",
+      "Description": "Takes the soul cost of absolution from the player's souls. The cost is worked out as in SetAquittalCostMessageTag, so use the same arguments as there and in ComparePlayerAcquittalPrice.",
       "Params": [
         {
           "Name": "baseAcquittalCost",
           "Format": "Souls",
-          "Description": "The base cost, scaled by the game in the same way.",
-          "Optional": false
+          "Description": "The base cost per soul level."
         },
         {
           "Name": "unk",
-          "Format": "1",
-          "Description": "Unknown. Use 1.",
-          "Optional": false
+          "Format": "decimal",
+          "Description": "A multiplier for the cost. Vanilla uses 1."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
       "Kind": "Talk",
       "Bank": 1,
       "Id": 57,
-      "Name": "ShuffleRNGSeed",
-      "Description": "Rolls a new random number for CompareRNGValue to test.\n\nVanilla calls SetRNGSeed and then ShuffleRNGSeed before testing with CompareRNGValue.",
+      "Name": "ShuffleRandomList",
+      "Description": "Makes a shuffled list of the numbers 0 to the maximum minus 1, for CompareRandomListValue to test, and starts at its first number.\n\nNextRandomListValue moves to the next number and reshuffles when the list is used up.",
       "Params": [
         {
           "Name": "maxValue",
           "Format": "0-100",
-          "Description": "The number of possible values. Vanilla uses 2 and 3.",
-          "Optional": false
+          "Description": "How many numbers the list holds. Above 100 the call does nothing. Vanilla uses 2 and 3."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
       "Kind": "Talk",
       "Bank": 1,
       "Id": 58,
-      "Name": "SetRNGSeed",
-      "Description": "Seeds the random number used by ShuffleRNGSeed and CompareRNGValue.",
-      "Verified": false
+      "Name": "NextRandomListValue",
+      "Description": "Moves to the next number in the list made by ShuffleRandomList. When the list is used up, it is shuffled again.\n\nVanilla calls it just before testing the number with CompareRandomListValue.",
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -651,25 +639,22 @@
       "Bank": 1,
       "Id": 59,
       "Name": "ReplaceTool",
-      "Description": "Replaces a goods item in the player's inventory with another.\n\nVanilla uses it at the Firekeeper to swap the Estus Flasks for the stronger versions after an Undead Bone Shard raises the bonfire level.",
+      "Description": "Replaces a goods item in the player's inventory with another.\n\nVanilla uses it to swap the Estus Flasks for the versions that match GetTotalBonfireLevel.",
       "Params": [
         {
           "Name": "itemIdToReplace",
           "Format": "",
-          "Description": "The EquipParamGoods row to remove.",
-          "Optional": false
+          "Description": "The EquipParamGoods row to remove."
         },
         {
           "Name": "newItemId",
           "Format": "",
-          "Description": "The EquipParamGoods row to give instead.",
-          "Optional": false
+          "Description": "The EquipParamGoods row to give instead."
         },
         {
           "Name": "newItemQuantity",
-          "Format": "",
-          "Description": "How many of the new item to give. Vanilla uses 1.",
-          "Optional": false
+          "Format": "1",
+          "Description": "The game only checks whether this is 1; what that changes was not traced. Vanilla uses 1."
         }
       ],
       "Verified": false
@@ -680,7 +665,7 @@
       "Bank": 1,
       "Id": 61,
       "Name": "PlayerRespawn",
-      "Description": "Restores the player from hollow to human form.\n\nIn DS3 it appears only in bonfire scripts carried over from Dark Souls, where offering humanity runs it together with ShowTextEffect(3), GiveSpEffectToPlayer(25) and ChangePlayerStat(Humanity, Subtract, 1).",
+      "Description": "Restores the player character: HP and FP are refilled to their maximums, after a wider reset of the player's state that was not traced in full.\n\nIn DS3 it appears only in bonfire scripts carried over from Dark Souls, where offering humanity runs it together with ShowTextEffect(3), GiveSpEffectToPlayer(25) and ChangePlayerStat(Humanity, Subtract, 1).",
       "Params": [],
       "Verified": false
     },
@@ -723,9 +708,9 @@
       "Bank": 1,
       "Id": 64,
       "Name": "AddIzalithRankingPoints",
-      "Description": "Its effect is not known. Vanilla DS3 scripts do not use it; in Dark Souls it added online ranking points for a covenant.",
+      "Description": "Adds 1 to a counter kept for the player, capped at 99,999. It is the same counter AddRankingPoints adds to with ranking type 5.\n\nVanilla DS3 scripts do not use it.",
       "Params": [],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -787,13 +772,12 @@
       "Bank": 1,
       "Id": 68,
       "Name": "SetTalkTime",
-      "Description": "Sets a talk timer. Vanilla calls it with 1 when the player sits at a bonfire and with 0.1 in a few other places. Its exact effect is not known.",
+      "Description": "Sets a talk timer value kept by the game for all talk scripts. Where it is read was not traced, so its effect is not known.\n\nVanilla calls it with 1 when the player sits at a bonfire and with 0.1 in a few other places.",
       "Params": [
         {
           "Name": "time",
           "Format": "seconds",
-          "Description": "The time to set.",
-          "Optional": false
+          "Description": "The time to set, read as a decimal number."
         }
       ],
       "Verified": false
@@ -813,9 +797,9 @@
       "Bank": 1,
       "Id": 72,
       "Name": "SetDungeonIndexNumber",
-      "Description": "Its effect is not known. Vanilla DS3 scripts do not use it.",
+      "Description": "Does nothing: the game has no handler for this command. Vanilla DS3 scripts do not use it.",
       "Params": [],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -839,15 +823,15 @@
       "Bank": 1,
       "Id": 80,
       "Name": "StopEventAnimWithoutForcingConversationEnd",
-      "Description": "Stops the character's event animation without ending the conversation.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Description": "Interrupts this character's conversation without forcing it to end. It is ForceEndTalk without the forced end.\n\nIt does nothing when no conversation is running. Part of the standard clean-up block run when a conversation is interrupted or ends.",
       "Params": [
         {
           "Name": "unknown",
           "Format": "0",
-          "Description": "Always 0 in vanilla scripts."
+          "Description": "The interrupt reason to record. GetTalkInterruptReason returns it afterwards. Always 0 in vanilla scripts."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -857,7 +841,7 @@
       "Name": "OpenCharaMakeMenu",
       "Description": "Opens the character appearance menu (Rosaria's change of appearance).\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(16, 0) until it closes, and DidYouDoSomethingInTheMenu(CharacterEdit) tells whether the appearance was changed.",
       "Params": [],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -886,8 +870,8 @@
       "Bank": 1,
       "Id": 83,
       "Name": "ClearQuantityValueOfChooseQuantityDialog",
-      "Description": "Resets the number chosen in the quantity dialog. Call it before OpenChooseQuantityDialog.",
-      "Verified": false
+      "Description": "Resets the number chosen in the quantity dialog to -1, so GetValueFromNumberSelectDialog returns -1 until the player picks a number. Call it before OpenChooseQuantityDialog.",
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -916,8 +900,8 @@
       "Bank": 1,
       "Id": 101,
       "Name": "UpdatePlayerRespawnPoint",
-      "Description": "Makes the current bonfire the player's respawn point.",
-      "Verified": false,
+      "Description": "Makes the bonfire this script belongs to the player's respawn point.\n\nThe bonfire is found from this character's entity ID (the bonfire's ID is this character's plus 1000). For a character that is not a bonfire it does nothing.",
+      "Verified": true,
       "Params": []
     },
     {
@@ -926,12 +910,12 @@
       "Bank": 1,
       "Id": 102,
       "Name": "SetMessageTagValue",
-      "Description": "Sets a number to fill into a tag in the next message text, such as a price shown in a talk option.",
+      "Description": "Sets a number to fill into a tag in message text, such as a price shown in a talk option.",
       "Params": [
         {
           "Name": "tagIndex",
           "Format": "0",
-          "Description": "Which tag to fill. 0 in vanilla scripts."
+          "Description": "Which tag to fill. The game looks the index up in a fixed table without checking it, so use only 0, the value vanilla uses."
         },
         {
           "Name": "value",
@@ -939,7 +923,7 @@
           "Description": "The number to show."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -947,25 +931,22 @@
       "Bank": 1,
       "Id": 103,
       "Name": "TurnCharacterToFaceEntity",
-      "Description": "Plays an event animation on a character and turns it to face a target.\n\nVanilla bonfires run TurnCharacterToFaceEntity(-1, 10000, -1) to turn the player towards the bonfire before lighting it or sitting down, and wait for GetWhetherChrEventAnimHasEnded(10000).",
+      "Description": "Turns a character to face a target, with an event animation.\n\nVanilla bonfires run TurnCharacterToFaceEntity(-1, 10000, -1) to turn the player towards the bonfire before lighting it or sitting down, and wait for GetWhetherChrEventAnimHasEnded(10000).",
       "Params": [
         {
           "Name": "animationId",
           "Format": "-1 for none",
-          "Description": "The animation to play.",
-          "Optional": false
+          "Description": "Probably the animation to play: vanilla passes -1 or numbers such as 69002 and 69010. The game passes it on untouched; how it is used was not traced."
         },
         {
           "Name": "CharacterEntityId",
           "Format": "Entity ID",
-          "Description": "The character to animate. 10000 is the player.",
-          "Optional": false
+          "Description": "The character to turn. 10000 is the player. A negative value means this talk script's own character."
         },
         {
           "Name": "targetEntityId",
           "Format": "Entity ID",
-          "Description": "The entity to face. -1 is this talk script's own character or bonfire. Vanilla once passes 10000 (the player) when turning an NPC.",
-          "Optional": false
+          "Description": "The character or object to face. A negative value means this talk script's own character or bonfire. Vanilla once passes 10000 (the player) when turning an NPC."
         }
       ],
       "Verified": false
@@ -994,7 +975,7 @@
       "Id": 105,
       "Name": "OpenEstusAllotMenu",
       "Description": "Opens the menu for sharing flask charges between the Estus Flask (HP) and the Ashen Estus Flask (FP).\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(14, 0) until it closes.",
-      "Verified": false,
+      "Verified": true,
       "Params": []
     },
     {
@@ -1003,22 +984,20 @@
       "Bank": 1,
       "Id": 106,
       "Name": "AddRankingPoints",
-      "Description": "Adds points to an online covenant ranking.\n\nVanilla calls it once, after the player offers covenant items, with the number of items offered.",
+      "Description": "Adds points to a counter kept for the player (capped at 99,999), then runs a follow-up step that was not traced.\n\nOnly ranking type 5 does anything; AddIzalithRankingPoints adds 1 to the same counter. Vanilla calls it twice, with the number chosen in the quantity dialog or with a stored work value.",
       "Params": [
         {
           "Name": "rankingType",
-          "Format": "",
-          "Description": "Which ranking. Vanilla passes 5.",
-          "Optional": false
+          "Format": "5",
+          "Description": "Which ranking. Every value other than 5 is ignored. Vanilla passes 5."
         },
         {
           "Name": "points",
           "Format": "",
-          "Description": "The points to add.",
-          "Optional": false
+          "Description": "The points to add."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1028,7 +1007,7 @@
       "Name": "OpenHollowLevelUpMenu",
       "Description": "Opens Yoel's free level up menu (drawing out true strength).\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(17, 0) and then checks the RemainingYoelLevels stat.",
       "Params": [],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1036,22 +1015,20 @@
       "Bank": 1,
       "Id": 108,
       "Name": "EstusAllocationUpdate",
-      "Description": "Sets how many flask charges go to the Estus Flask (HP). Vanilla adds one charge when the player hands over an Estus Shard.",
+      "Description": "Sets how many flask charges go to one flask, keeping the other flask's count.\n\nVanilla calls it once, to add one charge to the Estus Flask (HP). GetEstusAllocation reads the counts back.",
       "Params": [
         {
           "Name": "newFlaskCount",
           "Format": "",
-          "Description": "The new number of Estus Flask charges.",
-          "Optional": false
+          "Description": "The new number of charges for the chosen flask."
         },
         {
           "Name": "unknown",
-          "Format": "0",
-          "Description": "0 in vanilla scripts.",
-          "Optional": false
+          "Format": "0 or 1",
+          "Description": "Which flask: 0 for the Estus Flask (HP), 1 for the Ashen Estus Flask (FP). Other values do nothing. Vanilla passes 0."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1059,16 +1036,15 @@
       "Bank": 1,
       "Id": 109,
       "Name": "BonfireActivation",
-      "Description": "Sets the bonfire level (the value GetTotalBonfireLevel returns), which sets how much the Estus Flasks heal.\n\nVanilla adds one when the player gives the Firekeeper an Undead Bone Shard, then swaps the flasks with ReplaceTool.",
+      "Description": "Sets the value GetTotalBonfireLevel returns, then runs the game's bonfire feeding event (Lua_BonfireInjectAnim) for the bonfire this script belongs to.\n\nVanilla raises it by one when the player hands over an item, and another script sets it directly from event flags. ReplaceTool calls use it to pick the matching Estus Flasks.",
       "Params": [
         {
           "Name": "newBonfireLevelTotal",
-          "Format": "",
-          "Description": "The new level.",
-          "Optional": false
+          "Format": "1-99",
+          "Description": "The new level. Values outside 1 to 99 are clamped."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1076,9 +1052,9 @@
       "Bank": 1,
       "Id": 110,
       "Name": "MainBonfireMenuFlag",
-      "Description": "Its exact effect is not known. Every vanilla bonfire calls it just before building the bonfire menu, so it probably marks the menu that follows as the bonfire menu.",
+      "Description": "Sets menu flag 230 to -1. Every vanilla bonfire calls it just before building the bonfire menu; which menu reads the flag was not traced.",
       "Params": [],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1091,17 +1067,15 @@
         {
           "Name": "StartShopLineupParamRow",
           "Format": "",
-          "Description": "The first ShopLineupParam row to list.",
-          "Optional": false
+          "Description": "The first ShopLineupParam row to list. Vanilla passes 30000."
         },
         {
           "Name": "EndShopLineupParamRow",
           "Format": "",
-          "Description": "The last ShopLineupParam row to list (inclusive).",
-          "Optional": false
+          "Description": "The last ShopLineupParam row to list (inclusive). Vanilla passes 31000."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1109,19 +1083,17 @@
       "Bank": 1,
       "Id": 112,
       "Name": "SetBonfireMenuData",
-      "Description": "Its effect is not known. Vanilla calls it once, in a bonfire-related script, with a text ID and -1.",
+      "Description": "Makes this character speak a line, like TalkToPlayer. The game uses the same internal call, with TalkToPlayer's third argument fixed at -1 and one setting that differs from TalkToPlayer's (what it changes was not traced).\n\nIt does nothing while any talk script already has a line playing. Vanilla calls it once, in a bonfire-related script, and waits for the line with CheckSpecificPersonTalkHasEnded(0).",
       "Params": [
         {
           "Name": "textId",
           "Format": "",
-          "Description": "Probably a text ID. Vanilla passes 10003120.",
-          "Optional": false
+          "Description": "The TalkParam row of the line, in the same place as TalkToPlayer's first argument. Vanilla passes 10003120."
         },
         {
           "Name": "unknown",
           "Format": "-1",
-          "Description": "-1 in vanilla scripts.",
-          "Optional": false
+          "Description": "Passed where TalkToPlayer's second argument goes. -1 in vanilla scripts."
         }
       ],
       "Verified": false
@@ -1133,7 +1105,7 @@
       "Id": 113,
       "Name": "ReallocateAttributes",
       "Description": "Opens the rebirth menu, where the player reassigns attribute points.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(19, 0) until it closes.",
-      "Verified": false,
+      "Verified": true,
       "Params": []
     },
     {
@@ -1142,16 +1114,16 @@
       "Bank": 1,
       "Id": 114,
       "Name": "UndeadMatch",
-      "Description": "Opens the Undead Match (arena) menu.\n\nVanilla runs it from the Firelink Shrine bonfire and waits until the menu closes.",
+      "Description": "Opens the Undead Match (arena) menu, menu number 20.\n\nVanilla calls it once. It checks GetIsOnline and GetIsNetPenalizedForArena first and shows a message instead when either one stops the match.",
       "Params": [],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 0,
       "Name": "GetWhetherEnemiesAreNearby",
-      "Description": "Checks whether there are enemies close to this character. Vanilla DS3 scripts do not use it.",
+      "Description": "Checks whether the nearest enemy of this character is closer than the given distance. It returns false when there is no enemy.\n\nVanilla DS3 scripts do not use it.",
       "Params": [
         {
           "Name": "distance",
@@ -1161,7 +1133,7 @@
         }
       ],
       "Returns": "1 when enemies are nearby, else 0.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1215,16 +1187,16 @@
       "Kind": "Talk",
       "Id": 6,
       "Name": "GetSelfHP",
-      "Description": "Gets this character's current HP. Vanilla compares it with values up to 95, so it is probably a percentage of max HP.",
-      "Returns": "This character's HP, probably as a percentage (0-100).",
-      "Verified": false
+      "Description": "Gets this character's current HP as a percentage of its maximum HP.",
+      "Returns": "A percentage from 0 to 100, with a fraction. 0 when the character is missing.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 8,
       "Name": "GetRelativeAngleBetweenPlayerAndSelf",
-      "Description": "Gets the angle between the direction the player faces and the direction from the player to this character. Small values mean the player is looking at this character.",
+      "Description": "Measures how far the direction the player faces is from the direction from the player to this character. Small values mean the player is looking at this character.\n\nThe value is not in degrees: the game returns (1 - the cosine of the angle) x 57.3. It is 0 when the player looks straight at this character, about 57 at a right angle and about 115 when facing directly away, so it never goes above about 115.",
       "Returns": "The angle in degrees (0-180).",
       "Verified": false
     },
@@ -1242,7 +1214,7 @@
       "Kind": "Talk",
       "Id": 13,
       "Name": "GetShopCondition",
-      "Description": "Checks the state of the shop opened with OpenRegularShop. Vanilla tests it right after opening a shop to go back to the conversation when the shop is done.",
+      "Description": "Returns 1 while any of several states kept by the game's menu system is active, and 0 when none is. Which menus they belong to was not traced; vanilla tests it after opening a shop with OpenRegularShop to wait until the shop is done.",
       "Params": [],
       "Returns": "A status value (0 or 1).",
       "Verified": false
@@ -1338,9 +1310,9 @@
       "Kind": "Talk",
       "Id": 22,
       "Name": "GetGenericDialogButtonResult",
-      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog.",
-      "Returns": "The button pressed, as a DialogResult value.",
-      "Verified": false
+      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog: 0, 1 or 2, or -1 when there is no such result.\n\nVanilla mostly checks for 1 (Left, the first button).",
+      "Returns": "0, 1 or 2 (the DialogResult values Cancel, Left and Right). -1 when there is no result. Leave (3) is never returned.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1392,13 +1364,12 @@
       "Kind": "Talk",
       "Id": 28,
       "Name": "DidYouDoSomethingInTheMenu",
-      "Description": "Checks whether the player did something in the menu that just closed, for example changed their appearance or made a covenant offering. Vanilla uses it to pick the line the character says afterwards.",
+      "Description": "Reads a result flag the game keeps for one kind of menu, which by its name records whether the player did something in that menu. Vanilla uses it to pick the line the character says afterwards.\n\nClearTalkActionState resets every one of these flags.",
       "Params": [
         {
           "Name": "menu",
           "Format": "",
-          "Description": "The menu to check. Vanilla uses Talk, CharacterEdit and CovenantOffering.",
-          "Optional": false
+          "Description": "The menu to check. Only Talk, Repair, LevelUp, Attunement, CharacterEdit, CovenantOffering and the values 2, 3 and 4 have a flag; any other value returns 0. Vanilla uses Talk, CharacterEdit and CovenantOffering."
         }
       ],
       "Returns": "1 when the player did something in that menu, else 0.",
@@ -1436,17 +1407,17 @@
       "Kind": "Talk",
       "Id": 32,
       "Name": "HasDisableTalkPeriodElapsed",
-      "Description": "Checks whether the short pause after a conversation, during which the character can't be talked to again, is over. ClearTalkDisabledState ends the pause early.",
+      "Description": "Checks whether this character's talk timer has run long enough since RestartTalkDisabledTimer last restarted it. Until then the character can't be talked to again.\n\nThe timer stops counting at 10 seconds. The length to wait is the character's own setting when one is set, otherwise a default kept by the game.",
       "Params": [],
       "Returns": "1 when the pause is over, else 0.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 33,
       "Name": "HasPlayerBeenAttacked",
-      "Description": "Checks whether the player has been attacked. Vanilla uses it to stand the player up from resting at a bonfire; ClearPlayerDamageInfo is called when the rest starts.",
+      "Description": "Returns a flag that ClearPlayerDamageInfo clears; by its name it is set when the player is attacked (what sets it was not traced). Vanilla uses it to stand the player up from resting at a bonfire.",
       "Returns": "1 when the player has been attacked, else 0.",
       "Verified": false,
       "Params": []
@@ -1456,9 +1427,9 @@
       "Kind": "Talk",
       "Id": 34,
       "Name": "GetPlayerYDistance",
-      "Description": "Gets the vertical distance between this character and the player. Used once in vanilla.",
+      "Description": "Gets the vertical distance between this character and the player, as a positive number. Returns -1 when either character is missing.\n\nVanilla bonfire scripts use it to stop the player using the bonfire from too far above or below it.",
       "Returns": "The vertical distance, probably in metres.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1475,36 +1446,33 @@
       "Kind": "Talk",
       "Id": 37,
       "Name": "CompareBonfireState",
-      "Description": "Checks the state of the bonfire this script belongs to.\n\nVanilla only allows using the bonfire while the state is 1, and stands the player up from resting when it becomes 0, so 1 probably means usable (for example no enemies nearby).",
+      "Description": "Checks a true/false state of the bonfire this script belongs to. Its meaning is not known.\n\nVanilla bonfire scripts check it before the bonfire can be used and while the player rests.",
       "Params": [
         {
           "Name": "state",
           "Format": "0 or 1",
-          "Description": "The state to compare with.",
-          "Optional": false
+          "Description": "1 tests for true; any other value tests for false."
         }
       ],
       "Returns": "1 when the bonfire is in that state, else 0.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 38,
       "Name": "CompareBonfireLevel",
-      "Description": "Compares the level of the bonfire this script belongs to with a value. Vanilla checks it against 0 to see whether the bonfire has not been lit yet (see OfferHumanity).",
+      "Description": "Compares the level of the bonfire this script belongs to with a value. The level is a small whole number stored with the bonfire; it reads as 0 when the bonfire is not found.\n\nVanilla checks it against 0 before lighting a bonfire with OfferHumanity.",
       "Params": [
         {
           "Name": "comparison",
           "Format": "",
-          "Description": "How to compare.",
-          "Optional": false
+          "Description": "How to compare: the bonfire's level is on the left, the value on the right."
         },
         {
           "Name": "level",
           "Format": "",
-          "Description": "The value to compare with.",
-          "Optional": false
+          "Description": "The value to compare with."
         }
       ],
       "Returns": "1 when the comparison holds, else 0.",
@@ -1580,50 +1548,47 @@
       "Kind": "Talk",
       "Id": 49,
       "Name": "ComparePlayerAcquittalPrice",
-      "Description": "Compares the player's souls with the cost of absolution (pardoning their sins). The game scales the base cost to the player. Use the same base cost as SetAquittalCostMessageTag and SubtractAcquittalCostFromPlayerSouls.",
+      "Description": "Compares the soul cost of absolution (pardoning the player's sins) with the player's current souls. The cost is the base cost times the player's soul level times the multiplier, as in SetAquittalCostMessageTag and SubtractAcquittalCostFromPlayerSouls.\n\nThe cost is on the left of the comparison: vanilla uses Greater to find out whether the cost is more than the player has.",
       "Params": [
         {
           "Name": "baseAcquittalCost",
           "Format": "Souls",
-          "Description": "The base cost. Vanilla uses 500.",
-          "Optional": false
+          "Description": "The base cost per soul level. Vanilla uses 500."
         },
         {
           "Name": "unk",
-          "Format": "1",
-          "Description": "Unknown. Use 1.",
-          "Optional": false
+          "Format": "decimal",
+          "Description": "A multiplier for the cost. Vanilla uses 1."
         },
         {
           "Name": "comparison",
           "Format": "",
-          "Description": "How to compare the player's souls with the cost.",
-          "Optional": false
+          "Description": "How to compare the cost with the player's souls."
         }
       ],
       "Returns": "1 when the comparison holds, else 0.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 50,
-      "Name": "CompareRNGValue",
-      "Description": "Compares the random number rolled by ShuffleRNGSeed with a value, to pick random dialogue.",
+      "Name": "CompareRandomListValue",
+      "Description": "Compares the current number from the list made by ShuffleRandomList with a value, to pick random dialogue. Call NextRandomListValue first to move to the next number.\n\nIt returns -1 when no list has been made.",
       "Params": [
         {
           "Name": "comparison",
           "Format": "",
-          "Description": "How to compare."
+          "Description": "How to compare: the current number is on the left, the value on the right."
         },
         {
           "Name": "value",
           "Format": "",
-          "Description": "The value to compare with. Must be below the maximum given to ShuffleRNGSeed."
+          "Description": "The value to compare with. The numbers run from 0 to the maximum given to ShuffleRandomList, minus 1."
         }
       ],
-      "Returns": "1 when the comparison holds, else 0.",
-      "Verified": false
+      "Returns": "1 when the comparison holds, else 0. Always 0 before ShuffleRandomList has been called.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1753,9 +1718,9 @@
       "Kind": "Talk",
       "Id": 62,
       "Name": "GetValueFromNumberSelectDialog",
-      "Description": "Gets the number the player chose in the quantity dialog opened with OpenChooseQuantityDialog.",
+      "Description": "Gets the number the player chose in the quantity dialog opened with OpenChooseQuantityDialog. It is -1 after ClearQuantityValueOfChooseQuantityDialog until the player picks a number.\n\nVanilla removes that many of the item from the player afterwards.",
       "Returns": "The quantity chosen.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1857,15 +1822,15 @@
       "Kind": "Talk",
       "Id": 107,
       "Name": "GetWhetherChrEventAnimHasEnded",
-      "Description": "Checks whether a character's event animation (for example the one started by TurnCharacterToFaceEntity) has finished.",
+      "Description": "Checks whether a character's event animation (for example the one started by TurnCharacterToFaceEntity) has finished. It returns true when the character is not found.",
       "Params": [
         {
           "Name": "CharacterEntityId",
           "Format": "",
-          "Description": "The character's entity ID. 10000 is the player."
+          "Description": "The character's entity ID. 10000 is the player. A negative value means this character."
         }
       ],
-      "Returns": "1 when the animation has ended, else 0.",
+      "Returns": "1 when the animation has ended, else 0. Also 1 when the character is not found.",
       "Verified": false
     },
     {
@@ -1896,26 +1861,25 @@
       "Kind": "Talk",
       "Id": 109,
       "Name": "GetEstusAllocation",
-      "Description": "Gets how many flask charges are given to one flask.",
+      "Description": "Gets how many flask charges are given to one flask. Other values return 0.\n\nThe count includes the game's adjustments to the stored number (a multiplier and an addition kept with the player's data).",
       "Params": [
         {
           "Name": "flaskToCheck",
           "Format": "",
-          "Description": "HP for the Estus Flask, FP for the Ashen Estus Flask.",
-          "Optional": false
+          "Description": "HP for the Estus Flask, FP for the Ashen Estus Flask."
         }
       ],
       "Returns": "The number of charges allotted to that flask.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 110,
       "Name": "GetTotalBonfireLevel",
-      "Description": "Gets the bonfire level, raised with Undead Bone Shards, which sets how much the Estus Flasks heal (set with BonfireActivation).",
+      "Description": "Gets the value set by BonfireActivation.\n\nVanilla raises it when the player hands over an item and uses it to work out which Estus Flask items to give with ReplaceTool.",
       "Returns": "The bonfire level.",
-      "Verified": false,
+      "Verified": true,
       "Params": []
     },
     {
@@ -1935,6 +1899,22 @@
       "Description": "Checks whether the player has an online penalty that blocks arena (Undead Match) matchmaking. Vanilla checks it before UndeadMatch and shows a message instead.",
       "Params": [],
       "Returns": "1 when penalized, else 0.",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 37,
+      "Name": "SetTalkDisableStateMaxDuration",
+      "Description": "Sets how long this character can't be talked to after RestartTalkDisabledTimer, the length HasDisableTalkPeriodElapsed waits for. Without it the game uses a default.\n\nNo vanilla DS3 script calls it.",
+      "Params": [
+        {
+          "Name": "seconds",
+          "Format": "seconds (float)",
+          "Description": "The pause length. The talk timer stops counting at 10 seconds, so longer values never pass."
+        }
+      ],
       "Verified": false
     }
   ]

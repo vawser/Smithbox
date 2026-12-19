@@ -19,9 +19,9 @@ public enum EsdExprKind
     String,
     /// 0x84-0x8A: call with 0-6 args; Children[0] is the function id, the rest are the args
     Call,
-    /// 0x8C-0x96, 0x98, 0x99: Children[0] op Children[1]
+    /// 0x8C, 0x8E-0x96, 0x98, 0x99: Children[0] op Children[1]
     Binary,
-    /// 0x9A, 0xA6, 0xA7-0xAE, 0xB7, 0xB8: an op on the value below it (Children[0])
+    /// 0x8D (negation), 0x9A, 0xA6, 0xA7-0xAE, 0xB7, 0xB8: an op on the value below it (Children[0])
     Unary,
     /// 0xAF-0xB6 (load register), 0xB9 / 0xBA (call status): pushes a value with no operand
     Leaf,
@@ -60,12 +60,13 @@ public static class EsdExpr
 {
     public const byte End = 0xA1;
 
-    /// Binary operators 0x8C-0x96 in order, then 0x98 / 0x99. 0x96's meaning is unconfirmed (seen comparing a machine
-    /// call's status); the order follows ESDLang.
-    static readonly string[] BinaryNames = { "+", "-", "*", "/", "<=", ">=", "<", ">", "==", "!=", "op96" };
+    /// Binary operators 0x8C-0x96 in order (ESDLang's table), then 0x98 / 0x99. 0x8D is negation, a unary op, so its
+    /// slot is unused. Vanilla bears the table out: f202() 0x95 8 (machine result), f202() 0x96 99999, 1750 + f246() 0x8F 15,
+    /// stat 0x8E stat; no vanilla script uses 0x8D (Claude/Logs/EsdOpCount*.txt).
+    static readonly string[] BinaryNames = { "+", "op8D", "-", "*", "/", "<=", ">=", "<", ">", "==", "!=" };
 
-    public static bool IsBinary(byte op) => op is >= 0x8C and <= 0x96 or 0x98 or 0x99;
-    public static bool IsUnary(byte op) => op is 0x9A or 0xA6 or >= 0xA7 and <= 0xAE or 0xB7 or 0xB8;
+    public static bool IsBinary(byte op) => op is 0x8C or >= 0x8E and <= 0x96 or 0x98 or 0x99;
+    public static bool IsUnary(byte op) => op is 0x8D or 0x9A or 0xA6 or >= 0xA7 and <= 0xAE or 0xB7 or 0xB8;
     public static bool IsLeaf(byte op) => op is >= 0xAF and <= 0xB6 or 0xB9 or 0xBA;
 
     public static string BinaryName(byte op) => op switch

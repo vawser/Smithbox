@@ -100,6 +100,7 @@ public static class EsdScript
     {
         public Dictionary<string, (int Bank, int Id)> Unique = new(StringComparer.Ordinal);
         public HashSet<string> Ambiguous = new(StringComparer.Ordinal);
+        public Dictionary<string, (int Bank, int Id)> Old = new(StringComparer.Ordinal);
     }
 
     private static readonly ConditionalWeakTable<EsdKindCatalog, CommandNames> NameCache = new();
@@ -118,8 +119,29 @@ public static class EsdScript
         }
         foreach (var a in names.Ambiguous)
             names.Unique.Remove(a);
+
+        // Old names (from a rename) still resolve when typed, when they name one command and aren't a current name
+        var oldAmbiguous = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var ((bank, id), def) in c.Commands)
+            foreach (var old in def.OldNames)
+            {
+                if (string.IsNullOrEmpty(old) || !IsIdentifier(old) || Keywords.Contains(old) || MachineNamePattern.IsMatch(old)
+                    || RawCommandPattern.IsMatch(old) || names.Unique.ContainsKey(old) || names.Ambiguous.Contains(old))
+                    continue;
+                if (!names.Old.TryAdd(old, (bank, id)) && names.Old[old] != (bank, id))
+                    oldAmbiguous.Add(old);
+            }
+        foreach (var a in oldAmbiguous)
+            names.Old.Remove(a);
         return names;
     });
+
+    /// <summary>A command name: a current name, else an old name</summary>
+    private static bool TryResolve(EsdKindCatalog cat, string name, out (int Bank, int Id) key)
+    {
+        var names = NamesOf(cat);
+        return names.Unique.TryGetValue(name, out key) || names.Old.TryGetValue(name, out key);
+    }
 
     private static bool IsIdentifier(string s) =>
         s.Length > 0 && (char.IsLetter(s[0]) || s[0] == '_') && s.All(ch => char.IsLetterOrDigit(ch) || ch == '_');
@@ -147,7 +169,7 @@ public static class EsdScript
             var signed = raw.Groups[2].Value == "n" ? -rawId : rawId;
             return signed is >= int.MinValue and <= int.MaxValue ? (bank, (int)signed) : null;
         }
-        if (cat != null && NamesOf(cat).Unique.TryGetValue(name, out var key))
+        if (cat != null && TryResolve(cat, name, out var key))
             return key;
         return null;
     }
@@ -1154,7 +1176,7 @@ public static class EsdScript
                     id = (int)signed;
                     def = Cat?.Command(bank, id);
                 }
-                else if (Cat != null && NamesOf(Cat).Unique.TryGetValue(name, out var key))
+                else if (Cat != null && TryResolve(Cat, name, out var key))
                 {
                     (bank, id) = key;
                     def = Cat.Command(bank, id);

@@ -635,7 +635,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetDistAtoB",
-      "Description": "Distance between two other characters or points, e.g. between the enemy and the host player.",
+      "Description": "Distance between two characters or points, e.g. between the enemy and the host player. For a character the engine subtracts a size value of that character (likely its radius); a point counts from its exact position.",
       "Params": [
         {
           "Name": "from",
@@ -650,7 +650,7 @@
           "Optional": false
         }
       ],
-      "Returns": "Distance in metres.",
+      "Returns": "Distance in metres; -1 when either end cannot be found.",
       "Verified": false
     },
     {

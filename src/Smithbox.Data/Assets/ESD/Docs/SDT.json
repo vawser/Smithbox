@@ -256,7 +256,7 @@
       "Bank": 1,
       "Id": 40,
       "Name": "OfferHumanity",
-      "Description": "Activates the Sculptor's Idol this script belongs to.\n\nVanilla calls it at an idol that is not yet active (CompareBonfireLevel(LessOrEqual, 0)), followed by UpdatePlayerRespawnPoint.",
+      "Description": "Activates the Sculptor's Idol this script belongs to.\n\nVanilla calls it at an idol that is not yet active (when CompareBonfireLevel(NotEqual, 0) is false), followed by UpdatePlayerRespawnPoint.",
       "Verified": false,
       "Params": []
     },
@@ -358,7 +358,7 @@
         {
           "Name": "unknown",
           "Format": "0",
-          "Description": "0 in vanilla scripts."
+          "Description": "0 in vanilla scripts. The game treats 1 differently from every other value; what 1 changes is not known."
         }
       ],
       "Verified": false
@@ -429,7 +429,7 @@
       "Bank": 1,
       "Id": 58,
       "Name": "SetRNGSeed",
-      "Description": "Seeds the random number used by ShuffleRNGSeed and CompareRNGValue.",
+      "Description": "Moves to the next number in the list made by ShuffleRNGSeed. When the list is used up, it is shuffled again.\n\nVanilla calls it just before testing the number with CompareRNGValue.",
       "Verified": false
     },
     {
@@ -570,12 +570,12 @@
       "Bank": 1,
       "Id": 80,
       "Name": "StopEventAnimWithoutForcingConversationEnd",
-      "Description": "Stops the character's event animation without ending the conversation.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Description": "Interrupts this character's conversation without forcing it to end. It is ForceEndTalk without the forced end.\n\nIt does nothing when no conversation is running. Part of the standard clean-up block run when a conversation is interrupted or ends.",
       "Params": [
         {
           "Name": "unknown",
           "Format": "0",
-          "Description": "Always 0 in vanilla scripts."
+          "Description": "The interrupt reason to record. GetTalkInterruptReason returns it afterwards. Always 0 in vanilla scripts."
         }
       ],
       "Verified": false
@@ -648,12 +648,12 @@
       "Bank": 1,
       "Id": 102,
       "Name": "SetMessageTagValue",
-      "Description": "Sets a number to fill into a tag in the next message text, such as a price shown in a talk option.",
+      "Description": "Sets a number to fill into a tag in message text, such as a price shown in a talk option.",
       "Params": [
         {
           "Name": "tagIndex",
           "Format": "0",
-          "Description": "Which tag to fill. 0 in vanilla scripts."
+          "Description": "Which tag to fill. The game looks the index up in a fixed table without checking it, so use only 0, the value vanilla uses."
         },
         {
           "Name": "value",
@@ -837,12 +837,12 @@
       "Bank": 1,
       "Id": 119,
       "Name": "EndMachine",
-      "Description": "Stops a state machine of this ESD file that is running.",
+      "Description": "Sets the value GetMachineResult returns. It does not stop anything by itself.\n\nIn vanilla every machine calls it with its own machine ID as its last step. The script that started the machine with RunMachine keeps running it until GetMachineResult returns that ID.",
       "Params": [
         {
           "Name": "machineId",
           "Format": "",
-          "Description": "The ID of the machine to stop."
+          "Description": "The value to report. Vanilla passes the ID of the machine that is ending."
         }
       ],
       "Verified": false
@@ -1051,7 +1051,7 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 129,
-      "Name": null,
+      "Name": "OpenReflectionOfStrengthMenu",
       "Description": "Opens the Reflection of Strength menu at a Sculptor's Idol, for fighting a boss again in a memory. Function 125 tells whether a fight was chosen.",
       "Params": [],
       "Verified": false
@@ -1061,7 +1061,7 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 130,
-      "Name": null,
+      "Name": "StartGauntletOfStrength",
       "Description": "Starts a Gauntlet of Strength. Vanilla calls it after the player picks one in the Gauntlet submenu, and again to retry. Function 126 tells whether it started.",
       "Params": [
         {
@@ -1078,7 +1078,7 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 131,
-      "Name": null,
+      "Name": "QuitReflectionOrGauntlet",
       "Description": "Quits the current Reflection or Gauntlet of Strength and returns the player to the Sculptor's Idol. Vanilla calls it after the player confirms the quit message.",
       "Params": [],
       "Verified": false
@@ -1088,7 +1088,7 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 132,
-      "Name": null,
+      "Name": "OpenChangeFormMenu",
       "Description": "Opens the Change Form menu at a Sculptor's Idol, for changing the player's appearance (offered when the player owns a form item).",
       "Params": [],
       "Verified": false
@@ -1142,8 +1142,8 @@
       "Kind": "Talk",
       "Id": 6,
       "Name": "GetSelfHP",
-      "Description": "Gets this character's current HP. Vanilla compares it with values up to 95, so it is probably a percentage of max HP.",
-      "Returns": "This character's HP, probably as a percentage (0-100).",
+      "Description": "Gets this character's current HP as a percentage of its maximum HP.",
+      "Returns": "A percentage from 0 to 100, with a fraction. 0 when the character is missing.",
       "Verified": false
     },
     {
@@ -1214,8 +1214,8 @@
       "Kind": "Talk",
       "Id": 22,
       "Name": "GetGenericDialogButtonResult",
-      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog.",
-      "Returns": "The button pressed, as a DialogResult value.",
+      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog: 0, 1 or 2, or -1 when there is no such result.\n\nVanilla mostly checks for 1 (Left, the first button).",
+      "Returns": "0, 1 or 2 (the DialogResult values Cancel, Left and Right). -1 when there is no result. Leave (3) is never returned.",
       "Verified": false
     },
     {
@@ -1322,7 +1322,7 @@
       "Kind": "Talk",
       "Id": 34,
       "Name": "GetPlayerYDistance",
-      "Description": "Gets the vertical distance between this character and the player. Used once in vanilla.",
+      "Description": "Gets the vertical distance between this character and the player, as a positive number. Returns -1 when either character is missing.\n\nVanilla bonfire scripts use it to stop the player using the bonfire from too far above or below it.",
       "Returns": "The vertical distance, probably in metres.",
       "Verified": false
     },
@@ -1436,20 +1436,20 @@
       "Kind": "Talk",
       "Id": 50,
       "Name": "CompareRNGValue",
-      "Description": "Compares the random number rolled by ShuffleRNGSeed with a value, to pick random dialogue.",
+      "Description": "Compares the current number from the list made by ShuffleRNGSeed with a value, to pick random dialogue. Call SetRNGSeed first to move to the next number.\n\nIt returns -1 when no list has been made.",
       "Params": [
         {
           "Name": "comparison",
           "Format": "",
-          "Description": "How to compare."
+          "Description": "How to compare: the current number is on the left, the value on the right."
         },
         {
           "Name": "value",
           "Format": "",
-          "Description": "The value to compare with. Must be below the maximum given to ShuffleRNGSeed."
+          "Description": "The value to compare with. The numbers run from 0 to the maximum given to ShuffleRNGSeed, minus 1."
         }
       ],
-      "Returns": "1 when the comparison holds, else 0.",
+      "Returns": "1 when the comparison holds, else 0. Always 0 before ShuffleRNGSeed has been called.",
       "Verified": false
     },
     {
@@ -1631,15 +1631,15 @@
       "Kind": "Talk",
       "Id": 107,
       "Name": "GetWhetherChrEventAnimHasEnded",
-      "Description": "Checks whether a character's event animation (for example the one started by TurnCharacterToFaceEntity) has finished.",
+      "Description": "Checks whether a character's event animation (for example the one started by TurnCharacterToFaceEntity) has finished. It returns true when the character is not found.",
       "Params": [
         {
           "Name": "CharacterEntityId",
           "Format": "",
-          "Description": "The character's entity ID. 10000 is the player."
+          "Description": "The character's entity ID. 10000 is the player. A negative value means this character."
         }
       ],
-      "Returns": "1 when the animation has ended, else 0.",
+      "Returns": "1 when the animation has ended, else 0. Also 1 when the character is not found.",
       "Verified": false
     },
     {
@@ -1731,8 +1731,8 @@
       "Kind": "Talk",
       "Id": 117,
       "Name": "GetMachineResult",
-      "Description": "Gets the value returned by the state machine run with RunMachine.",
-      "Returns": "The machine's return value.",
+      "Description": "Gets the value set with EndMachine.\n\nVanilla runs a machine with RunMachine until GetMachineResult returns that machine's ID, which the machine reports with EndMachine as its last step.",
+      "Returns": "The value from EndMachine. -1 when there is none.",
       "Verified": false
     },
     {
@@ -1795,7 +1795,7 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 123,
-      "Name": null,
+      "Name": "IsReflectionOfStrengthAvailable",
       "Description": "Checks whether Reflection of Strength is available. Vanilla idols list the Reflection of Strength option only when it is.",
       "Returns": "1 when available, else 0.",
       "Verified": false,
@@ -1805,7 +1805,7 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 124,
-      "Name": null,
+      "Name": "IsGauntletOfStrengthUnlocked",
       "Description": "Checks whether a Gauntlet of Strength is unlocked. Vanilla idols list a Gauntlet only when it is.",
       "Params": [
         {
@@ -1822,8 +1822,8 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 125,
-      "Name": null,
-      "Description": "Checks whether the player picked a fight in the Reflection of Strength menu (command 129). Vanilla ends the idol conversation when it is set.",
+      "Name": "WasReflectionFightChosen",
+      "Description": "Checks whether the player picked a fight in the Reflection of Strength menu (OpenReflectionOfStrengthMenu). Vanilla ends the idol conversation when it is set.",
       "Returns": "1 when a fight was picked, else 0.",
       "Verified": false,
       "Params": []
@@ -1832,8 +1832,8 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 126,
-      "Name": null,
-      "Description": "Checks whether a Gauntlet of Strength was started (command 130). Vanilla ends the idol conversation when it is set.",
+      "Name": "WasGauntletOfStrengthStarted",
+      "Description": "Checks whether a Gauntlet of Strength was started (StartGauntletOfStrength). Vanilla ends the idol conversation when it is set.",
       "Returns": "1 when a Gauntlet was started, else 0.",
       "Verified": false,
       "Params": []
@@ -1842,7 +1842,7 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 127,
-      "Name": null,
+      "Name": "IsInReflectionOfStrength",
       "Description": "Checks whether the player is in a Reflection of Strength fight. Vanilla uses it after a fight ends to pick the matching options.",
       "Returns": "1 during a Reflection of Strength, else 0.",
       "Verified": false,
@@ -1852,8 +1852,8 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 128,
-      "Name": null,
-      "Description": "Checks whether the player is in a Gauntlet of Strength. Vanilla uses it after a fight ends to offer a retry of the same Gauntlet (command 130).",
+      "Name": "IsInGauntletOfStrength",
+      "Description": "Checks whether the player is in a Gauntlet of Strength. Vanilla uses it after a fight ends to offer a retry of the same Gauntlet (StartGauntletOfStrength).",
       "Params": [
         {
           "Name": "gauntlet",

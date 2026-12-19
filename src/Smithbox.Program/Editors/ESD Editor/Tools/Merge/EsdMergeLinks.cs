@@ -247,7 +247,7 @@ public static class EsdMergeLinks
                 continue;
 
             var parent = EsdEdits.At(root, path.Take(path.Count - 1).ToList());
-            if (parent is not { Kind: EsdExprKind.Binary, Op: 0x94 })
+            if (parent is not { Kind: EsdExprKind.Binary, Op: 0x95 })
                 continue;
 
             var other = EsdExpr.Strip(parent.Children[1 - path[^1]]);

@@ -573,7 +573,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ClearFinishObjAct",
-      "Description": "Clears the \"object action finished\" state that IsFinishObjAct reads. Called when the object-action goal ends.",
+      "Description": "Clears the flag that IsFinishObjAct reads (the same engine flag). Called when the object-action goal ends.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -582,7 +582,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ClearForceBattleGoal",
-      "Description": "Clears a forced battle goal, so the AI goes back to choosing its goal normally. See IsForceBattleGoal.",
+      "Description": "Clears the flag that IsForceBattleGoal reads (the same engine flag).",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -952,7 +952,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "EndDash",
-      "Description": "Stops dashing (running), started with StartDash.",
+      "Description": "Turns off the AI's dash (run) flag that StartDash turns on.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -1254,7 +1254,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetDistAtoB",
-      "Description": "Distance between two other characters or points, e.g. between the enemy and the host player.",
+      "Description": "Distance between two characters or points, e.g. between the enemy and the host player. For a character the engine subtracts a size value of that character (likely its radius); a point counts from its exact position.",
       "Params": [
         {
           "Name": "from",
@@ -1269,7 +1269,7 @@
           "Optional": false
         }
       ],
-      "Returns": "Distance in metres.",
+      "Returns": "Distance in metres; -1 when either end cannot be found.",
       "Verified": false
     },
     {
@@ -1451,7 +1451,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLadderActState",
-      "Description": "For the ladder goal: what a character is doing on a ladder (getting on, climbing, getting off …). The values are not confirmed.",
+      "Description": "For the ladder goal: what a character is doing on a ladder. It gives -1 when the character is not using one; IsLadderAct is true exactly when this is not -1. The other values are not confirmed.",
       "Params": [
         {
           "Name": "target",
@@ -1460,7 +1460,7 @@
           "Optional": false
         }
       ],
-      "Returns": "A ladder state number.",
+      "Returns": "A ladder state number; -1 when not on a ladder.",
       "Verified": false
     },
     {
@@ -2112,7 +2112,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetTurnAroundOptimizedDirection",
-      "Description": "For the turn-around goal: which way to sidestep while turning to face a target. Vanilla then moves that way with MoveTo and records the move for the team.",
+      "Description": "For the turn-around goal: which way to sidestep while turning to face a target. The engine compares the character's left and right sides against a point near the target that the second argument chooses. Vanilla then moves that way with MoveTo and records the move for the team.",
       "Params": [
         {
           "Name": "target",
@@ -2121,13 +2121,13 @@
           "Optional": false
         },
         {
-          "Name": "value",
-          "Format": "",
-          "Description": "A second goal parameter; meaning not confirmed.",
+          "Name": "direction",
+          "Format": "AI_DIR_TYPE_* constant",
+          "Description": "Chooses the point beside the target that the sides are compared against; other values use the target's own position. The exact geometry is not confirmed.",
           "Optional": false
         }
       ],
-      "Returns": "AI_DIR_TYPE_L or AI_DIR_TYPE_R.",
+      "Returns": "AI_DIR_TYPE_L or AI_DIR_TYPE_R; 0 when the target does not exist.",
       "Verified": false
     },
     {
@@ -2499,18 +2499,18 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsChrAroundLadderEdge",
-      "Description": "For the ladder goals: whether a character is near a ladder end, e.g. someone else blocking it. Vanilla waits while it is true.",
+      "Description": "For the ladder goal: whether any character is within a distance of one of the ladder's dummy polys (a ladder end), e.g. someone else using the ladder. Vanilla passes 2 and gets on the ladder only when it is false. Whether the character itself counts is not confirmed.",
       "Params": [
         {
           "Name": "distance",
-          "Format": "metres (not confirmed)",
-          "Description": "How near counts (vanilla 2 or 2.5).",
+          "Format": "metres",
+          "Description": "How near counts (vanilla 2).",
           "Optional": false
         },
         {
           "Name": "dummyId",
           "Format": "dummy poly ID",
-          "Description": "Which ladder end (from CalcGetNearestLadderActDmyIdByLadder).",
+          "Description": "Which ladder end (from CalcGetNearestLadderActDmyIdByLadderObj).",
           "Optional": false
         }
       ],
@@ -2703,7 +2703,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsForceBattleGoal",
-      "Description": "Whether a battle goal is being forced on the AI. Cleared with ClearForceBattleGoal.",
+      "Description": "Reads the flag that ClearForceBattleGoal clears. By the name, whether a battle goal is being forced on the AI; what sets the flag is not confirmed.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -2913,7 +2913,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsLadderAct",
-      "Description": "Whether a character is using a ladder.",
+      "Description": "Whether a character is using a ladder: true when GetLadderActState for it is not -1.",
       "Params": [
         {
           "Name": "target",
@@ -3116,7 +3116,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsSearchTarget",
-      "Description": "Whether the AI has this target among its search targets (whether TARGET_ENE_0 and the like currently point at someone).",
+      "Description": "Whether a TARGET_* constant currently resolves to a character, e.g. whether TARGET_ENE_0 points at someone.",
       "Params": [
         {
           "Name": "target",
@@ -3388,13 +3388,13 @@
           "Optional": false
         },
         {
-          "Name": "guardActionId",
-          "Format": "EzState action number",
-          "Description": "An action to hold while moving (e.g. 9910 guard); 0 for none. Not confirmed.",
+          "Name": "value",
+          "Format": "number (float)",
+          "Description": "Read as a number. Vanilla passes 0 or leaves it out. Its meaning is not confirmed.",
           "Optional": true
         }
       ],
-      "Returns": "",
+      "Returns": "A boolean; vanilla ignores it.",
       "Verified": false
     },
     {
@@ -4785,7 +4785,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetFormationParam",
-      "Description": "Platoon scripts only: one member's place in the formation, as an offset from the formation's base. Set in the platoon's Initialize, one call per member.",
+      "Description": "Platoon scripts only: one member's place in the formation, as an offset from the formation's base. Set in the platoon's Initialize, one call per member.\n\nThe engine accepts 1 to 4 numbers after the index; vanilla passes two.",
       "Params": [
         {
           "Name": "index",
@@ -5195,7 +5195,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "StartDash",
-      "Description": "Starts dashing (running). Stop with EndDash.",
+      "Description": "Turns on the AI's dash (run) flag. EndDash turns the same flag off.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5355,7 +5355,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "TurnTo",
-      "Description": "Turns the character toward a target this update. Goals call it each update while they want to keep facing it.",
+      "Description": "Sets the target the character turns to face. The engine stores it on the AI until it is changed; IsLookToTarget without a target checks against it. Goals call it each update while they want to keep facing something.",
       "Params": [
         {
           "Name": "target",

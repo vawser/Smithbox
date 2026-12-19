@@ -801,12 +801,14 @@
         {
           "Bank": 1,
           "Id": 129,
+          "Name": "OpenReflectionOfStrengthMenu",
           "Args": [],
           "Seen": true
         },
         {
           "Bank": 1,
           "Id": 130,
+          "Name": "StartGauntletOfStrength",
           "Args": [
             {
               "Name": "unk",
@@ -818,12 +820,14 @@
         {
           "Bank": 1,
           "Id": 131,
+          "Name": "QuitReflectionOrGauntlet",
           "Args": [],
           "Seen": true
         },
         {
           "Bank": 1,
           "Id": 132,
+          "Name": "OpenChangeFormMenu",
           "Args": [],
           "Seen": true
         }
@@ -1526,6 +1530,7 @@
         },
         {
           "Id": 123,
+          "Name": "IsReflectionOfStrengthAvailable",
           "Args": [],
           "Returns": {
             "Type": "bool"
@@ -1534,6 +1539,7 @@
         },
         {
           "Id": 124,
+          "Name": "IsGauntletOfStrengthUnlocked",
           "Args": [
             {
               "Name": "unk",
@@ -1547,6 +1553,7 @@
         },
         {
           "Id": 125,
+          "Name": "WasReflectionFightChosen",
           "Args": [],
           "Returns": {
             "Type": "bool"
@@ -1555,6 +1562,7 @@
         },
         {
           "Id": 126,
+          "Name": "WasGauntletOfStrengthStarted",
           "Args": [],
           "Returns": {
             "Type": "bool"
@@ -1563,6 +1571,7 @@
         },
         {
           "Id": 127,
+          "Name": "IsInReflectionOfStrength",
           "Args": [],
           "Returns": {
             "Type": "bool"
@@ -1571,6 +1580,7 @@
         },
         {
           "Id": 128,
+          "Name": "IsInGauntletOfStrength",
           "Args": [
             {
               "Name": "unk",
@@ -1620,7 +1630,7 @@
             },
             {
               "Value": 1,
-              "Name": "NotEqual"
+              "Name": "Less"
             },
             {
               "Value": 2,
@@ -1628,7 +1638,7 @@
             },
             {
               "Value": 3,
-              "Name": "Less"
+              "Name": "LessOrEqual"
             },
             {
               "Value": 4,
@@ -1636,7 +1646,7 @@
             },
             {
               "Value": 5,
-              "Name": "LessOrEqual"
+              "Name": "NotEqual"
             }
           ]
         },

@@ -853,7 +853,7 @@
     {
       "Id": 294,
       "Name": "DoesLadderHaveCharacters",
-      "Comment": "args: <check distance>, <unknown index>, <unknown index>",
+      "Comment": "args: <check distance>, <UPSIDE or DOWNSIDE>, <PLAYER or ENEMY>",
       "Official": "はしごにキャラがいるか",
       "Takes": "float, int, int",
       "Returns": "integer"
@@ -903,7 +903,7 @@
     {
       "Id": 301,
       "Name": "GetEventEzStateFlag",
-      "Comment": "args: <EzState command id>",
+      "Comment": "args: <flag bit index, 0-31>",
       "Official": "イベントEzStateフラグ取得",
       "Takes": "int",
       "Returns": "integer"
@@ -975,7 +975,7 @@
     {
       "Id": 315,
       "Name": "IsHamariFallDeath",
-      "Comment": "args: <unknown index>",
+      "Comment": "args: <float limit (vanilla 12)>",
       "Official": "落下ハマリで死亡させるか",
       "Takes": "float",
       "Returns": "true/false"
@@ -1109,7 +1109,7 @@
     {
       "Id": 334,
       "Name": "GetBehaviorID",
-      "Comment": "args: <hand index>",
+      "Comment": "args: <BEH_IDENTIFIER value>",
       "Official": "Behavior用識別値取得",
       "Takes": "int",
       "Returns": "true/false"

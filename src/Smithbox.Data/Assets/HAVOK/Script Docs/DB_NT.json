@@ -15,12 +15,12 @@
       "Type": "Env",
       "Id": 105,
       "Name": "GetCommandIDFromEvent",
-      "Description": "Gets the command ID handed to the character by an event (an EzState or map event that drives the character, such as a ladder). The player script reads it when an event animation can be moved out of, and to pick the ladder command.",
+      "Description": "Gets the command ID handed to the character by an event (official name: get the command ID from the event). The player script reads it when an event animation can be moved out of, and to pick the ladder command.",
       "Params": [
         {
           "Name": "index",
           "Format": "integer, 0 in vanilla",
-          "Description": "Which event command slot to read. Vanilla scripts always pass 0.",
+          "Description": "Which entry of the event command list to read. Vanilla scripts always pass 0.",
           "Optional": false
         }
       ],
@@ -591,7 +591,7 @@
       "Type": "Env",
       "Id": 294,
       "Name": "DoesLadderHaveCharacters",
-      "Description": "Checks whether characters of a given kind are on the ladder above or below, within the given distance.",
+      "Description": "Checks whether characters of a given kind are on the ladder above or below, within the given distance (official name: are there characters on the ladder). The player script checks before climbing on, and before moving up or down.",
       "Params": [
         {
           "Name": "distance",
@@ -602,17 +602,17 @@
         {
           "Name": "side",
           "Format": "UPSIDE (1) / DOWNSIDE (0)",
-          "Description": "Which side of the character to check.",
+          "Description": "Which side of the character to check. Any non-zero value counts as UPSIDE.",
           "Optional": false
         },
         {
           "Name": "kind",
           "Format": "PLAYER (1) / ENEMY (0)",
-          "Description": "Which kind of character to look for.",
+          "Description": "Which kind of character to look for. Any non-zero value counts as PLAYER.",
           "Optional": false
         }
       ],
-      "Returns": "TRUE when such a character is on the ladder there.",
+      "Returns": "1 when such a character is on the ladder there, otherwise 0.",
       "Verified": false
     },
     {
@@ -653,9 +653,9 @@
       "Type": "Env",
       "Id": 299,
       "Name": "IsVersusDivineDamage",
-      "Description": "Checks whether the character is under a divine (holy-weakness) effect, such as the reaction undead enemies have to holy damage. Enemy scripts use it to stop them reviving or to change landing and throw handling.",
+      "Description": "Checks whether the hit just received counts as divine (holy) damage (official name: is it versus divine damage).\n\nEnemy scripts copy it into FLAG_HOLY_DAMAGE, so that undead enemies with a revive effect stay dead when killed by holy damage.",
       "Params": [],
-      "Returns": "TRUE while the effect is active.",
+      "Returns": "1 when the hit counts as holy damage, otherwise 0.",
       "Verified": false
     },
     {
@@ -671,16 +671,16 @@
       "Type": "Env",
       "Id": 301,
       "Name": "GetEventEzStateFlag",
-      "Description": "Checks one of the event flags the current animation raises for the state machine (animation events). Vanilla scripts mostly read flag 0, which marks the window where the next action may start; flags 1-5 are used in a few attack and arrow states.",
+      "Description": "Checks one of the event flags the current animation raises for the state machine (official name: get the event EzState flag). Vanilla scripts mostly read flag 0, which marks the window where the next action may start; flags 1-5 are used in a few attack and arrow states.",
       "Params": [
         {
           "Name": "flag",
-          "Format": "integer, 0-5 in vanilla",
-          "Description": "Which flag to read.",
+          "Format": "integer 0-31 (0-5 in vanilla)",
+          "Description": "Which flag to read. Values above 31 always give FALSE.",
           "Optional": false
         }
       ],
-      "Returns": "TRUE while the flag is raised.",
+      "Returns": "1 while the flag is raised, otherwise 0.",
       "Verified": false
     },
     {
@@ -825,9 +825,9 @@
       "Type": "Env",
       "Id": 327,
       "Name": "IsMovingLaterally",
-      "Description": "Checks whether the character is moving sideways (strafing) rather than forward.",
+      "Description": "Checks whether the character's AI asks for sideways (parallel) movement (official name: is moving in parallel). The enemy ExecMove fires W_ParallelMove when it is TRUE.",
       "Params": [],
-      "Returns": "TRUE while strafing.",
+      "Returns": "1 when the AI asks for parallel movement; 0 otherwise or for a character without AI.",
       "Verified": false
     },
     {
@@ -3739,7 +3739,7 @@
       "Type": "Act",
       "Id": 2015,
       "Name": "LockonSystemUnableToTurnAngle",
-      "Description": "While locked on, sets the angles within which the system does not turn the character toward the target (official name: system turn-impossible angle when locked on).\n\nVanilla scripts set it on every update, mostly to 45, 45; 15, 15 for computer-controlled player characters in idle, and 0, 0 or 180, 180 when a dash stops. Call it each update while the angles should apply.",
+      "Description": "While locked on, sets the angles within which the system does not turn the character toward the target (official name: system turn-impossible angle when locked on).\n\nVanilla scripts set it on every update, mostly to 45, 45; 15, 15 for computer-controlled player characters in idle, and 0, 0 or 180, 180 when a dash stops.",
       "Params": [
         {
           "Name": "angle1",
@@ -3779,7 +3779,7 @@
       "Type": "Act",
       "Id": 2020,
       "Name": "SetSpecialInterpolation",
-      "Description": "Sets special interpolation (blending) for the next animation (official name: special interpolation setting).\n\nVanilla attack states pass 0, TRUE just before chaining into the next attack (when the animation's event flag or end is reached), and 0, FALSE in the heavy-attack start update.",
+      "Description": "Sets special interpolation (blending) for the next animation (official name: special interpolation setting). With TRUE it stores the type; with FALSE it clears the setting and ignores the type.\n\nVanilla attack states pass 0, TRUE just before chaining into the next attack (when the animation's event flag or end is reached), and 0, FALSE in the heavy-attack start update.",
       "Params": [
         {
           "Name": "type",
@@ -3790,7 +3790,7 @@
         {
           "Name": "enabled",
           "Format": "TRUE/FALSE",
-          "Description": "Whether the special interpolation is on.",
+          "Description": "TRUE to set the type, FALSE to clear it.",
           "Optional": false
         }
       ],
@@ -4945,7 +4945,7 @@
       "Type": "Act",
       "Id": 9100,
       "Name": "Wait",
-      "Description": "Marks the character as standing by (official name: standby).\n\nVanilla scripts call it on every update of idle, the stop states and the guard states. Call it each update while the character should count as idle.",
+      "Description": "Marks the character as standing by (official name: standby). It sets a flag of the character's state flags.\n\nVanilla scripts call it on every update of idle, the stop states and the guard states.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5158,7 +5158,7 @@
     {
       "Type": "Global",
       "Name": "hkbGetOldBoneModelSpace",
-      "Description": "Reads a bone's model-space transform from the previous pose, before the current generation changed it (probably the last frame's result).\n\nVanilla enemy scripts use it for aiming bones (e.g. \"Head_Target\") in onGenerate callbacks.",
+      "Description": "Reads a bone's model-space transform built from the local pose the generator was given, rather than the current one (official Havok name: get old bone model space). It fails when no local pose is available.\n\nVanilla enemy scripts use it for aiming bones (e.g. \"Head_Target\") in onGenerate callbacks.",
       "Params": [
         {
           "Name": "bone",

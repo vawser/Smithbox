@@ -8,7 +8,7 @@
       "Bank": 1,
       "Id": 1,
       "Name": "TalkToPlayer",
-      "Description": "Makes this character speak a line of dialogue (voice and subtitle) to the player.\n\nVanilla scripts wait for the line to finish with CheckSpecificPersonTalkHasEnded(0) before moving on, and call ReportConversationEndToHavokBehavior afterwards so the character's talk animation stops.",
+      "Description": "Makes this character speak a line of dialogue (voice and subtitle) to the player.\n\nVanilla scripts wait for the line to finish with CheckSpecificPersonTalkHasEnded(0) before moving on.",
       "Params": [
         {
           "Name": "talkParamRow",
@@ -28,10 +28,10 @@
         {
           "Name": "mode",
           "Format": "0 or 1",
-          "Description": "Not an event flag despite the old name. Vanilla passes 0 for normal lines and 1 for lines spoken while a menu is opening or open (for example right after OpenSoul), where the script does not wait for the line."
+          "Description": "Not an event flag despite the old name. 0 cuts off any line already being spoken and plays this one. 1 plays this line only when no line is being spoken; otherwise it is skipped.\n\nOptional: left out, it counts as 0. Vanilla uses 0 and 1 about equally."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -48,12 +48,12 @@
       "Bank": 1,
       "Id": 8,
       "Name": "ForceEndTalk",
-      "Description": "Ends the current conversation at once.\n\nUsed once in vanilla, when the speaking character dies.",
+      "Description": "Interrupts this character's conversation and forces it to end.\n\nIt does nothing when no conversation is running. Used once in vanilla, when the speaking character dies.",
       "Params": [
         {
           "Name": "unknown",
-          "Format": "0",
-          "Description": "0 in vanilla scripts."
+          "Format": "",
+          "Description": "The interrupt reason to record. GetTalkInterruptReason returns it afterwards. 0 in vanilla scripts."
         }
       ],
       "Verified": false
@@ -110,8 +110,8 @@
       "Bank": 1,
       "Id": 12,
       "Name": "CloseShopMessage",
-      "Description": "Closes the talk menu opened with ShowShopMessage.",
-      "Verified": false
+      "Description": "Does nothing in Elden Ring: the game's handler for it is empty. The talk menu opened with ShowShopMessage closes on its own.\n\nVanilla still calls it in a few places.",
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -220,7 +220,7 @@
       "Bank": 1,
       "Id": 24,
       "Name": "OpenEnhanceShop",
-      "Description": "Opens the weapon upgrade (smithing) menu.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen until it closes (menu 9 for UnlimitedRange, 25 for LimitedRange).",
+      "Description": "Opens the weapon upgrade (smithing) menu.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen until it closes: menu 9 for UnlimitedRange, 25 for LimitedRange.",
       "Params": [
         {
           "Name": "type",
@@ -228,7 +228,7 @@
           "Description": "Which upgrade menu to open: UnlimitedRange is the full smith, LimitedRange the limited one."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -249,7 +249,7 @@
           "Description": "-1 in vanilla scripts."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -258,7 +258,7 @@
       "Id": 30,
       "Name": "OpenRepository",
       "Description": "Opens the item storage (chest) menu.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(3, 0) until it closes.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -288,7 +288,7 @@
       "Params": [
         {
           "Name": "distance",
-          "Format": "metres",
+          "Format": "metres (float)",
           "Description": "The distance from this character. Vanilla uses values such as 17, 30, 50, 90, 100 and 150."
         }
       ],
@@ -300,7 +300,7 @@
       "Bank": 1,
       "Id": 39,
       "Name": "ClearPlayerDamageInfo",
-      "Description": "Clears the record of damage the player took. Vanilla calls it when the player rests at a site of grace.",
+      "Description": "Clears the record that the player was attacked, so HasPlayerBeenAttacked returns 0 again. Vanilla calls it when the player rests at a site of grace.",
       "Verified": false
     },
     {
@@ -309,7 +309,7 @@
       "Bank": 1,
       "Id": 40,
       "Name": "OfferHumanity",
-      "Description": "Activates (discovers) the site of grace this script belongs to.\n\nVanilla calls it at a grace that is not yet active (CompareBonfireLevel(LessOrEqual, 0)), followed by UpdatePlayerRespawnPoint.",
+      "Description": "Activates (discovers) the site of grace this script belongs to.\n\nVanilla calls it at a grace that is not yet active (when CompareBonfireLevel(NotEqual, 0) is false), followed by UpdatePlayerRespawnPoint.",
       "Verified": false
     },
     {
@@ -318,12 +318,12 @@
       "Bank": 1,
       "Id": 41,
       "Name": "StartWarpMenuInit",
-      "Description": "Opens the fast travel menu. Not used in Elden Ring's vanilla scripts.",
+      "Description": "Opens the fast travel menu (menu 2 for CheckSpecificPersonMenuIsOpen). Not used in Elden Ring's vanilla scripts.",
       "Params": [
         {
           "Name": "bonfireWarpId",
-          "Format": "-1",
-          "Description": "The BonfireWarpParam row to start on, or -1."
+          "Format": "-1 for none",
+          "Description": "The BonfireWarpParam row to start on, or -1. Optional."
         }
       ],
       "Verified": false
@@ -339,7 +339,7 @@
         {
           "Name": "resetWorld",
           "Format": "0 or 1",
-          "Description": "1 respawns enemies."
+          "Description": "1 respawns enemies. Any value other than 0 counts as 1."
         },
         {
           "Name": "resetMainCharacter",
@@ -363,8 +363,8 @@
         },
         {
           "Name": "worldResetDelayS",
-          "Format": "seconds",
-          "Description": "Delay before the world reset happens."
+          "Format": "seconds (float)",
+          "Description": "Delay before the world reset happens. Vanilla passes 0.5."
         }
       ],
       "Verified": false
@@ -439,28 +439,28 @@
       "Id": 48,
       "Name": "OpenEquipmentChangeOfPurposeShop",
       "Description": "Opens the Ashes of War menu, for putting an Ash of War on a weapon and changing its affinity. Vanilla opens it at sites of grace and smiths.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(7, 0) until it closes.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
       "Kind": "Talk",
       "Bank": 1,
       "Id": 49,
-      "Name": "CombineMenuFlagAndEventFlag",
-      "Description": "Links a menu flag to an event flag, so a menu feature is available while the event flag is on.\n\nVanilla links menu flag 6001 to flags 232 to 235 just before opening the upgrade menu.",
+      "Name": "CopyEventFlagToMenuFlag",
+      "Description": "Copies the current state of an event flag into a menu flag, which the menus read to switch features on or off. It copies once: later changes to the event flag are not followed.\n\nThe first argument is the event flag and the second the menu flag, despite the old names. Vanilla copies event flag 6001 into menu flags 232 to 235 just before opening the upgrade menu.",
       "Params": [
         {
           "Name": "menuFlagId",
-          "Format": "",
-          "Description": "The menu flag. Vanilla uses 6001."
+          "Format": "event flag",
+          "Description": "Despite the name, the event flag to read. -1 or 0 counts as off. Vanilla uses 6001."
         },
         {
           "Name": "eventFlagId",
-          "Format": "",
-          "Description": "The event flag to link."
+          "Format": "0-350",
+          "Description": "Despite the name, the menu flag to set. Values above 350 are ignored."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -473,7 +473,7 @@
         {
           "Name": "unknown",
           "Format": "0",
-          "Description": "0 in vanilla scripts."
+          "Description": "0 in vanilla scripts. The game treats 1 differently from every other value; what 1 changes is not known."
         }
       ],
       "Verified": false
@@ -525,25 +525,25 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 57,
-      "Name": "ShuffleRNGSeed",
-      "Description": "Rolls a new random number for CompareRNGValue to test.\n\nVanilla calls SetRNGSeed and then ShuffleRNGSeed before testing with CompareRNGValue.",
+      "Name": "ShuffleRandomList",
+      "Description": "Makes a shuffled list of the numbers 0 to maxValue - 1 and starts at the beginning of it. NextRandomListValue then moves to the next number in the list, and CompareRandomListValue tests the current one. So each number comes up once before any repeats.\n\nVanilla calls it once, then calls NextRandomListValue before each CompareRandomListValue test.",
       "Params": [
         {
           "Name": "maxValue",
-          "Format": "0-100",
-          "Description": "The number of possible values. Vanilla uses 3, 10 and 100."
+          "Format": "1-100",
+          "Description": "How many numbers the list holds. Values above 100 are ignored (the old list stays). Vanilla uses 3, 10 and 100."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
       "Kind": "Talk",
       "Bank": 1,
       "Id": 58,
-      "Name": "SetRNGSeed",
-      "Description": "Seeds the random number used by ShuffleRNGSeed and CompareRNGValue.",
-      "Verified": false
+      "Name": "NextRandomListValue",
+      "Description": "Moves to the next number in the list made by ShuffleRandomList. When the list is used up, it is shuffled again.\n\nVanilla calls it just before testing the number with CompareRandomListValue.",
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -551,7 +551,7 @@
       "Bank": 1,
       "Id": 59,
       "Name": "ReplaceTool",
-      "Description": "Replaces a goods item in the player's inventory with another.\n\nVanilla uses it at sites of grace to swap a flask for its upgraded version.",
+      "Description": "Replaces a goods item in the player's inventory with another. Nothing happens when the player does not have the first item.\n\nVanilla uses it at sites of grace to swap a flask for its upgraded version.",
       "Params": [
         {
           "Name": "itemIdToReplace",
@@ -565,8 +565,8 @@
         },
         {
           "Name": "newItemQuantity",
-          "Format": "",
-          "Description": "How many of the new item to give. Vanilla uses 1."
+          "Format": "0 or 1",
+          "Description": "Not a quantity despite the name: the game only checks whether it is 1. Its effect is not known. Vanilla passes 1."
         }
       ],
       "Verified": false
@@ -593,8 +593,8 @@
       "Bank": 1,
       "Id": 64,
       "Name": "AddIzalithRankingPoints",
-      "Description": "Left over from Dark Souls. Not used in Elden Ring's vanilla scripts. Its effect is not known.",
-      "Verified": false
+      "Description": "Does nothing in Elden Ring: the game has no handler for it. Left over from Dark Souls.",
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -602,8 +602,8 @@
       "Bank": 1,
       "Id": 66,
       "Name": "AcquireGestureOld",
-      "Description": "An older form of AcquireGesture. Not used in vanilla scripts. Its effect is not known.",
-      "Verified": false
+      "Description": "Does nothing in Elden Ring: the game has no handler for it. Use AcquireGesture instead.",
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -624,7 +624,7 @@
       "Params": [
         {
           "Name": "time",
-          "Format": "seconds",
+          "Format": "seconds (float)",
           "Description": "The time to set."
         }
       ],
@@ -661,12 +661,12 @@
       "Bank": 1,
       "Id": 80,
       "Name": "StopEventAnimWithoutForcingConversationEnd",
-      "Description": "Stops the character's event animation without ending the conversation.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Description": "Interrupts this character's conversation without forcing it to end. It is ForceEndTalk without the forced end.\n\nIt does nothing when no conversation is running. Part of the standard clean-up block run when a conversation is interrupted or ends.",
       "Params": [
         {
           "Name": "unknown",
-          "Format": "0",
-          "Description": "Always 0 in vanilla scripts."
+          "Format": "",
+          "Description": "The interrupt reason to record. GetTalkInterruptReason returns it afterwards. Always 0 in vanilla scripts."
         }
       ],
       "Verified": false
@@ -682,10 +682,10 @@
         {
           "Name": "mode",
           "Format": "0 or 1",
-          "Description": "Which version of the menu to open. Vanilla uses 0 at Rennala and 1 at the Roundtable Hold mirror."
+          "Description": "Which version of the menu to open. Vanilla uses 0 at Rennala and 1 at the Roundtable Hold mirror. Other values open nothing."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -753,12 +753,12 @@
       "Bank": 1,
       "Id": 102,
       "Name": "SetMessageTagValue",
-      "Description": "Sets a number to fill into a tag in the next message text, such as a price shown in a talk option.",
+      "Description": "Sets a number to fill into a tag in message text, such as a price shown in a talk option.",
       "Params": [
         {
           "Name": "tagIndex",
           "Format": "0",
-          "Description": "Which tag to fill. 0 in vanilla scripts."
+          "Description": "Which tag to fill. The game looks the index up in a fixed table without checking it, so use only 0, the value vanilla uses."
         },
         {
           "Name": "value",
@@ -774,7 +774,7 @@
       "Bank": 1,
       "Id": 103,
       "Name": "TurnCharacterToFaceEntity",
-      "Description": "Turns this character to face another character, optionally playing an animation.\n\nVanilla checks GetWhetherChrEventAnimHasEnded to wait for the animation.",
+      "Description": "Turns a character, usually the player, to face another entity while it plays an animation.\n\nVanilla passes the player (10000) as the character and waits with GetWhetherChrEventAnimHasEnded(10000).",
       "Params": [
         {
           "Name": "animationId",
@@ -784,17 +784,17 @@
         {
           "Name": "CharacterEntityId",
           "Format": "",
-          "Description": "The character to face. 10000 is the player."
+          "Description": "The character that turns. 10000 is the player; 0 or -1 means this character."
         },
         {
           "Name": "unknown1",
-          "Format": "-1",
-          "Description": "Usually -1. Its meaning is not known."
+          "Format": "",
+          "Description": "The entity to face. 0 or -1 means this character. Usually -1; vanilla passes a script argument in a few places."
         },
         {
           "Name": "unknown2",
-          "Format": "-1",
-          "Description": "Always -1 in vanilla scripts."
+          "Format": "float",
+          "Description": "Read as a number with a fraction. Its meaning is not known. Always -1 in vanilla scripts."
         }
       ],
       "Verified": false
@@ -822,7 +822,7 @@
       "Id": 105,
       "Name": "OpenEstusAllotMenu",
       "Description": "Opens the menu for sharing flask charges between the Crimson Tears (HP) and Cerulean Tears (FP) flasks.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(14, 0) until it closes.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -830,36 +830,36 @@
       "Bank": 1,
       "Id": 108,
       "Name": "EstusAllocationUpdate",
-      "Description": "Sets how many flask charges go to the Crimson Tears (HP) flask. Vanilla adds one charge after the player uses an upgrade item at a site of grace.",
+      "Description": "Sets how many charges one flask has. The other flask keeps its charges.\n\nVanilla adds one HP charge after the player uses a Golden Seed at a site of grace: EstusAllocationUpdate(GetEstusAllocation(HP) + 1, 0).",
       "Params": [
         {
           "Name": "newFlaskCount",
           "Format": "",
-          "Description": "The new number of HP flask charges."
+          "Description": "The new number of charges for that flask."
         },
         {
           "Name": "unknown",
-          "Format": "0",
-          "Description": "0 in vanilla scripts."
+          "Format": "0 or 1",
+          "Description": "Which flask: 0 for Crimson Tears (HP), 1 for Cerulean Tears (FP), the same values as GetEstusAllocation. Other values do nothing."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
       "Kind": "Talk",
       "Bank": 1,
       "Id": 109,
-      "Name": "BonfireActivation",
-      "Description": "Sets the player's total number of flask charges (the value GetTotalBonfireLevel returns).\n\nVanilla adds one after taking the upgrade item at a site of grace.",
+      "Name": "SetFlaskUpgradeLevel",
+      "Description": "Sets the flask upgrade level, the value GetFlaskUpgradeLevel returns. Values are kept within 1 to 99.\n\nVanilla raises it by one when the player gives a Sacred Tear at a site of grace, up to 13 (a +12 flask). It also sets it from 2 to 13 to match the flask the player carries.",
       "Params": [
         {
           "Name": "newBonfireLevelTotal",
-          "Format": "",
-          "Description": "The new total. Vanilla checks the total against 13 before allowing another upgrade."
+          "Format": "1-99",
+          "Description": "The new level. 1 is a +0 flask; vanilla stops at 13."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -889,7 +889,7 @@
           "Description": "The last ShopLineupParam row to list (inclusive)."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -898,7 +898,7 @@
       "Id": 113,
       "Name": "ReallocateAttributes",
       "Description": "Opens the rebirth menu, where the player reassigns attribute points.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(19, 0) and checks DidYouDoSomethingInTheMenu(2) to see whether a rebirth was done.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -911,7 +911,7 @@
         {
           "Name": "resetWorld",
           "Format": "0 or 1",
-          "Description": "1 respawns enemies."
+          "Description": "1 respawns enemies. Any value other than 0 counts as 1."
         },
         {
           "Name": "resetMainCharacter",
@@ -945,32 +945,32 @@
         },
         {
           "Name": "blackScreenTime",
-          "Format": "seconds",
+          "Format": "seconds (float)",
           "Description": "How long the screen stays black."
         },
         {
           "Name": "clockStartupDelayS",
-          "Format": "seconds",
+          "Format": "seconds (float)",
           "Description": "Delay before the clock starts moving."
         },
         {
           "Name": "clockMoveTimeS",
-          "Format": "seconds",
+          "Format": "seconds (float)",
           "Description": "How long the clock takes to move."
         },
         {
           "Name": "clockFinishDelayS",
-          "Format": "seconds",
+          "Format": "seconds (float)",
           "Description": "Delay after the clock stops."
         },
         {
           "Name": "fadeOutTime",
-          "Format": "seconds",
+          "Format": "seconds (float)",
           "Description": "Length of the fade to black."
         },
         {
           "Name": "fadeInTime",
-          "Format": "seconds",
+          "Format": "seconds (float)",
           "Description": "Length of the fade back in."
         }
       ],
@@ -997,16 +997,16 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 120,
-      "Name": "EndMachine",
-      "Description": "Stops a state machine of this ESD file that is running.",
+      "Name": "SetMachineResult",
+      "Description": "Sets the value GetMachineResult returns. It does not stop anything by itself.\n\nIn vanilla every machine calls it with its own machine ID as its last step. The script that started the machine with RunMachine keeps running it until GetMachineResult returns that ID.",
       "Params": [
         {
           "Name": "machineId",
           "Format": "",
-          "Description": "The ID of the machine to stop."
+          "Description": "The value to report. Vanilla passes the ID of the machine that is ending."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1039,7 +1039,7 @@
       "Bank": 1,
       "Id": 123,
       "Name": "RequestAnimation",
-      "Description": "Asks this character to play an animation.\n\nVanilla usually runs it every frame in a while block, so the animation keeps playing while that state is active.",
+      "Description": "Asks a character to play a talk animation. It sets the animation request on the character's talk module, which its behavior script then plays.\n\nVanilla usually runs it every frame in a while block, so the animation keeps playing while that state is active.",
       "Params": [
         {
           "Name": "animationId",
@@ -1048,11 +1048,11 @@
         },
         {
           "Name": "unknown",
-          "Format": "-1",
-          "Description": "Always -1 in vanilla scripts."
+          "Format": "-1 for this character",
+          "Description": "The entity ID of the character to animate. -1 (or any value below 0) means this character. Always -1 in vanilla scripts."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1142,8 +1142,8 @@
         },
         {
           "Name": "unknown",
-          "Format": "1",
-          "Description": "1 in vanilla scripts. Possibly whether the effect is removed at once."
+          "Format": "0 or 1",
+          "Description": "A switch: any value other than 0 counts as 1. 1 in vanilla scripts. Possibly whether the effect is removed at once."
         }
       ],
       "Verified": false
@@ -1214,7 +1214,7 @@
         },
         {
           "Name": "delay",
-          "Format": "seconds",
+          "Format": "seconds (float)",
           "Description": "Vanilla passes 1.4. Probably the time before the character disappears."
         }
       ],
@@ -1227,7 +1227,7 @@
       "Id": 130,
       "Name": "OpenPhysickMenu",
       "Description": "Opens the menu for mixing crystal tears into the Flask of Wondrous Physick.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(21, 0) until it closes.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1255,8 +1255,8 @@
       "Params": [
         {
           "Name": "unknown",
-          "Format": "",
-          "Description": "2 in vanilla scripts. Its meaning is not known."
+          "Format": "seconds (float)",
+          "Description": "Stored where HideClock stores its fade time, so probably how long the clock takes to fade in. 2 in vanilla scripts."
         }
       ],
       "Verified": false
@@ -1271,8 +1271,8 @@
       "Params": [
         {
           "Name": "fadeTime",
-          "Format": "seconds",
-          "Description": "Vanilla passes 0.5. Probably how long the clock takes to fade."
+          "Format": "seconds (float)",
+          "Description": "Vanilla passes 0.5. Probably how long the clock takes to fade out."
         }
       ],
       "Verified": false
@@ -1372,7 +1372,7 @@
           "Description": "The last ShopLineupParam row to list (inclusive)."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1380,8 +1380,8 @@
       "Bank": 1,
       "Id": 136,
       "Name": "OpenBuddyUpgradeMenu",
-      "Description": "Opens the spirit ash upgrade menu (spirit tuning).",
-      "Verified": false
+      "Description": "Opens the spirit ash upgrade menu (spirit tuning).\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(23, 0) until it closes.",
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1390,7 +1390,7 @@
       "Id": 137,
       "Name": "OpenGreatRuneEquipMenu",
       "Description": "Opens the menu for equipping a Great Rune.\n\nVanilla waits with CheckSpecificPersonMenuIsOpen(24, 0) until it closes.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1414,20 +1414,20 @@
       "Bank": 1,
       "Id": 139,
       "Name": "SetLookAtEntityForTalk",
-      "Description": "Makes this character look at another entity while talking. Vanilla runs it every frame in a while block.",
+      "Description": "Sets what the player and this character look at during a conversation. The first argument is for the player, the second for this character.\n\nVanilla runs SetLookAtEntityForTalk(-1, 10000) every frame in a while block, so the two look at each other.",
       "Params": [
         {
           "Name": "unknown",
-          "Format": "-1",
-          "Description": "-1 in vanilla scripts (0 once, with entity 0, apparently to clear it)."
+          "Format": "entity ID",
+          "Description": "What the player looks at: -1 for this character, 0 to leave it unchanged, or an entity ID."
         },
         {
           "Name": "entityId",
-          "Format": "",
-          "Description": "The entity to look at. 10000 is the player."
+          "Format": "entity ID",
+          "Description": "What this character looks at: -1 for the player, 0 to leave it unchanged, or an entity ID. 10000 is the player."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1440,7 +1440,7 @@
         {
           "Name": "canOpen",
           "Format": "0 or 1",
-          "Description": "1 allows the map, 0 blocks it."
+          "Description": "1 allows the map. Any other value blocks it."
         }
       ],
       "Verified": false
@@ -1451,15 +1451,15 @@
       "Bank": 1,
       "Id": 141,
       "Name": "RecordPlayLog",
-      "Description": "Writes an entry to the game's play log (telemetry). It has no effect on gameplay.\n\nVanilla calls it when opening a menu, passing the same menu number that CheckSpecificPersonMenuIsOpen uses for it.",
+      "Description": "Does nothing in the retail game: the game's handler for it is empty. It was meant for the play log (telemetry).\n\nVanilla calls it when opening a menu, passing the same menu number that CheckSpecificPersonMenuIsOpen uses for it.",
       "Params": [
         {
           "Name": "menuId",
           "Format": "",
-          "Description": "The menu number to log, for example 5 for a shop."
+          "Description": "The menu number, for example 5 for a shop. Not used."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1480,7 +1480,7 @@
           "Description": "The last ShopLineupParam row to list (inclusive)."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1501,7 +1501,7 @@
           "Description": "The last ShopLineupParam row to list (inclusive)."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1522,7 +1522,7 @@
           "Description": "The last ShopLineupParam row to list (inclusive)."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1535,7 +1535,7 @@
         {
           "Name": "mode",
           "Format": "0 or 1",
-          "Description": "Which version of the menu to open."
+          "Description": "Which version of the menu to open. Other values open nothing."
         },
         {
           "Name": "StartShopLineupParamRow",
@@ -1548,7 +1548,7 @@
           "Description": "The last ShopLineupParam row to list (inclusive)."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1595,7 +1595,7 @@
           "Description": "The last ShopLineupParam row to list (inclusive)."
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1617,8 +1617,8 @@
         },
         {
           "Name": "unknown",
-          "Format": "-1",
-          "Description": "Always -1 in vanilla scripts."
+          "Format": "event flag, -1 for none",
+          "Description": "An event flag that must be on for the option to be added. -1 adds it always. Always -1 in vanilla scripts."
         },
         {
           "Name": "sortId",
@@ -1628,7 +1628,7 @@
         {
           "Name": "addIndicator",
           "Format": "0 or 1",
-          "Description": "1 marks the option as new."
+          "Description": "1 marks the option as new. Any value other than 0 counts as 1."
         }
       ],
       "Verified": false
@@ -1639,17 +1639,17 @@
       "Bank": 1,
       "Id": 150,
       "Name": "ShowShopMessageAlt",
-      "Description": "Opens the talk menu like ShowShopMessage, optionally ordering the options by the sort key given to AddTalkListDataAlt.",
+      "Description": "Opens the talk menu like ShowShopMessage, with a second switch that orders the options by the sort key given to AddTalkListDataAlt.\n\nIt opens the same menu as ShowShopMessage (menu 1).",
       "Params": [
         {
           "Name": "optionsType",
           "Format": "",
-          "Description": "The menu style. Vanilla mostly uses Regular."
+          "Description": "The menu style, as for ShowShopMessage. Vanilla mostly uses Regular."
         },
         {
           "Name": "useSortId",
           "Format": "0 or 1",
-          "Description": "1 orders the options by sort key. Vanilla always passes 1."
+          "Description": "1 orders the options by sort key. Any value other than 0 counts as 1. Vanilla always passes 1."
         }
       ],
       "Verified": false
@@ -1670,7 +1670,7 @@
         {
           "Name": "unlocked1",
           "Format": "0 or 1",
-          "Description": "Vanilla passes GetEventFlag(60350). Probably whether a match type is unlocked."
+          "Description": "Vanilla passes GetEventFlag(60350). Probably whether a match type is unlocked. Any value other than 0 counts as 1."
         },
         {
           "Name": "unlocked2",
@@ -1722,16 +1722,16 @@
       "Kind": "Talk",
       "Id": 0,
       "Name": "GetWhetherEnemiesAreNearby",
-      "Description": "Checks whether there are enemies close to this character.",
+      "Description": "Checks whether the nearest enemy of this character is closer than a distance.",
       "Params": [
         {
           "Name": "distance",
           "Format": "metres",
-          "Description": "The search radius. Vanilla passes 8."
+          "Description": "The search radius. Vanilla passes 8, or a value passed into the script."
         }
       ],
-      "Returns": "1 when enemies are nearby, else 0.",
-      "Verified": false
+      "Returns": "1 when the nearest enemy is closer than the distance, else 0. 0 when there is no enemy.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1765,18 +1765,18 @@
       "Kind": "Talk",
       "Id": 6,
       "Name": "GetSelfHP",
-      "Description": "Gets this character's current HP. Vanilla compares it with values up to 95, so it is probably a percentage of max HP.",
-      "Returns": "This character's HP, probably as a percentage (0-100).",
-      "Verified": false
+      "Description": "Gets this character's current HP as a percentage of its maximum HP.",
+      "Returns": "A percentage from 0 to 100, with a fraction. 0 when the character is missing.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 8,
       "Name": "GetRelativeAngleBetweenPlayerAndSelf",
-      "Description": "Gets the angle between the direction the player faces and the direction from the player to this character. Small values mean the player is looking at this character.",
+      "Description": "Gets the angle between the direction the player faces and the direction from the player to this character, seen from above. Small values mean the player is looking at this character.",
       "Returns": "The angle in degrees (0-180).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1792,18 +1792,18 @@
       "Kind": "Talk",
       "Id": 10,
       "Name": "GetRelativeAngleBetweenSelfAndPlayer",
-      "Description": "Gets the angle between the direction this character faces and the direction from this character to the player. Small values mean this character is facing the player.",
+      "Description": "Gets the angle between the direction this character faces and the direction from this character to the player, seen from above. Small values mean this character is facing the player.",
       "Returns": "The angle in degrees (0-180).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 12,
       "Name": "GetTalkInterruptReason",
-      "Description": "Gets a code for why the conversation was interrupted.\n\nVanilla only compares it with 6, next to the 'player walked away' distance check, and ends the conversation when it matches.",
-      "Returns": "An interrupt reason code. The meaning of the codes other than 6 is not known.",
-      "Verified": false
+      "Description": "Gets the code recorded when this character's conversation was interrupted. ForceEndTalk and StopEventAnimWithoutForcingConversationEnd record their argument as the code.\n\nVanilla only compares it with 6, next to the 'player walked away' distance check, and ends the conversation when it matches.",
+      "Returns": "The interrupt reason code. -1 when there is no conversation. The meaning of the codes other than 6 is not known.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1886,9 +1886,9 @@
       "Kind": "Talk",
       "Id": 22,
       "Name": "GetGenericDialogButtonResult",
-      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog.",
-      "Returns": "The button pressed, as a DialogResult value.",
-      "Verified": false
+      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog.\n\nVanilla mostly checks for 1 (Left, the first button).",
+      "Returns": "0, 1 or 2 (the DialogResult values Cancel, Left and Right). -1 when there is no result. Leave (3) is never returned.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1942,19 +1942,19 @@
       "Params": [
         {
           "Name": "actionType",
-          "Format": "",
-          "Description": "Which kind of action to check. Not a menu number. Vanilla uses 0 after shops, 1 after the appearance menu, 2 after rebirth, 3 and 4 after the duplication menus (OpenDupeShop mode 0 and 1), and 11 once."
+          "Format": "0-4",
+          "Description": "Which kind of action to check. Not a menu number. Vanilla uses 0 after shops, 1 after the appearance menu, 2 after rebirth, and 3 and 4 after the duplication menus (OpenDupeShop mode 0 and 1). Other values, such as Talk (11) used once in vanilla, always give 0."
         }
       ],
       "Returns": "1 when the player did that action, else 0.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 33,
       "Name": "HasPlayerBeenAttacked",
-      "Description": "Checks whether the player has been attacked. Vanilla uses it to stand the player up from resting at a site of grace; ClearPlayerDamageInfo is called when the rest starts.",
+      "Description": "Checks whether the player has been attacked. Vanilla uses it to stand the player up from resting at a site of grace. ClearPlayerDamageInfo resets it, and vanilla calls that when the rest starts.",
       "Returns": "1 when the player has been attacked, else 0.",
       "Verified": false
     },
@@ -1964,8 +1964,8 @@
       "Id": 34,
       "Name": "GetPlayerYDistance",
       "Description": "Gets the vertical distance between this character and the player. Used once in vanilla.",
-      "Returns": "The vertical distance, probably in metres.",
-      "Verified": false
+      "Returns": "The height difference in metres, always 0 or more. -1 when either character is missing.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1977,7 +1977,7 @@
         {
           "Name": "state",
           "Format": "0 or 1",
-          "Description": "The state to compare with."
+          "Description": "The state to compare with. Any value other than 1 tests for 0."
         }
       ],
       "Returns": "1 when the grace is in that state, else 0.",
@@ -2035,7 +2035,7 @@
       "Kind": "Talk",
       "Id": 46,
       "Name": "RelativeAngleBetweenTwoPlayersWithAxis",
-      "Description": "Gets the angle between this character's facing, turned by an offset, and the direction to the player. With an offset of 180 it measures from this character's back.",
+      "Description": "Gets the angle between this character's facing, turned by an offset, and the direction from this character to the player, seen from above. With an offset of 180 it measures from this character's back.\n\nWith an offset of 0 it is the same as GetRelativeAngleBetweenSelfAndPlayer.",
       "Params": [
         {
           "Name": "axisDegrees",
@@ -2044,7 +2044,7 @@
         }
       ],
       "Returns": "The angle in degrees (0-180).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2086,8 +2086,8 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 50,
-      "Name": "CompareRNGValue",
-      "Description": "Compares the random number rolled by ShuffleRNGSeed with a value, to pick random dialogue.",
+      "Name": "CompareRandomListValue",
+      "Description": "Compares the current number from the list made by ShuffleRandomList with a value, to pick random dialogue. Call NextRandomListValue first to move to the next number.",
       "Params": [
         {
           "Name": "comparison",
@@ -2097,11 +2097,11 @@
         {
           "Name": "value",
           "Format": "",
-          "Description": "The value to compare with. Must be below the maximum given to ShuffleRNGSeed."
+          "Description": "The value to compare with. The numbers run from 0 to the maximum given to ShuffleRandomList, minus 1."
         }
       ],
-      "Returns": "1 when the comparison holds, else 0.",
-      "Verified": false
+      "Returns": "1 when the comparison holds, else 0. Always 0 before ShuffleRandomList has been called.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2117,9 +2117,9 @@
       "Kind": "Talk",
       "Id": 55,
       "Name": "GetPlayerRemainingHP",
-      "Description": "Gets the player's remaining HP. Vanilla compares it with 30, so it is probably a percentage of max HP.",
-      "Returns": "The player's HP, probably as a percentage (0-100).",
-      "Verified": false
+      "Description": "Gets the player's current HP as a percentage of their maximum HP. Vanilla compares it with 30.",
+      "Returns": "A percentage from 0 to 100, with a fraction.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2227,9 +2227,9 @@
       "Kind": "Talk",
       "Id": 62,
       "Name": "GetValueFromNumberSelectDialog",
-      "Description": "Gets the number the player chose in the quantity dialog opened with OpenChooseQuantityDialog.",
+      "Description": "Gets the number the player chose in the quantity dialog opened with OpenChooseQuantityDialog. Vanilla removes that many of the item from the player afterwards.",
       "Returns": "The quantity chosen.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2291,7 +2291,7 @@
       "Kind": "Talk",
       "Id": 104,
       "Name": "GetPlayerStat",
-      "Description": "Gets one of the player's stats. Vanilla uses it with RuneLevel (the player's level).",
+      "Description": "Gets one of the player's stats. Vanilla uses it with RuneLevel (the player's level).\n\nOnly the values 0 to 16, 33 (RuneLevel) and 34 are read. The other names come from Dark Souls III and always give 0.",
       "Params": [
         {
           "Name": "stat",
@@ -2299,8 +2299,8 @@
           "Description": "The stat to read."
         }
       ],
-      "Returns": "The stat's value.",
-      "Verified": false
+      "Returns": "The stat's value. 0 for an unread stat.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2312,18 +2312,18 @@
         {
           "Name": "CharacterEntityId",
           "Format": "",
-          "Description": "The character's entity ID. 10000 is the player."
+          "Description": "The character's entity ID. 10000 is the player. 0 or -1 means this character."
         }
       ],
-      "Returns": "1 when the animation has ended, else 0.",
-      "Verified": false
+      "Returns": "1 when the animation has ended, else 0. Also 1 when the character is not found.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 109,
       "Name": "GetEstusAllocation",
-      "Description": "Gets how many flask charges are given to one flask.",
+      "Description": "Gets how many charges one flask has.",
       "Params": [
         {
           "Name": "flaskToCheck",
@@ -2331,17 +2331,17 @@
           "Description": "HP for the Crimson Tears flask, FP for the Cerulean Tears flask."
         }
       ],
-      "Returns": "The number of charges allotted to that flask.",
-      "Verified": false
+      "Returns": "The number of charges of that flask. 0 for any other value.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 110,
-      "Name": "GetTotalBonfireLevel",
-      "Description": "Gets the player's total number of flask charges (set with BonfireActivation).",
-      "Returns": "The total number of flask charges.",
-      "Verified": false
+      "Name": "GetFlaskUpgradeLevel",
+      "Description": "Gets the flask upgrade level set with SetFlaskUpgradeLevel. 1 is a +0 flask.\n\nVanilla compares it with 13 (a +12 flask) before allowing another Sacred Tear upgrade.",
+      "Returns": "The flask upgrade level (1-99; 13 at most in vanilla).",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2398,9 +2398,9 @@
       "Kind": "Talk",
       "Id": 202,
       "Name": "GetMachineResult",
-      "Description": "Gets the value returned by the state machine run with RunMachine.",
-      "Returns": "The machine's return value.",
-      "Verified": false
+      "Description": "Gets the value set with SetMachineResult.\n\nVanilla runs a machine with RunMachine until GetMachineResult returns that machine's ID, which the machine reports with SetMachineResult as its last step.",
+      "Returns": "The value from SetMachineResult. -1 when there is none.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2423,52 +2423,52 @@
       "Kind": "Talk",
       "Id": 205,
       "Name": "GetBuddyStoneIsSpecial",
-      "Description": "Spirit summoning scripts only: reads whether this summoning point is a special one (its BuddyStoneParam row).",
-      "Returns": "1 when the summoning point is special, else 0.",
-      "Verified": false
+      "Description": "Spirit summoning scripts only: reads whether this summoning point is a special one (isSpecial in its BuddyStoneParam row). The row is the one whose talk character entity ID is this character's.",
+      "Returns": "1 when the summoning point is special, else 0. 0 when there is no row.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 206,
       "Name": "GetBuddyStoneSummonedEventFlag",
-      "Description": "Spirit summoning scripts only: gets the event flag this summoning point sets while spirits are summoned (from its BuddyStoneParam row).",
-      "Returns": "An event flag ID.",
-      "Verified": false
+      "Description": "Spirit summoning scripts only: gets the event flag set once spirits have been summoned at this point (summonedEventFlagId in its BuddyStoneParam row). While the flag is on, the point can't summon again.",
+      "Returns": "An event flag ID. 0 when the row has none (-1) or there is no row.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 207,
       "Name": "GetBuddyStoneEliminateTarget",
-      "Description": "Spirit summoning scripts only: gets the enemy that must be defeated for this summoning point (from its BuddyStoneParam row). Vanilla passes it to SetBuddyEliminateTarget.",
-      "Returns": "An entity ID. Below 0 when there is none.",
-      "Verified": false
+      "Description": "Spirit summoning scripts only: gets the character or group the spirits summoned here should defeat (eliminateTargetEntityId in its BuddyStoneParam row). Vanilla passes it to SetBuddyEliminateTarget.",
+      "Returns": "An entity ID. 0 when there is no row.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 208,
       "Name": "GetBuddyStoneBuddyID",
-      "Description": "Spirit summoning scripts only: gets the ID of the spirit summoned at this summoning point.",
-      "Returns": "A buddy ID. Vanilla compares it with values such as 802400.",
-      "Verified": false
+      "Description": "Spirit summoning scripts only: gets the spirit summoned at a special summoning point (buddyId in its BuddyStoneParam row).",
+      "Returns": "A BuddyParam row ID. Vanilla compares it with values such as 802400. -1 when there is no row.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 209,
       "Name": "GetBuddyStoneSpEffect",
-      "Description": "Spirit summoning scripts only: gets a SpEffect tied to a summoned spirit. Vanilla passes GetBuddyStoneBuddyID().",
+      "Description": "Spirit summoning scripts only: gets the SpEffect a spirit needs before it can be summoned (triggerSpEffectId in its BuddyParam row). Vanilla passes GetBuddyStoneBuddyID().",
       "Params": [
         {
           "Name": "buddyId",
           "Format": "",
-          "Description": "The spirit's buddy ID."
+          "Description": "The BuddyParam row."
         }
       ],
-      "Returns": "A SpEffectParam row ID.",
-      "Verified": false
+      "Returns": "A SpEffectParam row ID. -1 when the row is not found.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2485,17 +2485,17 @@
       "Id": 211,
       "Name": "GetEntityID",
       "Description": "Gets the entity ID of the character this talk script runs on.",
-      "Returns": "An entity ID.",
-      "Verified": false
+      "Returns": "An entity ID. 0 when the character is missing.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 212,
       "Name": "GetBuddyStoneDopingSpEffect",
-      "Description": "Spirit summoning scripts only: gets the SpEffect this summoning point gives its spirits (from its BuddyStoneParam row). Vanilla applies it with GiveSpEffectToEntity.",
-      "Returns": "A SpEffectParam row ID.",
-      "Verified": false
+      "Description": "Spirit summoning scripts only: gets the SpEffect this summoning point gives its spirits (dopingSpEffectId in its BuddyStoneParam row). Vanilla applies it with GiveSpEffectToEntity.",
+      "Returns": "A SpEffectParam row ID. -1 when there is no row.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2520,18 +2520,18 @@
       "Kind": "Talk",
       "Id": 215,
       "Name": "GetBuddyStoneOverwriteActivateRegion",
-      "Description": "Spirit summoning scripts only: gets the region that replaces the summoning point's distance check, if any (from its BuddyStoneParam row). Vanilla uses it with AreaExists and IsEntityInArea, and falls back to GetBuddyStoneActivateRange.",
-      "Returns": "A region entity ID.",
-      "Verified": false
+      "Description": "Spirit summoning scripts only: gets the region that replaces the summoning point's distance check, if any (overwriteActivateRegionEntityId in its BuddyStoneParam row). Vanilla uses it with AreaExists and IsEntityInArea, and falls back to GetBuddyStoneActivateRange.",
+      "Returns": "A region entity ID. 0 when the row has none (-1) or there is no row.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 216,
       "Name": "GetBuddyStoneActivateRange",
-      "Description": "Spirit summoning scripts only: gets how close the player must be for the summoning point to activate (from its BuddyStoneParam row).",
-      "Returns": "The distance in metres.",
-      "Verified": false
+      "Description": "Spirit summoning scripts only: gets how close the target enemy must be for the summoning point to activate (activateRange in its BuddyStoneParam row).",
+      "Returns": "The distance in metres. -1 when there is no row.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2543,11 +2543,11 @@
         {
           "Name": "areaEntityId",
           "Format": "",
-          "Description": "The region's entity ID."
+          "Description": "The region's entity ID. -1 counts as 0."
         }
       ],
       "Returns": "1 when the region exists, else 0.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2559,12 +2559,12 @@
         {
           "Name": "inArea",
           "Format": "0 or 1",
-          "Description": "1 tests for inside, 0 for outside."
+          "Description": "1 tests for inside, 0 for outside. Any value other than 0 counts as 1."
         },
         {
           "Name": "targetEntityId",
           "Format": "",
-          "Description": "The entity to test. 10000 is the player."
+          "Description": "The entity to test. 10000 is the player; a value below 0 means this character."
         },
         {
           "Name": "areaEntityId",
@@ -2572,89 +2572,89 @@
           "Description": "The region's entity ID."
         }
       ],
-      "Returns": "1 when the test holds, else 0.",
-      "Verified": false
+      "Returns": "1 when the test holds, else 0. 0 when the entity is not found.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 219,
       "Name": "GetMorningHours",
-      "Description": "Gets the hour of the 'morning' time used by 'Pass time' at a site of grace. Use with SetCurrentTime.",
+      "Description": "Gets the hour of the 'morning' time used by 'Pass time' at a site of grace (morningIngameHour in GameSystemCommonParam). Use with SetCurrentTime.",
       "Returns": "The hour (0-23).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 220,
       "Name": "GetMorningMinutes",
-      "Description": "Gets the minute of the 'morning' time used by 'Pass time' at a site of grace.",
+      "Description": "Gets the minute of the 'morning' time used by 'Pass time' at a site of grace (morningIngameMinute in GameSystemCommonParam).",
       "Returns": "The minute (0-59).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 221,
       "Name": "GetMorningSeconds",
-      "Description": "Gets the second of the 'morning' time used by 'Pass time' at a site of grace.",
+      "Description": "Gets the second of the 'morning' time used by 'Pass time' at a site of grace (morningIngameSecond in GameSystemCommonParam).",
       "Returns": "The second (0-59).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 222,
       "Name": "GetNoonHours",
-      "Description": "Gets the hour of the 'noon' time used by 'Pass time' at a site of grace. Use with SetCurrentTime.",
+      "Description": "Gets the hour of the 'noon' time used by 'Pass time' at a site of grace (noonIngameHour in GameSystemCommonParam). Use with SetCurrentTime.",
       "Returns": "The hour (0-23).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 223,
       "Name": "GetNoonMinutes",
-      "Description": "Gets the minute of the 'noon' time used by 'Pass time' at a site of grace.",
+      "Description": "Gets the minute of the 'noon' time used by 'Pass time' at a site of grace (noonIngameMinute in GameSystemCommonParam).",
       "Returns": "The minute (0-59).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 224,
       "Name": "GetNoonSeconds",
-      "Description": "Gets the second of the 'noon' time used by 'Pass time' at a site of grace.",
+      "Description": "Gets the second of the 'noon' time used by 'Pass time' at a site of grace (noonIngameSecond in GameSystemCommonParam).",
       "Returns": "The second (0-59).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 225,
       "Name": "GetNightHours",
-      "Description": "Gets the hour of the 'nightfall' time used by 'Pass time' at a site of grace. Use with SetCurrentTime.",
+      "Description": "Gets the hour of the 'nightfall' time used by 'Pass time' at a site of grace (nightIngameHour in GameSystemCommonParam). Use with SetCurrentTime.",
       "Returns": "The hour (0-23).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 226,
       "Name": "GetNightMinutes",
-      "Description": "Gets the minute of the 'nightfall' time used by 'Pass time' at a site of grace.",
+      "Description": "Gets the minute of the 'nightfall' time used by 'Pass time' at a site of grace (nightIngameMinute in GameSystemCommonParam).",
       "Returns": "The minute (0-59).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 227,
       "Name": "GetNightSeconds",
-      "Description": "Gets the second of the 'nightfall' time used by 'Pass time' at a site of grace.",
+      "Description": "Gets the second of the 'nightfall' time used by 'Pass time' at a site of grace (nightIngameSecond in GameSystemCommonParam).",
       "Returns": "The second (0-59).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2695,16 +2695,16 @@
       "Kind": "Talk",
       "Id": 231,
       "Name": "GetRelativeAngleToPlayerWithAxis",
-      "Description": "Gets the angle between this character's facing, turned by an offset, and the direction to the player. Vanilla uses it with 90 to tell which side of the character the player stands on.",
+      "Description": "Gets the angle between the player's facing, turned by an offset, and the direction from the player to this character, seen from above. With an offset of 0 it is the same as GetRelativeAngleBetweenPlayerAndSelf.\n\nVanilla passes 90.",
       "Params": [
         {
           "Name": "axisDegrees",
           "Format": "degrees",
-          "Description": "The offset added to this character's facing."
+          "Description": "The offset added to the player's facing."
         }
       ],
       "Returns": "The angle in degrees (0-180).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2713,7 +2713,7 @@
       "Name": "IsTimePassFadeOutInProgress",
       "Description": "Checks whether a time-passing fade started by SetCurrentTime or FadeOutAndPassTime is still running.",
       "Returns": "1 while the fade is running, else 0.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2734,7 +2734,7 @@
         {
           "Name": "itemCategory",
           "Format": "",
-          "Description": "The item's type."
+          "Description": "The item's type. Values other than Weapon, Protector, Accessory and Goods count as Weapon."
         },
         {
           "Name": "itemId",
@@ -2743,7 +2743,7 @@
         }
       ],
       "Returns": "The item's sort ID.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2768,7 +2768,7 @@
       "Kind": "Talk",
       "Id": 239,
       "Name": null,
-      "Description": "An unnamed function used once in vanilla, added together with a work value in a condition. Its effect is not known.",
+      "Description": "An unnamed function. It reads a number from the result of the last menu, next to the values DidYouDoSomethingInTheMenu reads. Its exact meaning is not known.\n\nUsed once in vanilla, right after a shop closes where the player bought something: the script adds it to a work value and sets event flags for totals of 1, 2 and 3.",
       "Returns": "A number. Its meaning is not known.",
       "Verified": false
     }

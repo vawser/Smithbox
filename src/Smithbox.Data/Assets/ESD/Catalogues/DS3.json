@@ -281,9 +281,24 @@
         {
           "Bank": 1,
           "Id": 36,
-          "Name": "ClearTalkDisabledState",
+          "Name": "RestartTalkDisabledTimer",
+          "OldNames": [
+            "ClearTalkDisabledState"
+          ],
           "Args": [],
           "Seen": true
+        },
+        {
+          "Bank": 1,
+          "Id": 37,
+          "Name": "SetTalkDisableStateMaxDuration",
+          "Args": [
+            {
+              "Name": "seconds",
+              "Type": "float"
+            }
+          ],
+          "Comment": "sets how long HasDisableTalkPeriodElapsed waits; not used in vanilla"
         },
         {
           "Bank": 1,
@@ -391,15 +406,20 @@
         {
           "Bank": 1,
           "Id": 49,
-          "Name": "CombineMenuFlagAndEventFlag",
+          "Name": "CopyEventFlagToMenuFlag",
+          "OldNames": [
+            "CombineMenuFlagAndEventFlag"
+          ],
           "Args": [
             {
-              "Name": "menuFlagId",
-              "Type": "int"
+              "Name": "eventFlagId",
+              "Type": "int",
+              "Role": "EventFlag"
             },
             {
-              "Name": "eventFlagId",
-              "Type": "int"
+              "Name": "menuFlagId",
+              "Type": "int",
+              "Comment": "0 to 499"
             }
           ],
           "Seen": true
@@ -490,7 +510,10 @@
         {
           "Bank": 1,
           "Id": 57,
-          "Name": "ShuffleRNGSeed",
+          "Name": "ShuffleRandomList",
+          "OldNames": [
+            "ShuffleRNGSeed"
+          ],
           "Args": [
             {
               "Name": "maxValue",
@@ -503,7 +526,10 @@
         {
           "Bank": 1,
           "Id": 58,
-          "Name": "SetRNGSeed",
+          "Name": "NextRandomListValue",
+          "OldNames": [
+            "SetRNGSeed"
+          ],
           "Args": [],
           "Seen": true
         },
@@ -816,8 +842,9 @@
               "Type": "int"
             },
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "flask",
+              "Type": "enum",
+              "Enum": "EstusType"
             }
           ],
           "Seen": true
@@ -1372,7 +1399,10 @@
         },
         {
           "Id": 50,
-          "Name": "CompareRNGValue",
+          "Name": "CompareRandomListValue",
+          "OldNames": [
+            "CompareRNGValue"
+          ],
           "Args": [
             {
               "Name": "comparison",
@@ -1751,7 +1781,7 @@
             },
             {
               "Value": 1,
-              "Name": "NotEqual"
+              "Name": "Less"
             },
             {
               "Value": 2,
@@ -1759,7 +1789,7 @@
             },
             {
               "Value": 3,
-              "Name": "Less"
+              "Name": "LessOrEqual"
             },
             {
               "Value": 4,
@@ -1767,7 +1797,7 @@
             },
             {
               "Value": 5,
-              "Name": "LessOrEqual"
+              "Name": "NotEqual"
             }
           ]
         },

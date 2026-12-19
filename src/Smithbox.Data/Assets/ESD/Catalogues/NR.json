@@ -330,7 +330,10 @@
         {
           "Bank": 1,
           "Id": 57,
-          "Name": "ShuffleRNGSeed",
+          "Name": "ShuffleRandomList",
+          "OldNames": [
+            "ShuffleRNGSeed"
+          ],
           "Args": [
             {
               "Name": "maxValue",
@@ -343,7 +346,10 @@
         {
           "Bank": 1,
           "Id": 58,
-          "Name": "SetRNGSeed",
+          "Name": "NextRandomListValue",
+          "OldNames": [
+            "SetRNGSeed"
+          ],
           "Args": [],
           "Seen": true
         },
@@ -520,7 +526,10 @@
         {
           "Bank": 1,
           "Id": 109,
-          "Name": "BonfireActivation",
+          "Name": "SetFlaskUpgradeLevel",
+          "OldNames": [
+            "BonfireActivation"
+          ],
           "Args": [
             {
               "Name": "newBonfireLevelTotal",
@@ -611,7 +620,10 @@
         {
           "Bank": 1,
           "Id": 120,
-          "Name": "EndMachine",
+          "Name": "SetMachineResult",
+          "OldNames": [
+            "EndMachine"
+          ],
           "Args": [
             {
               "Name": "machineId",
@@ -837,6 +849,7 @@
         {
           "Bank": 1,
           "Id": 163,
+          "Name": "SetProgressEntryState",
           "Args": [
             {
               "Name": "unk",
@@ -860,6 +873,7 @@
         {
           "Bank": 1,
           "Id": 166,
+          "Name": "SetHeroProgressStep2",
           "Args": [
             {
               "Name": "unk",
@@ -887,6 +901,20 @@
               "Name": "EndShopLineupParamRow",
               "Type": "int",
               "Role": "Shop"
+            },
+            {
+              "Name": "StartShopLineupParamRow2",
+              "Type": "int",
+              "Role": "Shop",
+              "Optional": true,
+              "Comment": "a second range; -1 when left out"
+            },
+            {
+              "Name": "EndShopLineupParamRow2",
+              "Type": "int",
+              "Role": "Shop",
+              "Optional": true,
+              "Comment": "a second range; -1 when left out"
             }
           ],
           "Seen": true
@@ -894,6 +922,7 @@
         {
           "Bank": 1,
           "Id": 169,
+          "Name": "SetHeroProgressStep",
           "Args": [
             {
               "Name": "unk",
@@ -923,6 +952,7 @@
         {
           "Bank": 1,
           "Id": 172,
+          "Name": "SetGroupTalkLookTargets",
           "Args": [
             {
               "Name": "unk",
@@ -1023,6 +1053,7 @@
         {
           "Bank": 1,
           "Id": 181,
+          "Name": "SetUpFixedMapWarp",
           "Args": [],
           "Comment": "Warp to revenant encounter in tutorial map? Needs testing",
           "Seen": true
@@ -1412,7 +1443,10 @@
         },
         {
           "Id": 50,
-          "Name": "CompareRNGValue",
+          "Name": "CompareRandomListValue",
+          "OldNames": [
+            "CompareRNGValue"
+          ],
           "Args": [
             {
               "Name": "comparison",
@@ -1653,7 +1687,10 @@
         },
         {
           "Id": 110,
-          "Name": "GetTotalBonfireLevel",
+          "Name": "GetFlaskUpgradeLevel",
+          "OldNames": [
+            "GetTotalBonfireLevel"
+          ],
           "Args": [],
           "Returns": {
             "Name": "totalBonfireLevel",
@@ -1769,6 +1806,7 @@
         },
         {
           "Id": 304,
+          "Name": "GetProgressEntryState",
           "Args": [
             {
               "Name": "unk",
@@ -1810,6 +1848,7 @@
         },
         {
           "Id": 310,
+          "Name": "GetHeroProgressStep",
           "Args": [
             {
               "Name": "unk",
@@ -1850,6 +1889,7 @@
         },
         {
           "Id": 316,
+          "Name": "IsMenu502Open",
           "Args": [],
           "Seen": true
         },
@@ -1940,7 +1980,7 @@
             },
             {
               "Value": 1,
-              "Name": "NotEqual"
+              "Name": "Less"
             },
             {
               "Value": 2,
@@ -1948,7 +1988,7 @@
             },
             {
               "Value": 3,
-              "Name": "Less"
+              "Name": "LessOrEqual"
             },
             {
               "Value": 4,
@@ -1956,7 +1996,7 @@
             },
             {
               "Value": 5,
-              "Name": "LessOrEqual"
+              "Name": "NotEqual"
             }
           ]
         },
@@ -2095,6 +2135,14 @@
             {
               "Value": 8,
               "Name": "Executor"
+            },
+            {
+              "Value": 9,
+              "Name": "Scholar"
+            },
+            {
+              "Value": 10,
+              "Name": "Undertaker"
             }
           ]
         },

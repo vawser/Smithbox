@@ -47,8 +47,9 @@
           "Name": "ForceEndTalk",
           "Args": [
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "interruptReason",
+              "Type": "int",
+              "Comment": "the code GetTalkInterruptReason returns"
             }
           ],
           "Seen": true
@@ -375,15 +376,20 @@
         {
           "Bank": 1,
           "Id": 49,
-          "Name": "CombineMenuFlagAndEventFlag",
+          "Name": "CopyEventFlagToMenuFlag",
+          "OldNames": [
+            "CombineMenuFlagAndEventFlag"
+          ],
           "Args": [
             {
-              "Name": "menuFlagId",
-              "Type": "int"
+              "Name": "eventFlagId",
+              "Type": "int",
+              "Role": "EventFlag"
             },
             {
-              "Name": "eventFlagId",
-              "Type": "int"
+              "Name": "menuFlagId",
+              "Type": "int",
+              "Comment": "0 to 350"
             }
           ],
           "Seen": true
@@ -439,7 +445,10 @@
         {
           "Bank": 1,
           "Id": 57,
-          "Name": "ShuffleRNGSeed",
+          "Name": "ShuffleRandomList",
+          "OldNames": [
+            "ShuffleRNGSeed"
+          ],
           "Args": [
             {
               "Name": "maxValue",
@@ -452,7 +461,10 @@
         {
           "Bank": 1,
           "Id": 58,
-          "Name": "SetRNGSeed",
+          "Name": "NextRandomListValue",
+          "OldNames": [
+            "SetRNGSeed"
+          ],
           "Args": [],
           "Seen": true
         },
@@ -472,8 +484,9 @@
               "Role": "Goods"
             },
             {
-              "Name": "newItemQuantity",
-              "Type": "int"
+              "Name": "unkSwitch",
+              "Type": "int",
+              "Comment": "only tested for 1; not a quantity"
             }
           ],
           "Seen": true
@@ -548,9 +561,9 @@
           "Name": "StopEventAnimWithoutForcingConversationEnd",
           "Args": [
             {
-              "Name": "unk",
+              "Name": "interruptReason",
               "Type": "int",
-              "Comment": "use 0"
+              "Comment": "the code GetTalkInterruptReason returns"
             }
           ],
           "Seen": true
@@ -642,18 +655,19 @@
               "Comment": "-1 for no animation"
             },
             {
-              "Name": "CharacterEntityId",
-              "Type": "int"
+              "Name": "characterEntityId",
+              "Type": "int",
+              "Comment": "the character that turns; 0 or -1 = this character"
             },
             {
-              "Name": "unk",
+              "Name": "targetEntityId",
               "Type": "int",
-              "Comment": "usually -1"
+              "Comment": "the entity to face; 0 or -1 = this character"
             },
             {
-              "Name": "unk",
+              "Name": "unkFloat",
               "Type": "int",
-              "Comment": "usually -1"
+              "Comment": "read as a float by the game; usually -1"
             }
           ],
           "Seen": true
@@ -691,8 +705,9 @@
               "Type": "int"
             },
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "flask",
+              "Type": "enum",
+              "Enum": "EstusType"
             }
           ],
           "Seen": true
@@ -700,7 +715,10 @@
         {
           "Bank": 1,
           "Id": 109,
-          "Name": "BonfireActivation",
+          "Name": "SetFlaskUpgradeLevel",
+          "OldNames": [
+            "BonfireActivation"
+          ],
           "Args": [
             {
               "Name": "newBonfireLevelTotal",
@@ -817,7 +835,10 @@
         {
           "Bank": 1,
           "Id": 120,
-          "Name": "EndMachine",
+          "Name": "SetMachineResult",
+          "OldNames": [
+            "EndMachine"
+          ],
           "Args": [
             {
               "Name": "machineId",
@@ -1138,12 +1159,14 @@
           "Name": "SetLookAtEntityForTalk",
           "Args": [
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "playerLookTarget",
+              "Type": "int",
+              "Comment": "what the player looks at; -1 = this character, 0 = no change"
             },
             {
-              "Name": "entityId",
-              "Type": "int"
+              "Name": "selfLookTarget",
+              "Type": "int",
+              "Comment": "what this character looks at; -1 = the player, 0 = no change"
             }
           ],
           "Seen": true
@@ -1301,9 +1324,10 @@
               "Role": "Action"
             },
             {
-              "Name": "unk",
+              "Name": "requiredEventFlag",
               "Type": "int",
-              "Comment": "use -1"
+              "Role": "EventFlag",
+              "Comment": "the option is added only when this flag is on; -1 = always"
             },
             {
               "Name": "sortId",
@@ -1782,7 +1806,10 @@
         },
         {
           "Id": 50,
-          "Name": "CompareRNGValue",
+          "Name": "CompareRandomListValue",
+          "OldNames": [
+            "CompareRNGValue"
+          ],
           "Args": [
             {
               "Name": "comparison",
@@ -2039,7 +2066,10 @@
         },
         {
           "Id": 110,
-          "Name": "GetTotalBonfireLevel",
+          "Name": "GetFlaskUpgradeLevel",
+          "OldNames": [
+            "GetTotalBonfireLevel"
+          ],
           "Args": [],
           "Returns": {
             "Name": "totalBonfireLevel",
@@ -2503,7 +2533,7 @@
             },
             {
               "Value": 1,
-              "Name": "NotEqual"
+              "Name": "Less"
             },
             {
               "Value": 2,
@@ -2511,7 +2541,7 @@
             },
             {
               "Value": 3,
-              "Name": "Less"
+              "Name": "LessOrEqual"
             },
             {
               "Value": 4,
@@ -2519,7 +2549,7 @@
             },
             {
               "Value": 5,
-              "Name": "LessOrEqual"
+              "Name": "NotEqual"
             }
           ]
         },

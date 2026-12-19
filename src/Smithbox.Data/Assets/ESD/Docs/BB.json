@@ -156,7 +156,7 @@
       "Bank": 1,
       "Id": 12,
       "Name": "CloseShopMessage",
-      "Description": "Closes the talk menu opened with ShowShopMessage.",
+      "Description": "Clears this character's talk menu state: it releases the menu and sets the stored number of the open menu back to 0.",
       "Verified": false
     },
     {
@@ -356,7 +356,7 @@
       "Bank": 1,
       "Id": 35,
       "Name": "ClearTalkActionState",
-      "Description": "Clears the talk interaction state. Vanilla scripts call it just before opening a menu from a conversation.",
+      "Description": "Resets every result DidYouDoSomethingInTheMenu can read, so a later check only sees what happens after this call.",
       "Verified": false
     },
     {
@@ -526,7 +526,7 @@
         {
           "Name": "unknown",
           "Format": "0",
-          "Description": "0 in vanilla scripts."
+          "Description": "0 in vanilla scripts. The game treats 1 differently from every other value; what 1 changes is not known."
         }
       ],
       "Verified": false
@@ -597,7 +597,7 @@
       "Bank": 1,
       "Id": 58,
       "Name": "SetRNGSeed",
-      "Description": "Seeds the random number used by ShuffleRNGSeed and CompareRNGValue.",
+      "Description": "Moves to the next number in the list made by ShuffleRNGSeed. When the list is used up, it is shuffled again.\n\nVanilla calls it just before testing the number with CompareRNGValue.",
       "Verified": false
     },
     {
@@ -840,12 +840,12 @@
       "Bank": 1,
       "Id": 80,
       "Name": "StopEventAnimWithoutForcingConversationEnd",
-      "Description": "Stops the character's event animation without ending the conversation.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Description": "Interrupts this character's conversation without forcing it to end. It is ForceEndTalk without the forced end.\n\nIt does nothing when no conversation is running. Part of the standard clean-up block run when a conversation is interrupted or ends.",
       "Params": [
         {
           "Name": "unknown",
           "Format": "0",
-          "Description": "Always 0 in vanilla scripts."
+          "Description": "The interrupt reason to record. GetTalkInterruptReason returns it afterwards. Always 0 in vanilla scripts."
         }
       ],
       "Verified": false
@@ -1050,8 +1050,8 @@
       "Kind": "Talk",
       "Id": 6,
       "Name": "GetSelfHP",
-      "Description": "Gets this character's current HP. Vanilla compares it with values up to 95, so it is probably a percentage of max HP.",
-      "Returns": "This character's HP, probably as a percentage (0-100).",
+      "Description": "Gets this character's current HP as a percentage of its maximum HP.",
+      "Returns": "A percentage from 0 to 100, with a fraction. 0 when the character is missing.",
       "Verified": false
     },
     {
@@ -1059,7 +1059,7 @@
       "Kind": "Talk",
       "Id": 8,
       "Name": "GetRelativeAngleBetweenPlayerAndSelf",
-      "Description": "Gets the angle between the direction the player faces and the direction from the player to this character. Small values mean the player is looking at this character.",
+      "Description": "Gets the angle between the direction the player faces and the direction from the player to this character, seen from above. Small values mean the player is looking at this character.",
       "Returns": "The angle in degrees (0-180).",
       "Verified": false
     },
@@ -1152,8 +1152,8 @@
       "Kind": "Talk",
       "Id": 22,
       "Name": "GetGenericDialogButtonResult",
-      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog.",
-      "Returns": "The button pressed, as a DialogResult value.",
+      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog: 0, 1 or 2, or -1 when there is no such result.\n\nVanilla mostly checks for 1 (Left, the first button).",
+      "Returns": "0, 1 or 2 (the DialogResult values Cancel, Left and Right). -1 when there is no result. Leave (3) is never returned.",
       "Verified": false
     },
     {
@@ -1233,7 +1233,7 @@
       "Kind": "Talk",
       "Id": 32,
       "Name": "HasDisableTalkPeriodElapsed",
-      "Description": "Checks whether the short pause after a conversation, during which the character can't be talked to again, is over. ClearTalkDisabledState ends the pause early.",
+      "Description": "Checks whether this character's talk timer has run long enough since ClearTalkDisabledState last restarted it. Until then the character can't be talked to again.\n\nThe timer stops counting at 10 seconds. The length to wait is the character's own setting when one is set, otherwise a default kept by the game.",
       "Params": [],
       "Returns": "1 when the pause is over, else 0.",
       "Verified": false
@@ -1378,20 +1378,20 @@
       "Kind": "Talk",
       "Id": 50,
       "Name": "CompareRNGValue",
-      "Description": "Compares the random number rolled by ShuffleRNGSeed with a value, to pick random dialogue.",
+      "Description": "Compares the current number from the list made by ShuffleRNGSeed with a value, to pick random dialogue. Call SetRNGSeed first to move to the next number.\n\nIt returns -1 when no list has been made.",
       "Params": [
         {
           "Name": "comparison",
           "Format": "",
-          "Description": "How to compare."
+          "Description": "How to compare: the current number is on the left, the value on the right."
         },
         {
           "Name": "value",
           "Format": "",
-          "Description": "The value to compare with. Must be below the maximum given to ShuffleRNGSeed."
+          "Description": "The value to compare with. The numbers run from 0 to the maximum given to ShuffleRNGSeed, minus 1."
         }
       ],
-      "Returns": "1 when the comparison holds, else 0.",
+      "Returns": "1 when the comparison holds, else 0. Always 0 before ShuffleRNGSeed has been called.",
       "Verified": false
     },
     {
@@ -1428,8 +1428,8 @@
       "Kind": "Talk",
       "Id": 55,
       "Name": "GetPlayerRemainingHP",
-      "Description": "Gets the player's remaining HP. Vanilla compares it with 30, so it is probably a percentage of max HP.",
-      "Returns": "The player's HP, probably as a percentage (0-100).",
+      "Description": "Gets the player's current HP as a percentage of their maximum HP. Vanilla compares it with 30.",
+      "Returns": "A percentage from 0 to 100, with a fraction.",
       "Verified": false
     },
     {
@@ -1541,7 +1541,7 @@
       "Kind": "Talk",
       "Id": 62,
       "Name": "GetValueFromNumberSelectDialog",
-      "Description": "Gets the number the player chose in the quantity dialog opened with OpenChooseQuantityDialog.",
+      "Description": "Gets the number the player chose in the quantity dialog opened with OpenChooseQuantityDialog. It is -1 after ClearQuantityValueOfChooseQuantityDialog until the player picks a number.\n\nVanilla removes that many of the item from the player afterwards.",
       "Returns": "The quantity chosen.",
       "Verified": false
     }

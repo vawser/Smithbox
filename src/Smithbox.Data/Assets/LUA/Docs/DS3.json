@@ -6,7 +6,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ActionEnd",
-      "Description": "Ends the special action (such as a ladder climb) a character is doing.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Ends the special action (such as a ladder climb) a character is doing.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -22,7 +22,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddActionCount",
-      "Description": "Raises a character's action counter (used with ladders and other step-by-step actions). The exact use is not confirmed; SubActionCount lowers it.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Raises a character's action counter (used with ladders and other step-by-step actions). The exact use is not confirmed; SubActionCount lowers it.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -44,7 +44,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddBlockClearBonus",
-      "Description": "Applies the reward for an area clear that is still pending. Called first thing in g_Initialize.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Applies the reward for an area clear that is still pending. Called first thing in g_Initialize.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -53,7 +53,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddCirclePoint",
-      "Description": "Formation scripts only: places one team member on a circle round the formation's centre. Vanilla calls it from Formation.Exec for FORMATION_TYPE__CIRCLE, once per member, spreading the members evenly by angle.\n\nThe receiver here is the formation object, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's formation_common, in the circle formation's Exec: one call per team member, with the members spread evenly by angle.",
       "Params": [
         {
           "Name": "member",
@@ -87,13 +87,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddCurrentVowRankPoint",
-      "Description": "Adds a rank point to the player's current covenant. Vanilla calls it when a covenant invasion succeeds.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Adds a rank point to the player's current covenant. Vanilla calls it when a covenant invasion succeeds.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -102,7 +102,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddDeathCount",
-      "Description": "Adds one to the player's death count. Called in the death handler for a living or grey (hollow) player.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Adds one to the player's death count. Called in the death handler for a living or grey (hollow) player.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -111,7 +111,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddHelpWhiteGhost",
-      "Description": "Adds one to the count of times the player helped as a white phantom (summoned co-op). Called by the host side only.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Adds one to the count of times the player helped as a white phantom (summoned co-op). Called by the host side only.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -120,7 +120,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddInfomationTimeMsgTag",
-      "Description": "Adds a timed message to the information menu, with a player's name filled into its tag (e.g. \"<name> has left\"). Open the menu first with InfomationMenu.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Adds a timed message to the information menu, with a player's name filled into its tag (e.g. \"<name> has left\"). Open the menu first with InfomationMenu.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "messageId",
@@ -148,7 +148,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddInfomationTosBuffer",
-      "Description": "Adds a message to the information menu (the system message box), e.g. a server or matching error. Open the menu first with InfomationMenu.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Adds a message to the information menu (the system message box), e.g. a server or matching error. Open the menu first with InfomationMenu.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "messageId",
@@ -164,7 +164,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddInfomationTosBufferPlus",
-      "Description": "Like AddInfomationTosBuffer, with the message category given, so the text can come from another message file (e.g. dialog texts).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Like AddInfomationTosBuffer, with the message category given, so the text can come from another message file (e.g. dialog texts).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "messageId",
@@ -186,7 +186,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddInventoryItem",
-      "Description": "Gives the player an item.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Gives the player an item.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "itemId",
@@ -214,7 +214,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddKillBlackGhost",
-      "Description": "Adds one to the count of invaders (black phantoms) the player has killed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Adds one to the count of invaders (black phantoms) the player has killed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -369,7 +369,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddProcessionPoint",
-      "Description": "Formation scripts only: places one team member at an offset from the formation's base, for column (procession) formations.\n\nThe receiver here is the formation object, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's formation_common, in the column formations' Exec: one call per team member.",
       "Params": [
         {
           "Name": "member",
@@ -403,7 +403,7 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -465,7 +465,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "BeginAction",
-      "Description": "Starts a special action on a character, such as getting on a ladder. Vanilla's ladder handlers pass the action kind and step counts; the exact meaning of the numbers is not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Starts a special action on a character, such as getting on a ladder. Vanilla's ladder handlers pass the action kind and step counts; the exact meaning of the numbers is not confirmed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -508,24 +508,12 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CalcExcuteMultiBonus",
-      "Description": "Gives a multiplayer reward: bonus souls based on a player's level, times a rate, and optionally one humanity. Vanilla calls it when co-op or an invasion succeeds.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Gives a multiplayer reward based on a player. Vanilla calls it when co-op or an invasion succeeds.\n\nDS3's engine takes only the player number. global_event.lua also passes a soul rate and a humanity flag, which DS3 does not read.",
       "Params": [
         {
           "Name": "playerNo",
           "Format": "player number",
           "Description": "The player the reward is based on.",
-          "Optional": false
-        },
-        {
-          "Name": "soulRate",
-          "Format": "multiplier",
-          "Description": "The soul bonus rate (0 for none).",
-          "Optional": false
-        },
-        {
-          "Name": "humanity",
-          "Format": "0 or 1",
-          "Description": "1 also gives one humanity.",
           "Optional": false
         }
       ],
@@ -536,7 +524,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CalcGetMultiWallEntityId",
-      "Description": "The entity ID of one multiplayer wall (the fog wall shown while summoned players are present) in the current map. With 0 it reads the first, to check whether the map has any.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "The entity ID of one multiplayer wall (the fog wall shown while summoned players are present) in the current map. With 0 it reads the first, to check whether the map has any.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "base",
@@ -579,18 +567,12 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ChangeEquipItem",
-      "Description": "For NPCs: switches the active item to the one in this slot, as a player would before using it. Vanilla finds the slot first with GetEquipItemId.",
+      "Description": "For NPCs: switches the active item to the one in this slot, as a player would before using it. Vanilla finds the slot first with GetEquipItemId.\n\nDS3's engine takes only the slot (vanilla passes 0 to 4).",
       "Params": [
         {
           "Name": "slot",
-          "Format": "slot index (0–9)",
+          "Format": "slot index",
           "Description": "The item slot to make active.",
-          "Optional": false
-        },
-        {
-          "Name": "slotType",
-          "Format": "ITEM_SLOTTYPE_* constant",
-          "Description": "ITEM_SLOTTYPE_SHORTCUT (quick items) or ITEM_SLOTTYPE_TOOLBOX (pouch).",
           "Optional": false
         }
       ],
@@ -642,7 +624,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CharacterAllAttachSys",
-      "Description": "Applies a system effect to everything attached to a character. Vanilla calls it after disabling the character; its exact effect is not known.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Applies a system effect to everything attached to a character. Vanilla calls it after disabling the character; its exact effect is not known.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -677,6 +659,12 @@
           "Format": "metres",
           "Description": "How far from the character on that side.",
           "Optional": false
+        },
+        {
+          "Name": "distance2",
+          "Format": "number (float)",
+          "Description": "Read by the engine: when above 0 it is used in place of the distance for part of the check. Vanilla passes 0. Its exact effect is not confirmed.",
+          "Optional": true
         }
       ],
       "Returns": "true when a path exists.",
@@ -686,7 +674,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CheckPenalty",
-      "Description": "Applies any pending penalty (for example from quitting during multiplayer). Called in g_Initialize.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Applies any pending penalty (for example from quitting during multiplayer). Called in g_Initialize.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -711,7 +699,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ChrFadeOut",
-      "Description": "Fades a character out over a time (used when a phantom leaves after an area clear).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Fades a character out over a time (used when a phantom leaves after an area clear).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -727,9 +715,15 @@
         },
         {
           "Name": "unknown",
-          "Format": "",
+          "Format": "number (float)",
           "Description": "Its effect is not known; vanilla passes 1.",
           "Optional": false
+        },
+        {
+          "Name": "unknown",
+          "Format": "whole number",
+          "Description": "Read by the engine; vanilla leaves it out. Its effect is not known.",
+          "Optional": true
         }
       ],
       "Returns": "",
@@ -739,7 +733,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ClearBossGauge",
-      "Description": "Hides the boss health bar. Called when a boss is defeated.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Hides the boss health bar. Called when a boss is defeated.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -766,25 +760,25 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ClearFinishObjAct",
-      "Description": "Clears the \"object action finished\" state that IsFinishObjAct reads. Called when the object-action goal ends.",
+      "Description": "Clears the flag that IsFinishObjAct reads (the same engine flag). Called when the object-action goal ends.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ClearForceBattleGoal",
-      "Description": "Clears a forced battle goal, so the AI goes back to choosing its goal normally. See IsForceBattleGoal.",
+      "Description": "Clears the flag that IsForceBattleGoal reads (the same engine flag).",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ClearMyWorldState",
-      "Description": "Clears the player's per-world state before a death warp. Its exact effect is not known.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Clears the player's per-world state before a death warp. Its exact effect is not known.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -793,7 +787,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ClearSosSign",
-      "Description": "Removes the player's summon signs. Called when a boss is defeated.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Removes the player's summon signs. Called when a boss is defeated.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -802,7 +796,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CloseGenDialog",
-      "Description": "Closes the general dialog box that is open.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Closes the general dialog box that is open.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -811,7 +805,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CloseMenu",
-      "Description": "Closes the player's open menu. Vanilla calls it before a ladder action, followed by SetMenuBrake.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Closes the player's open menu. Vanilla calls it before a ladder action, followed by SetMenuBrake.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -820,7 +814,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CreateHeroBloodStain",
-      "Description": "Drops a humanity bloodstain for a player (an invader killed by the host).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Drops a humanity bloodstain for a player (an invader killed by the host).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "playerNo",
@@ -836,7 +830,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CustomLuaCall",
-      "Description": "Registers a handler for a custom Lua call: when CustomLuaCallStart or CustomLuaCallStartPlus sends this event ID, the function runs. Unlike LuaCall there is no index.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler for a custom Lua call: when CustomLuaCallStart or CustomLuaCallStartPlus sends this event ID, the function runs. Unlike LuaCall there is no index.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -864,7 +858,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CustomLuaCallStart",
-      "Description": "Sends a custom Lua call, running the handler registered with CustomLuaCall (on other players' games too, unless inside NotNetMessage_begin/end).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Sends a custom Lua call, running the handler registered with CustomLuaCall (on other players' games too, unless inside NotNetMessage_begin/end).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -886,7 +880,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CustomLuaCallStartPlus",
-      "Description": "Like CustomLuaCallStart with a second value. The handler reads them with GetParam2 and GetParam3 on its message object.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Like CustomLuaCallStart with a second value. The handler reads them with GetParam2 and GetParam3 on its message object.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -984,7 +978,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "DeleteEvent",
-      "Description": "Removes the handlers registered under an event ID, so they no longer run.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Removes the handlers registered under an event ID, so they no longer run.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -1016,7 +1010,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "DeleteObserveArea",
-      "Description": "Removes the area watch in this slot, like DeleteObserve. Vanilla uses it in one script, in the same places as IsInsideObserveArea.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work. DS3 registers DeleteObserve.\n\nVanilla uses it only in one test-map script (m29_01_00_99, 981600_battle), next to IsInsideObserveArea. Use DeleteObserve.",
       "Params": [
         {
           "Name": "slot",
@@ -1026,7 +1020,7 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1054,7 +1048,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "DisableMapHit",
-      "Description": "Turns a character's collision with the map off or on.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Turns a character's collision with the map off or on.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -1076,7 +1070,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "DisableMove",
-      "Description": "Stops a character from moving, or lets it move again (used while it gets on a ladder).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Stops a character from moving, or lets it move again (used while it gets on a ladder).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -1120,7 +1114,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "EnableInvincible",
-      "Description": "Makes a character invincible, or ends it.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Makes a character invincible, or ends it.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -1142,7 +1136,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "EnableLogic",
-      "Description": "Turns a character's control logic on or off. Vanilla turns it off for a phantom fading out after an area clear.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Turns a character's control logic on or off. Vanilla turns it off for a phantom fading out after an area clear.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -1164,10 +1158,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "EndDash",
-      "Description": "Stops dashing (running), started with StartDash.",
+      "Description": "Turns off the AI's dash (run) flag that StartDash turns on.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1182,7 +1176,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "EraseEventSpecialEffect",
-      "Description": "Removes a SpEffect from a character, one applied with SetEventSpecialEffect.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Removes a SpEffect from a character, one applied with SetEventSpecialEffect.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -1204,7 +1198,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "EventTagInsertString_forPlayerNo",
-      "Description": "Fills a name tag of the next message with a player's name. Vanilla shows the message (RecallMenuEvent) only when it returns true.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Fills a name tag of the next message with a player's name. Vanilla shows the message (RecallMenuEvent) only when it returns true.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "tag",
@@ -1266,7 +1260,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ForcePlayAnimation",
-      "Description": "Plays an animation on a character at once, interrupting what it is doing. PlayAnimation is the gentler form.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Plays an animation on a character at once, interrupting what it is doing. PlayAnimation is the gentler form.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -1288,7 +1282,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ForceUpdateNextFrame",
-      "Description": "Forces something to update on the next frame. Its effect is not known; vanilla passes a value from the event message after MultiDoping_AllEventBody.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Forces something to update on the next frame. Its effect is not known; vanilla passes a value from the event message after MultiDoping_AllEventBody.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "value",
@@ -1360,7 +1354,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetAtkDistType",
-      "Description": "Legacy planning helper (only in aicommon's unused _COMMON_GetAtkDistType): the distance class of one attack in a table. Vanilla converts 0, 1, 2 to DIST_Near, DIST_Middle, DIST_Far. The table it reads is not confirmed.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's _COMMON_GetAtkDistType (common_func), which nothing calls.",
       "Params": [
         {
           "Name": "tableId",
@@ -1376,7 +1370,7 @@
         }
       ],
       "Returns": "0 near, 1 middle, 2 far.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1398,7 +1392,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetBountyRankPoint",
-      "Description": "The player's bounty (rank) points for a bounty-hunt covenant.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "The player's bounty (rank) points for a bounty-hunt covenant.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A point count.",
       "Verified": false
@@ -1416,7 +1410,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetClearBonus",
-      "Description": "Gives a phantom (or the host in co-op) the reward for defeating a boss.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Gives a phantom (or the host in co-op) the reward for defeating a boss.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "bossId",
@@ -1432,7 +1426,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetCurrentMapAreaNo",
-      "Description": "The area number of the current map (99 for the test map, where vanilla skips the multiplayer walls).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "The area number of the current map (99 for the test map, where vanilla skips the multiplayer walls).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A map area number.",
       "Verified": false
@@ -1459,7 +1453,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetDeathState",
-      "Description": "How the player's last death is handled (a normal death or one saved by a ring or spell). Read in g_Initialize and the death handler, and compared with DEATH_STATE_* values.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "How the player's last death is handled (a normal death or one saved by a ring or spell). Read in g_Initialize and the death handler, and compared with DEATH_STATE_* values.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A DEATH_STATE_* value.",
       "Verified": false
@@ -1500,7 +1494,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetDistance",
-      "Description": "Distance between a character and an entity (character, object or region). Vanilla uses it to find the event point nearest to the player.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in AI_TadareBoss_SetNearEventPoint_CallByAi, to find the event point nearest to the player. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "chr",
@@ -1516,13 +1510,13 @@
         }
       ],
       "Returns": "Distance in metres.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetDistAtoB",
-      "Description": "Distance between two other characters or points, e.g. between the enemy and the host player.",
+      "Description": "Distance between two characters or points, e.g. between the enemy and the host player. For a character the engine subtracts a size value of that character (likely its radius); a point counts from its exact position.",
       "Params": [
         {
           "Name": "from",
@@ -1537,8 +1531,8 @@
           "Optional": false
         }
       ],
-      "Returns": "Distance in metres.",
-      "Verified": false
+      "Returns": "Distance in metres; -1 when either end cannot be found.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1624,7 +1618,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetEventMode",
-      "Description": "A character's event mode. Vanilla's ladder handlers stop when it is 0 (the character is no longer in the ladder action). The values are not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "A character's event mode. Vanilla's ladder handlers stop when it is 0 (the character is no longer in the ladder action). The values are not confirmed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -1792,7 +1786,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetEzStateAnimId",
-      "Description": "Legacy planning helper (only in aicommon's unused _COMMON_GetEzStateAnimId): the animation of one attack in a table. The table it reads is not confirmed.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's _COMMON_GetEzStateAnimId (common_func), which nothing calls.",
       "Params": [
         {
           "Name": "tableId",
@@ -1808,13 +1802,13 @@
         }
       ],
       "Returns": "An animation ID.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetHostPlayerNo",
-      "Description": "The player number of the session's host.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "The player number of the session's host.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A player number.",
       "Verified": false
@@ -1880,7 +1874,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLadderActState",
-      "Description": "For the ladder goal: what a character is doing on a ladder (getting on, climbing, getting off …). The values are not confirmed.",
+      "Description": "For the ladder goal: what a character is doing on a ladder. It gives -1 when the character is not using one; IsLadderAct is true exactly when this is not -1. The other values are not confirmed.",
       "Params": [
         {
           "Name": "target",
@@ -1889,14 +1883,14 @@
           "Optional": false
         }
       ],
-      "Returns": "A ladder state number.",
-      "Verified": false
+      "Returns": "A ladder state number; -1 when not on a ladder.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLadderCount",
-      "Description": "How many rungs (climb steps) a ladder has between two of its dummy polys.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "How many rungs (climb steps) a ladder has between two of its dummy polys.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "ladderId",
@@ -1940,7 +1934,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLastBlockId",
-      "Description": "The last map block the player rested in or entered. Vanilla passes 999 minus it to SetDefaultMapUid to choose where a death warp goes.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "The last map block the player rested in or entered. Vanilla passes 999 minus it to SetDefaultMapUid to choose where a death warp goes.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A block ID.",
       "Verified": false
@@ -2001,7 +1995,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLocalPlayerChrType",
-      "Description": "The local player's character type (living, hollow, white or black phantom …). Vanilla only prints it.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "The local player's character type (living, hollow, white or black phantom …). Vanilla only prints it.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A character type number.",
       "Verified": false
@@ -2010,7 +2004,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLocalPlayerId",
-      "Description": "The local player's player number, to compare with the player numbers in event messages.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "The local player's player number, to compare with the player numbers in event messages.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A player number.",
       "Verified": false
@@ -2019,7 +2013,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLocalPlayerInvadeType",
-      "Description": "How the local player came into this world (as host, white summon, red invader, covenant invader …).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "How the local player came into this world (as host, white summon, red invader, covenant invader …).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "An INVADE_TYPE_* value.",
       "Verified": false
@@ -2028,7 +2022,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLocalPlayerVowType",
-      "Description": "The local player's covenant.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "The local player's covenant.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A covenant number.",
       "Verified": false
@@ -2053,7 +2047,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetMaxDist",
-      "Description": "Legacy planning helper (only in aicommon's unused _COMMON_GetMaxDist): the maximum range of one attack in a table. The table it reads is not confirmed.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's _COMMON_GetMaxDist (common_func), which nothing calls.",
       "Params": [
         {
           "Name": "tableId",
@@ -2069,7 +2063,7 @@
         }
       ],
       "Returns": "A distance (units not confirmed).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2100,7 +2094,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetMinDist",
-      "Description": "Legacy planning helper (only in aicommon's unused _COMMON_GetMinDist): the minimum range of one attack in a table. The table it reads is not confirmed.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's _COMMON_GetMinDist (common_func), which nothing calls.",
       "Params": [
         {
           "Name": "tableId",
@@ -2116,7 +2110,7 @@
         }
       ],
       "Returns": "A distance (units not confirmed).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2165,7 +2159,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetMultiWallNum",
-      "Description": "How many multiplayer walls the current map has. Call SetMultiWallMapUid first.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "How many multiplayer walls the current map has. Call SetMultiWallMapUid first.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A wall count.",
       "Verified": false
@@ -2183,7 +2177,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetNetPlayerChrType",
-      "Description": "Another player's character type (living, hollow, white or black phantom …). Vanilla only prints it.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it only inside a print in PlayerKill_4030. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "playerNo",
@@ -2193,7 +2187,7 @@
         }
       ],
       "Returns": "A character type number.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2240,7 +2234,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetOddsParam",
-      "Description": "Legacy planning helper (only in aicommon's unused _COMMON_GetOddsParam): one odds value from an odds table, at an ID offset from GetOddsParamIdOffset. The param it reads is not confirmed.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's common_func (_COMMON_GetOddsParam and _COMMON_MulWeightParam), with an ID from GetOddsParamIdOffset.",
       "Params": [
         {
           "Name": "id",
@@ -2256,13 +2250,13 @@
         }
       ],
       "Returns": "An odds value.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetOddsParamIdOffset",
-      "Description": "Legacy planning helper: the base ID that GetOddsParam's table IDs are added to. Vanilla passes 100. Meaning not confirmed.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's common_func (_COMMON_GetOddsParam and _COMMON_MulWeightParam), always with 100.",
       "Params": [
         {
           "Name": "value",
@@ -2272,13 +2266,13 @@
         }
       ],
       "Returns": "An ID offset.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetParam2",
-      "Description": "The second value carried by the event message (e.g. the value given to LuaCallStartPlus or CustomLuaCallStartPlus).\n\nEvent script (global_event) only: the receiver is the event's message object (a handler's second argument), not a character's AI.",
+      "Description": "The second value carried by the event message (e.g. the value given to LuaCallStartPlus or CustomLuaCallStartPlus).\n\nEvent script only: the receiver is the event's message object (a handler's second argument), not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A number.",
       "Verified": false
@@ -2287,7 +2281,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetParam3",
-      "Description": "The third value carried by the event message (e.g. a player number or animation ID sent with the call).\n\nEvent script (global_event) only: the receiver is the event's message object (a handler's second argument), not a character's AI.",
+      "Description": "The third value carried by the event message (e.g. a player number or animation ID sent with the call).\n\nEvent script only: the receiver is the event's message object (a handler's second argument), not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A number.",
       "Verified": false
@@ -2296,7 +2290,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetPartyMemberNum_InvadeType",
-      "Description": "How many players in the session came in a given way (e.g. as covenant invaders).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "How many players in the session came in a given way (e.g. as covenant invaders).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "invadeType",
@@ -2312,7 +2306,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetPartyMemberNum_VowType",
-      "Description": "How many players in the session belong to a covenant. Vanilla uses it to give a reward when a member of a co-op covenant helped clear an area.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "How many players in the session belong to a covenant. Vanilla uses it to give a reward when a member of a co-op covenant helped clear an area.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "vowType",
@@ -2343,7 +2337,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetPlayerNo_LotNitoMultiItem",
-      "Description": "Picks which player gets the item reward of a death-covenant invasion, and gives that player's number.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Picks which player gets the item reward of a death-covenant invasion, and gives that player's number.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A player number.",
       "Verified": false
@@ -2361,7 +2355,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetRadam_Int",
-      "Description": "A misspelling of GetRandam_Int found once in vanilla. Whether the engine has a method by this name is not confirmed; if not, the call errors when reached. Use GetRandam_Int.",
+      "Description": "A misspelling of GetRandam_Int, used once in vanilla (DragonAngel_HU_battle, to pick a sidestep). DS3's engine has no method by this name (the name is not in the exe), so this call cannot work. Use GetRandam_Int.",
       "Params": [
         {
           "Name": "min",
@@ -2376,8 +2370,8 @@
           "Optional": false
         }
       ],
-      "Returns": "A random whole number in the range, if it exists.",
-      "Verified": false
+      "Returns": "Nothing: the call fails.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2427,7 +2421,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetRandom",
-      "Description": "A random whole number in a range. Vanilla uses GetRandom(0, 2) to pick one of three bonfire animations.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in Lua_BonfireLoopAnimBegin, as GetRandom(0, 2), to pick a bonfire animation. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "min",
@@ -2443,13 +2437,13 @@
         }
       ],
       "Returns": "A random whole number.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetRateItem",
-      "Description": "Gives the player an item lot (a random reward). Not given in multiplayer, unlike GetRateItem_IgnoreMultiPlay (not confirmed).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Gives the player an item lot (a random reward). Not given in multiplayer, unlike GetRateItem_IgnoreMultiPlay (not confirmed).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "itemLotId",
@@ -2465,7 +2459,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetRateItem_IgnoreMultiPlay",
-      "Description": "Gives the player an item lot (a random reward) even during multiplayer. Used for covenant and invasion rewards.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Gives the player an item lot (a random reward) even during multiplayer. Used for covenant and invasion rewards.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "itemLotId",
@@ -2497,7 +2491,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetReturnState",
-      "Description": "Whether the game is returning to the title. The death handler does nothing when it is above 0.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the game is returning to the title. The death handler does nothing when it is above 0.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A state number, above 0 while returning.",
       "Verified": false
@@ -2506,7 +2500,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetSoloClearBonus",
-      "Description": "Gives the reward for defeating a boss alone.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Gives the reward for defeating a boss alone.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "bossId",
@@ -2613,7 +2607,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetSummonAnimId",
-      "Description": "The animation a summoned phantom plays when it appears.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "The animation a summoned phantom plays when it appears.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "An animation ID.",
       "Verified": false
@@ -2622,10 +2616,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetTeamAiId",
-      "Description": "The ID of the team AI the character belongs to. aicommon uses it as a key into its own g_TeamAiTable to share state between team members.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's team_ai_common (_GetTeamAiExecState), as a key into g_TeamAiTable.",
       "Params": [],
       "Returns": "A team AI ID.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2691,7 +2685,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetTempSummonParam",
-      "Description": "How the local player was summoned into this world: none, white, black, and the covenant kinds.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "How the local player was summoned into this world: none, white, black, and the covenant kinds.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A SUMMONPARAM_TYPE_* value (0 for none, negative for the summon kinds).",
       "Verified": false
@@ -2741,7 +2735,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetTurnAroundOptimizedDirection",
-      "Description": "For the turn-around goal: which way to sidestep while turning to face a target. Vanilla then moves that way with MoveTo and records the move for the team.",
+      "Description": "For the turn-around goal: which way to sidestep while turning to face a target. The engine compares the character's left and right sides against a point near the target that the second argument chooses. Vanilla then moves that way with MoveTo and records the move for the team.",
       "Params": [
         {
           "Name": "target",
@@ -2750,13 +2744,13 @@
           "Optional": false
         },
         {
-          "Name": "value",
-          "Format": "",
-          "Description": "A second goal parameter; meaning not confirmed.",
+          "Name": "direction",
+          "Format": "AI_DIR_TYPE_* constant",
+          "Description": "Chooses the point beside the target that the sides are compared against; other values use the target's own position. The exact geometry is not confirmed.",
           "Optional": false
         }
       ],
-      "Returns": "AI_DIR_TYPE_L or AI_DIR_TYPE_R.",
+      "Returns": "AI_DIR_TYPE_L or AI_DIR_TYPE_R; 0 when the target does not exist.",
       "Verified": false
     },
     {
@@ -2795,7 +2789,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetWhiteGhostCount",
-      "Description": "How many white phantoms (co-op helpers) are in the world. Vanilla uses it to scale a boss's strength.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "How many white phantoms (co-op helpers) are in the world. Vanilla uses it to scale a boss's strength.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "A phantom count.",
       "Verified": false
@@ -2889,7 +2883,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "HavePartyMember",
-      "Description": "Whether other players are in the session.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether other players are in the session.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -2898,7 +2892,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "HoverMoveValDmy",
-      "Description": "Moves a character smoothly to a dummy poly of an object over a time (lines the player up with a ladder end).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Moves a character smoothly to a dummy poly of an object over a time (lines the player up with a ladder end).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -2932,7 +2926,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IncrementCoopPlaySuccessCount",
-      "Description": "Adds one to the count of successful co-op sessions.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Adds one to the count of successful co-op sessions.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -2941,7 +2935,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IncrementThiefInvadePlaySuccessCount",
-      "Description": "Adds one to the count of successful covenant (thief) invasions.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Adds one to the count of successful covenant (thief) invasions.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -2950,7 +2944,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "InfomationMenu",
-      "Description": "Opens the information menu (the system message box) so messages can be added with AddInfomationTosBuffer and the like. Vanilla always passes (INFOMENU_TYPE_LIST, -1, 0, -1, 1); the meaning of the other values is not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Opens the information menu (the system message box) so messages can be added with AddInfomationTosBuffer and the like. Vanilla always passes (INFOMENU_TYPE_LIST, -1, 0, -1, 1); the meaning of the other values is not confirmed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "menuType",
@@ -2990,7 +2984,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "InitDeathState",
-      "Description": "Resets the death state read with GetDeathState. Called in g_Initialize after reading it.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Resets the death state read with GetDeathState. Called in g_Initialize after reading it.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -2999,7 +2993,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "InvalidMyBloodMarkInfo",
-      "Description": "Removes the player's bloodstain once it has been touched and the souls recovered.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Removes the player's bloodstain once it has been touched and the souls recovered.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -3008,16 +3002,16 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "InvalidMyHeroBloodMarkInfo",
-      "Description": "Removes the player's humanity bloodstain once it has been touched and recovered.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in SelfHeroBloodMark, the handler for touching a humanity bloodstain. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "InvalidSfx",
-      "Description": "Removes a placed effect (SFX) from the map, such as a multiplayer wall's fog. Bring it back with ValidSfx.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Removes a placed effect (SFX) from the map, such as a multiplayer wall's fog. Bring it back with ValidSfx.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "sfxId",
@@ -3039,7 +3033,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsAction",
-      "Description": "Whether a character can do (or is doing) an action. Vanilla's ladder handlers choose a command by it; the action numbers are not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether a character can do (or is doing) an action. Vanilla's ladder handlers choose a command by it; the action numbers are not confirmed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -3061,7 +3055,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsActiveGoal",
-      "Description": "Whether a goal of this kind is the one running now, e.g. whether the character is mid-sidestep or mid-parry.",
+      "Description": "Whether a goal with this ID is active. The engine starts at the top goal and checks it and the goals below it. Vanilla uses it to tell whether the character is approaching, side-walking or mid-parry, for example.",
       "Params": [
         {
           "Name": "goalId",
@@ -3071,13 +3065,13 @@
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsAlive",
-      "Description": "Whether a character is alive.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether a character is alive.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -3093,7 +3087,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsAliveMotion",
-      "Description": "Whether the player should play the revival animation when the game starts (set with SetAliveMotion).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the player should play the revival animation when the game starts (set with SetAliveMotion).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3102,7 +3096,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsAppearancePlayer",
-      "Description": "Whether another player's character has finished appearing (loaded and shown). Vanilla plays the summon animation only while it is false.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether another player's character has finished appearing (loaded and shown). Vanilla plays the summon animation only while it is false.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -3127,7 +3121,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsBlackGhost",
-      "Description": "Whether the local player is a black phantom (an invader).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the local player is a black phantom (an invader).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3136,7 +3130,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsBlackGhost_NetPlayer",
-      "Description": "Whether another player is a black phantom (an invader).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether another player is a black phantom (an invader).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "playerNo",
@@ -3186,29 +3180,29 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsChrAroundLadderEdge",
-      "Description": "For the ladder goals: whether a character is near a ladder end, e.g. someone else blocking it. Vanilla waits while it is true.",
+      "Description": "For the ladder goal: whether any character is within a distance of one of the ladder's dummy polys (a ladder end), e.g. someone else using the ladder. Vanilla passes 2 and gets on the ladder only when it is false. Whether the character itself counts is not confirmed.",
       "Params": [
         {
           "Name": "distance",
-          "Format": "metres (not confirmed)",
-          "Description": "How near counts (vanilla 2 or 2.5).",
+          "Format": "metres",
+          "Description": "How near counts (vanilla 2).",
           "Optional": false
         },
         {
           "Name": "dummyId",
           "Format": "dummy poly ID",
-          "Description": "Which ladder end (from CalcGetNearestLadderActDmyIdByLadder).",
+          "Description": "Which ladder end (from CalcGetNearestLadderActDmyIdByLadderObj).",
           "Optional": false
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsClient",
-      "Description": "Whether the local player is a guest in someone else's world (not the host).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the local player is a guest in someone else's world (not the host).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3217,16 +3211,16 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsColiseumGhost",
-      "Description": "Whether the local player was summoned for an arena (coliseum) match.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in InGameStart. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsCompleteEvent",
-      "Description": "Whether an event flag is on. The event script uses flags in the 4000s as its own state (e.g. 4000 once the death handling has started), set with SetEventFlag.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether an event flag is on. The event script uses flags in the 4000s as its own state (e.g. 4000 once the death handling has started), set with SetEventFlag.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "flag",
@@ -3242,7 +3236,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsDeathPenaltySkip",
-      "Description": "Whether the player's death penalty (losing souls and humanity) is skipped this time, e.g. by a ring that saves them.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the player's death penalty (losing souls and humanity) is skipped this time, e.g. by a ring that saves them.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3415,16 +3409,16 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsForceBattleGoal",
-      "Description": "Whether a battle goal is being forced on the AI. Cleared with ClearForceBattleGoal.",
+      "Description": "Reads the flag that ClearForceBattleGoal clears. By the name, whether a battle goal is being forced on the AI; what sets the flag is not confirmed.",
       "Params": [],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsGameClient",
-      "Description": "Whether the local player is a guest in someone else's world. How it differs from IsClient is not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the local player is a guest in someone else's world. How it differs from IsClient is not confirmed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3433,7 +3427,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsGreyGhost",
-      "Description": "Whether the local player is in hollow (grey phantom) form.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the local player is in hollow (grey phantom) form.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3451,7 +3445,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsHost",
-      "Description": "Whether the local player is the host of the world.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the local player is the host of the world.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3460,7 +3454,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsInParty_EnemyMember",
-      "Description": "Whether a hostile player (an invader) is in the session.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether a hostile player (an invader) is in the session.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3469,7 +3463,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsInParty_FriendMember",
-      "Description": "Whether a friendly player (a co-op phantom) is in the session.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether a friendly player (a co-op phantom) is in the session.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3528,7 +3522,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsInsideObserveArea",
-      "Description": "Used once in vanilla, in the same way as IsInsideObserve: whether the area watch in this slot fired. Whether it differs from IsInsideObserve is not confirmed.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work. DS3 registers IsInsideObserve.\n\nVanilla uses it only in one test-map script (m29_01_00_99, 981600_battle). Use IsInsideObserve.",
       "Params": [
         {
           "Name": "slot",
@@ -3538,7 +3532,7 @@
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3634,7 +3628,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsInterruptSubGoalChanged",
-      "Description": "In an interrupt: whether it came from a sub-goal change. The table-goal code checks it when building its interrupt table.",
+      "Description": "In an interrupt: by the name, whether the sub-goals changed. The table-goal code checks it when building its interrupt table.\n\nIt is a goal method: DS3 registers it on goals only. The vanilla calls are on the goal object, which the decompiler named ai.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3659,7 +3653,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsIntruder",
-      "Description": "Whether the local player entered this world as an intruder (invaded rather than summoned).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the local player entered this world as an intruder (invaded rather than summoned).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3668,7 +3662,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsLadderAct",
-      "Description": "Whether a character is using a ladder.",
+      "Description": "Whether a character is using a ladder: true when GetLadderActState for it is not -1.",
       "Params": [
         {
           "Name": "target",
@@ -3678,7 +3672,7 @@
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3693,7 +3687,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsLivePlayer",
-      "Description": "Whether the local player is in living (human) form, not a phantom or hollow.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the local player is in living (human) form, not a phantom or hollow.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3733,29 +3727,29 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsLookToTarget",
-      "Description": "Whether the character is facing a target, within an angle. With no arguments it checks the current target.",
+      "Description": "Whether the character faces a target, within an angle. TARGET_SELF and TARGET_NONE always count as faced.\n\nThe engine has three forms: (target, angle); (angle), which uses the target last set with TurnTo; and (), which uses that target and 10 degrees.",
       "Params": [
         {
           "Name": "target",
           "Format": "TARGET_* or POINT_* constant",
-          "Description": "What to face, e.g. POINT_CurrRequestPosition.",
+          "Description": "What to face, e.g. POINT_CurrRequestPosition. Only in the two-argument form.",
           "Optional": true
         },
         {
           "Name": "angle",
           "Format": "degrees",
-          "Description": "How wide the facing cone is (full width, not confirmed).",
+          "Description": "How wide the facing cone is (full or half width not confirmed). 10 when left out.",
           "Optional": true
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsMatchingMultiPlay",
-      "Description": "Whether two players are still matched in the same multiplayer session. When it is false vanilla leaves the session.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether two players are still matched in the same multiplayer session. When it is false vanilla leaves the session.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "playerNoA",
@@ -3777,7 +3771,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsNetMessage",
-      "Description": "Whether the event message came from another player's game (over the network) rather than this one. Handlers use it to act on the sender's character (NET_PLAYER + GetPlayID) instead of LOCAL_PLAYER.\n\nEvent script (global_event) only: the receiver is the event's message object (a handler's second argument), not a character's AI.",
+      "Description": "Whether the event message came from another player's game (over the network) rather than this one. Handlers use it to act on the sender's character (NET_PLAYER + GetPlayID) instead of LOCAL_PLAYER.\n\nEvent script only: the receiver is the event's message object (a handler's second argument), not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3848,7 +3842,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsPrevGreyGhost",
-      "Description": "Whether the local player was in hollow (grey phantom) form before their current state, e.g. an invader who invaded while hollow.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the local player was in hollow (grey phantom) form before their current state, e.g. an invader who invaded while hollow.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3857,7 +3851,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsRevengeRequested",
-      "Description": "Whether the player chose to take revenge (call for a covenant avenger) in the menu shown after being killed by an invader.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the player chose to take revenge (call for a covenant avenger) in the menu shown after being killed by an invader.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3866,7 +3860,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsReviveWait",
-      "Description": "Whether the hollow player is waiting to be revived (return to human form). Vanilla calls RevivePlayer when it is true.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the hollow player is waiting to be revived (return to human form). Vanilla calls RevivePlayer when it is true.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -3907,7 +3901,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsSearchTarget",
-      "Description": "Whether the AI has this target among its search targets (whether TARGET_ENE_0 and the like currently point at someone).",
+      "Description": "Whether a TARGET_* constant currently resolves to a character, e.g. whether TARGET_ENE_0 points at someone.",
       "Params": [
         {
           "Name": "target",
@@ -3917,13 +3911,13 @@
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsShowMenu_InfoMenu",
-      "Description": "Whether the information menu (system message box) is still showing. Vanilla waits for it to close before returning to the title.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the information menu (system message box) is still showing. Vanilla waits for it to close before returning to the title.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -4063,7 +4057,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsWhiteGhost",
-      "Description": "Whether the local player is a white phantom (summoned to help).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether the local player is a white phantom (summoned to help).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -4072,7 +4066,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsWhiteGhost_NetPlayer",
-      "Description": "Whether another player is a white phantom (summoned to help).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Whether another player is a white phantom (summoned to help).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "playerNo",
@@ -4088,17 +4082,17 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "KickEvent",
-      "Description": "Triggers an object event (for the object-action goal, e.g. opening a door). Used once in vanilla, with 0.",
+      "Description": "For the object-action goal: by the name, kicks the event of an object the AI is acting on (e.g. opening a door). The engine uses the argument as an index (0 to 4) into the AI's object-action data, and does nothing when that entry is empty or the index is out of range. Used once in vanilla, with 0.",
       "Params": [
         {
-          "Name": "value",
-          "Format": "",
-          "Description": "0 in vanilla; meaning not confirmed.",
+          "Name": "index",
+          "Format": "whole number (0-4)",
+          "Description": "Which object-action entry; vanilla passes 0.",
           "Optional": false
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -4113,7 +4107,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "LeaveSession",
-      "Description": "Leaves the multiplayer session (sends a phantom home, or ends the host's session).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Leaves the multiplayer session (sends a phantom home, or ends the host's session).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -4122,7 +4116,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "LockSession",
-      "Description": "Closes the multiplayer session to new players. Called when a boss is defeated.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Closes the multiplayer session to new players. Called when a boss is defeated.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -4131,7 +4125,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "LuaCall",
-      "Description": "Registers a handler for a Lua call: when LuaCallStart or LuaCallStartPlus sends this event ID and index (from this game or another player's), the function runs. The engine also sends some calls itself (vanilla 4090 on a death, one handler per INVADE_TYPE_* index).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler for a Lua call: when LuaCallStart or LuaCallStartPlus sends this event ID and index (from this game or another player's), the function runs. The engine also sends some calls itself (vanilla 4090 on a death, one handler per INVADE_TYPE_* index).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4165,7 +4159,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "LuaCallStart",
-      "Description": "Sends a Lua call, running the handler registered with LuaCall for this event ID and index (on other players' games too, unless inside NotNetMessage_begin/end).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Sends a Lua call, running the handler registered with LuaCall for this event ID and index (on other players' games too, unless inside NotNetMessage_begin/end).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4187,7 +4181,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "LuaCallStartPlus",
-      "Description": "Like LuaCallStart with a value for the handler, which reads it with GetParam3 on its message object (not confirmed).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Like LuaCallStart with a value for the handler, which reads it with GetParam3 on its message object (not confirmed).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4242,20 +4236,20 @@
           "Optional": false
         },
         {
-          "Name": "guardActionId",
-          "Format": "EzState action number",
-          "Description": "An action to hold while moving (e.g. 9910 guard); 0 for none. Not confirmed.",
+          "Name": "value",
+          "Format": "number (float)",
+          "Description": "Read as a number. Vanilla passes 0 or leaves it out. Its meaning is not confirmed.",
           "Optional": true
         }
       ],
-      "Returns": "",
+      "Returns": "A boolean; vanilla ignores it.",
       "Verified": false
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "MultiDoping_AllEventBody",
-      "Description": "Applies the multiplayer strength boost to all event bodies (bosses) at once. Vanilla calls it after giving a boss its boost SpEffect for the number of white phantoms.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Applies the multiplayer strength boost to all event bodies (bosses) at once. Vanilla calls it after giving a boss its boost SpEffect for the number of white phantoms.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -4264,7 +4258,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "NoAnimeTurnCharactor",
-      "Description": "Turns a character to face an entity at once, without a turn animation (used when the player sits at a bonfire).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in its warp and bonfire handlers (Lua_Warp, Lua_BonfireLoopAnimBegin) to turn the player toward the bonfire. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "chr",
@@ -4286,13 +4280,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "NotNetMessage_begin",
-      "Description": "Starts a block whose registrations and calls stay on this game only and are not sent to the other players. End it with NotNetMessage_end; vanilla wraps most OnKeyTime2 and menu handlers in it.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Starts a block whose registrations and calls stay on this game only and are not sent to the other players. End it with NotNetMessage_end; vanilla wraps most OnKeyTime2 and menu handlers in it.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -4301,7 +4295,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "NotNetMessage_end",
-      "Description": "Ends a block started with NotNetMessage_begin.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Ends a block started with NotNetMessage_begin.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -4310,7 +4304,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnActionCheckKey",
-      "Description": "Registers a handler that runs when a character presses the action button for an action. The meaning of the last two values is not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in g_Initialize to register action-button handlers for the player. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "eventId",
@@ -4344,13 +4338,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnCharacterDead",
-      "Description": "Registers a handler that runs when a character dies. Vanilla's player death handling starts here.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it early in g_Initialize, to register the player's death handler (OnEvent_4000). DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "eventId",
@@ -4378,13 +4372,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnCharacterHP",
-      "Description": "Registers a handler that runs when a character's HP falls to a rate or below.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler that runs when a character's HP falls to a rate or below.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4424,7 +4418,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnCheckEzStateMessage",
-      "Description": "Registers a handler that runs when a character's EzState (its animation or menu state machine) sends a message.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in g_Initialize to register handlers for the player's EzState messages (bonfire level-up, respawn, warp and others). DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "eventId",
@@ -4452,13 +4446,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnChrAnimEnd",
-      "Description": "Registers a handler that runs when a character's animation ends.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler that runs when a character's animation ends.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4498,7 +4492,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnDistanceActionDmyPoly",
-      "Description": "Registers an action point at a dummy poly of an object: when a character is near enough and facing it, a help prompt shows, and pressing the action button runs the handler (vanilla's ladder get-on points).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in Regist_LadderAction, to register the get-on points at both ends of a ladder. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "eventId",
@@ -4556,7 +4550,7 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -4571,7 +4565,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnKeyTime2",
-      "Description": "Registers a timer: the function runs once the time has passed. The script's main way to wait (show a death text, then warp a few seconds later).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a timer: the function runs once the time has passed. The script's main way to wait (show a death text, then warp a few seconds later).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4617,7 +4611,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnPlayerKill",
-      "Description": "Registers a handler that runs when a player kills another player.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in g_second_Initialize, to register PlayerKill_4030_sub. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "eventId",
@@ -4639,13 +4633,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnRegistFunc",
-      "Description": "Registers a condition handler: the check function is called (it gets the proxy) and when it returns true the other function runs.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a condition handler: the check function is called (it gets the proxy) and when it returns true the other function runs.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4685,7 +4679,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnRequestMenuEnd",
-      "Description": "Registers a handler that runs when the requested menu (e.g. the post-death or post-kill menu) has closed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler that runs when the requested menu (e.g. the post-death or post-kill menu) has closed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4707,7 +4701,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnRevengeMenuClose",
-      "Description": "Registers a handler that runs when the revenge menu (shown after being killed by an invader) closes. Check the choice with IsRevengeRequested.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler that runs when the revenge menu (shown after being killed by an invader) closes. Check the choice with IsRevengeRequested.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4747,7 +4741,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnSelectMenu",
-      "Description": "Shows a choice dialog and registers a handler that runs when the player answers it. The meaning of the layout values is not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Shows a choice dialog and registers a handler that runs when the player answers it. The meaning of the layout values is not confirmed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4805,7 +4799,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnSelfBloodMark",
-      "Description": "Registers a handler that runs when a player touches their own bloodstain (to recover lost souls).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler that runs when a player touches their own bloodstain (to recover lost souls).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4839,7 +4833,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnSelfHeroBloodMark",
-      "Description": "Registers a handler that runs when a player touches their own humanity bloodstain.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler that runs when a player touches their own humanity bloodstain.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4873,7 +4867,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnSessionInfo",
-      "Description": "Registers a handler for session information messages (summon success or failure and the like; the handler reads the kind from the message's GetParam2).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in g_Initialize, to register OnEvent_4038. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "eventId",
@@ -4889,13 +4883,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnSessionJustIn",
-      "Description": "Registers a handler that runs when a player joins the session.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler that runs when a player joins the session.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4923,7 +4917,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnSessionJustOut",
-      "Description": "Registers a handler that runs when a player leaves the session.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler that runs when a player leaves the session.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4960,7 +4954,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "OnTextEffectEnd",
-      "Description": "Registers a handler that runs when a banner text (set with SetTextEffect, e.g. the death text) has finished showing.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Registers a handler that runs when a banner text (set with SetTextEffect, e.g. the death text) has finished showing.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "eventId",
@@ -4997,7 +4991,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ParamInitialize",
-      "Description": "Resets the player's event-related values at game start. Its exact effect is not known.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Resets the player's event-related values at game start. Its exact effect is not known.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5006,7 +5000,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "PlayAnimation",
-      "Description": "Plays an animation on a character (e.g. the revival or summon animation). ForcePlayAnimation interrupts the current one.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Plays an animation on a character (e.g. the revival or summon animation). ForcePlayAnimation interrupts the current one.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -5028,7 +5022,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "PlayLoopAnimation",
-      "Description": "Plays an animation on a character in a loop until StopLoopAnimation (e.g. sitting at a bonfire).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Plays an animation on a character in a loop until StopLoopAnimation (e.g. sitting at a bonfire).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -5050,7 +5044,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "PrintText",
-      "Description": "Debug only: prints a message to the developers' debug output. Shows nothing in a released game.",
+      "Description": "Does nothing in the released game: the engine's handler is empty. By the name, it printed debug text in development builds.\n\nPlatoon scripts can call it on the platoon too; that version is empty as well.",
       "Params": [
         {
           "Name": "text",
@@ -5060,13 +5054,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "RecallMenuEvent",
-      "Description": "Shows a system message (e.g. \"<name> has died\"), with any name tag filled in by EventTagInsertString_forPlayerNo.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Shows a system message (e.g. \"<name> has died\"), with any name tag filled in by EventTagInsertString_forPlayerNo.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "kind",
@@ -5172,7 +5166,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "RepeatMessage_begin",
-      "Description": "Starts a block whose registrations are kept for repeat handling. End it with RepeatMessage_end. Its exact effect is not known; vanilla uses it inside NotNetMessage_begin/end around timer and menu handlers.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Starts a block whose registrations are kept for repeat handling. End it with RepeatMessage_end. Its exact effect is not known; vanilla uses it inside NotNetMessage_begin/end around timer and menu handlers.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5181,7 +5175,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "RepeatMessage_end",
-      "Description": "Ends a block started with RepeatMessage_begin.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Ends a block started with RepeatMessage_begin.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5199,10 +5193,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "Replanning",
-      "Description": "A spelling of Replaning used in a few vanilla scripts. Whether the engine has a method by this name is not confirmed; if not, the call errors when reached. Use Replaning.",
+      "Description": "A misspelling of Replaning in two vanilla scripts (026300_battle and blackoldking_common). DS3's engine has no method by this name (the name is not in the exe), so this call cannot work. DS3 registers Replaning. Use Replaning.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -5249,7 +5243,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "RequestFullRecover",
-      "Description": "Fully restores the player (HP, status and the like), e.g. before a death warp.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Fully restores the player (HP, status and the like), e.g. before a death warp.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5267,7 +5261,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ReqularLeavePlayer",
-      "Description": "Handles a player leaving the game normally. (The spelling \"Reqular\" is the engine's.)\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Handles a player leaving the game normally. (The spelling \"Reqular\" is the engine's.)\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "playerNo",
@@ -5292,7 +5286,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ResetSummonParam",
-      "Description": "Clears the summon state read with GetTempSummonParam, when a summon could not go ahead.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Clears the summon state read with GetTempSummonParam, when a summon could not go ahead.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5301,7 +5295,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ResetSyncRideObjInfo",
-      "Description": "Clears the record that another player is riding a moving object (an elevator and the like), set with SetSyncRideObjInfo.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Clears the record that another player is riding a moving object (an elevator and the like), set with SetSyncRideObjInfo.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -5317,7 +5311,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ReturnMapSelect",
-      "Description": "Returns to the title screen (the map select of the development build).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Returns to the title screen (the map select of the development build).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5326,7 +5320,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "RevivePlayer",
-      "Description": "Returns the hollow player to living form.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Returns the hollow player to living form.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5335,7 +5329,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "RevivePlayerNext",
-      "Description": "Marks the player to come back in living form after the next warp (used for a revival spell).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Marks the player to come back in living form after the next warp (used for a revival spell).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5344,7 +5338,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SaveRequest",
-      "Description": "Saves the game.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Saves the game.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5353,7 +5347,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SaveRequest_Profile",
-      "Description": "Saves the player's profile (character data), e.g. right after a death.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Saves the player's profile (character data), e.g. right after a death.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5480,7 +5474,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetAliveMotion",
-      "Description": "Sets whether the player plays the revival animation when the game next starts (read with IsAliveMotion).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Sets whether the player plays the revival animation when the game next starts (read with IsAliveMotion).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "on",
@@ -5543,7 +5537,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetBountyRankPoint",
-      "Description": "Changes the player's bounty (rank) points by an amount.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Changes the player's bounty (rank) points by an amount.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "amount",
@@ -5559,7 +5553,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetChrTypeDataGreyNext",
-      "Description": "Makes the player come back in hollow (grey) form after the next warp, as after a death.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Makes the player come back in hollow (grey) form after the next warp, as after a death.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5568,7 +5562,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetClearBonus",
-      "Description": "Gives the host the reward for defeating a boss.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Gives the host the reward for defeating a boss.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "bossId",
@@ -5584,7 +5578,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetClearSesiionCount",
-      "Description": "Records a boss clear in the session count. (The spelling \"Sesiion\" is the engine's.)\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Records a boss clear in the session count. (The spelling \"Sesiion\" is the engine's.)\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5593,7 +5587,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetColiEnable",
-      "Description": "Turns an entity's collision on or off (vanilla: the multiplayer walls).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Turns an entity's collision on or off (vanilla: the multiplayer walls).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "entityId",
@@ -5615,7 +5609,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetDefaultMapUid",
-      "Description": "Sets where the next warp takes the player: -1 for the usual respawn point, or a spawn point chosen from the last block (999 - GetLastBlockId()). Followed by WarpNextStageKick.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Sets where the next warp takes the player: -1 for the usual respawn point, or a spawn point chosen from the last block (999 - GetLastBlockId()). Followed by WarpNextStageKick.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "mapUid",
@@ -5631,7 +5625,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetDisable",
-      "Description": "Disables a character (removes it from play) or enables it again.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Disables a character (removes it from play) or enables it again.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -5653,7 +5647,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetDisableGravity",
-      "Description": "Turns gravity off or on for a character.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Turns gravity off or on for a character.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -5675,7 +5669,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetDrawEnable",
-      "Description": "Shows or hides an entity (a character or object).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Shows or hides an entity (a character or object).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "entityId",
@@ -5763,7 +5757,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetEventCommand",
-      "Description": "Sends a command to a character's event state (vanilla: which ladder animation to play next). The numbers are not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Sends a command to a character's event state (vanilla: which ladder animation to play next). The numbers are not confirmed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -5823,7 +5817,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetEventSpecialEffect",
-      "Description": "Applies a SpEffect to a character from the event script. Remove it with EraseEventSpecialEffect.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Applies a SpEffect to a character from the event script. Remove it with EraseEventSpecialEffect.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -5845,7 +5839,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetEventSpecialEffect_2",
-      "Description": "Applies a SpEffect to a character from the event script; vanilla uses it for a boss's multiplayer strength boost. How it differs from SetEventSpecialEffect is not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Applies a SpEffect to a character from the event script; vanilla uses it for a boss's multiplayer strength boost. How it differs from SetEventSpecialEffect is not confirmed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -5867,7 +5861,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetFlagInitState",
-      "Description": "Sets how event flags are reset on the next load (vanilla passes 1 after a solo death and 2 after a multiplayer one). The values are not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in its death handlers, with 1 after a solo death and 2 otherwise. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "state",
@@ -5877,13 +5871,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetFootIKInterpolateType",
-      "Description": "Sets how a character's foot IK blends during an animation (vanilla: sitting down and getting up at a bonfire). The type values are not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Sets how a character's foot IK blends during an animation (vanilla: sitting down and getting up at a bonfire). The type values are not confirmed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -5911,7 +5905,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetForceJoinBlackRequest",
-      "Description": "Requests a forced invasion (as a red invader drawn into another world).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Requests a forced invasion (as a red invader drawn into another world).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -5920,7 +5914,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetFormationParam",
-      "Description": "Platoon scripts only: one member's place in the formation, as an offset from the formation's base. Set in the platoon's Initialize, one call per member.",
+      "Description": "Platoon scripts only: one member's place in the formation, as an offset from the formation's base. Set in the platoon's Initialize, one call per member.\n\nThe engine accepts 1 to 4 numbers after the index; vanilla passes two.",
       "Params": [
         {
           "Name": "index",
@@ -5970,7 +5964,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetInfomationPriority",
-      "Description": "Sets the priority of the information message just added (vanilla: lost summon sign messages).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Sets the priority of the information message just added (vanilla: lost summon sign messages).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "priority",
@@ -5986,7 +5980,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetKeepCommandIndex",
-      "Description": "Sets which commands a character keeps during an event action (vanilla's ladder handlers pass 0, 1, 3). Its exact effect is not known.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Sets which commands a character keeps during an event action (vanilla's ladder handlers pass 0, 1, 3). Its exact effect is not known.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -6020,7 +6014,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetLoadWait",
-      "Description": "Holds the next load (warp) until the event script is ready. Called before warps and returns to the title.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Holds the next load (warp) until the event script is ready. Called before warps and returns to the title.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -6029,7 +6023,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetMenuBrake",
-      "Description": "Stops the player from opening menus (used during a ladder action, after CloseMenu).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Stops the player from opening menus (used during a ladder action, after CloseMenu).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -6038,7 +6032,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetMiniBlockIndex",
-      "Description": "Records the player's current mini block (part of the map), used when placing a summon sign.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Records the player's current mini block (part of the map), used when placing a summon sign.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -6063,7 +6057,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetMovePoint",
-      "Description": "Sets the point a character's AI moves to. Vanilla's event script uses it, on a request from a boss's AI, to send the boss to the event point nearest to (or farthest from) the player.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in AI_TadareBoss_SetNearEventPoint_CallByAi, to send a boss to an event point. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "chr",
@@ -6085,7 +6079,7 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -6113,7 +6107,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetMultiWallMapUid",
-      "Description": "Selects the current map for reading its multiplayer walls (GetMultiWallNum, CalcGetMultiWallEntityId).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Selects the current map for reading its multiplayer walls (GetMultiWallNum, CalcGetMultiWallEntityId).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -6178,7 +6172,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetPartyRestrictNum",
-      "Description": "Sets the most players a session may have. Called in g_Initialize with 4.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in g_Initialize, with 4. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "count",
@@ -6188,7 +6182,7 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -6210,7 +6204,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetSosSignPos",
-      "Description": "Places the player's summon sign at their current position.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Places the player's summon sign at their current position.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -6219,7 +6213,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetSosSignWarp",
-      "Description": "Prepares the warp home of a summoned or invading player (after death, a kill or an area clear). Followed by WarpNextStageKick.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Prepares the warp home of a summoned or invading player (after death, a kill or an area clear). Followed by WarpNextStageKick.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -6250,7 +6244,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetSubMenuBrake",
-      "Description": "Stops (true) or allows (false) the player's sub-menus, e.g. while an area clear is handled.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Stops (true) or allows (false) the player's sub-menus, e.g. while an area clear is handled.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "on",
@@ -6266,7 +6260,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetSuperArmor",
-      "Description": "Gives a character super armour (it is not staggered by hits), or ends it.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in OnEvent_4015 (true) and OnEvent_4016 (false). DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "chr",
@@ -6282,13 +6276,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetSyncRideObjInfo",
-      "Description": "Records that another player is riding a moving object (an elevator and the like), so their position stays in step. Cleared with ResetSyncRideObjInfo.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Records that another player is riding a moving object (an elevator and the like), so their position stays in step. Cleared with ResetSyncRideObjInfo.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -6372,7 +6366,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetTextEffect",
-      "Description": "Shows a large banner text, such as the death text, revival or a boss kill. OnTextEffectEnd runs a handler when it has finished.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Shows a large banner text, such as the death text, revival or a boss kill. OnTextEffectEnd runs a handler when it has finished.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "textType",
@@ -6432,10 +6426,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "StartDash",
-      "Description": "Starts dashing (running). Stop with EndDash.",
+      "Description": "Turns on the AI's dash (run) flag. EndDash turns the same flag off.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -6479,7 +6473,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "StopLoopAnimation",
-      "Description": "Ends a looping animation started with PlayLoopAnimation.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "DS3's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nThe shipped global_event.lua calls it in Lua_BonfireLoopAnimEnd, to end the bonfire sitting loop. DS3 does not run that file: it starts its event script from a built-in copy in the exe.",
       "Params": [
         {
           "Name": "chr",
@@ -6489,13 +6483,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "StopPlayer",
-      "Description": "Stops the player's control (before a return to the title or an area clear animation).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Stops the player's control (before a return to the title or an area clear animation).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -6504,7 +6498,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SubActionCount",
-      "Description": "Lowers a character's action counter (see AddActionCount). The exact use is not confirmed.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Lowers a character's action counter (see AddActionCount). The exact use is not confirmed.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "chr",
@@ -6526,7 +6520,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SummonedMapReload",
-      "Description": "Reloads the map for a summoned player who stays in the session (e.g. after the host's death).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Reloads the map for a summoned player who stays in the session (e.g. after the host's death).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -6535,7 +6529,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SummonSuccess",
-      "Description": "Tells the game a player was summoned successfully. Called on the host when the summoned player appears.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Tells the game a player was summoned successfully. Called on the host when the summoned player appears.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "playerNo",
@@ -6605,7 +6599,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "TurnTo",
-      "Description": "Turns the character toward a target this update. Goals call it each update while they want to keep facing it.",
+      "Description": "Sets the target the character turns to face. The engine stores it on the AI until it is changed; IsLookToTarget without a target checks against it. Goals call it each update while they want to keep facing something.",
       "Params": [
         {
           "Name": "target",
@@ -6615,13 +6609,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "UpDateBloodMark",
-      "Description": "Places the player's bloodstain where they died (with the lost souls). Skipped when the death penalty is skipped.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Places the player's bloodstain where they died (with the lost souls). Skipped when the death penalty is skipped.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -6630,7 +6624,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "Util_RequestLevelUp",
-      "Description": "Opens the level-up menu at a bonfire.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Opens the level-up menu at a bonfire.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "bonfireId",
@@ -6646,7 +6640,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "Util_RequestLevelUpFirst",
-      "Description": "Opens the level-up menu at a bonfire for the first time (with its introduction).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Opens the level-up menu at a bonfire for the first time (with its introduction).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "bonfireId",
@@ -6662,7 +6656,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "Util_RequestRegene",
-      "Description": "Restores the player at a bonfire (refills HP and items). Called with Util_RequestRespawn when resting.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Restores the player at a bonfire (refills HP and items). Called with Util_RequestRespawn when resting.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "bonfireId",
@@ -6678,7 +6672,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "Util_RequestRespawn",
-      "Description": "Respawns enemies and sets the respawn point to a bonfire. Called with Util_RequestRegene when resting.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Respawns enemies and sets the respawn point to a bonfire. Called with Util_RequestRegene when resting.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "bonfireId",
@@ -6694,7 +6688,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ValidSfx",
-      "Description": "Brings back a placed effect (SFX) removed with InvalidSfx, such as a multiplayer wall's fog.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Brings back a placed effect (SFX) removed with InvalidSfx, such as a multiplayer wall's fog.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "sfxId",
@@ -6710,7 +6704,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "VariableExpand_22_param1",
-      "Description": "Unpacks the first value of a packed pair (two numbers sent in one message value). Vanilla uses it on a player-kill message to get the killed player's number.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Unpacks the first value of a packed pair (two numbers sent in one message value). Vanilla uses it on a player-kill message to get the killed player's number.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "packed",
@@ -6726,7 +6720,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "VariableExpand_22_param2",
-      "Description": "Unpacks the second value of a packed pair (two numbers sent in one message value). Vanilla uses it on a player-kill message to get the killer's player number.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Unpacks the second value of a packed pair (two numbers sent in one message value). Vanilla uses it on a player-kill message to get the killer's player number.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "packed",
@@ -6742,7 +6736,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "VariableOrder_22",
-      "Description": "Packs two numbers into one value, to send in a message (the reverse of VariableExpand_22_param1 / _param2).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Packs two numbers into one value, to send in a message (the reverse of VariableExpand_22_param1 / _param2).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "value1",
@@ -6764,7 +6758,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "WARN",
-      "Description": "Writes a warning to the debug output. It does nothing in a released game.\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Writes a warning to the debug output. It does nothing in a released game.\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "text",
@@ -6780,13 +6774,19 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "WarpNextStage_Bonfire",
-      "Description": "Warps the player to a bonfire (bonfire travel).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Warps the player to a bonfire (bonfire travel).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [
         {
           "Name": "warpPointId",
           "Format": "entity ID",
           "Description": "The warp point at the destination bonfire.",
           "Optional": false
+        },
+        {
+          "Name": "unknown",
+          "Format": "whole number",
+          "Description": "Read by the engine; when it is 0 or more the engine runs one more step with it. Vanilla leaves it out. Its effect is not known.",
+          "Optional": true
         }
       ],
       "Returns": "",
@@ -6796,7 +6796,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "WarpNextStageKick",
-      "Description": "Starts the warp prepared with SetDefaultMapUid / SetSosSignWarp (respawn after death, or a phantom going home).\n\nEvent script (global_event) only: the receiver is the event proxy, not a character's AI.",
+      "Description": "Starts the warp prepared with SetDefaultMapUid / SetSosSignWarp (respawn after death, or a phantom going home).\n\nEvent script only: the receiver is the event proxy, not a character's AI.\n\nDS3 starts its event script from a built-in copy in the exe, not from the shipped global_event.lua, which calls methods DS3 lacks (e.g. OnCharacterDead). Vanilla use described here is from that file.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -7775,7 +7775,7 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_ExecAction",
-      "Description": "Engine goal that requests an action by ID. Vanilla uses it once (a crab's act, with 2000 and life -1), so what it does beyond that is a best reading.",
+      "Description": "Engine goal that requests an action by ID. The engine reads only the first argument, as a whole number. Vanilla uses it once (a crab's act, with 2000 and life -1), so what the action is beyond that is a best reading.",
       "Params": [
         {
           "Name": "actionId",
@@ -7884,7 +7884,7 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_Guard",
-      "Description": "Engine goal: holds a guard (or any held action) for the life time while facing a target.\n\nThe arguments follow aicommon's own calls; taking damage while guarding makes guard goals fail.",
+      "Description": "Engine goal: holds a guard (or any held action) for the life time while facing a target. When it starts, the engine sends the first argument as an attack request (as SetAttackRequest does).\n\nThe other arguments follow aicommon's own calls; taking damage while guarding makes guard goals fail.",
       "Params": [
         {
           "Name": "guardId",
@@ -8487,7 +8487,7 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_Parry",
-      "Description": "Engine goal: plays a parry. Parry_Act adds it at the parry-timing interrupt with animation 4000, TARGET_SELF, 0 and a 1.25 s life.",
+      "Description": "Engine goal: plays a parry. It adds a GOAL_COMMON_CommonAttack sub-goal for its own life time, with its animation, target and third argument as CommonAttack's first three, and fixed values after them (success angle 180, turn time 1.5, front angle 10).\n\nParry_Act adds it at the parry-timing interrupt with 4000, TARGET_SELF, 0 and a 1.25 s life.",
       "Params": [
         {
           "Name": "animId",
@@ -8498,17 +8498,17 @@
         {
           "Name": "target",
           "Format": "TARGET_* constant",
-          "Description": "Probably what to face (vanilla TARGET_SELF).",
+          "Description": "CommonAttack's target (vanilla TARGET_SELF).",
           "Optional": false
         },
         {
-          "Name": "unknown",
-          "Format": "number (vanilla 0)",
-          "Description": "Its effect is not known.",
+          "Name": "successDist",
+          "Format": "metres (vanilla 0)",
+          "Description": "CommonAttack's success distance.",
           "Optional": true
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Goal",
@@ -8657,22 +8657,22 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_Stay",
-      "Description": "Engine goal: stands in place for the life time, facing a target. Used for idle and formation waiting. Vanilla almost always passes 0 as the first argument.",
+      "Description": "Engine goal: stands facing a target. When it starts it adds a 5-second GOAL_COMMON_Wait sub-goal that faces the second argument.\n\nIt succeeds early when TARGET_ENE_0 is found and closer than the first argument. Vanilla almost always passes 0, which never ends it early. While the character is on a ladder it does not end early; when it has no sub-goal left it adds a 1.5-second GOAL_COMMON_MoveToSomewhere toward TARGET_ENE_0.",
       "Params": [
         {
-          "Name": "unknown",
-          "Format": "number (vanilla 0, once 5)",
-          "Description": "Its effect is not known.",
+          "Name": "endDistance",
+          "Format": "metres",
+          "Description": "Succeed once TARGET_ENE_0 is closer than this; 0 = never.",
           "Optional": false
         },
         {
           "Name": "turnTarget",
           "Format": "TARGET_* / POINT_* constant",
-          "Description": "What to face while staying.",
+          "Description": "What to face (passed to the Wait sub-goal).",
           "Optional": false
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Goal",
@@ -8865,34 +8865,34 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_Wait",
-      "Description": "Engine goal: does nothing for the life time, facing a target, then succeeds. The usual pause between moves and the idle act.",
+      "Description": "Engine goal: does nothing for the life time while facing a target, then succeeds. Each update it sets the first argument as the turn target (as TurnTo does). The usual pause between moves and the idle act.\n\nThe engine reads only the first argument.",
       "Params": [
         {
           "Name": "turnTarget",
           "Format": "TARGET_* constant",
-          "Description": "What to face while waiting; TARGET_NONE or TARGET_SELF = no turning.",
+          "Description": "What to face while waiting.",
           "Optional": false
         },
         {
-          "Name": "unknown",
+          "Name": "unused",
           "Format": "number (vanilla 0)",
-          "Description": "Its effect is not known.",
+          "Description": "Not read by the engine.",
           "Optional": true
         },
         {
-          "Name": "unknown",
+          "Name": "unused",
           "Format": "number (vanilla 0)",
-          "Description": "Its effect is not known.",
+          "Description": "Not read by the engine.",
           "Optional": true
         },
         {
-          "Name": "unknown",
+          "Name": "unused",
           "Format": "number (vanilla 0)",
-          "Description": "Its effect is not known.",
+          "Description": "Not read by the engine.",
           "Optional": true
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Goal",

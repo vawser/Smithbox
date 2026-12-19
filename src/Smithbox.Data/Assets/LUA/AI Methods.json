@@ -1,10 +1,10 @@
 {
   "Methods": [
-    { "Receiver": "ai", "Name": "GetDist", "Args": "target", "Returns": "number", "Description": "Distance to the target. Whether it includes the characters' hit radius is not confirmed." },
+    { "Receiver": "ai", "Name": "GetDist", "Args": "target", "Returns": "number", "Description": "Distance to the target, less a size value of this character (checked in Elden Ring). GetOriginDist is the same measure without it." },
     { "Receiver": "ai", "Name": "GetDistXZ", "Args": "target", "Returns": "number", "Description": "Distance to the target on the ground plane, ignoring height." },
     { "Receiver": "ai", "Name": "GetDistY", "Args": "target", "Returns": "number", "Description": "Height difference to the target." },
     { "Receiver": "ai", "Name": "GetDistYSigned", "Args": "target", "Returns": "number", "Description": "Height difference to the target, negative when it is below." },
-    { "Receiver": "ai", "Name": "GetOriginDist", "Args": "target", "Returns": "number", "Description": "Distance between the characters' origins.", "Games": [ "AC6" ] },
+    { "Receiver": "ai", "Name": "GetOriginDist", "Args": "target", "Returns": "number", "Description": "Distance between the characters' origins.", "Games": [ "ER", "NR", "AC6" ] },
     { "Receiver": "ai", "Name": "GetToTargetAngle", "Args": "target", "Returns": "number", "Description": "Angle to the target from where this character faces, 0 to 360 degrees clockwise." },
     { "Receiver": "ai", "Name": "GetRelativeAngleFromTarget", "Args": "target", "Returns": "number", "Description": "Angle to this character from where the target faces, 0 to 360 degrees clockwise." },
     { "Receiver": "ai", "Name": "IsInsideTarget", "Args": "target, direction, angle", "Returns": "boolean", "Description": "Whether the target is in a sector in front of, behind or beside this character. Direction is an AI_DIR_TYPE_* value; angle is the sector's width in degrees." },
@@ -26,7 +26,7 @@
     { "Receiver": "ai", "Name": "Replaning", "Args": "", "Description": "Makes the AI choose its goals again." },
     { "Receiver": "goal", "Name": "AddSubGoal", "Args": "goal, life, ...", "Description": "Adds a sub-goal (a GOAL_* ID); life is how long it may run, in seconds. For attack goals the third argument is the animation ID." },
     { "Receiver": "goal", "Name": "AddSubGoal_Front", "Args": "goal, life, ...", "Description": "Adds a sub-goal before the ones already there. For attack goals the third argument is the animation ID." },
-    { "Receiver": "goal", "Name": "AddTopGoal", "Args": "goal, life, ...", "Description": "Adds a top-level goal. For attack goals the third argument is the animation ID." },
+    { "Receiver": "ai", "Name": "AddTopGoal", "Args": "goal, life, ...", "Description": "Adds a top-level goal. For attack goals the third argument is the animation ID. Called on ai, not on a goal." },
     { "Receiver": "goal", "Name": "ClearSubGoal", "Args": "", "Description": "Removes the goal's sub-goals." }
   ]
 }

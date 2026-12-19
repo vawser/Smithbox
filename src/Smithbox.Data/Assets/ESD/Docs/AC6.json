@@ -385,12 +385,12 @@
       "Bank": 1,
       "Id": 80,
       "Name": "StopEventAnimWithoutForcingConversationEnd",
-      "Description": "Stops the character's event animation without ending the conversation.\n\nPart of the standard clean-up block run when a conversation is interrupted or ends.",
+      "Description": "Interrupts this character's conversation without forcing it to end. It is ForceEndTalk without the forced end.\n\nIt does nothing when no conversation is running. Part of the standard clean-up block run when a conversation is interrupted or ends.",
       "Params": [
         {
           "Name": "unknown",
-          "Format": "0",
-          "Description": "Always 0 in vanilla scripts."
+          "Format": "",
+          "Description": "The interrupt reason to record. GetTalkInterruptReason returns it afterwards. Always 0 in vanilla scripts."
         }
       ],
       "Verified": false
@@ -555,12 +555,12 @@
       "Bank": 1,
       "Id": 119,
       "Name": "EndMachine",
-      "Description": "Stops a state machine of this ESD file that is running.",
+      "Description": "Sets the value GetMachineResult returns. It does not stop anything by itself.\n\nIn vanilla every machine calls it with its own machine ID as its last step. The script that started the machine with RunMachine keeps running it until GetMachineResult returns that ID.",
       "Params": [
         {
           "Name": "machineId",
           "Format": "",
-          "Description": "The ID of the machine to stop."
+          "Description": "The value to report. Vanilla passes the ID of the machine that is ending."
         }
       ],
       "Verified": false
@@ -1567,8 +1567,8 @@
       "Kind": "Talk",
       "Id": 22,
       "Name": "GetGenericDialogButtonResult",
-      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog.",
-      "Returns": "The button pressed, as a DialogResult value.",
+      "Description": "Gets which button the player pressed in the last message box opened with OpenGenericDialog.\n\nVanilla mostly checks for 1 (Left, the first button).",
+      "Returns": "0, 1 or 2 (the DialogResult values Cancel, Left and Right). -1 when there is no result. Leave (3) is never returned.",
       "Verified": false
     },
     {
@@ -1779,8 +1779,8 @@
       "Kind": "Talk",
       "Id": 202,
       "Name": "GetMachineResult",
-      "Description": "Gets the value returned by the state machine run with RunMachine.",
-      "Returns": "The machine's return value.",
+      "Description": "Gets the value set with EndMachine.\n\nVanilla runs a machine with RunMachine until GetMachineResult returns that machine's ID, which the machine reports with EndMachine as its last step.",
+      "Returns": "The value from EndMachine. -1 when there is none.",
       "Verified": false
     },
     {

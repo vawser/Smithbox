@@ -6,7 +6,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddCirclePoint",
-      "Description": "Formation scripts only: places one team member on a circle round the formation's centre. Vanilla calls it from Formation.Exec for FORMATION_TYPE__CIRCLE, once per member, spreading the members evenly by angle.\n\nThe receiver here is the formation object, not a character's AI.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's formation_common, in the circle formation's Exec: one call per team member, with the members spread evenly by angle.",
       "Params": [
         {
           "Name": "member",
@@ -40,23 +40,23 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddLifeParentSubGoal",
-      "Description": "Keeps the parent goal alive a little longer while this goal is still working. Vanilla calls it every Update of the ladder and door goals with 0.3.\n\nIt is a goal method: the one vanilla call that reads ai: is on a variable the decompiler named ai, which is really the goal.",
+      "Description": "Adds time to the goals above this one. The engine walks up through every parent goal and adds the seconds to each one whose life is above 0; goals with no time limit are left alone. Vanilla calls it every Update of the ladder and door goals with 0.3.\n\nIt is a goal method. The one vanilla call written as ai: is on a variable the decompiler named ai, which is really the goal.",
       "Params": [
         {
           "Name": "seconds",
-          "Format": "seconds",
-          "Description": "Life to add to the parent goal.",
+          "Format": "seconds (float)",
+          "Description": "Time added to each parent goal's life.",
           "Optional": false
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -198,7 +198,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "AddProcessionPoint",
-      "Description": "Formation scripts only: places one team member at an offset from the formation's base, for column (procession) formations.\n\nThe receiver here is the formation object, not a character's AI.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's formation_common, in the column formations' Exec: one call per team member, with an offset for each.",
       "Params": [
         {
           "Name": "member",
@@ -232,7 +232,7 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -275,10 +275,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CalcGetNearestLadderActDmyIdByLadder",
-      "Description": "For the ladder goal: the dummy poly of the nearest ladder end the character can get on from. The ladder goal compares it with 191 to choose between the climb-on animations.",
+      "Description": "For the ladder goals: compares the ladder's dummy polys 191 and 192 and returns the one with the smaller vertical offset, as the engine measures it. GOAL_COMMON_LadderMove uses the same check to choose its climb-on action, and aicommon compares the result with 191.",
       "Params": [],
-      "Returns": "A dummy poly ID on the ladder.",
-      "Verified": false
+      "Returns": "191 or 192.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -302,38 +302,38 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CanShootMagicByType",
-      "Description": "For NPC spellcasters: whether a spell of this magic category can be cast now. The common NPC code calls it from CanUseSpell before checking the spell's AI usage.",
+      "Description": "For NPC spellcasters: whether a weapon can cast spells of a category. It reads the weapon's EquipParamWeapon flags: category 0 enableMagic, 1 enableMiracle, 2 enableSorcery, 3 enableVowMagic. Any other category gives false.\n\nThe common NPC code calls it from CanUseSpell, with the held weapon's ID and the category from GetMagicCategory.",
       "Params": [
         {
-          "Name": "hand",
-          "Format": "",
-          "Description": "Passed through from CanUseSpell; meaning not confirmed (likely the casting hand).",
+          "Name": "weaponId",
+          "Format": "EquipParamWeapon row ID",
+          "Description": "The weapon (catalyst) to check, e.g. from GetCurrentEquipWeaponId.",
           "Optional": false
         },
         {
           "Name": "magicCategory",
-          "Format": "magic category (from GetMagicCategory)",
-          "Description": "The spell's category.",
+          "Format": "0 to 3 (from GetMagicCategory)",
+          "Description": "The spell category to check.",
           "Optional": false
         }
       ],
-      "Returns": "true when it can be cast.",
-      "Verified": false
+      "Returns": "true when the weapon's flag for that category is set; false for an unknown weapon.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CanStartLadderAttach",
-      "Description": "For the ladder goal: whether the character is placed to start getting on the ladder.",
+      "Description": "For the ladder goal: true when the character is on the ground (the same check as IsLand) and its HP is above 0.",
       "Params": [],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "CanWeaponEnhance",
-      "Description": "For NPCs: whether a buff (grease, weapon enchantment) can be applied to this weapon. Vanilla checks it before using a weapon-buff item or spell.",
+      "Description": "For NPCs: whether a weapon can take a buff (grease, weapon enchantment). It reads the weapon's EquipParamWeapon isEnhance flag. Vanilla checks it on the held weapon before using a weapon-buff item or spell.",
       "Params": [
         {
           "Name": "weaponId",
@@ -342,8 +342,8 @@
           "Optional": false
         }
       ],
-      "Returns": "true when the weapon can take a buff.",
-      "Verified": false
+      "Returns": "true when isEnhance is set; false for an unknown weapon.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -380,7 +380,7 @@
           "Optional": false
         }
       ],
-      "Returns": "",
+      "Returns": "A boolean; vanilla ignores it.",
       "Verified": false
     },
     {
@@ -440,19 +440,19 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ClearFinishObjAct",
-      "Description": "Clears the \"object action finished\" state that IsFinishObjAct reads. Called when the object-action goal ends.",
+      "Description": "Clears the flag that IsFinishObjAct reads (the same engine flag). Called when the object-action goal ends.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "ClearForceBattleGoal",
-      "Description": "Clears a forced battle goal, so the AI goes back to choosing its goal normally. See IsForceBattleGoal.",
+      "Description": "Clears the flag that IsForceBattleGoal reads (the same engine flag).",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -597,12 +597,12 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "EnableUnfavorableAttackCheck",
-      "Description": "Registers an attack animation for the unfavourable-attack check. Vanilla battle scripts call it in Initialize for each of their attacks (3000, 3001 …). The check appears to tie into the failed-path handling (INTERUPT_FindUnfavorableFailedPoint); what exactly it tests is not confirmed.",
+      "Description": "Registers an attack for the unfavourable-attack check. The engine adds the two arguments together and registers the result in the AI's attack table (the table that also holds attack cooldowns). Vanilla battle scripts call it in Initialize with 0 and each of their attacks (3000, 3001 …).\n\nWhat the check tests is not confirmed; it appears to tie into INTERUPT_UnfavorableAttack.",
       "Params": [
         {
-          "Name": "type",
-          "Format": "",
-          "Description": "Always 0 in vanilla; meaning not known.",
+          "Name": "offset",
+          "Format": "number",
+          "Description": "Added to the animation ID. Vanilla always passes 0.",
           "Optional": false
         },
         {
@@ -619,10 +619,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "EndDash",
-      "Description": "Stops dashing (running), started with StartDash.",
+      "Description": "Turns off the AI's dash (run) flag that StartDash turns on.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -655,41 +655,41 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetAIUsageParam",
-      "Description": "For NPCs: the AI usage ID of a spell, item or weapon skill, read from that param row. The common NPC code splits the number into digit groups (GetUsageId_AA and similar) that say when and how to use it.",
+      "Description": "For NPCs: the AI usage ID of a spell, item or weapon skill. Kind 0 reads the MagicParam row's aiUseJudgeId. Kinds 1 and 2 read the matching field of an item row and a weapon-skill row (vanilla passes item IDs and GetArtsID results). Any other kind, or a missing row, gives -1.\n\nThe common NPC code splits the number into digit groups (GetUsageId_AA and similar) that say when and how to use it.",
       "Params": [
         {
           "Name": "kind",
-          "Format": "0 / 1 / 2",
-          "Description": "0 a spell (MagicParam aiUseJudgeId), 1 an item (EquipParamGoods aiUseJudgeId), 2 a weapon skill (SwordArtsParam aiUsageId). The mapping is read from vanilla use.",
+          "Format": "0 spell, 1 item, 2 weapon skill",
+          "Description": "Which param the ID belongs to.",
           "Optional": false
         },
         {
           "Name": "id",
           "Format": "param row ID",
-          "Description": "The spell, item or weapon skill (GetArtsID for a skill).",
+          "Description": "The spell, item or weapon skill.",
           "Optional": false
         }
       ],
       "Returns": "The usage ID, or -1 when there is none.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetAreaHour",
-      "Description": "The in-game time of day: the hour.",
+      "Description": "The hour of the in-game clock, read from the world time.",
       "Params": [],
       "Returns": "The hour, 0 to 23.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetAreaMinute",
-      "Description": "The in-game time of day: the minute within the hour. Vanilla combines it with GetAreaHour (minute + hour × 60) for the minutes since midnight.",
+      "Description": "The minute of the in-game clock, read from the world time. Vanilla combines it with GetAreaHour (minute + hour × 60) for the minutes since midnight.",
       "Params": [],
       "Returns": "The minute, 0 to 59.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -733,23 +733,23 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetArtsID",
-      "Description": "For NPCs: the weapon skill (Ash of War) of the weapon in a hand.",
+      "Description": "For NPCs: the weapon skill (Ash of War) of the weapon held in a hand. ARM_L (0) reads the left hand; any other value reads the right.",
       "Params": [
         {
           "Name": "hand",
           "Format": "ARM_R / ARM_L",
-          "Description": "Which hand's weapon.",
+          "Description": "Which hand.",
           "Optional": false
         }
       ],
-      "Returns": "A SwordArtsParam row ID.",
-      "Verified": false
+      "Returns": "A weapon skill ID; vanilla passes it to GetAIUsageParam with kind 2.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetAtkDistType",
-      "Description": "Legacy planning helper (only in aicommon's unused _COMMON_GetAtkDistType): the distance class of one attack in a table. Vanilla converts 0, 1, 2 to DIST_Near, DIST_Middle, DIST_Far. The table it reads is not confirmed.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's _COMMON_GetAtkDistType, which nothing calls.",
       "Params": [
         {
           "Name": "tableId",
@@ -765,7 +765,7 @@
         }
       ],
       "Returns": "0 near, 1 middle, 2 far.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -787,7 +787,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetBehaviorStateId",
-      "Description": "A value of the character's current behaviour state, as the animation (TAE / EzState) reports it to the AI. With PLAN_IDX_AINOTE_STATETYPE it gives the state type, compared with PLAN_STATETYPE_* (JUMP_NONATTACK, CHARGEMAGIC …).",
+      "Description": "One of four state values the engine keeps for the AI, chosen by index 0 to 3. Any other index gives -1. With PLAN_IDX_AINOTE_STATETYPE it gives the state type, which vanilla compares with PLAN_STATETYPE_* (JUMP_NONATTACK, CHARGEMAGIC …).",
       "Params": [
         {
           "Name": "index",
@@ -796,17 +796,17 @@
           "Optional": false
         }
       ],
-      "Returns": "The state value (a PLAN_STATETYPE_* / PLAN_STYLE_* number).",
-      "Verified": false
+      "Returns": "The state value; -1 for an index outside 0 to 3.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetBuddyActiveRange",
-      "Description": "For Spirit Ash summons (buddies): how far from the player the buddy may act. Vanilla adds a margin to it to decide when the buddy should return.",
+      "Description": "For Spirit Ash summons (buddies): the summon's BuddyStoneParam overwriteReturnRange, or its activateRange when that is below 0. Vanilla adds a margin to it to decide when the buddy should return.",
       "Params": [],
-      "Returns": "A distance in metres; below 0 when not set (not confirmed).",
-      "Verified": false
+      "Returns": "A distance in metres; -1 when the character is not a buddy.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -814,7 +814,7 @@
       "Name": "GetBuddyFollowType",
       "Description": "For Spirit Ash summons (buddies): how the buddy follows the player. The meaning of each value is not confirmed.",
       "Params": [],
-      "Returns": "A follow type number.",
+      "Returns": "A follow type number; 0 when the character is not a buddy.",
       "Verified": false
     },
     {
@@ -845,8 +845,8 @@
           "Optional": false
         }
       ],
-      "Returns": "An EquipParamWeapon row ID.",
-      "Verified": false
+      "Returns": "An EquipParamWeapon row ID; -1 when the target does not exist.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -886,7 +886,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetDistAtoB",
-      "Description": "Distance between two other characters or points, e.g. between the enemy and the host player.",
+      "Description": "Distance between two characters or points, e.g. between the enemy and the host player. For a character the engine subtracts a size value of that character (likely its radius); a point counts from its exact position.",
       "Params": [
         {
           "Name": "from",
@@ -901,8 +901,8 @@
           "Optional": false
         }
       ],
-      "Returns": "Distance in metres.",
-      "Verified": false
+      "Returns": "Distance in metres; -1 when either end cannot be found.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1258,7 +1258,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetEzStateAnimId",
-      "Description": "Legacy planning helper (only in aicommon's unused _COMMON_GetEzStateAnimId): the animation of one attack in a table. The table it reads is not confirmed.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's _COMMON_GetEzStateAnimId, which nothing calls.",
       "Params": [
         {
           "Name": "tableId",
@@ -1274,7 +1274,7 @@
         }
       ],
       "Returns": "An animation ID.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1346,7 +1346,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetInvadeTriggerRegionCategory",
-      "Description": "In an INTERUPT_InvadeTriggerRegion interrupt: the category of one trigger region that was entered. The table-goal code passes each to Goal.Interrupt_InvadeTriggerRegion.",
+      "Description": "Always returns 0 in Elden Ring: the engine's handler is an empty stub.\n\nThe table-goal code calls it for each region counted by GetInvadeTriggerRegionCategoryNum (also always 0) in an INTERUPT_InvadeTriggerRegion interrupt.",
       "Params": [
         {
           "Name": "index",
@@ -1355,23 +1355,23 @@
           "Optional": false
         }
       ],
-      "Returns": "A region category number.",
-      "Verified": false
+      "Returns": "0.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetInvadeTriggerRegionCategoryNum",
-      "Description": "In an INTERUPT_InvadeTriggerRegion interrupt: how many trigger regions were entered. Read each with GetInvadeTriggerRegionCategory.",
+      "Description": "Always returns 0 in Elden Ring: the engine's handler is an empty stub. So the table-goal code's loop over GetInvadeTriggerRegionCategory never runs.",
       "Params": [],
-      "Returns": "The count.",
-      "Verified": false
+      "Returns": "0.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLadderActState",
-      "Description": "For the ladder goal: what a character is doing on a ladder (getting on, climbing, getting off …). The values are not confirmed.",
+      "Description": "For the ladder goal: what a character is doing on a ladder. It gives -1 when the character is not using one; IsLadderAct is true exactly when this is not -1. The other values are not confirmed.",
       "Params": [
         {
           "Name": "target",
@@ -1380,8 +1380,8 @@
           "Optional": false
         }
       ],
-      "Returns": "A ladder state number.",
-      "Verified": false
+      "Returns": "A ladder state number; -1 when not on a ladder.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1405,7 +1405,7 @@
       "Name": "GetLatestSoundBehaviorID",
       "Description": "The sound behaviour of the last sound the AI heard. Vanilla compares it with specific numbers (300000, 603000 …) and hands it to COMMON_SoundBehavior when GetLatestSoundTargetRank is AI_SOUND_RANK__BEHAVIOR. The IDs line up with NpcThinkParam's soundBehaviorId fields (not confirmed).",
       "Params": [],
-      "Returns": "A sound behaviour ID.",
+      "Returns": "A sound behaviour ID; -1 unless the AI's current target is of one particular target type (presumably a sound).",
       "Verified": false
     },
     {
@@ -1421,7 +1421,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLeaveTriggerRegionCategory",
-      "Description": "In a leave-trigger-region interrupt: the category of one region the character left. The vanilla table-goal code passes it to Goal.Interrupt_InvadeTriggerRegion (likely a copy-paste in aicommon, as there is no leave handler).",
+      "Description": "Always returns 0 in Elden Ring: the engine's handler is an empty stub.\n\nThe vanilla table-goal code calls it for each region counted by GetLeaveTriggerRegionCategoryNum (also always 0) and passes it to Goal.Interrupt_InvadeTriggerRegion.",
       "Params": [
         {
           "Name": "index",
@@ -1430,23 +1430,23 @@
           "Optional": false
         }
       ],
-      "Returns": "A region category number.",
-      "Verified": false
+      "Returns": "0.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetLeaveTriggerRegionCategoryNum",
-      "Description": "In a leave-trigger-region interrupt: how many regions the character left. Read each with GetLeaveTriggerRegionCategory.",
+      "Description": "Always returns 0 in Elden Ring: the engine's handler is an empty stub. So the table-goal code's loop over GetLeaveTriggerRegionCategory never runs.",
       "Params": [],
-      "Returns": "The count.",
-      "Verified": false
+      "Returns": "0.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetMagicCategory",
-      "Description": "For NPC spellcasters: the category of a spell, which CanShootMagicByType then checks.",
+      "Description": "For NPC spellcasters: a spell's category, the MagicParam row's ezStateBehaviorType. CanShootMagicByType then checks that the weapon can cast that category.",
       "Params": [
         {
           "Name": "magicId",
@@ -1455,8 +1455,8 @@
           "Optional": false
         }
       ],
-      "Returns": "A magic category number.",
-      "Verified": false
+      "Returns": "0 to 3; -1 for a missing row or any other value.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1478,7 +1478,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetMaxDist",
-      "Description": "Legacy planning helper (only in aicommon's unused _COMMON_GetMaxDist): the maximum range of one attack in a table. The table it reads is not confirmed.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's _COMMON_GetMaxDist, which nothing calls.",
       "Params": [
         {
           "Name": "tableId",
@@ -1494,7 +1494,7 @@
         }
       ],
       "Returns": "A distance (units not confirmed).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1525,7 +1525,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetMinDist",
-      "Description": "Legacy planning helper (only in aicommon's unused _COMMON_GetMinDist): the minimum range of one attack in a table. The table it reads is not confirmed.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's _COMMON_GetMinDist, which nothing calls.",
       "Params": [
         {
           "Name": "tableId",
@@ -1541,7 +1541,7 @@
         }
       ],
       "Returns": "A distance (units not confirmed).",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1631,7 +1631,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetNUmber",
-      "Description": "A misspelling of GetNumber in one vanilla script (300030_battle). The engine is not known to have a method by this name, so the call likely errors when reached. Use GetNumber.",
+      "Description": "A misspelling of GetNumber in one vanilla script (300030_battle). ER's engine has no method by this name (the name is not in the exe), so the call cannot work. Use GetNumber.",
       "Params": [
         {
           "Name": "slot",
@@ -1641,13 +1641,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetOddsParam",
-      "Description": "Legacy planning helper (only in aicommon's unused _COMMON_GetOddsParam): one odds value from an odds table, at an ID offset from GetOddsParamIdOffset. The param it reads is not confirmed.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's _COMMON_GetOddsParam, which nothing calls.",
       "Params": [
         {
           "Name": "id",
@@ -1663,13 +1663,13 @@
         }
       ],
       "Returns": "An odds value.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetOddsParamIdOffset",
-      "Description": "Legacy planning helper: the base ID that GetOddsParam's table IDs are added to. Vanilla passes 100. Meaning not confirmed.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in aicommon's planning helpers (common_func_pg), always with 100.",
       "Params": [
         {
           "Name": "value",
@@ -1679,7 +1679,7 @@
         }
       ],
       "Returns": "An ID offset.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1701,7 +1701,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetOriginDist",
-      "Description": "Distance between the two characters' origins (their centres, without hit radius).",
+      "Description": "Straight-line distance from this character's position to the target's, with nothing subtracted for size. GetDist runs the same code but subtracts a size value.",
       "Params": [
         {
           "Name": "target",
@@ -1710,8 +1710,8 @@
           "Optional": false
         }
       ],
-      "Returns": "Distance in metres.",
-      "Verified": false
+      "Returns": "Distance in metres; -1 when the target cannot be found.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1804,7 +1804,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetRemainingAttackCoolTime",
-      "Description": "How much of an attack's cooldown is left. Vanilla checks <= 0 for \"ready\". Where the cooldown is set (RegistAttackTimeInterval or a param) is not confirmed.",
+      "Description": "How much of an attack's cooldown is left. The engine keeps a table of attacks per AI (the one RegistAttackTimeInterval and GetAttackPassedTime use). It gives 0 when the cooldown is over or the attack has no entry, never less. Vanilla checks <= 0 for \"ready\".",
       "Params": [
         {
           "Name": "animationId",
@@ -1813,8 +1813,8 @@
           "Optional": false
         }
       ],
-      "Returns": "Seconds left; 0 or less when ready.",
-      "Verified": false
+      "Returns": "Seconds left; 0 when ready or not registered.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -1829,7 +1829,7 @@
           "Optional": false
         }
       ],
-      "Returns": "The poise value.",
+      "Returns": "The poise value, rounded down to a whole number; 0 when the target does not exist.",
       "Verified": false
     },
     {
@@ -1975,10 +1975,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetTeamDefeatEntityId",
-      "Description": "The entity ID of a defeated team member the AI is tracking (for reacting to an ally's death). Vanilla checks > 0 together with IsExistTargetTeamDefeat.",
+      "Description": "An entity ID kept by the character's platoon (team). By the name, a defeated team member. Vanilla checks > 0 together with IsExistTargetTeamDefeat.\n\nPlatoon scripts can call it on the platoon too.",
       "Params": [],
-      "Returns": "An entity ID, or 0 or less when none.",
-      "Verified": false
+      "Returns": "An entity ID; 0 when the character has no platoon or none is recorded.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2069,7 +2069,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetTurnAroundOptimizedDirection",
-      "Description": "For the turn-around goal: which way to sidestep while turning to face a target. Vanilla then moves that way with MoveTo and records the move for the team.",
+      "Description": "For the turn-around goal: which way to sidestep while turning to face a target. The engine compares the character's left and right sides against a point near the target that the second argument chooses. Vanilla then moves that way with MoveTo and records the move for the team.",
       "Params": [
         {
           "Name": "target",
@@ -2078,20 +2078,20 @@
           "Optional": false
         },
         {
-          "Name": "value",
-          "Format": "",
-          "Description": "A second goal parameter; meaning not confirmed.",
+          "Name": "direction",
+          "Format": "AI_DIR_TYPE_* constant",
+          "Description": "Chooses the point beside the target that the sides are compared against; other values use the target's own position. The exact geometry is not confirmed.",
           "Optional": false
         }
       ],
-      "Returns": "AI_DIR_TYPE_L or AI_DIR_TYPE_R.",
+      "Returns": "AI_DIR_TYPE_L or AI_DIR_TYPE_R; 0 when the target does not exist.",
       "Verified": false
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetWeaponBehaviorVarID",
-      "Description": "For NPCs: a weapon's behaviour variation ID (EquipParamWeapon behaviorVariationId). The common NPC code classifies weapons by its range (e.g. 4000–4199 bows).",
+      "Description": "For NPCs: a weapon's EquipParamWeapon behaviorVariationId. The common NPC code classifies weapons by its range (e.g. 4000–4199 bows).",
       "Params": [
         {
           "Name": "weaponId",
@@ -2100,8 +2100,8 @@
           "Optional": false
         }
       ],
-      "Returns": "The behaviour variation ID.",
-      "Verified": false
+      "Returns": "The behaviour variation ID; 0 for an unknown weapon.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2139,7 +2139,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetWepCategoryNo",
-      "Description": "For NPCs: the category of the weapon in a hand (sword, bow, staff …).",
+      "Description": "For NPCs: the EquipParamWeapon wepmotionCategory of the weapon held in a hand. ARM_L (0) reads the left hand; any other value reads the right.",
       "Params": [
         {
           "Name": "hand",
@@ -2148,14 +2148,14 @@
           "Optional": false
         }
       ],
-      "Returns": "A weapon category number (likely EquipParamWeapon's category fields; not confirmed).",
-      "Verified": false
+      "Returns": "A wepmotionCategory value; -1 when there is no weapon data.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "GetWepSpAtkCategoryNo",
-      "Description": "For NPCs: the special-attack category of the weapon in a hand (used for left-hand weapons, such as shields with a parry or other special action).",
+      "Description": "For NPCs: the EquipParamWeapon spAtkcategory of the weapon held in a hand (used for left-hand weapons, such as shields with a parry or other special action). ARM_L (0) reads the left hand; any other value reads the right.",
       "Params": [
         {
           "Name": "hand",
@@ -2164,8 +2164,8 @@
           "Optional": false
         }
       ],
-      "Returns": "A special-attack category number.",
-      "Verified": false
+      "Returns": "A spAtkcategory value.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2253,7 +2253,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsActiveGoal",
-      "Description": "Whether a goal of this kind is the one running now, e.g. whether the character is mid-sidestep or mid-parry.",
+      "Description": "Whether a goal with this ID is active. The engine starts at the top goal and checks it and the goals below it. Vanilla uses it to tell whether the character is mid-sidestep or mid-parry, for example.",
       "Params": [
         {
           "Name": "goalId",
@@ -2263,7 +2263,7 @@
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2321,11 +2321,11 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsChrAroundLadderEdge",
-      "Description": "For the ladder goals: whether a character is near a ladder end, e.g. someone else blocking it. Vanilla waits while it is true.",
+      "Description": "For the ladder goals: whether any character is within a distance of one of the ladder's dummy polys (a ladder end), e.g. someone else using the ladder. Vanilla waits while it is true. Whether the character itself counts is not confirmed.",
       "Params": [
         {
           "Name": "distance",
-          "Format": "metres (not confirmed)",
+          "Format": "metres",
           "Description": "How near counts (vanilla 2 or 2.5).",
           "Optional": false
         },
@@ -2337,7 +2337,7 @@
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2457,19 +2457,19 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsExistTargetTeamDefeat",
-      "Description": "Whether the defeated team member from GetTeamDefeatEntityId still exists.",
+      "Description": "Whether the character's platoon (team) holds a team-defeat record. It reads a different field from GetTeamDefeatEntityId. Vanilla checks both together.\n\nPlatoon scripts can call it on the platoon too.",
       "Params": [],
-      "Returns": "true or false.",
-      "Verified": false
+      "Returns": "true or false; false when the character has no platoon.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsFindState",
-      "Description": "Whether the AI is in the find state (has just found a target, before battle).",
+      "Description": "Always false in Elden Ring: the engine's handler is an empty stub.",
       "Params": [],
-      "Returns": "true or false.",
-      "Verified": false
+      "Returns": "false.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2525,10 +2525,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsForceBattleGoal",
-      "Description": "Whether a battle goal is being forced on the AI. Cleared with ClearForceBattleGoal.",
+      "Description": "Reads the flag that ClearForceBattleGoal clears. By the name, whether a battle goal is being forced on the AI; what sets the flag is not confirmed.",
       "Params": [],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2604,7 +2604,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsInsideObserveArea",
-      "Description": "Used once in vanilla, in the same way as IsInsideObserve: whether the area watch in this slot fired. Whether it differs from IsInsideObserve is not confirmed.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla uses it once (605000_battle), in an INTERUPT_Inside_ObserveArea check written the way IsInsideObserve is used. Use IsInsideObserve.",
       "Params": [
         {
           "Name": "slot",
@@ -2614,7 +2614,7 @@
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2756,7 +2756,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsInterruptSubGoalChanged",
-      "Description": "In an interrupt: whether it came from a sub-goal change. The table-goal code checks it when building its interrupt table.",
+      "Description": "In an interrupt: by the name, whether the sub-goals changed. The table-goal code checks it in every handler of its interrupt table.\n\nIt is a goal method: ER registers it on goals only. The vanilla calls are on the goal object, which the decompiler named ai.",
       "Params": [],
       "Returns": "true or false.",
       "Verified": false
@@ -2781,7 +2781,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsLadderAct",
-      "Description": "Whether a character is using a ladder.",
+      "Description": "Whether a character is using a ladder: true when GetLadderActState for it is not -1.",
       "Params": [
         {
           "Name": "target",
@@ -2791,7 +2791,7 @@
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2815,23 +2815,23 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsLookToTarget",
-      "Description": "Whether the character is facing a target, within an angle. With no arguments it checks the current target.",
+      "Description": "Whether the character faces a target, within an angle. TARGET_SELF and TARGET_NONE always count as faced.\n\nThe engine has three forms: (target, angle); (angle), which uses the target last set with TurnTo; and (), which uses that target and 10°.",
       "Params": [
         {
           "Name": "target",
           "Format": "TARGET_* or POINT_* constant",
-          "Description": "What to face, e.g. POINT_CurrRequestPosition.",
+          "Description": "What to face, e.g. POINT_CurrRequestPosition. Only in the two-argument form.",
           "Optional": true
         },
         {
           "Name": "angle",
           "Format": "degrees",
-          "Description": "How wide the facing cone is (full width, not confirmed).",
+          "Description": "How wide the facing cone is (full or half width not confirmed). 10 when left out.",
           "Optional": true
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2916,7 +2916,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsSearchTarget",
-      "Description": "Whether the AI has this target among its search targets (whether TARGET_ENE_0 and the like currently point at someone).",
+      "Description": "Whether a TARGET_* constant currently resolves to a character, e.g. whether TARGET_ENE_0 points at someone.",
       "Params": [
         {
           "Name": "target",
@@ -2926,7 +2926,7 @@
         }
       ],
       "Returns": "true or false.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -2973,7 +2973,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsTargetOutOfAngleInterruptSlot",
-      "Description": "In a target-out-of-angle interrupt: whether the watch in this slot fired. The table-goal code passes each slot to Goal.Interrupt_TargetOutOfAngle.",
+      "Description": "Always false in Elden Ring: the engine's handler is an empty stub. So the table-goal code finds no slot and calls Goal.Interrupt_TargetOutOfAngle once with slot -1 (unless the global bSlotEnable is set).",
       "Params": [
         {
           "Name": "slot",
@@ -2982,14 +2982,14 @@
           "Optional": false
         }
       ],
-      "Returns": "true or false.",
-      "Verified": false
+      "Returns": "false.",
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsTargetOutOfRangeInterruptSlot",
-      "Description": "In a target-out-of-range interrupt: whether the watch in this slot fired. The table-goal code passes each slot to Goal.Interrupt_TargetOutOfRange.",
+      "Description": "Always false in Elden Ring: the engine's handler is an empty stub. So the table-goal code finds no slot and calls Goal.Interrupt_TargetOutOfRange once with slot -1 (unless the global bSlotEnable is set).",
       "Params": [
         {
           "Name": "slot",
@@ -2998,8 +2998,8 @@
           "Optional": false
         }
       ],
-      "Returns": "true or false.",
-      "Verified": false
+      "Returns": "false.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3048,10 +3048,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "IsUseFlyRoute",
-      "Description": "Whether the character moves along a fly route (flying enemies). See GetFlyRouteState.",
+      "Description": "Always false in Elden Ring: the engine's handler is an empty stub.",
       "Params": [],
-      "Returns": "true or false.",
-      "Verified": false
+      "Returns": "false.",
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3066,17 +3066,17 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "KickEvent",
-      "Description": "Triggers an object event (for the object-action goal, e.g. opening a door). Used once in vanilla, with 0.",
+      "Description": "For the object-action goal: by the name, kicks the event of the object the AI is acting on (e.g. opening a door). The engine does not read the argument. Used once in vanilla, with 0.",
       "Params": [
         {
           "Name": "value",
-          "Format": "",
-          "Description": "0 in vanilla; meaning not confirmed.",
+          "Format": "number (not read)",
+          "Description": "Ignored by the engine.",
           "Optional": false
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3131,13 +3131,13 @@
           "Optional": false
         },
         {
-          "Name": "guardActionId",
-          "Format": "EzState action number",
-          "Description": "An action to hold while moving (e.g. 9910 guard); 0 for none. Not confirmed.",
+          "Name": "value",
+          "Format": "number (float)",
+          "Description": "Read as a number. Vanilla passes 0 or leaves it out. Its meaning is not confirmed.",
           "Optional": true
         }
       ],
-      "Returns": "",
+      "Returns": "A boolean; vanilla ignores it.",
       "Verified": false
     },
     {
@@ -3153,7 +3153,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "PrintText",
-      "Description": "Debug only: prints a message to the developers' debug output. Shows nothing in a released game.",
+      "Description": "Does nothing in the released game: the engine's handler is empty. By the name, it printed debug text in development builds.\n\nPlatoon scripts can call it on the platoon too; that version is empty as well.",
       "Params": [
         {
           "Name": "text",
@@ -3163,7 +3163,7 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3200,10 +3200,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "Replanning",
-      "Description": "A spelling of Replaning used in two vanilla scripts (227100, 402000 logic). Whether the engine has a method by this name is not confirmed; if not, the call errors when reached. Use Replaning.",
+      "Description": "A misspelling of Replaning in two vanilla scripts (227100 and 402000 logic). ER's engine has no method by this name (the name is not in the exe; it registers Replaning), so the call cannot work. Use Replaning.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3377,10 +3377,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetAllowTriggerNearObjAct",
-      "Description": "Allows the character to trigger object actions (doors and the like) it comes near. The door goal calls it in Activate.",
+      "Description": "Does nothing in Elden Ring: the engine's handler is empty. The door goal calls it in Activate.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3424,7 +3424,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetEnableDeactiveMove",
-      "Description": "Turns movement while deactivated on or off. Vanilla only switches it off. Its exact effect is not known.",
+      "Description": "Platoon scripts only: sets a platoon flag about movement while deactivated (ER registers it on the platoon, not on a character's AI). Vanilla only switches it off. Its effect is not known.",
       "Params": [
         {
           "Name": "enable",
@@ -3488,7 +3488,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetFormationParam",
-      "Description": "Platoon scripts only: one member's place in the formation, as an offset from the formation's base. Set in the platoon's Initialize, one call per member.",
+      "Description": "Platoon scripts only: one member's place in the formation, as an offset from the formation's base. Set in the platoon's Initialize, one call per member.\n\nThe engine accepts 1 to 4 numbers after the index; vanilla passes two.",
       "Params": [
         {
           "Name": "index",
@@ -3538,7 +3538,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetLastTarget",
-      "Description": "Sets the AI's last target. The step-safety goal calls it at the end of Activate with its target parameter.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only at the end of aicommon's step-safety goal (Activate), with that goal's target parameter.",
       "Params": [
         {
           "Name": "target",
@@ -3548,7 +3548,7 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3608,7 +3608,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "SetNonBattleWalkAroundMode",
-      "Description": "Turns the out-of-battle walk-around mode on or off (the character wanders when it has nothing else to do). Used once in vanilla.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it once, in aicommon's non-battle act, when the failed-path action type is AI_FAILED_PATH_NONBTL_ACT_TYPE__WALK_AROUND.",
       "Params": [
         {
           "Name": "enable",
@@ -3618,7 +3618,7 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3764,10 +3764,10 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "StartDash",
-      "Description": "Starts dashing (running). Stop with EndDash.",
+      "Description": "Turns on the AI's dash (run) flag. EndDash turns the same flag off.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3836,7 +3836,7 @@
       "Type": "Method",
       "Receiver": "ai",
       "Name": "TurnTo",
-      "Description": "Turns the character toward a target this update. Goals call it each update while they want to keep facing it.",
+      "Description": "Sets the target the character turns to face. The engine stores it on the AI until it is changed; IsLookToTarget without a target checks against it. Goals call it each update while they want to keep facing something.",
       "Params": [
         {
           "Name": "target",
@@ -3846,13 +3846,13 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "WaypointAnimTrial_PlayAnim",
-      "Description": "Debug/test goal only (GOAL_COMMON_WaypointAnimTrial): plays an animation at a waypoint.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in the test goal GOAL_COMMON_WaypointAnimTrial.",
       "Params": [
         {
           "Name": "animationId",
@@ -3862,16 +3862,16 @@
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
       "Receiver": "ai",
       "Name": "WaypointAnimTrial_ResetAnim",
-      "Description": "Debug/test goal only (GOAL_COMMON_WaypointAnimTrial): resets the waypoint animation.",
+      "Description": "ER's engine has no method by this name (the name is not in the exe), so this call cannot work.\n\nVanilla has it only in the test goal GOAL_COMMON_WaypointAnimTrial.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -3905,7 +3905,7 @@
       "Type": "Method",
       "Receiver": "goal",
       "Name": "AddTopGoal",
-      "Description": "Adds a goal at the top of the AI's goal stack, from inside a goal. The arguments are as for AddSubGoal.",
+      "Description": "ER registers AddTopGoal only on the AI object (ai:AddTopGoal), not on goals. The only goal: calls in vanilla (204000_logic) are on a variable that logic function never defines.\n\nai:AddTopGoal takes the goal ID, the life time and up to 10 goal parameters. The engine reads every goal parameter as a number.",
       "Params": [
         {
           "Name": "goalId",
@@ -3927,7 +3927,7 @@
         }
       ],
       "Returns": "The goal that was added.",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Method",
@@ -5092,7 +5092,7 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_ExecAction",
-      "Description": "Engine goal that requests an action by ID. Vanilla uses it once (a crab's act, with 2000 and life -1), so what it does beyond that is a best reading.",
+      "Description": "Engine goal that requests an action by ID. The engine reads only the first argument, as a whole number. Vanilla uses it once (a crab's act, with 2000 and life -1), so what the action is beyond that is a best reading.",
       "Params": [
         {
           "Name": "actionId",
@@ -5188,7 +5188,7 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_Guard",
-      "Description": "Engine goal: holds a guard (or any held action) for the life time while facing a target.\n\nThe arguments follow aicommon's own calls; taking damage while guarding makes guard goals fail.",
+      "Description": "Engine goal: holds a guard (or any held action) for the life time while facing a target. When it starts, the engine sends the first argument as an attack request (as SetAttackRequest does).\n\nThe other arguments follow aicommon's own calls; taking damage while guarding makes guard goals fail.",
       "Params": [
         {
           "Name": "guardId",
@@ -5340,7 +5340,7 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_HoverAdjust",
-      "Description": "Engine goal with no arguments. aicommon's ladder act adds it just before LadderMove when a ladder can be attached; it probably lines the character up with the ladder. Vanilla passes life -1.",
+      "Description": "Engine goal with no arguments: the engine reads none. aicommon's ladder act adds it just before LadderMove when a ladder can be attached; it probably lines the character up with the ladder. Vanilla passes life -1.",
       "Params": [],
       "Verified": false
     },
@@ -5391,28 +5391,28 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_LadderMove",
-      "Description": "Engine goal: gets on a ladder and climbs it. aicommon's ladder act adds it with animation 3000, TARGET_SELF and the direction from ai:GetLadderDirMove(TARGET_SELF).",
+      "Description": "Engine goal: gets on a ladder and climbs it. The engine does not use its arguments: it picks the climb-on action from the nearer ladder end (as CalcGetNearestLadderActDmyIdByLadder) and the direction from GetLadderDirMove itself.\n\naicommon's ladder act adds it with 3000, TARGET_SELF and ai:GetLadderDirMove(TARGET_SELF).",
       "Params": [
         {
           "Name": "animId",
-          "Format": "animation ID (vanilla 3000)",
-          "Description": "Probably the animation used to attach to the ladder.",
+          "Format": "number (vanilla 3000)",
+          "Description": "Not used by the engine.",
           "Optional": false
         },
         {
           "Name": "target",
           "Format": "TARGET_* constant (vanilla TARGET_SELF)",
-          "Description": "Probably the character whose ladder state is used.",
+          "Description": "Not used by the engine.",
           "Optional": false
         },
         {
           "Name": "direction",
           "Format": "value of ai:GetLadderDirMove",
-          "Description": "Whether to climb up or down.",
+          "Description": "Not read by the engine.",
           "Optional": false
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Goal",
@@ -6192,7 +6192,7 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_Parry",
-      "Description": "Engine goal: plays a parry. Parry_Act adds it at the parry-timing interrupt with animation 4000, TARGET_SELF, 0 and a 1.25 s life.",
+      "Description": "Engine goal: plays a parry. It adds a GOAL_COMMON_CommonAttack sub-goal for its own life time, with its animation, target and third argument as CommonAttack's first three, and fixed values after them (success angle 180, turn time 1.5, front angle 10).\n\nParry_Act adds it at the parry-timing interrupt with 4000, TARGET_SELF, 0 and a 1.25 s life.",
       "Params": [
         {
           "Name": "animId",
@@ -6203,17 +6203,17 @@
         {
           "Name": "target",
           "Format": "TARGET_* constant",
-          "Description": "Probably what to face (vanilla TARGET_SELF).",
+          "Description": "CommonAttack's target (vanilla TARGET_SELF).",
           "Optional": false
         },
         {
-          "Name": "unknown",
-          "Format": "number (vanilla 0)",
-          "Description": "Its effect is not known.",
+          "Name": "successDist",
+          "Format": "metres (vanilla 0)",
+          "Description": "CommonAttack's success distance.",
           "Optional": true
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Goal",
@@ -6478,22 +6478,22 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_Stay",
-      "Description": "Engine goal: stands in place for the life time, facing a target. Used for idle and formation waiting. Vanilla almost always passes 0 as the first argument.",
+      "Description": "Engine goal: stands facing a target. When it starts it adds a 5-second GOAL_COMMON_Wait sub-goal that faces the second argument.\n\nIt succeeds early when TARGET_ENE_0 is found and closer than the first argument. Vanilla almost always passes 0, which never ends it early.",
       "Params": [
         {
-          "Name": "unknown",
-          "Format": "number (vanilla 0, once 5)",
-          "Description": "Its effect is not known.",
+          "Name": "endDistance",
+          "Format": "metres",
+          "Description": "Succeed once TARGET_ENE_0 is closer than this; 0 = never.",
           "Optional": false
         },
         {
           "Name": "turnTarget",
           "Format": "TARGET_* / POINT_* constant",
-          "Description": "What to face while staying.",
+          "Description": "What to face (passed to the Wait sub-goal).",
           "Optional": false
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Goal",
@@ -6686,34 +6686,34 @@
     {
       "Type": "Goal",
       "Name": "GOAL_COMMON_Wait",
-      "Description": "Engine goal: does nothing for the life time, facing a target, then succeeds. The usual pause between moves and the idle act.",
+      "Description": "Engine goal: does nothing for the life time while facing a target, then succeeds. Each update it sets the first argument as the turn target (as TurnTo does). The usual pause between moves and the idle act.\n\nThe engine reads only the first argument.",
       "Params": [
         {
           "Name": "turnTarget",
           "Format": "TARGET_* constant",
-          "Description": "What to face while waiting; TARGET_NONE or TARGET_SELF = no turning.",
+          "Description": "What to face while waiting.",
           "Optional": false
         },
         {
-          "Name": "unknown",
+          "Name": "unused",
           "Format": "number (vanilla 0)",
-          "Description": "Its effect is not known.",
+          "Description": "Not read by the engine.",
           "Optional": true
         },
         {
-          "Name": "unknown",
+          "Name": "unused",
           "Format": "number (vanilla 0)",
-          "Description": "Its effect is not known.",
+          "Description": "Not read by the engine.",
           "Optional": true
         },
         {
-          "Name": "unknown",
+          "Name": "unused",
           "Format": "number (vanilla 0)",
-          "Description": "Its effect is not known.",
+          "Description": "Not read by the engine.",
           "Optional": true
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Goal",

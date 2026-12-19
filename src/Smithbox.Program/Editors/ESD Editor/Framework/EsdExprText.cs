@@ -18,8 +18,8 @@ public record EsdParseError(string Message, int Position);
 /// Syntax: GetEventFlag(1234) == 1 && f57(0) != 1 || arg0 > 2.5f
 /// - Functions by catalogue name (when the name is unique) or f&lt;id&gt;; an enum arg's value by its name.
 /// - Ints (decimal or 0x hex, s32), floats with f (1.5f), doubles with a point or exponent (1.5), strings "...".
-/// - arg0..argN (or arg[expr]), registers r0..r7, (r0 = expr) to store, CallStatus / CallDone, op96, op9A(x).
-/// - Precedence: * / then + - then comparisons (&lt; &lt;= &gt; &gt;= == != op96) then &amp;&amp; then ||; all left to right.
+/// - arg0..argN (or arg[expr]), registers r0..r7, (r0 = expr) to store, CallStatus / CallDone, op8D(x) (negation, unused in vanilla), op9A(x).
+/// - Precedence: * / then + - then comparisons (&lt; &lt;= &gt; &gt;= == !=) then &amp;&amp; then ||; all left to right.
 ///
 /// Vanilla's A6 (separator) and B7 (stop if false) markers follow no single rule (the same call has A6 in one file and
 /// not in another), so the text leaves them out. Parse makes none; Merge puts the old ones back on unchanged parts. The
@@ -35,6 +35,7 @@ public static class EsdExprText
     {
         public Dictionary<string, long> Functions = new();
         public HashSet<string> Ambiguous = new();
+        public Dictionary<string, long> Old = new();
     }
 
     private static readonly ConditionalWeakTable<EsdKindCatalog, Names> NameCache = new();
@@ -53,8 +54,28 @@ public static class EsdExprText
         }
         foreach (var a in names.Ambiguous)
             names.Functions.Remove(a);
+
+        // Old names (from a rename) still resolve when typed, when they name one function and aren't a current name
+        var oldAmbiguous = new HashSet<string>();
+        foreach (var (id, def) in c.Functions)
+            foreach (var old in def.OldNames)
+            {
+                if (string.IsNullOrEmpty(old) || !IsIdentifier(old) || names.Functions.ContainsKey(old) || names.Ambiguous.Contains(old))
+                    continue;
+                if (!names.Old.TryAdd(old, id) && names.Old[old] != id)
+                    oldAmbiguous.Add(old);
+            }
+        foreach (var a in oldAmbiguous)
+            names.Old.Remove(a);
         return names;
     });
+
+    /// <summary>A function name: a current name, else an old name</summary>
+    private static bool TryResolve(EsdKindCatalog cat, string name, out long id)
+    {
+        var names = NamesOf(cat);
+        return names.Functions.TryGetValue(name, out id) || names.Old.TryGetValue(name, out id);
+    }
 
     private static bool IsIdentifier(string s) =>
         s.Length > 0 && (char.IsLetter(s[0]) || s[0] == '_') && s.All(ch => char.IsLetterOrDigit(ch) || ch == '_');
@@ -64,7 +85,7 @@ public static class EsdExprText
     {
         if (name.Length > 1 && name[0] == 'f' && long.TryParse(name[1..], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var fid))
             return fid;
-        if (cat != null && NamesOf(cat).Functions.TryGetValue(name, out var named))
+        if (cat != null && TryResolve(cat, name, out var named))
             return named;
         return null;
     }
@@ -89,7 +110,7 @@ public static class EsdExprText
     }
 
     private static bool IsReserved(string name) =>
-        name is "CallStatus" or "CallDone" or "op96" or "op9A" or "call" || ArgIndex(name) != null || RegisterIndex(name) != null || name.StartsWith("f") && long.TryParse(name[1..], out _);
+        name is "CallStatus" or "CallDone" or "op8D" or "op9A" or "call" || ArgIndex(name) != null || RegisterIndex(name) != null || name.StartsWith("f") && long.TryParse(name[1..], out _);
 
     private static int? ArgIndex(string name) => name.StartsWith("arg") && int.TryParse(name[3..], NumberStyles.None, CultureInfo.InvariantCulture, out var i) ? i : null;
     private static int? RegisterIndex(string name) => name.Length == 2 && name[0] == 'r' && name[1] is >= '0' and <= '7' ? name[1] - '0' : null;
@@ -98,9 +119,9 @@ public static class EsdExprText
 
     private static int Precedence(byte op) => op switch
     {
-        0x8E or 0x8F => 5,
-        0x8C or 0x8D => 4,
-        >= 0x90 and <= 0x96 => 3,
+        0x8F or 0x90 => 5,
+        0x8C or 0x8E => 4,
+        >= 0x91 and <= 0x96 => 3,
         0x98 => 2,
         0x99 => 1,
         _ => 0
@@ -279,7 +300,7 @@ public static class EsdExprText
             {
                 while (i < text.Length && (char.IsLetterOrDigit(text[i]) || text[i] == '_')) i++;
                 var word = text[start..i];
-                list.Add(word == "op96" ? new Token(Tok.Op, word, start) : new Token(Tok.Name, word, start));
+                list.Add(new Token(Tok.Name, word, start));
                 continue;
             }
 
@@ -322,8 +343,8 @@ public static class EsdExprText
 
     private static readonly Dictionary<string, byte> BinaryOps = new()
     {
-        ["+"] = 0x8C, ["-"] = 0x8D, ["*"] = 0x8E, ["/"] = 0x8F,
-        ["<="] = 0x90, [">="] = 0x91, ["<"] = 0x92, [">"] = 0x93, ["=="] = 0x94, ["!="] = 0x95, ["op96"] = 0x96,
+        ["+"] = 0x8C, ["-"] = 0x8E, ["*"] = 0x8F, ["/"] = 0x90,
+        ["<="] = 0x91, [">="] = 0x92, ["<"] = 0x93, [">"] = 0x94, ["=="] = 0x95, ["!="] = 0x96,
         ["&&"] = 0x98, ["||"] = 0x99,
     };
 
@@ -490,19 +511,19 @@ public static class EsdExprText
                 id = Expression(1);
                 Expect(Tok.RBracket, "ESD_Text_Expected_Bracket");
             }
-            else if (word is "op9A")
+            else if (word is "op9A" or "op8D")
             {
                 Expect(Tok.LParen, "ESD_Text_Expected_Open");
                 var operand = Expression(1);
                 Expect(Tok.RParen, "ESD_Text_Expected_Close");
-                return new EsdExprNode { Kind = EsdExprKind.Unary, Op = 0x9A, Children = { operand } };
+                return new EsdExprNode { Kind = EsdExprKind.Unary, Op = word == "op8D" ? (byte)0x8D : (byte)0x9A, Children = { operand } };
             }
             else if (word.Length > 1 && word[0] == 'f' && long.TryParse(word[1..], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var fid))
             {
                 id = Int(fid, t.Pos);
                 def = Cat?.Function(fid);
             }
-            else if (Cat != null && NamesOf(Cat).Functions.TryGetValue(word, out var named))
+            else if (Cat != null && TryResolve(Cat, word, out var named))
             {
                 id = EsdExprNode.Integer(named);
                 def = Cat.Function(named);
@@ -619,7 +640,7 @@ public static class EsdExprText
     /// The right-hand default of an operator: the value that leaves the left side's meaning unchanged where there is
     /// one (x &amp;&amp; 1, x || 0, x + 0, x - 0, x * 1, x / 1); 0 for a comparison
     /// </summary>
-    public static long WrapDefault(byte op) => op is 0x98 or 0x8E or 0x8F ? 1 : 0;
+    public static long WrapDefault(byte op) => op is 0x98 or 0x8F or 0x90 ? 1 : 0;
 
     /// <summary>A binary op with a node on the left and its default on the right</summary>
     public static EsdExprNode Wrap(EsdExprNode left, byte op) => new()
