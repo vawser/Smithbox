@@ -48,7 +48,8 @@ public class AnimationEditorView
     public AnimationTransitionTool TransitionTool;
     public AnimationFbxTool FbxTool;
     public AnimationConfigurationTool ConfigurationTool;
-    public AnimationWeaponAssignmentTool WeaponAssignmentTool;
+    /// <summary>What a composite character (c0000) wears, the Model Editor's tool</summary>
+    public StudioCore.Editors.ModelEditor.ModelCharacterPreview CharacterPreview;
     public ViewportGridTool GridTool;
     public AnimationToolWindow ToolWindow;
     public AnimationTimelineView TimelineView;
@@ -191,13 +192,23 @@ public class AnimationEditorView
         TransitionTool = new AnimationTransitionTool(this);
         FbxTool = new AnimationFbxTool(this);
         ConfigurationTool = new AnimationConfigurationTool(this);
-        WeaponAssignmentTool = new AnimationWeaponAssignmentTool(this);
+        CharacterPreview = new StudioCore.Editors.ModelEditor.ModelCharacterPreview(project, GetCharacterPreviewTarget);
         GridTool = new ViewportGridTool(ViewportGridEditor.Animation, () => ViewportWindow?.Viewport as VulkanViewport);
         ToolWindow = new AnimationToolWindow(this);
         TimelineView = new AnimationTimelineView(this);
 
         SkeletonOverlay = new AnimationSkeletonOverlay(this);
         BoneGizmo = new AnimationBoneGizmoTarget(this);
+    }
+
+    /// <summary>The open character for the Character Preview tool, while it is a composite one (null otherwise)</summary>
+    private StudioCore.Editors.ModelEditor.CharacterPreviewTarget? GetCharacterPreviewTarget()
+    {
+        if (Bank.Character is not { } character || character.Kind == AnimatedModelKind.Asset ||
+            !CharacterComposition.IsComposite(character.Name))
+            return null;
+
+        return new StudioCore.Editors.ModelEditor.CharacterPreviewTarget(character.Name, ViewportWindow.Appearance!, ViewportWindow.SetAppearance);
     }
 
     // ---- character and clip

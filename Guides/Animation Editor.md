@@ -64,8 +64,8 @@ Nothing is ever written to the game folder.
 - **Batch**: make the same change to several picked animations at once.
 - **Transition**: preview another animation blending into this one, to check its start.
 - **Retarget**: bring animations over from another character, project or game.
-- **Character Preview**: how the character is drawn (**Configuration** tab), and the weapons in the player
-  character's hands (**Weapon Assignment** tab).
+- **Character Preview**: how the character is drawn (**Configuration** tab), and what the player character wears and
+  holds (**Equipment** tab).
 - **FBX**: export an animation to an FBX file for Blender or other tools, and import one back onto the character.
 
 ## Shortcuts

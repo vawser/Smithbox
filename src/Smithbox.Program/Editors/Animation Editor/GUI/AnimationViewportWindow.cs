@@ -37,6 +37,25 @@ public class AnimationViewportWindow
 
     // The character shown: its mesh, its rig (read on the side), and the animator once the rig is in
     private string? MeshCharacter;
+
+    // The character the camera was last framed on: a change of outfit makes the mesh again without framing it again
+    private string? FramedCharacter;
+
+    // What a composite character wears, as chosen in the Character Preview tool (null until it's first made), and a
+    // count that changes with each choice, so the mesh is made again
+    private CharacterAppearance? ChosenAppearance;
+    private int AppearanceVersion;
+
+    /// <summary>The parts the shown composite character is made of, or null for any other model</summary>
+    public CharacterAppearance? Appearance { get; private set; }
+
+    /// <summary>Dresses a composite character (the Character Preview tool): the mesh is made again with these parts</summary>
+    public void SetAppearance(CharacterAppearance appearance)
+    {
+        ChosenAppearance = appearance;
+        AppearanceVersion++;
+    }
+
     private MeshRenderableProxy? Mesh;
     private string? MeshUid;
     private Task<ModelRig?>? RigTask;
@@ -121,29 +140,34 @@ public class AnimationViewportWindow
         var character = View.Bank.Character;
         var name = character?.Name;
 
-        // A composite character is made again when its weapons change
+        // A composite character is made again when what it wears changes
         var isAsset = character?.Kind == AnimatedModelKind.Asset;
-        var key = !isAsset && CharacterComposition.IsComposite(name)
-            ? $"{name}|{CFG.Current.Interface.Interface_AnimationEditor_Right_Weapon}|{CFG.Current.Interface.Interface_AnimationEditor_Left_Weapon}"
-            : name;
+        var isComposite = !isAsset && CharacterComposition.IsComposite(name);
+        var key = isComposite ? $"{name}|{AppearanceVersion}" : name;
 
         if (key == MeshCharacter)
             return;
 
         ClearMesh();
         MeshCharacter = key;
+        Appearance = null;
 
         if (character == null || View.RenderScene == null)
+        {
+            FramedCharacter = null;
             return;
+        }
 
         var game = Project.Descriptor.ProjectType;
         var fs = Project.VFS.FS;
         MeshUid = $"AnimationEditor_{name}_{Interlocked.Increment(ref Serial)}";
 
-        if (!isAsset && CharacterComposition.IsComposite(name))
+        if (isComposite)
         {
-            // The bare body, its parts skinned to the character's skeleton, and the weapons picked in the Weapon Assignment tool
-            var appearance = WithWeapons(CharacterComposition.Resolve(Project));
+            // The parts chosen in the Character Preview tool (the bare body until then), skinned to the character's
+            // skeleton, and its weapons held by their bones
+            var appearance = ChosenAppearance ??= View.CharacterPreview.GetAppearance();
+            Appearance = appearance;
             Mesh = CharacterComposition.CreateMesh(Project, View.RenderScene, appearance, MeshUid, LOC.Get("ANIM_Load_Job", name));
 
             if (Mesh != null)
@@ -217,33 +241,11 @@ public class AnimationViewportWindow
             ? Task.FromResult<ModelRig?>(null)
             : Task.Run(() => fs.ReadFile(container) is { } data ? ModelRig.Read(game, data, name!) : null);
 
-        FramePending = true;
-    }
-
-    /// <summary>The weapons picked for a composite character, in their hands (a model the project doesn't have is left out)</summary>
-    private CharacterAppearance WithWeapons(CharacterAppearance bare)
-    {
-        var parts = bare.Parts.ToList();
-        var available = WeaponModels();
-
-        void Add(string name, bool left)
+        if (name != FramedCharacter)
         {
-            if (name.Length > 0 && available.Contains(name))
-                parts.Add(CharacterComposition.GetWeaponPart(Project, name, left));
+            FramedCharacter = name;
+            FramePending = true;
         }
-
-        Add(CFG.Current.Interface.Interface_AnimationEditor_Right_Weapon, false);
-        Add(CFG.Current.Interface.Interface_AnimationEditor_Left_Weapon, true);
-
-        return parts.Count == bare.Parts.Count ? bare : bare with { Parts = parts };
-    }
-
-    private IReadOnlyList<string>? WeaponList;
-
-    /// <summary>The project's weapon models (wp_*), listed once, for the Weapon Assignment tool</summary>
-    public IReadOnlyList<string> WeaponModels()
-    {
-        return WeaponList ??= CharacterComposition.GetSlotParts(Project, CharacterSlot.RightHand);
     }
 
     private static void AddValid(List<ResourceDescriptor> list, ResourceDescriptor descriptor)

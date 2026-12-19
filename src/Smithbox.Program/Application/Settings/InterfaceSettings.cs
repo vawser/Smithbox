@@ -158,7 +158,6 @@ public sealed class InterfaceSettings : ICfgSection
     public bool Interface_AnimationEditor_Tool_Transition = true;
     public bool Interface_AnimationEditor_Tool_Fbx = true;
     public bool Interface_AnimationEditor_Tool_Configuration = true;
-    public bool Interface_AnimationEditor_Tool_Weapon_Assignment = true;
     public bool Interface_AnimationEditor_Tool_Grid = true;
 
     // The viewport's grids: a 1 m floor under the character from the start, following the camera so Travel never
@@ -199,10 +198,6 @@ public sealed class InterfaceSettings : ICfgSection
     // The ghost skeleton played with the edited clip to compare it with: none, the anibnd's version or the game's
     public StudioCore.Editors.AnimationEditor.AnimationCompareSource Interface_AnimationEditor_Compare =
         StudioCore.Editors.AnimationEditor.AnimationCompareSource.None;
-
-    // The weapon models (wp_*) c0000 holds in the Animation Editor, empty for none
-    public string Interface_AnimationEditor_Right_Weapon = "";
-    public string Interface_AnimationEditor_Left_Weapon = "";
 
     // The selected bone's path over the whole clip, with its keys marked
     public bool Interface_AnimationEditor_Bone_Trail = true;

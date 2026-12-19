@@ -6,7 +6,7 @@ namespace StudioCore.Editors.AnimationEditor;
 
 /// <summary>
 /// The Animation Editor's Tools window (see Claude/Documentation/UI.md (Tools window conventions)):
-/// Animation → Clip, Root Motion, Batch, Retarget; Transform → Layers, Bones, Constraints, Pose Library; Preview → Configuration, Weapon Assignment; Data → FBX; Viewport →
+/// Animation → Clip, Root Motion, Batch, Retarget; Transform → Layers, Bones, Constraints, Pose Library; Preview → Character Preview (Configuration, Equipment); Data → FBX; Viewport →
 /// Grid Configuration (the shared ViewportGridTool, saved in InterfaceSettings.Interface_AnimationEditor_Grids).
 /// </summary>
 public class AnimationToolWindow
@@ -43,10 +43,10 @@ public class AnimationToolWindow
         // Preview: how the character is shown and dressed
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Preview"));
 
-        // Character Preview: how the character is drawn, and the weapons it holds
+        // Character Preview: how the character is drawn, and what it wears and holds (the Model Editor's tool)
         ToolSections.TabbedTool(LOC.Get("ANIM_Tool_Character_Preview"), "animationCharacterPreviewTool",
             new ToolTab(LOC.Get("ANIM_Tool_Configuration"), View.ConfigurationTool.Display),
-            new ToolTab(LOC.Get("ANIM_Tool_Weapon_Assignment"), View.WeaponAssignmentTool.Display));
+            new ToolTab(LOC.Get("MODEL_CharacterPreview_Tab_Equipment"), View.CharacterPreview.DisplayContent));
 
         // Data: the clip to and from other tools' files
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
