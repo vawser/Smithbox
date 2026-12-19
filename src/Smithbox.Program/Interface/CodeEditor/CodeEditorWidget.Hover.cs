@@ -17,6 +17,9 @@ public sealed partial class CodeEditorWidget
     /// </summary>
     public Func<CodeWordHit, CodeHoverDoc> HoverDoc { get; set; }
 
+    /// <summary>Numbers are asked about too (off by default): for languages whose numbers refer to things, such as IDs.</summary>
+    public bool HoverNumbers { get; set; }
+
     /// <summary>Seconds the mouse must rest on a word before its tooltip shows.</summary>
     private const double HoverDelay = 0.35;
 
@@ -36,7 +39,8 @@ public sealed partial class CodeEditorWidget
             return ClearHover();
 
         var word = WordAt(m, ImGui.GetMousePos());
-        if (word is not { } w || w.Kind is CodeTokenKind.Number or CodeTokenKind.Comment || (!w.IsWord && w.Kind != CodeTokenKind.String))
+        if (word is not { } w || w.Kind == CodeTokenKind.Comment || w.Kind == CodeTokenKind.Number && !HoverNumbers
+            || (!w.IsWord && w.Kind != CodeTokenKind.String))
             return ClearHover();
 
         if (HoverWord is not { } last || last.Start != w.Start || last.End != w.End || last.Text != w.Text)

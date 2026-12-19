@@ -55,6 +55,7 @@ public class EmevdCodeView
         CodeBox.IsLink = IsLink;
         CodeBox.LinkClicked = FollowLink;
         CodeBox.HoverDoc = Hover;
+        CodeBox.HoverNumbers = true;
     }
 
     private EmevdSelection Selection => View.Selection;
@@ -479,7 +480,7 @@ public class EmevdCodeView
         return $"{name}({args})";
     }
 
-    // --- hover: an instruction's layout ---
+    // --- hover: an instruction's layout; what a value refers to; what a parameter slot is used as ---
 
     private CodeHoverDoc Hover(CodeWordHit w)
     {
@@ -488,7 +489,7 @@ public class EmevdCodeView
 
         var line = CodeBox.State.Document.GetLine(w.Start.Line);
         if (!line[w.End.Column..].TrimStart().StartsWith('('))
-            return null;
+            return ValueHover(w, line);
         if (EmevdCodeNames.For(EditCatalog).Key(w.Text, out var def) == null || def == null)
             return null;
 
@@ -511,6 +512,141 @@ public class EmevdCodeView
             Params = ps,
             Notes = notes,
             Unverified = def.Confidence is "Borrowed" or "Inferred" or "Exe",
+        };
+    }
+
+    /// <summary>Notes listed in a hover, at most</summary>
+    private const int HoverNoteMax = 6;
+
+    private (object File, EMEVD.Event Event) Resolve(object from, long id)
+    {
+        var bank = View.Project.Handler.EmevdData?.PrimaryBank;
+        var (file, ev) = bank?.ResolveEvent(from as EmevdFileWrapper, id) ?? (null, null);
+        return (file, ev);
+    }
+
+    private static string FileName(object file) => (file as EmevdFileWrapper)?.Name ?? "";
+
+    /// <summary>
+    /// A value or parameter slot in an instruction's args, read from the line as typed. A value: what it refers to,
+    /// through its own arg's role or, for an Initialize Event's passed arg, the roles of the args the started event
+    /// writes it into (EmevdValueRoles). A slot (X0_4): what the event uses it as, and what the file's callers pass.
+    /// </summary>
+    private CodeHoverDoc ValueHover(CodeWordHit w, string text)
+    {
+        if (EditFile == null || w.Kind is not (CodeTokenKind.Number or CodeTokenKind.Constant or CodeTokenKind.Builtin))
+            return null;
+
+        var line = EmevdCode.ReadLine(text, EditCatalog, out var spans);
+        if (line == null || !line.Decoded.Fits)
+            return null;
+
+        var span = spans.FirstOrDefault(s => s.End > s.Start && w.Start.Column >= s.Start && w.Start.Column < s.End);
+        if (span.End == 0)
+            return null;
+        var arg = line.Decoded.Args.FirstOrDefault(a => a.Offset == span.Offset);
+        if (arg.Def == null)
+            return null;
+
+        if (line.Params.TryGetValue(arg.Offset, out var slot) && w.Kind == CodeTokenKind.Builtin)
+            return SlotHover(w, slot.SourceStartByte, slot.ByteCount);
+
+        if (line.Params.ContainsKey(arg.Offset))
+            return null;
+
+        var uses = EmevdValueRoles.Uses(EditCatalog, EditFile, line, arg, Resolve);
+        var described = new List<string>();
+        var notes = new List<string>();
+        foreach (var use in uses)
+        {
+            var value = use.Path.Count == 0 ? EmevdRoleLinks.ValueOf(arg) : EmevdValueRoles.ValueAt(use, arg.Int);
+            var desc = View.RoleLinks.DescribeValue(use.Line, use.Arg, value, EditFile) ?? EmevdRoleLinks.RoleName(use.Arg.Def.Role);
+            if (!described.Contains(desc))
+                described.Add(desc);
+
+            if (use.Path.Count > 0 && notes.Count <= HoverNoteMax)
+            {
+                var chain = string.Join(" → ", use.Path.Select(s => LOC.Get("EMEVD_Code_Hover_Step", s.Event.ID, FileName(s.File), EmevdScript.SlotName(s.Source, s.Size))));
+                notes.Add(LOC.Get("EMEVD_Code_Hover_Passed", chain, use.Line.Name, EmevdFormat.ArgName(use.Arg)));
+            }
+        }
+
+        // A passed value the started event doesn't use with a known meaning: say where it goes
+        if (uses.Count == 0 && EmevdValueRoles.IsPassed(line, arg))
+        {
+            var (file, target) = Resolve(EditFile, line.CallTarget);
+            if (target == null)
+                return null;
+            var source = arg.Offset - EmevdValueRoles.PassedStart(line);
+            described.Add(LOC.Get("EMEVD_Code_Hover_Passed_Plain", target.ID, FileName(file), EmevdScript.SlotName(source, arg.Size)));
+        }
+
+        if (described.Count == 0)
+            return null;
+        if (notes.Count > HoverNoteMax)
+            notes[HoverNoteMax] = LOC.Get("EMEVD_Code_Hover_More", uses.Count(u => u.Path.Count > 0) - HoverNoteMax);
+
+        return new CodeHoverDoc
+        {
+            Signature = LOC.Get("EMEVD_Code_Hover_Value", text[span.Start..span.End], EmevdFormat.ArgName(arg)),
+            Description = string.Join("\n\n", described),
+            Notes = notes.Take(HoverNoteMax + 1).ToList(),
+        };
+    }
+
+    /// <summary>X&lt;source&gt;_&lt;size&gt;: what the event (as in the file) uses it as, and what this file's callers pass for it</summary>
+    private CodeHoverDoc SlotHover(CodeWordHit w, long source, int size)
+    {
+        if (EventIdAt(w.Start.Line) is not long id || EditFile.FindEvent(id) is not { } ev)
+            return null;
+
+        var lines = new List<string> { LOC.Get("EMEVD_Code_Hover_Slot_Desc", source, size) };
+
+        var uses = EmevdValueRoles.SlotUses(EditCatalog, EditFile, ev, source, size, Resolve);
+        var used = uses.Select(u => LOC.Get("EMEVD_Code_Hover_Slot_Used", EmevdRoleLinks.RoleName(u.Arg.Def.Role), u.Line.Name, EmevdFormat.ArgName(u.Arg)))
+            .Distinct().ToList();
+        lines.Add(used.Count > 0 ? string.Join("\n", used) : LOC.Get("EMEVD_Code_Hover_Slot_Unused"));
+
+        // What the file's own Initialize Events pass for it
+        var notes = new List<string>();
+        var callers = 0;
+        var startedHere = Resolve(EditFile, id).Event == ev;
+        foreach (var caller in startedHere ? EditFile.Emevd.Events : new List<EMEVD.Event>())
+        {
+            var script = EmevdScript.Build(EditCatalog, caller);
+            foreach (var call in script.Lines.Where(l => l.Kind == EmevdBlockKind.Call && !l.CallTargetIsParam && l.CallTarget == id && l.Decoded.Fits))
+            {
+                var passed = call.Decoded.Args.FirstOrDefault(a => a.Offset == EmevdValueRoles.PassedStart(call) + source);
+                if (passed.Def == null)
+                    continue;
+
+                callers++;
+                if (notes.Count >= HoverNoteMax)
+                    continue;
+
+                string value;
+                if (call.Params.TryGetValue(passed.Offset, out var p))
+                {
+                    value = EmevdScript.SlotName(p.SourceStartByte, p.ByteCount);
+                }
+                else
+                {
+                    var first = uses.FirstOrDefault();
+                    var v = first != null ? EmevdValueRoles.ValueAt(first, passed.Int) : EmevdRoleLinks.ValueOf(passed);
+                    var desc = first != null ? View.RoleLinks.DescribeValue(first.Line, first.Arg, v, EditFile) : null;
+                    value = desc != null ? $"{v}: {desc}" : v.ToString(CultureInfo.InvariantCulture);
+                }
+                notes.Add(LOC.Get("EMEVD_Code_Hover_Caller", caller.ID, value));
+            }
+        }
+        if (callers > notes.Count)
+            notes.Add(LOC.Get("EMEVD_Code_Hover_More", callers - notes.Count));
+
+        return new CodeHoverDoc
+        {
+            Signature = LOC.Get("EMEVD_Code_Hover_Slot", w.Text),
+            Description = string.Join("\n\n", lines),
+            Notes = notes,
         };
     }
 }

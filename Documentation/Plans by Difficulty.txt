@@ -4,8 +4,6 @@
 # Within each tier, easiest first. [Editor] tags show where each came from.
 #----------------------------------------------------
 
-Param Editor select all applies even if Tools window is focused
-
 #----------------------------------------------------
 # Easy-Medium
 #----------------------------------------------------

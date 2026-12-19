@@ -36,6 +36,43 @@ public static partial class EmevdCode
         return result;
     }
 
+    /// <summary>
+    /// One instruction line read on its own, as it would be in an event (for the Code window's hovers, on the text as
+    /// typed): the decoded line (with its parameters) and each written arg's columns and byte offset. A header or else
+    /// line (ending in :) leaves a skip's count out, as in a script. Null when the line isn't an instruction that reads.
+    /// </summary>
+    public static EmevdLine ReadLine(string text, EmevdCatalog catalog, out List<(int Start, int End, int Offset)> spans)
+    {
+        spans = new();
+        var src = new Src { Column = text.Length - text.TrimStart().Length, Text = StripComment(text, 0).Trim() };
+        var body = src.Text;
+        var opens = body.EndsWith(':');
+        if (opens)
+            body = body[..^1].TrimEnd();
+        if (IsWord(body, "else"))
+            body = body[4..].Trim();
+        if (body.Length == 0)
+            return null;
+
+        var reader = new Reader { Catalog = catalog, Names = EmevdCodeNames.For(catalog), Emevd = new EMEVD(), Result = new EmevdCodeResult(), ArgSpans = spans };
+        reader.Begin();
+        try
+        {
+            reader.Instruction(src, body, opens, int.MaxValue / 2, out _, out _);
+        }
+        catch (CodeException)
+        {
+            return null;
+        }
+
+        var ev = new EMEVD.Event
+        {
+            Instructions = reader.Instrs,
+            Parameters = reader.Params.Select(p => new EMEVD.Parameter(p.Line, p.Target, p.Source, p.Size)).ToList(),
+        };
+        return EmevdScript.Build(catalog, ev).Lines[0];
+    }
+
     private class CodeException : Exception
     {
         public readonly EmevdCodeError Error;
@@ -154,9 +191,24 @@ public static partial class EmevdCode
         private bool FileUsesUnkIds;
 
         // The event being read
-        private List<EMEVD.Instruction> Instrs;
+        public List<EMEVD.Instruction> Instrs;
         private List<Src> InstrSrc;
-        private List<(int Line, long Target, long Source, int Size)> Params;
+        public List<(int Line, long Target, long Source, int Size)> Params;
+
+        /// <summary>When set, each arg written in an instruction: its text's columns and the arg's byte offset</summary>
+        public List<(int Start, int End, int Offset)> ArgSpans;
+
+        /// <summary>Starts an event with nothing in it (for reading single lines)</summary>
+        public void Begin()
+        {
+            Instrs = new();
+            InstrSrc = new();
+            Params = new();
+            Headers = new();
+            ElseLines = new();
+            Switches = new();
+            ExitLines = new();
+        }
         private List<(EmevdNode Node, Src Src)> Headers;
         private List<(EmevdNode Node, Src Src)> ElseLines;
         private List<(EmevdNode Node, Src Src)> Switches;
@@ -513,7 +565,7 @@ public static partial class EmevdCode
         /// Reads one instruction and adds it to the event. opens: it heads a block (or is an else line), so a skip's
         /// count is left out. Returns its index.
         /// </summary>
-        private int Instruction(Src s, string text, bool opens, int depth, out int exitLevel, out EmevdFlowKind flowKind)
+        public int Instruction(Src s, string text, bool opens, int depth, out int exitLevel, out EmevdFlowKind flowKind)
         {
             exitLevel = -1;
             flowKind = EmevdFlowKind.None;
@@ -584,6 +636,8 @@ public static partial class EmevdCode
                     values.Add(default);
                     continue;
                 }
+
+                ArgSpans?.Add((at, at + t.Length, offsets[k]));
 
                 if (t.Length == 0)
                     throw Fail(s.No, at, "EMEVD_Code_Empty_Arg");

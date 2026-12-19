@@ -39,6 +39,10 @@ public class EmevdRoleLinks
         if (def.RoleSelector < 0)
             return def.RoleType;
 
+        // The arg picking the param is set by the event's caller: which param isn't known here
+        if (line.Params.ContainsKey(def.RoleSelector))
+            return null;
+
         var selector = line.Decoded.Args.FirstOrDefault(a => a.Offset == def.RoleSelector);
         return selector.Def != null ? def.ParamFor(selector.Int) : null;
     }
@@ -50,18 +54,25 @@ public class EmevdRoleLinks
     }
 
     /// <summary>The map named by a MapId value (AABBCCDD) or by a line's Area/Block/Region/Index args</summary>
-    public static string MapName(EmevdLine line, EmevdArg arg)
+    /// <param name="value">The arg's value when it comes from elsewhere (an Initialize Event's caller); null: the arg's own</param>
+    public static string MapName(EmevdLine line, EmevdArg arg, long? value = null)
     {
         if (arg.Def.Role == EmevdArgRole.MapId)
         {
-            var v = ValueOf(arg);
+            var v = value ?? ValueOf(arg);
             return v < 0 ? null : $"m{v / 1000000 % 100:D2}_{v / 10000 % 100:D2}_{v / 100 % 100:D2}_{v % 100:D2}";
         }
 
         if (arg.Def.Role == EmevdArgRole.MapPart)
         {
+            // Another part set by a parameter: its value isn't in the line
+            if (line.Decoded.Args.Any(x => x.Def.Role == EmevdArgRole.MapPart && x.Offset != arg.Offset && line.Params.ContainsKey(x.Offset)))
+                return null;
+
             long Part(string name)
             {
+                if (value != null && name == arg.Def.RoleType)
+                    return value.Value;
                 var a = line.Decoded.Args.FirstOrDefault(x => x.Def.Role == EmevdArgRole.MapPart && x.Def.RoleType == name);
                 return a.Def != null ? ValueOf(a) : 0;
             }
@@ -83,13 +94,27 @@ public class EmevdRoleLinks
         if (line.Params.ContainsKey(arg.Offset))
             return LOC.Get("EMEVD_Role_Set_By_Parameter", RoleName(def.Role));
 
-        var v = ValueOf(arg);
+        return DescribeValue(line, arg, ValueOf(arg), View.Selection.SelectedFile);
+    }
+
+    /// <summary>
+    /// What a value means in an arg's role, with the value given: the arg's own, or one an Initialize Event passes to
+    /// the event the arg is in (EmevdValueRoles). mapFile is the file whose map entities are meant (the caller's, for a
+    /// value passed into a common event). Null if the arg has no role.
+    /// </summary>
+    public string DescribeValue(EmevdLine line, EmevdArg arg, long v, EmevdFileWrapper mapFile)
+    {
+        var def = arg.Def;
+        if (def.Role == EmevdArgRole.None)
+            return null;
 
         switch (def.Role)
         {
             case EmevdArgRole.Entity:
                 if (v == 0 || v == -1)
                     return LOC.Get("EMEVD_Role_Entity_None");
+                if (EntityName(MapOf(mapFile), v) is { } entity)
+                    return LOC.Get("EMEVD_Role_Entity_Named", entity.Name, entity.Kind);
                 return def.RoleType != null && def.RoleSelector < 0
                     ? LOC.Get("EMEVD_Role_Entity_Kinds", def.RoleType.Replace(",", ", "))
                     : LOC.Get("EMEVD_Role_Entity");
@@ -141,10 +166,33 @@ public class EmevdRoleLinks
 
             case EmevdArgRole.MapId:
             case EmevdArgRole.MapPart:
-                return MapName(line, arg) is { } map ? LOC.Get("EMEVD_Role_Map", map) : null;
+                return MapName(line, arg, v) is { } map ? LOC.Get("EMEVD_Role_Map", map) : null;
         }
 
         return null;
+    }
+
+    // Entity names by map, from the Map Editor's loaded maps, read again at most once a second
+    private readonly Dictionary<string, (double Time, Dictionary<long, EmevdMapEntity> ById)> EntityCache = new();
+
+    /// <summary>The entity with an ID in a map loaded in the Map Editor (null: none, or the map isn't loaded)</summary>
+    public EmevdMapEntity? EntityName(string map, long id)
+    {
+        if (map == null)
+            return null;
+
+        var now = ImGui.GetTime();
+        if (!EntityCache.TryGetValue(map, out var cached) || now - cached.Time > 1.0)
+        {
+            var list = EmevdMapEntities.Read(Project, map);
+            var byId = new Dictionary<long, EmevdMapEntity>();
+            foreach (var e in list ?? new())
+                byId.TryAdd(e.Id, e);
+            cached = (now, byId);
+            EntityCache[map] = cached;
+        }
+
+        return cached.ById.TryGetValue(id, out var entity) ? entity : null;
     }
 
     /// <summary>
