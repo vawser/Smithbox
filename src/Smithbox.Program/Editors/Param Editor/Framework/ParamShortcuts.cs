@@ -34,6 +34,8 @@ public class ParamShortcuts
         // Row shortcuts only apply while the row list is shown. With a stay param open, the normal param's
         // selection is kept but hidden, so acting on it would change rows the user can't see.
         var rowsShown = activeView.Selection.ActiveStayParam == null;
+        // Nor from the Tools window: keys pressed there shouldn't act on the row list.
+        var rowShortcuts = rowsShown && FocusManager.Focus is not EditorFocusContext.ParamEditor_Tools;
 
         if (AllowContextualShortcuts(activeView))
         {
@@ -56,7 +58,7 @@ public class ParamShortcuts
             }
 
             // Select All
-            if (rowsShown && InputManager.IsPressed(KeybindID.SelectAll))
+            if (rowShortcuts && InputManager.IsPressed(KeybindID.SelectAll))
             {
                 if (activeView.Selection.ActiveParamExists())
                 {
@@ -65,7 +67,7 @@ public class ParamShortcuts
             }
 
             // Copy
-            if (rowsShown && InputManager.IsPressed(KeybindID.Copy))
+            if (rowShortcuts && InputManager.IsPressed(KeybindID.Copy))
             {
                 if (activeView.Selection.RowSelectionExists())
                 {
@@ -74,7 +76,7 @@ public class ParamShortcuts
             }
 
             // Paste
-            if (rowsShown && InputManager.IsPressed(KeybindID.Paste))
+            if (rowShortcuts && InputManager.IsPressed(KeybindID.Paste))
             {
                 // Opens even when the rows came from another param: the popup explains where they'll go
                 // (matching the Edit menu and right-click Paste)
@@ -85,7 +87,7 @@ public class ParamShortcuts
             }
 
             // Duplicate
-            if (rowsShown && InputManager.IsPressed(KeybindID.Duplicate))
+            if (rowShortcuts && InputManager.IsPressed(KeybindID.Duplicate))
             {
                 if (activeView.Selection.RowSelectionExists())
                 {
@@ -97,7 +99,7 @@ public class ParamShortcuts
             }
 
             // Delete
-            if (rowsShown && InputManager.IsPressed(KeybindID.Delete))
+            if (rowShortcuts && InputManager.IsPressed(KeybindID.Delete))
             {
                 if (activeView.Selection.RowSelectionExists())
                 {
@@ -109,7 +111,7 @@ public class ParamShortcuts
             }
 
             // Jump
-            if (rowsShown && InputManager.IsPressed(KeybindID.Jump))
+            if (rowShortcuts && InputManager.IsPressed(KeybindID.Jump))
             {
                 if (activeView.Selection.RowSelectionExists())
                 {
