@@ -333,7 +333,7 @@ public static class McpBehaviorTools
         return (havok, view);
     }
 
-    private static FileDictionaryEntry RequireBinder(ProjectEntry project, HavokEditorScreen havok, string binder)
+    internal static FileDictionaryEntry RequireBinder(ProjectEntry project, HavokEditorScreen havok, string binder)
     {
         if (string.IsNullOrWhiteSpace(binder))
             throw Error("A binder name is required (e.g. c0000). Use list_behavior_files to see them.");

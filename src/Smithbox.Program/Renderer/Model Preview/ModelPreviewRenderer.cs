@@ -79,6 +79,21 @@ public sealed class ModelPreviewRenderer
     // Set for the frame in which the queue has the model's draws, read by the queue's setup actions
     private bool CaptureThisFrame;
 
+    // MCP render_model_thumbnail: the current model's pixels are copied to a staging texture in its capture frame,
+    // and read once the frames in flight are done with it (as ViewportSnapshot does)
+    private Action<SnapshotPixels> ReadbackForCurrent;
+
+    /// <summary>Why the last model failed, for the MCP thumbnail tool</summary>
+    public string LastFailure { get; private set; }
+    private readonly List<PendingReadback> Readbacks = new();
+
+    private sealed class PendingReadback
+    {
+        public Texture Staging;
+        public Action<SnapshotPixels> Callback;
+        public int FramesUntilRead;
+    }
+
     private int FramesInStage;
     private int FramesLoaded;
 
@@ -147,6 +162,19 @@ public sealed class ModelPreviewRenderer
                 Pipeline.ToneMap.Draw(d, cl, Pipeline.Target.Color, Framebuffer.OutputDescription, Vector2.Zero, null,
                     passThrough: !RenderMode.IsGame);
                 cl.CopyTexture(ColorTarget, PreviewTexture);
+
+                if (ReadbackForCurrent != null)
+                {
+                    var staging = CreateStaging(d);
+                    cl.CopyTexture(ColorTarget, staging);
+                    Readbacks.Add(new PendingReadback
+                    {
+                        Staging = staging,
+                        Callback = ReadbackForCurrent,
+                        FramesUntilRead = SceneRenderer.ReadbackReleaseFrames
+                    });
+                    ReadbackForCurrent = null;
+                }
             }
         });
     }
@@ -154,14 +182,29 @@ public sealed class ModelPreviewRenderer
     /// <summary>
     ///     Starts on a model, replacing any model in progress.
     /// </summary>
+    /// <summary>
+    ///     Starts on a model as <see cref="Begin" />, and also hands its pixels to <paramref name="onPixels" /> (on the main
+    ///     thread, from <see cref="RetireFinished" />) a few frames after it is rendered; null if it couldn't be read.
+    /// </summary>
+    public void Begin(ProjectEntry project, ModelPreviewEntry entry, Action<SnapshotPixels> onPixels)
+    {
+        Begin(project, entry);
+        ReadbackForCurrent = Entry != null ? onPixels : null;
+
+        if (Entry == null)
+            onPixels?.Invoke(null);
+    }
+
     public void Begin(ProjectEntry project, ModelPreviewEntry entry)
     {
         Cancel();
 
+        LastFailure = null;
         ResourceDescriptor asset = GetModelAsset(project, entry);
 
         if (!TryGetContainer(project, entry, asset, out Container))
         {
+            LastFailure = Container == null ? $"no container path for {asset.Name}" : $"{Container} not found";
             return;
         }
 
@@ -292,6 +335,8 @@ public sealed class ModelPreviewRenderer
     /// </summary>
     public void RetireFinished()
     {
+        ReadPending();
+
         for (var i = Retired.Count - 1; i >= 0; i--)
         {
             RetiredModel model = Retired[i];
@@ -307,6 +352,81 @@ public sealed class ModelPreviewRenderer
 
             MeshProviderCache.InvalidateMeshProvider(model.Handle);
             Pool.UnloadContainer(model.Container);
+        }
+    }
+
+    private Texture CreateStaging(GraphicsDevice d)
+    {
+        // A linear texture is a mappable staging one (see Texture's constructor)
+        var description = new TextureDescription
+        {
+            Width = Resolution,
+            Height = Resolution,
+            Depth = 1,
+            MipLevels = 1,
+            ArrayLayers = 1,
+            Format = ColorTarget.Format,
+            Type = VkImageType.Image2D,
+            SampleCount = VkSampleCountFlags.Count1,
+            Usage = VkImageUsageFlags.None,
+            CreateFlags = VkImageCreateFlags.None,
+            Tiling = VkImageTiling.Linear
+        };
+
+        return d.ResourceFactory.CreateTexture(description);
+    }
+
+    private unsafe void ReadPending()
+    {
+        for (var i = Readbacks.Count - 1; i >= 0; i--)
+        {
+            var pending = Readbacks[i];
+
+            if (--pending.FramesUntilRead > 0)
+                continue;
+
+            Readbacks.RemoveAt(i);
+
+            SnapshotPixels pixels = null;
+
+            try
+            {
+                var width = (int)pending.Staging.Width;
+                var height = (int)pending.Staging.Height;
+                var rowBytes = width * 4;
+                var rgba = new byte[rowBytes * height];
+
+                MappedResource mapped = Device.Map(pending.Staging, MapMode.Read);
+
+                try
+                {
+                    for (var y = 0; y < height; y++)
+                    {
+                        new ReadOnlySpan<byte>((byte*)mapped.Data + (long)y * mapped.RowPitch, rowBytes)
+                            .CopyTo(rgba.AsSpan(y * rowBytes, rowBytes));
+                    }
+                }
+                finally
+                {
+                    Device.Unmap(pending.Staging);
+                }
+
+                // The target has the swapchain's format, which is usually BGRA
+                if (pending.Staging.Format is VkFormat.B8G8R8A8Unorm or VkFormat.B8G8R8A8Srgb)
+                {
+                    for (var p = 0; p < rgba.Length; p += 4)
+                        (rgba[p], rgba[p + 2]) = (rgba[p + 2], rgba[p]);
+                }
+
+                pixels = new SnapshotPixels(width, height, rgba);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, "Failed to read a model preview", e);
+            }
+
+            SceneRenderer.DisposeAllAfterFramesInFlight(pending.Staging);
+            pending.Callback(pixels);
         }
     }
 
@@ -327,7 +447,7 @@ public sealed class ModelPreviewRenderer
     {
         if (FramesInStage > LoadTimeout || ModelLoad.IsFaulted)
         {
-            return Fail();
+            return Fail(ModelLoad.IsFaulted ? $"the load failed: {ModelLoad.Exception?.GetBaseException().Message}" : "the load timed out");
         }
 
         if (!ModelLoad.IsCompleted)
@@ -339,7 +459,7 @@ public sealed class ModelPreviewRenderer
 
         if (!Handle.IsLoaded || !Mesh.HasRenderableGeometry())
         {
-            return FramesLoaded > ResourceArrivalFrames ? Fail() : ModelPreviewProgress.Working;
+            return FramesLoaded > ResourceArrivalFrames ? Fail(Handle.IsLoaded ? "the model has no geometry" : $"{Entry?.ID} didn't load from {Container} (not in that file?)") : ModelPreviewProgress.Working;
         }
 
         if (!Mesh.AreRenderablesConstructed())
@@ -359,7 +479,7 @@ public sealed class ModelPreviewRenderer
 
         if (radius <= 0.0f || float.IsNaN(radius))
         {
-            return Fail();
+            return Fail("the model has no size");
         }
 
         var distance = radius / MathF.Sin(FieldOfView * 0.5f);
@@ -378,7 +498,7 @@ public sealed class ModelPreviewRenderer
         // Nothing to draw leaves the render pass that clears the framebuffer unstarted, so there is nothing to copy
         if (Pipeline.QueuedDrawCount == 0)
         {
-            return Fail();
+            return Fail("nothing was drawn");
         }
 
         SetStage(Stage.Capture);
@@ -393,7 +513,7 @@ public sealed class ModelPreviewRenderer
 
         if (Preview == null)
         {
-            return Fail();
+            return Fail("no texture slot was free");
         }
 
         TextureDescription description = TextureDescription.Texture2D(Resolution, Resolution, 1, 1, ColorTarget.Format,
@@ -412,8 +532,9 @@ public sealed class ModelPreviewRenderer
         return ModelPreviewProgress.Working;
     }
 
-    private ModelPreviewProgress Fail()
+    private ModelPreviewProgress Fail(string reason)
     {
+        LastFailure = reason;
         FinishModel();
 
         return ModelPreviewProgress.Failed;
@@ -421,6 +542,14 @@ public sealed class ModelPreviewRenderer
 
     private void FinishModel()
     {
+        // A model that failed or was abandoned before its capture frame: no pixels
+        if (ReadbackForCurrent != null)
+        {
+            var abandoned = ReadbackForCurrent;
+            ReadbackForCurrent = null;
+            abandoned(null);
+        }
+
         if (Mesh != null)
         {
             // Taken out of the scene now, but its resources have to outlast any frames that drew it

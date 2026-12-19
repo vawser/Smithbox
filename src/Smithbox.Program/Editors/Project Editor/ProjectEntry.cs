@@ -65,12 +65,16 @@ public class ProjectEntry
 
         if (Handler != null && !editorShown)
         {
+            StudioCore.Editors.Viewport.ViewportCapture.Draw(device, cl);
             ModelPreviewCache.Draw(this);
             MeshPreviewRenderer.Draw();
         }
         else if (Handler != null)
         {
             EditorStub.Draw(Handler, device, cl);
+
+            // Viewports being captured offscreen that no editor drew
+            StudioCore.Editors.Viewport.ViewportCapture.Draw(device, cl);
 
             ModelPreviewCache.Draw(this);
             MeshPreviewRenderer.Draw();

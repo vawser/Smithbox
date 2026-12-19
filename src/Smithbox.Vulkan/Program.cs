@@ -47,6 +47,9 @@ public static unsafe class Program
         // --render-snapshots: capture the render snapshot sets and close (RenderSnapshotAutomation)
         StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Configure(args);
 
+        // --mcp-capture: a headless MCP server on a temporary vanilla project (McpCaptureMode)
+        StudioCore.Utilities.MCP.McpCaptureMode.Configure(args);
+
         Instance = new Smithbox(_version, RenderingBackend.Vulkan, ProgramType.Editor);
 
         try

@@ -62,6 +62,10 @@ public sealed class ModelPreviewCache
 
     private ModelPreviewRenderer _renderer;
     private ModelPreviewEntry _rendering;
+    private bool _renderingCapture;
+
+    // MCP render_model_thumbnail: models to render for their pixels, ahead of the browsers' previews
+    private readonly Queue<(ModelPreviewEntry Entry, Action<SnapshotPixels> OnPixels)> _captures = new();
     private ProjectEntry _project;
 
     private ModelPreviewCache() { }
@@ -141,12 +145,29 @@ public sealed class ModelPreviewCache
     }
 
     /// <summary>
+    ///     Renders a model for its pixels (256 x 256, flat shaded, as its preview), ahead of the previews waiting.
+    ///     <paramref name="onPixels" /> is called on the main thread with them, or with null if the model couldn't be
+    ///     rendered. The preview cache is left as it was.
+    /// </summary>
+    /// <summary>Why the last model failed to render, if it did</summary>
+    public string LastFailure => _renderer?.LastFailure;
+
+    public void Capture(ModelPreviewEntry entry, Action<SnapshotPixels> onPixels)
+    {
+        _captures.Enqueue((entry, onPixels));
+    }
+
+    /// <summary>
     ///     Throws away every preview, so they are rendered again from the current state of the files.
     /// </summary>
     public void Clear()
     {
         _renderer?.Reset();
         _rendering = null;
+        _renderingCapture = false;
+
+        while (_captures.Count > 0)
+            _captures.Dequeue().OnPixels?.Invoke(null);
 
         foreach (TexturePool.TextureHandle preview in _previews.Clear())
         {
@@ -171,13 +192,21 @@ public sealed class ModelPreviewCache
 
             if (progress == ModelPreviewProgress.Finished)
             {
-                _previews.Add(_rendering.ID, preview);
+                if (_renderingCapture)
+                    preview?.Dispose();
+                else
+                    _previews.Add(_rendering.ID, preview);
+
                 _rendering = null;
+                _renderingCapture = false;
             }
             else if (progress == ModelPreviewProgress.Failed)
             {
-                _unavailable.Add(_rendering.ID);
+                if (!_renderingCapture)
+                    _unavailable.Add(_rendering.ID);
+
                 _rendering = null;
+                _renderingCapture = false;
             }
         }
 
@@ -190,6 +219,17 @@ public sealed class ModelPreviewCache
 
     private void StartNextPreview()
     {
+        if (_captures.Count > 0)
+        {
+            var (entry, onPixels) = _captures.Dequeue();
+
+            _renderer ??= new ModelPreviewRenderer(Smithbox.Instance._context.Device);
+            _rendering = entry;
+            _renderingCapture = true;
+            _renderer.Begin(_project, entry, onPixels);
+            return;
+        }
+
         if (_requests.Count == 0)
         {
             return;

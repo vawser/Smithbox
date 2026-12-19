@@ -23,7 +23,7 @@ public static class McpParamTools
 {
     private const int MaxRowsPerCall = 500;
 
-    private static readonly PropertyInfo CellValueProperty = typeof(Param.Cell).GetProperty("Value");
+    internal static readonly PropertyInfo CellValueProperty = typeof(Param.Cell).GetProperty("Value");
 
     #region Read
     [McpServerTool(Name = "list_params", Title = "List params", ReadOnly = true, Idempotent = true, OpenWorld = false)]
@@ -371,7 +371,7 @@ public static class McpParamTools
     #region Helpers
     private static string NullIfEmpty(string s) => string.IsNullOrWhiteSpace(s) ? null : s;
 
-    private static string RequireParamName(ParamBank bank, Param p) => bank.Params.FirstOrDefault(e => e.Value == p).Key;
+    internal static string RequireParamName(ParamBank bank, Param p) => bank.Params.FirstOrDefault(e => e.Value == p).Key;
 
     private static string RefText(ParamRef r)
     {

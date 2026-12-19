@@ -425,11 +425,80 @@ public class SystemPrefs
         };
     }
 
-    public static PreferenceItem Mcp_Status()
+    public static PreferenceItem Mcp_Allow_File_Access()
     {
         return new PreferenceItem
         {
             OrderID = 4,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Allow_File_Access",
+            Description = "PREF_Mcp_Allow_File_Access_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Program.Mcp_Allow_File_Access);
+            }
+        };
+    }
+
+    public static PreferenceItem Mcp_Tool_Groups()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 5,
+            Category = PreferenceCategory.System,
+            Spacer = true,
+            InlineName = false,
+
+            Section = SectionCategory.McpServer,
+
+            Title = "PREF_Mcp_Tool_Groups",
+            Description = "PREF_Mcp_Tool_Groups_TT",
+
+            Draw = () => {
+                if (ImGui.BeginTable("##mcpToolGroups", 2, ImGuiTableFlags.SizingFixedFit))
+                {
+                    foreach (var group in StudioCore.Utilities.MCP.McpToolGroups.Groups)
+                    {
+                        ImGui.TableNextRow();
+
+                        ImGui.TableSetColumnIndex(0);
+                        ImGui.AlignTextToFramePadding();
+                        ImGui.TextUnformatted(LOC.Get(group.LocKey));
+
+                        ImGui.TableSetColumnIndex(1);
+
+                        var mode = StudioCore.Utilities.MCP.McpToolGroups.GetMode(group.Key);
+
+                        DPI.ApplyInputWidth();
+                        if (ImGui.BeginCombo($"##mcpGroup_{group.Key}", LOC.Get($"PREF_Mcp_Group_Mode_{mode}")))
+                        {
+                            foreach (var option in Enum.GetValues<StudioCore.Utilities.MCP.McpToolGroups.Mode>())
+                            {
+                                if (ImGui.Selectable(LOC.Get($"PREF_Mcp_Group_Mode_{option}"), option == mode))
+                                {
+                                    StudioCore.Utilities.MCP.McpToolGroups.SetMode(group.Key, option);
+                                }
+                            }
+
+                            ImGui.EndCombo();
+                        }
+                    }
+
+                    ImGui.EndTable();
+                }
+            }
+        };
+    }
+
+    public static PreferenceItem Mcp_Status()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 6,
             Category = PreferenceCategory.System,
             Spacer = true,
             InlineName = false,

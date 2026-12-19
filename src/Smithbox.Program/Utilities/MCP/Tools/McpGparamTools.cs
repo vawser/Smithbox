@@ -219,7 +219,7 @@ public static class McpGparamTools
         return (editor, bank, view);
     }
 
-    private static (FileDictionaryEntry Entry, GPARAM Gparam) RequireFile(GparamBank bank, string file)
+    internal static (FileDictionaryEntry Entry, GPARAM Gparam) RequireFile(GparamBank bank, string file)
     {
         if (string.IsNullOrWhiteSpace(file))
             throw Error("A file name is required. Use list_gparams to see them.");
@@ -258,7 +258,7 @@ public static class McpGparamTools
         return (key, bank.Entries[key].Gparam);
     }
 
-    private static GPARAM.Param RequireGroup(GPARAM gparam, string group)
+    internal static GPARAM.Param RequireGroup(GPARAM gparam, string group)
     {
         var g = group.Trim();
 
@@ -267,7 +267,7 @@ public static class McpGparamTools
             ?? throw Error($"The file has no group '{g}'. Groups: {string.Join(", ", gparam.Params.Select(p => p.Key))}.");
     }
 
-    private static GPARAM.IField RequireField(GPARAM.Param group, string field)
+    internal static GPARAM.IField RequireField(GPARAM.Param group, string field)
     {
         var f = field.Trim();
 

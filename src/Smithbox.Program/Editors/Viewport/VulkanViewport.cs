@@ -118,6 +118,15 @@ public class VulkanViewport : IViewport
     /// </summary>
     public (int Width, int Height)? CaptureSize { get; set; }
 
+    /// <summary>
+    ///     While set, the scene is rendered (and can be snapshot) even when the window isn't shown this frame: an
+    ///     offscreen capture (<see cref="ViewportCapture" />) drives it. Nothing goes to the screen unless the window is shown.
+    /// </summary>
+    public bool OffscreenCapture { get; set; }
+
+    /// <summary>The <see cref="ViewportCapture.FrameIndex" /> of the last frame this viewport was drawn in</summary>
+    public long LastDrawFrame { get; private set; } = -1;
+
     private bool Instantiated = false;
 
     public bool Visible = false;
@@ -311,6 +320,9 @@ public class VulkanViewport : IViewport
                 Snapshot.Update(d);
                 ViewPipeline.Oracle.Update(d);
 
+                // The scene is processed when the window is shown, or for an offscreen capture
+                var sceneShown = IsViewportVisible || OffscreenCapture;
+
                 // The Map Editor's region icons are tested against this frame's scene depth
                 if (IsViewportVisible)
                 {
@@ -319,7 +331,7 @@ public class VulkanViewport : IViewport
 
                 // The screen effects run on the scene first, binding their own targets
                 var frameLighting = ViewPipeline.ActiveMapLighting;
-                var toneMapSource = IsViewportVisible
+                var toneMapSource = sceneShown
                     ? ViewPipeline.PostProcess.Run(d, cl, ViewPipeline.Target, frameLighting, ViewPipeline.PostEffects)
                     : null;
 
@@ -330,7 +342,7 @@ public class VulkanViewport : IViewport
                                   ViewPipeline.MapLightsOnly;
 
                 // With FXAA the tone map goes into its image first, and FXAA takes that to the screen
-                var fxaa = IsViewportVisible && ViewPipeline.PostEffects && ViewPipeline.Fxaa.IsActive(frameLighting);
+                var fxaa = sceneShown && ViewPipeline.PostEffects && ViewPipeline.Fxaa.IsActive(frameLighting);
 
                 if (fxaa)
                 {
@@ -340,7 +352,7 @@ public class VulkanViewport : IViewport
                 }
 
                 // A requested snapshot draws the same image into a target of its own, before the overlays
-                if (IsViewportVisible && Snapshot.Pending)
+                if (sceneShown && Snapshot.Pending)
                 {
                     Snapshot.Record(d, cl, ViewPipeline, toneMapSource, frameLighting, passThrough, fxaa);
                 }
@@ -502,12 +514,14 @@ public class VulkanViewport : IViewport
         // run empty and its shadows aren't drawn; the post effects already skip it. It keeps drawing while a material
         // capture or a Snap to Floor is under way, as those read its scene. IsViewportVisible is this frame's, set
         // when the window was displayed, before this.
-        if (!IsViewportVisible && !ViewPipeline.Oracle.Pending && ViewPipeline.SnapDepth?.Busy != true)
+        if (!IsViewportVisible && !OffscreenCapture && !ViewPipeline.Oracle.Pending && ViewPipeline.SnapDepth?.Busy != true)
         {
             ViewPipeline.LightClusters.Skip();
             Gizmos.CameraPosition = ViewportCamera.CameraTransform.Position;
             return;
         }
+
+        LastDrawFrame = ViewportCapture.FrameIndex;
 
         ViewportCamera.UpdateProjectionMatrix(true);
 

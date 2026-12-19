@@ -307,7 +307,7 @@ public static class McpEsdTools
         return (editor, data, view);
     }
 
-    private static EsdContainer RequireContainer(EsdBank bank, string file)
+    internal static EsdContainer RequireContainer(EsdBank bank, string file)
     {
         if (string.IsNullOrWhiteSpace(file))
             throw Error("A file name is required. Use list_esd_files to see them.");
@@ -326,7 +326,7 @@ public static class McpEsdTools
         return container;
     }
 
-    private static EsdFileWrapper RequireEsd(EsdContainer container, string esd)
+    internal static EsdFileWrapper RequireEsd(EsdContainer container, string esd)
     {
         if (container.Files.Count == 0)
             throw Error($"{container.Name} holds no ESDs.");

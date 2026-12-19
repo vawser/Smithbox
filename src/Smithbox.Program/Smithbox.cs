@@ -741,7 +741,8 @@ public class Smithbox
         {
             // Limit frame rate when window isn't focused unless we are profiling
             // A render snapshot run keeps the full rate, as it is usually started from another window
-            if (!_context.Window.Focused && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active)
+            if (!_context.Window.Focused && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active
+                && !StudioCore.Editors.Viewport.ViewportCapture.Active && !StudioCore.Utilities.MCP.McpCaptureMode.Active)
             {
                 _desiredFrameLengthSeconds = 1.0 / 20.0f;
             }

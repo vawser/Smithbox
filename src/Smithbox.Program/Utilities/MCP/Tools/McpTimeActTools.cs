@@ -302,7 +302,7 @@ public static class McpTimeActTools
         return (editor, bank, view);
     }
 
-    private static TimeActContainerWrapper RequireSource(TimeActBank bank, string source)
+    internal static TimeActContainerWrapper RequireSource(TimeActBank bank, string source)
     {
         if (string.IsNullOrWhiteSpace(source))
             throw Error("A source name is required (e.g. c2010). Use list_time_act_sources to see them.");
@@ -341,7 +341,7 @@ public static class McpTimeActTools
         return src;
     }
 
-    private static (TimeActEntry Entry, TAE.Animation Animation) RequireAnimation(TimeActContainerWrapper src, string animation)
+    internal static (TimeActEntry Entry, TAE.Animation Animation) RequireAnimation(TimeActContainerWrapper src, string animation)
     {
         if (string.IsNullOrWhiteSpace(animation))
             throw Error("An animation name is required (e.g. a000_003000). Use list_time_act_animations to see them.");

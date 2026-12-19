@@ -92,6 +92,10 @@ public static class ConfigFiles
     /// </summary>
     public static void SaveChanged(float deltaseconds, bool editInProgress)
     {
+        // The headless MCP capture mode writes no settings
+        if (StudioCore.Utilities.MCP.McpCaptureMode.Active)
+            return;
+
         _timeSinceChangeCheck += deltaseconds;
 
         if (_timeSinceChangeCheck < ChangeCheckInterval || editInProgress)

@@ -23,23 +23,10 @@ namespace StudioCore.Utilities.MCP;
 /// </remarks>
 public static class McpTools
 {
-    // IEnumerable<Type>, not Type[]: with an array, WithTools(...) binds to the generic WithTools<T>(T target), which
-    // registers the array object's own methods (none), instead of WithTools(IEnumerable<Type>)
-    public static readonly IEnumerable<Type> ToolTypes = new[]
-    {
-        typeof(McpProjectTools),
-        typeof(McpParamTools),
-        typeof(McpTextTools),
-        typeof(McpMapTools),
-        typeof(McpGparamTools),
-        typeof(McpTimeActTools),
-        typeof(McpEmevdTools),
-        typeof(McpEsdTools),
-        typeof(McpLuaTools),
-        typeof(McpMaterialTools),
-        typeof(McpBehaviorTools),
-        typeof(McpBehaviorEditTools)
-    };
+    /// <summary>
+    /// Every tool type. The server offers them by group (McpToolGroups); this is the full list, for checks.
+    /// </summary>
+    public static IEnumerable<Type> ToolTypes => McpToolGroups.AllTypes;
 
     public const string ServerInstructions =
         "Smithbox is an editor for FromSoftware game data (Demon's Souls to Elden Ring and Armored Core VI). " +
@@ -57,8 +44,15 @@ public static class McpTools
         "as needed, and edit_behavior_script so the action script raises the event. " +
         "Edits show in Smithbox as normal unsaved changes and can be undone (the undo tool with the editor's name, or " +
         "Ctrl+Z in Smithbox). " +
-        "Nothing reaches the project files until save is called. For changes to many rows, prefer run_mass_edit " +
-        "(see get_mass_edit_help) over many set_fields calls.";
+        "Nothing reaches the project files until save is called. get_recent_logs shows Smithbox's log, including the " +
+        "warnings an edit or save produced. Only the tools of the editors this project uses are offered; get_status " +
+        "lists the tool groups. For changes to many rows, prefer run_mass_edit " +
+        "(see get_mass_edit_help) over many set_fields calls. After editing, run_checks runs an editor's own problem " +
+        "checks, and compare_vanilla shows what differs from the game's files (revert_to_vanilla takes it back). " +
+        "find_row_references lists what uses a param row; query_maps searches every map without loading it. " +
+        "render_texture, render_icon, render_model_thumbnail, render_map, render_model and the other render_ tools (one per editor " +
+        "with a viewport: gparam, time_act, behavior, lua, fx, cutscene, animation, facegen, projectile) return images, to check visual work. " +
+        "Give one a name before and after an edit, then compare_captures shows what changed.";
 
     public static readonly JsonSerializerOptions Json = new()
     {
@@ -83,18 +77,41 @@ public static class McpTools
         return project;
     }
 
+    // The headless capture mode (McpCaptureMode) always allows edits, never saving, and file access only when
+    // started with --mcp-allow-file-access
+    public static bool AllowEdits => McpCaptureMode.Active || CFG.Current.Program.Mcp_Allow_Edits;
+    public static bool AllowSaving => !McpCaptureMode.Active && CFG.Current.Program.Mcp_Allow_Saving;
+    public static bool AllowFileAccess => McpCaptureMode.Active ? McpCaptureMode.AllowFileAccess : CFG.Current.Program.Mcp_Allow_File_Access;
+
     public static void RequireEditsAllowed()
     {
-        if (!CFG.Current.Program.Mcp_Allow_Edits)
+        if (!AllowEdits)
             throw Error("Edits are turned off in Smithbox (Settings > System > MCP Server > Allow edits). " +
                         "Ask the user to turn them on.");
     }
 
     public static void RequireSavingAllowed()
     {
-        if (!CFG.Current.Program.Mcp_Allow_Saving)
+        if (McpCaptureMode.Active)
+            throw Error("This is Smithbox's headless capture mode: saving is never allowed in it.");
+
+        if (!AllowSaving)
             throw Error("Saving is turned off in Smithbox (Settings > System > MCP Server > Allow saving). " +
                         "Ask the user to save in Smithbox, or to turn saving on.");
+    }
+
+    /// <summary>
+    /// For tools that read or write a path on disk outside the project's own files (import from a file, export,
+    /// save an image to a path). Off by default: any local program can reach the server.
+    /// </summary>
+    public static void RequireFileAccessAllowed()
+    {
+        if (McpCaptureMode.Active && !AllowFileAccess)
+            throw Error("File access is off in this headless capture mode (start it with --mcp-allow-file-access).");
+
+        if (!AllowFileAccess)
+            throw Error("File access is turned off in Smithbox (Settings > System > MCP Server > Allow file access). " +
+                        "Ask the user to turn it on, or leave out the file path.");
     }
     #endregion
 

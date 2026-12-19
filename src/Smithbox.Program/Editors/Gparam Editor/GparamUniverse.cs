@@ -525,6 +525,11 @@ public class GparamUniverse : IUniverse
         }
     }
 
+    /// <summary>
+    /// The bounds of the meshes that have loaded, as the camera frames a map once it loads (for MCP captures)
+    /// </summary>
+    public bool TryGetLoadedBounds(out BoundingBox bounds) => TryGetBounds(includeUnavailable: false, out bounds);
+
     private bool TryGetBounds(bool includeUnavailable, out BoundingBox bounds)
     {
         bounds = new BoundingBox();

@@ -319,7 +319,7 @@ public static class McpLuaTools
         return editor;
     }
 
-    private static LuaContainer RequireContainer(LuaEditorScreen editor, string file)
+    internal static LuaContainer RequireContainer(LuaEditorScreen editor, string file)
     {
         if (string.IsNullOrWhiteSpace(file))
             throw Error("A binder name is required (e.g. 430000_battle). Use list_lua_files to see them.");
@@ -342,7 +342,7 @@ public static class McpLuaTools
         return container;
     }
 
-    private static LuaScript RequireScript(LuaEditorScreen editor, string file, string entry)
+    internal static LuaScript RequireScript(LuaEditorScreen editor, string file, string entry)
     {
         var container = RequireContainer(editor, file);
 

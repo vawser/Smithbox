@@ -7,8 +7,6 @@
 #----------------------------------------------------
 # Easy-Medium
 #----------------------------------------------------
-- [Animation] Add Character Preview (replace Weapon Assignment)
-    - Reuse the Model Editor's ModelCharacterPreview
 - [Lua] Add option for Lua compile on save
     - Compiler lives outside the repo (DSLuaDecompiler/LuaCompiler); must be vendored in
 - [Map] Variant tool: add support for Objects

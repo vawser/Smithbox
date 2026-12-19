@@ -143,6 +143,12 @@ public class ProjectOrchestrator : IDisposable
         // A render snapshot run started from the command line, if any
         StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Update();
 
+        // The headless MCP capture mode, if Smithbox was started in it
+        StudioCore.Utilities.MCP.McpCaptureMode.Update();
+
+        // Offscreen viewport captures (MCP render_map / render_model), before the editors update and draw
+        StudioCore.Editors.Viewport.ViewportCapture.Update();
+
     }
 
     /// <summary>
@@ -379,7 +385,8 @@ public class ProjectOrchestrator : IDisposable
             _existingProjectsAdded = true;
 
             // A render snapshot run loads its own projects
-            if (CFG.Current.Project.Project_Enable_Auto_Load && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active)
+            if (CFG.Current.Project.Project_Enable_Auto_Load && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active
+                && !StudioCore.Utilities.MCP.McpCaptureMode.Active)
             {
                 // Auto-load marks a single project (SetAsAutoLoad clears the others), so the first marked is used
                 var projectEntry = readProjects.FirstOrDefault(e => e.Descriptor.AutoSelect);

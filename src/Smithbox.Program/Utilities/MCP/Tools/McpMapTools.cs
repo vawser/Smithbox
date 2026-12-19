@@ -1,3 +1,4 @@
+using ModelContextProtocol;
 using ModelContextProtocol.Server;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
@@ -84,37 +85,32 @@ public static class McpMapTools
                  "Large maps can take a while. Already loaded maps return at once.")]
     public static async Task<string> LoadMap(
         [Description("Map ID, e.g. m10_00_00_00.")] string map,
+        IProgress<ProgressNotificationValue> progress = null,
         CancellationToken cancellationToken = default)
     {
-        var id = await McpMainThread.Run(() =>
+        var start = DateTime.UtcNow;
+        string id = null;
+
+        return await McpMainThread.RunUntil<string>(() =>
         {
             var project = RequireProject();
             var (_, view) = RequireMapEditor(project);
-            var mapId = RequireMapId(project, map);
+            id = RequireMapId(project, map);
 
-            if (!IsLoaded(view, mapId) && !view.Universe.IsMapLoading(mapId) && !view.Universe.IsMapQueued(mapId))
-                view.Universe.LoadMap(mapId, false);
+            if (!IsLoaded(view, id) && !view.Universe.IsMapLoading(id) && !view.Universe.IsMapQueued(id))
+                view.Universe.LoadMap(id, false);
 
-            return mapId;
-        }, cancellationToken);
-
-        var start = DateTime.UtcNow;
-
-        while (DateTime.UtcNow - start < LoadTimeout)
-        {
-            var loaded = await McpMainThread.Run(() =>
+            return () =>
             {
-                var (_, view) = RequireMapEditor(RequireProject());
-                return IsLoaded(view, id);
-            }, cancellationToken);
+                var (_, current) = RequireMapEditor(RequireProject());
 
-            if (loaded)
-                return ToJson(new { map = id, loaded = true, seconds = (int)(DateTime.UtcNow - start).TotalSeconds });
+                if (IsLoaded(current, id))
+                    return McpPoll<string>.Done(ToJson(new { map = id, loaded = true, seconds = (int)(DateTime.UtcNow - start).TotalSeconds }));
 
-            await Task.Delay(500, cancellationToken);
-        }
-
-        throw Error($"{id} is still loading after {LoadTimeout.TotalMinutes:0} minutes. Check list_maps later.");
+                return McpPoll<string>.Wait(current.Universe.IsMapQueued(id) ? $"{id} is queued" : $"Loading {id}");
+            };
+        }, LoadTimeout, $"{map} is still loading after {LoadTimeout.TotalMinutes:0} minutes. Check list_maps later.",
+            progress, cancellationToken);
     }
     #endregion
 
@@ -318,7 +314,7 @@ public static class McpMapTools
         return (editor, view);
     }
 
-    private static string RequireMapId(ProjectEntry project, string map)
+    internal static string RequireMapId(ProjectEntry project, string map)
     {
         if (string.IsNullOrWhiteSpace(map))
             throw Error("A map ID is required (e.g. m10_00_00_00). Use list_maps to see them.");
@@ -331,13 +327,13 @@ public static class McpMapTools
         return id ?? throw Error($"Map '{wanted}' not found. Use list_maps to see the IDs.");
     }
 
-    private static bool IsLoaded(MapEditorView view, string mapId)
+    internal static bool IsLoaded(MapEditorView view, string mapId)
     {
         var container = view.Selection.GetMapContainerFromMapID(mapId);
         return container != null && container.LoadState is MapListType.Loaded;
     }
 
-    private static MapContainer RequireLoadedMap(ProjectEntry project, MapEditorView view, string map)
+    internal static MapContainer RequireLoadedMap(ProjectEntry project, MapEditorView view, string map)
     {
         var id = RequireMapId(project, map);
 
@@ -349,7 +345,7 @@ public static class McpMapTools
         return view.Selection.GetMapContainerFromMapID(id);
     }
 
-    private static IEnumerable<(Entity Entity, string Kind)> Entities(MapContainer container, string kind)
+    internal static IEnumerable<(Entity Entity, string Kind)> Entities(MapContainer container, string kind)
     {
         var k = string.IsNullOrWhiteSpace(kind) ? "all" : kind.Trim().ToLowerInvariant();
 
@@ -387,7 +383,7 @@ public static class McpMapTools
         return matches[0];
     }
 
-    private static string TypeName(Entity entity) => entity.WrappedObject?.GetType().Name;
+    internal static string TypeName(Entity entity) => entity.WrappedObject?.GetType().Name;
 
     private static string ReadString(Entity entity, string property)
     {

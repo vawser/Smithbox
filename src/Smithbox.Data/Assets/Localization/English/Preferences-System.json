@@ -134,7 +134,7 @@
     },
     {
       "Key": "PREF_Mcp_Enable_Server_TT",
-      "Text": "Lets AI assistants on this computer (such as Claude, or tools in VS Code and Cursor) read and edit the params and text of the open project. Only programs on this computer can connect."
+      "Text": "Lets AI assistants on this computer (such as Claude, or tools in VS Code and Cursor) read and edit the open project in Smithbox. Only programs on this computer can connect."
     },
     {
       "Key": "PREF_Mcp_Port",
@@ -150,7 +150,7 @@
     },
     {
       "Key": "PREF_Mcp_Allow_Edits_TT",
-      "Text": "Lets assistants change params and text. Their changes show as unsaved changes and can be undone like your own. When off, assistants can only read."
+      "Text": "Lets assistants change the project's data. Their changes show as unsaved changes and can be undone like your own. When off, assistants can only read."
     },
     {
       "Key": "PREF_Mcp_Allow_Saving",
@@ -159,6 +159,86 @@
     {
       "Key": "PREF_Mcp_Allow_Saving_TT",
       "Text": "Lets assistants save the project. When off, their changes stay unsaved until you save them yourself."
+    },
+    {
+      "Key": "PREF_Mcp_Allow_File_Access",
+      "Text": "Allow File Access"
+    },
+    {
+      "Key": "PREF_Mcp_Allow_File_Access_TT",
+      "Text": "Lets assistants read and write files on this computer outside the project, for example to import a texture from a file or save a picture to a folder. Leave it off unless you need it: any program on this computer can connect to the server."
+    },
+    {
+      "Key": "PREF_Mcp_Tool_Groups",
+      "Text": "Tool Groups"
+    },
+    {
+      "Key": "PREF_Mcp_Tool_Groups_TT",
+      "Text": "Which editors' tools assistants are offered. Auto offers an editor's tools when the open project has that editor. Fewer tools leave the assistant more room and make it choose better."
+    },
+    {
+      "Key": "PREF_Mcp_Group_Mode_Auto",
+      "Text": "Auto"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Mode_On",
+      "Text": "On"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Mode_Off",
+      "Text": "Off"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Params",
+      "Text": "Params"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Text",
+      "Text": "Text"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Maps",
+      "Text": "Maps"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Gparams",
+      "Text": "Graphics Params"
+    },
+    {
+      "Key": "PREF_Mcp_Group_TimeActs",
+      "Text": "Time Acts"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Emevd",
+      "Text": "Event Scripts (EMEVD)"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Esd",
+      "Text": "State Machines (ESD)"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Lua",
+      "Text": "Lua Scripts"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Materials",
+      "Text": "Materials"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Behaviors",
+      "Text": "Behaviors"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Textures",
+      "Text": "Textures"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Models",
+      "Text": "Model Thumbnails"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Views",
+      "Text": "Editor Views (FX, Cutscene, Animation, FaceGen, Projectile)"
     },
     {
       "Key": "PREF_Mcp_Status",

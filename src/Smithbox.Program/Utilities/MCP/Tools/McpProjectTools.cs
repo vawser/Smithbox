@@ -71,8 +71,11 @@ public static class McpProjectTools
                 },
                 editors,
                 unsaved,
-                allowEdits = CFG.Current.Program.Mcp_Allow_Edits,
-                allowSaving = CFG.Current.Program.Mcp_Allow_Saving
+                allowEdits = AllowEdits,
+                allowSaving = AllowSaving,
+                allowFileAccess = AllowFileAccess,
+                captureMode = McpCaptureMode.Active ? McpCaptureMode.State : null,
+                toolGroups = McpToolGroups.EnabledGroups()
             });
         }, cancellationToken);
     }
@@ -391,6 +394,48 @@ public static class McpProjectTools
             "all" when allowAll => "all",
             _ => throw Error($"Unknown editor '{editor}'. Use one of: {string.Join(", ", EditorNames)}{(allowAll ? ", all" : "")}.")
         };
+    }
+
+    /// <summary>
+    /// Whether the project has the editor (and its data) a tool group needs, without asking for its unsaved files.
+    /// The same conditions as <see cref="UnsavedFiles"/>, except behaviors: an AC6 project has the Behavior Editor (so
+    /// 'save all' saves it) but its .bhv files have no tools.
+    /// </summary>
+    internal static bool HasEditor(ProjectEntry project, string name)
+    {
+        var h = project.Handler;
+        if (h == null)
+            return false;
+
+        try
+        {
+            return name switch
+            {
+                "params" => h.ParamEditor != null && h.ParamData?.PrimaryBank?.Params?.Count > 0,
+                "text" => h.TextEditor != null && h.TextData?.PrimaryBank != null,
+                "maps" => h.MapEditor != null && h.MapData?.PrimaryBank != null,
+                "gparams" => h.GparamEditor != null && h.GparamData?.PrimaryBank != null,
+                "timeacts" => h.TimeActEditor != null && h.TimeActData?.PrimaryBank != null,
+                "emevd" => h.EmevdEditor != null && h.EmevdData?.PrimaryBank != null,
+                "esd" => h.EsdEditor != null && h.EsdData?.PrimaryBank != null,
+                "lua" => h.LuaEditor?.Bank != null,
+                "materials" => h.MaterialEditor != null && h.MaterialData?.PrimaryBank != null,
+                // The tools cover the Havok behaviors only, not AC6's .bhv
+                "behaviors" => h.BehaviorEditor?.HavokBehaviors != null,
+                "textures" => h.TextureViewer != null && h.TextureData?.PrimaryBank != null,
+                // Thumbnails need no editor, only the Vulkan renderer
+                "models" => StudioCore.Renderer.ModelPreviewCache.IsSupported,
+                // Captures of the FX, Cutscene, Animation, FaceGen and Projectile Editors' viewports
+                "views" => StudioCore.Renderer.ModelPreviewCache.IsSupported
+                           && (h.FxEditor != null || h.CutsceneEditor != null || h.AnimationEditor != null
+                               || h.FaceGenEditor != null || h.ProjectileEditor != null),
+                _ => false
+            };
+        }
+        catch (Exception)
+        {
+            return false;
+        }
     }
 
     /// <summary>

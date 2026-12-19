@@ -57,4 +57,8 @@ public sealed class ProgramSettings : ICfgSection
     public int Mcp_Port = 22730; // Soapstone uses 22720
     public bool Mcp_Allow_Edits = true;
     public bool Mcp_Allow_Saving = true;
+    // Tools that read or write a file path outside the project (imports, exports, save_to)
+    public bool Mcp_Allow_File_Access = false;
+    // Tool group (McpToolGroups key) → "On" or "Off"; a group not listed is Auto
+    public Dictionary<string, string> Mcp_Tool_Groups = new Dictionary<string, string>();
 }

@@ -234,7 +234,7 @@ public static class RenderSnapshotAutomation
     }
 
     // A game folder can hold the data one level down (Bloodborne's Loose/dvdroot_ps4)
-    private static string ResolveDataRoot(string root)
+    internal static string ResolveDataRoot(string root)
     {
         foreach (var candidate in new[] { root, Path.Join(root, "dvdroot_ps4"), Path.Join(root, "Loose", "dvdroot_ps4"), Path.Join(root, "Loose") })
         {

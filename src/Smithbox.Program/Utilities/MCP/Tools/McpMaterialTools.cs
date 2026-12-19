@@ -240,7 +240,7 @@ public static class McpMaterialTools
         };
     }
 
-    private static MaterialReference RequireMaterial(MaterialBank bank, string name, string type)
+    internal static MaterialReference RequireMaterial(MaterialBank bank, string name, string type)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw Error("A material name is required. Use list_materials to see them.");
@@ -257,7 +257,7 @@ public static class McpMaterialTools
         return reference;
     }
 
-    private static object MaterialOf(MaterialFileWrapper file) => file switch
+    internal static object MaterialOf(MaterialFileWrapper file) => file switch
     {
         MTDFileWrapper m => m.MTD,
         MATBINFileWrapper m => m.MATBIN,

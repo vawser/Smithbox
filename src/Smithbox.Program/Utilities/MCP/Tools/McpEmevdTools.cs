@@ -602,7 +602,7 @@ public static class McpEmevdTools
         return (editor, data, view);
     }
 
-    private static EmevdFileWrapper RequireFile(EmevdBank bank, string file)
+    internal static EmevdFileWrapper RequireFile(EmevdBank bank, string file)
     {
         if (string.IsNullOrWhiteSpace(file))
             throw Error("A file name is required (e.g. m10_00_00_00). Use list_emevd_files to see them.");
@@ -621,7 +621,7 @@ public static class McpEmevdTools
         return wrapper;
     }
 
-    private static EMEVD.Event RequireEvent(EmevdFileWrapper wrapper, long eventId)
+    internal static EMEVD.Event RequireEvent(EmevdFileWrapper wrapper, long eventId)
     {
         return wrapper.FindEvent(eventId)
             ?? throw Error($"{wrapper.Name} has no event {eventId}. Use list_emevd_events to see them.");

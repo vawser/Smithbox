@@ -51,8 +51,9 @@ public static class McpServerHost
 
         try
         {
-            var enable = CFG.Current.Program.Mcp_Enable_Server;
-            var port = CFG.Current.Program.Mcp_Port;
+            // The headless capture mode runs its own server, whatever the settings say
+            var enable = McpCaptureMode.Active || CFG.Current.Program.Mcp_Enable_Server;
+            var port = McpCaptureMode.Active ? McpCaptureMode.Port : CFG.Current.Program.Mcp_Port;
 
             if (_app != null && (!enable || port != _runningPort))
             {
@@ -83,6 +84,8 @@ public static class McpServerHost
 
         WebApplication app = null;
 
+        McpToolGroups.Initialize();
+
         try
         {
             var builder = WebApplication.CreateSlimBuilder();
@@ -103,9 +106,27 @@ public static class McpServerHost
                         Version = Smithbox.Instance?._version ?? "unknown"
                     };
                     options.ServerInstructions = McpTools.ServerInstructions;
+
+                    // One shared collection, which McpToolGroups narrows to the groups in use; changes to it are
+                    // sent to connected clients as a changed tool list
+                    options.ToolCollection = McpToolGroups.Collection;
                 })
-                .WithHttpTransport()
-                .WithTools(McpTools.ToolTypes);
+                // Clients on the older protocol (initialize handshake, most today) get a session, which is what lets
+                // the SDK push a changed tool list to them; clients on 2026-07-28 or later are served per request, which
+                // has no channel for it, so they see a group change the next time they list tools
+                .WithHttpTransport(http => http.SessionMode = ModelContextProtocol.AspNetCore.HttpServerSessionMode.StatefulForInitializeClients)
+                .WithRequestFilters(filters => filters.AddCallToolFilter(next => async (context, ct) =>
+                {
+                    McpCaptureMode.NoteActivity();
+
+                    // A tool of a group that isn't offered: say why, rather than "unknown tool"
+                    var disabled = McpToolGroups.DisabledMessage(context.Params?.Name);
+
+                    if (disabled != null)
+                        return McpToolGroups.ErrorResult(disabled);
+
+                    return await next(context, ct).ConfigureAwait(false);
+                }));
 
             app = builder.Build();
             app.MapMcp("/mcp");
