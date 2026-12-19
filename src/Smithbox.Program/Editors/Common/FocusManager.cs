@@ -218,7 +218,8 @@ public static class FocusManager
             or EditorFocusContext.EmevdEditor_EventList
             or EditorFocusContext.EmevdEditor_Script
             or EditorFocusContext.EmevdEditor_Properties
-            or EditorFocusContext.EmevdEditor_Tools;
+            or EditorFocusContext.EmevdEditor_Tools
+            or EditorFocusContext.EmevdEditor_Code;
     }
 
     public static bool IsInSoundEditor()
@@ -383,6 +384,7 @@ public enum EditorFocusContext
     EmevdEditor_Script,
     EmevdEditor_Properties,
     EmevdEditor_Tools,
+    EmevdEditor_Code,
 
     EsdEditor_None,
     EsdEditor_FileList,

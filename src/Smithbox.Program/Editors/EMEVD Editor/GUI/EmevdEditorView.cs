@@ -4,7 +4,7 @@ using StudioCore.Editors.Common;
 namespace StudioCore.Editors.EmevdEditor;
 
 /// <summary>
-/// The editor's windows: Files, Events, Script (the block view) and Properties
+/// The editor's windows: Files, Events, Script (the block view), Code (the file as a script) and Properties
 /// </summary>
 public class EmevdEditorView
 {
@@ -16,6 +16,7 @@ public class EmevdEditorView
     public EmevdFileList FileList;
     public EmevdEventList EventList;
     public EmevdBlockView BlockView;
+    public EmevdCodeView CodeView;
     public EmevdProperties Properties;
 
     public ActionManager ActionManager = new();
@@ -43,6 +44,7 @@ public class EmevdEditorView
         FileList = new(this);
         EventList = new(this);
         BlockView = new(this);
+        CodeView = new(this);
         Properties = new(this);
         ArgEditor = new(this);
         Structure = new(this);
@@ -91,6 +93,7 @@ public class EmevdEditorView
         DockLayout.Dock($"###emevdEditor_Files_{ViewIndex}", filesId);
         DockLayout.Dock($"###emevdEditor_Events_{ViewIndex}", eventsId);
         DockLayout.Dock($"###emevdEditor_Script_{ViewIndex}", scriptId);
+        DockLayout.Dock($"###emevdEditor_CodeWindow_{ViewIndex}", scriptId);
         DockLayout.Dock($"###emevdEditor_Properties_{ViewIndex}", propertiesId);
         DockLayout.Dock($"###emevdEditor_Tools_{ViewIndex}", toolsId);
 
@@ -108,6 +111,8 @@ public class EmevdEditorView
         Window("EMEVD_Window_Files", "emevdEditor_Files", EditorFocusContext.EmevdEditor_FileList, dockspaceId, FileList.Draw);
         Window("EMEVD_Window_Events", "emevdEditor_Events", EditorFocusContext.EmevdEditor_EventList, dockspaceId, EventList.Draw);
         Window("EMEVD_Window_Script", "emevdEditor_Script", EditorFocusContext.EmevdEditor_Script, dockspaceId, BlockView.Draw);
+        if (CFG.Current.Interface.Interface_EmevdEditor_CodeWindow)
+            Window("EMEVD_Window_Code", "emevdEditor_CodeWindow", EditorFocusContext.EmevdEditor_Code, ScriptDockId != 0 ? ScriptDockId : dockspaceId, CodeView.Draw);
         Window("EMEVD_Window_Properties", "emevdEditor_Properties", EditorFocusContext.EmevdEditor_Properties, dockspaceId, Properties.Draw);
         if (CFG.Current.Interface.Interface_EmevdEditor_ToolWindow)
             Window("EMEVD_Window_Tools", "emevdEditor_Tools", EditorFocusContext.EmevdEditor_Tools, dockspaceId, ToolWindow.Draw, GUI.GetInnerWindowFlags());
@@ -116,14 +121,28 @@ public class EmevdEditorView
 
         // Structural edits change the tree the windows draw from, so they run once every window is drawn
         Structure.Flush();
+
+        // A script apply from the Code window, likewise
+        CodeView.Flush();
     }
+
+    /// <summary>
+    /// The dock node the Script window is in (0 when it floats), as of this frame: the Code window docks there, as a
+    /// tab beside it, the first time it is shown (also in layouts made before the Code window existed).
+    /// </summary>
+    private uint ScriptDockId;
 
     private void Window(string titleKey, string id, EditorFocusContext focus, uint dockspaceId, Action draw, ImGuiWindowFlags? flags = null)
     {
+        // Only when the window has no saved place yet
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_EmevdEditorView);
 
-        if (ImGui.Begin($"{LOC.Get(titleKey)}###{id}_{ViewIndex}", flags ?? GUI.GetInnerWindowFlags()))
+        var open = ImGui.Begin($"{LOC.Get(titleKey)}###{id}_{ViewIndex}", flags ?? GUI.GetInnerWindowFlags());
+        if (id == "emevdEditor_Script")
+            ScriptDockId = ImGui.GetWindowDockID();
+
+        if (open)
         {
             if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
             {

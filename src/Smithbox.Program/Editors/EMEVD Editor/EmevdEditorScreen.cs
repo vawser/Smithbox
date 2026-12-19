@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
+using StudioCore.Interface.CodeEditor;
 using StudioCore.Keybinds;
 using System.Numerics;
 
@@ -98,11 +99,15 @@ public class EmevdEditorScreen : EditorScreen
         if (InputManager.IsPressed(KeybindID.Save))
             Save();
 
-        if (View.ActionManager.CanUndo() && InputManager.IsPressed(KeybindID.Undo))
-            View.ActionManager.UndoAction();
+        // While typing in the Code window, Ctrl+Z / Ctrl+Y undo the typing
+        if (!CodeEditorWidget.AnyActive)
+        {
+            if (View.ActionManager.CanUndo() && InputManager.IsPressed(KeybindID.Undo))
+                Undo();
 
-        if (View.ActionManager.CanRedo() && InputManager.IsPressed(KeybindID.Redo))
-            View.ActionManager.RedoAction();
+            if (View.ActionManager.CanRedo() && InputManager.IsPressed(KeybindID.Redo))
+                Redo();
+        }
 
         // Block edits: from the Script window, and not while typing in a box (Delete edits the text)
         if (FocusManager.Focus != EditorFocusContext.EmevdEditor_Script || ImGui.GetIO().WantTextInput)
@@ -122,6 +127,27 @@ public class EmevdEditorScreen : EditorScreen
             s.Step(false);
         if (InputManager.IsPressed(KeybindID.Reorder_Down))
             s.Step(true);
+    }
+
+    /// <summary>Applies text typed in any view's Code window and not yet applied (before a save, undo or redo)</summary>
+    private void CommitScripts()
+    {
+        foreach (var view in ViewHandler.OpenViews)
+            view.CodeView.CommitPending(true);
+    }
+
+    private void Undo()
+    {
+        CommitScripts();
+        if (View.ActionManager.CanUndo())
+            View.ActionManager.UndoAction();
+    }
+
+    private void Redo()
+    {
+        CommitScripts();
+        if (View.ActionManager.CanRedo())
+            View.ActionManager.RedoAction();
     }
 
     public void FileMenu()
@@ -168,12 +194,12 @@ public class EmevdEditorScreen : EditorScreen
         {
             if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Undo")}##undoAction", $"{InputManager.GetHint(KeybindID.Undo)}", false, View.ActionManager.CanUndo()))
             {
-                View.ActionManager.UndoAction();
+                Undo();
             }
 
             if (ImGui.MenuItem($"{LOC.Get("EDITOR_Menubar_Action_Redo")}##redoAction", $"{InputManager.GetHint(KeybindID.Redo)}", false, View.ActionManager.CanRedo()))
             {
-                View.ActionManager.RedoAction();
+                Redo();
             }
 
             ImGui.Separator();
@@ -246,6 +272,14 @@ public class EmevdEditorScreen : EditorScreen
             GUI.Tooltip(LOC.Get("EMEVD_View_Toggle_Tools_TT"));
             GUI.ShowActiveStatus(CFG.Current.Interface.Interface_EmevdEditor_ToolWindow);
 
+            // Code window: the file as a script
+            if (ImGui.MenuItem($"{LOC.Get("EMEVD_View_Toggle_Code")}##codeWindowToggle"))
+            {
+                CFG.Current.Interface.Interface_EmevdEditor_CodeWindow = !CFG.Current.Interface.Interface_EmevdEditor_CodeWindow;
+            }
+            GUI.Tooltip(LOC.Get("EMEVD_View_Toggle_Code_TT"));
+            GUI.ShowActiveStatus(CFG.Current.Interface.Interface_EmevdEditor_CodeWindow);
+
             ImGui.Separator();
 
             ViewHandler.DisplayMenu();
@@ -261,6 +295,7 @@ public class EmevdEditorScreen : EditorScreen
 
     public void SaveUnsaved()
     {
+        CommitScripts();
         Bank?.SaveAllDirty();
         Project.Handler.EmevdData?.Comments?.OnSaved();
         Smithbox.Instance.SaveConfiguration();
@@ -277,6 +312,10 @@ public class EmevdEditorScreen : EditorScreen
     /// </summary>
     public void Save(bool autoSave)
     {
+        // An automatic save doesn't apply the script while it is being typed in
+        if (!autoSave || !CodeEditorWidget.AnyActive)
+            CommitScripts();
+
         var bank = Bank;
 
         if (bank != null && (!autoSave || CFG.Current.EmevdEditor.EmevdEditor_Allow_Automatic_Save))

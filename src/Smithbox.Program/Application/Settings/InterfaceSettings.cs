@@ -262,6 +262,7 @@ public sealed class InterfaceSettings : ICfgSection
     public bool Interface_SoundEditor_ToolWindow = true;
 
     public bool Interface_EmevdEditor_ToolWindow = true;
+    public bool Interface_EmevdEditor_CodeWindow = true;
 
     public bool Interface_EsdEditor_ToolWindow = true;
     public bool Interface_EsdEditor_CodeWindow = true;
