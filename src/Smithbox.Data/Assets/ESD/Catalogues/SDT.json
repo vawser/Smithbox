@@ -621,20 +621,23 @@
         {
           "Bank": 1,
           "Id": 116,
+          "Name": "SetGroupTalkReady",
           "Args": [],
           "Seen": true
         },
         {
           "Bank": 1,
           "Id": 117,
+          "Name": "SetTalkBehaviorReferenceId",
           "Args": [
             {
-              "Name": "unk",
+              "Name": "value",
               "Type": "int"
             },
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "entityId",
+              "Type": "int",
+              "Comment": "-1 for this character"
             }
           ],
           "Seen": true
@@ -668,41 +671,43 @@
         {
           "Bank": 1,
           "Id": 120,
+          "Name": "SetGroupTalkLookTargets",
           "Args": [
             {
-              "Name": "unk",
+              "Name": "playerTarget",
+              "Type": "int",
+              "Comment": "0 the player, 1 to 8 a group member, else no target"
+            },
+            {
+              "Name": "member1Target",
               "Type": "int"
             },
             {
-              "Name": "unk",
+              "Name": "member2Target",
               "Type": "int"
             },
             {
-              "Name": "unk",
+              "Name": "member3Target",
               "Type": "int"
             },
             {
-              "Name": "unk",
+              "Name": "member4Target",
               "Type": "int"
             },
             {
-              "Name": "unk",
+              "Name": "member5Target",
               "Type": "int"
             },
             {
-              "Name": "unk",
+              "Name": "member6Target",
               "Type": "int"
             },
             {
-              "Name": "unk",
+              "Name": "member7Target",
               "Type": "int"
             },
             {
-              "Name": "unk",
-              "Type": "int"
-            },
-            {
-              "Name": "unk",
+              "Name": "member8Target",
               "Type": "int"
             }
           ],
@@ -1439,6 +1444,7 @@
         },
         {
           "Id": 113,
+          "Name": "GetDistanceFromSpawnPoint",
           "Args": [],
           "Returns": {
             "Type": "float"
@@ -1447,10 +1453,12 @@
         },
         {
           "Id": 114,
+          "Name": "IsGroupTalkReady",
           "Args": [
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "target",
+              "Type": "int",
+              "Comment": "0 self, 1 any member, 2 all members, 3 to 10 members 1 to 8"
             }
           ],
           "Returns": {
@@ -1460,10 +1468,12 @@
         },
         {
           "Id": 116,
+          "Name": "GetTalkAnimationState",
           "Args": [
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "entityId",
+              "Type": "int",
+              "Comment": "-1 for this character"
             }
           ],
           "Returns": {
@@ -1498,6 +1508,7 @@
         },
         {
           "Id": 119,
+          "Name": "GetSuppressStagnationCost",
           "Args": [],
           "Returns": {
             "Type": "int"
@@ -1506,6 +1517,7 @@
         },
         {
           "Id": 120,
+          "Name": "GetDeathblowsRequired",
           "Args": [],
           "Returns": {
             "Type": "int"
@@ -1514,6 +1526,7 @@
         },
         {
           "Id": 121,
+          "Name": "GetDeathblowsRemaining",
           "Args": [],
           "Returns": {
             "Type": "int"
@@ -1522,9 +1535,10 @@
         },
         {
           "Id": 122,
+          "Name": "GetPlayerDeathState",
           "Args": [],
           "Returns": {
-            "Type": "bool"
+            "Type": "int"
           },
           "Seen": true
         },

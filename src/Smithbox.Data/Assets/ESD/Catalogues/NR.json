@@ -548,57 +548,59 @@
         {
           "Bank": 1,
           "Id": 117,
+          "Name": "FadeOutAndPassTime",
           "Args": [
             {
-              "Name": "unk",
+              "Name": "resetWorld",
+              "Type": "bool"
+            },
+            {
+              "Name": "resetMainCharacter",
+              "Type": "bool"
+            },
+            {
+              "Name": "resetMagicCharges",
+              "Type": "bool",
+              "Comment": "stored but not read in Nightreign"
+            },
+            {
+              "Name": "restoreEstus",
+              "Type": "bool"
+            },
+            {
+              "Name": "addHours",
               "Type": "int"
             },
             {
-              "Name": "unk",
+              "Name": "addMinutes",
               "Type": "int"
             },
             {
-              "Name": "unk",
+              "Name": "addSeconds",
               "Type": "int"
             },
             {
-              "Name": "unk",
-              "Type": "int"
-            },
-            {
-              "Name": "unk",
-              "Type": "int"
-            },
-            {
-              "Name": "unk",
-              "Type": "int"
-            },
-            {
-              "Name": "unk",
-              "Type": "int"
-            },
-            {
-              "Name": "unk",
+              "Name": "blackScreenTime",
               "Type": "float"
             },
             {
-              "Name": "unk",
-              "Type": "int"
-            },
-            {
-              "Name": "unk",
+              "Name": "clockStartupDelayS",
               "Type": "float"
             },
             {
-              "Name": "unk",
-              "Type": "int"
-            },
-            {
-              "Name": "unk",
+              "Name": "clockMoveTimeS",
               "Type": "float"
             },
             {
-              "Name": "unk",
+              "Name": "clockFinishDelayS",
+              "Type": "float"
+            },
+            {
+              "Name": "fadeOutTime",
+              "Type": "float"
+            },
+            {
+              "Name": "fadeInTime",
               "Type": "float"
             }
           ],
@@ -797,6 +799,7 @@
         {
           "Bank": 1,
           "Id": 156,
+          "Name": "ResetPlayerDownCount",
           "Args": [],
           "Comment": "Some auxiliary bonfire effect",
           "Seen": true
@@ -866,6 +869,7 @@
         {
           "Bank": 1,
           "Id": 164,
+          "Name": "CancelMatchmaking",
           "Args": [],
           "Comment": "Uses team session data",
           "Seen": true
@@ -1034,10 +1038,12 @@
         {
           "Bank": 1,
           "Id": 178,
+          "Name": "SetCurrentScenarioSection",
           "Args": [
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "scenario",
+              "Type": "int",
+              "Comment": "0 is the main story, else a Nightfarer key (1 to 8, 51, 52)"
             }
           ],
           "Comment": "Related to roundtable state?",
@@ -1770,26 +1776,32 @@
         },
         {
           "Id": 301,
+          "Name": "GetChrScenarioSection",
           "Args": [
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "placeScenarioId",
+              "Type": "int",
+              "Comment": "-1 for this character"
             }
           ],
           "Returns": {
-            "Type": "enum",
-            "Enum": "Hero"
+            "Type": "int"
           },
           "Seen": true
         },
         {
           "Id": 302,
+          "Name": "GetChrScenarioStage",
           "Args": [
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "placeScenarioId",
+              "Type": "int",
+              "Comment": "-1 for this character"
             }
           ],
+          "Returns": {
+            "Type": "int"
+          },
           "Comment": "Used for defeated Nightlord count, but may be part of personal scenarios",
           "Seen": true
         },
@@ -1818,6 +1830,7 @@
         },
         {
           "Id": 305,
+          "Name": "IsMatchmakingActive",
           "Args": [],
           "Returns": {
             "Type": "bool"
@@ -1828,12 +1841,17 @@
         },
         {
           "Id": 308,
+          "Name": "GetChrCharaInitParamId",
           "Args": [
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "placeScenarioId",
+              "Type": "int",
+              "Comment": "-1 for this character"
             }
           ],
+          "Returns": {
+            "Type": "int"
+          },
           "Seen": true
         },
         {
@@ -1859,6 +1877,7 @@
         },
         {
           "Id": 312,
+          "Name": "GetTotalExpeditionCount",
           "Args": [],
           "Seen": true
         },
@@ -1879,12 +1898,17 @@
         },
         {
           "Id": 315,
+          "Name": "GetHeroRemembranceReadCount",
           "Args": [
             {
-              "Name": "unk",
-              "Type": "int"
+              "Name": "heroKey",
+              "Type": "int",
+              "Comment": "PersonalScenarioParam heroId"
             }
           ],
+          "Returns": {
+            "Type": "int"
+          },
           "Seen": true
         },
         {
@@ -2143,6 +2167,14 @@
             {
               "Value": 10,
               "Name": "Undertaker"
+            },
+            {
+              "Value": 51,
+              "Name": "ScholarScenario"
+            },
+            {
+              "Value": 52,
+              "Name": "UndertakerScenario"
             }
           ]
         },

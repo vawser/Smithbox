@@ -787,33 +787,33 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 116,
-      "Name": null,
-      "Description": "Its effect is not known. Vanilla eavesdropping scripts run it every frame (in a while block) while the overheard conversation plays.",
+      "Name": "SetGroupTalkReady",
+      "Description": "Marks this character as ready for its group conversation, for the current frame only. The mark is cleared on each talk update, so scripts run it every frame in a while block.\n\nFunction 114 reads the mark: for this character, for one member of its conversation group, or for any or all members. Vanilla eavesdropping scripts run it while the character stands at its spot with eavesdropping enabled (GetDistanceFromSpawnPoint below 0.5 and GetTalkAnimationState equal to 1000000). The shared conversation script then plays the overheard conversation only while IsGroupTalkReady(2) says every member is ready.",
       "Params": [],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
       "Kind": "Talk",
       "Bank": 1,
       "Id": 117,
-      "Name": null,
-      "Description": "Sets a number on a character that function 116 reads back. Vanilla runs it every frame during conversations and idol rests, for example (1000000, -1) on this character and a mode such as 1 or 10 on the player (10000), and tests the player's value before allowing a new conversation. Its exact meaning is not known.",
+      "Name": "SetTalkBehaviorReferenceId",
+      "Description": "Sends a reference number from the talk script to a character's behaviour (HKS). The behaviour reads it with env 3054 (official name: get talk EzState behaviour reference ID) to pick talk animations. The number stays until it is set again; the character's state reset sets it back to -1.\n\nThe player's behaviour (c0000) knows 1 (talk start), 2 (Sculptor talk start), 3, 4, 10 (eavesdrop start), 720000 and 720001, and -1 for none. NPC behaviours check their own numbers, for example 1541000 (drinking) or 1000000.\n\nThis is not the number GetTalkAnimationState reads: that one is sent the other way, by the behaviour.",
       "Params": [
         {
           "Name": "value",
           "Format": "",
-          "Description": "The number to set. Vanilla uses 1, 10 and 1000000, or a value handed in by the caller.",
+          "Description": "The reference number. -1 means none. Vanilla sends 1, 10, 720001 or a value handed in by the caller to the player, and per-character numbers such as 1000000 or 1101001 to itself.",
           "Optional": false
         },
         {
           "Name": "entityId",
           "Format": "Entity ID",
-          "Description": "The character. 10000 is the player, -1 this talk script's own character.",
+          "Description": "The character. 10000 is the player; a negative value means this talk script's own character.",
           "Optional": false
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -852,65 +852,65 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 120,
-      "Name": null,
-      "Description": "Its effect is not known. Vanilla runs it every frame during conversations and idol rests, usually as (1, 0, 9, 9, 9, 9, 9, 9, 9) or (2, 10, 0, 9, 9, 9, 9, 9, 9). 9 seems to mean an unused slot.",
+      "Name": "SetGroupTalkLookTargets",
+      "Description": "Sets what the player and each member of this character's conversation group look at. Each value picks a target: 0 is the player, 1 to 8 are group members 1 to 8, and any other value (vanilla uses 9 and 10) is no target.\n\nThe first value is for the player, the others for members 1 to 8. The command does nothing while any group member has a certain talk flag set (not SetGroupTalkReady's mark); that flag was not identified.\n\nVanilla runs it every frame in a while block during conversations, for example (1, 0, 9, ...): the player looks at member 1 and member 1 at the player.",
       "Params": [
         {
-          "Name": "unknown1",
-          "Format": "",
-          "Description": "Vanilla uses 1 or 2 (rarely 9 or 10).",
+          "Name": "playerTarget",
+          "Format": "0-10",
+          "Description": "What the player looks at. Vanilla uses 1 or 2 (rarely 9 or 10).",
           "Optional": false
         },
         {
-          "Name": "unknown2",
-          "Format": "",
-          "Description": "Vanilla uses 0, 9 or 10.",
+          "Name": "member1Target",
+          "Format": "0-10",
+          "Description": "What group member 1 looks at. Vanilla uses 0, 2, 9 or 10.",
           "Optional": false
         },
         {
-          "Name": "unknown3",
-          "Format": "",
-          "Description": "Vanilla uses 0, 9 or 10.",
+          "Name": "member2Target",
+          "Format": "0-10",
+          "Description": "What group member 2 looks at. Vanilla uses 0, 1, 9 or 10.",
           "Optional": false
         },
         {
-          "Name": "unknown4",
-          "Format": "9",
-          "Description": "9 in vanilla scripts.",
+          "Name": "member3Target",
+          "Format": "0-10",
+          "Description": "What group member 3 looks at. 9 in vanilla scripts.",
           "Optional": false
         },
         {
-          "Name": "unknown5",
-          "Format": "9",
-          "Description": "9 in vanilla scripts.",
+          "Name": "member4Target",
+          "Format": "0-10",
+          "Description": "What group member 4 looks at. 9 in vanilla scripts.",
           "Optional": false
         },
         {
-          "Name": "unknown6",
-          "Format": "9",
-          "Description": "9 in vanilla scripts.",
+          "Name": "member5Target",
+          "Format": "0-10",
+          "Description": "What group member 5 looks at. 9 in vanilla scripts.",
           "Optional": false
         },
         {
-          "Name": "unknown7",
-          "Format": "9",
-          "Description": "9 in vanilla scripts.",
+          "Name": "member6Target",
+          "Format": "0-10",
+          "Description": "What group member 6 looks at. 9 in vanilla scripts.",
           "Optional": false
         },
         {
-          "Name": "unknown8",
-          "Format": "9",
-          "Description": "9 in vanilla scripts.",
+          "Name": "member7Target",
+          "Format": "0-10",
+          "Description": "What group member 7 looks at. 9 in vanilla scripts.",
           "Optional": false
         },
         {
-          "Name": "unknown9",
-          "Format": "9",
-          "Description": "9 in vanilla scripts.",
+          "Name": "member8Target",
+          "Format": "0-10",
+          "Description": "What group member 8 looks at. 9 in vanilla scripts.",
           "Optional": false
         }
       ],
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1686,9 +1686,9 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 113,
-      "Name": null,
-      "Description": "Its effect is not known. Vanilla eavesdropping scripts start the overheard conversation when it is above 0.5 and stop it when it reaches 1.",
-      "Returns": "A number, probably from 0 to 1.",
+      "Name": "GetDistanceFromSpawnPoint",
+      "Description": "Gets how far this character is from a position the game stores for it. That position is set together with the character's position when the character is placed, so it is most likely its spawn point.\n\nVanilla eavesdropping scripts start the overheard conversation when the character is within 0.5 of that point and stop it when the character is more than 1 away (for example after being alerted).",
+      "Returns": "The distance, in metres. 0 when the character is not found.",
       "Verified": false,
       "Params": []
     },
@@ -1696,35 +1696,35 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 114,
-      "Name": null,
-      "Description": "Its effect is not known. Vanilla eavesdropping scripts keep repeating the conversation while f114(2) holds.",
+      "Name": "IsGroupTalkReady",
+      "Description": "Checks the ready mark that SetGroupTalkReady sets this frame, on this character or on members of its conversation group.\n\nVanilla eavesdropping scripts use 2: the overheard conversation plays only while every member is ready, and stops when one is not.",
       "Params": [
         {
-          "Name": "unknown",
-          "Format": "2",
-          "Description": "2 in vanilla scripts.",
+          "Name": "target",
+          "Format": "0-10",
+          "Description": "Whose mark to check. 0 is this character, 1 is true if any group member is ready, 2 if every group member is ready, and 3 to 10 check group members 1 to 8. Other values give false.",
           "Optional": false
         }
       ],
-      "Returns": "A true/false result.",
-      "Verified": false
+      "Returns": "True if the checked character (or group) is ready.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 116,
-      "Name": null,
-      "Description": "Reads the number set on a character with command 117. Vanilla compares this character's value with 1000000 and the player's with 10 or 90 (for example to block a new conversation while the player is in another one).",
+      "Name": "GetTalkAnimationState",
+      "Description": "Gets the reference number a character's behaviour (HKS) sends to talk scripts, with act 3029 (official name: set talk animation state). The behaviour sets it each frame from its talk state; the character's state reset sets it back to 0.\n\nThe player's behaviour (c0000) sends 1 during a talk loop, 10 while eavesdropping, 90 when the conversation is interrupted, and 2, 4, 20, 25 or 720000 in some talks. NPC behaviours send 1000000 when eavesdropping on them is possible, 1000010 in battle, 0 when talking is disabled, or their own numbers.\n\nVanilla checks the player's value for 1, 10 or 90 (for example to block a new conversation while the player is in another one) and its own value for 1000000.",
       "Params": [
         {
           "Name": "entityId",
           "Format": "Entity ID",
-          "Description": "The character. 10000 is the player, -1 this talk script's own character.",
+          "Description": "The character. 10000 is the player; a negative value means this talk script's own character.",
           "Optional": false
         }
       ],
-      "Returns": "The number last set.",
-      "Verified": false
+      "Returns": "The number last sent. 0 when the character is not found.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -1755,39 +1755,39 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 119,
-      "Name": null,
-      "Description": "Gets a price in sen. Vanilla shows it in a message about not having enough sen (with SetMessageTagValue) and takes it with ChangePlayerStat(SoulsCollected, Subtract, ...).",
-      "Returns": "The price in sen.",
-      "Verified": false,
+      "Name": "GetSuppressStagnationCost",
+      "Description": "Gets a price in sen that grows with a player counter. The counter is labelled \"Protect Life Counter\" in the game's debug menu; event instruction 2003[84] sets it back to 0. The price is the counter passed through CalcCorrectGraph row 610.\n\nUsed only by the Sculptor's Idol script (t000001), in an option to suppress stagnation. It shows the price in the message about not having enough sen (event text 13000020) and in the confirmation (13000021), and takes it with ChangePlayerStat(SoulsCollected, Subtract, ...).",
+      "Returns": "The price in sen. -1 when there is no player data.",
+      "Verified": true,
       "Params": []
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 120,
-      "Name": null,
-      "Description": "Its effect is not known. Vanilla multiplies it with function 121 and compares the result with 0, 1 or 2 in a few conversations.",
-      "Returns": "A number. Its meaning is not known.",
-      "Verified": false,
+      "Name": "GetDeathblowsRequired",
+      "Description": "Gets how many Deathblows this character needs to be defeated: NpcParam's Deathblows Required (ninsatuNum).\n\nVanilla subtracts GetDeathblowsRemaining (the Deathblows left) from it to get how many Deathblows have landed, and compares that with 0, 1 or 2 to change what a boss says between phases.",
+      "Returns": "The number of Deathblows required. 0 when the character is not found.",
+      "Verified": true,
       "Params": []
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 121,
-      "Name": null,
-      "Description": "Its effect is not known. Vanilla multiplies it with function 120 and compares the result with 0, 1 or 2 in a few conversations.",
-      "Returns": "A number. Its meaning is not known.",
-      "Verified": false,
+      "Name": "GetDeathblowsRemaining",
+      "Description": "Gets how many Deathblows this character still needs before it is defeated. It starts at NpcParam's Deathblows Required (ninsatuNum) and goes down by one with each Deathblow. The game's debug display labels it NinsatsuNum (Deathblows left / required).\n\nVanilla subtracts it from GetDeathblowsRequired to get how many Deathblows have landed.",
+      "Returns": "The number of Deathblows left. 0 when the character is not found.",
+      "Verified": true,
       "Params": []
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 122,
-      "Name": null,
-      "Description": "Its effect is not known. Many vanilla scripts test it to pick between two versions of the same conversation.",
-      "Returns": "A true/false result.",
+      "Name": "GetPlayerDeathState",
+      "Description": "Gets the player's death state. It returns 0 while the player is in the resurrection window (the game's revival timers are running), 1 when a flag on the player is set that the game also treats as dead, and -1 otherwise.\n\nVanilla checks it in a loop beside the normal talk: on 1 the character says one thing and stops; on 0 it says another thing until the player is no longer dead (IsPlayerDead), then the normal talk resumes. The meaning of 1 is inferred from this use and was not traced to where the flag is set.",
+      "Returns": "-1, 0 or 1 (see above).",
       "Verified": false,
       "Params": []
     },

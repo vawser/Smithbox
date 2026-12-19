@@ -2489,6 +2489,7 @@
         },
         {
           "Id": 239,
+          "Name": "GetItemsBoughtInShop",
           "Args": [],
           "Returns": {
             "Type": "int"

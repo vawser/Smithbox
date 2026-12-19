@@ -651,73 +651,73 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 117,
-      "Name": null,
-      "Description": "Probably Elden Ring's FadeOutAndPassTime (fade out, move the clock forward, fade back in). The game reads the arguments with the same types: four on/off values, three whole numbers and six numbers with fractions.\n\nUsed once, in the site of grace script left over from Elden Ring, with no time added.",
+      "Name": "FadeOutAndPassTime",
+      "Description": "Fades the screen out, moves the time of day forward, and fades back in. This is Elden Ring's FadeOutAndPassTime: the game code is the same, stores every argument in the same place, and IsTimePassFadeOutInProgress (function 233) still reads its progress.\n\nWhen the fade ends, the first, second and fourth switches are acted on; the third is stored but ignored. Only used once, in the site of grace script left over from Elden Ring, with no time added and every switch off.",
       "Params": [
         {
           "Name": "resetWorld",
           "Format": "0 or 1",
-          "Description": "1 respawns enemies (Elden Ring meaning). Any value other than 0 counts as 1."
+          "Description": "1 resets several world systems when the fade ends, as resting does in Elden Ring (respawning enemies there). Any value other than 0 counts as 1."
         },
         {
           "Name": "resetMainCharacter",
           "Format": "0 or 1",
-          "Description": "1 restores the player's HP and FP (Elden Ring meaning). Any value other than 0 counts as 1."
+          "Description": "1 gives the player the rest SpEffects 100 to 109 and 46284, the same ones the grace script gives with GiveSpEffectToPlayer. Any value other than 0 counts as 1."
         },
         {
           "Name": "resetMagicCharges",
           "Format": "0 or 1",
-          "Description": "1 restores spell uses (Elden Ring meaning). Any value other than 0 counts as 1."
+          "Description": "Stored but never acted on in this game."
         },
         {
           "Name": "restoreEstus",
           "Format": "0 or 1",
-          "Description": "1 refills the flasks (Elden Ring meaning). Any value other than 0 counts as 1."
+          "Description": "1 runs an inventory update on the player (the flask refill in Elden Ring). Its exact effect here was not traced. Any value other than 0 counts as 1."
         },
         {
           "Name": "addHours",
-          "Format": "",
+          "Format": "whole number",
           "Description": "Hours to add to the clock."
         },
         {
           "Name": "addMinutes",
-          "Format": "",
-          "Description": "Minutes to add."
+          "Format": "whole number",
+          "Description": "Minutes to add to the clock."
         },
         {
           "Name": "addSeconds",
-          "Format": "",
-          "Description": "Seconds to add."
+          "Format": "whole number",
+          "Description": "Seconds to add to the clock."
         },
         {
           "Name": "blackScreenTime",
           "Format": "seconds (float)",
-          "Description": "How long the screen stays black."
+          "Description": "How long the screen stays black (Elden Ring meaning; stored in the same place)."
         },
         {
           "Name": "clockStartupDelayS",
           "Format": "seconds (float)",
-          "Description": "Delay before the clock starts moving."
+          "Description": "Delay before the clock starts moving (Elden Ring meaning)."
         },
         {
           "Name": "clockMoveTimeS",
           "Format": "seconds (float)",
-          "Description": "How long the clock takes to move."
+          "Description": "How long the clock takes to move (Elden Ring meaning)."
         },
         {
           "Name": "clockFinishDelayS",
           "Format": "seconds (float)",
-          "Description": "Delay after the clock stops."
+          "Description": "Delay after the clock stops (Elden Ring meaning)."
         },
         {
           "Name": "fadeOutTime",
           "Format": "seconds (float)",
-          "Description": "Length of the fade to black."
+          "Description": "Length of the fade to black (Elden Ring meaning)."
         },
         {
           "Name": "fadeInTime",
           "Format": "seconds (float)",
-          "Description": "Length of the fade back in."
+          "Description": "Length of the fade back in (Elden Ring meaning)."
         }
       ],
       "Returns": "",
@@ -976,11 +976,11 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 156,
-      "Name": null,
-      "Description": "Used once, in the site of grace script left over from Elden Ring, each time the player comes within range. Its effect is not known.",
+      "Name": "ResetPlayerDownCount",
+      "Description": "Resets the player's down count to 0. The down count goes up (to at most 3) each time the player is downed, and picks how much revive progress allies need (GameSystemCommonParam RequiredReviveProgress_Level1 to Level3). The game's full rest routine, which also gives the rest SpEffects, does the same reset.\n\nIt also gives the player the PlayerCommonParam alternateLethalHitEffectId SpEffect when the player has the SpEffect in the field after it (8970042 in vanilla), and the same to a character linked to the player, and refreshes two other player states whose effect is not known.\n\nUsed once, in the site of grace script left over from Elden Ring, each time the player comes within range, right before the rest SpEffects are given.",
       "Params": [],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1076,8 +1076,8 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 164,
-      "Name": null,
-      "Description": "Starts a request that vanilla waits on with f305 before doing something that changes the player's progress (for example ConcludeRemembrance). f305 tests the same object this command works on. Its effect is not known.",
+      "Name": "CancelMatchmaking",
+      "Description": "Probably cancels online matchmaking. It works on the quick-matching controller of the network manager: when that controller allows it and a matchmaking is running, it updates two menu entries (5000 and 5102) and stops the matchmaking. Then it clears the 'waiting to match' switch in the player's game data, which the matchmaking menu turns on.\n\nVanilla calls it next to IsMatchmakingActive before steps that change the player's progress, such as ConcludeRemembrance.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -1177,7 +1177,7 @@
       "Bank": 1,
       "Id": 171,
       "Name": null,
-      "Description": "Turns on a switch on this character's conversation each time it runs. Vanilla runs it every frame in a while block in the main talk state of almost every character, after RemoveMyAggro. What the switch does is not known.",
+      "Description": "Marks this character's conversation as active for the current frame. The mark is cleared after every update of the conversation, so it only lasts while the script keeps calling this.\n\nThe game combines the marks of the conversations in a talk group. While every conversation in the group is marked, the character keeps its automatic look-at target (the player or a group member); otherwise that target is cleared. Function 306, which vanilla never uses, reads the marks.\n\nVanilla runs it every frame in a while block in the main talk state of almost every character, after RemoveMyAggro.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -1294,17 +1294,17 @@
       "Kind": "Talk",
       "Bank": 1,
       "Id": 178,
-      "Name": null,
-      "Description": "Stores a number in the player's game data. What reads it is not known.\n\nUsed twice in one progress script, with 0, before an event flag is set.",
+      "Name": "SetCurrentScenarioSection",
+      "Description": "Sets the current scenario, the value GetCurrentScenarioSection reads. It is saved with the game.\n\n0 is the main story. 1 to 8, 51 and 52 are the Nightfarers' own scenarios: the game takes the scenario's stage from that Nightfarer's progress step (GetHeroProgressStep), and the manager that places characters by ScenarioPlacementParam reads the scenario and its stage.\n\nUsed twice in one progress script, with 0, before an event flag is set.",
       "Params": [
         {
           "Name": "unknown",
-          "Format": "0",
-          "Description": "The number to store. 0 in vanilla scripts."
+          "Format": "0-65535",
+          "Description": "The scenario: 0 for the main story, or a Nightfarer number (1 to 8, 51, 52). Stored as a 16-bit number. 0 in vanilla scripts."
         }
       ],
       "Returns": "",
-      "Verified": false
+      "Verified": true
     },
     {
       "Type": "Command",
@@ -1312,7 +1312,7 @@
       "Bank": 1,
       "Id": 180,
       "Name": "ConcludeRemembrance",
-      "Description": "Ends the current Remembrance (a Nightfarer's personal story).\n\nVanilla calls it once, after c1_164 and waiting for f305.",
+      "Description": "Ends the current Remembrance (a Nightfarer's personal story).\n\nVanilla calls it once, after CancelMatchmaking and waiting for IsMatchmakingActive.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -1323,7 +1323,7 @@
       "Bank": 1,
       "Id": 181,
       "Name": "SetUpFixedMapWarp",
-      "Description": "Sets up a move to map m60_43_39_00 (the map is fixed in the game code) and turns on a switch in the player's game data. Its full effect is not known.\n\nUsed once, after c1_164 and waiting for f305.",
+      "Description": "Sets up a move to map m60_43_39_00 (the map is fixed in the game code) and turns on a switch in the player's game data. Its full effect is not known.\n\nUsed once, after CancelMatchmaking and waiting for IsMatchmakingActive.",
       "Params": [],
       "Returns": "",
       "Verified": false
@@ -2012,33 +2012,33 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 301,
-      "Name": null,
-      "Description": "Finds the character with a given ID and reads a number from it. Vanilla uses many IDs (1 to 24, 51, 52, and -1), usually next to an event flag numbered after the ID (for example 10002210 for 10), and compares the result with small numbers such as 0 to 8, or 51 and 52. Its meaning is not known.",
+      "Name": "GetChrScenarioSection",
+      "Description": "Gets the scenario a placed character belongs to. Characters placed by the map can carry a scenario placement block (three numbers matching ScenarioPlacementParam placeScenarioId, conditionScenarioId and conditionScenarioStage). This finds the loaded character whose placeScenarioId equals the key and returns its conditionScenarioId.\n\nVanilla compares the result with 0 to 8, 51 and 52, the same values as GetCurrentScenarioSection, usually next to an event flag numbered after the key (for example 10002210 for 10).",
       "Params": [
         {
           "Name": "key",
-          "Format": "",
-          "Description": "The character's ID. -1 means this character."
+          "Format": "0-65535, or -1",
+          "Description": "The character's placeScenarioId. -1 means this character. Vanilla uses 1 to 24, 51 and 52."
         }
       ],
-      "Returns": "A number. Its meaning is not known. -1 when no such character is loaded.",
-      "Verified": false
+      "Returns": "The character's conditionScenarioId. -1 when no such character is loaded or it has no placement block.",
+      "Verified": true
     },
     {
       "Type": "Function",
       "Kind": "Talk",
       "Id": 302,
-      "Name": null,
-      "Description": "Finds the character with a given ID, like f301, and reads a second number from it. Vanilla mostly passes -1 and compares the result with 1 to 4. Its meaning is not known.",
+      "Name": "GetChrScenarioStage",
+      "Description": "Gets the scenario stage of a placed character: the conditionScenarioStage of its scenario placement block. The character is found as in GetChrScenarioSection.\n\nVanilla mostly passes -1 and compares the result with 1 to 4.",
       "Params": [
         {
           "Name": "key",
-          "Format": "",
-          "Description": "The character's ID. -1 means this character. Vanilla also uses 1, 3, 7 and 10."
+          "Format": "0-65535, or -1",
+          "Description": "The character's placeScenarioId. -1 means this character. Vanilla also uses 1, 3, 7 and 10."
         }
       ],
-      "Returns": "A number. Its meaning is not known. -1 when no such character is loaded.",
-      "Verified": false
+      "Returns": "The character's conditionScenarioStage. 0 when it has no placement block, -1 when no such character is loaded.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2076,9 +2076,9 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 305,
-      "Name": null,
-      "Description": "Checks whether the request started with c1_164 has finished. It tests the same object c1_164 works on. Vanilla waits on it after c1_164 before going on.",
-      "Returns": "Non-zero when done, probably.",
+      "Name": "IsMatchmakingActive",
+      "Description": "Probably checks whether online matchmaking is in progress. It is true when the quick-matching controller (the one CancelMatchmaking stops) is running, or when the 'waiting to match' switch in the player's game data is on.\n\nVanilla checks it after CancelMatchmaking before steps that change the player's progress.",
+      "Returns": "1 when matchmaking is running or the player is waiting to match, else 0.",
       "Verified": false,
       "Params": []
     },
@@ -2086,17 +2086,17 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 308,
-      "Name": null,
-      "Description": "Vanilla only calls it with 4 and compares the result with 20300. Its effect is not known.",
+      "Name": "GetChrCharaInitParamId",
+      "Description": "Gets the CharaInitParam row a character uses. The character is found by placeScenarioId as in GetChrScenarioSection, and the value comes from its player data: the override row when one is set, else the base row.\n\nCharacters without player data share one default record, so the result only tells characters apart when they have their own player data. Vanilla only calls it with 4 and compares the result with 20300 ([NPC Duchess] Priestess).",
       "Params": [
         {
           "Name": "key",
-          "Format": "4",
-          "Description": "4 in vanilla scripts."
+          "Format": "0-65535, or -1",
+          "Description": "The character's placeScenarioId. -1 means this character. 4 in vanilla scripts."
         }
       ],
-      "Returns": "A number. Its meaning is not known.",
-      "Verified": false
+      "Returns": "The CharaInitParam row ID. -1 when no such character is loaded.",
+      "Verified": true
     },
     {
       "Type": "Function",
@@ -2128,10 +2128,10 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 312,
-      "Name": null,
-      "Description": "Used twice in vanilla. Its effect is not known.",
-      "Returns": "A number. Vanilla compares it with 1 and 6.",
-      "Verified": false,
+      "Name": "GetTotalExpeditionCount",
+      "Description": "Gets how many expeditions the player has finished, with any Nightfarer. The count goes up by one at the end of each expedition, together with the count GetHeroExpeditionCount reads, whether the expedition was won or not.\n\nVanilla checks it for 1 (the first expedition), 2 and 6 to set progress event flags.",
+      "Returns": "The number of expeditions finished.",
+      "Verified": true,
       "Params": []
     },
     {
@@ -2159,16 +2159,16 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 315,
-      "Name": null,
-      "Description": "Used three times in vanilla, with 7. Its effect is not known.",
+      "Name": "GetHeroRemembranceReadCount",
+      "Description": "Gets how far the player has read a Nightfarer's Remembrance in the journal. Each Nightfarer's record keeps the furthest entry looked at; viewing an entry in the journal's personal scenario pages raises it, and it never goes down.\n\nVanilla only calls it with 7 (Recluse) and compares the result with 5, 6 and 7.",
       "Params": [
         {
           "Name": "key",
-          "Format": "7",
-          "Description": "7 in vanilla scripts."
+          "Format": "0-255",
+          "Description": "The Nightfarer, as in PersonalScenarioParam heroId (1 to 8 are the Hero values). 7 in vanilla scripts."
         }
       ],
-      "Returns": "A number. Vanilla compares it with 5, 6 and 7.",
+      "Returns": "The number of the furthest entry read. 0 when none has been read or there is no record for that Nightfarer.",
       "Verified": false
     },
     {
@@ -2186,9 +2186,9 @@
       "Kind": "Talk",
       "Id": 317,
       "Name": "GetCurrentScenarioSection",
-      "Description": "Gets the current section of the story. Vanilla compares it with values such as 0, 2, 4, 7 and 51 to pick lines.",
+      "Description": "Gets the current scenario: 0 for the main story, else the key of the Nightfarer whose personal story is running (1 to 8, 51 or 52). SetCurrentScenarioSection sets it, and it is saved with the game.\n\nVanilla compares it with values such as 0, 2, 4, 7 and 51 to pick lines.",
       "Params": [],
-      "Returns": "The section number. It is not a Hero value despite the catalogue type.",
+      "Returns": "0, or a Nightfarer key. The Scholar and Undertaker use 51 and 52 here (ScholarScenario, UndertakerScenario), not their Nightfarer numbers 9 and 10.",
       "Verified": false
     },
     {

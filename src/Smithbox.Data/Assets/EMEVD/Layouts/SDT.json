@@ -13324,6 +13324,21 @@
           ]
         },
         {
+          "ID": 84,
+          "Key": "2003[84]",
+          "Name": "Reset Protect Life Counter",
+          "JapaneseName": null,
+          "Confidence": "Exe",
+          "Source": null,
+          "Uses": 0,
+          "Lengths": [
+            0
+          ],
+          "Exe": "Built",
+          "Warnings": "Not used by vanilla events. Sets the player's Protect Life Counter to 0. The Sculptor's Idol price to suppress stagnation is based on this counter.",
+          "Args": []
+        },
+        {
           "ID": 85,
           "Key": "2003[85]",
           "Name": "Add Resurrection Nodes",

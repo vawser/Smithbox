@@ -763,12 +763,12 @@
       "Bank": 1,
       "Id": 73,
       "Name": null,
-      "Description": "Its effect is not known. Vanilla lamp and Chalice altar scripts run it with 1, for example right after a lamp's lit flag is set and every frame while the altar menu is in use.",
+      "Description": "Its effect is not known. Only lamp and Chalice altar scripts use it, always with 1.\n\nVanilla runs it 103 times in 65 scripts. In lamp scripts it runs right after the lamp's lit flag is set, and every frame while the lamp-lighting routine runs. In Chalice altar scripts it runs at several steps around the dungeon menu: before and after SetDungeonIndexNumber, and every frame while the menu routine runs.",
       "Params": [
         {
           "Name": "unknown",
           "Format": "1",
-          "Description": "1 in vanilla scripts.",
+          "Description": "Always 1 in vanilla scripts. What it controls is not known.",
           "Optional": false
         }
       ],

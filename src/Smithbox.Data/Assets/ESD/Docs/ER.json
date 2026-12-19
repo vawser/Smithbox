@@ -2767,10 +2767,10 @@
       "Type": "Function",
       "Kind": "Talk",
       "Id": 239,
-      "Name": null,
-      "Description": "An unnamed function. It reads a number from the result of the last menu, next to the values DidYouDoSomethingInTheMenu reads. Its exact meaning is not known.\n\nUsed once in vanilla, right after a shop closes where the player bought something: the script adds it to a work value and sets event flags for totals of 1, 2 and 3.",
-      "Returns": "A number. Its meaning is not known.",
-      "Verified": false
+      "Name": "GetItemsBoughtInShop",
+      "Description": "Gets how many items the player bought in the last shop. It counts units, not purchases: each purchase adds the quantity chosen times the lineup entry's set size (ShopLineupParam setNum, at least 1).\n\nThe count goes back to 0 when a shop or exchange shop menu opens (and when one other trade menu opens), and is not cleared when the talk ends. Other trade menus may also add to it; those paths were not traced.\n\nUsed once in vanilla, by a shopkeeper after OpenRegularShop: the script adds it to a work value and sets event flags for totals of 1, 2 and 3.",
+      "Returns": "The number of items bought (0-65535).",
+      "Verified": true
     }
   ]
 }
