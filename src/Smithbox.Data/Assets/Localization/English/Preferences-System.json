@@ -234,11 +234,39 @@
     },
     {
       "Key": "PREF_Mcp_Group_Models",
-      "Text": "Model Thumbnails"
+      "Text": "Models"
     },
     {
       "Key": "PREF_Mcp_Group_Views",
       "Text": "Editor Views (FX, Cutscene, Animation, FaceGen, Projectile)"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Cutscenes",
+      "Text": "Cutscenes"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Fx",
+      "Text": "Effects"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Projectiles",
+      "Text": "Projectiles"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Havok",
+      "Text": "Havok Files"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Sounds",
+      "Text": "Sounds"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Animations",
+      "Text": "Animations"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Faces",
+      "Text": "Faces"
     },
     {
       "Key": "PREF_Mcp_Status",

@@ -406,11 +406,13 @@ public static class McpBehaviorTools
     /// Every object with a reference that stays the same between calls (as long as objects aren't added or removed):
     /// its name, Class:Name when the name is shared by several classes, #n for repeats, Class#n for unnamed objects.
     /// </summary>
-    internal static List<NodeRef> References(HavokBehaviorSymbols symbols)
+    internal static List<NodeRef> References(HavokBehaviorSymbols symbols) =>
+        References(symbols.Objects.Select(o => (o, NullIfEmpty(HavokBehaviorSymbols.GetValue(o, "m_name") as string))));
+
+    /// <summary>The same references for any objects, with the names given (null for an unnamed object)</summary>
+    internal static List<NodeRef> References(IEnumerable<(object Object, string Name)> named)
     {
-        var objects = symbols.Objects
-            .Select(o => (Object: o, Name: NullIfEmpty(HavokBehaviorSymbols.GetValue(o, "m_name") as string)))
-            .ToList();
+        var objects = named.ToList();
 
         var nameClasses = objects.Where(o => o.Name != null)
             .GroupBy(o => o.Name, StringComparer.Ordinal)
@@ -435,10 +437,10 @@ public static class McpBehaviorTools
         return result;
     }
 
-    internal static NodeRef RequireNode(List<NodeRef> refs, string node)
+    internal static NodeRef RequireNode(List<NodeRef> refs, string node, string listTool = "list_behavior_nodes", string where = "graph")
     {
         if (string.IsNullOrWhiteSpace(node))
-            throw Error("A node reference is required. Use list_behavior_nodes to see them.");
+            throw Error($"A node reference is required. Use {listTool} to see them.");
 
         var wanted = node.Trim();
 
@@ -455,7 +457,7 @@ public static class McpBehaviorTools
 
         throw Error(candidates.Count > 0
             ? $"'{wanted}' is ambiguous or not found. Did you mean: {string.Join(", ", candidates.Select(c => c.Reference))}?"
-            : $"No object '{wanted}' in this graph. Use list_behavior_nodes to see them.");
+            : $"No object '{wanted}' in this {where}. Use {listTool} to see them.");
     }
 
     internal static (FieldInfo Field, int Index) ResolveField(HavokPropertyCache cache, object obj, string path)
@@ -471,7 +473,7 @@ public static class McpBehaviorTools
         var name = match.Groups["name"].Value;
         var field = fields.FirstOrDefault(f => f.Name == name)
             ?? fields.FirstOrDefault(f => string.Equals(f.Name, name, StringComparison.OrdinalIgnoreCase))
-            ?? throw Error($"{obj.GetType().Name} has no field '{name}'. Use get_behavior_node to see its fields.");
+            ?? throw Error($"{obj.GetType().Name} has no field '{name}'. Read the object to see its fields (a nested object's fields are set through that object).");
 
         var index = -1;
 
@@ -486,7 +488,7 @@ public static class McpBehaviorTools
         return (field, index);
     }
 
-    private static Type ElementType(Type collectionType)
+    internal static Type ElementType(Type collectionType)
     {
         if (collectionType.IsArray)
             return collectionType.GetElementType();
@@ -501,10 +503,10 @@ public static class McpBehaviorTools
         type.IsPrimitive || type.IsEnum || type == typeof(string) || type == typeof(decimal)
         || type == typeof(Vector2) || type == typeof(Vector3) || type == typeof(Vector4) || type == typeof(Quaternion);
 
-    private static bool IsSettable(Type type) =>
+    internal static bool IsSettable(Type type) =>
         type != typeof(Quaternion) && type != typeof(decimal) && IsSimple(type);
 
-    private static object Describe(object value, Dictionary<object, string> byObject, HavokPropertyCache cache, int depth)
+    internal static object Describe(object value, Dictionary<object, string> byObject, HavokPropertyCache cache, int depth)
     {
         if (value == null)
             return null;

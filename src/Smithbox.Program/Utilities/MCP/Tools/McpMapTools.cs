@@ -104,7 +104,8 @@ public static class McpMapTools
             {
                 var (_, current) = RequireMapEditor(RequireProject());
 
-                if (IsLoaded(current, id))
+                // Loaded, and built: edits are paused until every map load ends
+                if (IsLoaded(current, id) && !current.IsAnyMapLoading())
                     return McpPoll<string>.Done(ToJson(new { map = id, loaded = true, seconds = (int)(DateTime.UtcNow - start).TotalSeconds }));
 
                 return McpPoll<string>.Wait(current.Universe.IsMapQueued(id) ? $"{id} is queued" : $"Loading {id}");
@@ -199,6 +200,7 @@ public static class McpMapTools
             var project = RequireProject();
             var (_, view) = RequireMapEditor(project);
             var container = RequireLoadedMap(project, view, map);
+            RequireNotLoading(view);
             var (entity, _) = RequireEntity(container, name, kind);
 
             if (values == null || values.Count == 0)
@@ -256,6 +258,7 @@ public static class McpMapTools
             var project = RequireProject();
             var (_, view) = RequireMapEditor(project);
             var container = RequireLoadedMap(project, view, map);
+            RequireNotLoading(view);
             var (entity, entityKind) = RequireEntity(container, name, kind);
 
             if (entity is not MsbEntity msbEntity)
@@ -367,7 +370,7 @@ public static class McpMapTools
         return result;
     }
 
-    private static (Entity Entity, string Kind) RequireEntity(MapContainer container, string name, string kind)
+    internal static (Entity Entity, string Kind) RequireEntity(MapContainer container, string name, string kind)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw Error("An object name is required. Use list_map_entities to see them.");
@@ -381,6 +384,16 @@ public static class McpMapTools
             throw Error($"'{name}' is used by more than one kind ({string.Join(", ", matches.Select(m => m.Kind).Distinct())}). Pass kind.");
 
         return matches[0];
+    }
+
+    /// <summary>
+    /// The Map Editor pauses edits, undo and redo while any map is loading (its build runs after it is listed as
+    /// loaded), and would drop the edit with only a log line, so map edits are refused with the reason instead
+    /// </summary>
+    internal static void RequireNotLoading(MapEditorView view)
+    {
+        if (view.IsAnyMapLoading())
+            throw Error("A map is still loading, and the Map Editor makes no edits until it finishes. Try again in a moment.");
     }
 
     internal static string TypeName(Entity entity) => entity.WrappedObject?.GetType().Name;

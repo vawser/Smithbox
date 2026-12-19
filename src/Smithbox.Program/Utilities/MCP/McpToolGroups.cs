@@ -29,25 +29,32 @@ public static class McpToolGroups
     /// </summary>
     public static readonly Group[] Groups =
     {
-        new("params", "PREF_Mcp_Group_Params", new[] { typeof(McpParamTools), typeof(McpParamReferenceTools), typeof(McpIconTools) }),
-        new("text", "PREF_Mcp_Group_Text", new[] { typeof(McpTextTools) }),
-        new("maps", "PREF_Mcp_Group_Maps", new[] { typeof(McpMapTools), typeof(McpMapQueryTools), typeof(McpMapRenderTools) }),
-        new("gparams", "PREF_Mcp_Group_Gparams", new[] { typeof(McpGparamTools), typeof(McpGparamRenderTools) }),
-        new("timeacts", "PREF_Mcp_Group_TimeActs", new[] { typeof(McpTimeActTools), typeof(McpTimeActRenderTools) }),
+        new("params", "PREF_Mcp_Group_Params", new[] { typeof(McpParamTools), typeof(McpParamStructureTools), typeof(McpParamReferenceTools), typeof(McpIconTools) }),
+        new("text", "PREF_Mcp_Group_Text", new[] { typeof(McpTextTools), typeof(McpTextStructureTools) }),
+        new("maps", "PREF_Mcp_Group_Maps", new[] { typeof(McpMapTools), typeof(McpMapStructureTools), typeof(McpMapQueryTools), typeof(McpMapRenderTools) }),
+        new("gparams", "PREF_Mcp_Group_Gparams", new[] { typeof(McpGparamTools), typeof(McpGparamStructureTools), typeof(McpGparamRenderTools) }),
+        new("timeacts", "PREF_Mcp_Group_TimeActs", new[] { typeof(McpTimeActTools), typeof(McpTimeActStructureTools), typeof(McpTimeActRenderTools) }),
         new("emevd", "PREF_Mcp_Group_Emevd", new[] { typeof(McpEmevdTools) }),
-        new("esd", "PREF_Mcp_Group_Esd", new[] { typeof(McpEsdTools) }),
+        new("esd", "PREF_Mcp_Group_Esd", new[] { typeof(McpEsdTools), typeof(McpEsdStructureTools) }),
         new("lua", "PREF_Mcp_Group_Lua", new[] { typeof(McpLuaTools), typeof(McpLuaRenderTools) }),
-        new("materials", "PREF_Mcp_Group_Materials", new[] { typeof(McpMaterialTools) }),
+        new("materials", "PREF_Mcp_Group_Materials", new[] { typeof(McpMaterialTools), typeof(McpMaterialStructureTools) }),
         new("behaviors", "PREF_Mcp_Group_Behaviors", new[] { typeof(McpBehaviorTools), typeof(McpBehaviorEditTools), typeof(McpBehaviorRenderTools) }),
-        new("textures", "PREF_Mcp_Group_Textures", new[] { typeof(McpTextureTools) }),
-        new("models", "PREF_Mcp_Group_Models", new[] { typeof(McpModelRenderTools), typeof(McpModelViewportTools) }),
-        new("views", "PREF_Mcp_Group_Views", new[] { typeof(McpEditorViewTools) })
+        new("textures", "PREF_Mcp_Group_Textures", new[] { typeof(McpTextureTools), typeof(McpTextureAssetTools) }),
+        new("models", "PREF_Mcp_Group_Models", new[] { typeof(McpModelRenderTools), typeof(McpModelViewportTools), typeof(McpModelTools) }),
+        new("views", "PREF_Mcp_Group_Views", new[] { typeof(McpEditorViewTools) }),
+        new("cutscenes", "PREF_Mcp_Group_Cutscenes", new[] { typeof(McpCutsceneTools) }),
+        new("fx", "PREF_Mcp_Group_Fx", new[] { typeof(McpFxTools) }),
+        new("projectiles", "PREF_Mcp_Group_Projectiles", new[] { typeof(McpProjectileTools) }),
+        new("havok", "PREF_Mcp_Group_Havok", new[] { typeof(McpHavokTools) }),
+        new("sounds", "PREF_Mcp_Group_Sounds", new[] { typeof(McpSoundTools) }),
+        new("animations", "PREF_Mcp_Group_Animations", new[] { typeof(McpAnimationTools) }),
+        new("faces", "PREF_Mcp_Group_Faces", new[] { typeof(McpFaceGenTools) })
     };
 
     /// <summary>
     /// Tool types that are always offered
     /// </summary>
-    private static readonly Type[] CoreTypes = { typeof(McpProjectTools), typeof(McpLogTools), typeof(McpCheckTools), typeof(McpVanillaTools), typeof(McpCompareTools) };
+    private static readonly Type[] CoreTypes = { typeof(McpProjectTools), typeof(McpLogTools), typeof(McpCheckTools), typeof(McpVanillaTools), typeof(McpCompareTools), typeof(McpFileTools) };
 
     /// <summary>
     /// The tools the server offers now. Shared by every session (the server options point at it).
@@ -71,6 +78,34 @@ public static class McpToolGroups
     /// Every tool type, core first, for checks that list them all
     /// </summary>
     public static IEnumerable<Type> AllTypes => CoreTypes.Concat(Groups.SelectMany(g => g.Types));
+
+    /// <summary>The reference resources (F5, P8 of MCP Analysis.md §11): always offered, as the core tools are</summary>
+    public static McpServerResourceCollection Resources()
+    {
+        var collection = new McpServerResourceCollection();
+
+        foreach (var method in typeof(McpReferenceResources).GetMethods(BindingFlags.Public | BindingFlags.Static))
+        {
+            if (method.GetCustomAttribute<McpServerResourceAttribute>() != null)
+                collection.Add(McpServerResource.Create(method, (object)null, new McpServerResourceCreateOptions()));
+        }
+
+        return collection;
+    }
+
+    /// <summary>The task prompts (P8): always offered</summary>
+    public static McpServerPrimitiveCollection<McpServerPrompt> Prompts()
+    {
+        var collection = new McpServerPrimitiveCollection<McpServerPrompt>();
+
+        foreach (var method in typeof(McpPrompts).GetMethods(BindingFlags.Public | BindingFlags.Static))
+        {
+            if (method.GetCustomAttribute<McpServerPromptAttribute>() != null)
+                collection.Add(McpServerPrompt.Create(method, (object)null, new McpServerPromptCreateOptions()));
+        }
+
+        return collection;
+    }
 
     public static Mode GetMode(string key)
     {

@@ -21,7 +21,7 @@ public static class McpProjectTools
     /// The editors the undo and save tools take, in the order 'all' saves them
     /// </summary>
     private static readonly string[] EditorNames =
-        { "params", "text", "maps", "gparams", "timeacts", "emevd", "esd", "lua", "materials", "behaviors" };
+        { "params", "text", "maps", "gparams", "timeacts", "emevd", "esd", "lua", "materials", "behaviors", "cutscenes", "fx", "havok", "models", "textures" };
 
     [McpServerTool(Name = "get_status", Title = "Get Smithbox status", ReadOnly = true, Idempotent = true, OpenWorld = false)]
     [Description("Smithbox version, the open project and game, which editors are available, the files with unsaved " +
@@ -85,7 +85,7 @@ public static class McpProjectTools
                  "the action that was undone. The Lua Editor keeps an undo history per script: pass script, else the " +
                  "script selected in the Lua Editor is used.")]
     public static Task<string> Undo(
-        [Description("Which editor: 'params', 'text', 'map', 'gparams', 'timeacts', 'emevd', 'esd', 'lua', 'materials' or 'behaviors'.")] string editor,
+        [Description("Which editor: 'params', 'text', 'map', 'gparams', 'timeacts', 'emevd', 'esd', 'lua', 'materials', 'behaviors', 'cutscenes', 'fx', 'havok', 'models' or 'textures'. Faces are params rows (FaceParam): undo them as 'params'.")] string editor,
         [Description("Lua only: the script as 'binder/entry', e.g. 430000_battle/430000_battle.lua.")] string script = null,
         CancellationToken cancellationToken = default)
     {
@@ -100,6 +100,7 @@ public static class McpProjectTools
                 // The Map and Time Act Editors keep viewport action histories
                 case "maps":
                 {
+                    McpMapTools.RequireNotLoading(McpMapTools.RequireMapEditor(project).View);
                     var mapActions = McpMapTools.RequireMapEditor(project).View.ViewportActionManager;
                     if (!mapActions.CanUndo())
                         throw Error("There is nothing to undo in the Map Editor.");
@@ -124,6 +125,43 @@ public static class McpProjectTools
                 case "lua":
                     return McpLuaTools.Undo(project, script);
 
+                // As Ctrl+Z in the FX Editor: a value being edited is committed first
+                case "fx":
+                {
+                    var fxView = McpFxTools.RequireFxEditor(project).View;
+                    if (!fxView.ActionManager.CanUndo())
+                        throw Error("There is nothing to undo in the FX Editor.");
+
+                    fxView.FlushEdits();
+                    var fxName = fxView.ActionManager.PeekUndoAction()?.DisplayName;
+                    fxView.ActionManager.UndoAction();
+                    return ToJson(new { undone = fxName ?? "(unnamed action)" });
+                }
+
+                // The Model Editor keeps a viewport action history
+                case "models":
+                {
+                    var modelActions = McpModelTools.RequireModelEditor(project).View.ViewportActionManager;
+                    if (!modelActions.CanUndo())
+                        throw Error("There is nothing to undo in the Model Editor.");
+
+                    var modelName = Editors.ModelEditor.ModelHistory.Describe(modelActions.PeekUndoAction());
+                    modelActions.UndoAction();
+                    return ToJson(new { undone = modelName ?? "(unnamed action)" });
+                }
+
+                // As Ctrl+Z in the Havok Editor: the view shows the file the action changes, then undoes it
+                case "havok":
+                {
+                    var havokView = McpHavokTools.RequireHavokEditor(project).View;
+                    if (!havokView.ActionManager.CanUndo())
+                        throw Error("There is nothing to undo in the Havok Editor.");
+
+                    var havokName = havokView.ActionManager.PeekUndoAction()?.DisplayName;
+                    havokView.Undo();
+                    return ToJson(new { undone = havokName ?? "(unnamed action)" });
+                }
+
                 // As Ctrl+Z in the Behavior Editor: the view shows the file the action changes, then undoes it
                 case "behaviors":
                 {
@@ -146,6 +184,8 @@ public static class McpProjectTools
                 "esd" => McpEsdTools.RequireEsdEditor(project).View.ActionManager,
                 "materials" => McpMaterialTools.RequireMaterialEditor(project).View.ActionManager,
                 "behaviors" => McpBehaviorTools.RequireBehaviorEditor(project).View.ActionManager,
+                "cutscenes" => McpCutsceneTools.RequireCutsceneEditor(project).View.ActionManager,
+                "textures" => (project.Handler?.TextureViewer?.ViewHandler?.ActiveView ?? throw Error("The Texture Viewer is not enabled for this project.")).ActionManager,
                 _ => throw Error("Unknown editor.")
             };
 
@@ -166,7 +206,7 @@ public static class McpProjectTools
                  "wants the changes saved.")]
     public static async Task<string> Save(
         [Description("What to save: 'params', 'text', 'maps', 'gparams', 'timeacts', 'emevd', 'esd', 'lua', 'materials', " +
-                     "'behaviors' or 'all' (every editor the project uses).")] string target,
+                     "'behaviors', 'cutscenes', 'fx', 'havok', 'models', 'textures' or 'all' (every editor the project uses).")] string target,
         CancellationToken cancellationToken)
     {
         var which = Normalise(target, allowAll: true);
@@ -189,6 +229,7 @@ public static class McpProjectTools
                 "params" => await SaveParams(cancellationToken),
                 "gparams" => await SaveGparams(cancellationToken),
                 "timeacts" => await SaveTimeActs(cancellationToken),
+                "fx" => await SaveFx(cancellationToken),
                 _ => await SaveSync(name, cancellationToken)
             };
         }
@@ -271,6 +312,49 @@ public static class McpProjectTools
         }
 
         return "The time act save is still running after 5 minutes. Check get_status later.";
+    }
+
+    /// <summary>The FX Editor writes its binders on a worker thread: started on the UI thread, then waited for</summary>
+    private static async Task<string> SaveFx(CancellationToken cancellationToken)
+    {
+        var unsaved = await McpMainThread.Run(() =>
+        {
+            RequireSavingAllowed();
+            var (editor, _, view) = McpFxTools.RequireFxEditor(RequireProject());
+
+            if (editor.IsSavingUnsaved)
+                throw Error("An effect save is already running. Try again when it has finished.");
+
+            var files = editor.GetUnsavedFiles();
+            if (files.Count > 0)
+            {
+                view.FlushEdits();
+                editor.SaveUnsaved();
+            }
+
+            return files;
+        }, cancellationToken);
+
+        if (unsaved.Count == 0)
+            return "No unsaved effect changes.";
+
+        var start = DateTime.UtcNow;
+
+        while (DateTime.UtcNow - start < TimeSpan.FromMinutes(5))
+        {
+            var left = await McpMainThread.Run(() =>
+            {
+                var (editor, _, _) = McpFxTools.RequireFxEditor(RequireProject());
+                return editor.IsSavingUnsaved ? null : editor.GetUnsavedFiles();
+            }, cancellationToken);
+
+            if (left != null)
+                return Report(unsaved, left, "effect binder(s)");
+
+            await Task.Delay(250, cancellationToken);
+        }
+
+        return "The effect save is still running after 5 minutes. Check get_status later.";
     }
 
     private static Task<string> SaveSync(string name, CancellationToken cancellationToken)
@@ -360,6 +444,46 @@ public static class McpProjectTools
                     editor.Save();
                     return Report(unsaved, editor.GetUnsavedFiles(), "behavior file(s)");
                 }
+                case "cutscenes":
+                {
+                    var (editor, _, _) = McpCutsceneTools.RequireCutsceneEditor(project);
+                    var unsaved = editor.GetUnsavedFiles();
+                    if (unsaved.Count == 0)
+                        return "No unsaved cutscene changes.";
+                    editor.SaveUnsaved();
+                    return Report(unsaved, editor.GetUnsavedFiles(), "cutscene file(s)");
+                }
+                case "havok":
+                {
+                    var editor = McpHavokTools.RequireHavokEditor(project).Editor;
+                    var unsaved = editor.GetUnsavedFiles();
+                    if (unsaved.Count == 0)
+                        return "No unsaved Havok file changes.";
+                    editor.SaveUnsaved();
+                    return Report(unsaved, editor.GetUnsavedFiles(), "Havok file(s)");
+                }
+                case "models":
+                {
+                    var editor = McpModelTools.RequireModelEditor(project).Editor;
+                    var unsaved = editor.GetUnsavedFiles();
+                    if (unsaved.Count == 0)
+                        return "No unsaved model changes.";
+                    // With the Save Check on, a model with a check error (or warning, as set) stops the save
+                    editor.SaveAll();
+                    var left = editor.GetUnsavedFiles();
+                    return left.Count == 0
+                        ? $"Saved {unsaved.Count} model(s)."
+                        : $"Not saved: {string.Join(", ", left.Take(10))}. The Save Check may have stopped it: check_model shows the problems.";
+                }
+                case "textures":
+                {
+                    var editor = handler?.TextureViewer ?? throw Error("The Texture Viewer is not enabled for this project.");
+                    var unsaved = editor.GetUnsavedFiles();
+                    if (unsaved.Count == 0)
+                        return "No unsaved texture changes.";
+                    editor.SaveUnsaved();
+                    return Report(unsaved, editor.GetUnsavedFiles(), "texture file(s)");
+                }
                 default:
                     throw Error("Unknown editor.");
             }
@@ -391,6 +515,11 @@ public static class McpProjectTools
             "lua" => "lua",
             "material" or "materials" => "materials",
             "behavior" or "behaviors" or "behaviour" or "behaviours" => "behaviors",
+            "cutscene" or "cutscenes" => "cutscenes",
+            "fx" or "effect" or "effects" or "sfx" => "fx",
+            "havok" => "havok",
+            "model" or "models" => "models",
+            "texture" or "textures" => "textures",
             "all" when allowAll => "all",
             _ => throw Error($"Unknown editor '{editor}'. Use one of: {string.Join(", ", EditorNames)}{(allowAll ? ", all" : "")}.")
         };
@@ -422,9 +551,16 @@ public static class McpProjectTools
                 "materials" => h.MaterialEditor != null && h.MaterialData?.PrimaryBank != null,
                 // The tools cover the Havok behaviors only, not AC6's .bhv
                 "behaviors" => h.BehaviorEditor?.HavokBehaviors != null,
+                "cutscenes" => h.CutsceneEditor != null && h.CutsceneData != null,
+                "fx" => h.FxEditor != null && h.FxData?.Bank != null,
+                "projectiles" => h.ProjectileEditor != null && h.ParamEditor != null,
+                "havok" => h.HavokEditor != null,
+                "sounds" => h.SoundEditor != null && h.SoundData != null,
+                "animations" => h.AnimationEditor?.View?.Bank != null,
+                "faces" => h.FaceGenEditor != null && h.ParamEditor != null,
                 "textures" => h.TextureViewer != null && h.TextureData?.PrimaryBank != null,
                 // Thumbnails need no editor, only the Vulkan renderer
-                "models" => StudioCore.Renderer.ModelPreviewCache.IsSupported,
+                "models" => StudioCore.Renderer.ModelPreviewCache.IsSupported || h.ModelEditor != null && h.ModelData?.PrimaryBank != null,
                 // Captures of the FX, Cutscene, Animation, FaceGen and Projectile Editors' viewports
                 "views" => StudioCore.Renderer.ModelPreviewCache.IsSupported
                            && (h.FxEditor != null || h.CutsceneEditor != null || h.AnimationEditor != null
@@ -462,6 +598,11 @@ public static class McpProjectTools
                 "materials" => h.MaterialEditor != null && h.MaterialData?.PrimaryBank != null ? h.MaterialEditor.GetUnsavedFiles() : null,
                 // Only the Havok behaviors have tools; AC6's .bhv files are saved by 'all' through the editor all the same
                 "behaviors" => h.BehaviorEditor?.GetUnsavedFiles(),
+                "cutscenes" => h.CutsceneEditor != null && h.CutsceneData != null ? h.CutsceneEditor.GetUnsavedFiles() : null,
+                "fx" => h.FxEditor != null && h.FxData?.Bank?.IsIndexed == true ? h.FxEditor.GetUnsavedFiles() : null,
+                "havok" => h.HavokEditor?.GetUnsavedFiles(),
+                "models" => h.ModelEditor != null && h.ModelData?.PrimaryBank != null ? h.ModelEditor.GetUnsavedFiles() : null,
+                "textures" => h.TextureViewer != null && h.TextureData?.PrimaryBank != null ? h.TextureViewer.GetUnsavedFiles() : null,
                 _ => null
             };
         }

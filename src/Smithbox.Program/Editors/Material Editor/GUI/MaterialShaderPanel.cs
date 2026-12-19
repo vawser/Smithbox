@@ -212,7 +212,18 @@ public class MaterialShaderPanel
     /// </summary>
     private void AddMissing(object material, List<TemplateParam> parms, List<TemplateSampler> samplers)
     {
-        var file = View.Selection.SelectedFileWrapper;
+        var actions = AddEntryActions(View.Selection.SelectedFileWrapper, material, parms, samplers);
+
+        if (actions.Count > 0)
+            View.ActionManager.ExecuteAction(new CompoundAction(actions));
+    }
+
+    /// <summary>
+    /// The actions that add the template entries to the end of the material's lists, with the commonest type and value
+    /// among the shader's materials (also used by the MCP tools)
+    /// </summary>
+    public static List<EditorAction> AddEntryActions(MaterialFileWrapper file, object material, List<TemplateParam> parms, List<TemplateSampler> samplers)
+    {
         var actions = new List<EditorAction>();
 
         switch (material)
@@ -265,8 +276,7 @@ public class MaterialShaderPanel
             }
         }
 
-        if (actions.Count > 0)
-            View.ActionManager.ExecuteAction(new CompoundAction(actions));
+        return actions;
     }
     #endregion
 

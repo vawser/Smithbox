@@ -42,7 +42,7 @@ internal static class McpRenderCommon
 [McpServerToolType]
 public static class McpTextureTools
 {
-    private static readonly TimeSpan LoadTimeout = TimeSpan.FromMinutes(1);
+    internal static readonly TimeSpan LoadTimeout = TimeSpan.FromMinutes(1);
 
     [McpServerTool(Name = "render_texture", Title = "Show a texture", ReadOnly = true, Idempotent = true, OpenWorld = false)]
     [Description("Returns a texture from one of the project's texture files (as the Texture Viewer lists them) as an " +
@@ -116,7 +116,7 @@ public static class McpTextureTools
         }, LoadTimeout, "The texture file is still being read. Try again in a moment.", progress, cancellationToken);
     }
 
-    private static (FileDictionaryEntry Key, bool Packed) FindFile(TextureBank bank, string file)
+    internal static (FileDictionaryEntry Key, bool Packed) FindFile(TextureBank bank, string file)
     {
         if (string.IsNullOrWhiteSpace(file))
             throw Error("A texture file is required (e.g. c1000).");
@@ -142,7 +142,13 @@ public static class McpTextureTools
             throw Error($"'{file}' matches {byName.Count} files; give the path: " +
                         string.Join(", ", byName.Select(e => e.Key.Path).Take(12)));
 
-        throw Error($"Texture file '{file}' not found.");
+        // Elden Ring and later keep a character's textures in c1234_h / c1234_l texbnds: suggest names that start with it
+        var like = all.Where(e => e.Key.Filename?.StartsWith(wanted, StringComparison.OrdinalIgnoreCase) == true)
+            .Select(e => e.Key.Filename).Distinct(StringComparer.OrdinalIgnoreCase).Take(12).ToList();
+
+        throw Error(like.Count > 0
+            ? $"Texture file '{file}' not found. Did you mean: {string.Join(", ", like)}?"
+            : $"Texture file '{file}' not found.");
     }
 }
 

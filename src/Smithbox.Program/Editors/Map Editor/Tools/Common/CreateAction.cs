@@ -417,7 +417,13 @@ public partial class CreateAction
     /// Creates an object of the type in the map, at the placement orb, selected, as the Create tool does.
     /// Used by the Map Data window's New button. Returns null if the type can't be created there.
     /// </summary>
-    public MsbEntity CreateInMap(Type type, MapContainer map)
+    public MsbEntity CreateInMap(Type type, MapContainer map) => CreateInMap(type, map, null, true, true);
+
+    /// <summary>
+    /// As <see cref="CreateInMap(Type, MapContainer)"/>, with a setup run on the new object before it's named and
+    /// added (a part's model, a position), and placement at the orb and selection as asked. Used by the MCP tools.
+    /// </summary>
+    public MsbEntity CreateInMap(Type type, MapContainer map, Action<object> setup, bool placeAtOrb, bool select)
     {
         if (!CanCreate(type, map))
             return null;
@@ -425,13 +431,13 @@ public partial class CreateAction
         MsbEntity created;
 
         if (type == typeof(BTL.Light))
-            created = AddNewEntity(type, MsbEntityType.Light, map, ResolveTargetBtl(map));
+            created = AddNewEntity(type, MsbEntityType.Light, map, ResolveTargetBtl(map), setup, select, placeAtOrb);
         else if (PartsClasses.Any(e => e.Item2 == type))
-            created = AddNewEntity(type, MsbEntityType.Part, map);
+            created = AddNewEntity(type, MsbEntityType.Part, map, null, setup, select, placeAtOrb);
         else if (RegionClasses.Any(e => e.Item2 == type))
-            created = AddNewEntity(type, MsbEntityType.Region, map);
+            created = AddNewEntity(type, MsbEntityType.Region, map, null, setup, select, placeAtOrb);
         else
-            created = AddNewEntity(type, MsbEntityType.Event, map);
+            created = AddNewEntity(type, MsbEntityType.Event, map, null, setup, select, placeAtOrb);
 
         View.DelayPicking();
 

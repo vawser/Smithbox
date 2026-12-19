@@ -110,6 +110,10 @@ public static class McpServerHost
                     // One shared collection, which McpToolGroups narrows to the groups in use; changes to it are
                     // sent to connected clients as a changed tool list
                     options.ToolCollection = McpToolGroups.Collection;
+
+                    // Reference material and task prompts (F5, P8): fixed lists, not split into tool groups
+                    options.ResourceCollection = McpToolGroups.Resources();
+                    options.PromptCollection = McpToolGroups.Prompts();
                 })
                 // Clients on the older protocol (initialize handshake, most today) get a session, which is what lets
                 // the SDK push a changed tool list to them; clients on 2026-07-28 or later are served per request, which

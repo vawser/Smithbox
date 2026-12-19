@@ -34,14 +34,24 @@ public static class McpTools
         "its text (FMG files: entries with an ID and a string), its maps (MSB files: parts such as enemies and assets, " +
         "regions and events, each with a unique name in its map), graphics params (lighting and fog), time acts (the " +
         "timed events of each animation), event scripts (EMEVD), state machines (ESD: talk, menu and character scripts), " +
-        "Lua AI scripts, materials (MTD/MATBIN), and Havok behavior graphs. " +
+        "Lua AI scripts, materials (MTD/MATBIN), Havok behavior graphs and other Havok files (skeletons, animations, " +
+        "collision, navmeshes), cutscenes (MQB), effects (FXR/FFX), projectiles (bullet and spell params, with " +
+        "simulate_projectile to see them fly), models (FLVER dummies, nodes, materials and meshes) and textures (export, and replace from an image file). " +
+        "Read-only tools cover sounds (banks, search, export), animations (clips, root motion, skeletons), faces (who " +
+        "wears a face, its parts, the face check), the game and project files (list_files, get_file_info, read_file, " +
+        "inside binders too) and the project setup and aliases. " +
         "Start with get_status, which also lists the editors this project has. Each editor's tools follow the same " +
-        "pattern: list_* to find things, get_* to read them, set_* to change them, select_* to show them to the user. " +
+        "pattern: list_* to find things, get_* to read them, set_* to change them, add_* / create_* / duplicate_* and " +
+        "delete_* to add and remove entries (rows, text entries, map objects, events, states, values), select_* to show " +
+        "them to the user. " +
         "Before reading or editing a param, call describe_param to learn its fields, types, enums and references. A map " +
         "must be loaded (load_map) before its objects can be read or edited. Values are passed and returned as strings. " +
         "A new behavior flow is built with new_behavior_action (state + selector + clips + event + wildcard, copied from " +
         "a similar state), then add_behavior_clip, add_behavior_transition, add_behavior_variable / bind_behavior_variable " +
         "as needed, and edit_behavior_script so the action script raises the event. " +
+        "Reference material is also offered as resources, to attach rather than call: smithbox://params/{param} (a " +
+        "param's fields), smithbox://reference/mass-edit, smithbox://emevd/instructions, smithbox://esd/{kind} and " +
+        "smithbox://timeacts/events. " +
         "Edits show in Smithbox as normal unsaved changes and can be undone (the undo tool with the editor's name, or " +
         "Ctrl+Z in Smithbox). " +
         "Nothing reaches the project files until save is called. get_recent_logs shows Smithbox's log, including the " +

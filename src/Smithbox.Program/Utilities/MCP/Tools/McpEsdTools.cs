@@ -343,7 +343,7 @@ public static class McpEsdTools
         return wrapper;
     }
 
-    private static (long Id, Dictionary<long, ESD.State> States) RequireMachine(EsdFileWrapper wrapper, string machine)
+    internal static (long Id, Dictionary<long, ESD.State> States) RequireMachine(EsdFileWrapper wrapper, string machine)
     {
         if (string.IsNullOrWhiteSpace(machine))
             throw Error("A machine ID is required. Use get_esd without machine to see them.");
@@ -360,7 +360,7 @@ public static class McpEsdTools
         return (id, wrapper.Esd.StateGroups[id]);
     }
 
-    private static ESD.State RequireState(Dictionary<long, ESD.State> states, long machineId, long state)
+    internal static ESD.State RequireState(Dictionary<long, ESD.State> states, long machineId, long state)
     {
         return states.TryGetValue(state, out var s) ? s : throw Error($"Machine {EsdLayout.MachineLabel(machineId)} has no state {state}.");
     }
@@ -385,7 +385,7 @@ public static class McpEsdTools
         return current;
     }
 
-    private static void Execute(EsdEditorView view, EsdContainer container, EsdFileWrapper wrapper, List<IEsdOp> ops, string description)
+    internal static void Execute(EsdEditorView view, EsdContainer container, EsdFileWrapper wrapper, List<IEsdOp> ops, string description)
     {
         var op = ops.Count == 1 ? ops[0] : new EsdCompoundOp(ops);
         var action = new EsdEditAction(container, op, description) { File = wrapper };

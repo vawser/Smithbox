@@ -276,7 +276,7 @@ public static class McpGparamTools
             ?? throw Error($"{group.Key} has no field '{f}'. Use get_gparam with the group to see its fields.");
     }
 
-    private static (GPARAM.Param Group, GPARAM.IField Field, List<GPARAM.IFieldValue> Values) ResolveTarget(GPARAM gparam, string target)
+    internal static (GPARAM.Param Group, GPARAM.IField Field, List<GPARAM.IFieldValue> Values) ResolveTarget(GPARAM gparam, string target)
     {
         if (string.IsNullOrWhiteSpace(target))
             throw Error("A target ('Group.Field' or 'Group.Field#ID') is required.");
@@ -312,7 +312,7 @@ public static class McpGparamTools
         return (group, field, values);
     }
 
-    private static Type ValueType(GPARAM.IField field)
+    internal static Type ValueType(GPARAM.IField field)
     {
         for (var t = field.GetType(); t != null; t = t.BaseType)
         {
@@ -323,7 +323,7 @@ public static class McpGparamTools
         return typeof(object);
     }
 
-    private static object ParseGparamValue(Type type, string text, string target)
+    internal static object ParseGparamValue(Type type, string text, string target)
     {
         if (type == typeof(Color))
         {
@@ -338,7 +338,7 @@ public static class McpGparamTools
         return McpMapTools.ParseMapValue(type, text, target);
     }
 
-    private static string FormatGparamValue(object value) => value switch
+    internal static string FormatGparamValue(object value) => value switch
     {
         Color c => $"{c.R}, {c.G}, {c.B}, {c.A}",
         _ => McpMapTools.FormatMapValue(value)
