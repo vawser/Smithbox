@@ -22,7 +22,7 @@ namespace StudioCore.Utilities.MCP.Tools;
 /// MCP tools for the Behavior Editor's Havok behaviors (hkbBehaviorGraph files in *.behbnd: state machines, states,
 /// clip generators, selectors, modifiers). Objects are found with the editor's own walker (HavokBehaviorSymbols) and
 /// read by reflection on the Havok fields the file's profile has. Edits are HavokChangeField actions on the Behavior
-/// Editor's active view, so they show in its History and can be undone. AC6's own .bhv format is not covered.
+/// Editor's active view, so they show in its History and can be undone. AC6's own .bhv format has its own tools (McpBhvTools).
 /// </summary>
 [McpServerToolType]
 public static class McpBehaviorTools
@@ -37,7 +37,7 @@ public static class McpBehaviorTools
     [McpServerTool(Name = "list_behavior_files", Title = "List behavior binders", ReadOnly = true, Idempotent = true, OpenWorld = false)]
     [Description("Lists the project's behavior binders (*.behbnd, e.g. c0000, c2010; in Bloodborne chr/cNNNN.anibnd, " +
                  "which also hold the clips: saving writes the graph files back into the anibnd) and whether they have unsaved " +
-                 "changes. Not for AC6, whose behaviors use FromSoftware's .bhv format.")]
+                 "changes. Not for AC6, whose behaviors use FromSoftware's .bhv format: use list_bhv_files.")]
     public static Task<string> ListBehaviorFiles(
         [Description("Optional: only binders whose name contains this text.")] string filter = null,
         CancellationToken cancellationToken = default)
@@ -325,7 +325,7 @@ public static class McpBehaviorTools
             ?? throw Error("The Behavior Editor is not enabled for this project.");
 
         var havok = editor.HavokBehaviors
-            ?? throw Error("This project's behaviors use FromSoftware's .bhv format (AC6), which these tools don't cover yet.");
+            ?? throw Error("This project's behaviors use FromSoftware's .bhv format (AC6), : use list_bhv_files and the other bhv tools.");
 
         var view = havok.ViewHandler?.ActiveView
             ?? throw Error("The Behavior Editor has no open view.");

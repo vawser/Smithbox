@@ -25,7 +25,7 @@ namespace StudioCore.Utilities.MCP.Tools;
 /// have, and each edit is one undo step on the Behavior Editor's active view.
 /// </summary>
 [McpServerToolType]
-public static class McpBehaviorEditTools
+public static partial class McpBehaviorEditTools
 {
     private const int MaxScriptLines = 2000;
     private static readonly TimeSpan ScriptLoadTimeout = TimeSpan.FromSeconds(60);

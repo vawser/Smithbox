@@ -48,7 +48,8 @@ public static class McpToolGroups
         new("havok", "PREF_Mcp_Group_Havok", new[] { typeof(McpHavokTools) }),
         new("sounds", "PREF_Mcp_Group_Sounds", new[] { typeof(McpSoundTools) }),
         new("animations", "PREF_Mcp_Group_Animations", new[] { typeof(McpAnimationTools) }),
-        new("faces", "PREF_Mcp_Group_Faces", new[] { typeof(McpFaceGenTools) })
+        new("faces", "PREF_Mcp_Group_Faces", new[] { typeof(McpFaceGenTools) }),
+        new("bhv", "PREF_Mcp_Group_Bhv", new[] { typeof(McpBhvTools) })
     };
 
     /// <summary>

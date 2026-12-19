@@ -165,6 +165,17 @@ public static class McpProjectTools
                 // As Ctrl+Z in the Behavior Editor: the view shows the file the action changes, then undoes it
                 case "behaviors":
                 {
+                    // AC6: the .bhv view keeps one undo stack for every file
+                    if (project.Handler?.BehaviorEditor?.View is { } bhvView)
+                    {
+                        if (!bhvView.ActionManager.CanUndo())
+                            throw Error("There is nothing to undo in the Behavior Editor.");
+
+                        var bhvName = bhvView.ActionManager.PeekUndoAction()?.DisplayName;
+                        bhvView.ActionManager.UndoAction();
+                        return ToJson(new { undone = bhvName ?? "(unnamed action)" });
+                    }
+
                     var behaviorView = McpBehaviorTools.RequireBehaviorEditor(project).View;
                     if (!behaviorView.ActionManager.CanUndo())
                         throw Error("There is nothing to undo in the Behavior Editor.");
@@ -555,6 +566,7 @@ public static class McpProjectTools
                 "fx" => h.FxEditor != null && h.FxData?.Bank != null,
                 "projectiles" => h.ProjectileEditor != null && h.ParamEditor != null,
                 "havok" => h.HavokEditor != null,
+                "bhv" => h.BehaviorEditor?.View != null && h.BehaviorData?.PrimaryBank != null,
                 "sounds" => h.SoundEditor != null && h.SoundData != null,
                 "animations" => h.AnimationEditor?.View?.Bank != null,
                 "faces" => h.FaceGenEditor != null && h.ParamEditor != null,

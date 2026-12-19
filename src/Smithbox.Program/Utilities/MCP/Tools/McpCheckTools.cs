@@ -57,7 +57,7 @@ public static class McpCheckTools
                 "esd" => Esd(project, file),
                 "materials" or "material" => Materials(project, file),
                 "lua" => Lua(project, file),
-                "behaviors" or "behavior" => Behaviors(project, file, graph),
+                "behaviors" or "behavior" => project.Handler?.BehaviorEditor?.View != null ? Bhv(project, file) : Behaviors(project, file, graph),
                 "params" or "text" or "gparams" =>
                     throw Error($"Smithbox has no problem checks for {name}. Use compare_vanilla to see what changed."),
                 _ => throw Error($"Unknown editor '{editor}'. Use maps, timeacts, emevd, esd, materials, lua or behaviors.")
@@ -309,6 +309,24 @@ public static class McpCheckTools
         }
 
         return (issues, containers.Select(c => c.Name).ToList());
+    }
+
+    // AC6 .bhv files: the Behavior Editor's Problems checks, over every file or one binder's
+    private static (List<Issue>, List<string>) Bhv(ProjectEntry project, string binder)
+    {
+        var findings = McpBhvTools.RunChecks(project, binder, out var skipped);
+        var issues = findings.Select(x => new Issue(
+            x.Finding.Severity.ToString().ToLowerInvariant(),
+            $"{x.File.Binder.Name}/{x.File.Name}",
+            Editors.BehaviorEditor.BhvDisplay.LocationLabel(x.File.BHV, x.Finding.Kind, x.Finding.State, x.Finding.Transition, x.Finding.Condition, x.Finding.Index),
+            x.Finding.Code,
+            LOC.Get($"BHV_Check_{x.Finding.Code}", x.Finding.Args))).ToList();
+
+        if (skipped != null)
+            issues.Add(new Issue("note", binder ?? "", "", "Skipped", skipped));
+
+        var bank = McpBhvTools.RequireBhv(project).Bank;
+        return (issues, bank.Binders.Where(b => string.IsNullOrWhiteSpace(binder) || b.Name.Equals(binder.Trim(), StringComparison.OrdinalIgnoreCase)).Select(b => b.Name).ToList());
     }
 
     private static (List<Issue>, List<string>) Behaviors(ProjectEntry project, string file, string graph)

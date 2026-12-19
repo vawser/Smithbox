@@ -269,6 +269,10 @@
       "Text": "Faces"
     },
     {
+      "Key": "PREF_Mcp_Group_Bhv",
+      "Text": "AC6 Behaviors"
+    },
+    {
       "Key": "PREF_Mcp_Status",
       "Text": "Status"
     },
