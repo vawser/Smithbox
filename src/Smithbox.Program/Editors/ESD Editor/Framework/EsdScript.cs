@@ -721,11 +721,13 @@ public static class EsdScript
     }
 
     private static readonly Regex DefPattern = new(@"^def\s+([A-Za-z_]\w*)\s*\(([^)]*)\)\s*:$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
-    private static readonly Regex StatePattern = new(@"^state\s+(-?\d+)\s*:$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    // state N: or state: (no number: the reader gives it a free id)
+    private static readonly Regex StatePattern = new(@"^state(?:\s+(-?\d+))?\s*:$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private static readonly Regex GotoNumber = new(@"\bgoto\s+(-?\d+)", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex GotoPattern = new(@"^goto\s+(-?\d+)$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
     private static readonly Regex CallPattern = new(@"^([A-Za-z_]\w*)\s*\(", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-    private static bool IsState(Node n) => n.Text.StartsWith("state ") || n.Text.StartsWith("state\t");
+    private static bool IsState(Node n) => n.Text.StartsWith("state ") || n.Text.StartsWith("state\t") || n.Text.StartsWith("state:");
     private static bool IsGoto(Node n) => n.Text.StartsWith("goto ") || n.Text.StartsWith("goto\t");
 
     private static bool IsTransition(Node n)
@@ -920,6 +922,23 @@ public static class EsdScript
             Gotos = new();
 
             var body = def.Children.Where(c => c.Text != "pass").ToList();
+
+            // Ids a state without a number mustn't take: every numbered state, and every goto's number (a goto to a
+            // missing state stays a warning instead of quietly reaching a new one)
+            Reserved = new();
+            NextFresh = 0;
+            Reserve(def);
+
+            // A def that starts with commands or transitions: they are its first state, without a number
+            if (body.Count > 0 && !IsState(body[0]))
+            {
+                var lead = body.TakeWhile(c => !IsState(c)).ToList();
+                var first = lead[0].L;
+                var start = new Node { L = new SourceLine { No = first.No, Indent = first.Indent, Column = first.Column, Text = "state:" } };
+                start.Children.AddRange(lead);
+                body = body.Skip(lead.Count).Prepend(start).ToList();
+            }
+
             if (body.Count > 0)
             {
                 var first = StateList(body, 0, null);
@@ -943,6 +962,32 @@ public static class EsdScript
             return ordered;
         }
 
+        // Ids taken by numbered states and gotos in the machine, and where the search for a free one goes on from
+        private HashSet<long> Reserved;
+        private long NextFresh;
+
+        private void Reserve(Node n)
+        {
+            foreach (var c in n.Children)
+            {
+                if (StatePattern.Match(c.Text) is { Success: true } sm && sm.Groups[1].Success
+                    && long.TryParse(sm.Groups[1].Value, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var sid))
+                    Reserved.Add(sid);
+                foreach (Match gm in GotoNumber.Matches(c.Text))
+                    if (long.TryParse(gm.Groups[1].Value, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var gid))
+                        Reserved.Add(gid);
+                Reserve(c);
+            }
+        }
+
+        /// <summary>The lowest id no state or goto in the machine uses, for a state written without a number (in text order)</summary>
+        private long Fresh()
+        {
+            while (Reserved.Contains(NextFresh) || Machine.ContainsKey(NextFresh))
+                NextFresh++;
+            return NextFresh++;
+        }
+
         /// <summary>
         /// States from nodes[from] on (all must be states), each falling through to the next, the last to follow.
         /// Returns the first one's id.
@@ -955,6 +1000,11 @@ public static class EsdScript
                 var m = StatePattern.Match(nodes[i].Text);
                 if (!m.Success)
                     throw Fail(nodes[i].L, 0, IsState(nodes[i]) ? "ESD_Script_Bad_State" : "ESD_Script_Expected_State");
+                if (!m.Groups[1].Success)
+                {
+                    ids.Add(Fresh());
+                    continue;
+                }
                 if (!long.TryParse(m.Groups[1].Value, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var sid))
                     throw Fail(nodes[i].L, 6, "ESD_Script_Bad_Number");
                 ids.Add(sid);
