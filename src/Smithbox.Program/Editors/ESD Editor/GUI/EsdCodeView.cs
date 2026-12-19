@@ -253,6 +253,86 @@ public class EsdCodeView
 
         if (CodeBox.Committed)
             CommitPending(false);
+
+        SelectFromCaret(file);
+    }
+
+    // The caret line the selection was last taken from (-1: none yet)
+    private int CaretSelectLine = -1;
+
+    /// <summary>
+    /// The caret moved to another line while the user is in the editor: its machine and state (the innermost state
+    /// block holding it) become the selection in the other windows. Read from the text as it is, so it works while
+    /// typing; a state written without a number, or one the file doesn't hold yet, selects only the machine.
+    /// </summary>
+    private void SelectFromCaret(EsdFileWrapper file)
+    {
+        var line = CodeBox.State.Primary.Caret.Line;
+        if (!CodeBox.IsActive)
+        {
+            CaretSelectLine = line;
+            return;
+        }
+        if (line == CaretSelectLine)
+            return;
+        CaretSelectLine = line;
+
+        var (machine, state) = CaretPlace(line);
+        if (machine is not long m || !file.Esd.StateGroups.TryGetValue(m, out var states))
+            return;
+
+        if (Selection.SelectedMachine != m)
+            Selection.SelectMachine(m);
+        if (state is long s && states.TryGetValue(s, out var st))
+        {
+            if (Selection.SelectedState != s)
+                Selection.SelectItem(st, s);
+        }
+        else if (Selection.SelectedState >= 0)
+        {
+            Selection.ClearItem();
+        }
+
+        // The script is where the selection points: don't jump to it when the selection is followed
+        FollowedFile = file;
+        FollowedMachine = Selection.SelectedMachine;
+        FollowedState = Selection.SelectedState;
+    }
+
+    /// <summary>The machine (by its def) and innermost state block a line is in, read upward from the line</summary>
+    private (long? Machine, long? State) CaretPlace(int line)
+    {
+        var doc = CodeBox.State.Document;
+        long? state = null;
+        var stateFound = false;
+        var lowest = int.MaxValue; // the lowest indent from the line up to here: a block above must start left of it
+        for (var l = Math.Min(line, doc.LineCount - 1); l >= 0; l--)
+        {
+            var text = doc.GetLine(l);
+            var indent = 0;
+            var i = 0;
+            for (; i < text.Length && text[i] is ' ' or '\t'; i++)
+                indent = text[i] == '\t' ? (indent / 4 + 1) * 4 : indent + 1;
+            if (i == text.Length || text[i] == '#')
+                continue;
+
+            var rest = text[i..].TrimEnd();
+            if (indent == 0)
+            {
+                if (rest.StartsWith("def ") && rest.IndexOf('(') is var open && open > 4)
+                    return (EsdScript.MachineId(rest[4..open].Trim()), state);
+                return (null, null);
+            }
+
+            if (!stateFound && (l == line || indent < lowest) && (rest.StartsWith("state ") || rest.StartsWith("state:") || rest.StartsWith("state\t")))
+            {
+                stateFound = true;
+                var number = rest[5..].TrimEnd(':').Trim();
+                state = long.TryParse(number, System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out var id) ? id : null;
+            }
+            lowest = Math.Min(lowest, indent);
+        }
+        return (null, null);
     }
 
     /// <summary>Scrolls to the machine or state selected in another window</summary>

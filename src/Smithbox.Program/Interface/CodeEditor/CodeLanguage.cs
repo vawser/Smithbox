@@ -40,6 +40,12 @@ public abstract class CodeLanguage
     public virtual IReadOnlyList<CodeCompletionItem> CompletionItems => null;
 
     /// <summary>
+    /// The text's fold regions, header line to the last line its fold hides, or null to fold by indentation
+    /// (CodeFolds). Called once per document revision while folding is on.
+    /// </summary>
+    public virtual IReadOnlyDictionary<int, int> FoldRegions(CodeDocument doc, CodeHighlighter highlighter) => null;
+
+    /// <summary>
     /// Adds the line's tokens, in order and not overlapping, to <paramref name="tokens"/> and returns the state the line
     /// ends in. Must not depend on anything but the line and the start state, so cached results stay valid.
     /// </summary>

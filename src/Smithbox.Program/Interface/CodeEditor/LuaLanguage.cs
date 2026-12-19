@@ -17,6 +17,91 @@ public sealed class LuaLanguage : CodeLanguage
 
     public override string LineCommentPrefix => "--";
 
+    /// <summary>
+    /// Folds by blocks: function, if, for, while, do and repeat to their end or until, and { to }. An if folds in parts
+    /// (if to else / elseif, else to end). The closing line stays shown. Words and braces in strings and comments don't
+    /// count. When the blocks don't balance (an end too many, or one missing: mid-typing, say) this returns null, and the
+    /// text folds by indentation until they do.
+    /// </summary>
+    public override IReadOnlyDictionary<int, int> FoldRegions(CodeDocument doc, CodeHighlighter highlighter)
+    {
+        var regions = new Dictionary<int, int>();
+        var stack = new List<(string Kind, int Line)>();
+        var loopsWaitingForDo = 0;
+
+        void Add(int header, int last)
+        {
+            if (last > header && (!regions.TryGetValue(header, out var end) || end < last))
+                regions[header] = last;
+        }
+
+        bool Close(int line, Func<string, bool> opens)
+        {
+            if (stack.Count == 0 || !opens(stack[^1].Kind))
+                return false;
+            Add(stack[^1].Line, line - 1);
+            stack.RemoveAt(stack.Count - 1);
+            return true;
+        }
+
+        for (var l = 0; l < doc.LineCount; l++)
+        {
+            var text = doc.GetLine(l);
+            foreach (var t in highlighter.GetTokens(l))
+            {
+                if (t.Kind == CodeTokenKind.Keyword)
+                {
+                    switch (text.Substring(t.Start, t.Length))
+                    {
+                        case "function":
+                        case "if":
+                        case "repeat":
+                            stack.Add((text.Substring(t.Start, t.Length), l));
+                            break;
+                        case "for":
+                        case "while":
+                            stack.Add((text.Substring(t.Start, t.Length), l));
+                            loopsWaitingForDo++;
+                            break;
+                        case "do":
+                            // The do of a for or while opens nothing more; a do on its own is a block
+                            if (loopsWaitingForDo > 0)
+                                loopsWaitingForDo--;
+                            else
+                                stack.Add(("do", l));
+                            break;
+                        case "else":
+                        case "elseif":
+                            if (stack.Count == 0 || stack[^1].Kind != "if")
+                                return null;
+                            Add(stack[^1].Line, l - 1);
+                            stack[^1] = ("if", l);
+                            break;
+                        case "end":
+                            if (!Close(l, k => k is "function" or "if" or "for" or "while" or "do"))
+                                return null;
+                            break;
+                        case "until":
+                            if (!Close(l, k => k == "repeat"))
+                                return null;
+                            break;
+                    }
+                }
+                else if (t.Kind == CodeTokenKind.Operator)
+                {
+                    for (var i = t.Start; i < t.End; i++)
+                    {
+                        if (text[i] == '{')
+                            stack.Add(("{", l));
+                        else if (text[i] == '}' && !Close(l, k => k == "{"))
+                            return null;
+                    }
+                }
+            }
+        }
+        return stack.Count == 0 ? regions : null;
+    }
+
     private static readonly HashSet<string> Keywords = new(StringComparer.Ordinal)
     {
         "and", "break", "do", "else", "elseif", "end", "false", "for", "function", "if", "in", "local", "nil", "not",

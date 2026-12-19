@@ -1,13 +1,48 @@
 namespace StudioCore.Interface.CodeEditor;
 
 /// <summary>
-/// Folding by indentation: a line folds the lines after it that are indented more than it (blank lines among them
+/// Folding, by the language's regions (CodeLanguage.FoldRegions, through Highlighter) or else by indentation: a line folds the lines after it that are indented more than it (blank lines among them
 /// included, blank lines after them not), so a block's closing line at the header's own indent ("end") stays shown.
 /// Holds which headers are folded, keeps them with edits, and works out the hidden lines. No ImGui.
 /// </summary>
 public class CodeFolds
 {
     private readonly CodeDocument Doc;
+
+    /// <summary>
+    /// The highlighter whose language may give the fold regions (CodeLanguage.FoldRegions); else, or when it gives
+    /// none, lines fold by indentation
+    /// </summary>
+    public CodeHighlighter Highlighter { get; set; }
+
+    // The language's regions for a document revision (null: by indentation)
+    private IReadOnlyDictionary<int, int> RegionMap;
+    private int RegionRevision = -1;
+    private CodeLanguage RegionLanguage;
+
+    private IReadOnlyDictionary<int, int> Regions()
+    {
+        var language = Highlighter?.Language;
+        if (language == null)
+            return null;
+        if (RegionRevision != Doc.Revision || !ReferenceEquals(RegionLanguage, language))
+        {
+            RegionMap = language.FoldRegions(Doc, Highlighter);
+            RegionRevision = Doc.Revision;
+            RegionLanguage = language;
+        }
+        return RegionMap;
+    }
+
+    /// <summary>The innermost language region holding a line, with its header before <paramref name="before"/> (-1 if none)</summary>
+    private static int Innermost(IReadOnlyDictionary<int, int> map, int line, int before)
+    {
+        var best = -1;
+        foreach (var (h, e) in map)
+            if (h <= line && h < before && e >= line && h > best)
+                best = h;
+        return best;
+    }
     private readonly SortedSet<int> Folded = new();
 
     public CodeFolds(CodeDocument doc)
@@ -49,6 +84,8 @@ public class CodeFolds
     /// <summary>Whether a line starts a fold: the next non-blank line is indented more</summary>
     public bool CanFold(int line)
     {
+        if (Regions() is { } map)
+            return map.ContainsKey(line);
         var indent = IndentOf(line);
         if (indent < 0)
             return false;
@@ -64,6 +101,8 @@ public class CodeFolds
     /// <summary>The last line a header's fold hides, or -1 if the line starts no fold</summary>
     public int FoldEnd(int line)
     {
+        if (Regions() is { } map)
+            return map.TryGetValue(line, out var e) ? e : -1;
         var indent = IndentOf(line);
         if (indent < 0)
             return -1;
@@ -85,6 +124,8 @@ public class CodeFolds
     {
         if (line < 0 || line >= Doc.LineCount)
             return -1;
+        if (Regions() is { } map)
+            return Innermost(map, line, int.MaxValue);
         if (CanFold(line))
             return line;
 
@@ -109,6 +150,8 @@ public class CodeFolds
     {
         if (header <= 0 || header >= Doc.LineCount)
             return -1;
+        if (Regions() is { } map)
+            return Innermost(map, header, header);
         var indent = IndentOf(header);
         if (indent <= 0)
             return -1;

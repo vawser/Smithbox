@@ -32,7 +32,7 @@ public sealed partial class CodeEditorWidget
     private CodeFolds FoldsModel;
 
     /// <summary>Which lines are folded</summary>
-    public CodeFolds Folds => FoldsModel ??= new CodeFolds(State.Document);
+    public CodeFolds Folds => FoldsModel ??= new CodeFolds(State.Document) { Highlighter = Highlighter };
 
     // The lines folds hide (null: none), as of the rows' last update, and the folds' version then
     private bool[] Hidden;
