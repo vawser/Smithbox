@@ -1,4 +1,5 @@
 using SoulsFormats;
+using StudioCore.Editors.Common;
 
 namespace StudioCore.Editors.MaterialEditor;
 
@@ -14,15 +15,9 @@ public abstract class MaterialFileWrapper
     public string Key { get; set; }
 
     /// <summary>
-    /// Edits done minus edits undone since the last load or save, so undoing back to that state is clean.
-    /// Undoing past a save goes negative, which is a change too.
+    /// Undoing back to the loaded or saved state is clean
     /// </summary>
-    private int ChangeBalance;
-
-    /// <summary>
-    /// Set by a save that writes the file with no edits
-    /// </summary>
-    private bool ForcedDirty;
+    public UndoEditState Edits { get; } = new();
 
     /// <summary>
     /// Whether the material has been modified since it was last loaded or saved.
@@ -30,13 +25,13 @@ public abstract class MaterialFileWrapper
     /// </summary>
     public bool IsDirty
     {
-        get => ChangeBalance != 0 || ForcedDirty;
+        get => Edits.IsDirty;
         set
         {
-            ForcedDirty = value;
-
-            if (!value)
-                ChangeBalance = 0;
+            if (value)
+                Edits.MarkUnsaved();
+            else
+                Edits.MarkSaved();
         }
     }
 
@@ -45,7 +40,7 @@ public abstract class MaterialFileWrapper
     /// </summary>
     public void MarkChanged()
     {
-        ChangeBalance++;
+        Edits.MarkChanged();
         Revision++;
         MaterialPreview.Queue(Key);
     }
@@ -55,7 +50,7 @@ public abstract class MaterialFileWrapper
     /// </summary>
     public void MarkUndone()
     {
-        ChangeBalance--;
+        Edits.MarkUndone();
         Revision++;
         MaterialPreview.Queue(Key);
     }

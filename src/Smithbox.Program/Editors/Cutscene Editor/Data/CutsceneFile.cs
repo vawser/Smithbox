@@ -1,6 +1,7 @@
 #nullable enable
 using SoulsFormats;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -171,7 +172,7 @@ public class CutsceneFile
             Mqb = mqb,
             TemplateRaw = templateRaw,
             IsNew = true,
-            IsDirty = true,
+            Edits = NewEdits(),
             VanillaHavokFiles = new(StringComparer.OrdinalIgnoreCase)
         };
     }
@@ -194,7 +195,7 @@ public class CutsceneFile
             Mqb = MQB.Read(Mqb.Write()),
             TemplateRaw = raw,
             IsNew = true,
-            IsDirty = true,
+            Edits = NewEdits(),
             VanillaHavokFiles = new(VanillaHavokFiles, StringComparer.OrdinalIgnoreCase)
         };
 
@@ -299,7 +300,7 @@ public class CutsceneFile
             VanillaHavokFiles = null;
             CameraKeys = new();
             BakedCameras.Clear();
-            IsDirty = false;
+            Edits.MarkSaved();
             PendingRevert = false;
             IsNew = false;
             TemplateRaw = null;
@@ -511,7 +512,7 @@ public class CutsceneFile
             if (repaired)
             {
                 // Written encrypted by an earlier save: marked changed, so the next save writes it readable
-                IsDirty = true;
+                Edits.MarkUnsaved();
                 Smithbox.LogError(this, LOC.Get("CUTSCENE_File_Repaired", Entry.Path));
             }
 
@@ -626,27 +627,75 @@ public class CutsceneFile
     }
 
     /// <summary>The MQB or a cut Havok file has changes that aren't written to the project yet</summary>
-    public bool IsDirty;
+    public bool IsDirty => Edits.IsDirty;
+
+    private UndoEditState Edits { get; init; } = new();
+
+    // A file made in the editor is unsaved with no edit
+    private static UndoEditState NewEdits()
+    {
+        var edits = new UndoEditState();
+        edits.MarkUnsaved();
+        return edits;
+    }
+
+    /// <summary>An action changed the file</summary>
+    public void MarkChanged() => Edits.MarkChanged();
+
+    /// <summary>An action that changed the file was undone</summary>
+    public void MarkUndone() => Edits.MarkUndone();
 
     /// <summary>
-    /// Writes the MQB, and the cut Havok files that were edited, back into the project's copy of the binder, leaving
-    /// its other files as they are. Returns false, with the error logged, if it couldn't.
+    /// The MQB, and the cut Havok files that were edited, to write into the project's copy of the binder, leaving its
+    /// other files as they are. The cameras are baked and the MQB serialized here; the binder is read, compressed and
+    /// written by the job. Null, with the error logged, if it couldn't.
     /// </summary>
-    public bool Save(ProjectEntry project)
+    public SaveJob? PrepareSave(ProjectEntry project)
     {
         if (Mqb == null)
-            return false;
+            return null;
+
+        var entry = Entry;
+        SavedContents contents;
+        CutsceneCameraKeyStore keys;
+        long state;
 
         try
         {
-            Memory<byte> raw = TemplateRaw != null ? TemplateRaw
-                : project.VFS.FS.ReadFile(Entry.Path) ?? throw new InvalidOperationException($"{Entry.Path} could not be read.");
+            state = Edits.BeginSave();
             var bytes = Mqb.Write();
 
             BakeCameras(project);
 
+            // The keys stay with the project; a camera with neither keys nor a mode needs no entry
+            foreach (var id in CameraKeys.Cameras.Where(p => !p.Value.Applies && p.Value.Keys.Count == 0).Select(p => p.Key).ToList())
+                CameraKeys.Cameras.Remove(id);
+
+            // Copies, as the file can be edited while it is written. The byte arrays are never changed in place.
+            keys = new CutsceneCameraKeyStore();
+            foreach (var (id, cameraKeys) in CameraKeys.Cameras)
+                keys.Cameras[id] = cameraKeys.Clone();
+
+            contents = new SavedContents(Name, bytes,
+                new(HavokFiles, StringComparer.OrdinalIgnoreCase),
+                new(HavokCompression, StringComparer.OrdinalIgnoreCase),
+                new(ModifiedHavok, StringComparer.OrdinalIgnoreCase));
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("CUTSCENE_Save_Failed", entry.Path), e);
+            return null;
+        }
+
+        var template = TemplateRaw;
+
+        return new SaveJob(() =>
+        {
+            Memory<byte> raw = template != null ? template
+                : project.VFS.FS.ReadFile(entry.Path) ?? throw new InvalidOperationException($"{entry.Path} could not be read.");
+
             var binder = ReadBinder(project, raw, out _);
-            RebuildEntries(binder.Files, bytes);
+            RebuildEntries(binder.Files, contents);
 
             // Written as it is, with its own DCX compression, as the other editors write their binders.
             // ProjectUtils.WriteWithBackup isn't used: for DS3, ER, NR and AC6 it encrypts every BND4 as a regulation.bin.
@@ -654,31 +703,51 @@ public class CutsceneFile
             {
                 BND4 bnd4 => bnd4.Write(),
                 BND3 bnd3 => bnd3.Write(),
-                _ => throw new NotSupportedException($"{Entry.Path} is neither a BND3 nor a BND4.")
+                _ => throw new NotSupportedException($"{entry.Path} is neither a BND3 nor a BND4.")
             };
-            project.VFS.ProjectFS.WriteFile(Entry.Path, output);
+            project.VFS.ProjectFS.WriteFile(entry.Path, output);
+            keys.Save(project, contents.Name);
+        },
+        error =>
+        {
+            if (error != null)
+            {
+                Smithbox.LogError(this, LOC.Get("CUTSCENE_Save_Failed", entry.Path), error);
+                return;
+            }
 
-            IsDirty = false;
-            ModifiedHavok.Clear();
-            IsNew = false;
-            TemplateRaw = null;
+            Edits.EndSave(state);
 
-            // The keys stay with the project; a camera with neither keys nor a mode needs no entry
-            foreach (var id in CameraKeys.Cameras.Where(p => !p.Value.Applies && p.Value.Keys.Count == 0).Select(p => p.Key).ToList())
-                CameraKeys.Cameras.Remove(id);
-            CameraKeys.Save(project, Name);
+            // Those edited again since are still to be written
+            foreach (var (key, bytes) in contents.HavokFiles)
+            {
+                if (HavokFiles.TryGetValue(key, out var current) && ReferenceEquals(current, bytes))
+                    ModifiedHavok.Remove(key);
+            }
+
+            // Renamed since: a new file again, built from the one just written
+            if (ReferenceEquals(Entry, entry))
+            {
+                IsNew = false;
+                TemplateRaw = null;
+            }
+            else
+            {
+                ModifiedHavok.UnionWith(HavokFiles.Keys);
+            }
 
             BakedCameras.Clear();
-            BakedCameras.UnionWith(CameraKeys.Cameras.Where(p => p.Value.Applies).Select(p => p.Key));
-            Smithbox.Log(this, LOC.Get("CUTSCENE_Saved", Entry.Path));
-            return true;
-        }
-        catch (Exception e)
+            BakedCameras.UnionWith(keys.Cameras.Where(p => p.Value.Applies).Select(p => p.Key));
+            Smithbox.Log(this, LOC.Get("CUTSCENE_Saved", entry.Path));
+        })
         {
-            Smithbox.LogError(this, LOC.Get("CUTSCENE_Save_Failed", Entry.Path), e);
-            return false;
-        }
+            Files = (project.VFS.ProjectFS, [entry.Path])
+        };
     }
+
+    /// <summary>What a save writes, as it was when the save began</summary>
+    private sealed record SavedContents(string Name, byte[] Mqb, Dictionary<string, byte[]> HavokFiles,
+        Dictionary<string, DCX.Type> HavokCompression, HashSet<string> ModifiedHavok);
 
     /// <summary>
     /// Bakes every camera with keys into its cut Havok file, starting from the game's own file so keys never stack on
@@ -730,8 +799,9 @@ public class CutsceneFile
     /// 900010), and none for the files it no longer has; every other entry as it was. Every entry's path takes the
     /// cutscene's name, for a binder read from a cutscene of another name (renamed or copied).
     /// </summary>
-    private void RebuildEntries(List<BinderFile> files, byte[] mqbBytes)
+    private static void RebuildEntries(List<BinderFile> files, SavedContents contents)
     {
+        var (cutsceneName, mqbBytes, havokFiles, havokCompression, modifiedHavok) = contents;
         var mqbFile = MqbFileOf(files);
         var mqbName = mqbFile.Name ?? "";
         var slash = mqbName.LastIndexOfAny(['\\', '/']);
@@ -740,12 +810,12 @@ public class CutsceneFile
 
         string Renamed(string? name)
         {
-            if (name == null || string.Equals(oldStem, Name, StringComparison.OrdinalIgnoreCase))
+            if (name == null || string.Equals(oldStem, cutsceneName, StringComparison.OrdinalIgnoreCase))
                 return name ?? "";
-            name = ReplaceFolder(name, oldStem, Name);
+            name = ReplaceFolder(name, oldStem, cutsceneName);
             var s = name.LastIndexOfAny(['\\', '/']);
             return name[(s + 1)..].StartsWith(oldStem + ".", StringComparison.OrdinalIgnoreCase)
-                ? name[..(s + 1)] + Name + name[(s + 1 + oldStem.Length)..]
+                ? name[..(s + 1)] + cutsceneName + name[(s + 1 + oldStem.Length)..]
                 : name;
         }
 
@@ -766,7 +836,7 @@ public class CutsceneFile
             if (name.EndsWith(".hkx", StringComparison.OrdinalIgnoreCase) && HavokKey(name) is { } key)
             {
                 hkxFlags = f.Flags;
-                if (!HavokFiles.ContainsKey(key) || existing.ContainsKey(key))
+                if (!havokFiles.ContainsKey(key) || existing.ContainsKey(key))
                     continue;
                 existing[key] = f;
             }
@@ -776,14 +846,14 @@ public class CutsceneFile
         }
 
         var ids = result.Select(f => f.ID).ToHashSet();
-        foreach (var (key, bytes) in HavokFiles)
+        foreach (var (key, bytes) in havokFiles)
         {
-            var compression = HavokCompression.GetValueOrDefault(key, DCX.Type.None);
+            var compression = havokCompression.GetValueOrDefault(key, DCX.Type.None);
             Memory<byte> Packed() => compression == DCX.Type.None ? bytes : DCX.Compress(bytes, compression);
 
             if (existing.TryGetValue(key, out var file))
             {
-                if (ModifiedHavok.Contains(key))
+                if (modifiedHavok.Contains(key))
                     file.Bytes = Packed();
                 continue;
             }

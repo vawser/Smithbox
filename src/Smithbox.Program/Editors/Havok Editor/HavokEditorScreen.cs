@@ -374,14 +374,17 @@ public class HavokEditorScreen : EditorScreen
         }
     }
 
+    public BackgroundSave Saves => HavokBank?.Saves;
+
     /// <summary>
     /// Save the modified files in the selected binder.
-    /// Runs on the UI thread, so the files can't be edited while they are being serialized.
+    /// They are serialized on the UI thread, so they can't be edited meanwhile, and written in the background.
     /// </summary>
     public void Save(bool autoSave = false)
     {
-        // Autosave is checked first, so a disabled autosave does nothing (and logs nothing)
-        if (autoSave && !AllowAutomaticSave)
+        // Autosave is checked first, so a disabled autosave does nothing (and logs nothing).
+        // One during a running save waits for the next.
+        if (autoSave && (!AllowAutomaticSave || Saves?.IsWriting == true))
             return;
 
         var activeView = ViewHandler.ActiveView;
@@ -414,17 +417,19 @@ public class HavokEditorScreen : EditorScreen
         CommitScriptEdits();
         var scriptsSaved = Scripts.Save(Scripts.ScriptsFor(fileEntry, filePath));
 
+        // A file that is being written counts as modified until it is done
+        data.Saves.Finish();
+
         var saving = CaptureDirtyBehaviors(activeView, fileEntry);
 
-        if (RunSave(() => data.SaveHavokFile(category, fileEntry, filePath), fileEntry.Path))
+        RunSave(finished => data.SaveHavokFile(category, fileEntry, filePath, finished), fileEntry.Path, written =>
         {
-            ValidateSaved(activeView, saving);
-            OnSaveComplete();
-        }
-        else if (scriptsSaved)
-        {
-            OnSaveComplete();
-        }
+            if (written)
+                ValidateSaved(activeView, saving);
+
+            if (written || scriptsSaved)
+                OnSaveComplete();
+        });
     }
 
     /// <summary>Applies the text being typed in any view's Script window to its script, so a save includes it</summary>
@@ -437,9 +442,10 @@ public class HavokEditorScreen : EditorScreen
     /// <summary>
     /// Save all modified Havok files
     /// </summary>
-    public void SaveAll(bool autoSave = false)
+    /// <param name="wait">Return once the files are written, rather than writing them in the background</param>
+    public void SaveAll(bool autoSave = false, bool wait = false)
     {
-        if (autoSave && !AllowAutomaticSave)
+        if (autoSave && (!AllowAutomaticSave || Saves?.IsWriting == true))
             return;
 
         var activeView = ViewHandler.ActiveView;
@@ -452,21 +458,28 @@ public class HavokEditorScreen : EditorScreen
         CommitScriptEdits();
         var scriptsSaved = Scripts.Save(Scripts.Unsaved());
 
+        data.Saves.Finish();
+
         var saving = CaptureDirtyBehaviors(activeView, null);
 
-        if (RunSave(() => data.SaveAllHavokFiles(), ""))
+        RunSave(data.SaveAllHavokFiles, "", written =>
         {
-            ValidateSaved(activeView, saving);
-            OnSaveComplete();
-        }
-        else if (scriptsSaved)
-        {
-            OnSaveComplete();
-        }
+            if (written)
+                ValidateSaved(activeView, saving);
+
+            if (written || scriptsSaved)
+                OnSaveComplete();
+        });
+
+        if (wait)
+            data.Saves.Finish();
     }
 
     public List<string> GetUnsavedFiles()
     {
+        // A save that has just been written still lists its files until it is completed
+        Saves?.Poll();
+
         var files = HavokBank?.GetDirtyFiles() ?? new();
 
         // The edited scripts, and those with typing not yet applied (read only: applying would index the text again)
@@ -494,15 +507,20 @@ public class HavokEditorScreen : EditorScreen
         CommitScriptEdits();
         var scriptsSaved = Scripts?.Save(Scripts.Unsaved()) ?? false;
 
+        bank.Saves.Finish();
+
         var saving = CaptureDirtyBehaviors(bank, null);
 
-        if (!RunSave(() => bank.SaveAllHavokFiles(), ""))
+        RunSave(bank.SaveAllHavokFiles, "", written =>
         {
-            if (scriptsSaved)
-                OnSaveComplete();
-        }
-        else
-        {
+            if (!written)
+            {
+                if (scriptsSaved)
+                    OnSaveComplete();
+
+                return;
+            }
+
             // No view to validate with: only the name tables
             var names = new Dictionary<HavokBehaviorNameTables.Table, List<string>>();
 
@@ -517,22 +535,33 @@ public class HavokEditorScreen : EditorScreen
 
             UpdateNameTables(names);
             OnSaveComplete();
-        }
+        });
+
+        bank.Saves.Finish();
     }
 
     /// <summary>
-    /// Run the save, logging any failure. Returns whether anything was written.
+    /// Start the save, logging any failure.
     /// </summary>
-    private bool RunSave(Func<bool> saveFunc, string path)
+    /// <param name="finished">Runs once the save is done, with whether anything was written</param>
+    private void RunSave(Action<Action<bool>> save, string path, Action<bool> finished)
     {
+        var isFinished = false;
+
         try
         {
-            return saveFunc();
+            save(written =>
+            {
+                isFinished = true;
+                finished(written);
+            });
         }
         catch (Exception ex)
         {
             Smithbox.LogError(this, LOC.Get("HAVOK_Data_Save_File_FAIL", path), ex);
-            return false;
+
+            if (!isFinished)
+                finished(false);
         }
     }
 

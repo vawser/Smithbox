@@ -62,7 +62,13 @@ public interface EditorScreen
     /// <summary>
     ///     True while a save started by <see cref="SaveUnsaved"/> is still running
     /// </summary>
-    public bool IsSavingUnsaved => false;
+    public bool IsSavingUnsaved => Saves?.IsWriting == true;
+
+    /// <summary>
+    ///     The save this editor writes in the background, if it does. The project polls it every frame, and finishes
+    ///     it before closing.
+    /// </summary>
+    public BackgroundSave Saves => null;
 
     /// <summary>
     ///     Draw the main GUI using ImGUI

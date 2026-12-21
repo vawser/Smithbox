@@ -54,6 +54,9 @@ public class UnsavedChangesPrompt
     // Set when a Save All left something unsaved
     private bool _saveIncomplete;
 
+    // Waiting for a save that was already running when the prompt was requested, before asking
+    private bool _waitingForRunningSave;
+
     public bool IsOpen => _state != PromptState.Closed;
 
     /// <summary>
@@ -69,6 +72,17 @@ public class UnsavedChangesPrompt
         var candidates = projects.Where(p => p != null).Distinct().ToList();
 
         _action = action;
+
+        // A save the user has just made still lists its files, and closing now would end it: wait, then ask about the rest
+        if (candidates.Any(p => p.IsActive && p.IsSavingUnsaved()))
+        {
+            _projects = candidates;
+            _onProceed = onProceed;
+            _saveIncomplete = false;
+            _waitingForRunningSave = true;
+            _state = PromptState.Saving;
+            return;
+        }
 
         var unsaved = Gather(candidates);
 
@@ -160,7 +174,8 @@ public class UnsavedChangesPrompt
             return;
         }
 
-        _saveIncomplete = true;
+        _saveIncomplete = !_waitingForRunningSave;
+        _waitingForRunningSave = false;
         _state = PromptState.Asking;
     }
 
@@ -330,5 +345,6 @@ public class UnsavedChangesPrompt
         _unsaved = new();
         _onProceed = null;
         _saveIncomplete = false;
+        _waitingForRunningSave = false;
     }
 }

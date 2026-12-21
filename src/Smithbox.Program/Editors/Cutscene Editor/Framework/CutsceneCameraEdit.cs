@@ -20,7 +20,6 @@ public sealed class CutsceneCameraKeysAction : EditorAction
     private readonly string KeyId;
     private readonly CutsceneCameraKeys? Before;
     private readonly CutsceneCameraKeys After;
-    private readonly bool WasDirty;
 
     public CutsceneCameraKeysAction(CutsceneFile file, string keyId, CutsceneCameraKeys? before, CutsceneCameraKeys after)
     {
@@ -28,20 +27,19 @@ public sealed class CutsceneCameraKeysAction : EditorAction
         KeyId = keyId;
         Before = before?.Clone();
         After = after.Clone();
-        WasDirty = file.IsDirty;
     }
 
     public override ActionEvent Execute()
     {
         File.SetCameraKeys(KeyId, After.Clone());
-        File.IsDirty = true;
+        File.MarkChanged();
         return ActionEvent.NoEvent;
     }
 
     public override ActionEvent Undo()
     {
         File.SetCameraKeys(KeyId, Before?.Clone());
-        File.IsDirty = WasDirty;
+        File.MarkUndone();
         return ActionEvent.NoEvent;
     }
 }

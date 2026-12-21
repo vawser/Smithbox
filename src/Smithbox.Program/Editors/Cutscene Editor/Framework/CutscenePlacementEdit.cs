@@ -21,7 +21,6 @@ public class CutscenePlacementAction : EditorAction
     private readonly List<MQB.Transform> Keys;
     private readonly (Vector3 Translation, Vector3 Rotation)[] Before;
     private readonly (Vector3 Translation, Vector3 Rotation)[] After;
-    private readonly bool WasDirty;
 
     public CutscenePlacementAction(CutsceneFile file, List<MQB.Transform> keys,
         (Vector3, Vector3)[] before, (Vector3, Vector3)[] after)
@@ -30,7 +29,6 @@ public class CutscenePlacementAction : EditorAction
         Keys = keys;
         Before = before;
         After = after;
-        WasDirty = file.IsDirty;
     }
 
     public static (Vector3, Vector3)[] Snapshot(List<MQB.Transform> keys) =>
@@ -52,14 +50,14 @@ public class CutscenePlacementAction : EditorAction
     public override ActionEvent Execute()
     {
         Apply(Keys, After);
-        File.IsDirty = true;
+        File.MarkChanged();
         return ActionEvent.NoEvent;
     }
 
     public override ActionEvent Undo()
     {
         Apply(Keys, Before);
-        File.IsDirty = WasDirty;
+        File.MarkUndone();
         return ActionEvent.NoEvent;
     }
 }

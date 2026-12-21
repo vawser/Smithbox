@@ -87,19 +87,6 @@ public class TextContainerWrapper : IComparable<TextContainerWrapper>
         }
     }
 
-    /// <summary>
-    /// Clear the modified state of all FMG files within this container
-    /// </summary>
-    public void ClearDirtyState()
-    {
-        if (FmgWrappers == null)
-            return;
-
-        foreach (var curWrapper in FmgWrappers)
-        {
-            curWrapper.IsDirty = false;
-        }
-    }
 
     public int CompareTo(TextContainerWrapper other)
     {

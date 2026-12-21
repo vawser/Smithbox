@@ -483,6 +483,9 @@ public class TimeActEditorScreen : EditorScreen
     // The animations are read from the binders, so they are read again to play the imported files
     private void RefreshPlayback(List<TimeActContainerWrapper> wroteAnimations)
     {
+        if (CrashRecovery.Active)
+            return;
+
         foreach (var source in wroteAnimations)
         {
             foreach (var view in ViewHandler.Views)
@@ -518,7 +521,8 @@ public class TimeActEditorScreen : EditorScreen
             Smithbox.LogError(this, issue.Message);
         }
 
-        if (autoSave)
+        // A recovery save after a crash can't ask either: the time acts are saved as they are
+        if (autoSave || CrashRecovery.Active)
             return true;
 
         var fixable = issues.Where(e => e.Fix != null).ToList();

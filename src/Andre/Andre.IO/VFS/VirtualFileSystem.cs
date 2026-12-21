@@ -324,6 +324,18 @@ public abstract class VirtualFileSystem : IDisposable
     }
 
     /// <summary>
+    /// Writes two files that only work together, such as a binder's header (.bhd) and data (.bdt). On disk, both are
+    /// written in full before either replaces the old one, and if the second can't be put in place the first is put
+    /// back, so a failure doesn't leave a header that indexes other data. Pass the smaller file first: it is the one
+    /// copied, to be put back. May throw exceptions.
+    /// </summary>
+    public virtual void WritePair(string firstPath, byte[] firstData, string secondPath, byte[] secondData)
+    {
+        WriteFile(firstPath, firstData);
+        WriteFile(secondPath, secondData);
+    }
+
+    /// <summary>
     /// Raised after a file is written, copied or moved into place, with its path as given (relative to this file system,
     /// or absolute if the caller wrote outside it). Lets a game keep copies of a file in step.
     /// </summary>
@@ -352,6 +364,12 @@ public abstract class VirtualFileSystem : IDisposable
     /// <param name="path"></param>
     public VirtualDirectory GetOrCreateDirectory(VFSPath path)
         => path.directories.Aggregate(FsRoot, (current, dir) => current.GetOrCreateDirectory(dir));
+
+    /// <summary>
+    /// Makes everything else that uses these files wait until they are written (see <see cref="PendingWrite"/>).
+    /// Null if this file system has nothing to wait for.
+    /// </summary>
+    public virtual PendingWrite? ReserveWrites(IEnumerable<string> paths) => null;
 
     /// <summary>
     /// Attempt to delete a given file.

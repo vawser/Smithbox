@@ -186,17 +186,38 @@ public class GparamBank : IDisposable
         return true;
     }
 
+    // One file is written at a time: of two overlapping saves of a file, the older one could finish last and leave
+    // its bytes on disk after the newer one had marked the file as saved
+    private readonly SemaphoreSlim _saveGate = new(1, 1);
+
+    private int _saving;
+
+    /// <summary>Whether any save is running, including one started with Ctrl+S or by autosave</summary>
+    public bool IsSaving => Volatile.Read(ref _saving) > 0;
+
     public async Task<bool> SaveAllGraphicsParams()
     {
-        await Task.Yield();
+        // Taken on the calling thread: the list can change while the save runs
+        var entries = Entries.ToList();
 
-        foreach (var entry in Entries)
+        Interlocked.Increment(ref _saving);
+
+        try
         {
-            // Only save the files that have been modified
-            if (!entry.Value.IsLoaded() || !entry.Value.IsDirty)
-                continue;
+            await Task.Yield();
 
-            await SaveGraphicsParam(entry.Key, entry.Value);
+            foreach (var entry in entries)
+            {
+                // Only save the files that have been modified
+                if (!entry.Value.IsLoaded() || !entry.Value.IsDirty)
+                    continue;
+
+                await SaveGraphicsParam(entry.Key, entry.Value);
+            }
+        }
+        finally
+        {
+            Interlocked.Decrement(ref _saving);
         }
 
         return true;
@@ -204,8 +225,30 @@ public class GparamBank : IDisposable
 
     public async Task<bool> SaveGraphicsParam(FileDictionaryEntry fileEntry, GparamWrapper wrapper)
     {
-        await Task.Yield();
+        Interlocked.Increment(ref _saving);
 
+        try
+        {
+            await Task.Yield();
+            await _saveGate.WaitAsync();
+
+            try
+            {
+                return SaveGraphicsParamCore(fileEntry, wrapper);
+            }
+            finally
+            {
+                _saveGate.Release();
+            }
+        }
+        finally
+        {
+            Interlocked.Decrement(ref _saving);
+        }
+    }
+
+    private bool SaveGraphicsParamCore(FileDictionaryEntry fileEntry, GparamWrapper wrapper)
+    {
         if (!wrapper.IsLoaded())
             return false;
 
@@ -263,6 +306,9 @@ public class GparamBank : IDisposable
             return false;
         }
 
+        // Read before serializing, so an edit made while the binder is written stays unsaved
+        var version = wrapper.Edits.BeginSave();
+
         // Binder Files
         foreach (var curFile in binder.Files)
         {
@@ -281,7 +327,7 @@ public class GparamBank : IDisposable
 
             Project.VFS.ProjectFS.WriteFile(fileEntry.Path, writeFile);
 
-            wrapper.IsDirty = false;
+            wrapper.Edits.ClearIfUnchanged(version);
 
             Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", fileEntry.Filename));
         }
@@ -327,11 +373,13 @@ public class GparamBank : IDisposable
         // External File
         try
         {
+            // Read before serializing, so an edit made while the file is written stays unsaved
+            var version = wrapper.Edits.BeginSave();
             var fileData = wrapper.Gparam.Write();
 
             Project.VFS.ProjectFS.WriteFile(fileEntry.Path, fileData);
 
-            wrapper.IsDirty = false;
+            wrapper.Edits.ClearIfUnchanged(version);
 
             Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", fileEntry.Filename));
         }

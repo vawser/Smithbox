@@ -24,7 +24,13 @@ public sealed class ModelCollisionFile
     public Havok.HavokDocument Document { get; init; }
 
     /// <summary>Changed since it was read or saved, so the next save writes it.</summary>
-    public bool IsModified { get; set; }
+    public bool IsModified
+    {
+        get => Edits.IsDirty;
+        set => Edits.Set(value);
+    }
+
+    public EditState Edits { get; } = new();
 
     /// <summary>Made by the Collision tool, so the next save adds it to its binder (making the binder if needed).</summary>
     public bool IsNew { get; set; }
@@ -263,11 +269,11 @@ public sealed class ModelCollisionFiles
         Files.Values.FirstOrDefault(f => f.BinderPath == null && f.IsModified);
 
     /// <summary>
-    /// Writes the changed layer files into their binders in the project: into the file of the same name, or as a new
+    /// Puts the changed layer files into their binders, for a save to write: into the file of the same name, or as a new
     /// entry named and flagged as the model's other layer, in a binder made as a copy of the other layer's when the
     /// layer had none. False if anything failed.
     /// </summary>
-    public bool SaveLayerBinders()
+    public bool PrepareLayerBinders(ModelSave save)
     {
         var success = true;
 
@@ -275,11 +281,21 @@ public sealed class ModelCollisionFiles
         {
             try
             {
-                if (SaveLayerFile(file))
+                var version = file.Edits.BeginSave();
+
+                if (PrepareLayerFile(file, save))
                 {
-                    file.IsModified = false;
-                    file.IsNew = false;
-                    Smithbox.Log(this, LOC.Get("MODEL_CollisionTool_Saved", file.EntryName, file.BinderPath));
+                    save.Saved.Add(() =>
+                    {
+                        file.Edits.ClearIfUnchanged(version);
+                        file.IsNew = false;
+
+                        // Taken back by an undo while it was written: it is in the project now, as after a save
+                        if (Files.TryAdd(file.Type, file))
+                            Missing.Remove(file.Type);
+
+                        Smithbox.Log(this, LOC.Get("MODEL_CollisionTool_Saved", file.EntryName, file.BinderPath));
+                    });
                 }
                 else
                 {
@@ -296,14 +312,17 @@ public sealed class ModelCollisionFiles
         return success;
     }
 
-    private bool SaveLayerFile(ModelCollisionFile file)
+    private bool PrepareLayerFile(ModelCollisionFile file, ModelSave save)
     {
         var fs = Wrapper.Parent.TargetFS;
         var otherPath = GetBinderPath(Other(file.Type));
+        var isNewBinder = false;
 
-        BND4 binder;
-
-        if (fs.FileExists(file.BinderPath))
+        // Another model of the container may have put its file in the same binder already
+        if (save.LayerBinders.TryGetValue(file.BinderPath, out var binder))
+        {
+        }
+        else if (fs.FileExists(file.BinderPath))
         {
             binder = BND4.Read(fs.ReadFileOrThrow(file.BinderPath));
         }
@@ -328,6 +347,7 @@ public sealed class ModelCollisionFiles
             other.Files.Clear();
             other.Files.Add(MakeEntry(template, template.ID, file));
             binder = other;
+            isNewBinder = true;
         }
 
         // The new binder made above already holds the file
@@ -335,7 +355,7 @@ public sealed class ModelCollisionFiles
 
         if (entry != null)
         {
-            if (fs.FileExists(file.BinderPath))
+            if (!isNewBinder)
                 entry.Bytes = WriteDocument(file.Document, entry.Bytes);
         }
         else
@@ -354,7 +374,7 @@ public sealed class ModelCollisionFiles
             binder.Files.Add(MakeEntry(template, id, file));
         }
 
-        Project.VFS.ProjectFS.WriteFile(file.BinderPath, binder.Write());
+        save.LayerBinders[file.BinderPath] = binder;
         return true;
     }
 

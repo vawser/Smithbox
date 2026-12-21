@@ -857,11 +857,11 @@ public class CutsceneEditorView : IEditorView
     }
 
     /// <summary>
-    /// After a save (<see cref="CutsceneEditorScreen.SaveFiles" />). With cutscenes added, renamed or deleted, the undo
-    /// history goes: undoing them after they are written would leave the list and the project apart. A reverted
-    /// cutscene shown here is built again, as it is the game's now.
+    /// After a save has started, with its cameras baked. With cutscenes added, renamed or deleted, the undo history
+    /// goes: undoing them once they are written would leave the list and the project apart. A reverted cutscene shown
+    /// here is built again, as it is the game's now.
     /// </summary>
-    public void AfterSave(bool filesChanged, bool shownWasReverting)
+    public void AfterSaveStarted(bool filesChanged, bool shownWasReverting)
     {
         if (filesChanged)
             ActionManager.Clear();

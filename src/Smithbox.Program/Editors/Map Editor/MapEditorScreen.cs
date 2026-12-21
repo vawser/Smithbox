@@ -658,10 +658,18 @@ public class MapEditorScreen : EditorScreen
         return activeView.ViewportWindow.InputCaptured();
     }
 
+    /// <summary>Compresses and writes the saved MSBs in the background (polled by ProjectEntry)</summary>
+    public BackgroundSave Saves { get; } = new();
+
     /// <param name="autoSave">An autosave: skipped unless allowed, and it opens no windows</param>
     /// <param name="skipCheck">Save without the save check, as Save Anyway does</param>
-    public void Save(bool autoSave = false, bool skipCheck = false)
+    /// <param name="wait">Return once the files are written, rather than writing the MSBs in the background</param>
+    public void Save(bool autoSave = false, bool skipCheck = false, bool wait = false)
     {
+        // An autosave can wait for the next one
+        if (autoSave && Saves.IsWriting)
+            return;
+
         var activeView = ViewHandler.ActiveView;
 
         if (activeView == null)
@@ -691,7 +699,7 @@ public class MapEditorScreen : EditorScreen
             // Saves the modified files of all loaded maps, including their collision and navmesh binders
             if (autoSave && CFG.Current.MapEditor.MapEditor_Allow_Automatic_Save || !autoSave)
             {
-                activeView.Universe.SaveAllMaps();
+                activeView.Universe.SaveAllMaps(autoSave);
 
                 // Load list, entry file list, parts token ID list and AI thread info edits are kept per view, so each view's are saved
                 foreach (var view in ViewHandler.Views)
@@ -706,7 +714,7 @@ public class MapEditorScreen : EditorScreen
         }
         catch (SavingFailedException e)
         {
-            if (autoSave)
+            if (autoSave || CrashRecovery.Active)
             {
                 // No dialog for an autosave: it would reappear every interval until the problem is fixed.
                 // The map is marked in the Map List instead (MapContainer.SaveError).
@@ -718,6 +726,9 @@ public class MapEditorScreen : EditorScreen
             }
         }
 
+        if (wait)
+            Saves.Finish();
+
         // Save the configuration JSONs
         Smithbox.Instance.SaveConfiguration();
     }
@@ -725,6 +736,9 @@ public class MapEditorScreen : EditorScreen
 
     public List<string> GetUnsavedFiles()
     {
+        // A save that has just been written still lists its maps until it is completed
+        Saves.Poll();
+
         var files = new List<string>();
 
         var bank = Project.Handler.MapData?.PrimaryBank;
@@ -762,8 +776,9 @@ public class MapEditorScreen : EditorScreen
     public void SaveUnsaved()
     {
         // From the unsaved changes prompt when exiting or closing the project, which can't wait for the Save
-        // Check window; a failure still shows the save-failure dialog
-        Save(skipCheck: true);
+        // Check window; a failure still shows the save-failure dialog. Finished on return: after a crash, no later
+        // frame would complete it.
+        Save(skipCheck: true, wait: true);
     }
 
     /// <summary>

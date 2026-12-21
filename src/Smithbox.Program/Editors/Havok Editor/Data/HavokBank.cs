@@ -55,7 +55,10 @@ public class HavokBank : IDisposable
     /// <summary>
     /// The binders whose file list or stored bytes differ from disk (file actions not yet saved)
     /// </summary>
-    private readonly HashSet<FileDictionaryEntry> StagedBinders = new();
+    private readonly Dictionary<FileDictionaryEntry, EditState> StagedBinders = new();
+
+    private bool IsStaged(FileDictionaryEntry fileEntry) =>
+        StagedBinders.TryGetValue(fileEntry, out var state) && state.IsDirty;
 
     public HavokBank(ProjectEntry project)
     {
@@ -130,7 +133,7 @@ public class HavokBank : IDisposable
 
     private bool IsBinderDirty(FileDictionaryEntry fileEntry, Dictionary<string, HavokFileWrapper> files)
     {
-        return StagedBinders.Contains(fileEntry) || files.Values.Any(e => e.IsDirty);
+        return IsStaged(fileEntry) || files.Values.Any(e => e.IsDirty);
     }
 
     // ---- vanilla comparison of the files inside a binder (the file list's colours)
@@ -279,7 +282,7 @@ public class HavokBank : IDisposable
     /// </summary>
     public bool HasStagedChanges(FileDictionaryEntry fileEntry)
     {
-        return fileEntry != null && StagedBinders.Contains(fileEntry);
+        return fileEntry != null && IsStaged(fileEntry);
     }
 
     /// <summary>
@@ -300,7 +303,7 @@ public class HavokBank : IDisposable
             foreach (var (fileEntry, files) in bankDict)
             {
                 // Staged file actions are saved with the binder too
-                if (StagedBinders.Contains(fileEntry))
+                if (IsStaged(fileEntry))
                     result.Add($"{fileEntry.Path} : {LOC.Get("HAVOK_Data_Unsaved_File_Actions")}");
 
                 foreach (var (path, wrapper) in files)
@@ -441,30 +444,38 @@ public class HavokBank : IDisposable
     #endregion
 
     #region Save
+    /// <summary>Compresses and writes the saved binders in the background (ER's player animations take 9 seconds)</summary>
+    public BackgroundSave Saves { get; } = new();
+
     /// <summary>
     /// Save the modified files within the passed binder.
     /// The passed internal file is also saved if unmodified saves are allowed.
     /// </summary>
-    public bool SaveHavokFile(HavokCategoryMode category, FileDictionaryEntry fileEntry, string internalFilePath)
+    /// <param name="finished">Runs once the save is done, with whether the binder was written</param>
+    public void SaveHavokFile(HavokCategoryMode category, FileDictionaryEntry fileEntry, string internalFilePath, Action<bool> finished)
     {
-        var bankDict = GetBank(category);
+        // Before reading the project's binder again
+        Saves.Finish();
 
-        if (bankDict == null || fileEntry == null)
-            return false;
+        if (fileEntry == null || GetBank(category)?.TryGetValue(fileEntry, out var files) != true)
+        {
+            finished(false);
+            return;
+        }
 
-        if (!bankDict.TryGetValue(fileEntry, out var files))
-            return false;
-
-        return SaveBinder(fileEntry, files, internalFilePath, IsCombinedCategory(category));
+        SaveBinders([(fileEntry, files, internalFilePath, IsCombinedCategory(category))], finished);
     }
 
     /// <summary>
-    /// Save all binders that contain modified files. Returns whether any binder was written
-    /// (failures are logged per binder).
+    /// Save all binders that contain modified files (failures are logged per binder).
     /// </summary>
-    public bool SaveAllHavokFiles()
+    /// <param name="finished">Runs once the save is done, with whether any binder was written</param>
+    public void SaveAllHavokFiles(Action<bool> finished)
     {
-        var anyWritten = false;
+        // Before reading the project's binders again
+        Saves.Finish();
+
+        var binders = new List<(FileDictionaryEntry, Dictionary<string, HavokFileWrapper>, string, bool)>();
 
         foreach (var category in Enum.GetValues<HavokCategoryMode>())
         {
@@ -479,12 +490,27 @@ public class HavokBank : IDisposable
                 if (!IsBinderDirty(fileEntry, files))
                     continue;
 
-                if (SaveBinder(fileEntry, files, null, IsCombinedCategory(category)))
-                    anyWritten = true;
+                binders.Add((fileEntry, files, null, IsCombinedCategory(category)));
             }
         }
 
-        return anyWritten;
+        SaveBinders(binders, finished);
+    }
+
+    private void SaveBinders(List<(FileDictionaryEntry Entry, Dictionary<string, HavokFileWrapper> Files, string Selected, bool IsCombined)> binders,
+        Action<bool> finished)
+    {
+        var anyWritten = false;
+
+        // A binder can be listed in more than one category. It is written once, with the files of each: a second write
+        // would start from the stored binder, without the first one's files.
+        var jobs = binders
+            .GroupBy(b => b.Entry)
+            .Select(g => PrepareBinder(g.Key, g.Select(b => (b.Files, b.Selected)).ToList(), g.First().IsCombined, () => anyWritten = true))
+            .Where(j => j != null)
+            .ToList();
+
+        Saves.Start(jobs, () => finished(anyWritten));
     }
     #endregion
 
@@ -677,45 +703,47 @@ public class HavokBank : IDisposable
     /// <summary>
     /// Write the container to the project, writing both the BHD and BDT for a BXF
     /// </summary>
-    private void WriteContainer(FileDictionaryEntry fileEntry, IBinder binder)
-    {
-        // The saved files change: their vanilla status is worked out again
-        EntryStatuses.TryRemove(fileEntry, out _);
+    private void WriteContainer(FileDictionaryEntry fileEntry, IBinder binder) => PrepareContainer(fileEntry, binder)();
 
+    /// <summary>
+    /// Serialize the container; the returned action compresses and writes it, and no longer needs the binder
+    /// </summary>
+    private Action PrepareContainer(FileDictionaryEntry fileEntry, IBinder binder)
+    {
+        var projectFs = Project.VFS.ProjectFS;
         byte[] bhdBytes;
         byte[] bdtBytes;
+
+        Action Compressed(byte[] bytes, DCX.Type compression) => () =>
+            projectFs.WriteFile(fileEntry.Path, compression == DCX.Type.None ? bytes : DCX.Compress(bytes, compression));
 
         // A loose file is written as itself
         if (IsLooseFile(fileEntry))
         {
-            Project.VFS.ProjectFS.WriteFile(fileEntry.Path, binder.Files[0].Bytes.ToArray());
-            return;
+            return Compressed(binder.Files[0].Bytes.ToArray(), DCX.Type.None);
         }
 
         switch (binder)
         {
             case BND3 bnd3:
-                Project.VFS.ProjectFS.WriteFile(fileEntry.Path, bnd3.Write());
-                break;
+                return Compressed(bnd3.Write(DCX.Type.None), bnd3.Compression);
 
             case BND4 bnd4:
-                Project.VFS.ProjectFS.WriteFile(fileEntry.Path, bnd4.Write());
-                break;
+                return Compressed(bnd4.Write(DCX.Type.None), bnd4.Compression);
 
             case BXF3 bxf3:
                 bxf3.Write(out bhdBytes, out bdtBytes);
-
-                Project.VFS.ProjectFS.WriteFile(fileEntry.Path, bhdBytes);
-                Project.VFS.ProjectFS.WriteFile(GetBdtPath(fileEntry.Path), bdtBytes);
                 break;
 
             case BXF4 bxf4:
                 bxf4.Write(out bhdBytes, out bdtBytes);
-
-                Project.VFS.ProjectFS.WriteFile(fileEntry.Path, bhdBytes);
-                Project.VFS.ProjectFS.WriteFile(GetBdtPath(fileEntry.Path), bdtBytes);
                 break;
+
+            default:
+                throw new NotSupportedException($"Can't write a {binder.GetType().Name}");
         }
+
+        return () => projectFs.WritePair(fileEntry.Path, bhdBytes, GetBdtPath(fileEntry.Path), bdtBytes);
     }
 
     /// <summary>
@@ -812,7 +840,10 @@ public class HavokBank : IDisposable
             change();
         }
 
-        StagedBinders.Add(fileEntry);
+        if (!StagedBinders.TryGetValue(fileEntry, out var staged))
+            StagedBinders[fileEntry] = staged = new EditState();
+
+        staged.Set(true);
         FileListVersion++;
     }
 
@@ -984,7 +1015,7 @@ public class HavokBank : IDisposable
             }
 
             // A refreshed binder with nothing staged and no file-action history is read from disk again
-            if (!StagedBinders.Contains(fileEntry) && !pinnedBinders.Contains(fileEntry))
+            if (!IsStaged(fileEntry) && !pinnedBinders.Contains(fileEntry))
             {
                 DropWorkingBinder(fileEntry);
             }
@@ -1251,18 +1282,22 @@ public class HavokBank : IDisposable
 
     #region Save Internals
     /// <summary>
-    /// Write the binder: its modified files, and its staged file actions if it has any. Uses the working binder
-    /// when file actions have touched it (and keeps it, so their undo history stays valid), otherwise a fresh
-    /// read from disk. Returns whether the container was written.
+    /// The binder as it is now, to write: its modified files (<paramref name="lists"/>: a category's files, and the
+    /// selected one), and its staged file actions if it has any. Uses the working binder when file actions have
+    /// touched it (and keeps it, so their undo history stays valid), otherwise a fresh read from disk. Null, with the
+    /// reason logged, if there is nothing to write or it failed.
     /// </summary>
-    private bool SaveBinder(FileDictionaryEntry fileEntry, Dictionary<string, HavokFileWrapper> files, string selectedFilePath, bool isCombined)
+    /// <param name="written">Runs once the binder is written</param>
+    private SaveJob PrepareBinder(FileDictionaryEntry fileEntry, List<(Dictionary<string, HavokFileWrapper> Files, string Selected)> lists,
+        bool isCombined, Action written)
     {
-        var targets = files.Values.Where(e => e.IsLoaded() && e.IsDirty).ToList();
-        var hasStagedChanges = StagedBinders.Contains(fileEntry);
+        var targets = lists.SelectMany(l => l.Files.Values).Where(e => e.IsLoaded() && e.IsDirty).Distinct().ToList();
+        var hasStagedChanges = IsStaged(fileEntry);
 
-        if (AllowUnmodifiedSave() && selectedFilePath != null)
+        foreach (var (files, selectedFilePath) in lists)
         {
-            if (files.TryGetValue(selectedFilePath, out var selectedWrapper) && selectedWrapper.IsLoaded() && !selectedWrapper.IsDirty)
+            if (AllowUnmodifiedSave() && selectedFilePath != null && files.TryGetValue(selectedFilePath, out var selectedWrapper)
+                && selectedWrapper.IsLoaded() && !selectedWrapper.IsDirty)
             {
                 targets.Add(selectedWrapper);
             }
@@ -1271,7 +1306,7 @@ public class HavokBank : IDisposable
         if (targets.Count == 0 && !hasStagedChanges)
         {
             Smithbox.Log(this, LOC.Get("EDITOR_Data_Skip_File_Save", fileEntry.Filename));
-            return false;
+            return null;
         }
 
         // Container
@@ -1285,59 +1320,104 @@ public class HavokBank : IDisposable
         catch (Exception ex)
         {
             Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Read_Container", fileEntry.Path), ex);
-            return false;
+            return null;
         }
 
         if (binder == null)
         {
             Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Locate_Container", fileEntry.Path));
-            return false;
+            return null;
         }
 
-        using var ownedBinder = owned ? binder : null;
+        // Before serializing: a file action or an edit made while the binder is written stays unsaved
+        StagedBinders.TryGetValue(fileEntry, out var staged);
+        var stagedVersion = staged?.BeginSave() ?? 0;
 
         // Binder Files
-        var writtenFiles = new List<HavokFileWrapper>();
+        var writtenFiles = new List<(HavokFileWrapper Wrapper, long Version)>();
+        var compress = new List<Action>();
 
         foreach (var target in targets)
         {
-            if (HandleBinderFile(binder, target))
+            var version = target.Edits.BeginSave();
+
+            if (HandleBinderFile(binder, target, compress))
             {
-                writtenFiles.Add(target);
+                writtenFiles.Add((target, version));
             }
         }
 
         // Staged file actions are written even when no file failed or was edited
         if (writtenFiles.Count == 0 && !hasStagedChanges)
-            return false;
-
-        // Save Binder
-        try
         {
-            WriteContainer(fileEntry, binder);
+            if (owned)
+                binder.Dispose();
 
-            foreach (var fileWrapper in writtenFiles)
+            return null;
+        }
+
+        Action write;
+
+        if (owned)
+        {
+            // Read for this save, so the worker has it to itself
+            write = () =>
             {
-                fileWrapper.IsDirty = false;
+                using (binder)
+                {
+                    foreach (var action in compress)
+                        action();
+
+                    WriteContainer(fileEntry, binder);
+                }
+            };
+        }
+        else
+        {
+            // The views and file actions go on using the working binder, so only its bytes go to the worker
+            try
+            {
+                foreach (var action in compress)
+                    action();
+
+                write = PrepareContainer(fileEntry, binder);
+            }
+            catch (Exception ex)
+            {
+                Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", fileEntry.Path), ex);
+                return null;
+            }
+        }
+
+        return new SaveJob(write, error =>
+        {
+            // The saved files changed: their vanilla status is worked out again
+            EntryStatuses.TryRemove(fileEntry, out _);
+
+            if (error != null)
+            {
+                Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", fileEntry.Path), error);
+                return;
             }
 
-            StagedBinders.Remove(fileEntry);
+            foreach (var (wrapper, version) in writtenFiles)
+                wrapper.Edits.ClearIfUnchanged(version);
+
+            staged?.ClearIfUnchanged(stagedVersion);
 
             Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", fileEntry.Filename));
-        }
-        catch (Exception ex)
+            written();
+        })
         {
-            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", fileEntry.Path), ex);
-            return false;
-        }
-
-        return true;
+            Files = (Project.VFS.ProjectFS, isCombined ? [fileEntry.Path, GetBdtPath(fileEntry.Path)] : [fileEntry.Path])
+        };
     }
 
     /// <summary>
-    /// Write the Havok file into its binder file. Returns false if the file failed to write.
+    /// Write the Havok file into its binder file. One stored compressed is compressed by an action added to
+    /// <paramref name="compress"/>, to run before the binder is written. Returns false if the file failed to write.
     /// </summary>
-    private bool HandleBinderFile(IBinder binder, HavokFileWrapper fileWrapper)
+    private bool HandleBinderFile(IBinder binder, HavokFileWrapper fileWrapper, List<Action> compress)
     {
         var file = binder.Files.FirstOrDefault(e => e.Name == fileWrapper.Key);
 
@@ -1353,10 +1433,16 @@ public class HavokBank : IDisposable
             // In the form the file was read: container, SDK, header and compendium reference
             var fileBytes = HavokFile.Write(fileWrapper.Document);
 
-            // Keep the compression the file already uses
-            file.Bytes = IsDcxFile(file.Name)
-                ? DCX.Compress(fileBytes, GetExistingDCXType(file))
-                : fileBytes;
+            if (IsDcxFile(file.Name))
+            {
+                // Keep the compression the file already uses
+                var compression = GetExistingDCXType(file);
+                compress.Add(() => file.Bytes = DCX.Compress(fileBytes, compression));
+            }
+            else
+            {
+                file.Bytes = fileBytes;
+            }
         }
         catch (Exception ex)
         {

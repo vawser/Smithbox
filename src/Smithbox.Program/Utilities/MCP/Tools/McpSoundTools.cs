@@ -213,7 +213,7 @@ public static class McpSoundTools
             try
             {
                 if (fmt == SoundExportFormat.Wem)
-                    File.WriteAllBytes(file, entry.Source.ReadBytes?.Invoke() ?? throw new InvalidOperationException("The sound's data could not be read."));
+                    ConfigFiles.WriteBytes(file, entry.Source.ReadBytes?.Invoke() ?? throw new InvalidOperationException("The sound's data could not be read."));
                 else
                     VgmstreamCli.DecodeToFile(entry.Source, file);
             }

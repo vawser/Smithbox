@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Org.BouncyCastle.Crypto;
 using SoulsFormats;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 using StudioCore.Editors.GparamEditor;
 using StudioCore.Renderer;
 using StudioCore.Utilities;
@@ -362,12 +363,16 @@ public class MaterialBank : IDisposable
     }
 
     /// <summary>
-    /// Saves every binder holding a material with unsaved changes, without needing a view. Returns false if any
-    /// binder failed to save.
+    /// Saves every binder holding a material with unsaved changes, without needing a view. They are
+    /// written in the background; one that fails is logged and stays unsaved.
     /// </summary>
-    public bool SaveAllDirty()
+    /// <param name="finished">Runs once the binders are written and marked as saved</param>
+    public void SaveAllDirty(bool wait = false, Action finished = null)
     {
-        var success = true;
+        // Before reading the project's binders again
+        Saves.Finish();
+
+        var jobs = new List<SaveJob>();
         var warnings = 0;
 
         IEnumerable<IMaterialBinder> binders = (MTDs?.Values ?? Enumerable.Empty<MTDWrapper>()).Cast<IMaterialBinder>()
@@ -394,19 +399,24 @@ public class MaterialBank : IDisposable
             if (blocked.Count > 0)
             {
                 Smithbox.LogError(this, LOC.Get("MAT_Check_Save_Blocked", wrapper.Name, string.Join(", ", blocked)));
-                success = false;
                 continue;
             }
 
-            if (!wrapper.SaveDirtyFiles())
-                success = false;
+            if (wrapper.PrepareSave() is { } job)
+                jobs.Add(job);
         }
 
         if (warnings > 0)
             Smithbox.Log(this, LOC.Get("MAT_Check_Save_Warnings", warnings));
 
-        return success;
+        Saves.Start(jobs, finished);
+
+        if (wait)
+            Saves.Finish();
     }
+
+    /// <summary>Compresses and writes the saved binders in the background (ER's takes about ten seconds)</summary>
+    public BackgroundSave Saves { get; } = new();
 
     #region Dispose
     public void Dispose()

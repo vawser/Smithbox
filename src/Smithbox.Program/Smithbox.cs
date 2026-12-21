@@ -813,7 +813,7 @@ public class Smithbox
     }
 
     /// <summary>
-    /// Called from Program.cs - Saves modded files to a recovery directory in the mod folder on crash
+    /// Called from Program.cs - Saves the unsaved changes to a recovery folder in the mod folder on crash
     /// </summary>
     public void AttemptSaveOnCrash()
     {
@@ -833,6 +833,13 @@ public class Smithbox
             {
                 Console.WriteLine("Failed to clear the auto-load of the crashed project : " + e.Message);
             }
+        }
+
+        // The automated modes open projects of their own and never save
+        if (Orchestrator != null && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active
+            && !StudioCore.Utilities.MCP.McpCaptureMode.Active)
+        {
+            CrashRecovery.SaveUnsavedWork(Orchestrator.Projects);
         }
 
         if (!_initialLoadComplete)

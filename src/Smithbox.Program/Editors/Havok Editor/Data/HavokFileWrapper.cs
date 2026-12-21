@@ -1,4 +1,5 @@
 using Havok.Shared;
+using StudioCore.Editors.Common;
 
 namespace StudioCore.Editors.HavokEditor;
 
@@ -27,12 +28,17 @@ public class HavokFileWrapper
     /// <summary>
     /// Whether the file has been modified since it was last loaded or saved
     /// </summary>
-    public bool IsDirty { get; set; }
+    public bool IsDirty
+    {
+        get => Edits.IsDirty;
+        set => Edits.Set(value);
+    }
+
+    public EditState Edits { get; } = new();
 
     public HavokFileWrapper(string key)
     {
         Key = key;
-        IsDirty = false;
     }
 
     public bool IsLoaded()

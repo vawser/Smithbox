@@ -951,15 +951,13 @@ public class TimeActContainerWrapper
             case BXF3 bxf3:
                 bxf3.Write(out bhdBytes, out bdtBytes);
 
-                Project.VFS.ProjectFS.WriteFile(path, bhdBytes);
-                Project.VFS.ProjectFS.WriteFile(GetBdtPath(path), bdtBytes);
+                Project.VFS.ProjectFS.WritePair(path, bhdBytes, GetBdtPath(path), bdtBytes);
                 break;
 
             case BXF4 bxf4:
                 bxf4.Write(out bhdBytes, out bdtBytes);
 
-                Project.VFS.ProjectFS.WriteFile(path, bhdBytes);
-                Project.VFS.ProjectFS.WriteFile(GetBdtPath(path), bdtBytes);
+                Project.VFS.ProjectFS.WritePair(path, bhdBytes, GetBdtPath(path), bdtBytes);
                 break;
         }
     }

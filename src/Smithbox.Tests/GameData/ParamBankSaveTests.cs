@@ -158,4 +158,61 @@ public class ParamBankSaveTests
 
         throw new InvalidOperationException("No plain number field found in any param");
     }
+
+    /// <summary>
+    /// The save crash recovery relies on: with the project's writes redirected, a param save leaves the mod's files
+    /// as they were, and the recovered regulation holds the edit.
+    /// </summary>
+    [GameDataTheory]
+    [InlineData("ER")]
+    [InlineData("DS3")]
+    public async Task RedirectedSave_WritesTheEditToTheRecoveryFolderOnly(string game)
+    {
+        var folder = GameDataSource.FolderOf(game);
+        if (folder == null)
+        {
+            _output.WriteLine($"No folder for {game} in the game data file");
+            return;
+        }
+
+        TestLogging.Init();
+        CFG.Current ??= new CFG();
+
+        var projectFolder = Path.Combine(Path.GetTempPath(), "SmithboxRecovery_" + Guid.NewGuid().ToString("N"));
+        var recovery = Path.Combine(projectFolder, ".recovery", "now");
+        Directory.CreateDirectory(recovery);
+
+        try
+        {
+            // A mod that already has saved params
+            var project = await LoadProject(game, folder, projectFolder);
+            var bank = project.Handler.ParamData.PrimaryBank;
+            ChangeOneValue(bank);
+            Assert.True(await bank.Save(), "Save reported failure");
+
+            var before = Directory.GetFiles(projectFolder, "*", SearchOption.AllDirectories)
+                .ToDictionary(f => f, f => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(f))));
+            Assert.NotEmpty(before);
+
+            var (paramName, rowId, field, newValue) = ChangeOneValue(bank);
+
+            ((Andre.IO.VFS.RealVirtualFileSystem)project.VFS.ProjectFS).RedirectWrites(recovery);
+            Assert.True(await bank.Save(), "Redirected save reported failure");
+            Assert.False(bank.IsDirty());
+
+            var after = Directory.GetFiles(projectFolder, "*", SearchOption.AllDirectories)
+                .Where(f => !f.StartsWith(recovery)).ToList();
+            Assert.Equal(before.Keys.Order(), after.Order());
+            foreach (var (file, hash) in before)
+                Assert.Equal(hash, Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(file))));
+
+            var recovered = await LoadProject(game, folder, recovery);
+            var row = recovered.Handler.ParamData.PrimaryBank.Params[paramName].Rows.First(r => r.ID == rowId);
+            Assert.Equal(newValue, row[field]!.Value.Value);
+        }
+        finally
+        {
+            Directory.Delete(projectFolder, true);
+        }
+    }
 }

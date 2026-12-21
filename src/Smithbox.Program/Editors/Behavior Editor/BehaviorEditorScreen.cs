@@ -199,10 +199,15 @@ public class BehaviorEditorScreen : EditorScreen
         }
     }
 
+    public BackgroundSave Saves => HavokBehaviors != null ? HavokBehaviors.Saves : Bank?.Saves;
+
     public List<string> GetUnsavedFiles()
     {
         if (HavokBehaviors != null)
             return HavokBehaviors.GetUnsavedFiles();
+
+        // A save that has just been written still lists its files until it is completed
+        Saves?.Poll();
 
         return Bank?.GetDirtyFiles() ?? new();
     }
@@ -215,7 +220,7 @@ public class BehaviorEditorScreen : EditorScreen
             return;
         }
 
-        Bank?.SaveAllDirty();
+        Bank?.SaveAllDirty(wait: true);
         Smithbox.Instance.SaveConfiguration();
     }
 
@@ -223,16 +228,23 @@ public class BehaviorEditorScreen : EditorScreen
     /// Saves every behbnd with unsaved .bhv changes. With Allow Unmodified Save, the selected file is written even
     /// if it has none (useful to check a save reproduces the game's file).
     /// </summary>
-    public void Save(bool autoSave = false)
+    /// <param name="wait">Return once the files are written, rather than writing them in the background</param>
+    public void Save(bool autoSave = false, bool wait = false)
     {
         // Every binder with unsaved changes (the Save keybind of the Havok windows does the same)
         if (HavokBehaviors != null)
         {
-            HavokBehaviors.SaveAll(autoSave);
+            HavokBehaviors.SaveAll(autoSave, wait);
             return;
         }
 
         var bank = Bank;
+
+        // An automatic save can wait for the next one
+        if (autoSave && Saves?.IsWriting == true)
+            return;
+
+        Saves?.Finish();
 
         if (bank != null && (!autoSave || CFG.Current.BehaviorEditor.BehaviorEditor_Allow_Automatic_Save))
         {
@@ -250,7 +262,7 @@ public class BehaviorEditorScreen : EditorScreen
             }
             else
             {
-                bank.SaveAllDirty();
+                bank.SaveAllDirty(wait);
             }
         }
 

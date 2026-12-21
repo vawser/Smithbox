@@ -1,4 +1,5 @@
 ﻿using SoulsFormats;
+using StudioCore.Editors.Common;
 using System;
 
 namespace StudioCore.Editors.TextEditor;
@@ -31,7 +32,14 @@ public class TextFmgWrapper : IComparable<TextFmgWrapper>
     /// <summary>
     /// Whether the FMG has been modified since it was last loaded or saved
     /// </summary>
-    public bool IsDirty { get; set; }
+    public bool IsDirty
+    {
+        get => Edits.IsDirty;
+        set => Edits.Set(value);
+    }
+
+    /// <summary>The state behind <see cref="IsDirty"/>, for a save to clear only what it wrote</summary>
+    public EditState Edits { get; } = new();
 
     public TextFmgWrapper()
     {

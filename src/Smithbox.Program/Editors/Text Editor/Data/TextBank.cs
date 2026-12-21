@@ -2,6 +2,7 @@ using Andre.IO.VFS;
 using Microsoft.Extensions.Logging;
 using SoulsFormats;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 using StudioCore.Utilities;
 using System;
 using System.Collections.Concurrent;
@@ -387,185 +388,157 @@ public class TextBank : IDisposable
     }
 
     /// <summary>
-    /// Save all modified FMG Containers
+    /// The files to write for every modified FMG container: serialized here, for a <see cref="BackgroundSave"/> to
+    /// compress and write.
     /// </summary>
     /// <remarks>
-    /// Runs synchronously on the calling (UI) thread. FMG.Write sorts each FMG's entry
-    /// list in place, so writing on a worker thread raced the UI drawing and editing
-    /// the same lists, and could clear the dirty flag of an edit made mid-save.
+    /// On the UI thread, as FMG.Write sorts each FMG's entry list in place, which would race the UI drawing and editing
+    /// the same lists. An edit made while the files are written keeps its FMG marked as modified.
     /// </remarks>
-    public bool SaveTextFiles()
+    public List<SaveJob> PrepareTextFiles()
     {
-        var success = true;
-
-        foreach (var (fileEntry, containerInfo) in Containers)
-        {
-            // Only save the files that have been modified
-            if (!containerInfo.IsDirty())
-                continue;
-
-            if (Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S)
-            {
-                if (!SaveLooseFmg(fileEntry, containerInfo))
-                    success = false;
-            }
-            else
-            {
-                if (!SaveFmgContainer(fileEntry, containerInfo))
-                    success = false;
-            }
-        }
-
-        return success;
+        return Containers
+            .Where(e => e.Value.IsDirty())
+            .Select(e => PrepareContainer(e.Key, e.Value))
+            .Where(e => e != null)
+            .ToList();
     }
 
     /// <summary>
-    /// Save passed FMG container
+    /// The file to write for one container (a loose FMG in DS2), or null if there is nothing to save or it can't be
+    /// saved, which is logged.
     /// </summary>
-    public bool SaveFmgContainer(FileDictionaryEntry entry, TextContainerWrapper containerWrapper)
+    public SaveJob PrepareContainer(FileDictionaryEntry entry, TextContainerWrapper containerWrapper)
     {
         if (entry == null || containerWrapper == null || containerWrapper.FmgWrappers == null)
-            return false;
+            return null;
 
         if (!CFG.Current.TextEditor.TextEditor_Allow_Unmodified_Save)
         {
             if (!containerWrapper.IsDirty())
             {
                 Smithbox.Log(this, LOC.Get("EDITOR_Data_Skip_File_Save", entry.Filename));
-                return false;
+                return null;
             }
         }
+
+        if (Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S)
+            return PrepareLooseFmg(entry, containerWrapper);
 
         if (!TargetFS.FileExists(entry.Path))
         {
             Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Locate_Container", entry.Path));
-            return false;
+            return null;
         }
-
-        if (Project.Descriptor.ProjectType is ProjectType.DS1 or ProjectType.DS1R or ProjectType.DES)
-        {
-            return HandleContainer_BND3(entry, containerWrapper);
-        }
-        else
-        {
-            return HandleContainer_BND4(entry, containerWrapper);
-        }
-    }
-
-    private bool HandleContainer_BND3(FileDictionaryEntry entry, TextContainerWrapper containerWrapper)
-    {
-        // Container
-        var containerFileData = TargetFS.ReadFile(entry.Path);
-
-        if (containerFileData == null)
-        {
-            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Read_Container", entry.Path));
-            return false;
-        }
-
-        // Binder
-        BND3 binder;
 
         try
         {
-            binder = BND3.Read(containerFileData.Value);
+            var data = TargetFS.ReadFile(entry.Path)
+                ?? throw new FileNotFoundException(entry.Path);
+
+            if (Project.Descriptor.ProjectType is ProjectType.DS1 or ProjectType.DS1R or ProjectType.DES)
+            {
+                using var bnd3 = BND3.Read(data);
+                return PrepareBinder(entry, containerWrapper, bnd3, () => bnd3.Write(DCX.Type.None));
+            }
+
+            using var bnd4 = BND4.Read(data);
+            return PrepareBinder(entry, containerWrapper, bnd4, () => bnd4.Write(DCX.Type.None));
         }
         catch (Exception ex)
         {
             Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Read_Container", entry.Path), ex);
-            return false;
-        }
-
-        using (binder)
-        {
-            // Binder Files
-            var isFilesWritten = true;
-
-            foreach (var curFile in binder.Files)
-            {
-                if (!HandleBinderFile(curFile, containerWrapper))
-                    isFilesWritten = false;
-            }
-
-            // Save Binder
-            try
-            {
-                var writeFile = binder.Write(containerWrapper.CompressionType);
-
-                Project.VFS.ProjectFS.WriteFile(entry.Path, writeFile);
-
-                // Only clear the dirty state if every FMG was written successfully
-                if (isFilesWritten)
-                    containerWrapper.ClearDirtyState();
-
-                Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", entry.Filename));
-            }
-            catch (Exception ex)
-            {
-                Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", entry.Path), ex);
-                return false;
-            }
-
-            return isFilesWritten;
+            return null;
         }
     }
 
-    private bool HandleContainer_BND4(FileDictionaryEntry entry, TextContainerWrapper containerWrapper)
+    private SaveJob PrepareBinder(FileDictionaryEntry entry, TextContainerWrapper containerWrapper, IBinder binder, Func<byte[]> write)
     {
-        // Container
-        var containerFileData = TargetFS.ReadFile(entry.Path);
+        var versions = BeginSave(containerWrapper);
+        var isFilesWritten = true;
 
-        if (containerFileData == null)
+        foreach (var curFile in binder.Files)
         {
-            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Read_Container", entry.Path));
-            return false;
+            if (!HandleBinderFile(curFile, containerWrapper))
+                isFilesWritten = false;
         }
 
-        // Binder
-        BND4 binder;
+        byte[] bytes;
 
         try
         {
-            binder = BND4.Read(containerFileData.Value);
+            bytes = write();
         }
         catch (Exception ex)
         {
-            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Read_Container", entry.Path), ex);
-            return false;
+            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", entry.Path), ex);
+            return null;
         }
 
-        using (binder)
-        {
-            // Binder Files
-            var isFilesWritten = true;
+        var compression = containerWrapper.CompressionType;
+        var projectFs = Project.VFS.ProjectFS;
 
-            foreach (var curFile in binder.Files)
+        return new SaveJob(
+            () => projectFs.WriteFile(entry.Path, compression == DCX.Type.None ? bytes : DCX.Compress(bytes, compression)),
+            error =>
             {
-                if (!HandleBinderFile(curFile, containerWrapper))
-                    isFilesWritten = false;
-            }
-
-            // Save Binder
-            try
-            {
-                var writeFile = binder.Write(containerWrapper.CompressionType);
-
-                Project.VFS.ProjectFS.WriteFile(entry.Path, writeFile);
+                if (error != null)
+                {
+                    Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", entry.Path), error);
+                    return;
+                }
 
                 // Only clear the dirty state if every FMG was written successfully
                 if (isFilesWritten)
-                    containerWrapper.ClearDirtyState();
+                    ClearSaved(versions);
 
                 Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", entry.Filename));
-            }
-            catch (Exception ex)
-            {
-                Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", entry.Path), ex);
-                return false;
-            }
+            }) { Files = (projectFs, [entry.Path]) };
+    }
 
-            return isFilesWritten;
+    private SaveJob PrepareLooseFmg(FileDictionaryEntry entry, TextContainerWrapper containerWrapper)
+    {
+        var fmgWrapper = containerWrapper.FmgWrappers.FirstOrDefault();
+
+        if (fmgWrapper == null)
+        {
+            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Locate_External_File", entry.Path));
+            return null;
         }
+
+        try
+        {
+            var versions = BeginSave(containerWrapper);
+            var bytes = fmgWrapper.File.Write();
+            var projectFs = Project.VFS.ProjectFS;
+
+            return new SaveJob(() => projectFs.WriteFile(entry.Path, bytes), error =>
+            {
+                if (error != null)
+                {
+                    Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_File", entry.Path), error);
+                    return;
+                }
+
+                ClearSaved(versions);
+                Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", entry.Filename));
+            }) { Files = (projectFs, [entry.Path]) };
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_File", entry.Path), e);
+            return null;
+        }
+    }
+
+    // Each FMG's edit version before it is serialized: one edited while the file is written stays modified
+    private static List<(EditState Edits, long Version)> BeginSave(TextContainerWrapper containerWrapper)
+        => containerWrapper.FmgWrappers.Select(e => (e.Edits, e.Edits.BeginSave())).ToList();
+
+    private static void ClearSaved(List<(EditState Edits, long Version)> versions)
+    {
+        foreach (var (edits, version) in versions)
+            edits.ClearIfUnchanged(version);
     }
 
     /// <summary>
@@ -589,51 +562,6 @@ public class TextBank : IDisposable
         catch (Exception ex)
         {
             Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_File", file.Name), ex);
-            return false;
-        }
-
-        return true;
-    }
-
-    /// <summary>
-    /// Saved passed loose FMG file
-    /// </summary>
-    public bool SaveLooseFmg(FileDictionaryEntry entry, TextContainerWrapper containerWrapper)
-    {
-        if (entry == null || containerWrapper == null || containerWrapper.FmgWrappers == null)
-            return false;
-
-        if (!CFG.Current.TextEditor.TextEditor_Allow_Unmodified_Save)
-        {
-            if (!containerWrapper.IsDirty())
-            {
-                Smithbox.Log(this, LOC.Get("EDITOR_Data_Skip_File_Save", entry.Filename));
-                return false;
-            }
-        }
-
-        var fmgWrapper = containerWrapper.FmgWrappers.FirstOrDefault();
-
-        if (fmgWrapper == null)
-        {
-            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Locate_External_File", entry.Path));
-            return false;
-        }
-
-        // External File
-        try
-        {
-            var fileData = fmgWrapper.File.Write();
-
-            Project.VFS.ProjectFS.WriteFile(entry.Path, fileData);
-
-            containerWrapper.ClearDirtyState();
-
-            Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", entry.Filename));
-        }
-        catch (Exception e)
-        {
-            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_File", entry.Path), e);
             return false;
         }
 

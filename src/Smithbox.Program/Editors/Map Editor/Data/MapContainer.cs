@@ -167,6 +167,22 @@ public class MapContainer : ObjectContainer
 
         DirtyFiles |= fileType;
         HasUnsavedChanges = true;
+
+        if ((fileType & MapFileType.MSB) != 0)
+            MsbVersion++;
+    }
+
+    /// <summary>
+    /// Goes up on every edit to the MSB. A save notes it before serializing the map, and only clears the modified state
+    /// if it hasn't changed once the file is written (main thread only).
+    /// </summary>
+    [XmlIgnore]
+    public int MsbVersion { get; private set; }
+
+    public void ClearMsbDirtyIfUnchanged(int version)
+    {
+        if (MsbVersion == version)
+            ClearDirty(MapFileType.MSB);
     }
 
     public bool IsDirty(MapFileType fileType)

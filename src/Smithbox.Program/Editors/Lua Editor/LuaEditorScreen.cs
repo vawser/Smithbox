@@ -293,15 +293,19 @@ public class LuaEditorScreen : EditorScreen
         }
     }
 
+    public BackgroundSave Saves => Bank?.Saves;
+
     public List<string> GetUnsavedFiles()
     {
+        // A save that has just been written still lists its binders until it is completed
+        Saves?.Poll();
         ScriptView.CommitPending();
         return Bank?.GetDirtyFiles() ?? new();
     }
 
     public void SaveUnsaved()
     {
-        Save();
+        Save(wait: true);
     }
 
     public void SaveAll()
@@ -310,18 +314,20 @@ public class LuaEditorScreen : EditorScreen
     }
 
     /// <summary>Saves every binder with unsaved changes into the project</summary>
-    public void Save()
+    /// <param name="wait">Return once the files are written, rather than writing them in the background</param>
+    public void Save(bool wait = false)
     {
         var bank = Bank;
         if (bank == null)
             return;
 
         ScriptView.CommitPending();
+        bank.Saves.Finish();
 
         if (bank.GetDirtyFiles().Count == 0)
             Smithbox.Log(this, LOC.Get("EDITOR_Data_Skip_File_Save", SelectedContainer?.Name ?? LOC.Get("LUA_Editor_Stub")));
         else
-            bank.SaveAllDirty();
+            bank.SaveAllDirty(wait);
 
         Smithbox.Instance.SaveConfiguration();
     }

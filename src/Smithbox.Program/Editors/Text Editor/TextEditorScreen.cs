@@ -226,11 +226,18 @@ public class TextEditorScreen : EditorScreen
         }
     }
 
+    /// <summary>Compresses and writes the saved files in the background (polled by ProjectEntry)</summary>
+    public BackgroundSave Saves { get; } = new();
+
     /// <summary>
     /// Save currently selected FMG container
     /// </summary>
     public void Save(bool autoSave = false)
     {
+        // An automatic save can wait for the next one
+        if (autoSave && Saves.IsWriting)
+            return;
+
         var activeView = ViewHandler.ActiveView;
 
         if (activeView != null)
@@ -250,26 +257,23 @@ public class TextEditorScreen : EditorScreen
 
             if (autoSave && CFG.Current.TextEditor.TextEditor_Allow_Automatic_Save || !autoSave)
             {
+                // Before serializing, so that this save is written over the running one
+                Saves.Finish();
+
                 // FMG Reloader: what this save writes also goes to the running game, if asked
                 var toGame = FmgsForGame(autoSave, wrapper);
 
                 try
                 {
-                    if (Project.Descriptor.ProjectType is ProjectType.DS2 or ProjectType.DS2S)
-                    {
-                        Project.Handler.TextData.PrimaryBank.SaveLooseFmg(fileEntry, wrapper);
-                    }
-                    else
-                    {
-                        Project.Handler.TextData.PrimaryBank.SaveFmgContainer(fileEntry, wrapper);
-                    }
+                    var job = Project.Handler.TextData.PrimaryBank.PrepareContainer(fileEntry, wrapper);
+
+                    if (job != null)
+                        Saves.Start([job], () => SendSavedToGame(toGame));
                 }
                 catch (Exception ex)
                 {
                     Smithbox.LogError(this, LOC.Get("TEXT_Save_File_FAIL", fileEntry.Path), ex);
                 }
-
-                SendSavedToGame(toGame);
             }
 
             // Save the configuration JSONs
@@ -286,6 +290,9 @@ public class TextEditorScreen : EditorScreen
     // By path, as each language holds files of the same names
     public List<string> GetUnsavedFiles()
     {
+        // A save that has just been written still lists its files until it is completed
+        Saves.Poll();
+
         var bank = Project.Handler.TextData?.PrimaryBank;
 
         if (bank?.Containers == null)
@@ -298,31 +305,41 @@ public class TextEditorScreen : EditorScreen
             .ToList();
     }
 
+    // Finished on return: after a crash, no later frame would complete it
     public void SaveUnsaved()
     {
-        SaveAll();
+        SaveAll(wait: true);
     }
 
     /// <summary>
     /// Save all modified FMG containers
     /// </summary>
-    public void SaveAll(bool autoSave = false)
+    /// <param name="wait">Return once the files are written, rather than writing them in the background</param>
+    public void SaveAll(bool autoSave = false, bool wait = false)
     {
+        // An automatic save can wait for the next one
+        if (autoSave && Saves.IsWriting)
+            return;
+
         if (autoSave && CFG.Current.TextEditor.TextEditor_Allow_Automatic_Save || !autoSave)
         {
+            // Before serializing, so that this save is written over the running one
+            Saves.Finish();
+
             // FMG Reloader: what this save writes also goes to the running game, if asked
             var toGame = FmgsForGame(autoSave, null);
 
             try
             {
-                Project.Handler.TextData.PrimaryBank.SaveTextFiles();
+                Saves.Start(Project.Handler.TextData.PrimaryBank.PrepareTextFiles(), () => SendSavedToGame(toGame));
+
+                if (wait)
+                    Saves.Finish();
             }
             catch (Exception ex)
             {
                 Smithbox.LogError(this, LOC.Get("TEXT_Save_All_File_FAIL"), ex);
             }
-
-            SendSavedToGame(toGame);
         }
 
         // Save the configuration JSONs
@@ -341,7 +358,7 @@ public class TextEditorScreen : EditorScreen
     /// </summary>
     private List<(TextContainerWrapper Container, TextFmgWrapper Fmg)> FmgsForGame(bool autoSave, TextContainerWrapper onlyContainer)
     {
-        if (autoSave || !CFG.Current.TextEditor.TextEditor_FmgReloader_SendOnSave || Reloader.Profile == null ||
+        if (autoSave || CrashRecovery.Active || !CFG.Current.TextEditor.TextEditor_FmgReloader_SendOnSave || Reloader.Profile == null ||
             !Reloader.IsReady || string.IsNullOrEmpty(Reloader.Language))
             return null;
 

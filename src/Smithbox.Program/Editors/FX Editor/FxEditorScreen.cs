@@ -409,7 +409,8 @@ public class FxEditorScreen : EditorScreen
         }
     }
 
-    public bool IsSavingUnsaved => _unsavedSave is { IsCompleted: false };
+    // Also a save started with Ctrl+S or by auto-save: another one is skipped until it has finished
+    public bool IsSavingUnsaved => _unsavedSave is { IsCompleted: false } || Data?.Bank?.IsSaving == true;
 
     /// <summary>Releases every view's viewport, for the project closing</summary>
     public void Dispose()

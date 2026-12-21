@@ -266,11 +266,23 @@ public class CutsceneEditorScreen : EditorScreen
     /// Writes the active view's cutscene into the project, if it has changes, and moves the project files of deleted,
     /// renamed and reverted cutscenes into the project's backup folder
     /// </summary>
-    public void Save() => SaveFiles(ActiveView?.SelectedFile is { IsDirty: true } file ? [file] : []);
+    public void Save()
+    {
+        // A cutscene that is being written counts as unsaved until it is done
+        Saves?.Finish();
+        SaveFiles(ActiveView?.SelectedFile is { IsDirty: true } file ? [file] : []);
+    }
 
-    public void SaveAll() => SaveFiles(Data.Files.Where(f => f.IsDirty).ToList());
+    /// <param name="wait">Return once the files are written, rather than writing them in the background</param>
+    public void SaveAll(bool wait = false)
+    {
+        Saves?.Finish();
+        SaveFiles(Data.Files.Where(f => f.IsDirty).ToList(), wait);
+    }
 
-    public void SaveFiles(List<CutsceneFile> files)
+    public BackgroundSave? Saves => Data?.Saves;
+
+    private void SaveFiles(List<CutsceneFile> files, bool wait = false)
     {
         // Undoing a file added, renamed or deleted after it is written would leave the list and the project apart
         var filesChange = Data.HasFileRemovals || files.Any(f => f.IsNew);
@@ -279,17 +291,30 @@ public class CutsceneEditorScreen : EditorScreen
         // First, so a new file may take a path a removed one leaves
         Data.ApplyRemovals();
 
-        foreach (var file in files)
-            file.Save(Project);
+        Data.SaveFiles(files);
 
+        // Not once it is written: the undo history must not take a file back while it is being written
         foreach (var view in ViewHandler.OpenViews.ToList())
-            view.AfterSave(filesChange, reverting.Contains(view));
+            view.AfterSaveStarted(filesChange, reverting.Contains(view));
+
+        if (wait)
+            Data.Saves.Finish();
     }
 
-    public List<string> GetUnsavedFiles() => Data?.Files.Where(f => f.IsDirty || f.PendingRevert).Select(f => f.Entry.Path)
-        .Concat(Data.PendingDeletes.Select(d => d.Path)).Distinct().OrderBy(p => p).ToList() ?? new();
+    public List<string> GetUnsavedFiles()
+    {
+        // A save that has just been written still lists its files until it is completed
+        Saves?.Poll();
 
-    public void SaveUnsaved() => SaveAll();
+        return Data?.Files.Where(f => f.IsDirty || f.PendingRevert).Select(f => f.Entry.Path)
+            .Concat(Data.PendingDeletes.Select(d => d.Path)).Distinct().OrderBy(p => p).ToList() ?? new();
+    }
+
+    public void SaveUnsaved()
+    {
+        if (Data != null)
+            SaveAll(wait: true);
+    }
 
     public void Dispose()
     {

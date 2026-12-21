@@ -743,6 +743,9 @@ public class EsdEditCommands
     /// </summary>
     public void DeleteContainer(EsdContainer c)
     {
+        // Whether it is new, or in the project, is known once a running save is done
+        Bank.Saves.Finish();
+
         var refusal = DeleteContainerRefusal(c);
         if (refusal != null)
         {

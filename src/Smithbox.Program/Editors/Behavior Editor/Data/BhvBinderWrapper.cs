@@ -148,61 +148,64 @@ public class BhvBinderWrapper
     }
 
     /// <summary>
-    /// Writes the changed .bhv files into the project's copy of the binder, then clears their dirty marks.
+    /// The changed .bhv files, serialized here, to write into the project's copy of the binder. Null if there are
+    /// none, or, with the reason logged, if one can't be serialized.
     /// Doesn't need a view, so the unsaved changes prompt can save every binder.
     /// </summary>
-    public bool SaveDirtyFiles()
+    public SaveJob PrepareSave()
     {
-        if (!IsDirty())
-            return true;
-
-        var containerFileData = TargetFS.ReadFile(FilePath);
-
-        if (containerFileData == null)
-        {
-            Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Read_Container", FilePath));
-            return false;
-        }
+        var written = new List<(BhvFileWrapper File, long State, byte[] Bytes)>();
 
         try
         {
-            var binder = BND4.Read(containerFileData.Value);
-
-            var written = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
-
             foreach (var file in Files.Where(f => f.IsDirty))
-            {
-                var entry = binder.Files.FirstOrDefault(e => e.Name == file.Key);
-
-                if (entry == null)
-                {
-                    Smithbox.LogError(this, LOC.Get("BHV_Data_Log_Entry_Missing", file.Key, FilePath));
-                    return false;
-                }
-
-                var bytes = file.BHV.Write();
-                entry.Bytes = bytes;
-                written[file.Key] = bytes;
-            }
-
-            // Keeps the binder's own compression (DCX_KRAK_MAX for AC6), read with it
-            Project.VFS.ProjectFS.WriteFile(FilePath, binder.Write());
-
-            // The saved bytes, for the vanilla comparison
-            foreach (var (key, bytes) in written)
-                SavedEntryBytes[key] = bytes;
+                written.Add((file, file.Edits.BeginSave(), file.BHV.Write()));
         }
         catch (Exception ex)
         {
             Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", FilePath), ex);
-            return false;
+            return null;
         }
 
-        foreach (var file in Files)
-            file.IsDirty = false;
+        if (written.Count == 0)
+            return null;
 
-        Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", FilePath));
+        return new SaveJob(() =>
+        {
+            var data = TargetFS.ReadFile(FilePath)
+                ?? throw new InvalidDataException(LOC.Get("EDITOR_Data_Failed_Read_Container", FilePath));
+            var binder = BND4.Read(data);
 
-        return true;
+            foreach (var (file, _, bytes) in written)
+            {
+                var entry = binder.Files.FirstOrDefault(e => e.Name == file.Key)
+                    ?? throw new InvalidDataException(LOC.Get("BHV_Data_Log_Entry_Missing", file.Key, FilePath));
+                entry.Bytes = bytes;
+            }
+
+            // Keeps the binder's own compression (DCX_KRAK_MAX for AC6), read with it
+            Project.VFS.ProjectFS.WriteFile(FilePath, binder.Write());
+        },
+        error =>
+        {
+            if (error != null)
+            {
+                Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", FilePath), error);
+                return;
+            }
+
+            foreach (var (file, state, bytes) in written)
+            {
+                file.Edits.EndSave(state);
+
+                // The saved bytes, for the vanilla comparison
+                SavedEntryBytes[file.Key] = bytes;
+            }
+
+            Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", FilePath));
+        })
+        {
+            Files = (Project.VFS.ProjectFS, [FilePath])
+        };
     }
 }

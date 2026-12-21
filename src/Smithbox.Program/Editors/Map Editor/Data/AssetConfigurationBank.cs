@@ -181,8 +181,7 @@ public class AssetConfigurationBank
                     {
                         packedBinder.Write(out var writtenBhdBytes, out var writtenBdtBytes);
 
-                        Project.VFS.ProjectFS.WriteFile(bhdPath, writtenBhdBytes);
-                        Project.VFS.ProjectFS.WriteFile(bdtPath, writtenBdtBytes);
+                        Project.VFS.ProjectFS.WritePair(bhdPath, writtenBhdBytes, bdtPath, writtenBdtBytes);
 
                         Smithbox.Log(this, LOC.Get("MAP_Data_Write_ACB_Log", bhdPath));
                     }

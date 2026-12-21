@@ -92,6 +92,7 @@ public static unsafe class Program
 
     static void ExportCrashLog(List<string> exceptionInfo)
     {
+        exceptionInfo.InsertRange(0, CrashRecovery.Notice);
         exceptionInfo.Insert(0, $"Smithbox - Version {_version}\n");
 
         // Null when no crash log folder could be written; the dialog then carries the whole log
@@ -99,6 +100,9 @@ public static unsafe class Program
         var where = crashLogPath != null
             ? $"Crash log has been generated at \"{crashLogPath}\"."
             : "The crash log couldn't be written.";
+
+        // Where the unsaved changes were saved, if there were any
+        where += CrashRecovery.DialogText;
 
         try
         {

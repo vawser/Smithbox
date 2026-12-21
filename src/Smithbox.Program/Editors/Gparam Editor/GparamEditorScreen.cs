@@ -415,7 +415,9 @@ public class GparamEditorScreen : EditorScreen
         }
     }
 
-    public bool IsSavingUnsaved => _unsavedSave is { IsCompleted: false };
+    // Also a save started with Ctrl+S or by autosave
+    public bool IsSavingUnsaved => _unsavedSave is { IsCompleted: false }
+        || Project.Handler.GparamData?.PrimaryBank?.IsSaving == true;
 
     public async void SaveAll(bool autoSave = false)
     {

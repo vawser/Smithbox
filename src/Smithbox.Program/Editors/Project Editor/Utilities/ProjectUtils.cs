@@ -158,35 +158,7 @@ public class ProjectUtils
     {
         try
         {
-            if(CFG.Current.Project.Project_Enable_Comprehensive_Backups)
-            {
-                if(toFs.FileExists(assetPath))
-                {
-                    var filename = Path.GetFileName(assetPath);
-
-                    // Zero-padded so the backup folders sort chronologically
-                    var timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
-
-                    var writeDir = Path.Join($"{curProject.Descriptor.ProjectPath}", ".backup", $"{timestamp}");
-                    var writePath = Path.Join($"{curProject.Descriptor.ProjectPath}", ".backup", $"{timestamp}", $"{filename}");
-
-                    if(!Directory.Exists(writeDir))
-                    {
-                        Directory.CreateDirectory(writeDir);
-                    }
-
-                    toFs.Copy(assetPath, writePath);
-                }
-            }
-
-            // Make a backup of the original file if a mod path doesn't exist
-            if (toFs != curProject.VFS.ProjectFS && !toFs.FileExists($"{assetPath}.bak") && toFs.FileExists(assetPath))
-            {
-                if (CFG.Current.Project.Project_Enable_Backup_Saves)
-                {
-                    toFs.Copy(assetPath, $"{assetPath}.bak");
-                }
-            }
+            BackupBeforeWrite(curProject, toFs, assetPath);
 
             var compressionOverride = CFG.Current.ParamEditor.ParamEditor_CompressionOverride;
 
@@ -241,20 +213,17 @@ public class ProjectUtils
             else if (item is BXF3 or BXF4)
             {
                 var bhdPath = $@"{(string)writeparms[0]}";
+                byte[] bhd = [], bdt = [];
                 if (item is BXF3 bxf3)
                 {
-                    bxf3.Write(out var bhd, out var bdt);
-                    toFs.WriteFile(bhdPath + ".temp", bhd);
-                    toFs.WriteFile(assetPath + ".temp", bdt);
+                    bxf3.Write(out bhd, out bdt);
 
                     // Ugly but until I rethink the binder API we need to dispose it before touching the existing files
                     bxf3.Dispose();
                 }
                 else if (item is BXF4 bxf4)
                 {
-                    bxf4.Write(out var bhd, out var bdt);
-                    toFs.WriteFile(bhdPath + ".temp", bhd);
-                    toFs.WriteFile(assetPath + ".temp", bdt);
+                    bxf4.Write(out bhd, out bdt);
 
                     // Ugly but until I rethink the binder API we need to dispose it before touching the existing files
                     bxf4.Dispose();
@@ -274,8 +243,7 @@ public class ProjectUtils
                 }
 
                 // Both halves are replaced, or the header would index a data file it wasn't written with
-                toFs.Move(bhdPath + ".temp", bhdPath);
-                toFs.Move(assetPath + ".temp", assetPath);
+                toFs.WritePair(bhdPath, bhd, assetPath, bdt);
 
                 return true;
             }
@@ -298,14 +266,7 @@ public class ProjectUtils
                 d.Dispose();
             }
 
-            if (CFG.Current.Project.Project_Enable_Backup_Saves)
-            {
-                if (toFs.FileExists(assetPath))
-                {
-                    toFs.Copy(assetPath, assetPath + ".prev");
-                }
-            }
-            toFs.Move(assetPath + ".temp", assetPath);
+            ReplaceWithTemp(toFs, assetPath);
 
             return true;
         }
@@ -317,6 +278,55 @@ public class ProjectUtils
 
             return false;
         }
+    }
+
+    /// <summary>
+    /// Compresses and writes an already serialized file (not a regulation or a split binder), with the same backups as
+    /// <see cref="WriteWithBackup{T}(ProjectEntry, VirtualFileSystem, VirtualFileSystem, string, T, ProjectType, object[])"/>.
+    /// Works on bytes only, for a <see cref="StudioCore.Editors.Common.BackgroundSave"/> worker. A failure is thrown.
+    /// </summary>
+    /// <param name="uncompressed">The file, written with <see cref="DCX.Type.None"/></param>
+    /// <param name="compression">From <see cref="SaveCompression"/></param>
+    public static void WriteBytesWithBackup(ProjectEntry curProject, VirtualFileSystem toFs, string assetPath,
+        byte[] uncompressed, DCX.Type compression)
+    {
+        BackupBeforeWrite(curProject, toFs, assetPath);
+        toFs.WriteFile(assetPath + ".temp",
+            compression == DCX.Type.None ? uncompressed : DCX.Compress(uncompressed, compression));
+        ReplaceWithTemp(toFs, assetPath);
+    }
+
+    /// <summary>The compression WriteWithBackup saves a file with: the file's own, unless the user's setting overrides it</summary>
+    public static DCX.Type SaveCompression(DCX.Type own) =>
+        CFG.Current.ParamEditor.ParamEditor_CompressionOverride is ParamSaveCompressionType.Default
+            ? own : ParamSaveCompression.GetCurrentOverride();
+
+    private static void BackupBeforeWrite(ProjectEntry curProject, VirtualFileSystem toFs, string assetPath)
+    {
+        if (CFG.Current.Project.Project_Enable_Comprehensive_Backups && toFs.FileExists(assetPath))
+        {
+            // Zero-padded so the backup folders sort chronologically
+            var timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss");
+            var writeDir = Path.Join($"{curProject.Descriptor.ProjectPath}", ".backup", timestamp);
+
+            Directory.CreateDirectory(writeDir);
+            toFs.Copy(assetPath, Path.Join(writeDir, Path.GetFileName(assetPath)));
+        }
+
+        // Make a backup of the original file if a mod path doesn't exist
+        if (toFs != curProject.VFS.ProjectFS && !toFs.FileExists($"{assetPath}.bak") && toFs.FileExists(assetPath)
+            && CFG.Current.Project.Project_Enable_Backup_Saves)
+        {
+            toFs.Copy(assetPath, $"{assetPath}.bak");
+        }
+    }
+
+    private static void ReplaceWithTemp(VirtualFileSystem toFs, string assetPath)
+    {
+        if (CFG.Current.Project.Project_Enable_Backup_Saves && toFs.FileExists(assetPath))
+            toFs.Copy(assetPath, assetPath + ".prev");
+
+        toFs.Move(assetPath + ".temp", assetPath);
     }
 
     public static List<string> GetBackupFiles(string rootDirectory)

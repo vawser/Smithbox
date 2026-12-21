@@ -217,14 +217,18 @@ public class EsdEditorScreen : EditorScreen
         }
     }
 
+    public BackgroundSave Saves => Bank?.Saves;
+
     public List<string> GetUnsavedFiles()
     {
+        // A save that has just been written still lists its files until it is completed
+        Saves?.Poll();
         return Bank?.GetDirtyFiles() ?? new();
     }
 
     public void SaveUnsaved()
     {
-        SaveBank(Bank);
+        SaveBank(Bank, wait: true);
         Smithbox.Instance.SaveConfiguration();
     }
 
@@ -232,15 +236,14 @@ public class EsdEditorScreen : EditorScreen
     /// Saves the bank. A save that moves files into the backup folder (deleted binders or loose ESDs) also clears the
     /// undo history: undoing those deletes afterwards would bring back containers whose files are gone.
     /// </summary>
-    private void SaveBank(EsdBank bank)
+    private void SaveBank(EsdBank bank, bool wait)
     {
         if (bank == null)
             return;
         var removals = bank.HasFileRemovals;
-        bank.SaveAllDirty();
 
         // Comments are anchored by block place, so they're written once the containers they're on match the saved files
-        Project.Handler.EsdData?.Comments?.OnSaved();
+        bank.SaveAllDirty(wait, () => Project.Handler.EsdData?.Comments?.OnSaved());
 
         if (removals)
         {
@@ -255,13 +258,16 @@ public class EsdEditorScreen : EditorScreen
     }
 
     /// <summary>Saves every ESD file with unsaved changes into the project</summary>
-    public void Save()
+    /// <param name="wait">Return once the files are written, rather than writing them in the background</param>
+    public void Save(bool wait = false)
     {
         CommitScripts();
 
         var bank = Bank;
         if (bank == null)
             return;
+
+        bank.Saves.Finish();
 
         if (bank.GetDirtyFiles().Count == 0)
         {
@@ -270,7 +276,7 @@ public class EsdEditorScreen : EditorScreen
             Project.Handler.EsdData?.Comments?.OnSaved();
         }
         else
-            SaveBank(bank);
+            SaveBank(bank, wait);
 
         Smithbox.Instance.SaveConfiguration();
     }

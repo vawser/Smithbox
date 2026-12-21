@@ -859,10 +859,13 @@ public partial class FxBank : IDisposable
 
         // Serialize on the calling thread order, then write per binder
         var bytes = new Dictionary<FxEntry, byte[]>();
+        // Each effect's edit version before it is serialized: one edited while the binders are written stays unsaved
+        var versions = new Dictionary<FxEntry, long>();
         foreach (var entry in list)
         {
             try
             {
+                versions[entry] = entry.Edits.BeginSave();
                 if (entry.Fxr.Version == FXR.FXRVersion.Sekiro)
                     entry.Fxr.RebuildReferences();
                 bytes[entry] = entry.Fxr.Write();
@@ -951,7 +954,7 @@ public partial class FxBank : IDisposable
         {
             foreach (var (entry, data) in bytes)
             {
-                entry.IsDirty = false;
+                entry.Edits.ClearIfUnchanged(versions[entry]);
                 entry.IsNew = false;
                 UpdateVanillaState(entry, data);
                 // Reloading now shows what was saved
@@ -989,10 +992,13 @@ public partial class FxBank : IDisposable
             Smithbox.Log(this, LOC.Get("FX_Data_Save_Removals", removals.Count));
 
         var bytes = new Dictionary<FxEntry, byte[]>();
+        // As in Save: an effect edited while the binders are written stays unsaved
+        var versions = new Dictionary<FxEntry, long>();
         foreach (var entry in list)
         {
             try
             {
+                versions[entry] = entry.Edits.BeginSave();
                 // Ids the effect uses that its resource lists lack are appended (§8.6). Every vanilla list holds its own
                 // effect's ids, so an effect whose ids didn't change keeps its lists as they are
                 // (DLSE only: FXR1 keeps its resource ids in each ActionData, which an edit changes in place)
@@ -1125,7 +1131,7 @@ public partial class FxBank : IDisposable
         {
             if (!saved.Contains(entry))
                 continue;
-            entry.IsDirty = false;
+            entry.Edits.ClearIfUnchanged(versions[entry]);
             entry.IsNew = false;
             UpdateVanillaState(entry, data);
             entry.Packed = Pack(data);

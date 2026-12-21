@@ -108,9 +108,7 @@ public class EmevdFileWrapper
         Volatile.Write(ref VanillaEvents, events);
     }
 
-    // Edits done minus edits undone since the last load or save
-    private int ChangeBalance;
-    private bool ForcedDirty;
+    private readonly UndoEditState Edits = new();
 
     /// <summary>
     /// Whether the file has changed since it was loaded or saved. Setting it true marks it changed with no edit
@@ -118,56 +116,71 @@ public class EmevdFileWrapper
     /// </summary>
     public bool IsDirty
     {
-        get => ChangeBalance != 0 || ForcedDirty;
+        get => Edits.IsDirty;
         set
         {
-            ForcedDirty = value;
-            if (!value)
-                ChangeBalance = 0;
+            if (value)
+                Edits.MarkUnsaved();
+            else
+                Edits.MarkSaved();
         }
     }
 
     /// <summary>Counts every edit and undo, so views rebuild what they work out from the file</summary>
     public int Revision { get; private set; }
 
-    public void MarkChanged() { ChangeBalance++; Revision++; }
+    public void MarkChanged() { Edits.MarkChanged(); Revision++; }
 
-    public void MarkUndone() { ChangeBalance--; Revision++; }
+    public void MarkUndone() { Edits.MarkUndone(); Revision++; }
 
     /// <summary>
-    /// Writes the file into the project folder with the compression it was read with. EMEVD.Read → Write is
+    /// A loose file as it is now, to write into the project folder with the compression it was read with; null if it
+    /// can't be. (Regulation entries: <see cref="EmevdBank.SaveRegulation"/>.) EMEVD.Read → Write is
     /// byte-identical on every readable vanilla file (Claude/Tools/EmevdEditorCheck roundtrip), so only the edited
     /// bytes change. The .emeld isn't written: names aren't edited yet.
     /// </summary>
-    public bool Save()
+    public SaveJob PrepareSave()
     {
         if (Emevd == null)
-            return false;
+            return null;
 
-        // DS2 / SotFS: an entry of the regulation binder
-        if (EntryName != null)
-            return Bank.SaveRegulation(new[] { this });
+        // Before serializing: an edit made while the file is written keeps it unsaved
+        var state = Edits.BeginSave();
+        var projectFs = Bank.Project.VFS.ProjectFS;
+        var compression = Emevd.Compression;
+        byte[] bytes;
 
         try
         {
-            Bank.Project.VFS.ProjectFS.WriteFile(Path, Emevd.Write());
+            bytes = Emevd.Write(DCX.Type.None);
         }
         catch (Exception e)
         {
             Smithbox.LogError(this, LOC.Get("EMEVD_Data_Log_Failed_to_Write_File", Path), e);
-            return false;
+            return null;
         }
 
-        MarkSaved();
-        Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", Path));
+        return new SaveJob(
+            () => projectFs.WriteFile(Path, compression == DCX.Type.None ? bytes : DCX.Compress(bytes, compression)),
+            error =>
+            {
+                if (error != null)
+                {
+                    Smithbox.LogError(this, LOC.Get("EMEVD_Data_Log_Failed_to_Write_File", Path), error);
+                    return;
+                }
 
-        return true;
+                MarkSaved(state);
+                Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", Path));
+            }) { Files = (projectFs, [Path]) };
     }
 
     /// <summary>The current state is what the project now holds</summary>
-    public void MarkSaved()
+    public void MarkSaved() => MarkSaved(Edits.BeginSave());
+
+    private void MarkSaved(long state)
     {
-        IsDirty = false;
+        Edits.EndSave(state);
         InProject = true;
 
         // A saved regulation entry now differs from the game's (unless the game never had it)

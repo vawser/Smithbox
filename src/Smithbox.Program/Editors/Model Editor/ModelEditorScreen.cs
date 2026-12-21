@@ -428,6 +428,13 @@ public class ModelEditorScreen : EditorScreen
     /// </summary>
     public void SaveModel(ModelWrapper wrapper, bool autoSave = false, bool skipCheck = false)
     {
+        // An automatic save can wait for the next one
+        if (autoSave && Saves?.IsWriting == true)
+            return;
+
+        // A model that is being written counts as modified until it is done
+        Saves?.Finish();
+
         // Its files are still being read for a load: the save check would read them as they change
         if (wrapper.IsReading)
         {
@@ -444,13 +451,16 @@ public class ModelEditorScreen : EditorScreen
             return;
         }
 
-        wrapper.Save();
-
-        Smithbox.Instance.SaveConfiguration();
+        SaveModelWithoutCheck(wrapper);
     }
+
+    public BackgroundSave Saves => Project.Handler.ModelData?.PrimaryBank?.Saves;
 
     public List<string> GetUnsavedFiles()
     {
+        // A save that has just been written still lists its models until it is completed
+        Saves?.Poll();
+
         var bank = Project.Handler.ModelData?.PrimaryBank;
 
         if (bank?.Models == null)
@@ -469,7 +479,7 @@ public class ModelEditorScreen : EditorScreen
     /// </summary>
     private void SaveModelWithoutCheck(ModelWrapper wrapper)
     {
-        wrapper.Save();
+        Project.Handler.ModelData.PrimaryBank.SaveModels([wrapper]);
 
         Smithbox.Instance.SaveConfiguration();
     }
@@ -479,20 +489,27 @@ public class ModelEditorScreen : EditorScreen
     /// </summary>
     public void SaveUnsaved()
     {
-        SaveAll(skipCheck: true);
+        SaveAll(skipCheck: true, wait: true);
     }
 
     /// <summary>
     /// Save all modified models, including those that are not currently loaded
     /// </summary>
-    public void SaveAll(bool autoSave = false, bool skipCheck = false)
+    /// <param name="wait">Return once the files are written, rather than writing them in the background</param>
+    public void SaveAll(bool autoSave = false, bool skipCheck = false, bool wait = false)
     {
+        // An automatic save can wait for the next one
+        if (autoSave && Saves?.IsWriting == true)
+            return;
+
+        Saves?.Finish();
+
         if (autoSave && CFG.Current.ModelEditor.ModelEditor_Allow_Automatic_Save || !autoSave)
         {
             if (!PassesSaveCheck(GetUnsavedModels(), autoSave, skipCheck, () => SaveAll(skipCheck: true)))
                 return;
 
-            Project.Handler.ModelData.PrimaryBank.SaveAllModels();
+            Project.Handler.ModelData.PrimaryBank.SaveAllModels(wait);
         }
 
         // Save the configuration JSONs

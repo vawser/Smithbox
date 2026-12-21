@@ -1012,8 +1012,7 @@ public class HavokCollisionBank
 
                 var (newBhdBytes, newBdtBytes) = packedBinder.Write();
 
-                Project.VFS.ProjectFS.WriteFile(bhdPath, newBhdBytes);
-                Project.VFS.ProjectFS.WriteFile(bdtPath, newBdtBytes);
+                Project.VFS.ProjectFS.WritePair(bhdPath, newBhdBytes, bdtPath, newBdtBytes);
             }
             catch (Exception e)
             {
@@ -1157,8 +1156,7 @@ public class HavokCollisionBank
 
             var (newBhdBytes, newBdtBytes) = packedBinder.Write();
 
-            Project.VFS.ProjectFS.WriteFile(bhdPath, newBhdBytes);
-            Project.VFS.ProjectFS.WriteFile(bdtPath, newBdtBytes);
+            Project.VFS.ProjectFS.WritePair(bhdPath, newBhdBytes, bdtPath, newBdtBytes);
 
             return success;
         }

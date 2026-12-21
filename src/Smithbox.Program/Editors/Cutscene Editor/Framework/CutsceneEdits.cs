@@ -17,27 +17,25 @@ public class CutsceneEditAction : EditorAction
     private readonly CutsceneFile File;
     private readonly Action Do;
     private readonly Action UndoChange;
-    private readonly bool WasDirty;
 
     public CutsceneEditAction(CutsceneFile file, Action execute, Action undo)
     {
         File = file;
         Do = execute;
         UndoChange = undo;
-        WasDirty = file.IsDirty;
     }
 
     public override ActionEvent Execute()
     {
         Do();
-        File.IsDirty = true;
+        File.MarkChanged();
         return ActionEvent.NoEvent;
     }
 
     public override ActionEvent Undo()
     {
         UndoChange();
-        File.IsDirty = WasDirty;
+        File.MarkUndone();
         return ActionEvent.NoEvent;
     }
 

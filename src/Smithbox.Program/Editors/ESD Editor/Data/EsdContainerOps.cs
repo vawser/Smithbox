@@ -34,6 +34,9 @@ public class EsdContainerRemoveOp : IEsdOp
 
     public void Do()
     {
+        // One that is being written is new until it is done, and its file would be left behind
+        Bank.Saves.Finish();
+
         Index = Bank.Remove(Container);
         if (!Container.IsNew)
             Bank.PendingDeletes.Add(Container.Path);

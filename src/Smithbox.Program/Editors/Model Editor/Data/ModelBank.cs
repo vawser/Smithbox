@@ -137,27 +137,38 @@ public class ModelBank : IDisposable
         Models.TryAdd(entry, wrapper);
     }
 
+    /// <summary>Compresses and writes the saved binders in the background (a large ER character takes 8 seconds)</summary>
+    public BackgroundSave Saves { get; } = new();
+
     /// <summary>
     /// Save all models that have been modified
     /// </summary>
-    public bool SaveAllModels()
+    public void SaveAllModels(bool wait = false)
     {
-        var success = true;
+        // A model that is being written counts as modified until it is done
+        Saves.Finish();
 
-        foreach (var container in Models.Values)
-        {
-            foreach (var model in container.Models)
-            {
-                // Only save the models that have been modified
-                if (!model.IsDirty)
-                    continue;
+        SaveModels(Models.Values.SelectMany(c => c.Models).Where(m => m.IsDirty).ToList(), wait);
+    }
 
-                if (!model.Save())
-                    success = false;
-            }
-        }
+    /// <summary>
+    /// Save the models that have been modified, or all of them if unmodified saves are allowed. The binders are written
+    /// in the background, each once, whichever of its models are saved; one that fails is logged and stays unsaved.
+    /// </summary>
+    public void SaveModels(IReadOnlyList<ModelWrapper> models, bool wait = false)
+    {
+        // Before reading the project's binders again
+        Saves.Finish();
 
-        return success;
+        Saves.Start(models
+            .Where(m => m.CanSave())
+            .GroupBy(m => m.Parent)
+            .Select(g => g.Key.PrepareSave(g.ToList(), Saves))
+            .Where(j => j != null)
+            .ToList());
+
+        if (wait)
+            Saves.Finish();
     }
 
     #region Dispose
@@ -379,10 +390,114 @@ public class ModelContainerWrapper
         return null;
     }
 
+    // The background save that is writing this container, if any
+    private BackgroundSave ActiveSave;
+
+    /// <summary>Waits for the container to be written, if a save is doing so</summary>
+    public void FinishSave() => ActiveSave?.Finish();
+
+    /// <summary>
+    /// The container with these models as they are now, to write to the project; null, with the reason logged, if it
+    /// can't be.
+    /// </summary>
+    public SaveJob PrepareSave(IReadOnlyList<ModelWrapper> models, BackgroundSave saves)
+    {
+        var save = new ModelSave();
+
+        if (ModelEditorUtils.GetContainerTypeFromRelativePath(Project, Path) is ResourceContainerType.None)
+        {
+            foreach (var model in models)
+                model.PrepareDirect(save);
+
+            save.Paths.Add(Path);
+        }
+        else if (!PrepareContainer(models, save))
+        {
+            return null;
+        }
+
+        foreach (var (path, binder) in save.LayerBinders)
+        {
+            save.Writes.Add(() => Project.VFS.ProjectFS.WriteFile(path, binder.Write()));
+            save.Paths.Add(path);
+        }
+
+        if (save.Writes.Count == 0)
+            return null;
+
+        ActiveSave = saves;
+
+        return new SaveJob(() =>
+        {
+            foreach (var write in save.Writes)
+                write();
+        },
+        error =>
+        {
+            ActiveSave = null;
+
+            if (error != null)
+            {
+                Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", Path), error);
+                return;
+            }
+
+            foreach (var saved in save.Saved)
+                saved();
+        })
+        {
+            Files = (Project.VFS.ProjectFS, save.Paths.ToArray())
+        };
+    }
+
+    private bool PrepareContainer(IReadOnlyList<ModelWrapper> models, ModelSave save)
+    {
+        IBinder binder;
+
+        try
+        {
+            binder = ReadContainer();
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("MODEL_Data_Failed_To_Read_Binder_File", Path), e);
+            return false;
+        }
+
+        if (binder == null)
+        {
+            Smithbox.LogError(this, LOC.Get("MODEL_Data_Failed_To_Find_Binder", Path));
+            return false;
+        }
+
+        if (binder.Files.Count == 0)
+        {
+            binder.Dispose();
+            return false;
+        }
+
+        foreach (var model in models)
+            model.PrepareContainer(binder, save);
+
+        // The binder was read for this save, so the worker has it to itself
+        save.Writes.Add(() =>
+        {
+            using (binder)
+                WriteContainer(binder);
+        });
+
+        save.Paths.Add(Path);
+
+        if (binder is BXF3 or BXF4)
+            save.Paths.Add(GetBdtPath());
+
+        return true;
+    }
+
     /// <summary>
     /// Write the container to the project, writing both the BHD and BDT for a BXF
     /// </summary>
-    public void WriteContainer(IBinder binder)
+    private void WriteContainer(IBinder binder)
     {
         byte[] bhdBytes;
         byte[] bdtBytes;
@@ -400,18 +515,34 @@ public class ModelContainerWrapper
             case BXF3 bxf3:
                 bxf3.Write(out bhdBytes, out bdtBytes);
 
-                Project.VFS.ProjectFS.WriteFile(Path, bhdBytes);
-                Project.VFS.ProjectFS.WriteFile(GetBdtPath(), bdtBytes);
+                Project.VFS.ProjectFS.WritePair(Path, bhdBytes, GetBdtPath(), bdtBytes);
                 break;
 
             case BXF4 bxf4:
                 bxf4.Write(out bhdBytes, out bdtBytes);
 
-                Project.VFS.ProjectFS.WriteFile(Path, bhdBytes);
-                Project.VFS.ProjectFS.WriteFile(GetBdtPath(), bdtBytes);
+                Project.VFS.ProjectFS.WritePair(Path, bhdBytes, GetBdtPath(), bdtBytes);
                 break;
         }
     }
+}
+
+/// <summary>
+/// One container of a background save: what to write, and what to do once it is written
+/// </summary>
+public sealed class ModelSave
+{
+    /// <summary>Run on a worker thread, in order</summary>
+    public List<Action> Writes { get; } = new();
+
+    /// <summary>Run on the main thread, once everything is written</summary>
+    public List<Action> Saved { get; } = new();
+
+    /// <summary>The files written</summary>
+    public List<string> Paths { get; } = new();
+
+    /// <summary>The collision binders beside the container, by path. Models can share one.</summary>
+    public Dictionary<string, BND4> LayerBinders { get; } = new(StringComparer.OrdinalIgnoreCase);
 }
 
 public class ModelWrapper
@@ -462,7 +593,13 @@ public class ModelWrapper
     /// <summary>
     /// Whether the model has been modified since it was last loaded or saved
     /// </summary>
-    public bool IsDirty { get; set; } = false;
+    public bool IsDirty
+    {
+        get => Edits.IsDirty;
+        set => Edits.Set(value);
+    }
+
+    private readonly EditState Edits = new();
 
     /// <summary>
     /// Set while the model is switched away from in a view but keeps its objects and undo history there.
@@ -492,6 +629,35 @@ public class ModelWrapper
         {
             MeshSourceIndices[FLVER.Meshes[i]] = i;
         }
+    }
+
+    /// <summary>
+    /// Records the meshes a save wrote as matching the stored file, once it is written. A mesh copied since then
+    /// follows the mesh it was copied from to its new place.
+    /// </summary>
+    private void SetMeshSourceIndices(List<FLVER2.Mesh> written)
+    {
+        var moved = new Dictionary<int, int>();
+        var indices = new Dictionary<FLVER2.Mesh, int>(ReferenceEqualityComparer.Instance);
+
+        for (var i = 0; i < written.Count; i++)
+        {
+            if (MeshSourceIndices.TryGetValue(written[i], out var old))
+                moved.TryAdd(old, i);
+
+            indices[written[i]] = i;
+        }
+
+        foreach (var (mesh, old) in MeshSourceIndices)
+        {
+            if (!indices.ContainsKey(mesh) && moved.TryGetValue(old, out var index))
+                indices[mesh] = index;
+        }
+
+        MeshSourceIndices.Clear();
+
+        foreach (var (mesh, index) in indices)
+            MeshSourceIndices[mesh] = index;
     }
 
     // The file each of the other files was read from, so a save writes them back to that file only
@@ -671,6 +837,9 @@ public class ModelWrapper
             return;
         }
 
+        // What it reads, and where its meshes are in the stored file, change when a running save is done
+        Parent.FinishSave();
+
         // Keep the unsaved changes instead of replacing them with the stored version
         var fromStorage = !IsDirty || FLVER == null;
 
@@ -753,6 +922,7 @@ public class ModelWrapper
     {
         // A load's read would replace the FLVER the edit is made to
         WaitForRead();
+        Parent.FinishSave();
 
         if (Container != null || Parked != null || (IsDirty && FLVER != null))
             return;
@@ -1200,10 +1370,9 @@ public class ModelWrapper
     }
 
     /// <summary>
-    /// Save the model, if it has been modified or unmodified saves are allowed.
-    /// Returns true if the model was written.
+    /// Whether a save writes the model: it has been modified, or unmodified saves are allowed. Logs why not.
     /// </summary>
-    public bool Save()
+    public bool CanSave()
     {
         // Its files are still being read for a load (see IsReading); a Save All goes on with the other models
         if (IsReading)
@@ -1218,8 +1387,19 @@ public class ModelWrapper
             return false;
         }
 
-        if (FLVER == null)
-            return false;
+        return FLVER != null;
+    }
+
+    // A map EDGE file (the edgebhd one shown with Sekiro map pieces) is never written by a save here: it belongs to a
+    // collision and is edited by the Map Editor's EDGE tool, so the two editors can't overwrite each other
+
+    /// <summary>
+    /// Call before serializing the model. What it returns marks the model as saved, once it is written: an edit made
+    /// in between leaves it unsaved.
+    /// </summary>
+    private Action BeginSave()
+    {
+        var version = Edits.BeginSave();
 
         // Updates the FLVER object with changes from the ModelContainer.
         // Unloaded models already had their changes stored in the FLVER when they were unloaded.
@@ -1228,130 +1408,97 @@ public class ModelWrapper
             UpdateFLVER();
         }
 
-        var binderType = ModelEditorUtils.GetContainerTypeFromRelativePath(Parent.Project, Parent.Path);
+        var flver = FLVER;
+        var meshes = flver.Meshes.ToList();
 
-        var isSaved = binderType is ResourceContainerType.None
-            ? SaveDirect()
-            : SaveContainer();
-
-        // Collision the Collision tool changed in the layer binders beside the model binder (assets)
-        if (_collisionFiles != null && _collisionFiles.HasModified && _collisionFiles.UsesLayerBinders)
+        return () =>
         {
-            isSaved &= _collisionFiles.SaveLayerBinders();
-        }
+            Edits.ClearIfUnchanged(version);
 
-        // A map EDGE file (the edgebhd one shown with Sekiro map pieces) is never written here: it belongs to a
-        // collision and is edited by the Map Editor's EDGE tool, so the two editors can't overwrite each other
-
-        if (isSaved)
-        {
-            IsDirty = false;
-
-            // The stored file now matches the edited meshes. A drawn model keeps the drawables it has until it is
-            // loaded again, which is when this mapping is next read.
-            ResetMeshSourceIndices();
-        }
-
-        return isSaved;
+            // The stored file now matches the written meshes, unless the model was replaced since (Revert to
+            // Vanilla). A drawn model keeps the drawables it has until it is loaded again, which is when this
+            // mapping is next read.
+            if (ReferenceEquals(FLVER, flver))
+                SetMeshSourceIndices(meshes);
+        };
     }
 
-    public bool SaveDirect()
+    /// <summary>
+    /// Serializes a model that is a file of its own
+    /// </summary>
+    public void PrepareDirect(ModelSave save)
     {
         var containerPath = Parent.Path;
+        var saved = BeginSave();
 
         try
         {
             var data = Flver0Converter.WriteEditorFlver(Parent.Project, FLVER);
-            Parent.Project.VFS.ProjectFS.WriteFile(containerPath, data);
+            save.Writes.Add(() => Parent.Project.VFS.ProjectFS.WriteFile(containerPath, data));
 
-            Smithbox.Log(this, LOC.Get("MODEL_Data_Write_FLVER_Log", containerPath));
+            save.Saved.Add(() =>
+            {
+                saved();
+                Smithbox.Log(this, LOC.Get("MODEL_Data_Write_FLVER_Log", containerPath));
+            });
         }
         catch (Exception e)
         {
             Smithbox.LogError(this, LOC.Get("MODEL_Data_Failed_To_Write_FLVER", containerPath), e);
-            return false;
         }
-
-        return true;
     }
 
     /// <summary>
-    /// Write the model files into the container. Returns false if any of the files failed to write.
+    /// Serializes the model's files into its container. If any fails, the rest is still written and the model stays
+    /// unsaved.
     /// </summary>
-    private bool SaveContainer()
+    public void PrepareContainer(IBinder binder, ModelSave save)
     {
-        IBinder binder;
+        var saved = BeginSave();
+        var isFilesWritten = true;
 
-        try
+        // The model the load fell back to when no file is named after the model (DES binders), as LoadFromStorage does
+        var hasNamedModel = binder.Files.Any(f =>
+            (f.Name.ToLower().Contains(".flver") || f.Name.ToLower().Contains(".flv")) &&
+            string.Equals(FilePathUtils.GetPureFilename(f.Name), Name, StringComparison.OrdinalIgnoreCase));
+        var fallbackModel = hasNamedModel ? null : Flver0Converter.GetOnlyFlverFile(binder);
+
+        foreach (var file in binder.Files)
         {
-            binder = Parent.ReadContainer();
-        }
-        catch (Exception e)
-        {
-            Smithbox.LogError(this, LOC.Get("MODEL_Data_Failed_To_Read_Binder_File", Parent.Path), e);
-            return false;
-        }
+            var filename = FilePathUtils.GetPureFilename(file.Name);
+            var filepath = file.Name.ToLower();
 
-        if (binder == null)
-        {
-            Smithbox.LogError(this, LOC.Get("MODEL_Data_Failed_To_Find_Binder", Parent.Path));
-            return false;
-        }
-
-        using (binder)
-        {
-            if (binder.Files.Count == 0)
-                return false;
-
-            var isFilesWritten = true;
-
-            // The model the load fell back to when no file is named after the model (DES binders), as LoadFromStorage does
-            var hasNamedModel = binder.Files.Any(f =>
-                (f.Name.ToLower().Contains(".flver") || f.Name.ToLower().Contains(".flv")) &&
-                string.Equals(FilePathUtils.GetPureFilename(f.Name), Name, StringComparison.OrdinalIgnoreCase));
-            var fallbackModel = hasNamedModel ? null : Flver0Converter.GetOnlyFlverFile(binder);
-
-            foreach (var file in binder.Files)
-            {
-                var filename = FilePathUtils.GetPureFilename(file.Name);
-                var filepath = file.Name.ToLower();
-
-                if (!WriteFile(filepath, filename, file, file == fallbackModel))
-                    isFilesWritten = false;
-            }
-
-            if (!AddCreatedEdgeFile(binder))
+            if (!WriteFile(filepath, filename, file, save, file == fallbackModel))
                 isFilesWritten = false;
-
-            if (!AddCreatedGrassFile(binder))
-                isFilesWritten = false;
-
-            try
-            {
-                Parent.WriteContainer(binder);
-            }
-            catch (Exception e)
-            {
-                Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", Parent.Path), e);
-                return false;
-            }
-
-            return isFilesWritten;
         }
+
+        if (!AddCreatedEdgeFile(binder, save))
+            isFilesWritten = false;
+
+        if (!AddCreatedGrassFile(binder, save))
+            isFilesWritten = false;
+
+        // Collision the Collision tool changed in the layer binders beside the model binder (assets)
+        if (_collisionFiles != null && _collisionFiles.HasModified && _collisionFiles.UsesLayerBinders)
+            isFilesWritten &= _collisionFiles.PrepareLayerBinders(save);
+
+        if (isFilesWritten)
+            save.Saved.Add(saved);
     }
 
     /// <summary>
     /// Adds an EDGE file made in the EDGE Editor to the objbnd, as the game's objects hold theirs (EdgeSurvey objects,
     /// 182/182): e{number}.edge beside the FLVER, binder ID 1300, Flag1, Zlib. False if it failed.
     /// </summary>
-    private bool AddCreatedEdgeFile(IBinder binder)
+    private bool AddCreatedEdgeFile(IBinder binder, ModelSave save)
     {
         if (!IsEdgeFileNew || !CanEditEdge)
             return true;
 
         try
         {
-            var file = EdgeAuthoring.ObjectDefaults.AddToBinder(binder, Name, EDGE.Write());
+            var edge = EDGE;
+            var file = EdgeAuthoring.ObjectDefaults.AddToBinder(binder, Name, edge.Write());
 
             if (file == null)
             {
@@ -1359,10 +1506,17 @@ public class ModelWrapper
                 return false;
             }
 
-            EDGE_FileName = file.Name.ToLower();
-            EDGE_IsNew = false;
+            var name = file.Name;
+            save.Saved.Add(() =>
+            {
+                if (ReferenceEquals(EDGE, edge))
+                {
+                    EDGE_FileName = name.ToLower();
+                    EDGE_IsNew = false;
+                }
 
-            Smithbox.Log(this, LOC.Get("MODEL_Data_Write_EDGE_Log", file.Name));
+                Smithbox.Log(this, LOC.Get("MODEL_Data_Write_EDGE_Log", name));
+            });
             return true;
         }
         catch (Exception e)
@@ -1376,7 +1530,7 @@ public class ModelWrapper
     /// Adds a GRASS file made in the GRASS Builder to the model's binder (mapbnd or geombnd) by the vanilla rule, see
     /// <see cref="GrassBuilder.AddToBinder"/>. False if it failed.
     /// </summary>
-    private bool AddCreatedGrassFile(IBinder binder)
+    private bool AddCreatedGrassFile(IBinder binder, ModelSave save)
     {
         if (!IsGrassFileNew || !CanBuildGrass)
             return true;
@@ -1390,7 +1544,8 @@ public class ModelWrapper
                 return false;
             }
 
-            var file = GrassBuilder.AddToBinder(binder, Name, GRASS.Write());
+            var grass = GRASS;
+            var file = GrassBuilder.AddToBinder(binder, Name, grass.Write());
 
             if (file == null)
             {
@@ -1398,10 +1553,17 @@ public class ModelWrapper
                 return false;
             }
 
-            GRASS_FileName = file.Name.ToLower();
-            GRASS_IsNew = false;
+            var name = file.Name;
+            save.Saved.Add(() =>
+            {
+                if (ReferenceEquals(GRASS, grass))
+                {
+                    GRASS_FileName = name.ToLower();
+                    GRASS_IsNew = false;
+                }
 
-            Smithbox.Log(this, LOC.Get("MODEL_Data_Write_GRASS_Log", file.Name));
+                Smithbox.Log(this, LOC.Get("MODEL_Data_Write_GRASS_Log", name));
+            });
             return true;
         }
         catch (Exception e)
@@ -1415,7 +1577,7 @@ public class ModelWrapper
     /// Write the matching model data into the binder file. Returns false if the data failed to write.
     /// Files whose data was never loaded are left as they are.
     /// </summary>
-    public bool WriteFile(string filepath, string filename, BinderFile file, bool isFallbackModel = false)
+    private bool WriteFile(string filepath, string filename, BinderFile file, ModelSave save, bool isFallbackModel)
     {
         var isWritten = true;
 
@@ -1428,7 +1590,7 @@ public class ModelWrapper
                 {
                     file.Bytes = Flver0Converter.WriteEditorFlver(Parent.Project, FLVER);
 
-                    Smithbox.Log(this, LOC.Get("MODEL_Data_Write_FLVER_Log", filepath));
+                    save.Saved.Add(() => Smithbox.Log(this, LOC.Get("MODEL_Data_Write_FLVER_Log", filepath)));
                 }
                 catch (Exception e)
                 {
@@ -1447,10 +1609,11 @@ public class ModelWrapper
         {
             try
             {
+                var version = collision.Edits.BeginSave();
                 file.Bytes = ModelCollisionFiles.WriteDocument(collision.Document, file.Bytes);
-                collision.IsModified = false;
+                save.Saved.Add(() => collision.Edits.ClearIfUnchanged(version));
 
-                Smithbox.Log(this, LOC.Get("MODEL_CollisionTool_Saved", filepath, Parent.Path));
+                save.Saved.Add(() => Smithbox.Log(this, LOC.Get("MODEL_CollisionTool_Saved", filepath, Parent.Path)));
             }
             catch (Exception e)
             {
@@ -1468,7 +1631,7 @@ public class ModelWrapper
                 {
                     file.Bytes = CLM2.Write();
 
-                    Smithbox.Log(this, LOC.Get("MODEL_Data_Write_CLM2_Log", filepath));
+                    save.Saved.Add(() => Smithbox.Log(this, LOC.Get("MODEL_Data_Write_CLM2_Log", filepath)));
                 }
                 catch (Exception e)
                 {
@@ -1487,7 +1650,7 @@ public class ModelWrapper
                 {
                     file.Bytes = HKXPWV.Write();
 
-                    Smithbox.Log(this, LOC.Get("MODEL_Data_Write_HKXPWV_Log", filepath));
+                    save.Saved.Add(() => Smithbox.Log(this, LOC.Get("MODEL_Data_Write_HKXPWV_Log", filepath)));
                 }
                 catch (Exception e)
                 {
@@ -1506,7 +1669,7 @@ public class ModelWrapper
                 {
                     file.Bytes = GRASS.Write();
 
-                    Smithbox.Log(this, LOC.Get("MODEL_Data_Write_GRASS_Log", filepath));
+                    save.Saved.Add(() => Smithbox.Log(this, LOC.Get("MODEL_Data_Write_GRASS_Log", filepath)));
                 }
                 catch (Exception e)
                 {
@@ -1525,7 +1688,7 @@ public class ModelWrapper
                 {
                     file.Bytes = EDGE.Write();
 
-                    Smithbox.Log(this, LOC.Get("MODEL_Data_Write_EDGE_Log", filepath));
+                    save.Saved.Add(() => Smithbox.Log(this, LOC.Get("MODEL_Data_Write_EDGE_Log", filepath)));
                 }
                 catch (Exception e)
                 {
@@ -1542,7 +1705,7 @@ public class ModelWrapper
             {
                 file.Bytes = ACB.Write();
 
-                Smithbox.Log(this, LOC.Get("MODEL_Data_Write_ACB_Log", filepath));
+                save.Saved.Add(() => Smithbox.Log(this, LOC.Get("MODEL_Data_Write_ACB_Log", filepath)));
             }
             catch (Exception e)
             {

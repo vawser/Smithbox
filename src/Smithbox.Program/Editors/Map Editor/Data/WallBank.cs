@@ -995,8 +995,7 @@ public class WallBank
 
                     binder.Write(out byte[] newBhdBytes, out byte[] newBdtBytes);
 
-                    Project.VFS.ProjectFS.WriteFile(bhdPath, newBhdBytes);
-                    Project.VFS.ProjectFS.WriteFile(bdtPath, newBdtBytes);
+                    Project.VFS.ProjectFS.WritePair(bhdPath, newBhdBytes, bdtPath, newBdtBytes);
                 }
 
                 walls.Modified.Clear();

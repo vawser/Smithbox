@@ -384,7 +384,7 @@ public static class McpProjectTools
                     var unsaved = editor.GetUnsavedFiles();
                     if (unsaved.Count == 0)
                         return "No unsaved text changes.";
-                    editor.SaveAll();
+                    editor.SaveAll(wait: true);
                     return Report(unsaved, editor.GetUnsavedFiles(), "text file(s)");
                 }
                 case "maps":
@@ -395,7 +395,7 @@ public static class McpProjectTools
                         return "No unsaved map changes.";
 
                     // The same save as the menu: the Save Check runs and may stop it (and open its window)
-                    editor.Save();
+                    editor.Save(wait: true);
 
                     var left = editor.GetUnsavedFiles();
                     return left.Count == 0
@@ -409,7 +409,7 @@ public static class McpProjectTools
                     var unsaved = editor.GetUnsavedFiles();
                     if (unsaved.Count == 0)
                         return "No unsaved event script changes.";
-                    editor.Save();
+                    editor.Save(wait: true);
                     return Report(unsaved, editor.GetUnsavedFiles(), "event script file(s)");
                 }
                 case "esd":
@@ -418,7 +418,7 @@ public static class McpProjectTools
                     var unsaved = editor.GetUnsavedFiles();
                     if (unsaved.Count == 0)
                         return "No unsaved ESD changes.";
-                    editor.Save();
+                    editor.Save(wait: true);
                     return Report(unsaved, editor.GetUnsavedFiles(), "ESD file(s)");
                 }
                 case "lua":
@@ -427,7 +427,7 @@ public static class McpProjectTools
                     var unsaved = editor.GetUnsavedFiles();
                     if (unsaved.Count == 0)
                         return "No unsaved Lua changes.";
-                    editor.Save();
+                    editor.Save(wait: true);
                     var left = editor.GetUnsavedFiles();
                     return left.Count == 0
                         ? $"Saved {unsaved.Count} Lua binder(s)."
@@ -440,7 +440,7 @@ public static class McpProjectTools
                     var unsaved = editor.GetUnsavedFiles();
                     if (unsaved.Count == 0)
                         return "No unsaved material changes.";
-                    editor.Save();
+                    editor.Save(wait: true);
                     var left = editor.GetUnsavedFiles();
                     return left.Count == 0
                         ? $"Saved {unsaved.Count} material(s)."
@@ -452,7 +452,7 @@ public static class McpProjectTools
                     var unsaved = editor.GetUnsavedFiles();
                     if (unsaved.Count == 0)
                         return "No unsaved behavior changes.";
-                    editor.Save();
+                    editor.Save(wait: true);
                     return Report(unsaved, editor.GetUnsavedFiles(), "behavior file(s)");
                 }
                 case "cutscenes":
@@ -480,7 +480,7 @@ public static class McpProjectTools
                     if (unsaved.Count == 0)
                         return "No unsaved model changes.";
                     // With the Save Check on, a model with a check error (or warning, as set) stops the save
-                    editor.SaveAll();
+                    editor.SaveAll(wait: true);
                     var left = editor.GetUnsavedFiles();
                     return left.Count == 0
                         ? $"Saved {unsaved.Count} model(s)."

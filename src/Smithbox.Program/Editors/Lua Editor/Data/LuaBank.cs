@@ -107,34 +107,35 @@ public class LuaBank
         return Containers.Where(c => c.IsDirty || c.PendingRevert).Select(c => c.Path).Concat(PendingDeletes).Distinct().ToList();
     }
 
+    /// <summary>Compresses and writes the saved binders in the background</summary>
+    public BackgroundSave Saves { get; } = new();
+
     /// <summary>
     /// Saves every binder with unsaved changes. Deleted binders' project files, and reverted ones', are moved into the
-    /// project's backup folder first (a reverted binder then reads the game's file again). False if any failed.
+    /// project's backup folder first (a reverted binder then reads the game's file again). The binders are written in
+    /// the background; one that fails is logged and stays unsaved.
     /// </summary>
-    public bool SaveAllDirty()
+    public void SaveAllDirty(bool wait = false)
     {
-        var ok = true;
+        // Before reading the project's binders again
+        Saves.Finish();
 
         foreach (var path in PendingDeletes.ToList())
         {
             if (MoveToBackup(path))
                 PendingDeletes.Remove(path);
-            else
-                ok = false;
         }
 
         foreach (var c in Containers.Where(c => c.PendingRevert).ToList())
         {
             if (MoveToBackup(c.Path))
                 c.ResetToVanilla();
-            else
-                ok = false;
         }
 
-        foreach (var c in Containers.Where(c => c.IsDirty).ToList())
-            if (!c.Save())
-                ok = false;
-        return ok;
+        Saves.Start(Containers.Where(c => c.IsDirty).ToList().Select(c => c.PrepareSave()).Where(j => j != null).ToList());
+
+        if (wait)
+            Saves.Finish();
     }
 
     /// <summary>
@@ -456,15 +457,15 @@ public class LuaContainer
     }
 
     /// <summary>
-    /// Writes the binder into the project. It is read again (the project's copy if it has one, else the game's);
+    /// The binder as it is now, to write into the project. It is read again (the project's copy if it has one, else the game's);
     /// edited scripts become Shift-JIS source text (the game loads text Lua) and the .luagnl is rebuilt from every
-    /// script in the binder; every other entry keeps its bytes. Refused, with the reason logged, if an edited script
-    /// has a syntax error or a character Shift-JIS can't hold.
+    /// script in the binder; every other entry keeps its bytes. Refused (null), with the reason logged, if an edited
+    /// script has a syntax error or a character Shift-JIS can't hold.
     /// </summary>
-    public bool Save()
+    public SaveJob PrepareSave()
     {
         if (!IsLoaded)
-            return false;
+            return null;
 
         var project = Bank.Project;
         var fs = project.VFS.FS;
@@ -477,11 +478,17 @@ public class LuaContainer
             if (problem != null)
             {
                 Smithbox.LogError(this, LOC.Get("LUA_Data_Save_Refused", Name, s.EntryName, problem));
-                return false;
+                return null;
             }
         }
 
-        IBinder bnd;
+        // What is written: replaced, never changed in place, so an edit made meanwhile shows as another list or text
+        var savedScripts = Scripts;
+        var savedGoals = Goals;
+        var savedTexts = edited.Select(s => (Script: s, s.Text)).ToList();
+
+        byte[] bytes;
+        DCX.Type compression;
         try
         {
             // A new binder starts as a copy of its template's
@@ -490,10 +497,10 @@ public class LuaContainer
             if (data == null)
             {
                 Smithbox.LogError(this, LOC.Get("LUA_Data_Failed_To_Find_File", source ?? Path));
-                return false;
+                return null;
             }
             // Read from the compressed bytes, so the binder keeps its DCX compression on write
-            bnd = ReadBinder(data.Value);
+            using var bnd = ReadBinder(data.Value);
 
             var newBytes = new Dictionary<LuaScript, byte[]>();
             foreach (var s in edited)
@@ -525,8 +532,7 @@ public class LuaContainer
                     if (!parse.IsValid)
                     {
                         Smithbox.LogError(this, LOC.Get("LUA_Data_Save_Refused", Name, f.Name, parse.Problems[0].Message));
-                        bnd.Dispose();
-                        return false;
+                        return null;
                     }
                     globals.AddRange(parse.Globals);
                 }
@@ -546,32 +552,41 @@ public class LuaContainer
 
             if (GoalsChanged)
                 WriteGoals(bnd, gnlFile);
+
+            var file = (ISoulsFile)bnd;
+            bytes = file.Write(DCX.Type.None);
+            compression = ProjectUtils.SaveCompression(file.Compression);
         }
         catch (Exception e)
         {
             Smithbox.LogError(this, LOC.Get("LUA_Data_Failed_To_Write_File", Path), e);
-            return false;
+            return null;
         }
 
-        // No game type: with one, WriteWithBackup treats a BND4 as an encrypted regulation
-        var ok = bnd is BND4 b4
-            ? ProjectUtils.WriteWithBackup(project, fs, toFs, Path, b4)
-            : ProjectUtils.WriteWithBackup(project, fs, toFs, Path, (BND3)bnd);
+        return new SaveJob(() => ProjectUtils.WriteBytesWithBackup(project, toFs, Path, bytes, compression), error =>
+        {
+            if (error != null)
+            {
+                Smithbox.LogError(this, LOC.Get("LUA_Data_Failed_To_Write_File", Path), error);
+                return;
+            }
 
-        if (!ok)
-            return false;
+            foreach (var (script, text) in savedTexts)
+                script.MarkSaved(text);
 
-        foreach (var s in edited)
-            s.MarkSaved();
+            InProject = true;
+            IsNew = false;
+            TemplatePath = null;
+            TemplateStem = null;
 
-        InProject = true;
-        IsNew = false;
-        TemplatePath = null;
-        TemplateStem = null;
-        EntriesChanged = false;
-        GoalsChanged = false;
-        Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", Path));
-        return true;
+            // Unless changed while it was written
+            if (ReferenceEquals(Scripts, savedScripts))
+                EntriesChanged = false;
+            if (ReferenceEquals(Goals, savedGoals))
+                GoalsChanged = false;
+
+            Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", Path));
+        }) { Files = (toFs, [Path]) };
     }
 
     /// <summary>
@@ -834,11 +849,15 @@ public class LuaScript
         return null;
     }
 
-    public void MarkSaved()
+    /// <summary>The project's binder now holds this text. One edited since stays unsaved.</summary>
+    public void MarkSaved(string text)
     {
-        Bytes = LuaLexer.ShiftJis.GetBytes(_text);
-        SavedText = _text;
-        IsDirty = false;
-        Revision++;
+        lock (TextLock)
+        {
+            Bytes = LuaLexer.ShiftJis.GetBytes(text);
+            SavedText = text;
+            IsDirty = _text != SavedText;
+            Revision++;
+        }
     }
 }

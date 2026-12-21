@@ -197,14 +197,18 @@ public class MaterialEditorScreen : EditorScreen
         }
     }
 
+    public BackgroundSave Saves => Project.Handler.MaterialData?.PrimaryBank?.Saves;
+
     public List<string> GetUnsavedFiles()
     {
+        // A save that has just been written still lists its binders until it is completed
+        Saves?.Poll();
         return Project.Handler.MaterialData?.PrimaryBank?.GetDirtyFiles() ?? new();
     }
 
     public void SaveUnsaved()
     {
-        Project.Handler.MaterialData?.PrimaryBank?.SaveAllDirty();
+        Project.Handler.MaterialData?.PrimaryBank?.SaveAllDirty(wait: true);
 
         // Save the configuration JSONs
         Smithbox.Instance.SaveConfiguration();
@@ -214,12 +218,19 @@ public class MaterialEditorScreen : EditorScreen
     /// Saves every material with unsaved changes, whichever is selected. With Allow Unmodified Save,
     /// the selected material is written even if it has none.
     /// </summary>
-    public void Save(bool autoSave = false)
+    /// <param name="wait">Return once the files are written, rather than writing them in the background</param>
+    public void Save(bool autoSave = false, bool wait = false)
     {
+        // An automatic save can wait for the next one
+        if (autoSave && Saves?.IsWriting == true)
+            return;
+
         var bank = Project.Handler.MaterialData?.PrimaryBank;
 
         if (bank != null && (!autoSave || CFG.Current.MaterialEditor.MaterialEditor_Allow_Automatic_Save))
         {
+            bank.Saves.Finish();
+
             var selected = ViewHandler.ActiveView?.Selection.SelectedFileWrapper;
 
             if (!autoSave && selected != null && !selected.IsDirty && CFG.Current.MaterialEditor.MaterialEditor_Allow_Unmodified_Save)
@@ -240,10 +251,11 @@ public class MaterialEditorScreen : EditorScreen
                     ? MatReloadSource.Dirty(bank, this)
                     : null;
 
-                bank.SaveAllDirty();
-
-                if (toGame?.Count > 0)
-                    Reloader.RequestReloadMany(toGame, (MatReloader.AfterReload)CFG.Current.MaterialEditor.MaterialEditor_InGame_AfterReload, MatReloader.SendSource.Save, Usage);
+                bank.SaveAllDirty(wait, () =>
+                {
+                    if (toGame?.Count > 0)
+                        Reloader.RequestReloadMany(toGame, (MatReloader.AfterReload)CFG.Current.MaterialEditor.MaterialEditor_InGame_AfterReload, MatReloader.SendSource.Save, Usage);
+                });
             }
 
             // With live preview off, saving is when the viewports catch up

@@ -1,4 +1,5 @@
 using SoulsFormats;
+using StudioCore.Editors.Common;
 using System.Collections.Generic;
 
 namespace StudioCore.Editors.FxEditor;
@@ -140,7 +141,14 @@ public class FxEntry
     public byte[] VanillaPacked;
     public int VanillaLength;
 
-    public bool IsDirty;
+    public bool IsDirty
+    {
+        get => Edits.IsDirty;
+        set => Edits.Set(value);
+    }
+
+    /// <summary>The state behind <see cref="IsDirty"/>, for a save to clear only what it wrote.</summary>
+    public readonly EditState Edits = new();
 
     /// <summary>
     /// Made in the editor and not saved yet: no binder holds it, so saving adds the file (and an ffxreslist, copied

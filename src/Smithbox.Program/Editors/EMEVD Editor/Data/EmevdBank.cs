@@ -320,22 +320,31 @@ public class EmevdBank
         return Files.Where(f => f.IsDirty).Select(f => f.Path).ToList();
     }
 
-    /// <summary>Saves every file with unsaved changes. Returns false if any failed.</summary>
-    public bool SaveAllDirty()
+    /// <summary>Compresses and writes the saved files in the background</summary>
+    public BackgroundSave Saves { get; } = new();
+
+    /// <summary>
+    /// Saves every file with unsaved changes. The files are written in the background; one that fails is logged and
+    /// stays unsaved.
+    /// </summary>
+    /// <param name="finished">Runs once the files are written and marked as saved</param>
+    public void SaveAllDirty(bool wait = false, Action finished = null)
     {
-        // DS2 / SotFS: every changed file goes into one regulation write
+        Saves.Finish();
+
+        // DS2 / SotFS: every changed file goes into one regulation write. Done here, as the Param Editor writes the
+        // same file.
         if (InRegulation)
-            return SaveRegulation(Files.Where(f => f.IsDirty).ToList());
-
-        var ok = true;
-
-        foreach (var file in Files.Where(f => f.IsDirty))
         {
-            if (!file.Save())
-                ok = false;
+            SaveRegulation(Files.Where(f => f.IsDirty).ToList());
+            finished?.Invoke();
+            return;
         }
 
-        return ok;
+        Saves.Start(Files.Where(f => f.IsDirty).Select(f => f.PrepareSave()).Where(j => j != null).ToList(), finished);
+
+        if (wait)
+            Saves.Finish();
     }
 
     public EmevdFileWrapper FindFile(string name)

@@ -11,7 +11,7 @@ namespace StudioCore.Editors.CutsceneEditor;
 /// <summary>
 /// An undoable change to the cutscene list (a cutscene added, pasted, renamed or deleted), as a pair of closures. What
 /// it means for the project's files happens on save: <see cref="CutsceneData.ApplyRemovals" /> and
-/// <see cref="CutsceneFile.Save" />.
+/// <see cref="CutsceneFile.PrepareSave" />.
 /// </summary>
 public class CutsceneFileAction : EditorAction
 {
@@ -131,6 +131,9 @@ public static class CutsceneFileOps
 
     public static CutsceneFileAction? Rename(CutsceneData data, CutsceneFile file, string name)
     {
+        // Whether the project has the file, which decides what becomes of it, changes when a save is done
+        data.Saves.Finish();
+
         var refusal = RenameRefusal(file) ?? data.NameRefusal(file, name, file);
         if (refusal == "CUTSCENE_File_No_Change" || Refused(refusal, name))
             return null;
@@ -143,7 +146,6 @@ public static class CutsceneFileOps
         }
 
         var before = file.CaptureIdentity();
-        var wasDirty = file.IsDirty;
         var newEntry = CutsceneData.EntryFor(file, name);
 
         // What becomes of the old name: the game's cutscene shows again (the project's copy going on save), or the
@@ -160,7 +162,7 @@ public static class CutsceneFileOps
             () =>
             {
                 file.Rename(project, newEntry);
-                file.IsDirty = true;
+                file.MarkChanged();
                 data.Remove(file);
                 data.Insert(file);
                 if (placeholder != null)
@@ -176,7 +178,7 @@ public static class CutsceneFileOps
                     data.Remove(placeholder);
                 data.Remove(file);
                 file.RestoreIdentity(before);
-                file.IsDirty = wasDirty;
+                file.MarkUndone();
                 data.Insert(file, index);
             });
     }
@@ -199,6 +201,9 @@ public static class CutsceneFileOps
 
     public static CutsceneFileAction? Delete(CutsceneData data, CutsceneFile file)
     {
+        // As for a rename
+        data.Saves.Finish();
+
         if (Refused(DeleteRefusal(data, file), file.Name))
             return null;
 

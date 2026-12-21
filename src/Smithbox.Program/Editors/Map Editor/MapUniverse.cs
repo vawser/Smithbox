@@ -569,6 +569,9 @@ public class MapUniverse : IUniverse
     /// </summary>
     public bool ConfirmUnload(IEnumerable<MapContainer> maps, string dialogKey = "MAP_Universe_Dialog_Unload_Unsaved")
     {
+        // Until a running save is completed, the maps it writes still count as unsaved
+        View.Editor.Saves.Finish();
+
         var unsaved = maps.Where(m => m != null && m.HasUnsavedChanges).ToList();
 
         if (unsaved.Count == 0)
@@ -701,6 +704,9 @@ public class MapUniverse : IUniverse
         // The load is still building the map's objects on its own thread (see IsMapLoadingInAnyView)
         if (RefuseUnloadWhileLoading(new[] { mapID }))
             return;
+
+        // Loading the map again has to read what is being written
+        View.Editor.Saves.Finish();
 
         // The map's selection, undo history and havok data live in the view that loaded it
         var ownerView = View.Selection.GetMapContainerFromMapID(mapID)?.OwnerView;
@@ -963,6 +969,18 @@ public class MapUniverse : IUniverse
     /// </summary>
     public void SaveMap(MapContainer map)
     {
+        // Before serializing, so that this save is written over the running one
+        View.Editor.Saves.Finish();
+
+        SaveMap(map, null, false);
+    }
+
+    /// <summary>
+    /// As <see cref="SaveMap(MapContainer)"/>. With <paramref name="jobs"/>, the MSB is only serialized, and compressing
+    /// and writing it is added to them, for the editor's background save. The other files are written here.
+    /// </summary>
+    private void SaveMap(MapContainer map, List<SaveJob> jobs, bool autoSave)
+    {
         // The load is still changing the map's objects on its own thread (see IsMapLoadingInAnyView); a Save All or
         // auto-save goes on with the other maps
         if (IsMapLoadingInAnyView(map.Name))
@@ -1059,10 +1077,7 @@ public class MapUniverse : IUniverse
 
         if (ShouldSaveFile(map, MapFileType.MSB))
         {
-            SaveMSB(map);
-
-            // Maps loaded after this place the saved contents of a prefab
-            Project.Handler.MapData.PrefabAssetBank?.Invalidate(map.Name);
+            SaveMSB(map, jobs, autoSave);
         }
     }
 
@@ -1071,10 +1086,15 @@ public class MapUniverse : IUniverse
     /// Every failure is logged here and, unless ignored, thrown as one SavingFailedException
     /// that wraps the original exception (e.g. MissingReferenceException).
     /// </summary>
-    private void SaveMSB(MapContainer map)
+    /// <param name="jobs">When given, the write is added to them instead of done here; a failure of it is then shown by
+    /// the job, as the save has returned by then</param>
+    private void SaveMSB(MapContainer map, List<SaveJob> jobs, bool autoSave)
     {
         try
         {
+            // Before serializing: an edit made while the file is written keeps the map modified
+            var version = map.MsbVersion;
+
             var adapter = MsbGameAdapter.For(Project.Descriptor.ProjectType)
                 ?? throw new NotSupportedException(LOC.Get("MAP_Universe_Save_Map_Unsupported", Project.Descriptor.ProjectType));
 
@@ -1097,35 +1117,80 @@ public class MapUniverse : IUniverse
             var msb = adapter.CreateForWrite(mapData);
             map.SerializeToMSB(msb, Project.Descriptor.ProjectType);
 
-            var newMapData = msb.Write(adapter.Compression);
-            Project.VFS.ProjectFS.WriteFile(curEntry.Path, newMapData);
+            // Serializing renames and re-indexes the map's own parts, so it stays on this thread. Compressing is what
+            // takes long, and only needs the bytes.
+            var mapBytes = msb.Write(DCX.Type.None);
+            var projectFs = Project.VFS.ProjectFS;
 
-            // The Cutscene Editor's actor lookup reads the map file again
-            StudioCore.Editors.CutsceneEditor.CutsceneCast.Forget(Project, map.Name);
+            void Write() => projectFs.WriteFile(curEntry.Path,
+                adapter.Compression == DCX.Type.None ? mapBytes : DCX.Compress(mapBytes, adapter.Compression));
 
-            if (ds2Params != null)
+            void Written()
             {
-                WriteDS2Generators(ds2Params);
+                // The Cutscene Editor's actor lookup reads the map file again
+                StudioCore.Editors.CutsceneEditor.CutsceneCast.Forget(Project, map.Name);
+
+                if (ds2Params != null)
+                {
+                    WriteDS2Generators(ds2Params);
+                }
+
+                CheckDupeEntityIDs(map);
+
+                map.ClearMsbDirtyIfUnchanged(version);
+                map.SaveError = null;
+
+                // Maps loaded after this place the saved contents of a prefab
+                Project.Handler.MapData.PrefabAssetBank?.Invalidate(map.Name);
+
+                Smithbox.Log(this, LOC.Get("MAP_Universe_Save_Map_PASS", curEntry.Filename));
             }
 
-            CheckDupeEntityIDs(map);
+            // DS2 writes its params with the MSB, so it is saved here as a whole
+            if (jobs == null || ds2Params != null)
+            {
+                Write();
+                Written();
+                return;
+            }
 
-            map.ClearDirty(MapFileType.MSB);
-            map.SaveError = null;
-            Smithbox.Log(this, LOC.Get("MAP_Universe_Save_Map_PASS", curEntry.Filename));
+            jobs.Add(new SaveJob(Write, error =>
+            {
+                try
+                {
+                    if (error != null)
+                        ExceptionDispatchInfo.Capture(error).Throw();
+
+                    Written();
+                }
+                catch (Exception e)
+                {
+                    LogSaveFailure(map, e);
+
+                    // The map is marked in the Map List. As for a save that throws, an autosave opens no dialog.
+                    if (!autoSave && !CFG.Current.MapEditor.MapEditor_IgnoreSaveExceptions && !CrashRecovery.Active)
+                        View.Editor.HandleSaveException(new SavingFailedException(Path.GetFileName(map.Name), e));
+                }
+            }) { Files = (projectFs, [curEntry.Path]) });
         }
         catch (Exception e)
         {
-            // Kept until the next successful save, so the Map List can show which map failed and why
-            map.SaveError = e.Message;
+            LogSaveFailure(map, e);
 
-            Smithbox.LogError(this, LOC.Get("MAP_Universe_Save_Map_FAIL", map.Name), e);
-
-            if (!CFG.Current.MapEditor.MapEditor_IgnoreSaveExceptions)
+            // A recovery save after a crash goes on with the other maps
+            if (!CFG.Current.MapEditor.MapEditor_IgnoreSaveExceptions && !CrashRecovery.Active)
             {
                 throw new SavingFailedException(Path.GetFileName(map.Name), e);
             }
         }
+    }
+
+    private void LogSaveFailure(MapContainer map, Exception e)
+    {
+        // Kept until the next successful save, so the Map List can show which map failed and why
+        map.SaveError = e.Message;
+
+        Smithbox.LogError(this, LOC.Get("MAP_Universe_Save_Map_FAIL", map.Name), e);
     }
 
     public void LoadDS2Generators(string mapid, MapContainer map)
@@ -1549,8 +1614,7 @@ public class MapUniverse : IUniverse
 
                                 packedBinder.Write(out bhdData, out bdtData);
 
-                                Project.VFS.ProjectFS.WriteFile(bhdPath, bhdData);
-                                Project.VFS.ProjectFS.WriteFile(bdtPath, bdtData);
+                                Project.VFS.ProjectFS.WritePair(bhdPath, bhdData, bdtPath, bdtData);
                             }
                         }
                     }
@@ -1603,10 +1667,17 @@ public class MapUniverse : IUniverse
     /// <summary>
     /// Save the modified files of all loaded maps
     /// </summary>
-    public void SaveAllMaps()
+    /// <summary>
+    /// Save the modified files of every loaded map. The MSBs are compressed and written in the background.
+    /// </summary>
+    public void SaveAllMaps(bool autoSave)
     {
+        // Before serializing, so that this save is written over the running one
+        View.Editor.Saves.Finish();
+
         // Keep saving the remaining maps if one fails, then report the first failure
         SavingFailedException firstFailure = null;
+        var jobs = new List<SaveJob>();
 
         foreach (var entry in View.Project.Handler.MapData.PrimaryBank.Maps)
         {
@@ -1614,7 +1685,7 @@ public class MapUniverse : IUniverse
             {
                 try
                 {
-                    SaveMap(entry.Value.MapContainer);
+                    SaveMap(entry.Value.MapContainer, jobs, autoSave);
                 }
                 catch (SavingFailedException e)
                 {
@@ -1622,6 +1693,8 @@ public class MapUniverse : IUniverse
                 }
             }
         }
+
+        View.Editor.Saves.Start(jobs);
 
         if (firstFailure != null)
         {

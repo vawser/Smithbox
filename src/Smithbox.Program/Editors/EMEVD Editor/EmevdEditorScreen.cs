@@ -288,18 +288,24 @@ public class EmevdEditorScreen : EditorScreen
         }
     }
 
+    public BackgroundSave Saves => Bank?.Saves;
+
     public List<string> GetUnsavedFiles()
     {
+        // A save that has just been written still lists its files until it is completed
+        Saves?.Poll();
         return Bank?.GetDirtyFiles() ?? new();
     }
 
     public void SaveUnsaved()
     {
         CommitScripts();
-        Bank?.SaveAllDirty();
-        Project.Handler.EmevdData?.Comments?.OnSaved();
+        Bank?.SaveAllDirty(wait: true, OnSaved);
         Smithbox.Instance.SaveConfiguration();
     }
+
+    // Comments are anchored by instruction index, so they're written once the files they're on match the saved ones
+    private void OnSaved() => Project.Handler.EmevdData?.Comments?.OnSaved();
 
     public void Save()
     {
@@ -310,8 +316,13 @@ public class EmevdEditorScreen : EditorScreen
     /// Saves every .emevd with unsaved changes. With Allow Unmodified Save, the selected file is written even if it
     /// has none (useful to check a save reproduces the game's file).
     /// </summary>
-    public void Save(bool autoSave)
+    /// <param name="wait">Return once the files are written, rather than writing them in the background</param>
+    public void Save(bool autoSave = false, bool wait = false)
     {
+        // An automatic save can wait for the next one
+        if (autoSave && Saves?.IsWriting == true)
+            return;
+
         // An automatic save doesn't apply the script while it is being typed in
         if (!autoSave || !CodeEditorWidget.AnyActive)
             CommitScripts();
@@ -320,6 +331,8 @@ public class EmevdEditorScreen : EditorScreen
 
         if (bank != null && (!autoSave || CFG.Current.EmevdEditor.EmevdEditor_Allow_Automatic_Save))
         {
+            bank.Saves.Finish();
+
             var selected = View?.Selection.SelectedFile;
 
             if (!autoSave && selected is { IsLoaded: true, IsDirty: false } && CFG.Current.EmevdEditor.EmevdEditor_Allow_Unmodified_Save)
@@ -329,15 +342,14 @@ public class EmevdEditorScreen : EditorScreen
             {
                 if (!autoSave)
                     Smithbox.Log(this, LOC.Get("EDITOR_Data_Skip_File_Save", selected?.Name ?? LOC.Get("EMEVD_Editor_Stub")));
+
+                // An undo back to the saved state leaves a comment change waiting with nothing to save
+                OnSaved();
             }
             else
             {
-                bank.SaveAllDirty();
+                bank.SaveAllDirty(wait, OnSaved);
             }
-
-            // Comments are anchored by instruction index, so they're written once the files they're on match the
-            // saved ones (also after an undo back to the saved state, which leaves nothing to save)
-            Project.Handler.EmevdData?.Comments?.OnSaved();
         }
 
         Smithbox.Instance.SaveConfiguration();

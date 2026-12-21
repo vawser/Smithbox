@@ -13,6 +13,7 @@ public class FxLiveEdit
     private EditorAction Applied;
     private FxEntry Entry;
     private bool WasDirty;
+    private int SavesBefore;
 
     /// <summary>Who showed the live change (an Inspector input's id, or the Curve Editor).</summary>
     public object Owner { get; private set; }
@@ -37,6 +38,7 @@ public class FxLiveEdit
         if (action == null)
             return;
         WasDirty = entry.IsDirty;
+        SavesBefore = entry.Edits.SavesStarted;
         action.Execute();
         Applied = action;
         Entry = entry;
@@ -50,8 +52,9 @@ public class FxLiveEdit
         if (Applied == null || owner != null && !Equals(owner, Owner))
             return;
         Applied.Undo();
-        // Showing and taking back a value isn't an edit
-        Entry.IsDirty = WasDirty;
+        // Showing and taking back a value isn't an edit, unless a save (an auto-save, say) ran in between: the file
+        // may then hold the shown value
+        Entry.IsDirty = WasDirty || Entry.Edits.SavesStarted != SavesBefore;
         Applied = null;
         Entry = null;
         Owner = null;

@@ -97,6 +97,10 @@ public class ProjectEntry
         Handler?.ModelEditor?.ProcessLoadQueues();
         Handler?.TimeActEditor?.ProcessLoadQueues();
 
+        // As are the saves they finished writing
+        foreach (var editor in AllEditors())
+            editor.Saves?.Poll();
+
         // Auto-Save
         AutomaticSaveInterval = (int)CFG.Current.Project.Project_Automatic_Save_Interval;
 
@@ -358,9 +362,11 @@ public class ProjectEntry
     /// <summary>
     /// The editors of this project, for the unsaved changes prompt. Empty unless the project is active.
     /// </summary>
-    public IEnumerable<EditorScreen> GetEditors()
+    public IEnumerable<EditorScreen> GetEditors() => IsActive ? AllEditors() : [];
+
+    private IEnumerable<EditorScreen> AllEditors()
     {
-        if (!IsActive || Handler == null)
+        if (Handler == null)
             yield break;
 
         EditorScreen[] editors =
@@ -381,6 +387,7 @@ public class ProjectEntry
             Handler.BehaviorEditor,
             Handler.EmevdEditor,
             Handler.EsdEditor,
+            Handler.LuaEditor,
             Handler.SoundEditor,
             Handler.TextureViewer,
             Handler.FileBrowser,
@@ -594,6 +601,10 @@ public class ProjectEntry
     #region Dispose
     public void Dispose()
     {
+        // Written and completed while the editors' data is still there
+        foreach (var editor in AllEditors())
+            editor.Saves?.Finish();
+
         Handler?.Dispose();
         Locator?.Dispose();
         VFS?.Dispose();

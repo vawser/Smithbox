@@ -14,6 +14,7 @@ public class SortFmgList : EditorAction
     /// </summary>
     private List<FMG.Entry> PreviousOrder;
     private bool PreviousDirty;
+    private int SavesBefore;
 
     public SortFmgList(TextFmgWrapper wrapper)
     {
@@ -24,6 +25,7 @@ public class SortFmgList : EditorAction
     {
         PreviousOrder = new List<FMG.Entry>(Wrapper.File.Entries);
         PreviousDirty = Wrapper.IsDirty;
+        SavesBefore = Wrapper.Edits.SavesStarted;
 
         // List.Sort is unstable; a stable sort keeps duplicate-ID entries in their existing order.
         var sorted = new List<FMG.Entry>(Wrapper.File.Entries);
@@ -43,7 +45,8 @@ public class SortFmgList : EditorAction
 
         Wrapper.File.Entries.Clear();
         Wrapper.File.Entries.AddRange(PreviousOrder);
-        Wrapper.IsDirty = PreviousDirty;
+        // If it was saved since, the file has the sorted order
+        Wrapper.IsDirty = PreviousDirty || Wrapper.Edits.SavesStarted != SavesBefore;
 
         return ActionEvent.NoEvent;
     }

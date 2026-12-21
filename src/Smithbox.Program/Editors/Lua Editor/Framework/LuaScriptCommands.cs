@@ -452,6 +452,9 @@ public class LuaScriptCommands
     /// </summary>
     public void Delete(LuaScript script, bool removeConstants)
     {
+        // A binder that is being written has to be one of the project's files first, or its file would be left behind
+        Bank?.Saves.Finish();
+
         if (DeleteRefusal(script) != null || Bank == null)
             return;
 

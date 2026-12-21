@@ -1,5 +1,6 @@
 using Andre.IO.VFS;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 using System.Collections.Concurrent;
 
 namespace StudioCore.Editors.BehaviorEditor;
@@ -59,19 +60,20 @@ public class BhvBank
         return result;
     }
 
+    /// <summary>Compresses and writes the saved binders in the background</summary>
+    public BackgroundSave Saves { get; } = new();
+
     /// <summary>
-    /// Saves every behbnd holding a .bhv with unsaved changes. Returns false if any failed.
+    /// Saves every behbnd holding a .bhv with unsaved changes. One that fails is logged and stays unsaved.
     /// </summary>
-    public bool SaveAllDirty()
+    /// <param name="wait">Return once the files are written, rather than writing them in the background</param>
+    public void SaveAllDirty(bool wait = false)
     {
-        var ok = true;
+        // A file that is being written counts as unsaved until it is done
+        Saves.Finish();
+        Saves.Start(Binders.Select(b => b.PrepareSave()).Where(j => j != null).ToList());
 
-        foreach (var binder in Binders.Where(b => b.IsDirty()))
-        {
-            if (!binder.SaveDirtyFiles())
-                ok = false;
-        }
-
-        return ok;
+        if (wait)
+            Saves.Finish();
     }
 }

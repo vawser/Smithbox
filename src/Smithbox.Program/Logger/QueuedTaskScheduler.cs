@@ -241,6 +241,12 @@ public sealed class QueuedTaskScheduler : TaskScheduler, IDisposable
                             }
                         }
                     }
+                    catch (OperationCanceledException) when (_disposeCancellation.IsCancellationRequested)
+                    {
+                        // The scheduler was disposed: end the thread. Caught below as a failed task, the queue's token
+                        // would throw again at once, so every thread span and logged errors until the process ended.
+                        return;
+                    }
                     catch (Exception ex)
                     {
                         Smithbox.LogError(this, $"Task failed.", LogPriority.High, ex);

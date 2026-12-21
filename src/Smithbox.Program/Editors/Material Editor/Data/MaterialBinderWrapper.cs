@@ -1,6 +1,7 @@
 using Andre.IO.VFS;
 using SoulsFormats;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 
 namespace StudioCore.Editors.MaterialEditor;
 
@@ -43,7 +44,7 @@ public interface IMaterialBinder
     void MarkStructureChanged();
     void MarkStructureUndone();
 
-    bool SaveDirtyFiles();
+    SaveJob PrepareSave();
 }
 
 /// <summary>
@@ -66,8 +67,8 @@ public abstract class MaterialBinderWrapper<TFile> : IMaterialBinder where TFile
     private readonly List<string> Order = new();
     public IReadOnlyList<string> FileOrder => Order;
 
-    // Structure edits done minus undone since load or save, as MaterialFileWrapper counts edits
-    private int StructureBalance;
+    // Files added, removed and renamed since load or save, as MaterialFileWrapper has for its edits
+    private readonly UndoEditState Structure = new();
 
     public abstract MaterialSourceType SourceType { get; }
 
@@ -89,7 +90,7 @@ public abstract class MaterialBinderWrapper<TFile> : IMaterialBinder where TFile
     /// </summary>
     public bool IsDirty()
     {
-        return StructureBalance != 0 || Entries.Values.Any(e => e.IsDirty);
+        return Structure.IsDirty || Entries.Values.Any(e => e.IsDirty);
     }
 
     public async Task<bool> Load()
@@ -183,29 +184,35 @@ public abstract class MaterialBinderWrapper<TFile> : IMaterialBinder where TFile
             Order[index] = newKey;
     }
 
-    public void MarkStructureChanged() => StructureBalance++;
+    public void MarkStructureChanged() => Structure.MarkChanged();
 
-    public void MarkStructureUndone() => StructureBalance--;
+    public void MarkStructureUndone() => Structure.MarkUndone();
     #endregion
 
     #region Save
     /// <summary>
-    /// Rebuilds the binder in the editor's file order and saves it to the project, then clears the dirty marks.
+    /// Rebuilds the binder in the editor's file order, to save it to the project; what is saved is then marked as
+    /// such. Null, with the reason logged, if it can't be.
     /// Unchanged files keep their bytes from the project's binder; files are renumbered 0..n-1 in order, as
     /// every vanilla material binder is, and take that binder's file flags and compression.
     /// Doesn't need a view, so the unsaved changes prompt can save every binder.
     /// </summary>
-    public bool SaveDirtyFiles()
+    public SaveJob PrepareSave()
     {
-        if (!IsDirty())
-            return true;
+        // Before serializing: an edit made while the file is written stays unsaved
+        var structureState = Structure.BeginSave();
+        var fileStates = Entries.Values.Select(e => (File: e, State: e.Edits.BeginSave())).ToList();
+
+        var projectFs = Project.VFS.ProjectFS;
+        byte[] writeFile;
+        DCX.Type compression;
 
         var containerFileData = TargetFS.ReadFile(FilePath);
 
         if (containerFileData == null)
         {
             Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Read_Container", FilePath));
-            return false;
+            return null;
         }
 
         try
@@ -248,26 +255,33 @@ public abstract class MaterialBinderWrapper<TFile> : IMaterialBinder where TFile
 
             binder.Files = files;
 
-            var writeFile = binder is BND3 bnd3 ? bnd3.Write() : ((BND4)binder).Write();
-
-            Project.VFS.ProjectFS.WriteFile(FilePath, writeFile);
+            var binderFile = (ISoulsFile)binder;
+            writeFile = binderFile.Write(DCX.Type.None);
+            compression = binderFile.Compression;
         }
         catch (Exception ex)
         {
             Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", FilePath), ex);
-            return false;
+            return null;
         }
 
-        foreach (var entry in Entries.Values)
-        {
-            entry.IsDirty = false;
-        }
+        return new SaveJob(
+            () => projectFs.WriteFile(FilePath, compression == DCX.Type.None ? writeFile : DCX.Compress(writeFile, compression)),
+            error =>
+            {
+                if (error != null)
+                {
+                    Smithbox.LogError(this, LOC.Get("EDITOR_Data_Failed_Write_Container", FilePath), error);
+                    return;
+                }
 
-        StructureBalance = 0;
+                foreach (var (file, state) in fileStates)
+                    file.Edits.EndSave(state);
 
-        Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", FilePath));
+                Structure.EndSave(structureState);
 
-        return true;
+                Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", FilePath));
+            }) { Files = (projectFs, [FilePath]) };
     }
     #endregion
 }

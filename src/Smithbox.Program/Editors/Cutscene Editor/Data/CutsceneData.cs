@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using StudioCore.Editors.Common;
 
 namespace StudioCore.Editors.CutsceneEditor;
 
@@ -141,6 +142,23 @@ public class CutsceneData : IDisposable
     }
 
     // ---- saving
+
+    /// <summary>Reads, compresses and writes the saved binders in the background</summary>
+    public BackgroundSave Saves { get; } = new();
+
+    /// <summary>
+    /// Writes the cutscenes into the project in the background. One that fails is logged and stays unsaved. Apply the
+    /// removals first, so a new file may take a path a removed one leaves.
+    /// </summary>
+    public void SaveFiles(IReadOnlyList<CutsceneFile> files, bool wait = false)
+    {
+        // Before the binders are read again
+        Saves.Finish();
+        Saves.Start(files.Select(f => f.PrepareSave(Project)).OfType<SaveJob>().ToList());
+
+        if (wait)
+            Saves.Finish();
+    }
 
     /// <summary>Whether the next save moves project files away (deleted, renamed or reverted cutscenes)</summary>
     public bool HasFileRemovals => PendingDeletes.Count > 0 || Files.Any(f => f.PendingRevert);

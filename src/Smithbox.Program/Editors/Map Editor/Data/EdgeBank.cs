@@ -772,8 +772,7 @@ public class EdgeBank
 
                     binder.Write(out byte[] newBhdBytes, out byte[] newBdtBytes);
 
-                    Project.VFS.ProjectFS.WriteFile(bhdPath, newBhdBytes);
-                    Project.VFS.ProjectFS.WriteFile(bdtPath, newBdtBytes);
+                    Project.VFS.ProjectFS.WritePair(bhdPath, newBhdBytes, bdtPath, newBdtBytes);
                 }
 
                 Smithbox.Log(this, LOC.Get("MAP_Edge_Saved", bhdPath, edges.Modified.Count));

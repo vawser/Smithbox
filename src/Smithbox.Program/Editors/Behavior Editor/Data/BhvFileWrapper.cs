@@ -1,4 +1,5 @@
 using SoulsFormats;
+using StudioCore.Editors.Common;
 
 namespace StudioCore.Editors.BehaviorEditor;
 
@@ -20,9 +21,7 @@ public class BhvFileWrapper
     /// <summary>The file name without folder, e.g. w315.bhv</summary>
     public string Name => Path.GetFileName(Key.Replace('\\', '/'));
 
-    // Edits done minus edits undone since the last load or save
-    private int ChangeBalance;
-    private bool ForcedDirty;
+    public UndoEditState Edits { get; } = new();
 
     /// <summary>
     /// Whether the file has changed since it was loaded or saved. Setting it true marks it changed with no edit
@@ -30,21 +29,22 @@ public class BhvFileWrapper
     /// </summary>
     public bool IsDirty
     {
-        get => ChangeBalance != 0 || ForcedDirty;
+        get => Edits.IsDirty;
         set
         {
-            ForcedDirty = value;
-            if (!value)
-                ChangeBalance = 0;
+            if (value)
+                Edits.MarkUnsaved();
+            else
+                Edits.MarkSaved();
         }
     }
 
     /// <summary>Counts every edit and undo, for views that cache what they work out from the file</summary>
     public int Revision { get; private set; }
 
-    public void MarkChanged() { ChangeBalance++; Revision++; }
+    public void MarkChanged() { Edits.MarkChanged(); Revision++; }
 
-    public void MarkUndone() { ChangeBalance--; Revision++; }
+    public void MarkUndone() { Edits.MarkUndone(); Revision++; }
 
     public BhvFileWrapper(BhvBinderWrapper binder, string key, int entryId, BHV bhv)
     {

@@ -125,35 +125,36 @@ public class EsdBank
     /// <summary>Whether the next save moves project files away (deleted or reverted containers)</summary>
     public bool HasFileRemovals => PendingDeletes.Count > 0 || Containers.Any(c => c.PendingRevert);
 
+    /// <summary>Compresses and writes the saved files in the background</summary>
+    public BackgroundSave Saves { get; } = new();
+
     /// <summary>
     /// Saves every file with unsaved changes. Deleted containers' project files, and reverted ones', are moved into
-    /// the project's backup folder first (a reverted container then reads the game's file again). Returns false if
-    /// any failed.
+    /// the project's backup folder first (a reverted container then reads the game's file again). The files are
+    /// written in the background; one that fails is logged and stays unsaved.
     /// </summary>
-    public bool SaveAllDirty()
+    /// <param name="finished">Runs once the files are written and marked as saved</param>
+    public void SaveAllDirty(bool wait = false, Action finished = null)
     {
-        var ok = true;
+        // Before reading the project's binders again
+        Saves.Finish();
 
         foreach (var path in PendingDeletes.ToList())
         {
             if (MoveToBackup(path))
                 PendingDeletes.Remove(path);
-            else
-                ok = false;
         }
 
         foreach (var c in Containers.Where(c => c.PendingRevert).ToList())
         {
             if (MoveToBackup(c.Path))
                 c.ResetToVanilla();
-            else
-                ok = false;
         }
 
-        foreach (var c in Containers.Where(c => c.IsDirty))
-            if (!c.Save())
-                ok = false;
-        return ok;
+        Saves.Start(Containers.Where(c => c.IsDirty).Select(c => c.PrepareSave()).Where(j => j != null).ToList(), finished);
+
+        if (wait)
+            Saves.Finish();
     }
 
     /// <summary>
@@ -283,9 +284,7 @@ public class EsdContainer
         Revision++;
     }
 
-    // Edits done minus edits undone since the last load or save
-    private int ChangeBalance;
-    private bool ForcedDirty;
+    private readonly UndoEditState Edits = new();
 
     /// <summary>
     /// Whether the file has changed since it was loaded or saved. Setting it true marks it changed with no edit;
@@ -293,44 +292,47 @@ public class EsdContainer
     /// </summary>
     public bool IsDirty
     {
-        get => ChangeBalance != 0 || ForcedDirty;
+        get => Edits.IsDirty;
         set
         {
-            ForcedDirty = value;
-            if (!value)
-                ChangeBalance = 0;
+            if (value)
+                Edits.MarkUnsaved();
+            else
+                Edits.MarkSaved();
         }
     }
 
     /// <summary>Counts every edit and undo, so views rebuild what they work out from the ESDs</summary>
     public int Revision { get; private set; }
 
-    public void MarkChanged() { ChangeBalance++; Revision++; }
+    public void MarkChanged() { Edits.MarkChanged(); Revision++; }
 
-    public void MarkUndone() { ChangeBalance--; Revision++; }
+    public void MarkUndone() { Edits.MarkUndone(); Revision++; }
 
     /// <summary>
-    /// Writes the file into the project folder. A binder is read again (the project's copy if it has one, else the
+    /// The file as it is now, to write into the project folder; null, with the reason logged, if it can't be. A binder is read again (the project's copy if it has one, else the
     /// game's), its edited ESD entries replaced, and written with its own compression; untouched entries keep their
     /// bytes (EsdSurvey bndcheck: every vanilla binder rewrites byte-identical, and ESD.Write is byte-exact). A loose
     /// file is written with the compression it was read with.
     /// </summary>
-    public bool Save()
+    public SaveJob PrepareSave()
     {
         if (!IsLoaded)
-            return false;
+            return null;
 
         var project = Bank.Project;
         var fs = project.VFS.FS;
         var toFs = ProjectUtils.GetFilesystemForWrite(project);
 
-        // No game type: with one, WriteWithBackup treats a BND4 as an encrypted regulation (DS3, ER, NR, AC6)
-        bool ok;
+        // Before serializing: an edit made while the file is written keeps it unsaved
+        var state = Edits.BeginSave();
 
-        if (IsBinder)
+        byte[] bytes;
+        DCX.Type compression;
+
+        try
         {
-            IBinder bnd;
-            try
+            if (IsBinder)
             {
                 // A new binder starts as a copy of its template's (header, entry layout), its folder renamed
                 var source = IsNew ? TemplatePath : Path;
@@ -338,11 +340,11 @@ public class EsdContainer
                 if (data == null)
                 {
                     Smithbox.LogError(this, LOC.Get("ESD_Data_Log_Failed_to_Find_File", source ?? Path));
-                    return false;
+                    return null;
                 }
 
                 var raw = DCX.Is(data.Value) ? DCX.Decompress(data.Value, out _) : data.Value;
-                bnd = IsBnd4(raw) ? BND4.Read(data.Value) : BND3.Read(data.Value);
+                using IBinder bnd = IsBnd4(raw) ? BND4.Read(data.Value) : BND3.Read(data.Value);
 
                 // The binder's .esd entries become this container's list: kept, replaced, added (duplicated ESDs) and
                 // removed (deleted ones), in FromSoftware's layout (EsdBinderEntries; EsdSurvey binderedit). A file
@@ -352,69 +354,62 @@ public class EsdContainer
                 if (error != null)
                 {
                     Smithbox.LogError(this, LOC.Get("ESD_Data_Log_Binder_Rebuild_Failed", error, Path));
-                    bnd.Dispose();
-                    return false;
+                    return null;
                 }
-            }
-            catch (Exception e)
-            {
-                Smithbox.LogError(this, LOC.Get("ESD_Data_Log_Failed_to_Write_File", Path), e);
-                return false;
-            }
 
-            // The uncompressed twin's bytes, taken now: WriteWithBackup disposes the binder
-            byte[] twinBytes = null;
-            if (TwinPath() is string twin && fs.FileExists(twin))
-                twinBytes = bnd is BND4 t4 ? t4.Write(DCX.Type.None) : ((BND3)bnd).Write(DCX.Type.None);
-
-            ok = bnd is BND4 b4
-                ? ProjectUtils.WriteWithBackup(project, fs, toFs, Path, b4)
-                : ProjectUtils.WriteWithBackup(project, fs, toFs, Path, (BND3)bnd);
-            if (ok && twinBytes != null)
-                ok = WriteTwin(toFs, twinBytes);
-        }
-        else
-        {
-            var file = Files.FirstOrDefault();
-            if (file?.Esd == null)
-                return false;
-
-            if (file.IsDlse)
-            {
-                ESDDLSE dlse;
-                try
-                {
-                    dlse = file.ToDlse();
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(this, LOC.Get("ESD_Data_Log_Failed_to_Write_File", Path), e);
-                    return false;
-                }
-                // The compression it was read with; a new file's from its name (DES compresses with DCX_EDGE)
-                dlse.Compression = file.DlseSource?.Original.Compression
-                    ?? (Path.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase) ? DCX.Type.DCX_EDGE : DCX.Type.None);
-                ok = ProjectUtils.WriteWithBackup(project, fs, toFs, Path, dlse);
-                if (ok && TwinPath() is string twin && fs.FileExists(twin))
-                    ok = WriteTwin(toFs, dlse.Write(DCX.Type.None));
+                var binder = (ISoulsFile)bnd;
+                bytes = binder.Write(DCX.Type.None);
+                compression = binder.Compression;
             }
             else
             {
-                // WriteWithBackup disposes binders only; the ESD stays usable
-                ok = ProjectUtils.WriteWithBackup(project, fs, toFs, Path, file.Esd);
-                if (ok && TwinPath() is string twin && fs.FileExists(twin))
-                    ok = WriteTwin(toFs, file.Esd.Write(DCX.Type.None));
+                var file = Files.FirstOrDefault();
+                if (file?.Esd == null)
+                    return null;
+
+                if (file.IsDlse)
+                {
+                    bytes = file.ToDlse().Write(DCX.Type.None);
+                    // The compression it was read with; a new file's from its name (DES compresses with DCX_EDGE)
+                    compression = file.DlseSource?.Original.Compression
+                        ?? (Path.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase) ? DCX.Type.DCX_EDGE : DCX.Type.None);
+                }
+                else
+                {
+                    bytes = file.Esd.Write(DCX.Type.None);
+                    compression = file.Esd.Compression;
+                }
             }
         }
+        catch (Exception e)
+        {
+            Smithbox.LogError(this, LOC.Get("ESD_Data_Log_Failed_to_Write_File", Path), e);
+            return null;
+        }
 
-        if (!ok)
-            return false;
+        compression = ProjectUtils.SaveCompression(compression);
+        var twin = TwinPath() is { } twinPath && fs.FileExists(twinPath) ? twinPath : null;
 
-        IsDirty = false;
-        InProject = true;
-        IsNew = false;
-        Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", Path));
-        return true;
+        return new SaveJob(() =>
+        {
+            ProjectUtils.WriteBytesWithBackup(project, toFs, Path, bytes, compression);
+
+            if (twin != null)
+                toFs.WriteFile(twin, bytes);
+        },
+        error =>
+        {
+            if (error != null)
+            {
+                Smithbox.LogError(this, LOC.Get("ESD_Data_Log_Failed_to_Write_File", Path), error);
+                return;
+            }
+
+            Edits.EndSave(state);
+            InProject = true;
+            IsNew = false;
+            Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", Path));
+        }) { Files = (toFs, twin != null ? [Path, twin] : [Path]) };
     }
 
     /// <summary>
@@ -423,21 +418,6 @@ public class EsdContainer
     /// </summary>
     private string TwinPath() => Path.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase) ? Path[..^4] : null;
 
-    private bool WriteTwin(VirtualFileSystem toFs, byte[] bytes)
-    {
-        var twin = TwinPath();
-        try
-        {
-            toFs.WriteFile(twin, bytes);
-            Smithbox.Log(this, LOC.Get("EDITOR_Data_Save_File", twin));
-            return true;
-        }
-        catch (Exception e)
-        {
-            Smithbox.LogError(this, LOC.Get("ESD_Data_Log_Failed_to_Write_File", twin), e);
-            return false;
-        }
-    }
 
     public static bool IsBnd4(Memory<byte> raw)
     {

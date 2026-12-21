@@ -710,7 +710,8 @@ public class TextureBank : IDisposable
     /// </summary>
     private void OnFilesSaved(List<string> saved, bool layoutsSaved)
     {
-        if (saved.Count == 0 && !layoutsSaved)
+        // After a crash the graphics device may be gone, and nothing is drawn any more
+        if (saved.Count == 0 && !layoutsSaved || CrashRecovery.Active)
             return;
 
         try
@@ -1006,10 +1007,12 @@ public class BinderContents
                 return false;
             }
 
-            foreach (var (path, bytes) in output)
-            {
-                project.VFS.ProjectFS.WriteFile(path, bytes);
-            }
+            // A header and its data are replaced together
+            if (output is [var header, var data])
+                project.VFS.ProjectFS.WritePair(header.Path, header.Bytes, data.Path, data.Bytes);
+            else
+                foreach (var (path, bytes) in output)
+                    project.VFS.ProjectFS.WriteFile(path, bytes);
 
             ModifiedFiles.Clear();
             StructureModified = false;
