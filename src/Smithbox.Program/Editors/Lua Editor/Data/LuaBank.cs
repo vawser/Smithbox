@@ -458,9 +458,9 @@ public class LuaContainer
 
     /// <summary>
     /// The binder as it is now, to write into the project. It is read again (the project's copy if it has one, else the game's);
-    /// edited scripts become Shift-JIS source text (the game loads text Lua) and the .luagnl is rebuilt from every
-    /// script in the binder; every other entry keeps its bytes. Refused (null), with the reason logged, if an edited
-    /// script has a syntax error or a character Shift-JIS can't hold.
+    /// edited scripts become Shift-JIS source text (the game loads text Lua), or bytecode with Compile on Save, and the
+    /// .luagnl is rebuilt from every script in the binder; every other entry keeps its bytes. Refused (null), with the
+    /// reason logged, if an edited script has a syntax error, a character Shift-JIS can't hold, or can't be compiled.
     /// </summary>
     public SaveJob PrepareSave()
     {
@@ -486,6 +486,7 @@ public class LuaContainer
         var savedScripts = Scripts;
         var savedGoals = Goals;
         var savedTexts = edited.Select(s => (Script: s, s.Text)).ToList();
+        var newBytes = new Dictionary<LuaScript, byte[]>();
 
         byte[] bytes;
         DCX.Type compression;
@@ -502,9 +503,33 @@ public class LuaContainer
             // Read from the compressed bytes, so the binder keeps its DCX compression on write
             using var bnd = ReadBinder(data.Value);
 
-            var newBytes = new Dictionary<LuaScript, byte[]>();
-            foreach (var s in edited)
-                newBytes[s] = LuaLexer.ShiftJis.GetBytes(s.Text);
+            // A binder with a .luagnl holds compiled scripts; one without (DES) ships its scripts as text, so they stay text
+            var compile = CFG.Current.LuaEditor.LuaEditor_Compile_On_Save && LuaCompile.IsAvailable
+                && bnd.Files.Any(f => f.Name?.EndsWith(".luagnl", StringComparison.OrdinalIgnoreCase) == true);
+
+            foreach (var (s, text) in savedTexts)
+            {
+                if (compile)
+                {
+                    try
+                    {
+                        newBytes[s] = LuaCompile.ToBytecode(text, s.EntryName);
+                    }
+                    catch (LuaCompiler.CompileException e)
+                    {
+                        Smithbox.LogError(this, LOC.Get("LUA_Data_Save_Refused", Name, s.EntryName, e.Message));
+                        return null;
+                    }
+
+                    if (LuaCompile.CanReopen(newBytes[s]))
+                        continue;
+
+                    // Compiled, it would open as an incomplete, read-only script
+                    Smithbox.LogWarning(this, LOC.Get("LUA_Data_Compile_Kept_Text", Name, s.EntryName));
+                }
+
+                newBytes[s] = LuaLexer.ShiftJis.GetBytes(text);
+            }
 
             // A new binder's entry paths name it (…\each\430000_battle\430000_battle.lua → …\430500_battle\430500_battle.lua)
             if (IsNew && TemplateStem != null)
@@ -572,7 +597,7 @@ public class LuaContainer
             }
 
             foreach (var (script, text) in savedTexts)
-                script.MarkSaved(text);
+                script.MarkSaved(text, newBytes[script]);
 
             InProject = true;
             IsNew = false;
@@ -682,7 +707,7 @@ public class LuaScript
     /// <summary>The entry's bytes as last read or saved (empty for a new, unsaved script), for vanilla comparison</summary>
     public byte[] SavedBytes => Bytes;
 
-    /// <summary>The entry is compiled Lua (vanilla); false once saved as text, or for a mod's source entry</summary>
+    /// <summary>The entry is compiled Lua (vanilla); false once saved as text (Compile on Save off), or for a mod's source entry</summary>
     public bool IsBytecode => LuaDecompile.IsBytecode(Bytes);
 
     private string _text;
@@ -849,12 +874,12 @@ public class LuaScript
         return null;
     }
 
-    /// <summary>The project's binder now holds this text. One edited since stays unsaved.</summary>
-    public void MarkSaved(string text)
+    /// <summary>The project's binder now holds this text, as these bytes (text or compiled). One edited since stays unsaved.</summary>
+    public void MarkSaved(string text, byte[] bytes)
     {
         lock (TextLock)
         {
-            Bytes = LuaLexer.ShiftJis.GetBytes(text);
+            Bytes = bytes;
             SavedText = text;
             IsDirty = _text != SavedText;
             Revision++;

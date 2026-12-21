@@ -131,6 +131,7 @@
     <ProjectReference Include="..\Veldrid\Veldrid\Veldrid.csproj" />
     <ProjectReference Include="..\Tracy\Tracy.csproj" />
     <ProjectReference Include="..\DSLuaDecompiler\LuaDecompilerCore\LuaDecompilerCore.csproj" />
+    <ProjectReference Include="..\DSLuaDecompiler\LuaCompiler\LuaCompiler.csproj" />
   </ItemGroup>
 
   <ItemGroup>

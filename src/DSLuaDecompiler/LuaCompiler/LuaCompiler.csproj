@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Vendored from DSLuaDecompiler (katalash, MIT); see ../VENDORED.md for the local changes -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latestmajor</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Structs that only mirror Lua's memory layout: their fields are never assigned -->
+    <NoWarn>$(NoWarn);0649</NoWarn>
+    <Configurations>Debug;Release;Debug-win;Release-win;Debug-linux;Release-linux;Debug-osx;Release-osx</Configurations>
+  </PropertyGroup>
+
+  <!-- Lua 5.0.2, Windows x64 only. Beside the assemblies, so the release layout can move it into Libs with them. -->
+  <ItemGroup Condition="!$(Configuration.EndsWith('-linux')) And !$(Configuration.EndsWith('-osx'))">
+    <Content Include="LuaNative\lua502.dll" Link="lua502.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -57,6 +57,10 @@ is first shown. **View** > **NpcThinkParam Users** shows which param rows use ea
 the other scripts in the archive are kept exactly as they were. The game folder is never touched. A script with a
 mistake in it (a syntax error) is not saved: the Script window shows the problem line, and the log says why.
 
+**Compile on Save**, in the Script window's cog menu, saves the scripts you edit in the compiled form the game ships
+instead of as text. The game loads either, so you can leave it off. A compiled script loses its comments and layout the
+next time you open the project. It is only available on Windows, and does nothing in Demon's Souls.
+
 ## Useful tools
 
 - **Act Outline**: everything the selected script defines, in order. Click an entry to jump to it.

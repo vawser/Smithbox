@@ -237,7 +237,7 @@
     { "Key": "LUA_Viewer_Load_Failed", "Text": "Lua Editor: failed to load {0} for the viewport." },
 
 
-    { "Key": "LUA_Menubar_Save_TT", "Text": "Write the {0} Lua binders with unsaved changes into the project. Edited scripts are saved as text (the game loads text Lua), the binder's .luagnl is rebuilt, and every other entry keeps its bytes. Scripts with syntax errors aren't saved." },
+    { "Key": "LUA_Menubar_Save_TT", "Text": "Write the {0} Lua binders with unsaved changes into the project. Edited scripts are saved as text (the game loads text Lua), or compiled if Compile on Save is on. The binder's .luagnl is rebuilt, and every other entry keeps its bytes. Scripts with syntax errors aren't saved." },
     { "Key": "LUA_Edit_Toggle_Editing", "Text": "Edit Script" },
     { "Key": "LUA_Edit_Toggle_Editing_TT", "Text": "Switch the Script window between reading (coloured; Ctrl+click a name to go to its definition) and editing (a code editor with find and replace, Ctrl+F). An edit is applied when you leave the editor, and each applied edit is one undo step; inside the editor, Ctrl+Z undoes word by word." },
     { "Key": "LUA_View_Toggle_Tools", "Text": "Tools Window" },
@@ -246,6 +246,8 @@
     { "Key": "LUA_View_Users_TT", "Text": "Show the NpcThinkParam rows whose logicId or battleGoalID matches each binder's number, after the binder." },
     { "Key": "LUA_View_Readable_Names", "Text": "Readable Local Names" },
     { "Key": "LUA_View_Readable_Names_TT", "Text": "Name decompiled locals and arguments by their use (targetDist, ai, goal, actWeights, ...) instead of f2_local3. Applies to scripts decompiled after the change. The names don't change what the script does." },
+    { "Key": "LUA_Edit_Compile_On_Save", "Text": "Compile on Save" },
+    { "Key": "LUA_Edit_Compile_On_Save_TT", "Text": "Save edited scripts as compiled Lua, the form the game ships them in, instead of as text. The game loads either.\n\nA compiled script loses its comments and layout: it is shown as decompiled text the next time you open the project. Scripts you haven't edited are left as they are.\n\nHas no effect in games that ship their scripts as text (Demon's Souls)." },
 
     { "Key": "LUA_FileList_Header", "Text": "Binders" },
     { "Key": "LUA_FileList_Header_TT", "Text": "The project's Lua binders (.luabnd), by kind. Green means the project has its own copy." },
@@ -410,7 +412,7 @@
 
     { "Key": "LUA_Script_None_Selected", "Text": "No script selected." },
     { "Key": "LUA_Script_State_Bytecode", "Text": "(decompiled)" },
-    { "Key": "LUA_Script_State_Bytecode_TT", "Text": "The binder holds this script as compiled Lua, shown here as decompiled text. Saving an edit stores it as text." },
+    { "Key": "LUA_Script_State_Bytecode_TT", "Text": "The binder holds this script as compiled Lua, shown here as decompiled text. Saving an edit stores it as text, unless Compile on Save is on." },
     { "Key": "LUA_Script_State_Text", "Text": "(text)" },
     { "Key": "LUA_Script_State_Text_TT", "Text": "The binder holds this script as Lua source text." },
     { "Key": "LUA_Script_State_Unsaved", "Text": "unsaved" },
@@ -431,6 +433,7 @@
     { "Key": "LUA_Data_Decompile_Failed", "Text": "The decompiler gave no output." },
     { "Key": "LUA_Data_Not_Lua50", "Text": "Not Lua 5.0 bytecode ({0})." },
     { "Key": "LUA_Data_Save_Refused", "Text": "Lua Editor: {0} not saved. {1}: {2}" },
+    { "Key": "LUA_Data_Compile_Kept_Text", "Text": "Lua Editor: {1} in {0} was saved as text, not compiled: its compiled form couldn't be turned back into complete text, so you couldn't have edited it again." },
     { "Key": "LUA_Data_Problem_At", "Text": "Line {0}, column {1}: {2}" },
     { "Key": "LUA_Data_Unencodable", "Text": "Line {0}, column {1}: '{2}' can't be stored in Shift-JIS, the encoding the game reads." },
     { "Key": "LUA_Data_Decompile_Incomplete", "Text": "the decompiler couldn't convert all of this script's bytecode into text (see its '-- Warning' lines), so the text is missing code the game runs. Saving it would drop that code." },

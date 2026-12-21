@@ -161,6 +161,10 @@ public class LuaScriptView
         EditorQuickBar.Checkbox("LUA_View_Line_Numbers", "luaScriptLineNumbers", ref CFG.Current.LuaEditor.LuaEditor_Show_Line_Numbers, "LUA_Script_Line_Numbers_TT");
         EditorQuickBar.Checkbox("LUA_View_Readable_Names", "luaScriptReadableNames", ref CFG.Current.LuaEditor.LuaEditor_Readable_Names, "LUA_View_Readable_Names_TT");
 
+        // Only where the Lua library runs (Windows)
+        if (LuaCompile.IsAvailable)
+            EditorQuickBar.Checkbox("LUA_Edit_Compile_On_Save", "luaScriptCompileOnSave", ref CFG.Current.LuaEditor.LuaEditor_Compile_On_Save, "LUA_Edit_Compile_On_Save_TT");
+
         ImGui.EndPopup();
     }
 

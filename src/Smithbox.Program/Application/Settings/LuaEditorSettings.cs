@@ -36,6 +36,9 @@ public sealed class LuaEditorSettings : ICfgSection
     public bool LuaEditor_File_List_Display_Aliases = true;
     public bool LuaEditor_File_List_Truncate_Aliases = false;
 
+    // Edited scripts are saved as Lua 5.0 bytecode, as the game ships them, instead of text (LuaCompile)
+    public bool LuaEditor_Compile_On_Save = false;
+
     // The AI simulation's TAE playback: the effects and bullets its events spawn, and whether every event is logged
     public bool LuaEditor_TimeAct_Effects = true;
     public bool LuaEditor_TimeAct_Bullets = true;
