@@ -19,6 +19,7 @@ public sealed class TaeGameReader : IGameFileReader
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
+        if (!report.Game.HavokAnimations) return;
         if (report.Game.FirstGeneration) new TaeFirstPass(file, report).Run();
         else new Pass(file, report).Run();
     }

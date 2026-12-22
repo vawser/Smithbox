@@ -15,7 +15,8 @@ public record TimeActSaveIssue(TimeActContainerWrapper Source, TimeActEntry Entr
 /// flagged, going by Tools/TaeTemplateSurvey savecheck over every vanilla ER, DS3 and SDT time act (2026-11-12):
 /// no time act has its animations out of ID order or two animations with one ID, and no event is outside of the
 /// animation's event groups, except in the older games whose animations have none. Ends before starts, negative starts and empty groups are all found in
-/// vanilla files, so they aren't flagged.
+/// vanilla files, so they aren't flagged. The a999 of ER's c0000 is the exception: the game has it
+/// but never loads it, so it is only flagged once it is edited.
 /// </summary>
 public static class TimeActSaveCheck
 {
@@ -56,6 +57,12 @@ public static class TimeActSaveCheck
 
             issues.Add(new TimeActSaveIssue(source, entry,
                 LOC.Get("TAE_SaveCheck_Duplicate_Animation_ID", source.Name, entry.Name, name, duplicate.Count()), null));
+        }
+
+        if (source.IsIgnoredByGame(entry))
+        {
+            issues.Add(new TimeActSaveIssue(source, entry, LOC.Get("TAE_SaveCheck_Not_Loaded", source.Name, entry.Name,
+                source.FormatTimeActName(source.LoadedTimeActCount - 1)), null));
         }
 
         foreach (var animation in animations)

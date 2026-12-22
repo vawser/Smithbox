@@ -52,6 +52,14 @@ public class TimeActSelectionWindow
 
         DisplayHeader();
 
+        // Edits to it would have no effect in game (GitHub issue 578)
+        if (View.Selection.SelectedTimeActContainerWrapper is { } source && View.Selection.SelectedTimeAct is { } selected
+            && source.IsIgnoredByGame(selected))
+        {
+            GUI.WrappedTextColored(UI.Current.ImGui_Warning_Text_Color, LOC.Get("TAE_SelectionWindow_Not_Loaded",
+                selected.Name, source.FormatTimeActName(source.LoadedTimeActCount - 1)));
+        }
+
         ImGui.BeginChild($"SelectionListSection", new Vector2(0, 0), ImGuiChildFlags.Borders);
 
         DisplaySelectionList();

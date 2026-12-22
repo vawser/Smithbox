@@ -9,7 +9,7 @@ namespace Andre.Formats.GameRead;
 /// Where the games' executables differ in how they read the same formats. Everything else is one set of rules, and what
 /// depends on a file's own version is decided by that version, not here.
 /// Evidence: Claude/Documentation/File Read Rules (ER), File Read Rules (NR), File Read Rules (AC6),
-/// File Read Rules (SDT), File Read Rules (DS3) and File Read Rules (DS1R)
+/// File Read Rules (SDT), File Read Rules (DS3), File Read Rules (DS1R) and File Read Rules (DS2)
 /// </summary>
 public sealed class GameReadProfile
 {
@@ -32,16 +32,49 @@ public sealed class GameReadProfile
     public uint FlverOldest { get; init; } = 0x20014;
 
     /// <summary>
-    /// The oldest FLVER loader: it checks no version and no flags, never looks at the buffer layouts, takes the index size from the
-    /// header alone, and places the nodes in the order of the file
+    /// The oldest FLVER loader: it checks no version and no flags, never looks at the buffer layouts, and takes any index size but 16
+    /// for 32
     /// </summary>
     public bool FlverPlain { get; init; }
+
+    /// <summary>Whether a model is refused without bit 4 of the header value at 0x68 (before version 0x2001E)</summary>
+    public bool FlverUnk68 { get; init; } = true;
+
+    /// <summary>Whether the nodes are placed in the order of the file, instead of following their parents</summary>
+    public bool FlverFileOrder { get; init; }
+
+    /// <summary>Whether each index list and vertex buffer is taken on its own, wherever the geometry block ends</summary>
+    public bool FlverSeparateParts { get; init; }
+
+    /// <summary>Whether the index size only comes from the header, and the length of an index list from the length stored beside it</summary>
+    public bool FlverIndexLengths { get; init; }
+
+    /// <summary>Whether the bounding boxes of meshes are read</summary>
+    public bool FlverMeshBounds { get; init; } = true;
+
+    /// <summary>Highest value the first byte of a face set (triangle strip) can have</summary>
+    public int FlverTopologies { get; init; } = 2;
+
+    /// <summary>Whether an item with the ID 0 ends a material's GX list too</summary>
+    public bool FlverGxZeroEnds { get; init; }
+
+    /// <summary>
+    /// Whether the game picks the files in an archive by name instead of by ID: the model, for one, must have the archive's own name.
+    /// It also unpacks files that are compressed inside an archive.
+    /// </summary>
+    public bool BinderNames { get; init; }
+
+    /// <summary>Whether the game has Havok animations and the time acts the reader knows, in an anibnd</summary>
+    public bool HavokAnimations { get; init; } = true;
 
     /// <summary>How many bones a mesh can use, the rest of its list being dropped, or 0 for no limit</summary>
     public int FlverMeshBones { get; init; }
 
     /// <summary>Entries in the vertex semantic table</summary>
     public required uint FlverSemantics { get; init; }
+
+    /// <summary>Which vertex types can be used, for a game that draws with Direct3D 9 (0 for none), or null for the usual table</summary>
+    public IReadOnlyList<byte>? FlverTypes { get; init; }
 
     /// <summary>Whether a vertex buffer can use another one's data (bit 0x10000000)</summary>
     public required bool FlverSharedBuffers { get; init; }
@@ -74,6 +107,9 @@ public sealed class GameReadProfile
     /// 0 for none)
     /// </summary>
     public IReadOnlyList<byte>? TpfFormats { get; init; }
+
+    /// <summary>Whether D3DX 9 loads the textures: from the DDS file alone, with the older formats only</summary>
+    public bool TpfD3dx9 { get; init; }
 
     /// <summary>How many time acts an anibnd can hold</summary>
     public int TaeSlots { get; init; } = 999;
@@ -202,7 +238,9 @@ public sealed class GameReadProfile
         FlverOwn = 0x2000C,
         FlverOldest = 0x20009,
         FlverKnown = 0x2000D,
-        FlverPlain = true,                  // 14020D910, 14022C600, 14022D340
+        FlverPlain = true,                  // 14020D910, 14022D340
+        FlverFileOrder = true,              // 14022C600
+        FlverSeparateParts = true,          // 14022D340
         FlverMeshBones = 38,                // 14022E1E2
         FlverSemantics = 0,                 // the layouts are not used
         FlverSharedBuffers = true,          // 14020DB25
@@ -230,6 +268,62 @@ public sealed class GameReadProfile
         ],
     };
 
+    public static readonly GameReadProfile DS2S = new()
+    {
+        Name = "Dark Souls II",
+        FlverNewest = 0x20010,              // 140B658B0
+        FlverOwn = 0x20010,
+        FlverOldest = 0x20009,              // 140B64110: smaller face sets before
+        FlverKnown = 0x20010,
+        FlverUnk68 = false,                 // 140B36040
+        FlverFileOrder = true,              // 140B61BD0
+        FlverSeparateParts = true,          // 140B64110, 140B65300
+        FlverIndexLengths = true,           // 140B64110
+        FlverMeshBounds = false,            // 140B630D0
+        FlverTopologies = 4,                // 140B64110
+        FlverGxZeroEnds = true,             // 140302C30
+        FlverSemantics = 0x0B,              // 1409670F0
+        FlverSharedBuffers = true,          // 140B65300
+        OodleLevels = -1,                   // only DFLT and EDGE (1408E89A0, 1408E9740)
+        Zstd = false,
+        BinderNames = true,                 // 1402FB1F0, 140912290, 140AF780C
+        TaeLinks = false,
+        HavokAnimations = false,            // Morpheme
+        Havok = HkxHavok.V2014,             // 1406E0D20
+    };
+
+    /// <summary>The original release. Its exe is 32-bit and draws with Direct3D 9, but reads models and archives as Scholar does.</summary>
+    public static readonly GameReadProfile DS2 = new()
+    {
+        Name = "Dark Souls II",
+        FlverNewest = 0x20010,              // E5BD60
+        FlverOwn = 0x20010,
+        FlverOldest = 0x20009,              // E5D2C0
+        FlverKnown = 0x20010,
+        FlverUnk68 = false,                 // E38EE0
+        FlverFileOrder = true,              // E5EB30
+        FlverSeparateParts = true,          // E5D2C0
+        FlverIndexLengths = true,           // E5D2C0
+        FlverMeshBounds = false,            // E5D7B0
+        FlverTopologies = 4,                // E5D2C0
+        FlverGxZeroEnds = true,             // 730990
+        FlverSemantics = 0x0E,              // 12ED930
+        FlverTypes =                        // 12ED870, D3DDECLTYPE + 1
+        [
+            1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 6, 0, 9, 0, 7, 8, 0, 0, 10, 11, 12, 13, 14, 0, 0,
+            15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 17, 0,
+        ],
+        FlverSharedBuffers = true,
+        OodleLevels = -1,
+        Zstd = false,
+        TpfD3dx9 = true,                    // 9246F0
+        BinderNames = true,
+        TaeLinks = false,
+        HavokAnimations = false,            // Morpheme
+        Havok = HkxHavok.V2012,
+        OwnMistakes = [("BND-ModelName", Files(@"^o19_1010\.bnd"))],     // holds o19_1001.flv
+    };
+
     /// <summary>Null when the game's reading rules are not known yet</summary>
     public static GameReadProfile? For(Game? game) => game switch
     {
@@ -239,6 +333,8 @@ public sealed class GameReadProfile
         Game.SDT => SDT,
         Game.DS3 => DS3,
         Game.DS1R => DS1R,
+        Game.DS2S => DS2S,
+        Game.DS2 => DS2,
         _ => null,
     };
 }

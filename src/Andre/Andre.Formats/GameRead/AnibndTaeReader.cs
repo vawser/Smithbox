@@ -21,6 +21,7 @@ public sealed class AnibndTaeReader : IGameFileReader
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
+        if (!report.Game.HavokAnimations) return;
         // DSR 140444350: the time act is chosen by ID / 10,000
         var old = report.Game.FirstGeneration;
         var idsPerTae = old ? 10_000 : 1_000_000;

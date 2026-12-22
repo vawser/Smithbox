@@ -30,9 +30,11 @@ public sealed class TpfGameReader : IGameFileReader
             report.Fatal("TPF-Header", 0xC, $"The texture pack is for another platform ({file.U8(0xC)}). The game loads no textures from it.");
         // DSR 140CE41B0 checks only the platform
         var listed = report.Game.TpfFormats;
-        if (listed == null && file.U8(0xD) != 3)
+        // DS2 924AC0 too
+        var d3dx = report.Game.TpfD3dx9;
+        if (listed == null && !d3dx && file.U8(0xD) != 3)
             report.Fatal("TPF-Header", 0xD, $"Byte 0xD of the header is {file.U8(0xD)}, and {report.Game.Name} only accepts 3. It loads no textures from this pack.");
-        if (listed == null && file.U32(4) == 0)
+        if (listed == null && !d3dx && file.U32(4) == 0)
             report.Fatal("TPF-Header", 4, "The texture pack says its data takes 0 bytes. The game loads no textures from it.");
         if (report.Issues.Count > 0) return;
 
@@ -51,6 +53,7 @@ public sealed class TpfGameReader : IGameFileReader
             {
                 CheckListed(file, report, listed, label, at, data, size);
             }
+            else if (d3dx) CheckD3dx(file, report, label, at, data, size);
             // 141E9B400. The search for the next texture ends at the first one that fails (141E9717B)
             else if (!file.Has(data, 0x80) || file.U32(data) != Dds || file.U32(data + 4) == 0)
             {
@@ -130,6 +133,64 @@ public sealed class TpfGameReader : IGameFileReader
             report.Fatal("TPF-Pixels", d, $"{label} needs {total:0} bytes for its size, format and mip levels, but the texture pack ends before that. The game reads past the end.");
         else if (total > size)
             report.Wrong("TPF-Pixels", d, $"{label} needs {(long)total} bytes for its size, format and mip levels, but only has {size}. The game shows data of the next texture in its smallest levels.");
+    }
+
+    /// <summary>
+    /// DS2 9246F0 hands the DDS file to D3DXCreateTextureFromFileInMemoryEx, or the one for cubemaps, with the number of mip levels
+    /// from the texture pack (0 for all). D3DX makes the levels that are missing, and takes the format from the file.
+    /// </summary>
+    private static void CheckD3dx(GameFile f, GameReadReport report, string label, long entry, long d, long size)
+    {
+        if ((f.U8(entry + 0xB) & 2) != 0) return;                        // compressed on its own, 924816
+        if (!f.Has(d, 0x80) || !f.Has(d, size))
+        {
+            report.Fatal("TPF-Pixels", entry, $"{label} (0x{size:X} bytes at 0x{d:X}) is outside the texture pack.");
+            return;
+        }
+        if (f.U32(d) != Dds)
+        {
+            if (f.U32(d) == 0x474E5089 || f.U16(d) is 0x4D42 or 0xD8FF) return;    // D3DX takes PNG, BMP and JPG files too
+            report.Fatal("TPF-Dds", entry, $"{label} is not a DDS file (it may still be compressed). The game cannot load it.");
+            return;
+        }
+
+        int type = f.U8(entry + 9);
+        uint height = f.U32(d + 0xC), width = f.U32(d + 0x10), mips = Math.Max(1, f.U32(d + 0x1C)), code = f.U32(d + 0x54);
+        if (type > 1)
+        {
+            report.Fatal("TPF-Type", entry + 9, $"{label} has the texture type {type}. {report.Game.Name} only creates types 0 and 1.");
+            return;
+        }
+        if (width == 0 || height == 0)
+        {
+            report.Fatal("TPF-Size", d + 0xC, $"{label} is {width} x {height} pixels. The game cannot create it.");
+            return;
+        }
+        var lettered = (f.U32(d + 0x50) & 4) != 0;
+        if (lettered && code == Dx10)
+        {
+            report.Fatal("TPF-Format", d + 0x54, $"{label} is a DDS file of the newer kind (DX10 header), as BC7 textures are. {report.Game.Name} uses Direct3D 9, which cannot read it. Save it as DXT1, DXT5 or uncompressed instead.");
+            return;
+        }
+        var format = Format(f, d, false);
+
+        var cube = (f.U32(d + 0x70) & 0x200) != 0;
+        if (type == 0 && cube)
+            report.Wrong("TPF-Cube", entry + 9, $"{label} is a cubemap, but the texture pack lists it as a flat texture. Shaders that expect a cubemap cannot use it.");
+        else if (type == 1 && !cube)
+            report.Fatal("TPF-Cube", entry + 9, $"{label} is listed as a cubemap, but its DDS file is not one. The game cannot create it.");
+
+        var (blockBytes, blockWidth, blockHeight) = Block(format);
+        if (blockBytes == 0) return;                                     // D3DX knows more formats than are listed here
+        double total = 0;
+        for (var m = 0; m < Math.Min(mips, 32); m++)
+        {
+            long w = Math.Max(1, width >> m), h = Math.Max(1, height >> m);
+            total += (double)((w + blockWidth - 1) / blockWidth) * ((h + blockHeight - 1) / blockHeight) * blockBytes;
+        }
+        total = 0x80 + total * (cube ? 6 : 1);
+        if (total > size)
+            report.Fatal("TPF-Pixels", d, $"{label} needs {total:0} bytes for its size, format and mip levels, but only has {size}. The game cannot create it.");
     }
 
     /// <summary>Formats that store pixels alike, whatever they are used for</summary>

@@ -1,4 +1,5 @@
-﻿using Andre.IO.VFS;
+﻿using Andre.Formats.GameRead;
+using Andre.IO.VFS;
 using Hexa.NET.ImGui;
 using SoulsFormats;
 using StudioCore.Editors.Common;
@@ -165,16 +166,40 @@ public class TimeActContainerWrapper
     public int TimeActsVersion { get; private set; } = 0;
 
     /// <summary>
-    /// Gets the first free category after the time act, for a copy of it.
-    /// Empty placeholders in the binder aren't listed, so their slot is taken over by the copy.
+    /// How many time act categories the game loads from an anibnd (999 in most games, so a000 to a998: ER 1401B6568).
+    /// It passes over the time acts from there on, such as the a999 the game's own c0000 has, so nothing in them runs.
+    /// </summary>
+    public int LoadedTimeActCount => IsActionSource ? int.MaxValue
+        : GameReadProfile.For(Project.Descriptor.ProjectType.AsAndreGame())?.TaeSlots ?? int.MaxValue;
+
+    /// <summary>
+    /// Whether the game passes over the time act, so edits to it have no effect
+    /// </summary>
+    public bool IsIgnoredByGame(TimeActEntry entry) => entry.BindIndex >= LoadedTimeActCount;
+
+    /// <summary>
+    /// Gets the first free category after the time act, for a copy of it, or the last free one before it if the game
+    /// loads none after it. Empty placeholders in the binder aren't listed, so their slot is taken over by the copy.
     /// </summary>
     public int GetFreeBindIndex(TimeActEntry entry)
     {
+        var used = TimeActs.Select(e => e.BindIndex).ToHashSet();
         var index = entry.BindIndex + 1;
 
-        while (TimeActs.Any(e => e.BindIndex == index))
+        while (used.Contains(index))
         {
             index++;
+        }
+
+        var count = LoadedTimeActCount;
+
+        if (index < count)
+            return index;
+
+        for (var i = count - 1; i >= 0; i--)
+        {
+            if (!used.Contains(i))
+                return i;
         }
 
         return index;
@@ -253,6 +278,9 @@ public class TimeActContainerWrapper
     {
         if (!TryParseTimeActName(name, out var bindIndex))
             return LOC.Get("TAE_Name_Invalid_Mask", $"a{new string('X', NameDigits)}");
+
+        if (bindIndex >= LoadedTimeActCount)
+            return LOC.Get("TAE_Name_Not_Loaded", FormatTimeActName(LoadedTimeActCount - 1));
 
         if (TimeActs.Any(e => e != renamed && e.BindIndex == bindIndex))
             return LOC.Get("TAE_Name_Already_Exists", name);

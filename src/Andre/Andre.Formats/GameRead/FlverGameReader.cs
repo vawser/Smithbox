@@ -10,7 +10,7 @@ public sealed class FlverGameReader : IGameFileReader
 {
     // 143C2B710, NR 143AB0D50: vertex type -> DXGI format. A type with no format gives the GPU an input it can't use. Types 0x30 and up
     // are past the end of the table.
-    private static readonly byte[] TypeFormats =
+    private static readonly IReadOnlyList<byte> TypeFormats =
     [
         0x29, 0x10, 0x06, 0x02, 0x2B, 0x12, 0x04, 0x2A, 0x11, 0x03, 0, 0, 0, 0, 0, 0,
         0x1C, 0x1E, 0x20, 0x1C, 0x1F, 0x26, 0x0E, 0x24, 0x0C, 0x25, 0x0D, 0x23, 0x0B, 0x19, 0, 0x18,
@@ -42,7 +42,7 @@ public sealed class FlverGameReader : IGameFileReader
         var plain = r.Game.FlverPlain;
         if (!plain && f.U8(0x49) == 0)
             r.Fatal("FLVER-Gate", 0x49, "The model's Unicode flag is off. The game refuses models without it, so it will be missing in game.");
-        if (!plain && version < 0x2001E && (f.U8(0x68) & 4) == 0)
+        if (!plain && r.Game.FlverUnk68 && version < 0x2001E && (f.U8(0x68) & 4) == 0)
             r.Fatal("FLVER-Gate", 0x68, $"Header value Unk68 is {f.U32(0x68)}. The game refuses models of version 0x{version:X} without bit 4 in it, so the model will be missing in game.");
 
         // The tables follow each other, placed from the counts alone (141A9A5F0). Version 2001B moves the later ones.
@@ -67,9 +67,9 @@ public sealed class FlverGameReader : IGameFileReader
         long layouts = buffers + bufferCount * 0x20L, textures = layouts + layoutCount * 0x10L, edges = textures + textureCount * 0x20L;
         long boneRanges = edges + edgeCount * 0x30L, skeletons = boneRanges + boneRangeCount * 4L;
 
-        // The whole block goes to the GPU as one buffer of this size (141A9BE60). DSR 14022D340 takes each part of it on its own, up to
-        // wherever that ends.
-        if (plain)
+        // The whole block goes to the GPU as one buffer of this size (141A9BE60). DSR 14022D340 and DS2 140B64110 take each part of it
+        // on its own, up to wherever that ends.
+        if (r.Game.FlverSeparateParts)
             dataLength = Math.Max(0, f.Length - dataOffset);
         else if (!f.Has(dataOffset, dataLength))
             r.Fatal("FLVER-DataBlock", 0x0C, $"The geometry block (0x{dataLength:X} bytes at 0x{dataOffset:X}) runs past the end of the file. The game will likely crash loading it.");
@@ -97,12 +97,12 @@ public sealed class FlverGameReader : IGameFileReader
             var parent = f.I16(o + 0x1C);
             if (parent >= count)
                 r.Fatal("FLVER-NodeParent", o + 0x1C, $"Node {i} has parent {parent}, but there are only {count} nodes. The game will read outside the model and may crash.");
-            // DSR 14022C600 places the nodes one after another, each with what its parent's place is by then
-            else if (r.Game.FlverPlain && parent >= i)
+            // DSR 14022C600, DS2 140B61BD0 place the nodes one after another, each with what its parent's place is by then
+            else if (r.Game.FlverFileOrder && parent >= i)
                 r.Wrong("FLVER-NodeOrder", o + 0x1C, $"Node {i} comes before its parent {parent}. The game places the nodes in the order of the file, so this one ends up in the wrong place.");
         }
 
-        if (r.Game.FlverPlain)
+        if (r.Game.FlverFileOrder)
             return;
 
         for (var i = 0; i < count; i++)
@@ -200,7 +200,7 @@ public sealed class FlverGameReader : IGameFileReader
                     break;
                 }
 
-                if (f.U32(gx) == 0x7FFFFFFF)
+                if (f.U32(gx) == 0x7FFFFFFF || r.Game.FlverGxZeroEnds && f.U32(gx) == 0)
                     break;
 
                 var size = f.I32(gx + 8);
@@ -228,7 +228,8 @@ public sealed class FlverGameReader : IGameFileReader
                 uint type = f.U32(o + 8), semantic = f.U32(o + 0x0C);
 
                 // 141B0E480
-                if (type >= TypeFormats.Length || TypeFormats[type] == 0)
+                var types = r.Game.FlverTypes ?? TypeFormats;
+                if (type >= types.Count || types[(int)type] == 0)
                     r.Wrong("FLVER-LayoutType", o + 8, $"Buffer layout {i}, member {m} has type 0x{type:X}, which {r.Game.Name} has no format for. Meshes using it will be broken or missing.");
                 if (semantic >= r.Game.FlverSemantics)
                     r.Wrong("FLVER-LayoutSemantic", o + 0x0C, $"Buffer layout {i}, member {m} has semantic {semantic}, which {r.Game.Name} doesn't know. Meshes using it will be broken or missing.");
@@ -268,7 +269,7 @@ public sealed class FlverGameReader : IGameFileReader
 
             // 0 = none. 1: minimum and maximum, 2: a third vector too (141B0A8B0)
             long bounds = f.U32(o + 0x18);
-            if (bounds != 0 && t.BoundsKind is 1 or 2)
+            if (r.Game.FlverMeshBounds && bounds != 0 && t.BoundsKind is 1 or 2)
                 f.Span(bounds, t.BoundsKind == 2 ? 0x24 : 0x18);
 
             long bufferList = f.U32(o + 0x2C), faceSetList = f.U32(o + 0x24);
@@ -324,6 +325,16 @@ public sealed class FlverGameReader : IGameFileReader
                 return -1;
             }
         }
+        // DS2 140B64110: the header's, a signed byte, whatever the face set says
+        if (r.Game.FlverIndexLengths)
+        {
+            if (t.IndexSize != 0 && f.U8(o + 0x18) is var own && own != 0 && own != t.IndexSize)
+            {
+                r.Wrong("FLVER-IndexSize", o + 0x18, $"Face set {i} has {own}-bit indices, but the header says {t.IndexSize}. The game only looks at the header, so its triangles will be garbage.");
+                return -1;
+            }
+            bits = t.IndexSize;
+        }
         if (bits < 8)
         {
             r.Fatal("FLVER-IndexSize", o + 0x18, $"Face set {i} has index size {bits}. The game divides by it, so it will crash.");
@@ -346,8 +357,12 @@ public sealed class FlverGameReader : IGameFileReader
             r.Wrong("FLVER-StripIgnored", o + 4, $"Face set {i} is a triangle strip. {r.Game.Name} draws every face set of a version 0x{t.Version:X} model as separate triangles, so it will be garbled.");
 
         // Tables on the stack: topology 0..2 (141B0CB3D), culling 0..2 (141B0CB31)
-        if (f.U8(o + 4) > 2 || f.U8(o + 5) > 2)
-            r.Wrong("FLVER-FaceSetMode", o + 4, $"Face set {i} has triangle strip value {f.U8(o + 4)} and cull value {f.U8(o + 5)}. The game knows only 0 to 2.");
+        if (f.U8(o + 4) > r.Game.FlverTopologies || f.U8(o + 5) > 2)
+            r.Wrong("FLVER-FaceSetMode", o + 4, $"Face set {i} has triangle strip value {f.U8(o + 4)} and cull value {f.U8(o + 5)}. The game knows only 0 to {r.Game.FlverTopologies} and 0 to 2.");
+
+        // DS2 140B64110 copies as many bytes as are said here, and draws the count
+        if (r.Game.FlverIndexLengths && f.U32(o + 0x10) < (long)count * bytes)
+            r.Wrong("FLVER-IndexLength", o + 0x10, $"Face set {i} has {count} indices, but its stored length is only 0x{f.U32(o + 0x10):X} bytes. The game drops the rest, so triangles will be missing or garbage.");
 
         if (at + (long)count * bytes > t.DataLength)
         {

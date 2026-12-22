@@ -81,6 +81,10 @@
       "Text": "The action time acts in the characters' behbnds (tae_action), next to their BHV state machines. Their animation IDs are action IDs, not animation clips, so nothing plays in the viewport."
     },
     {
+      "Key": "TAE_SelectionWindow_Not_Loaded",
+      "Text": "The game does not load {0}, only time acts up to {1}. Edits here have no effect in game. Duplicate it to get a copy the game loads."
+    },
+    {
       "Key": "TAE_SelectionWindow_Entry_Details",
       "Text": "{0} ({1} animations)"
     },
@@ -765,6 +769,10 @@
       "Text": "{0} {1}: {2} event(s) are in no event group, so the game may never run them. The fix puts each in a group of its own."
     },
     {
+      "Key": "TAE_SaveCheck_Not_Loaded",
+      "Text": "{0} {1}: the game only loads time acts up to {2}, so nothing in this one runs in game. Duplicate it to get a copy the game loads."
+    },
+    {
       "Key": "TAE_SaveCheck_More_Issues",
       "Text": "...and {0} more, listed in the log."
     },
@@ -1423,6 +1431,10 @@
     {
       "Key": "TAE_Name_Invalid_Mask",
       "Text": "The name must be in the format {0}, where X is a digit."
+    },
+    {
+      "Key": "TAE_Name_Not_Loaded",
+      "Text": "The game only loads time acts up to {0}."
     },
     {
       "Key": "TAE_Name_Already_Exists",

@@ -11,11 +11,16 @@ namespace Andre.Formats.GameRead;
 /// <param name="Streamed">The older in-place loader: it skips the type bodies, takes a section twice, and keeps the pointer table at the size it has</param>
 /// <param name="Packfile">The older file format (HkxPackfile), without sections of types. What is only about tagfiles is empty then.</param>
 /// <param name="SkipsBadDegree">A curve of a degree the game has no function for is left out, where the later games crash</param>
+/// <param name="Unread">The rules don't know this build, so its files are not checked</param>
 /// <param name="BaseSize">Size of hkReferencedObject, which every class starts with</param>
 internal sealed record HkxHavok(string Version, string[] TypeSections,
     IReadOnlyDictionary<ulong, HkxKnownTypes.Compendium> Compendiums, IReadOnlyDictionary<string, uint> Hashes, string[] OlderVersions, bool FieldExtras, bool Streamed = false, bool Packfile = false, bool SkipsBadDegree = false,
-    int BaseSize = 0x18)
+    int BaseSize = 0x18, bool Unread = false)
 {
+    /// <summary>Dark Souls II, the original release: 32-bit files, which Smithbox doesn't write</summary>
+    public static readonly HkxHavok V2012 = new("hk_2012.1.0-r1", [], new Dictionary<ulong, HkxKnownTypes.Compendium>(),
+        new Dictionary<string, uint>(), [], false, Packfile: true, Unread: true);
+
     /// <summary>Dark Souls III (version text 142A660B0)</summary>
     public static readonly HkxHavok V2014 = new("hk_2014.1.0-r1", [], new Dictionary<ulong, HkxKnownTypes.Compendium>(),
         new Dictionary<string, uint>(), [], false, Packfile: true, SkipsBadDegree: true, BaseSize: 0x10);

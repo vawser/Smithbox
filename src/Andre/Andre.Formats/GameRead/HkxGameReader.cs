@@ -28,6 +28,7 @@ public sealed partial class HkxGameReader : IGameFileReader
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
+        if (report.Game.Havok.Unread) return;
         if (report.Game.Havok.Packfile)
         {
             var pack = new HkxPackfile(file, report);

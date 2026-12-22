@@ -16,6 +16,7 @@ public sealed class AnibndHkxReader : IGameFileReader
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
+        if (!report.Game.HavokAnimations) return;
         HashSet<ulong>? known = null;
         var needs = new List<(ulong Id, string Name, long Offset)>();
 

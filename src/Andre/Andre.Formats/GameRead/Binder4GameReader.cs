@@ -48,9 +48,13 @@ internal static class Binder4
         }
         if (f.I64(0x10) != 0x40)
             report.Notice("BND-HeaderSize", 0x10, $"The header size is 0x{f.I64(0x10):X}. The game ignores this and always reads the entries from 0x40.");
-        if (!ids)                                                        // 141ECD2D0 returns -5
+        if (!ids && !report.Game.BinderNames)                            // 141ECD2D0 returns -5
             report.Wrong("BND-Format", 0x31, "The archive has no file IDs. The game picks most files inside models and animation archives by ID, so it finds none.");
-        if (!names || f.U8(0x30) == 0)                                   // 141ED05C0 gives no name
+        if (report.Game.BinderNames)                                     // DS2 140912290 takes names of either kind
+        {
+            if (!names) report.Wrong("BND-Format", 0x31, "The archive has no file names. The game picks the files in it by name, so it finds none.");
+        }
+        else if (!names || f.U8(0x30) == 0)                              // 141ED05C0 gives no name
             report.Notice("BND-Format", 0x30, "The archive has no Unicode file names. Where the game looks its files up by name, it finds none."); // As in the game's own aipbnd files
         if (f.U8(9) != 0)
             report.Fatal("BND-Endian", 9, "The archive is written in big-endian order (console files). The game reads every archive as little endian, so all values are garbage.");
@@ -128,7 +132,7 @@ public sealed class Bnd4GameReader : IGameFileReader
 
     private static bool Ends(string name, string end) => name.EndsWith(end, StringComparison.OrdinalIgnoreCase);
 
-    public bool Handles(string name, GameFile file) => file.Length >= 4 && file.U32(0) is Binder4.Bnd4 or Binder3.Bnd3 || Ends(name, "bnd");
+    public bool Handles(string name, GameFile file) => file.Length >= 4 && file.U32(0) is Binder4.Bnd4 or Binder3.Bnd3 && !Ends(name, "tpfbhd") || Ends(name, "bnd");
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
@@ -147,14 +151,25 @@ public sealed class Bnd4GameReader : IGameFileReader
         foreach (var e in entries)
         {
             var label = e.Label;
-            if ((e.Flags & 0x40) == 0)                                   // 141ED0170 returns null
+            if ((e.Flags & 0x40) == 0 && !report.Game.BinderNames)    // 141ED0170 returns null. DS2 14092B610 does not look
                 report.Fatal("BND-NoData", e.Offset, $"{label} is marked as having no data (flags 0x{e.Flags:X2}), so the game gets nothing when it opens it.");
             else if (!file.Has(e.Data, e.Size))
                 report.Fatal("BND-Data", e.Offset, $"{label} (0x{e.Size:X} bytes at 0x{e.Data:X}) is outside the archive.");
-            if ((e.Flags & 0x80) != 0)                                   // 141ED0420: loaders take the stored bytes as they are
+            if ((e.Flags & 0x80) != 0 && !report.Game.BinderNames) // 141ED0420: loaders take the stored bytes as they are. DS2 140AF780C unpacks them
                 report.Wrong("BND-Compressed", e.Offset, $"{label} is compressed inside the archive. The game passes it on without unpacking it, so it cannot be read.");
         }
-        CheckIds(name, entries, report);
+        if (report.Game.BinderNames) CheckModelName(name, entries, report);
+        else CheckIds(name, entries, report);
+    }
+
+    /// <summary>DS2 1402FB1F0: asks for the archive's own name with .flv, whatever the case (140C2F418), and gives up without it</summary>
+    private static void CheckModelName(string name, List<Binder4.Entry> entries, GameReadReport report)
+    {
+        if (!Ends(name, ".bnd")) return;
+        var own = name[(name.LastIndexOfAny(['\\', '/']) + 1)..^4] + ".flv";
+        var models = entries.Where(e => e.Name is { } n && Ends(n, ".flv")).ToList();
+        if (models.Count > 0 && !models.Any(e => own.Equals(e.Name, StringComparison.OrdinalIgnoreCase)))
+            report.Wrong("BND-ModelName", models[0].Offset, $"The archive holds {models[0].Label}, but the game looks for {own}, named after the archive. The model will be missing in game.");
     }
 
     internal static void CheckIds(string name, List<Binder4.Entry> entries, GameReadReport report)
@@ -193,7 +208,8 @@ public sealed class Bhf4GameReader : IGameFileReader
             Binder3.CheckHeader(file, report);
             return;
         }
-        if (file.Length < 0x40 || file.U32(0) != Binder4.Bhf4)
+        // DS2 140910AC0 takes either magic, and some of its own headers say BND4
+        if (file.Length < 0x40 || file.U32(0) != Binder4.Bhf4 && !(report.Game.BinderNames && file.U32(0) == Binder4.Bnd4))
         {
             report.Fatal("BHD-Magic", 0, "This is not a BHF4 archive header. The game refuses it.");
             return;
