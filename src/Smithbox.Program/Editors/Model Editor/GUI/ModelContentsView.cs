@@ -614,9 +614,9 @@ public class ModelContentsView : IActionEventHandler
         }
         GUI.Tooltip(LOC.Get("MODEL_Root_Unload_TT"));
 
-        // Make Variant (ER, NR, AC6 assets)
+        // Make Variant (assets, or the older games' objects)
         if (AssetVariant.IsSupported(Project.Descriptor.ProjectType)
-            && wrapper.Parent.Path.EndsWith(".geombnd.dcx", StringComparison.OrdinalIgnoreCase)
+            && wrapper.Parent.Path.EndsWith(AssetVariantFork.ModelSuffix(AssetVariant.LayoutOf(Project)), StringComparison.OrdinalIgnoreCase)
             && AssetVariant.NormalizeName(wrapper.Parent.Name) is { } assetName)
         {
             if (ImGui.Selectable($"{LOC.Get("MAP_AssetVariant_Context")}##modelRootMakeVariant"))

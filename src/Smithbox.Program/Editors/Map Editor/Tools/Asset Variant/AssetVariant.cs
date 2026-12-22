@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace StudioCore.Editors.MapEditor;
 
-/// <summary>A planned asset variant: the source, the new name and the files to copy.</summary>
+/// <summary>A planned asset (or object) variant: the source, the new name and the files to copy.</summary>
 public sealed class AssetVariantPlan
 {
     public string SourceName { get; init; }
@@ -30,11 +30,17 @@ public sealed class AssetVariantPlan
     /// <summary>Fixed by <see cref="AssetVariant.Prepare" />: the containers forked (old → new) and the TPFs to write.</summary>
     public Dictionary<string, string> TextureForks { get; set; } = new();
     public List<(string Source, string Target, string OldContainer, string NewContainer)> TextureWrites { get; set; } = new();
+
+    /// <summary>Objects: the container each forked texture (by its new name) was copied from, for Colour Shift.</summary>
+    public Dictionary<string, string> TextureSources { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public bool IsObject => Layout is AssetVariantLayout.Object;
 }
 
 /// <summary>
 /// An AET container (aet000_143: its textures AET000_143_a, _n…, and the _l twin) a material names: shared, or forked to
-/// a free container of its own, so the variant's textures can be edited without changing the source's.
+/// a free container of its own, so the variant's textures can be edited without changing the source's. For an object,
+/// one texture by name, whose copy goes into the variant's own TPF.
 /// </summary>
 public sealed class AssetVariantTexture
 {
@@ -44,6 +50,18 @@ public sealed class AssetVariantTexture
     public List<string> TextureNames { get; init; } = new();
 
     public bool Fork { get; set; }
+
+    /// <summary>Objects: the containers that may hold the texture, preferred first; none when the object's own TPF does.</summary>
+    public List<string> Sources { get; init; } = new();
+
+    /// <summary>Objects: the object's own TPF holds the texture, so the copy has it too.</summary>
+    public bool Own { get; init; }
+
+    /// <summary>Objects: the model names the texture. When only an MTD does (SDT), that material must be forked too.</summary>
+    public bool InModel { get; init; }
+
+    /// <summary>The copy needs its own name for the texture, as its binder has it already.</summary>
+    public bool AlwaysFork => Own && InModel;
 
     /// <summary>The copy's container, for the current settings (<see cref="AssetVariant.UpdateTextureForkNames" />).</summary>
     public string ForkName { get; set; }
@@ -64,8 +82,11 @@ public sealed class AssetVariantMaterial
     public bool CanFork => Shader != null;
     public bool Fork { get; set; }
 
-    /// <summary>The AET containers the MATBIN's samplers name (lower case), in sampler order.</summary>
+    /// <summary>The AET containers the MATBIN's samplers name (lower case), in sampler order; an object's texture names.</summary>
     public List<string> Containers { get; init; } = new();
+
+    /// <summary>Objects: the textures the MTD itself names (SDT); Containers are the ones the model names.</summary>
+    public List<string> MaterialTextures { get; init; } = new();
 
     /// <summary>The copy's short name, for the current variant name (<see cref="AssetVariant.UpdateForkNames" />).</summary>
     public string ForkName { get; set; }
@@ -81,11 +102,16 @@ public sealed class AssetVariantResult
 /// <summary>
 /// Making a variant of an ER, NR or AC6 asset (Claude/Documentation/Model Variants Plan.md §6, V1): a free name,
 /// the source's files copied under it (renamed by <see cref="AssetVariantFork" />), registered in the file lists, and
-/// the source's param rows copied in the Param Editor as one undoable edit, written when the params are saved.
+/// the source's param rows copied in the Param Editor as one undoable edit, written when the params are saved. The
+/// objects of DS3, SDT, BB and DS1R go the same way, with what differs in AssetVariant.Objects.cs (§8).
 /// </summary>
-public static class AssetVariant
+public static partial class AssetVariant
 {
     public const string GeometryParam = "AssetEnvironmentGeometryParam";
+    public const string ObjectParam = "ObjectParam";
+
+    /// <summary>The param with a row per model of this layout.</summary>
+    public static string MainParam(AssetVariantLayout layout) => layout is AssetVariantLayout.Object ? ObjectParam : GeometryParam;
 
     /// <summary>
     /// Params whose rows are keyed by the asset besides the geometry param (§6.3): row ID = asset row × 1000 + n, or
@@ -98,20 +124,33 @@ public static class AssetVariant
         ("AssetTranscriptionParam", false)
     ];
 
-    public static bool IsSupported(ProjectType type) => type is ProjectType.ER or ProjectType.NR or ProjectType.AC6;
+    /// <summary>As <see cref="KeyedParams" />, for objects (§8.1): their SFX, and the ObjAct used when an event names none.</summary>
+    private static readonly (string Param, bool Thousands)[] ObjectKeyedParams =
+    [
+        ("ModelSfxParam", true),
+        ("ObjActParam", false)
+    ];
+
+    public static bool IsSupported(ProjectType type) => type is ProjectType.ER or ProjectType.NR or ProjectType.AC6 || UsesObjects(type);
+
+    /// <summary>The games whose assets are objects (obj/oNNNNNN.objbnd.dcx).</summary>
+    public static bool UsesObjects(ProjectType type) =>
+        type is ProjectType.DS3 or ProjectType.SDT or ProjectType.BB or ProjectType.DS1R;
 
     public static AssetVariantLayout LayoutOf(ProjectEntry project) =>
-        project.Profile.AssetLayout is GameAssetLayout.Ac6Environment ? AssetVariantLayout.Ac6Environment : AssetVariantLayout.Aeg;
+        UsesObjects(project.Descriptor.ProjectType) ? AssetVariantLayout.Object
+        : project.Profile.AssetLayout is GameAssetLayout.Ac6Environment ? AssetVariantLayout.Ac6Environment : AssetVariantLayout.Aeg;
 
-    /// <summary>The asset name of an MSB model name or file name (AEG027_053 → aeg027_053), or null.</summary>
+    /// <summary>The asset or object name of an MSB model name or file name (AEG027_053 → aeg027_053), or null.</summary>
     public static string NormalizeName(string modelName)
     {
         var name = modelName?.Trim().ToLowerInvariant();
-        return AssetVariantFork.IsAssetName(name) ? name : null;
+        return AssetVariantFork.IsAssetName(name) || ObjectVariantFork.IsObjectName(name) ? name : null;
     }
 
-    /// <summary>The MSB model name of an asset (aeg027_053 → AEG027_053).</summary>
-    public static string ModelName(string assetName) => assetName.ToUpperInvariant();
+    /// <summary>The MSB model name of an asset (aeg027_053 → AEG027_053); an object's is lower case.</summary>
+    public static string ModelName(string assetName) =>
+        ObjectVariantFork.IsObjectName(assetName) ? assetName.ToLowerInvariant() : assetName.ToUpperInvariant();
 
     /// <summary>A plan for a variant of the asset, with a suggested name; null and an error when it can't be made.</summary>
     public static AssetVariantPlan CreatePlan(ProjectEntry project, string sourceName, out string error)
@@ -125,15 +164,15 @@ public static class AssetVariant
             return null;
         }
 
-        if (source == null)
+        var layout = LayoutOf(project);
+
+        if (source == null || ObjectVariantFork.IsObjectName(source) != layout is AssetVariantLayout.Object)
         {
             error = LOC.Get("MAP_AssetVariant_Error_Not_Asset", sourceName ?? "");
             return null;
         }
 
-        var layout = LayoutOf(project);
-
-        if (!project.VFS.FS.FileExists(AssetVariantFork.PathOf(layout, source, ".geombnd.dcx")))
+        if (!project.VFS.FS.FileExists(AssetVariantFork.PathOf(layout, source, AssetVariantFork.ModelSuffix(layout))))
         {
             error = LOC.Get("MAP_AssetVariant_Error_No_Source", source);
             return null;
@@ -141,6 +180,14 @@ public static class AssetVariant
 
         var plan = new AssetVariantPlan { SourceName = source, Layout = layout };
         plan.TargetName = SuggestName(project, plan);
+
+        if (plan.IsObject)
+        {
+            ReadObject(project, plan);
+            UpdateForkNames(project, plan, plan.TargetName);
+            return plan;
+        }
+
         plan.Materials = ReadMaterials(project, plan);
         UpdateForkNames(project, plan, plan.TargetName);
         plan.Textures = ReadTextures(project, plan);
@@ -196,6 +243,10 @@ public static class AssetVariant
     /// </summary>
     public static void UpdateTextureForkNames(ProjectEntry project, AssetVariantPlan plan)
     {
+        // An object's follow the variant's name (UpdateForkNames)
+        if (plan.IsObject)
+            return;
+
         var listed = (project.Locator.TextureFiles?.Entries ?? new())
             .Select(e => e.Filename?.ToLowerInvariant())
             .Where(n => n != null && n.Length >= 10 && AssetVariantFork.ContainerOf(n) == n[..10])
@@ -224,9 +275,11 @@ public static class AssetVariant
     /// <summary>The containers forked for the variant (old → new): ticked, named, and named by a forked material.</summary>
     public static Dictionary<string, string> TextureForkMap(AssetVariantPlan plan)
     {
-        var used = plan.Materials.Where(m => m.Fork && m.CanFork).SelectMany(m => m.Containers).ToHashSet();
+        // An object's model names its textures, so only one named by an MTD alone needs the material forked
+        var used = plan.Materials.Where(m => m.Fork && m.CanFork)
+            .SelectMany(m => plan.IsObject ? m.MaterialTextures : m.Containers).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        return plan.Textures.Where(t => t.Fork && t.ForkName != null && used.Contains(t.Container))
+        return plan.Textures.Where(t => t.Fork && t.ForkName != null && (t.InModel || used.Contains(t.Container)))
             .ToDictionary(t => t.Container, t => t.ForkName, StringComparer.OrdinalIgnoreCase);
     }
 
@@ -234,6 +287,10 @@ public static class AssetVariant
     public static List<(string Source, string Target, string OldContainer, string NewContainer)> TextureFiles(ProjectEntry project, AssetVariantPlan plan)
     {
         var files = new List<(string, string, string, string)>();
+
+        // An object's textures are written with its binder
+        if (plan.IsObject)
+            return files;
 
         foreach (var (oldContainer, newContainer) in TextureForkMap(plan))
         {
@@ -270,9 +327,6 @@ public static class AssetVariant
                 return list;
 
             MaterialsAvailable(project, out var editor, out var bank);
-            var usage = editor?.Usage;
-            var hasScan = usage?.HasScan == true;
-
             foreach (var name in AssetVariantFork.MaterialShortNames(data.Value))
             {
                 var reference = bank?.FindReference(MaterialEditor.MaterialSourceType.MATBIN, name);
@@ -281,13 +335,10 @@ public static class AssetVariant
                 var containers = matbin?.Samplers.Select(s => AssetVariantFork.ContainerOf(s.Path)).Where(c => c != null)
                     .Distinct().ToList() ?? new();
 
-                var others = hasScan
-                    ? usage.UsesOf(name).Select(u => u.ContainerName)
-                        .Where(c => !string.Equals(c, plan.SourceName, StringComparison.OrdinalIgnoreCase))
-                        .Distinct(StringComparer.OrdinalIgnoreCase).Count()
-                    : -1;
-
-                list.Add(new AssetVariantMaterial { ShortName = name, Shader = shader, OtherUsers = others, Containers = containers });
+                list.Add(new AssetVariantMaterial
+                {
+                    ShortName = name, Shader = shader, OtherUsers = OtherUsers(editor, name, plan.SourceName), Containers = containers
+                });
             }
         }
         catch (Exception e)
@@ -296,6 +347,39 @@ public static class AssetVariant
         }
 
         return list;
+    }
+
+    /// <summary>How many other models use a material, from the Material Editor's Used By scan; -1 without one.</summary>
+    private static int OtherUsers(MaterialEditor.MaterialEditorScreen editor, string material, string sourceName)
+    {
+        if (editor?.Usage?.HasScan != true)
+            return -1;
+
+        return editor.Usage.UsesOf(material).Select(u => u.ContainerName)
+            .Where(c => !string.Equals(c, sourceName, StringComparison.OrdinalIgnoreCase))
+            .Distinct(StringComparer.OrdinalIgnoreCase).Count();
+    }
+
+    /// <summary>The kind of material file this layout's models name.</summary>
+    private static MaterialEditor.MaterialSourceType MaterialType(AssetVariantPlan plan) =>
+        plan.IsObject ? MaterialEditor.MaterialSourceType.MTD : MaterialEditor.MaterialSourceType.MATBIN;
+
+    /// <summary>A material's reference and the binder holding it; false when it can't be duplicated.</summary>
+    private static bool TryGetMaterial(MaterialEditor.MaterialBank bank, AssetVariantPlan plan, string shortName,
+        out MaterialEditor.MaterialReference reference, out MaterialEditor.IMaterialBinder binder)
+    {
+        binder = null;
+        reference = bank.FindReference(MaterialType(plan), shortName);
+
+        if (reference?.File == null || reference.BinderEntry == null)
+            return false;
+
+        if (plan.IsObject)
+            binder = bank.MTDs.TryGetValue(reference.BinderEntry, out var mtds) ? mtds : null;
+        else
+            binder = bank.MATBINs.TryGetValue(reference.BinderEntry, out var matbins) ? matbins : null;
+
+        return binder != null;
     }
 
     /// <summary>
@@ -317,17 +401,20 @@ public static class AssetVariant
                 continue;
             }
 
-            var name = material.ShortName.Contains(plan.SourceName, StringComparison.OrdinalIgnoreCase)
+            var name = material.ShortName.Contains(plan.SourceName, StringComparison.OrdinalIgnoreCase) && target.Length == plan.SourceName.Length
                 ? AssetVariantFork.ReplaceKeepingCase(material.ShortName, plan.SourceName, target)
                 : $"{material.ShortName}_{ModelName(target)}";
 
             var candidate = name;
-            for (var n = 2; used.Contains(candidate) || bank?.IsShortNameTaken(MaterialEditor.MaterialSourceType.MATBIN, candidate) == true; n++)
+            for (var n = 2; used.Contains(candidate) || bank?.IsShortNameTaken(MaterialType(plan), candidate) == true; n++)
                 candidate = $"{name}_{n}";
 
             used.Add(candidate);
             material.ForkName = candidate;
         }
+
+        if (plan.IsObject)
+            UpdateObjectTextureNames(plan, target);
     }
 
     /// <summary>The forked materials, old short name → new.</summary>
@@ -357,9 +444,7 @@ public static class AssetVariant
 
         foreach (var (oldName, newName) in forks)
         {
-            var reference = bank.FindReference(MaterialEditor.MaterialSourceType.MATBIN, oldName);
-
-            if (reference?.File == null || reference.BinderEntry == null || !bank.MATBINs.TryGetValue(reference.BinderEntry, out var binder))
+            if (!TryGetMaterial(bank, plan, oldName, out var reference, out var binder))
             {
                 missing.Add(oldName);
                 continue;
@@ -372,6 +457,16 @@ public static class AssetVariant
             {
                 foreach (var sampler in copy.Samplers)
                     sampler.Path = AssetVariantFork.RetargetTexturePath(sampler.Path, plan.TextureForks);
+            }
+
+            // SDT's MTDs name some of their textures themselves
+            if (plan.TextureForks.Count > 0 && duplicate.NewFile is MaterialEditor.MTDFileWrapper { MTD: var mtd })
+            {
+                foreach (var texture in mtd.Textures.Where(t => !string.IsNullOrEmpty(t.Path)))
+                {
+                    if (plan.TextureForks.TryGetValue(ObjectVariantFork.TextureName(texture.Path), out var fork))
+                        texture.Path = ObjectVariantFork.TexturePath(texture.Path, fork, plan.TargetName);
+                }
             }
 
             actions.Add(duplicate);
@@ -400,6 +495,24 @@ public static class AssetVariant
     {
         var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
+        if (LayoutOf(project) is AssetVariantLayout.Object)
+        {
+            foreach (var entry in project.Locator.AssetFiles.Entries.Where(e => ObjectVariantFork.IsObjectName(e.Filename)))
+                taken.Add(entry.Filename);
+
+            // Also numbers other object params use, so the copied rows never land on an unrelated one
+            foreach (var (name, thousands) in ObjectKeyedParams.Prepend((ObjectParam, false)))
+            {
+                if (!MapPortParams.TryGetParam(project, name, out _, out var rows))
+                    continue;
+
+                foreach (var row in rows.Rows.Where(r => r.ID >= 0))
+                    taken.Add(ObjectVariantFork.MakeName(thousands ? row.ID / 1000 : row.ID, ObjectDigits(project)));
+            }
+
+            return taken;
+        }
+
         foreach (var entry in project.Locator.AssetFiles.Entries.Concat(project.Locator.HavokAssetFiles.Entries))
         {
             var name = entry.Filename?.Length >= 10 ? entry.Filename[..10] : null;
@@ -419,6 +532,33 @@ public static class AssetVariant
         return taken;
     }
 
+    /// <summary>The digits of the game's object names: o1234 in DS1R, o123456 in the others.</summary>
+    public static int ObjectDigits(ProjectEntry project) => project.Descriptor.ProjectType is ProjectType.DS1R ? 4 : 6;
+
+    /// <summary>Whether names can be suggested in the project group (three digits, then three more).</summary>
+    public static bool HasProjectGroup(AssetVariantPlan plan) => !plan.IsObject || plan.SourceName.Length == 7;
+
+    /// <summary>
+    /// The object names to try, in order: up from the source within its first two digits (its map, and its folder in
+    /// the binder's paths), else below it; or the project group's thousand. DS1R's four digits have no groups.
+    /// </summary>
+    private static IEnumerable<string> ObjectCandidates(ProjectEntry project, AssetVariantPlan plan)
+    {
+        var digits = ObjectDigits(project);
+        var number = ObjectVariantFork.Number(plan.SourceName);
+        var (first, count, start) = (number / 10000 * 10000, 10000, number + 1);
+
+        if (HasProjectGroup(plan) && CFG.Current.MapEditor.MapEditor_AssetVariant_Use_Project_Group)
+        {
+            first = Math.Clamp(CFG.Current.MapEditor.MapEditor_AssetVariant_Project_Group, 0, 999) * 1000;
+            count = 1000;
+            start = first;
+        }
+
+        return Enumerable.Range(start, first + count - start).Concat(Enumerable.Range(first, start - first).Reverse())
+            .Select(n => ObjectVariantFork.MakeName(n, digits));
+    }
+
     /// <summary>
     /// The suggested name (decision D2): the next free in the source's AEG group above the source (else below), or
     /// the next free in the project group when that option is on. Null when the group is full.
@@ -426,6 +566,10 @@ public static class AssetVariant
     public static string SuggestName(ProjectEntry project, AssetVariantPlan plan)
     {
         var taken = TakenNames(project);
+
+        if (plan.IsObject)
+            return ObjectCandidates(project, plan).FirstOrDefault(n => !taken.Contains(n) && ValidateName(project, plan, n, taken) == null);
+
         var useProjectGroup = CFG.Current.MapEditor.MapEditor_AssetVariant_Use_Project_Group;
         var group = useProjectGroup
             ? Math.Clamp(CFG.Current.MapEditor.MapEditor_AssetVariant_Project_Group, 0, 999)
@@ -450,8 +594,10 @@ public static class AssetVariant
     {
         var target = NormalizeName(name);
 
-        if (target == null)
-            return LOC.Get("MAP_AssetVariant_Error_Name_Format");
+        if (target == null || target.Length != plan.SourceName.Length || target[0] != plan.SourceName[0])
+            return plan.IsObject
+                ? LOC.Get("MAP_AssetVariant_Error_Name_Format_Object", plan.SourceName.Length - 1)
+                : LOC.Get("MAP_AssetVariant_Error_Name_Format");
 
         if (target == plan.SourceName)
             return LOC.Get("MAP_AssetVariant_Error_Name_Source");
@@ -459,9 +605,9 @@ public static class AssetVariant
         taken ??= TakenNames(project);
 
         if (taken.Contains(target))
-            return LOC.Get("MAP_AssetVariant_Error_Name_Taken", target);
+            return LOC.Get("MAP_AssetVariant_Error_Name_Taken", target, MainParam(plan.Layout));
 
-        foreach (var suffix in AssetVariantFork.FileSuffixes)
+        foreach (var suffix in AssetVariantFork.SuffixesOf(plan.Layout))
         {
             var path = AssetVariantFork.PathOf(plan.Layout, target, suffix);
             if (project.VFS.FS.FileExists(path))
@@ -483,9 +629,7 @@ public static class AssetVariant
 
         foreach (var material in plan.Materials.Where(m => m.Fork))
         {
-            var reference = available ? bank.FindReference(MaterialEditor.MaterialSourceType.MATBIN, material.ShortName) : null;
-
-            if (reference?.File == null || reference.BinderEntry == null || !bank.MATBINs.ContainsKey(reference.BinderEntry))
+            if (!available || !TryGetMaterial(bank, plan, material.ShortName, out _, out _))
                 material.Fork = false;
         }
 
@@ -503,6 +647,12 @@ public static class AssetVariant
         if (project.VFS.ProjectFS == null)
         {
             result.Error = LOC.Get("MAP_AssetVariant_Error_No_Project_FS");
+            return result;
+        }
+
+        if (plan.IsObject)
+        {
+            WriteObject(project, plan, result);
             return result;
         }
 
@@ -575,15 +725,18 @@ public static class AssetVariant
             if (ext.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase))
                 ext = ext[..^4];
 
-            var list = ext switch
+            FileDictionary[] lists = ext switch
             {
-                "geombnd" => project.Locator.AssetFiles,
-                "geomhkxbnd" => project.Locator.HavokAssetFiles,
-                "tpf" => project.Locator.TextureFiles,
-                _ => null // AC6's loose geomhkx: in no list
+                "geombnd" => [project.Locator.AssetFiles],
+                "geomhkxbnd" => [project.Locator.HavokAssetFiles],
+                "tpf" => [project.Locator.TextureFiles],
+                "objbnd" => [project.Locator.AssetFiles, project.Locator.HavokAssetFiles, project.Locator.TextureFiles],
+                _ => [] // AC6's loose geomhkx: in no list
             };
 
-            if (list == null || list.Entries.Any(e => string.Equals(e.Path, path, StringComparison.OrdinalIgnoreCase)))
+            lists = lists.Where(l => l != null && !l.Entries.Any(e => string.Equals(e.Path, path, StringComparison.OrdinalIgnoreCase))).ToArray();
+
+            if (lists.Length == 0)
                 continue;
 
             var entry = new FileDictionaryEntry
@@ -596,13 +749,14 @@ public static class AssetVariant
                 Validated = true
             };
 
-            list.Entries.Add(entry);
+            foreach (var list in lists)
+                list.Entries.Add(entry);
 
             // The Model Editor and Texture Editor load through their banks, built when the project loaded
-            if (ext == "geombnd")
+            if (ext is "geombnd" or "objbnd")
                 project.Handler.ModelData?.PrimaryBank?.AddAsset(entry);
 
-            if (ext == "tpf" && project.Handler.TextureData?.PrimaryBank is { } textures)
+            if ((ext is "tpf" or "objbnd") && project.Handler.TextureData?.PrimaryBank is { } textures)
             {
                 // As the Texture Editor's Copy As: listed and marked as a project file
                 textures.Entries[entry] = null;
@@ -620,15 +774,17 @@ public static class AssetVariant
         added = false;
         var editor = project.Handler.ParamEditor;
 
-        if (editor == null || !MapPortParams.TryGetParam(project, GeometryParam, out _, out _))
-            return LOC.Get("MAP_AssetVariant_Params_Unavailable");
+        var mainParam = MainParam(plan.Layout);
+
+        if (editor == null || !MapPortParams.TryGetParam(project, mainParam, out _, out _))
+            return LOC.Get("MAP_AssetVariant_Params_Unavailable", mainParam);
 
         var sourceRow = AssetVariantFork.ParamRowId(plan.SourceName);
         var targetRow = AssetVariantFork.ParamRowId(plan.TargetName);
         var actions = new List<EditorAction>();
         var counts = new List<string>();
 
-        foreach (var (paramName, thousands) in KeyedParams.Prepend((GeometryParam, false)))
+        foreach (var (paramName, thousands) in (plan.IsObject ? ObjectKeyedParams : KeyedParams).Prepend((mainParam, false)))
         {
             if (!MapPortParams.TryGetParam(project, paramName, out _, out var param))
                 continue;
@@ -641,6 +797,10 @@ public static class AssetVariant
                     Name = LOC.Get("MAP_AssetVariant_Row_Name", string.IsNullOrEmpty(r.Name) ? ModelName(plan.SourceName) : r.Name, ModelName(plan.SourceName))
                 })
                 .ToList();
+
+            // A typed name may be free as a model but have rows of its own here: they are left alone
+            var existing = param.Rows.Select(r => r.ID).ToHashSet();
+            rows.RemoveAll(r => existing.Contains(r.ID));
 
             if (rows.Count == 0)
                 continue;

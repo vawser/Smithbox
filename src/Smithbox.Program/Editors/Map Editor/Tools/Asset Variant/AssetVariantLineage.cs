@@ -14,13 +14,19 @@ public sealed class AssetVariantRecord
     public string Source { get; set; }
     public DateTime Created { get; set; }
 
-    /// <summary>Forked MATBINs: the source's short name → the variant's.</summary>
+    /// <summary>Forked MATBINs (an object's MTDs): the source's short name → the variant's.</summary>
     public Dictionary<string, string> Materials { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Forked AET containers: the source's → the variant's.</summary>
+    /// <summary>Forked AET containers: the source's → the variant's. For an object, single textures by name.</summary>
     public Dictionary<string, string> Textures { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>The colour shift last applied to each forked container (by the variant's container name).</summary>
+    /// <summary>Objects: the container each forked texture (by the variant's name) was copied from.</summary>
+    public Dictionary<string, string> TextureSources { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The colour shift last applied to each forked container (by the variant's container name), or for an object to
+    /// each set of textures (by their name without the suffix that tells what they hold).
+    /// </summary>
     public Dictionary<string, AssetVariantShift> Shifts { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 }
 

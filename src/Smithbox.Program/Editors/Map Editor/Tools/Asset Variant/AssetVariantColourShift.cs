@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace StudioCore.Editors.MapEditor;
 
@@ -25,6 +26,12 @@ public static class AssetVariantColourShift
     public sealed class Result
     {
         public List<(string Path, byte[] Before, byte[] After)> Files { get; } = new();
+
+        /// <summary>
+        /// Objects: the textures to swap in the one file of <see cref="Files" />, whose bytes are read when it is written.
+        /// </summary>
+        public List<(string Name, TPF.Texture Before, TPF.Texture After)> Textures { get; } = new();
+
         public int Shifted { get; set; }
         public List<string> Errors { get; } = new();
     }
@@ -183,4 +190,87 @@ public static class AssetVariantColourShift
 
         return result;
     }
+
+    #region Objects
+    // _a, _n, _s, _3m...: what a texture holds. DS1R's colour textures have none (o7400_01, o7400_01_n).
+    private static readonly Regex TextureSuffix = new(@"_\d?[a-z]{1,2}$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    /// <summary>A forked container's (or an object's texture set's) name as the tool shows it: AET names in capitals.</summary>
+    public static string Label(string fork) => AssetVariantFork.ContainerOf(fork) != null ? fork.ToUpperInvariant() : fork;
+
+    /// <summary>The suffix of an object's texture that tells what it holds, or nothing.</summary>
+    public static string SuffixOf(string texture) => TextureSuffix.Match(texture).Value.ToLowerInvariant();
+
+    /// <summary>Whether a texture suffix is a colour texture's.</summary>
+    public static bool IsColourSuffix(string suffix) => suffix is "_a" or "";
+
+    /// <summary>
+    /// An object variant's forked textures by their name without the suffix, each set shifted together. DS1R's baked
+    /// lightmaps (m13_lit_B0m0510) are left out: they have no suffix either, but hold light, not colour.
+    /// </summary>
+    public static List<(string Stem, List<(string Source, string Fork)> Textures)> TextureSets(AssetVariantRecord record)
+    {
+        return record.Textures.Where(t => !t.Key.Contains("_lit_", StringComparison.OrdinalIgnoreCase))
+            .GroupBy(t => t.Value[..^SuffixOf(t.Value).Length], StringComparer.OrdinalIgnoreCase)
+            .OrderBy(g => g.Key, StringComparer.OrdinalIgnoreCase)
+            .Select(g => (g.Key, g.Select(t => (t.Key, t.Value)).ToList()))
+            .ToList();
+    }
+
+    /// <summary>
+    /// A set of an object variant's textures made again from the source's: those with a ticked suffix shifted, the
+    /// others as they are. The variant's binder isn't built here: the action swaps the textures in the file as it is
+    /// then. Background thread.
+    /// </summary>
+    public static Result BuildObject(ProjectEntry project, AssetVariantRecord record, IReadOnlyList<(string Source, string Fork)> set, AssetVariantShift shift)
+    {
+        var result = new Result();
+        var path = ObjectVariantFork.PathOf(record.Variant);
+        var data = project.VFS.FS.FileExists(path) ? project.VFS.FS.ReadFile(path) : null;
+        var current = data == null ? null : ObjectVariantFork.ReadTpf(ObjectVariantFork.ReadBinder(data.Value));
+
+        if (current == null)
+        {
+            result.Errors.Add(LOC.Get("MAP_AssetVariant_Error_Read", path));
+            return result;
+        }
+
+        var sources = AssetVariant.ReadTextures(project.VFS.FS, set.Where(t => record.TextureSources.ContainsKey(t.Fork))
+            .ToDictionary(t => t.Source, t => new List<string> { record.TextureSources[t.Fork] }, StringComparer.OrdinalIgnoreCase));
+
+        foreach (var (source, fork) in set)
+        {
+            var now = current.Textures.FirstOrDefault(t => string.Equals(t.Name, fork, StringComparison.OrdinalIgnoreCase));
+
+            if (now == null || !sources.TryGetValue(source, out var original))
+            {
+                result.Errors.Add(LOC.Get("MAP_AssetVariant_Error_Textures", now == null ? fork : source));
+                continue;
+            }
+
+            var after = original.Texture.CopyAs(fork);
+
+            if (!shift.IsIdentity && shift.Suffixes.Contains(SuffixOf(fork), StringComparer.OrdinalIgnoreCase))
+            {
+                var bytes = ShiftDds(new TPF { Platform = original.Texture.Platform }, original.Texture, shift, out var error);
+
+                if (bytes == null)
+                {
+                    result.Errors.Add($"{fork}: {error}");
+                    continue;
+                }
+
+                after.Bytes = bytes;
+                result.Shifted++;
+            }
+
+            result.Textures.Add((fork, now, after));
+        }
+
+        if (result.Textures.Count > 0)
+            result.Files.Add((path, null, null));
+
+        return result;
+    }
+    #endregion
 }

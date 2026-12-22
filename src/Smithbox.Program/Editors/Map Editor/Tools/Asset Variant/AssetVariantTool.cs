@@ -49,6 +49,12 @@ public class AssetVariantTool
 
     private bool Supported => AssetVariant.IsSupported(Project.Descriptor.ProjectType);
 
+    /// <summary>The older games' objects, whose texts differ where the files do.</summary>
+    private bool IsObject => AssetVariant.UsesObjects(Project.Descriptor.ProjectType);
+
+    /// <summary>A text, or its object version in the games that have objects.</summary>
+    private string Text(string key, params object[] args) => LOC.Get(IsObject ? key + "_Object" : key, args);
+
     /// <summary>The asset model the selected asset parts share, or null (none selected, or several models).</summary>
     public string SelectedAssetModel(out List<Entity> parts)
     {
@@ -170,15 +176,15 @@ public class AssetVariantTool
             return;
         }
 
-        GUI.WrappedText(LOC.Get("MAP_AssetVariant_Prompt", AssetVariant.ModelName(plan.SourceName)));
+        GUI.WrappedText(Text("MAP_AssetVariant_Prompt", AssetVariant.ModelName(plan.SourceName)));
 
         // Name
         GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("MAP_AssetVariant_Name_Header"), LOC.Get("MAP_AssetVariant_Name_Header_TT"));
+        GUI.SimpleHeader(LOC.Get("MAP_AssetVariant_Name_Header"), Text("MAP_AssetVariant_Name_Header_TT"));
 
         ImGui.SetNextItemWidth(160 * DPI.UIScale());
         ImGui.InputText("##assetVariantName", ref NameInput, 16);
-        GUI.Tooltip(LOC.Get("MAP_AssetVariant_Name_TT"));
+        GUI.Tooltip(Text("MAP_AssetVariant_Name_TT", plan.SourceName.Length - 1));
 
         ImGui.SameLine();
         if (ImGui.Button($"{LOC.Get("MAP_AssetVariant_Suggest")}##assetVariantSuggest"))
@@ -186,12 +192,15 @@ public class AssetVariantTool
         GUI.Tooltip(LOC.Get("MAP_AssetVariant_Suggest_TT"));
 
         // The texture containers' names follow the group option (the asset's name is suggested with Suggest)
-        if (ImGui.Checkbox($"{LOC.Get("MAP_AssetVariant_Use_Project_Group")}##assetVariantProjectGroup",
+        var hasGroup = AssetVariant.HasProjectGroup(plan);
+
+        if (hasGroup && ImGui.Checkbox($"{LOC.Get("MAP_AssetVariant_Use_Project_Group")}##assetVariantProjectGroup",
             ref CFG.Current.MapEditor.MapEditor_AssetVariant_Use_Project_Group))
             AssetVariant.UpdateTextureForkNames(Project, plan);
-        GUI.Tooltip(LOC.Get("MAP_AssetVariant_Use_Project_Group_TT"));
+        if (hasGroup)
+            GUI.Tooltip(Text("MAP_AssetVariant_Use_Project_Group_TT"));
 
-        if (CFG.Current.MapEditor.MapEditor_AssetVariant_Use_Project_Group)
+        if (hasGroup && CFG.Current.MapEditor.MapEditor_AssetVariant_Use_Project_Group)
         {
             ImGui.SameLine();
             ImGui.SetNextItemWidth(90 * DPI.UIScale());
@@ -213,7 +222,7 @@ public class AssetVariantTool
 
         // Files
         GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("MAP_AssetVariant_Files_Header"), LOC.Get("MAP_AssetVariant_Files_Header_TT"));
+        GUI.SimpleHeader(LOC.Get("MAP_AssetVariant_Files_Header"), Text("MAP_AssetVariant_Files_Header_TT"));
 
         if (error == null)
         {
@@ -237,7 +246,7 @@ public class AssetVariantTool
             plan.CopyParamRows = copyRows;
             CFG.Current.MapEditor.MapEditor_AssetVariant_Copy_Param_Rows = copyRows;
         }
-        GUI.Tooltip(LOC.Get("MAP_AssetVariant_Copy_Param_Rows_TT", AssetVariantFork.ParamRowId(plan.SourceName)));
+        GUI.Tooltip(Text("MAP_AssetVariant_Copy_Param_Rows_TT", AssetVariantFork.ParamRowId(plan.SourceName)));
 
         if (Parts.Count > 0)
         {
@@ -295,7 +304,7 @@ public class AssetVariantTool
     private void DisplayMaterials(AssetVariantPlan plan)
     {
         GUI.Spacer();
-        GUI.SimpleHeader(LOC.Get("MAP_AssetVariant_Materials_Header"), LOC.Get("MAP_AssetVariant_Materials_Header_TT"));
+        GUI.SimpleHeader(LOC.Get("MAP_AssetVariant_Materials_Header"), Text("MAP_AssetVariant_Materials_Header_TT"));
 
         if (plan.Materials.Count == 0)
         {
@@ -320,13 +329,37 @@ public class AssetVariantTool
             GUI.Tooltip(LOC.Get("MAP_AssetVariant_Share_All_TT"));
         }
 
+        if (plan.IsObject && plan.Textures.Any(t => !t.AlwaysFork))
+        {
+            if (ImGui.Button($"{LOC.Get("MAP_AssetVariant_Fork_Textures")}##assetVariantForkTextures"))
+                plan.Textures.ForEach(t => t.Fork = true);
+            GUI.Tooltip(LOC.Get("MAP_AssetVariant_Fork_Textures_TT"));
+
+            ImGui.SameLine();
+            if (ImGui.Button($"{LOC.Get("MAP_AssetVariant_Share_Textures")}##assetVariantShareTextures"))
+                plan.Textures.ForEach(t => t.Fork = t.AlwaysFork);
+            GUI.Tooltip(LOC.Get("MAP_AssetVariant_Share_Textures_TT"));
+        }
+
+        // An object lists every texture, which can be more than the screen holds
+        var scroll = plan.IsObject && plan.Materials.Count + plan.Materials.Sum(m => m.Containers.Count) > 14;
+
+        if (scroll)
+            ImGui.BeginChild("##assetVariantMaterialList", new Vector2(0, 320 * DPI.UIScale()), ImGuiChildFlags.Borders);
+
         for (var i = 0; i < plan.Materials.Count; i++)
         {
             var material = plan.Materials[i];
 
             if (!material.CanFork || !available)
             {
-                GUI.WrappedText(LOC.Get(material.CanFork ? "MAP_AssetVariant_Material_Shared" : "MAP_AssetVariant_Material_No_Matbin", material.ShortName));
+                GUI.WrappedText(material.CanFork
+                    ? LOC.Get("MAP_AssetVariant_Material_Shared", material.ShortName)
+                    : Text("MAP_AssetVariant_Material_No_Matbin", material.ShortName));
+
+                // An object's model names its textures, so they can be forked without the material
+                if (plan.IsObject)
+                    DisplayTextures(plan, material, i);
                 continue;
             }
 
@@ -337,7 +370,7 @@ public class AssetVariantTool
             var users = material.OtherUsers < 0
                 ? LOC.Get("MAP_AssetVariant_Material_Users_Unknown")
                 : LOC.Get("MAP_AssetVariant_Material_Users", material.OtherUsers);
-            GUI.Tooltip(LOC.Get("MAP_AssetVariant_Material_TT", material.Shader, users));
+            GUI.Tooltip(Text("MAP_AssetVariant_Material_TT", material.Shader, users));
 
             ImGui.SameLine();
             if (material.Fork)
@@ -347,9 +380,12 @@ public class AssetVariantTool
                     ? LOC.Get("MAP_AssetVariant_Material_Shared_With", material.OtherUsers)
                     : LOC.Get("MAP_AssetVariant_Material_Shared_Short"));
 
-            if (material.Fork)
+            if (material.Fork || plan.IsObject)
                 DisplayTextures(plan, material, i);
         }
+
+        if (scroll)
+            ImGui.EndChild();
     }
 
     /// <summary>
@@ -358,25 +394,39 @@ public class AssetVariantTool
     /// </summary>
     private void DisplayTextures(AssetVariantPlan plan, AssetVariantMaterial material, int materialIndex)
     {
-        var textures = plan.Textures.Where(t => material.Containers.Contains(t.Container)).ToList();
+        // Those an object's MTD names itself (SDT) follow the material's fork
+        var names = plan.IsObject && material.Fork ? material.Containers.Union(material.MaterialTextures).ToList() : material.Containers;
+        var textures = plan.Textures.Where(t => names.Contains(t.Container, StringComparer.OrdinalIgnoreCase)).ToList();
 
         ImGui.Indent();
 
         if (textures.Count == 0)
-            GUI.WrappedText(LOC.Get("MAP_AssetVariant_Textures_None"));
+            GUI.WrappedText(Text("MAP_AssetVariant_Textures_None"));
 
         foreach (var texture in textures)
         {
+            // In the object's own TPF: the copy has it already, under a name of its own
+            if (texture.AlwaysFork)
+            {
+                GUI.WrappedText(LOC.Get("MAP_AssetVariant_Texture_Own", texture.Container, texture.ForkName ?? "?"));
+                GUI.Tooltip(LOC.Get("MAP_AssetVariant_Texture_Own_TT"));
+                continue;
+            }
+
             var fork = texture.Fork;
-            var label = LOC.Get("MAP_AssetVariant_Texture_Fork", texture.Container.ToUpperInvariant(), texture.TextureNames.Count);
+            var label = plan.IsObject
+                ? LOC.Get("MAP_AssetVariant_Texture_Fork_Object", texture.Container)
+                : LOC.Get("MAP_AssetVariant_Texture_Fork", texture.Container.ToUpperInvariant(), texture.TextureNames.Count);
 
             if (ImGui.Checkbox($"{label}##assetVariantTexture{materialIndex}_{texture.Container}", ref fork))
                 texture.Fork = fork;
-            GUI.Tooltip(LOC.Get("MAP_AssetVariant_Texture_Fork_TT", string.Join("\n", texture.TextureNames)));
+            GUI.Tooltip(plan.IsObject
+                ? LOC.Get("MAP_AssetVariant_Texture_Fork_TT_Object", texture.Sources.FirstOrDefault() ?? plan.SourceName)
+                : LOC.Get("MAP_AssetVariant_Texture_Fork_TT", string.Join("\n", texture.TextureNames)));
 
             ImGui.SameLine();
             GUI.WrappedText(texture.Fork
-                ? LOC.Get("MAP_AssetVariant_Material_Fork_To", texture.ForkName?.ToUpperInvariant() ?? LOC.Get("MAP_AssetVariant_Texture_Group_Full"))
+                ? LOC.Get("MAP_AssetVariant_Material_Fork_To", (plan.IsObject ? texture.ForkName ?? "?" : texture.ForkName?.ToUpperInvariant()) ?? LOC.Get("MAP_AssetVariant_Texture_Group_Full"))
                 : LOC.Get("MAP_AssetVariant_Material_Shared_Short"));
         }
 
@@ -445,7 +495,7 @@ public class AssetVariantTool
 
         if (plan.TextureForks.Count > 0)
             lines.Add(LOC.Get("MAP_AssetVariant_Textures_Forked",
-                string.Join(", ", plan.TextureForks.Select(f => $"{f.Key.ToUpperInvariant()} -> {f.Value.ToUpperInvariant()}"))));
+                string.Join(", ", plan.TextureForks.Select(f => plan.IsObject ? $"{f.Key} -> {f.Value}" : $"{f.Key.ToUpperInvariant()} -> {f.Value.ToUpperInvariant()}"))));
 
         if (swap && View != null)
         {
@@ -466,7 +516,8 @@ public class AssetVariantTool
             Source = plan.SourceName,
             Created = DateTime.Now,
             Materials = new Dictionary<string, string>(AssetVariant.ForkMap(plan), StringComparer.OrdinalIgnoreCase),
-            Textures = new Dictionary<string, string>(plan.TextureForks, StringComparer.OrdinalIgnoreCase)
+            Textures = new Dictionary<string, string>(plan.TextureForks, StringComparer.OrdinalIgnoreCase),
+            TextureSources = new Dictionary<string, string>(plan.TextureSources, StringComparer.OrdinalIgnoreCase)
         });
 
         lines.Add(LOC.Get("MAP_AssetVariant_Undo_Note"));

@@ -14,7 +14,10 @@ public enum AssetVariantLayout
     Aeg,
 
     /// <summary>AC6: asset/environment/geometry/aegXXX_YYY.*, with loose .geomhkx.dcx files beside the binders</summary>
-    Ac6Environment
+    Ac6Environment,
+
+    /// <summary>DS3, SDT, BB, DS1R: obj/oNNNNNN.objbnd.dcx, one binder with everything (<see cref="ObjectVariantFork" />)</summary>
+    Object
 }
 
 /// <summary>
@@ -39,6 +42,13 @@ public static class AssetVariantFork
         "_l.geomhkx.dcx"
     ];
 
+    /// <summary>The files a model of this layout can have: an object is one binder.</summary>
+    public static IReadOnlyList<string> SuffixesOf(AssetVariantLayout layout) =>
+        layout is AssetVariantLayout.Object ? [ObjectVariantFork.BinderSuffix] : FileSuffixes;
+
+    /// <summary>The suffix of the binder holding the model, which is always present.</summary>
+    public static string ModelSuffix(AssetVariantLayout layout) => SuffixesOf(layout)[0];
+
     private static readonly Regex AssetName = new(@"^aeg(\d{3})_(\d{3})$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     /// <summary>Whether a name is an asset name, aegXXX_YYY.</summary>
@@ -61,8 +71,12 @@ public static class AssetVariantFork
     /// <summary>An asset name from its group and number.</summary>
     public static string MakeName(int group, int number) => $"aeg{group:000}_{number:000}";
 
-    /// <summary>The asset's AssetEnvironmentGeometryParam row: group * 1000 + number (aeg027_053 → 27053).</summary>
-    public static int ParamRowId(string name) => Group(name) * 1000 + Number(name);
+    /// <summary>
+    /// The asset's AssetEnvironmentGeometryParam row: group * 1000 + number (aeg027_053 → 27053), or the object's
+    /// ObjectParam row, its number (o001300 → 1300).
+    /// </summary>
+    public static int ParamRowId(string name) =>
+        ObjectVariantFork.IsObjectName(name) ? ObjectVariantFork.Number(name) : Group(name) * 1000 + Number(name);
 
     /// <summary>The folder of an asset's files, with a trailing slash.</summary>
     public static string Folder(AssetVariantLayout layout, string name)
@@ -72,6 +86,7 @@ public static class AssetVariantFork
         return layout switch
         {
             AssetVariantLayout.Ac6Environment => "/asset/environment/geometry/",
+            AssetVariantLayout.Object => "/obj/",
             _ => $"/asset/aeg/{lower[..6]}/"
         };
     }
@@ -90,7 +105,7 @@ public static class AssetVariantFork
     {
         var result = new List<(string, string)>();
 
-        foreach (var suffix in FileSuffixes)
+        foreach (var suffix in SuffixesOf(layout))
         {
             var source = PathOf(layout, sourceName, suffix);
 
@@ -137,9 +152,25 @@ public static class AssetVariantFork
         return type == DCX.Type.None ? patched.ToArray() : DCX.Compress(patched.Span, type);
     }
 
-    /// <summary>An inner file renamed, decompressed and compressed again when it is a DCX.</summary>
-    private static Memory<byte> RenameInner(Memory<byte> data, string oldName, string newName)
+    /// <summary>
+    /// An inner file renamed, decompressed and compressed again when it is a DCX. A nested binder (anibnd) is written
+    /// again rather than patched: a BND4 holds a hash of each entry name, which a patch would leave stale.
+    /// </summary>
+    internal static Memory<byte> RenameInner(Memory<byte> data, string oldName, string newName)
     {
+        if (data.Length >= 4 && (data.Span[..4].SequenceEqual("BND3"u8) || data.Span[..4].SequenceEqual("BND4"u8)))
+        {
+            IBinder binder = data.Span[3] == (byte)'3' ? BND3.Read(data) : BND4.Read(data);
+
+            foreach (var file in binder.Files)
+            {
+                file.Name = ReplaceKeepingCase(file.Name, oldName, newName);
+                file.Bytes = RenameInner(file.Bytes, oldName, newName);
+            }
+
+            return binder is BND3 bnd3 ? bnd3.Write() : ((BND4)binder).Write();
+        }
+
         if (!DCX.Is(data))
             return RenameFile(data, oldName, newName);
 

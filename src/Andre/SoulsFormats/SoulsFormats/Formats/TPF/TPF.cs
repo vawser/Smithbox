@@ -508,6 +508,17 @@ namespace SoulsFormats
                 }
             }
 
+            /// <summary>
+            /// The same texture under another name. It shares the data, and an unedited texture still writes its header
+            /// fields as they were read.
+            /// </summary>
+            public Texture CopyAs(string name)
+            {
+                var copy = (Texture)MemberwiseClone();
+                copy.Name = name;
+                return copy;
+            }
+
             internal Texture(BinaryReaderEx br, TPFPlatform platform, byte flag2, byte encoding)
             {
                 uint fileOffset = br.ReadUInt32();

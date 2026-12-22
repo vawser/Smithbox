@@ -22,15 +22,15 @@ public interface IAssetVariantFileAction
 }
 
 /// <summary>
-/// A Tint change of a variant's forked MATBIN colour param, in the history of the editor whose Variant tool made it
+/// A Tint change of a variant's forked MATBIN (or MTD) colour param, in the history of the editor whose Variant tool made it
 /// (Map or Model Editor). The material file's dirty balance follows (changed / undone) as the Material Editor's own
 /// edits do, and the models using it are refreshed when edits settle (<see cref="AssetVariantPanel.Update" />). The step
 /// records the variant's model name as its scope (the Map Editor's History tool shows it under Where).
 /// </summary>
 public class AssetVariantTintAction : ViewportAction, IMapHistoryItem, IModelHistoryItem, IAssetVariantFileAction
 {
-    private readonly MATBINFileWrapper File;
-    private readonly MATBIN.Param Param;
+    private readonly MaterialFileWrapper File;
+    private readonly object Param;
     private readonly float[] Before;
     private readonly float[] After;
     private readonly string Material;
@@ -38,7 +38,7 @@ public class AssetVariantTintAction : ViewportAction, IMapHistoryItem, IModelHis
     private readonly Action<string> Changed;
 
     /// <param name="changed">Told the file key after each execute or undo, so the host refreshes the models.</param>
-    public AssetVariantTintAction(string variant, MATBINFileWrapper file, MATBIN.Param param, float[] before, float[] after, string material, Action<string> changed)
+    public AssetVariantTintAction(string variant, MaterialFileWrapper file, object param, float[] before, float[] after, string material, Action<string> changed)
     {
         File = file;
         Param = param;
@@ -52,7 +52,7 @@ public class AssetVariantTintAction : ViewportAction, IMapHistoryItem, IModelHis
     public override ActionEvent Execute(bool isRedo = false)
     {
         ViewportActionManager.RecordScope(IAssetVariantFileAction.ScopeOf(Variant));
-        Param.Value = (float[])After.Clone();
+        SetValue(Param, (float[])After.Clone());
         File.MarkChanged();
         Changed?.Invoke(File.Key);
         return ActionEvent.NoEvent;
@@ -61,19 +61,34 @@ public class AssetVariantTintAction : ViewportAction, IMapHistoryItem, IModelHis
     public override ActionEvent Undo()
     {
         ViewportActionManager.RecordScope(IAssetVariantFileAction.ScopeOf(Variant));
-        Param.Value = (float[])Before.Clone();
+        SetValue(Param, (float[])Before.Clone());
         File.MarkUndone();
         Changed?.Invoke(File.Key);
         return ActionEvent.NoEvent;
     }
 
-    public string Describe() => LOC.Get("MAP_AssetVariant_History_Tint", Param.Name, Material);
+    public string Describe() => LOC.Get("MAP_AssetVariant_History_Tint", NameOf(Param), Material);
+
+    /// <summary>The name of a MATBIN or MTD param.</summary>
+    public static string NameOf(object param) => param is MTD.Param mtd ? mtd.Name : ((MATBIN.Param)param).Name;
+
+    /// <summary>The value of a MATBIN or MTD param.</summary>
+    public static object ValueOf(object param) => param is MTD.Param mtd ? mtd.Value : ((MATBIN.Param)param).Value;
+
+    private static void SetValue(object param, float[] value)
+    {
+        if (param is MTD.Param mtd)
+            mtd.Value = value;
+        else
+            ((MATBIN.Param)param).Value = value;
+    }
 }
 
 /// <summary>
 /// A Colour Shift (or Reset) of a variant's forked AET container, in the history of the editor whose Variant tool made
 /// it: the fork's files (main and _l) with their bytes before and after, written on execute and undo, the scenes'
-/// textures reloaded, and the variant record's applied shift kept in step. A container with unsaved Texture Editor
+/// textures reloaded, and the variant record's applied shift kept in step. An object's binder holds its model too, so
+/// only the textures in it are swapped, and later saves of the model stay. A container with unsaved Texture Editor
 /// edits is left alone (they would be overwritten) and the step says so in the log.
 /// </summary>
 public class AssetVariantShiftAction : ViewportAction, IMapHistoryItem, IModelHistoryItem, IAssetVariantFileAction
@@ -82,16 +97,18 @@ public class AssetVariantShiftAction : ViewportAction, IMapHistoryItem, IModelHi
     private readonly AssetVariantRecord Record;
     private readonly string Fork;
     private readonly List<(string Path, byte[] Before, byte[] After)> Files;
+    private readonly List<(string Name, TPF.Texture Before, TPF.Texture After)> Textures;
     private readonly AssetVariantShift ShiftBefore;
     private readonly AssetVariantShift ShiftAfter;
 
     public AssetVariantShiftAction(ProjectEntry project, AssetVariantRecord record, string fork,
-        List<(string Path, byte[] Before, byte[] After)> files, AssetVariantShift shiftBefore, AssetVariantShift shiftAfter)
+        AssetVariantColourShift.Result result, AssetVariantShift shiftBefore, AssetVariantShift shiftAfter)
     {
         Project = project;
         Record = record;
         Fork = fork;
-        Files = files;
+        Files = result.Files;
+        Textures = result.Textures;
         ShiftBefore = shiftBefore?.Clone();
         ShiftAfter = shiftAfter?.Clone();
     }
@@ -119,7 +136,7 @@ public class AssetVariantShiftAction : ViewportAction, IMapHistoryItem, IModelHi
         {
             if (textures.ModifiedContainers().Any(c => paths.Contains(c.Key.Path)))
             {
-                Smithbox.LogError(typeof(AssetVariantShiftAction), LOC.Get("MODEL_VariantTool_Shift_Unsaved", Fork.ToUpperInvariant()));
+                Smithbox.LogError(typeof(AssetVariantShiftAction), LOC.Get("MODEL_VariantTool_Shift_Unsaved", AssetVariantColourShift.Label(Fork)));
                 return;
             }
 
@@ -132,6 +149,9 @@ public class AssetVariantShiftAction : ViewportAction, IMapHistoryItem, IModelHi
         foreach (var (path, before, afterBytes) in Files)
         {
             var bytes = after ? afterBytes : before;
+
+            if (Textures.Count > 0)
+                bytes = WithTextures(path, after);
 
             // A file the fork didn't have before is left in place on undo (Make Variant wrote it; it stays as the copy)
             if (bytes == null || Project.VFS.ProjectFS == null)
@@ -161,7 +181,28 @@ public class AssetVariantShiftAction : ViewportAction, IMapHistoryItem, IModelHi
         AssetVariantLineage.Update(Project);
     }
 
+    /// <summary>The object's binder as it is now, with the step's textures in it; null when it can't be read.</summary>
+    private byte[] WithTextures(string path, bool after)
+    {
+        try
+        {
+            var data = Project.VFS.FS.FileExists(path) ? Project.VFS.FS.ReadFile(path) : null;
+
+            if (data != null)
+                return ObjectVariantFork.ReplaceTextures(data.Value,
+                    Textures.ToDictionary(t => t.Name, t => after ? t.After : t.Before, StringComparer.OrdinalIgnoreCase));
+
+            Smithbox.LogError(typeof(AssetVariantShiftAction), LOC.Get("MAP_AssetVariant_Error_Read", path));
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(AssetVariantShiftAction), LOC.Get("MAP_AssetVariant_Error_Read", path), e);
+        }
+
+        return null;
+    }
+
     public string Describe() => ShiftAfter == null || ShiftAfter.IsIdentity
-        ? LOC.Get("MAP_AssetVariant_History_Shift_Reset", Fork.ToUpperInvariant())
-        : LOC.Get("MAP_AssetVariant_History_Shift", Fork.ToUpperInvariant(), ShiftAfter.Hue, ShiftAfter.Saturation, ShiftAfter.Value);
+        ? LOC.Get("MAP_AssetVariant_History_Shift_Reset", AssetVariantColourShift.Label(Fork))
+        : LOC.Get("MAP_AssetVariant_History_Shift", AssetVariantColourShift.Label(Fork), ShiftAfter.Hue, ShiftAfter.Saturation, ShiftAfter.Value);
 }

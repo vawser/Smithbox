@@ -14,7 +14,7 @@ namespace StudioCore.Editors.MapEditor;
 
 /// <summary>
 /// The Variant tool's sections, shared by the Model Editor and the Map Editor (Model Variants Plan.md §6, V5): Tint
-/// (the colour params of a variant's forked MATBINs, through the Material Editor's history), Colour Shift (hue,
+/// (the colour params of a variant's forked MATBINs or MTDs, through the Material Editor's history), Colour Shift (hue,
 /// saturation and value of its forked texture containers, made from the source's images) and Collision Material
 /// (drawn by the host, which knows where collision is edited). Only what the variant forked is offered, so nothing
 /// shared with the source is changed here. Each section's header hides it; which are open is the host's setting.
@@ -35,7 +35,7 @@ public class AssetVariantPanel
 
     // The tint being dragged: its action is replaced by each change until the drag ends (one undo step)
     private ViewportAction PendingTint;
-    private MATBIN.Param PendingParam;
+    private object PendingParam;
 
     // A tint executed or undone: the models using the material are refreshed once no widget is held
     private bool PreviewPending;
@@ -141,15 +141,24 @@ public class AssetVariantPanel
 
         foreach (var name in record.Materials.Values)
         {
-            var reference = bank.FindReference(MaterialSourceType.MATBIN, name);
+            var type = AssetVariant.UsesObjects(Project.Descriptor.ProjectType) ? MaterialSourceType.MTD : MaterialSourceType.MATBIN;
+            var file = bank.FindReference(type, name)?.File;
 
-            if (reference?.File is not MATBINFileWrapper { MATBIN: var matbin } file)
+            IEnumerable<object> materialParams = file switch
+            {
+                MATBINFileWrapper { MATBIN: var matbin } => matbin.Params,
+                MTDFileWrapper { MTD: var mtd } => mtd.Params,
+                _ => null
+            };
+
+            if (materialParams == null)
             {
                 GUI.WrappedText(LOC.Get("MODEL_VariantTool_Tint_Missing", name));
                 continue;
             }
 
-            var colours = matbin.Params.Where(p => MaterialValueInputs.IsColor(p.Name) && p.Value is float[] { Length: >= 3 and <= 5 }).ToList();
+            var colours = materialParams.Where(p => MaterialValueInputs.IsColor(AssetVariantTintAction.NameOf(p))
+                && AssetVariantTintAction.ValueOf(p) is float[] { Length: >= 3 and <= 5 }).ToList();
 
             GUI.WrappedText(colours.Count > 0 ? name : LOC.Get("MODEL_VariantTool_Tint_No_Colours", name));
 
@@ -157,11 +166,13 @@ public class AssetVariantPanel
 
             foreach (var param in colours)
             {
-                ImGui.PushID($"modelVariantTint_{name}_{param.Name}");
+                var paramName = AssetVariantTintAction.NameOf(param);
 
-                ImGui.TextUnformatted(param.Name);
+                ImGui.PushID($"modelVariantTint_{name}_{paramName}");
 
-                if (MaterialValueInputs.TryColor(param, param.Value, out var newValue, out var result) && result.Item1 && newValue is float[] values)
+                ImGui.TextUnformatted(paramName);
+
+                if (MaterialValueInputs.TryColor(param, AssetVariantTintAction.ValueOf(param), out var newValue, out var result) && result.Item1 && newValue is float[] values)
                     ApplyTint(record.Variant, file, param, values, name);
 
                 // The drag (or edit) ended: the next change is a new undo step
@@ -182,7 +193,7 @@ public class AssetVariantPanel
     /// A colour change in the host editor's history (its Ctrl+Z undoes it). While the same colour is dragged the
     /// previous step is undone first, as the Material Editor's Properties panel does, so a drag is one undo step.
     /// </summary>
-    private void ApplyTint(string variant, MATBINFileWrapper file, MATBIN.Param param, float[] newValue, string material)
+    private void ApplyTint(string variant, MaterialFileWrapper file, object param, float[] newValue, string material)
     {
         var history = History();
 
@@ -193,7 +204,7 @@ public class AssetVariantPanel
             history.UndoAction();
 
         // After the undo above, the param holds the value from before the drag
-        var before = param.Value as float[] ?? newValue;
+        var before = AssetVariantTintAction.ValueOf(param) as float[] ?? newValue;
         var action = new AssetVariantTintAction(variant, file, param, before, newValue, material, OnTintChanged);
         history.ExecuteAction(action);
 
@@ -203,6 +214,34 @@ public class AssetVariantPanel
     #endregion
 
     #region Colour shift
+    /// <summary>What one set of shift sliders applies to: a forked AET container, or a set of an object's textures.</summary>
+    private sealed record ShiftTarget(string Fork, string Source, Func<List<string>> Suffixes, string ColourSuffix,
+        List<string> Paths, Func<AssetVariantShift, AssetVariantColourShift.Result> Build);
+
+    private List<ShiftTarget> ShiftTargets(AssetVariantRecord record)
+    {
+        var layout = AssetVariant.LayoutOf(Project);
+
+        if (layout is not AssetVariantLayout.Object)
+        {
+            return record.Textures.Select(t => new ShiftTarget(t.Value, t.Key, () => GetSuffixes(layout, t.Key), "_a",
+                new[] { false, true }.Select(low => AssetVariantFork.AetPath(layout, t.Value, low)).ToList(),
+                shift => AssetVariantColourShift.Build(Project, layout, t.Key, t.Value, shift))).ToList();
+        }
+
+        return AssetVariantColourShift.TextureSets(record).Select(set =>
+        {
+            var suffixes = set.Textures.Select(t => AssetVariantColourShift.SuffixOf(t.Fork)).Distinct().Order().ToList();
+            var source = set.Textures[0].Source;
+
+            return new ShiftTarget(set.Stem, source[..^AssetVariantColourShift.SuffixOf(source).Length], () => suffixes,
+                suffixes.Contains("_a") ? "_a" : "", [ObjectVariantFork.PathOf(record.Variant)],
+                shift => AssetVariantColourShift.BuildObject(Project, record, set.Textures, shift));
+        }).ToList();
+    }
+
+    private static AssetVariantShift NewShift(ShiftTarget target) => new() { Suffixes = [target.ColourSuffix] };
+
     /// <summary>The texture suffixes a source container holds (_a, _n, _r…), read once.</summary>
     private List<string> GetSuffixes(AssetVariantLayout layout, string sourceContainer)
     {
@@ -239,28 +278,36 @@ public class AssetVariantPanel
 
         if (record.Textures.Count == 0)
         {
-            GUI.WrappedText(LOC.Get("MODEL_VariantTool_Shift_None"));
+            GUI.WrappedText(LOC.Get(AssetVariant.UsesObjects(Project.Descriptor.ProjectType)
+                ? "MODEL_VariantTool_Shift_None_Object" : "MODEL_VariantTool_Shift_None"));
             return;
         }
 
-        var layout = AssetVariant.LayoutOf(Project);
-
-        foreach (var (source, fork) in record.Textures)
+        // Bloodborne's PS4 textures can be copied, but there is no writer for changed ones
+        if (Project.Descriptor.ProjectType is ProjectType.BB)
         {
+            GUI.WrappedText(LOC.Get("MODEL_VariantTool_Shift_Console"));
+            return;
+        }
+
+        foreach (var target in ShiftTargets(record))
+        {
+            var fork = target.Fork;
+
             // The sliders start from the applied shift, and follow it when it changes (an apply, an undo or a redo)
             var applied = record.Shifts.TryGetValue(fork, out var kept) ? kept : null;
             var appliedKey = applied == null ? "" : $"{applied.Hue}|{applied.Saturation}|{applied.Value}|{string.Join(",", applied.Suffixes)}";
 
             if (!Shifts.TryGetValue(fork, out var shift) || !AppliedSeen.TryGetValue(fork, out var seen) || seen != appliedKey)
             {
-                shift = applied?.Clone() ?? new AssetVariantShift();
+                shift = applied?.Clone() ?? NewShift(target);
                 Shifts[fork] = shift;
                 AppliedSeen[fork] = appliedKey;
             }
 
             ImGui.PushID($"modelVariantShift_{fork}");
 
-            GUI.WrappedText(LOC.Get("MODEL_VariantTool_Shift_Container", fork.ToUpperInvariant(), source.ToUpperInvariant()));
+            GUI.WrappedText(LOC.Get("MODEL_VariantTool_Shift_Container", AssetVariantColourShift.Label(fork), AssetVariantColourShift.Label(target.Source)));
             ImGui.Indent();
 
             var hue = shift.Hue;
@@ -282,15 +329,15 @@ public class AssetVariantPanel
             GUI.Tooltip(LOC.Get("MODEL_VariantTool_Shift_Value_TT"));
 
             // Which textures: colour ones by default; normals and masks would be broken by a shift
-            foreach (var suffix in GetSuffixes(layout, source))
+            foreach (var suffix in target.Suffixes())
             {
                 var on = shift.Suffixes.Contains(suffix, StringComparer.OrdinalIgnoreCase);
-                if (ImGui.Checkbox($"{fork.ToUpperInvariant()}{suffix}##suffix{suffix}", ref on))
+                if (ImGui.Checkbox($"{AssetVariantColourShift.Label(fork)}{suffix}##suffix{suffix}", ref on))
                 {
                     shift.Suffixes.RemoveAll(s => string.Equals(s, suffix, StringComparison.OrdinalIgnoreCase));
                     if (on) shift.Suffixes.Add(suffix);
                 }
-                GUI.Tooltip(LOC.Get(suffix == "_a" ? "MODEL_VariantTool_Shift_Albedo_TT" : "MODEL_VariantTool_Shift_Other_TT"));
+                GUI.Tooltip(LOC.Get(suffix == target.ColourSuffix ? "MODEL_VariantTool_Shift_Albedo_TT" : "MODEL_VariantTool_Shift_Other_TT"));
                 ImGui.SameLine();
             }
             ImGui.NewLine();
@@ -298,12 +345,13 @@ public class AssetVariantPanel
             var applyShift = shift;
             GUI.MultiButtonInput("modelVariantShiftActions",
                 "modelVariantShiftApply", LOC.Get("MODEL_VariantTool_Shift_Apply"), LOC.Get("MODEL_VariantTool_Shift_Apply_TT"),
-                () => { if (!Running) StartShift(record, layout, source, fork, applyShift.Clone()); },
+                () => { if (!Running) StartShift(record, target, applyShift.Clone()); },
                 "modelVariantShiftReset", LOC.Get("MODEL_VariantTool_Shift_Reset"), LOC.Get("MODEL_VariantTool_Shift_Reset_TT"),
-                () => { if (!Running) { Shifts[fork] = new AssetVariantShift(); StartShift(record, layout, source, fork, new AssetVariantShift()); } });
+                () => { if (!Running) { Shifts[fork] = NewShift(target); StartShift(record, target, NewShift(target)); } });
 
             if (record.Shifts.TryGetValue(fork, out var last))
-                GUI.WrappedText(LOC.Get("MODEL_VariantTool_Shift_Applied", last.Hue, last.Saturation, last.Value, string.Join(", ", last.Suffixes)));
+                GUI.WrappedText(LOC.Get("MODEL_VariantTool_Shift_Applied", last.Hue, last.Saturation, last.Value,
+                    string.Join(", ", last.Suffixes.Select(s => s.Length > 0 ? s : AssetVariantColourShift.Label(fork)))));
 
             ImGui.Unindent();
             ImGui.PopID();
@@ -317,21 +365,23 @@ public class AssetVariantPanel
     /// Rewrites the fork from the source with the shift, in the background. A container with unsaved Texture Editor
     /// edits is refused (they would be lost); one only loaded there is dropped, so it is read again from the file.
     /// </summary>
-    private void StartShift(AssetVariantRecord record, AssetVariantLayout layout, string source, string fork, AssetVariantShift shift)
+    private void StartShift(AssetVariantRecord record, ShiftTarget target, AssetVariantShift shift)
     {
+        var fork = target.Fork;
+
         if (Project.VFS.ProjectFS == null)
         {
             Status = LOC.Get("MAP_AssetVariant_Error_No_Project_FS");
             return;
         }
 
-        var paths = new[] { false, true }.Select(low => AssetVariantFork.AetPath(layout, fork, low)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var paths = target.Paths.ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         // Unsaved Texture Editor edits would be overwritten: refused before any work (the action checks again)
         if (Project.Handler.TextureData?.PrimaryBank is { } textures
             && textures.ModifiedContainers().Any(c => paths.Contains(c.Key.Path)))
         {
-            Status = LOC.Get("MODEL_VariantTool_Shift_Unsaved", fork.ToUpperInvariant());
+            Status = LOC.Get("MODEL_VariantTool_Shift_Unsaved", AssetVariantColourShift.Label(fork));
             return;
         }
 
@@ -348,7 +398,7 @@ public class AssetVariantPanel
             try
             {
                 // The slow part (decode, shift, encode); the files are written by the action
-                result = AssetVariantColourShift.Build(Project, layout, source, fork, shift);
+                result = target.Build(shift);
             }
             catch (Exception e)
             {
@@ -364,7 +414,7 @@ public class AssetVariantPanel
                 if (result.Files.Count > 0)
                 {
                     var history = History();
-                    var action = new AssetVariantShiftAction(Project, record, fork, result.Files, shiftBefore, shift);
+                    var action = new AssetVariantShiftAction(Project, record, fork, result, shiftBefore, shift);
 
                     if (history != null)
                         history.ExecuteAction(action);
@@ -372,7 +422,7 @@ public class AssetVariantPanel
                         action.Execute();
                 }
 
-                Status = LOC.Get("MODEL_VariantTool_Shift_Done", fork.ToUpperInvariant(), result.Shifted, result.Files.Count);
+                Status = LOC.Get("MODEL_VariantTool_Shift_Done", AssetVariantColourShift.Label(fork), result.Shifted, result.Files.Count);
 
                 if (result.Errors.Count > 0)
                     Status += "\n" + string.Join("\n", result.Errors);
