@@ -485,7 +485,9 @@ namespace SoulsFormats
                 if (bw.VarintLong)
                     bw.WriteInt32(Unk04);
 
-                bool isWeirdEventWithNoParamOffset = format == TAE.TAEFormat.SDT && Type == 943;
+                // DS1: every event without parameters has 0 there, and the game checks for it
+                bool isWeirdEventWithNoParamOffset = format == TAE.TAEFormat.SDT && Type == 943
+                    || format == TAE.TAEFormat.DS1 && ParameterBytes.Length == 0;
 
                 if (isWeirdEventWithNoParamOffset)
                     bw.WriteVarint(0);

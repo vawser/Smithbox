@@ -39,11 +39,11 @@ public sealed class DcxGameReader : IGameFileReader
         var (known, levels) = method switch
         {
             "DFLT" or "EDGE" => (true, level is >= 1 and <= 9),          // 141F8E670, 141F90760
-            "ZSTD" => (true, level is >= 1 and <= 22),                   // 141F91930
-            "KRAK" => (variant == 0, level <= oodle),                    // 142407CE0, for these four
-            "MRMD" => (variant == 1, level <= oodle),
-            "SLKE" => (variant == 2, level <= oodle),
-            "LEVI" => (variant == 3, level <= oodle),
+            "ZSTD" => (report.Game.Zstd, level is >= 1 and <= 22),                   // 141F91930
+            "KRAK" => (oodle >= 0 && variant == 0, level <= oodle),                    // 142407CE0, for these four
+            "MRMD" => (oodle >= 0 && variant == 1, level <= oodle),
+            "SLKE" => (oodle >= 0 && variant == 2, level <= oodle),
+            "LEVI" => (oodle >= 0 && variant == 3, level <= oodle),
             _ => (false, true),
         };
         if (!known)

@@ -62,34 +62,43 @@ namespace SoulsFormats
             }
 
             /// <summary>
-            /// Dark Souls Remastered may place tangent layoutMembers for vertex arrays where there aren't any. We need to fix this for them to read correctly.
+            /// In Dark Souls (Remastered) a layout may not fit the vertices of a mesh: it lists a tangent the vertices don't have, or leaves out
+            /// ones they do have. Returns a layout for vertices of the given size, or null if that isn't the reason. This layout is
+            /// left as it is, since other meshes of the model may use it with vertices that do fit.
             /// </summary>
-            public bool DarkSoulsRemasteredFix()
+            internal BufferLayout FitDarkSoulsVertexSize(int vertexSize)
             {
-                int normalIndex = -1;
-                for (int i = 0; i < this.Count; i++)
+                var fitted = new BufferLayout();
+                fitted.AddRange(this.Select(member => new FLVER.LayoutMember(member)));
+
+                if (vertexSize < Size)
                 {
-                    var lyt = this[i];
-                    switch (lyt.Semantic)
+                    int tangent = fitted.FindIndex(member => member.Semantic == FLVER.LayoutSemantic.Tangent);
+                    if (tangent != -1)
+                        fitted.RemoveAt(tangent);
+                }
+                else if (vertexSize - Size <= 28)
+                {
+                    // Usually one. The vertices of three meshes in m0001B1A18 have seven more, most of them with the same value everywhere.
+                    int normal = fitted.FindLastIndex(member => member.Semantic == FLVER.LayoutSemantic.Normal);
+                    if (normal != -1)
                     {
-                        case FLVER.LayoutSemantic.Normal:
-                            normalIndex = i;
-                            break;
-                        case FLVER.LayoutSemantic.Tangent:
-                            RemoveAt(i);
-                            return true;
+                        while (fitted.Size < vertexSize)
+                            fitted.Insert(normal + 1, new FLVER.LayoutMember(FLVER.LayoutType.UByte4Norm, FLVER.LayoutSemantic.Tangent));
+
+                        int index = 0;
+                        foreach (var member in fitted.Where(member => member.Semantic == FLVER.LayoutSemantic.Tangent))
+                            member.Index = index++;
                     }
                 }
-                //If there's no normal, this probably shouldn't go in either.
-                if (normalIndex == -1)
-                {
-                    return false;
-                }
 
-                FLVER.LayoutMember tangentLayout = new FLVER.LayoutMember(FLVER.LayoutType.UByte4Norm, FLVER.LayoutSemantic.Tangent, 0, 0);
-                Insert(normalIndex + 1, tangentLayout);
-                return true;
+                return fitted.Size == vertexSize ? fitted : null;
             }
+
+            internal bool HasSameMembers(BufferLayout other)
+                => Count == other.Count && this.Zip(other).All(pair => pair.First.Type == pair.Second.Type
+                    && pair.First.Semantic == pair.Second.Semantic && pair.First.Index == pair.Second.Index
+                    && pair.First.Stream == pair.Second.Stream && pair.First.SpecialModifier == pair.Second.SpecialModifier);
         }
     }
 }

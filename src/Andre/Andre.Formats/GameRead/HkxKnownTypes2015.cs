@@ -1,0 +1,73 @@
+#nullable enable
+namespace Andre.Formats.GameRead;
+
+/// <summary>
+/// What is known of the types of Havok 2015, taken from all of Dark Souls Remastered's files. None of them needs a compendium.
+/// </summary>
+internal static class HkxKnownTypes2015
+{
+    /// <summary>The type hashes the game's own files carry (THSH), for types without template parameters</summary>
+    public static readonly Dictionary<string, uint> Hashes = new()
+    {
+        ["CustomMeshParameter"] = 0xF7FE3356,
+        ["CustomParamStorageExtendedMeshShape"] = 0x91ED182B,
+        ["CustomParamStorageMeshShape"] = 0x4CC70E30,
+        ["char"] = 0xF96FEE69,
+        ["hkInt16"] = 0x5CC5D8EA,
+        ["hkMatrix3f"] = 0xED7714F7,
+        ["hkQsTransform"] = 0xE086948F,
+        ["hkReal"] = 0xE5CD30F2,
+        ["hkRefVariant"] = 0xAB3C5525,
+        ["hkRootLevelContainer"] = 0x96071661,
+        ["hkRootLevelContainer::NamedVariant"] = 0xE1ABB200,
+        ["hkStringPtr"] = 0xA9193084,
+        ["hkUint16"] = 0xF9194383,
+        ["hkUint32"] = 0x664BE534,
+        ["hkUint8"] = 0xDDD4337B,
+        ["hkVector4"] = 0xC2B7E409,
+        ["hkaAnimationBinding"] = 0x5C52A66C,
+        ["hkaAnimationContainer"] = 0xC4632A19,
+        ["hkaAnnotationTrack"] = 0x31494FE3,
+        ["hkaBone"] = 0xE5CDD47F,
+        ["hkaDefaultAnimatedReferenceFrame"] = 0xA7E7FE91,
+        ["hkaRagdollInstance"] = 0x9E1CD793,
+        ["hkaSkeleton"] = 0x174BAEB5,
+        ["hkaSkeletonMapper"] = 0xA45E1880,
+        ["hkaSkeletonMapperData::ChainMapping"] = 0x4151832F,
+        ["hkaSkeletonMapperData::SimpleMapping"] = 0x1CD6F437,
+        ["hkaSplineCompressedAnimation"] = 0x1BFB612E,
+        ["hkpBallAndSocketConstraintData"] = 0xCA388574,
+        ["hkpBallSocketChainData"] = 0xD751C4B4,
+        ["hkpBallSocketChainData::ConstraintInfo"] = 0xAB2E9E0A,
+        ["hkpBoxShape"] = 0x9B0DA3F1,
+        ["hkpBreakableConstraintData"] = 0x53699E3E,
+        ["hkpCapsuleShape"] = 0x10751EDE,
+        ["hkpConstraintChainInstance"] = 0xE6B7E8AA,
+        ["hkpConstraintChainInstanceAction"] = 0x83D1019C,
+        ["hkpConstraintInstance"] = 0x85B0F86D,
+        ["hkpConvexTransformShape"] = 0x3B219B64,
+        ["hkpConvexTranslateShape"] = 0x04A04AA6,
+        ["hkpConvexVerticesConnectivity"] = 0xCA3938B1,
+        ["hkpConvexVerticesShape"] = 0x4B3E954C,
+        ["hkpCylinderShape"] = 0x877F2CC8,
+        ["hkpExtendedMeshShape::TrianglesSubpart"] = 0x54230A62,
+        ["hkpHingeConstraintData"] = 0x5257FC62,
+        ["hkpLimitedHingeConstraintData"] = 0xB7477F43,
+        ["hkpMeshShape::Subpart"] = 0x51EFDB22,
+        ["hkpMoppBvTreeShape"] = 0x79967F81,
+        ["hkpMoppCode"] = 0x62FDE00C,
+        ["hkpPhysicsData"] = 0xDA201EB0,
+        ["hkpPhysicsSystem"] = 0xFB7D9B93,
+        ["hkpPositionConstraintMotor"] = 0x3F0FC688,
+        ["hkpRagdollConstraintData"] = 0x6D342616,
+        ["hkpRigidBody"] = 0x04759906,
+        ["hkpSimpleMeshShape"] = 0x11DE46E4,
+        ["hkpSimpleMeshShape::Triangle"] = 0x5646FC2D,
+        ["hkpSphereShape"] = 0x8174A40F,
+        ["hkpStiffSpringConstraintData"] = 0x98571D86,
+        ["hkpStorageExtendedMeshShape"] = 0x161D3EC8,
+        ["hkpStorageExtendedMeshShape::MeshSubpartStorage"] = 0x6CBAD759,
+        ["hkpStorageMeshShape::SubpartStorage"] = 0x5F48CF00,
+        ["int"] = 0xF2226812,
+    };
+}

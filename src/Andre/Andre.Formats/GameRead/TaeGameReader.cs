@@ -17,7 +17,11 @@ public sealed class TaeGameReader : IGameFileReader
     public bool Handles(string name, GameFile file) =>
         file.Length >= 4 ? file.U32(0) == 0x20454154 : name.EndsWith(".tae", StringComparison.OrdinalIgnoreCase);
 
-    public void Check(string name, GameFile file, GameReadReport report) => new Pass(file, report).Run();
+    public void Check(string name, GameFile file, GameReadReport report)
+    {
+        if (report.Game.FirstGeneration) new TaeFirstPass(file, report).Run();
+        else new Pass(file, report).Run();
+    }
 
     private sealed class Pass(GameFile file, GameReadReport report)
     {
@@ -82,8 +86,8 @@ public sealed class TaeGameReader : IGameFileReader
                 return;
             }
             // Never compared by the game (142652810 starts at +10), but every file of both games has it, and other versions differ in layout
-            if (file.U32(8) != 0x1000D)
-                report.Notice("TAE-Version", 8, $"The format version is 0x{file.U32(8):X}, not {report.Game.Name}'s 0x1000D. The game doesn't check it, and reads the file as if it were its own version.");
+            if (file.U32(8) != report.Game.TaeVersion)
+                report.Notice("TAE-Version", 8, $"The format version is 0x{file.U32(8):X}, not {report.Game.Name}'s 0x{report.Game.TaeVersion:X}. The game doesn't check it, and reads the file as if it were its own version.");
 
             var fileInfo = Bind(0x10, wide ? 0xA : 0, "the file info");    // 142652832
             wideLists = wide && fileInfo != 0 && file.U8(fileInfo + 9) != 0;   // NR 1427D0D00

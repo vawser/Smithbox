@@ -20,62 +20,78 @@ public sealed partial class HkxGameReader : IGameFileReader
 
     public bool Handles(string name, GameFile file)
     {
-        // 14170C820 looks at the four letters at 4 only. A file without them is AnibndHkxReader's to report: other binders
-        // hold old Havok files the game never opens (the a00_0000.hkx of three face partsbnds).
-        return file.Length >= 8 && System.Text.Encoding.ASCII.GetString(file.Span(4, 4)) is "TAG0" or "TCM0";
+        // 14170C820 looks at the four letters at 4 only
+        return IsPackfile(file) || file.Length >= 8 && System.Text.Encoding.ASCII.GetString(file.Span(4, 4)) is "TAG0" or "TCM0";
     }
+
+    private static bool IsPackfile(GameFile file) => file.Length >= 8 && file.U32(0) == HkxPackfile.Magic;
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
+        if (report.Game.Havok.Packfile)
+        {
+            var pack = new HkxPackfile(file, report);
+            if (pack.Usable && !pack.OtherVersion) new Walk(file, report, pack, AnimationName().IsMatch(name), SkeletonName().IsMatch(name)).Run();
+            return;
+        }
+        // Old files the game never opens (the a00_0000.hkx of three face partsbnds). As animations, AnibndHkxReader reports them.
+        if (IsPackfile(file)) return;
+
         var tag = new HkxTagfile(file, report);
         if (!tag.Usable || tag.IsCompendium || tag.OtherVersion) return;
+        if (tag.TypeCount == 0)
+        {
+            // 1416B09B0: "Compendium with signature {} needed to load". The IDs known here are those of animations: collision has many more.
+            if (AnimationName().IsMatch(name) || SkeletonName().IsMatch(name))
+                report.Notice("HKX-CompendiumId", 0, $"The file needs a compendium with the ID {tag.CompendiumId:X16}, which none of the game's own binders has. " +
+                                                     "Without one in the same binder the game can't load it.");
+            return;
+        }
+
         new Walk(file, report, tag, AnimationName().IsMatch(name), SkeletonName().IsMatch(name)).Run();
     }
 
-    private sealed class Walk(GameFile file, GameReadReport report, HkxTagfile tag, bool isAnimation, bool isSkeleton)
+    private sealed class Walk(GameFile file, GameReadReport report, IHkxObjects tag, bool isAnimation, bool isSkeleton)
     {
-        // Native layouts of the game's own classes: it reads a file in place, so its offsets are these
+        // Native layouts of the game's own classes: it reads a file in place, so its offsets are these. They are the same in
+        // every Havok version so far, but for the size of the class they all start with.
         private const int RootVariants = 0x00, VariantSize = 0x18, VariantClass = 0x08, VariantObject = 0x10;
-        private const int ContainerSkeletons = 0x18, ContainerAnimations = 0x28, ContainerBindings = 0x38;
-        private const int SkeletonParents = 0x20, SkeletonBones = 0x30, SkeletonPose = 0x40;
-        private const int AnimType = 0x18, AnimDuration = 0x1C, AnimTracks = 0x20, AnimFloats = 0x24, AnimMotion = 0x28;
-        private const int BindingAnimation = 0x20, BindingBones = 0x28, BindingFloatSlots = 0x38;
-        private const int SplineFrames = 0x40, SplineBlocks = 0x44, SplineMaxFrames = 0x48, SplineMaskSize = 0x4C,
-            SplineBlockInverse = 0x54, SplineFrameDuration = 0x58, SplineBlockOffsets = 0x60, SplineFloatOffsets = 0x70, SplineData = 0xA0;
-        private const int InterleavedTransforms = 0x40, InterleavedFloats = 0x50;
         private const int FrameDuration = 0x40, FrameSamples = 0x48;
+        private readonly int ContainerSkeletons = tag.BaseSize, ContainerAnimations = tag.BaseSize + 0x10, ContainerBindings = tag.BaseSize + 0x20;
+        private readonly int SkeletonParents = tag.BaseSize + 0x08, SkeletonBones = tag.BaseSize + 0x18, SkeletonPose = tag.BaseSize + 0x28;
+        private readonly int AnimType = tag.BaseSize, AnimDuration = tag.BaseSize + 0x04, AnimTracks = tag.BaseSize + 0x08, AnimFloats = tag.BaseSize + 0x0C,
+            AnimMotion = tag.BaseSize + 0x10;
+        private readonly int BindingAnimation = tag.BaseSize + 0x08, BindingBones = tag.BaseSize + 0x10, BindingFloatSlots = tag.BaseSize + 0x20;
+        private readonly int SplineFrames = tag.BaseSize + 0x28, SplineBlocks = tag.BaseSize + 0x2C, SplineMaxFrames = tag.BaseSize + 0x30,
+            SplineMaskSize = tag.BaseSize + 0x34, SplineBlockInverse = tag.BaseSize + 0x3C, SplineFrameDuration = tag.BaseSize + 0x40,
+            SplineBlockOffsets = tag.BaseSize + 0x48, SplineFloatOffsets = tag.BaseSize + 0x58, SplineData = tag.BaseSize + 0x88;
+        private readonly int InterleavedTransforms = tag.BaseSize + 0x28, InterleavedFloats = tag.BaseSize + 0x38;
 
-        private readonly long data = tag.Data!.Value.Start;
+        private readonly long data = tag.DataStart;
 
         public void Run()
         {
-            if (tag.TypeCount == 0)
-            {
-                // 1416B09B0: "Compendium with signature {} needed to load"
-                report.Notice("HKX-CompendiumId", 0, $"The file needs a compendium with the ID {tag.CompendiumId:X16}, which none of the game's own binders has. " +
-                                                     "Without one in the same binder the game can't load it.");
-                return;
-            }
-
-            var root = tag.Items[1];
+            var root = tag.Root;
             if (tag.TypeName(root.Type) != "hkRootLevelContainer")
             {
                 // 14012F760: another root gives null, which 1401B4CE0 and 1401B5494 use without a check
                 if (isAnimation || isSkeleton)
-                    report.Fatal("HKX-Root", tag.ItemsAt + 12, $"The first object is a {tag.TypeName(root.Type)}, not an hkRootLevelContainer. The game drops the file and crashes on the missing animation.");
+                    report.Fatal("HKX-Root", tag.RootAt, $"The first object is a {tag.TypeName(root.Type)}, not an hkRootLevelContainer. The game drops the file and crashes on the missing animation.");
                 return;
             }
 
             if (Container(root) is not { } container)
             {
                 if (isSkeleton) report.Fatal("HKX-NoContainer", data, "The file has no hkaAnimationContainer. The game crashes looking for the skeleton (1401B5494).");
+                else if (isAnimation && (report.Game.Havok.Packfile || report.Game.FirstGeneration))
+                    report.Fatal("HKX-NoContainer", data, "The file has no hkaAnimationContainer. The game uses it without looking and crashes."); // DS3 1408275E0, DSR 140440DF1
                 else if (isAnimation) report.Wrong("HKX-NoContainer", data, "The file has no hkaAnimationContainer, so the animation doesn't exist for the game.");
                 return;
             }
 
-            var skeletons = Array(container.Offset + ContainerSkeletons);
-            var animations = Array(container.Offset + ContainerAnimations);
-            var bindings = Array(container.Offset + ContainerBindings);
+            var skeletons = Array(container.Offset + ContainerSkeletons, 8);
+            var animations = Array(container.Offset + ContainerAnimations, 8);
+            var bindings = Array(container.Offset + ContainerBindings, 8);
 
             // 1401B53A0: skeletons[0], or no skeleton at all
             if (isSkeleton && skeletons.Count == 0)
@@ -106,18 +122,9 @@ public sealed partial class HkxGameReader : IGameFileReader
 
         // ---- following pointers ---------------------------------------------------------------------------------
 
-        /// <summary>The item a pointer or array at a DATA position names, or null. Empty arrays are null pointers too.</summary>
-        private HkxTagfile.Item? Follow(int at)
-        {
-            var index = file.I32(data + at);
-            if (index == 0) return null;
-            if (tag.Patched.Contains(at)) return tag.Items[index];
-            // 1416B18A0 only replaces the positions listed in PTCH
-            report.Fatal("HKX-PatchMissing", data + at, $"The pointer at 0x{at:X} is not in the pointer list (PTCH), so the game uses the number {index} as an address and crashes.");
-            return null;
-        }
+        private HkxTagfile.Item? Follow(int at) => tag.Follow(at);
 
-        private HkxTagfile.Item Array(int at) => Follow(at) ?? default;
+        private HkxTagfile.Item Array(int at, int size) => tag.Array(at, size);
 
         private HkxTagfile.Item? Object(HkxTagfile.Item pointers, int i) => Follow(pointers.Offset + i * 8);
 
@@ -126,7 +133,7 @@ public sealed partial class HkxGameReader : IGameFileReader
         // 141696F60: the first variant of that class, by the object's own type or else by the class name written there
         private HkxTagfile.Item? Container(HkxTagfile.Item root)
         {
-            var variants = Array(root.Offset + RootVariants);
+            var variants = Array(root.Offset + RootVariants, VariantSize);
             for (var i = 0; i < variants.Count; i++)
             {
                 var at = variants.Offset + i * VariantSize;
@@ -144,9 +151,9 @@ public sealed partial class HkxGameReader : IGameFileReader
         private void Skeleton(HkxTagfile.Item? found)
         {
             if (found is not { } skeleton) return;
-            var bones = Array(skeleton.Offset + SkeletonBones);
-            var parents = Array(skeleton.Offset + SkeletonParents);
-            var pose = Array(skeleton.Offset + SkeletonPose);
+            var bones = Array(skeleton.Offset + SkeletonBones, 0x10);
+            var parents = Array(skeleton.Offset + SkeletonParents, 2);
+            var pose = Array(skeleton.Offset + SkeletonPose, 0x30);
 
             // 1417B80E0 writes to bones[0] whatever the count is
             if (bones.Count == 0)
@@ -193,8 +200,8 @@ public sealed partial class HkxGameReader : IGameFileReader
             var at = data + animation.Offset;
             var tracks = file.I32(at + AnimTracks);
             var floats = file.I32(at + AnimFloats);
-            var bones = Array(binding.Offset + BindingBones);
-            var slots = Array(binding.Offset + BindingFloatSlots);
+            var bones = Array(binding.Offset + BindingBones, 2);
+            var slots = Array(binding.Offset + BindingFloatSlots, 2);
 
             // 14166FC10, 14166F650: the map is read by track number up to the animation's track count.
             // No map at all means track N is bone N. A bone number outside the skeleton is skipped.
@@ -224,7 +231,7 @@ public sealed partial class HkxGameReader : IGameFileReader
         // 14167B8D0
         private void RootMotion(HkxTagfile.Item motion, float animationDuration)
         {
-            var samples = Array(motion.Offset + FrameSamples);
+            var samples = Array(motion.Offset + FrameSamples, 0x10);
             var duration = file.F32(data + motion.Offset + FrameDuration);
             var at = data + motion.Offset + FrameSamples;
             if (samples.Count == 0)
@@ -248,8 +255,8 @@ public sealed partial class HkxGameReader : IGameFileReader
         // 14167BB80 (frame count), 14167BBC0, 14167C000
         private void Interleaved(HkxTagfile.Item animation, int tracks, int floats)
         {
-            var transforms = Array(animation.Offset + InterleavedTransforms);
-            var values = Array(animation.Offset + InterleavedFloats);
+            var transforms = Array(animation.Offset + InterleavedTransforms, 0x30);
+            var values = Array(animation.Offset + InterleavedFloats, 4);
             var at = data + animation.Offset + InterleavedTransforms;
             if (tracks == 0 && floats == 0)
             {
@@ -277,9 +284,9 @@ public sealed partial class HkxGameReader : IGameFileReader
             var maxFrames = file.I32(at + SplineMaxFrames);
             var maskSize = file.I32(at + SplineMaskSize);
             var frameDuration = file.F32(at + SplineFrameDuration);
-            var offsets = Array(animation.Offset + SplineBlockOffsets);
-            var floatOffsets = Array(animation.Offset + SplineFloatOffsets);
-            var bytes = Array(animation.Offset + SplineData);
+            var offsets = Array(animation.Offset + SplineBlockOffsets, 4);
+            var floatOffsets = Array(animation.Offset + SplineFloatOffsets, 4);
+            var bytes = Array(animation.Offset + SplineData, 1);
 
             if (frames < 1) report.Fatal("HKX-Frames", at + SplineFrames, $"The animation says it has {frames} frames.");
             // block = frame / (maxFramesPerBlock - 1)
@@ -452,7 +459,10 @@ public sealed partial class HkxGameReader : IGameFileReader
             int last = file.U16(at), degree = file.U8(at + 2);
             var from = at;
             at += 3;
-            if (degree is < 1 or > 3)
+            if (degree is < 1 or > 3 && report.Game.Havok.SkipsBadDegree)
+                // DS3 141294DD6: nothing is written for the bone, and the reading goes on behind the curve
+                report.Wrong("HKX-CurveDegree", from + 2, $"The {what} curve of track {track} in block {block} has degree {degree}. The game only has functions for 1, 2 and 3, and leaves the curve out.");
+            else if (degree is < 1 or > 3)
             {
                 // The table of curve functions (143BD7E20) is empty at 0, and other functions follow 3
                 report.Fatal("HKX-CurveDegree", from + 2, $"The {what} curve of track {track} in block {block} has degree {degree}. The game only has functions for 1, 2 and 3, and crashes.");

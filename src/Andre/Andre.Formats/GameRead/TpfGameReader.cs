@@ -28,9 +28,11 @@ public sealed class TpfGameReader : IGameFileReader
         }
         if (file.U8(0xC) != 0)
             report.Fatal("TPF-Header", 0xC, $"The texture pack is for another platform ({file.U8(0xC)}). The game loads no textures from it.");
-        if (file.U8(0xD) != 3)
+        // DSR 140CE41B0 checks only the platform
+        var listed = report.Game.TpfFormats;
+        if (listed == null && file.U8(0xD) != 3)
             report.Fatal("TPF-Header", 0xD, $"Byte 0xD of the header is {file.U8(0xD)}, and {report.Game.Name} only accepts 3. It loads no textures from this pack.");
-        if (file.U32(4) == 0)
+        if (listed == null && file.U32(4) == 0)
             report.Fatal("TPF-Header", 4, "The texture pack says its data takes 0 bytes. The game loads no textures from it.");
         if (report.Issues.Count > 0) return;
 
@@ -45,13 +47,17 @@ public sealed class TpfGameReader : IGameFileReader
             else if (!names.Add(label))
                 report.Notice("TPF-Name", at + 0xC, $"{label} is in the texture pack more than once.");
 
+            if (listed != null)
+            {
+                CheckListed(file, report, listed, label, at, data, size);
+            }
             // 141E9B400. The search for the next texture ends at the first one that fails (141E9717B)
-            if (!file.Has(data, 0x80) || file.U32(data) != Dds || file.U32(data + 4) == 0)
+            else if (!file.Has(data, 0x80) || file.U32(data) != Dds || file.U32(data + 4) == 0)
             {
                 report.Fatal("TPF-Dds", at, $"{label} is not a DDS file (it may still be compressed). The game cannot load it, nor the {count - i - 1} textures after it.");
                 return;
             }
-            CheckDds(file, report, label, type, at, data, size);
+            else CheckDds(file, report, label, type, at, data, size);
 
             // 141E971D2: entries are 0x14 bytes plus any extra blocks
             var next = at + 0x14;
@@ -59,6 +65,89 @@ public sealed class TpfGameReader : IGameFileReader
             at = next;
         }
     }
+
+    /// <summary>
+    /// DSR 140CE4730, 140CEA1C0: size and mip levels come from the DDS file, but the format from the texture pack's own number, and the
+    /// kind of texture from its type. Nothing else is looked at, not even whether it is a DDS file.
+    /// </summary>
+    private static void CheckListed(GameFile f, GameReadReport report, IReadOnlyList<byte> formats, string label, long entry, long d, long size)
+    {
+        if ((f.U8(entry + 0xB) & 2) != 0) return;                        // compressed on its own, 140CE48CB
+        if (!f.Has(d, 0x80) || f.U32(d) != Dds)
+        {
+            report.Fatal("TPF-Dds", entry, $"{label} is not a DDS file (it may still be compressed). The game reads its size from whatever is there and cannot create it.");
+            return;
+        }
+
+        int number = f.U8(entry + 8), type = f.U8(entry + 9);
+        uint format = number < formats.Count ? formats[number] : 0u;
+        uint height = f.U32(d + 0xC), width = f.U32(d + 0x10), mips = Math.Max(1, f.U32(d + 0x1C)), flags = f.U32(d + 0x50);
+        if (format == 0)
+        {
+            report.Fatal("TPF-Format", entry + 8, $"{label} has the format number {number} in the texture pack, which {report.Game.Name} doesn't know. The texture is not created.");
+            return;
+        }
+        if (type > 1)
+        {
+            report.Fatal("TPF-Type", entry + 9, $"{label} has the texture type {type}. {report.Game.Name} only creates types 0 and 1, and uses the missing texture anyway.");
+            return;
+        }
+        if (width == 0 || height == 0)
+        {
+            report.Fatal("TPF-Size", d + 0xC, $"{label} is {width} x {height} pixels. The game cannot create it.");
+            return;
+        }
+        if (mips > 32 - System.Numerics.BitOperations.LeadingZeroCount(Math.Max(width, height)))
+        {
+            report.Fatal("TPF-Mips", d + 0x1C, $"{label} says it has {mips} mip levels, more than a {width} x {height} texture can have. It cannot be created.");
+            return;
+        }
+
+        var cube = (f.U32(d + 0x70) & 0x200) != 0;
+        if (type == 0 && cube)
+            report.Wrong("TPF-Cube", entry + 9, $"{label} is a cubemap, but the texture pack lists it as a flat texture. Shaders that expect a cubemap cannot use it.");
+        else if (type == 1 && !cube)
+            report.Wrong("TPF-Cube", entry + 9, $"{label} is listed as a cubemap, but its DDS file is not one. The game reads six images from it.");
+
+        var dx10 = (flags & 4) != 0 && f.U32(d + 0x54) == Dx10;
+        var (blockBytes, blockWidth, blockHeight) = Block(format);
+        var packed = flags == 0x40;                                      // 140CEA234: three bytes to a pixel, made four
+        var stored = Format(f, d, dx10);
+        if (packed ? f.U32(d + 0x58) != 24 || blockBytes != 4 || blockWidth != 1 : stored != 0 && Family(stored) != Family(format))
+            report.Wrong("TPF-Format", entry + 8, packed
+                ? $"{label} has {f.U32(d + 0x58)} bits to a pixel and no alpha, which the game always reads as 24-bit colour. It will be garbled."
+                : $"The texture pack gives {label} the format number {number}, which stands for {Family(format)}, but the DDS file holds {Family(stored)}. {report.Game.Name} goes by the number, so the texture will be garbled.");
+
+        double total = 0;
+        for (var m = 0; m < mips; m++)
+        {
+            long w = Math.Max(1, width >> m), h = Math.Max(1, height >> m);
+            total += blockWidth > 1 ? (double)((w + 3) / 4) * ((h + 3) / 4) * blockBytes
+                : (double)((w * (packed ? 3 : blockBytes) + 3) / 4 * 4) * h; // 140CEA35C: rows are filled up to four bytes
+        }
+        total = (dx10 ? 0x94 : 0x80) + total * (type == 1 ? 6 : 1);
+        if (total > f.Length - d)
+            report.Fatal("TPF-Pixels", d, $"{label} needs {total:0} bytes for its size, format and mip levels, but the texture pack ends before that. The game reads past the end.");
+        else if (total > size)
+            report.Wrong("TPF-Pixels", d, $"{label} needs {(long)total} bytes for its size, format and mip levels, but only has {size}. The game shows data of the next texture in its smallest levels.");
+    }
+
+    /// <summary>Formats that store pixels alike, whatever they are used for</summary>
+    private static string Family(uint format) => format switch
+    {
+        70 or 71 or 72 => "BC1 (DXT1)",
+        73 or 74 or 75 => "BC2 (DXT3)",
+        76 or 77 or 78 => "BC3 (DXT5)",
+        79 or 80 or 81 => "BC4",
+        82 or 83 or 84 => "BC5",
+        94 or 95 or 96 => "BC6H",
+        97 or 98 or 99 => "BC7",
+        >= 27 and <= 32 => "RGBA colour",
+        87 or 90 or 91 => "BGRA colour",
+        88 or 92 or 93 => "BGRX colour",
+        61 or 65 => "8-bit values",
+        _ => $"DXGI format {format}",
+    };
 
     private static void CheckDds(GameFile f, GameReadReport report, string label, byte type, long entry, long d, long size)
     {

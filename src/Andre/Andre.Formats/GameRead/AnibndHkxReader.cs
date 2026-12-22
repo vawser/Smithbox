@@ -12,29 +12,30 @@ public sealed class AnibndHkxReader : IGameFileReader
 {
     private const int CompendiumFileId = 7_000_000;
 
-    public bool Handles(string name, GameFile file) =>
-        name.Contains(".anibnd", StringComparison.OrdinalIgnoreCase) && file.Length >= 0x40 && file.U32(0) == 0x34444E42
-        && file.U8(0x31) == 0x74 && file.I64(0x20) == 0x24; // every ER binder; others are not for this reader
+    public bool Handles(string name, GameFile file) => AnibndFile.Handles(name, file);
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
-        var count = file.U32(0xC);
-        if (!file.Has(0x40, count * 0x24L)) return;
-
         HashSet<ulong>? known = null;
         var needs = new List<(ulong Id, string Name, long Offset)>();
 
-        for (var i = 0L; i < count; i++)
+        foreach (var f in AnibndFile.Read(file))
         {
-            var entry = 0x40 + i * 0x24;
-            long at = file.U32(entry + 0x18), size = file.I64(entry + 0x10);
-            var nameAt = file.U32(entry + 0x20);
+            var (at, size) = (f.Data, f.Size);
             if (!file.Has(at, size) || size < 8) continue;
 
-            // The IDs of animations start at 1,000,000,000 (1401B5BB0)
-            if (file.U32(entry + 0x1C) >= 1_000_000_000 && !file.Span(at + 4, 4).SequenceEqual("TAG0"u8)) // 14170C820, 1416B3070
-                report.Fatal("HKX-Magic", at, $"{Name(file, nameAt, i)} is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.");
-            else if (file.I32(entry + 0x1C) == CompendiumFileId)
+            // The IDs of animations start at 1,000,000,000 (1401B5BB0), in DSR they end at 999,999 (1405217C0)
+            var animation = report.Game.FirstGeneration ? f.Id is >= 0 and < 1_000_000 : (uint)f.Id >= 1_000_000_000;
+            if (report.Game.Havok.Packfile)
+            {
+                if (animation && file.U32(at) != HkxPackfile.Magic) // DS3 140827500 ignores the check for it (141571720)
+                    report.Fatal("HKX-Magic", at, $"{f.Name} is not a Havok packfile, the only kind of animation the game reads. It will likely crash.");
+                continue; // there are no compendiums
+            }
+
+            if (animation && !file.Span(at + 4, 4).SequenceEqual("TAG0"u8)) // 14170C820, 1416B3070
+                report.Fatal("HKX-Magic", at, $"{f.Name} is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.");
+            else if (f.Id == CompendiumFileId)
             {
                 if (known == null && Find(file, at, size, "TCM0"u8, "TCID"u8) is { } ids)
                 {
@@ -44,7 +45,7 @@ public sealed class AnibndHkxReader : IGameFileReader
             }
             else if (Find(file, at, size, "TAG0"u8, "TCRF"u8) is { Size: >= 8 } reference)
             {
-                needs.Add(((ulong)file.I64(reference.At), Name(file, nameAt, i), reference.At));
+                needs.Add(((ulong)file.I64(reference.At), f.Name, reference.At));
             }
         }
 
@@ -76,13 +77,6 @@ public sealed class AnibndHkxReader : IGameFileReader
         }
 
         return false;
-    }
-
-    private static string Name(GameFile file, uint at, long index)
-    {
-        if (!file.Has(at, 2)) return $"File {index}";
-        var path = file.Utf16(at);
-        return path[(path.LastIndexOfAny(['\\', '/']) + 1)..];
     }
 
     /// <summary>The content of a section directly inside the root section. Sizes are big endian, with two flag bits.</summary>

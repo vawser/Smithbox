@@ -10,7 +10,11 @@ internal static class Binder4
 {
     public const uint Bnd4 = 0x34444E42, Bhf4 = 0x34464842;
 
-    public readonly record struct Entry(long Offset, byte Flags, long Size, long Data, uint? Id, string? Name);
+    public readonly record struct Entry(long Offset, byte Flags, long Size, long Data, uint? Id, string? Name)
+    {
+        /// <summary>The file's name without its folder, for messages</summary>
+        public string Label => Name is { } n ? n[(n.LastIndexOfAny(['\\', '/']) + 1)..] : $"File {Id}";
+    }
 
     /// <summary>Checks what both kinds share, and gives the entries back (null when they cannot be read)</summary>
     public static List<Entry>? Check(GameFile f, GameReadReport report, bool namesLookedUp)
@@ -124,10 +128,15 @@ public sealed class Bnd4GameReader : IGameFileReader
 
     private static bool Ends(string name, string end) => name.EndsWith(end, StringComparison.OrdinalIgnoreCase);
 
-    public bool Handles(string name, GameFile file) => file.Length >= 4 && file.U32(0) == Binder4.Bnd4 || Ends(name, "bnd");
+    public bool Handles(string name, GameFile file) => file.Length >= 4 && file.U32(0) is Binder4.Bnd4 or Binder3.Bnd3 || Ends(name, "bnd");
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
+        if (report.Game.FirstGeneration)
+        {
+            Binder3.CheckArchive(name, file, report);
+            return;
+        }
         if (file.Length < 0x40 || file.U32(0) != Binder4.Bnd4)           // 141ECCC79: -2
         {
             report.Fatal("BND-Magic", 0, "This is not a BND4 archive. The game refuses it.");
@@ -137,7 +146,7 @@ public sealed class Bnd4GameReader : IGameFileReader
 
         foreach (var e in entries)
         {
-            var label = e.Name is { } n ? n[(n.LastIndexOfAny(['\\', '/']) + 1)..] : $"File {e.Id}";
+            var label = e.Label;
             if ((e.Flags & 0x40) == 0)                                   // 141ED0170 returns null
                 report.Fatal("BND-NoData", e.Offset, $"{label} is marked as having no data (flags 0x{e.Flags:X2}), so the game gets nothing when it opens it.");
             else if (!file.Has(e.Data, e.Size))
@@ -148,7 +157,7 @@ public sealed class Bnd4GameReader : IGameFileReader
         CheckIds(name, entries, report);
     }
 
-    private static void CheckIds(string name, List<Binder4.Entry> entries, GameReadReport report)
+    internal static void CheckIds(string name, List<Binder4.Entry> entries, GameReadReport report)
     {
         if (SearchedById.Any(x => Ends(name, x)))
             for (var i = 1; i < entries.Count; i++)
@@ -175,10 +184,15 @@ public sealed class Bnd4GameReader : IGameFileReader
 /// <summary>The BHD half of a BHD/BDT pair. The BDT is another file, so only what the header says is checked.</summary>
 public sealed class Bhf4GameReader : IGameFileReader
 {
-    public bool Handles(string name, GameFile file) => file.Length >= 4 && file.U32(0) == Binder4.Bhf4 || name.EndsWith("tpfbhd", StringComparison.OrdinalIgnoreCase);
+    public bool Handles(string name, GameFile file) => file.Length >= 4 && file.U32(0) is Binder4.Bhf4 or Binder3.Bhf3 || name.EndsWith("tpfbhd", StringComparison.OrdinalIgnoreCase);
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
+        if (report.Game.FirstGeneration)
+        {
+            Binder3.CheckHeader(file, report);
+            return;
+        }
         if (file.Length < 0x40 || file.U32(0) != Binder4.Bhf4)
         {
             report.Fatal("BHD-Magic", 0, "This is not a BHF4 archive header. The game refuses it.");
@@ -187,10 +201,16 @@ public sealed class Bhf4GameReader : IGameFileReader
         // 140206340 asks for each texture by name, through the mounted archive
         if (Binder4.Check(file, report, namesLookedUp: true) is not { } entries) return;
 
+        CheckRanges(entries, 0x30, report);
+    }
+
+    /// <param name="first">Size of the BDT file's header</param>
+    internal static void CheckRanges(List<Binder4.Entry> entries, long first, GameReadReport report)
+    {
         long lastEnd = 0; Binder4.Entry last = default;
         foreach (var e in entries.Where(e => e.Size > 0).OrderBy(e => e.Data))
         {
-            if (e.Data < 0x30 || e.Size < 0)
+            if (e.Data < first || e.Size < 0)
                 report.Wrong("BHD-Data", e.Offset, $"{e.Name} starts at 0x{e.Data:X}, inside the header of the BDT file. The game would load the wrong bytes.");
             else if (e.Data < lastEnd && e.Data != last.Data)
                 report.Wrong("BHD-Data", e.Offset, $"{e.Name} and {last.Name} overlap in the BDT file, so one of them is damaged.");

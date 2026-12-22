@@ -4,7 +4,7 @@ namespace Andre.Formats.GameRead;
 
 /// <summary>
 /// Reads a FLVER2 as the games do. Rules and evidence: Claude/Documentation/File Read Rules (ER)/1. Models (FLVER).md and
-/// File Read Rules (NR).md. Addresses are eldenring.exe's unless marked NR.
+/// File Read Rules (NR).md and File Read Rules (DS1R).md. Addresses are eldenring.exe's unless marked NR or DSR.
 /// </summary>
 public sealed class FlverGameReader : IGameFileReader
 {
@@ -24,7 +24,7 @@ public sealed class FlverGameReader : IGameFileReader
         // Byte 6 'B' makes the binder (141A9A5F0) swap a big endian file, which neither game needs
         if (f.U8(6) == 'B')
         {
-            r.Notice("FLVER-Endian", 6, "The model is big endian, which {r.Game.Name}'s own models never are, so it was not checked further.");
+            r.Notice("FLVER-Endian", 6, $"The model is big endian, which {r.Game.Name}'s own models never are, so it was not checked further.");
             return;
         }
 
@@ -38,13 +38,15 @@ public sealed class FlverGameReader : IGameFileReader
         }
 
         // 141A9B7B0 refuses the model unless both are set. From 0x2001E on the second is not needed (NR 141C50930).
-        if (f.U8(0x49) == 0)
+        // DSR 14020D910 looks at neither.
+        var plain = r.Game.FlverPlain;
+        if (!plain && f.U8(0x49) == 0)
             r.Fatal("FLVER-Gate", 0x49, "The model's Unicode flag is off. The game refuses models without it, so it will be missing in game.");
-        if (version < 0x2001E && (f.U8(0x68) & 4) == 0)
+        if (!plain && version < 0x2001E && (f.U8(0x68) & 4) == 0)
             r.Fatal("FLVER-Gate", 0x68, $"Header value Unk68 is {f.U32(0x68)}. The game refuses models of version 0x{version:X} without bit 4 in it, so the model will be missing in game.");
 
         // The tables follow each other, placed from the counts alone (141A9A5F0). Version 2001B moves the later ones.
-        if (version < 0x20014 || version > r.Game.FlverKnown)
+        if (version < r.Game.FlverOldest || version > r.Game.FlverKnown)
         {
             r.Notice("FLVER-OldVersion", 8, $"Version 0x{version:X} is not one {r.Game.Name}'s own models use. The game loads it, but only the header was checked.");
             return;
@@ -58,15 +60,18 @@ public sealed class FlverGameReader : IGameFileReader
         uint dummyCount = f.U32(0x14), materialCount = f.U32(0x18), nodeCount = f.U32(0x1C), meshCount = f.U32(0x20);
         uint bufferCount = f.U32(0x24), faceSetCount = f.U32(0x50), layoutCount = f.U32(0x54), textureCount = f.U32(0x58);
         // NR 141C4F970: no bone ranges from 2001B on, and no edges from 2001E on
-        uint edgeCount = version < 0x2001E ? f.U32(0x60) : 0, boneRangeCount = version < 0x2001B ? f.U32(0x64) : 0;
+        uint edgeCount = version < 0x2001E ? f.U32(0x60) : 0, boneRangeCount = version < 0x2001B && !plain ? f.U32(0x64) : 0;
 
         long dummies = 0x80, materials = dummies + dummyCount * 0x40L, nodes = materials + materialCount * 0x20L;
         long meshes = nodes + nodeCount * 0x80L, faceSets = meshes + meshCount * 0x30L, buffers = faceSets + faceSetCount * 0x20L;
         long layouts = buffers + bufferCount * 0x20L, textures = layouts + layoutCount * 0x10L, edges = textures + textureCount * 0x20L;
         long boneRanges = edges + edgeCount * 0x30L, skeletons = boneRanges + boneRangeCount * 4L;
 
-        // The whole block goes to the GPU as one buffer of this size (141A9BE60)
-        if (!f.Has(dataOffset, dataLength))
+        // The whole block goes to the GPU as one buffer of this size (141A9BE60). DSR 14022D340 takes each part of it on its own, up to
+        // wherever that ends.
+        if (plain)
+            dataLength = Math.Max(0, f.Length - dataOffset);
+        else if (!f.Has(dataOffset, dataLength))
             r.Fatal("FLVER-DataBlock", 0x0C, $"The geometry block (0x{dataLength:X} bytes at 0x{dataOffset:X}) runs past the end of the file. The game will likely crash loading it.");
 
         CheckNodes(f, r, nodes, nodeCount);
@@ -74,7 +79,8 @@ public sealed class FlverGameReader : IGameFileReader
             CheckSkeletons(f, r, skeletons, nodeCount);
         CheckDummies(f, r, dummies, dummyCount, nodeCount);
         CheckMaterials(f, r, materials, materialCount, textures, textureCount);
-        CheckLayouts(f, r, layouts, layoutCount);
+        if (!plain) // DSR never looks at them
+            CheckLayouts(f, r, layouts, layoutCount);
         CheckMeshes(f, r, new Tables(dataOffset, dataLength, meshes, meshCount, materialCount, nodeCount, faceSets, faceSetCount,
             buffers, bufferCount, layouts, layoutCount, boneRanges, boneRangeCount, f.U8(0x5D), f.U8(0x48), version));
     }
@@ -91,7 +97,13 @@ public sealed class FlverGameReader : IGameFileReader
             var parent = f.I16(o + 0x1C);
             if (parent >= count)
                 r.Fatal("FLVER-NodeParent", o + 0x1C, $"Node {i} has parent {parent}, but there are only {count} nodes. The game will read outside the model and may crash.");
+            // DSR 14022C600 places the nodes one after another, each with what its parent's place is by then
+            else if (r.Game.FlverPlain && parent >= i)
+                r.Wrong("FLVER-NodeOrder", o + 0x1C, $"Node {i} comes before its parent {parent}. The game places the nodes in the order of the file, so this one ends up in the wrong place.");
         }
+
+        if (r.Game.FlverPlain)
+            return;
 
         for (var i = 0; i < count; i++)
         {
@@ -149,7 +161,7 @@ public sealed class FlverGameReader : IGameFileReader
             var parent = f.I16(o + 0x1E);
 
             // 141B08770: with the byte at +2E set, the position is taken from the parent node without a check
-            if (f.U8(o + 0x2E) != 0 && (parent < 0 || parent >= nodeCount))
+            if (f.U8(o + 0x2E) != 0 && (parent < 0 && !r.Game.FlverPlain || parent >= nodeCount)) // DSR 140224710 uses the first node below 0
                 r.Fatal("FLVER-DummyParent", o + 0x1E, $"Dummy {i} (reference {f.I16(o + 0x1C)}) is placed relative to node {parent}, which doesn't exist. The game will read outside the model, so it is misplaced or crashes.");
         }
     }
@@ -171,6 +183,9 @@ public sealed class FlverGameReader : IGameFileReader
                     f.Utf16(f.U32(textures + (first + t) * 0x20L));     // Path
                     f.Utf16(f.U32(textures + (first + t) * 0x20L + 4)); // Sampler name (141A9A510)
                 }
+
+            if (r.Game.FlverPlain) // no use of the list was found
+                continue;
 
             // 141A9A400, 141B664B0: 0 = none, else items until ID 7FFFFFFF. No other ID ends the list, not even -1.
             long gx = f.U32(o + 0x14);
@@ -271,6 +286,9 @@ public sealed class FlverGameReader : IGameFileReader
                 CheckVertexBones(f, r, t, i, (int)buffer, boneCount);
             }
 
+            if (r.Game.FlverPlain && (bufferCount & 0xFFFF) > 4)
+                r.Wrong("FLVER-MeshCounts", o + 0x28, $"Mesh {i} has {bufferCount} vertex buffers. The game has places for 4.");
+
             for (var s = 0; s < (faceSetCount & 0xFFFF); s++)
             {
                 var set = f.U32(faceSetList + s * 4L);
@@ -289,6 +307,23 @@ public sealed class FlverGameReader : IGameFileReader
 
         // 141B0C980: the header's size wins, else the face set's, and the start is divided by it
         var bits = t.IndexSize != 0 ? t.IndexSize : f.U8(o + 0x18);
+        if (r.Game.FlverPlain)
+        {
+            // DSR 14022D4A7: 32 bits unless the header says 16, whatever the face set says
+            if (bits != 32 && t.IndexSize != 16)
+            {
+                r.Wrong("FLVER-IndexSize", o + 0x18, $"Face set {i} has {bits}-bit indices, but the header says {t.IndexSize}. The game only looks at the header and reads them as 32-bit, so its triangles will be garbage.");
+                return -1;
+            }
+
+            // 14022D47A: the count is in bytes then, and the data is unpacked first
+            if ((f.U32(o) & 0x40000000) != 0)
+            {
+                if (at + (long)count > t.DataLength)
+                    r.Fatal("FLVER-IndexRange", o + 0x0C, $"Face set {i}'s compressed indices run past the end of the file. The mesh will be garbage, or the game will crash.");
+                return -1;
+            }
+        }
         if (bits < 8)
         {
             r.Fatal("FLVER-IndexSize", o + 0x18, $"Face set {i} has index size {bits}. The game divides by it, so it will crash.");
@@ -303,7 +338,7 @@ public sealed class FlverGameReader : IGameFileReader
         }
 
         var bytes = bits / 8;
-        if (at % bytes != 0)
+        if (!r.Game.FlverPlain && at % bytes != 0)
             r.Wrong("FLVER-IndexAlign", o + 0x0C, $"Face set {i}'s indices start at 0x{at:X}, which is not a multiple of {bytes}. The game rounds it down, so its triangles will be garbage.");
 
         // NR 141CC6220: from 0x2001E on every face set is drawn as separate triangles
@@ -343,7 +378,7 @@ public sealed class FlverGameReader : IGameFileReader
         var o = t.Buffers + i * 0x20L;
         uint layout = f.U32(o + 4), stride = f.U32(o + 8), count = f.U32(o + 0x0C), length = f.U32(o + 0x18), at = f.U32(o + 0x1C);
 
-        if (layout >= t.LayoutCount)
+        if (!r.Game.FlverPlain && layout >= t.LayoutCount)
             r.Fatal("FLVER-BufferLayout", o + 4, $"Vertex buffer {i} uses layout {layout}, but there are only {t.LayoutCount}. The game will read outside the model and may crash.");
 
         // 141B0D240: with this bit the last field is the buffer it shares, and the one before it where it starts there
@@ -379,6 +414,10 @@ public sealed class FlverGameReader : IGameFileReader
 
             // Not traced in the exe (a shader does it), so a notice only
             var limit = boneCount > 0 ? boneCount : t.NodeCount;
+            // DSR 14022E1E2 drops the rest of the mesh's bones without a word
+            var kept = r.Game.FlverMeshBones;
+            var cut = kept > 0 && boneCount > kept;
+            if (cut) limit = (uint)kept;
             var data = f.Span(t.DataOffset + at, (long)stride * count);
             int bad = 0, largest = 0;
             for (var v = 0; v < count; v++)
@@ -393,7 +432,9 @@ public sealed class FlverGameReader : IGameFileReader
                 }
             }
 
-            if (bad > 0)
+            if (bad > 0 && cut)
+                r.Wrong("FLVER-MeshBones", o, $"Mesh {mesh} has {boneCount} bones, and {r.Game.Name} only keeps the first {kept}. {bad} bone slots of its vertices use the others (largest {largest}), so those vertices will stretch or stay behind.");
+            else if (bad > 0)
                 r.Notice("FLVER-VertexBone", o, $"Mesh {mesh} has {bad} bone slots past the {limit} bones it can use (largest {largest}). If they carry weight, those vertices will stretch.");
         }
     }

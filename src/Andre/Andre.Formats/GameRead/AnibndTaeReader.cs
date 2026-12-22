@@ -10,37 +10,34 @@ namespace Andre.Formats.GameRead;
 /// </summary>
 public sealed class AnibndTaeReader : IGameFileReader
 {
-    private const int IdsPerTae = 1_000_000;
+    /// <summary>How many file IDs belong to time acts, whether or not the game has that many places for them</summary>
+    private const int TaeFileIds = 1_000_000;
 
     /// <param name="Import">The animation this one imports, or -1</param>
     /// <param name="RunsEvents">Whether the game would run the events (1401B2D50)</param>
     private readonly record struct Anim(int Import, bool RunsEvents, bool HasEvents, long Offset);
 
-    public bool Handles(string name, GameFile file) =>
-        name.Contains(".anibnd", StringComparison.OrdinalIgnoreCase) && file.Length >= 0x40 && file.U32(0) == 0x34444E42
-        && file.U8(0x31) == 0x74 && file.I64(0x20) == 0x24; // every binder of ER and NR; others are not for this reader
+    public bool Handles(string name, GameFile file) => AnibndFile.Handles(name, file);
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
-        var count = file.U32(0xC);
-        if (!file.Has(0x40, count * 0x24L)) return;
-
+        // DSR 140444350: the time act is chosen by ID / 10,000
+        var old = report.Game.FirstGeneration;
+        var idsPerTae = old ? 10_000 : 1_000_000;
+        var files = AnibndFile.Read(file);
         var taes = new List<(int Id, string Name, long Offset, long Size)>();
         var motions = new HashSet<uint>();
-        var newIds = false;
-        for (var i = 0L; i < count; i++)
+        // DSR 140521250: only the last file is looked at, and not its name
+        var newIds = old && files.Count > 0 && files[^1].Id == 9_999_999;
+        foreach (var f in files)
         {
-            var entry = 0x40 + i * 0x24;
-            var id = file.I32(entry + 0x1C);
-            var nameAt = file.U32(entry + 0x20);
-            if (!file.Has(nameAt, 2)) continue;
-            var path = file.Utf16(nameAt);
-            var fileName = path[(path.LastIndexOfAny(['\\', '/']) + 1)..];
+            var (id, fileName) = (f.Id, f.Name);
             // 140CCF4A0: a marker file changes where the IDs start
-            if (id == 9_999_999 && Path.GetFileNameWithoutExtension(fileName) == "ver_0001") newIds = true;
+            if (!old && id == 9_999_999 && Path.GetFileNameWithoutExtension(fileName) == "ver_0001") newIds = true;
+            else if (old && id is >= 0 and < 1_000_000) motions.Add((uint)id);
             else if (id >= 1_000_000_000) motions.Add((uint)id - 1_000_000_000);
             else if (fileName.EndsWith(".tae", StringComparison.OrdinalIgnoreCase))
-                taes.Add((id, fileName, file.U32(entry + 0x18), file.I64(entry + 0x10)));
+                taes.Add((id, fileName, f.Data, f.Size));
         }
 
         var first = newIds ? 5_000_000 : 3_000_000;                 // 140CCF370
@@ -49,7 +46,7 @@ public sealed class AnibndTaeReader : IGameFileReader
         foreach (var tae in taes)
         {
             var slot = tae.Id - first;
-            if (slot is < 0 or >= IdsPerTae)                        // 1401B6553
+            if (slot is < 0 or >= TaeFileIds)                       // 1401B6553, DSR 140521730
             {
                 report.Wrong("TAE-FileId", -1, $"{tae.Name} has the file ID {tae.Id}. The game only takes files with IDs from {first} to {first + report.Game.TaeSlots - 1} as time acts, so it ignores this one.");
                 continue;
@@ -61,18 +58,28 @@ public sealed class AnibndTaeReader : IGameFileReader
             }
             if (!file.Has(tae.Offset, tae.Size) || tae.Size < 0x38) continue;
             var inner = new GameFile(file.Data.Slice((int)tae.Offset, (int)tae.Size));
-            foreach (var (id, anim) in Animations(inner))
+            foreach (var (id, anim) in old ? OldAnimations(inner) : Animations(inner))
             {
                 // 1401B4F45: the TAE is chosen by ID / 1,000,000, and the first one is tried with the whole ID after that
-                if (id < IdsPerTae) anims[(uint)(slot * IdsPerTae) + id] = anim with { Offset = tae.Offset + anim.Offset };
+                if (id < idsPerTae) anims[(uint)(slot * idsPerTae) + id] = anim with { Offset = tae.Offset + anim.Offset };
                 else strays.Add((slot, id, tae.Name, anim with { Offset = tae.Offset + anim.Offset }));
             }
         }
         foreach (var (slot, id, tae, anim) in strays)
             if (slot != 0)
-                report.Wrong("TAE-IdRange", anim.Offset, $"Animation {id} in {tae} is over 999,999. The game never finds it: only the first time act can hold larger IDs.");
+                report.Wrong("TAE-IdRange", anim.Offset, $"Animation {id} in {tae} is over {idsPerTae - 1:N0}. The game never finds it: only the first time act can hold larger IDs.");
             else if (!anims.TryAdd(id, anim))
-                report.Wrong("TAE-IdRange", anim.Offset, $"Animation {id} in {tae} is ignored: the time act for {id / IdsPerTae} has the same animation, and the game uses that one.");
+                report.Wrong("TAE-IdRange", anim.Offset, $"Animation {id} in {tae} is ignored: the time act for {id / idsPerTae} has the same animation, and the game uses that one.");
+
+        if (old)
+        {
+            // The player's motions are spread over many archives, and others can name more archives too (1405217E0, 140521680)
+            if (name.StartsWith("c0000", StringComparison.OrdinalIgnoreCase) || files.Any(f => f.Id is >= 6_000_000 and < 9_999_999)) return;
+            foreach (var (id, anim) in anims)
+                if (anim.Import >= 0 && !motions.Contains((uint)anim.Import))
+                    report.Wrong("TAE-ImportMissing", anim.Offset, $"Animation {id} plays the motion of animation {anim.Import}, which is not in this file. The game has nothing to play for it.");
+            return;
+        }
 
         foreach (var (id, anim) in anims)
         {
@@ -91,6 +98,33 @@ public sealed class AnibndTaeReader : IGameFileReader
             else if (anim.HasEvents)
                 report.Notice("TAE-ImportEvents", anim.Offset, $"Animation {id} imports animation {at}, so the game runs that animation's events and ignores its own.");
         }
+    }
+
+    /// <summary>The same for 32-bit offsets. An import only concerns the motion there (DSR 140441178).</summary>
+    private static Dictionary<uint, Anim> OldAnimations(GameFile f)
+    {
+        var found = new Dictionary<uint, Anim>();
+        long block = f.U32(0x18);
+        if (f.U32(0x14) == 0 || block == 0 || !f.Has(block, 0x20)) return found;
+        long groups = f.U32(block + 0xC), left = f.U32(block + 4);
+        if (groups == 0 || !f.Has(groups, 8)) return found;
+        long rangeCount = f.U32(groups), ranges = f.U32(groups + 4);
+        if (!f.Has(ranges, rangeCount * 0xC)) return found;
+        for (var i = 0L; i < rangeCount; i++)
+        {
+            uint first = f.U32(ranges + i * 0xC), last = f.U32(ranges + i * 0xC + 4);
+            long start = f.U32(ranges + i * 0xC + 8), size = (long)last - first + 1;
+            if (size <= 0 || (left -= size) < 0 || !f.Has(start, size * 8)) continue;
+            for (var n = 0L; n < size; n++)
+            {
+                long body = f.U32(start + n * 8 + 4);
+                if (body == 0 || !f.Has(body, 0x1C)) continue;
+                long info = f.U32(body + 0x18), source = info > 0 && f.Has(info, 8) && f.U32(info) == 0 ? f.U32(info + 4) : 0;
+                var import = source > 0 && f.Has(source, 0xC) && f.U8(source + 5) != 0 ? f.I32(source + 8) : -1;
+                found.TryAdd((uint)(first + n), new Anim(import, true, true, start + n * 8));
+            }
+        }
+        return found;
     }
 
     /// <summary>The animations the game would find. Stops quietly at bad data: TaeGameReader reports that.</summary>

@@ -65,10 +65,17 @@ namespace SoulsFormats
                     //Only try this for DS1
                     if (version == 0x2000B || version == 0x2000C || version == 0x2000D)
                     {
-                        if (!layout.DarkSoulsRemasteredFix())
+                        BufferLayout fitted = layout.FitDarkSoulsVertexSize(VertexSize)
+                            ?? throw new InvalidDataException($"Mismatched vertex buffer and buffer layout sizes for Dark Souls Remastered model.");
+
+                        // Other meshes may use the layout from the file, so this buffer gets its own
+                        LayoutIndex = layouts.FindIndex(other => other.HasSameMembers(fitted));
+                        if (LayoutIndex == -1)
                         {
-                            throw new InvalidDataException($"Mismatched vertex buffer and buffer layout sizes for Dark Souls Remastered model.");
+                            LayoutIndex = layouts.Count;
+                            layouts.Add(fitted);
                         }
+                        layout = layouts[LayoutIndex];
                     }
                     else
                     {

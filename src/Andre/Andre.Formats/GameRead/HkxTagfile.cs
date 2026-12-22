@@ -9,7 +9,7 @@ namespace Andre.Formats.GameRead;
 /// (1416B5F20, tables 142DBC6B0..142DBC9F0), the type names, bodies and hashes, the item list and the pointer patches.
 /// Broken rules go to the report. What could not be read stays empty, and <see cref="Usable" /> is false.
 /// </summary>
-internal sealed class HkxTagfile
+internal sealed class HkxTagfile : IHkxObjects
 {
     public readonly record struct Section(string Id, long Start, long End)
     {
@@ -59,6 +59,24 @@ internal sealed class HkxTagfile
 
     /// <summary>DATA positions which the game turns into pointers</summary>
     public HashSet<int> Patched { get; } = [];
+
+    public long DataStart => Data!.Value.Start;
+    public int BaseSize => havok.BaseSize;
+    public Item Root => Items[1];
+    public long RootAt => ItemsAt + 12;
+
+    public Item? Follow(int at)
+    {
+        var index = file.I32(DataStart + at);
+        if (index == 0) return null; // empty arrays are null pointers too
+        if (Patched.Contains(at)) return Items[index];
+        // 1416B18A0 only replaces the positions listed in PTCH
+        report.Fatal("HKX-PatchMissing", DataStart + at, $"The pointer at 0x{at:X} is not in the pointer list (PTCH), so the game uses the number {index} as an address and crashes.");
+        return null;
+    }
+
+    // How much there is of each item was checked when the list was read
+    public Item Array(int at, int size) => Follow(at) ?? default;
 
     public HkxTagfile(GameFile file, GameReadReport report)
     {
@@ -180,7 +198,7 @@ internal sealed class HkxTagfile
         for (var at = parent.Start; at < parent.End;)
         {
             if (!TryHeader(at, parent.End, parent.Id, out var child, out var next)) return found;
-            if (Array.IndexOf(known, child.Id) < 0)
+            if (System.Array.IndexOf(known, child.Id) < 0)
                 Refuse("HKX-SectionUnknown", at, $"Section '{child.Id}' is not one the game knows inside {parent.Id}. It refuses the file.");
             else if (!found.TryAdd(child.Id, child) && !havok.Streamed)
                 Refuse("HKX-SectionTwice", at, $"Section {child.Id} is there twice. The game refuses the file.");

@@ -75,6 +75,14 @@ public static class GameReadChecker
             var bnd = BND4.Read(data.ToArray());
             files = bnd.Files;
         }
+        else if (StartsWith(data, "BND3"u8))
+        {
+            files = BND3.Read(data.ToArray()).Files;
+        }
+        else if (StartsWith(data, "BHF3"u8) && splitData is { } bdt3)
+        {
+            files = BXF3.Read(data.ToArray(), bdt3.ToArray()).Files;
+        }
         else if (StartsWith(data, "BHF4"u8) && splitData is { } bdt)
         {
             var bxf = BXF4.Read(data.ToArray(), bdt.ToArray());
