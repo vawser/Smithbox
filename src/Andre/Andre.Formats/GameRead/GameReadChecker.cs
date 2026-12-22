@@ -41,6 +41,7 @@ public static class GameReadChecker
         ReadOnlyMemory<byte>? splitData = null)
     {
         var results = new List<GameReadResult>();
+        data = GameRegulation.Open(game.Id, name, data);
         CheckFile(game, FileName(name), FileName(name), "", data, splitData, 0, results);
         return results;
     }
@@ -109,10 +110,11 @@ public static class GameReadChecker
     {
         var file = new GameFile(data);
         var readable = true;
+        var packed = StartsWith(data, "DCX\0"u8);                      // Not always named .dcx: Dark Souls II's sound archives
 
         foreach (var reader in Readers)
         {
-            if (!reader.Handles(name, file))
+            if (packed && reader is not DcxGameReader || !reader.Handles(name, file))
                 continue;
 
             var report = new GameReadReport(name, game, saved);

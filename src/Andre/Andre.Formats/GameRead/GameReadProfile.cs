@@ -16,6 +16,45 @@ public sealed class GameReadProfile
     /// <summary>The game's name, for messages</summary>
     public required string Name { get; init; }
 
+    /// <summary>Whether text and event files have 64-bit offsets</summary>
+    public bool WideFiles { get; init; } = true;
+
+    /// <summary>Whether the way the game reads event files (EMEVD) is known</summary>
+    public bool ReadsEmevd { get; init; } = true;
+
+    /// <summary>How the game lays out its map files (MSB), or null if that is not known</summary>
+    public MsbLayout? Msb { get; init; }
+
+    /// <summary>What two entries of one type with the same entity ID are: a notice where the game's own maps have them</summary>
+    public GameReadSeverity MsbSharedIds { get; init; } = GameReadSeverity.Notice;
+
+    /// <summary>How the game finds the rows of a param</summary>
+    public ParamLookup ParamLookup { get; init; }
+
+    /// <summary>Where the rows of a param are and how far apart, or null if the game goes by the file's format version</summary>
+    public (int At, int Size)? ParamRows { get; init; }
+
+    /// <summary>Whether the name of a param's type is looked at before it is used</summary>
+    public bool ParamTypeChecked { get; init; }
+
+    /// <summary>Whether any param may have rows that share an ID, as many of the game's own do</summary>
+    public bool ParamIdsAreShared { get; init; }
+
+    /// <summary>The game's own params with rows that share an ID</summary>
+    public Regex? ParamsWithSharedIds { get; init; }
+
+    /// <summary>Params in the game's own files that it can't read, and so doesn't use</summary>
+    public Regex? ParamsUnused { get; init; }
+
+    /// <summary>The game, to open its regulation</summary>
+    public Game? Id { get; init; }
+
+    /// <summary>Whether the game reads material definitions (MTD). Later games use MATBIN</summary>
+    public bool ReadsMtd { get; init; }
+
+    /// <summary>The values of g_BlendMode in the game's own MTD files</summary>
+    public IReadOnlyList<int> MtdBlendModes { get; init; } = [];
+
     /// <summary>Highest FLVER version the game accepts</summary>
     public required uint FlverNewest { get; init; }
 
@@ -143,7 +182,18 @@ public sealed class GameReadProfile
 
     public static readonly GameReadProfile ER = new()
     {
+        Id = Game.ER,
         Name = "Elden Ring",
+        ParamsWithSharedIds = Files(@"^RandomAppearParam\.param"),
+        MsbSharedIds = GameReadSeverity.Wrong,
+        Msb = new([                                      // 140CF92E0
+            new("MODEL_PARAM_ST", 8, 11, [0, 0x10], []),
+            new("EVENT_PARAM_ST", 0xC, 26, [0, 0x18, 0x20, 0x28], [], 0x18, 8),
+            new("POINT_PARAM_ST", 8, 56, [0, 0x30, 0x38, 0x48, 0x50, 0x58, 0x60], [0x50], 0x50, 4),
+            new("PARTS_PARAM_ST", 0xC, 14, [0, 0x18, 0x50, 0x58, 0x60, 0x68, 0x70, 0x78, 0x80, 0x88, 0x90, 0x98, 0xA0], [0x60], 0x60, 0),
+            new("LAYER_PARAM_ST", 0xC, 7, [0], []),
+            new("ROUTE_PARAM_ST", 0x10, 5, [0], []),
+        ], 0x14, 0x18, (0x20, 0x14), 4, 0x20, 8),
         FlverNewest = 0x2001B,              // 141A9A5F0
         FlverOwn = 0x2001A,
         FlverKnown = 0x2001A,
@@ -156,7 +206,18 @@ public sealed class GameReadProfile
 
     public static readonly GameReadProfile NR = new()
     {
+        Id = Game.NR,
         Name = "Nightreign",
+        ParamsWithSharedIds = Files(@"^((AttachEffect|Item|Magic|NPCBot|SwordArts)Table|BuddyStone|MenuPropertyLayout|RandomAppear)Param\.param|^Ceremony\.param"),     // the tables have a row for each choice
+        ParamTypeChecked = true,
+        Msb = new([                                      // 140E3DCE0
+            new("MODEL_PARAM_ST", 8, 11, [0, 0x10], []),
+            new("EVENT_PARAM_ST", 0xC, 28, [0, 0x18, 0x20, 0x28], [], 0x18, 8),
+            new("POINT_PARAM_ST", 8, 61, [0, 0x30, 0x38, 0x48, 0x50, 0x58, 0x60], [0x50], 0x50, 4),
+            new("PARTS_PARAM_ST", 0xC, 14, [0, 0x18, 0x50, 0x58, 0x60, 0x68, 0x70, 0x78, 0x80, 0x88, 0x90, 0x98, 0xA0, 0xA8], [0x60], 0x60, 0),
+            new("LAYER_PARAM_ST", 0xC, 7, [0], []),
+            new("ROUTE_PARAM_ST", 0x10, 5, [0], []),
+        ], 0x14, 0x18, (0x20, 0x14), 4, 0x20, 8),
         FlverNewest = 0x20021,              // 141C4F970
         FlverOwn = 0x20021,
         FlverKnown = 0x20021,
@@ -171,7 +232,18 @@ public sealed class GameReadProfile
 
     public static readonly GameReadProfile AC6 = new()
     {
+        Id = Game.AC6,
         Name = "Armored Core VI",
+        ParamIdsAreShared = true,      // 38 of its own params
+        ParamTypeChecked = true,
+        Msb = new([                                      // 141557FE0
+            new("MODEL_PARAM_ST", 8, 11, [0, 0x10], []),
+            new("EVENT_PARAM_ST", 0xC, 25, [0, 0x18, 0x20], [], 0x18, 8),
+            new("POINT_PARAM_ST", 8, 57, [0, 0x30, 0x38, 0x48, 0x50, 0x58, 0x60], [0x50], 0x50, 4),
+            new("PARTS_PARAM_ST", 8, 14, [0, 0x18, 0x50, 0x58, 0x60, 0x68, 0x70, 0x78, 0x80, 0x88, 0x90, 0x98, 0xA0], [0x60], 0x60, 0),
+            new("LAYER_PARAM_ST", 0xC, 7, [0], []),
+            new("ROUTE_PARAM_ST", 0x10, 5, [0], []),
+        ], 0x10, 0x18, (0x20, 0x14), 4, 0x20, 8),
         FlverNewest = 0x2001F,              // 1424227A0
         FlverOwn = 0x2001B,
         FlverKnown = 0x2001B,
@@ -186,7 +258,21 @@ public sealed class GameReadProfile
 
     public static readonly GameReadProfile SDT = new()
     {
+        Id = Game.SDT,
         Name = "Sekiro",
+        ParamsWithSharedIds = Files(@"^(Cutscene|ModelSfx|Object|Phantom|ShopLineup|Talk|UpperArm)Param\.param"),
+        ParamsUnused = Files(@"^default_(AIStandardInfo|EnemyBehavior)Bank\.param"),     // left over from an older game
+        ParamLookup = ParamLookup.SortedFileCount,
+        Msb = new([                                      // 1410957C0
+            new("MODEL_PARAM_ST", 8, 10, [0, 0x10, 0x20], []),
+            new("EVENT_PARAM_ST", 0xC, 26, [0, 0x18, 0x20], [], 0x18, 8),
+            new("POINT_PARAM_ST", 8, 27, [0, 0x30, 0x38, 0x48, 0x50, 0x58], [0x50], 0x50, 4),
+            new("PARTS_PARAM_ST", 8, 12, [0, 0x18, 0x50, 0x58, 0x60, 0x68, 0x70, 0x78], [0x60], 0x60, 0),
+            new("LAYER_PARAM_ST", 0xC, 8, [0], []),
+            new("ROUTE_PARAM_ST", 0x10, 5, [0], []),
+        ], 0x10, 0x18, (0x20, 0x14), 4, 0x20, 8),
+        ReadsMtd = true,
+        MtdBlendModes = [0, 2, 3, 4, 5],
         FlverNewest = 0x2001A,              // 1401CFCA0
         FlverOwn = 0x2001A,
         FlverKnown = 0x2001A,
@@ -211,7 +297,18 @@ public sealed class GameReadProfile
 
     public static readonly GameReadProfile DS3 = new()
     {
+        Id = Game.DS3,
         Name = "Dark Souls III",
+        ParamLookup = ParamLookup.SortedFileCount,
+        Msb = new([                                      // 140E14540
+            new("MODEL_PARAM_ST", 8, 10, [0, 0x10, 0x20], []),
+            new("EVENT_PARAM_ST", 0xC, 18, [0, 0x18, 0x20], [], 0x18, 8),
+            new("POINT_PARAM_ST", 8, 22, [0, 0x30, 0x38, 0x48, 0x50, 0x58], [0x50], 0x50, 4),
+            new("PARTS_PARAM_ST", 8, 12, [0, 0x18, 0xB0, 0xB8, 0xC0, 0xC8], [0xB0], 0xB0, 0),
+            new("LAYER_PARAM_ST", 0xC, 8, [0], []),
+        ], 0x10, 0x18, (0x20, 0x14), 4, 0x20, 8),
+        ReadsMtd = true,
+        MtdBlendModes = [0, 2, 3, 4, 5],
         FlverNewest = 0x20014,              // 14009EAC0
         FlverOwn = 0x20014,
         FlverKnown = 0x20014,
@@ -233,7 +330,20 @@ public sealed class GameReadProfile
 
     public static readonly GameReadProfile DS1R = new()
     {
+        Id = Game.DS1R,
         Name = "Dark Souls Remastered",
+        ParamsWithSharedIds = Files(@"^(LockCam|Object|SpEffectVfx)Param\.param|^default_AIStandardInfoBank\.param"),
+        ParamLookup = ParamLookup.SortedFileCount,
+        ParamRows = (0x30, 12),
+        Msb = new([                                      // 14051E040
+            new("MODEL_PARAM_ST", 4, 9, [0, 0xC], []),
+            new("EVENT_PARAM_ST", 8, 13, [0, 0x10, 0x14], [], 0x10, 8),
+            new("POINT_PARAM_ST", 4, 1, [0, 0x28, 0x2C, 0x30, 0x34], [0x34], 0x34, 0),
+            new("PARTS_PARAM_ST", 4, 12, [0, 0x10, 0x58, 0x5C], [0x58], 0x58, 0),
+        ], 0xC, 0x10, (0x14, 0x10), 4, 0x14, 4) { Wide = false, Utf16 = false, Shape = (0xC, 0x30) },
+        WideFiles = false,
+        ReadsMtd = true,
+        MtdBlendModes = [0, 1, 2, 3, 4, 5, 7, 9, 32, 36],
         FlverNewest = uint.MaxValue,        // 14020D910 compares the version only with 0x20008
         FlverOwn = 0x2000C,
         FlverOldest = 0x20009,
@@ -270,7 +380,21 @@ public sealed class GameReadProfile
 
     public static readonly GameReadProfile DS2S = new()
     {
+        Id = Game.DS2S,
         Name = "Dark Souls II",
+        ParamLookup = ParamLookup.FileOrder,
+        ParamRows = (0x40, 24),
+        Msb = new([                                      // 1404A61E0. It doesn't count the types here
+            new("MODEL_PARAM_ST", 8, 0, [0, 0x10], []),
+            new("EVENT_PARAM_ST", 0xC, 0, [0, 0x10], []),
+            new("POINT_PARAM_ST", 8, 0, [0, 0x60, 0x68], []),
+            new("PARTS_PARAM_ST", 8, 0, [0, 0x70], []),
+            new("LAYER_PARAM_ST", 8, 0, [0], []),
+        ], 0xC, 0, (0x10, 0x10)) { Small = true },
+        WideFiles = false,
+        ReadsEmevd = false,                 // Another event system
+        ReadsMtd = true,
+        MtdBlendModes = [0, 2, 4, 5, 6, 7],
         FlverNewest = 0x20010,              // 140B658B0
         FlverOwn = 0x20010,
         FlverOldest = 0x20009,              // 140B64110: smaller face sets before
@@ -295,7 +419,21 @@ public sealed class GameReadProfile
     /// <summary>The original release. Its exe is 32-bit and draws with Direct3D 9, but reads models and archives as Scholar does.</summary>
     public static readonly GameReadProfile DS2 = new()
     {
+        Id = Game.DS2,
         Name = "Dark Souls II",
+        ParamLookup = ParamLookup.FileOrder,
+        ParamRows = (0x40, 12),
+        Msb = new([                                      // 8B0D20
+            new("MODEL_PARAM_ST", 4, 0, [0, 8], []),
+            new("EVENT_PARAM_ST", 4, 0, [0, 0xC], []),
+            new("POINT_PARAM_ST", 4, 0, [0, 0x54, 0x58], []),
+            new("PARTS_PARAM_ST", 4, 0, [0, 0x6C], []),
+            new("LAYER_PARAM_ST", 4, 0, [0], []),
+        ], 8, 0, (0xC, 0xC)) { Wide = false, Small = true },
+        WideFiles = false,
+        ReadsEmevd = false,                 // Another event system
+        ReadsMtd = true,
+        MtdBlendModes = [0, 2, 4, 5, 6, 7],
         FlverNewest = 0x20010,              // E5BD60
         FlverOwn = 0x20010,
         FlverOldest = 0x20009,              // E5D2C0

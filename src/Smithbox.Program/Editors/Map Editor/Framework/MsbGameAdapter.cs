@@ -194,7 +194,14 @@ public sealed class MsbGameAdapter
             data =>
             {
                 var prev = MSB_AC6.Read(data);
-                return new MSB_AC6 { Layers = prev.Layers, Routes = prev.Routes };
+                var map = new MSB_AC6 { Layers = prev.Layers, Routes = prev.Routes };
+
+                // The version decides the layout of some entries, and m00_12_00_00 has an older one
+                map.Models.Version = prev.Models.Version;
+                map.Events.Version = prev.Events.Version;
+                map.Regions.Version = prev.Regions.Version;
+                map.Parts.Version = prev.Parts.Version;
+                return map;
             },
             DCX.Type.DCX_KRAK_MAX,
             Rule<MSB_AC6.Model.MapPiece>("m", (m, map, name) => m.SourcePath = $@"N:\FNR\data\Model\map\{map}\sib\{name}.sib"),

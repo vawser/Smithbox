@@ -141,11 +141,20 @@ namespace SoulsFormats
             for (int i = 0; i < eventCount; i++)
                 Events.Add(new Event(br, Format, offsets));
 
-            br.Position = offsets.LinkedFiles;
-            LinkedFileOffsets = new List<long>(br.ReadVarints((int)linkedFileCount));
+            // Empty sections can start past the end of the file, as in AC6 m01 and m99_05_21_00
+            LinkedFileOffsets = new List<long>();
+            if (linkedFileCount > 0)
+            {
+                br.Position = offsets.LinkedFiles;
+                LinkedFileOffsets.AddRange(br.ReadVarints((int)linkedFileCount));
+            }
 
-            br.Position = offsets.Strings;
-            StringData = br.ReadBytes((int)stringsLength);
+            StringData = new byte[0];
+            if (stringsLength > 0)
+            {
+                br.Position = offsets.Strings;
+                StringData = br.ReadBytes((int)stringsLength);
+            }
         }
 
         /// <summary>

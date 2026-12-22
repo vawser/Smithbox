@@ -10,9 +10,10 @@ namespace SoulsFormats
     public partial class MSB_AC6 : SoulsFile<MSB_AC6>, IMsb
     {
         /// <summary>
-        /// Holds the current header version so it can be checked against.
+        /// The version of the param being read or written, which decides the layout of some entries (retail has 45 and 52).
+        /// One per thread, as maps are read at the same time.
         /// </summary>
-        public static int CurrentVersion = -1;
+        [ThreadStatic] internal static int CurrentVersion;
 
         /// <summary>
         /// Model files that are available for parts to use.
@@ -232,6 +233,8 @@ namespace SoulsFormats
 
             internal virtual void Write(BinaryWriterEx bw, List<T> entries)
             {
+                CurrentVersion = Version;
+
                 bw.WriteInt32(Version);
 
                 bw.WriteInt32(entries.Count + 1);

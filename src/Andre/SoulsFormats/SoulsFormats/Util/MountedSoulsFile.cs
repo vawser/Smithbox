@@ -57,6 +57,54 @@ public abstract class MountedSoulsFile<TFormat> : SoulsFile<TFormat>, IDisposabl
         return ret;
     }
     
+    // The versions of SoulsFile call its own Read, which these files don't have
+
+    /// <summary>
+    /// Loads a file from a byte array while ignoring compression.
+    /// </summary>
+    public new static TFormat ReadIgnoreCompression(Memory<byte> bytes)
+    {
+        TFormat file = new TFormat();
+        file.Read(new BinaryReaderEx(false, bytes), null);
+        return file;
+    }
+
+    /// <summary>
+    /// Loads a file from the specified path while ignoring compression.
+    /// </summary>
+    public new static TFormat ReadIgnoreCompression(string path) => ReadIgnoreCompression(File.ReadAllBytes(path));
+
+    /// <summary>
+    /// Returns whether the bytes appear to be a file of this type and reads it if so.
+    /// </summary>
+    public new static bool IsRead(byte[] bytes, out TFormat file) => IsRead((Memory<byte>)bytes, out file);
+
+    /// <summary>
+    /// Returns whether the bytes appear to be a file of this type and reads it if so.
+    /// </summary>
+    public new static bool IsRead(Memory<byte> bytes, out TFormat file)
+    {
+        file = null;
+        if (bytes.Length == 0)
+            return false;
+
+        var test = new TFormat();
+        BinaryReaderEx br = SFUtil.GetDecompressedBR(new BinaryReaderEx(false, bytes), out DCX.Type compression);
+        if (!test.Is(br))
+            return false;
+
+        br.Position = 0;
+        test.Compression = compression;
+        test.Read(br, null);
+        file = test;
+        return true;
+    }
+
+    /// <summary>
+    /// Returns whether the file appears to be a file of this type and reads it if so.
+    /// </summary>
+    public new static bool IsRead(string path, out TFormat file) => IsRead(File.ReadAllBytes(path), out file);
+
     protected abstract void Dispose(bool disposing);
 
     public void Dispose()

@@ -525,13 +525,24 @@ namespace SoulsFormats
         }
 
         /// <summary>
+        /// A regulation that was decrypted beforehand may be unpacked as well. It is written with the compression it has, so give it
+        /// the one the game's own has.
+        /// </summary>
+        private static BND4 WithCompression(BND4 regulation, DCX.Type own)
+        {
+            if (regulation.Compression == DCX.Type.None)
+                regulation.Compression = own;
+            return regulation;
+        }
+
+        /// <summary>
         /// Decrypts and unpacks DS3's regulation BND4 from the specified path.
         /// </summary>
         public static BND4 DecryptDS3Regulation(string path)
         {
             byte[] bytes = File.ReadAllBytes(path);
             if (BND4.IsRead(bytes, out BND4 bnd4))
-                return bnd4;
+                return WithCompression(bnd4, DCX.Type.DCX_DFLT_10000_44_9);
             bytes = DecryptByteArray(Keys.DS3_REGULATION_KEY, bytes);
             return BND4.Read(bytes);
         }
@@ -542,7 +553,7 @@ namespace SoulsFormats
         public static BND4 DecryptDS3Regulation(byte[] bytes)
         {
             if (BND4.IsRead(bytes, out BND4 bnd4))
-                return bnd4;
+                return WithCompression(bnd4, DCX.Type.DCX_DFLT_10000_44_9);
             bytes = DecryptByteArray(Keys.DS3_REGULATION_KEY, bytes);
             return BND4.Read(bytes);
         }
@@ -565,7 +576,7 @@ namespace SoulsFormats
         {
             byte[] bytes = File.ReadAllBytes(path);
             if (BND4.IsRead(bytes, out BND4 bnd4))
-                return bnd4;
+                return WithCompression(bnd4, DCX.Type.DCX_ZSTD);
             bytes = DecryptByteArray(Keys.ER_REGULATION_KEY, bytes);
             return BND4.Read(bytes);
         }
@@ -576,7 +587,7 @@ namespace SoulsFormats
         public static BND4 DecryptERRegulation(byte[] bytes)
         {
             if (BND4.IsRead(bytes, out BND4 bnd4))
-                return bnd4;
+                return WithCompression(bnd4, DCX.Type.DCX_ZSTD);
             bytes = DecryptByteArray(Keys.ER_REGULATION_KEY, bytes);
             return BND4.Read(bytes);
         }
@@ -589,7 +600,7 @@ namespace SoulsFormats
         {
             byte[] bytes = File.ReadAllBytes(path);
             if (BND4.IsRead(bytes, out BND4 bnd4))
-                return bnd4;
+                return WithCompression(bnd4, DCX.Type.DCX_DFLT_11000_44_9_15);
             bytes = DecryptByteArray(Keys.AC6_REGULATION_KEY, bytes);
             return BND4.Read(bytes);
         }
@@ -600,7 +611,7 @@ namespace SoulsFormats
         public static BND4 DecryptAC6Regulation(byte[] bytes)
         {
             if (BND4.IsRead(bytes, out BND4 bnd4))
-                return bnd4;
+                return WithCompression(bnd4, DCX.Type.DCX_DFLT_11000_44_9_15);
             bytes = DecryptByteArray(Keys.AC6_REGULATION_KEY, bytes);
             return BND4.Read(bytes);
         }
@@ -612,7 +623,7 @@ namespace SoulsFormats
         {
             byte[] bytes = File.ReadAllBytes(path);
             if (BND4.IsRead(bytes, out BND4 bnd4))
-                return bnd4;
+                return WithCompression(bnd4, DCX.Type.DCX_ZSTD);
             bytes = DecryptByteArray(Keys.NR_REGULATION_KEY, bytes);
             return BND4.Read(bytes);
         }
@@ -623,7 +634,7 @@ namespace SoulsFormats
         public static BND4 DecryptNightreignRegulation(byte[] bytes)
         {
             if (BND4.IsRead(bytes, out BND4 bnd4))
-                return bnd4;
+                return WithCompression(bnd4, DCX.Type.DCX_ZSTD);
             bytes = DecryptByteArray(Keys.NR_REGULATION_KEY, bytes);
             return BND4.Read(bytes);
         }
