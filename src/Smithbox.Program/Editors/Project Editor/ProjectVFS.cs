@@ -28,6 +28,9 @@ public class ProjectVFS : IDisposable
     /// <summary>File-level vanilla status (Added / Modified / Unchanged) for editors' file lists; see FileStatus</summary>
     public ProjectFileStatus? FileStatusCache { get; private set; }
 
+    /// <summary>Checks the files the project saves; null for the games it has no rules for</summary>
+    public GameReadGuard? GameRead { get; private set; }
+
     public ProjectVFS(ProjectEntry project)
     {
         Project = project;
@@ -51,6 +54,12 @@ public class ProjectVFS : IDisposable
             if (Project.Descriptor.ProjectType is ProjectType.DES)
             {
                 ProjectFS.FileWritten += MirrorDesDcxWrite;
+            }
+
+            // Only Elden Ring's reading rules are known so far
+            if (Project.Descriptor.ProjectType is ProjectType.ER)
+            {
+                GameRead = new GameReadGuard(ProjectFS);
             }
         }
         else
@@ -175,6 +184,7 @@ public class ProjectVFS : IDisposable
         // Stop the compare worker before the file systems it reads go away
         FileStatusCache?.Dispose();
         FileStatusCache = null;
+        GameRead = null;
 
         FS?.Dispose();
         ProjectFS?.Dispose();

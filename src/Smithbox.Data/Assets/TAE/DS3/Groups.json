@@ -1,5 +1,6 @@
 {
   "Game": "DS3",
+  "EventsNeedGroups": true,
   "Groups": [
     {
       "EventType": 0,

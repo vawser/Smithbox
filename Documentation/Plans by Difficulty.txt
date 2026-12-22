@@ -7,9 +7,6 @@
 #----------------------------------------------------
 # Easy-Medium
 #----------------------------------------------------
-- [Map] Variant tool: add support for Objects
-    - Asset Variant tool is ER/NR/AC6 only; objects need objbnd fork, MTD+TPF recolour, ObjectParam copy
-    - Mapped out in Model Variants Plan.md §1
 - [Text] FMG Reloader: add support for DS1R (DS1R half of the DS2S / DS1R item)
     - Fits the existing profile model; needs AOBs
 

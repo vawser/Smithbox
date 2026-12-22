@@ -13,8 +13,8 @@ public record TimeActSaveIssue(TimeActContainerWrapper Source, TimeActEntry Entr
 /// <summary>
 /// Checks the time acts of a source before they are written. Only what the game's own files never contain is
 /// flagged, going by Tools/TaeTemplateSurvey savecheck over every vanilla ER, DS3 and SDT time act (2026-11-12):
-/// no time act has its animations out of ID order or two animations with one ID, and no animation that has event
-/// groups has an event outside of them. Ends before starts, negative starts and empty groups are all found in
+/// no time act has its animations out of ID order or two animations with one ID, and no event is outside of the
+/// animation's event groups, except in the older games whose animations have none. Ends before starts, negative starts and empty groups are all found in
 /// vanilla files, so they aren't flagged.
 /// </summary>
 public static class TimeActSaveCheck
@@ -40,6 +40,7 @@ public static class TimeActSaveCheck
     private static void CheckEntry(TimeActContainerWrapper source, TimeActEntry entry, List<TimeActSaveIssue> issues)
     {
         var animations = entry.TimeAct.Animations;
+        var lookup = source.Project.Handler.TimeActData.GetGroupMap();
 
         var sort = new TimeActSortAnimationsAction(entry);
 
@@ -59,16 +60,13 @@ public static class TimeActSaveCheck
 
         foreach (var animation in animations)
         {
-            if (animation.EventGroups.Count == 0)
-                continue;
+            var group = new TimeActGroupEventsAction(entry, animation, lookup);
 
-            var ungrouped = animation.Events.Count(e => e.Group == null || !animation.EventGroups.Contains(e.Group));
-
-            if (ungrouped > 0)
+            if (group.EventCount > 0)
             {
                 issues.Add(new TimeActSaveIssue(source, entry,
-                    LOC.Get("TAE_SaveCheck_Ungrouped_Events", source.Name, source.GetAnimationName(entry, animation), ungrouped),
-                    null));
+                    LOC.Get("TAE_SaveCheck_Ungrouped_Events", source.Name, source.GetAnimationName(entry, animation), group.EventCount),
+                    group));
             }
         }
     }

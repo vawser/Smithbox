@@ -335,19 +335,19 @@ public class TimeActData : IDisposable
         return Directory.Exists(folder) ? folder : null;
     }
 
-    // Keyed by event type. Read on first use; empty if the game has no Groups.json.
-    private Dictionary<int, TimeActGroupMapEntry> GroupMap;
+    // Read on first use; empty if the game has no Groups.json
+    private TimeActGroupLookup GroupMap;
 
     /// <summary>
     /// The event group each event type sits in, in the game's own files (TAE/{Game}/Groups.json), for the editor to
     /// match when it makes a group. Empty if there is no file for the game.
     /// </summary>
-    public IReadOnlyDictionary<int, TimeActGroupMapEntry> GetGroupMap()
+    public TimeActGroupLookup GetGroupMap()
     {
         if (GroupMap != null)
             return GroupMap;
 
-        GroupMap = new Dictionary<int, TimeActGroupMapEntry>();
+        GroupMap = TimeActGroupLookup.Empty;
 
         var folder = GetGameFolder();
 
@@ -364,10 +364,7 @@ public class TimeActData : IDisposable
             var map = JsonSerializer.Deserialize(File.ReadAllText(path),
                 TimeActEditorJsonSerializerContext.Default.TimeActGroupMap);
 
-            foreach (var entry in map?.Groups ?? new())
-            {
-                GroupMap.TryAdd(entry.EventType, entry);
-            }
+            GroupMap = new TimeActGroupLookup(map);
         }
         catch (Exception e)
         {

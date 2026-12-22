@@ -137,6 +137,8 @@ namespace Andre.IO.VFS
         {
             if (isReadOnly) throw ThrowWriteNotSupported();
 
+            OnBeforeWrite([(firstPath, firstData), (secondPath, secondData)]);
+
             // Makes the folders, and follows RedirectWrites, as WriteFile does
             var first = ((RealVirtualFile)GetOrCreateFile(firstPath)).path;
             var second = ((RealVirtualFile)GetOrCreateFile(secondPath)).path;

@@ -1,5 +1,6 @@
 {
   "Game": "DB_NT",
+  "EventsNeedGroups": true,
   "Groups": [
     {
       "EventType": 0,

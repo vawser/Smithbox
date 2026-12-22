@@ -1,0 +1,42 @@
+{
+  "Entries": [
+    { "Key": "PROJECT_GameRead_Window_Title", "Text": "Game File Check" },
+    { "Key": "PROJECT_GameRead_Hint", "Text": "Problems the game will have with the files you saved. A file the game can't load is held back until you decide. Everything else is saved, and listed here so you know what to expect in game." },
+
+    { "Key": "PROJECT_GameRead_Summary_Header", "Text": "Summary" },
+    { "Key": "PROJECT_GameRead_Summary_Header_TT", "Text": "What the last save of each file found." },
+    { "Key": "PROJECT_GameRead_Summary_None", "Text": "No problems found in the files saved since the project was loaded." },
+    { "Key": "PROJECT_GameRead_Summary_Held", "Text": "Not saved, as the game would refuse or crash on: {0}" },
+    { "Key": "PROJECT_GameRead_Summary_Saved", "Text": "{0} files were saved with the problems below." },
+
+    { "Key": "PROJECT_GameRead_Actions_Header", "Text": "Actions" },
+    { "Key": "PROJECT_GameRead_Actions_Header_TT", "Text": "Decide what happens to the files that were held back." },
+    { "Key": "PROJECT_GameRead_Dont_Save", "Text": "Don't Save" },
+    { "Key": "PROJECT_GameRead_Dont_Save_TT", "Text": "Leave the files on disk as they are. Your edits stay open in the editor, so you can fix the problems and save again." },
+    { "Key": "PROJECT_GameRead_Save_Anyway", "Text": "Save Anyway" },
+    { "Key": "PROJECT_GameRead_Save_Anyway_TT", "Text": "Write the files as they were when you saved, and don't hold them back again until the project is reloaded. The editor may still show them as unsaved until you save again." },
+    { "Key": "PROJECT_GameRead_Close", "Text": "Close" },
+    { "Key": "PROJECT_GameRead_Close_TT", "Text": "Close this window. It opens again when a save finds a new problem." },
+
+    { "Key": "PROJECT_GameRead_List_Header", "Text": "Problems" },
+    { "Key": "PROJECT_GameRead_List_Header_TT", "Text": "The files that were held back come first. A problem is no longer listed once the file is saved without it." },
+    { "Key": "PROJECT_GameRead_Show_Notes", "Text": "Show Notes" },
+    { "Key": "PROJECT_GameRead_Show_Notes_TT", "Text": "Also list oddities the game copes with, such as values it ignores." },
+    { "Key": "PROJECT_GameRead_Column_Effect", "Text": "Effect" },
+    { "Key": "PROJECT_GameRead_Column_File", "Text": "File" },
+    { "Key": "PROJECT_GameRead_Column_Problem", "Text": "Problem" },
+    { "Key": "PROJECT_GameRead_Severity_Fatal", "Text": "Won't Load" },
+    { "Key": "PROJECT_GameRead_Severity_Fatal_TT", "Text": "The game refuses the file or will likely crash on it." },
+    { "Key": "PROJECT_GameRead_Severity_Wrong", "Text": "Looks Wrong" },
+    { "Key": "PROJECT_GameRead_Severity_Wrong_TT", "Text": "The game loads the file, but something in it won't work as intended." },
+    { "Key": "PROJECT_GameRead_Severity_Notice", "Text": "Note" },
+    { "Key": "PROJECT_GameRead_Severity_Notice_TT", "Text": "Unusual, but the game copes with it." },
+    { "Key": "PROJECT_GameRead_Problem_TT", "Text": "{0}\n\nRule: {1}" },
+    { "Key": "PROJECT_GameRead_Problem_More_TT", "Text": "{0}\n\nRule: {1}, broken {2} times in this file. Only the first {3} are listed." },
+
+    { "Key": "PROJECT_GameRead_Held", "Text": "{0} was not saved, as the game can't load it: {1} See the Game File Check window." },
+    { "Key": "PROJECT_GameRead_Log_Found", "Text": "Game File Check: {0} has {1} problems that stop it from loading, {2} that look wrong in game and {3} notes." },
+    { "Key": "PROJECT_GameRead_Log_Check_Failed", "Text": "Game File Check couldn't check {0}. It was saved without the check." },
+    { "Key": "PROJECT_GameRead_Log_Save_Failed", "Text": "Failed to save {0}" }
+  ]
+}

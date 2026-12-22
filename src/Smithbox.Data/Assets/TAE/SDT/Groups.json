@@ -1,5 +1,6 @@
 {
   "Game": "SDT",
+  "EventsNeedGroups": true,
   "Groups": [
     {
       "EventType": 0,

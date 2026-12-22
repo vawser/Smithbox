@@ -65,13 +65,13 @@ public class TimeActAddEventAction : TimeActAction
 
     private readonly bool IsDelete;
 
-    // The group is created along with the event, if the animation has none for it
+    // The group is created along with the event, unless the animation doesn't use groups
     private readonly TAE.EventGroup NewGroup;
 
     private int Index;
 
     public TimeActAddEventAction(TimeActSelection selection, TimeActEntry entry, TAE.Animation animation, TAE.Event ev,
-        bool isDelete = false, IReadOnlyDictionary<int, TimeActGroupMapEntry> groupMap = null)
+        bool isDelete = false, TimeActGroupLookup groupMap = null)
     {
         Selection = selection;
         Entry = entry;
@@ -167,13 +167,13 @@ public class TimeActAddEventsAction : TimeActAction
     private readonly TAE.Animation Animation;
     private readonly List<TAE.Event> Events;
 
-    // Groups made for types the animation has none for. Events of the same type share one.
+    // One for each event, unless the animation doesn't use groups
     private readonly List<TAE.EventGroup> NewGroups = new();
 
     private readonly int Index;
 
     public TimeActAddEventsAction(TimeActSelection selection, TimeActEntry entry, TAE.Animation animation,
-        List<TAE.Event> events, IReadOnlyDictionary<int, TimeActGroupMapEntry> groupMap = null)
+        List<TAE.Event> events, TimeActGroupLookup groupMap = null)
     {
         Selection = selection;
         Entry = entry;
@@ -438,3 +438,59 @@ public class TimeActSetParameterBytesAction : TimeActAction
         return ActionEvent.NoEvent;
     }
 }
+/// <summary>
+/// Puts the events that are in no event group into groups of their own. Files saved by Smithbox before 2026-12-22 can have
+/// them, as an event added to an animation without groups got none.
+/// </summary>
+public class TimeActGroupEventsAction : TimeActAction
+{
+    private readonly TimeActEntry Entry;
+    private readonly TAE.Animation Animation;
+    private readonly List<(TAE.Event Event, TAE.EventGroup Old, TAE.EventGroup New)> Changes = new();
+
+    public TimeActGroupEventsAction(TimeActEntry entry, TAE.Animation animation, TimeActGroupLookup lookup)
+    {
+        Entry = entry;
+        Animation = animation;
+
+        foreach (var ev in animation.Events.Where(e => TimeActEventGroups.IsUngrouped(animation, e)))
+        {
+            if (TimeActEventGroups.Create(animation, ev.Type, lookup) is { } group)
+                Changes.Add((ev, ev.Group, group));
+        }
+    }
+
+    public int EventCount => Changes.Count;
+
+    public override TimeActEntry TargetEntry => Entry;
+    public override TAE.Animation TargetAnimation => Animation;
+
+    public override string Describe() => LOC.Get("TAE_History_Group_Events", Changes.Count);
+
+    public override ActionEvent Execute(bool isRedo = false)
+    {
+        foreach (var (ev, _, group) in Changes)
+        {
+            Animation.EventGroups.Add(group);
+            ev.Group = group;
+        }
+
+        Entry.IsDirty = true;
+
+        return ActionEvent.NoEvent;
+    }
+
+    public override ActionEvent Undo()
+    {
+        foreach (var (ev, old, group) in Changes)
+        {
+            Animation.EventGroups.Remove(group);
+            ev.Group = old;
+        }
+
+        Entry.IsDirty = true;
+
+        return ActionEvent.NoEvent;
+    }
+}
+

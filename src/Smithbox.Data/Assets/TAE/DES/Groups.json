@@ -1,5 +1,6 @@
 {
   "Game": "DES",
+  "EventsNeedGroups": false,
   "Groups": [
     {
       "EventType": 0,

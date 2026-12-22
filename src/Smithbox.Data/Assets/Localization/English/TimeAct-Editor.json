@@ -697,6 +697,10 @@
       "Text": "Delete animation"
     },
     {
+      "Key": "TAE_History_Group_Events",
+      "Text": "Put {0} event(s) in event groups"
+    },
+    {
       "Key": "TAE_History_Sort_Animations",
       "Text": "Sort animations by ID"
     },
@@ -758,7 +762,7 @@
     },
     {
       "Key": "TAE_SaveCheck_Ungrouped_Events",
-      "Text": "{0} {1}: {2} event(s) are outside the animation's event groups, which no animation in the game has. They can't be fixed automatically."
+      "Text": "{0} {1}: {2} event(s) are in no event group, so the game may never run them. The fix puts each in a group of its own."
     },
     {
       "Key": "TAE_SaveCheck_More_Issues",
@@ -1050,7 +1054,7 @@
     },
     {
       "Key": "TAE_PropertiesWindow_Event_Group_None_TT",
-      "Text": "The event is outside the animation's event groups, which no animation in the game has. Saving warns about it."
+      "Text": "The event is in no event group, so the game may never run it. Saving offers to fix it."
     },
     {
       "Key": "TAE_PropertiesWindow_Raw_Empty",

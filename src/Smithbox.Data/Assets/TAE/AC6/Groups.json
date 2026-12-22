@@ -1,5 +1,6 @@
 {
   "Game": "AC6",
+  "EventsNeedGroups": true,
   "Groups": [
     {
       "EventType": 0,

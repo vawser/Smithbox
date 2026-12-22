@@ -38,6 +38,9 @@ public sealed class ProjectSettings : ICfgSection
     public bool Project_Enable_Backup_Saves = true;
     public bool Project_Enable_Comprehensive_Backups = false;
 
+    // Check saved files against how the game reads them (GameReadGuard)
+    public bool Project_Check_Files_On_Save = true;
+
     public bool Project_Enable_Automatic_Save = true;
     public float Project_Automatic_Save_Interval = 300;
 

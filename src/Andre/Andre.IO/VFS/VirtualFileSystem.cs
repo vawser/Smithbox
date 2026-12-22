@@ -319,6 +319,7 @@ public abstract class VirtualFileSystem : IDisposable
     /// <param name="data"></param>
     public void WriteFile(VFSPath path, byte[] data)
     {
+        BeforeWrite?.Invoke([(path.ToString(), data)]);
         GetOrCreateFile(path).WriteData(data);
         OnFileWritten(path.ToString());
     }
@@ -334,6 +335,15 @@ public abstract class VirtualFileSystem : IDisposable
         WriteFile(firstPath, firstData);
         WriteFile(secondPath, secondData);
     }
+
+    /// <summary>
+    /// Called with the files of a write before anything is changed on disk: one file, or the two of
+    /// <see cref="WritePair"/>. Throwing stops the write. Can be called on any thread. Not called by the copies and moves
+    /// of a file system on disk, which only place bytes that were already written.
+    /// </summary>
+    public Action<IReadOnlyList<(string Path, byte[] Data)>>? BeforeWrite { get; set; }
+
+    protected void OnBeforeWrite(IReadOnlyList<(string Path, byte[] Data)> files) => BeforeWrite?.Invoke(files);
 
     /// <summary>
     /// Raised after a file is written, copied or moved into place, with its path as given (relative to this file system,

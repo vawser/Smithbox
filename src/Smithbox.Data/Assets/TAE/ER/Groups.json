@@ -1,5 +1,6 @@
 {
   "Game": "ER",
+  "EventsNeedGroups": true,
   "Groups": [
     {
       "EventType": 0,

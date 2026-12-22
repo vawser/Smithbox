@@ -124,6 +124,10 @@ public class ProjectOrchestrator : IDisposable
             project.Update(dt, activeEditor, commands);
         }
 
+        // Problems the game will have with the files just saved, whichever editor saved them
+        if (SelectedProject is { Initialized: true } checkedProject)
+            EditorFaults.Guard(LOC.Get("PROJECT_GameRead_Window_Title"), () => GameReadWindow.Display(checkedProject.VFS?.GameRead));
+
         if (!Smithbox.FirstFrame && !InitExistingProjects)
         {
             InitExistingProjects = true;
@@ -200,6 +204,11 @@ public class ProjectOrchestrator : IDisposable
         ActiveEditorId = id;
         return true;
     }
+
+    /// <summary>
+    /// What the game file check found in the selected project's saves
+    /// </summary>
+    public readonly GameReadWindow GameReadWindow = new();
 
     /// <summary>
     /// Asked before Smithbox closes and before a project is unloaded, reloaded or removed

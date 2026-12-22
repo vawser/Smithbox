@@ -143,6 +143,11 @@ public class TimeActGroupMap
 {
     public string Game { get; set; } = "";
 
+    /// <summary>
+    /// Whether every event in the game's files is in a group. Not so in Demon's Souls, where most animations have none.
+    /// </summary>
+    public bool EventsNeedGroups { get; set; }
+
     public List<TimeActGroupMapEntry> Groups { get; set; } = new();
 }
 

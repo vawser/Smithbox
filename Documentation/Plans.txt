@@ -13,7 +13,6 @@
 #----------------------------------------------------
 # Map Editor TODO
 #----------------------------------------------------
-- Variant tool: add support for Objects
 - Character Port: support porting characters
 - Snap to Floor: add option to snap to last mesh/col that the trace touches, rather than only the first
 

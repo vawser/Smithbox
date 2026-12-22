@@ -143,6 +143,24 @@ public class ProjectPrefs
             }
         };
     }
+    public static PreferenceItem Project_Check_Files_On_Save()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 3,
+            Category = PreferenceCategory.Project,
+            Spacer = true,
+
+            Section = SectionCategory.General,
+
+            Title = "PREF_Project_Check_Files_On_Save",
+            Description = "PREF_Project_Check_Files_On_Save_TT",
+
+            Draw = () => {
+                ImGui.Checkbox("##inputValue", ref CFG.Current.Project.Project_Check_Files_On_Save);
+            }
+        };
+    }
     public static PreferenceItem Project_Scan_Directory_For_Additions()
     {
         return new PreferenceItem

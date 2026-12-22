@@ -498,6 +498,8 @@ public class ProjectEntry
         {
             if (Handler != null)
             {
+                using var automatic = GameReadGuard.AutomaticSave();
+
                 try
                 {
                     Smithbox.Log(this, LOC.Get("PROJECT_Setup_AutoSave_Triggered"));

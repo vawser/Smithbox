@@ -1566,7 +1566,7 @@ public class TimeActPropertiesWindow
     {
         var animation = View.Selection.SelectedAnimation;
 
-        if (animation == null || animation.EventGroups.Count == 0)
+        if (animation == null || !TimeActEventGroups.UsesGroups(animation, Project.Handler.TimeActData.GetGroupMap()))
             return;
 
         var name = LOC.Get("TAE_PropertiesWindow_Event_Group");

@@ -125,7 +125,7 @@ public class TimeActMassAddEventsAction : TimeActAction
 
     public TimeActMassAddEventsAction(TimeActSelection selection,
         IEnumerable<(TimeActEntry Entry, TAE.Animation Animation, List<TAE.Event> Events)> groups,
-        IReadOnlyDictionary<int, TimeActGroupMapEntry> groupMap = null)
+        TimeActGroupLookup groupMap = null)
     {
         Selection = selection;
 
