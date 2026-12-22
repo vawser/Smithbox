@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 namespace Andre.Formats.GameRead;
 
 /// <summary>
-/// Havok files as Elden Ring reads them. Every tagfile gets its sections, types, items and pointers checked
+/// Havok files as the games read them. Every tagfile gets its sections, types, items and pointers checked
 /// (<see cref="HkxTagfile" />). Skeletons and animations are then followed the way the game does: root, animation
 /// container, first skeleton or first binding, its animation, and every block of the compressed curves.
 /// Rules are described in Claude/Documentation/File Read Rules (ER)/3. Havok animations (HKX).md.
@@ -28,7 +28,7 @@ public sealed partial class HkxGameReader : IGameFileReader
     public void Check(string name, GameFile file, GameReadReport report)
     {
         var tag = new HkxTagfile(file, report);
-        if (!tag.Usable || tag.IsCompendium) return;
+        if (!tag.Usable || tag.IsCompendium || tag.OtherVersion) return;
         new Walk(file, report, tag, AnimationName().IsMatch(name), SkeletonName().IsMatch(name)).Run();
     }
 

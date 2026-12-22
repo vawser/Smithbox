@@ -39,6 +39,7 @@ public sealed record GameReadSave(string Path, List<GameReadFinding> Findings, I
 public sealed class GameReadGuard
 {
     private readonly VirtualFileSystem _projectFs;
+    private readonly GameReadProfile _game;
 
     private readonly object _lock = new();
     private readonly Dictionary<string, GameReadSave> _saves = new(StringComparer.OrdinalIgnoreCase);
@@ -58,8 +59,9 @@ public sealed class GameReadGuard
     private int _version;
     private bool _wantsAttention;
 
-    public GameReadGuard(VirtualFileSystem projectFs)
+    public GameReadGuard(VirtualFileSystem projectFs, GameReadProfile game)
     {
+        _game = game;
         _projectFs = projectFs;
         projectFs.BeforeWrite = BeforeWrite;
     }
@@ -167,7 +169,7 @@ public sealed class GameReadGuard
 
         try
         {
-            findings = GameReadChecker.Check(path, written[0].Data, written.Count > 1 ? written[1].Data : (ReadOnlyMemory<byte>?)null)
+            findings = GameReadChecker.Check(_game, path, written[0].Data, written.Count > 1 ? written[1].Data : (ReadOnlyMemory<byte>?)null)
                 .SelectMany(r => r.Report.Issues.Select(i => new GameReadFinding(path, r.File, i, r.Report.Counts[i.Rule])))
                 .OrderByDescending(f => f.Issue.Severity)
                 .ToList();

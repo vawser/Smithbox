@@ -3,11 +3,12 @@
 namespace Andre.Formats.GameRead;
 
 /// <summary>
-/// Reads a FLVER2 as eldenring.exe does. Rules and evidence: Claude/Documentation/File Read Rules (ER)/1. Models (FLVER).md.
+/// Reads a FLVER2 as the games do. Rules and evidence: Claude/Documentation/File Read Rules (ER)/1. Models (FLVER).md and
+/// File Read Rules (NR).md. Addresses are eldenring.exe's unless marked NR.
 /// </summary>
 public sealed class FlverGameReader : IGameFileReader
 {
-    // 143C2B710: vertex type -> DXGI format. A type with no format gives the GPU an input it can't use. Types 0x30 and up
+    // 143C2B710, NR 143AB0D50: vertex type -> DXGI format. A type with no format gives the GPU an input it can't use. Types 0x30 and up
     // are past the end of the table.
     private static readonly byte[] TypeFormats =
     [
@@ -16,46 +17,48 @@ public sealed class FlverGameReader : IGameFileReader
         0, 0x19, 0, 0x18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x22, 0x0A, 0x1E,
     ];
 
-    // Semantics are looked up in the 0x18 bytes before that (143C2B6F8)
-    private const uint SemanticCount = 0x18;
-
     public bool Handles(string name, GameFile f) => f.Has(0, 0x80) && f.Data.Span[..6].SequenceEqual("FLVER\0"u8);
 
     public void Check(string name, GameFile f, GameReadReport r)
     {
-        // Byte 6 'B' makes the binder (141A9A5F0) swap a big endian file, which nothing for ER needs
+        // Byte 6 'B' makes the binder (141A9A5F0) swap a big endian file, which neither game needs
         if (f.U8(6) == 'B')
         {
-            r.Notice("FLVER-Endian", 6, "The model is big endian, which Elden Ring's own models never are, so it was not checked further.");
+            r.Notice("FLVER-Endian", 6, "The model is big endian, which {r.Game.Name}'s own models never are, so it was not checked further.");
             return;
         }
 
         var version = f.U32(8);
 
-        // 141A9A5F0 (upper bound), 141A9B7B0 (lower bound)
-        if (version is < 0x20000 or > 0x2001B)
+        // 141A9A5F0 (upper bound), 141A9B7B0 (lower bound); NR 141C4F970, 141C50930
+        if (version < 0x20000 || version > r.Game.FlverNewest || version == r.Game.FlverRefused)
         {
-            r.Fatal("FLVER-Version", 8, $"Version 0x{version:X} is not one Elden Ring loads (0x20000 to 0x2001B). The model will be missing in game.");
+            r.Fatal("FLVER-Version", 8, $"Version 0x{version:X} is not one {r.Game.Name} loads (its own models use 0x{r.Game.FlverOwn:X}). The model will be missing in game.");
             return;
         }
 
-        // 141A9B7B0 refuses the model unless both are set
+        // 141A9B7B0 refuses the model unless both are set. From 0x2001E on the second is not needed (NR 141C50930).
         if (f.U8(0x49) == 0)
             r.Fatal("FLVER-Gate", 0x49, "The model's Unicode flag is off. The game refuses models without it, so it will be missing in game.");
-        if ((f.U8(0x68) & 4) == 0)
-            r.Fatal("FLVER-Gate", 0x68, $"Header value Unk68 is {f.U32(0x68)}. The game refuses models without bit 4 in it, so the model will be missing in game (Elden Ring's models use 4).");
+        if (version < 0x2001E && (f.U8(0x68) & 4) == 0)
+            r.Fatal("FLVER-Gate", 0x68, $"Header value Unk68 is {f.U32(0x68)}. The game refuses models of version 0x{version:X} without bit 4 in it, so the model will be missing in game.");
 
         // The tables follow each other, placed from the counts alone (141A9A5F0). Version 2001B moves the later ones.
-        if (version is < 0x20014 or > 0x2001A)
+        if (version < 0x20014 || version > r.Game.FlverKnown)
         {
-            r.Notice("FLVER-OldVersion", 8, $"Version 0x{version:X} is not one Elden Ring's own models use. The game loads it, but only the header was checked.");
+            r.Notice("FLVER-OldVersion", 8, $"Version 0x{version:X} is not one {r.Game.Name}'s own models use. The game loads it, but only the header was checked.");
             return;
         }
+
+        // NR 141C4F970: extra tables inside the geometry block, which none of the game's own models have
+        if (version >= 0x2001B && (f.U8(0x68) & 8) != 0)
+            r.Notice("FLVER-ExtraTables", 0x68, $"Header value Unk68 is {f.U32(0x68)}, which adds tables none of {r.Game.Name}'s own models have. They were not checked.");
 
         long dataOffset = f.U32(0x0C), dataLength = f.U32(0x10);
         uint dummyCount = f.U32(0x14), materialCount = f.U32(0x18), nodeCount = f.U32(0x1C), meshCount = f.U32(0x20);
         uint bufferCount = f.U32(0x24), faceSetCount = f.U32(0x50), layoutCount = f.U32(0x54), textureCount = f.U32(0x58);
-        uint edgeCount = f.U32(0x60), boneRangeCount = f.U32(0x64);
+        // NR 141C4F970: no bone ranges from 2001B on, and no edges from 2001E on
+        uint edgeCount = version < 0x2001E ? f.U32(0x60) : 0, boneRangeCount = version < 0x2001B ? f.U32(0x64) : 0;
 
         long dummies = 0x80, materials = dummies + dummyCount * 0x40L, nodes = materials + materialCount * 0x20L;
         long meshes = nodes + nodeCount * 0x80L, faceSets = meshes + meshCount * 0x30L, buffers = faceSets + faceSetCount * 0x20L;
@@ -67,13 +70,13 @@ public sealed class FlverGameReader : IGameFileReader
             r.Fatal("FLVER-DataBlock", 0x0C, $"The geometry block (0x{dataLength:X} bytes at 0x{dataOffset:X}) runs past the end of the file. The game will likely crash loading it.");
 
         CheckNodes(f, r, nodes, nodeCount);
-        if (version == 0x2001A)
+        if (version >= 0x2001A)
             CheckSkeletons(f, r, skeletons, nodeCount);
         CheckDummies(f, r, dummies, dummyCount, nodeCount);
         CheckMaterials(f, r, materials, materialCount, textures, textureCount);
         CheckLayouts(f, r, layouts, layoutCount);
         CheckMeshes(f, r, new Tables(dataOffset, dataLength, meshes, meshCount, materialCount, nodeCount, faceSets, faceSetCount,
-            buffers, bufferCount, layouts, layoutCount, boneRanges, boneRangeCount, f.U8(0x5D), f.U8(0x48)));
+            buffers, bufferCount, layouts, layoutCount, boneRanges, boneRangeCount, f.U8(0x5D), f.U8(0x48), version));
     }
 
     private static void CheckNodes(GameFile f, GameReadReport r, long nodes, uint count)
@@ -211,16 +214,16 @@ public sealed class FlverGameReader : IGameFileReader
 
                 // 141B0E480
                 if (type >= TypeFormats.Length || TypeFormats[type] == 0)
-                    r.Wrong("FLVER-LayoutType", o + 8, $"Buffer layout {i}, member {m} has type 0x{type:X}, which Elden Ring has no format for. Meshes using it will be broken or missing.");
-                if (semantic >= SemanticCount)
-                    r.Wrong("FLVER-LayoutSemantic", o + 0x0C, $"Buffer layout {i}, member {m} has semantic {semantic}, which Elden Ring doesn't know. Meshes using it will be broken or missing.");
+                    r.Wrong("FLVER-LayoutType", o + 8, $"Buffer layout {i}, member {m} has type 0x{type:X}, which {r.Game.Name} has no format for. Meshes using it will be broken or missing.");
+                if (semantic >= r.Game.FlverSemantics)
+                    r.Wrong("FLVER-LayoutSemantic", o + 0x0C, $"Buffer layout {i}, member {m} has semantic {semantic}, which {r.Game.Name} doesn't know. Meshes using it will be broken or missing.");
             }
         }
     }
 
     private sealed record Tables(long DataOffset, long DataLength, long Meshes, uint MeshCount, uint MaterialCount, uint NodeCount,
         long FaceSets, uint FaceSetCount, long Buffers, uint BufferCount, long Layouts, uint LayoutCount, long BoneRanges,
-        uint BoneRangeCount, byte BoundsKind, byte IndexSize);
+        uint BoneRangeCount, byte BoundsKind, byte IndexSize, uint Version);
 
     private static void CheckMeshes(GameFile f, GameReadReport r, Tables t)
     {
@@ -303,6 +306,10 @@ public sealed class FlverGameReader : IGameFileReader
         if (at % bytes != 0)
             r.Wrong("FLVER-IndexAlign", o + 0x0C, $"Face set {i}'s indices start at 0x{at:X}, which is not a multiple of {bytes}. The game rounds it down, so its triangles will be garbage.");
 
+        // NR 141CC6220: from 0x2001E on every face set is drawn as separate triangles
+        if (t.Version >= 0x2001E && f.U8(o + 4) != 0)
+            r.Wrong("FLVER-StripIgnored", o + 4, $"Face set {i} is a triangle strip. {r.Game.Name} draws every face set of a version 0x{t.Version:X} model as separate triangles, so it will be garbled.");
+
         // Tables on the stack: topology 0..2 (141B0CB3D), culling 0..2 (141B0CB31)
         if (f.U8(o + 4) > 2 || f.U8(o + 5) > 2)
             r.Wrong("FLVER-FaceSetMode", o + 4, $"Face set {i} has triangle strip value {f.U8(o + 4)} and cull value {f.U8(o + 5)}. The game knows only 0 to 2.");
@@ -342,7 +349,9 @@ public sealed class FlverGameReader : IGameFileReader
         // 141B0D240: with this bit the last field is the buffer it shares, and the one before it where it starts there
         if ((f.U32(o) & 0x10000000) != 0)
         {
-            if (at >= t.BufferCount)
+            if (!r.Game.FlverSharedBuffers) // NR 141CC6A00 looks at no bits
+                r.Wrong("FLVER-BufferShared", o, $"Vertex buffer {i} is marked as sharing another one's data. {r.Game.Name} doesn't support that, so its mesh will be garbage.");
+            else if (at >= t.BufferCount)
                 r.Fatal("FLVER-BufferShared", o + 0x1C, $"Vertex buffer {i} shares buffer {at}, but there are only {t.BufferCount}. The game will read outside the model and may crash.");
             return;
         }

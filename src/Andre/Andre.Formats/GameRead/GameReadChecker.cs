@@ -10,16 +10,18 @@ public sealed record GameReadResult(string File, GameReadReport Report);
 
 /// <summary>
 /// Checks the bytes of a file about to be written with every reader that knows its format, opening compression and
-/// binders on the way. Elden Ring only so far. Thread-safe.
+/// binders on the way. Thread-safe.
 /// </summary>
 public static class GameReadChecker
 {
     // Binders nest (a chrbnd holds a tpf, an anibnd another anibnd), but never deeply
     private const int MaxDepth = 4;
 
-    // FaceGen opens its archive with a loader of its own (140AEAF52), which is not traced. The model in the game's own file
-    // breaks the rules of the normal model loader, so what is inside is not checked.
-    private const string FaceGenBinder = ".fgbnd";
+    // Binders whose content breaks the traced rules in the game's own files, so their loaders must differ. Neither is traced,
+    // so what is inside is not checked.
+    // - FaceGen (its loader is at 140AEAF52): a model without the header bits the normal loader wants
+    // - Camera shakes: 35 of Elden Ring's are from an older Havok version
+    private static readonly string[] OtherLoaders = [".fgbnd", ".rumblebnd"];
 
     // Creating a reader has no cost, and none of them keep state
     private static readonly IGameFileReader[] Readers =
@@ -34,18 +36,20 @@ public static class GameReadChecker
     /// <param name="name">Name or path of the file, for the readers that go by extension</param>
     /// <param name="data">For a split binder, its header (.bhd)</param>
     /// <param name="splitData">For a split binder, its data (.bdt)</param>
-    public static List<GameReadResult> Check(string name, ReadOnlyMemory<byte> data, ReadOnlyMemory<byte>? splitData = null)
+    /// <param name="game">The game the file is for</param>
+    public static List<GameReadResult> Check(GameReadProfile game, string name, ReadOnlyMemory<byte> data,
+        ReadOnlyMemory<byte>? splitData = null)
     {
         var results = new List<GameReadResult>();
-        CheckFile(FileName(name), "", data, splitData, 0, results);
+        CheckFile(game, FileName(name), FileName(name), "", data, splitData, 0, results);
         return results;
     }
 
-    private static void CheckFile(string name, string inner, ReadOnlyMemory<byte> data, ReadOnlyMemory<byte>? splitData, int depth,
-        List<GameReadResult> results)
+    private static void CheckFile(GameReadProfile game, string saved, string name, string inner, ReadOnlyMemory<byte> data,
+        ReadOnlyMemory<byte>? splitData, int depth, List<GameReadResult> results)
     {
         // The readers see the compressed file too: its header has rules of its own
-        var readable = RunReaders(name, inner, data, results);
+        var readable = RunReaders(game, saved, name, inner, data, results);
 
         if (StartsWith(data, "DCX\0"u8))
         {
@@ -57,10 +61,10 @@ public static class GameReadChecker
             if (name.EndsWith(".dcx", StringComparison.OrdinalIgnoreCase))
                 name = name[..^4];
 
-            readable = RunReaders(name, inner, data, results);
+            readable = RunReaders(game, saved, name, inner, data, results);
         }
 
-        if (!readable || depth >= MaxDepth || name.EndsWith(FaceGenBinder, StringComparison.OrdinalIgnoreCase))
+        if (!readable || depth >= MaxDepth || OtherLoaders.Any(e => name.EndsWith(e, StringComparison.OrdinalIgnoreCase)))
             return;
 
         IEnumerable<BinderFile> files;
@@ -87,13 +91,13 @@ public static class GameReadChecker
             foreach (var file in files)
             {
                 var fileName = FileName(file.Name ?? $"ID {file.ID}");
-                CheckFile(fileName, inner.Length > 0 ? $"{inner} > {fileName}" : fileName, file.Bytes, null, depth + 1, results);
+                CheckFile(game, saved, fileName, inner.Length > 0 ? $"{inner} > {fileName}" : fileName, file.Bytes, null, depth + 1, results);
             }
         }
     }
 
     /// <returns>False when a Fatal issue was found: what is inside can't be trusted to open</returns>
-    private static bool RunReaders(string name, string inner, ReadOnlyMemory<byte> data, List<GameReadResult> results)
+    private static bool RunReaders(GameReadProfile game, string saved, string name, string inner, ReadOnlyMemory<byte> data, List<GameReadResult> results)
     {
         var file = new GameFile(data);
         var readable = true;
@@ -103,7 +107,7 @@ public static class GameReadChecker
             if (!reader.Handles(name, file))
                 continue;
 
-            var report = new GameReadReport(name);
+            var report = new GameReadReport(name, game, saved);
 
             try
             {
@@ -119,7 +123,7 @@ public static class GameReadChecker
                 continue;
 
             report.Issues.Sort((a, b) => b.Severity.CompareTo(a.Severity));
-            readable &= report.Issues[0].Severity != GameReadSeverity.Fatal;
+            readable &= !report.Broken;
             results.Add(new GameReadResult(inner, report));
         }
 

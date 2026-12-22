@@ -11,7 +11,6 @@ namespace Andre.Formats.GameRead;
 public sealed class AnibndTaeReader : IGameFileReader
 {
     private const int IdsPerTae = 1_000_000;
-    private const int TaeSlots = 999;
 
     /// <param name="Import">The animation this one imports, or -1</param>
     /// <param name="RunsEvents">Whether the game would run the events (1401B2D50)</param>
@@ -19,7 +18,7 @@ public sealed class AnibndTaeReader : IGameFileReader
 
     public bool Handles(string name, GameFile file) =>
         name.Contains(".anibnd", StringComparison.OrdinalIgnoreCase) && file.Length >= 0x40 && file.U32(0) == 0x34444E42
-        && file.U8(0x31) == 0x74 && file.I64(0x20) == 0x24; // every ER binder; others are not for this reader
+        && file.U8(0x31) == 0x74 && file.I64(0x20) == 0x24; // every binder of ER and NR; others are not for this reader
 
     public void Check(string name, GameFile file, GameReadReport report)
     {
@@ -52,12 +51,12 @@ public sealed class AnibndTaeReader : IGameFileReader
             var slot = tae.Id - first;
             if (slot is < 0 or >= IdsPerTae)                        // 1401B6553
             {
-                report.Wrong("TAE-FileId", -1, $"{tae.Name} has the file ID {tae.Id}. The game only takes files with IDs from {first} to {first + TaeSlots - 1} as time acts, so it ignores this one.");
+                report.Wrong("TAE-FileId", -1, $"{tae.Name} has the file ID {tae.Id}. The game only takes files with IDs from {first} to {first + report.Game.TaeSlots - 1} as time acts, so it ignores this one.");
                 continue;
             }
-            if (slot >= TaeSlots)                                   // 1401B6568; the base game has an a999.tae
+            if (slot >= report.Game.TaeSlots)                                   // 1401B6568; the base game has an a999.tae
             {
-                report.Notice("TAE-FileId", -1, $"{tae.Name} has the file ID {tae.Id}, and the game only loads time acts up to {first + TaeSlots - 1}. It ignores this one.");
+                report.Notice("TAE-FileId", -1, $"{tae.Name} has the file ID {tae.Id}, and the game only loads time acts up to {first + report.Game.TaeSlots - 1}. It ignores this one.");
                 continue;
             }
             if (!file.Has(tae.Offset, tae.Size) || tae.Size < 0x38) continue;
@@ -85,7 +84,8 @@ public sealed class AnibndTaeReader : IGameFileReader
             // 1401B51B0 follows at most 30
             while ((known = anims.TryGetValue(at, out target)) && target.Import >= 0 && steps++ < 30) at = (uint)target.Import;
             if (!known && !motions.Contains(at))
-                report.Wrong("TAE-ImportMissing", anim.Offset, $"Animation {id} imports animation {at}, which is not in this file. The game gives it no events, and no motion but its own.");
+                report.Add("TAE-ImportMissing", report.Game.BrokenImports.Contains(id) ? GameReadSeverity.Notice : GameReadSeverity.Wrong,
+                    anim.Offset, $"Animation {id} imports animation {at}, which is not in this file. The game gives it no events, and no motion but its own.");
             else if (known && target.Import >= 0)
                 report.Wrong("TAE-ImportLoop", anim.Offset, $"Animation {id} imports animations that import each other, or more than 30 in a row. It gets no events.");
             else if (anim.HasEvents)
@@ -111,6 +111,7 @@ public sealed class AnibndTaeReader : IGameFileReader
             if (size <= 0 || (left -= size) < 0 || !f.Has(start, size * 0x10)) continue;
             for (var n = 0L; n < size; n++)
             {
+                if (f.U8(start + n * 0x10 + 4) != 0) continue;       // in another time act
                 var body = f.I64(start + n * 0x10 + 8);
                 if (body <= 0 || !f.Has(body, 0x28)) continue;
                 var info = f.I64(body + 0x18);

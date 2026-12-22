@@ -34,16 +34,16 @@ public sealed class DcxGameReader : IGameFileReader
         }
 
         var method = Encoding.ASCII.GetString(file.Span(0x28, 4));
-        int level = file.U8(0x30), variant = file.U8(0x31);
+        int level = file.U8(0x30), variant = file.U8(0x31), oodle = report.Game.OodleLevels;
         // Each decoder looks at the method and level itself, and a file that none takes is refused (141F47DF0)
         var (known, levels) = method switch
         {
             "DFLT" or "EDGE" => (true, level is >= 1 and <= 9),          // 141F8E670, 141F90760
             "ZSTD" => (true, level is >= 1 and <= 22),                   // 141F91930
-            "KRAK" => (variant == 0, level <= 8),                        // 142407CE0, for these four
-            "MRMD" => (variant == 1, level <= 8),
-            "SLKE" => (variant == 2, level <= 8),
-            "LEVI" => (variant == 3, level <= 8),
+            "KRAK" => (variant == 0, level <= oodle),                    // 142407CE0, for these four
+            "MRMD" => (variant == 1, level <= oodle),
+            "SLKE" => (variant == 2, level <= oodle),
+            "LEVI" => (variant == 3, level <= oodle),
             _ => (false, true),
         };
         if (!known)

@@ -1,4 +1,5 @@
 ﻿#nullable enable annotations
+using Andre.Formats.GameRead;
 using Andre.IO.VFS;
 using StudioCore.Editors.Common;
 using StudioCore.Logger;
@@ -56,10 +57,10 @@ public class ProjectVFS : IDisposable
                 ProjectFS.FileWritten += MirrorDesDcxWrite;
             }
 
-            // Only Elden Ring's reading rules are known so far
-            if (Project.Descriptor.ProjectType is ProjectType.ER)
+            // Only for the games whose reading rules are known
+            if (GameReadProfile.For(Project.Descriptor.ProjectType.AsAndreGame()) is { } readRules)
             {
-                GameRead = new GameReadGuard(ProjectFS);
+                GameRead = new GameReadGuard(ProjectFS, readRules);
             }
         }
         else

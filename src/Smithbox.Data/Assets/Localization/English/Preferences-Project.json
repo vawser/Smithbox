@@ -70,7 +70,7 @@
     },
     {
       "Key": "PREF_Project_Check_Files_On_Save_TT",
-      "Text": "When a file is saved, check that the game can read it. A file the game can't load is held back until you decide; other problems are saved and listed in the Game File Check window. Elden Ring only for now."
+      "Text": "When a file is saved, check that the game can read it. A file the game can't load is held back until you decide; other problems are saved and listed in the Game File Check window. Sekiro, Elden Ring, Nightreign and Armored Core VI only for now."
     },
     {
       "Key": "PREF_Project_VFS_Prefer_Loose_Files",

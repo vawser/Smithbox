@@ -24,7 +24,7 @@ public sealed class MatbinGameReader : IGameFileReader
         var version = file.U32(4);
         string Text(long at) => version >= 2 ? file.Utf16(at) : file.Ascii(at);   // 141B806D0
         if (version < 2)
-            report.Notice("MATBIN-Version", 4, $"The version is {version}. The game then reads all names as single-byte text. Elden Ring's own files have version 2.");
+            report.Notice("MATBIN-Version", 4, $"The version is {version}. The game then reads all names as single-byte text. {report.Game.Name}'s own files have version 2.");
 
         long paramCount = file.U32(0x1C), samplerCount = file.U32(0x20), samplers = 0x38 + paramCount * 0x28, end = samplers + samplerCount * 0x30;
         if (!file.Has(0x38, end - 0x38))                                 // 141B80AB0 writes into every row

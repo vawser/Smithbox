@@ -162,9 +162,10 @@ public sealed class Bnd4GameReader : IGameFileReader
             if (e.Id is not { } id || e.Name is null) continue;
             var file = e.Name[(e.Name.LastIndexOfAny(['\\', '/']) + 1)..];
             var type = id / 100;
-            // 140205380, 140235880: only the IDs themselves. 1402326A0: ID / 100 is the kind of file, and ID % 100 must be 0 (parts: below 4, 140233450)
-            if (Ends(file, ".flver") && (chr ? id != 200 : type is not (2 or 11) || id % 100 >= 4))
-                report.Wrong("BND-FileId", e.Offset, $"{file} has the ID {id}. The game looks for the model under {(chr ? "200" : "200 to 203")}, so it does not load this one.");
+            // 140205380, 140235880: only the IDs themselves. 1402326A0: ID / 100 is the kind of file, and ID % 100 must be 0 (parts: below 4, 140233450).
+            // AC6 14042240E: a character has four places for models, ID % 100
+            if (Ends(file, ".flver") && (chr ? id < 200 || id >= 200 + report.Game.ChrModels : type is not (2 or 11) || id % 100 >= 4))
+                report.Wrong("BND-FileId", e.Offset, $"{file} has the ID {id}. The game looks for the model under {(chr && report.Game.ChrModels == 1 ? "200" : "200 to 203")}, so it does not load this one.");
             else if (parts && Ends(file, ".tpf") && (type != 1 || id % 100 >= 4))
                 report.Wrong("BND-FileId", e.Offset, $"{file} has the ID {id}. The game looks for textures under 100 to 103, so it does not load this one.");
         }

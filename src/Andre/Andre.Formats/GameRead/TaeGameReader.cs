@@ -5,7 +5,8 @@ namespace Andre.Formats.GameRead;
 /// <summary>
 /// Reads a TAE (time act) the way eldenring.exe does. The game binds the file in place (142652D40 -> 142652810): it turns
 /// each stored offset into a pointer, and each event's time offsets into the times. Nothing is validated on the way.
-/// Rules and evidence: Claude/Documentation/File Read Rules (ER)/2. Time acts (TAE).md
+/// Nightreign's loader (NR 1427D0940) does the same, with the additions of <see cref="GameReadProfile.TaeLinks"/>.
+/// Rules and evidence: Claude/Documentation/File Read Rules (ER)/2. Time acts (TAE).md and File Read Rules (NR).md
 /// </summary>
 public sealed class TaeGameReader : IGameFileReader
 {
@@ -25,6 +26,11 @@ public sealed class TaeGameReader : IGameFileReader
         private readonly HashSet<long> events = [];
         private readonly HashSet<long> grouped = [];
         private readonly List<(uint Id, long Offset, int EventCount)> groupQueue = [];
+        private readonly HashSet<long> bodies = [];
+        private readonly bool links = report.Game.TaeLinks, wide = report.Game.TaeWideGroups;
+
+        /// <summary>Whether event groups hold 64-bit offsets</summary>
+        private bool wideLists;
 
         /// <summary>
         /// A stored offset the game adds the file's address to. Returns 0 (left out) when it is 0 or unusable.
@@ -64,16 +70,23 @@ public sealed class TaeGameReader : IGameFileReader
 
         public void Run()
         {
+            if (file.Length == 0)
+            {
+                // 1401B64A0, AC6 1403BF660: a file of no size is passed over
+                report.Notice("TAE-Empty", 0, "The file is empty, so the game passes over it.");
+                return;
+            }
             if (!file.Has(0, 0x38))
             {
                 report.Fatal("TAE-Header", 0, "The file is too short to hold its header. The game will read past its end.");
                 return;
             }
-            // Never compared by the game (142652810 starts at +10), but every Elden Ring file has it, and other versions differ in layout
+            // Never compared by the game (142652810 starts at +10), but every file of both games has it, and other versions differ in layout
             if (file.U32(8) != 0x1000D)
-                report.Notice("TAE-Version", 8, $"The format version is 0x{file.U32(8):X}, not Elden Ring's 0x1000D. The game doesn't check it, and reads the file as if it were its own version.");
+                report.Notice("TAE-Version", 8, $"The format version is 0x{file.U32(8):X}, not {report.Game.Name}'s 0x1000D. The game doesn't check it, and reads the file as if it were its own version.");
 
-            Bind(0x10, 0, "the file info");                         // 142652832
+            var fileInfo = Bind(0x10, wide ? 0xA : 0, "the file info");    // 142652832
+            wideLists = wide && fileInfo != 0 && file.U8(fileInfo + 9) != 0;   // NR 1427D0D00
             var blockCount = file.U32(0x18);                        // 14265285B
             var block = Bind(0x20, 0x30, "the animation list");     // 142652843
 
@@ -108,7 +121,22 @@ public sealed class TaeGameReader : IGameFileReader
                 {
                     var entry = entries + i * AnimEntrySize;
                     var id = file.U32(entry);
-                    var body = Bind(entry + 8, 0x28, $"animation {id}'s data");
+                    if (links && file.U8(entry + 4) != 0)           // NR 1427D0A30: the ID of a time act and of an animation in it
+                    {
+                        report.Notice("TAE-Link", entry + 4, $"Animation {id} points at an animation in another time act, which none of {report.Game.Name}'s own files do. It was not checked.");
+                        continue;
+                    }
+                    var body = Bind(entry + 8, links ? 0x2D : 0x28, $"animation {id}'s data");
+                    if (links && body != 0)
+                    {
+                        // NR 1427D0A64: the game marks the data it has converted, and skips what is marked
+                        if (!bodies.Add(body)) continue;
+                        if (file.U8(body + 0x2C) != 0)
+                        {
+                            report.Fatal("TAE-Marked", body + 0x2C, $"Animation {id} is marked as already loaded (byte 0x2C is {file.U8(body + 0x2C)}). The game then leaves its offsets as they are, and will likely crash when it uses them.");
+                            continue;
+                        }
+                    }
                     if (body != 0) Body(id, body);
                     else if (used && file.I64(entry + 8) == 0)
                         report.Wrong("TAE-NoData", entry + 8, $"Animation {id} has no data. The game treats it as if it were not in the file."); // 1426527B2
@@ -194,6 +222,8 @@ public sealed class TaeGameReader : IGameFileReader
             var groups = Bind(body + 8, 0, $"animation {id}'s event groups");   // 142652B39
             if (groupCount > 0 && Missing(body + 8))
                 report.Fatal("TAE-Count", body + 8, $"Animation {id} says it has {groupCount} event groups, but not where they are. The game will likely crash."); // 142652410
+            else if (groupCount > 0 && wide && Missing(0x10))
+                report.Fatal("TAE-Header", 0x10, "The file has event groups but no file info. The game will crash when it loads it."); // NR 1427D0D00
             else if (groupCount > 0 && groups != 0 && Array(groups, groupCount, EventGroupSize, $"event groups in animation {id}"))
                 for (var i = 0L; i < groupCount; i++)
                 {
@@ -250,8 +280,8 @@ public sealed class TaeGameReader : IGameFileReader
 
             var parameters = Bind(data + 8, 1, $"event {type}'s parameters in animation {id}");
             if (parameters != 0 || file.I64(data + 8) != 0) return;
-            if (type == 17) // 1401AA41B reads them without a check, while the animations are loaded
-                report.Fatal("TAE-NoParameters", data + 8, $"Event 17 in animation {id} has no parameters. The game will crash when it loads the animations.");
+            if (report.Game.TaeEarlyEvents.Contains(type)) // 1401AA41B reads them without a check, while the animations are loaded
+                report.Fatal("TAE-NoParameters", data + 8, $"Event {type} in animation {id} has no parameters. The game will crash when it loads the animations.");
             else            // 14042E792, 14042F740
                 report.Wrong("TAE-NoParameters", data + 8, $"Event {type} in animation {id} has no parameters. The game ignores the event.");
         }
@@ -276,14 +306,15 @@ public sealed class TaeGameReader : IGameFileReader
                 report.Fatal("TAE-Count", group + 8, $"An event group in animation {id} says it has {count} events, but not where they are. The game will likely crash."); // 142652440
                 return;
             }
-            if (!Array(list, count, 4, $"events in an event group of animation {id}")) return;
+            var size = wideLists ? 8 : 4;
+            if (!Array(list, count, size, $"events in an event group of animation {id}")) return;
             for (var i = 0; i < count; i++)
             {
-                var ev = (long)file.U32(list + i * 4);
+                var ev = wideLists ? file.I64(list + i * 8) : file.U32(list + i * 4);
                 if (!events.Contains(ev))   // 142652443: used as an offset from the file's start
-                    report.Fatal("TAE-EventIndex", list + i * 4, $"An event group in animation {id} points at something that is not an event (0x{ev:X}). The game will likely crash when it plays the animation.");
+                    report.Fatal("TAE-EventIndex", list + i * size, $"An event group in animation {id} points at something that is not an event (0x{ev:X}). The game will likely crash when it plays the animation.");
                 else if (!grouped.Add(ev))
-                    report.Notice("TAE-EventTwice", list + i * 4, $"An event in animation {id} is listed by event groups more than once. The game runs it once for each.");
+                    report.Notice("TAE-EventTwice", list + i * size, $"An event in animation {id} is listed by event groups more than once. The game runs it once for each.");
             }
         }
     }

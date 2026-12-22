@@ -30,15 +30,19 @@ internal sealed class HkxTagfile
     }
 
     private static readonly string[] TagChildren = ["SDKV", "DATA", "TYPE", "INDX", "TCRF", "TCID", "TPAD"];
-    private static readonly string[] TypeChildren =
-        ["TPTR", "TSTR", "FSTR", "TSTA", "RTSA", "TNA1", "TBDY", "TSHA", "THSH", "TPRO", "TPHS", "TPAD", "TSEQ", "TNAM", "TBOD"];
     private static readonly string[] IndexChildren = ["ITEM", "PTCH"];
 
     private readonly GameFile file;
     private readonly GameReadReport report;
+    private readonly HkxHavok havok;
+    private string version = "";
 
     public bool Usable { get; private set; } = true;
     public bool IsCompendium { get; private set; }
+
+    /// <summary>Made with an older Havok version, so the game converts it, and its objects are not laid out as in the game</summary>
+    public bool OtherVersion { get; private set; }
+
     public Section? Data { get; private set; }
     public Section? TypeSection { get; private set; }
 
@@ -60,6 +64,7 @@ internal sealed class HkxTagfile
     {
         this.file = file;
         this.report = report;
+        havok = report.Game.Havok;
         Read();
     }
 
@@ -84,6 +89,7 @@ internal sealed class HkxTagfile
             else Refuse("HKX-SectionMissing", root.Start, "The compendium has no TCID section, so no animation can find it.");
         }
 
+        if (top.TryGetValue("SDKV", out var sdk)) version = Encoding.ASCII.GetString(file.Span(sdk.Start, sdk.Size)).TrimEnd('\0');
         if (top.TryGetValue("DATA", out var data)) Data = data;
         if (top.TryGetValue("TCRF", out var reference)) ReadCompendiumReference(reference);
         if (top.TryGetValue("TYPE", out var types))
@@ -176,7 +182,7 @@ internal sealed class HkxTagfile
             if (!TryHeader(at, parent.End, parent.Id, out var child, out var next)) return found;
             if (Array.IndexOf(known, child.Id) < 0)
                 Refuse("HKX-SectionUnknown", at, $"Section '{child.Id}' is not one the game knows inside {parent.Id}. It refuses the file.");
-            else if (!found.TryAdd(child.Id, child))
+            else if (!found.TryAdd(child.Id, child) && !havok.Streamed)
                 Refuse("HKX-SectionTwice", at, $"Section {child.Id} is there twice. The game refuses the file.");
             at = next;
         }
@@ -215,7 +221,7 @@ internal sealed class HkxTagfile
 
     private void ReadTypes(Section s)
     {
-        var parts = Children(s, TypeChildren);
+        var parts = Children(s, havok.TypeSections);
         if (!Usable) return;
 
         long pointers = 0;
@@ -235,15 +241,22 @@ internal sealed class HkxTagfile
             return;
         }
 
-        var typeNames = parts.TryGetValue("TSTR", out var tstr) ? Strings(tstr) : [];
-        var fieldNames = parts.TryGetValue("FSTR", out var fstr) ? Strings(fstr) : [];
+        var typeNames = parts.TryGetValue("TSTR", out var tstr) || parts.TryGetValue("TST1", out tstr) ? Strings(tstr) : [];
+        var fieldNames = parts.TryGetValue("FSTR", out var fstr) || parts.TryGetValue("FST1", out fstr) ? Strings(fstr) : [];
         ReadNames(names, typeNames);
         if (!Usable) return;
 
-        // 1416B1DC0, 1416B3EC0, 1416B8080: a type index has to be inside the pointer table ("Invalid type ID (out of bounds)")
-        if (pointers < Types.Count)
+        // SDT 14167E870: the hashes put their types in the table by number, whatever its size
+        if (havok.Streamed && pointers < Types.Count && parts.ContainsKey("THSH"))
         {
-            Refuse("HKX-TypePointers", s.Start, $"The type pointer table has room for {pointers} types, but the file has {Types.Count}. The game's normal loader refuses the file.");
+            Refuse("HKX-TypePointers", s.Start, $"The type pointer table has {pointers} places for {Types.Count} types. The game doesn't check this, and writes past its end.");
+            return;
+        }
+
+        // 1416B6D36, AC6 141E64F7B: the table is enlarged to the number of types, so it may be smaller but not larger
+        if (!havok.Streamed && pointers > Types.Count)
+        {
+            Refuse("HKX-TypePointers", s.Start, $"The type pointer table has {pointers} places, but the file only has {Types.Count} types. The game's normal loader refuses the file.");
             return;
         }
 
@@ -303,7 +316,7 @@ internal sealed class HkxTagfile
         }
     }
 
-    // 1416B6CA0, 1416B8080
+    // 1416B6CA0, 1416B8080, AC6 141E664C0
     private void ReadBodies(Section s, int fieldNames)
     {
         var r = new Reader(file, s);
@@ -336,7 +349,8 @@ internal sealed class HkxTagfile
                     for (var f = 0; f < fields && !bad && !r.Bad; f++)
                     {
                         var name = r.Next();
-                        r.Next();
+                        // The 2019 build has one more number after the flags of some fields
+                        if ((r.Next() & 0x80) != 0 && havok.FieldExtras) r.Next();
                         r.Next();
                         bad |= name < 0 || name >= fieldNames || !IsType(r.Next());
                     }
@@ -357,6 +371,13 @@ internal sealed class HkxTagfile
             }
 
             if (!bad && !r.Bad) continue;
+            if (havok.Streamed)
+            {
+                // SDT 14167C19F
+                report.Notice("HKX-Types", r.At, $"The body of type {id} is broken. {report.Game.Name} skips these when it loads the file, but other tools will not open it.");
+                return;
+            }
+
             Refuse("HKX-Types", r.At, $"The body of type {id} is broken: a type or name in it does not exist, or it is there twice. The game refuses the file.");
             return;
         }
@@ -390,8 +411,14 @@ internal sealed class HkxTagfile
 
             var type = Types[(int)id];
             type.Hash = hash;
-            if (!type.HasParameters && HkxKnownTypes.Hashes.TryGetValue(type.Name, out var known) && known != hash)
+            if (type.HasParameters || !havok.Hashes.TryGetValue(type.Name, out var known) || known == hash) continue;
+            if (!havok.OlderVersions.Contains(version))
                 Refuse("HKX-TypeHash", r.At - 4, $"{type.Name} has the hash {hash:X8}, but the game's own is {known:X8}: it was made for another Havok version. The game's normal loader refuses the file.");
+            else if (!OtherVersion)
+            {
+                OtherVersion = true;
+                report.Notice("HKX-OldVersion", r.At - 4, $"The file was made with Havok {version}, and the game has {havok.Version}. A few of {report.Game.Name}'s own files are like this too, but the game's normal loader refuses them, so it may not play.");
+            }
         }
     }
 
@@ -400,7 +427,7 @@ internal sealed class HkxTagfile
     // 1416B1570
     private void ReadItems(Section s)
     {
-        if (s.Size % 12 != 0)
+        if (s.Size % 12 != 0 && !havok.Streamed)
         {
             Refuse("HKX-Items", s.Start, "The item list (ITEM) is not a multiple of 12 bytes. The game refuses the file.");
             return;
@@ -409,7 +436,7 @@ internal sealed class HkxTagfile
         ItemsAt = s.Start;
         var typeCount = TypeCount;
         var data = Data!.Value;
-        for (var o = s.Start; o < s.End; o += 12)
+        for (var o = s.Start; o + 12 <= s.End; o += 12)
         {
             var type = file.U32(o);
             var item = new Item((int)(type & 0xFFFFFF), (int)(type >> 28), file.I32(o + 4), file.I32(o + 8));
@@ -473,7 +500,7 @@ internal sealed class HkxTagfile
     // ---- lookups --------------------------------------------------------------------------------------------------
 
     private HkxKnownTypes.Compendium? Known =>
-        Types.Count == 0 && CompendiumId is { } id ? HkxKnownTypes.Compendiums.GetValueOrDefault(id) : null;
+        Types.Count == 0 && CompendiumId is { } id ? havok.Compendiums.GetValueOrDefault(id) : null;
 
     /// <summary>0 when the types are in a compendium that isn't one of the game's own</summary>
     public int TypeCount => Types.Count > 0 ? Types.Count : Known?.Names.Length ?? 0;

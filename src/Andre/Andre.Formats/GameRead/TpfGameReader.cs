@@ -29,7 +29,7 @@ public sealed class TpfGameReader : IGameFileReader
         if (file.U8(0xC) != 0)
             report.Fatal("TPF-Header", 0xC, $"The texture pack is for another platform ({file.U8(0xC)}). The game loads no textures from it.");
         if (file.U8(0xD) != 3)
-            report.Fatal("TPF-Header", 0xD, $"Byte 0xD of the header is {file.U8(0xD)}, and Elden Ring only accepts 3. It loads no textures from this pack.");
+            report.Fatal("TPF-Header", 0xD, $"Byte 0xD of the header is {file.U8(0xD)}, and {report.Game.Name} only accepts 3. It loads no textures from this pack.");
         if (file.U32(4) == 0)
             report.Fatal("TPF-Header", 4, "The texture pack says its data takes 0 bytes. The game loads no textures from it.");
         if (report.Issues.Count > 0) return;

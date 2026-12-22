@@ -21,11 +21,12 @@ public enum GameReadSeverity
 /// <summary>
 /// One place where the game would read a file differently from what was meant
 /// </summary>
-/// <param name="Rule">Rule ID, as listed in Claude/Documentation/File Read Rules (ER)</param>
+/// <param name="Rule">Rule ID, as listed in Claude/Documentation/File Read Rules (ER) and those of the other games</param>
 /// <param name="Offset">Position in the decompressed file, or -1</param>
 public sealed record GameReadIssue(string Rule, GameReadSeverity Severity, long Offset, string Message);
 
-public sealed class GameReadReport(string file)
+/// <param name="savedAs">Name of the file being saved, when this one is inside it</param>
+public sealed class GameReadReport(string file, GameReadProfile game, string savedAs = "")
 {
     /// <summary>One broken rule can hit every vertex or key, so only this many are kept for each</summary>
     public const int MaxPerRule = 20;
@@ -33,11 +34,20 @@ public sealed class GameReadReport(string file)
     private readonly Dictionary<string, int> counts = [];
 
     public string File { get; } = file;
+
+    /// <summary>The game the file is for</summary>
+    public GameReadProfile Game { get; } = game;
     public List<GameReadIssue> Issues { get; } = [];
     public IReadOnlyDictionary<string, int> Counts => counts;
 
+    /// <summary>A Fatal problem was found, even if it is only a notice in this file</summary>
+    public bool Broken { get; private set; }
+
     public void Add(string rule, GameReadSeverity severity, long offset, string message)
     {
+        Broken |= severity == GameReadSeverity.Fatal;
+        if (severity > GameReadSeverity.Notice && Game.IsOwnMistake(rule, savedAs.Length > 0 ? savedAs : File)) severity = GameReadSeverity.Notice;
+
         var n = counts[rule] = counts.GetValueOrDefault(rule) + 1;
         if (n <= MaxPerRule)
             Issues.Add(new GameReadIssue(rule, severity, offset, message));
