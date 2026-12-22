@@ -181,7 +181,7 @@ public static class FxResourceFiles
             Flag2 = template?.Flag2 ?? 3,
             Compression = template?.Compression ?? DCX.Type.None,
         };
-        var texture = new TPF.Texture(name, format, flags1, dds, platform);
+        var texture = new TPF.Texture(name, format, flags1, StudioCore.Editors.TextureViewer.TextureEncoder.WithGameFourCC(dds), platform);
         // DES, DS1 and DS2 store 0 as the mip count whatever the DDS holds; the later games the DDS's count
         if (template?.Textures.FirstOrDefault() is { Mipmaps: 0 })
             texture.Mipmaps = 0;

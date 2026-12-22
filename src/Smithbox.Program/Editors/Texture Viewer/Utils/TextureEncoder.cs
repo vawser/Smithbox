@@ -125,7 +125,7 @@ public static unsafe class TextureEncoder
 
                 if (meta.Format == target && sameSize && sameMips && meta.ArraySize == 1 && meta.Depth == 1)
                 {
-                    result.Dds = source;
+                    result.Dds = WithGameFourCC(source);
                     result.PassedThrough = true;
                     result.Width = (int)meta.Width;
                     result.Height = (int)meta.Height;
@@ -285,6 +285,9 @@ public static unsafe class TextureEncoder
                     if (written != "DX10" && IsEquivalentFourCC(written, request.LegacyFourCC))
                         System.Text.Encoding.ASCII.GetBytes(request.LegacyFourCC, 0, 4, result.Dds, 0x54);
                 }
+
+                // Without a FourCC to follow, as when the format was changed
+                result.Dds = WithGameFourCC(result.Dds);
             }
             finally
             {
@@ -369,6 +372,21 @@ public static unsafe class TextureEncoder
         }
 
         return GpuDevice;
+    }
+
+    /// <summary>
+    /// The DDS file with BC5 named as the games know it: Elden Ring reads ATI2 but not BC5U, the name DirectXTex and other
+    /// tools give the same data, and loses the texture and those after it in the TPF. The array given isn't changed.
+    /// </summary>
+    public static byte[] WithGameFourCC(byte[] dds)
+    {
+        if (dds.Length < 0x58 || !dds.AsSpan(0x54, 4).SequenceEqual("BC5U"u8))
+            return dds;
+
+        var renamed = (byte[])dds.Clone();
+        "ATI2"u8.CopyTo(renamed.AsSpan(0x54));
+
+        return renamed;
     }
 
     /// <summary>Whether two legacy FourCCs name the same compression.</summary>

@@ -160,7 +160,8 @@ public class ProjectUtils
         {
             BackupBeforeWrite(curProject, toFs, assetPath);
 
-            var compressionOverride = CFG.Current.ParamEditor.ParamEditor_CompressionOverride;
+            var compressionOverride = ParamSaveCompression.GetOverride(
+                gameType == ProjectType.Undefined ? curProject.Descriptor.ProjectType : gameType);
 
             if (gameType == ProjectType.DS3 && item is BND4 bndDS3)
             {
@@ -297,8 +298,8 @@ public class ProjectUtils
     }
 
     /// <summary>The compression WriteWithBackup saves a file with: the file's own, unless the user's setting overrides it</summary>
-    public static DCX.Type SaveCompression(DCX.Type own) =>
-        CFG.Current.ParamEditor.ParamEditor_CompressionOverride is ParamSaveCompressionType.Default
+    public static DCX.Type SaveCompression(ProjectEntry curProject, DCX.Type own) =>
+        ParamSaveCompression.GetOverride(curProject.Descriptor.ProjectType) is ParamSaveCompressionType.Default
             ? own : ParamSaveCompression.GetCurrentOverride();
 
     private static void BackupBeforeWrite(ProjectEntry curProject, VirtualFileSystem toFs, string assetPath)

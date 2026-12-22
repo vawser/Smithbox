@@ -580,7 +580,7 @@ public class LuaContainer
 
             var file = (ISoulsFile)bnd;
             bytes = file.Write(DCX.Type.None);
-            compression = ProjectUtils.SaveCompression(file.Compression);
+            compression = ProjectUtils.SaveCompression(project, file.Compression);
         }
         catch (Exception e)
         {

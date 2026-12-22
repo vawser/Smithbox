@@ -387,7 +387,7 @@ public class EsdContainer
             return null;
         }
 
-        compression = ProjectUtils.SaveCompression(compression);
+        compression = ProjectUtils.SaveCompression(project, compression);
         var twin = TwinPath() is { } twinPath && fs.FileExists(twinPath) ? twinPath : null;
 
         return new SaveJob(() =>

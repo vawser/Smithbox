@@ -577,6 +577,9 @@ public partial class HavokFileView
             {
                 foreach (var dcxType in SelectableDCXTypes)
                 {
+                    if (!StudioCore.Editors.ParamEditor.ParamSaveCompression.IsReadBy(Project.Descriptor.ProjectType, dcxType))
+                        continue;
+
                     if (ImGui.Selectable($"{dcxType}##changeCompression_{dcxType}"))
                     {
                         QueuedFileAction = new FileAction

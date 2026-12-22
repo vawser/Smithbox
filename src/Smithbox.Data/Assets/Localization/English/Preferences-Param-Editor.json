@@ -206,7 +206,7 @@
     },
     {
       "Key": "PREF_ParamEditor_CompressionOverride_TT",
-      "Text": "The DCX compression to apply to the saved regulation file."
+      "Text": "The DCX compression to apply to the saved regulation file. KRAK-MAX is ignored for Elden Ring and Sekiro, which can't read it."
     },
     {
       "Key": "PREF_ParamEditor_Upgrader_Keep_Regulation_Snapshots",

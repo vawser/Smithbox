@@ -43,6 +43,22 @@ public enum ParamSaveCompressionType
 
 public static class ParamSaveCompression
 {
+    /// <summary>
+    /// Whether the game can read the compression. Elden Ring (142407CE0) and Sekiro refuse KRAK above level 8, which AC6 and
+    /// Nightreign go up to 9 for. Only what was found in the executables is ruled out.
+    /// </summary>
+    public static bool IsReadBy(ProjectType game, DCX.Type type) =>
+        type is not DCX.Type.DCX_KRAK_MAX || game is not (ProjectType.ER or ProjectType.SDT);
+
+    /// <summary>
+    /// The user's compression setting for a file of the game, or Default when the game can't read it: the setting is shared by
+    /// all projects, so it may have been picked for another game.
+    /// </summary>
+    public static ParamSaveCompressionType GetOverride(ProjectType game) =>
+        IsReadBy(game, GetCurrentOverride())
+            ? CFG.Current.ParamEditor.ParamEditor_CompressionOverride
+            : ParamSaveCompressionType.Default;
+
     public static DCX.Type GetCurrentOverride()
     {
         var compressionOverride = CFG.Current.ParamEditor.ParamEditor_CompressionOverride;

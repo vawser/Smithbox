@@ -1,3 +1,4 @@
+using Andre.Formats.GameRead;
 using SoulsFormats;
 using StudioCore.Renderer;
 using System;
@@ -272,6 +273,28 @@ public sealed class TimeActAnimationFiles : IDisposable
 
         return [Source.SourcePath];
     }
+
+    /// <summary>
+    /// Whether a HKX file takes its types from a compendium that the binders it would go into don't have, as when
+    /// it comes from another character. The game can't load such a file.
+    /// </summary>
+    public bool LacksTypes(byte[] hkx, IReadOnlyList<string> binderPaths)
+    {
+        if (AnibndHkxReader.CompendiumNeeded(Unpack(hkx)) is not { } id)
+            return false;
+
+        bool Has(BinderReader reader) => Compendiums(reader).Any(f =>
+            AnibndHkxReader.CompendiumHas(Unpack(reader.ReadFile(f).ToArray()), id));
+
+        // A binder without a compendium isn't judged, as its files can use that of another character (Sekiro's c0010_c5000
+        // those of c5000). For ER the save check still reports it.
+        return Binders.Any(e => binderPaths.Contains(e.Path) && Compendiums(e.Reader).Any() && !Has(e.Reader));
+    }
+
+    private static IEnumerable<BinderFileHeader> Compendiums(BinderReader reader) =>
+        reader.Files.Where(f => f.Name.Contains(".compendium", StringComparison.OrdinalIgnoreCase));
+
+    private static byte[] Unpack(byte[] bytes) => DCX.Is(bytes) ? DCX.Decompress(bytes).ToArray() : bytes;
 
     private void Clear()
     {

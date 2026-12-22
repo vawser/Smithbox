@@ -911,6 +911,17 @@ public class TimeActAnimationSelectionWindow
             binderPaths = !files.IsStored(id) && source.PendingAnimationFiles.TryGetValue(id, out var pending)
                 ? pending.BinderPaths.ToList()
                 : files.GetImportBinderPaths(id);
+
+            if (files.LacksTypes(bytes, binderPaths))
+            {
+                var result = PlatformUtils.Instance.MessageBox(
+                    LOC.Get("TAE_AnimationWindow_Dialog_Import_Other_Types", Path.GetFileName(path), source.Name),
+                    LOC.Get("SYS_Warning_Header"),
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+                if (result != DialogResult.Yes)
+                    return;
+            }
         }
         catch (Exception e)
         {

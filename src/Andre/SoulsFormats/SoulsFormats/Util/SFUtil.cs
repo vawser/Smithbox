@@ -226,10 +226,11 @@ namespace SoulsFormats
         /// </summary>
         public static uint FromPathHash(string text)
         {
-            string hashable = text.ToLowerInvariant().Replace('\\', '/');
-            if (!hashable.StartsWith("/"))
+            // Only A to Z are lowered, as the games do (ER 141ECB2C0); an accented or full-width capital keeps its own value
+            string hashable = text.Replace('\\', '/');
+            if (!hashable.StartsWith('/'))
                 hashable = '/' + hashable;
-            return hashable.Aggregate(0u, (i, c) => i * 37u + c);
+            return hashable.Aggregate(0u, (i, c) => i * 37u + (c is >= 'A' and <= 'Z' ? (uint)(c + 32) : c));
         }
 
         /// <summary>

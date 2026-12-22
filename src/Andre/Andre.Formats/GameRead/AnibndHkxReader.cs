@@ -58,6 +58,26 @@ public sealed class AnibndHkxReader : IGameFileReader
         }
     }
 
+    /// <summary>The ID of the compendium a Havok file takes its types from, or null if it has its own</summary>
+    public static ulong? CompendiumNeeded(byte[] hkx) =>
+        hkx.Length >= 8 && Find(new GameFile(hkx), 0, hkx.Length, "TAG0"u8, "TCRF"u8) is { Size: >= 8 } reference
+            ? BinaryPrimitives.ReadUInt64LittleEndian(hkx.AsSpan((int)reference.At)) : null;
+
+    /// <summary>Whether the compendium has the types that go by the ID</summary>
+    public static bool CompendiumHas(byte[] compendium, ulong id)
+    {
+        if (compendium.Length < 8 || Find(new GameFile(compendium), 0, compendium.Length, "TCM0"u8, "TCID"u8) is not { } ids)
+            return false;
+
+        for (var o = ids.At; o + 8 <= ids.At + ids.Size; o += 8)
+        {
+            if (BinaryPrimitives.ReadUInt64LittleEndian(compendium.AsSpan((int)o)) == id)
+                return true;
+        }
+
+        return false;
+    }
+
     private static string Name(GameFile file, uint at, long index)
     {
         if (!file.Has(at, 2)) return $"File {index}";

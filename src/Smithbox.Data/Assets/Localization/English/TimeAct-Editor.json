@@ -1897,6 +1897,10 @@
       "Text": "Select Animation HKX File"
     },
     {
+      "Key": "TAE_AnimationWindow_Dialog_Import_Other_Types",
+      "Text": "{0} was made for another character. It relies on shared data that {1} doesn't have, so the game can't load it and may crash.\n\nImport it anyway?"
+    },
+    {
       "Key": "TAE_AnimationWindow_Dialog_Import_Replace",
       "Text": "{0} already has a HKX file. Replace it with the imported file?"
     },
