@@ -35,6 +35,7 @@ public class ReplaceValuesByIdAction : EditorAction
             return ActionEvent.NoEvent;
 
         Before = GparamMergeSnapshot.Take(Data);
+        var unlisted = GparamUtils.UnlistedValues(Data);
 
         foreach (var ids in Values.GroupBy(v => v.ID).OrderBy(g => g.Key))
         {
@@ -58,7 +59,7 @@ public class ReplaceValuesByIdAction : EditorAction
                 Field.InsertValueAt(index++, value);
         }
 
-        GparamUtils.RebuildParamExtras(Data);
+        GparamUtils.RebuildParamExtras(Data, unlisted);
         Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 
         return ActionEvent.ObjectAddedRemoved;

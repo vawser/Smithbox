@@ -62,6 +62,7 @@ public class ImportParamAction : EditorAction
             return ActionEvent.NoEvent;
 
         StoredParamExtras = GparamUtils.SnapshotParamExtras(Data);
+        var unlisted = GparamUtils.UnlistedValues(Data);
         var previousParams = new List<GPARAM.Param>(Data.Params);
 
         if (index >= 0)
@@ -78,7 +79,7 @@ public class ImportParamAction : EditorAction
             Data.Params.Add(NewGroup);
         }
 
-        GparamUtils.RebuildParamExtras(Data, previousParams);
+        GparamUtils.RebuildParamExtras(Data, unlisted, previousParams);
 
         Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 

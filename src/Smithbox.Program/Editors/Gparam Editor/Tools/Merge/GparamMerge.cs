@@ -834,6 +834,7 @@ public static class GparamMerge
     {
         var result = new GparamMergeApplyResult();
         var previousParams = target.Params.ToList();
+        var unlisted = GparamUtils.UnlistedValues(target);
 
         // Removals first, then whole entries, then contents: an added group's values are already in it, and an
         // insertion finds its predecessors among the entries added before it (their order)
@@ -855,7 +856,7 @@ public static class GparamMerge
             result.Applied++;
         }
 
-        GparamUtils.RebuildParamExtras(target, previousParams);
+        GparamUtils.RebuildParamExtras(target, unlisted, previousParams);
         return result;
     }
 

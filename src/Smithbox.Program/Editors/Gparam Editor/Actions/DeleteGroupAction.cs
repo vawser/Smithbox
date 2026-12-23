@@ -39,6 +39,7 @@ public class DeleteGroupAction : EditorAction
             return ActionEvent.NoEvent;
 
         StoredParamExtras = GparamUtils.SnapshotParamExtras(Data);
+        var unlisted = GparamUtils.UnlistedValues(Data);
         var previousParams = new List<GPARAM.Param>(Data.Params);
 
         // Highest first, so the lower indices stay valid
@@ -48,7 +49,7 @@ public class DeleteGroupAction : EditorAction
         }
 
         // The extras point at groups by index, which have just shifted
-        GparamUtils.RebuildParamExtras(Data, previousParams);
+        GparamUtils.RebuildParamExtras(Data, unlisted, previousParams);
 
         Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 

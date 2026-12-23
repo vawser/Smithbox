@@ -79,6 +79,7 @@ public class AddValueAction : EditorAction
             return ActionEvent.NoEvent;
 
         StoredParamExtras = GparamUtils.SnapshotParamExtras(Data);
+        var unlisted = GparamUtils.UnlistedValues(Data);
 
         // Lowest first: each index is where the value sits with the earlier ones already in place
         foreach (var entry in Inserted)
@@ -86,7 +87,7 @@ public class AddValueAction : EditorAction
             TargetField.InsertValueAt(entry.Index, entry.Value);
         }
 
-        GparamUtils.RebuildParamExtras(Data);
+        GparamUtils.RebuildParamExtras(Data, unlisted);
 
         Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 

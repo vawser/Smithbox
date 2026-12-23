@@ -41,6 +41,7 @@ public class DeleteFieldAction : EditorAction
             return ActionEvent.NoEvent;
 
         StoredParamExtras = GparamUtils.SnapshotParamExtras(Data);
+        var unlisted = GparamUtils.UnlistedValues(Data);
 
         // Highest first, so the lower indices stay valid
         for (int i = Removed.Count - 1; i >= 0; i--)
@@ -49,7 +50,7 @@ public class DeleteFieldAction : EditorAction
         }
 
         // The removed fields' value IDs may no longer be used by the group
-        GparamUtils.RebuildParamExtras(Data);
+        GparamUtils.RebuildParamExtras(Data, unlisted);
 
         Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 

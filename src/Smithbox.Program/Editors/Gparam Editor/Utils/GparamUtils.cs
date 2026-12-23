@@ -86,16 +86,56 @@ public static class GparamUtils
     }
 
     /// <summary>
+    /// The values of each group whose IDs its list in UnkParamExtras leaves out, for <see cref="RebuildParamExtras"/>. Take it
+    /// before the change. Elden Ring, Sekiro and Dark Souls III use a field's default in place of such a value, and the last two
+    /// have them in many of their own files.
+    /// </summary>
+    public static List<HashSet<(string Field, int ID, float TimeOfDay, object Value)>> UnlistedValues(GPARAM gparam)
+    {
+        var result = new List<HashSet<(string, int, float, object)>>();
+
+        for (int i = 0; i < (gparam?.Params?.Count ?? 0); i++)
+        {
+            // The game goes by the first list of a group
+            var listed = gparam.UnkParamExtras?.FirstOrDefault(e => e != null && e.GroupIndex == i)?.Ids.ToHashSet() ?? new();
+            var unlisted = new HashSet<(string, int, float, object)>();
+
+            foreach (var field in gparam.Params[i]?.Fields ?? new())
+            {
+                if (field == null)
+                    continue;
+
+                foreach (var val in field.Values)
+                {
+                    if (!listed.Contains(val.ID))
+                    {
+                        unlisted.Add((field.Key, val.ID, val.TimeOfDay, val.Value));
+                    }
+                }
+            }
+
+            result.Add(unlisted);
+        }
+
+        return result;
+    }
+
+    /// <summary>
     /// Rebuild the GPARAM's UnkParamExtras (one entry per group: its index and the value IDs its fields use) after
     /// groups, fields or values have changed.
     ///
     /// Each surviving group keeps its old entry's Unk0c and the order of its IDs that are still in use; IDs new to
     /// the group are appended in field order. Groups with no old entry get a fresh one (Unk0c = 0).
+    ///
+    /// An ID the old list left out stays out, unless the change added or changed a value of it (<paramref name="unlisted"/>, from
+    /// <see cref="UnlistedValues"/> before the change). Listing it would make the game use values it ignored before.
+    ///
     /// Old entries are matched to groups by object, not index, so pass the group list as it was before the change
     /// (<paramref name="previousParams"/>) when groups were added, removed or reordered. Leave it null when only
     /// fields or values changed.
     /// </summary>
-    public static void RebuildParamExtras(GPARAM gparam, IReadOnlyList<Param> previousParams = null)
+    public static void RebuildParamExtras(GPARAM gparam,
+        List<HashSet<(string Field, int ID, float TimeOfDay, object Value)>> unlisted, IReadOnlyList<Param> previousParams = null)
     {
         if (gparam == null)
             return;
@@ -121,6 +161,17 @@ public static class GparamUtils
             }
         }
 
+        // What each group had unlisted
+        var oldUnlisted = new Dictionary<Param, HashSet<(string, int, float, object)>>(ReferenceEqualityComparer.Instance);
+
+        for (int i = 0; i < Math.Min(groupOrder.Count, unlisted.Count); i++)
+        {
+            if (groupOrder[i] != null)
+            {
+                oldUnlisted.TryAdd(groupOrder[i], unlisted[i]);
+            }
+        }
+
         var newExtras = new List<UnkParamExtra>(gparam.Params.Count);
 
         for (int i = 0; i < gparam.Params.Count; i++)
@@ -130,6 +181,10 @@ public static class GparamUtils
             // The IDs this group's values use, in field order
             var usedIds = new List<int>();
             var usedSet = new HashSet<int>();
+
+            // Those with a value the group didn't have unlisted before
+            var toList = new HashSet<int>();
+            var before = group != null ? oldUnlisted.GetValueOrDefault(group) : null;
 
             if (group != null)
             {
@@ -143,6 +198,11 @@ public static class GparamUtils
                         if (usedSet.Add(val.ID))
                         {
                             usedIds.Add(val.ID);
+                        }
+
+                        if (before == null || !before.Contains((field.Key, val.ID, val.TimeOfDay, val.Value)))
+                        {
+                            toList.Add(val.ID);
                         }
                     }
                 }
@@ -172,7 +232,7 @@ public static class GparamUtils
                 // Then any the group has gained
                 foreach (var id in usedIds)
                 {
-                    if (!kept.Contains(id))
+                    if (!kept.Contains(id) && toList.Contains(id))
                     {
                         entry.Ids.Add(id);
                     }
@@ -180,7 +240,7 @@ public static class GparamUtils
             }
             else
             {
-                entry.Ids.AddRange(usedIds);
+                entry.Ids.AddRange(usedIds.Where(toList.Contains));
             }
 
             newExtras.Add(entry);

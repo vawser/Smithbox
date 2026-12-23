@@ -35,6 +35,7 @@ public class EditValueIdAction : EditorAction
     public override ActionEvent Execute()
     {
         StoredOldValues = new List<int>();
+        var unlisted = GparamUtils.UnlistedValues(Data);
 
         foreach (var val in TargetValues)
         {
@@ -44,7 +45,7 @@ public class EditValueIdAction : EditorAction
 
         StoredParamExtras = Data.UnkParamExtras.Select(x => x.Clone()).ToList();
 
-        GparamUtils.RebuildParamExtras(Data);
+        GparamUtils.RebuildParamExtras(Data, unlisted);
 
         Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 

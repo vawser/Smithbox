@@ -32,11 +32,12 @@ public class AddGroupAction : EditorAction
             return ActionEvent.NoEvent;
 
         StoredParamExtras = GparamUtils.SnapshotParamExtras(Data);
+        var unlisted = GparamUtils.UnlistedValues(Data);
         var previousParams = new List<GPARAM.Param>(Data.Params);
 
         Data.Params.AddRange(NewGroups);
 
-        GparamUtils.RebuildParamExtras(Data, previousParams);
+        GparamUtils.RebuildParamExtras(Data, unlisted, previousParams);
 
         Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 

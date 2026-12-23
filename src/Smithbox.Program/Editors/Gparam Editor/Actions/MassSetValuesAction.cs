@@ -31,10 +31,12 @@ public class MassSetValuesAction : EditorAction
     {
         StoredOld = new();
         StoredParamExtras = new();
+        var unlisted = new Dictionary<GPARAM, List<HashSet<(string, int, float, object)>>>();
 
         foreach (var gparam in Entries.Where(e => e.Value.ID != e.NewID).Select(e => e.Gparam).Distinct())
         {
             StoredParamExtras[gparam] = GparamUtils.SnapshotParamExtras(gparam);
+            unlisted[gparam] = GparamUtils.UnlistedValues(gparam);
         }
 
         foreach (var entry in Entries)
@@ -48,7 +50,7 @@ public class MassSetValuesAction : EditorAction
 
         foreach (var gparam in StoredParamExtras.Keys)
         {
-            GparamUtils.RebuildParamExtras(gparam);
+            GparamUtils.RebuildParamExtras(gparam, unlisted[gparam]);
         }
 
         MarkDirty();

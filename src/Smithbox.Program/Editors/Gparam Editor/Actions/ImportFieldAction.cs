@@ -59,6 +59,7 @@ public class ImportFieldAction : EditorAction
             return ActionEvent.NoEvent;
 
         StoredParamExtras = GparamUtils.SnapshotParamExtras(Data);
+        var unlisted = GparamUtils.UnlistedValues(Data);
 
         if (index >= 0)
         {
@@ -72,7 +73,7 @@ public class ImportFieldAction : EditorAction
         }
 
         // The imported values' IDs may differ from the replaced field's
-        GparamUtils.RebuildParamExtras(Data);
+        GparamUtils.RebuildParamExtras(Data, unlisted);
 
         Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 

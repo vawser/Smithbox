@@ -46,6 +46,12 @@ public sealed class GameReadProfile
     /// <summary>Params in the game's own files that it can't read, and so doesn't use</summary>
     public Regex? ParamsUnused { get; init; }
 
+    /// <summary>Format versions of graphics settings (GPARAM) the game can read, or null if that is not known</summary>
+    public IReadOnlyList<int>? GparamVersions { get; init; }
+
+    /// <summary>What a value in graphics settings is whose ID is not in its group's list, or null if the game doesn't use the list</summary>
+    public GameReadSeverity? GparamIdLists { get; init; }
+
     /// <summary>The game, to open its regulation</summary>
     public Game? Id { get; init; }
 
@@ -186,6 +192,8 @@ public sealed class GameReadProfile
         Name = "Elden Ring",
         ParamsWithSharedIds = Files(@"^RandomAppearParam\.param"),
         MsbSharedIds = GameReadSeverity.Wrong,
+        GparamVersions = [3, 4, 5],
+        GparamIdLists = GameReadSeverity.Wrong,
         Msb = new([                                      // 140CF92E0
             new("MODEL_PARAM_ST", 8, 11, [0, 0x10], []),
             new("EVENT_PARAM_ST", 0xC, 26, [0, 0x18, 0x20, 0x28], [], 0x18, 8),
@@ -210,6 +218,7 @@ public sealed class GameReadProfile
         Name = "Nightreign",
         ParamsWithSharedIds = Files(@"^((AttachEffect|Item|Magic|NPCBot|SwordArts)Table|BuddyStone|MenuPropertyLayout|RandomAppear)Param\.param|^Ceremony\.param"),     // the tables have a row for each choice
         ParamTypeChecked = true,
+        GparamVersions = [3, 4, 5, 6],
         Msb = new([                                      // 140E3DCE0
             new("MODEL_PARAM_ST", 8, 11, [0, 0x10], []),
             new("EVENT_PARAM_ST", 0xC, 28, [0, 0x18, 0x20, 0x28], [], 0x18, 8),
@@ -236,6 +245,7 @@ public sealed class GameReadProfile
         Name = "Armored Core VI",
         ParamIdsAreShared = true,      // 38 of its own params
         ParamTypeChecked = true,
+        GparamVersions = [3, 4, 5],
         Msb = new([                                      // 141557FE0
             new("MODEL_PARAM_ST", 8, 11, [0, 0x10], []),
             new("EVENT_PARAM_ST", 0xC, 25, [0, 0x18, 0x20], [], 0x18, 8),
@@ -263,6 +273,8 @@ public sealed class GameReadProfile
         ParamsWithSharedIds = Files(@"^(Cutscene|ModelSfx|Object|Phantom|ShopLineup|Talk|UpperArm)Param\.param"),
         ParamsUnused = Files(@"^default_(AIStandardInfo|EnemyBehavior)Bank\.param"),     // left over from an older game
         ParamLookup = ParamLookup.SortedFileCount,
+        GparamVersions = [3, 4, 5],
+        GparamIdLists = GameReadSeverity.Notice,      // some of its own files have them
         Msb = new([                                      // 1410957C0
             new("MODEL_PARAM_ST", 8, 10, [0, 0x10, 0x20], []),
             new("EVENT_PARAM_ST", 0xC, 26, [0, 0x18, 0x20], [], 0x18, 8),
@@ -300,6 +312,8 @@ public sealed class GameReadProfile
         Id = Game.DS3,
         Name = "Dark Souls III",
         ParamLookup = ParamLookup.SortedFileCount,
+        GparamVersions = [3],
+        GparamIdLists = GameReadSeverity.Notice,      // some of its own files have them
         Msb = new([                                      // 140E14540
             new("MODEL_PARAM_ST", 8, 10, [0, 0x10, 0x20], []),
             new("EVENT_PARAM_ST", 0xC, 18, [0, 0x18, 0x20], [], 0x18, 8),
@@ -321,6 +335,7 @@ public sealed class GameReadProfile
         Havok = HkxHavok.V2014,
         OwnMistakes =
         [
+            ("GPARAM-IdTable", Files(@"^s_template\.gparam")),
             ("TAE-NoSource", Files(@"^c0000")),
             ("TAE-ImportMissing", Files(@"^c(0000|6100|6230)\.anibnd")),
             ("TAE-ImportLoop", Files(@"^c(2070|3021)\.anibnd")),
@@ -384,6 +399,7 @@ public sealed class GameReadProfile
         Name = "Dark Souls II",
         ParamLookup = ParamLookup.FileOrder,
         ParamRows = (0x40, 24),
+        GparamVersions = [2],
         Msb = new([                                      // 1404A61E0. It doesn't count the types here
             new("MODEL_PARAM_ST", 8, 0, [0, 0x10], []),
             new("EVENT_PARAM_ST", 0xC, 0, [0, 0x10], []),
@@ -423,6 +439,7 @@ public sealed class GameReadProfile
         Name = "Dark Souls II",
         ParamLookup = ParamLookup.FileOrder,
         ParamRows = (0x40, 12),
+        GparamVersions = [2],
         Msb = new([                                      // 8B0D20
             new("MODEL_PARAM_ST", 4, 0, [0, 8], []),
             new("EVENT_PARAM_ST", 4, 0, [0, 0xC], []),

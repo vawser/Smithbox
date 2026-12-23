@@ -92,6 +92,7 @@ public class InsertFieldValueAction : EditorAction
         }
 
         StoredParamExtras = GparamUtils.SnapshotParamExtras(Data);
+        var unlisted = GparamUtils.UnlistedValues(Data);
 
         if (Overwrite)
         {
@@ -102,7 +103,7 @@ public class InsertFieldValueAction : EditorAction
             Field.InsertValueAt(InsertIndex, NewValue);
         }
 
-        GparamUtils.RebuildParamExtras(Data);
+        GparamUtils.RebuildParamExtras(Data, unlisted);
 
         Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 

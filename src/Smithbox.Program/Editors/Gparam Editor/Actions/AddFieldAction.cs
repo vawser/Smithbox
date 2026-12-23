@@ -34,11 +34,12 @@ public class AddFieldAction : EditorAction
             return ActionEvent.NoEvent;
 
         StoredParamExtras = GparamUtils.SnapshotParamExtras(Data);
+        var unlisted = GparamUtils.UnlistedValues(Data);
 
         TargetGroup.Fields.AddRange(NewFields);
 
         // Each new field brings a value with ID 0, which the group may not have listed yet
-        GparamUtils.RebuildParamExtras(Data);
+        GparamUtils.RebuildParamExtras(Data, unlisted);
 
         Project.Handler.GparamData.PrimaryBank.MarkAsDirty(Data);
 
