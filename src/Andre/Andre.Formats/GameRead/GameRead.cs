@@ -46,7 +46,7 @@ public sealed class GameReadReport(string file, GameReadProfile game, string sav
     public void Add(string rule, GameReadSeverity severity, long offset, string message)
     {
         Broken |= severity == GameReadSeverity.Fatal;
-        if (severity > GameReadSeverity.Notice && Game.IsOwnMistake(rule, savedAs.Length > 0 ? savedAs : File)) severity = GameReadSeverity.Notice;
+        if (severity > GameReadSeverity.Notice && Game.IsOwnMistake(rule, savedAs.Length > 0 ? savedAs : File, File)) severity = GameReadSeverity.Notice;
 
         var n = counts[rule] = counts.GetValueOrDefault(rule) + 1;
         if (n <= MaxPerRule)

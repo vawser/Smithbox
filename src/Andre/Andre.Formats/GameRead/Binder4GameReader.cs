@@ -160,6 +160,8 @@ public sealed class Bnd4GameReader : IGameFileReader
         }
         if (report.Game.BinderNames) CheckModelName(name, entries, report);
         else CheckIds(name, entries, report);
+
+        if (report.Game.Cutscenes != null && (Ends(name, ".cutscenebnd") || Ends(name, ".remobnd"))) CutsceneGameReader.CheckArchive(name, file, entries, report);
     }
 
     /// <summary>DS2 1402FB1F0: asks for the archive's own name with .flv, whatever the case (140C2F418), and gives up without it</summary>
@@ -178,6 +180,11 @@ public sealed class Bnd4GameReader : IGameFileReader
             for (var i = 1; i < entries.Count; i++)
                 if (entries[i].Id < entries[i - 1].Id)
                     report.Wrong("BND-IdOrder", entries[i].Offset, $"File ID {entries[i].Id} comes after {entries[i - 1].Id}. The game searches this archive as if the IDs were in rising order, so it can miss files.");
+
+        if (Ends(name, ".nvmhktbnd") && report.Game.Nav is { BinderIds: true })
+            foreach (var e in entries)
+                if (e.Id is { } id && !NavmeshGameReader.IsBinderId((int)id))
+                    report.Wrong("BND-FileId", e.Offset, $"{e.Label} has the ID {id}. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.");
 
         bool chr = Ends(name, ".chrbnd"), parts = Ends(name, ".partsbnd");
         if (!chr && !parts) return;

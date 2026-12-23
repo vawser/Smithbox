@@ -52,6 +52,33 @@ public sealed class GameReadProfile
     /// <summary>What a value in graphics settings is whose ID is not in its group's list, or null if the game doesn't use the list</summary>
     public GameReadSeverity? GparamIdLists { get; init; }
 
+    /// <summary>Format version of state machines (ESD) the game takes, or null if that is not known</summary>
+    public int? EsdVersion { get; init; }
+
+    /// <summary>Whether the numbers and offsets in state machines are 64 bit</summary>
+    public bool EsdIsWide { get; init; } = true;
+
+    /// <summary>Arguments the game has room for in a command of a state machine</summary>
+    public int EsdMaxArguments { get; init; } = 60;
+
+    /// <summary>The one operation in the expressions of state machines that the game has no code for</summary>
+    public byte EsdMissingOp { get; init; } = 0xBB;
+
+    /// <summary>What the game takes in effects (FXR), or null when it has none</summary>
+    public FxrRules? Fxr { get; init; }
+
+    /// <summary>How the game reads its navigation files</summary>
+    public NavRules? Nav { get; init; }
+
+    /// <summary>How the game reads its cutscenes (MQB), or null when it has none</summary>
+    public CutsceneRules? Cutscenes { get; init; }
+
+    /// <summary>How the game reads the light files of maps</summary>
+    public LightRules? Lights { get; init; }
+
+    /// <summary>What kind of older effect file (FFX) the game takes</summary>
+    public FfxKind Ffx { get; init; }
+
     /// <summary>The game, to open its regulation</summary>
     public Game? Id { get; init; }
 
@@ -177,10 +204,12 @@ public sealed class GameReadProfile
     /// </summary>
     private (string Rule, Regex File)[] OwnMistakes { get; init; } = [];
 
-    internal bool IsOwnMistake(string rule, string file)
+    /// <param name="inner">The file itself, when the saved one holds it</param>
+    internal bool IsOwnMistake(string rule, string file, string inner)
     {
         foreach (var (known, files) in OwnMistakes)
             if ((known.Length == 0 || known == rule) && files.IsMatch(file)) return true;
+            else if (known == rule && files.IsMatch(inner[(inner.LastIndexOfAny(['/', '\\']) + 1)..])) return true;
         return false;
     }
 
@@ -189,6 +218,11 @@ public sealed class GameReadProfile
     public static readonly GameReadProfile ER = new()
     {
         Id = Game.ER,
+        Nav = new(7, uint.MaxValue) { NavmeshVersions = [2, 3, 4], MapConnections = true, BinderIds = true },
+        Lights = new(18),
+        Cutscenes = new(),
+        Fxr = FxrRules.ER,
+        EsdVersion = 3,
         Name = "Elden Ring",
         ParamsWithSharedIds = Files(@"^RandomAppearParam\.param"),
         MsbSharedIds = GameReadSeverity.Wrong,
@@ -215,6 +249,11 @@ public sealed class GameReadProfile
     public static readonly GameReadProfile NR = new()
     {
         Id = Game.NR,
+        Nav = new(8, 8) { NavmeshVersions = [4], MapConnections = true, BinderIds = true },
+        Lights = new(19),
+        Cutscenes = new(PlainNamesOnly: true),
+        Fxr = FxrRules.NR,
+        EsdVersion = 3,
         Name = "Nightreign",
         ParamsWithSharedIds = Files(@"^((AttachEffect|Item|Magic|NPCBot|SwordArts)Table|BuddyStone|MenuPropertyLayout|RandomAppear)Param\.param|^Ceremony\.param"),     // the tables have a row for each choice
         ParamTypeChecked = true,
@@ -242,6 +281,11 @@ public sealed class GameReadProfile
     public static readonly GameReadProfile AC6 = new()
     {
         Id = Game.AC6,
+        Nav = new(5, 7) { NavmeshVersions = [2, 3], SectionTypes = 12, MapConnections = true, Flying = true },
+        Lights = new(18),
+        Cutscenes = new(),
+        Fxr = FxrRules.AC6,
+        EsdVersion = 3,
         Name = "Armored Core VI",
         ParamIdsAreShared = true,      // 38 of its own params
         ParamTypeChecked = true,
@@ -269,6 +313,12 @@ public sealed class GameReadProfile
     public static readonly GameReadProfile SDT = new()
     {
         Id = Game.SDT,
+        Nav = new(4, 5) { NavmeshVersions = [2, 3, 4], GateVersions = [1, 2], FixedOrder = true, CompactNavmeshes = true, AnyGates = true },
+        Lights = new(16),
+        Cutscenes = new(),
+        Fxr = FxrRules.SDT,
+        EsdVersion = 3,
+        EsdMaxArguments = 30,
         Name = "Sekiro",
         ParamsWithSharedIds = Files(@"^(Cutscene|ModelSfx|Object|Phantom|ShopLineup|Talk|UpperArm)Param\.param"),
         ParamsUnused = Files(@"^default_(AIStandardInfo|EnemyBehavior)Bank\.param"),     // left over from an older game
@@ -302,6 +352,7 @@ public sealed class GameReadProfile
             ("", Files(@"\.2010$|_m\.partsbnd(\.dcx)?$|^c0010_c5000\.anibnd")),
             ("BND-FileId", Files(@"^wp_a_950[1-4](_l)?\.partsbnd")),     // models under 204 and 205
             ("TAE-NoParameters", Files(@"^c0000")),                     // event 943
+            ("FXR-Action", Files(@"^f00080004[234]\.fxr")),            // still as Dark Souls III has them
             ("TAE-ImportMissing", Files(@"^c(9520|9800|9820)\.anibnd")),
             ("TAE-NoSource", Files(@"^c9820\.anibnd")),
         ],
@@ -310,6 +361,12 @@ public sealed class GameReadProfile
     public static readonly GameReadProfile DS3 = new()
     {
         Id = Game.DS3,
+        Nav = new(3, 4) { NavmeshVersions = [2, 3], FixedOrder = true },
+        Lights = new(6, Atlases: true, HasDirectional: true),
+        Cutscenes = new(),
+        Fxr = FxrRules.DS3,
+        EsdVersion = 3,
+        EsdMaxArguments = 30,
         Name = "Dark Souls III",
         ParamLookup = ParamLookup.SortedFileCount,
         GparamVersions = [3],
@@ -336,6 +393,8 @@ public sealed class GameReadProfile
         OwnMistakes =
         [
             ("GPARAM-IdTable", Files(@"^s_template\.gparam")),
+            ("ESD-Version", Files(@"^t(100000|200701|201000|30070[56]|300720|350793|40079[0-2])\.esd")),     // unused, of an older build
+            ("ESD-Format", Files(@"^dummy\.esd")),       // a text file
             ("TAE-NoSource", Files(@"^c0000")),
             ("TAE-ImportMissing", Files(@"^c(0000|6100|6230)\.anibnd")),
             ("TAE-ImportLoop", Files(@"^c(2070|3021)\.anibnd")),
@@ -346,6 +405,9 @@ public sealed class GameReadProfile
     public static readonly GameReadProfile DS1R = new()
     {
         Id = Game.DS1R,
+        Ffx = FfxKind.Nodes,
+        EsdVersion = 1,
+        EsdMaxArguments = 30,
         Name = "Dark Souls Remastered",
         ParamsWithSharedIds = Files(@"^(LockCam|Object|SpEffectVfx)Param\.param|^default_AIStandardInfoBank\.param"),
         ParamLookup = ParamLookup.SortedFileCount,
@@ -385,6 +447,7 @@ public sealed class GameReadProfile
         OwnMistakes =
         [
             ("TAE-NoParameters", Files(@"\.remobnd")),              // event 161, in cutscenes
+            ("NVM-Format", Files(@"^n\d{4}B\dA99\.nvm")),          // in the byte order of the consoles, in a test map
             ("TAE-ImportMissing", Files(@"^c5290\.anibnd")),
             ("HKX-NoSkeleton", Files(@"^(c3290\.anibnd|o7220\.objbnd)")),
             ("TPF-Format", Files(@"^HR_F_0010(_M)?\.partsbnd")),      // one texture, HR_F_0010_tail_s
@@ -396,6 +459,12 @@ public sealed class GameReadProfile
     public static readonly GameReadProfile DS2S = new()
     {
         Id = Game.DS2S,
+        Nav = new() { Graph = 2 },
+        Lights = new(2, Wide: false, Atlases: true, HasDirectional: true),
+        Ffx = FfxKind.Objects,
+        EsdVersion = 2,
+        EsdMaxArguments = 30,
+        EsdMissingOp = 0xBC,
         Name = "Dark Souls II",
         ParamLookup = ParamLookup.FileOrder,
         ParamRows = (0x40, 24),
@@ -436,6 +505,13 @@ public sealed class GameReadProfile
     public static readonly GameReadProfile DS2 = new()
     {
         Id = Game.DS2,
+        Nav = new() { Graph = 1 },
+        Lights = new(2, Wide: false, Atlases: true, HasDirectional: true),
+        Ffx = FfxKind.Objects,
+        EsdVersion = 2,
+        EsdIsWide = false,
+        EsdMaxArguments = 30,
+        EsdMissingOp = 0xBC,
         Name = "Dark Souls II",
         ParamLookup = ParamLookup.FileOrder,
         ParamRows = (0x40, 12),
