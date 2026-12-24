@@ -9,11 +9,21 @@ public unsafe struct CSDlcImp
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x8)] public CSDlcPlatformImp_forSteam* DlcPlatformImp_forSteam;
-    [FieldOffset(0x10)] public byte Unk_10;
-    [FieldOffset(0x42)] public byte Unk_42;
-    [FieldOffset(0x43)] public byte Unk_43;
-    [FieldOffset(0x44)] public byte Unk_44;
-    [FieldOffset(0x45)] public byte Unk_45;
+
+    /// <summary>1 for each DLC number that is installed.</summary>
+    [FieldOffset(0x10)] [Source("F4B070 asks Steam for each entry; F4A420 (ApplyEventFlag) reads it")] public fixed byte InstalledDlc[50];
+
+    /// <summary>True when the installed DLC should be checked again.</summary>
+    [FieldOffset(0x42)] [Source("F4B070 checks the DLC again and clears it; FBC520")] public bool IsRecheckRequested;
+
+    /// <summary>True when the title screen still has to show the message about DLC.</summary>
+    [FieldOffset(0x43)] [Source("AA8860 and F4C870; F25AE0")] public bool IsChangeNoticePending;
+
+    /// <summary>True once the DLC event flags were written.</summary>
+    [FieldOffset(0x44)] [Source("F4A420 (ApplyEventFlag) sets it, F4B100 (ValidateEventFlag_forSteam) needs it")] public bool IsEventFlagApplied;
+
+    /// <summary>0 = not mounted, 1 = mounted, 2 = a mounted DLC is gone.</summary>
+    [FieldOffset(0x45)] [Source("F4B300 works only when it is not 1, F4B070 sets 2 when a DLC is gone")] public byte DlcState;
     [FieldOffset(0x48)] public ulong Unk_48;
     [FieldOffset(0x50)] public ulong Unk_50;
     [FieldOffset(0x58)] public ulong Unk_58;

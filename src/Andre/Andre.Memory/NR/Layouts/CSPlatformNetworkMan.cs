@@ -17,7 +17,5 @@ public unsafe struct CSPlatformNetworkMan
     [FieldOffset(0xD0)] public ulong Unk_D0;
     [FieldOffset(0xE0)] public uint Unk_E0;
     [FieldOffset(0xEA)] public byte Unk_EA;
-
-    /// <summary>vtable of an embedded FD4::FD4TimeTemplate&lt;float&gt;, whose own fields aren't traced</summary>
-    [FieldOffset(0xF0)] public nint FD4TimeTemplate_float;
+    [FieldOffset(0xF0)] public FD4TimeTemplate_float FD4TimeTemplate_float;
 }

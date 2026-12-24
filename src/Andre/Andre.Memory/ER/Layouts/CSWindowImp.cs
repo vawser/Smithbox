@@ -74,8 +74,8 @@ public unsafe struct CSWindowImp
     /// <summary>Monitor the window is on, as an index</summary>
     [FieldOffset(0x66)] [Source("picks the monitor whose rectangle is used (E9AE20)")] public byte MonitorIndex;
 
-    /// <summary>Frames in a row in which the window and drawing size differ</summary>
-    [FieldOffset(0x68)] [Source("counts up while the size differs, above 2 triggers a change (E93D80)")] public short SizeMismatchFrames;
+    /// <summary>Frames in a row in which the window has its final size and mode; stops at 2, which counts as settled</summary>
+    [FieldOffset(0x68)] [Source("E93D80 raises it while E952F0 finds that the window and drawing size are as asked for, holds it at 2, and sets 0 as soon as they are not")] public short SizeMatchFrames;
 
     /// <summary>Width in pixels in windowed mode (in use)</summary>
     [FieldOffset(0x6C)] [Source("config member 0, saved to GraphicsConfig.xml as Resolution-WindowScreenWidth")] public int WindowedWidth;

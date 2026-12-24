@@ -117,8 +117,8 @@ public unsafe struct ChrIns
     public readonly bool IsWithinChrLimit => (Flags_1B5 >> 1 & 1) != 0;
     public readonly bool IsHostActive => (Flags_1B5 >> 2 & 1) != 0;
 
-    /// <summary>The condition bits of 1B4 in the last frame.</summary>
-    [FieldOffset(0x1B8)] [Source("3EDD60 compares it with 1B4")] public uint PreviousActivateConditions;
+    /// <summary>The active condition bits before their last change.</summary>
+    [FieldOffset(0x1B8)] [Source("3F8800 copies 1B4 here when the new bits in 1B0 differ from it")] public uint PreviousActivateConditions;
 
     /// <summary>Seconds until ActivateState must be finished, even when the fade isn't.</summary>
     [FieldOffset(0x1BC)] [Source("3EDD60, 3EDEA0 and 3EA090 set 3 or 5; 3F8180 counts it down and ends the state at 0")] public float ActivateStateTimeLeft;

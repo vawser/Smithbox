@@ -8,14 +8,21 @@ namespace Andre.Memory.NR;
 public unsafe struct CSClothImp
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x20)] public ulong Unk_20;
 
-    /// <summary>vtable of an embedded FD4::FD4TimeTemplate&lt;float&gt;, whose own fields aren't traced</summary>
-    [FieldOffset(0x28)] public nint FD4TimeTemplate_float;
-    [FieldOffset(0x30)] public float Unk_30;
+    /// <summary>Allocator of the list of removed bodies</summary>
+    [FieldOffset(0x8)] [Source("D84710 passes it as the head of the vector at +10")] public nint RemovedBodiesAllocator;
+
+    /// <summary>Start of the list of physics bodies that were removed</summary>
+    [FieldOffset(0x10)] [Source("D84710 (from the ragdoll's removal DB4880) adds body IDs; D84CE0 tells the cloth about each and empties the list")] public nint RemovedBodiesBegin;
+
+    /// <summary>End of the list of removed bodies</summary>
+    [FieldOffset(0x18)] [Source("D84749 adds an entry here, D84DC8 sets it back to the start")] public nint RemovedBodiesEnd;
+
+    /// <summary>End of the memory of the list of removed bodies</summary>
+    [FieldOffset(0x20)] [Source("D84743 compares the end with it before it enlarges the list")] public nint RemovedBodiesCapacityEnd;
+
+    /// <summary>Seconds the cloth moves on in this frame</summary>
+    [FieldOffset(0x30)] [Source("D84B60 sets it to a fixed step for the frame rate; 3E2E20 passes it to the cloth of characters")] public float FrameTime;
     [FieldOffset(0x38)] public uint Unk_38;
     [FieldOffset(0x3C)] public uint Unk_3C;
     [FieldOffset(0x40)] public byte Unk_40;

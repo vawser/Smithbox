@@ -2,18 +2,29 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSNpcBotManImpl. Its size isn't known: the struct ends at the last field found.</summary>
+/// <summary>CS::CSNpcBotManImpl. Its size isn't known: the struct ends at the last field found. Computer players that fill the party; an event asks for them.</summary>
 [GameClass("CS::CSNpcBotManImpl")]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
 public unsafe struct CSNpcBotMan
 {
-    [FieldOffset(0x4)] public byte Unk_4;
-    [FieldOffset(0x8)] public uint Unk_8;
-    [FieldOffset(0xC)] public uint Unk_C;
-    [FieldOffset(0x10)] public uint Unk_10;
+    /// <summary>Param row the bots were made from, -1 for none.</summary>
+    [FieldOffset(0x0)] [Source("38CF70 stores the number given by EMEVD 2003[97]; 38D110 sets -1")] public int BotGroupId;
+
+    /// <summary>The bots still have to be created.</summary>
+    [FieldOffset(0x4)] [Source("38CF70 sets it, 38D280 creates the bots and clears it")] public bool SpawnRequest;
+
+    /// <summary>Setup of the first bot.</summary>
+    [FieldOffset(0x8)] [Source("38CF70 fills it, 38E980 creates the first bot from it")] public NpcBotSetup FirstBotSetup;
+
+    /// <summary>Setup of the second bot.</summary>
+    [FieldOffset(0x14)] [Source("38CF70 fills it, 38E980 creates the second bot from it")] public NpcBotSetup SecondBotSetup;
     [FieldOffset(0x20)] public ulong Unk_20;
-    [FieldOffset(0x28)] public ulong Unk_28;
-    [FieldOffset(0x30)] public ulong Unk_30;
-    [FieldOffset(0x40)] public float Unk_40;
+
+    /// <summary>The two places for bots, 16 bytes each: the handle, then at 9 whether the bot is to be removed.</summary>
+    [FieldOffset(0x28)] [Source("38E980 stores the handle of each bot; 38D8D0 goes through it")] public nint BotsBegin;
+    [FieldOffset(0x30)] [Source("end of the vector that starts at BotsBegin")] public nint BotsEnd;
+
+    /// <summary>Seconds until the next try to create the bots.</summary>
+    [FieldOffset(0x40)] [Source("38D280 counts it down, sets 1 when no free place was found and tries again below 0")] public float SpawnRetryTimer;
     [FieldOffset(0x48)] public ulong Unk_48;
 }

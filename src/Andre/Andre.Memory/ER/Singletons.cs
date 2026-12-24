@@ -17,7 +17,7 @@ public static class Singletons
     public static readonly Singleton<CSBugReportManager> CSBugReportManager = new("CS::CSBugReportManagerImpl", 0x3D8BC98, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 74 ?? 83 C8 FF", 3, 7));
     public static readonly Singleton<CSBulletManager> CSBulletManager = new("CS::CSBulletManagerImp", 0x3D697C8, new("48 8B 0D ?? ?? ?? ?? 40 88 74 24 38", 3, 7));
     public static readonly Singleton<CSCamera> CSCamera = new("CS::CSCameraImp", 0x3D699E8, new("48 8B 0D ?? ?? ?? ?? 48 8D 97 E0 00 00 00", 3, 7));
-    public static readonly Singleton<CSCheatEOSImp> CSCheatEOSImp = new("CS::CSCheatEOSImp", 0x3D8C660, new("48 8B 05 ?? ?? ?? ?? 83 B8 9C 00 00 00 00", 3, 7));
+    public static readonly Singleton<CSCheatEOS> CSCheatEOS = new("CS::CSCheatEOSImp", 0x3D8C660, new("48 8B 05 ?? ?? ?? ?? 83 B8 9C 00 00 00 00", 3, 7));
     public static readonly Singleton<CSClothImp> CSClothImp = new("CS::CSClothImp", 0x3D7CFB8, new("48 8B 05 ?? ?? ?? ?? 80 78 44 00", 3, 7));
     public static readonly OpaqueSingleton CSDebugScreenNotifyMsgMan = new("CS::CSDebugScreenNotifyMsgManImp", 0x3D6E458, new("48 8B 05 ?? ?? ?? ?? 44 88 B0 88 00 00 00", 3, 7));
     public static readonly Singleton<CSDelayDeleteMan> CSDelayDeleteMan = new("CS::CSDelayDeleteManImp", 0x4590748, new("48 8B 0D ?? ?? ?? ?? 48 8B 93 B8 28 00 00", 3, 7));

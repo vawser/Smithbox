@@ -2,12 +2,14 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSWordCheckerImpl</summary>
+/// <summary>CS::CSWordCheckerImpl. Checks names and messages for blocked words</summary>
 [GameClass("CS::CSWordCheckerImpl", Vtable = 0x2CA2A58, Size = 0x18)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSWordCheckerImpl
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public CSWordCheckerImpl_8* Unk_8;
+
+    /// <summary>Word filter built from the blocked word list</summary>
+    [FieldOffset(0x8)] [Source("0xC8 byte object made in the constructor (E02D6D)")] public CSWordCheckerImpl_8* Filter;
     [FieldOffset(0x10)] public ulong Unk_10;
 }

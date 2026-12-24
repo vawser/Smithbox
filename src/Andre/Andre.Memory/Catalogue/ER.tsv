@@ -895,7 +895,7 @@ CS::CSNetFpsCheckStep	2BA29E8		CS::CSStepLocal<CS::CSNetFpsCheckStep>@0|FD4::FD4
 CS::CSNetManImp	29CFEB8	100	
 CS::CSNetPcCopyInfoDownloadJob	2B44570	90	CS::ServerRequestJob@0|CS::FixOrderJobSequence@0|CS::MenuJob@0|DLUT::DLReferenceCountObject@0
 CS::CSNetPcCopyInfoUploadJob	2B44538	A8	CS::ServerRequestJob@0|CS::FixOrderJobSequence@0|CS::MenuJob@0|DLUT::DLReferenceCountObject@0
-CS::CSNetPenaltyManager	29D0178		
+CS::CSNetPenaltyManager	29D0178	10	
 CS::CSNetSosDb	29D1480	680	CS::CSNetDb@0
 CS::CSNetSosDbItem	29D1688	260	CS::CSNetDbItem@0
 CS::CSNetSpiritualStatueDb	29D1E10	88	CS::CSNetDb@0
@@ -2121,7 +2121,7 @@ CS::SceneObjProxy	2A99BE0		CS::ComponentProxy@0
 CS::SceneObjStateControl	2A99F48		
 CS::SceneObjTab	2A99FB8		CS::SceneObjProxy@0|CS::ComponentProxy@0
 CS::ScoreViewParts	2AEF668		
-CS::ServerRequestJob	2B409C0	A0	CS::FixOrderJobSequence@0|CS::MenuJob@0|DLUT::DLReferenceCountObject@0
+CS::ServerRequestJob	2B409C0	80	CS::FixOrderJobSequence@0|CS::MenuJob@0|DLUT::DLReferenceCountObject@0
 CS::SessionCreateJob	2B40DB8	78	CS::FixOrderJobSequence@0|CS::MenuJob@0|DLUT::DLReferenceCountObject@0
 CS::SessionLeaveJob	2B40DD8	68	CS::FixOrderJobSequence@0|CS::MenuJob@0|DLUT::DLReferenceCountObject@0
 CS::ShaderResCap	2B7AB08		FD4::FD4ResCap@0|FD4::FD4ResCapHolderItem@0

@@ -14,8 +14,16 @@ public unsafe struct CSPcKeyConfigImp
     [FieldOffset(0x28)] public ulong Unk_28;
     [FieldOffset(0x30)] public uint Unk_30;
     [FieldOffset(0x38)] public ulong Unk_38;
-    [FieldOffset(0x40)] public ulong Unk_40;
-    [FieldOffset(0x49)] public byte Unk_49;
+
+    /// <summary>Mouse speed, 10 is normal.</summary>
+    [FieldOffset(0x40)] [Source("F66C50 multiplies the mouse movement by it and 0.1")] public sbyte MouseSensitivity;
+    [FieldOffset(0x42)] public byte Unk_42;
+    [FieldOffset(0x43)] public sbyte Unk_43;
+    [FieldOffset(0x44)] public sbyte Unk_44;
+    [FieldOffset(0x45)] public sbyte Unk_45;
+
+    /// <summary>Kind of keyboard, used to show the right key names.</summary>
+    [FieldOffset(0x49)] [Source("79D100 and four more pick the key name table by it")] public byte KeyboardLayout;
     [FieldOffset(0x58)] public ulong Unk_58;
     [FieldOffset(0x68)] public byte Unk_68;
 }

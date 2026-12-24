@@ -2,28 +2,68 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSDelayDeleteManImp. Its size isn't known: the struct ends at the last field found.</summary>
+/// <summary>CS::CSDelayDeleteManImp. Its size isn't known: the struct ends at the last field found. Frees objects some frames later, in part on a worker thread, when nothing can use them any more</summary>
 [GameClass("CS::CSDelayDeleteManImp")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1D8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct CSDelayDeleteMan
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0xC)] public uint Unk_C;
-    [FieldOffset(0x10)] public ulong Unk_10;
+    /// <summary>Allocator of the manager</summary>
+    [FieldOffset(0x0)] [Source("FA7470 allocates job nodes with it, FA6FD0 frees the queues with it")] public nint Allocator;
+
+    /// <summary>Number of delay queues, one per frame of delay</summary>
+    [FieldOffset(0xC)] [Source("FA88A0 moves this many queues along each frame; FA7470 limits the delay to one less")] public uint QueueCount;
+
+    /// <summary>First and last job for each frame of delay, 16 bytes each; for jobs done on the game thread</summary>
+    [FieldOffset(0x10)] [Source("FA7470 adds a job by its delay; FA88A0 takes queue 0 and moves the others one down")] public nint DelayQueues;
     [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x20)] public ulong Unk_20;
-    [FieldOffset(0x30)] public ulong Unk_30;
-    [FieldOffset(0x38)] public ulong Unk_38;
-    [FieldOffset(0x40)] public uint Unk_40;
-    [FieldOffset(0x44)] public uint Unk_44;
-    [FieldOffset(0x4C)] public byte Unk_4C;
-    [FieldOffset(0x60)] public ulong Unk_60;
-    [FieldOffset(0x68)] public ulong Unk_68;
-    [FieldOffset(0x70)] public ulong Unk_70;
-    [FieldOffset(0x78)] public ulong Unk_78;
-    [FieldOffset(0x80)] public ulong Unk_80;
+
+    /// <summary>First unused job node; null for none</summary>
+    [FieldOffset(0x20)] [Source("FA7470 takes a node from it before it allocates one")] public nint FirstFreeNode;
+
+    /// <summary>Last unused job node</summary>
+    [FieldOffset(0x28)] [Source("FA8670 puts finished nodes behind it")] public nint LastFreeNode;
+
+    /// <summary>First job whose delay is over</summary>
+    [FieldOffset(0x30)] [Source("FA88A0 moves queue 0 here; FA8670 runs the jobs from it")] public nint FirstReadyJob;
+
+    /// <summary>Last job whose delay is over</summary>
+    [FieldOffset(0x38)] [Source("FA88A0 adds the next jobs behind it")] public nint LastReadyJob;
+
+    /// <summary>Number of jobs that are not done yet</summary>
+    [FieldOffset(0x40)] [Source("FA7470 raises it, FA8670 lowers it for each finished job")] public uint JobCount;
+
+    /// <summary>Most jobs that waited at one time</summary>
+    [FieldOffset(0x44)] [Source("FA7470 raises it to JobCount when that is higher")] public uint MaxJobCount;
+
+    /// <summary>Number of jobs whose delay is over</summary>
+    [FieldOffset(0x48)] [Source("FA88A0 adds the jobs it moves to the ready list, FA8670 lowers it")] public uint ReadyJobCount;
+
+    /// <summary>True once the prepared job nodes did not suffice</summary>
+    [FieldOffset(0x4C)] [Source("FA7470 sets it when no free node is left and one has to be allocated")] public bool IsNodeAllocated;
+
+    /// <summary>Number of jobs run in the last round</summary>
+    [FieldOffset(0x5C)] [Source("FA8670 clears it at its start and raises it for each job")] public uint RunJobCount;
+
+    /// <summary>First and last job for each frame of delay, 16 bytes each; for jobs done on the worker thread</summary>
+    [FieldOffset(0x60)] [Source("FA7470 adds jobs here that may run on the worker; FA88A0 moves it along like DelayQueues")] public nint BackgroundDelayQueues;
+
+    /// <summary>First job that waits for the worker thread</summary>
+    [FieldOffset(0x68)] [Source("FA88A0 collects the jobs of queue 0 here until the worker is free")] public nint FirstBackgroundJob;
+
+    /// <summary>Last job that waits for the worker thread</summary>
+    [FieldOffset(0x70)] [Source("FA88A0 adds the next jobs behind it")] public nint LastBackgroundJob;
+
+    /// <summary>First job given to the worker thread</summary>
+    [FieldOffset(0x78)] [Source("FA88A0 moves the jobs from here to the ready list when the worker has finished")] public nint FirstWorkerJob;
+
+    /// <summary>Last job given to the worker thread</summary>
+    [FieldOffset(0x80)] [Source("FA88A0 uses it as the end of that list and clears it with it")] public nint LastWorkerJob;
     [FieldOffset(0x88)] public ulong Unk_88;
     [FieldOffset(0x90)] public ulong Unk_90;
-    [FieldOffset(0x98)] public byte Unk_98;
-    [FieldOffset(0xA0)] public DLNonCopyable DLNonCopyable;
+
+    /// <summary>True while the worker thread handles jobs</summary>
+    [FieldOffset(0x98)] [Source("FA88A0 asks for the result of the work at 90 only while it is set, then clears it")] public bool IsWorkerBusy;
+
+    /// <summary>Lock of the job queues</summary>
+    [FieldOffset(0xA0)] [Source("vtable of an embedded DLKR::DLPlainLightMutex, whose own fields aren't traced")] public nint JobsLock;
 }

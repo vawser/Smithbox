@@ -30,8 +30,8 @@ public unsafe struct EquipGameData
     /// <summary>Items to give back, with the count to restore.</summary>
     [FieldOffset(0x340)] [Source("read by the code that gives back the recorded count minus the current one, then cleared")] public UsedItemRecord* UsedItemRecord;
 
-    /// <summary>Item instance handle of every equipment, quick item and pouch slot.</summary>
-    [FieldOffset(0x348)] [Source("saved after the replenish settings; quick item code writes the same handles")] public fixed int SlotGaitemHandles[39];
+    /// <summary>Item ID of every equipment, quick item and pouch slot, with the item category in the top four bits; -1 for empty.</summary>
+    [FieldOffset(0x348)] [Source("saved after the replenish settings; 24BB00 and 24BB20 store what 24C7F0 looks up from the handle, and 24F810 tests it for the goods category (40000000) before reading EquipParamGoods")] public fixed int SlotItemIds[39];
 
     /// <summary>The player this equipment belongs to.</summary>
     [FieldOffset(0x3F0)] [Source("constructor argument; read back for ExtraTalismanSlots")] public PlayerGameData* PlayerGameData;

@@ -73,8 +73,8 @@ public unsafe struct FileDevice
     /// <summary>Kind of the device; 1, 2 or 5</summary>
     [FieldOffset(0x298)] [Source("constructor argument: 1, 2 or 5 in the load manager")] public int DeviceKind;
 
-    /// <summary>Extra wait in each loop of the thread, in milliseconds</summary>
-    [FieldOffset(0x29C)] [Source("passed to the sleep in the thread loop")] public uint LoopSleep;
+    /// <summary>Extra wait in each loop of the thread, in microseconds; rounded up to whole milliseconds, 0 for none</summary>
+    [FieldOffset(0x29C)] [Source("the thread loop 26F36B0 passes it to 1F0DFF0, which adds 999 and divides by 1000 before the sleep")] public uint LoopSleep;
 
     /// <summary>Most bytes read at once</summary>
     [FieldOffset(0x2A0)] [Source("limits the bytes of one read")] public uint ReadBlockSize;

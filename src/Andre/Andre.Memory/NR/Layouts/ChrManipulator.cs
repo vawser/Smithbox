@@ -8,5 +8,5 @@ namespace Andre.Memory.NR;
 public unsafe struct ChrManipulator
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0xA8)] public ulong Unk_A8;
+    [FieldOffset(0xA8)] [Source("same use as in ER, function 3A2D30")] public ChrIns* Owner;
 }

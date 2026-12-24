@@ -8,37 +8,66 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2A0)]
 public unsafe struct CSRagdollIns
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ushort Unk_8;
-    [FieldOffset(0xA)] public ushort Unk_A;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x0)] public CSPhysIns Base;
     [FieldOffset(0x60)] public ulong Unk_60;
-    [FieldOffset(0x78)] public ulong Unk_78;
+
+    /// <summary>Havok ragdoll with the body and constraint IDs</summary>
+    [FieldOffset(0x78)] [Source("body IDs at its +28 and constraint IDs at its +38")] public nint PhysicsSystem;
     [FieldOffset(0x80)] public CSPhysicsAppendData PhysicsAppendData;
-    [FieldOffset(0xC8)] public ulong Unk_C8;
-    [FieldOffset(0xD0)] public ulong Unk_D0;
+
+    /// <summary>State of each body</summary>
+    [FieldOffset(0xC8)] [Source("20h bytes per body; +1A bit 0 enabled, bit 1 forced off")] public nint BodyStates;
+
+    /// <summary>State of each constraint</summary>
+    [FieldOffset(0xD0)] [Source("DB4630 walks 20h bytes for each constraint of +78")] public nint ConstraintStates;
     [FieldOffset(0xE0)] public ulong Unk_E0;
-    [FieldOffset(0xE8)] public uint Unk_E8;
-    [FieldOffset(0xF0)] public byte Unk_F0;
-    [FieldOffset(0xF8)] public ulong Unk_F8;
+
+    /// <summary>Collision filter setting the bodies have now</summary>
+    [FieldOffset(0xE8)] [Source("DB5940 stores its argument here and sets it on every body")] public int AppliedFilterSetting;
+
+    /// <summary>Collision filter setting asked for; applied to the bodies when it differs from AppliedFilterSetting</summary>
+    [FieldOffset(0xEC)] [Source("3A0970 writes the wanted setting, DB5940 the applied one")] public int WantedFilterSetting;
+    [FieldOffset(0xF0)] public uint Unk_F0;
+
+    /// <summary>Flags of each body</summary>
+    [FieldOffset(0xF8)] [Source("8 bytes per body, bit value 2 tested in DB4240 and DB5940")] public nint BodyFlags;
     [FieldOffset(0x100)] public uint Unk_100;
-    [FieldOffset(0x114)] public byte Unk_114;
+
+    /// <summary>How the ragdoll should move: 0 follows the animation, 2 physics, 3 fixed physics, 4 physics blended with the animation; 1 does nothing</summary>
+    [FieldOffset(0x114)] [Source("DB5800 stores it from the character's saved state, and turns 3 into 2 when +254 is set")] public byte MotionMode;
+
+    /// <summary>Whether the collision filter must be set again</summary>
+    [FieldOffset(0x119)] [Source("DB5940 clears it after updating the filter")] public bool IsFilterUpdatePending;
     [FieldOffset(0x120)] public ulong Unk_120;
-    [FieldOffset(0x1F4)] public uint Unk_1F4;
+
+    /// <summary>Index of the body with its own collision filter, -1 = none</summary>
+    [FieldOffset(0x1F4)] [Source("DB5940 compares each body index with it and treats that body apart; the constructor sets -1")] public int SpecialFilterBody;
     [FieldOffset(0x1FC)] public byte Unk_1FC;
     [FieldOffset(0x200)] public ulong Unk_200;
     [FieldOffset(0x210)] public Vector4 Unk_210;
     [FieldOffset(0x220)] public Vector4 Unk_220;
     [FieldOffset(0x230)] public Vector4 Unk_230;
     [FieldOffset(0x240)] public Vector4 Unk_240;
-    [FieldOffset(0x250)] public byte Unk_250;
+
+    /// <summary>Debug: draws the ragdoll bodies</summary>
+    [FieldOffset(0x250)] [Source("DB4510 then runs DB8A40, which draws each body and, with +253, its name")] public bool DrawBodies;
     [FieldOffset(0x251)] public byte Unk_251;
-    [FieldOffset(0x252)] public byte Unk_252;
-    [FieldOffset(0x254)] public byte Unk_254;
+
+    /// <summary>Debug: draws the bones of the ragdoll skeleton</summary>
+    [FieldOffset(0x252)] [Source("DB4510 then runs DB9180, which draws the bones with their numbers as \"[%d]\"")] public bool DrawSkeleton;
+
+    /// <summary>Debug: writes the name of each drawn body</summary>
+    [FieldOffset(0x253)] [Source("DB8C7C tests it before DB8A40 writes the text of a body (\"部位%02d\")")] public bool DrawBodyNames;
+
+    /// <summary>Debug: use normal physics where the mode asks for fixed physics</summary>
+    [FieldOffset(0x254)] [Source("DB5850 turns motion mode 3 into 2 when it is set")] public bool ReplaceFixedPhysics;
     [FieldOffset(0x255)] public byte Unk_255;
     [FieldOffset(0x258)] public ulong Unk_258;
     [FieldOffset(0x260)] public ulong Unk_260;
-    [FieldOffset(0x268)] public uint Unk_268;
-    [FieldOffset(0x270)] public uint Unk_270;
+
+    /// <summary>Debug: index of the only body to draw, -1 = all</summary>
+    [FieldOffset(0x268)] [Source("DB8B90 skips the other bodies unless it is -1")] public int DrawnBody;
+
+    /// <summary>Debug: index of the only bone to draw, -1 = all</summary>
+    [FieldOffset(0x270)] [Source("DB9383 skips the other bones unless it is -1")] public int DrawnBone;
 }

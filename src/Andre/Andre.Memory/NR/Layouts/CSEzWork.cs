@@ -1,0 +1,34 @@
+using System.Runtime.InteropServices;
+
+namespace Andre.Memory.NR;
+
+/// <summary>CS::CSEzWork. A group of worker threads and the jobs that wait for them.</summary>
+[GameClass("CS::CSEzWork", Vtable = 0x2CDB928, Size = 0xF0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xF0)]
+public unsafe struct CSEzWork
+{
+    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x8)] [Source("list allocator")] public nint PendingAllocator;
+
+    /// <summary>Head of the list of jobs that wait for a thread.</summary>
+    [FieldOffset(0x10)] [Source("same use as in ER, function FB02D0")] public nint PendingJobsHead;
+    [FieldOffset(0x18)] [Source("list size beside its head")] public long PendingJobCount;
+
+    /// <summary>vtable of an embedded DLKR::DLPlainAdaptiveMutex&lt;-1&gt;, whose own fields aren't traced</summary>
+    [FieldOffset(0x20)] public nint DLPlainAdaptiveMutex_1;
+    [FieldOffset(0x58)] [Source("list allocator")] public nint FinishedAllocator;
+
+    /// <summary>Head of the list of jobs that are done.</summary>
+    [FieldOffset(0x60)] [Source("FB1190 adds a job after a thread ran it")] public nint FinishedJobsHead;
+    [FieldOffset(0x68)] [Source("list size beside its head")] public long FinishedJobCount;
+
+    /// <summary>vtable of an embedded DLKR::DLPlainAdaptiveMutex&lt;-1&gt;, whose own fields aren't traced</summary>
+    [FieldOffset(0x70)] public nint DLPlainAdaptiveMutex_1_70;
+    [FieldOffset(0xA8)] [Source("vtable of an embedded CS::CSEzUpdateTask<CS::CSEzRabbitTask,CS::CSEzWork>, whose own fields aren't traced")] public nint FinishTask;
+    [FieldOffset(0xC8)] public CSEzWork* Unk_C8;
+    [FieldOffset(0xD8)] [Source("list allocator")] public nint ThreadAllocator;
+
+    /// <summary>Head of the list of worker threads.</summary>
+    [FieldOffset(0xE0)] [Source("the constructor adds each numbered thread, FB10D0 wakes them")] public nint ThreadsHead;
+    [FieldOffset(0xE8)] public ulong Unk_E8;
+}

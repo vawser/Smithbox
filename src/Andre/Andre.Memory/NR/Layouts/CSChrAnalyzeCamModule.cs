@@ -7,6 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSChrAnalyzeCamModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)] public CSChrModuleBase Base;
     [FieldOffset(0x12)] public byte Unk_12;
 }

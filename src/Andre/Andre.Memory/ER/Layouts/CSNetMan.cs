@@ -12,13 +12,19 @@ public unsafe struct CSNetMan
     [FieldOffset(0x8)] public uint Unk_8;
     [FieldOffset(0xC)] public uint Unk_C;
     [FieldOffset(0x10)] public byte Unk_10;
-    [FieldOffset(0x11)] public byte Unk_11;
+
+    /// <summary>The multiplayer privilege of the account should be checked.</summary>
+    [FieldOffset(0x11)] [Source("InGameStep runs CSMultiplayPrivilegeCheckStep while it is set, then clears it")] public bool IsPrivilegeCheckRequested;
 
     /// <summary>The multiplayer session is being wrapped up.</summary>
     [FieldOffset(0x12)] [Source("boss clear, death restart and colosseum end set it, starting to host (CB5910) and MoveMapStep clear it, TestNetStep STEP_Update reads it")] public bool IsSessionEnding;
-    [FieldOffset(0x13)] public byte Unk_13;
+
+    /// <summary>The session has been closed.</summary>
+    [FieldOffset(0x13)] [Source("inferred: set when CB69B0 clears the session, makes JoinSessionWaitJob fail")] public bool HasSessionClosed;
     [FieldOffset(0x14)] public byte Unk_14;
-    [FieldOffset(0x15)] public byte Unk_15;
+
+    /// <summary>The connection was lost because the system was suspended.</summary>
+    [FieldOffset(0x15)] [Source("online mode step raises OnSuspendResumeLanDisconnect")] public bool HasResumedFromSuspend;
     [FieldOffset(0x16)] public byte Unk_16;
 
     /// <summary>The account isn't allowed to play online.</summary>
@@ -26,7 +32,9 @@ public unsafe struct CSNetMan
 
     /// <summary>Online play is blocked because the frame rate check failed.</summary>
     [FieldOffset(0x18)] [Source("CSNetFpsCheckStep STEP_ApplyResult sets it on failure, NetworkCheckJob shows GR_System_Message 4161 for it")] public bool HasFrameRateError;
-    [FieldOffset(0x19)] public byte Unk_19;
+
+    /// <summary>The connection to the game server was lost.</summary>
+    [FieldOffset(0x19)] [Source("online mode step raises OnDisconnectGameServer")] public bool HasGameServerDisconnected;
     [FieldOffset(0x1A)] public byte Unk_1A;
 
     /// <summary>Map the player is in, as used for matching.</summary>
@@ -77,7 +85,9 @@ public unsafe struct CSNetMan
     [FieldOffset(0xA8)] [Source("created by 1CD9C0, runs the break-in jobs")] public InvasionCtrl* InvasionCtrl;
     [FieldOffset(0xB0)] [Source("created by 1CD9C0, holds CSQuickMatchingCtrl and CSBattleRoyalContext")] public QuickMatchMan* QuickMatchMan;
     [FieldOffset(0xB8)] [Source("created by 1CD9C0, both halves update as CSVisitorMatchingCtrl")] public VisitorMatching* VisitorMatching;
-    [FieldOffset(0xC0)] public CSNetMan_C0* Unk_C0;
+
+    /// <summary>Penalty for leaving sessions early.</summary>
+    [FieldOffset(0xC0)] [Source("allocated by 1CD9C0")] public CSNetPenaltyManager* PenaltyManager;
     [FieldOffset(0xC8)] public CSEzUpdateTask_CSEzTask EzUpdateTask_CSEzTask;
 
     /// <summary>When set, everything online counts as coming from the player's own password group. Nothing was found that sets it.</summary>

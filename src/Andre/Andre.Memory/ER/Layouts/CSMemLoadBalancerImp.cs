@@ -18,8 +18,8 @@ public unsafe struct CSMemLoadBalancerImp
     /// <summary>Part of the heap that is free, 0 to 1</summary>
     [FieldOffset(0x18)] [Source("FreeMemory divided by TotalMemory")] public float FreeRatio;
 
-    /// <summary>How fast an effect fades in or out, per second</summary>
-    [FieldOffset(0x1C)] [Source("multiplied by the frame time to move the fades; set to 0.5")] public float FadeRate;
+    /// <summary>How long an effect takes to fade in or out, in seconds</summary>
+    [FieldOffset(0x1C)] [Source("6E4FD0 divides the frame time by it to move the fades; set to 0.5")] public float FadeTime;
 
     /// <summary>The level rises while the free part is under this</summary>
     [FieldOffset(0x20)] [Source("FreeRatio under it counts towards a higher level; set to 0.1")] public float LowFreeRatio;
@@ -70,7 +70,7 @@ public unsafe struct CSMemLoadBalancerImp
     [FieldOffset(0x58)] [Source("text HiResTexDistScale(Lv1)")] public nint TexDistLv1Name;
 
     /// <summary>How far the first cut is taken back: 1 while it is not in force, 0 while it is fully in force</summary>
-    [FieldOffset(0x60)] [Source("E11350 raises it by FadeRate while Level is under the threshold and lowers it otherwise")] public float TexDistLv1Fade;
+    [FieldOffset(0x60)] [Source("E11350 raises it by the frame time over FadeTime while Level is under the threshold and lowers it otherwise")] public float TexDistLv1Fade;
 
     /// <summary>True while the first cut is not in force</summary>
     [FieldOffset(0x64)] [Source("written as Level under the threshold")] public bool IsTexDistLv1Normal;
@@ -82,7 +82,7 @@ public unsafe struct CSMemLoadBalancerImp
     [FieldOffset(0x70)] [Source("text HiResTexDistScale(Lv2)")] public nint TexDistLv2Name;
 
     /// <summary>How far the second cut is taken back: 1 while it is not in force, 0 while it is fully in force</summary>
-    [FieldOffset(0x78)] [Source("E11350 raises it by FadeRate while Level is under the threshold and lowers it otherwise")] public float TexDistLv2Fade;
+    [FieldOffset(0x78)] [Source("E11350 raises it by the frame time over FadeTime while Level is under the threshold and lowers it otherwise")] public float TexDistLv2Fade;
 
     /// <summary>True while the second cut is not in force</summary>
     [FieldOffset(0x7C)] [Source("written as Level under the threshold")] public bool IsTexDistLv2Normal;
@@ -94,7 +94,7 @@ public unsafe struct CSMemLoadBalancerImp
     [FieldOffset(0x88)] [Source("text HiResTexDistScale(Lv3)")] public nint TexDistLv3Name;
 
     /// <summary>How far the third cut is taken back: 1 while it is not in force, 0 while it is fully in force</summary>
-    [FieldOffset(0x90)] [Source("E11350 raises it by FadeRate while Level is under the threshold and lowers it otherwise")] public float TexDistLv3Fade;
+    [FieldOffset(0x90)] [Source("E11350 raises it by the frame time over FadeTime while Level is under the threshold and lowers it otherwise")] public float TexDistLv3Fade;
 
     /// <summary>True while the third cut is not in force</summary>
     [FieldOffset(0x94)] [Source("written as Level under the threshold")] public bool IsTexDistLv3Normal;
@@ -106,7 +106,7 @@ public unsafe struct CSMemLoadBalancerImp
     [FieldOffset(0xA0)] [Source("text HiResTexDistScale(Lv4)")] public nint TexDistLv4Name;
 
     /// <summary>How far the fourth cut is taken back: 1 while it is not in force, 0 while it is fully in force</summary>
-    [FieldOffset(0xA8)] [Source("E11350 raises it by FadeRate while Level is under the threshold and lowers it otherwise")] public float TexDistLv4Fade;
+    [FieldOffset(0xA8)] [Source("E11350 raises it by the frame time over FadeTime while Level is under the threshold and lowers it otherwise")] public float TexDistLv4Fade;
 
     /// <summary>True while the fourth cut is not in force</summary>
     [FieldOffset(0xAC)] [Source("written as Level under the threshold")] public bool IsTexDistLv4Normal;

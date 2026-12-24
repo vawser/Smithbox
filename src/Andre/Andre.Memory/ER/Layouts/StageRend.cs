@@ -105,7 +105,9 @@ public unsafe struct StageRend
     [FieldOffset(0x718)] public byte Unk_718;
     [FieldOffset(0x720)] public StageRend_720* Unk_720;
     [FieldOffset(0x728)] public StageRend_728* Unk_728;
-    [FieldOffset(0x730)] [Source("updated every frame with the view volume")] public CSGrassAllocator* GrassAllocator;
+
+    /// <summary>Places and draws the grass of the map.</summary>
+    [FieldOffset(0x730)] [Source("function B971E0 sets it up, its two update tasks are made for CS::CSGrassManager; updated every frame with the view volume")] public GrassManager* GrassManager;
     [FieldOffset(0x738)] [Source("class known from its constructor")] public GsvGizmoManager* GizmoManager;
     [FieldOffset(0x740)] [Source("camera made for the gizmo manager, near plane set to 0.1")] public GXCamera* GizmoCamera;
     [FieldOffset(0x748)] public float Unk_748;

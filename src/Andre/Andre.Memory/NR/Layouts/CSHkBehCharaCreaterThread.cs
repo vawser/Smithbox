@@ -12,5 +12,8 @@ public unsafe struct CSHkBehCharaCreaterThread
 
     /// <summary>vtable of an embedded hkMemoryAllocator, whose own fields aren't traced</summary>
     [FieldOffset(0x10)] public nint hkMemoryAllocator;
-    [FieldOffset(0x88)] public nint Unk_88;
+    [FieldOffset(0x88)] public DLThread* DLThread;
+
+    /// <summary>vtable of an embedded DLUT::DLNonCopyable, whose own fields aren't traced</summary>
+    [FieldOffset(0x90)] public nint DLNonCopyable;
 }

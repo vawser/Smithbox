@@ -8,18 +8,32 @@ namespace Andre.Memory.NR;
 public unsafe struct CSWorldSceneDrawParamManager
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x20)] public ulong Unk_20;
-    [FieldOffset(0x28)] public CSFD4SceneDrawParam CSFD4SceneDrawParam;
+    [FieldOffset(0x10)] [Source("the constructor BEEF50 builds the map list with it")] public nint Allocator;
+
+    /// <summary>List of the loaded maps' scene settings.</summary>
+    [FieldOffset(0x18)] [Source("BEFBF0 adds an entry per loaded map; BEFDD0 removes it")] public nint MapList;
+    [FieldOffset(0x20)] [Source("size of the list at MapList; BEFBF0 raises it")] public ulong MapCount;
+
+    /// <summary>Scene settings in use, after blending.</summary>
+    [FieldOffset(0x28)] [Source("BF00E0 blends the map settings into it and hands it to the renderer")] public CSFD4SceneDrawParam SceneDrawParam;
     [FieldOffset(0x308)] public ulong Unk_308;
     [FieldOffset(0x310)] public uint Unk_310;
     [FieldOffset(0x314)] public uint Unk_314;
     [FieldOffset(0x318)] public uint Unk_318;
-    [FieldOffset(0x31C)] public byte Unk_31C;
+
+    /// <summary>The cutscene's time of day is used in place of the map's.</summary>
+    [FieldOffset(0x31C)] [Source("BEFEA0 sets it when a cutscene gives its time; BEFF80 clears it when the cutscene ends")] public bool IsCutsceneTimeActive;
     [FieldOffset(0x31D)] public byte Unk_31D;
-    [FieldOffset(0x31E)] public byte Unk_31E;
-    [FieldOffset(0x320)] public uint Unk_320;
-    [FieldOffset(0x324)] public float Unk_324;
-    [FieldOffset(0x328)] public uint Unk_328;
+
+    /// <summary>A weather change waits to be handed to the maps.</summary>
+    [FieldOffset(0x31E)] [Source("BEFAA0 sets it (from the weather change 6628F0); BF00E0 passes the new weather to every map and clears it")] public bool HasWeatherChange;
+
+    /// <summary>ID of the weather GPARAM (from WeatherParam) to change to.</summary>
+    [FieldOffset(0x320)] [Source("BEFAA0 stores it for 6628F0; BF00E0 passes it to BED570 of every map, BEE7B0 loads the GPARAM file \"_WeatherOutdoor\" with it")] public int NextWeatherGparamId;
+
+    /// <summary>Seconds over which the maps change to the new weather. -1 = none waiting.</summary>
+    [FieldOffset(0x324)] [Source("BEFAA0 stores it; BF00E0 passes it with NextWeatherGparamId and sets it back to -1")] public float WeatherBlendTime;
+
+    /// <summary>ID of the GPARAM the maps use for the weather of the current expedition.</summary>
+    [FieldOffset(0x328)] [Source("BF00E0 stores WorldPlayAreaManager+4C4 here and passes it to every map (BED780, 3 seconds) when it changed; BEE600 loads the GPARAM file \"_SessionPattern\" with it; BEFAC0 resets it")] public int SessionPatternGparamId;
 }

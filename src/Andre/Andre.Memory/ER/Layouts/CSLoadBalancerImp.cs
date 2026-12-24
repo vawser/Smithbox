@@ -12,8 +12,8 @@ public unsafe struct CSLoadBalancerImp
     /// <summary>Frame rate the balancer judges by</summary>
     [FieldOffset(0x8)] [Source("copied from the flip manager each update; starts at 30")] public float CurrentFps;
 
-    /// <summary>How fast an effect fades in or out, per second</summary>
-    [FieldOffset(0xC)] [Source("multiplied by the frame time to move the fades; set to 0.5")] public float FadeRate;
+    /// <summary>How long an effect takes to fade in or out, in seconds</summary>
+    [FieldOffset(0xC)] [Source("6E4FD0 divides the frame time by it to move the fades; set to 0.5")] public float FadeTime;
 
     /// <summary>Slow frames in a row before the level rises</summary>
     [FieldOffset(0x10)] [Source("compared with SlowFrames; set to 5")] public uint RaiseFrames;
@@ -58,7 +58,7 @@ public unsafe struct CSLoadBalancerImp
     [FieldOffset(0x50)] [Source("text Chr Omission Update(Overload)")] public nint OverloadName;
 
     /// <summary>How far the first effect is taken back: 1 while it is not in force, 0 while it is fully in force</summary>
-    [FieldOffset(0x58)] [Source("E10C20 raises it by FadeRate while Level is under the threshold and lowers it otherwise")] public float OverloadFade;
+    [FieldOffset(0x58)] [Source("E10C20 raises it by the frame time over FadeTime while Level is under the threshold and lowers it otherwise")] public float OverloadFade;
 
     /// <summary>True while the first effect is not in force</summary>
     [FieldOffset(0x5C)] [Source("E10C20 writes Level under the threshold")] public bool IsOverloadNormal;
@@ -70,7 +70,7 @@ public unsafe struct CSLoadBalancerImp
     [FieldOffset(0x68)] [Source("text Chr Omission Update(Emergency)")] public nint EmergencyName;
 
     /// <summary>How far the second effect is taken back: 1 while it is not in force, 0 while it is fully in force</summary>
-    [FieldOffset(0x70)] [Source("E10C20 raises it by FadeRate while Level is under the threshold and lowers it otherwise")] public float EmergencyFade;
+    [FieldOffset(0x70)] [Source("E10C20 raises it by the frame time over FadeTime while Level is under the threshold and lowers it otherwise")] public float EmergencyFade;
 
     /// <summary>True while the second effect is not in force</summary>
     [FieldOffset(0x74)] [Source("E10C20 writes Level under the threshold")] public bool IsEmergencyNormal;
@@ -82,7 +82,7 @@ public unsafe struct CSLoadBalancerImp
     [FieldOffset(0x80)] [Source("text FrameSkip")] public nint FrameSkipName;
 
     /// <summary>How far the third effect is taken back: 1 while it is not in force, 0 while it is fully in force</summary>
-    [FieldOffset(0x88)] [Source("E10C20 raises it by FadeRate while Level is under the threshold and lowers it otherwise")] public float FrameSkipFade;
+    [FieldOffset(0x88)] [Source("E10C20 raises it by the frame time over FadeTime while Level is under the threshold and lowers it otherwise")] public float FrameSkipFade;
 
     /// <summary>True while the third effect is not in force</summary>
     [FieldOffset(0x8C)] [Source("E10C20 writes Level under the threshold")] public bool IsFrameSkipNormal;

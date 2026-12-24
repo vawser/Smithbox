@@ -2,18 +2,37 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSRideNode</summary>
+/// <summary>CS::CSRideNode. Riding state of a rider or a mount</summary>
 [GameClass("CS::CSRideNode", Vtable = 0x2C13EE0, Size = 0x80)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct CSRideNode
 {
     [FieldOffset(0x0)] public CSPairAnimNode Base;
     [FieldOffset(0x44)] public byte Unk_44;
-    [FieldOffset(0x50)] [Source("state machine 500 騎乗中か")] public uint RideState;
-    [FieldOffset(0x54)] public float Unk_54;
-    [FieldOffset(0x58)] public float Unk_58;
-    [FieldOffset(0x5C)] public float Unk_5C;
-    [FieldOffset(0x60)] public ulong Unk_60;
-    [FieldOffset(0x68)] public ulong Unk_68;
+
+    /// <summary>Step of the ride; 0 when not riding</summary>
+    [FieldOffset(0x50)] [Source("function 4852D0 sets it to 1 in the rider and 2 in the mount when a ride starts; 484C60 and 486650 take 0 as not riding; state machine 500 騎乗中か")] public int RideState;
+
+    /// <summary>Largest height difference in metres at which the character counts as in place</summary>
+    [FieldOffset(0x54)] [Source("function 484570 compares it with the height left to TargetPosition, starts as 0.5")] public float AlignHeightLimit;
+
+    /// <summary>Largest distance in metres, height left out, at which the character counts as in place</summary>
+    [FieldOffset(0x58)] [Source("function 484570 compares it with the level distance left to TargetPosition, starts as 0.05")] public float AlignDistanceLimit;
+
+    /// <summary>Largest angle in radians at which the character counts as in place</summary>
+    [FieldOffset(0x5C)] [Source("function 484570 compares it with the angle left to TargetRotation, starts as 0.05")] public float AlignAngleLimit;
+
+    /// <summary>RideParam row that joins the rider and the mount</summary>
+    [FieldOffset(0x60)] [Source("function 4852D0 looks up RideParam with it and stores it in both halves")] public int RideParamId;
+    [FieldOffset(0x64)] public uint Unk_64;
+
+    /// <summary>Dummy poly of the mount the rider is placed on; -1 when unset</summary>
+    [FieldOffset(0x68)] [Source("function 4852D0 copies RideParam.defAdjustDmyId")] public int MountDummyPolyId;
+
+    /// <summary>Animation played when getting on; -1 when unset</summary>
+    [FieldOffset(0x6C)] [Source("function 4852D0 copies RideParam.atkChrAnimId for the rider and defChrAnimId for the mount")] public int MountingAnimId;
+    [FieldOffset(0x70)] public byte Unk_70;
     [FieldOffset(0x71)] public byte Unk_71;
+    [FieldOffset(0x72)] public byte Unk_72;
+    [FieldOffset(0x74)] public byte Unk_74;
 }

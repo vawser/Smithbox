@@ -15,7 +15,7 @@ public unsafe struct GXTexture3D
     /// <summary>View used to read the texture in shaders.</summary>
     [FieldOffset(0x48)] [Source("same functions as GXTexture2D")] public nint ShaderResourceView;
 
-    /// <summary>Views used to write the texture in compute shaders, one per mip level.</summary>
-    [FieldOffset(0x50)] [Source("1A063F0 creates one CGUnorderedAccessView per mip level")] public nint UnorderedAccessViews;
+    /// <summary>View used to write the texture in compute shaders.</summary>
+    [FieldOffset(0x50)] [Source("1A063F0 creates one, for the last mip level; no loop")] public nint UnorderedAccessView;
     [FieldOffset(0x58)] public uint Unk_58;
 }

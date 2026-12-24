@@ -3,86 +3,216 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSBulletManagerImp. Its size isn't known: the struct ends at the last field found.</summary>
+/// <summary>CS::CSBulletManagerImp. Its size isn't known: the struct ends at the last field found. Holds every live bullet, bullet emitter and bullet field, their pools, and the network messages about them</summary>
 [GameClass("CS::CSBulletManagerImp")]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x258)]
 public unsafe struct CSBulletManager
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x8)] public CSBulletIns* BulletIns;
-    [FieldOffset(0x10)] public CSBulletIns* BulletIns_10;
-    [FieldOffset(0x18)] public uint Unk_18;
-    [FieldOffset(0x1C)] public uint Unk_1C;
-    [FieldOffset(0x20)] public ulong Unk_20;
-    [FieldOffset(0x28)] public CSBulletManager_28* Unk_28;
-    [FieldOffset(0x30)] public CSBulletManager_28* Unk_30;
-    [FieldOffset(0x38)] public uint Unk_38;
-    [FieldOffset(0x3C)] public uint Unk_3C;
-    [FieldOffset(0x40)] public ulong Unk_40;
-    [FieldOffset(0x48)] public CSBulletManager_48* Unk_48;
-    [FieldOffset(0x50)] public CSBulletManager_48* Unk_50;
-    [FieldOffset(0x58)] public uint Unk_58;
-    [FieldOffset(0x60)] public ulong Unk_60;
-    [FieldOffset(0x68)] public byte Unk_68;
-    [FieldOffset(0x70)] public CSBulletManager_70* Unk_70;
+    /// <summary>Pool of 128 bullet instances; more are allocated one by one when it runs out</summary>
+    [FieldOffset(0x0)] [Source("destructor 3595B0 frees 128 entries of 630")] public nint BulletPool;
+
+    /// <summary>First live bullet</summary>
+    [FieldOffset(0x8)] [Source("functions 35CDA0 and 3595B0 walk it over +618")] public CSBulletIns* FirstBullet;
+
+    /// <summary>First unused bullet of the pool</summary>
+    [FieldOffset(0x10)] [Source("35FBE0 takes the next bullet here")] public CSBulletIns* FirstFreeBullet;
+
+    /// <summary>Live bullets allocated beyond the pool, at most 128</summary>
+    [FieldOffset(0x18)] [Source("35FBE0 counts up when the pool is empty, 35CDA0 counts down when it frees one")] public int ExtraBulletCount;
+
+    /// <summary>Running number that gives each extra bullet its handle</summary>
+    [FieldOffset(0x1C)] [Source("35FBE0 only ever counts up, used in the handle")] public int ExtraBulletCounter;
+
+    /// <summary>Pool of 64 bullet emitters</summary>
+    [FieldOffset(0x20)] [Source("destructor 3595B0 frees 64 entries of 5A0")] public nint EmitterPool;
+
+    /// <summary>First live emitter</summary>
+    [FieldOffset(0x28)] [Source("functions 35CDA0 and 361890 walk it over +568")] public BulletEmitter* FirstEmitter;
+
+    /// <summary>First unused emitter of the pool</summary>
+    [FieldOffset(0x30)] [Source("function 35DA70 takes one, 35CDA0 puts one back")] public BulletEmitter* FirstFreeEmitter;
+
+    /// <summary>Live emitters allocated beyond the pool, at most 192</summary>
+    [FieldOffset(0x38)] [Source("function 35DA70 counts emitters allocated when the pool is empty and stops at C0 hex")] public int ExtraEmitterCount;
+
+    /// <summary>Running number that gives each extra emitter its handle</summary>
+    [FieldOffset(0x3C)] [Source("function 35DA70 only ever counts up and uses it in the handle")] public int ExtraEmitterCounter;
+
+    /// <summary>Pool of per-owner hit SFX sets</summary>
+    [FieldOffset(0x40)] [Source("destructor 3595B0 frees entries of 98")] public nint HitSfxPool;
+
+    /// <summary>First per-owner hit SFX set in use</summary>
+    [FieldOffset(0x48)] [Source("functions 35CDA0 and 35B9A0 walk it over +90")] public BulletHitSfxSet* FirstHitSfxSet;
+
+    /// <summary>First unused hit SFX set</summary>
+    [FieldOffset(0x50)] [Source("function 35B9A0 takes one for a new owner, 35CDA0 puts one back")] public BulletHitSfxSet* FirstFreeHitSfxSet;
+
+    /// <summary>Hit SFX sets allocated beyond the pool, at most 28</summary>
+    [FieldOffset(0x58)] [Source("function 35B9A0 counts sets allocated when the pool is empty, capped at 1C hex")] public int ExtraHitSfxSetCount;
+
+    /// <summary>Game camera handed to the emitters</summary>
+    [FieldOffset(0x60)] [Source("function 35CDA0 copies it to each emitter; C3A610 writes it")] public nint Camera;
+
+    /// <summary>Turns off the fields that Bullet.attachEffectType creates (push, flare redirect, erase)</summary>
+    [FieldOffset(0x68)] [Source("functions 359C80 and 35CDA0 skip the fields when it is set")] public bool DisableBulletFields;
+
+    /// <summary>First active bullet field (from Bullet.attachEffectType)</summary>
+    [FieldOffset(0x70)] [Source("functions 361320 and 359C80 walk the list")] public BulletField* FirstBulletField;
     [FieldOffset(0x78)] public ulong Unk_78;
-    [FieldOffset(0x80)] public ulong Unk_80;
-    [FieldOffset(0x88)] public ulong Unk_88;
-    [FieldOffset(0x90)] public ulong Unk_90;
-    [FieldOffset(0x98)] public ulong Unk_98;
+
+    /// <summary>Memory source of the emitter messages</summary>
+    [FieldOffset(0x80)] [Source("destructor 3595B0 frees EmitterSyncBegin with it")] public nint EmitterSyncAllocator;
+
+    /// <summary>Start of the emitter messages waiting to be sent to other players</summary>
+    [FieldOffset(0x88)] [Source("function 361890 sends elements of C0 as packet 3F")] public nint EmitterSyncBegin;
+
+    /// <summary>End of the emitter messages to send</summary>
+    [FieldOffset(0x90)] [Source("function 361890 sends elements of C0 as packet 3F")] public nint EmitterSyncEnd;
+
+    /// <summary>End of the memory reserved for the emitter messages</summary>
+    [FieldOffset(0x98)] [Source("functions 35A2F0 and 35F190 compare EmitterSyncEnd with it")] public nint EmitterSyncCapacityEnd;
     [FieldOffset(0xA0)] public ulong Unk_A0;
-    [FieldOffset(0xA8)] public ulong Unk_A8;
-    [FieldOffset(0xB0)] public ulong Unk_B0;
-    [FieldOffset(0xB8)] public ulong Unk_B8;
-    [FieldOffset(0xC0)] public ulong Unk_C0;
+
+    /// <summary>Memory source of the destroyed emitter IDs</summary>
+    [FieldOffset(0xA8)] [Source("destructor 3595B0 frees EmitterDestroySyncBegin with it")] public nint EmitterDestroySyncAllocator;
+
+    /// <summary>Start of the IDs of destroyed emitters to tell other players about</summary>
+    [FieldOffset(0xB0)] [Source("elements of 4 (emitter ID) sent as packet 3B")] public nint EmitterDestroySyncBegin;
+
+    /// <summary>End of the destroyed emitter IDs to send</summary>
+    [FieldOffset(0xB8)] [Source("elements of 4 sent as packet 3B")] public nint EmitterDestroySyncEnd;
+
+    /// <summary>End of the memory reserved for the destroyed emitter IDs</summary>
+    [FieldOffset(0xC0)] [Source("function 35B6D0 compares EmitterDestroySyncEnd with it")] public nint EmitterDestroySyncCapacityEnd;
     [FieldOffset(0xC8)] public ulong Unk_C8;
-    [FieldOffset(0xD8)] public ulong Unk_D8;
-    [FieldOffset(0xE0)] public ulong Unk_E0;
-    [FieldOffset(0xE8)] public ulong Unk_E8;
-    [FieldOffset(0x100)] public ulong Unk_100;
-    [FieldOffset(0x108)] public ulong Unk_108;
+
+    /// <summary>Start of the homing target changes to send</summary>
+    [FieldOffset(0xD8)] [Source("function 35FC70 sends elements of 2C as packet 41")] public nint TargetChangeSendBegin;
+
+    /// <summary>End of the homing target changes to send</summary>
+    [FieldOffset(0xE0)] [Source("function 35C5F0 adds elements of 2C, 35FC70 sends them as packet 41")] public nint TargetChangeSendEnd;
+
+    /// <summary>End of the memory reserved for the homing target changes to send</summary>
+    [FieldOffset(0xE8)] [Source("function 35C5F0 compares TargetChangeSendEnd with it")] public nint TargetChangeSendCapacityEnd;
+
+    /// <summary>Start of the homing target changes to apply, both from this game and from other players</summary>
+    [FieldOffset(0x100)] [Source("function 35FC70 copies the changes of this game in and adds the received ones; 35BA90 searches it with the bullet's IDs")] public nint TargetChangeReceivedBegin;
+
+    /// <summary>End of the homing target changes to apply</summary>
+    [FieldOffset(0x108)] [Source("function 35BA90 searches up to it with the bullet's IDs")] public nint TargetChangeReceivedEnd;
     [FieldOffset(0x118)] public ulong Unk_118;
-    [FieldOffset(0x120)] public ulong Unk_120;
-    [FieldOffset(0x128)] public ulong Unk_128;
-    [FieldOffset(0x130)] public ulong Unk_130;
-    [FieldOffset(0x138)] public ulong Unk_138;
-    [FieldOffset(0x158)] public ulong Unk_158;
-    [FieldOffset(0x160)] public ulong Unk_160;
-    [FieldOffset(0x168)] public ulong Unk_168;
-    [FieldOffset(0x170)] public ulong Unk_170;
-    [FieldOffset(0x178)] public byte Unk_178;
+
+    /// <summary>Memory source of the bullet hit messages</summary>
+    [FieldOffset(0x120)] [Source("destructor 3595B0 frees HitSyncBegin with it")] public nint HitSyncAllocator;
+
+    /// <summary>Start of the bullet hit messages to send</summary>
+    [FieldOffset(0x128)] [Source("function 35FC70 sends elements of 70 as packet 3E")] public nint HitSyncBegin;
+
+    /// <summary>End of the bullet hit messages to send</summary>
+    [FieldOffset(0x130)] [Source("function 35CBD0 adds elements of 70, 35FC70 sends them as packet 3E")] public nint HitSyncEnd;
+
+    /// <summary>End of the memory reserved for the bullet hit messages</summary>
+    [FieldOffset(0x138)] [Source("function 35CBD0 compares HitSyncEnd with it")] public nint HitSyncCapacityEnd;
+
+    /// <summary>Head node of the map from Bullet.createLimitGroupId to the IDs of its live emitters</summary>
+    [FieldOffset(0x148)] [Source("functions 33A780 and 33A620 add and remove an emitter's ID under the group that 33F3E0 reads from Bullet.createLimitGroupId")] public nint CreateLimitGroups;
+
+    /// <summary>Memory source of LimitedHitSfxBegin</summary>
+    [FieldOffset(0x158)] [Source("destructor 3595B0 frees LimitedHitSfxBegin with it")] public nint LimitedHitSfxAllocator;
+
+    /// <summary>Start of the list of live hit SFX with ID 302022; their number is limited, so a new one ends the oldest</summary>
+    [FieldOffset(0x160)] [Source("function 359DE0 keeps the hit SFX here when the param's sfxId_Hit is 302022 (called by 3530F0); when the list is full it stops the first one and moves the others down")] public nint LimitedHitSfxBegin;
+
+    /// <summary>End of the limited hit SFX</summary>
+    [FieldOffset(0x168)] [Source("function 359DE0 adds one pointer for each SFX")] public nint LimitedHitSfxEnd;
+
+    /// <summary>End of the memory for the limited hit SFX</summary>
+    [FieldOffset(0x170)] [Source("function 359DE0 makes room when the list is full")] public nint LimitedHitSfxCapacityEnd;
+
+    /// <summary>Homing target changes arrived this frame</summary>
+    [FieldOffset(0x178)] [Source("35FC70 clears it, then sets it on receipt")] public bool HasReceivedTargetChanges;
     [FieldOffset(0x180)] public ulong Unk_180;
     [FieldOffset(0x188)] public ulong Unk_188;
     [FieldOffset(0x190)] public ulong Unk_190;
-    [FieldOffset(0x198)] public byte Unk_198;
+
+    /// <summary>Debug: draws the bullets</summary>
+    [FieldOffset(0x198)] [Source("function 35CDA0 draws each bullet (34B140) when set")] public bool DebugDrawBullets;
     [FieldOffset(0x19C)] public float Unk_19C;
-    [FieldOffset(0x1A0)] public float Unk_1A0;
-    [FieldOffset(0x1A4)] public uint Unk_1A4;
-    [FieldOffset(0x1A8)] public uint Unk_1A8;
-    [FieldOffset(0x1AC)] public uint Unk_1AC;
-    [FieldOffset(0x1B4)] public uint Unk_1B4;
-    [FieldOffset(0x1B8)] public uint Unk_1B8;
-    [FieldOffset(0x1BC)] public uint Unk_1BC;
-    [FieldOffset(0x1C0)] public byte Unk_1C0;
-    [FieldOffset(0x1C1)] public byte Unk_1C1;
-    [FieldOffset(0x1C2)] public byte Unk_1C2;
-    [FieldOffset(0x1C3)] public byte Unk_1C3;
-    [FieldOffset(0x1C4)] public byte Unk_1C4;
-    [FieldOffset(0x1C5)] public byte Unk_1C5;
-    [FieldOffset(0x1C6)] public byte Unk_1C6;
-    [FieldOffset(0x1C7)] public byte Unk_1C7;
-    [FieldOffset(0x1C8)] public byte Unk_1C8;
-    [FieldOffset(0x1CC)] public float Unk_1CC;
-    [FieldOffset(0x1D0)] public float Unk_1D0;
-    [FieldOffset(0x1E0)] public Vector4 Unk_1E0;
-    [FieldOffset(0x1F0)] public Vector4 Unk_1F0;
-    [FieldOffset(0x200)] public Vector4 Unk_200;
-    [FieldOffset(0x210)] public Vector4 Unk_210;
-    [FieldOffset(0x220)] public Vector4 Unk_220;
+
+    /// <summary>Debug: multiplier on the gravity damper of every bullet</summary>
+    [FieldOffset(0x1A0)] [Source("34FF00 multiplies the bullet's gravity damper by it")] public float DebugGravityDamperRate;
+
+    /// <summary>Frames since the peak counters were last reset (every 30 frames)</summary>
+    [FieldOffset(0x1A4)] [Source("function 3609C0 clears the peaks when it reaches 30")] public int DebugPeakFrameCount;
+
+    /// <summary>Pool emitters in use</summary>
+    [FieldOffset(0x1A8)] [Source("function 3609C0 counts the pool emitters in use each frame")] public int DebugEmitterCount;
+
+    /// <summary>Most emitters in use in the last 30 frames, with those beyond the pool</summary>
+    [FieldOffset(0x1AC)] [Source("function 3609C0 keeps the largest DebugEmitterCount plus ExtraEmitterCount")] public int DebugEmitterPeak;
+
+    /// <summary>Pool bullets in use</summary>
+    [FieldOffset(0x1B0)] [Source("function 3609C0 counts the pool bullets in use each frame")] public int DebugBulletCount;
+
+    /// <summary>Most bullets in use in the last 30 frames, with those beyond the pool</summary>
+    [FieldOffset(0x1B4)] [Source("function 3609C0 keeps the largest DebugBulletCount plus ExtraBulletCount")] public int DebugBulletPeak;
+
+    /// <summary>Debug: BulletParam ID that the debug shots and trajectories use</summary>
+    [FieldOffset(0x1B8)] [Source("row ID given to the BulletParam lookup by the debug shot")] public int DebugBulletId;
+
+    /// <summary>BulletParam ID of the last frame</summary>
+    [FieldOffset(0x1BC)] [Source("function 3609C0 compares it with DebugBulletId to notice a change")] public int DebugPreviousBulletId;
+
+    /// <summary>Debug: draws the navmesh points the bullet can reach</summary>
+    [FieldOffset(0x1C0)] [Source("function 35EC30 fills the list at 238, which is then drawn")] public bool DebugDrawReachablePoints;
+
+    /// <summary>Debug: draws the trajectory in the set direction</summary>
+    [FieldOffset(0x1C1)] [Source("function 35A5D0 draws the path along the direction at 200")] public bool DebugDrawTrajectoryAhead;
+
+    /// <summary>Debug: draws the trajectory to the player</summary>
+    [FieldOffset(0x1C2)] [Source("function 35A5D0 draws the path to the main player")] public bool DebugDrawTrajectoryToPlayer;
+
+    /// <summary>Debug: draws the trajectory to the target point</summary>
+    [FieldOffset(0x1C3)] [Source("function 35A5D0 draws the path to DebugTargetPosition")] public bool DebugDrawTrajectoryToTarget;
+
+    /// <summary>Debug: keeps shooting in the set direction</summary>
+    [FieldOffset(0x1C4)] [Source("function 3609C0 fires in the set direction at each interval")] public bool DebugShootAhead;
+
+    /// <summary>Debug: keeps shooting at the player</summary>
+    [FieldOffset(0x1C5)] [Source("function 3609C0 fires at the main player at each interval")] public bool DebugShootAtPlayer;
+
+    /// <summary>Debug: keeps shooting at the target point</summary>
+    [FieldOffset(0x1C6)] [Source("function 3609C0 fires at DebugTargetPosition at each interval")] public bool DebugShootAtTarget;
+
+    /// <summary>Debug: draws the shot origin and direction</summary>
+    [FieldOffset(0x1C7)] [Source("function 35A5D0 draws the point at 210 and the direction")] public bool DebugDrawOrigin;
+
+    /// <summary>Debug: draws the target point</summary>
+    [FieldOffset(0x1C8)] [Source("function 35A5D0 draws DebugTargetPosition")] public bool DebugDrawTarget;
+
+    /// <summary>Debug: time between shots, in seconds</summary>
+    [FieldOffset(0x1CC)] [Source("function 3609C0 fires when DebugShotTimer passes it")] public float DebugShotInterval;
+
+    /// <summary>Debug: time since the last shot, in seconds</summary>
+    [FieldOffset(0x1D0)] [Source("function 3609C0 counts it up and sets it to 0 when it passes DebugShotInterval")] public float DebugShotTimer;
+
+    /// <summary>Debug: where the shots start and which way they go</summary>
+    [FieldOffset(0x1E0)] [Source("function 35F190 hands the four rows to the shot; direction read at 200, position at 210")] public Matrix4x4 DebugShotTransform;
+
+    /// <summary>Debug: target point</summary>
+    [FieldOffset(0x220)] [Source("function 3609C0 shoots at it, 35A5D0 draws it")] public Vector4 DebugTargetPosition;
     [FieldOffset(0x230)] public ulong Unk_230;
-    [FieldOffset(0x238)] public ulong Unk_238;
-    [FieldOffset(0x240)] public ulong Unk_240;
-    [FieldOffset(0x248)] public ulong Unk_248;
+
+    /// <summary>Start of the reachable points found for DebugDrawReachablePoints</summary>
+    [FieldOffset(0x238)] [Source("function 35EC30 fills it")] public nint DebugReachablePointsBegin;
+
+    /// <summary>End of the reachable points</summary>
+    [FieldOffset(0x240)] [Source("35EC30 fills it")] public nint DebugReachablePointsEnd;
+
+    /// <summary>End of the memory reserved for the reachable points</summary>
+    [FieldOffset(0x248)] [Source("function 35EC30 compares DebugReachablePointsEnd with it")] public nint DebugReachableCapacityEnd;
     [FieldOffset(0x250)] public byte Unk_250;
-    [FieldOffset(0x254)] public float Unk_254;
+
+    /// <summary>Debug: time left before the reachable points are worked out again, in seconds</summary>
+    [FieldOffset(0x254)] [Source("function 3609C0 sets it to 1 when DebugBulletId changes, 35EC30 runs when it has run out")] public float DebugReachableTimer;
 }

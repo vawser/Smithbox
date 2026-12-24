@@ -309,14 +309,14 @@ public unsafe struct GameMan
     /// <summary>Points to a CS::PartyMemberInfo</summary>
     [FieldOffset(0xD90)] [Source("class name of the object created here")] public nint PartyMemberInfo;
 
+    /// <summary>Points gathered towards a refill of both flasks, 10000 is certain.</summary>
+    [FieldOffset(0xD98)] [Source("679270 adds the NpcParam lottery value of each kill and rolls against 10000; success clears all three counters")] public ushort BothFlaskRecoveryPoints;
+
     /// <summary>Points gathered towards a refill of the Crimson flask, 10000 is certain.</summary>
-    [FieldOffset(0xD98)] [Source("NpcParam flask lottery values added on each kill; reset at the title")] public ushort HpFlaskRecoveryPoints;
+    [FieldOffset(0xD9A)] [Source("679270 does the same after the roll for both failed; success clears this and the counter for both")] public ushort HpFlaskRecoveryPoints;
 
     /// <summary>Points gathered towards a refill of the Cerulean flask, 10000 is certain.</summary>
-    [FieldOffset(0xD9A)] [Source("NpcParam flask lottery values added on each kill; reset at the title")] public ushort FpFlaskRecoveryPoints;
-
-    /// <summary>Points gathered towards a refill of both flasks, 10000 is certain.</summary>
-    [FieldOffset(0xD9C)] [Source("NpcParam flask lottery values added on each kill; reset at the title")] public ushort BothFlaskRecoveryPoints;
+    [FieldOffset(0xD9C)] [Source("679270 does the same after the roll for HP failed; success clears this and the counter for both")] public ushort FpFlaskRecoveryPoints;
     [FieldOffset(0xDAC)] public byte Unk_DAC;
     [FieldOffset(0xDAD)] public byte Unk_DAD;
     [FieldOffset(0xDAE)] public byte Unk_DAE;

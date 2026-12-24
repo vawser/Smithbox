@@ -12,8 +12,8 @@ public unsafe struct FD4StepTemplateBase_CSEventWorldAreaTimeCtrl_FD4StepBaseInt
     /// <summary>Table of the steps: 16 bytes per step, the step method and its name</summary>
     [FieldOffset(0x8)] [Source("ctor argument; Execute indexes it by step in rows of 16 bytes")] public nint StepTable;
 
-    /// <summary>Components attached to steps by name; those of the current step run each frame before the step</summary>
-    [FieldOffset(0x10)] [Source("constructed here; Execute runs the components kept under the name of the step")] public FD4ComponentAttachSystemBase AttachedComponents;
+    /// <summary>Components attached to the machine by name; all of them run each frame before the step, and finished ones are taken out</summary>
+    [FieldOffset(0x10)] [Source("constructed here; 265A640 walks the whole map and runs every component")] public FD4ComponentAttachSystemBase AttachedComponents;
 
     /// <summary>Index of the step that runs now; -1 when the machine has finished</summary>
     [FieldOffset(0x40)] [Source("Execute picks the row with it; the finished test compares it with -1")] public int CurrentStep;

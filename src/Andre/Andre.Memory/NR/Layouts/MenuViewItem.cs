@@ -9,8 +9,7 @@ public unsafe struct MenuViewItem
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x8)] public DLReferenceCountObject DLReferenceCountObject;
-    [FieldOffset(0x38)] public ulong Unk_38;
-    [FieldOffset(0x40)] public ulong Unk_40;
+    [FieldOffset(0x18)] public DLAllocatedStr_1_DLCodedStr_1 DLAllocatedStr_1_DLCodedStr_1;
     [FieldOffset(0x48)] public ulong Unk_48;
-    [FieldOffset(0x60)] public DLAllocatedStr_1_DLCodedStr_1 DLAllocatedStr_1_DLCodedStr_1;
+    [FieldOffset(0x60)] public DLAllocatedStr_1_DLCodedStr_1 DLAllocatedStr_1_DLCodedStr_1_60;
 }

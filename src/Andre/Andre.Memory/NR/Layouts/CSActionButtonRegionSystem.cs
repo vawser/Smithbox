@@ -9,4 +9,7 @@ public unsafe struct CSActionButtonRegionSystem
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x20)] public ulong Unk_20;
+
+    /// <summary>vtable of an embedded DLUT::DLNonCopyable, whose own fields aren't traced</summary>
+    [FieldOffset(0x460)] public nint DLNonCopyable;
 }

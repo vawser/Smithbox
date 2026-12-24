@@ -105,7 +105,7 @@ public unsafe struct WorldChrMan
     [FieldOffset(0x1E668)] public WorldChrMan_1E668* Unk_1E668;
     [FieldOffset(0x1E670)] public ulong Unk_1E670;
     [FieldOffset(0x1E678)] [Source("character reload trace")] public nint ReloadList;
-    [FieldOffset(0x1E680)] [Source("character reload trace")] public int ReloadCount;
+    [FieldOffset(0x1E680)] [Source("character reload trace")] public long ReloadCount;
     [FieldOffset(0x1E688)] [Source("character reload trace")] public float ReloadTimer;
     [FieldOffset(0x1E68C)] public byte Unk_1E68C;
     [FieldOffset(0x1E690)] public float Unk_1E690;

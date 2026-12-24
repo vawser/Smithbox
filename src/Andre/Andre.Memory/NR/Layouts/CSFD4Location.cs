@@ -8,10 +8,12 @@ namespace Andre.Memory.NR;
 public unsafe struct CSFD4Location
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public CSFD4Location_8* Unk_8;
-    [FieldOffset(0x10)] public DLNonCopyable DLNonCopyable;
-    [FieldOffset(0x460)] public CSEzUpdateTask_CSEzRabbitNoUpdateTask EzUpdateTask_CSEzRabbitNoUpdateTask;
-    [FieldOffset(0x498)] public CSEzContainerUpdateTask_CSEzRabbitTask_CSFD4LocationImp_CSFD4LocationP EzContainerUpdateTask_CSEzRabbitTask_CSFD4LocationImp_CSFD4LocationP;
+    [FieldOffset(0x8)] public CSFD4Location_9A0* Unk_8;
+
+    /// <summary>vtable of an embedded DLUT::DLNonCopyable, whose own fields aren't traced</summary>
+    [FieldOffset(0x10)] public nint DLNonCopyable;
+    [FieldOffset(0x20)] public CSEzContainerUpdateTask_CSEzRabbitTask_CSFD4LocationImp_CSFD4LocationP EzContainerUpdateTask_CSEzRabbitTask_CSFD4LocationImp_CSFD4LocationP;
+    [FieldOffset(0x498)] public CSEzContainerUpdateTask_CSEzRabbitTask_CSFD4LocationImp_CSFD4LocationP EzContainerUpdateTask_CSEzRabbitTask_CSFD4LocationImp_CSFD4LocationP_498;
 
     /// <summary>vtable of an embedded CS::CSEzUpdateTask&lt;CS::CSEzRabbitTask,CS::CSFD4LocationImp&gt;, whose own fields aren't traced</summary>
     [FieldOffset(0x910)] public nint EzUpdateTask_CSEzRabbitTask_CSFD4Location;

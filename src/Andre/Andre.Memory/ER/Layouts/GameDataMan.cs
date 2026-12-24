@@ -73,7 +73,9 @@ public unsafe struct GameDataMan
     /// <summary>Character type to restore at the next map load, -1 for none.</summary>
     [FieldOffset(0x98)] [Source("saved copy of the character type; put back into PlayerGameData when the map is set up, then reset")] public int SavedCharacterType;
     [FieldOffset(0x9C)] public byte Unk_9C;
-    [FieldOffset(0x9D)] public byte Unk_9D;
+
+    /// <summary>The player is in a multiplayer session.</summary>
+    [FieldOffset(0x9D)] [Source("CSNetworkFlowStep online mode stores the multiplayer session test, saved with the game")] public bool IsInOnlineSession;
 
     /// <summary>Play time of the character in milliseconds.</summary>
     [FieldOffset(0xA0)] [Source("frame time added every frame, stopped at 999:59:59")] public uint PlayTime;
@@ -131,7 +133,9 @@ public unsafe struct GameDataMan
 
     /// <summary>True while the player is penalized for bad connections; not used by the retail params.</summary>
     [FieldOffset(0x118)] [Source("State Info 317 trace: set when the net penalty points reach the limit")] public bool IsNetPenalized;
-    [FieldOffset(0x119)] public byte Unk_119;
+
+    /// <summary>A session with other players has started and hasn't ended normally yet. Kept in the save.</summary>
+    [FieldOffset(0x119)] [Source("set by 1CF4B0 at the start of a session with players, read on load by 1CF180")] public bool IsNetSessionUnfinished;
 
     /// <summary>Network penalty points.</summary>
     [FieldOffset(0x11A)] [Source("State Info 317 trace: GameSystemCommonParam netPenaltyPoint values are added here")] public ushort NetPenaltyPoints;
