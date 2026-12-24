@@ -27,6 +27,43 @@ public sealed class CodeEditorState
 
     public bool ReadOnly { get; set; }
 
+    /// <summary>
+    /// Shows the text with its markup applied: the caret steps over the hidden tags, and deleting keeps them paired.
+    /// Null for the raw text.
+    /// </summary>
+    public CodeDisplay Display { get; set; }
+
+    private static readonly (int Start, int End)[] NothingHidden = Array.Empty<(int, int)>();
+
+    private IReadOnlyList<(int Start, int End)> HiddenIn(string line) => Display?.HiddenRanges(line) ?? NothingHidden;
+
+    /// <summary>
+    /// Moves any caret or anchor that is inside a hidden tag to its end.
+    /// </summary>
+    public void LeaveHidden()
+    {
+        if (Display == null)
+            return;
+
+        CodePosition Out(CodePosition p)
+        {
+            foreach (var (s, e) in HiddenIn(Document.GetLine(p.Line)))
+            {
+                if (s < p.Column && p.Column < e)
+                    return p with { Column = e };
+            }
+            return p;
+        }
+
+        for (var i = 0; i < CursorList.Count; i++)
+        {
+            var c = CursorList[i];
+            var (anchor, caret) = (Out(c.Anchor), Out(c.Caret));
+            if (anchor != c.Anchor || caret != c.Caret)
+                CursorList[i] = new CodeCursor(anchor, caret, c.PreferredColumn);
+        }
+    }
+
     public int TabSize { get; set; } = 4;
 
     /// <summary>
@@ -265,6 +302,16 @@ public sealed class CodeEditorState
 
     public CodePosition PrevCharPos(CodePosition p)
     {
+        // Past any hidden tag to the character before it
+        var from = p;
+        foreach (var (s, e) in HiddenIn(Document.GetLine(p.Line)).Reverse())
+        {
+            if (s < p.Column && p.Column <= e)
+                p = p with { Column = s };
+        }
+        if (p is { Line: 0, Column: 0 })
+            return from.Column > 0 && Display != null ? from : p;
+
         if (p.Column > 0)
         {
             var line = Document.GetLine(p.Line);
@@ -281,6 +328,17 @@ public sealed class CodeEditorState
     public CodePosition NextCharPos(CodePosition p)
     {
         var line = Document.GetLine(p.Line);
+
+        // Past any hidden tag to the character after it
+        var from = p;
+        foreach (var (s, e) in HiddenIn(line))
+        {
+            if (s <= p.Column && p.Column < e)
+                p = p with { Column = e };
+        }
+        if (p.Column >= line.Length && p.Line + 1 >= Document.LineCount)
+            return from;
+
         if (p.Column < line.Length)
         {
             var col = p.Column + 1;
@@ -303,7 +361,32 @@ public sealed class CodeEditorState
             return PrevCharPos(p);
 
         var line = Document.GetLine(p.Line);
-        var i = p.Column;
+        if (VisibleColumns(line) is { } visible)
+        {
+            // The same, over the text without its hidden tags
+            var v = visible.Count(c => c < p.Column);
+            if (v == 0)
+                return PrevCharPos(p);
+            var target = WordLeftIn(string.Concat(visible.Select(c => line[c])), v);
+            return new CodePosition(p.Line, visible[target]);
+        }
+
+        return new CodePosition(p.Line, WordLeftIn(line, p.Column));
+    }
+
+    /// <summary>
+    /// The columns of a line's visible characters, or null when none are hidden.
+    /// </summary>
+    private List<int> VisibleColumns(string line)
+    {
+        var hidden = HiddenIn(line);
+        return hidden.Count == 0
+            ? null
+            : Enumerable.Range(0, line.Length).Where(c => !hidden.Any(h => h.Start <= c && c < h.End)).ToList();
+    }
+
+    private static int WordLeftIn(string line, int i)
+    {
         while (i > 0 && CodeText.ClassOf(line[i - 1]) == CodeText.CharClass.Whitespace)
             i--;
         if (i > 0)
@@ -312,7 +395,7 @@ public sealed class CodeEditorState
             while (i > 0 && CodeText.ClassOf(line[i - 1]) == cls)
                 i--;
         }
-        return new CodePosition(p.Line, i);
+        return i;
     }
 
     /// <summary>
@@ -325,7 +408,20 @@ public sealed class CodeEditorState
         if (p.Column >= line.Length)
             return NextCharPos(p);
 
-        var i = p.Column;
+        if (VisibleColumns(line) is { } visible)
+        {
+            var v = visible.Count(c => c < p.Column);
+            if (v == visible.Count)
+                return NextCharPos(p);
+            var target = WordRightIn(string.Concat(visible.Select(c => line[c])), v);
+            return new CodePosition(p.Line, visible[target - 1] + 1);
+        }
+
+        return new CodePosition(p.Line, WordRightIn(line, p.Column));
+    }
+
+    private static int WordRightIn(string line, int i)
+    {
         while (i < line.Length && CodeText.ClassOf(line[i]) == CodeText.CharClass.Whitespace)
             i++;
         if (i < line.Length)
@@ -334,7 +430,7 @@ public sealed class CodeEditorState
             while (i < line.Length && CodeText.ClassOf(line[i]) == cls)
                 i++;
         }
-        return new CodePosition(p.Line, i);
+        return i;
     }
 
     /// <summary>
@@ -446,7 +542,7 @@ public sealed class CodeEditorState
             }
 
             if (from != p)
-                CursorList[i] = new CodeCursor(ApplyEdit(from, p, ""));
+                CursorList[i] = new CodeCursor(ApplyEdit(from, p, "", caretAfterKept: true));
         }
 
         End();
@@ -636,6 +732,10 @@ public sealed class CodeEditorState
         if (edits.Count == 0 || !Begin(CodeEditKind.Replace))
             return ends;
 
+        // The ranges and their text are exact: hidden tags in them are replaced like any other text
+        var display = Display;
+        Display = null;
+
         // Last first, so earlier positions stay valid; each later end then shifts with the earlier edits
         var order = Enumerable.Range(0, edits.Count).OrderByDescending(i => edits[i].Start).ToList();
         var result = new CodePosition[edits.Count];
@@ -653,6 +753,7 @@ public sealed class CodeEditorState
             done.Add(i);
         }
 
+        Display = display;
         End();
         ends.AddRange(result);
         return ends;
@@ -701,7 +802,7 @@ public sealed class CodeEditorState
     public string Copy()
     {
         if (HasSelection)
-            return GetSelectedText();
+            return Display?.CopyText(GetSelectedText()) ?? GetSelectedText();
 
         var blocks = LineBlocks();
         return string.Concat(blocks.Select(b =>
@@ -805,25 +906,40 @@ public sealed class CodeEditorState
     /// <summary>
     /// Replaces a range, records it for undo and moves every cursor with the text: positions before the range stay,
     /// positions after it shift, positions inside it go to the end of the new text.
+    ///
+    /// With a <see cref="Display"/>, hidden tags in the range whose other half is outside it are kept, after the new text
+    /// (the caret goes between them, or after them with caretAfterKept).
     /// </summary>
-    private CodePosition ApplyEdit(CodePosition start, CodePosition end, string text)
+    private CodePosition ApplyEdit(CodePosition start, CodePosition end, string text, bool caretAfterKept = false)
     {
         start = Document.Clamp(start);
         end = Document.Clamp(end);
+        var kept = "";
+        if (Display != null && start < end)
+        {
+            var removal = Display.Removal(Document, start, end, text.Length > 0);
+            (start, end, kept) = (removal.Start, removal.End, removal.Kept);
+        }
         var removed = Document.GetText(start, end);
         if (removed.Length == 0 && text.Length == 0)
             return start;
 
-        var newEnd = Document.Replace(start, end, text);
-        Pending?.Edits.Add(new CodeEdit(start, removed, text));
+        if (kept.Length > 0 && removed == kept && text.Length == 0)
+            return caretAfterKept ? end : start;
+
+        var newEnd = Document.Replace(start, end, text + kept);
+        Pending?.Edits.Add(new CodeEdit(start, removed, text + kept));
+
+        var caret = kept.Length > 0 && !caretAfterKept ? CodeText.EndOf(start, text) : newEnd;
+        CodePosition Moved(CodePosition p) => kept.Length > 0 && p > start && p <= end ? caret : Map(p, start, end, newEnd);
 
         for (var i = 0; i < CursorList.Count; i++)
         {
             var c = CursorList[i];
-            CursorList[i] = new CodeCursor(Map(c.Anchor, start, end, newEnd), Map(c.Caret, start, end, newEnd), c.PreferredColumn);
+            CursorList[i] = new CodeCursor(Moved(c.Anchor), Moved(c.Caret), c.PreferredColumn);
         }
 
-        return newEnd;
+        return caret;
     }
 
     private static CodePosition Map(CodePosition p, CodePosition start, CodePosition end, CodePosition newEnd)

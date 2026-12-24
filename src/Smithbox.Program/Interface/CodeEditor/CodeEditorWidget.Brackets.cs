@@ -17,6 +17,10 @@ public sealed partial class CodeEditorWidget
 
     private CodeBracketPair? CurrentBracketPair()
     {
+        // In formatted text a bracket can be part of a hidden tag
+        if (Display != null)
+            return null;
+
         var caret = State.Primary.Caret;
         var revision = State.Document.Revision;
         if (revision != BracketRevision || caret != BracketCaret)

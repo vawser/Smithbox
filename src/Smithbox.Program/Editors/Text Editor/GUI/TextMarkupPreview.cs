@@ -13,16 +13,12 @@ namespace StudioCore.Editors.TextEditor;
 /// ImGui's multiline input can't wrap or colour text, so long lines scroll sideways
 /// and tags read as plain text. This draws:
 /// - tags (anything in &lt;...&gt;, e.g. &lt;font ...&gt;, &lt;?keyicon@31?&gt;) in the disabled-text colour,
-/// - text inside &lt;font color="#RRGGBB"&gt;...&lt;/font&gt; in that colour (nesting supported),
+/// - coloured text (the game's own markup, see TextMarkup) in its colour,
 /// - everything else in the normal text colour, wrapped to the available width.
 /// </summary>
 public static class TextMarkupPreview
 {
     private static readonly Regex TagPattern = new(@"<[^<>]*>", RegexOptions.Compiled);
-
-    private static readonly Regex FontColorPattern = new(
-        @"^<\s*font\b[^>]*\bcolou?r\s*=\s*[""']?#?(?<hex>[0-9A-Fa-f]{6})",
-        RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     private static readonly Regex FontClosePattern = new(@"^<\s*/\s*font\s*>$",
         RegexOptions.Compiled | RegexOptions.IgnoreCase);
@@ -33,7 +29,10 @@ public static class TextMarkupPreview
     private static readonly Dictionary<string, List<Segment>> Cache = new();
     private const int MaxCacheEntries = 32;
 
-    public static void Display(string id, string text)
+    /// <summary>
+    /// Draws the preview. With <paramref name="showTags"/> off, the formatting tags are left out.
+    /// </summary>
+    public static void Display(string id, string text, TextMarkup markup, bool showTags = true)
     {
         text ??= "";
 
@@ -46,7 +45,7 @@ public static class TextMarkupPreview
         }
         else
         {
-            DrawWrapped(GetSegments(text));
+            DrawWrapped(GetSegments(text, markup, showTags));
         }
 
         ImGui.EndChild();
@@ -114,12 +113,12 @@ public static class TextMarkupPreview
         return result;
     }
 
-    private static List<Segment> GetSegments(string text)
+    private static List<Segment> GetSegments(string text, TextMarkup markup, bool showTags)
     {
         // Colours are part of the cached result, so a theme change would need a clear;
         // keying on the current text colour handles that.
         var textColor = ImGui.GetStyle().Colors[(int)ImGuiCol.Text];
-        var key = $"{textColor}|{text}";
+        var key = $"{textColor}|{markup?.GetHashCode()}|{showTags}|{text}";
 
         if (Cache.TryGetValue(key, out var cached))
             return cached;
@@ -127,62 +126,61 @@ public static class TextMarkupPreview
         if (Cache.Count >= MaxCacheEntries)
             Cache.Clear();
 
-        var segments = Parse(text, textColor, ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled]);
+        var segments = Parse(text, markup, showTags, textColor, ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled]);
         Cache[key] = segments;
 
         return segments;
     }
 
-    private static List<Segment> Parse(string text, Vector4 textColor, Vector4 tagColor)
+    private static List<Segment> Parse(string text, TextMarkup markup, bool showTags, Vector4 textColor, Vector4 tagColor)
     {
         var segments = new List<Segment>();
-        var colorStack = new Stack<Vector4>();
+
+        void Add(int start, int end, Vector4 color)
+        {
+            if (end > start)
+                segments.Add(new Segment(text.Substring(start, end - start), color));
+        }
+
+        if (markup == null)
+        {
+            AddRun(0, text.Length, textColor);
+            return segments;
+        }
+
         var position = 0;
 
-        Vector4 Current() => colorStack.Count > 0 ? colorStack.Peek() : textColor;
-
-        foreach (Match tag in TagPattern.Matches(text))
+        foreach (var run in markup.GetStyles(text))
         {
-            if (tag.Index > position)
-            {
-                segments.Add(new Segment(text.Substring(position, tag.Index - position), Current()));
-            }
+            // The formatting tags before it, dimmed
+            if (showTags)
+                Add(position, run.Start, tagColor);
 
-            // The tag itself, dimmed, so the user can still see and edit around it
-            segments.Add(new Segment(tag.Value, tagColor));
-
-            var colorMatch = FontColorPattern.Match(tag.Value);
-
-            if (colorMatch.Success)
-            {
-                colorStack.Push(ParseHex(colorMatch.Groups["hex"].Value, textColor.W));
-            }
-            else if (FontClosePattern.IsMatch(tag.Value) && colorStack.Count > 0)
-            {
-                colorStack.Pop();
-            }
-
-            position = tag.Index + tag.Length;
+            AddRun(run.Start, run.End, run.Color is { } rgb ? ToColor(rgb, textColor.W) : textColor);
+            position = run.End;
         }
 
-        if (position < text.Length)
-        {
-            segments.Add(new Segment(text.Substring(position), Current()));
-        }
+        if (showTags)
+            Add(position, text.Length, tagColor);
 
         return segments;
+
+        // Text between formatting tags. Any other tag in it (an image, a placeholder) is dimmed.
+        void AddRun(int start, int end, Vector4 color)
+        {
+            for (var tag = TagPattern.Match(text, start, end - start); tag.Success; tag = tag.NextMatch())
+            {
+                Add(start, tag.Index, color);
+                Add(tag.Index, tag.Index + tag.Length, tagColor);
+                start = tag.Index + tag.Length;
+            }
+
+            Add(start, end, color);
+        }
     }
 
-    private static Vector4 ParseHex(string hex, float alpha)
-    {
-        var value = int.Parse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
-
-        return new Vector4(
-            ((value >> 16) & 0xFF) / 255f,
-            ((value >> 8) & 0xFF) / 255f,
-            (value & 0xFF) / 255f,
-            alpha);
-    }
+    private static Vector4 ToColor(uint rgb, float alpha) =>
+        new(((rgb >> 16) & 0xFF) / 255f, ((rgb >> 8) & 0xFF) / 255f, (rgb & 0xFF) / 255f, alpha);
 
     /// <summary>
     /// Lay the segments out word by word, starting a new line when the next word doesn't fit.

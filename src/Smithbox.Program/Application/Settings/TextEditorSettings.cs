@@ -70,6 +70,9 @@ public sealed class TextEditorSettings : ICfgSection
     // Wrapped, markup-highlighted preview under each Contents text box
     public bool TextEditor_Contents_Show_Text_Preview = true;
 
+    // Show the text boxes' markup as stored, instead of hiding the tags and applying them (TextMarkup)
+    public bool TextEditor_Contents_Show_Raw_Text = true;
+
     // Wrap long lines in the text boxes (RtlTextInput's code editor) instead of scrolling sideways
     public bool TextEditor_Contents_Wrap_Text = true;
 

@@ -76,6 +76,46 @@ public sealed partial class CodeEditorWidget
     public bool WordWrap { get; set; }
 
     /// <summary>
+    /// Shows the text with its markup applied (tags hidden, their colours and styles drawn). The text itself stays raw.
+    /// Null for the raw text.
+    /// </summary>
+    public CodeDisplay Display
+    {
+        get => State.Display;
+        set
+        {
+            if (State.Display == value)
+                return;
+            State.Display = value;
+            Search.Display = value;
+            MaskLine = null;
+            RowBreaks.Clear();
+            RowsDirty = true;
+            ResetLineWidths();
+        }
+    }
+
+    // Which characters of the line last measured are hidden (null: none)
+    private string MaskLine;
+    private bool[] Mask;
+
+    private bool IsMasked(string line, int i)
+    {
+        if (State.Display == null)
+            return false;
+
+        if (!ReferenceEquals(line, MaskLine))
+        {
+            MaskLine = line;
+            Mask = null;
+            foreach (var (s, e) in State.Display.HiddenRanges(line))
+                Array.Fill(Mask ??= new bool[line.Length], true, s, e - s);
+        }
+
+        return Mask != null && Mask[i];
+    }
+
+    /// <summary>
     /// Looks like ImGui's own text boxes: the input background (FrameBg), frame rounding, frame border and frame padding,
     /// instead of a bordered panel.
     /// </summary>
@@ -599,11 +639,17 @@ public sealed partial class CodeEditorWidget
 
         var contextOpen = DrawContextMenu();
 
+        // While the menu is open its own fields have the keyboard, and the Escape that closes it is not for the text
+        var menuHasKeys = contextOpen || ContextWasOpen;
+        ContextWasOpen = contextOpen;
+
         HandleMouse(metrics, pressed, held, contextOpen);
 
         // While a find bar field has the keyboard, the keys are its own
-        if (Active && !FindInputActive)
+        if (Active && !FindInputActive && !menuHasKeys)
             HandleKeyboard(metrics);
+
+        State.LeaveHidden();
 
         RevealCarets();
 
@@ -638,6 +684,7 @@ public sealed partial class CodeEditorWidget
         }
     }
 
+    private bool ContextWasOpen;
     private CodeWordHit? HoverLink;
     private CodeWordHit? MenuWord;
 
@@ -787,6 +834,12 @@ public sealed partial class CodeEditorWidget
             if (end <= start)
                 continue;
 
+            if (Display != null)
+            {
+                DrawStyledRow(draw, l, line, start, end, textX, m.Origin.Y + row * m.LineHeight + textOffsetY, rightEdge, tokenColors, textColor);
+                continue;
+            }
+
             var tokens = Highlighter.GetTokens(l);
             var tokenIndex = 0;
             uint ColorAt(int index)
@@ -851,6 +904,8 @@ public sealed partial class CodeEditorWidget
                 var x = 0f;
                 for (var i = RowStart(l, sub); i < end; i++)
                 {
+                    if (IsMasked(line, i))
+                        continue;
                     var c = line[i];
                     if (c == '\t')
                     {
@@ -951,6 +1006,97 @@ public sealed partial class CodeEditorWidget
 
             DrawFolds(draw, m, first, last, gx + gutterWidth, textOffsetY);
         }
+    }
+
+    /// <summary>
+    /// One row with its markup applied (see <see cref="Display"/>): hidden characters are left out, and the rest is drawn
+    /// in runs of one style. Tags that aren't hidden (images, placeholders) keep their highlighting.
+    /// </summary>
+    private void DrawStyledRow(ImDrawListPtr draw, int l, string line, int start, int end, float left, float y,
+        float rightEdge, uint[] tokenColors, uint textColor)
+    {
+        var tokens = Highlighter.GetTokens(l);
+        var styles = Display.StyleRuns(State.Document, l);
+        var tokenIndex = 0;
+        var styleIndex = 0;
+
+        (uint Color, bool Bold, bool Italic, bool Underline) StyleAt(int i)
+        {
+            while (tokenIndex < tokens.Count && tokens[tokenIndex].End <= i)
+                tokenIndex++;
+            while (styleIndex < styles.Count && styles[styleIndex].End <= i)
+                styleIndex++;
+
+            CodeStyleRun style = styleIndex < styles.Count && styles[styleIndex].Start <= i ? styles[styleIndex] : default;
+            var color = textColor;
+            if (tokenIndex < tokens.Count && tokens[tokenIndex].Start <= i && tokens[tokenIndex].Kind != CodeTokenKind.Default)
+                color = tokenColors[(int)tokens[tokenIndex].Kind];
+            else if (style.Color is { } rgb)
+                color = (textColor & 0xFF000000) | ((rgb & 0xFF) << 16) | (rgb & 0xFF00) | ((rgb >> 16) & 0xFF);
+            return (color, style.Bold, style.Italic, style.Underline);
+        }
+
+        var x = 0f;
+        var runStart = -1;
+        var runX = 0f;
+        (uint Color, bool Bold, bool Italic, bool Underline) run = default;
+
+        void Flush(int to)
+        {
+            if (runStart < 0 || to <= runStart)
+                return;
+            var text = line.Substring(runStart, to - runStart);
+            var vertices = draw.VtxBuffer.Size;
+            var at = new Vector2(left + runX, y);
+            draw.AddText(at, run.Color, text);
+            // The interface font has no bold or italic: draw it twice, and slant it
+            if (run.Bold)
+                draw.AddText(at + new Vector2(MathF.Max(1f, ImGui.GetFontSize() / 16f), 0f), run.Color, text);
+            if (run.Italic)
+            {
+                var bottom = y + ImGui.GetFontSize();
+                var buffer = draw.VtxBuffer;
+                for (var v = vertices; v < buffer.Size; v++)
+                {
+                    var vertex = buffer[v];
+                    vertex.Pos.X += (bottom - vertex.Pos.Y) * 0.2f;
+                    buffer[v] = vertex;
+                }
+            }
+            if (run.Underline)
+            {
+                var lineY = y + ImGui.GetFontSize();
+                draw.AddLine(new Vector2(left + runX, lineY), new Vector2(left + x, lineY), run.Color);
+            }
+        }
+
+        for (var i = start; i < end; i++)
+        {
+            if (IsMasked(line, i) || line[i] == '\t')
+            {
+                Flush(i);
+                runStart = -1;
+                if (line[i] == '\t' && !IsMasked(line, i))
+                    x = NextTabStop(x);
+                continue;
+            }
+
+            var style = StyleAt(i);
+            if (runStart < 0 || style != run)
+            {
+                Flush(i);
+                // Nothing further on this row is visible
+                if (left + x > rightEdge)
+                    return;
+                runStart = i;
+                runX = x;
+                run = style;
+            }
+
+            x += WidthAt(line, i);
+        }
+
+        Flush(end);
     }
 
     /// <summary>
@@ -1511,7 +1657,7 @@ public sealed partial class CodeEditorWidget
         // Wrapped, these move by row
         void Vertical(int n) => Run(() =>
         {
-            if (RowMapped)
+            if (RowMapped || Display != null)
                 MoveRows(n, shift, m.LineHeight);
             else
                 State.MoveVertical(n, shift);
@@ -1597,6 +1743,56 @@ public sealed partial class CodeEditorWidget
     }
 
     private static bool Pressed(ImGuiKey key, bool repeat = true) => ImGui.IsKeyPressed(key, repeat);
+
+    /// <summary>
+    /// The primary selection as offsets into <see cref="GetText"/>.
+    /// </summary>
+    public (int Start, int End) GetSelection() => (OffsetOf(State.Primary.Start), OffsetOf(State.Primary.End));
+
+    private int OffsetOf(CodePosition p)
+    {
+        var offset = p.Column;
+        for (var l = 0; l < p.Line; l++)
+            offset += State.Document.GetLineLength(l) + State.Document.LineEnding.Length;
+        return offset;
+    }
+
+    private CodePosition PositionAt(int offset)
+    {
+        var doc = State.Document;
+        var line = 0;
+        while (line + 1 < doc.LineCount && offset >= doc.GetLineLength(line) + doc.LineEnding.Length)
+        {
+            offset -= doc.GetLineLength(line) + doc.LineEnding.Length;
+            line++;
+        }
+        return doc.Clamp(new CodePosition(line, offset));
+    }
+
+    /// <summary>
+    /// Changes the text to an edited copy of it as one undo step, and selects a range of the new text (offsets into it).
+    /// </summary>
+    public void ReplaceAllText(string text, int selectStart, int selectEnd)
+    {
+        var current = GetText();
+        var prefix = 0;
+        while (prefix < current.Length && prefix < text.Length && current[prefix] == text[prefix])
+            prefix++;
+        var suffix = 0;
+        while (suffix < current.Length - prefix && suffix < text.Length - prefix && current[^(suffix + 1)] == text[^(suffix + 1)])
+            suffix++;
+
+        if (current.Length != text.Length || prefix < text.Length)
+        {
+            State.ReplaceRanges(new[]
+            {
+                (PositionAt(prefix), PositionAt(current.Length - suffix), text.Substring(prefix, text.Length - suffix - prefix))
+            });
+        }
+
+        State.SetSelection(PositionAt(selectStart), PositionAt(selectEnd));
+        Touched();
+    }
 
     /// <summary>
     /// Runs a command, then keeps the caret in view and visible.
@@ -1738,8 +1934,11 @@ public sealed partial class CodeEditorWidget
     /// The width of the character at <paramref name="i"/>. A surrogate pair is measured as one character: its first
     /// half carries the width and its second half is zero.
     /// </summary>
-    private static float WidthAt(string s, int i)
+    private float WidthAt(string s, int i)
     {
+        if (IsMasked(s, i))
+            return 0f;
+
         var c = s[i];
         if (char.IsHighSurrogate(c) && i + 1 < s.Length && char.IsLowSurrogate(s[i + 1]))
             return CodepointWidth(char.ConvertToUtf32(c, s[i + 1]));
@@ -1851,6 +2050,13 @@ public sealed partial class CodeEditorWidget
         var i = 0;
         while (i < text.Length)
         {
+            // Hidden tags take no room, and the spaces in them are no place to wrap
+            if (IsMasked(text, i))
+            {
+                i++;
+                continue;
+            }
+
             var c = text[i];
             var step = char.IsHighSurrogate(c) && i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]) ? 2 : 1;
             var next = c == '\t' ? NextTabStop(x) : x + WidthAt(text, i);

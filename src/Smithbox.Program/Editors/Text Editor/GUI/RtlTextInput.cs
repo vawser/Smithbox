@@ -22,6 +22,9 @@ namespace StudioCore.Editors.TextEditor;
 /// changes) and does its own layout: each line is shaped by TextShaper into visual order, then
 /// wrapped and drawn with the window draw list. The caret, the selection, mouse picking and the
 /// arrow keys all translate between the logical text and that visual layout.
+///
+/// Given the game's TextMarkup, the right-click menu can format the selection, and the code editor shows the text with
+/// its tags applied unless Show Raw Text is on. The shaped box always shows the raw text.
 /// </summary>
 public static class RtlTextInput
 {
@@ -46,9 +49,11 @@ public static class RtlTextInput
     /// <paramref name="minHeight"/> and <paramref name="maxHeight"/> (past that it scrolls). A width of 0 or less fills the
     /// space available. Otherwise as <see cref="Draw"/>.
     /// </summary>
-    public static bool DrawFit(string id, ref string text, float width, float minHeight, float maxHeight)
+    /// <param name="markup">The formatting the game's text supports (TextMarkup.For), or null for none.</param>
+    public static bool DrawFit(string id, ref string text, float width, float minHeight, float maxHeight, TextMarkup markup = null)
     {
         var state = GetState(id);
+        state.Markup = markup;
         var incoming = text ?? "";
 
         float fit;
@@ -64,12 +69,13 @@ public static class RtlTextInput
         }
 
         var height = Math.Clamp(fit, minHeight, Math.Max(minHeight, maxHeight));
-        return Draw(id, ref text, new Vector2(width > 0 ? width : -1, height));
+        return Draw(id, ref text, new Vector2(width > 0 ? width : -1, height), markup);
     }
 
-    public static bool Draw(string id, ref string text, Vector2 size)
+    public static bool Draw(string id, ref string text, Vector2 size, TextMarkup markup = null)
     {
         var state = GetState(id);
+        state.Markup = markup;
         var frame = ImGui.GetFrameCount();
         var requested = state.PendingCommit;
 
@@ -213,6 +219,9 @@ public static class RtlTextInput
         public CodeEditorWidget Box;      // the plain text box (text without Arabic script)
         public string BoxText;            // the text the box was last filled with or handed back
         public int BoxRevision = -1;
+        public TextMarkup Markup;
+        public Action<CodeWordHit?> MenuItems;
+        public bool MenuWasOpen;
         public int Cursor;
         public int Anchor;
         public bool Active;
@@ -323,6 +332,12 @@ public static class RtlTextInput
             ScrollPastEnd = false,
         };
         box.WordWrap = CFG.Current.TextEditor.TextEditor_Contents_Wrap_Text;
+        box.Display = CFG.Current.TextEditor.TextEditor_Contents_Show_Raw_Text ? null : state.Markup;
+        box.ContextMenuItems = state.Markup == null ? null : state.MenuItems ??= _ =>
+        {
+            var (start, end) = box.GetSelection();
+            TextMarkupMenu.Draw(state.Markup, box.GetText(), start, end, r => box.ReplaceAllText(r.Text, r.Start, r.End));
+        };
 
         if (!box.IsActive && text != state.BoxText)
         {
@@ -768,6 +783,8 @@ public static class RtlTextInput
         var held = ImGui.IsItemActive();
         var origin = ImGui.GetItemRectMin();
 
+        var menuOpen = DrawContextMenu(state);
+
         var draw = ImGui.GetWindowDrawList();
         var textColor = ImGui.GetColorU32(ImGuiCol.Text);
         var selectColor = ImGui.GetColorU32(ImGuiCol.TextSelectedBg);
@@ -797,7 +814,63 @@ public static class RtlTextInput
             draw.AddRectFilled(new Vector2(x, y), new Vector2(x + 1f, y + layout.LineHeight), textColor);
         }
 
-        HandleInput(state, layout, origin, pressed, held, viewHeight);
+        // While the menu is open the keyboard and clicks are its own, as is the Escape that closes it
+        if (!menuOpen && !state.MenuWasOpen)
+            HandleInput(state, layout, origin, pressed, held, viewHeight);
+
+        state.MenuWasOpen = menuOpen;
+    }
+
+    /// <summary>
+    /// The shaped box's right-click menu (the code editor has its own). Returns whether it is open.
+    /// </summary>
+    private static bool DrawContextMenu(State state)
+    {
+        if (!ImGui.BeginPopupContextItem("##shapedContext"))
+            return false;
+
+        if (!state.Active)
+            Activate(state);
+
+        var start = Math.Min(state.Cursor, state.Anchor);
+        var end = Math.Max(state.Cursor, state.Anchor);
+
+        if (state.Markup != null)
+        {
+            TextMarkupMenu.Draw(state.Markup, state.Text, start, end, r =>
+            {
+                Replace(state, 0, state.Text.Length, r.Text);
+                state.Anchor = r.Start;
+                state.Cursor = r.End;
+            });
+            ImGui.Separator();
+        }
+
+        if (ImGui.MenuItem(LOC.Get("CODE_Menu_Undo"), "Ctrl+Z", false, state.Undo.Count > 0))
+            Undo(state);
+
+        if (ImGui.MenuItem(LOC.Get("CODE_Menu_Redo"), "Ctrl+Y", false, state.Redo.Count > 0))
+            Redo(state);
+
+        ImGui.Separator();
+
+        if (ImGui.MenuItem(LOC.Get("CODE_Menu_Cut"), "Ctrl+X", false, start != end))
+            Copy(state, true);
+
+        if (ImGui.MenuItem(LOC.Get("CODE_Menu_Copy"), "Ctrl+C", false, start != end))
+            Copy(state, false);
+
+        if (ImGui.MenuItem(LOC.Get("CODE_Menu_Paste"), "Ctrl+V"))
+            Paste(state);
+
+        if (ImGui.MenuItem(LOC.Get("CODE_Menu_Select_All"), "Ctrl+A"))
+        {
+            state.Anchor = 0;
+            state.Cursor = state.Text.Length;
+        }
+
+        ImGui.EndPopup();
+        return true;
     }
 
     private static void DrawSelection(ImDrawListPtr draw, Row row, int selStart, int selEnd, float baseX,

@@ -20,12 +20,16 @@ public class TextContents
 
     private TextReferenceLookup ReferenceLookup;
 
+    // The formatting this game's text supports, or null
+    private TextMarkup Markup;
+
     public TextContents(TextEditorView view, ProjectEntry project)
     {
         Parent = view;
         Project = project;
 
         ReferenceLookup = new TextReferenceLookup(view, project);
+        Markup = TextMarkup.For(project.Descriptor.ProjectType);
     }
 
     private static bool ShowReference => CFG.Current.TextEditor.TextEditor_Contents_Show_Reference;
@@ -51,6 +55,13 @@ public class TextContents
         // Contents
         if (ImGui.BeginMenu($"{LOC.Get("TEXT_CogMenu_Contents")}##contentsMenu"))
         {
+            if (Markup != null)
+            {
+                ImGui.Checkbox($"{LOC.Get("TEXT_CogMenu_Show_Raw_Text")}##rawTextToggle",
+                    ref CFG.Current.TextEditor.TextEditor_Contents_Show_Raw_Text);
+                GUI.Tooltip(LOC.Get("TEXT_CogMenu_Show_Raw_Text_TT"));
+            }
+
             ImGui.Checkbox($"{LOC.Get("TEXT_CogMenu_Show_Text_Preview")}##textPreviewToggle",
                 ref CFG.Current.TextEditor.TextEditor_Contents_Show_Text_Preview);
             GUI.Tooltip(LOC.Get("TEXT_CogMenu_Show_Text_Preview_TT"));
@@ -241,7 +252,7 @@ public class TextContents
     /// <summary>
     /// Wrapped, markup-highlighted copy of the text under its box (the box itself can't wrap).
     /// </summary>
-    private static void ShowPreview(string id, string text)
+    private void ShowPreview(string id, string text)
     {
         // Markup problems are shown whether or not the preview is
         var warnings = TextMarkupPreview.GetWarnings(text);
@@ -254,7 +265,13 @@ public class TextContents
         if (!CFG.Current.TextEditor.TextEditor_Contents_Show_Text_Preview)
             return;
 
-        TextMarkupPreview.Display(id, text);
+        // Formatted, the box itself shows what the preview would (except Arabic-script text, whose box is always raw)
+        var raw = Markup == null || CFG.Current.TextEditor.TextEditor_Contents_Show_Raw_Text;
+
+        if (!raw && !TextShaper.ContainsRtl(text ?? ""))
+            return;
+
+        TextMarkupPreview.Display(id, text, Markup, raw);
     }
 
     /// <remarks>Also used by the Entry Creator's text boxes.</remarks>
@@ -404,7 +421,7 @@ public class TextContents
                 // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
                 var textId = $"fmgTextInput_Slot{i}";
 
-                if (RtlTextInput.DrawFit(textId, ref curText, -1, minHeight, RtlTextInput.MaxFitHeight()))
+                if (RtlTextInput.DrawFit(textId, ref curText, -1, minHeight, RtlTextInput.MaxFitHeight(), Markup))
                 {
                     _textCache = curText;
                 }
@@ -479,7 +496,7 @@ public class TextContents
             // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
             const string textId = "fmgTextInputBasic";
 
-            if (RtlTextInput.DrawFit(textId, ref curText, -1, RtlTextInput.RowsHeight(3), RtlTextInput.MaxFitHeight()))
+            if (RtlTextInput.DrawFit(textId, ref curText, -1, RtlTextInput.RowsHeight(3), RtlTextInput.MaxFitHeight(), Markup))
             {
                 _textCache = curText;
             }

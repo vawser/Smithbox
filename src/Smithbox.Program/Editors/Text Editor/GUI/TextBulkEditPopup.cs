@@ -84,7 +84,7 @@ public class TextBulkEditPopup
 
                 // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text
                 RtlTextInput.DrawFit("bulkEditValueRtl", ref ValueText, 400f * DPI.UIScale(),
-                    RtlTextInput.RowsHeight(3), 300f * DPI.UIScale());
+                    RtlTextInput.RowsHeight(3), 300f * DPI.UIScale(), TextMarkup.For(Project.Descriptor.ProjectType));
                 break;
 
             case BulkEditMode.AddPrefix:

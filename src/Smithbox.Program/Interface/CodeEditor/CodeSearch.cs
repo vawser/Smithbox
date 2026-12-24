@@ -25,6 +25,11 @@ public sealed class CodeSearch
     public bool UseRegex { get; set; }
 
     /// <summary>
+    /// Hidden tags aren't searched: a match that touches one is left out, so Replace All can't break them.
+    /// </summary>
+    public CodeDisplay Display { get; set; }
+
+    /// <summary>
     /// Why the regular expression could not be used, or null. When it ran too long this is set too, and <see cref="TimedOut"/>.
     /// </summary>
     public string Error { get; private set; }
@@ -36,7 +41,7 @@ public sealed class CodeSearch
     /// </summary>
     public IReadOnlyList<CodeMatch> GetMatches(CodeDocument document)
     {
-        var key = $"{Query}\u0001{MatchCase}\u0001{WholeWord}\u0001{UseRegex}";
+        var key = $"{Query}\u0001{MatchCase}\u0001{WholeWord}\u0001{UseRegex}\u0001{Display != null}";
         if (document == CachedDocument && document.Revision == CachedRevision && key == CachedKey)
             return Matches;
 
@@ -69,6 +74,9 @@ public sealed class CodeSearch
         {
             for (var l = 0; l < document.LineCount; l++)
                 FindInLine(document.GetLine(l), l);
+
+            if (Display != null)
+                Matches.RemoveAll(m => Display.HiddenRanges(document.GetLine(m.Start.Line)).Any(h => h.Start < m.End.Column && m.Start.Column < h.End));
         }
         catch (RegexMatchTimeoutException)
         {

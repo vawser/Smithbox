@@ -234,7 +234,7 @@ public class TextEntryCreatorTool
                     GUI.Tooltip(LOC.Get("TEXT_Creator_Checkbox_Create_Slot_TT", slot.Label));
 
                     // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text. It grows to fit.
-                    RtlTextInput.DrawFit($"newEntryText_Slot{i}", ref NewEntry_SlotText[i], -1, RtlTextInput.RowsHeight(2), RtlTextInput.MaxFitHeight());
+                    RtlTextInput.DrawFit($"newEntryText_Slot{i}", ref NewEntry_SlotText[i], -1, RtlTextInput.RowsHeight(2), RtlTextInput.MaxFitHeight(), TextMarkup.For(Project.Descriptor.ProjectType));
                 }
             }
             else
@@ -245,7 +245,7 @@ public class TextEntryCreatorTool
                         LOC.Get("TEXT_Creator_Header_Basic_TT"));
 
                 // RtlTextInput rather than InputTextMultiline: ImGui can't shape Arabic-script text. It grows to fit.
-                RtlTextInput.DrawFit("newEntryText_BasicText", ref NewEntry_BasicText, -1, RtlTextInput.RowsHeight(2), RtlTextInput.MaxFitHeight());
+                RtlTextInput.DrawFit("newEntryText_BasicText", ref NewEntry_BasicText, -1, RtlTextInput.RowsHeight(2), RtlTextInput.MaxFitHeight(), TextMarkup.For(Project.Descriptor.ProjectType));
             }
         }
 

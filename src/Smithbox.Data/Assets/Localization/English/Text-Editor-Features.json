@@ -102,6 +102,21 @@
     { "Key": "TEXT_History_Kind_Delete", "Text": "Delete entry" },
     { "Key": "TEXT_History_Kind_Sort", "Text": "Sort" },
     { "Key": "TEXT_History_Kind_Group", "Text": "Changes" },
-    { "Key": "TEXT_History_Kind_Other", "Text": "Change" }
+    { "Key": "TEXT_History_Kind_Other", "Text": "Change" },
+
+    { "Key": "TEXT_CogMenu_Show_Raw_Text", "Text": "Show Raw Text" },
+    { "Key": "TEXT_CogMenu_Show_Raw_Text_TT", "Text": "On: the text boxes show the text as stored, tags included.\nOff: the tags are hidden, and the text is shown with its colors and styles. Text size and alignment are not shown.\n\nArabic text is always shown raw." },
+    { "Key": "TEXT_Markup_Menu_Color", "Text": "Text Color" },
+    { "Key": "TEXT_Markup_Menu_Size", "Text": "Text Size" },
+    { "Key": "TEXT_Markup_Menu_Bold", "Text": "Bold" },
+    { "Key": "TEXT_Markup_Menu_Italic", "Text": "Italic" },
+    { "Key": "TEXT_Markup_Menu_Font_Style_TT", "Text": "The game may show this as normal text if its font has no such style." },
+    { "Key": "TEXT_Markup_Menu_Underline", "Text": "Underline" },
+    { "Key": "TEXT_Markup_Menu_Align", "Text": "Alignment" },
+    { "Key": "TEXT_Markup_Menu_Align_Left", "Text": "Left" },
+    { "Key": "TEXT_Markup_Menu_Align_Center", "Text": "Center" },
+    { "Key": "TEXT_Markup_Menu_Align_Right", "Text": "Right" },
+    { "Key": "TEXT_Markup_Menu_Clear", "Text": "Clear Formatting" },
+    { "Key": "TEXT_Markup_Menu_Apply", "Text": "Apply" }
   ]
 }
