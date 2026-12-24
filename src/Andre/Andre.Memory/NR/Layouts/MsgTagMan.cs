@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x5CA0)]
 public unsafe struct MsgTagMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x5C8C)] public byte Unk_5C8C;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x5C8C)]
+    public byte Unk_5C8C;
 }

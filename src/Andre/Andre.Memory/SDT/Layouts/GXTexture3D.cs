@@ -7,9 +7,18 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct GXTexture3D
 {
-    [FieldOffset(0x0)] public IGXTexture Base;
-    [FieldOffset(0x40)] public ulong Unk_40;
-    [FieldOffset(0x48)] public ulong Unk_48;
-    [FieldOffset(0x50)] public ulong Unk_50;
-    [FieldOffset(0x58)] public uint Unk_58;
+    [FieldOffset(0x0)]
+    public IGXTexture Base;
+
+    [FieldOffset(0x40)]
+    public ulong Unk_40;
+
+    [FieldOffset(0x48)]
+    public ulong Unk_48;
+
+    [FieldOffset(0x50)]
+    public ulong Unk_50;
+
+    [FieldOffset(0x58)]
+    public uint Unk_58;
 }

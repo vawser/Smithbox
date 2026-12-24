@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct DLInplaceStr_1_64_DLCodedStr_1
 {
-    [FieldOffset(0x0)] public DLCodedStr_1 Base;
+    [FieldOffset(0x0)]
+    public DLCodedStr_1 Base;
 }

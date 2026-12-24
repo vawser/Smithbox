@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x318)]
 public unsafe struct FontRepository
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x88)] public DLDummySyncObject DLDummySyncObject;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x88)]
+    public DLDummySyncObject DLDummySyncObject;
 }

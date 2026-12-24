@@ -7,7 +7,12 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct GXSpeedTreeVertexStreamPatch
 {
-    [FieldOffset(0x0)] public GXModelVertexStreamPatch Base;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x0)]
+    public GXModelVertexStreamPatch Base;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
+
+    [FieldOffset(0x18)]
+    public ulong Unk_18;
 }

@@ -8,14 +8,22 @@ namespace Andre.Memory.ER;
 public unsafe struct FaceOverride
 {
     /// <summary>True when the first override is on.</summary>
-    [FieldOffset(0x0)] [Source("checked before the first FaceParam ID is applied")] public bool IsFirstOverrideOn;
+    [FieldOffset(0x0)]
+    [Source("checked before the first FaceParam ID is applied")]
+    public bool IsFirstOverrideOn;
 
     /// <summary>True when the second override is on.</summary>
-    [FieldOffset(0x1)] [Source("checked before the second FaceParam ID is applied")] public bool IsSecondOverrideOn;
+    [FieldOffset(0x1)]
+    [Source("checked before the second FaceParam ID is applied")]
+    public bool IsSecondOverrideOn;
 
     /// <summary>FaceParam ID of the first override.</summary>
-    [FieldOffset(0x4)] [Source("row of FaceParam applied to the copied face block")] public int FirstFaceParamId;
+    [FieldOffset(0x4)]
+    [Source("row of FaceParam applied to the copied face block")]
+    public int FirstFaceParamId;
 
     /// <summary>FaceParam ID of the second override.</summary>
-    [FieldOffset(0x8)] [Source("row of FaceParam applied after the first")] public int SecondFaceParamId;
+    [FieldOffset(0x8)]
+    [Source("row of FaceParam applied after the first")]
+    public int SecondFaceParamId;
 }

@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x58)]
 public unsafe struct SceneObjProxy
 {
-    [FieldOffset(0x0)] public ComponentProxy Base;
-    [FieldOffset(0x28)] public CSScaleformValue ScaleformValue;
+    [FieldOffset(0x0)]
+    public ComponentProxy Base;
+
+    [FieldOffset(0x28)]
+    public CSScaleformValue ScaleformValue;
 }

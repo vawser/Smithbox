@@ -7,5 +7,6 @@ namespace Andre.Memory.DS1;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct DbgMenuNode
 {
-    [FieldOffset(0x0)] public DbgMenuItem Base;
+    [FieldOffset(0x0)]
+    public DbgMenuItem Base;
 }

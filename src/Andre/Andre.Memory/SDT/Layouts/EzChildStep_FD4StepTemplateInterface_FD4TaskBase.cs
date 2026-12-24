@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct EzChildStep_FD4StepTemplateInterface_FD4TaskBase
 {
-    [FieldOffset(0x0)] public EzChildStepBase Base;
+    [FieldOffset(0x0)]
+    public EzChildStepBase Base;
 }

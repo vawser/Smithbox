@@ -7,8 +7,15 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x31)]
 public unsafe struct CSMouseMan
 {
-    [FieldOffset(0x10)] public float Unk_10;
-    [FieldOffset(0x14)] public float Unk_14;
-    [FieldOffset(0x18)] public float Unk_18;
-    [FieldOffset(0x30)] public byte Unk_30;
+    [FieldOffset(0x10)]
+    public float Unk_10;
+
+    [FieldOffset(0x14)]
+    public float Unk_14;
+
+    [FieldOffset(0x18)]
+    public float Unk_18;
+
+    [FieldOffset(0x30)]
+    public byte Unk_30;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x48)]
 public unsafe struct DLWriterAppender
 {
-    [FieldOffset(0x0)] public DLAppender Base;
+    [FieldOffset(0x0)]
+    public DLAppender Base;
 }

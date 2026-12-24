@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct ArrayMenuWindowJob
 {
-    [FieldOffset(0x0)] public DLReferenceCountObject Base;
-    [FieldOffset(0x58)] public ulong Unk_58;
+    [FieldOffset(0x0)]
+    public DLReferenceCountObject Base;
+
+    [FieldOffset(0x58)]
+    public ulong Unk_58;
 }

@@ -7,7 +7,12 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
 public unsafe struct StrengthenWeaponLog
 {
-    [FieldOffset(0x0)] public MessageLite Base;
-    [FieldOffset(0x38)] public uint Unk_38;
-    [FieldOffset(0x40)] public ulong Unk_40;
+    [FieldOffset(0x0)]
+    public MessageLite Base;
+
+    [FieldOffset(0x38)]
+    public uint Unk_38;
+
+    [FieldOffset(0x40)]
+    public ulong Unk_40;
 }

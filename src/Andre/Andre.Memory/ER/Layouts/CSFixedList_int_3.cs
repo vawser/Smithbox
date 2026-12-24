@@ -7,14 +7,21 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x98)]
 public unsafe struct CSFixedList_int_3
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Size of the nodes, in bytes</summary>
-    [FieldOffset(0x68)] [Source("set to 60h, the size of three nodes")] public uint NodesSize;
+    [FieldOffset(0x68)]
+    [Source("set to 60h, the size of three nodes")]
+    public uint NodesSize;
 
     /// <summary>Number of entries</summary>
-    [FieldOffset(0x6C)] [Source("lowered for each node taken off")] public uint Count;
+    [FieldOffset(0x6C)]
+    [Source("lowered for each node taken off")]
+    public uint Count;
 
     /// <summary>First node of the list</summary>
-    [FieldOffset(0x70)] [Source("nodes are taken off from it")] public nint First;
+    [FieldOffset(0x70)]
+    [Source("nodes are taken off from it")]
+    public nint First;
 }

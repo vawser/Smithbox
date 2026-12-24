@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xD1)]
 public unsafe struct GXShadowMapTestVolume
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0xD0)] public byte Unk_D0;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0xD0)]
+    public byte Unk_D0;
 }

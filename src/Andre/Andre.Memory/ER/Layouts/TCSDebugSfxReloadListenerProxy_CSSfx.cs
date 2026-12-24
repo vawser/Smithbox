@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct TCSDebugSfxReloadListenerProxy_CSSfx
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public ulong Unk_8;
 }

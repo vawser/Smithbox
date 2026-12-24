@@ -7,13 +7,23 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct AiSoundManager
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
 
     /// <summary>Array of sounds of 0x90 bytes each.</summary>
-    [FieldOffset(0x8)] [Source("302F60 adds sounds of AiSoundParam")] public nint SoundsBegin;
-    [FieldOffset(0x10)] [Source("end of the same vector")] public nint SoundsEnd;
-    [FieldOffset(0x18)] [Source("vector end of storage")] public nint SoundsCapacityEnd;
+    [FieldOffset(0x8)]
+    [Source("302F60 adds sounds of AiSoundParam")]
+    public nint SoundsBegin;
+
+    [FieldOffset(0x10)]
+    [Source("end of the same vector")]
+    public nint SoundsEnd;
+
+    [FieldOffset(0x18)]
+    [Source("vector end of storage")]
+    public nint SoundsCapacityEnd;
 
     /// <summary>vtable of an embedded DLUT::DLNonCopyable, whose own fields aren't traced</summary>
-    [FieldOffset(0x20)] public nint DLNonCopyable;
+    [FieldOffset(0x20)]
+    public nint DLNonCopyable;
 }

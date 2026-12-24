@@ -7,6 +7,9 @@ namespace Andre.Memory.DS1;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x14)]
 public unsafe struct MdlDrawInfo
 {
-    [FieldOffset(0x0)] public uint Vtable;
-    [FieldOffset(0x10)] public uint Unk_10;
+    [FieldOffset(0x0)]
+    public uint Vtable;
+
+    [FieldOffset(0x10)]
+    public uint Unk_10;
 }

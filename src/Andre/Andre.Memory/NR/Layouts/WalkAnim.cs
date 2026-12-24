@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x58)]
 public unsafe struct WalkAnim
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x54)] public uint Unk_54;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x54)]
+    public uint Unk_54;
 }

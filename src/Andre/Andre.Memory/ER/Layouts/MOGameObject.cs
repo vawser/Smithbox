@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x5C)]
 public unsafe struct MOGameObject
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x58)] public uint Unk_58;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x58)]
+    public uint Unk_58;
 }

@@ -8,12 +8,21 @@ namespace Andre.Memory.NR;
 public unsafe struct SharedAttackTimer
 {
     /// <summary>Model number of the character, as in c0000.</summary>
-    [FieldOffset(0x0)] [Source("26BC60 compares it with the model number it takes from the NpcParam ID")] public int CharacterModel;
-    [FieldOffset(0x4)] [Source("26BC60 compares it with the attack asked for")] public int AttackId;
+    [FieldOffset(0x0)]
+    [Source("26BC60 compares it with the model number it takes from the NpcParam ID")]
+    public int CharacterModel;
+
+    [FieldOffset(0x4)]
+    [Source("26BC60 compares it with the attack asked for")]
+    public int AttackId;
 
     /// <summary>Seconds since a character with this model did the attack.</summary>
-    [FieldOffset(0x8)] [Source("2BBA70 returns it")] public float TimeSinceAttack;
+    [FieldOffset(0x8)]
+    [Source("2BBA70 returns it")]
+    public float TimeSinceAttack;
 
     /// <summary>Cooldown of the attack in seconds.</summary>
-    [FieldOffset(0xC)] [Source("2BE5D0 compares TimeSinceAttack with it")] public float CooldownTime;
+    [FieldOffset(0xC)]
+    [Source("2BE5D0 compares TimeSinceAttack with it")]
+    public float CooldownTime;
 }

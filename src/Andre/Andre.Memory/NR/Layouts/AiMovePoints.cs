@@ -7,13 +7,25 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct AiMovePoints
 {
-    [FieldOffset(0x0)] [Source("275280 stores CSAiThink.MoveRoute through 31FE30")] public AiMoveRoute* Route;
-    [FieldOffset(0x8)] [Source("constructor 31EC90")] public CSAiThink* AiThink;
+    [FieldOffset(0x0)]
+    [Source("275280 stores CSAiThink.MoveRoute through 31FE30")]
+    public AiMoveRoute* Route;
+
+    [FieldOffset(0x8)]
+    [Source("constructor 31EC90")]
+    public CSAiThink* AiThink;
 
     /// <summary>-1 when there is no route.</summary>
-    [FieldOffset(0x10)] [Source("276A30 reads it after the step to the next point")] public int CurrentPointIndex;
+    [FieldOffset(0x10)]
+    [Source("276A30 reads it after the step to the next point")]
+    public int CurrentPointIndex;
 
     /// <summary>Point the character came from.</summary>
-    [FieldOffset(0x14)] [Source("AI Lua GetPrevMovePointNumber 2BCF80")] public int LastPointIndex;
-    [FieldOffset(0x1C)] [Source("AI Lua GetMovePointEffectRange 2BCB10, 31FEF0 stores it")] public float EffectRange;
+    [FieldOffset(0x14)]
+    [Source("AI Lua GetPrevMovePointNumber 2BCF80")]
+    public int LastPointIndex;
+
+    [FieldOffset(0x1C)]
+    [Source("AI Lua GetMovePointEffectRange 2BCB10, 31FEF0 stores it")]
+    public float EffectRange;
 }

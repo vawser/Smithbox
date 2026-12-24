@@ -8,7 +8,12 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x240)]
 public unsafe struct GXViewVolume
 {
-    [FieldOffset(0x0)] public GXTestVolume Base;
-    [FieldOffset(0x220)] public Vector4 Unk_220;
-    [FieldOffset(0x230)] public Vector4 Unk_230;
+    [FieldOffset(0x0)]
+    public GXTestVolume Base;
+
+    [FieldOffset(0x220)]
+    public Vector4 Unk_220;
+
+    [FieldOffset(0x230)]
+    public Vector4 Unk_230;
 }

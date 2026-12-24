@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct SprjEzUpdateTask_SprjEzRabbitTask_WorldChrMan
 {
-    [FieldOffset(0x0)] public SprjEzRabbitTask Base;
+    [FieldOffset(0x0)]
+    public SprjEzRabbitTask Base;
 }

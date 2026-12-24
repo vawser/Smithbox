@@ -7,14 +7,27 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct EventRetryPointCtrl
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
 
     /// <summary>Head of the list of retry points.</summary>
-    [FieldOffset(0x8)] [Source("609560 adds a point for each MSB retry point event of a map, 6097F0 removes those of a map")] public nint RetryPointsHead;
-    [FieldOffset(0x10)] [Source("list size beside its head")] public long RetryPointCount;
+    [FieldOffset(0x8)]
+    [Source("609560 adds a point for each MSB retry point event of a map, 6097F0 removes those of a map")]
+    public nint RetryPointsHead;
+
+    [FieldOffset(0x10)]
+    [Source("list size beside its head")]
+    public long RetryPointCount;
 
     /// <summary>The Stake of Marika offered for the respawn.</summary>
-    [FieldOffset(0x18)] [Source("6098C0 stores the nearest usable point in the frame the player dies, null when alive")] public nint DeathRetryPoint;
-    [FieldOffset(0x20)] [Source("6098C0 stores the player's dead state each frame")] public bool WasPlayerDead;
-    [FieldOffset(0x21)] public byte Unk_21;
+    [FieldOffset(0x18)]
+    [Source("6098C0 stores the nearest usable point in the frame the player dies, null when alive")]
+    public nint DeathRetryPoint;
+
+    [FieldOffset(0x20)]
+    [Source("6098C0 stores the player's dead state each frame")]
+    public bool WasPlayerDead;
+
+    [FieldOffset(0x21)]
+    public byte Unk_21;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct DbgCamPad
 {
-    [FieldOffset(0x0)] public BasePad Base;
+    [FieldOffset(0x0)]
+    public BasePad Base;
 }

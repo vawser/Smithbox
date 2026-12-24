@@ -7,10 +7,19 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSEventDamageInfo
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] [Source("list allocator")] public nint Allocator;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    [Source("list allocator")]
+    public nint Allocator;
 
     /// <summary>Head of the list of hits.</summary>
-    [FieldOffset(0x10)] [Source("6108C0 adds a record when a character hurts another")] public nint HitsHead;
-    [FieldOffset(0x18)] [Source("list size beside its head")] public long HitCount;
+    [FieldOffset(0x10)]
+    [Source("6108C0 adds a record when a character hurts another")]
+    public nint HitsHead;
+
+    [FieldOffset(0x18)]
+    [Source("list size beside its head")]
+    public long HitCount;
 }

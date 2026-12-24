@@ -7,8 +7,15 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x5248)]
 public unsafe struct CSWorldMapGimmickMan
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x5200)] public ulong Unk_5200;
-    [FieldOffset(0x5238)] public uint Unk_5238;
-    [FieldOffset(0x5240)] public ulong Unk_5240;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x5200)]
+    public ulong Unk_5200;
+
+    [FieldOffset(0x5238)]
+    public uint Unk_5238;
+
+    [FieldOffset(0x5240)]
+    public ulong Unk_5240;
 }

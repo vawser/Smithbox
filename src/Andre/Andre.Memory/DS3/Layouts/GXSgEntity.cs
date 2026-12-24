@@ -7,8 +7,15 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct GXSgEntity
 {
-    [FieldOffset(0x0)] public GXSgDrawable Base;
-    [FieldOffset(0x60)] public ulong Unk_60;
-    [FieldOffset(0x68)] public ulong Unk_68;
-    [FieldOffset(0x70)] public GXFfxSceneCtrl* GXFfxSceneCtrl;
+    [FieldOffset(0x0)]
+    public GXSgDrawable Base;
+
+    [FieldOffset(0x60)]
+    public ulong Unk_60;
+
+    [FieldOffset(0x68)]
+    public ulong Unk_68;
+
+    [FieldOffset(0x70)]
+    public GXFfxSceneCtrl* GXFfxSceneCtrl;
 }

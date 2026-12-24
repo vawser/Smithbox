@@ -7,19 +7,43 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1C0)]
 public unsafe struct GXSceneRayTracing
 {
-    [FieldOffset(0x4)] [Source("textures are made again when it changes")] public uint Width;
-    [FieldOffset(0x8)] [Source("textures are made again when it changes")] public uint Height;
-    [FieldOffset(0x10)] public GXTexture2D* GXTexture2D;
-    [FieldOffset(0x18)] public GXTexture2D* GXTexture2D_18;
-    [FieldOffset(0x20)] public GXTexture2D* GXTexture2D_20;
-    [FieldOffset(0x28)] public GXTexture2D* GXTexture2D_28;
-    [FieldOffset(0x30)] public GXTexture2D* GXTexture2D_30;
-    [FieldOffset(0x40)] public GXTexture2D* GXTexture2D_40;
+    [FieldOffset(0x4)]
+    [Source("textures are made again when it changes")]
+    public uint Width;
+
+    [FieldOffset(0x8)]
+    [Source("textures are made again when it changes")]
+    public uint Height;
+
+    [FieldOffset(0x10)]
+    public GXTexture2D* GXTexture2D;
+
+    [FieldOffset(0x18)]
+    public GXTexture2D* GXTexture2D_18;
+
+    [FieldOffset(0x20)]
+    public GXTexture2D* GXTexture2D_20;
+
+    [FieldOffset(0x28)]
+    public GXTexture2D* GXTexture2D_28;
+
+    [FieldOffset(0x30)]
+    public GXTexture2D* GXTexture2D_30;
+
+    [FieldOffset(0x40)]
+    public GXTexture2D* GXTexture2D_40;
 
     /// <summary>GPARAM id and time id to blend from.</summary>
-    [FieldOffset(0x1A8)] [Source("set by the scene's ray tracing setter")] public fixed int ConfigFrom[2];
+    [FieldOffset(0x1A8)]
+    [Source("set by the scene's ray tracing setter")]
+    public fixed int ConfigFrom[2];
 
     /// <summary>GPARAM id and time id to blend to.</summary>
-    [FieldOffset(0x1B0)] [Source("set by the scene's ray tracing setter")] public fixed int ConfigTo[2];
-    [FieldOffset(0x1B8)] [Source("weight between the two GPARAM rows")] public float ConfigBlend;
+    [FieldOffset(0x1B0)]
+    [Source("set by the scene's ray tracing setter")]
+    public fixed int ConfigTo[2];
+
+    [FieldOffset(0x1B8)]
+    [Source("weight between the two GPARAM rows")]
+    public float ConfigBlend;
 }

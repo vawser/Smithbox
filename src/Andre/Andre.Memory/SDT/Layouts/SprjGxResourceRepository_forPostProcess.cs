@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct SprjGxResourceRepository_forPostProcess
 {
-    [FieldOffset(0x0)] public SprjGxResourceRepository Base;
+    [FieldOffset(0x0)]
+    public SprjGxResourceRepository Base;
 }

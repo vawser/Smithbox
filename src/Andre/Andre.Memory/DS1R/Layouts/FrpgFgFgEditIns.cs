@@ -7,6 +7,9 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x3B0)]
 public unsafe struct FrpgFgFgEditIns
 {
-    [FieldOffset(0x0)] public FrpgFgFgIns Base;
-    [FieldOffset(0xA0)] public byte Unk_A0;
+    [FieldOffset(0x0)]
+    public FrpgFgFgIns Base;
+
+    [FieldOffset(0xA0)]
+    public byte Unk_A0;
 }

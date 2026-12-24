@@ -7,9 +7,13 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x48)]
 public unsafe struct SprjTaskImp
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public SprjTaskImp_8* Unk_8;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public SprjTaskImp_8* Unk_8;
 
     /// <summary>vtable of an embedded DLUT::DLLifecycleAdapter&lt;DLKR::DLPlainLightMutex&gt;, whose own fields aren't traced</summary>
-    [FieldOffset(0x10)] public nint DLLifecycleAdapter_DLPlainLightMutex;
+    [FieldOffset(0x10)]
+    public nint DLLifecycleAdapter_DLPlainLightMutex;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x68)]
 public unsafe struct DLUserInputTraitsImpl_DLMultiThreadingPolicy
 {
-    [FieldOffset(0x0)] public DLUserInputTraits_DLMultiThreadingPolicy Base;
+    [FieldOffset(0x0)]
+    public DLUserInputTraits_DLMultiThreadingPolicy Base;
 }

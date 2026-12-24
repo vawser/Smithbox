@@ -8,8 +8,12 @@ namespace Andre.Memory.ER;
 public unsafe struct LoadProcessWorkers
 {
     /// <summary>Worker named LoadProcess_S</summary>
-    [FieldOffset(0x0)] [Source("made with the thread name LoadProcess_S")] public CSEzWork* WorkerS;
+    [FieldOffset(0x0)]
+    [Source("made with the thread name LoadProcess_S")]
+    public CSEzWork* WorkerS;
 
     /// <summary>Worker named LoadProcess_M</summary>
-    [FieldOffset(0x8)] [Source("made with the thread name LoadProcess_M; the load processors post to it")] public CSEzWork* WorkerM;
+    [FieldOffset(0x8)]
+    [Source("made with the thread name LoadProcess_M; the load processors post to it")]
+    public CSEzWork* WorkerM;
 }

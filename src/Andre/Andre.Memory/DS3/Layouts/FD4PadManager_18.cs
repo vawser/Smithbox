@@ -7,9 +7,18 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct FD4PadManager_18
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x2C)] public float Unk_2C;
-    [FieldOffset(0x30)] public float Unk_30;
-    [FieldOffset(0x34)] public uint Unk_34;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x8)]
+    public ulong Unk_8;
+
+    [FieldOffset(0x2C)]
+    public float Unk_2C;
+
+    [FieldOffset(0x30)]
+    public float Unk_30;
+
+    [FieldOffset(0x34)]
+    public uint Unk_34;
 }

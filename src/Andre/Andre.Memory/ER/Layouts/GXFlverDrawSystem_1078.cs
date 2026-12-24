@@ -7,10 +7,16 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct GXFlverDrawSystem_1078
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x8)]
+    public ulong Unk_8;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
 
     /// <summary>vtable of an embedded GXBS::IGXShaderRepository, whose own fields aren't traced</summary>
-    [FieldOffset(0x20)] public nint IGXShaderRepository;
+    [FieldOffset(0x20)]
+    public nint IGXShaderRepository;
 }

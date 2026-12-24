@@ -8,12 +8,20 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x34)]
 public unsafe struct CSFixedPosTarget
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] [Source("virtual [200] writes an offset into it")] public Vector4 Position;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x10)]
+    [Source("virtual [200] writes an offset into it")]
+    public Vector4 Position;
 
     /// <summary>Angles in radians.</summary>
-    [FieldOffset(0x20)] [Source("virtual [208] returns it, same use as in ER")] public Vector4 Rotation;
+    [FieldOffset(0x20)]
+    [Source("virtual [208] returns it, same use as in ER")]
+    public Vector4 Rotation;
 
     /// <summary>Radius of the target in meters.</summary>
-    [FieldOffset(0x30)] [Source("virtual [D0], the hit radius of a target, returns it")] public float HitRadius;
+    [FieldOffset(0x30)]
+    [Source("virtual [D0], the hit radius of a target, returns it")]
+    public float HitRadius;
 }

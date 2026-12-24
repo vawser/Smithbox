@@ -7,6 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct AiObjActControl
 {
-    [FieldOffset(0x0)] [Source("same use as in ER, constructor 5D40D0")] public CSAiThink* AiThink;
-    [FieldOffset(0x30)] [Source("274760 returns it")] public bool HasObjActRequest;
+    [FieldOffset(0x0)]
+    [Source("same use as in ER, constructor 5D40D0")]
+    public CSAiThink* AiThink;
+
+    [FieldOffset(0x30)]
+    [Source("274760 returns it")]
+    public bool HasObjActRequest;
 }

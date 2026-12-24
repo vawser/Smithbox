@@ -7,8 +7,15 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct CSHkAiPathFindingInfo
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x38)] public ulong Unk_38;
-    [FieldOffset(0x50)] public ulong Unk_50;
-    [FieldOffset(0x58)] public ulong Unk_58;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x38)]
+    public ulong Unk_38;
+
+    [FieldOffset(0x50)]
+    public ulong Unk_50;
+
+    [FieldOffset(0x58)]
+    public ulong Unk_58;
 }

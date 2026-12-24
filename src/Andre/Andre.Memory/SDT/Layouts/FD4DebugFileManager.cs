@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct FD4DebugFileManager
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x38)] public ulong Unk_38;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x38)]
+    public ulong Unk_38;
 }

@@ -7,12 +7,19 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct CSGrowableNodePool_CSWorldGeomIns
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Allocator of the pool</summary>
-    [FieldOffset(0x8)] [Source("destructor 6E28D0 frees both blocks through it")] public nint Allocator;
+    [FieldOffset(0x8)]
+    [Source("destructor 6E28D0 frees both blocks through it")]
+    public nint Allocator;
 
     /// <summary>Array with one item per slot; aligned block, freed with the pool</summary>
-    [FieldOffset(0x18)] [Source("inferred: destructor 6E28D0 frees it as an aligned block, the only one of the two; the other holds plain numbers in ER")] public nint Items;
-    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x18)]
+    [Source("inferred: destructor 6E28D0 frees it as an aligned block, the only one of the two; the other holds plain numbers in ER")]
+    public nint Items;
+
+    [FieldOffset(0x20)]
+    public ulong Unk_20;
 }

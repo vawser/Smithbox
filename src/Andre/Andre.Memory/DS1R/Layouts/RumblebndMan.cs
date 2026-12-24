@@ -7,6 +7,9 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct RumblebndMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x28)] public ulong Unk_28;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x28)]
+    public ulong Unk_28;
 }

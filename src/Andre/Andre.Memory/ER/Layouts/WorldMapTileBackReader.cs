@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xD8)]
 public unsafe struct WorldMapTileBackReader
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0xD0)] public ulong Unk_D0;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0xD0)]
+    public ulong Unk_D0;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.DS2S;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x348)]
 public unsafe struct HeapAllocator_DLDynamicHeap_WinAssertHeapStrategy_DLDefaultHeapStrateg
 {
-    [FieldOffset(0x0)] public DLAllocator Base;
+    [FieldOffset(0x0)]
+    public DLAllocator Base;
 }

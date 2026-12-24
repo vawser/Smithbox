@@ -7,7 +7,12 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x70)]
 public unsafe struct CSBlockPlayerList
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x28)] public uint Unk_28;
-    [FieldOffset(0x68)] public ulong Unk_68;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x28)]
+    public uint Unk_28;
+
+    [FieldOffset(0x68)]
+    public ulong Unk_68;
 }

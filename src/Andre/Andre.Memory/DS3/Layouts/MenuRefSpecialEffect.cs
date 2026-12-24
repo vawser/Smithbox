@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x120)]
 public unsafe struct MenuRefSpecialEffect
 {
-    [FieldOffset(0x0)] public SpecialEffect Base;
+    [FieldOffset(0x0)]
+    public SpecialEffect Base;
 }

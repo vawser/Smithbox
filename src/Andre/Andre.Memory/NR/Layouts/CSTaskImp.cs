@@ -7,8 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct CSTaskImp
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The task manager</summary>
-    [FieldOffset(0x8)] [Source("constructor FEBEF0 makes it and starts it with 281D260")] public FD4TaskManager* TaskManager;
+    [FieldOffset(0x8)]
+    [Source("constructor FEBEF0 makes it and starts it with 281D260")]
+    public FD4TaskManager* TaskManager;
 }

@@ -7,6 +7,9 @@ namespace Andre.Memory.DS1;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct DbgMenuItem
 {
-    [FieldOffset(0x0)] public uint Vtable;
-    [FieldOffset(0xC)] public uint Unk_C;
+    [FieldOffset(0x0)]
+    public uint Vtable;
+
+    [FieldOffset(0xC)]
+    public uint Unk_C;
 }

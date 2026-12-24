@@ -7,8 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x108)]
 public unsafe struct GestureGameData
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Gestures the player has, -4 for an empty entry. Each value is the gesture ID times 4; the lowest two bits are flags.</summary>
-    [FieldOffset(0x8)] [Source("206940 fills 64 with -4; 206D20 compares the value shifted right by 2 with the gesture ID")] public fixed int Gestures[64];
+    [FieldOffset(0x8)]
+    [Source("206940 fills 64 with -4; 206D20 compares the value shifted right by 2 with the gesture ID")]
+    public fixed int Gestures[64];
 }

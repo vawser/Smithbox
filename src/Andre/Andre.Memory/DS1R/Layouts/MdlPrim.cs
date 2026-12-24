@@ -7,7 +7,12 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1C)]
 public unsafe struct MdlPrim
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public uint Unk_18;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
+
+    [FieldOffset(0x18)]
+    public uint Unk_18;
 }

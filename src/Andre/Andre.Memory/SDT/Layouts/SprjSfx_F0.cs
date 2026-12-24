@@ -8,10 +8,21 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x490)]
 public unsafe struct SprjSfx_F0
 {
-    [FieldOffset(0x431)] public byte Unk_431;
-    [FieldOffset(0x434)] public uint Unk_434;
-    [FieldOffset(0x438)] public float Unk_438;
-    [FieldOffset(0x43C)] public float Unk_43C;
-    [FieldOffset(0x440)] public float Unk_440;
-    [FieldOffset(0x480)] public Vector4 Unk_480;
+    [FieldOffset(0x431)]
+    public byte Unk_431;
+
+    [FieldOffset(0x434)]
+    public uint Unk_434;
+
+    [FieldOffset(0x438)]
+    public float Unk_438;
+
+    [FieldOffset(0x43C)]
+    public float Unk_43C;
+
+    [FieldOffset(0x440)]
+    public float Unk_440;
+
+    [FieldOffset(0x480)]
+    public Vector4 Unk_480;
 }

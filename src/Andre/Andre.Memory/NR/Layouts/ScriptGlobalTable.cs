@@ -7,9 +7,15 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct ScriptGlobalTable
 {
-    [FieldOffset(0x0)] [Source("constructor sets 509, the hash of a name is taken modulo it")] public int BucketCount;
+    [FieldOffset(0x0)]
+    [Source("constructor sets 509, the hash of a name is taken modulo it")]
+    public int BucketCount;
 
     /// <summary>Array of linked lists; an entry holds the hash, the next entry, a use count and the name.</summary>
-    [FieldOffset(0x8)] [Source("name lookup indexes it by hash")] public nint Buckets;
-    [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x8)]
+    [Source("name lookup indexes it by hash")]
+    public nint Buckets;
+
+    [FieldOffset(0x18)]
+    public ulong Unk_18;
 }

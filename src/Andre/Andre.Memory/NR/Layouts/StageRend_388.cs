@@ -8,8 +8,15 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2A)]
 public unsafe struct StageRend_388
 {
-    [FieldOffset(0x0)] public Vector4 Unk_0;
-    [FieldOffset(0x10)] public Vector4 Unk_10;
-    [FieldOffset(0x24)] public uint Unk_24;
-    [FieldOffset(0x28)] public ushort Unk_28;
+    [FieldOffset(0x0)]
+    public Vector4 Unk_0;
+
+    [FieldOffset(0x10)]
+    public Vector4 Unk_10;
+
+    [FieldOffset(0x24)]
+    public uint Unk_24;
+
+    [FieldOffset(0x28)]
+    public ushort Unk_28;
 }

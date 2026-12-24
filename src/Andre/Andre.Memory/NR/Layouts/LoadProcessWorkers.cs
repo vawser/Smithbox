@@ -8,5 +8,7 @@ namespace Andre.Memory.NR;
 public unsafe struct LoadProcessWorkers
 {
     /// <summary>Worker named LoadProcess_M</summary>
-    [FieldOffset(0x0)] [Source("1DAC50 makes it with the thread name LoadProcess_M; load processors such as 1D9960 post to it")] public CSEzWork* WorkerM;
+    [FieldOffset(0x0)]
+    [Source("1DAC50 makes it with the thread name LoadProcess_M; load processors such as 1D9960 post to it")]
+    public CSEzWork* WorkerM;
 }

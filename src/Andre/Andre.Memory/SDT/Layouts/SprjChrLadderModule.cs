@@ -7,6 +7,10 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct SprjChrLadderModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] [Source("state machine 302 はしごイベント終了か")] public uint LadderEventState;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x10)]
+    [Source("state machine 302 はしごイベント終了か")]
+    public uint LadderEventState;
 }

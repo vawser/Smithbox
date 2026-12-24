@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC8)]
 public unsafe struct CSPrefetchForSlowStorageStep
 {
-    [FieldOffset(0x0)] public CSStepLocal_CSPrefetchForSlowStorageStep Base;
+    [FieldOffset(0x0)]
+    public CSStepLocal_CSPrefetchForSlowStorageStep Base;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct CSEzUpdateTask_CSEzRabbitTask_CSMovieImp
 {
-    [FieldOffset(0x0)] public CSEzRabbitTask Base;
+    [FieldOffset(0x0)]
+    public CSEzRabbitTask Base;
 }

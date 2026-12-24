@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x9)]
 public unsafe struct CCallback_CSTrophyPlatformImp_forSteam_UserStatsStored_t_0
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public byte Unk_8;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public byte Unk_8;
 }

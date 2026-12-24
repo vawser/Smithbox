@@ -7,14 +7,25 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x32)]
 public unsafe struct FD4FileManager
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
 
     /// <summary>Repository of the loaded files</summary>
-    [FieldOffset(0x8)] [Source("file look-up goes through it")] public CSFileRepository* FileRepository;
-    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x8)]
+    [Source("file look-up goes through it")]
+    public CSFileRepository* FileRepository;
+
+    [FieldOffset(0x20)]
+    public ulong Unk_20;
 
     /// <summary>Times a downloaded file patch is tried again before it is given up; negative for no limit</summary>
-    [FieldOffset(0x28)] [Source("the patch steps count failures and compare with it; negative means no limit")] public int DevpatchRetryLimit;
-    [FieldOffset(0x2C)] public uint Unk_2C;
-    [FieldOffset(0x30)] public ushort Unk_30;
+    [FieldOffset(0x28)]
+    [Source("the patch steps count failures and compare with it; negative means no limit")]
+    public int DevpatchRetryLimit;
+
+    [FieldOffset(0x2C)]
+    public uint Unk_2C;
+
+    [FieldOffset(0x30)]
+    public ushort Unk_30;
 }

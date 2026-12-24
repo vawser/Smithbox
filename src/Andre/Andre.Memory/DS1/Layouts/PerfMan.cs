@@ -7,7 +7,12 @@ namespace Andre.Memory.DS1;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x34198)]
 public unsafe struct PerfMan
 {
-    [FieldOffset(0x0)] public uint Vtable;
-    [FieldOffset(0x161A0)] public uint Unk_161A0;
-    [FieldOffset(0x34190)] public uint Unk_34190;
+    [FieldOffset(0x0)]
+    public uint Vtable;
+
+    [FieldOffset(0x161A0)]
+    public uint Unk_161A0;
+
+    [FieldOffset(0x34190)]
+    public uint Unk_34190;
 }

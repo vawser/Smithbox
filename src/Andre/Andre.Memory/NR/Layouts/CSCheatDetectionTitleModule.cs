@@ -7,14 +7,21 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSCheatDetectionTitleModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The thread that runs the checks.</summary>
-    [FieldOffset(0x8)] [Source("F25680 creates it as \"CSCheatDetectionTitleModule::Thread\"")] public DLThread* Thread;
+    [FieldOffset(0x8)]
+    [Source("F25680 creates it as \"CSCheatDetectionTitleModule::Thread\"")]
+    public DLThread* Thread;
 
     /// <summary>Number of updates of the module.</summary>
-    [FieldOffset(0x10)] [Source("F25EA0 adds 1 on every app update, Run F25AE0 compares it with its previous value")] public int UpdateCount;
+    [FieldOffset(0x10)]
+    [Source("F25EA0 adds 1 on every app update, Run F25AE0 compares it with its previous value")]
+    public int UpdateCount;
 
     /// <summary>Value of the counter at the last round of the thread.</summary>
-    [FieldOffset(0x14)] [Source("Run F25AE0 copies 10 into it each round")] public int PreviousUpdateCount;
+    [FieldOffset(0x14)]
+    [Source("Run F25AE0 copies 10 into it each round")]
+    public int PreviousUpdateCount;
 }

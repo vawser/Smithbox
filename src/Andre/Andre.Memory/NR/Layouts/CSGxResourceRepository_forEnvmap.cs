@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSGxResourceRepository_forEnvmap
 {
-    [FieldOffset(0x0)] public CSGxResourceRepository Base;
+    [FieldOffset(0x0)]
+    public CSGxResourceRepository Base;
 }

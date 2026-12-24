@@ -7,8 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct DLPlainSingleSignal
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Handle of the Win32 event</summary>
-    [FieldOffset(0x8)] [Source("waited on with a time in milliseconds; file DLSingleSignal.cpp")] public nint EventHandle;
+    [FieldOffset(0x8)]
+    [Source("waited on with a time in milliseconds; file DLSingleSignal.cpp")]
+    public nint EventHandle;
 }

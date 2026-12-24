@@ -8,5 +8,7 @@ namespace Andre.Memory.NR;
 public unsafe struct DLWriterAppender
 {
     /// <summary>The writer the messages go to; null while closed</summary>
-    [FieldOffset(0x40)] [Source("21C8810 and destructor 21D9ED0 send the closing text through it and clear it")] public nint Writer;
+    [FieldOffset(0x40)]
+    [Source("21C8810 and destructor 21D9ED0 send the closing text through it and clear it")]
+    public nint Writer;
 }

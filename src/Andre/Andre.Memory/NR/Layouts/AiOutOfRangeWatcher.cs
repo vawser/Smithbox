@@ -7,5 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x310)]
 public unsafe struct AiOutOfRangeWatcher
 {
-    [FieldOffset(0x0)] [Source("same use as in ER, function 28BD30")] public CSAiThink* AiThink;
+    [FieldOffset(0x0)]
+    [Source("same use as in ER, function 28BD30")]
+    public CSAiThink* AiThink;
 }

@@ -7,8 +7,15 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1C)]
 public unsafe struct DmgHitRecordMan_18
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x8)] public float Unk_8;
-    [FieldOffset(0x10)] public DmgHitRecordMan_18* Unk_10;
-    [FieldOffset(0x18)] public uint Unk_18;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x8)]
+    public float Unk_8;
+
+    [FieldOffset(0x10)]
+    public DmgHitRecordMan_18* Unk_10;
+
+    [FieldOffset(0x18)]
+    public uint Unk_18;
 }

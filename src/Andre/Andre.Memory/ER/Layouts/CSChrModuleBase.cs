@@ -7,8 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct CSChrModuleBase
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The character the module belongs to.</summary>
-    [FieldOffset(0x8)] [Source("returned by 43D2E0, constructor sets it from its argument")] public ChrIns* Owner;
+    [FieldOffset(0x8)]
+    [Source("returned by 43D2E0, constructor sets it from its argument")]
+    public ChrIns* Owner;
 }

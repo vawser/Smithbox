@@ -7,7 +7,12 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x70)]
 public unsafe struct CSChrWetModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x28)] public ulong Unk_28;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x18)]
+    public ulong Unk_18;
+
+    [FieldOffset(0x28)]
+    public ulong Unk_28;
 }

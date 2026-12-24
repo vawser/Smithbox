@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x148)]
 public unsafe struct DLLifecycleAdapter_CSPlainSceAdaptiveMutex_1
 {
-    [FieldOffset(0x0)] public CSPlainSceAdaptiveMutex_1 Base;
+    [FieldOffset(0x0)]
+    public CSPlainSceAdaptiveMutex_1 Base;
 }

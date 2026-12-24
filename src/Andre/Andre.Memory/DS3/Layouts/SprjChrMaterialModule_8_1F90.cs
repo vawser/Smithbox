@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x70)]
 public unsafe struct SprjChrMaterialModule_8_1F90
 {
-    [FieldOffset(0x68)] public SprjChrMaterialModule_8_1F90_68* Unk_68;
+    [FieldOffset(0x68)]
+    public SprjChrMaterialModule_8_1F90_68* Unk_68;
 }

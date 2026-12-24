@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct Vector
 {
-    [FieldOffset(0x0)] public MessageLite Base;
+    [FieldOffset(0x0)]
+    public MessageLite Base;
 }

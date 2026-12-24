@@ -7,8 +7,15 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0)]
 public unsafe struct FD4StepTemplateBase_MenuPlayerRightMatchingAreaData_FD4TaskBase
 {
-    [FieldOffset(0x0)] public FD4StepTemplateInterface_FD4TaskBase Base;
-    [FieldOffset(0xA8)] public ulong Unk_A8;
-    [FieldOffset(0xB8)] public byte Unk_B8;
-    [FieldOffset(0xBC)] public uint Unk_BC;
+    [FieldOffset(0x0)]
+    public FD4StepTemplateInterface_FD4TaskBase Base;
+
+    [FieldOffset(0xA8)]
+    public ulong Unk_A8;
+
+    [FieldOffset(0xB8)]
+    public byte Unk_B8;
+
+    [FieldOffset(0xBC)]
+    public uint Unk_BC;
 }

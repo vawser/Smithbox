@@ -7,8 +7,15 @@ namespace Andre.Memory.DS1;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC)]
 public unsafe struct MenuMan_1000
 {
-    [FieldOffset(0x0)] public uint Unk_0;
-    [FieldOffset(0x4)] public byte Unk_4;
-    [FieldOffset(0x5)] public byte Unk_5;
-    [FieldOffset(0x8)] public uint Unk_8;
+    [FieldOffset(0x0)]
+    public uint Unk_0;
+
+    [FieldOffset(0x4)]
+    public byte Unk_4;
+
+    [FieldOffset(0x5)]
+    public byte Unk_5;
+
+    [FieldOffset(0x8)]
+    public uint Unk_8;
 }

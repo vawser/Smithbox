@@ -8,6 +8,11 @@ namespace Andre.Memory.NR;
 public unsafe struct GlobalPlatoonList
 {
     /// <summary>Array of pointers to CSAiPlatoon.</summary>
-    [FieldOffset(0x8)] [Source("319150 searches it by platoon ID, called by 332530 with the list that 332660 picks")] public nint PlatoonsBegin;
-    [FieldOffset(0x10)] [Source("end of the same vector")] public nint PlatoonsEnd;
+    [FieldOffset(0x8)]
+    [Source("319150 searches it by platoon ID, called by 332530 with the list that 332660 picks")]
+    public nint PlatoonsBegin;
+
+    [FieldOffset(0x10)]
+    [Source("end of the same vector")]
+    public nint PlatoonsEnd;
 }

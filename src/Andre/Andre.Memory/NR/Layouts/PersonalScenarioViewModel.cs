@@ -7,7 +7,12 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x58)]
 public unsafe struct PersonalScenarioViewModel
 {
-    [FieldOffset(0x0)] public MenuViewModel Base;
-    [FieldOffset(0x10)] public uint Unk_10;
-    [FieldOffset(0x28)] public uint Unk_28;
+    [FieldOffset(0x0)]
+    public MenuViewModel Base;
+
+    [FieldOffset(0x10)]
+    public uint Unk_10;
+
+    [FieldOffset(0x28)]
+    public uint Unk_28;
 }

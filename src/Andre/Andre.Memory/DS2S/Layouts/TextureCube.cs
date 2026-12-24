@@ -7,6 +7,9 @@ namespace Andre.Memory.DS2S;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct TextureCube
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
 }

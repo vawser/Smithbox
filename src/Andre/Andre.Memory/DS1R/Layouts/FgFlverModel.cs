@@ -7,7 +7,12 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x150)]
 public unsafe struct FgFlverModel
 {
-    [FieldOffset(0x0)] public FlverModel Base;
-    [FieldOffset(0x140)] public ulong Unk_140;
-    [FieldOffset(0x148)] public ushort Unk_148;
+    [FieldOffset(0x0)]
+    public FlverModel Base;
+
+    [FieldOffset(0x140)]
+    public ulong Unk_140;
+
+    [FieldOffset(0x148)]
+    public ushort Unk_148;
 }

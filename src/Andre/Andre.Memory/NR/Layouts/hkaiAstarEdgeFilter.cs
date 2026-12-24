@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x14)]
 public unsafe struct hkaiAstarEdgeFilter
 {
-    [FieldOffset(0x0)] public hkReferencedObject Base;
+    [FieldOffset(0x0)]
+    public hkReferencedObject Base;
 }

@@ -7,6 +7,10 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct SelfTarget
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] [Source("2C62F0 stores ChrIns+10 of the character")] public nint TargetCharacter;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    [Source("2C62F0 stores ChrIns+10 of the character")]
+    public nint TargetCharacter;
 }

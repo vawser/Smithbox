@@ -8,6 +8,10 @@ namespace Andre.Memory.NR;
 public unsafe struct CSHkAiManager
 {
     /// <summary>The Havok AI world: navmesh queries and path search.</summary>
-    [FieldOffset(0x20)] [Source("constructor makes a CSHkAiWorld")] public CSHkAiWorld* HkAiWorld;
-    [FieldOffset(0x30)] public ulong Unk_30;
+    [FieldOffset(0x20)]
+    [Source("constructor makes a CSHkAiWorld")]
+    public CSHkAiWorld* HkAiWorld;
+
+    [FieldOffset(0x30)]
+    public ulong Unk_30;
 }

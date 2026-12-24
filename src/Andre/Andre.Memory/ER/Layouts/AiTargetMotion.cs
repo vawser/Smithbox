@@ -7,11 +7,17 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xF60)]
 public unsafe struct AiTargetMotion
 {
-    [FieldOffset(0x0)] [Source("constructor 2D7E70")] public CSAiThink* AiThink;
+    [FieldOffset(0x0)]
+    [Source("constructor 2D7E70")]
+    public CSAiThink* AiThink;
 
     /// <summary>Handle of the target; -1 for none.</summary>
-    [FieldOffset(0x8)] [Source("2DA7F0 compares it with the current target's and starts again when it changes")] public long TargetHandle;
+    [FieldOffset(0x8)]
+    [Source("2DA7F0 compares it with the current target's and starts again when it changes")]
+    public long TargetHandle;
 
     /// <summary>Works out the target's speed from its positions.</summary>
-    [FieldOffset(0x10)] [Source("constructor")] public CSTargetVelocityRecorder VelocityRecorder;
+    [FieldOffset(0x10)]
+    [Source("constructor")]
+    public CSTargetVelocityRecorder VelocityRecorder;
 }

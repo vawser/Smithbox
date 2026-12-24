@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x58)]
 public unsafe struct SprjFfxFlverContainer
 {
-    [FieldOffset(0x0)] public GXFfxFlverContainer Base;
+    [FieldOffset(0x0)]
+    public GXFfxFlverContainer Base;
 }

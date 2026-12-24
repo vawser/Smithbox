@@ -7,8 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct DLOutputStreamWriter
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The stream the text goes to</summary>
-    [FieldOffset(0x8)] [Source("constructor argument")] public nint Stream;
+    [FieldOffset(0x8)]
+    [Source("constructor argument")]
+    public nint Stream;
 }

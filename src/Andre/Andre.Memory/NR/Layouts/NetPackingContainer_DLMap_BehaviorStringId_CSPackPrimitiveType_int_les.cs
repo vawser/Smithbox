@@ -7,12 +7,20 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct NetPackingContainer_DLMap_BehaviorStringId_CSPackPrimitiveType_int_les
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] [Source("allocator the unpack function frees the nodes with")] public nint ValuesAllocator;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    [Source("allocator the unpack function frees the nodes with")]
+    public nint ValuesAllocator;
 
     /// <summary>Head of the map.</summary>
-    [FieldOffset(0x10)] [Source("the unpack function empties the map and fills it again")] public nint ValuesHead;
+    [FieldOffset(0x10)]
+    [Source("the unpack function empties the map and fills it again")]
+    public nint ValuesHead;
 
     /// <summary>Entries in the map.</summary>
-    [FieldOffset(0x18)] [Source("the size function multiplies it by the size of an entry")] public long ValueCount;
+    [FieldOffset(0x18)]
+    [Source("the size function multiplies it by the size of an entry")]
+    public long ValueCount;
 }

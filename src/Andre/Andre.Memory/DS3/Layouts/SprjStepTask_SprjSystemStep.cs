@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0)]
 public unsafe struct SprjStepTask_SprjSystemStep
 {
-    [FieldOffset(0x0)] public FD4StepTaskBase_SprjSystemStep Base;
+    [FieldOffset(0x0)]
+    public FD4StepTaskBase_SprjSystemStep Base;
 }

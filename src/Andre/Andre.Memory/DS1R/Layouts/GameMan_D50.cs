@@ -7,5 +7,6 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct GameMan_D50
 {
-    [FieldOffset(0x38)] public ulong Unk_38;
+    [FieldOffset(0x38)]
+    public ulong Unk_38;
 }

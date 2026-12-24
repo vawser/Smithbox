@@ -7,8 +7,15 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct GXSeaWaveRenderObj
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public GXSeaWaveRenderer* GXSeaWaveRenderer;
-    [FieldOffset(0x20)] public GXWaveTerrain* GXWaveTerrain;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
+
+    [FieldOffset(0x18)]
+    public GXSeaWaveRenderer* GXSeaWaveRenderer;
+
+    [FieldOffset(0x20)]
+    public GXWaveTerrain* GXWaveTerrain;
 }

@@ -7,8 +7,10 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct CSStatsImp
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Points to a NS_SPRJ::CSStatsPlatformImp</summary>
-    [FieldOffset(0x8)] public nint StatsPlatformImp;
+    [FieldOffset(0x8)]
+    public nint StatsPlatformImp;
 }

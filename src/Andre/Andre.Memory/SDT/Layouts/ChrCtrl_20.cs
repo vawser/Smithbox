@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1318)]
 public unsafe struct ChrCtrl_20
 {
-    [FieldOffset(0x1310)] public ulong Unk_1310;
+    [FieldOffset(0x1310)]
+    public ulong Unk_1310;
 }

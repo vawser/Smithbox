@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct NetworkViewModel
 {
-    [FieldOffset(0x0)] public MenuViewModel Base;
+    [FieldOffset(0x0)]
+    public MenuViewModel Base;
 }

@@ -7,11 +7,14 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct CSHkBehCharaCreaterThread
 {
-    [FieldOffset(0x0)] public DLRunnable Base;
+    [FieldOffset(0x0)]
+    public DLRunnable Base;
 
     /// <summary>Points to a DLKR::DLThread</summary>
-    [FieldOffset(0x88)] public nint DLThread;
+    [FieldOffset(0x88)]
+    public nint DLThread;
 
     /// <summary>vtable of an embedded DLKR::DLPlainSpinLock, whose own fields aren't traced</summary>
-    [FieldOffset(0x90)] public nint DLPlainSpinLock;
+    [FieldOffset(0x90)]
+    public nint DLPlainSpinLock;
 }

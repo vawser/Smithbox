@@ -7,6 +7,9 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x14)]
 public unsafe struct CSUgcServerInterface
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x10)] public uint Unk_10;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x10)]
+    public uint Unk_10;
 }

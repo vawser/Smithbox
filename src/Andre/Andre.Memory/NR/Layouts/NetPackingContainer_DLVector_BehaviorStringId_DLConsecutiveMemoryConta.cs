@@ -7,11 +7,16 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct NetPackingContainer_DLVector_BehaviorStringId_DLConsecutiveMemoryConta
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Start of the entries, 2 bytes each.</summary>
-    [FieldOffset(0x10)] [Source("the pack function 4F7560 goes from here to the end")] public nint ValuesBegin;
+    [FieldOffset(0x10)]
+    [Source("the pack function 4F7560 goes from here to the end")]
+    public nint ValuesBegin;
 
     /// <summary>End of the entries.</summary>
-    [FieldOffset(0x18)] [Source("the unpack function 4F7200 sets it back to the start before filling the vector")] public nint ValuesEnd;
+    [FieldOffset(0x18)]
+    [Source("the unpack function 4F7200 sets it back to the start before filling the vector")]
+    public nint ValuesEnd;
 }

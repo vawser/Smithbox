@@ -7,9 +7,13 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct CSWorldGridAreaAi
 {
-    [FieldOffset(0x0)] public CSWorldAreaAiBase Base;
-    [FieldOffset(0x28)] public ulong Unk_28;
+    [FieldOffset(0x0)]
+    public CSWorldAreaAiBase Base;
+
+    [FieldOffset(0x28)]
+    public ulong Unk_28;
 
     /// <summary>Points to a CS::CSTeamAi</summary>
-    [FieldOffset(0x38)] public nint TeamAi;
+    [FieldOffset(0x38)]
+    public nint TeamAi;
 }

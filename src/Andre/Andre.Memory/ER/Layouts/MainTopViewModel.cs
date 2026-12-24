@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct MainTopViewModel
 {
-    [FieldOffset(0x0)] public MenuViewModel Base;
-    [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x0)]
+    public MenuViewModel Base;
+
+    [FieldOffset(0x18)]
+    public ulong Unk_18;
 }

@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSFgMeanImageIns
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public CSFgImageRGB FgImageRGB;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public CSFgImageRGB FgImageRGB;
 }

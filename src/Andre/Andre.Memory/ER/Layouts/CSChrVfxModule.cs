@@ -7,7 +7,12 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
 public unsafe struct CSChrVfxModule
 {
-    [FieldOffset(0x0)] public CSChrModuleBase Base;
-    [FieldOffset(0x44)] public uint Unk_44;
-    [FieldOffset(0x49)] public byte Unk_49;
+    [FieldOffset(0x0)]
+    public CSChrModuleBase Base;
+
+    [FieldOffset(0x44)]
+    public uint Unk_44;
+
+    [FieldOffset(0x49)]
+    public byte Unk_49;
 }

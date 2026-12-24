@@ -7,14 +7,21 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct DLHybridStr_1_7_DLCodedStr_1
 {
-    [FieldOffset(0x0)] public DLCodedStr_1 Base;
+    [FieldOffset(0x0)]
+    public DLCodedStr_1 Base;
 
     /// <summary>Allocator of longer texts</summary>
-    [FieldOffset(0x20)] [Source("destructor 1BF8C20 frees the text through it when AllocatedCapacity is not 0")] public nint Allocator;
+    [FieldOffset(0x20)]
+    [Source("destructor 1BF8C20 frees the text through it when AllocatedCapacity is not 0")]
+    public nint Allocator;
 
     /// <summary>Characters the allocated buffer can hold; 0 while the text is kept inside</summary>
-    [FieldOffset(0x28)] [Source("destructor 1BF8C20 only frees the text if it is not 0; constructor 5C4A2F9 clears it")] public ulong AllocatedCapacity;
+    [FieldOffset(0x28)]
+    [Source("destructor 1BF8C20 only frees the text if it is not 0; constructor 5C4A2F9 clears it")]
+    public ulong AllocatedCapacity;
 
     /// <summary>Short text, with its end mark</summary>
-    [FieldOffset(0x30)] [Source("constructor 5C4A2F9 points Characters here and writes an end mark")] public fixed ushort InlineCharacters[8];
+    [FieldOffset(0x30)]
+    [Source("constructor 5C4A2F9 points Characters here and writes an end mark")]
+    public fixed ushort InlineCharacters[8];
 }

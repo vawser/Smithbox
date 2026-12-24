@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x3)]
 public unsafe struct CSEventStateImplement
 {
-    [FieldOffset(0x0)] public byte Unk_0;
-    [FieldOffset(0x2)] public byte Unk_2;
+    [FieldOffset(0x0)]
+    public byte Unk_0;
+
+    [FieldOffset(0x2)]
+    public byte Unk_2;
 }

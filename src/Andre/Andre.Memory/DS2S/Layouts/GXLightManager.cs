@@ -7,8 +7,10 @@ namespace Andre.Memory.DS2S;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct GXLightManager
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>vtable of an embedded DLUT::DLLifecycleAdapter&lt;DLKR::DLPlainLightMutex&gt;, whose own fields aren't traced</summary>
-    [FieldOffset(0x30)] public nint DLLifecycleAdapter_DLPlainLightMutex;
+    [FieldOffset(0x30)]
+    public nint DLLifecycleAdapter_DLPlainLightMutex;
 }

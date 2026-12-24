@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct SprjMsbPartsEne
 {
-    [FieldOffset(0x0)] public SprjMsbParts Base;
+    [FieldOffset(0x0)]
+    public SprjMsbParts Base;
 }

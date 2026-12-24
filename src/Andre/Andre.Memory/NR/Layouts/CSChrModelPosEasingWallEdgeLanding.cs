@@ -7,8 +7,10 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct CSChrModelPosEasingWallEdgeLanding
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>vtable of an embedded CS::CSEasingValue, whose own fields aren't traced</summary>
-    [FieldOffset(0x50)] public nint EasingValue;
+    [FieldOffset(0x50)]
+    public nint EasingValue;
 }

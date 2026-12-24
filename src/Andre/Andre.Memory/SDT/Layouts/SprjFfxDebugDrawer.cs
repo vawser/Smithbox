@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x148)]
 public unsafe struct SprjFfxDebugDrawer
 {
-    [FieldOffset(0x0)] public GXFfxDebugDrawer Base;
-    [FieldOffset(0x140)] public byte Unk_140;
+    [FieldOffset(0x0)]
+    public GXFfxDebugDrawer Base;
+
+    [FieldOffset(0x140)]
+    public byte Unk_140;
 }

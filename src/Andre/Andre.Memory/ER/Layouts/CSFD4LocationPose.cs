@@ -7,7 +7,12 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x48)]
 public unsafe struct CSFD4LocationPose
 {
-    [FieldOffset(0x0)] public DLReferenceCountObject Base;
-    [FieldOffset(0x10)] public uint Unk_10;
-    [FieldOffset(0x38)] public DLPlainConditionSignal DLPlainConditionSignal;
+    [FieldOffset(0x0)]
+    public DLReferenceCountObject Base;
+
+    [FieldOffset(0x10)]
+    public uint Unk_10;
+
+    [FieldOffset(0x38)]
+    public DLPlainConditionSignal DLPlainConditionSignal;
 }

@@ -7,11 +7,16 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x24)]
 public unsafe struct SpEffectEquipCtrl
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>What is applied for each slot: a SpEffectParam ID, or for equipment the ID of the armour or talisman, or the item handle of the weapon, that gives the SpEffects</summary>
-    [FieldOffset(0x18)] [Source("same use as in ER, function 500490")] public nint AppliedIds;
+    [FieldOffset(0x18)]
+    [Source("same use as in ER, function 500490")]
+    public nint AppliedIds;
 
     /// <summary>Number of slots</summary>
-    [FieldOffset(0x20)] [Source("same use as in ER, function 500260")] public uint SlotCount;
+    [FieldOffset(0x20)]
+    [Source("same use as in ER, function 500260")]
+    public uint SlotCount;
 }

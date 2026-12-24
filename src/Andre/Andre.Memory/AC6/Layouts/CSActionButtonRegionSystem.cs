@@ -7,7 +7,12 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x11)]
 public unsafe struct CSActionButtonRegionSystem
 {
-    [FieldOffset(0x8)] public byte Unk_8;
-    [FieldOffset(0xC)] public uint Unk_C;
-    [FieldOffset(0x10)] public byte Unk_10;
+    [FieldOffset(0x8)]
+    public byte Unk_8;
+
+    [FieldOffset(0xC)]
+    public uint Unk_C;
+
+    [FieldOffset(0x10)]
+    public byte Unk_10;
 }

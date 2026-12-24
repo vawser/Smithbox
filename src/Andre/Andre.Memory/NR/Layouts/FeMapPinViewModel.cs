@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct FeMapPinViewModel
 {
-    [FieldOffset(0x0)] public MenuViewModel Base;
+    [FieldOffset(0x0)]
+    public MenuViewModel Base;
 }

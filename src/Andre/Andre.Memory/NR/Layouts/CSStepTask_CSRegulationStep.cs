@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct CSStepTask_CSRegulationStep
 {
-    [FieldOffset(0x0)] public FD4StepTaskBase_CSRegulationStep Base;
+    [FieldOffset(0x0)]
+    public FD4StepTaskBase_CSRegulationStep Base;
 }

@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1018)]
 public unsafe struct MenuGestureInfoList
 {
-    [FieldOffset(0x0)] public MenuViewItemList_MenuGestureInfo Base;
-    [FieldOffset(0x1010)] public ulong Unk_1010;
+    [FieldOffset(0x0)]
+    public MenuViewItemList_MenuGestureInfo Base;
+
+    [FieldOffset(0x1010)]
+    public ulong Unk_1010;
 }

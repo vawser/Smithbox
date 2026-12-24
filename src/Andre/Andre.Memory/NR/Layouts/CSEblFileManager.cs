@@ -8,5 +8,7 @@ namespace Andre.Memory.NR;
 public unsafe struct CSEblFileManager
 {
     /// <summary>The library object that mounts the archives</summary>
-    [FieldOffset(0x0)] [Source("destructor 193770, which closes data0 to data3, frees the object here and clears it")] public nint EblFileManager;
+    [FieldOffset(0x0)]
+    [Source("destructor 193770, which closes data0 to data3, frees the object here and clears it")]
+    public nint EblFileManager;
 }

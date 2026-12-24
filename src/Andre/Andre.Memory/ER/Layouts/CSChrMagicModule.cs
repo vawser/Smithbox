@@ -7,8 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x14)]
 public unsafe struct CSChrMagicModule
 {
-    [FieldOffset(0x0)] public CSChrModuleBase Base;
+    [FieldOffset(0x0)]
+    public CSChrModuleBase Base;
 
     /// <summary>Magic row of the current spell.</summary>
-    [FieldOffset(0x10)] [Source("getter 453AB0; 453AD0 looks the Magic row up with it")] public int MagicId;
+    [FieldOffset(0x10)]
+    [Source("getter 453AB0; 453AD0 looks the Magic row up with it")]
+    public int MagicId;
 }

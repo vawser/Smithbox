@@ -7,7 +7,12 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB3390)]
 public unsafe struct WorldRes
 {
-    [FieldOffset(0x0)] public WorldInfo Base;
-    [FieldOffset(0xB3380)] public ulong Unk_B3380;
-    [FieldOffset(0xB3388)] public ulong Unk_B3388;
+    [FieldOffset(0x0)]
+    public WorldInfo Base;
+
+    [FieldOffset(0xB3380)]
+    public ulong Unk_B3380;
+
+    [FieldOffset(0xB3388)]
+    public ulong Unk_B3388;
 }

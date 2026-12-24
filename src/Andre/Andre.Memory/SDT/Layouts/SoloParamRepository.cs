@@ -7,8 +7,10 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x26C8)]
 public unsafe struct SoloParamRepository
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>vtable of an embedded NS_SPRJ::CSWepReinforceTree, whose own fields aren't traced</summary>
-    [FieldOffset(0x26B0)] public nint WepReinforceTree;
+    [FieldOffset(0x26B0)]
+    public nint WepReinforceTree;
 }

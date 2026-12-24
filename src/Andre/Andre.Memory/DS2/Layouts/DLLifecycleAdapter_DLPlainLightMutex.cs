@@ -7,5 +7,6 @@ namespace Andre.Memory.DS2;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct DLLifecycleAdapter_DLPlainLightMutex
 {
-    [FieldOffset(0x0)] public DLPlainLightMutex Base;
+    [FieldOffset(0x0)]
+    public DLPlainLightMutex Base;
 }

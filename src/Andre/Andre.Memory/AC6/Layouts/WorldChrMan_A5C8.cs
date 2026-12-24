@@ -7,5 +7,6 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct WorldChrMan_A5C8
 {
-    [FieldOffset(0xC)] public uint Unk_C;
+    [FieldOffset(0xC)]
+    public uint Unk_C;
 }

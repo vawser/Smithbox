@@ -7,7 +7,12 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1A8)]
 public unsafe struct FrpgMenuDlgEquip
 {
-    [FieldOffset(0x0)] public FrpgMenuDlgButtonGroup Base;
-    [FieldOffset(0x198)] public byte Unk_198;
-    [FieldOffset(0x1A0)] public ulong Unk_1A0;
+    [FieldOffset(0x0)]
+    public FrpgMenuDlgButtonGroup Base;
+
+    [FieldOffset(0x198)]
+    public byte Unk_198;
+
+    [FieldOffset(0x1A0)]
+    public ulong Unk_1A0;
 }

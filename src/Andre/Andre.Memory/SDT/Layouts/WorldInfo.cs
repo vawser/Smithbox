@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x148)]
 public unsafe struct WorldInfo
 {
-    [FieldOffset(0x0)] public DLNonCopyable Base;
+    [FieldOffset(0x0)]
+    public DLNonCopyable Base;
 }

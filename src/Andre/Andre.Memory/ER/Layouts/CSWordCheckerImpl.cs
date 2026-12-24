@@ -7,11 +7,16 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSWordCheckerImpl
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Word filter built from the blocked word list</summary>
-    [FieldOffset(0x8)] [Source("built from the loaded word list (CBF140), asked for each check (CBEEF0)")] public BlockedWordFilter* Filter;
+    [FieldOffset(0x8)]
+    [Source("built from the loaded word list (CBF140), asked for each check (CBEEF0)")]
+    public BlockedWordFilter* Filter;
 
     /// <summary>Loaded file with the blocked words</summary>
-    [FieldOffset(0x10)] [Source("file load, waited for by STEP_Wait_forBootPhase4")] public nint WordListFile;
+    [FieldOffset(0x10)]
+    [Source("file load, waited for by STEP_Wait_forBootPhase4")]
+    public nint WordListFile;
 }

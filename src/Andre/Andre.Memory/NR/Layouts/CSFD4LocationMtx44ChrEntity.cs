@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0)]
 public unsafe struct CSFD4LocationMtx44ChrEntity
 {
-    [FieldOffset(0x0)] public CSFD4LocationMtx44Entity Base;
-    [FieldOffset(0xB0)] public ulong Unk_B0;
+    [FieldOffset(0x0)]
+    public CSFD4LocationMtx44Entity Base;
+
+    [FieldOffset(0xB0)]
+    public ulong Unk_B0;
 }

@@ -7,8 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct HitMtrlConv
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The manager with the table</summary>
-    [FieldOffset(0x8)] [Source("5669F0 reads RainMaterialIds of it")] public CSHitMtrlMan* HitMtrlMan;
+    [FieldOffset(0x8)]
+    [Source("5669F0 reads RainMaterialIds of it")]
+    public CSHitMtrlMan* HitMtrlMan;
 }

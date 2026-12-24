@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x180)]
 public unsafe struct FrpgMenuDialog
 {
-    [FieldOffset(0x0)] public EzMenuDialog Base;
+    [FieldOffset(0x0)]
+    public EzMenuDialog Base;
 }

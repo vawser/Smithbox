@@ -7,5 +7,6 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct FrpgPersCam
 {
-    [FieldOffset(0x0)] public FrpgCam Base;
+    [FieldOffset(0x0)]
+    public FrpgCam Base;
 }

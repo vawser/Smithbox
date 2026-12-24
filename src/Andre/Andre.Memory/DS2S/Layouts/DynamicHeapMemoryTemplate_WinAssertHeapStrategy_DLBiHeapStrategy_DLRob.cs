@@ -7,5 +7,6 @@ namespace Andre.Memory.DS2S;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x658)]
 public unsafe struct DynamicHeapMemoryTemplate_WinAssertHeapStrategy_DLBiHeapStrategy_DLRob
 {
-    [FieldOffset(0x0)] public HeapMemory Base;
+    [FieldOffset(0x0)]
+    public HeapMemory Base;
 }

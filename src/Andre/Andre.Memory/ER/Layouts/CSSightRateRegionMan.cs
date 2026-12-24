@@ -8,14 +8,26 @@ namespace Andre.Memory.ER;
 public unsafe struct CSSightRateRegionMan
 {
     /// <summary>Memory source of RegionMap</summary>
-    [FieldOffset(0x0)] [Source("constructor 346760 stores it, 346AA0 frees the map head with it")] public nint RegionMapAllocator;
+    [FieldOffset(0x0)]
+    [Source("constructor 346760 stores it, 346AA0 frees the map head with it")]
+    public nint RegionMapAllocator;
 
     /// <summary>Head node of the map from map block ID to its loaded sight regions</summary>
-    [FieldOffset(0x8)] [Source("function 346B90 walks it for a CS::CSSightRateRegionIns that holds the character; 3FFA50 uses the result for ChrIns.AiSightRate")] public nint RegionMap;
+    [FieldOffset(0x8)]
+    [Source("function 346B90 walks it for a CS::CSSightRateRegionIns that holds the character; 3FFA50 uses the result for ChrIns.AiSightRate")]
+    public nint RegionMap;
 
     /// <summary>Number of loaded sight regions</summary>
-    [FieldOffset(0x10)] [Source("tree insert 346400 adds one")] public long RegionCount;
-    [FieldOffset(0x20)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
-    [FieldOffset(0x250)] public ulong Unk_250;
-    [FieldOffset(0x258)] public ulong Unk_258;
+    [FieldOffset(0x10)]
+    [Source("tree insert 346400 adds one")]
+    public long RegionCount;
+
+    [FieldOffset(0x20)]
+    public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
+
+    [FieldOffset(0x250)]
+    public ulong Unk_250;
+
+    [FieldOffset(0x258)]
+    public ulong Unk_258;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x90)]
 public unsafe struct CSSgEzDraw
 {
-    [FieldOffset(0x0)] public GXSgEntity Base;
+    [FieldOffset(0x0)]
+    public GXSgEntity Base;
 }

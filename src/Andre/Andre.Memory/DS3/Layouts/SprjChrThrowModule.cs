@@ -7,7 +7,12 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x170)]
 public unsafe struct SprjChrThrowModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x28)] public ulong Unk_28;
-    [FieldOffset(0xA0)] public CsChrThrowDirectionModule CsChrThrowDirectionModule;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x28)]
+    public ulong Unk_28;
+
+    [FieldOffset(0xA0)]
+    public CsChrThrowDirectionModule CsChrThrowDirectionModule;
 }

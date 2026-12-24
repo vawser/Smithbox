@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSBonfireHomeDialogViewModel
 {
-    [FieldOffset(0x0)] public CSEventListDialogViewModel Base;
+    [FieldOffset(0x0)]
+    public CSEventListDialogViewModel Base;
 }

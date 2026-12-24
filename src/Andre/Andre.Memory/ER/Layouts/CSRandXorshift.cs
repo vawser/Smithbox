@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSRandXorshift
 {
-    [FieldOffset(0x0)] public CSRand_forDLRandomGenerator_DLRandomGeneratorXorshift Base;
+    [FieldOffset(0x0)]
+    public CSRand_forDLRandomGenerator_DLRandomGeneratorXorshift Base;
 }

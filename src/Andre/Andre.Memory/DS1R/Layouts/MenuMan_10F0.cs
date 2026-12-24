@@ -7,6 +7,9 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x39)]
 public unsafe struct MenuMan_10F0
 {
-    [FieldOffset(0x18)] public uint Unk_18;
-    [FieldOffset(0x38)] public byte Unk_38;
+    [FieldOffset(0x18)]
+    public uint Unk_18;
+
+    [FieldOffset(0x38)]
+    public byte Unk_38;
 }

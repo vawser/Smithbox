@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x58)]
 public unsafe struct GXSceneBokehFilter
 {
-    [FieldOffset(0x50)] public ulong Unk_50;
+    [FieldOffset(0x50)]
+    public ulong Unk_50;
 }

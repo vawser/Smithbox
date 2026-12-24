@@ -8,11 +8,17 @@ namespace Andre.Memory.NR;
 public unsafe struct AiIdTimer
 {
     /// <summary>Number of the timer; -1 when unused.</summary>
-    [FieldOffset(0x0)] [Source("same use as in ER, function 276D10")] public int Id;
+    [FieldOffset(0x0)]
+    [Source("same use as in ER, function 276D10")]
+    public int Id;
 
     /// <summary>Seconds since the start.</summary>
-    [FieldOffset(0x4)] [Source("276D10 counts it up")] public float Time;
+    [FieldOffset(0x4)]
+    [Source("276D10 counts it up")]
+    public float Time;
 
     /// <summary>Seconds since a script used the timer.</summary>
-    [FieldOffset(0x8)] [Source("276D10 counts it up")] public float TimeSinceUse;
+    [FieldOffset(0x8)]
+    [Source("276D10 counts it up")]
+    public float TimeSinceUse;
 }

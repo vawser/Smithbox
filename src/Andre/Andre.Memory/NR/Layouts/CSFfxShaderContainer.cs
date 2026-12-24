@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2C)]
 public unsafe struct CSFfxShaderContainer
 {
-    [FieldOffset(0x0)] public GXShaderContainer Base;
-    [FieldOffset(0x28)] public uint Unk_28;
+    [FieldOffset(0x0)]
+    public GXShaderContainer Base;
+
+    [FieldOffset(0x28)]
+    public uint Unk_28;
 }

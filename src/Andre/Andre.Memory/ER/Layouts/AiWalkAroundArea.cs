@@ -8,11 +8,17 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x330)]
 public unsafe struct AiWalkAroundArea
 {
-    [FieldOffset(0x0)] [Source("constructor 2ECCF0")] public CSAiThink* AiThink;
+    [FieldOffset(0x0)]
+    [Source("constructor 2ECCF0")]
+    public CSAiThink* AiThink;
 
     /// <summary>Point the character walks to.</summary>
-    [FieldOffset(0x8)] [Source("2ED9C0 copies a random or a given point here")] public Vector3 CurrentPoint;
+    [FieldOffset(0x8)]
+    [Source("2ED9C0 copies a random or a given point here")]
+    public Vector3 CurrentPoint;
 
     /// <summary>Number of points to choose from.</summary>
-    [FieldOffset(0x320)] [Source("2ED9C0 picks an index below it")] public long PointCount;
+    [FieldOffset(0x320)]
+    [Source("2ED9C0 picks an index below it")]
+    public long PointCount;
 }

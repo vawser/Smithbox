@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct IGXTexture
 {
-    [FieldOffset(0x0)] public GXShaderResourceView Base;
+    [FieldOffset(0x0)]
+    public GXShaderResourceView Base;
 }

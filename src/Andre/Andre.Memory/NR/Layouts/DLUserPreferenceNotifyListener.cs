@@ -7,8 +7,10 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct DLUserPreferenceNotifyListener
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>vtable of an embedded DLUT::DLNonCopyable, whose own fields aren't traced</summary>
-    [FieldOffset(0x20)] public nint DLNonCopyable;
+    [FieldOffset(0x20)]
+    public nint DLNonCopyable;
 }

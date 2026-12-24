@@ -8,15 +8,24 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct FadeSystem
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public ulong Unk_8;
 
     /// <summary>Tree of fade plates by ID.</summary>
-    [FieldOffset(0x10)] [Source("update walks this tree, lookup is by plate ID")] public nint Plates;
+    [FieldOffset(0x10)]
+    [Source("update walks this tree, lookup is by plate ID")]
+    public nint Plates;
 
     /// <summary>Number of fade plates.</summary>
-    [FieldOffset(0x18)] [Source("C77320 sets up the tree with its size here")] public long PlateCount;
+    [FieldOffset(0x18)]
+    [Source("C77320 sets up the tree with its size here")]
+    public long PlateCount;
 
     /// <summary>Combined fade colour, RGBA.</summary>
-    [FieldOffset(0x20)] [Source("C77D10 mixes the plates' colours into it by their alpha")] public Vector4 Color;
+    [FieldOffset(0x20)]
+    [Source("C77D10 mixes the plates' colours into it by their alpha")]
+    public Vector4 Color;
 }

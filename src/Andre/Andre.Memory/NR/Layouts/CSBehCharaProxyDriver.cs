@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB8)]
 public unsafe struct CSBehCharaProxyDriver
 {
-    [FieldOffset(0x0)] public hkbCharacterControllerDriver Base;
-    [FieldOffset(0xB0)] public ulong Unk_B0;
+    [FieldOffset(0x0)]
+    public hkbCharacterControllerDriver Base;
+
+    [FieldOffset(0xB0)]
+    public ulong Unk_B0;
 }

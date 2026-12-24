@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct CSMsbPartsEne
 {
-    [FieldOffset(0x0)] public CSMsbParts Base;
+    [FieldOffset(0x0)]
+    public CSMsbParts Base;
 }

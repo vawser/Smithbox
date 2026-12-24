@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct CSDlcPlatformImp
 {
-    [FieldOffset(0x0)] public DLRunnable Base;
+    [FieldOffset(0x0)]
+    public DLRunnable Base;
 }

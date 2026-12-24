@@ -7,10 +7,17 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x138)]
 public unsafe struct MenuWindowJob
 {
-    [FieldOffset(0x0)] public MenuJob Base;
-    [FieldOffset(0x68)] public ulong Unk_68;
-    [FieldOffset(0x128)] public ulong Unk_128;
+    [FieldOffset(0x0)]
+    public MenuJob Base;
+
+    [FieldOffset(0x68)]
+    public ulong Unk_68;
+
+    [FieldOffset(0x128)]
+    public ulong Unk_128;
 
     /// <summary>Window this job shows; null until it is made</summary>
-    [FieldOffset(0x130)] [Source("8115E0 uses its menu id and does nothing while it is null")] public MenuWindow* Window;
+    [FieldOffset(0x130)]
+    [Source("8115E0 uses its menu id and does nothing while it is null")]
+    public MenuWindow* Window;
 }

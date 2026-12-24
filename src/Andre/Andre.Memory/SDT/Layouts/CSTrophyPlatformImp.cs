@@ -7,7 +7,12 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct CSTrophyPlatformImp
 {
-    [FieldOffset(0x0)] public DLRunnable Base;
-    [FieldOffset(0x28)] public ulong Unk_28;
-    [FieldOffset(0x30)] public ulong Unk_30;
+    [FieldOffset(0x0)]
+    public DLRunnable Base;
+
+    [FieldOffset(0x28)]
+    public ulong Unk_28;
+
+    [FieldOffset(0x30)]
+    public ulong Unk_30;
 }

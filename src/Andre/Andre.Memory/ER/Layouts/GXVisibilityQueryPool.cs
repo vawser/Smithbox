@@ -7,23 +7,62 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct GXVisibilityQueryPool
 {
-    [FieldOffset(0x0)] [Source("used for the three lists and for new queries")] public nint Allocator;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x10)] [Source("queries are taken from here; function 1B4EDF0 puts released ones back")] public nint FreeQueriesBegin;
-    [FieldOffset(0x18)] [Source("end of the same list")] public nint FreeQueriesEnd;
-    [FieldOffset(0x20)] [Source("the list grows when the end reaches it")] public nint FreeQueriesCapacityEnd;
-    [FieldOffset(0x28)] public ulong Unk_28;
+    [FieldOffset(0x0)]
+    [Source("used for the three lists and for new queries")]
+    public nint Allocator;
+
+    [FieldOffset(0x8)]
+    public ulong Unk_8;
+
+    [FieldOffset(0x10)]
+    [Source("queries are taken from here; function 1B4EDF0 puts released ones back")]
+    public nint FreeQueriesBegin;
+
+    [FieldOffset(0x18)]
+    [Source("end of the same list")]
+    public nint FreeQueriesEnd;
+
+    [FieldOffset(0x20)]
+    [Source("the list grows when the end reaches it")]
+    public nint FreeQueriesCapacityEnd;
+
+    [FieldOffset(0x28)]
+    public ulong Unk_28;
 
     /// <summary>Queries in use.</summary>
-    [FieldOffset(0x30)] [Source("function 1B4EDF0 collects those in state 3 so that their result is read")] public nint ActiveQueriesBegin;
-    [FieldOffset(0x38)] [Source("end of the same list")] public nint ActiveQueriesEnd;
-    [FieldOffset(0x40)] [Source("the list grows when the end reaches it")] public nint ActiveQueriesCapacityEnd;
-    [FieldOffset(0x48)] public ulong Unk_48;
+    [FieldOffset(0x30)]
+    [Source("function 1B4EDF0 collects those in state 3 so that their result is read")]
+    public nint ActiveQueriesBegin;
+
+    [FieldOffset(0x38)]
+    [Source("end of the same list")]
+    public nint ActiveQueriesEnd;
+
+    [FieldOffset(0x40)]
+    [Source("the list grows when the end reaches it")]
+    public nint ActiveQueriesCapacityEnd;
+
+    [FieldOffset(0x48)]
+    public ulong Unk_48;
 
     /// <summary>Queries that are no longer needed and go back to the free list.</summary>
-    [FieldOffset(0x50)] [Source("inferred: function 1B4EDF0 takes each query that is not in state 2 or 3 out of this list and the active one, resets it and puts it on the free list")] public nint ReleasedQueriesBegin;
-    [FieldOffset(0x58)] [Source("end of the same list")] public nint ReleasedQueriesEnd;
-    [FieldOffset(0x60)] [Source("the list grows when the end reaches it")] public nint ReleasedQueriesCapacityEnd;
-    [FieldOffset(0x68)] [Source("taken around every list change")] public nint Lock;
-    [FieldOffset(0x78)] [Source("passed to each new query")] public nint QueryHeap;
+    [FieldOffset(0x50)]
+    [Source("inferred: function 1B4EDF0 takes each query that is not in state 2 or 3 out of this list and the active one, resets it and puts it on the free list")]
+    public nint ReleasedQueriesBegin;
+
+    [FieldOffset(0x58)]
+    [Source("end of the same list")]
+    public nint ReleasedQueriesEnd;
+
+    [FieldOffset(0x60)]
+    [Source("the list grows when the end reaches it")]
+    public nint ReleasedQueriesCapacityEnd;
+
+    [FieldOffset(0x68)]
+    [Source("taken around every list change")]
+    public nint Lock;
+
+    [FieldOffset(0x78)]
+    [Source("passed to each new query")]
+    public nint QueryHeap;
 }

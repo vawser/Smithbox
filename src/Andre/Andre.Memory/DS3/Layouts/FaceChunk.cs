@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xEA0)]
 public unsafe struct FaceChunk
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0xE98)] public ulong Unk_E98;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0xE98)]
+    public ulong Unk_E98;
 }

@@ -7,7 +7,8 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2A0)]
 public unsafe struct CSChrActionFlagModule
 {
-    [FieldOffset(0x0)] public CSChrModuleBase Base;
+    [FieldOffset(0x0)]
+    public CSChrModuleBase Base;
 
     /// <summary>
     /// What the behaviour script reports about the character in this frame. Cleared every frame.<br/>
@@ -20,7 +21,9 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 15: IsMagicSwitchDisabled. The selected spell can't be switched (behaviour script act 2022 DisableMagicIDSwitching)<br/>
     /// Bit 16: IsItemSwitchDisabled. The selected item can't be switched (behaviour script act 2023 DisableToolIDSwitching)<br/>
     /// </summary>
-    [FieldOffset(0x10)] [Source("function 3E7670 clears it each frame, behaviour script acts set its bits")] public uint BehaviorFlags;
+    [FieldOffset(0x10)]
+    [Source("function 3E7670 clears it each frame, behaviour script acts set its bits")]
+    public uint BehaviorFlags;
     public readonly bool IsIdle => (BehaviorFlags >> 0 & 1) != 0;
     public readonly bool IsPlayingEventAnim => (BehaviorFlags >> 1 & 1) != 0;
     public readonly bool IsTurnAnimInProgress => (BehaviorFlags >> 2 & 1) != 0;
@@ -31,24 +34,52 @@ public unsafe struct CSChrActionFlagModule
     public readonly bool IsItemSwitchDisabled => (BehaviorFlags >> 16 & 1) != 0;
 
     /// <summary>Attack state the behaviour script reports for the AI.</summary>
-    [FieldOffset(0x14)] [Source("behaviour script act 9103 SetAIAttackState (3F71EA); 3E7670 clears it each frame")] public int AiAttackState;
+    [FieldOffset(0x14)]
+    [Source("behaviour script act 9103 SetAIAttackState (3F71EA); 3E7670 clears it each frame")]
+    public int AiAttackState;
 
     /// <summary>Bit 0: IsFallPreventionAssisted. The behaviour script asks to be kept from walking off ledges (behaviour script act 2027 FallPreventionAssist)</summary>
-    [FieldOffset(0x18)] public byte Flags_18;
+    [FieldOffset(0x18)]
+    public byte Flags_18;
     public readonly bool IsFallPreventionAssisted => (Flags_18 >> 0 & 1) != 0;
-    [FieldOffset(0x1C)] [Source("state machine 236 ダメージレベル取得")] public sbyte DamageLevel;
-    [FieldOffset(0x1D)] [Source("state machine 398 攻撃に設定されたダメージレベル取得")] public sbyte AttackDamageLevel;
-    [FieldOffset(0x20)] [Source("state machine 258 ガードレベル取得")] public uint GuardLevel;
+
+    [FieldOffset(0x1C)]
+    [Source("state machine 236 ダメージレベル取得")]
+    public sbyte DamageLevel;
+
+    [FieldOffset(0x1D)]
+    [Source("state machine 398 攻撃に設定されたダメージレベル取得")]
+    public sbyte AttackDamageLevel;
+
+    [FieldOffset(0x20)]
+    [Source("state machine 258 ガードレベル取得")]
+    public uint GuardLevel;
 
     /// <summary>First behaviour ID of the attack that hit last; 254 is none.</summary>
-    [FieldOffset(0x24)] [Source("copied from AtkParam.atkBehaviorId on a hit")] public byte AttackBehaviorId1;
+    [FieldOffset(0x24)]
+    [Source("copied from AtkParam.atkBehaviorId on a hit")]
+    public byte AttackBehaviorId1;
 
     /// <summary>Second behaviour ID of the attack that hit last; 254 is none.</summary>
-    [FieldOffset(0x25)] [Source("copied from AtkParam.atkBehaviorId_2 on a hit")] public byte AttackBehaviorId2;
-    [FieldOffset(0x26)] [Source("state machine 284 物理属性を取得")] public byte PhysicalAttribute;
-    [FieldOffset(0x27)] [Source("state machine 285 特殊属性を取得")] public byte SpecialAttribute;
-    [FieldOffset(0x28)] [Source("state machine 420 食らった攻撃のウルトゲージ増加量取得")] public uint UltimateGaugeGain;
-    [FieldOffset(0x2C)] [Source("state machine 364 イベントアニメIDを取得")] public uint EventAnimId;
+    [FieldOffset(0x25)]
+    [Source("copied from AtkParam.atkBehaviorId_2 on a hit")]
+    public byte AttackBehaviorId2;
+
+    [FieldOffset(0x26)]
+    [Source("state machine 284 物理属性を取得")]
+    public byte PhysicalAttribute;
+
+    [FieldOffset(0x27)]
+    [Source("state machine 285 特殊属性を取得")]
+    public byte SpecialAttribute;
+
+    [FieldOffset(0x28)]
+    [Source("state machine 420 食らった攻撃のウルトゲージ増加量取得")]
+    public uint UltimateGaugeGain;
+
+    [FieldOffset(0x2C)]
+    [Source("state machine 364 イベントアニメIDを取得")]
+    public uint EventAnimId;
 
     /// <summary>
     /// Bit 0: GeneratesAction (state machine 254 ジェネレートアクションするか)<br/>
@@ -67,7 +98,8 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 14: MistDragonBuffTriggered (state machine 1012 ミストドラゴン永続バフが発動したか)<br/>
     /// Bit 15: NegatedWhileDefenceLowered (state machine 426 カット率低下時に確率で無効化が発動したか)<br/>
     /// </summary>
-    [FieldOffset(0x30)] public uint Flags_30;
+    [FieldOffset(0x30)]
+    public uint Flags_30;
     public readonly bool GeneratesAction => (Flags_30 >> 0 & 1) != 0;
     public readonly bool WasHit => (Flags_30 >> 1 & 1) != 0;
     public readonly bool PlaysWeakPointAnim => (Flags_30 >> 2 & 1) != 0;
@@ -89,13 +121,26 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 2: HitByHolyDamage (state machine 299 対神聖ダメージか)<br/>
     /// Bit 3: HitByDragonBaneDamage (state machine 298 対竜特攻ダメージか)<br/>
     /// </summary>
-    [FieldOffset(0x34)] public uint Flags_34;
+    [FieldOffset(0x34)]
+    public uint Flags_34;
     public readonly bool HitByHolyDamage => (Flags_34 >> 2 & 1) != 0;
     public readonly bool HitByDragonBaneDamage => (Flags_34 >> 3 & 1) != 0;
-    [FieldOffset(0x38)] [Source("state machine 202 食らったダメージタイプを取得")] public uint LastDamageType;
-    [FieldOffset(0x3C)] [Source("state machine 222 食らったダメージ方向を取得; 8 bytes read as one, encoding not traced")] public ulong LastDamageDirection;
-    [FieldOffset(0x44)] [Source("state machine 392 無効化したダメージ方向取得; 8 bytes read as one, encoding not traced")] public ulong NegatedDamageDirection;
-    [FieldOffset(0x4C)] [Source("state machine 422 オート回避したダメージ方向取得; 8 bytes read as one, encoding not traced")] public ulong AutoDodgedDamageDirection;
+
+    [FieldOffset(0x38)]
+    [Source("state machine 202 食らったダメージタイプを取得")]
+    public uint LastDamageType;
+
+    [FieldOffset(0x3C)]
+    [Source("state machine 222 食らったダメージ方向を取得; 8 bytes read as one, encoding not traced")]
+    public ulong LastDamageDirection;
+
+    [FieldOffset(0x44)]
+    [Source("state machine 392 無効化したダメージ方向取得; 8 bytes read as one, encoding not traced")]
+    public ulong NegatedDamageDirection;
+
+    [FieldOffset(0x4C)]
+    [Source("state machine 422 オート回避したダメージ方向取得; 8 bytes read as one, encoding not traced")]
+    public ulong AutoDodgedDamageDirection;
 
     /// <summary>
     /// Bit 0: IsInvincible. Every hit is ignored (time act event 0 type 94 sets it; hit test 3DF380 returns true for it before any other check)<br/>
@@ -119,7 +164,8 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 29: IsBuddyWarpAllowed. A spirit ash may warp to its summoner (behaviour script act 2040 AllowBuddyWarp (mask 20000000h))<br/>
     /// Bit 32: IsAdditiveDamageBlendDisabled. Damage of body parts isn't blended into the animation (time act event 791 sets it, env 336 returns it)<br/>
     /// </summary>
-    [FieldOffset(0x58)] public ulong Flags_58;
+    [FieldOffset(0x58)]
+    public ulong Flags_58;
     public readonly bool IsInvincible => (Flags_58 >> 0 & 1) != 0;
     public readonly bool IsDodging => (Flags_58 >> 1 & 1) != 0;
     public readonly bool IsThrowInvincible => (Flags_58 >> 2 & 1) != 0;
@@ -141,64 +187,105 @@ public unsafe struct CSChrActionFlagModule
     public readonly bool IsAdditiveDamageBlendDisabled => (Flags_58 >> 32 & 1) != 0;
 
     /// <summary>Model parts hidden by the current animation, one bit for each model mask.</summary>
-    [FieldOffset(0x60)] [Source("EnemyIns virtual 458 (4DAA60) removes these bits from the model mask; time act event 710 sets them through 3E8790")] public fixed int HiddenModelMask[4];
+    [FieldOffset(0x60)]
+    [Source("EnemyIns virtual 458 (4DAA60) removes these bits from the model mask; time act event 710 sets them through 3E8790")]
+    public fixed int HiddenModelMask[4];
 
     /// <summary>Model parts the current animation shows, one bit for each model mask.</summary>
-    [FieldOffset(0x70)] [Source("EnemyIns virtual 458 (4DAA60) adds these bits to the model mask; time act event 713 sets them through 3E8720")] public fixed int ShownModelMask[4];
-    [FieldOffset(0xC0)] public byte Unk_C0;
+    [FieldOffset(0x70)]
+    [Source("EnemyIns virtual 458 (4DAA60) adds these bits to the model mask; time act event 713 sets them through 3E8720")]
+    public fixed int ShownModelMask[4];
+
+    [FieldOffset(0xC0)]
+    public byte Unk_C0;
 
     /// <summary>Turn speed the current animation asks for; -1 is none.</summary>
-    [FieldOffset(0xCC)] [Source("inferred: time act event 224 stores it through 3E8800 when its priority isn't lower; reset to -1 each frame")] public float TurnSpeed;
+    [FieldOffset(0xCC)]
+    [Source("inferred: time act event 224 stores it through 3E8800 when its priority isn't lower; reset to -1 each frame")]
+    public float TurnSpeed;
 
     /// <summary>Turn speed the current animation asks for while locked on; -1 is none.</summary>
-    [FieldOffset(0xD0)] [Source("time act event 706 stores it through 3E8310 when its priority isn't lower; reset to -1 each frame")] public float LockOnTurnSpeed;
+    [FieldOffset(0xD0)]
+    [Source("time act event 706 stores it through 3E8310 when its priority isn't lower; reset to -1 each frame")]
+    public float LockOnTurnSpeed;
 
     /// <summary>Turn speed the current animation asks for the turning of the joints; -1 is none.</summary>
-    [FieldOffset(0xD4)] [Source("inferred: time act event 717 stores it through 3E8190 when its priority isn't lower; reset to -1 each frame")] public float JointTurnSpeed;
+    [FieldOffset(0xD4)]
+    [Source("inferred: time act event 717 stores it through 3E8190 when its priority isn't lower; reset to -1 each frame")]
+    public float JointTurnSpeed;
 
     /// <summary>Lowest priority value any of the three turn speeds came with in this frame; 99 is none.</summary>
-    [FieldOffset(0xD8)] [Source("functions 3E8800, 3E8310 and 3E8190 keep the lowest one; reset to 99 each frame")] public sbyte TurnSpeedPriority;
+    [FieldOffset(0xD8)]
+    [Source("functions 3E8800, 3E8310 and 3E8190 keep the lowest one; reset to 99 each frame")]
+    public sbyte TurnSpeedPriority;
 
     /// <summary>Priority value TurnSpeed was set with; lower wins, 99 is none.</summary>
-    [FieldOffset(0xD9)] [Source("function 3E8800 replaces TurnSpeed only when the new value isn't higher")] public sbyte NormalTurnSpeedPriority;
+    [FieldOffset(0xD9)]
+    [Source("function 3E8800 replaces TurnSpeed only when the new value isn't higher")]
+    public sbyte NormalTurnSpeedPriority;
 
     /// <summary>Priority value LockOnTurnSpeed was set with; lower wins, 99 is none.</summary>
-    [FieldOffset(0xDA)] [Source("function 3E8310 replaces LockOnTurnSpeed only when the new value isn't higher")] public sbyte LockOnTurnSpeedPriority;
+    [FieldOffset(0xDA)]
+    [Source("function 3E8310 replaces LockOnTurnSpeed only when the new value isn't higher")]
+    public sbyte LockOnTurnSpeedPriority;
 
     /// <summary>Priority value JointTurnSpeed was set with; lower wins, 99 is none.</summary>
-    [FieldOffset(0xDB)] [Source("function 3E8190 replaces JointTurnSpeed only when the new value isn't higher")] public sbyte JointTurnSpeedPriority;
+    [FieldOffset(0xDB)]
+    [Source("function 3E8190 replaces JointTurnSpeed only when the new value isn't higher")]
+    public sbyte JointTurnSpeedPriority;
 
     /// <summary>Angle in radians added to the direction the character faces while HasAimYawOffset is set.</summary>
-    [FieldOffset(0xF0)] [Source("time act event 705 stores it, turned from degrees into radians; 3C9D20 adds it to the yaw")] public float AimYawOffset;
+    [FieldOffset(0xF0)]
+    [Source("time act event 705 stores it, turned from degrees into radians; 3C9D20 adds it to the yaw")]
+    public float AimYawOffset;
 
     /// <summary>Number of bones held in place (BoneFixOn and BoneFixPos in the behaviour graph).</summary>
-    [FieldOffset(0x210)] [Source("DLFixedVector: function 3E7670 counts it down when it removes an entry; the entries start at 108 with 16 bytes each")] public long BoneFixCount;
+    [FieldOffset(0x210)]
+    [Source("DLFixedVector: function 3E7670 counts it down when it removes an entry; the entries start at 108 with 16 bytes each")]
+    public long BoneFixCount;
 
     /// <summary>Angle in degrees of the cone below the character in which it can't be locked on to. 0 is none.</summary>
-    [FieldOffset(0x228)] [Source("time act event 522 stores its argument; 3E7670 resets it each frame to NpcParam.disableLockOnAng; 3C9D20 draws it as a cone")] public float DisableLockOnAngle;
-    [FieldOffset(0x234)] public uint Unk_234;
-    [FieldOffset(0x23C)] public uint Unk_23C;
+    [FieldOffset(0x228)]
+    [Source("time act event 522 stores its argument; 3E7670 resets it each frame to NpcParam.disableLockOnAng; 3C9D20 draws it as a cone")]
+    public float DisableLockOnAngle;
+
+    [FieldOffset(0x234)]
+    public uint Unk_234;
+
+    [FieldOffset(0x23C)]
+    public uint Unk_23C;
 
     /// <summary>Behaviour judge ID of the current guard; -1 is none.</summary>
-    [FieldOffset(0x24C)] [Source("time act event 0 type 3 sets it (40D44D); hit code 439E80 looks the guard behaviour up with it")] public int GuardBehaviorJudgeId;
+    [FieldOffset(0x24C)]
+    [Source("time act event 0 type 3 sets it (40D44D); hit code 439E80 looks the guard behaviour up with it")]
+    public int GuardBehaviorJudgeId;
 
     /// <summary>Multiplier for how fast stance refills.</summary>
-    [FieldOffset(0x250)] [Source("time act event 342 sets it in percent; stance update 48E720 multiplies the recovery by it; reset to 1 each frame")] public float SuperArmorRecoveryRate;
+    [FieldOffset(0x250)]
+    [Source("time act event 342 sets it in percent; stance update 48E720 multiplies the recovery by it; reset to 1 each frame")]
+    public float SuperArmorRecoveryRate;
 
     /// <summary>How deep in water the animation says the character is, for effects that depend on it.</summary>
-    [FieldOffset(0x258)] [Source("special effect check 50C6C0 compares SpEffectParam.wetConditionDepth with it; reset to 0 each frame")] public byte WetConditionDepth;
+    [FieldOffset(0x258)]
+    [Source("special effect check 50C6C0 compares SpEffectParam.wetConditionDepth with it; reset to 0 each frame")]
+    public byte WetConditionDepth;
 
     /// <summary>Knockback value of the animation, used while HasKnockBackOverride is set.</summary>
-    [FieldOffset(0x264)] [Source("time act event 0 type 72 stores its argument when it is above 0, else 0")] public float KnockBackOverride;
+    [FieldOffset(0x264)]
+    [Source("time act event 0 type 72 stores its argument when it is above 0, else 0")]
+    public float KnockBackOverride;
 
     /// <summary>
     /// Flags collected during this frame; they are read from Flags_26C in the next one.<br/>
     /// Bit 3: IsLadderSlideCanceled. Ends sliding down a ladder (behaviour script act 2021 LadderSlideDownCancel (mask 8))<br/>
     /// </summary>
-    [FieldOffset(0x268)] [Source("function 3E8850 moves it to Flags_26C each frame and clears it")] public uint NextFlags;
+    [FieldOffset(0x268)]
+    [Source("function 3E8850 moves it to Flags_26C each frame and clears it")]
+    public uint NextFlags;
     public readonly bool IsLadderSlideCanceled => (NextFlags >> 3 & 1) != 0;
 
     /// <summary>Bit 4: LadderSlideFinished (state machine 353 はしご滑り降り完了)</summary>
-    [FieldOffset(0x26C)] public uint Flags_26C;
+    [FieldOffset(0x26C)]
+    public uint Flags_26C;
     public readonly bool LadderSlideFinished => (Flags_26C >> 4 & 1) != 0;
 }

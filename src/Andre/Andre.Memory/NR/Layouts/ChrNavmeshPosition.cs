@@ -7,9 +7,14 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct ChrNavmeshPosition
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
 
     /// <summary>The character this belongs to.</summary>
-    [FieldOffset(0x28)] [Source("4A6340 calls the character functions 3CED90, 3D4920 and 3D1110 with it")] public ChrIns* Owner;
+    [FieldOffset(0x28)]
+    [Source("4A6340 calls the character functions 3CED90, 3D4920 and 3D1110 with it")]
+    public ChrIns* Owner;
 }

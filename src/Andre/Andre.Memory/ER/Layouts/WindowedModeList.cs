@@ -7,14 +7,21 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct WindowedModeList
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
 
     /// <summary>First entry; an entry is width, height, refresh rate numerator and denominator, four ints</summary>
-    [FieldOffset(0x8)] [Source("start of the 16 byte entries (E9B270, E9B310)")] public nint First;
+    [FieldOffset(0x8)]
+    [Source("start of the 16 byte entries (E9B270, E9B310)")]
+    public nint First;
 
     /// <summary>End of the used entries</summary>
-    [FieldOffset(0x10)] [Source("entry count is End minus First over 16 (E9B270)")] public nint End;
+    [FieldOffset(0x10)]
+    [Source("entry count is End minus First over 16 (E9B270)")]
+    public nint End;
 
     /// <summary>End of the memory made for entries</summary>
-    [FieldOffset(0x18)] [Source("third pointer of the vector, cleared with the others")] public nint Capacity;
+    [FieldOffset(0x18)]
+    [Source("third pointer of the vector, cleared with the others")]
+    public nint Capacity;
 }

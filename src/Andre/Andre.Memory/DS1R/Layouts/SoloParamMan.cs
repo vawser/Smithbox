@@ -7,6 +7,9 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB10)]
 public unsafe struct SoloParamMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0xB08)] public ulong Unk_B08;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0xB08)]
+    public ulong Unk_B08;
 }

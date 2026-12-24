@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct EzChildStep_CSSoundStep
 {
-    [FieldOffset(0x0)] public EzChildStepBase Base;
+    [FieldOffset(0x0)]
+    public EzChildStepBase Base;
 }

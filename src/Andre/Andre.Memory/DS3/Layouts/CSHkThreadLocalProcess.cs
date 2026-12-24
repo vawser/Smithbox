@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x3C0)]
 public unsafe struct CSHkThreadLocalProcess
 {
-    [FieldOffset(0x0)] public FD4TaskThreadLocalProcess Base;
+    [FieldOffset(0x0)]
+    public FD4TaskThreadLocalProcess Base;
 }

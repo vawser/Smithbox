@@ -8,11 +8,21 @@ namespace Andre.Memory.NR;
 public unsafe struct CSServerResultDataManager
 {
     /// <summary>Jobs waiting.</summary>
-    [FieldOffset(0x28)] [Source("update B6CE70 starts the next one when it isn't 0")] public long QueuedJobs;
+    [FieldOffset(0x28)]
+    [Source("update B6CE70 starts the next one when it isn't 0")]
+    public long QueuedJobs;
 
     /// <summary>Job that runs now, or null.</summary>
-    [FieldOffset(0x38)] [Source("update B6CE70 moves the next job of the queue here")] public nint RunningJob;
-    [FieldOffset(0x1454C)] public uint Unk_1454C;
-    [FieldOffset(0x14880)] public ulong Unk_14880;
-    [FieldOffset(0x14EE0)] public ulong Unk_14EE0;
+    [FieldOffset(0x38)]
+    [Source("update B6CE70 moves the next job of the queue here")]
+    public nint RunningJob;
+
+    [FieldOffset(0x1454C)]
+    public uint Unk_1454C;
+
+    [FieldOffset(0x14880)]
+    public ulong Unk_14880;
+
+    [FieldOffset(0x14EE0)]
+    public ulong Unk_14EE0;
 }

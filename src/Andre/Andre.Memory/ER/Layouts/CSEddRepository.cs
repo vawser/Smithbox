@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct CSEddRepository
 {
-    [FieldOffset(0x0)] public FD4ResCap Base;
+    [FieldOffset(0x0)]
+    public FD4ResCap Base;
 }

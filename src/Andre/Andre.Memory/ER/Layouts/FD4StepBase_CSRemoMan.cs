@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct FD4StepBase_CSRemoMan
 {
-    [FieldOffset(0x0)] public FD4StepTemplateBase_CSRemoMan_FD4StepBaseInterface Base;
+    [FieldOffset(0x0)]
+    public FD4StepTemplateBase_CSRemoMan_FD4StepBaseInterface Base;
 }

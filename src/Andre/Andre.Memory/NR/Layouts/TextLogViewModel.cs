@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1130)]
 public unsafe struct TextLogViewModel
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x40)] public CSFixedList_TextLogData_11 FixedList_TextLogData_11;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x40)]
+    public CSFixedList_TextLogData_11 FixedList_TextLogData_11;
 }

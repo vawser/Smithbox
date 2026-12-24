@@ -7,17 +7,27 @@ namespace Andre.Memory.DS2S;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1F30)]
 public unsafe struct AppFlverShaderReloadListener
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>vtable of an embedded AppSystemMessageListener, whose own fields aren't traced</summary>
-    [FieldOffset(0x8)] public nint AppSystemMessageListener;
-    [FieldOffset(0x20)] public KatanaDrawScene KatanaDrawScene;
-    [FieldOffset(0x1D20)] public GXLightManager GXLightManager;
+    [FieldOffset(0x8)]
+    public nint AppSystemMessageListener;
+
+    [FieldOffset(0x20)]
+    public KatanaDrawScene KatanaDrawScene;
+
+    [FieldOffset(0x1D20)]
+    public GXLightManager GXLightManager;
 
     /// <summary>vtable of an embedded GXMotionBlurFilter, whose own fields aren't traced</summary>
-    [FieldOffset(0x1F10)] public nint GXMotionBlurFilter;
+    [FieldOffset(0x1F10)]
+    public nint GXMotionBlurFilter;
 
     /// <summary>vtable of an embedded GXCubeMapBlurFilter, whose own fields aren't traced</summary>
-    [FieldOffset(0x1F18)] public nint GXCubeMapBlurFilter;
-    [FieldOffset(0x1F28)] public ulong Unk_1F28;
+    [FieldOffset(0x1F18)]
+    public nint GXCubeMapBlurFilter;
+
+    [FieldOffset(0x1F28)]
+    public ulong Unk_1F28;
 }

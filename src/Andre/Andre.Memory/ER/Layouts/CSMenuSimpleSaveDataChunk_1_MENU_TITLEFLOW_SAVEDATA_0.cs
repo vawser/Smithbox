@@ -8,7 +8,12 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct CSMenuSimpleSaveDataChunk_1_MENU_TITLEFLOW_SAVEDATA_0
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public Vector4 Unk_8;
-    [FieldOffset(0x18)] public Vector4 Unk_18;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public Vector4 Unk_8;
+
+    [FieldOffset(0x18)]
+    public Vector4 Unk_18;
 }

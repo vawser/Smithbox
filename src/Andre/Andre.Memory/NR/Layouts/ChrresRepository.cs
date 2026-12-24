@@ -7,8 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct ChrresRepository
 {
-    [FieldOffset(0x0)] public FD4ResCap Base;
+    [FieldOffset(0x0)]
+    public FD4ResCap Base;
 
     /// <summary>The loaded character resources by name</summary>
-    [FieldOffset(0x78)] [Source("constructor 4A8A50 has it set up as a resource table by 27D3820")] public FD4ResCapHashHolder ResCaps;
+    [FieldOffset(0x78)]
+    [Source("constructor 4A8A50 has it set up as a resource table by 27D3820")]
+    public FD4ResCapHashHolder ResCaps;
 }

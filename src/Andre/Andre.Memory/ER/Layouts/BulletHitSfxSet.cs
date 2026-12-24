@@ -8,9 +8,15 @@ namespace Andre.Memory.ER;
 public unsafe struct BulletHitSfxSet
 {
     /// <summary>Handle of the character whose bullets left the SFX</summary>
-    [FieldOffset(0x0)] [Source("-1 when empty; 393520 frees the set when the owner is gone")] public ulong OwnerHandle;
-    [FieldOffset(0x4210)] public byte Unk_4210;
+    [FieldOffset(0x0)]
+    [Source("-1 when empty; 393520 frees the set when the owner is gone")]
+    public ulong OwnerHandle;
+
+    [FieldOffset(0x4210)]
+    public byte Unk_4210;
 
     /// <summary>Next set in the list</summary>
-    [FieldOffset(0x4218)] [Source("list link used by the manager")] public BulletHitSfxSet* Next;
+    [FieldOffset(0x4218)]
+    [Source("list link used by the manager")]
+    public BulletHitSfxSet* Next;
 }

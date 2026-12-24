@@ -7,8 +7,10 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct AdhocTextScreen
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Points to a NS_SPRJ::AdhocTextScreenDrawEntity</summary>
-    [FieldOffset(0x8)] public nint AdhocTextScreenDrawEntity;
+    [FieldOffset(0x8)]
+    public nint AdhocTextScreenDrawEntity;
 }

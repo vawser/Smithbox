@@ -9,39 +9,73 @@ namespace Andre.Memory.NR;
 public unsafe struct EnemyDropNode
 {
     /// <summary>Next older item in the list.</summary>
-    [FieldOffset(0x0)] [Source("577DF0 and 577820 follow it")] public EnemyDropNode* Next;
+    [FieldOffset(0x0)]
+    [Source("577DF0 and 577820 follow it")]
+    public EnemyDropNode* Next;
 
     /// <summary>Next newer item in the list.</summary>
-    [FieldOffset(0x8)] [Source("580F70 takes an item out with it")] public EnemyDropNode* Previous;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x8)]
+    [Source("580F70 takes an item out with it")]
+    public EnemyDropNode* Previous;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
+
+    [FieldOffset(0x18)]
+    public ulong Unk_18;
 
     /// <summary>Item with its category in the top digit.</summary>
-    [FieldOffset(0x28)] [Source("571C50 checks the item kind in it; 575490 logs it")] public int ItemId;
+    [FieldOffset(0x28)]
+    [Source("571C50 checks the item kind in it; 575490 logs it")]
+    public int ItemId;
 
     /// <summary>How many of the item.</summary>
-    [FieldOffset(0x70)] [Source("575490 logs it next to ItemId")] public ushort ItemCount;
+    [FieldOffset(0x70)]
+    [Source("575490 logs it next to ItemId")]
+    public ushort ItemCount;
 
     /// <summary>Handle of this world item: its kind and number.</summary>
-    [FieldOffset(0x78)] [Source("5803C0 numbers it from LastEnemyDropNumber; 577DF0 hands it to the pick-up list")] public int ItemHandle;
+    [FieldOffset(0x78)]
+    [Source("5803C0 numbers it from LastEnemyDropNumber; 577DF0 hands it to the pick-up list")]
+    public int ItemHandle;
 
     /// <summary>Handle of the character that left the item.</summary>
-    [FieldOffset(0x80)] [Source("577820 and 582260 compare it with the character's handle")] public long OwnerHandle;
+    [FieldOffset(0x80)]
+    [Source("577820 and 582260 compare it with the character's handle")]
+    public long OwnerHandle;
 
     /// <summary>Packed ID of the map Position is relative to.</summary>
-    [FieldOffset(0x94)] [Source("577DF0 converts Position with it (631530)")] public int MapId;
+    [FieldOffset(0x94)]
+    [Source("577DF0 converts Position with it (631530)")]
+    public int MapId;
 
     /// <summary>Position of the item, relative to the map.</summary>
-    [FieldOffset(0x98)] [Source("577DF0 converts it (631530)")] public Vector3 Position;
-    [FieldOffset(0xB0)] public float Unk_B0;
-    [FieldOffset(0xBC)] public float Unk_BC;
-    [FieldOffset(0xCA)] public ushort Unk_CA;
-    [FieldOffset(0xE0)] public ulong Unk_E0;
-    [FieldOffset(0xF8)] public byte Unk_F8;
+    [FieldOffset(0x98)]
+    [Source("577DF0 converts it (631530)")]
+    public Vector3 Position;
+
+    [FieldOffset(0xB0)]
+    public float Unk_B0;
+
+    [FieldOffset(0xBC)]
+    public float Unk_BC;
+
+    [FieldOffset(0xCA)]
+    public ushort Unk_CA;
+
+    [FieldOffset(0xE0)]
+    public ulong Unk_E0;
+
+    [FieldOffset(0xF8)]
+    public byte Unk_F8;
 
     /// <summary>True while the item cannot be picked up yet.</summary>
-    [FieldOffset(0xF9)] [Source("5803C0 and 5808A0 set it with PickupDelay when flag 800h of CA is on; 572D10 refuses the pick-up while it is 1")] public bool IsPickupDelayed;
+    [FieldOffset(0xF9)]
+    [Source("5803C0 and 5808A0 set it with PickupDelay when flag 800h of CA is on; 572D10 refuses the pick-up while it is 1")]
+    public bool IsPickupDelayed;
 
     /// <summary>Time until the item can be picked up, in seconds.</summary>
-    [FieldOffset(0xFC)] [Source("5803C0 and 5808A0 set 0.75")] public float PickupDelay;
+    [FieldOffset(0xFC)]
+    [Source("5803C0 and 5808A0 set 0.75")]
+    public float PickupDelay;
 }

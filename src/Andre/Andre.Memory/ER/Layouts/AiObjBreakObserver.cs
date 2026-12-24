@@ -8,5 +8,7 @@ namespace Andre.Memory.ER;
 public unsafe struct AiObjBreakObserver
 {
     /// <summary>Number of watched objects.</summary>
-    [FieldOffset(0x190)] [Source("2DBAD0 raises it and asserts that it stays within 4")] public long ObjectCount;
+    [FieldOffset(0x190)]
+    [Source("2DBAD0 raises it and asserts that it stays within 4")]
+    public long ObjectCount;
 }

@@ -8,15 +8,25 @@ namespace Andre.Memory.NR;
 public unsafe struct GoalPool
 {
     /// <summary>The blocks of 32 goals.</summary>
-    [FieldOffset(0x8)] [Source("27B5D0 allocates all blocks at once, 0x7A00 bytes each")] public nint Objects;
-    [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x8)]
+    [Source("27B5D0 allocates all blocks at once, 0x7A00 bytes each")]
+    public nint Objects;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
 
     /// <summary>First record of the list of free slots.</summary>
-    [FieldOffset(0x18)] [Source("27B5D0 links the slot records in a list")] public nint FreeSlots;
+    [FieldOffset(0x18)]
+    [Source("27B5D0 links the slot records in a list")]
+    public nint FreeSlots;
 
     /// <summary>Head of the list behind the hash map from block to slot.</summary>
-    [FieldOffset(0x30)] [Source("giving a block back finds its slot here")] public nint UsedSlotsHead;
+    [FieldOffset(0x30)]
+    [Source("giving a block back finds its slot here")]
+    public nint UsedSlotsHead;
 
     /// <summary>List of extra blocks made while the pool was empty.</summary>
-    [FieldOffset(0x70)] [Source("27BA40 adds a block here when it had to take it from the heap")] public nint OverflowObjects;
+    [FieldOffset(0x70)]
+    [Source("27BA40 adds a block here when it had to take it from the heap")]
+    public nint OverflowObjects;
 }

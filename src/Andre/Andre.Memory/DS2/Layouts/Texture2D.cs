@@ -7,8 +7,10 @@ namespace Andre.Memory.DS2;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x14)]
 public unsafe struct Texture2D
 {
-    [FieldOffset(0x0)] public uint Vtable;
+    [FieldOffset(0x0)]
+    public uint Vtable;
 
     /// <summary>Points to a DLGR::DLTexture2D</summary>
-    [FieldOffset(0xC)] public uint DLTexture2D;
+    [FieldOffset(0xC)]
+    public uint DLTexture2D;
 }

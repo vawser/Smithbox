@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x34)]
 public unsafe struct DLLifecycleAdapter_DLPlainAdaptiveMutex_1
 {
-    [FieldOffset(0x0)] public DLPlainAdaptiveMutex_1 Base;
+    [FieldOffset(0x0)]
+    public DLPlainAdaptiveMutex_1 Base;
 }

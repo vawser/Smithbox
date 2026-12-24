@@ -7,9 +7,14 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSWordCheckerImpl
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Word filter built from the blocked word list</summary>
-    [FieldOffset(0x8)] [Source("0xC8 byte object made in the constructor (E02D6D)")] public CSWordCheckerImpl_8* Filter;
-    [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x8)]
+    [Source("0xC8 byte object made in the constructor (E02D6D)")]
+    public CSWordCheckerImpl_8* Filter;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
 }

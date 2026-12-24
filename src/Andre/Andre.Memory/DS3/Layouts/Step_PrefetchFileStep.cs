@@ -7,8 +7,15 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct Step_PrefetchFileStep
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public uint Unk_10;
-    [FieldOffset(0x1C)] public byte Unk_1C;
-    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x10)]
+    public uint Unk_10;
+
+    [FieldOffset(0x1C)]
+    public byte Unk_1C;
+
+    [FieldOffset(0x20)]
+    public ulong Unk_20;
 }

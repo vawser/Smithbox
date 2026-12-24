@@ -7,7 +7,12 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xD8)]
 public unsafe struct SprjChrTimeActModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x18)] public SprjChrTaeAnimEvent* ChrTaeAnimEvent;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public ulong Unk_8;
+
+    [FieldOffset(0x18)]
+    public SprjChrTaeAnimEvent* ChrTaeAnimEvent;
 }

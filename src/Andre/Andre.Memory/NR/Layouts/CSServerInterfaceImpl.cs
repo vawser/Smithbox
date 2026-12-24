@@ -8,141 +8,278 @@ namespace Andre.Memory.NR;
 public unsafe struct CSServerInterfaceImpl
 {
     /// <summary>Client of the server library that carries all requests.</summary>
-    [FieldOffset(0x0)] [Source("update AFF630 calls its virtual 20 every frame and tests the connection with virtual 28")] public nint ServerClient;
+    [FieldOffset(0x0)]
+    [Source("update AFF630 calls its virtual 20 every frame and tests the connection with virtual 28")]
+    public nint ServerClient;
 
     /// <summary>0 while the login runs, 1 logged in, 3 not logged in, also after a failed login.</summary>
-    [FieldOffset(0x8)] [Source("every request is refused unless it is 1, the constructor AF5B20, a failed login B1BED0 and the logout B016E0 set 3")] public int LoginState;
+    [FieldOffset(0x8)]
+    [Source("every request is refused unless it is 1, the constructor AF5B20, a failed login B1BED0 and the logout B016E0 set 3")]
+    public int LoginState;
 
     /// <summary>Collects what happens in the game and sends it to the server as a log.</summary>
-    [FieldOffset(0x10)] [Source("update B37700 sends it every GameSystemCommonParam.sendPlayLogIntervalTime")] public nint PlayLog;
+    [FieldOffset(0x10)]
+    [Source("update B37700 sends it every GameSystemCommonParam.sendPlayLogIntervalTime")]
+    public nint PlayLog;
 
     /// <summary>Reports the player's status to the server from time to time.</summary>
-    [FieldOffset(0x18)] [Source("update B40510 runs its timer of 60 seconds, B42BC0 queues CSPlayerUpdatePlayerStatusJob")] public nint PlayerStatusSender;
-    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x18)]
+    [Source("update B40510 runs its timer of 60 seconds, B42BC0 queues CSPlayerUpdatePlayerStatusJob")]
+    public nint PlayerStatusSender;
+
+    [FieldOffset(0x20)]
+    public ulong Unk_20;
 
     /// <summary>Tells the server about joining, keeping and leaving multiplayer, and holds the penalty check.</summary>
-    [FieldOffset(0x28)] [Source("created in B02840; B1C950 hands it the answer of CSMultiplayNotifyJoinJob, B1E300 queues CSMultiplayNotifyKeepJob, B1D2D0 starts CSMultiplayCheckPenaltyJob")] public nint MultiplayNotifier;
-    [FieldOffset(0x30)] [Source("allocator of the vector AFF040 replaces")] public nint OfferedBossesAllocator;
+    [FieldOffset(0x28)]
+    [Source("created in B02840; B1C950 hands it the answer of CSMultiplayNotifyJoinJob, B1E300 queues CSMultiplayNotifyKeepJob, B1D2D0 starts CSMultiplayCheckPenaltyJob")]
+    public nint MultiplayNotifier;
+
+    [FieldOffset(0x30)]
+    [Source("allocator of the vector AFF040 replaces")]
+    public nint OfferedBossesAllocator;
 
     /// <summary>Night bosses the server offers besides the regular ones, one byte per boss from 0 to 9.</summary>
-    [FieldOffset(0x38)] [Source("AFF040 replaces it with the answer of CSGetIngameAnnounceJob; the boss list 9E9330 adds 10 to each byte and looks up the row in NightBossMenuParam; B5DA90 ends the matching when AFE2F0 finds it empty")] public nint OfferedBossesBegin;
-    [FieldOffset(0x40)] [Source("end of the same vector")] public nint OfferedBossesEnd;
-    [FieldOffset(0x48)] [Source("end of the memory of the same vector")] public nint OfferedBossesCapacityEnd;
+    [FieldOffset(0x38)]
+    [Source("AFF040 replaces it with the answer of CSGetIngameAnnounceJob; the boss list 9E9330 adds 10 to each byte and looks up the row in NightBossMenuParam; B5DA90 ends the matching when AFE2F0 finds it empty")]
+    public nint OfferedBossesBegin;
+
+    [FieldOffset(0x40)]
+    [Source("end of the same vector")]
+    public nint OfferedBossesEnd;
+
+    [FieldOffset(0x48)]
+    [Source("end of the memory of the same vector")]
+    public nint OfferedBossesCapacityEnd;
 
     /// <summary>Reference that owns the running login; null when there is none.</summary>
-    [FieldOffset(0x58)] [Source("update AFF630 runs it, stores its result and lets go of it when it has finished")] public nint LoginJobRef;
+    [FieldOffset(0x58)]
+    [Source("update AFF630 runs it, stores its result and lets go of it when it has finished")]
+    public nint LoginJobRef;
 
     /// <summary>State of the last login.</summary>
-    [FieldOffset(0x60)] [Source("update AFF630 stores the job's result pair here, B01E70 hands it to the menu as MenuJobResult")] public int LoginResult;
+    [FieldOffset(0x60)]
+    [Source("update AFF630 stores the job's result pair here, B01E70 hands it to the menu as MenuJobResult")]
+    public int LoginResult;
 
     /// <summary>Code that belongs to the state of the last login.</summary>
-    [FieldOffset(0x64)] [Source("second half of the same pair; AF17C0 compares it with error codes in the same kind of pair")] public int LoginResultCode;
+    [FieldOffset(0x64)]
+    [Source("second half of the same pair; AF17C0 compares it with error codes in the same kind of pair")]
+    public int LoginResultCode;
 
     /// <summary>Request that keeps the login session alive, or null.</summary>
-    [FieldOffset(0x68)] [Source("B03420 stores CSUpdateSessionJob here")] public nint SessionUpdateJob;
+    [FieldOffset(0x68)]
+    [Source("B03420 stores CSUpdateSessionJob here")]
+    public nint SessionUpdateJob;
 
     /// <summary>Logout that runs now, or null.</summary>
-    [FieldOffset(0x70)] [Source("AFED60 stores the logout here, update AFF630 runs it")] public nint LogoutJob;
+    [FieldOffset(0x70)]
+    [Source("AFED60 stores the logout here, update AFF630 runs it")]
+    public nint LogoutJob;
 
     /// <summary>Request for new matching messages that runs now, or null.</summary>
-    [FieldOffset(0x78)] [Source("update AFF630 stores CSGetQuickMatchPushMessageJob here while matching")] public nint PushMessageJob;
+    [FieldOffset(0x78)]
+    [Source("update AFF630 stores CSGetQuickMatchPushMessageJob here while matching")]
+    public nint PushMessageJob;
 
     /// <summary>Request for announcements shown in the game that runs now, or null.</summary>
-    [FieldOffset(0x80)] [Source("update AFF630 stores CSGetIngameAnnounceJob here")] public nint AnnouncementJob;
-    [FieldOffset(0x88)] public ulong Unk_88;
-    [FieldOffset(0x90)] public ulong Unk_90;
+    [FieldOffset(0x80)]
+    [Source("update AFF630 stores CSGetIngameAnnounceJob here")]
+    public nint AnnouncementJob;
+
+    [FieldOffset(0x88)]
+    public ulong Unk_88;
+
+    [FieldOffset(0x90)]
+    public ulong Unk_90;
 
     /// <summary>Player status updates and pings waiting.</summary>
-    [FieldOffset(0xB0)] [Source("update AFF630 starts the next one when it isn't 0, AFFFC0 queues CSPlayerUpdatePlayerStatusJob and B032C0 CSServerPingJob")] public long QueuedPlayerStatusJobs;
+    [FieldOffset(0xB0)]
+    [Source("update AFF630 starts the next one when it isn't 0, AFFFC0 queues CSPlayerUpdatePlayerStatusJob and B032C0 CSServerPingJob")]
+    public long QueuedPlayerStatusJobs;
 
     /// <summary>Player status update or ping that runs now, or null.</summary>
-    [FieldOffset(0xC0)] [Source("update AFF630 moves the next job from that queue here")] public nint PlayerStatusJob;
-    [FieldOffset(0xC8)] public ulong Unk_C8;
-    [FieldOffset(0xD0)] public ulong Unk_D0;
+    [FieldOffset(0xC0)]
+    [Source("update AFF630 moves the next job from that queue here")]
+    public nint PlayerStatusJob;
+
+    [FieldOffset(0xC8)]
+    public ulong Unk_C8;
+
+    [FieldOffset(0xD0)]
+    public ulong Unk_D0;
 
     /// <summary>Anti-cheat status reports that wait for their turn.</summary>
-    [FieldOffset(0xF0)] [Source("update AFF630 starts the next one when it isn't 0, AFFEE0 queues CSCheatStatusJob")] public long QueuedCheatStatusJobs;
+    [FieldOffset(0xF0)]
+    [Source("update AFF630 starts the next one when it isn't 0, AFFEE0 queues CSCheatStatusJob")]
+    public long QueuedCheatStatusJobs;
 
     /// <summary>Anti-cheat status report that runs now, or null.</summary>
-    [FieldOffset(0x100)] [Source("update AFF630 moves the next job from that queue here, AFE3D0 tests it")] public nint CheatStatusJob;
-    [FieldOffset(0x108)] [Source("allocator of the list AFD6B0 takes from")] public nint MatchMessagesAllocator;
+    [FieldOffset(0x100)]
+    [Source("update AFF630 moves the next job from that queue here, AFE3D0 tests it")]
+    public nint CheatStatusJob;
+
+    [FieldOffset(0x108)]
+    [Source("allocator of the list AFD6B0 takes from")]
+    public nint MatchMessagesAllocator;
 
     /// <summary>List of matching messages from the server that wait to be handled.</summary>
-    [FieldOffset(0x110)] [Source("AFD6B0 and AFDA80 take messages from it and hand them to the matching B502B0")] public nint MatchMessagesHead;
-    [FieldOffset(0x118)] [Source("AFD6B0 lowers it")] public long MatchMessageCount;
-    [FieldOffset(0x120)] public ulong Unk_120;
-    [FieldOffset(0x128)] public ulong Unk_128;
-    [FieldOffset(0x138)] public ulong Unk_138;
-    [FieldOffset(0x140)] public ulong Unk_140;
-    [FieldOffset(0x150)] [Source("allocator of the list AFF0B0 fills")] public nint AnnouncementsAllocator;
+    [FieldOffset(0x110)]
+    [Source("AFD6B0 and AFDA80 take messages from it and hand them to the matching B502B0")]
+    public nint MatchMessagesHead;
+
+    [FieldOffset(0x118)]
+    [Source("AFD6B0 lowers it")]
+    public long MatchMessageCount;
+
+    [FieldOffset(0x120)]
+    public ulong Unk_120;
+
+    [FieldOffset(0x128)]
+    public ulong Unk_128;
+
+    [FieldOffset(0x138)]
+    public ulong Unk_138;
+
+    [FieldOffset(0x140)]
+    public ulong Unk_140;
+
+    [FieldOffset(0x150)]
+    [Source("allocator of the list AFF0B0 fills")]
+    public nint AnnouncementsAllocator;
 
     /// <summary>List of announcements that wait to be shown.</summary>
-    [FieldOffset(0x158)] [Source("AFF0B0 fills it, AFE460 hands the entries over and empties it")] public nint AnnouncementsHead;
-    [FieldOffset(0x160)] [Source("count of the same list")] public long AnnouncementCount;
+    [FieldOffset(0x158)]
+    [Source("AFF0B0 fills it, AFE460 hands the entries over and empties it")]
+    public nint AnnouncementsHead;
+
+    [FieldOffset(0x160)]
+    [Source("count of the same list")]
+    public long AnnouncementCount;
 
     /// <summary>Number of the newest announcement received so far.</summary>
-    [FieldOffset(0x168)] [Source("AFF0B0 keeps the highest number received, update AFF630 passes it to CSGetIngameAnnounceJob")] public long LastAnnouncementNumber;
-    [FieldOffset(0x170)] public byte Unk_170;
+    [FieldOffset(0x168)]
+    [Source("AFF0B0 keeps the highest number received, update AFF630 passes it to CSGetIngameAnnounceJob")]
+    public long LastAnnouncementNumber;
+
+    [FieldOffset(0x170)]
+    public byte Unk_170;
 
     /// <summary>The last request to the server failed with one of two error codes, 13 or 14. Other errors do not set it.</summary>
-    [FieldOffset(0x171)] [Source("B19E50 calls AFF090 when a request fails with code 13 or 14 and leaves it alone at 10000 and 10005; all other results clear it through AFE3F0; AFE300 reads it")] public bool HasRequestFailed;
-    [FieldOffset(0x172)] public byte Unk_172;
+    [FieldOffset(0x171)]
+    [Source("B19E50 calls AFF090 when a request fails with code 13 or 14 and leaves it alone at 10000 and 10005; all other results clear it through AFE3F0; AFE300 reads it")]
+    public bool HasRequestFailed;
+
+    [FieldOffset(0x172)]
+    public byte Unk_172;
 
     /// <summary>Seconds until the next ping to the server.</summary>
-    [FieldOffset(0x180)] [Source("B032C0 queues CSServerPingJob at 0 and sets it to 30")] public float PingRemaining;
+    [FieldOffset(0x180)]
+    [Source("B032C0 queues CSServerPingJob at 0 and sets it to 30")]
+    public float PingRemaining;
 
     /// <summary>Seconds the server still counts as reachable without a new answer.</summary>
-    [FieldOffset(0x190)] [Source("AFE3F0 sets 90 after every answer from the server, update AFF630 counts it down, AFE320 takes the server as reachable while it is above 0")] public float ServerContactRemaining;
+    [FieldOffset(0x190)]
+    [Source("AFE3F0 sets 90 after every answer from the server, update AFF630 counts it down, AFE320 takes the server as reachable while it is above 0")]
+    public float ServerContactRemaining;
 
     /// <summary>Seconds until the login session is renewed.</summary>
-    [FieldOffset(0x1A0)] [Source("B03420 starts CSUpdateSessionJob at 0 and sets it to 30")] public float SessionUpdateRemaining;
+    [FieldOffset(0x1A0)]
+    [Source("B03420 starts CSUpdateSessionJob at 0 and sets it to 30")]
+    public float SessionUpdateRemaining;
 
     /// <summary>Memory for the server library.</summary>
-    [FieldOffset(0x1A8)] [Source("the constructor AF5B20 sets it up")] public FNAllocator Allocator;
+    [FieldOffset(0x1A8)]
+    [Source("the constructor AF5B20 sets it up")]
+    public FNAllocator Allocator;
 
     /// <summary>Frames since the clock was last checked.</summary>
-    [FieldOffset(0x1C8)] [Source("update AFF630 counts it up to 30")] public int CheckFrameCount;
+    [FieldOffset(0x1C8)]
+    [Source("update AFF630 counts it up to 30")]
+    public int CheckFrameCount;
 
     /// <summary>Clock at the last check.</summary>
-    [FieldOffset(0x1D0)] [Source("update AFF630 compares it with the clock after 30 frames and calls 1FC9350 when it is 700000000 or more behind")] public long LastCheckTime;
+    [FieldOffset(0x1D0)]
+    [Source("update AFF630 compares it with the clock after 30 frames and calls 1FC9350 when it is 700000000 or more behind")]
+    public long LastCheckTime;
 
     /// <summary>Network channel used for the login.</summary>
-    [FieldOffset(0x1D8)] [Source("the login B1BF30 copies DefaultChannelId into it")] public int ChannelId;
+    [FieldOffset(0x1D8)]
+    [Source("the login B1BF30 copies DefaultChannelId into it")]
+    public int ChannelId;
 
     /// <summary>Setting that says whether the game logs in to its server.</summary>
-    [FieldOffset(0x1DC)] [Source("B02840 reads the property \"Game.Network.Server.Login\" with it as the default, the login B1BF30 tests it")] public bool IsLoginEnabled;
+    [FieldOffset(0x1DC)]
+    [Source("B02840 reads the property \"Game.Network.Server.Login\" with it as the default, the login B1BF30 tests it")]
+    public bool IsLoginEnabled;
 
     /// <summary>Setting that says whether the developers' server is used.</summary>
-    [FieldOffset(0x1DD)] [Source("B02840 fills it from the property \"Game.Network.Server.UseDevServer\", the login B1BA00 tests it")] public bool UsesDevServer;
-    [FieldOffset(0x1E0)] public ulong Unk_1E0;
-    [FieldOffset(0x1E8)] public ulong Unk_1E8;
+    [FieldOffset(0x1DD)]
+    [Source("B02840 fills it from the property \"Game.Network.Server.UseDevServer\", the login B1BA00 tests it")]
+    public bool UsesDevServer;
+
+    [FieldOffset(0x1E0)]
+    public ulong Unk_1E0;
+
+    [FieldOffset(0x1E8)]
+    public ulong Unk_1E8;
 
     /// <summary>Characters in the server address used by the login.</summary>
-    [FieldOffset(0x1F8)] [Source("length of the wide string at 1E0 that the login B1BF30 fills")] public long ServerAddressLength;
+    [FieldOffset(0x1F8)]
+    [Source("length of the wide string at 1E0 that the login B1BF30 fills")]
+    public long ServerAddressLength;
 
     /// <summary>Characters the memory of the server address can hold.</summary>
-    [FieldOffset(0x200)] [Source("AF7700 compares it with 8 before it frees the text")] public long ServerAddressCapacity;
-    [FieldOffset(0x210)] public ulong Unk_210;
-    [FieldOffset(0x218)] public ulong Unk_218;
-    [FieldOffset(0x220)] public ulong Unk_220;
+    [FieldOffset(0x200)]
+    [Source("AF7700 compares it with 8 before it frees the text")]
+    public long ServerAddressCapacity;
+
+    [FieldOffset(0x210)]
+    public ulong Unk_210;
+
+    [FieldOffset(0x218)]
+    public ulong Unk_218;
+
+    [FieldOffset(0x220)]
+    public ulong Unk_220;
 
     /// <summary>Error of the last login; 0 = none.</summary>
-    [FieldOffset(0x234)] [Source("LoginJob stores 0 or the code of the error through its pointer")] public int LoginError;
+    [FieldOffset(0x234)]
+    [Source("LoginJob stores 0 or the code of the error through its pointer")]
+    public int LoginError;
 
     /// <summary>Seconds since the last Steam event of type 1.</summary>
-    [FieldOffset(0x238)] [Source("update AFF630 counts it up, the Steam event handler AF9BF0 sets 0 at an event of type 1")] public float TimeSinceCallback;
+    [FieldOffset(0x238)]
+    [Source("update AFF630 counts it up, the Steam event handler AF9BF0 sets 0 at an event of type 1")]
+    public float TimeSinceCallback;
 
     /// <summary>Seconds since the last request for matching messages.</summary>
-    [FieldOffset(0x23C)] [Source("update AFF630 counts it up and clears it when it asks for matching messages")] public float PushMessageElapsed;
+    [FieldOffset(0x23C)]
+    [Source("update AFF630 counts it up and clears it when it asks for matching messages")]
+    public float PushMessageElapsed;
 
     /// <summary>Seconds since the last request for announcements.</summary>
-    [FieldOffset(0x240)] [Source("update AFF630 counts it up and clears it when it asks for announcements")] public float AnnouncementElapsed;
-    [FieldOffset(0x248)] public ulong Unk_248;
-    [FieldOffset(0x250)] public byte Unk_250;
-    [FieldOffset(0x254)] public uint Unk_254;
-    [FieldOffset(0x258)] public byte Unk_258;
-    [FieldOffset(0x25C)] public uint Unk_25C;
+    [FieldOffset(0x240)]
+    [Source("update AFF630 counts it up and clears it when it asks for announcements")]
+    public float AnnouncementElapsed;
+
+    [FieldOffset(0x248)]
+    public ulong Unk_248;
+
+    [FieldOffset(0x250)]
+    public byte Unk_250;
+
+    [FieldOffset(0x254)]
+    public uint Unk_254;
+
+    [FieldOffset(0x258)]
+    public byte Unk_258;
+
+    [FieldOffset(0x25C)]
+    public uint Unk_25C;
 
     /// <summary>Network channel from the options.</summary>
-    [FieldOffset(0x260)] [Source("B02840 fills it from the property \"Game.Network.ChannelId\", limited to 0 to 63")] public int DefaultChannelId;
+    [FieldOffset(0x260)]
+    [Source("B02840 fills it from the property \"Game.Network.ChannelId\", limited to 0 to 63")]
+    public int DefaultChannelId;
 }

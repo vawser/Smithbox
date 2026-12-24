@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct SprjChrSfxModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x18)] public byte Unk_18;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x18)]
+    public byte Unk_18;
 }

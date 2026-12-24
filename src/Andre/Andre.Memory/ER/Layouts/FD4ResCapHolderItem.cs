@@ -8,11 +8,17 @@ namespace Andre.Memory.ER;
 public unsafe struct FD4ResCapHolderItem
 {
     /// <summary>Name of the resource</summary>
-    [FieldOffset(0x8)] [Source("constructed here from the name in the seed; look-ups compare it")] public FD4ResNameHashString Name;
+    [FieldOffset(0x8)]
+    [Source("constructed here from the name in the seed; look-ups compare it")]
+    public FD4ResNameHashString Name;
 
     /// <summary>The table that holds the resource; null if none</summary>
-    [FieldOffset(0x48)] [Source("cleared when the resource leaves its table; asked for the repository")] public nint Holder;
+    [FieldOffset(0x48)]
+    [Source("cleared when the resource leaves its table; asked for the repository")]
+    public nint Holder;
 
     /// <summary>Next resource in the same bucket of the table</summary>
-    [FieldOffset(0x50)] [Source("look-ups and removal walk along it")] public nint NextInBucket;
+    [FieldOffset(0x50)]
+    [Source("look-ups and removal walk along it")]
+    public nint NextInBucket;
 }

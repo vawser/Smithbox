@@ -7,10 +7,21 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct GXVfxEffectorManager_10
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x40)] public ulong Unk_40;
-    [FieldOffset(0x48)] public ulong Unk_48;
-    [FieldOffset(0x50)] public ulong Unk_50;
-    [FieldOffset(0x58)] public ulong Unk_58;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x18)]
+    public ulong Unk_18;
+
+    [FieldOffset(0x40)]
+    public ulong Unk_40;
+
+    [FieldOffset(0x48)]
+    public ulong Unk_48;
+
+    [FieldOffset(0x50)]
+    public ulong Unk_50;
+
+    [FieldOffset(0x58)]
+    public ulong Unk_58;
 }

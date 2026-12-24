@@ -7,8 +7,15 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x98)]
 public unsafe struct CSFD4LocationHkaPoseImporter
 {
-    [FieldOffset(0x0)] public CSFD4LocationModifier Base;
-    [FieldOffset(0x88)] public ulong Unk_88;
-    [FieldOffset(0x90)] public uint Unk_90;
-    [FieldOffset(0x94)] public uint Unk_94;
+    [FieldOffset(0x0)]
+    public CSFD4LocationModifier Base;
+
+    [FieldOffset(0x88)]
+    public ulong Unk_88;
+
+    [FieldOffset(0x90)]
+    public uint Unk_90;
+
+    [FieldOffset(0x94)]
+    public uint Unk_94;
 }

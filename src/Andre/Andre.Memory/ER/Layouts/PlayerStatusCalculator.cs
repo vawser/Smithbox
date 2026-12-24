@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xF8)]
 public unsafe struct PlayerStatusCalculator
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0xF4)] public byte Unk_F4;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0xF4)]
+    public byte Unk_F4;
 }

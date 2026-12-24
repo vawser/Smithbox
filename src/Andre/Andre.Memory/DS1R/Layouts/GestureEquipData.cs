@@ -7,5 +7,6 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct GestureEquipData
 {
-    [FieldOffset(0x0)] public IGameDataElem Base;
+    [FieldOffset(0x0)]
+    public IGameDataElem Base;
 }

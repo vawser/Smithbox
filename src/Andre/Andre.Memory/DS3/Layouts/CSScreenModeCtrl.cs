@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC8)]
 public unsafe struct CSScreenModeCtrl
 {
-    [FieldOffset(0x0)] public SprjStepLocal_CSScreenModeCtrl Base;
-    [FieldOffset(0xB8)] public ulong Unk_B8;
+    [FieldOffset(0x0)]
+    public SprjStepLocal_CSScreenModeCtrl Base;
+
+    [FieldOffset(0xB8)]
+    public ulong Unk_B8;
 }

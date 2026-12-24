@@ -7,10 +7,15 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
 public unsafe struct CSChrLadderModule
 {
-    [FieldOffset(0x0)] public CSChrModuleBase Base;
-    [FieldOffset(0x18)] [Source("state machine 267 はしごアクション状態取得")] public sbyte LadderState;
+    [FieldOffset(0x0)]
+    public CSChrModuleBase Base;
+
+    [FieldOffset(0x18)]
+    [Source("state machine 267 はしごアクション状態取得")]
+    public sbyte LadderState;
 
     /// <summary>Bit 1: IsLadderActionReady. The behaviour script says that the next ladder step may start (behaviour script act 134)</summary>
-    [FieldOffset(0x40)] public byte Flags_40;
+    [FieldOffset(0x40)]
+    public byte Flags_40;
     public readonly bool IsLadderActionReady => (Flags_40 >> 1 & 1) != 0;
 }

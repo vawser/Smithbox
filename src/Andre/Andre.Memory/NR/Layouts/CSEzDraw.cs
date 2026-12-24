@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x58)]
 public unsafe struct CSEzDraw
 {
-    [FieldOffset(0x0)] public FD4HkEzDraw Base;
+    [FieldOffset(0x0)]
+    public FD4HkEzDraw Base;
 }

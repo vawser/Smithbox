@@ -7,8 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x130)]
 public unsafe struct CSPlayerToughnessModule
 {
-    [FieldOffset(0x0)] public CSChrToughnessModule Base;
+    [FieldOffset(0x0)]
+    public CSChrToughnessModule Base;
 
     /// <summary>Poise value the player's maximum is computed from.</summary>
-    [FieldOffset(0x128)] [Source("setter 4984E0; 498770 multiplies it by the ToughnessParam rate for the maximum")] public float BaseToughness;
+    [FieldOffset(0x128)]
+    [Source("setter 4984E0; 498770 multiplies it by the ToughnessParam rate for the maximum")]
+    public float BaseToughness;
 }

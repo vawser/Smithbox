@@ -7,9 +7,18 @@ namespace Andre.Memory.DS2;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xAF8)]
 public unsafe struct GXCascadedShadowScene
 {
-    [FieldOffset(0x0)] public uint Vtable;
-    [FieldOffset(0x10)] public GXShadowMap GXShadowMap;
-    [FieldOffset(0x130)] public GXLightViewVolume GXLightViewVolume;
-    [FieldOffset(0xAF0)] public uint Unk_AF0;
-    [FieldOffset(0xAF4)] public uint Unk_AF4;
+    [FieldOffset(0x0)]
+    public uint Vtable;
+
+    [FieldOffset(0x10)]
+    public GXShadowMap GXShadowMap;
+
+    [FieldOffset(0x130)]
+    public GXLightViewVolume GXLightViewVolume;
+
+    [FieldOffset(0xAF0)]
+    public uint Unk_AF0;
+
+    [FieldOffset(0xAF4)]
+    public uint Unk_AF4;
 }

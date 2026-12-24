@@ -7,10 +7,20 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSEventFlagAllocListImp
 {
-    [FieldOffset(0x0)] [Source("vector allocator")] public nint Allocator;
+    [FieldOffset(0x0)]
+    [Source("vector allocator")]
+    public nint Allocator;
 
     /// <summary>Sorted entries of 16 bytes.</summary>
-    [FieldOffset(0x8)] [Source("5C82D0 searches it by block")] public nint EntriesBegin;
-    [FieldOffset(0x10)] [Source("vector end")] public nint EntriesEnd;
-    [FieldOffset(0x18)] [Source("vector end of the allocated memory")] public nint EntriesCapacityEnd;
+    [FieldOffset(0x8)]
+    [Source("5C82D0 searches it by block")]
+    public nint EntriesBegin;
+
+    [FieldOffset(0x10)]
+    [Source("vector end")]
+    public nint EntriesEnd;
+
+    [FieldOffset(0x18)]
+    [Source("vector end of the allocated memory")]
+    public nint EntriesCapacityEnd;
 }

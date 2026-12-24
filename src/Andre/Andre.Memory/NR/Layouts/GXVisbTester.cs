@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA9)]
 public unsafe struct GXVisbTester
 {
-    [FieldOffset(0x98)] public ulong Unk_98;
-    [FieldOffset(0xA8)] public byte Unk_A8;
+    [FieldOffset(0x98)]
+    public ulong Unk_98;
+
+    [FieldOffset(0xA8)]
+    public byte Unk_A8;
 }

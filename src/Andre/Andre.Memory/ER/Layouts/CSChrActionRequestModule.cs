@@ -7,48 +7,85 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x140)]
 public unsafe struct CSChrActionRequestModule
 {
-    [FieldOffset(0x0)] public CSChrModuleBase Base;
+    [FieldOffset(0x0)]
+    public CSChrModuleBase Base;
 
     /// <summary>Actions asked for now, one bit for each action ID (the button is held, or the AI asks).</summary>
-    [FieldOffset(0x10)] [Source("function 408220 builds the new and released requests from it")] public ulong Requests;
+    [FieldOffset(0x10)]
+    [Source("function 408220 builds the new and released requests from it")]
+    public ulong Requests;
 
     /// <summary>The requests of the frame before.</summary>
-    [FieldOffset(0x18)] [Source("function 408220 compares it with Requests")] public ulong PreviousRequests;
+    [FieldOffset(0x18)]
+    [Source("function 408220 compares it with Requests")]
+    public ulong PreviousRequests;
 
     /// <summary>Actions asked for in this frame and not in the one before.</summary>
-    [FieldOffset(0x20)] [Source("function 408220: set in Requests, not in PreviousRequests")] public ulong NewRequests;
+    [FieldOffset(0x20)]
+    [Source("function 408220: set in Requests, not in PreviousRequests")]
+    public ulong NewRequests;
 
     /// <summary>Actions no longer asked for.</summary>
-    [FieldOffset(0x28)] [Source("function 408220: set in PreviousRequests, not in Requests")] public ulong ReleasedRequests;
+    [FieldOffset(0x28)]
+    [Source("function 408220: set in PreviousRequests, not in Requests")]
+    public ulong ReleasedRequests;
 
     /// <summary>Requests that may start now, which the behaviour script reacts to.</summary>
-    [FieldOffset(0x30)] [Source("function 408220 fills it from QueuedRequests and CancelableActions; state machine reads it")] public ulong AcceptedRequests;
+    [FieldOffset(0x30)]
+    [Source("function 408220 fills it from QueuedRequests and CancelableActions; state machine reads it")]
+    public ulong AcceptedRequests;
 
     /// <summary>Requests remembered until the animation lets them start.</summary>
-    [FieldOffset(0x38)] [Source("function 408220 keeps a new request here while QueueableActions allows it")] public ulong QueuedRequests;
+    [FieldOffset(0x38)]
+    [Source("function 408220 keeps a new request here while QueueableActions allows it")]
+    public ulong QueuedRequests;
 
     /// <summary>Actions whose input is ignored.</summary>
-    [FieldOffset(0x40)] [Source("function 408220 removes these bits from Requests")] public ulong DisabledRequests;
-    [FieldOffset(0x58)] public ulong Unk_58;
-    [FieldOffset(0x78)] public ulong Unk_78;
+    [FieldOffset(0x40)]
+    [Source("function 408220 removes these bits from Requests")]
+    public ulong DisabledRequests;
+
+    [FieldOffset(0x58)]
+    public ulong Unk_58;
+
+    [FieldOffset(0x78)]
+    public ulong Unk_78;
 
     /// <summary>Actions whose input is remembered during this part of the animation.</summary>
-    [FieldOffset(0x98)] [Source("time act event 0 sets the bits, 408220 clears them each frame")] public ulong QueueableActions;
+    [FieldOffset(0x98)]
+    [Source("time act event 0 sets the bits, 408220 clears them each frame")]
+    public ulong QueueableActions;
 
     /// <summary>Actions that may interrupt this part of the animation.</summary>
-    [FieldOffset(0xA0)] [Source("time act event 0 sets the bits, 408220 clears them each frame")] public ulong CancelableActions;
+    [FieldOffset(0xA0)]
+    [Source("time act event 0 sets the bits, 408220 clears them each frame")]
+    public ulong CancelableActions;
 
     /// <summary>QueueableActions of the last update.</summary>
-    [FieldOffset(0xA8)] [Source("function 408220 copies QueueableActions before it clears them")] public ulong LastQueueableActions;
+    [FieldOffset(0xA8)]
+    [Source("function 408220 copies QueueableActions before it clears them")]
+    public ulong LastQueueableActions;
 
     /// <summary>How long each of the first 16 actions has been asked for, in seconds.</summary>
-    [FieldOffset(0xB0)] [Source("function 408220 adds the frame time while the request's bit is set, else 0")] public fixed float RequestHoldTimes[16];
-    [FieldOffset(0xF0)] [Source("state machine 1111 移動リクエスト継続時間")] public float MoveRequestDuration;
-    [FieldOffset(0xF4)] [Source("state machine 106 AI行動タイプを取得")] public uint AiActionType;
-    [FieldOffset(0xF8)] [Source("state machine 1104 ジェスチャーIDを取得")] public uint GestureId;
+    [FieldOffset(0xB0)]
+    [Source("function 408220 adds the frame time while the request's bit is set, else 0")]
+    public fixed float RequestHoldTimes[16];
+
+    [FieldOffset(0xF0)]
+    [Source("state machine 1111 移動リクエスト継続時間")]
+    public float MoveRequestDuration;
+
+    [FieldOffset(0xF4)]
+    [Source("state machine 106 AI行動タイプを取得")]
+    public uint AiActionType;
+
+    [FieldOffset(0xF8)]
+    [Source("state machine 1104 ジェスチャーIDを取得")]
+    public uint GestureId;
 
     /// <summary>Bit 0: HasMoveRequest. The character is asked to move (state machine 1110 MovementRequest)</summary>
-    [FieldOffset(0xFC)] public byte Flags_FC;
+    [FieldOffset(0xFC)]
+    public byte Flags_FC;
     public readonly bool HasMoveRequest => (Flags_FC >> 0 & 1) != 0;
 
     /// <summary>
@@ -61,7 +98,8 @@ public unsafe struct CSChrActionRequestModule
     /// Bit 8: IsAiBackstabCancelPossible. The AI may interrupt the animation to answer a backstab (behaviour script env 124 GetAIVersusBackstabCancelType; time act event 0 type 123)<br/>
     /// Bit 11: IsCancelDisabled. No action may interrupt the animation (every cancel check returns false while it is set)<br/>
     /// </summary>
-    [FieldOffset(0x100)] public ushort Flags_100;
+    [FieldOffset(0x100)]
+    public ushort Flags_100;
     public readonly bool IsInputQueueResetRequested => (Flags_100 >> 0 & 1) != 0;
     public readonly bool IsAnimCancelPossible => (Flags_100 >> 3 & 1) != 0;
     public readonly bool IsAiChainActionPossible => (Flags_100 >> 4 & 1) != 0;

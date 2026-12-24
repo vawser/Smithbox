@@ -7,10 +7,19 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSEventObjActExecInfo
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] [Source("list allocator")] public nint Allocator;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    [Source("list allocator")]
+    public nint Allocator;
 
     /// <summary>Head of the list of object actions that were run since the last update.</summary>
-    [FieldOffset(0x10)] [Source("616740 adds a pair of IDs, 6166C0 empties the list at each update of the event system")] public nint ExecutionsHead;
-    [FieldOffset(0x18)] [Source("list size beside its head")] public long ExecutionCount;
+    [FieldOffset(0x10)]
+    [Source("616740 adds a pair of IDs, 6166C0 empties the list at each update of the event system")]
+    public nint ExecutionsHead;
+
+    [FieldOffset(0x18)]
+    [Source("list size beside its head")]
+    public long ExecutionCount;
 }

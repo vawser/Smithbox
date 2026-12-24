@@ -7,8 +7,10 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0)]
 public unsafe struct ScriptLuaBase
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Points to a DLLU::DLLuaDetail&lt;DLLU::DLLuaVersionTag50&gt;</summary>
-    [FieldOffset(0xB8)] public nint DLLuaDetail_DLLuaVersionTag50;
+    [FieldOffset(0xB8)]
+    public nint DLLuaDetail_DLLuaVersionTag50;
 }

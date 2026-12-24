@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct CSStepTask_ModuleNaviMeshGenerateTestStep
 {
-    [FieldOffset(0x0)] public FD4StepTaskBase_ModuleNaviMeshGenerateTestStep Base;
+    [FieldOffset(0x0)]
+    public FD4StepTaskBase_ModuleNaviMeshGenerateTestStep Base;
 }

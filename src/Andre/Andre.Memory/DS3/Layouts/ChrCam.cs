@@ -7,18 +7,25 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10E0)]
 public unsafe struct ChrCam
 {
-    [FieldOffset(0x0)] public SprjPersCam Base;
+    [FieldOffset(0x0)]
+    public SprjPersCam Base;
 
     /// <summary>Points to a NS_SPRJ::ChrExFollowCam</summary>
-    [FieldOffset(0x60)] public nint ChrExFollowCam;
+    [FieldOffset(0x60)]
+    public nint ChrExFollowCam;
 
     /// <summary>Points to a NS_SPRJ::ChrAimCam</summary>
-    [FieldOffset(0x68)] public nint ChrAimCam;
+    [FieldOffset(0x68)]
+    public nint ChrAimCam;
 
     /// <summary>Points to a NS_SPRJ::FallDieCam</summary>
-    [FieldOffset(0x70)] public nint FallDieCam;
+    [FieldOffset(0x70)]
+    public nint FallDieCam;
 
     /// <summary>Points to a NS_SPRJ::BallistaAimCam</summary>
-    [FieldOffset(0x78)] public nint BallistaAimCam;
-    [FieldOffset(0x10D8)] public ulong Unk_10D8;
+    [FieldOffset(0x78)]
+    public nint BallistaAimCam;
+
+    [FieldOffset(0x10D8)]
+    public ulong Unk_10D8;
 }

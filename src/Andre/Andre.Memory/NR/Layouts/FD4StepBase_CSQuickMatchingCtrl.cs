@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct FD4StepBase_CSQuickMatchingCtrl
 {
-    [FieldOffset(0x0)] public FD4StepTemplateBase_CSQuickMatchingCtrl_FD4StepBaseInterface Base;
+    [FieldOffset(0x0)]
+    public FD4StepTemplateBase_CSQuickMatchingCtrl_FD4StepBaseInterface Base;
 }

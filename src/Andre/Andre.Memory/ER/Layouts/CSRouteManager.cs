@@ -9,17 +9,34 @@ namespace Andre.Memory.ER;
 public unsafe struct CSRouteManager
 {
     /// <summary>Point to walk to next.</summary>
-    [FieldOffset(0x0)] [Source("2C7370 copies it to CSAiThink.MoveTargetPosition")] public Vector4 NextPoint;
+    [FieldOffset(0x0)]
+    [Source("2C7370 copies it to CSAiThink.MoveTargetPosition")]
+    public Vector4 NextPoint;
 
     /// <summary>-1 while there is no result.</summary>
-    [FieldOffset(0x70)] [Source("AI Lua GetPathResult")] public int PathResult;
-    [FieldOffset(0xF8)] [Source("constructor 2E5F50")] public CSAiThink* AiThink;
-    [FieldOffset(0x102)] [Source("2C7370 stores the opposite of CSAiThink.IsOnLadder")] public bool IsOffLadder;
+    [FieldOffset(0x70)]
+    [Source("AI Lua GetPathResult")]
+    public int PathResult;
+
+    [FieldOffset(0xF8)]
+    [Source("constructor 2E5F50")]
+    public CSAiThink* AiThink;
+
+    [FieldOffset(0x102)]
+    [Source("2C7370 stores the opposite of CSAiThink.IsOnLadder")]
+    public bool IsOffLadder;
 
     /// <summary>Use path finding.</summary>
-    [FieldOffset(0x104)] [Source("AI Lua SetEnableUsePath")] public bool IsPathEnabled;
-    [FieldOffset(0x108)] [Source("constructor")] public CSRouteNavigatorInterfaceImpl NavigatorInterface;
+    [FieldOffset(0x104)]
+    [Source("AI Lua SetEnableUsePath")]
+    public bool IsPathEnabled;
+
+    [FieldOffset(0x108)]
+    [Source("constructor")]
+    public CSRouteNavigatorInterfaceImpl NavigatorInterface;
 
     /// <summary>Follows the path that was found.</summary>
-    [FieldOffset(0x118)] [Source("constructor allocates 0xF0 bytes, 2E9F40")] public nint RouteNavigator;
+    [FieldOffset(0x118)]
+    [Source("constructor allocates 0xF0 bytes, 2E9F40")]
+    public nint RouteNavigator;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x4D)]
 public unsafe struct TVector_int
 {
-    [FieldOffset(0x0)] public TBaseFixVector_int Base;
+    [FieldOffset(0x0)]
+    public TBaseFixVector_int Base;
 }

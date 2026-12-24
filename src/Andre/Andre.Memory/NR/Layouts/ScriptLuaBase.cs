@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0)]
 public unsafe struct ScriptLuaBase
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0xB8)] public DLLuaDetail_DLLuaVersionTag50* DLLuaDetail_DLLuaVersionTag50;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0xB8)]
+    public DLLuaDetail_DLLuaVersionTag50* DLLuaDetail_DLLuaVersionTag50;
 }

@@ -8,8 +8,12 @@ namespace Andre.Memory.ER;
 public unsafe struct CSHkBehScriptAdapterImplement
 {
     /// <summary>Function that answers env queries of behavior scripts</summary>
-    [FieldOffset(0x10)] [Source("called by BFFAB0, the script function env")] public nint EnvCallback;
+    [FieldOffset(0x10)]
+    [Source("called by BFFAB0, the script function env")]
+    public nint EnvCallback;
 
     /// <summary>Function that carries out act commands of behavior scripts</summary>
-    [FieldOffset(0x18)] [Source("called by BFF9D0, the script function act")] public nint ActCallback;
+    [FieldOffset(0x18)]
+    [Source("called by BFF9D0, the script function act")]
+    public nint ActCallback;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct CSEzRabbitTask
 {
-    [FieldOffset(0x0)] public CSEzRabbitTaskBase Base;
+    [FieldOffset(0x0)]
+    public CSEzRabbitTaskBase Base;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct FD4Time
 {
-    [FieldOffset(0x0)] public FD4TimeTemplate_float Base;
+    [FieldOffset(0x0)]
+    public FD4TimeTemplate_float Base;
 }

@@ -7,6 +7,9 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC48)]
 public unsafe struct FrpgSixaxis
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public uint Unk_8;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public uint Unk_8;
 }

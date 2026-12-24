@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x11)]
 public unsafe struct SprjSfx_D8
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x10)] public byte Unk_10;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x10)]
+    public byte Unk_10;
 }

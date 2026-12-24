@@ -7,14 +7,21 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSBulletState
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Param row of the bullet</summary>
-    [FieldOffset(0x8)] [Source("rows read through it, such as Bullet.hitRadius and spreadTime")] public nint BulletParamRow;
+    [FieldOffset(0x8)]
+    [Source("rows read through it, such as Bullet.hitRadius and spreadTime")]
+    public nint BulletParamRow;
 
     /// <summary>BulletParam ID of the row used in this state</summary>
-    [FieldOffset(0x10)] [Source("3540B0 and 355270 look the BulletParam row up with it")] public int BulletId;
+    [FieldOffset(0x10)]
+    [Source("3540B0 and 355270 look the BulletParam row up with it")]
+    public int BulletId;
 
     /// <summary>Time spent in the state, in seconds</summary>
-    [FieldOffset(0x1C)] [Source("34CA20 divides it by Bullet.spreadTime to grow the hit radius")] public float StateTime;
+    [FieldOffset(0x1C)]
+    [Source("34CA20 divides it by Bullet.spreadTime to grow the hit radius")]
+    public float StateTime;
 }

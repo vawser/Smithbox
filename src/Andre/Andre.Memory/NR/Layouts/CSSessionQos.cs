@@ -7,9 +7,13 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct CSSessionQos
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>vtable of an embedded FD4::FD4Time, whose own fields aren't traced</summary>
-    [FieldOffset(0x10)] public nint FD4Time;
-    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x10)]
+    public nint FD4Time;
+
+    [FieldOffset(0x20)]
+    public ulong Unk_20;
 }

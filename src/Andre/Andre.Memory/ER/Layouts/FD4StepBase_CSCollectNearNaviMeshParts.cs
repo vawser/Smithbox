@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct FD4StepBase_CSCollectNearNaviMeshParts
 {
-    [FieldOffset(0x0)] public FD4StepTemplateBase_CSCollectNearNaviMeshParts_FD4StepBaseInterface Base;
+    [FieldOffset(0x0)]
+    public FD4StepTemplateBase_CSCollectNearNaviMeshParts_FD4StepBaseInterface Base;
 }

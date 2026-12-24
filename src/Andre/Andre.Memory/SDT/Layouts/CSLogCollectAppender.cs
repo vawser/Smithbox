@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x98)]
 public unsafe struct CSLogCollectAppender
 {
-    [FieldOffset(0x0)] public DLFileAppender Base;
+    [FieldOffset(0x0)]
+    public DLFileAppender Base;
 }

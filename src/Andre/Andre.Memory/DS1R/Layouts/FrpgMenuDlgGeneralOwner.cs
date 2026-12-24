@@ -7,6 +7,9 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x210)]
 public unsafe struct FrpgMenuDlgGeneralOwner
 {
-    [FieldOffset(0x0)] public EzMenuDialog Base;
-    [FieldOffset(0x208)] public ulong Unk_208;
+    [FieldOffset(0x0)]
+    public EzMenuDialog Base;
+
+    [FieldOffset(0x208)]
+    public ulong Unk_208;
 }

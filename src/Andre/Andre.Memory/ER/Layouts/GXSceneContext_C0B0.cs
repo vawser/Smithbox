@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x108)]
 public unsafe struct GXSceneContext_C0B0
 {
-    [FieldOffset(0xE0)] public nint Unk_E0;
-    [FieldOffset(0x100)] public ulong Unk_100;
+    [FieldOffset(0xE0)]
+    public nint Unk_E0;
+
+    [FieldOffset(0x100)]
+    public ulong Unk_100;
 }

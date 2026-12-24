@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x101)]
 public unsafe struct MapItemMan_68
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x100)] public byte Unk_100;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x100)]
+    public byte Unk_100;
 }

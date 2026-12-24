@@ -7,8 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSAdhocTextScreen
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The object that draws the text</summary>
-    [FieldOffset(0x8)] [Source("made here")] public CSAdhocTextScreenDrawEntity* DrawEntity;
+    [FieldOffset(0x8)]
+    [Source("made here")]
+    public CSAdhocTextScreenDrawEntity* DrawEntity;
 }

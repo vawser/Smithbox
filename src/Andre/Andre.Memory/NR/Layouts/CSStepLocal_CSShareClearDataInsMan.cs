@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x49)]
 public unsafe struct CSStepLocal_CSShareClearDataInsMan
 {
-    [FieldOffset(0x0)] public FD4StepBase_CSShareClearDataInsMan Base;
+    [FieldOffset(0x0)]
+    public FD4StepBase_CSShareClearDataInsMan Base;
 }

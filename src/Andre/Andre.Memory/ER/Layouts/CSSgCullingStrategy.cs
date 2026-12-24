@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA)]
 public unsafe struct CSSgCullingStrategy
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x9)] public byte Unk_9;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x9)]
+    public byte Unk_9;
 }

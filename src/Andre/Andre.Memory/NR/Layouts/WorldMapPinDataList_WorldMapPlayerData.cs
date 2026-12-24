@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x48)]
 public unsafe struct WorldMapPinDataList_WorldMapPlayerData
 {
-    [FieldOffset(0x0)] public WorldMapPinDataListBase Base;
+    [FieldOffset(0x0)]
+    public WorldMapPinDataListBase Base;
 }

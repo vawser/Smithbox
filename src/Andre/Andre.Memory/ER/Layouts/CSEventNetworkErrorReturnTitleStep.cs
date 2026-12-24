@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct CSEventNetworkErrorReturnTitleStep
 {
-    [FieldOffset(0x0)] public CSStepLocal_CSEventNetworkErrorReturnTitleStep Base;
+    [FieldOffset(0x0)]
+    public CSStepLocal_CSEventNetworkErrorReturnTitleStep Base;
 }

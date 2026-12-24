@@ -7,8 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x78)]
 public unsafe struct CSCheatStatusJob
 {
-    [FieldOffset(0x0)] public ServerRequestJob Base;
+    [FieldOffset(0x0)]
+    public ServerRequestJob Base;
 
     /// <summary>The running request.</summary>
-    [FieldOffset(0x70)] [Source("AF15E0 passes it to the send call")] public nint Request;
+    [FieldOffset(0x70)]
+    [Source("AF15E0 passes it to the send call")]
+    public nint Request;
 }

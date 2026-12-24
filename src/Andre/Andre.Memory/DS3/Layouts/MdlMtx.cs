@@ -7,10 +7,16 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct MdlMtx
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0xC)] public uint Unk_C;
-    [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0xC)]
+    public uint Unk_C;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
 
     /// <summary>vtable of an embedded NS_SPRJ::MdlMtx, whose own fields aren't traced</summary>
-    [FieldOffset(0x18)] public nint MdlMtx_18;
+    [FieldOffset(0x18)]
+    public nint MdlMtx_18;
 }

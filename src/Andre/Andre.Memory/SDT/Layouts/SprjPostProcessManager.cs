@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB30)]
 public unsafe struct SprjPostProcessManager
 {
-    [FieldOffset(0x0)] public GXPostProcessManager Base;
+    [FieldOffset(0x0)]
+    public GXPostProcessManager Base;
 }

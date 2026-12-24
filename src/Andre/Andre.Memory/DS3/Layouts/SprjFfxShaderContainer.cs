@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct SprjFfxShaderContainer
 {
-    [FieldOffset(0x0)] public GXShaderContainer Base;
+    [FieldOffset(0x0)]
+    public GXShaderContainer Base;
 }

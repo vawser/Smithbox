@@ -7,7 +7,12 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x64)]
 public unsafe struct EquipInventoryData
 {
-    [FieldOffset(0x0)] public IGameDataElem Base;
-    [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x60)] public uint Unk_60;
+    [FieldOffset(0x0)]
+    public IGameDataElem Base;
+
+    [FieldOffset(0x18)]
+    public ulong Unk_18;
+
+    [FieldOffset(0x60)]
+    public uint Unk_60;
 }

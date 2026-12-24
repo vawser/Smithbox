@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x280)]
 public unsafe struct DLDummySyncObject
 {
-    [FieldOffset(0x0)] public DLSyncObject Base;
-    [FieldOffset(0xE0)] public DLTaggedTextProcessor DLTaggedTextProcessor;
+    [FieldOffset(0x0)]
+    public DLSyncObject Base;
+
+    [FieldOffset(0xE0)]
+    public DLTaggedTextProcessor DLTaggedTextProcessor;
 }

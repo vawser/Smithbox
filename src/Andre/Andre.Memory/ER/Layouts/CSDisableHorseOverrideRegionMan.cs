@@ -8,12 +8,20 @@ namespace Andre.Memory.ER;
 public unsafe struct CSDisableHorseOverrideRegionMan
 {
     /// <summary>Memory source of RegionMap</summary>
-    [FieldOffset(0x0)] [Source("destructor A6C6A0 frees the map head with it")] public nint RegionMapAllocator;
+    [FieldOffset(0x0)]
+    [Source("destructor A6C6A0 frees the map head with it")]
+    public nint RegionMapAllocator;
 
     /// <summary>Head node of the map of loaded riding regions</summary>
-    [FieldOffset(0x8)] [Source("function A6C7E0 walks it for a region that holds the character")] public nint RegionMap;
+    [FieldOffset(0x8)]
+    [Source("function A6C7E0 walks it for a region that holds the character")]
+    public nint RegionMap;
 
     /// <summary>Number of loaded riding regions</summary>
-    [FieldOffset(0x10)] [Source("tree insert A6C1D0 and removal A6D860 keep it up to date")] public long RegionCount;
-    [FieldOffset(0x18)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
+    [FieldOffset(0x10)]
+    [Source("tree insert A6C1D0 and removal A6D860 keep it up to date")]
+    public long RegionCount;
+
+    [FieldOffset(0x18)]
+    public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 }

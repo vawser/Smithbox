@@ -9,16 +9,24 @@ namespace Andre.Memory.NR;
 public unsafe struct LockOnPoint
 {
     /// <summary>World position in metres</summary>
-    [FieldOffset(0x0)] [Source("function 757D20 measures distance and angle to it; 4B5C10 writes the place of dummy poly 220 and up")] public Vector4 Position;
+    [FieldOffset(0x0)]
+    [Source("function 757D20 measures distance and angle to it; 4B5C10 writes the place of dummy poly 220 and up")]
+    public Vector4 Position;
 
     /// <summary>World position the camera looks at while this point is locked</summary>
-    [FieldOffset(0x10)] [Source("function 4B5C10 writes the place of a second dummy poly here, or Position when there is none; the lock-on camera reads it through 756030")] public Vector4 CameraPosition;
+    [FieldOffset(0x10)]
+    [Source("function 4B5C10 writes the place of a second dummy poly here, or Position when there is none; the lock-on camera reads it through 756030")]
+    public Vector4 CameraPosition;
 
     /// <summary>Added to the lock-on score, so the point is picked before or after others</summary>
-    [FieldOffset(0x70)] [Source("function 4B5C10 copies it from NpcParam.lockScoreOffset, 7560D0 hands it to the score in 757D20")] public float ScoreBonus;
+    [FieldOffset(0x70)]
+    [Source("function 4B5C10 copies it from NpcParam.lockScoreOffset, 7560D0 hands it to the score in 757D20")]
+    public float ScoreBonus;
 
     /// <summary>Metres added to the lock-on ranges for this point; for a camera push-out point the radius of its region</summary>
-    [FieldOffset(0x74)] [Source("function 4B5C10 copies it from NpcParam.lockDist, or from NpcParam.pushOutCamRegionRadius for dummy poly 228")] public byte RangeBonus;
+    [FieldOffset(0x74)]
+    [Source("function 4B5C10 copies it from NpcParam.lockDist, or from NpcParam.pushOutCamRegionRadius for dummy poly 228")]
+    public byte RangeBonus;
 
     /// <summary>
     /// Bit 0: IsLockable. The point can be locked on to (function 757D20 skips the point when it is off)<br/>
@@ -30,7 +38,8 @@ public unsafe struct LockOnPoint
     /// Bit 6: IsPartOnlyPoint. The point exists only for a weakened part, so the lock-on doesn't pick it (function 4B5C10 sets it on the points made for weakened parts; 757D20 leaves those out of the candidates)<br/>
     /// Bit 7: IsMainPoint. The character's first lock-on point, dummy poly 220 (function 4B5C10 sets it for dummy poly 220)<br/>
     /// </summary>
-    [FieldOffset(0x75)] public byte Flags_75;
+    [FieldOffset(0x75)]
+    public byte Flags_75;
     public readonly bool IsLockable => (Flags_75 >> 0 & 1) != 0;
     public readonly bool IsOverlapCameraPoint => (Flags_75 >> 1 & 1) != 0;
     public readonly bool IsCameraPushOutPoint => (Flags_75 >> 2 & 1) != 0;
@@ -41,17 +50,27 @@ public unsafe struct LockOnPoint
     public readonly bool IsMainPoint => (Flags_75 >> 7 & 1) != 0;
 
     /// <summary>ScratchedPartsParam.partIndex of the weakened part here</summary>
-    [FieldOffset(0x76)] [Source("function 4B5C10 copies it from the part when IsScratchedPart is set, else 0")] public byte ScratchedPartIndex;
+    [FieldOffset(0x76)]
+    [Source("function 4B5C10 copies it from the part when IsScratchedPart is set, else 0")]
+    public byte ScratchedPartIndex;
 
     /// <summary>Number of the point on its character: 0 is dummy poly 220, 1 is 221 and so on</summary>
-    [FieldOffset(0x77)] [Source("function 4B5C10 stores the dummy poly ID minus 220")] public byte PointIndex;
+    [FieldOffset(0x77)]
+    [Source("function 4B5C10 stores the dummy poly ID minus 220")]
+    public byte PointIndex;
 
     /// <summary>Number of users that keep the point alive</summary>
-    [FieldOffset(0x78)] [Source("function 755B30 frees the point once nobody uses it")] public int UserCount;
+    [FieldOffset(0x78)]
+    [Source("function 755B30 frees the point once nobody uses it")]
+    public int UserCount;
 
     /// <summary>Handle of the character the point belongs to</summary>
-    [FieldOffset(0x80)] [Source("function 7551A0 looks the character up with it")] public ulong OwnerHandle;
+    [FieldOffset(0x80)]
+    [Source("function 7551A0 looks the character up with it")]
+    public ulong OwnerHandle;
 
     /// <summary>Next lock-on point; 0 at the end</summary>
-    [FieldOffset(0x88)] [Source("function 757D20 walks the points through it")] public LockOnPoint* Next;
+    [FieldOffset(0x88)]
+    [Source("function 757D20 walks the points through it")]
+    public LockOnPoint* Next;
 }

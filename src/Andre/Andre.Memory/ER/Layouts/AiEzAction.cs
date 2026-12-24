@@ -8,8 +8,12 @@ namespace Andre.Memory.ER;
 public unsafe struct AiEzAction
 {
     /// <summary>Seconds left; 0 for none, below 0 for no time limit.</summary>
-    [FieldOffset(0x0)] [Source("AI Lua DoEzAction; 2DAF00 counts it down")] public float RemainingTime;
+    [FieldOffset(0x0)]
+    [Source("AI Lua DoEzAction; 2DAF00 counts it down")]
+    public float RemainingTime;
 
     /// <summary>-1 for none.</summary>
-    [FieldOffset(0x4)] [Source("AI Lua DoEzAction; 2DAF00 asks for it each frame")] public int ActionId;
+    [FieldOffset(0x4)]
+    [Source("AI Lua DoEzAction; 2DAF00 asks for it each frame")]
+    public int ActionId;
 }

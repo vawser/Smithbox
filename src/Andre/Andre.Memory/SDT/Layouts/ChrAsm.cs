@@ -7,7 +7,12 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct ChrAsm
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public uint Unk_8;
-    [FieldOffset(0x20)] public uint Unk_20;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public uint Unk_8;
+
+    [FieldOffset(0x20)]
+    public uint Unk_20;
 }

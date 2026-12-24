@@ -7,6 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x88)]
 public unsafe struct AiStringNumber
 {
-    [FieldOffset(0x0)] [Source("2C1620 compares it before the name")] public int NameHash;
-    [FieldOffset(0x4)] [Source("2C1620 stores the number, 2BD520 returns it")] public float Value;
+    [FieldOffset(0x0)]
+    [Source("2C1620 compares it before the name")]
+    public int NameHash;
+
+    [FieldOffset(0x4)]
+    [Source("2C1620 stores the number, 2BD520 returns it")]
+    public float Value;
 }

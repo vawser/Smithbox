@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x58)]
 public unsafe struct ChrBulletEmitterSlot
 {
-    [FieldOffset(0x0)] public FD4SlotBase Base;
+    [FieldOffset(0x0)]
+    public FD4SlotBase Base;
 }

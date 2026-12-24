@@ -7,11 +7,16 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSGrassAllocator
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Allocator that gives the memory</summary>
-    [FieldOffset(0x8)] [Source("CD7BE0 and CD7C50 pass each allocation on to it")] public nint BaseAllocator;
+    [FieldOffset(0x8)]
+    [Source("CD7BE0 and CD7C50 pass each allocation on to it")]
+    public nint BaseAllocator;
 
     /// <summary>Bytes allocated through this allocator</summary>
-    [FieldOffset(0x10)] [Source("CD7BE0 and CD7C50 add the size of each new block to it")] public ulong AllocatedBytes;
+    [FieldOffset(0x10)]
+    [Source("CD7BE0 and CD7C50 add the size of each new block to it")]
+    public ulong AllocatedBytes;
 }

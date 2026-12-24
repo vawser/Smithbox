@@ -7,8 +7,15 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct WorldAiMan_17F0
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x8)] public uint Unk_8;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x8)]
+    public uint Unk_8;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
+
+    [FieldOffset(0x20)]
+    public ulong Unk_20;
 }

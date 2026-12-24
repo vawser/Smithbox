@@ -7,7 +7,15 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x12)]
 public unsafe struct AiInterruptSources
 {
-    [FieldOffset(0x0)] [Source("2871A0 stores CSAiThink.TargetingSystem")] public CSTargetingSystem* TargetingSystem;
-    [FieldOffset(0xE)] [Source("2891D0 sets it")] public bool IsInterruptHandled;
-    [FieldOffset(0x11)] [Source("288DD0 sets it, 279290 turns it into an interrupt")] public bool IsLadderWaitRequested;
+    [FieldOffset(0x0)]
+    [Source("2871A0 stores CSAiThink.TargetingSystem")]
+    public CSTargetingSystem* TargetingSystem;
+
+    [FieldOffset(0xE)]
+    [Source("2891D0 sets it")]
+    public bool IsInterruptHandled;
+
+    [FieldOffset(0x11)]
+    [Source("288DD0 sets it, 279290 turns it into an interrupt")]
+    public bool IsLadderWaitRequested;
 }

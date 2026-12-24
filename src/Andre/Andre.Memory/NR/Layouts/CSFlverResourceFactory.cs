@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x150)]
 public unsafe struct CSFlverResourceFactory
 {
-    [FieldOffset(0x0)] public GXFlverResourceFactory Base;
+    [FieldOffset(0x0)]
+    public GXFlverResourceFactory Base;
 }

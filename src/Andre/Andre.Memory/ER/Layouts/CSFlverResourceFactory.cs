@@ -7,7 +7,12 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x170)]
 public unsafe struct CSFlverResourceFactory
 {
-    [FieldOffset(0x0)] public GXFlverResourceFactory Base;
-    [FieldOffset(0xC0)] public ulong Unk_C0;
-    [FieldOffset(0xC8)] public ulong Unk_C8;
+    [FieldOffset(0x0)]
+    public GXFlverResourceFactory Base;
+
+    [FieldOffset(0xC0)]
+    public ulong Unk_C0;
+
+    [FieldOffset(0xC8)]
+    public ulong Unk_C8;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x70)]
 public unsafe struct CSStayParamRepository
 {
-    [FieldOffset(0x68)] public ulong Unk_68;
+    [FieldOffset(0x68)]
+    public ulong Unk_68;
 }

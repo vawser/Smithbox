@@ -8,5 +8,7 @@ namespace Andre.Memory.ER;
 public unsafe struct FD4ResCap
 {
     /// <summary>Number of users of the resource</summary>
-    [FieldOffset(0x58)] [Source("raised on look-up, lowered on release; the resource is freed at 0")] public int RefCount;
+    [FieldOffset(0x58)]
+    [Source("raised on look-up, lowered on release; the resource is freed at 0")]
+    public int RefCount;
 }

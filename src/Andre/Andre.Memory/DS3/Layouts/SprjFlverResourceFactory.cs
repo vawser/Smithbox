@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct SprjFlverResourceFactory
 {
-    [FieldOffset(0x0)] public GXFlverResourceFactory Base;
+    [FieldOffset(0x0)]
+    public GXFlverResourceFactory Base;
 }

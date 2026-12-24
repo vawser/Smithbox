@@ -7,9 +7,13 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct GXWorld
 {
-    [FieldOffset(0x0)] public GXSgWorld Base;
+    [FieldOffset(0x0)]
+    public GXSgWorld Base;
 
     /// <summary>Points to a GXSR::GXDecalManager</summary>
-    [FieldOffset(0x30)] public nint GXDecalManager;
-    [FieldOffset(0x38)] public nint Unk_38;
+    [FieldOffset(0x30)]
+    public nint GXDecalManager;
+
+    [FieldOffset(0x38)]
+    public nint Unk_38;
 }

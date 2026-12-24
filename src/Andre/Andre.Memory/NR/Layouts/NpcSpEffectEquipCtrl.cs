@@ -7,12 +7,19 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct NpcSpEffectEquipCtrl
 {
-    [FieldOffset(0x0)] public SpEffectEquipCtrl Base;
+    [FieldOffset(0x0)]
+    public SpEffectEquipCtrl Base;
 
     /// <summary>Holds the character's NpcParam row at its start</summary>
-    [FieldOffset(0x28)] [Source("4FFFB0 stores it, 672700 hands over PlayerIns+618; 5000D0 reads the row through it")] public nint NpcParamHolder;
+    [FieldOffset(0x28)]
+    [Source("4FFFB0 stores it, 672700 hands over PlayerIns+618; 5000D0 reads the row through it")]
+    public nint NpcParamHolder;
 
     /// <summary>Holds only the effect of the second day, NpcParam.day2SpEffectID</summary>
-    [FieldOffset(0x30)] [Source("500040 sets it and makes a single slot; 5000D0 then reads NpcParam.day2SpEffectID")] public bool IsDay2Effect;
-    [FieldOffset(0x31)] public byte Unk_31;
+    [FieldOffset(0x30)]
+    [Source("500040 sets it and makes a single slot; 5000D0 then reads NpcParam.day2SpEffectID")]
+    public bool IsDay2Effect;
+
+    [FieldOffset(0x31)]
+    public byte Unk_31;
 }

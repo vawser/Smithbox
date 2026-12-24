@@ -7,8 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct DLPlainConditionSignal
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Handle of the Win32 event</summary>
-    [FieldOffset(0x8)] [Source("result of a Win32 call; assertion Failed Create Event, file DLConditionSignal.cpp")] public nint EventHandle;
+    [FieldOffset(0x8)]
+    [Source("result of a Win32 call; assertion Failed Create Event, file DLConditionSignal.cpp")]
+    public nint EventHandle;
 }

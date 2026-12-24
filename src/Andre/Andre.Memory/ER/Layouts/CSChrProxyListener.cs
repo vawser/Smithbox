@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x6B)]
 public unsafe struct CSChrProxyListener
 {
-    [FieldOffset(0x0)] public hknpCharacterProxyListener Base;
+    [FieldOffset(0x0)]
+    public hknpCharacterProxyListener Base;
 }

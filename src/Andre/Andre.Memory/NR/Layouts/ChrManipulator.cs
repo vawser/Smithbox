@@ -7,6 +7,10 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0)]
 public unsafe struct ChrManipulator
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0xA8)] [Source("same use as in ER, function 3A2D30")] public ChrIns* Owner;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0xA8)]
+    [Source("same use as in ER, function 3A2D30")]
+    public ChrIns* Owner;
 }

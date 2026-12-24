@@ -7,5 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x24)]
 public unsafe struct ChrModules_58
 {
-    [FieldOffset(0x20)] [Source("state machine 251 特殊待機アニメID取得")] public uint SpecialIdleAnimId;
+    [FieldOffset(0x20)]
+    [Source("state machine 251 特殊待機アニメID取得")]
+    public uint SpecialIdleAnimId;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x8)]
 public unsafe struct SprjHkBehAnimIdOffsetAdapter
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
 }

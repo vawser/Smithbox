@@ -7,7 +7,12 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct ResMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public SprjEzUpdateTask_SprjEzTask EzUpdateTask_SprjEzTask;
-    [FieldOffset(0x30)] public ulong Unk_30;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public SprjEzUpdateTask_SprjEzTask EzUpdateTask_SprjEzTask;
+
+    [FieldOffset(0x30)]
+    public ulong Unk_30;
 }

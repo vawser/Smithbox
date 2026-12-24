@@ -8,13 +8,22 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x70)]
 public unsafe struct GXSgEntity
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Lower corner of the bounding box.</summary>
-    [FieldOffset(0x40)] [Source("constructor C6AC70 starts it at the largest float, the start of an empty box; function C6B080 returns its address")] public Vector4 BoundsMin;
+    [FieldOffset(0x40)]
+    [Source("constructor C6AC70 starts it at the largest float, the start of an empty box; function C6B080 returns its address")]
+    public Vector4 BoundsMin;
 
     /// <summary>Upper corner of the bounding box.</summary>
-    [FieldOffset(0x50)] [Source("constructor C6AC70 starts it at the lowest float, the other corner of an empty box")] public Vector4 BoundsMax;
-    [FieldOffset(0x60)] public ulong Unk_60;
-    [FieldOffset(0x68)] public ulong Unk_68;
+    [FieldOffset(0x50)]
+    [Source("constructor C6AC70 starts it at the lowest float, the other corner of an empty box")]
+    public Vector4 BoundsMax;
+
+    [FieldOffset(0x60)]
+    public ulong Unk_60;
+
+    [FieldOffset(0x68)]
+    public ulong Unk_68;
 }

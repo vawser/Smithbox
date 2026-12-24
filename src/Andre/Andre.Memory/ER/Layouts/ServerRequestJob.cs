@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct ServerRequestJob
 {
-    [FieldOffset(0x0)] public FixOrderJobSequence Base;
+    [FieldOffset(0x0)]
+    public FixOrderJobSequence Base;
 }

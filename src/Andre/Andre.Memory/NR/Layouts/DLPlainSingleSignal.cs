@@ -8,5 +8,7 @@ namespace Andre.Memory.NR;
 public unsafe struct DLPlainSingleSignal
 {
     /// <summary>Handle of the Win32 event</summary>
-    [FieldOffset(0x8)] [Source("constructor 21DA640 stores the event it creates without manual reset; assertion Failed Create Event")] public nint EventHandle;
+    [FieldOffset(0x8)]
+    [Source("constructor 21DA640 stores the event it creates without manual reset; assertion Failed Create Event")]
+    public nint EventHandle;
 }

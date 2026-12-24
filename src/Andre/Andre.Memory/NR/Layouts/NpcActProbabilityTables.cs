@@ -8,13 +8,24 @@ namespace Andre.Memory.NR;
 public unsafe struct NpcActProbabilityTables
 {
     /// <summary>Head of the map from act group to the numbers of the param fields in that group.</summary>
-    [FieldOffset(0x8)] [Source("32BBD0 fills it at the start from row 0 of NpcAiBehaviorProbability; 375190 totals each group with it")] public nint FieldsByGroupHead;
+    [FieldOffset(0x8)]
+    [Source("32BBD0 fills it at the start from row 0 of NpcAiBehaviorProbability; 375190 totals each group with it")]
+    public nint FieldsByGroupHead;
 
     /// <summary>Head of the map from behavior ID to the number of its param field.</summary>
-    [FieldOffset(0x20)] [Source("32AB80 looks a behavior ID up in it, same use as in ER")] public nint FieldByBehaviorHead;
-    [FieldOffset(0x28)] [Source("map size beside its head")] public long BehaviorCount;
-    [FieldOffset(0x30)] public ulong Unk_30;
+    [FieldOffset(0x20)]
+    [Source("32AB80 looks a behavior ID up in it, same use as in ER")]
+    public nint FieldByBehaviorHead;
+
+    [FieldOffset(0x28)]
+    [Source("map size beside its head")]
+    public long BehaviorCount;
+
+    [FieldOffset(0x30)]
+    public ulong Unk_30;
 
     /// <summary>Head of the map from character to the param rows it added and the probabilities that result.</summary>
-    [FieldOffset(0x38)] [Source("same use as in ER, function 32AE40")] public nint CharacterTablesHead;
+    [FieldOffset(0x38)]
+    [Source("same use as in ER, function 32AE40")]
+    public nint CharacterTablesHead;
 }

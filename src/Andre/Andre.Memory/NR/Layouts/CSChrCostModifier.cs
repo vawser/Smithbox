@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct CSChrCostModifier
 {
-    [FieldOffset(0x0)] public CSHkAiNaviMeshCostModifierBase Base;
+    [FieldOffset(0x0)]
+    public CSHkAiNaviMeshCostModifierBase Base;
 }

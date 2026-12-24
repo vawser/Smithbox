@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct FD4Time
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public float Time;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public float Time;
 }

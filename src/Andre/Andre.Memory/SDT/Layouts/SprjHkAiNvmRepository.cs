@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct SprjHkAiNvmRepository
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x98)] public ulong Unk_98;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x98)]
+    public ulong Unk_98;
 }

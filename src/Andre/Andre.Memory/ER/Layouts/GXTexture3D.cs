@@ -7,15 +7,24 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct GXTexture3D
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The D3D12 resource.</summary>
-    [FieldOffset(0x40)] [Source("same functions as GXTexture2D")] public nint Resource;
+    [FieldOffset(0x40)]
+    [Source("same functions as GXTexture2D")]
+    public nint Resource;
 
     /// <summary>View used to read the texture in shaders.</summary>
-    [FieldOffset(0x48)] [Source("same functions as GXTexture2D")] public nint ShaderResourceView;
+    [FieldOffset(0x48)]
+    [Source("same functions as GXTexture2D")]
+    public nint ShaderResourceView;
 
     /// <summary>View used to write the texture in compute shaders.</summary>
-    [FieldOffset(0x50)] [Source("1A063F0 creates one, for the last mip level; no loop")] public nint UnorderedAccessView;
-    [FieldOffset(0x58)] public uint Unk_58;
+    [FieldOffset(0x50)]
+    [Source("1A063F0 creates one, for the last mip level; no loop")]
+    public nint UnorderedAccessView;
+
+    [FieldOffset(0x58)]
+    public uint Unk_58;
 }

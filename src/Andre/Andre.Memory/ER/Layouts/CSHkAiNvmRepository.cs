@@ -7,6 +7,10 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct CSHkAiNvmRepository
 {
-    [FieldOffset(0x0)] public FD4ResCap Base;
-    [FieldOffset(0xA0)] [Source("the new CSHkAiNvmResCap is allocated from it")] public nint Allocator;
+    [FieldOffset(0x0)]
+    public FD4ResCap Base;
+
+    [FieldOffset(0xA0)]
+    [Source("the new CSHkAiNvmResCap is allocated from it")]
+    public nint Allocator;
 }

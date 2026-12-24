@@ -7,8 +7,15 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x230)]
 public unsafe struct CSFileRepository
 {
-    [FieldOffset(0x0)] public FD4FileRepository Base;
-    [FieldOffset(0x218)] public ulong Unk_218;
-    [FieldOffset(0x220)] public ulong Unk_220;
-    [FieldOffset(0x228)] public ulong Unk_228;
+    [FieldOffset(0x0)]
+    public FD4FileRepository Base;
+
+    [FieldOffset(0x218)]
+    public ulong Unk_218;
+
+    [FieldOffset(0x220)]
+    public ulong Unk_220;
+
+    [FieldOffset(0x228)]
+    public ulong Unk_228;
 }

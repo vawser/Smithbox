@@ -7,7 +7,12 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1D)]
 public unsafe struct EzActionExecCtrl
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x18)] public uint Unk_18;
-    [FieldOffset(0x1C)] public byte Unk_1C;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x18)]
+    public uint Unk_18;
+
+    [FieldOffset(0x1C)]
+    public byte Unk_1C;
 }

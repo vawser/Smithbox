@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x128)]
 public unsafe struct CSDlcPlatformImp_forSteam
 {
-    [FieldOffset(0x0)] public CSDlcPlatformImp Base;
-    [FieldOffset(0x108)] public CCallback_CSDlcPlatformImp_forSteam_DlcInstalled_t_0 CCallback_CSDlcPlatformImp_forSteam_DlcInstalled_t_0;
+    [FieldOffset(0x0)]
+    public CSDlcPlatformImp Base;
+
+    [FieldOffset(0x108)]
+    public CCallback_CSDlcPlatformImp_forSteam_DlcInstalled_t_0 CCallback_CSDlcPlatformImp_forSteam_DlcInstalled_t_0;
 }

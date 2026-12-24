@@ -8,8 +8,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
 public unsafe struct CSCam
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Position and orientation of the camera.</summary>
-    [FieldOffset(0x10)] [Source("last row is the camera position; copied to the renderer camera")] public Matrix4x4 WorldMatrix;
+    [FieldOffset(0x10)]
+    [Source("last row is the camera position; copied to the renderer camera")]
+    public Matrix4x4 WorldMatrix;
 }

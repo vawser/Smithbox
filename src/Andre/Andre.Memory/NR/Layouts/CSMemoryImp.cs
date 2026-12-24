@@ -7,12 +7,19 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2B8)]
 public unsafe struct CSMemoryImp
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The heaps by name</summary>
-    [FieldOffset(0x8)] [Source("2816100 makes it; 2815BF0 looks a heap up in it by name")] public HeapNameMap* HeapsByName;
+    [FieldOffset(0x8)]
+    [Source("2816100 makes it; 2815BF0 looks a heap up in it by name")]
+    public HeapNameMap* HeapsByName;
 
     /// <summary>Allocator for the lists of the manager itself</summary>
-    [FieldOffset(0x10)] [Source("2816100 stores it, then allocates the map of heaps with it")] public nint OwnAllocator;
-    [FieldOffset(0x2B0)] public byte Unk_2B0;
+    [FieldOffset(0x10)]
+    [Source("2816100 stores it, then allocates the map of heaps with it")]
+    public nint OwnAllocator;
+
+    [FieldOffset(0x2B0)]
+    public byte Unk_2B0;
 }

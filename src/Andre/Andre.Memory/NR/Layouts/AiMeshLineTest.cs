@@ -7,5 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct AiMeshLineTest
 {
-    [FieldOffset(0x0)] [Source("constructor 286880")] public CSAiThink* AiThink;
+    [FieldOffset(0x0)]
+    [Source("constructor 286880")]
+    public CSAiThink* AiThink;
 }

@@ -7,7 +7,12 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct MtdRepository
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x90)] public ulong Unk_90;
-    [FieldOffset(0x98)] public ulong Unk_98;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x90)]
+    public ulong Unk_90;
+
+    [FieldOffset(0x98)]
+    public ulong Unk_98;
 }

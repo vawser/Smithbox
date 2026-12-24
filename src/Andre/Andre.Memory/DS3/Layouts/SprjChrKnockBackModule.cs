@@ -7,8 +7,16 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct SprjChrKnockBackModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] [Source("state machine 1121 ノックバック距離取得")] public float KnockBackDistance;
-    [FieldOffset(0x58)] public ulong Unk_58;
-    [FieldOffset(0x70)] public ulong Unk_70;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x10)]
+    [Source("state machine 1121 ノックバック距離取得")]
+    public float KnockBackDistance;
+
+    [FieldOffset(0x58)]
+    public ulong Unk_58;
+
+    [FieldOffset(0x70)]
+    public ulong Unk_70;
 }

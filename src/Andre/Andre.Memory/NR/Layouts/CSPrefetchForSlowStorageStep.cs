@@ -7,7 +7,12 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC8)]
 public unsafe struct CSPrefetchForSlowStorageStep
 {
-    [FieldOffset(0x0)] public CSStepLocal_CSPrefetchForSlowStorageStep Base;
-    [FieldOffset(0xA8)] public ulong Unk_A8;
-    [FieldOffset(0xB0)] public ulong Unk_B0;
+    [FieldOffset(0x0)]
+    public CSStepLocal_CSPrefetchForSlowStorageStep Base;
+
+    [FieldOffset(0xA8)]
+    public ulong Unk_A8;
+
+    [FieldOffset(0xB0)]
+    public ulong Unk_B0;
 }

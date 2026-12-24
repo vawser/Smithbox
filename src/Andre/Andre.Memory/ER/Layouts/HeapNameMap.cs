@@ -8,11 +8,17 @@ namespace Andre.Memory.ER;
 public unsafe struct HeapNameMap
 {
     /// <summary>Allocator of the map</summary>
-    [FieldOffset(0x0)] [Source("map header constructed here")] public nint Allocator;
+    [FieldOffset(0x0)]
+    [Source("map header constructed here")]
+    public nint Allocator;
 
     /// <summary>Head node of the map</summary>
-    [FieldOffset(0x8)] [Source("look-up starts from it and compares names")] public nint Head;
+    [FieldOffset(0x8)]
+    [Source("look-up starts from it and compares names")]
+    public nint Head;
 
     /// <summary>Number of heaps in the map</summary>
-    [FieldOffset(0x10)] [Source("raised on insertion, checked against the largest size of a map")] public ulong Count;
+    [FieldOffset(0x10)]
+    [Source("raised on insertion, checked against the largest size of a map")]
+    public ulong Count;
 }

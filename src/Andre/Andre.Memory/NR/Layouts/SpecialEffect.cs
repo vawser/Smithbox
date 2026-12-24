@@ -7,25 +7,42 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x150)]
 public unsafe struct SpecialEffect
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>First SpEffect on the character</summary>
-    [FieldOffset(0x8)] [Source("same use as in ER, function 499D40")] public SpEffectEntry* FirstEntry;
+    [FieldOffset(0x8)]
+    [Source("same use as in ER, function 499D40")]
+    public SpEffectEntry* FirstEntry;
 
     /// <summary>The character the effects are on</summary>
-    [FieldOffset(0x10)] [Source("50D060 reads the character through it when it adds an effect")] public ChrIns* Character;
+    [FieldOffset(0x10)]
+    [Source("50D060 reads the character through it when it adds an effect")]
+    public ChrIns* Character;
 
     /// <summary>Accumulator gauges filled by SpEffectParam.accumuVal</summary>
-    [FieldOffset(0x18)] [Source("same use as in ER, function 5014E0")] public SpEffectGauges* AccumulatorGauges;
+    [FieldOffset(0x18)]
+    [Source("same use as in ER, function 5014E0")]
+    public SpEffectGauges* AccumulatorGauges;
 
     /// <summary>At least one effect still has time left; permanent effects don't count</summary>
-    [FieldOffset(0x20)] [Source("50ACD0 sets it when 511420 finds an entry with time left")] public bool HasLiveEffects;
-    [FieldOffset(0x21)] public byte Unk_21;
-    [FieldOffset(0x22)] public byte Unk_22;
+    [FieldOffset(0x20)]
+    [Source("50ACD0 sets it when 511420 finds an entry with time left")]
+    public bool HasLiveEffects;
+
+    [FieldOffset(0x21)]
+    public byte Unk_21;
+
+    [FieldOffset(0x22)]
+    public byte Unk_22;
 
     /// <summary>Sixteen 4-bit counters of the effects by state info, checked before the list is searched; each stops at 15</summary>
-    [FieldOffset(0x28)] [Source("50D790 and the queries index it by (state % 15) + (state != 0)")] public ulong StateInfoCounts;
+    [FieldOffset(0x28)]
+    [Source("50D790 and the queries index it by (state % 15) + (state != 0)")]
+    public ulong StateInfoCounts;
 
     /// <summary>Debug: SpEffectParam ID to apply</summary>
-    [FieldOffset(0x30)] [Source("debug menu 509310 edits it, labelled as the parameter ID of the special effect to trigger")] public int DebugSpEffectId;
+    [FieldOffset(0x30)]
+    [Source("debug menu 509310 edits it, labelled as the parameter ID of the special effect to trigger")]
+    public int DebugSpEffectId;
 }

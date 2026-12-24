@@ -7,8 +7,15 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1E98)]
 public unsafe struct DrawParamMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public uint Unk_8;
-    [FieldOffset(0x1E18)] public ulong Unk_1E18;
-    [FieldOffset(0x1E78)] public ulong Unk_1E78;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public uint Unk_8;
+
+    [FieldOffset(0x1E18)]
+    public ulong Unk_1E18;
+
+    [FieldOffset(0x1E78)]
+    public ulong Unk_1E78;
 }

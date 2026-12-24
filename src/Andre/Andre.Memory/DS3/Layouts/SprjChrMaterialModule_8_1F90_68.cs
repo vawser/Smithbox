@@ -7,5 +7,7 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1F4)]
 public unsafe struct SprjChrMaterialModule_8_1F90_68
 {
-    [FieldOffset(0x1F0)] [Source("state machine 328 ネットか")] public uint IsNet;
+    [FieldOffset(0x1F0)]
+    [Source("state machine 328 ネットか")]
+    public uint IsNet;
 }

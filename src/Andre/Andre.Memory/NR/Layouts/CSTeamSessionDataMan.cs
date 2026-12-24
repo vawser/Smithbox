@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x65)]
 public unsafe struct CSTeamSessionDataMan
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x64)] public byte Unk_64;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x64)]
+    public byte Unk_64;
 }

@@ -7,8 +7,10 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct SprjEzDraw
 {
-    [FieldOffset(0x0)] public FD4HkEzDraw Base;
+    [FieldOffset(0x0)]
+    public FD4HkEzDraw Base;
 
     /// <summary>vtable of an embedded DLUT::DLLifecycleAdapter&lt;DLKR::DLPlainLightMutex&gt;, whose own fields aren't traced</summary>
-    [FieldOffset(0x28)] public nint DLLifecycleAdapter_DLPlainLightMutex;
+    [FieldOffset(0x28)]
+    public nint DLLifecycleAdapter_DLPlainLightMutex;
 }

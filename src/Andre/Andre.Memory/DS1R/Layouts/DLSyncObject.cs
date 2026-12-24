@@ -7,5 +7,6 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct DLSyncObject
 {
-    [FieldOffset(0x0)] public DLNonCopyable Base;
+    [FieldOffset(0x0)]
+    public DLNonCopyable Base;
 }

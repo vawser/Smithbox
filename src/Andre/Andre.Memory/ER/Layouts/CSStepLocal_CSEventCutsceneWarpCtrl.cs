@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct CSStepLocal_CSEventCutsceneWarpCtrl
 {
-    [FieldOffset(0x0)] public FD4StepBase_CSEventCutsceneWarpCtrl Base;
+    [FieldOffset(0x0)]
+    public FD4StepBase_CSEventCutsceneWarpCtrl Base;
 }

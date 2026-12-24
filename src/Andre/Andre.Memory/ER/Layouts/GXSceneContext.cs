@@ -8,194 +8,482 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC4B0)]
 public unsafe struct GXSceneContext
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>vtable of an embedded GXBS::GXSystemMessageListener, whose own fields aren't traced</summary>
-    [FieldOffset(0x8)] public nint GXSystemMessageListener;
+    [FieldOffset(0x8)]
+    public nint GXSystemMessageListener;
 
     /// <summary>Allocator used for the context and its sub-objects.</summary>
-    [FieldOffset(0x18)] [Source("constructor argument, passed on to the child context")] public nint Allocator;
+    [FieldOffset(0x18)]
+    [Source("constructor argument, passed on to the child context")]
+    public nint Allocator;
 
     /// <summary>Render width in pixels.</summary>
-    [FieldOffset(0x20)] [Source("size passed to every render target creation")] public uint Width;
+    [FieldOffset(0x20)]
+    [Source("size passed to every render target creation")]
+    public uint Width;
 
     /// <summary>Render height in pixels.</summary>
-    [FieldOffset(0x24)] [Source("size passed to every render target creation")] public uint Height;
+    [FieldOffset(0x24)]
+    [Source("size passed to every render target creation")]
+    public uint Height;
 
     /// <summary>Which effects this context is allowed to use, one bit per effect.</summary>
-    [FieldOffset(0x48)] [Source("tested bit by bit when creating targets and filters")] public ulong FeatureFlags;
-    [FieldOffset(0x50)] public byte Unk_50;
-    [FieldOffset(0x53)] public byte Unk_53;
-    [FieldOffset(0x54)] public byte Unk_54;
+    [FieldOffset(0x48)]
+    [Source("tested bit by bit when creating targets and filters")]
+    public ulong FeatureFlags;
+
+    [FieldOffset(0x50)]
+    public byte Unk_50;
+
+    [FieldOffset(0x53)]
+    public byte Unk_53;
+
+    [FieldOffset(0x54)]
+    public byte Unk_54;
 
     /// <summary>The render targets and filters have been created.</summary>
-    [FieldOffset(0x98)] [Source("set at the end of target creation, guards registration of the listeners")] public bool IsCreated;
+    [FieldOffset(0x98)]
+    [Source("set at the end of target creation, guards registration of the listeners")]
+    public bool IsCreated;
 
     /// <summary>Packed background colour of the scene, red in the lowest byte. Only the entry blended from is used.</summary>
-    [FieldOffset(0x9C)] [Source("written from the SettingInfo GPARAM \"BG Color\"; the same entry is looked up for both ends of the blend")] public uint BackgroundColor;
-    [FieldOffset(0xA4)] public uint Unk_A4;
+    [FieldOffset(0x9C)]
+    [Source("written from the SettingInfo GPARAM \"BG Color\"; the same entry is looked up for both ends of the blend")]
+    public uint BackgroundColor;
+
+    [FieldOffset(0xA4)]
+    public uint Unk_A4;
 
     /// <summary>Smaller context that is rendered along with this one.</summary>
-    [FieldOffset(0x240)] [Source("half-size context made with the parent's allocator and given the parent's shadows")] public GXSceneContext* ChildContext;
+    [FieldOffset(0x240)]
+    [Source("half-size context made with the parent's allocator and given the parent's shadows")]
+    public GXSceneContext* ChildContext;
 
     /// <summary>Target that receives the finished picture.</summary>
-    [FieldOffset(0x248)] [Source("first target created, or replaced by the back buffer")] public GXRenderToTexture OutputTarget;
+    [FieldOffset(0x248)]
+    [Source("first target created, or replaced by the back buffer")]
+    public GXRenderToTexture OutputTarget;
 
     /// <summary>Scene colour before tone mapping.</summary>
-    [FieldOffset(0x2B0)] [Source("debug name \"HDR RenderTarget\"")] public GXRenderToTexture HdrTarget;
+    [FieldOffset(0x2B0)]
+    [Source("debug name \"HDR RenderTarget\"")]
+    public GXRenderToTexture HdrTarget;
 
     /// <summary>Scene depth.</summary>
-    [FieldOffset(0x318)] [Source("created with the output target's size and bound as depth of every G-buffer target")] public GXRenderToTexture DepthTarget;
-    [FieldOffset(0x380)] [Source("debug name \"GBufferRT0\"")] public GXRenderToTexture GBuffer0;
-    [FieldOffset(0x3E8)] [Source("debug name \"GBufferRT1\"")] public GXRenderToTexture GBuffer1;
-    [FieldOffset(0x450)] [Source("debug name \"GBufferRT2\"")] public GXRenderToTexture GBuffer2;
-    [FieldOffset(0x4B8)] [Source("debug name \"GBufferRT3\"")] public GXRenderToTexture GBuffer3;
+    [FieldOffset(0x318)]
+    [Source("created with the output target's size and bound as depth of every G-buffer target")]
+    public GXRenderToTexture DepthTarget;
+
+    [FieldOffset(0x380)]
+    [Source("debug name \"GBufferRT0\"")]
+    public GXRenderToTexture GBuffer0;
+
+    [FieldOffset(0x3E8)]
+    [Source("debug name \"GBufferRT1\"")]
+    public GXRenderToTexture GBuffer1;
+
+    [FieldOffset(0x450)]
+    [Source("debug name \"GBufferRT2\"")]
+    public GXRenderToTexture GBuffer2;
+
+    [FieldOffset(0x4B8)]
+    [Source("debug name \"GBufferRT3\"")]
+    public GXRenderToTexture GBuffer3;
 
     /// <summary>Accumulated diffuse global illumination.</summary>
-    [FieldOffset(0x520)] [Source("debug name \"giDiffuseAccTarget\"")] public GXRenderToTexture GiDiffuseTarget;
+    [FieldOffset(0x520)]
+    [Source("debug name \"giDiffuseAccTarget\"")]
+    public GXRenderToTexture GiDiffuseTarget;
 
     /// <summary>Accumulated specular global illumination.</summary>
-    [FieldOffset(0x588)] [Source("debug name \"giSpecularAccTarget\"")] public GXRenderToTexture GiSpecularTarget;
+    [FieldOffset(0x588)]
+    [Source("debug name \"giSpecularAccTarget\"")]
+    public GXRenderToTexture GiSpecularTarget;
 
     /// <summary>Accumulated diffuse light.</summary>
-    [FieldOffset(0x5F0)] [Source("debug name \"diffuseAccTarget\"")] public GXRenderToTexture DiffuseLightTarget;
+    [FieldOffset(0x5F0)]
+    [Source("debug name \"diffuseAccTarget\"")]
+    public GXRenderToTexture DiffuseLightTarget;
 
     /// <summary>Accumulated specular light.</summary>
-    [FieldOffset(0x658)] [Source("debug name \"specularAccTarget\"")] public GXRenderToTexture SpecularLightTarget;
-    [FieldOffset(0x6C0)] [Source("debug name \"EmissiveRT\"")] public GXRenderToTexture EmissiveTarget;
+    [FieldOffset(0x658)]
+    [Source("debug name \"specularAccTarget\"")]
+    public GXRenderToTexture SpecularLightTarget;
+
+    [FieldOffset(0x6C0)]
+    [Source("debug name \"EmissiveRT\"")]
+    public GXRenderToTexture EmissiveTarget;
 
     /// <summary>The output goes straight to the swap chain's back buffer.</summary>
-    [FieldOffset(0x790)] [Source("output texture is then taken from the graphics device")] public bool UsesBackBuffer;
+    [FieldOffset(0x790)]
+    [Source("output texture is then taken from the graphics device")]
+    public bool UsesBackBuffer;
 
     /// <summary>Per-pixel motion used by motion blur.</summary>
-    [FieldOffset(0x798)] [Source("debug name \"VelocityRT\", given to the first motion blur filter")] public GXRenderToTexture VelocityTarget;
-    [FieldOffset(0x800)] public GXRenderToTexture GXRenderToTexture;
-    [FieldOffset(0x868)] public GXRenderToTexture GXRenderToTexture_868;
-    [FieldOffset(0x8D0)] public GXRenderToTexture GXRenderToTexture_8D0;
-    [FieldOffset(0x938)] public GXRenderToTexture GXRenderToTexture_938;
-    [FieldOffset(0x9A0)] public GXRenderToTexture GXRenderToTexture_9A0;
-    [FieldOffset(0xA08)] public GXRenderToTexture GXRenderToTexture_A08;
-    [FieldOffset(0xA70)] [Source("points at the same buffer as the owned \"DepthTexture\"")] public GXDepthStencilBuffer* CurrentDepthTexture;
-    [FieldOffset(0xA78)] [Source("debug name \"DepthTileTexture\", one texel per 16x16 pixels")] public GXTexture2D* DepthTileTexture;
-    [FieldOffset(0xA80)] [Source("debug name \"HiZTexture\"")] public GXTexture2D* HiZTexture;
-    [FieldOffset(0xA88)] [Source("debug name \"DepthTexture\"")] public GXDepthStencilBuffer* DepthTexture;
-    [FieldOffset(0xA98)] public GXRenderToTexture GXRenderToTexture_A98;
-    [FieldOffset(0xB00)] public GXRenderToTexture GXRenderToTexture_B00;
-    [FieldOffset(0xB68)] public GXRenderToTexture GXRenderToTexture_B68;
-    [FieldOffset(0xBD0)] public ulong Unk_BD0;
-    [FieldOffset(0xBD8)] public GXRenderTarget2D* GXRenderTarget2D;
-    [FieldOffset(0xBE0)] public GXRenderTarget2D* GXRenderTarget2D_BE0;
-    [FieldOffset(0xBE8)] public GXRenderTarget2D* GXRenderTarget2D_BE8;
-    [FieldOffset(0xBF0)] public ulong Unk_BF0;
-    [FieldOffset(0xBF8)] public ulong Unk_BF8;
-    [FieldOffset(0xC00)] public GXRenderToTexture GXRenderToTexture_C00;
-    [FieldOffset(0xC68)] public GXRenderToTexture GXRenderToTexture_C68;
-    [FieldOffset(0xCD0)] public GXRenderToTexture GXRenderToTexture_CD0;
-    [FieldOffset(0xD40)] public GXSSAOFilter GXSSAOFilter;
-    [FieldOffset(0xFE0)] public ulong Unk_FE0;
-    [FieldOffset(0xFE8)] public ulong Unk_FE8;
-    [FieldOffset(0x12A0)] public GXCascadedShadowScene GXCascadedShadowScene;
-    [FieldOffset(0x3E70)] public GXCascadedShadowScene GXCascadedShadowScene_3E70;
-    [FieldOffset(0x6A40)] public GXCompartmentShadowScene GXCompartmentShadowScene;
-    [FieldOffset(0x8D30)] public GXAboveShadowManager GXAboveShadowManager;
-    [FieldOffset(0xBA18)] [Source("child context gets the address of the parent's first cascaded shadow scene")] public GXCascadedShadowScene* ParentCascadedShadow;
-    [FieldOffset(0xBA20)] [Source("child context gets the address of the parent's second cascaded shadow scene")] public GXCascadedShadowScene* ParentCascadedShadow2;
-    [FieldOffset(0xBA28)] public GXScreenSpaceShadow GXScreenSpaceShadow;
-    [FieldOffset(0xBA70)] public GXScreenSpaceShadowImpl* GXScreenSpaceShadowImpl;
-    [FieldOffset(0xBA78)] public GXViewSpaceShadowVolume GXViewSpaceShadowVolume;
-    [FieldOffset(0xBAC0)] public GXAntiAliasingFilter GXAntiAliasingFilter;
-    [FieldOffset(0xBCF0)] public GXGlowFilter GXGlowFilter;
-    [FieldOffset(0xBDA0)] public GXSeaWaveRenderObj GXSeaWaveRenderObj;
-    [FieldOffset(0xBE20)] public GXWaterInteractionManager GXWaterInteractionManager;
-    [FieldOffset(0xBF18)] public GXSsrRenderer* Unk_BF18;
-    [FieldOffset(0xBF20)] public GXSkySimulation GXSkySimulation;
-    [FieldOffset(0xBF48)] public GXSceneContext_BF48* Unk_BF48;
-    [FieldOffset(0xBF50)] public GXToneMapFilter* GXToneMapFilter;
-    [FieldOffset(0xBF88)] public GXOutlineFilter* GXOutlineFilter;
-    [FieldOffset(0xBF90)] public GXSceneBokehFilter* GXSceneBokehFilter;
-    [FieldOffset(0xBF98)] public GXDepthScaleFilter GXDepthScaleFilter;
-    [FieldOffset(0xC090)] public GXLensSimulationFilter2* GXLensSimulationFilter2;
-    [FieldOffset(0xC098)] public GXMotionBlurFilter* GXMotionBlurFilter;
-    [FieldOffset(0xC0A0)] public GXMotionBlurFilter* GXMotionBlurFilter_C0A0;
-    [FieldOffset(0xC0B0)] public GXSceneContext_C0B0* Unk_C0B0;
-    [FieldOffset(0xC0B8)] public GXCloudShadow* GXCloudShadow;
-    [FieldOffset(0xC0C0)] public GXSceneRayTracing* Unk_C0C0;
-    [FieldOffset(0xC0CA)] [Source("cleared when the SSAO feature bit is off")] public bool IsSSAOActive;
-    [FieldOffset(0xC0CB)] [Source("cleared when the motion blur feature bit is off; gates its GPARAM update")] public bool IsMotionBlurActive;
-    [FieldOffset(0xC0CC)] [Source("cleared when the second motion blur's feature bit is off; gates its GPARAM update")] public bool IsMotionBlur2Active;
-    [FieldOffset(0xC0CD)] [Source("cleared when the anti-aliasing filter is not created")] public bool IsAntiAliasingActive;
-    [FieldOffset(0xC0CE)] [Source("set once the shadow atlas and cascades are created, cleared without them")] public bool IsShadowActive;
-    [FieldOffset(0xC0CF)] [Source("set when the second cascaded shadow scene is set up, else cleared")] public bool IsCascadedShadow2Active;
-    [FieldOffset(0xC0D0)] [Source("set after the compartment shadow scene is created")] public bool IsCompartmentShadowActive;
-    [FieldOffset(0xC0D1)] [Source("set after the above shadow manager is created")] public bool IsAboveShadowActive;
-    [FieldOffset(0xC0D4)] [Source("set when the depth scale filter is created, else cleared")] public bool IsDepthScaleActive;
-    [FieldOffset(0xC0D6)] [Source("set after the lens simulation filter is created")] public bool IsLensSimulationActive;
-    [FieldOffset(0xC0D9)] [Source("set when the screen space reflection object is created; gates its GPARAM update")] public bool IsSsrActive;
-    [FieldOffset(0xC0DA)] [Source("set after the diffuse and specular accumulation targets are created")] public bool HasLightTargets;
-    [FieldOffset(0xC0DC)] [Source("set after the water interaction manager is created; gates its GPARAM update")] public bool IsWaterInteractionActive;
-    [FieldOffset(0xC0DD)] [Source("set when the glow filter is created")] public bool IsGlowActive;
-    [FieldOffset(0xC0DF)] [Source("set when the sea wave render object is created")] public bool IsSeaWaveActive;
-    [FieldOffset(0xC120)] public Vector4 Unk_C120;
-    [FieldOffset(0xC130)] public float Unk_C130;
-    [FieldOffset(0xC134)] public float Unk_C134;
-    [FieldOffset(0xC138)] public float Unk_C138;
-    [FieldOffset(0xC13C)] public float Unk_C13C;
+    [FieldOffset(0x798)]
+    [Source("debug name \"VelocityRT\", given to the first motion blur filter")]
+    public GXRenderToTexture VelocityTarget;
+
+    [FieldOffset(0x800)]
+    public GXRenderToTexture GXRenderToTexture;
+
+    [FieldOffset(0x868)]
+    public GXRenderToTexture GXRenderToTexture_868;
+
+    [FieldOffset(0x8D0)]
+    public GXRenderToTexture GXRenderToTexture_8D0;
+
+    [FieldOffset(0x938)]
+    public GXRenderToTexture GXRenderToTexture_938;
+
+    [FieldOffset(0x9A0)]
+    public GXRenderToTexture GXRenderToTexture_9A0;
+
+    [FieldOffset(0xA08)]
+    public GXRenderToTexture GXRenderToTexture_A08;
+
+    [FieldOffset(0xA70)]
+    [Source("points at the same buffer as the owned \"DepthTexture\"")]
+    public GXDepthStencilBuffer* CurrentDepthTexture;
+
+    [FieldOffset(0xA78)]
+    [Source("debug name \"DepthTileTexture\", one texel per 16x16 pixels")]
+    public GXTexture2D* DepthTileTexture;
+
+    [FieldOffset(0xA80)]
+    [Source("debug name \"HiZTexture\"")]
+    public GXTexture2D* HiZTexture;
+
+    [FieldOffset(0xA88)]
+    [Source("debug name \"DepthTexture\"")]
+    public GXDepthStencilBuffer* DepthTexture;
+
+    [FieldOffset(0xA98)]
+    public GXRenderToTexture GXRenderToTexture_A98;
+
+    [FieldOffset(0xB00)]
+    public GXRenderToTexture GXRenderToTexture_B00;
+
+    [FieldOffset(0xB68)]
+    public GXRenderToTexture GXRenderToTexture_B68;
+
+    [FieldOffset(0xBD0)]
+    public ulong Unk_BD0;
+
+    [FieldOffset(0xBD8)]
+    public GXRenderTarget2D* GXRenderTarget2D;
+
+    [FieldOffset(0xBE0)]
+    public GXRenderTarget2D* GXRenderTarget2D_BE0;
+
+    [FieldOffset(0xBE8)]
+    public GXRenderTarget2D* GXRenderTarget2D_BE8;
+
+    [FieldOffset(0xBF0)]
+    public ulong Unk_BF0;
+
+    [FieldOffset(0xBF8)]
+    public ulong Unk_BF8;
+
+    [FieldOffset(0xC00)]
+    public GXRenderToTexture GXRenderToTexture_C00;
+
+    [FieldOffset(0xC68)]
+    public GXRenderToTexture GXRenderToTexture_C68;
+
+    [FieldOffset(0xCD0)]
+    public GXRenderToTexture GXRenderToTexture_CD0;
+
+    [FieldOffset(0xD40)]
+    public GXSSAOFilter GXSSAOFilter;
+
+    [FieldOffset(0xFE0)]
+    public ulong Unk_FE0;
+
+    [FieldOffset(0xFE8)]
+    public ulong Unk_FE8;
+
+    [FieldOffset(0x12A0)]
+    public GXCascadedShadowScene GXCascadedShadowScene;
+
+    [FieldOffset(0x3E70)]
+    public GXCascadedShadowScene GXCascadedShadowScene_3E70;
+
+    [FieldOffset(0x6A40)]
+    public GXCompartmentShadowScene GXCompartmentShadowScene;
+
+    [FieldOffset(0x8D30)]
+    public GXAboveShadowManager GXAboveShadowManager;
+
+    [FieldOffset(0xBA18)]
+    [Source("child context gets the address of the parent's first cascaded shadow scene")]
+    public GXCascadedShadowScene* ParentCascadedShadow;
+
+    [FieldOffset(0xBA20)]
+    [Source("child context gets the address of the parent's second cascaded shadow scene")]
+    public GXCascadedShadowScene* ParentCascadedShadow2;
+
+    [FieldOffset(0xBA28)]
+    public GXScreenSpaceShadow GXScreenSpaceShadow;
+
+    [FieldOffset(0xBA70)]
+    public GXScreenSpaceShadowImpl* GXScreenSpaceShadowImpl;
+
+    [FieldOffset(0xBA78)]
+    public GXViewSpaceShadowVolume GXViewSpaceShadowVolume;
+
+    [FieldOffset(0xBAC0)]
+    public GXAntiAliasingFilter GXAntiAliasingFilter;
+
+    [FieldOffset(0xBCF0)]
+    public GXGlowFilter GXGlowFilter;
+
+    [FieldOffset(0xBDA0)]
+    public GXSeaWaveRenderObj GXSeaWaveRenderObj;
+
+    [FieldOffset(0xBE20)]
+    public GXWaterInteractionManager GXWaterInteractionManager;
+
+    [FieldOffset(0xBF18)]
+    public GXSsrRenderer* Unk_BF18;
+
+    [FieldOffset(0xBF20)]
+    public GXSkySimulation GXSkySimulation;
+
+    [FieldOffset(0xBF48)]
+    public GXSceneContext_BF48* Unk_BF48;
+
+    [FieldOffset(0xBF50)]
+    public GXToneMapFilter* GXToneMapFilter;
+
+    [FieldOffset(0xBF88)]
+    public GXOutlineFilter* GXOutlineFilter;
+
+    [FieldOffset(0xBF90)]
+    public GXSceneBokehFilter* GXSceneBokehFilter;
+
+    [FieldOffset(0xBF98)]
+    public GXDepthScaleFilter GXDepthScaleFilter;
+
+    [FieldOffset(0xC090)]
+    public GXLensSimulationFilter2* GXLensSimulationFilter2;
+
+    [FieldOffset(0xC098)]
+    public GXMotionBlurFilter* GXMotionBlurFilter;
+
+    [FieldOffset(0xC0A0)]
+    public GXMotionBlurFilter* GXMotionBlurFilter_C0A0;
+
+    [FieldOffset(0xC0B0)]
+    public GXSceneContext_C0B0* Unk_C0B0;
+
+    [FieldOffset(0xC0B8)]
+    public GXCloudShadow* GXCloudShadow;
+
+    [FieldOffset(0xC0C0)]
+    public GXSceneRayTracing* Unk_C0C0;
+
+    [FieldOffset(0xC0CA)]
+    [Source("cleared when the SSAO feature bit is off")]
+    public bool IsSSAOActive;
+
+    [FieldOffset(0xC0CB)]
+    [Source("cleared when the motion blur feature bit is off; gates its GPARAM update")]
+    public bool IsMotionBlurActive;
+
+    [FieldOffset(0xC0CC)]
+    [Source("cleared when the second motion blur's feature bit is off; gates its GPARAM update")]
+    public bool IsMotionBlur2Active;
+
+    [FieldOffset(0xC0CD)]
+    [Source("cleared when the anti-aliasing filter is not created")]
+    public bool IsAntiAliasingActive;
+
+    [FieldOffset(0xC0CE)]
+    [Source("set once the shadow atlas and cascades are created, cleared without them")]
+    public bool IsShadowActive;
+
+    [FieldOffset(0xC0CF)]
+    [Source("set when the second cascaded shadow scene is set up, else cleared")]
+    public bool IsCascadedShadow2Active;
+
+    [FieldOffset(0xC0D0)]
+    [Source("set after the compartment shadow scene is created")]
+    public bool IsCompartmentShadowActive;
+
+    [FieldOffset(0xC0D1)]
+    [Source("set after the above shadow manager is created")]
+    public bool IsAboveShadowActive;
+
+    [FieldOffset(0xC0D4)]
+    [Source("set when the depth scale filter is created, else cleared")]
+    public bool IsDepthScaleActive;
+
+    [FieldOffset(0xC0D6)]
+    [Source("set after the lens simulation filter is created")]
+    public bool IsLensSimulationActive;
+
+    [FieldOffset(0xC0D9)]
+    [Source("set when the screen space reflection object is created; gates its GPARAM update")]
+    public bool IsSsrActive;
+
+    [FieldOffset(0xC0DA)]
+    [Source("set after the diffuse and specular accumulation targets are created")]
+    public bool HasLightTargets;
+
+    [FieldOffset(0xC0DC)]
+    [Source("set after the water interaction manager is created; gates its GPARAM update")]
+    public bool IsWaterInteractionActive;
+
+    [FieldOffset(0xC0DD)]
+    [Source("set when the glow filter is created")]
+    public bool IsGlowActive;
+
+    [FieldOffset(0xC0DF)]
+    [Source("set when the sea wave render object is created")]
+    public bool IsSeaWaveActive;
+
+    [FieldOffset(0xC120)]
+    public Vector4 Unk_C120;
+
+    [FieldOffset(0xC130)]
+    public float Unk_C130;
+
+    [FieldOffset(0xC134)]
+    public float Unk_C134;
+
+    [FieldOffset(0xC138)]
+    public float Unk_C138;
+
+    [FieldOffset(0xC13C)]
+    public float Unk_C13C;
 
     /// <summary>Fourteen pairs of GPARAM id and time id to blend from, one pair per GPARAM type.</summary>
-    [FieldOffset(0xC248)] [Source("pairs of GPARAM id and time read by the GPARAM update")] public fixed int GparamFromIds[28];
+    [FieldOffset(0xC248)]
+    [Source("pairs of GPARAM id and time read by the GPARAM update")]
+    public fixed int GparamFromIds[28];
 
     /// <summary>Fourteen pairs of GPARAM id and time id to blend to.</summary>
-    [FieldOffset(0xC2B8)] [Source("second set of pairs, blended by the matching weight")] public fixed int GparamToIds[28];
+    [FieldOffset(0xC2B8)]
+    [Source("second set of pairs, blended by the matching weight")]
+    public fixed int GparamToIds[28];
 
     /// <summary>Blend weight between the from and to entries.</summary>
-    [FieldOffset(0xC328)] [Source("weight passed with each from/to pair")] public fixed float GparamBlends[14];
+    [FieldOffset(0xC328)]
+    [Source("weight passed with each from/to pair")]
+    public fixed float GparamBlends[14];
 
     /// <summary>GPARAM id and time id to blend from.</summary>
-    [FieldOffset(0xC378)] [Source("passed to the water interaction parameter lookup")] public fixed int WaterInteractionFrom[2];
+    [FieldOffset(0xC378)]
+    [Source("passed to the water interaction parameter lookup")]
+    public fixed int WaterInteractionFrom[2];
 
     /// <summary>GPARAM id and time id to blend to.</summary>
-    [FieldOffset(0xC380)] [Source("passed to the water interaction parameter lookup")] public fixed int WaterInteractionTo[2];
-    [FieldOffset(0xC388)] [Source("weight for the water interaction pair")] public float WaterInteractionBlend;
+    [FieldOffset(0xC380)]
+    [Source("passed to the water interaction parameter lookup")]
+    public fixed int WaterInteractionTo[2];
+
+    [FieldOffset(0xC388)]
+    [Source("weight for the water interaction pair")]
+    public float WaterInteractionBlend;
 
     /// <summary>GPARAM id and time id to blend from.</summary>
-    [FieldOffset(0xC3A8)] [Source("passed to the cloud shadow object")] public fixed int CloudShadowFrom[2];
+    [FieldOffset(0xC3A8)]
+    [Source("passed to the cloud shadow object")]
+    public fixed int CloudShadowFrom[2];
 
     /// <summary>GPARAM id and time id to blend to.</summary>
-    [FieldOffset(0xC3B0)] [Source("passed to the cloud shadow object")] public fixed int CloudShadowTo[2];
-    [FieldOffset(0xC3B8)] [Source("weight for the cloud shadow pair")] public float CloudShadowBlend;
+    [FieldOffset(0xC3B0)]
+    [Source("passed to the cloud shadow object")]
+    public fixed int CloudShadowTo[2];
+
+    [FieldOffset(0xC3B8)]
+    [Source("weight for the cloud shadow pair")]
+    public float CloudShadowBlend;
 
     /// <summary>GPARAM id and time id to blend from.</summary>
-    [FieldOffset(0xC3C0)] [Source("passed to the screen space reflection object")] public fixed int SsrFrom[2];
+    [FieldOffset(0xC3C0)]
+    [Source("passed to the screen space reflection object")]
+    public fixed int SsrFrom[2];
 
     /// <summary>GPARAM id and time id to blend to.</summary>
-    [FieldOffset(0xC3C8)] [Source("passed to the screen space reflection object")] public fixed int SsrTo[2];
-    [FieldOffset(0xC3D0)] [Source("weight for the screen space reflection pair")] public float SsrBlend;
+    [FieldOffset(0xC3C8)]
+    [Source("passed to the screen space reflection object")]
+    public fixed int SsrTo[2];
+
+    [FieldOffset(0xC3D0)]
+    [Source("weight for the screen space reflection pair")]
+    public float SsrBlend;
 
     /// <summary>GPARAM id and time id to blend from.</summary>
-    [FieldOffset(0xC3D8)] [Source("passed to the EnvironmentConfig lookup")] public fixed int EnvironmentConfigFrom[2];
+    [FieldOffset(0xC3D8)]
+    [Source("passed to the EnvironmentConfig lookup")]
+    public fixed int EnvironmentConfigFrom[2];
 
     /// <summary>GPARAM id and time id to blend to.</summary>
-    [FieldOffset(0xC3E0)] [Source("passed to the EnvironmentConfig lookup")] public fixed int EnvironmentConfigTo[2];
-    [FieldOffset(0xC3E8)] [Source("weight for the EnvironmentConfig pair")] public float EnvironmentConfigBlend;
+    [FieldOffset(0xC3E0)]
+    [Source("passed to the EnvironmentConfig lookup")]
+    public fixed int EnvironmentConfigTo[2];
+
+    [FieldOffset(0xC3E8)]
+    [Source("weight for the EnvironmentConfig pair")]
+    public float EnvironmentConfigBlend;
 
     /// <summary>GPARAM id and time id to blend from.</summary>
-    [FieldOffset(0xC3F0)] [Source("passed to the ray tracing object")] public fixed int RayTracingFrom[2];
+    [FieldOffset(0xC3F0)]
+    [Source("passed to the ray tracing object")]
+    public fixed int RayTracingFrom[2];
 
     /// <summary>GPARAM id and time id to blend to.</summary>
-    [FieldOffset(0xC3F8)] [Source("passed to the ray tracing object")] public fixed int RayTracingTo[2];
-    [FieldOffset(0xC400)] [Source("weight for the ray tracing pair")] public float RayTracingBlend;
-    [FieldOffset(0xC404)] public byte Unk_C404;
+    [FieldOffset(0xC3F8)]
+    [Source("passed to the ray tracing object")]
+    public fixed int RayTracingTo[2];
+
+    [FieldOffset(0xC400)]
+    [Source("weight for the ray tracing pair")]
+    public float RayTracingBlend;
+
+    [FieldOffset(0xC404)]
+    public byte Unk_C404;
 
     /// <summary>The background colour is not taken from the GPARAM.</summary>
-    [FieldOffset(0xC40C)] [Source("skips the SettingInfo background colour when set")] public bool KeepsBackgroundColor;
-    [FieldOffset(0xC425)] public byte Unk_C425;
-    [FieldOffset(0xC427)] public byte Unk_C427;
-    [FieldOffset(0xC428)] public float Unk_C428;
-    [FieldOffset(0xC42C)] public byte Unk_C42C;
-    [FieldOffset(0xC430)] public float Unk_C430;
-    [FieldOffset(0xC440)] [Source("frame time added each step, wrapped at the next member")] public Vector4 WrappedTime;
-    [FieldOffset(0xC450)] [Source("WrappedTime is wrapped at this value, starts at 128")] public float TimeWrapLength;
-    [FieldOffset(0xC460)] [Source("frame time added each step without wrapping")] public Vector4 TotalTime;
-    [FieldOffset(0xC498)] public byte Unk_C498;
-    [FieldOffset(0xC4A8)] public ulong Unk_C4A8;
+    [FieldOffset(0xC40C)]
+    [Source("skips the SettingInfo background colour when set")]
+    public bool KeepsBackgroundColor;
+
+    [FieldOffset(0xC425)]
+    public byte Unk_C425;
+
+    [FieldOffset(0xC427)]
+    public byte Unk_C427;
+
+    [FieldOffset(0xC428)]
+    public float Unk_C428;
+
+    [FieldOffset(0xC42C)]
+    public byte Unk_C42C;
+
+    [FieldOffset(0xC430)]
+    public float Unk_C430;
+
+    [FieldOffset(0xC440)]
+    [Source("frame time added each step, wrapped at the next member")]
+    public Vector4 WrappedTime;
+
+    [FieldOffset(0xC450)]
+    [Source("WrappedTime is wrapped at this value, starts at 128")]
+    public float TimeWrapLength;
+
+    [FieldOffset(0xC460)]
+    [Source("frame time added each step without wrapping")]
+    public Vector4 TotalTime;
+
+    [FieldOffset(0xC498)]
+    public byte Unk_C498;
+
+    [FieldOffset(0xC4A8)]
+    public ulong Unk_C4A8;
 }

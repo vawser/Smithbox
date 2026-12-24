@@ -8,23 +8,41 @@ namespace Andre.Memory.NR;
 public unsafe struct CSRideJumpRegionMan
 {
     /// <summary>Allocator of RegionMap</summary>
-    [FieldOffset(0x0)] [Source("BA96F0 frees the nodes of RegionMap through it")] public nint RegionMapAllocator;
+    [FieldOffset(0x0)]
+    [Source("BA96F0 frees the nodes of RegionMap through it")]
+    public nint RegionMapAllocator;
 
     /// <summary>Head node of the map from map block to its jump regions</summary>
-    [FieldOffset(0x8)] [Source("BA7080 adds the regions of a map block, BA7850 walks them")] public nint RegionMap;
+    [FieldOffset(0x8)]
+    [Source("BA7080 adds the regions of a map block, BA7850 walks them")]
+    public nint RegionMap;
 
     /// <summary>Number of regions in RegionMap</summary>
-    [FieldOffset(0x10)] [Source("BA96F0 clears it with the map")] public ulong RegionCount;
+    [FieldOffset(0x10)]
+    [Source("BA96F0 clears it with the map")]
+    public ulong RegionCount;
 
     /// <summary>Jump region the player stands in; null for none</summary>
-    [FieldOffset(0x18)] [Source("BA7850 stores the region the player stands in and clears it when the player leaves; BA7000 reads the jump from it")] public nint ActiveRegion;
-    [FieldOffset(0x20)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
-    [FieldOffset(0x248)] public ulong Unk_248;
+    [FieldOffset(0x18)]
+    [Source("BA7850 stores the region the player stands in and clears it when the player leaves; BA7000 reads the jump from it")]
+    public nint ActiveRegion;
+
+    [FieldOffset(0x20)]
+    public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
+
+    [FieldOffset(0x248)]
+    public ulong Unk_248;
 
     /// <summary>Head node of the map from map block to its jump regions of the newer kind</summary>
-    [FieldOffset(0x250)] [Source("BA7080 adds the regions of point type 60 to it, BA7850 walks them (CSDlcRideJumpRegionIns)")] public nint DlcRegionMap;
+    [FieldOffset(0x250)]
+    [Source("BA7080 adds the regions of point type 60 to it, BA7850 walks them (CSDlcRideJumpRegionIns)")]
+    public nint DlcRegionMap;
 
     /// <summary>Jump region of the newer kind the player stands in; null for none</summary>
-    [FieldOffset(0x260)] [Source("BA7850 stores the region the player stands in; BA7000 reads the jump from it when ActiveRegion is null")] public nint ActiveDlcRegion;
-    [FieldOffset(0x268)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask_268;
+    [FieldOffset(0x260)]
+    [Source("BA7850 stores the region the player stands in; BA7000 reads the jump from it when ActiveRegion is null")]
+    public nint ActiveDlcRegion;
+
+    [FieldOffset(0x268)]
+    public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask_268;
 }

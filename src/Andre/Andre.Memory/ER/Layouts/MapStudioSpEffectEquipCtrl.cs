@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct MapStudioSpEffectEquipCtrl
 {
-    [FieldOffset(0x0)] public SpEffectEquipCtrl Base;
+    [FieldOffset(0x0)]
+    public SpEffectEquipCtrl Base;
 }

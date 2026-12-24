@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xD0)]
 public unsafe struct GXSceneContext_10FD0
 {
-    [FieldOffset(0xA0)] public nint Unk_A0;
-    [FieldOffset(0xC8)] public ulong Unk_C8;
+    [FieldOffset(0xA0)]
+    public nint Unk_A0;
+
+    [FieldOffset(0xC8)]
+    public ulong Unk_C8;
 }

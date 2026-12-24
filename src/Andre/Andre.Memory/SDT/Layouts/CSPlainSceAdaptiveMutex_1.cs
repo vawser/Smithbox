@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x148)]
 public unsafe struct CSPlainSceAdaptiveMutex_1
 {
-    [FieldOffset(0x0)] public CSPlainAdaptiveMutexImp_win32 Base;
+    [FieldOffset(0x0)]
+    public CSPlainAdaptiveMutexImp_win32 Base;
 }

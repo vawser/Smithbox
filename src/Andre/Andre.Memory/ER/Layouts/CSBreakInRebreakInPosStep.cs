@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0)]
 public unsafe struct CSBreakInRebreakInPosStep
 {
-    [FieldOffset(0x0)] public CSStepLocal_CSBreakInRebreakInPosStep Base;
-    [FieldOffset(0xBC)] public byte Unk_BC;
+    [FieldOffset(0x0)]
+    public CSStepLocal_CSBreakInRebreakInPosStep Base;
+
+    [FieldOffset(0xBC)]
+    public byte Unk_BC;
 }

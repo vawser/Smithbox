@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x6B)]
 public unsafe struct hkaiPhysicsWorldListener
 {
-    [FieldOffset(0x0)] public hkaiPhysicsBridgeBase Base;
+    [FieldOffset(0x0)]
+    public hkaiPhysicsBridgeBase Base;
 }

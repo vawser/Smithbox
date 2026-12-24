@@ -8,8 +8,12 @@ namespace Andre.Memory.NR;
 public unsafe struct AiEzAction
 {
     /// <summary>Seconds left; 0 for none, below 0 for no time limit.</summary>
-    [FieldOffset(0x0)] [Source("289E00 counts it down")] public float RemainingTime;
+    [FieldOffset(0x0)]
+    [Source("289E00 counts it down")]
+    public float RemainingTime;
 
     /// <summary>-1 for none.</summary>
-    [FieldOffset(0x4)] [Source("289E00 asks for it each frame")] public int ActionId;
+    [FieldOffset(0x4)]
+    [Source("289E00 asks for it each frame")]
+    public int ActionId;
 }

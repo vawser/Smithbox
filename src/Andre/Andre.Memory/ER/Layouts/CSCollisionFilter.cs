@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x6B)]
 public unsafe struct CSCollisionFilter
 {
-    [FieldOffset(0x0)] public hknpCollisionFilter Base;
+    [FieldOffset(0x0)]
+    public hknpCollisionFilter Base;
 }

@@ -7,43 +7,80 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x4300)]
 public unsafe struct WorldSoundMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>World layout the sound areas are made from</summary>
-    [FieldOffset(0x10)] [Source("constructor argument; its area, block and grid area counts size the arrays below")] public nint WorldInfo;
+    [FieldOffset(0x10)]
+    [Source("constructor argument; its area, block and grid area counts size the arrays below")]
+    public nint WorldInfo;
 
     /// <summary>Number of legacy map areas</summary>
-    [FieldOffset(0x1C)] [Source("from the world info; loop count over +20")] public int AreaCount;
+    [FieldOffset(0x1C)]
+    [Source("from the world info; loop count over +20")]
+    public int AreaCount;
 
     /// <summary>Array of the legacy areas' sound data</summary>
-    [FieldOffset(0x20)] [Source("constructor 7320EEF points it to +50, entries of 30h bytes")] public nint Areas;
+    [FieldOffset(0x20)]
+    [Source("constructor 7320EEF points it to +50, entries of 30h bytes")]
+    public nint Areas;
 
     /// <summary>Number of map blocks</summary>
-    [FieldOffset(0x28)] [Source("from the world info; loop count over +30")] public int BlockCount;
+    [FieldOffset(0x28)]
+    [Source("from the world info; loop count over +30")]
+    public int BlockCount;
 
     /// <summary>Array of the map blocks' sound data</summary>
-    [FieldOffset(0x30)] [Source("constructor 7320EEF points it to +410, entries of 70h bytes")] public nint Blocks;
+    [FieldOffset(0x30)]
+    [Source("constructor 7320EEF points it to +410, entries of 70h bytes")]
+    public nint Blocks;
 
     /// <summary>Number of open field areas</summary>
-    [FieldOffset(0x38)] [Source("from the world info; loop count over +40")] public int GridAreaCount;
+    [FieldOffset(0x38)]
+    [Source("from the world info; loop count over +40")]
+    public int GridAreaCount;
 
     /// <summary>Array of the open field areas' sound data</summary>
-    [FieldOffset(0x40)] [Source("constructor 7320EEF points it to +3C10, entries of 40h bytes")] public nint GridAreas;
-    [FieldOffset(0x48)] public WorldBlockSound* WorldBlockSound;
-    [FieldOffset(0x3E90)] public ulong Unk_3E90;
+    [FieldOffset(0x40)]
+    [Source("constructor 7320EEF points it to +3C10, entries of 40h bytes")]
+    public nint GridAreas;
+
+    [FieldOffset(0x48)]
+    public WorldBlockSound* WorldBlockSound;
+
+    [FieldOffset(0x3E90)]
+    public ulong Unk_3E90;
 
     /// <summary>Number of areas of both kinds</summary>
-    [FieldOffset(0x3F80)] [Source("incremented for each area and grid area added to the pointer array at +3E90")] public int AllAreaCount;
+    [FieldOffset(0x3F80)]
+    [Source("incremented for each area and grid area added to the pointer array at +3E90")]
+    public int AllAreaCount;
 
     /// <summary>Finds the sound regions the player is in</summary>
-    [FieldOffset(0x3F88)] [Source("adds regions of MSB type 30 and keeps the lists the player is tested against")] public SoundRegionMan* SoundRegionMan;
+    [FieldOffset(0x3F88)]
+    [Source("adds regions of MSB type 30 and keeps the lists the player is tested against")]
+    public SoundRegionMan* SoundRegionMan;
 
     /// <summary>Works out how rooms and portals muffle sounds</summary>
-    [FieldOffset(0x3F90)] [Source("holds CSSoundOcclusionBox, Portal and Route objects")] public SoundOcclusionMan* SoundOcclusionMan;
-    [FieldOffset(0x3F98)] public ulong Unk_3F98;
-    [FieldOffset(0x4008)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
-    [FieldOffset(0x4240)] public ulong Unk_4240;
-    [FieldOffset(0x4248)] public ulong Unk_4248;
-    [FieldOffset(0x42E0)] public ulong Unk_42E0;
-    [FieldOffset(0x42E8)] public ulong Unk_42E8;
+    [FieldOffset(0x3F90)]
+    [Source("holds CSSoundOcclusionBox, Portal and Route objects")]
+    public SoundOcclusionMan* SoundOcclusionMan;
+
+    [FieldOffset(0x3F98)]
+    public ulong Unk_3F98;
+
+    [FieldOffset(0x4008)]
+    public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
+
+    [FieldOffset(0x4240)]
+    public ulong Unk_4240;
+
+    [FieldOffset(0x4248)]
+    public ulong Unk_4248;
+
+    [FieldOffset(0x42E0)]
+    public ulong Unk_42E0;
+
+    [FieldOffset(0x42E8)]
+    public ulong Unk_42E8;
 }

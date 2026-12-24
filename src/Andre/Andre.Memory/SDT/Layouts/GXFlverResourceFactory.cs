@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB8)]
 public unsafe struct GXFlverResourceFactory
 {
-    [FieldOffset(0x0)] public GXModelResourceFactory Base;
-    [FieldOffset(0xB0)] public ulong Unk_B0;
+    [FieldOffset(0x0)]
+    public GXModelResourceFactory Base;
+
+    [FieldOffset(0xB0)]
+    public ulong Unk_B0;
 }

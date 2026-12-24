@@ -7,7 +7,12 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSBehaviorImp
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public CSBehCommonScript* BehCommonScript;
-    [FieldOffset(0x10)] public CSHkBehCharaCreaterThread* HkBehCharaCreaterThread;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public CSBehCommonScript* BehCommonScript;
+
+    [FieldOffset(0x10)]
+    public CSHkBehCharaCreaterThread* HkBehCharaCreaterThread;
 }

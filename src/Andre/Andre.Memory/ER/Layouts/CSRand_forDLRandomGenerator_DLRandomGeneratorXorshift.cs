@@ -7,8 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSRand_forDLRandomGenerator_DLRandomGeneratorXorshift
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>State of the generator</summary>
-    [FieldOffset(0x8)] [Source("the four words are shifted along and mixed for every number")] public fixed uint State[4];
+    [FieldOffset(0x8)]
+    [Source("the four words are shifted along and mixed for every number")]
+    public fixed uint State[4];
 }

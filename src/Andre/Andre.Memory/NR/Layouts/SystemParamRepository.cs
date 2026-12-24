@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x5C)]
 public unsafe struct SystemParamRepository
 {
-    [FieldOffset(0x0)] public FD4ResCap Base;
+    [FieldOffset(0x0)]
+    public FD4ResCap Base;
 }

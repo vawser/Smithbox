@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct CSEventCorpseInfo
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public nint Unk_8;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public nint Unk_8;
 }

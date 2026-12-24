@@ -8,5 +8,7 @@ namespace Andre.Memory.ER;
 public unsafe struct AutoReplenishSettings
 {
     /// <summary>Number of items in the list.</summary>
-    [FieldOffset(0x4008)] [Source("loop limit of every search in the list; saved")] public int Count;
+    [FieldOffset(0x4008)]
+    [Source("loop limit of every search in the list; saved")]
+    public int Count;
 }

@@ -7,7 +7,12 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CCallbackImpl_1
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public byte Unk_8;
-    [FieldOffset(0x10)] public CCallbackImpl_1* Unk_10;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public byte Unk_8;
+
+    [FieldOffset(0x10)]
+    public CCallbackImpl_1* Unk_10;
 }

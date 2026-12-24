@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct HeroOperationGuideViewModel
 {
-    [FieldOffset(0x0)] public MenuViewModel Base;
-    [FieldOffset(0x11)] public byte Unk_11;
+    [FieldOffset(0x0)]
+    public MenuViewModel Base;
+
+    [FieldOffset(0x11)]
+    public byte Unk_11;
 }

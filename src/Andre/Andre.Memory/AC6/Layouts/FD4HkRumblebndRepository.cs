@@ -7,6 +7,9 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct FD4HkRumblebndRepository
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x78)] public ulong Unk_78;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x78)]
+    public ulong Unk_78;
 }

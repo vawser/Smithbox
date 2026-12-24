@@ -7,8 +7,19 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct GXQualityListenerList
 {
-    [FieldOffset(0x0)] [Source("used by the list")] public nint Allocator;
-    [FieldOffset(0x8)] [Source("first listener")] public nint Begin;
-    [FieldOffset(0x10)] [Source("listeners are added here")] public nint End;
-    [FieldOffset(0x18)] [Source("the list grows when the end reaches it")] public nint CapacityEnd;
+    [FieldOffset(0x0)]
+    [Source("used by the list")]
+    public nint Allocator;
+
+    [FieldOffset(0x8)]
+    [Source("first listener")]
+    public nint Begin;
+
+    [FieldOffset(0x10)]
+    [Source("listeners are added here")]
+    public nint End;
+
+    [FieldOffset(0x18)]
+    [Source("the list grows when the end reaches it")]
+    public nint CapacityEnd;
 }

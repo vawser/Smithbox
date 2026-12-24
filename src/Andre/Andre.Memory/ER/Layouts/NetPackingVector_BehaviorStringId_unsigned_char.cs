@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct NetPackingVector_BehaviorStringId_unsigned_char
 {
-    [FieldOffset(0x0)] public NetPackingContainer_DLVector_BehaviorStringId_DLConsecutiveMemoryConta Base;
+    [FieldOffset(0x0)]
+    public NetPackingContainer_DLVector_BehaviorStringId_DLConsecutiveMemoryConta Base;
 }

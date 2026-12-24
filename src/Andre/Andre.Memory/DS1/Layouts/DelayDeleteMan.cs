@@ -7,7 +7,12 @@ namespace Andre.Memory.DS1;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x302C)]
 public unsafe struct DelayDeleteMan
 {
-    [FieldOffset(0x0)] public uint Vtable;
-    [FieldOffset(0x4)] public uint Unk_4;
-    [FieldOffset(0x18)] public uint Unk_18;
+    [FieldOffset(0x0)]
+    public uint Vtable;
+
+    [FieldOffset(0x4)]
+    public uint Unk_4;
+
+    [FieldOffset(0x18)]
+    public uint Unk_18;
 }

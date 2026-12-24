@@ -7,8 +7,15 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x9E8)]
 public unsafe struct SprjRand_forDLRandomGenerator_DLRandomGeneratorSFMT
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x9D0)] public uint Unk_9D0;
-    [FieldOffset(0x9D8)] public ulong Unk_9D8;
-    [FieldOffset(0x9E0)] public ulong Unk_9E0;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x9D0)]
+    public uint Unk_9D0;
+
+    [FieldOffset(0x9D8)]
+    public ulong Unk_9D8;
+
+    [FieldOffset(0x9E0)]
+    public ulong Unk_9E0;
 }

@@ -8,5 +8,7 @@ namespace Andre.Memory.ER;
 public unsafe struct AiRouteRequest
 {
     /// <summary>Kind of destination, -2 for none.</summary>
-    [FieldOffset(0x8)] [Source("constructor 2E3690 sets -2 and 2C5780 then asks for no path")] public int DestinationType;
+    [FieldOffset(0x8)]
+    [Source("constructor 2E3690 sets -2 and 2C5780 then asks for no path")]
+    public int DestinationType;
 }

@@ -7,8 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct RngSpEffectEquipCtrl
 {
-    [FieldOffset(0x0)] public SpEffectEquipCtrl Base;
+    [FieldOffset(0x0)]
+    public SpEffectEquipCtrl Base;
 
     /// <summary>The player's equipment</summary>
-    [FieldOffset(0x28)] [Source("672700 hands over PlayerIns+670, 500560 stores it")] public ChrAsm* Equipment;
+    [FieldOffset(0x28)]
+    [Source("672700 hands over PlayerIns+670, 500560 stores it")]
+    public ChrAsm* Equipment;
 }

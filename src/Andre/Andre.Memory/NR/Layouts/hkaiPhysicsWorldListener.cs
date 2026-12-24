@@ -8,9 +8,18 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x58)]
 public unsafe struct hkaiPhysicsWorldListener
 {
-    [FieldOffset(0x0)] public hkaiPhysicsBridgeBase Base;
-    [FieldOffset(0x38)] public byte Unk_38;
-    [FieldOffset(0x39)] public byte Unk_39;
-    [FieldOffset(0x40)] public Vector4 Unk_40;
-    [FieldOffset(0x50)] public ulong Unk_50;
+    [FieldOffset(0x0)]
+    public hkaiPhysicsBridgeBase Base;
+
+    [FieldOffset(0x38)]
+    public byte Unk_38;
+
+    [FieldOffset(0x39)]
+    public byte Unk_39;
+
+    [FieldOffset(0x40)]
+    public Vector4 Unk_40;
+
+    [FieldOffset(0x50)]
+    public ulong Unk_50;
 }

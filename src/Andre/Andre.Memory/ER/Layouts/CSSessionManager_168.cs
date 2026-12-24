@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct CSSessionManager_168
 {
-    [FieldOffset(0x28)] public ulong Unk_28;
+    [FieldOffset(0x28)]
+    public ulong Unk_28;
 }

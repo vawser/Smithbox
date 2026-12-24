@@ -7,9 +7,18 @@ namespace Andre.Memory.DS2S;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x3B0)]
 public unsafe struct GXRenderToCubeTexture
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public TextureCube TextureCube;
-    [FieldOffset(0x28)] public TextureCube TextureCube_28;
-    [FieldOffset(0xB0)] public GXRenderToTexture GXRenderToTexture;
-    [FieldOffset(0x3A8)] public ulong Unk_3A8;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public TextureCube TextureCube;
+
+    [FieldOffset(0x28)]
+    public TextureCube TextureCube_28;
+
+    [FieldOffset(0xB0)]
+    public GXRenderToTexture GXRenderToTexture;
+
+    [FieldOffset(0x3A8)]
+    public ulong Unk_3A8;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct CSFD4Location_9F0
 {
-    [FieldOffset(0x38)] public ulong Unk_38;
+    [FieldOffset(0x38)]
+    public ulong Unk_38;
 }

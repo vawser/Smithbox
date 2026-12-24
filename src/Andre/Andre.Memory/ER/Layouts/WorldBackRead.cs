@@ -7,9 +7,18 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x3DC0)]
 public unsafe struct WorldBackRead
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x58)] public ulong Unk_58;
-    [FieldOffset(0x1F08)] public ulong Unk_1F08;
-    [FieldOffset(0x3DA8)] public ulong Unk_3DA8;
-    [FieldOffset(0x3DB0)] public ulong Unk_3DB0;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x58)]
+    public ulong Unk_58;
+
+    [FieldOffset(0x1F08)]
+    public ulong Unk_1F08;
+
+    [FieldOffset(0x3DA8)]
+    public ulong Unk_3DA8;
+
+    [FieldOffset(0x3DB0)]
+    public ulong Unk_3DB0;
 }

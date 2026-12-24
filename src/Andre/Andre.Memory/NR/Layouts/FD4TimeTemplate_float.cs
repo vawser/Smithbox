@@ -7,8 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct FD4TimeTemplate_float
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Time in seconds.</summary>
-    [FieldOffset(0x8)] [Source("FA61E0 constructor argument")] public float Time;
+    [FieldOffset(0x8)]
+    [Source("FA61E0 constructor argument")]
+    public float Time;
 }

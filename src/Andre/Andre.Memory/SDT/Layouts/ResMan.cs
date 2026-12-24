@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct ResMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public SprjEzUpdateTask_SprjEzTask EzUpdateTask_SprjEzTask;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public SprjEzUpdateTask_SprjEzTask EzUpdateTask_SprjEzTask;
 }

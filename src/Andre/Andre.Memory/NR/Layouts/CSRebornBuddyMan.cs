@@ -7,15 +7,23 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct CSRebornBuddyMan
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
 
     /// <summary>Head of a tree map from the handle of a player to the RebornBuddyControl of that player.</summary>
-    [FieldOffset(0x8)] [Source("3937F0 adds a control for a player, 393F20 updates all of them")] public nint ControlMap;
+    [FieldOffset(0x8)]
+    [Source("3937F0 adds a control for a player, 393F20 updates all of them")]
+    public nint ControlMap;
 
     /// <summary>Handle of the main player at the last update.</summary>
-    [FieldOffset(0x18)] [Source("393F20 compares it with the handle of the main player and moves the control to the new handle when it changed")] public ulong MainPlayerHandle;
+    [FieldOffset(0x18)]
+    [Source("393F20 compares it with the handle of the main player and moves the control to the new handle when it changed")]
+    public ulong MainPlayerHandle;
 
     /// <summary>vtable of an embedded DLUT::DLNonCopyable, whose own fields aren't traced</summary>
-    [FieldOffset(0x28)] public nint DLNonCopyable;
-    [FieldOffset(0x58)] public ulong Unk_58;
+    [FieldOffset(0x28)]
+    public nint DLNonCopyable;
+
+    [FieldOffset(0x58)]
+    public ulong Unk_58;
 }

@@ -8,5 +8,7 @@ namespace Andre.Memory.NR;
 public unsafe struct AiRouteRequest
 {
     /// <summary>Kind of destination, -2 for none.</summary>
-    [FieldOffset(0x8)] [Source("2917C0 sets -2 and 276D10 then asks for no path")] public int DestinationType;
+    [FieldOffset(0x8)]
+    [Source("2917C0 sets -2 and 276D10 then asks for no path")]
+    public int DestinationType;
 }

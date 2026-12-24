@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1F4)]
 public unsafe struct SprjFileImp_10
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x1F3)] public byte Unk_1F3;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x1F3)]
+    public byte Unk_1F3;
 }

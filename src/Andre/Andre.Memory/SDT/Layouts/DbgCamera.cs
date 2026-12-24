@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct DbgCamera
 {
-    [FieldOffset(0x0)] public SprjPersCam Base;
+    [FieldOffset(0x0)]
+    public SprjPersCam Base;
 }

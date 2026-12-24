@@ -7,6 +7,9 @@ namespace Andre.Memory.DS2;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1D)]
 public unsafe struct DLPlainLightMutex
 {
-    [FieldOffset(0x0)] public DLNonCopyable Base;
-    [FieldOffset(0x1C)] public byte Unk_1C;
+    [FieldOffset(0x0)]
+    public DLNonCopyable Base;
+
+    [FieldOffset(0x1C)]
+    public byte Unk_1C;
 }

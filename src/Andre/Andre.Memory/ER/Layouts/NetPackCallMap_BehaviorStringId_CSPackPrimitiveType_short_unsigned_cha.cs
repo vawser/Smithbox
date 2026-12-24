@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct NetPackCallMap_BehaviorStringId_CSPackPrimitiveType_short_unsigned_cha
 {
-    [FieldOffset(0x0)] public NetPackingContainer_DLMap_BehaviorStringId_CSPackPrimitiveType_short_l Base;
+    [FieldOffset(0x0)]
+    public NetPackingContainer_DLMap_BehaviorStringId_CSPackPrimitiveType_short_l Base;
 }

@@ -7,14 +7,21 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct FD4ResNameHashString
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The name</summary>
-    [FieldOffset(0x8)] [Source("string constructed here; the hash is made from it")] public DLString Text;
+    [FieldOffset(0x8)]
+    [Source("string constructed here; the hash is made from it")]
+    public DLString Text;
 
     /// <summary>Hash of the name; case and the kind of slash do not matter</summary>
-    [FieldOffset(0x38)] [Source("made from the text when IsHashOutdated is set")] public uint Hash;
+    [FieldOffset(0x38)]
+    [Source("made from the text when IsHashOutdated is set")]
+    public uint Hash;
 
     /// <summary>True if the name has changed since the hash was made</summary>
-    [FieldOffset(0x3C)] [Source("tested before Hash is read, cleared after the hash is made")] public bool IsHashOutdated;
+    [FieldOffset(0x3C)]
+    [Source("tested before Hash is read, cleared after the hash is made")]
+    public bool IsHashOutdated;
 }

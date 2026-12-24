@@ -7,7 +7,12 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct CSPauseMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public byte Unk_8;
-    [FieldOffset(0x9)] public byte Unk_9;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public byte Unk_8;
+
+    [FieldOffset(0x9)]
+    public byte Unk_9;
 }

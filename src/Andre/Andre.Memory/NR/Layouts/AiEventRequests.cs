@@ -8,11 +8,17 @@ namespace Andre.Memory.NR;
 public unsafe struct AiEventRequests
 {
     /// <summary>The number each of the 4 slots holds; -1 at first.</summary>
-    [FieldOffset(0x0)] [Source("288E30 stores a number in its slot")] public fixed float Values[4];
+    [FieldOffset(0x0)]
+    [Source("288E30 stores a number in its slot")]
+    public fixed float Values[4];
 
     /// <summary>Slots that were set since the last frame, one bit each.</summary>
-    [FieldOffset(0x10)] [Source("288E30 sets the bit of the slot; 289040 raises the interrupt while any is set")] public int NewRequests;
+    [FieldOffset(0x10)]
+    [Source("288E30 sets the bit of the slot; 289040 raises the interrupt while any is set")]
+    public int NewRequests;
 
     /// <summary>Slots the scripts can react to in this frame, one bit each.</summary>
-    [FieldOffset(0x14)] [Source("2897B0 moves NewRequests here each frame")] public int ReceivedRequests;
+    [FieldOffset(0x14)]
+    [Source("2897B0 moves NewRequests here each frame")]
+    public int ReceivedRequests;
 }

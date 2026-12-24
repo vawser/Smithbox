@@ -7,6 +7,9 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xF4)]
 public unsafe struct CSEzWorkPool_8
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0xF0)] public uint Unk_F0;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0xF0)]
+    public uint Unk_F0;
 }

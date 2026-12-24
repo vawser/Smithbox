@@ -7,11 +7,22 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x258)]
 public unsafe struct CSEventRegionMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] [Source("map allocator")] public nint Allocator;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    [Source("map allocator")]
+    public nint Allocator;
 
     /// <summary>Head of the map of CSEventRegion.</summary>
-    [FieldOffset(0x10)] [Source("same use as in ER, function 5FAE20")] public nint RegionsHead;
-    [FieldOffset(0x18)] [Source("map size beside its head")] public long RegionCount;
-    [FieldOffset(0x20)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
+    [FieldOffset(0x10)]
+    [Source("same use as in ER, function 5FAE20")]
+    public nint RegionsHead;
+
+    [FieldOffset(0x18)]
+    [Source("map size beside its head")]
+    public long RegionCount;
+
+    [FieldOffset(0x20)]
+    public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 }

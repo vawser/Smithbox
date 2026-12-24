@@ -7,16 +7,30 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct AiAreaObserver
 {
-    [FieldOffset(0x0)] [Source("constructor 2B94A0")] public CSAiThink* AiThink;
-    [FieldOffset(0x8)] [Source("list allocator")] public nint AreasAllocator;
+    [FieldOffset(0x0)]
+    [Source("constructor 2B94A0")]
+    public CSAiThink* AiThink;
+
+    [FieldOffset(0x8)]
+    [Source("list allocator")]
+    public nint AreasAllocator;
 
     /// <summary>Head of the list of watched areas.</summary>
-    [FieldOffset(0x10)] [Source("2BAB10 walks it")] public nint AreasHead;
-    [FieldOffset(0x18)] [Source("list size")] public long AreaCount;
+    [FieldOffset(0x10)]
+    [Source("2BAB10 walks it")]
+    public nint AreasHead;
+
+    [FieldOffset(0x18)]
+    [Source("list size")]
+    public long AreaCount;
 
     /// <summary>A target came into an area in this frame.</summary>
-    [FieldOffset(0x20)] [Source("2BAB10 sets it; 2BAAE0 turns it into interrupt 16")] public bool HasEntered;
+    [FieldOffset(0x20)]
+    [Source("2BAB10 sets it; 2BAAE0 turns it into interrupt 16")]
+    public bool HasEntered;
 
     /// <summary>A target left an area in this frame.</summary>
-    [FieldOffset(0x21)] [Source("2BAB10 sets it; 2BAAE0 turns it into interrupt 40")] public bool HasLeft;
+    [FieldOffset(0x21)]
+    [Source("2BAB10 sets it; 2BAAE0 turns it into interrupt 40")]
+    public bool HasLeft;
 }

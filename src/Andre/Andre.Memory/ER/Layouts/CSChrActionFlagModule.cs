@@ -7,7 +7,8 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x258)]
 public unsafe struct CSChrActionFlagModule
 {
-    [FieldOffset(0x0)] public CSChrModuleBase Base;
+    [FieldOffset(0x0)]
+    public CSChrModuleBase Base;
 
     /// <summary>
     /// What the behaviour script reports about the character in this frame. Cleared every frame.<br/>
@@ -21,7 +22,9 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 15: IsMagicSwitchDisabled. The selected spell can't be switched (behaviour script act 2022 DisableMagicIDSwitching)<br/>
     /// Bit 16: IsItemSwitchDisabled. The selected item can't be switched (behaviour script act 2023 DisableToolIDSwitching)<br/>
     /// </summary>
-    [FieldOffset(0x10)] [Source("function 406140 clears it each frame, behaviour script acts set its bits")] public uint BehaviorFlags;
+    [FieldOffset(0x10)]
+    [Source("function 406140 clears it each frame, behaviour script acts set its bits")]
+    public uint BehaviorFlags;
     public readonly bool IsIdle => (BehaviorFlags >> 0 & 1) != 0;
     public readonly bool IsPlayingEventAnim => (BehaviorFlags >> 1 & 1) != 0;
     public readonly bool IsTurnAnimInProgress => (BehaviorFlags >> 2 & 1) != 0;
@@ -32,22 +35,44 @@ public unsafe struct CSChrActionFlagModule
     public readonly bool IsItemSwitchDisabled => (BehaviorFlags >> 16 & 1) != 0;
 
     /// <summary>Attack state the behaviour script reports for the AI.</summary>
-    [FieldOffset(0x14)] [Source("behaviour script act 9103 SetAIAttackState")] public int AiAttackState;
+    [FieldOffset(0x14)]
+    [Source("behaviour script act 9103 SetAIAttackState")]
+    public int AiAttackState;
 
     /// <summary>Bit 0: IsFallPreventionAssisted. The behaviour script asks to be kept from walking off ledges (behaviour script act 2027 FallPreventionAssist)</summary>
-    [FieldOffset(0x18)] public byte Flags_18;
+    [FieldOffset(0x18)]
+    public byte Flags_18;
     public readonly bool IsFallPreventionAssisted => (Flags_18 >> 0 & 1) != 0;
-    [FieldOffset(0x1C)] [Source("state machine 236 ダメージレベル取得")] public sbyte DamageLevel;
-    [FieldOffset(0x20)] [Source("state machine 258 ガードレベル取得")] public uint GuardLevel;
+
+    [FieldOffset(0x1C)]
+    [Source("state machine 236 ダメージレベル取得")]
+    public sbyte DamageLevel;
+
+    [FieldOffset(0x20)]
+    [Source("state machine 258 ガードレベル取得")]
+    public uint GuardLevel;
 
     /// <summary>First behaviour ID of the attack that hit last; 254 is none.</summary>
-    [FieldOffset(0x24)] [Source("copied from AtkParam.atkBehaviorId on a hit")] public byte AttackBehaviorId1;
+    [FieldOffset(0x24)]
+    [Source("copied from AtkParam.atkBehaviorId on a hit")]
+    public byte AttackBehaviorId1;
 
     /// <summary>Second behaviour ID of the attack that hit last; 254 is none.</summary>
-    [FieldOffset(0x25)] [Source("copied from AtkParam.atkBehaviorId_2 on a hit")] public byte AttackBehaviorId2;
-    [FieldOffset(0x26)] [Source("state machine 284 物理属性を取得")] public byte PhysicalAttribute;
-    [FieldOffset(0x27)] [Source("state machine 285 特殊属性を取得")] public byte SpecialAttribute;
-    [FieldOffset(0x28)] [Source("state machine 364 イベントアニメIDを取得")] public uint EventAnimId;
+    [FieldOffset(0x25)]
+    [Source("copied from AtkParam.atkBehaviorId_2 on a hit")]
+    public byte AttackBehaviorId2;
+
+    [FieldOffset(0x26)]
+    [Source("state machine 284 物理属性を取得")]
+    public byte PhysicalAttribute;
+
+    [FieldOffset(0x27)]
+    [Source("state machine 285 特殊属性を取得")]
+    public byte SpecialAttribute;
+
+    [FieldOffset(0x28)]
+    [Source("state machine 364 イベントアニメIDを取得")]
+    public uint EventAnimId;
 
     /// <summary>
     /// Bit 0: GeneratesAction (state machine 254 ジェネレートアクションするか)<br/>
@@ -59,7 +84,8 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 7: IsAiJumping. The behaviour script reports that the character is in an AI jump (behaviour script act 4002 AIJumpState)<br/>
     /// Bit 8: SummonsBuddy (state machine 255 バディ生成するか)<br/>
     /// </summary>
-    [FieldOffset(0x2C)] public uint Flags_2C;
+    [FieldOffset(0x2C)]
+    public uint Flags_2C;
     public readonly bool GeneratesAction => (Flags_2C >> 0 & 1) != 0;
     public readonly bool WasHit => (Flags_2C >> 1 & 1) != 0;
     public readonly bool PlaysWeakPointAnim => (Flags_2C >> 2 & 1) != 0;
@@ -73,10 +99,17 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 0: WasHit (at animation end) (state machine 287 少しでもダメージを食らったか_アニメ終了)<br/>
     /// Bit 2: HitByHolyDamage (state machine 299 対神聖ダメージか)<br/>
     /// </summary>
-    [FieldOffset(0x30)] public uint Flags_30;
+    [FieldOffset(0x30)]
+    public uint Flags_30;
     public readonly bool HitByHolyDamage => (Flags_30 >> 2 & 1) != 0;
-    [FieldOffset(0x34)] [Source("state machine 202 食らったダメージタイプを取得")] public uint LastDamageType;
-    [FieldOffset(0x38)] [Source("state machine 222 食らったダメージ方向を取得; 8 bytes read as one, encoding not traced")] public ulong LastDamageDirection;
+
+    [FieldOffset(0x34)]
+    [Source("state machine 202 食らったダメージタイプを取得")]
+    public uint LastDamageType;
+
+    [FieldOffset(0x38)]
+    [Source("state machine 222 食らったダメージ方向を取得; 8 bytes read as one, encoding not traced")]
+    public ulong LastDamageDirection;
 
     /// <summary>
     /// What the current animation allows or switches on in this frame. Cleared every frame.<br/>
@@ -87,7 +120,9 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 29: IsBuddyWarpAllowed. A spirit ash may warp to its summoner (behaviour script act 2040 AllowBuddyWarp)<br/>
     /// Bit 31: AdditiveDamageBlendDisabled (state machine 336 部位・ダメージ加算ブレンド無効か)<br/>
     /// </summary>
-    [FieldOffset(0x40)] [Source("function 406140 clears all 8 bytes each frame, time act event 0 and behaviour script acts set its bits")] public ulong AnimFlags;
+    [FieldOffset(0x40)]
+    [Source("function 406140 clears all 8 bytes each frame, time act event 0 and behaviour script acts set its bits")]
+    public ulong AnimFlags;
     public readonly bool IsThrowInvincible => (AnimFlags >> 2 & 1) != 0;
     public readonly bool DamageAnimDisabled => (AnimFlags >> 8 & 1) != 0;
     public readonly bool IsPreciseShootingPossible => (AnimFlags >> 18 & 1) != 0;
@@ -96,27 +131,42 @@ public unsafe struct CSChrActionFlagModule
     public readonly bool AdditiveDamageBlendDisabled => (AnimFlags >> 31 & 1) != 0;
 
     /// <summary>Model parts hidden by the current animation, one bit for each model mask.</summary>
-    [FieldOffset(0x48)] [Source("EnemyIns vfunc 448 removes these bits from the model mask; time act events 233 set them")] public fixed int HiddenModelMask[4];
+    [FieldOffset(0x48)]
+    [Source("EnemyIns vfunc 448 removes these bits from the model mask; time act events 233 set them")]
+    public fixed int HiddenModelMask[4];
 
     /// <summary>Model parts the current animation shows, one bit for each model mask.</summary>
-    [FieldOffset(0x58)] [Source("EnemyIns vfunc 448 adds these bits to the model mask")] public fixed int ShownModelMask[4];
-    [FieldOffset(0xA8)] public float Unk_A8;
-    [FieldOffset(0x1E0)] public float Unk_1E0;
+    [FieldOffset(0x58)]
+    [Source("EnemyIns vfunc 448 adds these bits to the model mask")]
+    public fixed int ShownModelMask[4];
+
+    [FieldOffset(0xA8)]
+    public float Unk_A8;
+
+    [FieldOffset(0x1E0)]
+    public float Unk_1E0;
 
     /// <summary>Behaviour judge ID of the current guard.</summary>
-    [FieldOffset(0x204)] [Source("time act event 0 type 3 sets it, 446540 looks the guard behaviour up with it")] public int GuardBehaviorJudgeId;
+    [FieldOffset(0x204)]
+    [Source("time act event 0 type 3 sets it, 446540 looks the guard behaviour up with it")]
+    public int GuardBehaviorJudgeId;
 
     /// <summary>Multiplier for how fast stance refills.</summary>
-    [FieldOffset(0x208)] [Source("the enemy super armor update multiplies the recovery by it; reset to 1 each frame")] public float SuperArmorRecoveryRate;
+    [FieldOffset(0x208)]
+    [Source("the enemy super armor update multiplies the recovery by it; reset to 1 each frame")]
+    public float SuperArmorRecoveryRate;
 
     /// <summary>
     /// Flags collected during this frame; they are read from Flags_220 in the next one.<br/>
     /// Bit 3: IsLadderSlideCanceled. Ends sliding down a ladder (behaviour script act 2021 LadderSlideDownCancel)<br/>
     /// </summary>
-    [FieldOffset(0x21C)] [Source("function 407070 moves it to Flags_220 each frame and clears it")] public uint NextFlags;
+    [FieldOffset(0x21C)]
+    [Source("function 407070 moves it to Flags_220 each frame and clears it")]
+    public uint NextFlags;
     public readonly bool IsLadderSlideCanceled => (NextFlags >> 3 & 1) != 0;
 
     /// <summary>Bit 4: LadderSlideFinished (state machine 353 はしご滑り降り完了)</summary>
-    [FieldOffset(0x220)] public uint Flags_220;
+    [FieldOffset(0x220)]
+    public uint Flags_220;
     public readonly bool LadderSlideFinished => (Flags_220 >> 4 & 1) != 0;
 }

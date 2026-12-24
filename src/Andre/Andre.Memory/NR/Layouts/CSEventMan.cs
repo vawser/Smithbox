@@ -7,29 +7,69 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct CSEventMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public CSEventSimpleInfo* EventSimpleInfo;
-    [FieldOffset(0x10)] public CSEventDeadResetState* EventDeadResetState;
-    [FieldOffset(0x18)] public CSEventObjSfxCtrl* EventObjSfxCtrl;
-    [FieldOffset(0x20)] public CSEventPartsDamageCtrl* EventPartsDamageCtrl;
-    [FieldOffset(0x28)] public CSEventDropItemInfo* EventDropItemInfo;
-    [FieldOffset(0x30)] public CSEventSoundCtrl* EventSoundCtrl;
-    [FieldOffset(0x38)] public CSEventDamageInfo* EventDamageInfo;
-    [FieldOffset(0x40)] public CSEventDamObjHitInfo* EventDamObjHitInfo;
-    [FieldOffset(0x48)] public CSEventSosSignCtrl* EventSosSignCtrl;
-    [FieldOffset(0x50)] public CSEventObjActExecInfo* EventObjActExecInfo;
-    [FieldOffset(0x58)] public CSEventScriptEventInfo* EventScriptEventInfo;
-    [FieldOffset(0x60)] public CSEventGeneratorCtrl* EventGeneratorCtrl;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public CSEventSimpleInfo* EventSimpleInfo;
+
+    [FieldOffset(0x10)]
+    public CSEventDeadResetState* EventDeadResetState;
+
+    [FieldOffset(0x18)]
+    public CSEventObjSfxCtrl* EventObjSfxCtrl;
+
+    [FieldOffset(0x20)]
+    public CSEventPartsDamageCtrl* EventPartsDamageCtrl;
+
+    [FieldOffset(0x28)]
+    public CSEventDropItemInfo* EventDropItemInfo;
+
+    [FieldOffset(0x30)]
+    public CSEventSoundCtrl* EventSoundCtrl;
+
+    [FieldOffset(0x38)]
+    public CSEventDamageInfo* EventDamageInfo;
+
+    [FieldOffset(0x40)]
+    public CSEventDamObjHitInfo* EventDamObjHitInfo;
+
+    [FieldOffset(0x48)]
+    public CSEventSosSignCtrl* EventSosSignCtrl;
+
+    [FieldOffset(0x50)]
+    public CSEventObjActExecInfo* EventObjActExecInfo;
+
+    [FieldOffset(0x58)]
+    public CSEventScriptEventInfo* EventScriptEventInfo;
+
+    [FieldOffset(0x60)]
+    public CSEventGeneratorCtrl* EventGeneratorCtrl;
 
     /// <summary>Points to a CS::CSEventSystemFlagCtrl</summary>
-    [FieldOffset(0x68)] public nint EventSystemFlagCtrl;
-    [FieldOffset(0x70)] public CSEventTurnCtrl* EventTurnCtrl;
-    [FieldOffset(0x78)] public WorldAreaTimeChange* WorldAreaTimeChange;
-    [FieldOffset(0x80)] [Source("constructor 5F5540 makes it with 6115E0")] public CSEventFadeWarpCtrl* FadeWarpCtrl;
-    [FieldOffset(0x88)] public CSEventMan_88* Unk_88;
-    [FieldOffset(0x90)] public CSEventCutsceneWarpCtrl* EventCutsceneWarpCtrl;
+    [FieldOffset(0x68)]
+    public nint EventSystemFlagCtrl;
+
+    [FieldOffset(0x70)]
+    public CSEventTurnCtrl* EventTurnCtrl;
+
+    [FieldOffset(0x78)]
+    public WorldAreaTimeChange* WorldAreaTimeChange;
+
+    [FieldOffset(0x80)]
+    [Source("constructor 5F5540 makes it with 6115E0")]
+    public CSEventFadeWarpCtrl* FadeWarpCtrl;
+
+    [FieldOffset(0x88)]
+    public CSEventMan_88* Unk_88;
+
+    [FieldOffset(0x90)]
+    public CSEventCutsceneWarpCtrl* EventCutsceneWarpCtrl;
 
     /// <summary>Points to a FD4::FD4StepTemplateBase&lt;CS::CSEventScenarioRecollectionCtrl,FD4::FD4StepBaseInterface&gt;</summary>
-    [FieldOffset(0x98)] public nint FD4StepTemplateBase_CSEventScenarioRecollectionCtrl_FD4StepBaseInterfa;
-    [FieldOffset(0xA1)] public byte Unk_A1;
+    [FieldOffset(0x98)]
+    public nint FD4StepTemplateBase_CSEventScenarioRecollectionCtrl_FD4StepBaseInterfa;
+
+    [FieldOffset(0xA1)]
+    public byte Unk_A1;
 }

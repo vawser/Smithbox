@@ -7,13 +7,22 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xE8)]
 public unsafe struct FD4TaskManager
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
 
     /// <summary>Allocator of the manager</summary>
-    [FieldOffset(0x38)] [Source("constructor 281D4E0 stores its argument; 281D260 makes the queues with it")] public nint Allocator;
-    [FieldOffset(0x78)] public ulong Unk_78;
-    [FieldOffset(0x80)] public FD4TaskManager_80* Unk_80;
+    [FieldOffset(0x38)]
+    [Source("constructor 281D4E0 stores its argument; 281D260 makes the queues with it")]
+    public nint Allocator;
+
+    [FieldOffset(0x78)]
+    public ulong Unk_78;
+
+    [FieldOffset(0x80)]
+    public FD4TaskManager_80* Unk_80;
 
     /// <summary>Pointers to six queues with a lock each, as many as there are worker threads</summary>
-    [FieldOffset(0xB0)] [Source("281D260 makes six queues, each with its own lock; destroyed in 281D0C0")] public fixed ulong LockedQueues[6];
+    [FieldOffset(0xB0)]
+    [Source("281D260 makes six queues, each with its own lock; destroyed in 281D0C0")]
+    public fixed ulong LockedQueues[6];
 }

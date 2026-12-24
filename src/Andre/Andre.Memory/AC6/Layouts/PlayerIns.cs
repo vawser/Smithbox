@@ -7,5 +7,7 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x310)]
 public unsafe struct PlayerIns
 {
-    [FieldOffset(0x308)] [Source("SpEffect give trace")] public nint SpecialEffect;
+    [FieldOffset(0x308)]
+    [Source("SpEffect give trace")]
+    public nint SpecialEffect;
 }

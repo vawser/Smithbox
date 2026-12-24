@@ -7,6 +7,11 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x229)]
 public unsafe struct EventFlagMan
 {
-    [FieldOffset(0x218)] [Source("event flag viewer trace")] public nint Groups;
-    [FieldOffset(0x228)] [Source("event flag viewer trace")] public byte IsReady;
+    [FieldOffset(0x218)]
+    [Source("event flag viewer trace")]
+    public nint Groups;
+
+    [FieldOffset(0x228)]
+    [Source("event flag viewer trace")]
+    public byte IsReady;
 }

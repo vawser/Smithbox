@@ -7,7 +7,12 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC10)]
 public unsafe struct TrophyEquipData
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public byte Unk_10;
-    [FieldOffset(0x1C)] public uint Unk_1C;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x10)]
+    public byte Unk_10;
+
+    [FieldOffset(0x1C)]
+    public uint Unk_1C;
 }

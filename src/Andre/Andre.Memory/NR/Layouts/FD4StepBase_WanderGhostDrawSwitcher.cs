@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC8)]
 public unsafe struct FD4StepBase_WanderGhostDrawSwitcher
 {
-    [FieldOffset(0x0)] public FD4StepTemplateBase_WanderGhostDrawSwitcher_FD4StepBaseInterface Base;
-    [FieldOffset(0xC0)] public ulong Unk_C0;
+    [FieldOffset(0x0)]
+    public FD4StepTemplateBase_WanderGhostDrawSwitcher_FD4StepBaseInterface Base;
+
+    [FieldOffset(0xC0)]
+    public ulong Unk_C0;
 }

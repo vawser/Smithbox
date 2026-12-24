@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct SprjEzRabbitTaskBase
 {
-    [FieldOffset(0x0)] public SprjEzTask Base;
+    [FieldOffset(0x0)]
+    public SprjEzTask Base;
 }

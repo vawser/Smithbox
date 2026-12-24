@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct FrpgNetResonanceMagicDb
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x50)] public ulong Unk_50;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x50)]
+    public ulong Unk_50;
 }

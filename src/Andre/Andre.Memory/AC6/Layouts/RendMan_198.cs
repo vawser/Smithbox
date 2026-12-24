@@ -7,7 +7,12 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB8)]
 public unsafe struct RendMan_198
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0xB4)] public uint Unk_B4;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
+
+    [FieldOffset(0xB4)]
+    public uint Unk_B4;
 }

@@ -7,7 +7,12 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct MenuViewItem
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public DLReferenceCountObject DLReferenceCountObject;
-    [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    public DLReferenceCountObject DLReferenceCountObject;
+
+    [FieldOffset(0x18)]
+    public ulong Unk_18;
 }

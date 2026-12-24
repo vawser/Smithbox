@@ -7,7 +7,12 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct CSResourceItemLotterySim
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x1C)] public int Unk_1C;
-    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x1C)]
+    public int Unk_1C;
+
+    [FieldOffset(0x20)]
+    public ulong Unk_20;
 }

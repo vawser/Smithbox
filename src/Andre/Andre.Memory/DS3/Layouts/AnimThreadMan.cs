@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1)]
 public unsafe struct AnimThreadMan
 {
-    [FieldOffset(0x0)] public byte Unk_0;
+    [FieldOffset(0x0)]
+    public byte Unk_0;
 }

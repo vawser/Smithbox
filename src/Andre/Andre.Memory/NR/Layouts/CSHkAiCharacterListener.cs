@@ -7,8 +7,10 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSHkAiCharacterListener
 {
-    [FieldOffset(0x0)] public hkReferencedObject Base;
+    [FieldOffset(0x0)]
+    public hkReferencedObject Base;
 
     /// <summary>vtable of an embedded hkaiCharacter::BehaviorListener, whose own fields aren't traced</summary>
-    [FieldOffset(0x18)] public nint BehaviorListener;
+    [FieldOffset(0x18)]
+    public nint BehaviorListener;
 }

@@ -8,8 +8,12 @@ namespace Andre.Memory.NR;
 public unsafe struct SharedAttackTimers
 {
     /// <summary>Number of entries in use, at most 128.</summary>
-    [FieldOffset(0x0)] [Source("26BC60 searches this many entries")] public int Count;
+    [FieldOffset(0x0)]
+    [Source("26BC60 searches this many entries")]
+    public int Count;
 
     /// <summary>First of 128 entries.</summary>
-    [FieldOffset(0x4)] [Source("26BC60 searches the entries of 0x18 bytes from here")] public SharedAttackTimer First;
+    [FieldOffset(0x4)]
+    [Source("26BC60 searches the entries of 0x18 bytes from here")]
+    public SharedAttackTimer First;
 }

@@ -7,10 +7,21 @@ namespace Andre.Memory.DS2;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x70)]
 public unsafe struct GXScreenSpaceShadow
 {
-    [FieldOffset(0x0)] public uint Vtable;
-    [FieldOffset(0x34)] public Texture2D Texture2D;
-    [FieldOffset(0x48)] public byte Unk_48;
-    [FieldOffset(0x49)] public byte Unk_49;
-    [FieldOffset(0x55)] public byte Unk_55;
-    [FieldOffset(0x5C)] public Texture2D Texture2D_5C;
+    [FieldOffset(0x0)]
+    public uint Vtable;
+
+    [FieldOffset(0x34)]
+    public Texture2D Texture2D;
+
+    [FieldOffset(0x48)]
+    public byte Unk_48;
+
+    [FieldOffset(0x49)]
+    public byte Unk_49;
+
+    [FieldOffset(0x55)]
+    public byte Unk_55;
+
+    [FieldOffset(0x5C)]
+    public Texture2D Texture2D_5C;
 }

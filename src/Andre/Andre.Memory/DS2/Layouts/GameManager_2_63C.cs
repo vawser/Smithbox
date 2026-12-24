@@ -7,8 +7,15 @@ namespace Andre.Memory.DS2;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x16AC)]
 public unsafe struct GameManager_2_63C
 {
-    [FieldOffset(0x10)] public KatanaDrawScene KatanaDrawScene;
-    [FieldOffset(0x13F0)] public GXRenderToCubeTexture GXRenderToCubeTexture;
-    [FieldOffset(0x1680)] public TextureCube TextureCube;
-    [FieldOffset(0x1698)] public TextureCube TextureCube_1698;
+    [FieldOffset(0x10)]
+    public KatanaDrawScene KatanaDrawScene;
+
+    [FieldOffset(0x13F0)]
+    public GXRenderToCubeTexture GXRenderToCubeTexture;
+
+    [FieldOffset(0x1680)]
+    public TextureCube TextureCube;
+
+    [FieldOffset(0x1698)]
+    public TextureCube TextureCube_1698;
 }

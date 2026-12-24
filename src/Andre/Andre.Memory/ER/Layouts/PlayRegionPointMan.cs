@@ -7,15 +7,24 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
 public unsafe struct PlayRegionPointMan
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
 
     /// <summary>Tree of each loaded map's play region points.</summary>
-    [FieldOffset(0x8)] [Source("update walks this tree by map ID")] public nint MapPoints;
+    [FieldOffset(0x8)]
+    [Source("update walks this tree by map ID")]
+    public nint MapPoints;
 
     /// <summary>Number of maps in the tree.</summary>
-    [FieldOffset(0x10)] [Source("grows and shrinks with the tree")] public long MapCount;
+    [FieldOffset(0x10)]
+    [Source("grows and shrinks with the tree")]
+    public long MapCount;
 
     /// <summary>Play region point the player is in; null for none.</summary>
-    [FieldOffset(0x18)] [Source("update stores the point that holds the player, the play region ID is read from it")] public nint CurrentPoint;
-    [FieldOffset(0x28)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
+    [FieldOffset(0x18)]
+    [Source("update stores the point that holds the player, the play region ID is read from it")]
+    public nint CurrentPoint;
+
+    [FieldOffset(0x28)]
+    public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 }

@@ -7,6 +7,9 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1468)]
 public unsafe struct CSPlacementDebugManager
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x1450)] public ulong Unk_1450;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x1450)]
+    public ulong Unk_1450;
 }

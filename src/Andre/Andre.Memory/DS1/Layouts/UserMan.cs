@@ -7,9 +7,18 @@ namespace Andre.Memory.DS1;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2C)]
 public unsafe struct UserMan
 {
-    [FieldOffset(0x0)] public uint Vtable;
-    [FieldOffset(0x4)] public uint Unk_4;
-    [FieldOffset(0x1C)] public float Unk_1C;
-    [FieldOffset(0x24)] public float Unk_24;
-    [FieldOffset(0x28)] public uint Unk_28;
+    [FieldOffset(0x0)]
+    public uint Vtable;
+
+    [FieldOffset(0x4)]
+    public uint Unk_4;
+
+    [FieldOffset(0x1C)]
+    public float Unk_1C;
+
+    [FieldOffset(0x24)]
+    public float Unk_24;
+
+    [FieldOffset(0x28)]
+    public uint Unk_28;
 }

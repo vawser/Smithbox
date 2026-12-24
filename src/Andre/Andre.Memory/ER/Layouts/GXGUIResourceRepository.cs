@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct GXGUIResourceRepository
 {
-    [FieldOffset(0x0)] public IGXResourceRepository Base;
+    [FieldOffset(0x0)]
+    public IGXResourceRepository Base;
 }

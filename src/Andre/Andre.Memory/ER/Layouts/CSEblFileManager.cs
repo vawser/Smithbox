@@ -7,8 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct CSEblFileManager
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The library object that mounts the archives</summary>
-    [FieldOffset(0x8)] [Source("8-byte object made here and put in the global through which the archives are mounted")] public nint EblFileManager;
+    [FieldOffset(0x8)]
+    [Source("8-byte object made here and put in the global through which the archives are mounted")]
+    public nint EblFileManager;
 }

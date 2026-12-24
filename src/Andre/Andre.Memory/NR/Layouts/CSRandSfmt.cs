@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x9F0)]
 public unsafe struct CSRandSfmt
 {
-    [FieldOffset(0x0)] public CSRand_forDLRandomGenerator_DLRandomGeneratorSFMT Base;
+    [FieldOffset(0x0)]
+    public CSRand_forDLRandomGenerator_DLRandomGeneratorSFMT Base;
 }

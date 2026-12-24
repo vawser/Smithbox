@@ -7,8 +7,10 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1F0)]
 public unsafe struct SprjFD4SceneDrawParam
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>vtable of an embedded NS_SPRJ::CSGparamIdLerper, whose own fields aren't traced</summary>
-    [FieldOffset(0x1E8)] public nint GparamIdLerper;
+    [FieldOffset(0x1E8)]
+    public nint GparamIdLerper;
 }

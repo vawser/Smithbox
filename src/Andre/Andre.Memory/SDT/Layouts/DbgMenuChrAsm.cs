@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct DbgMenuChrAsm
 {
-    [FieldOffset(0x0)] public ChrAsm Base;
+    [FieldOffset(0x0)]
+    public ChrAsm Base;
 }

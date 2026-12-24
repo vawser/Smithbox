@@ -7,5 +7,6 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x90)]
 public unsafe struct CSGamePresenceMan
 {
-    [FieldOffset(0x88)] public ulong Unk_88;
+    [FieldOffset(0x88)]
+    public ulong Unk_88;
 }

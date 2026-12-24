@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct DLPlainAdaptiveMutex_1
 {
-    [FieldOffset(0x0)] public PlainAdaptiveMutexImpl Base;
+    [FieldOffset(0x0)]
+    public PlainAdaptiveMutexImpl Base;
 }

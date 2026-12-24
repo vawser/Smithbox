@@ -7,7 +7,12 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2CD8)]
 public unsafe struct GXAboveShadowManager
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x20)] public GXCascadedShadowScene GXCascadedShadowScene;
-    [FieldOffset(0x2CD0)] public ulong Unk_2CD0;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x20)]
+    public GXCascadedShadowScene GXCascadedShadowScene;
+
+    [FieldOffset(0x2CD0)]
+    public ulong Unk_2CD0;
 }

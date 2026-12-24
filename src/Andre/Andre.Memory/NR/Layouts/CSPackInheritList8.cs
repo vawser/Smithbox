@@ -7,8 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x54)]
 public unsafe struct CSPackInheritList8
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Number of entries</summary>
-    [FieldOffset(0x50)] [Source("40AF20 returns it as the number of entries")] public uint Count;
+    [FieldOffset(0x50)]
+    [Source("40AF20 returns it as the number of entries")]
+    public uint Count;
 }

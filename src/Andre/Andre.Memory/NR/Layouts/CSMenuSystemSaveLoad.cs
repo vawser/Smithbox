@@ -7,8 +7,10 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1490)]
 public unsafe struct CSMenuSystemSaveLoad
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>vtable of an embedded CS::CSMenuSystemSaveLoad::FaceChunk, whose own fields aren't traced</summary>
-    [FieldOffset(0x10)] public nint FaceChunk;
+    [FieldOffset(0x10)]
+    public nint FaceChunk;
 }

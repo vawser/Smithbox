@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x100)]
 public unsafe struct GXSLODBillboardResourceMetaDataBase
 {
-    [FieldOffset(0x0)] public GXSLODResourceMetaData Base;
+    [FieldOffset(0x0)]
+    public GXSLODResourceMetaData Base;
 }

@@ -7,6 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x88)]
 public unsafe struct AiStringNumber
 {
-    [FieldOffset(0x0)] [Source("303700 compares it before the name")] public int NameHash;
-    [FieldOffset(0x4)] [Source("303700 stores the number of AI Lua SetStringIndexedNumber")] public float Value;
+    [FieldOffset(0x0)]
+    [Source("303700 compares it before the name")]
+    public int NameHash;
+
+    [FieldOffset(0x4)]
+    [Source("303700 stores the number of AI Lua SetStringIndexedNumber")]
+    public float Value;
 }

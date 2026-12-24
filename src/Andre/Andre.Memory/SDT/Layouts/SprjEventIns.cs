@@ -7,10 +7,16 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x58)]
 public unsafe struct SprjEventIns
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x20)] public ulong Unk_20;
-    [FieldOffset(0x48)] public ulong Unk_48;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x20)]
+    public ulong Unk_20;
+
+    [FieldOffset(0x48)]
+    public ulong Unk_48;
 
     /// <summary>vtable of an embedded NS_SPRJ::SprjEntityIdProxy, whose own fields aren't traced</summary>
-    [FieldOffset(0x50)] public nint EntityIdProxy;
+    [FieldOffset(0x50)]
+    public nint EntityIdProxy;
 }

@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x4010)]
 public unsafe struct EquipGameData_350
 {
-    [FieldOffset(0x4008)] public ulong Unk_4008;
+    [FieldOffset(0x4008)]
+    public ulong Unk_4008;
 }

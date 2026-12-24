@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x4)]
 public unsafe struct CSDbgSignboardMng
 {
-    [FieldOffset(0x0)] public uint Unk_0;
+    [FieldOffset(0x0)]
+    public uint Unk_0;
 }

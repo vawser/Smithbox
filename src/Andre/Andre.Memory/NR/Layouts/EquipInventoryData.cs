@@ -7,39 +7,64 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct EquipInventoryData
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Number of entries the inventory can hold, key items included.</summary>
-    [FieldOffset(0x8)] [Source("754470 fills the container that starts here; 1F61C0 saves by it")] public int TotalCapacity;
+    [FieldOffset(0x8)]
+    [Source("754470 fills the container that starts here; 1F61C0 saves by it")]
+    public int TotalCapacity;
 
     /// <summary>Number of entries for ordinary items.</summary>
-    [FieldOffset(0xC)] [Source("754E80 reads this many ordinary entries from the save")] public int ItemCapacity;
+    [FieldOffset(0xC)]
+    [Source("754E80 reads this many ordinary entries from the save")]
+    public int ItemCapacity;
 
     /// <summary>Entries of ordinary items; 20 bytes each, starting with the item handle.</summary>
-    [FieldOffset(0x10)] [Source("754E80 loads the ordinary entries here, 20 bytes each")] public nint ItemStorage;
+    [FieldOffset(0x10)]
+    [Source("754E80 loads the ordinary entries here, 20 bytes each")]
+    public nint ItemStorage;
 
     /// <summary>Number of ordinary item entries in use.</summary>
-    [FieldOffset(0x18)] [Source("754E80 loads it before the entries")] public int ItemCount;
+    [FieldOffset(0x18)]
+    [Source("754E80 loads it before the entries")]
+    public int ItemCount;
 
     /// <summary>Number of entries in the key item array.</summary>
-    [FieldOffset(0x1C)] [Source("1F5470 sends entry indices below it to the key item array")] public int KeyItemCapacity;
+    [FieldOffset(0x1C)]
+    [Source("1F5470 sends entry indices below it to the key item array")]
+    public int KeyItemCapacity;
 
     /// <summary>Entries of key items; 20 bytes each, starting with the item handle.</summary>
-    [FieldOffset(0x20)] [Source("754E80 loads the key item entries here, 20 bytes each")] public nint KeyItemStorage;
+    [FieldOffset(0x20)]
+    [Source("754E80 loads the key item entries here, 20 bytes each")]
+    public nint KeyItemStorage;
 
     /// <summary>Number of key item entries in use.</summary>
-    [FieldOffset(0x28)] [Source("754E80 loads it before the entries")] public int KeyItemCount;
+    [FieldOffset(0x28)]
+    [Source("754E80 loads it before the entries")]
+    public int KeyItemCount;
 
     /// <summary>Ordinary item entries used by lookups; 20 bytes each, starting with the item handle.</summary>
-    [FieldOffset(0x30)] [Source("1F5470: entry index minus KeyItemCapacity, 20 bytes each")] public nint ItemEntries;
+    [FieldOffset(0x30)]
+    [Source("1F5470: entry index minus KeyItemCapacity, 20 bytes each")]
+    public nint ItemEntries;
 
     /// <summary>Key item entries used by lookups; 20 bytes each, starting with the item handle.</summary>
-    [FieldOffset(0x40)] [Source("1F5470: entry index below KeyItemCapacity, 20 bytes each")] public nint KeyItemEntries;
+    [FieldOffset(0x40)]
+    [Source("1F5470: entry index below KeyItemCapacity, 20 bytes each")]
+    public nint KeyItemEntries;
 
     /// <summary>Index of the last entry in use.</summary>
-    [FieldOffset(0x70)] [Source("1F5170 walks up to this plus 1; 1F61C0 saves it")] public int LastEntryIndex;
-    [FieldOffset(0x78)] public byte Unk_78;
+    [FieldOffset(0x70)]
+    [Source("1F5170 walks up to this plus 1; 1F61C0 saves it")]
+    public int LastEntryIndex;
+
+    [FieldOffset(0x78)]
+    public byte Unk_78;
 
     /// <summary>True for the local player's own inventory.</summary>
-    [FieldOffset(0x79)] [Source("1F4EF0 constructor argument; 1F6E70 updates the player's pouch and slot counts only when set")] public bool IsLocalPlayer;
+    [FieldOffset(0x79)]
+    [Source("1F4EF0 constructor argument; 1F6E70 updates the player's pouch and slot counts only when set")]
+    public bool IsLocalPlayer;
 }

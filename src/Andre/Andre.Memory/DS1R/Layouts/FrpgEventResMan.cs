@@ -7,6 +7,9 @@ namespace Andre.Memory.DS1R;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x6F0)]
 public unsafe struct FrpgEventResMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x6E8)] public ulong Unk_6E8;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x6E8)]
+    public ulong Unk_6E8;
 }

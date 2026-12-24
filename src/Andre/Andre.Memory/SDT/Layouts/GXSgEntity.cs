@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct GXSgEntity
 {
-    [FieldOffset(0x0)] public GXSgDrawable Base;
-    [FieldOffset(0x70)] public SprjSfx_60* Unk_70;
+    [FieldOffset(0x0)]
+    public GXSgDrawable Base;
+
+    [FieldOffset(0x70)]
+    public SprjSfx_60* Unk_70;
 }

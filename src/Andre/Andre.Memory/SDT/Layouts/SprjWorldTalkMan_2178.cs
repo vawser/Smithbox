@@ -7,7 +7,12 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x7C)]
 public unsafe struct SprjWorldTalkMan_2178
 {
-    [FieldOffset(0x48)] public uint Unk_48;
-    [FieldOffset(0x4C)] public uint Unk_4C;
-    [FieldOffset(0x78)] public float Unk_78;
+    [FieldOffset(0x48)]
+    public uint Unk_48;
+
+    [FieldOffset(0x4C)]
+    public uint Unk_4C;
+
+    [FieldOffset(0x78)]
+    public float Unk_78;
 }

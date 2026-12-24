@@ -7,6 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x338)]
 public unsafe struct AiWalkAroundPoints
 {
-    [FieldOffset(0x0)] [Source("constructor 2AA740")] public CSAiThink* AiThink;
-    [FieldOffset(0x8)] [Source("constructor 2AA740 builds it with 2AA790")] public AiWalkAroundArea Area;
+    [FieldOffset(0x0)]
+    [Source("constructor 2AA740")]
+    public CSAiThink* AiThink;
+
+    [FieldOffset(0x8)]
+    [Source("constructor 2AA740 builds it with 2AA790")]
+    public AiWalkAroundArea Area;
 }

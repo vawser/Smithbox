@@ -7,8 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSExtparamResolver_forPlayerGameData
 {
-    [FieldOffset(0x0)] public CSExtparamResolver Base;
+    [FieldOffset(0x0)]
+    public CSExtparamResolver Base;
 
     /// <summary>The player the parameters come from</summary>
-    [FieldOffset(0x10)] [Source("constructor argument")] public PlayerGameData* PlayerGameData;
+    [FieldOffset(0x10)]
+    [Source("constructor argument")]
+    public PlayerGameData* PlayerGameData;
 }

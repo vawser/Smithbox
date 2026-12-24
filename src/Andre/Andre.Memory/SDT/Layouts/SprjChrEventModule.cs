@@ -7,6 +7,9 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct SprjChrEventModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x18)] public nint Unk_18;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x18)]
+    public nint Unk_18;
 }

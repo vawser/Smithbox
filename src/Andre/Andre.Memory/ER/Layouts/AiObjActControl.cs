@@ -7,6 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct AiObjActControl
 {
-    [FieldOffset(0x0)] [Source("constructor 5B8A20")] public CSAiThink* AiThink;
-    [FieldOffset(0x30)] [Source("AI Lua IsExistReqObjAct")] public bool HasObjActRequest;
+    [FieldOffset(0x0)]
+    [Source("constructor 5B8A20")]
+    public CSAiThink* AiThink;
+
+    [FieldOffset(0x30)]
+    [Source("AI Lua IsExistReqObjAct")]
+    public bool HasObjActRequest;
 }

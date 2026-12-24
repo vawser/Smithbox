@@ -7,5 +7,7 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xCC0)]
 public unsafe struct GameMan
 {
-    [FieldOffset(0xCBC)] [Source("world reload trace: a slot here makes the game load it")] public int LoadRequestSlot;
+    [FieldOffset(0xCBC)]
+    [Source("world reload trace: a slot here makes the game load it")]
+    public int LoadRequestSlot;
 }

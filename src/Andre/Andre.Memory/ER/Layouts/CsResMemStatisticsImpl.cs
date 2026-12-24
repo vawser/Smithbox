@@ -8,5 +8,6 @@ namespace Andre.Memory.ER;
 public unsafe struct CsResMemStatisticsImpl
 {
     /// <summary>vtable of an embedded CS::CsResMemStatusListener, whose own fields aren't traced</summary>
-    [FieldOffset(0x8)] public nint CsResMemStatusListener;
+    [FieldOffset(0x8)]
+    public nint CsResMemStatusListener;
 }

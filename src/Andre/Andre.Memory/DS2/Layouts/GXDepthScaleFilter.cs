@@ -7,7 +7,12 @@ namespace Andre.Memory.DS2;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct GXDepthScaleFilter
 {
-    [FieldOffset(0x0)] public uint Vtable;
-    [FieldOffset(0x4)] public GXRenderToTexture GXRenderToTexture;
-    [FieldOffset(0x60)] public GXRenderToTexture GXRenderToTexture_60;
+    [FieldOffset(0x0)]
+    public uint Vtable;
+
+    [FieldOffset(0x4)]
+    public GXRenderToTexture GXRenderToTexture;
+
+    [FieldOffset(0x60)]
+    public GXRenderToTexture GXRenderToTexture_60;
 }

@@ -7,11 +7,24 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x160)]
 public unsafe struct SprjChrThrowModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0xF0)] public ulong Unk_F0;
-    [FieldOffset(0xF8)] public ulong Unk_F8;
-    [FieldOffset(0x110)] public ulong Unk_110;
-    [FieldOffset(0x120)] public ulong Unk_120;
-    [FieldOffset(0x128)] public ulong Unk_128;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
+
+    [FieldOffset(0xF0)]
+    public ulong Unk_F0;
+
+    [FieldOffset(0xF8)]
+    public ulong Unk_F8;
+
+    [FieldOffset(0x110)]
+    public ulong Unk_110;
+
+    [FieldOffset(0x120)]
+    public ulong Unk_120;
+
+    [FieldOffset(0x128)]
+    public ulong Unk_128;
 }

@@ -8,7 +8,15 @@ namespace Andre.Memory.ER;
 public unsafe struct PlayerPlatoonList
 {
     /// <summary>Array of pointers to CSAiPlatoon.</summary>
-    [FieldOffset(0x8)] [Source("37C3A0 searches it by platoon ID")] public nint PlatoonsBegin;
-    [FieldOffset(0x10)] [Source("end of the same vector")] public nint PlatoonsEnd;
-    [FieldOffset(0x18)] [Source("vector end of storage")] public nint PlatoonsCapacityEnd;
+    [FieldOffset(0x8)]
+    [Source("37C3A0 searches it by platoon ID")]
+    public nint PlatoonsBegin;
+
+    [FieldOffset(0x10)]
+    [Source("end of the same vector")]
+    public nint PlatoonsEnd;
+
+    [FieldOffset(0x18)]
+    [Source("vector end of storage")]
+    public nint PlatoonsCapacityEnd;
 }

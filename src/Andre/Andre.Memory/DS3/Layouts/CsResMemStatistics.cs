@@ -8,5 +8,6 @@ namespace Andre.Memory.DS3;
 public unsafe struct CsResMemStatistics
 {
     /// <summary>vtable of an embedded NS_SPRJ::CsResMemStatusListener, whose own fields aren't traced</summary>
-    [FieldOffset(0x8)] public nint CsResMemStatusListener;
+    [FieldOffset(0x8)]
+    public nint CsResMemStatusListener;
 }

@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x90)]
 public unsafe struct FD4HkClothDataRepository
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x88)] public ulong Unk_88;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x88)]
+    public ulong Unk_88;
 }

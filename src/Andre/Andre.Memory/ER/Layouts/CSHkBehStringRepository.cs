@@ -8,11 +8,17 @@ namespace Andre.Memory.ER;
 public unsafe struct CSHkBehStringRepository
 {
     /// <summary>Table of event names and IDs</summary>
-    [FieldOffset(0x0)] [Source("file read from action:/eventNameId.txt")] public nint EventNames;
+    [FieldOffset(0x0)]
+    [Source("file read from action:/eventNameId.txt")]
+    public nint EventNames;
 
     /// <summary>Table of variable names and IDs</summary>
-    [FieldOffset(0x8)] [Source("file read from action:/variableNameId.txt")] public nint VariableNames;
+    [FieldOffset(0x8)]
+    [Source("file read from action:/variableNameId.txt")]
+    public nint VariableNames;
 
     /// <summary>Table of state names and IDs</summary>
-    [FieldOffset(0x10)] [Source("file read from action:/stateNameId.txt, asked for a character's state IDs")] public nint StateNames;
+    [FieldOffset(0x10)]
+    [Source("file read from action:/stateNameId.txt, asked for a character's state IDs")]
+    public nint StateNames;
 }

@@ -7,8 +7,11 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSChrFatalDamageDodgeModule
 {
-    [FieldOffset(0x0)] public CSChrModuleBase Base;
+    [FieldOffset(0x0)]
+    public CSChrModuleBase Base;
 
     /// <summary>Dodges left.</summary>
-    [FieldOffset(0x10)] [Source("function 443080 takes one off; 4432C0 is SetupDodgeRemainNum_OnInit in its debug text")] public byte DodgeRemainNum;
+    [FieldOffset(0x10)]
+    [Source("function 443080 takes one off; 4432C0 is SetupDodgeRemainNum_OnInit in its debug text")]
+    public byte DodgeRemainNum;
 }

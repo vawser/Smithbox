@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct CSDistViewCam
 {
-    [FieldOffset(0x0)] public CSPersCam Base;
+    [FieldOffset(0x0)]
+    public CSPersCam Base;
 }

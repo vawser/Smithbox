@@ -7,7 +7,12 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct CSVoiceChatManager
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x9)] public byte Unk_9;
-    [FieldOffset(0xA)] public byte Unk_A;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x9)]
+    public byte Unk_9;
+
+    [FieldOffset(0xA)]
+    public byte Unk_A;
 }

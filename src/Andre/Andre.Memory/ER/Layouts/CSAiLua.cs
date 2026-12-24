@@ -7,10 +7,18 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xE0)]
 public unsafe struct CSAiLua
 {
-    [FieldOffset(0x0)] public ScriptLuaBase Base;
-    [FieldOffset(0xC8)] [Source("371910 counts it down by the frame time and then starts the collection")] public float GarbageCollectTimer;
+    [FieldOffset(0x0)]
+    public ScriptLuaBase Base;
+
+    [FieldOffset(0xC8)]
+    [Source("371910 counts it down by the frame time and then starts the collection")]
+    public float GarbageCollectTimer;
 
     /// <summary>Handle to wait for the garbage collection job.</summary>
-    [FieldOffset(0xD0)] [Source("371910 makes it for the CSAiLuaCollectGabageFragmaent job")] public nint GarbageCollectWork;
-    [FieldOffset(0xD8)] public byte Unk_D8;
+    [FieldOffset(0xD0)]
+    [Source("371910 makes it for the CSAiLuaCollectGabageFragmaent job")]
+    public nint GarbageCollectWork;
+
+    [FieldOffset(0xD8)]
+    public byte Unk_D8;
 }

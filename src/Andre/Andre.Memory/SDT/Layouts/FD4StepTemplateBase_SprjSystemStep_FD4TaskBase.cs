@@ -7,7 +7,12 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct FD4StepTemplateBase_SprjSystemStep_FD4TaskBase
 {
-    [FieldOffset(0x0)] public FD4StepTemplateInterface_FD4TaskBase Base;
-    [FieldOffset(0xA8)] public byte Unk_A8;
-    [FieldOffset(0xAC)] public uint Unk_AC;
+    [FieldOffset(0x0)]
+    public FD4StepTemplateInterface_FD4TaskBase Base;
+
+    [FieldOffset(0xA8)]
+    public byte Unk_A8;
+
+    [FieldOffset(0xAC)]
+    public uint Unk_AC;
 }

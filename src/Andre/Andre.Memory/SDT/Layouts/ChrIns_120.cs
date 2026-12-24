@@ -7,6 +7,10 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct ChrIns_120
 {
-    [FieldOffset(0x0)] [Source("state machine 207 武器切替状態を取得")] public uint WeaponSwapState;
-    [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x0)]
+    [Source("state machine 207 武器切替状態を取得")]
+    public uint WeaponSwapState;
+
+    [FieldOffset(0x18)]
+    public ulong Unk_18;
 }

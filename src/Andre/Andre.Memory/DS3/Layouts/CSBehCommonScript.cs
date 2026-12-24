@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x130)]
 public unsafe struct CSBehCommonScript
 {
-    [FieldOffset(0x0)] public FD4StepBase_CSBehCommonScript Base;
+    [FieldOffset(0x0)]
+    public FD4StepBase_CSBehCommonScript Base;
 }

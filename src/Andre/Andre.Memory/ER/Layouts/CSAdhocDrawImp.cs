@@ -7,8 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct CSAdhocDrawImp
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>The text screen</summary>
-    [FieldOffset(0x8)] [Source("made here; the debug steps print through it")] public CSAdhocTextScreen* TextScreen;
+    [FieldOffset(0x8)]
+    [Source("made here; the debug steps print through it")]
+    public CSAdhocTextScreen* TextScreen;
 }

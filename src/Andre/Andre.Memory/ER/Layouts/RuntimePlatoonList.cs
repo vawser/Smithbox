@@ -8,6 +8,11 @@ namespace Andre.Memory.ER;
 public unsafe struct RuntimePlatoonList
 {
     /// <summary>Array of 8 byte handles: map ID (-1 for none) and platoon ID.</summary>
-    [FieldOffset(0x8)] [Source("50B5C0 and 3858B0 walk it")] public nint HandlesBegin;
-    [FieldOffset(0x10)] [Source("end of the same vector")] public nint HandlesEnd;
+    [FieldOffset(0x8)]
+    [Source("50B5C0 and 3858B0 walk it")]
+    public nint HandlesBegin;
+
+    [FieldOffset(0x10)]
+    [Source("end of the same vector")]
+    public nint HandlesEnd;
 }

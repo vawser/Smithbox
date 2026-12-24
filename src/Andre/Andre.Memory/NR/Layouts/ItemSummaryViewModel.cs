@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x140)]
 public unsafe struct ItemSummaryViewModel
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public MenuViewItem MenuViewItem;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x10)]
+    public MenuViewItem MenuViewItem;
 }

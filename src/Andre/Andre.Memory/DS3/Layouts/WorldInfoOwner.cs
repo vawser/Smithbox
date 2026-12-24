@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xAE90)]
 public unsafe struct WorldInfoOwner
 {
-    [FieldOffset(0x0)] public WorldRes Base;
+    [FieldOffset(0x0)]
+    public WorldRes Base;
 }

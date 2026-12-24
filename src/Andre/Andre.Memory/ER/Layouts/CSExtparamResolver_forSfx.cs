@@ -7,5 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSExtparamResolver_forSfx
 {
-    [FieldOffset(0x0)] public CSExtparamResolver Base;
+    [FieldOffset(0x0)]
+    public CSExtparamResolver Base;
 }

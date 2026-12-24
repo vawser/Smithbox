@@ -7,5 +7,6 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct AccessWarehouseLog_Access_warehouse_info_list
 {
-    [FieldOffset(0x0)] public MessageLite Base;
+    [FieldOffset(0x0)]
+    public MessageLite Base;
 }

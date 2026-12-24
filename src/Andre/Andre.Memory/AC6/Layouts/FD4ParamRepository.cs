@@ -7,6 +7,9 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct FD4ParamRepository
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0xA0)] public ulong Unk_A0;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0xA0)]
+    public ulong Unk_A0;
 }

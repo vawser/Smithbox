@@ -7,8 +7,15 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2A)]
 public unsafe struct CSBulletFlyState
 {
-    [FieldOffset(0x0)] public CSBulletState Base;
-    [FieldOffset(0x20)] public byte Unk_20;
-    [FieldOffset(0x28)] public byte Unk_28;
-    [FieldOffset(0x29)] public byte Unk_29;
+    [FieldOffset(0x0)]
+    public CSBulletState Base;
+
+    [FieldOffset(0x20)]
+    public byte Unk_20;
+
+    [FieldOffset(0x28)]
+    public byte Unk_28;
+
+    [FieldOffset(0x29)]
+    public byte Unk_29;
 }

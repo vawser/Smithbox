@@ -7,11 +7,24 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x570)]
 public unsafe struct NetLocalDebugBufferQueueImp
 {
-    [FieldOffset(0x408)] public ulong Unk_408;
-    [FieldOffset(0x410)] public float Unk_410;
-    [FieldOffset(0x414)] public uint Unk_414;
-    [FieldOffset(0x418)] public uint Unk_418;
-    [FieldOffset(0x41C)] public byte Unk_41C;
-    [FieldOffset(0x420)] public uint Unk_420;
-    [FieldOffset(0x428)] public DLNonCopyable DLNonCopyable;
+    [FieldOffset(0x408)]
+    public ulong Unk_408;
+
+    [FieldOffset(0x410)]
+    public float Unk_410;
+
+    [FieldOffset(0x414)]
+    public uint Unk_414;
+
+    [FieldOffset(0x418)]
+    public uint Unk_418;
+
+    [FieldOffset(0x41C)]
+    public byte Unk_41C;
+
+    [FieldOffset(0x420)]
+    public uint Unk_420;
+
+    [FieldOffset(0x428)]
+    public DLNonCopyable DLNonCopyable;
 }

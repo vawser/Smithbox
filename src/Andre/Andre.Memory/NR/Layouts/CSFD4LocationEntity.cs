@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct CSFD4LocationEntity
 {
-    [FieldOffset(0x0)] public CSFD4LocationPose Base;
+    [FieldOffset(0x0)]
+    public CSFD4LocationPose Base;
 }

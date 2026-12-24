@@ -7,8 +7,10 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x48)]
 public unsafe struct BloodMessageInsMan
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)]
+    public nint Vtable;
 
     /// <summary>Points to a CS::CSDisplayGhost</summary>
-    [FieldOffset(0x28)] public nint DisplayGhost;
+    [FieldOffset(0x28)]
+    public nint DisplayGhost;
 }

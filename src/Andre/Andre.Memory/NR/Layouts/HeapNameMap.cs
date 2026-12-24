@@ -8,11 +8,17 @@ namespace Andre.Memory.NR;
 public unsafe struct HeapNameMap
 {
     /// <summary>Allocator of the map</summary>
-    [FieldOffset(0x0)] [Source("2816100 stores OwnAllocator of the manager here")] public nint Allocator;
+    [FieldOffset(0x0)]
+    [Source("2816100 stores OwnAllocator of the manager here")]
+    public nint Allocator;
 
     /// <summary>Head node of the map</summary>
-    [FieldOffset(0x8)] [Source("2816100 makes the empty head node; 2815F10 walks all heaps from it")] public nint Head;
+    [FieldOffset(0x8)]
+    [Source("2816100 makes the empty head node; 2815F10 walks all heaps from it")]
+    public nint Head;
 
     /// <summary>Number of heaps in the map</summary>
-    [FieldOffset(0x10)] [Source("2816100 clears it when it makes the map")] public ulong Count;
+    [FieldOffset(0x10)]
+    [Source("2816100 clears it when it makes the map")]
+    public ulong Count;
 }

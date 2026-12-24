@@ -7,5 +7,6 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct CSPlaygoWaitStabilizeSecondChunkBackread
 {
-    [FieldOffset(0x0)] public CSStepLocal_CSPlaygoWaitStabilizeSecondChunkBackread Base;
+    [FieldOffset(0x0)]
+    public CSStepLocal_CSPlaygoWaitStabilizeSecondChunkBackread Base;
 }

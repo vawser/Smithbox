@@ -7,9 +7,18 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x32)]
 public unsafe struct FD4FileManager
 {
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x20)] public ulong Unk_20;
-    [FieldOffset(0x28)] public uint Unk_28;
-    [FieldOffset(0x2C)] public uint Unk_2C;
-    [FieldOffset(0x30)] public ushort Unk_30;
+    [FieldOffset(0x8)]
+    public ulong Unk_8;
+
+    [FieldOffset(0x20)]
+    public ulong Unk_20;
+
+    [FieldOffset(0x28)]
+    public uint Unk_28;
+
+    [FieldOffset(0x2C)]
+    public uint Unk_2C;
+
+    [FieldOffset(0x30)]
+    public ushort Unk_30;
 }

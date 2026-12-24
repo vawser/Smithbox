@@ -7,5 +7,6 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct SoundEventCheckProbe
 {
-    [FieldOffset(0x8)] public ulong Unk_8;
+    [FieldOffset(0x8)]
+    public ulong Unk_8;
 }

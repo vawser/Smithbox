@@ -7,5 +7,6 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1E)]
 public unsafe struct DLCodedStr_1
 {
-    [FieldOffset(0x0)] public DLTypedStr_wchar_t Base;
+    [FieldOffset(0x0)]
+    public DLTypedStr_wchar_t Base;
 }

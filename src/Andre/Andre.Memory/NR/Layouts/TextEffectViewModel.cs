@@ -7,6 +7,9 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1B8)]
 public unsafe struct TextEffectViewModel
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x1B0)] public long Unk_1B0;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x1B0)]
+    public long Unk_1B0;
 }

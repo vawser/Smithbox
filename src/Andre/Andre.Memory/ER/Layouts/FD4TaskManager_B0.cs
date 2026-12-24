@@ -7,9 +7,13 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct FD4TaskManager_B0
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x8)] public ulong Unk_8;
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+
+    [FieldOffset(0x8)]
+    public ulong Unk_8;
 
     /// <summary>vtable of an embedded DLUT::DLNonCopyable, whose own fields aren't traced</summary>
-    [FieldOffset(0x30)] public nint DLNonCopyable;
+    [FieldOffset(0x30)]
+    public nint DLNonCopyable;
 }

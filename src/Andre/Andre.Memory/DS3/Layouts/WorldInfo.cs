@@ -7,6 +7,9 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1298)]
 public unsafe struct WorldInfo
 {
-    [FieldOffset(0x0)] public DLNonCopyable Base;
-    [FieldOffset(0x1290)] public ulong Unk_1290;
+    [FieldOffset(0x0)]
+    public DLNonCopyable Base;
+
+    [FieldOffset(0x1290)]
+    public ulong Unk_1290;
 }

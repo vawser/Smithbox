@@ -7,7 +7,13 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSAiTargetingSystemOwner
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] [Source("constructor 345550")] public CSAiThink* AiThink;
-    [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x0)]
+    public nint Vtable;
+
+    [FieldOffset(0x8)]
+    [Source("constructor 345550")]
+    public CSAiThink* AiThink;
+
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
 }
