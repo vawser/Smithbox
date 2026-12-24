@@ -1,0 +1,25 @@
+using System.Runtime.InteropServices;
+
+namespace Andre.Memory.NR;
+
+/// <summary>CS::CSChrDamageModule. Its size isn't known: the struct ends at the last field found.</summary>
+[GameClass("CS::CSChrDamageModule", Vtable = 0x2C11710)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0)]
+public unsafe struct CSChrDamageModule
+{
+    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x8)] public ulong Unk_8;
+    [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x28)] public ulong Unk_28;
+    [FieldOffset(0x48)] [Source("state machine 1119 攻撃方向取得")] public sbyte AttackDirection;
+    [FieldOffset(0x4C)] [Source("state machine 1120 部位グループ取得")] public uint HitPartsGroup;
+
+    /// <summary>
+    /// Bit 2: JamaisVuDamage (state machine 397 ジャメヴュダメージが発生したか)<br/>
+    /// Bit 3: LinkDamage (state machine 1013 リンクダメージが発生したか)<br/>
+    /// </summary>
+    [FieldOffset(0x78)] public byte Flags_78;
+    [FieldOffset(0xB0)] public ulong Unk_B0;
+    [FieldOffset(0xB8)] public ulong Unk_B8;
+}

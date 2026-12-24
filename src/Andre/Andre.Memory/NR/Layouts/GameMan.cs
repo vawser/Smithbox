@@ -1,0 +1,153 @@
+using System.Numerics;
+using System.Runtime.InteropServices;
+
+namespace Andre.Memory.NR;
+
+/// <summary>CS::GameMan</summary>
+[GameClass("CS::GameMan", Vtable = 0x2C325D8, Size = 0xED0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xED0)]
+public unsafe struct GameMan
+{
+    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x10)] public byte Unk_10;
+    [FieldOffset(0x14)] public uint Unk_14;
+    [FieldOffset(0x34)] public uint Unk_34;
+
+    /// <summary>vtable of an embedded CS::CSRandXorshift, whose own fields aren't traced</summary>
+    [FieldOffset(0x38)] public nint RandXorshift;
+
+    /// <summary>vtable of an embedded CS::CSRandSfmt, whose own fields aren't traced</summary>
+    [FieldOffset(0x50)] public nint RandSfmt;
+    [FieldOffset(0xA50)] public Vector4 Unk_A50;
+    [FieldOffset(0xA70)] [Source("world reload trace")] public int SaveSlot;
+    [FieldOffset(0xA74)] public uint Unk_A74;
+    [FieldOffset(0xA80)] public uint Unk_A80;
+    [FieldOffset(0xAA0)] public uint Unk_AA0;
+    [FieldOffset(0xAA4)] public ulong Unk_AA4;
+    [FieldOffset(0xAAC)] public byte Unk_AAC;
+    [FieldOffset(0xAB0)] public uint Unk_AB0;
+    [FieldOffset(0xABC)] public uint Unk_ABC;
+    [FieldOffset(0xAC0)] public Vector4 Unk_AC0;
+    [FieldOffset(0xAD0)] public uint Unk_AD0;
+    [FieldOffset(0xAD4)] public uint Unk_AD4;
+    [FieldOffset(0xAD8)] public byte Unk_AD8;
+    [FieldOffset(0xAD9)] public byte Unk_AD9;
+    [FieldOffset(0xADC)] public ulong Unk_ADC;
+    [FieldOffset(0xAE4)] public byte Unk_AE4;
+    [FieldOffset(0xAE5)] public byte Unk_AE5;
+    [FieldOffset(0xAE6)] public byte Unk_AE6;
+    [FieldOffset(0xAE7)] public byte Unk_AE7;
+    [FieldOffset(0xAE8)] public byte Unk_AE8;
+    [FieldOffset(0xAEA)] public byte Unk_AEA;
+    [FieldOffset(0xAEC)] [Source("world reload trace: a slot here makes the game load it")] public int LoadRequestSlot;
+    [FieldOffset(0xAF0)] public byte Unk_AF0;
+    [FieldOffset(0xAF1)] public byte Unk_AF1;
+    [FieldOffset(0xAF2)] public byte Unk_AF2;
+    [FieldOffset(0xAF3)] public byte Unk_AF3;
+    [FieldOffset(0xAF4)] public uint Unk_AF4;
+    [FieldOffset(0xAF8)] public uint Unk_AF8;
+    [FieldOffset(0xB00)] public ulong Unk_B00;
+    [FieldOffset(0xB08)] public ulong Unk_B08;
+    [FieldOffset(0xB10)] public ulong Unk_B10;
+    [FieldOffset(0xB18)] public ulong Unk_B18;
+    [FieldOffset(0xB30)] public byte Unk_B30;
+    [FieldOffset(0xB34)] public uint Unk_B34;
+    [FieldOffset(0xB38)] public uint Unk_B38;
+    [FieldOffset(0xB3C)] public uint Unk_B3C;
+    [FieldOffset(0xB40)] public byte Unk_B40;
+    [FieldOffset(0xB41)] public byte Unk_B41;
+    [FieldOffset(0xB42)] public byte Unk_B42;
+    [FieldOffset(0xB43)] public byte Unk_B43;
+    [FieldOffset(0xB44)] public byte Unk_B44;
+    [FieldOffset(0xB45)] public byte Unk_B45;
+    [FieldOffset(0xB48)] public uint Unk_B48;
+    [FieldOffset(0xB4C)] public uint Unk_B4C;
+    [FieldOffset(0xB54)] public uint Unk_B54;
+    [FieldOffset(0xB58)] public uint Unk_B58;
+    [FieldOffset(0xB5C)] public uint Unk_B5C;
+    [FieldOffset(0xB60)] public uint Unk_B60;
+    [FieldOffset(0xB64)] public byte Unk_B64;
+    [FieldOffset(0xB65)] public byte Unk_B65;
+    [FieldOffset(0xB67)] public byte Unk_B67;
+    [FieldOffset(0xB6E)] public uint Unk_B6E;
+    [FieldOffset(0xB72)] public ushort Unk_B72;
+    [FieldOffset(0xB88)] public ulong Unk_B88;
+    [FieldOffset(0xB90)] public ulong Unk_B90;
+    [FieldOffset(0xB98)] public ulong Unk_B98;
+    [FieldOffset(0xBA0)] public ulong Unk_BA0;
+    [FieldOffset(0xBA8)] public ulong Unk_BA8;
+    [FieldOffset(0xBB0)] public byte Unk_BB0;
+    [FieldOffset(0xBB4)] public uint Unk_BB4;
+    [FieldOffset(0xBD0)] public ulong Unk_BD0;
+    [FieldOffset(0xBE0)] public ulong Unk_BE0;
+    [FieldOffset(0xBE8)] public ulong Unk_BE8;
+    [FieldOffset(0xBF8)] public ulong Unk_BF8;
+    [FieldOffset(0xC08)] public GameMan_C08* Unk_C08;
+    [FieldOffset(0xC10)] public GameMan_C10* Unk_C10;
+    [FieldOffset(0xC18)] public nint Unk_C18;
+    [FieldOffset(0xC28)] public ulong Unk_C28;
+    [FieldOffset(0xC40)] public ulong Unk_C40;
+    [FieldOffset(0xC48)] public ulong Unk_C48;
+    [FieldOffset(0xC58)] public uint Unk_C58;
+    [FieldOffset(0xC5C)] public byte Unk_C5C;
+    [FieldOffset(0xC5E)] public byte Unk_C5E;
+    [FieldOffset(0xC70)] public Vector4 Unk_C70;
+    [FieldOffset(0xC90)] public uint Unk_C90;
+    [FieldOffset(0xC94)] public byte Unk_C94;
+    [FieldOffset(0xC95)] public byte Unk_C95;
+    [FieldOffset(0xC96)] public byte Unk_C96;
+    [FieldOffset(0xCA0)] public Vector4 Unk_CA0;
+    [FieldOffset(0xCB0)] public Vector4 Unk_CB0;
+    [FieldOffset(0xCC0)] public uint Unk_CC0;
+    [FieldOffset(0xCC8)] public CSEzUpdateTask_CSEzTask EzUpdateTask_CSEzTask;
+    [FieldOffset(0xCF0)] public Vector4 Unk_CF0;
+    [FieldOffset(0xD00)] public Vector4 Unk_D00;
+    [FieldOffset(0xD10)] public byte Unk_D10;
+    [FieldOffset(0xD13)] public byte Unk_D13;
+    [FieldOffset(0xD14)] public uint Unk_D14;
+    [FieldOffset(0xD18)] public ulong Unk_D18;
+    [FieldOffset(0xD20)] public uint Unk_D20;
+    [FieldOffset(0xD28)] public ulong Unk_D28;
+    [FieldOffset(0xD30)] public uint Unk_D30;
+    [FieldOffset(0xD38)] public ulong Unk_D38;
+    [FieldOffset(0xD40)] public uint Unk_D40;
+    [FieldOffset(0xD48)] public ulong Unk_D48;
+    [FieldOffset(0xD50)] public uint Unk_D50;
+    [FieldOffset(0xD58)] public ulong Unk_D58;
+    [FieldOffset(0xD60)] public uint Unk_D60;
+    [FieldOffset(0xD68)] public ulong Unk_D68;
+    [FieldOffset(0xD70)] public uint Unk_D70;
+    [FieldOffset(0xD78)] public ulong Unk_D78;
+    [FieldOffset(0xD80)] public uint Unk_D80;
+    [FieldOffset(0xD90)] public uint Unk_D90;
+    [FieldOffset(0xD98)] public ulong Unk_D98;
+    [FieldOffset(0xDA8)] public ulong Unk_DA8;
+    [FieldOffset(0xDBC)] public uint Unk_DBC;
+    [FieldOffset(0xDC0)] public byte Unk_DC0;
+
+    /// <summary>Points to a CS::PartyMemberInfo</summary>
+    [FieldOffset(0xDC8)] public nint PartyMemberInfo;
+    [FieldOffset(0xDD0)] public ulong Unk_DD0;
+    [FieldOffset(0xDD8)] public ulong Unk_DD8;
+    [FieldOffset(0xDE0)] public ulong Unk_DE0;
+    [FieldOffset(0xDE8)] public ulong Unk_DE8;
+    [FieldOffset(0xDF2)] public uint Unk_DF2;
+    [FieldOffset(0xDF6)] public byte Unk_DF6;
+    [FieldOffset(0xDF8)] public ushort Unk_DF8;
+    [FieldOffset(0xDFA)] public ushort Unk_DFA;
+    [FieldOffset(0xDFC)] public ushort Unk_DFC;
+    [FieldOffset(0xE08)] public ulong Unk_E08;
+    [FieldOffset(0xE10)] public byte Unk_E10;
+    [FieldOffset(0xE11)] public byte Unk_E11;
+    [FieldOffset(0xE14)] public byte Unk_E14;
+    [FieldOffset(0xE15)] public byte Unk_E15;
+    [FieldOffset(0xE16)] public byte Unk_E16;
+    [FieldOffset(0xE17)] public byte Unk_E17;
+    [FieldOffset(0xE18)] public byte Unk_E18;
+    [FieldOffset(0xE1A)] public byte Unk_E1A;
+    [FieldOffset(0xE1B)] public byte Unk_E1B;
+    [FieldOffset(0xE20)] public nint Unk_E20;
+    [FieldOffset(0xE70)] public FD4FilePathBase_tag_FD4_FILEPATH_BASE_DLSTRING FD4FilePathBase_tag_FD4_FILEPATH_BASE_DLSTRING;
+    [FieldOffset(0xEB8)] public byte Unk_EB8;
+    [FieldOffset(0xEC0)] public TWorldShiftMessageListenerProxy_GameMan TWorldShiftMessageListenerProxy_GameMan;
+}

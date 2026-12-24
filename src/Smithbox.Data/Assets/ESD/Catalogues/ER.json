@@ -2728,7 +2728,7 @@
           "Name": "PlayerStat",
           "Values": [
             {
-              "Name": "Vigor"
+              "Name": "Vitality"
             },
             {
               "Value": 1,

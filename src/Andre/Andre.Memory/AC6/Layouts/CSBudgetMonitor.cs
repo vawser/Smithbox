@@ -1,0 +1,12 @@
+using System.Runtime.InteropServices;
+
+namespace Andre.Memory.AC6;
+
+/// <summary>CSBudgetMonitor. Its size isn't known: the struct ends at the last field found.</summary>
+[GameClass("CSBudgetMonitor")]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
+public unsafe struct CSBudgetMonitor
+{
+    [FieldOffset(0x28)] public byte Unk_28;
+    [FieldOffset(0x2C)] public uint Unk_2C;
+}

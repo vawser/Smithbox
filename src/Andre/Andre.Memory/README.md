@@ -1,0 +1,62 @@
+# Andre.Memory
+
+The memory layout of each FromSoftware game, as C# structs: where the game keeps its singletons, what its classes look
+like, and which classes exist. It has no dependencies, so mods and tools can use it without the rest of Smithbox.
+
+| Namespace | Game | Traced from |
+|---|---|---|
+| `Andre.Memory.ER` | Elden Ring | 2.7.2.0 |
+| `Andre.Memory.NR` | Elden Ring: Nightreign | 1.3.3.0 |
+| `Andre.Memory.AC6` | Armored Core VI | 1.9.0.0 |
+| `Andre.Memory.SDT` | Sekiro | 1.6.0.0 |
+| `Andre.Memory.DS3` | Dark Souls III | 1.15.2.0 |
+| `Andre.Memory.DS1R` | Dark Souls: Remastered | 1.3.1.0 |
+| `Andre.Memory.DS1` | Dark Souls: Prepare to Die Edition (32-bit) | 1.0.2.0 |
+| `Andre.Memory.DS2S` | Dark Souls II: Scholar of the First Sin | 1.0.3.0 |
+| `Andre.Memory.DS2` | Dark Souls II (32-bit) | 1.0.12.0 |
+
+## Reading a running game
+
+```csharp
+using Andre.Memory;
+using Andre.Memory.ER;
+
+using var game = GameProcess.Open(EldenRing.Executable);
+if (game is null || !game.IsKnownVersion) return;
+
+unsafe
+{
+    WorldChrMan* world = Singletons.WorldChrMan.Get(game);
+    if (world == null) return;   // no world loaded
+
+    PlayerIns* player = game.ReadPointer(&world->MainPlayer);
+    if (player == null) return;
+
+    PlayerGameData* data = game.ReadPointer(&player->PlayerGameData);
+    ChrModules* modules = game.ReadPointer(&player->Base.Modules);
+    CSChrDataModule* state = game.ReadPointer(&modules->Data);
+    Console.WriteLine($"Level {game.Read(&data->Level)}, HP {game.Read(&state->Hp)} / {game.Read(&state->MaxHp)}");
+}
+```
+
+The pointers are the game's own. From another process they can't be dereferenced, but `&world->MainPlayer` is only address
+arithmetic, so it gives the address to read. Code loaded into the game can use `LocalMemory`, or dereference them directly.
+
+- **Read one field at a time.** Some classes are over 100 KB; `game.Read(world)` copies all of it.
+- **Other versions**: `Singletons.X.Get(game, new CodeImage(game))` finds the global by its signature instead of its
+  address. The field offsets can still have moved, so don't write to a version that isn't the known one.
+- **Unknown objects**: `ClassCatalogue.For(EldenRing.Executable).Identify(game, address)` names an object by its vtable.
+- **Writing** needs `GameProcess.Open(..., writable: true)`, and is for offline play only.
+- **32-bit games** store a pointer as `XAddress`, with a typed property `X` beside it. Read the first, or use
+  `(T*)game.Read(&p->XAddress)`.
+
+## What the names mean
+
+- A class has the game's own name, without `Imp` on managers. `ChrIns_198` is what `ChrIns` points to at 0x198, for a class
+  whose name the game doesn't give away.
+- `Unk_XX` is a field the game reads at that offset and size, whose meaning isn't known. An unsigned type there says
+  nothing about the sign, and an 8-byte one is often a pointer.
+- `[Source]` says how a named field is known. "inferred" means it wasn't traced.
+- Space between fields is unknown, not unused.
+
+Everything here was traced from the games' executables. The files are ordinary source: rename and add fields by hand.

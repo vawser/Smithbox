@@ -1,0 +1,17 @@
+using System.Runtime.InteropServices;
+
+namespace Andre.Memory.ER;
+
+/// <summary>What CS::PlayerIns points to at 0x6B8. It has no vtable, so the game doesn't tell its name.</summary>
+[GameClass("CS::PlayerIns+6B8")]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xD0)]
+public unsafe struct PlayerIns_6B8
+{
+    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x8)] public ulong Unk_8;
+
+    /// <summary>vtable of an embedded DLTX::DLInplaceStr&lt;1,64,DLTX::DLCodedStr&lt;1&gt; &gt;, whose own fields aren't traced</summary>
+    [FieldOffset(0x18)] public nint DLInplaceStr_1_64_DLCodedStr_1;
+    [FieldOffset(0xC0)] public ulong Unk_C0;
+    [FieldOffset(0xC8)] public ulong Unk_C8;
+}

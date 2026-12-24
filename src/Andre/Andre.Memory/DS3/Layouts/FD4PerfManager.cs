@@ -1,0 +1,16 @@
+using System.Runtime.InteropServices;
+
+namespace Andre.Memory.DS3;
+
+/// <summary>FD4PerfManager. Its size isn't known: the struct ends at the last field found.</summary>
+[GameClass("FD4PerfManager")]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x34)]
+public unsafe struct FD4PerfManager
+{
+    [FieldOffset(0x0)] public uint Unk_0;
+    [FieldOffset(0x8)] public ulong Unk_8;
+    [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x28)] public uint Unk_28;
+    [FieldOffset(0x30)] public float Unk_30;
+}

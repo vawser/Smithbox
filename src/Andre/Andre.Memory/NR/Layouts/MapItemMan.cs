@@ -1,0 +1,98 @@
+using System.Runtime.InteropServices;
+
+namespace Andre.Memory.NR;
+
+/// <summary>CS::MapItemManImpl</summary>
+[GameClass("CS::MapItemManImpl", Vtable = 0x2C234C0, Size = 0x640)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x640)]
+public unsafe struct MapItemMan
+{
+    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x1C)] public uint Unk_1C;
+    [FieldOffset(0x20)] public uint Unk_20;
+    [FieldOffset(0x24)] public uint Unk_24;
+    [FieldOffset(0x28)] public uint Unk_28;
+    [FieldOffset(0x2C)] public uint Unk_2C;
+    [FieldOffset(0x38)] public ulong Unk_38;
+    [FieldOffset(0x40)] public ulong Unk_40;
+    [FieldOffset(0x48)] public ulong Unk_48;
+    [FieldOffset(0x50)] public ulong Unk_50;
+    [FieldOffset(0x58)] public ulong Unk_58;
+    [FieldOffset(0x60)] public ulong Unk_60;
+    [FieldOffset(0x68)] public ulong Unk_68;
+    [FieldOffset(0x70)] public ulong Unk_70;
+    [FieldOffset(0x78)] public ulong Unk_78;
+    [FieldOffset(0x80)] public ulong Unk_80;
+    [FieldOffset(0x88)] public ulong Unk_88;
+    [FieldOffset(0x90)] public ulong Unk_90;
+    [FieldOffset(0x98)] public ulong Unk_98;
+    [FieldOffset(0xA0)] public ulong Unk_A0;
+    [FieldOffset(0xA8)] public ulong Unk_A8;
+    [FieldOffset(0x3E0)] public ulong Unk_3E0;
+    [FieldOffset(0x3E8)] public ulong Unk_3E8;
+    [FieldOffset(0x3F0)] public uint Unk_3F0;
+    [FieldOffset(0x3F4)] public uint Unk_3F4;
+    [FieldOffset(0x3F8)] public ulong Unk_3F8;
+    [FieldOffset(0x400)] public ulong Unk_400;
+    [FieldOffset(0x408)] public ulong Unk_408;
+    [FieldOffset(0x410)] public ulong Unk_410;
+    [FieldOffset(0x418)] public ulong Unk_418;
+    [FieldOffset(0x420)] public ulong Unk_420;
+    [FieldOffset(0x428)] public ulong Unk_428;
+    [FieldOffset(0x438)] public ushort Unk_438;
+    [FieldOffset(0x43A)] public ushort Unk_43A;
+    [FieldOffset(0x43C)] public byte Unk_43C;
+    [FieldOffset(0x440)] public ulong Unk_440;
+    [FieldOffset(0x448)] public ulong Unk_448;
+    [FieldOffset(0x450)] public ulong Unk_450;
+    [FieldOffset(0x458)] public ulong Unk_458;
+    [FieldOffset(0x460)] public ulong Unk_460;
+    [FieldOffset(0x468)] public ulong Unk_468;
+    [FieldOffset(0x470)] public ulong Unk_470;
+    [FieldOffset(0x478)] public ulong Unk_478;
+    [FieldOffset(0x480)] public ulong Unk_480;
+    [FieldOffset(0x488)] public ulong Unk_488;
+    [FieldOffset(0x490)] public ulong Unk_490;
+    [FieldOffset(0x498)] public ulong Unk_498;
+    [FieldOffset(0x4A0)] public ulong Unk_4A0;
+    [FieldOffset(0x4A8)] public ulong Unk_4A8;
+    [FieldOffset(0x4B0)] public ulong Unk_4B0;
+    [FieldOffset(0x4B8)] public ulong Unk_4B8;
+    [FieldOffset(0x4C0)] public byte Unk_4C0;
+    [FieldOffset(0x4C8)] public ulong Unk_4C8;
+    [FieldOffset(0x4D0)] public ulong Unk_4D0;
+    [FieldOffset(0x4D8)] public ulong Unk_4D8;
+    [FieldOffset(0x4E8)] public ulong Unk_4E8;
+    [FieldOffset(0x4F0)] public ulong Unk_4F0;
+    [FieldOffset(0x4F8)] public ulong Unk_4F8;
+    [FieldOffset(0x500)] public ulong Unk_500;
+    [FieldOffset(0x508)] public ulong Unk_508;
+    [FieldOffset(0x510)] public ulong Unk_510;
+    [FieldOffset(0x518)] public ulong Unk_518;
+    [FieldOffset(0x528)] public ulong Unk_528;
+    [FieldOffset(0x530)] public ulong Unk_530;
+    [FieldOffset(0x538)] public ulong Unk_538;
+    [FieldOffset(0x548)] public ulong Unk_548;
+    [FieldOffset(0x550)] public ulong Unk_550;
+    [FieldOffset(0x558)] public ulong Unk_558;
+    [FieldOffset(0x568)] public ulong Unk_568;
+    [FieldOffset(0x570)] public ulong Unk_570;
+    [FieldOffset(0x578)] public ulong Unk_578;
+    [FieldOffset(0x588)] public ulong Unk_588;
+    [FieldOffset(0x590)] public ulong Unk_590;
+    [FieldOffset(0x598)] public ulong Unk_598;
+    [FieldOffset(0x5A8)] public ulong Unk_5A8;
+    [FieldOffset(0x5B0)] public ulong Unk_5B0;
+    [FieldOffset(0x5B8)] public ulong Unk_5B8;
+    [FieldOffset(0x5C8)] public ulong Unk_5C8;
+    [FieldOffset(0x5D0)] public float Unk_5D0;
+    [FieldOffset(0x5D4)] public byte Unk_5D4;
+    [FieldOffset(0x5D8)] public uint Unk_5D8;
+    [FieldOffset(0x610)] public ulong Unk_610;
+    [FieldOffset(0x618)] public ulong Unk_618;
+    [FieldOffset(0x620)] public ulong Unk_620;
+    [FieldOffset(0x628)] public ulong Unk_628;
+    [FieldOffset(0x630)] public ulong Unk_630;
+    [FieldOffset(0x639)] public byte Unk_639;
+    [FieldOffset(0x63A)] public byte Unk_63A;
+}
