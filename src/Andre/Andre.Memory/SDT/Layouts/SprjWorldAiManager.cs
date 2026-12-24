@@ -40,11 +40,13 @@ public unsafe struct SprjWorldAiManager
     [FieldOffset(0x4C6B0)] public ulong Unk_4C6B0;
     [FieldOffset(0x4C6B8)] public byte Unk_4C6B8;
     [FieldOffset(0x4C6B9)] public byte Unk_4C6B9;
+    [FieldOffset(0x4C6BA)] public byte Unk_4C6BA;
     [FieldOffset(0x4C6C0)] public ulong Unk_4C6C0;
     [FieldOffset(0x4C6C8)] public ulong Unk_4C6C8;
     [FieldOffset(0x4C6D0)] public ulong Unk_4C6D0;
     [FieldOffset(0x4C6D8)] public uint Unk_4C6D8;
     [FieldOffset(0x4C6E0)] public float Unk_4C6E0;
     [FieldOffset(0x4C6E4)] public byte Unk_4C6E4;
+    [FieldOffset(0x4C6E8)] public uint Unk_4C6E8;
     [FieldOffset(0x4C6EC)] public ushort Unk_4C6EC;
 }

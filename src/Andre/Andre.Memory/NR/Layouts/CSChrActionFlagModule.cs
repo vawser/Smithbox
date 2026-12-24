@@ -11,6 +11,7 @@ public unsafe struct CSChrActionFlagModule
 
     /// <summary>Bit 0: IsIdle (state machine 1105 待機ステートか)</summary>
     [FieldOffset(0x10)] public byte Flags_10;
+    public readonly bool IsIdle => (Flags_10 >> 0 & 1) != 0;
     [FieldOffset(0x1C)] [Source("state machine 236 ダメージレベル取得")] public sbyte DamageLevel;
     [FieldOffset(0x1D)] [Source("state machine 398 攻撃に設定されたダメージレベル取得")] public sbyte AttackDamageLevel;
     [FieldOffset(0x20)] [Source("state machine 258 ガードレベル取得")] public uint GuardLevel;
@@ -34,6 +35,18 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 15: NegatedWhileDefenceLowered (state machine 426 カット率低下時に確率で無効化が発動したか)<br/>
     /// </summary>
     [FieldOffset(0x30)] public uint Flags_30;
+    public readonly bool GeneratesAction => (Flags_30 >> 0 & 1) != 0;
+    public readonly bool WasHit => (Flags_30 >> 1 & 1) != 0;
+    public readonly bool PlaysWeakPointAnim => (Flags_30 >> 2 & 1) != 0;
+    public readonly bool SuperArmorBroke => (Flags_30 >> 3 & 1) != 0;
+    public readonly bool SubSuperArmorBroke => (Flags_30 >> 4 & 1) != 0;
+    public readonly bool EventAnimRequested => (Flags_30 >> 5 & 1) != 0;
+    public readonly bool SummonsBuddy => (Flags_30 >> 9 & 1) != 0;
+    public readonly bool SpecialSuperArmorBreak => (Flags_30 >> 10 & 1) != 0;
+    public readonly bool LethalDamageNegated => (Flags_30 >> 11 & 1) != 0;
+    public readonly bool AutoDodged => (Flags_30 >> 13 & 1) != 0;
+    public readonly bool MistDragonBuffTriggered => (Flags_30 >> 14 & 1) != 0;
+    public readonly bool NegatedWhileDefenceLowered => (Flags_30 >> 15 & 1) != 0;
 
     /// <summary>
     /// Bit 0: WasHit (at animation end) (state machine 287 少しでもダメージを食らったか_アニメ終了)<br/>
@@ -41,6 +54,8 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 3: HitByDragonBaneDamage (state machine 298 対竜特攻ダメージか)<br/>
     /// </summary>
     [FieldOffset(0x34)] public uint Flags_34;
+    public readonly bool HitByHolyDamage => (Flags_34 >> 2 & 1) != 0;
+    public readonly bool HitByDragonBaneDamage => (Flags_34 >> 3 & 1) != 0;
     [FieldOffset(0x38)] [Source("state machine 202 食らったダメージタイプを取得")] public uint LastDamageType;
     [FieldOffset(0x3C)] [Source("state machine 222 食らったダメージ方向を取得; 8 bytes read as one, encoding not traced")] public ulong LastDamageDirection;
     [FieldOffset(0x44)] [Source("state machine 392 無効化したダメージ方向取得; 8 bytes read as one, encoding not traced")] public ulong NegatedDamageDirection;
@@ -52,9 +67,13 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 26: CanDualCast (state machine 331 二重詠唱可能か)<br/>
     /// </summary>
     [FieldOffset(0x58)] public uint Flags_58;
+    public readonly bool DamageAnimDisabled => (Flags_58 >> 7 & 1) != 0;
+    public readonly bool HookshotMode => (Flags_58 >> 15 & 1) != 0;
+    public readonly bool CanDualCast => (Flags_58 >> 26 & 1) != 0;
     [FieldOffset(0xF0)] public float Unk_F0;
     [FieldOffset(0x228)] public float Unk_228;
 
     /// <summary>Bit 4: LadderSlideFinished (state machine 353 はしご滑り降り完了)</summary>
     [FieldOffset(0x26C)] public uint Flags_26C;
+    public readonly bool LadderSlideFinished => (Flags_26C >> 4 & 1) != 0;
 }

@@ -19,5 +19,6 @@ public unsafe struct CSWorldWaypointManager
     [FieldOffset(0x111)] public byte Unk_111;
     [FieldOffset(0x112)] public byte Unk_112;
     [FieldOffset(0x114)] public float Unk_114;
+    [FieldOffset(0x140)] public ulong Unk_140;
     [FieldOffset(0x160)] public ulong Unk_160;
 }

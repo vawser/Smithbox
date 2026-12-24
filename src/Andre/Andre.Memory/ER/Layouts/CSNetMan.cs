@@ -1,8 +1,9 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSNetManImp</summary>
+/// <summary>CS::CSNetManImp. Owns everything online that is shown in the world: signs, messages, bloodstains, ghosts, invasions, colosseum and visitor matching</summary>
 [GameClass("CS::CSNetManImp", Vtable = 0x29CFEB8, Size = 0x100)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x100)]
 public unsafe struct CSNetMan
@@ -12,27 +13,74 @@ public unsafe struct CSNetMan
     [FieldOffset(0xC)] public uint Unk_C;
     [FieldOffset(0x10)] public byte Unk_10;
     [FieldOffset(0x11)] public byte Unk_11;
-    [FieldOffset(0x12)] public byte Unk_12;
+
+    /// <summary>The multiplayer session is being wrapped up.</summary>
+    [FieldOffset(0x12)] [Source("boss clear, death restart and colosseum end set it, starting to host (CB5910) and MoveMapStep clear it, TestNetStep STEP_Update reads it")] public bool IsSessionEnding;
     [FieldOffset(0x13)] public byte Unk_13;
     [FieldOffset(0x14)] public byte Unk_14;
+    [FieldOffset(0x15)] public byte Unk_15;
     [FieldOffset(0x16)] public byte Unk_16;
-    [FieldOffset(0x17)] public byte Unk_17;
-    [FieldOffset(0x18)] public byte Unk_18;
-    [FieldOffset(0x19)] public ushort Unk_19;
-    [FieldOffset(0x24)] public uint Unk_24;
-    [FieldOffset(0x30)] public uint Unk_30;
-    [FieldOffset(0x3C)] public uint Unk_3C;
-    [FieldOffset(0x68)] public CSNetSosDb* NetSosDb;
-    [FieldOffset(0x70)] public CSNetWanderingGhostDb* NetWanderingGhostDb;
-    [FieldOffset(0x78)] public CSNetBloodMessageDb* NetBloodMessageDb;
-    [FieldOffset(0x80)] public CSNetBloodStainDb* NetBloodStainDb;
-    [FieldOffset(0x88)] public CSNetBonfireDb* NetBonfireDb;
-    [FieldOffset(0x90)] public CSNetSpiritualStatueDb* NetSpiritualStatueDb;
-    [FieldOffset(0xA8)] public CSNetMan_A8* Unk_A8;
-    [FieldOffset(0xB0)] public CSNetMan_B0* Unk_B0;
-    [FieldOffset(0xB8)] public CSNetMan_B8* Unk_B8;
-    [FieldOffset(0xC0)] public nint Unk_C0;
+
+    /// <summary>The account isn't allowed to play online.</summary>
+    [FieldOffset(0x17)] [Source("CSMultiplayPrivilegeCheckStep STEP_ApplyResult sets it on failure, NetworkCheckJob shows GR_System_Message 4132 for it")] public bool HasPrivilegeError;
+
+    /// <summary>Online play is blocked because the frame rate check failed.</summary>
+    [FieldOffset(0x18)] [Source("CSNetFpsCheckStep STEP_ApplyResult sets it on failure, NetworkCheckJob shows GR_System_Message 4161 for it")] public bool HasFrameRateError;
+    [FieldOffset(0x19)] public byte Unk_19;
+    [FieldOffset(0x1A)] public byte Unk_1A;
+
+    /// <summary>Map the player is in, as used for matching.</summary>
+    [FieldOffset(0x1C)] [Source("update copies it from the pending value, B01640 fills that from the player's current block")] public int MapId;
+
+    /// <summary>PlayRegionParam ID the player is in, as used for matching.</summary>
+    [FieldOffset(0x24)] [Source("update copies it from the pending value taken from FieldArea, 1D7D30 looks it up as a play region")] public int PlayRegionId;
+
+    /// <summary>Player position used for distances to signs, messages and ghosts.</summary>
+    [FieldOffset(0x28)] [Source("update copies it from the pending value, B01640 reads it from the main player")] public Vector3 PlayerPosition;
+
+    /// <summary>Radians.</summary>
+    [FieldOffset(0x34)] [Source("update copies it from the pending value, B01640 takes the Y part of the player's rotation")] public float PlayerYaw;
+    [FieldOffset(0x3C)] [Source("update copies it from the pending value, B01640 reads PlayerGameData's level, 1D7D30 compares it with a sign's level")] public int PlayerLevel;
+
+    /// <summary>Becomes MapId at the next update.</summary>
+    [FieldOffset(0x40)] [Source("B01640 writes it from the player's current block")] public int PendingMapId;
+
+    /// <summary>Becomes PlayRegionId at the next update.</summary>
+    [FieldOffset(0x48)] [Source("B01640 writes it from FieldArea")] public int PendingPlayRegionId;
+
+    /// <summary>Becomes PlayerPosition at the next update.</summary>
+    [FieldOffset(0x4C)] [Source("B01640 writes the main player's position")] public Vector3 PendingPlayerPosition;
+
+    /// <summary>Becomes PlayerYaw at the next update.</summary>
+    [FieldOffset(0x58)] [Source("B01640 writes the main player's rotation Y")] public float PendingPlayerYaw;
+
+    /// <summary>Becomes PlayerLevel at the next update.</summary>
+    [FieldOffset(0x60)] [Source("B01640 writes PlayerGameData's level")] public int PendingPlayerLevel;
+
+    /// <summary>Summon signs.</summary>
+    [FieldOffset(0x68)] [Source("created by 1CD9C0")] public CSNetSosDb* SosDb;
+
+    /// <summary>Ghosts of other players that walk by.</summary>
+    [FieldOffset(0x70)] [Source("created by 1CD9C0")] public CSNetWanderingGhostDb* WanderingGhostDb;
+
+    /// <summary>Player messages.</summary>
+    [FieldOffset(0x78)] [Source("created by 1CD9C0")] public CSNetBloodMessageDb* BloodMessageDb;
+
+    /// <summary>Bloodstains and their death replays.</summary>
+    [FieldOffset(0x80)] [Source("created by 1CD9C0")] public CSNetBloodStainDb* BloodStainDb;
+
+    /// <summary>State of the graces.</summary>
+    [FieldOffset(0x88)] [Source("created by 1CD9C0")] public CSNetBonfireDb* BonfireDb;
+
+    /// <summary>Spirit statues of other players.</summary>
+    [FieldOffset(0x90)] [Source("created by 1CD9C0")] public CSNetSpiritualStatueDb* SpiritualStatueDb;
+    [FieldOffset(0xA8)] [Source("created by 1CD9C0, runs the break-in jobs")] public InvasionCtrl* InvasionCtrl;
+    [FieldOffset(0xB0)] [Source("created by 1CD9C0, holds CSQuickMatchingCtrl and CSBattleRoyalContext")] public QuickMatchMan* QuickMatchMan;
+    [FieldOffset(0xB8)] [Source("created by 1CD9C0, both halves update as CSVisitorMatchingCtrl")] public VisitorMatching* VisitorMatching;
+    [FieldOffset(0xC0)] public CSNetMan_C0* Unk_C0;
     [FieldOffset(0xC8)] public CSEzUpdateTask_CSEzTask EzUpdateTask_CSEzTask;
-    [FieldOffset(0xF3)] public byte Unk_F3;
-    [FieldOffset(0xF8)] public nint Unk_F8;
+
+    /// <summary>When set, everything online counts as coming from the player's own password group. Nothing was found that sets it.</summary>
+    [FieldOffset(0xF3)] [Source("inferred: only the constructor writes it (0) and the update skips it, A13A50 and A13EF0 then answer \"own group\" without comparing the player's group passwords, 60BB00 picks sosSignSfxId by it")] public bool ForceGroupPassword;
+    [FieldOffset(0xF8)] public CSNetMan_F8* Unk_F8;
 }

@@ -12,5 +12,6 @@ public unsafe struct CSLuaEventMan_8
     [FieldOffset(0x70)] public byte Unk_70;
     [FieldOffset(0x71)] public byte Unk_71;
     [FieldOffset(0x72)] public byte Unk_72;
+    [FieldOffset(0x73)] public byte Unk_73;
     [FieldOffset(0x88)] public uint Unk_88;
 }

@@ -8,7 +8,14 @@ namespace Andre.Memory.ER;
 public unsafe struct GXShadowMap
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x120)] public GXDepthStencilBuffer* GXDepthStencilBuffer;
+    [FieldOffset(0x114)] [Source("1C4F4B0 creates the depth texture with it")] public int Width;
+    [FieldOffset(0x118)] [Source("1C4F4B0 creates the depth texture with it")] public int Height;
+
+    /// <summary>Texture the shadow depth is drawn into.</summary>
+    [FieldOffset(0x120)] [Source("1C4F4B0 creates or borrows it")] public GXDepthStencilBuffer* DepthTexture;
     [FieldOffset(0x130)] public ulong Unk_130;
-    [FieldOffset(0x140)] public ulong Unk_140;
+    [FieldOffset(0x13E)] [Source("set at the end of 1C4F4B0, cleared by 1C4F410")] public bool IsCreated;
+
+    /// <summary>Pool the texture was borrowed from, empty when the shadow map owns it.</summary>
+    [FieldOffset(0x140)] [Source("1C4F410 gives DepthTexture back to it")] public nint TexturePool;
 }

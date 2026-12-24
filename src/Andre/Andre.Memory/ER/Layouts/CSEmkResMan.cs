@@ -8,6 +8,11 @@ namespace Andre.Memory.ER;
 public unsafe struct CSEmkResMan
 {
     [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x490)] public ulong Unk_490;
+    [FieldOffset(0x498)] public ulong Unk_498;
+    [FieldOffset(0x4A0)] public ulong Unk_4A0;
+    [FieldOffset(0x4A8)] public ulong Unk_4A8;
+    [FieldOffset(0x4B0)] public ulong Unk_4B0;
     [FieldOffset(0x4B8)] public ulong Unk_4B8;
     [FieldOffset(0x4C0)] public ulong Unk_4C0;
     [FieldOffset(0x4D0)] public ulong Unk_4D0;

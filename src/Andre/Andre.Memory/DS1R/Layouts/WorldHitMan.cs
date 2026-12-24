@@ -14,6 +14,8 @@ public unsafe struct WorldHitMan
     [FieldOffset(0x28)] public uint Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
     [FieldOffset(0x1168)] public ulong Unk_1168;
+    [FieldOffset(0x1180)] public ulong Unk_1180;
+    [FieldOffset(0x1188)] public ulong Unk_1188;
     [FieldOffset(0x1190)] public ulong Unk_1190;
     [FieldOffset(0x1198)] public ulong Unk_1198;
     [FieldOffset(0x11A0)] public ulong Unk_11A0;

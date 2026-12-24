@@ -18,14 +18,20 @@ public unsafe struct GXRenderingSystem_12628
     [FieldOffset(0x2C)] public uint Unk_2C;
     [FieldOffset(0x30)] public GXRenderingSystem_12628* Unk_30;
     [FieldOffset(0x38)] public uint Unk_38;
+    [FieldOffset(0x50)] public float Unk_50;
     [FieldOffset(0x68)] public float Unk_68;
     [FieldOffset(0x80)] public float Unk_80;
     [FieldOffset(0x98)] public float Unk_98;
     [FieldOffset(0xB0)] public float Unk_B0;
+    [FieldOffset(0xC8)] public float Unk_C8;
     [FieldOffset(0xE0)] public float Unk_E0;
     [FieldOffset(0x128)] public float Unk_128;
+    [FieldOffset(0x140)] public float Unk_140;
     [FieldOffset(0x158)] public float Unk_158;
     [FieldOffset(0x170)] public float Unk_170;
     [FieldOffset(0x188)] public float Unk_188;
+    [FieldOffset(0x1A0)] public float Unk_1A0;
+    [FieldOffset(0x1B8)] public float Unk_1B8;
+    [FieldOffset(0x1D0)] public float Unk_1D0;
     [FieldOffset(0x1E8)] public float Unk_1E8;
 }

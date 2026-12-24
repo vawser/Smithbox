@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.SDT;
@@ -38,6 +39,8 @@ public unsafe struct WorldChrManDbgImp
     [FieldOffset(0x76)] public byte Unk_76;
     [FieldOffset(0x77)] public byte Unk_77;
     [FieldOffset(0x78)] public byte Unk_78;
+    [FieldOffset(0x80)] public Vector4 Unk_80;
+    [FieldOffset(0xA0)] public byte Unk_A0;
     [FieldOffset(0xA4)] public float Unk_A4;
     [FieldOffset(0xA8)] public float Unk_A8;
     [FieldOffset(0xAC)] public float Unk_AC;
@@ -59,6 +62,7 @@ public unsafe struct WorldChrManDbgImp
     [FieldOffset(0x118)] public float Unk_118;
     [FieldOffset(0x11C)] public byte Unk_11C;
     [FieldOffset(0x11D)] public byte Unk_11D;
+    [FieldOffset(0x124)] public ulong Unk_124;
     [FieldOffset(0x12C)] public float Unk_12C;
     [FieldOffset(0x130)] public float Unk_130;
     [FieldOffset(0x134)] public float Unk_134;
@@ -74,6 +78,7 @@ public unsafe struct WorldChrManDbgImp
     [FieldOffset(0x183)] public byte Unk_183;
     [FieldOffset(0x184)] public byte Unk_184;
     [FieldOffset(0x185)] public byte Unk_185;
+    [FieldOffset(0x186)] public byte Unk_186;
     [FieldOffset(0x187)] public byte Unk_187;
     [FieldOffset(0x188)] public byte Unk_188;
     [FieldOffset(0x189)] public byte Unk_189;
@@ -86,4 +91,5 @@ public unsafe struct WorldChrManDbgImp
     [FieldOffset(0x19C)] public byte Unk_19C;
     [FieldOffset(0x1A0)] public float Unk_1A0;
     [FieldOffset(0x1A4)] public float Unk_1A4;
+    [FieldOffset(0x1D0)] public byte Unk_1D0;
 }

@@ -10,4 +10,5 @@ public unsafe struct CSBlockPlayerListImp
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x28)] public uint Unk_28;
     [FieldOffset(0x40)] public CSEzUpdateTask_CSEzTask EzUpdateTask_CSEzTask;
+    [FieldOffset(0x68)] public ulong Unk_68;
 }

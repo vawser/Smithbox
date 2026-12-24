@@ -30,6 +30,7 @@ public unsafe struct CSWorldAiManager
     [FieldOffset(0x27D8)] public ulong Unk_27D8;
     [FieldOffset(0x27E0)] public DLNonCopyable DLNonCopyable;
     [FieldOffset(0x34E0)] public DLNonCopyable DLNonCopyable_34E0;
+    [FieldOffset(0x3720)] public ulong Unk_3720;
     [FieldOffset(0x38E8)] public ulong Unk_38E8;
     [FieldOffset(0x38F0)] public ulong Unk_38F0;
     [FieldOffset(0x3908)] public CSWorldAiManager_3908* Unk_3908;
@@ -44,14 +45,22 @@ public unsafe struct CSWorldAiManager
     [FieldOffset(0x3950)] public ulong Unk_3950;
     [FieldOffset(0x3958)] public ulong Unk_3958;
     [FieldOffset(0x39A8)] public ulong Unk_39A8;
+    [FieldOffset(0x39B0)] public uint Unk_39B0;
     [FieldOffset(0x39C0)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
     [FieldOffset(0x39E8)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask_39E8;
     [FieldOffset(0x3A10)] public byte Unk_3A10;
+    [FieldOffset(0x3A12)] public byte Unk_3A12;
     [FieldOffset(0x3A18)] public uint Unk_3A18;
     [FieldOffset(0x3A20)] public float Unk_3A20;
     [FieldOffset(0x3A24)] public byte Unk_3A24;
     [FieldOffset(0x3A34)] public byte Unk_3A34;
-    [FieldOffset(0x3A56)] public byte Unk_3A56;
+    [FieldOffset(0x3A35)] public byte Unk_3A35;
+    [FieldOffset(0x3A38)] public ulong Unk_3A38;
+    [FieldOffset(0x3A40)] public float Unk_3A40;
+    [FieldOffset(0x3A44)] public float Unk_3A44;
+    [FieldOffset(0x3A48)] public byte Unk_3A48;
+    [FieldOffset(0x3A4C)] public float Unk_3A4C;
+    [FieldOffset(0x3A50)] public ulong Unk_3A50;
     [FieldOffset(0x3A60)] public ulong Unk_3A60;
     [FieldOffset(0x3A68)] public ulong Unk_3A68;
 }

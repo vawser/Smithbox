@@ -13,11 +13,10 @@ public unsafe struct FlverModel
     [FieldOffset(0x40)] public DLNonCopyable DLNonCopyable_40;
     [FieldOffset(0x58)] public MdlPrim MdlPrim;
     [FieldOffset(0x88)] public MdlMat MdlMat;
-
-    /// <summary>vtable of an embedded NS_FRPG::MdlTex, whose own fields aren't traced</summary>
-    [FieldOffset(0xA0)] public nint MdlTex;
+    [FieldOffset(0xA0)] public MdlTex MdlTex;
     [FieldOffset(0xB8)] public MdlDmy MdlDmy;
     [FieldOffset(0xE0)] public MdlDrawInfo MdlDrawInfo;
     [FieldOffset(0x100)] public DLNonCopyable DLNonCopyable_100;
     [FieldOffset(0x110)] public ulong Unk_110;
+    [FieldOffset(0x138)] public byte Unk_138;
 }

@@ -16,7 +16,16 @@ public unsafe struct GXRenderingSystem_12620
     [FieldOffset(0xD)] public byte Unk_D;
     [FieldOffset(0xE)] public byte Unk_E;
     [FieldOffset(0xF)] public byte Unk_F;
+    [FieldOffset(0x10)] public byte Unk_10;
+    [FieldOffset(0x14)] public uint Unk_14;
+    [FieldOffset(0x18)] public uint Unk_18;
     [FieldOffset(0x1C)] public byte Unk_1C;
+    [FieldOffset(0x1D)] public byte Unk_1D;
+    [FieldOffset(0x1E)] public byte Unk_1E;
+    [FieldOffset(0x20)] public uint Unk_20;
+    [FieldOffset(0x24)] public uint Unk_24;
+    [FieldOffset(0x28)] public float Unk_28;
+    [FieldOffset(0x2C)] public byte Unk_2C;
     [FieldOffset(0x30)] public byte Unk_30;
     [FieldOffset(0x34)] public uint Unk_34;
     [FieldOffset(0x38)] public uint Unk_38;

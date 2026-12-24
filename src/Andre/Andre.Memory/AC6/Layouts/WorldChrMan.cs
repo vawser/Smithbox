@@ -27,11 +27,12 @@ public unsafe struct WorldChrMan
     [FieldOffset(0x6538)] public ulong Unk_6538;
     [FieldOffset(0x65E8)] public ulong Unk_65E8;
     [FieldOffset(0x6640)] public ulong Unk_6640;
-    [FieldOffset(0xA558)] public int Unk_A558;
+    [FieldOffset(0xA558)] public uint Unk_A558;
     [FieldOffset(0xA568)] public ulong Unk_A568;
     [FieldOffset(0xA588)] public ulong Unk_A588;
     [FieldOffset(0xA590)] public ulong Unk_A590;
     [FieldOffset(0xA5A0)] [Source("SpEffect give trace")] public PlayerIns* MainPlayer;
+    [FieldOffset(0xA5A8)] public ulong Unk_A5A8;
     [FieldOffset(0xA5B0)] public byte Unk_A5B0;
     [FieldOffset(0xA5B1)] public byte Unk_A5B1;
     [FieldOffset(0xA5C0)] public uint Unk_A5C0;
@@ -50,6 +51,7 @@ public unsafe struct WorldChrMan
     [FieldOffset(0xA628)] public uint Unk_A628;
     [FieldOffset(0xA640)] public ulong Unk_A640;
     [FieldOffset(0xA648)] public ulong Unk_A648;
+    [FieldOffset(0xA650)] public ulong Unk_A650;
     [FieldOffset(0xA658)] public ulong Unk_A658;
     [FieldOffset(0xA660)] public ulong Unk_A660;
     [FieldOffset(0xA668)] public ulong Unk_A668;
@@ -57,6 +59,8 @@ public unsafe struct WorldChrMan
     [FieldOffset(0xA678)] public float Unk_A678;
     [FieldOffset(0xA67C)] public byte Unk_A67C;
     [FieldOffset(0xA680)] public float Unk_A680;
+    [FieldOffset(0xA684)] public byte Unk_A684;
+    [FieldOffset(0xA685)] public byte Unk_A685;
     [FieldOffset(0xA688)] public WorldChrMan_A688* Unk_A688;
     [FieldOffset(0xA690)] public Vector4 Unk_A690;
     [FieldOffset(0xA6A0)] public Vector4 Unk_A6A0;

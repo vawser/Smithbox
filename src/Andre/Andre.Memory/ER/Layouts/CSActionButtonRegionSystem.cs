@@ -9,7 +9,7 @@ public unsafe struct CSActionButtonRegionSystem
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x20)] public ulong Unk_20;
-
-    /// <summary>vtable of an embedded DLKR::DLPlainLightMutex, whose own fields aren't traced</summary>
-    [FieldOffset(0x460)] public nint DLPlainLightMutex;
+    [FieldOffset(0x450)] public byte Unk_450;
+    [FieldOffset(0x454)] public uint Unk_454;
+    [FieldOffset(0x460)] public DLPlainLightMutex DLPlainLightMutex;
 }

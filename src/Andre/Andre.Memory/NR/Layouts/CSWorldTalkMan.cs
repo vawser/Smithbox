@@ -27,7 +27,7 @@ public unsafe struct CSWorldTalkMan
     [FieldOffset(0x72A0)] public uint Unk_72A0;
     [FieldOffset(0x72A8)] public ulong Unk_72A8;
     [FieldOffset(0x72B0)] public uint Unk_72B0;
-    [FieldOffset(0x72B4)] public uint Unk_72B4;
+    [FieldOffset(0x72B4)] public float Unk_72B4;
     [FieldOffset(0x72BC)] public float Unk_72BC;
     [FieldOffset(0x72C0)] public float Unk_72C0;
     [FieldOffset(0x72C4)] public float Unk_72C4;

@@ -12,5 +12,7 @@ public unsafe struct PlayerGameData_6F8
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x20)] public ulong Unk_20;
     [FieldOffset(0x28)] public ulong Unk_28;
-    [FieldOffset(0x1F80)] public uint Unk_1F80;
+    [FieldOffset(0x1F78)] public ulong Unk_1F78;
+    [FieldOffset(0x1F80)] public ushort Unk_1F80;
+    [FieldOffset(0x1F82)] public ushort Unk_1F82;
 }

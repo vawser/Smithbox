@@ -6,28 +6,28 @@ ActionCameraOperator	10F4888		PerspectiveCameraOperator@0|CameraOperator@0
 ActiveSignManager	10CB200	B8	DLUT::DLNonCopyable@0
 AiManager	10EDB58	3220	
 AiPlayerGameParamCalculator	10C9F58	20	ChrGameParamCalculator@0
-AniFileAnimationAdapter	11DD638		MdlSkeletalAnimation@0|DLUT::DLReferenceCountObject@0
+AniFileAnimationAdapter	11DD638	50	MdlSkeletalAnimation@0|DLUT::DLReferenceCountObject@0
 AniFileAnimationSampler	11DEEC8	70	MdlAnimationSampler@0
 AniFileContainer	11D9E68	60	MdlSkeletalAnimationContainer@0
 AnimFileInfo	11DD688		
 AnimObjectInfo	11DEFA0		
 Ap2AnimFile	11DD698		
-Ap2AnimFileSingle	11DD718		Ap2AnimFile@0
+Ap2AnimFileSingle	11DD718	30	Ap2AnimFile@0
 Ap2CamAnim	11DEF88		Ap2TodAnim@0
 Ap2TodAnim	11DEF78		
 AppBlackOutFilter	10AD078	320	GXFilterBase@0|GXDrawItem@0
-AppDLCContentsInfoAccessor	10C4E68		DLCContentsInfoAccessor@0
+AppDLCContentsInfoAccessor	10C4E68	8	DLCContentsInfoAccessor@0
 AppDebugManager	10ACB38	118	DebugManager@0
-AppDecalManager	10F59B8		GXDecalManager@0
+AppDecalManager	10F59B8	2D8	GXDecalManager@0
 AppDecalResourceObject	10ACED8	E0	FileResourceObject@0|ResourceObject@0
-AppDeferredDecalRenderer	10F59E0		GXDeferredDecalRenderer@0
-AppDrawVolumeFog	10AD148		GXDrawItem@0
+AppDeferredDecalRenderer	10F59E0	8	GXDeferredDecalRenderer@0
+AppDrawVolumeFog	10AD148	B0	GXDrawItem@0
 AppFgCopyCtrl	10ADB28	1E0	AppFgCtrl@0
-AppFgCopyFlver	10ADB88		AppFgFlver@0
+AppFgCopyFlver	10ADB88	B0	AppFgFlver@0
 AppFgCtrl	10F8A08	1D0	
-AppFgFlver	10F8CD8		
+AppFgFlver	10F8CD8	A8	
 AppFgFlverMaterialPatch	10F8FA8		Flver::FlverModelMaterialPatch@0
-AppFgFlverTransformer	10F8FC8		
+AppFgFlverTransformer	10F8FC8	A8	
 AppFgFlverVertex	10F8FF8		Flver::FlverModelVertexStreamPatch@0
 AppFgResource	10F9010	60	DLUT::DLReferenceCountObject@0
 AppFgResourceObject	10F9028	118	FileResourceObject@0|ResourceObject@0
@@ -40,33 +40,33 @@ AppFlverModelData	10DCF88	110
 AppFlverModelInstanceParam	10DD1B0		Flver::FlverModelInstanceParam@0
 AppFlverModelResourceObject	10F40B8	F0	FileResourceObject@0|ResourceObject@0
 AppFlverModelShaderReplacer	10D06A8	30	FlverModelShaderReplacer@0
-AppFlverResourceFactory	10DD5E8		Flver::FlverResourceFactory@0
+AppFlverResourceFactory	10DD5E8	F8	Flver::FlverResourceFactory@0
 AppFlverShaderGroup	10DD970	6A0	ShaderGroup@0|DLUT::DLReferenceCountObject@0|AppFlverShaderReloadListener@10
 AppFlverShaderInfoTable	10D08B8	30	DLUT::DLSaxEventListener@0
 AppFlverShaderReloadListener	10DD958		
 AppFogFilter	10AD218	140	GXFilterBase@0|GXDrawItem@0
 AppGUIRender	11DD7E8		GuiFramework::GUIRenderImpl@0|GuiFramework::GUIRenderImplBase@0
 AppGUIRootWindow	11DD908	128	GuiFramework::GUIRootWindow@0|GuiFramework::GUIWidget@0|GuiFramework::GUIWindowBase@0|GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
-AppGUISystem	11DBCA8		GuiFramework::GUISystem@0|GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
+AppGUISystem	11DBCA8	BC0	GuiFramework::GUISystem@0|GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
 AppLightFilter	10AD600	270	GXFilterBase@0|GXDrawItem@0
 AppMaterialParamAlphaRef	10DE258	20	MaterialParam@0
 AppMaterialParamBlendMode	10DE2C8	18	MaterialParam@0
-AppMaterialParamHairSpecular	10D0A88		MaterialParam@0
-AppMaterialParamRimLighting	10D0C38		MaterialParam@0
+AppMaterialParamHairSpecular	10D0A88	40	MaterialParam@0
+AppMaterialParamRimLighting	10D0C38	20	MaterialParam@0
 AppMaterialParamSpecular	10DE338	20	MaterialParam@0
 AppMtdMaterialParamSolver	10DE1D0		MtdMaterialParamSolver@0
-AppPrefabSystem	10F89E8		PrefabSystem@0
-AppPresenceManager	10CACD0		PresenceManager@0
-AppResourceManager	10F4220		AppResourceManagerBase@0|LiveResourceManager@0
+AppPrefabSystem	10F89E8	80	PrefabSystem@0
+AppPresenceManager	10CACD0	18	PresenceManager@0
+AppResourceManager	10F4220	150	AppResourceManagerBase@0|LiveResourceManager@0
 AppResourceManagerBase	10D8CC8		LiveResourceManager@0
 AppResourceMemoryWatchDog	10D9360		ResourceMemoryWatchDog@0
 AppScreenSpaceShadow	10F5148		GXScreenSpaceShadow@0|GXDrawItem@0
 AppSoundID	10E7810		Sound::SoundID@0
-AppSoundManager	10DA628		Sound::SoundManager@0
+AppSoundManager	10DA628	2030	Sound::SoundManager@0
 AppSoundObject	10DA6D8		Sound::SoundObject@0
 AppSoundSlotCtrl	10DA6E8		
 AppSystemMessageListener	10ED078		
-AppTrophyManager	10CFED0		TrophyManager@0
+AppTrophyManager	10CFED0	18	TrophyManager@0
 AppTrophyManagerImp_win	10D0148	20	TrophyManagerImp_win@0|DLKR::DLRunnable@0
 AppVignettingFilter	10AD988	70	GXFilterBase@0|GXDrawItem@0
 AppVolumeFogFilter	10ADA48	B0	GXFilterBase@0|GXDrawItem@0
@@ -74,35 +74,35 @@ AssetConfigData	10F6380		DLUT::DLReferenceCountObject@0
 BhdFileCap	11D8248		FileResourceObject@0|ResourceObject@0
 BhdMultiMountFileCap	11D8398		BhdFileCap@0|FileResourceObject@0|ResourceObject@0
 BinderHeaderResourceObject	11D8B78	150	ResourceObject@0
-BinderMemoryResourceObject	11D88D8		BinderResourceObject@0|ResourceObject@0
+BinderMemoryResourceObject	11D88D8	128	BinderResourceObject@0|ResourceObject@0
 BinderResourceObject	11D8848		ResourceObject@0
-BloodMessageSetCtrl	10CACE8		SignSetCommonCtrl@0|DLUT::DLNonCopyable@0|IBloodMessageSetCtrl@28
+BloodMessageSetCtrl	10CACE8	58	SignSetCommonCtrl@0|DLUT::DLNonCopyable@0|IBloodMessageSetCtrl@28
 BloodstainPool	10CAEC8		
-BloodstainSetCtrl	10CAED8		SignSetCommonCtrl@0|DLUT::DLNonCopyable@0|IBloodstainSetCtrl@28|DLUT::DLNonCopyable@28|ActiveSignEventListener@30
-BndMountDeviceCap	11DCCE8		MountDeviceCap@0|ResourceObject@0
+BloodstainSetCtrl	10CAED8	80	SignSetCommonCtrl@0|DLUT::DLNonCopyable@0|IBloodstainSetCtrl@28|DLUT::DLNonCopyable@28|ActiveSignEventListener@30
+BndMountDeviceCap	11DCCE8	A0	MountDeviceCap@0|ResourceObject@0
 BndMultiMountDevice	11DCB98	88	DLIO::DLFileDevice@0
 BndMultiMountDeviceCap	11DCE88	C0	MountDeviceCap@0|ResourceObject@0
 BossActionCtrl	10EEC98	1B0	EnemyActionCtrlBase@0|CharacterActionCtrl@0
-BossAttackCtrl	10EF0E0		
-BossDamageMotionCtrl	10EEFB8		ChrMotionSubComponent@0
-BossEnemyGeneratorCtrl	10BECD8		
-BossEquipWeaponCtrl	10EF0F8		EnemyEquipWeaponCtrl@0|ChrEquipWeaponCtrl@0
+BossAttackCtrl	10EF0E0	18	
+BossDamageMotionCtrl	10EEFB8	90	ChrMotionSubComponent@0
+BossEnemyGeneratorCtrl	10BECD8	60	
+BossEquipWeaponCtrl	10EF0F8	178	EnemyEquipWeaponCtrl@0|ChrEquipWeaponCtrl@0
 BossMorphemeCtrl	10EEF10	50	ChrMorphemeCtrl@0
-BossMovementCtrl	10EF038		EnemyMovementCtrl@0|CharacterMovementCtrl@0
+BossMovementCtrl	10EF038	140	EnemyMovementCtrl@0|CharacterMovementCtrl@0
 BossOperator	10EEF48	F0	EnemyOperator@0|CharacterOperator@0
 BossUniqueBaseCtrl	10BECF8		
 BtabFileCap	10C7408	D0	FileResourceObject@0|ResourceObject@0
 BtlFileCap	10C7548	D0	FileResourceObject@0|ResourceObject@0
 BtpbFileCap	10C7688	D0	FileResourceObject@0|ResourceObject@0
-BulletAttachMotion	10BEDB8		BulletMotionBase@0
+BulletAttachMotion	10BEDB8	D0	BulletMotionBase@0
 BulletEmitterCtrl	10EDFE8	140	
-BulletEmitterPacketReceiver	10BEEB8		NetPacketReceiver@0
+BulletEmitterPacketReceiver	10BEEB8	20	NetPacketReceiver@0
 BulletMotionBase	10EE138		
-BulletObject	10EE188		BulletObjectBase@0|GameEntity@0|GameObject@0
+BulletObject	10EE188	1E0	BulletObjectBase@0|GameEntity@0|GameObject@0
 BulletObjectBase	10EE278		GameEntity@0|GameObject@0
 BulletPacketReceiver	10BEF70	28	NetPacketReceiver@0
-BulletRenderer	10EE2C8		
-BulletShotMotion	10BEFC8		BulletMotionBase@0
+BulletRenderer	10EE2C8	80	
+BulletShotMotion	10BEFC8	100	BulletMotionBase@0
 CBaseRenderer	1291F38		CBaseFilter@0|CUnknown@0|INonDelegatingUnknown@0|CBaseObject@8|IBaseFilter@18|IMediaFilter@18|IPersist@18|IUnknown@18|IAMovieSetup@20|IUnknown@20
 CBaseVideoRenderer	1292158		CBaseRenderer@0|CBaseFilter@0|CUnknown@0|INonDelegatingUnknown@0|CBaseObject@8|IBaseFilter@18|IMediaFilter@18|IPersist@18|IUnknown@18|IAMovieSetup@20|IUnknown@20|IQualProp@158|IUnknown@158|IQualityControl@160|IUnknown@160
 CCallResult<DLNRD::SteamSessionLight,LobbyCreated_t>	11B0F70		CCallbackBase@0
@@ -134,7 +134,7 @@ CSNWD::FSDPSocket	1216FE8	248	CSNW::CSSocket@0
 CSNWD::UDPSocketBase	1216068		
 CSNWD::UDPSocketFactory	1211BD0		CSNW::CSSocketFactory@0|CSNW::CSProtocolInfo@0
 CSNWD::Win32UDPSocket	12160E8	48	CSNWD::UDPSocketBase@0
-CameraManager	10F45A8		
+CameraManager	10F45A8	460	
 CameraOperator	11D4698		
 CameraRigidBody	10F48F8	50	PXRigidBody@0|PXEntity@0|hkpContactListener@40
 CategoryListCtrl	10B8A38		FrontendEx::FexGridControl@0|FrontendEx::FexGroupGrid@0|FrontendEx::FexGroupList<FeGroupGrid>@0|FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@58|FrontendEx::FeGroupStack@58
@@ -145,17 +145,17 @@ CharacterCtrl	10DF218	480	CharacterCtrlBase@0|GameEntity@0|GameObject@0
 CharacterCtrlBase	10DF618		GameEntity@0|GameObject@0
 CharacterDamageCtrl	10DF980		
 CharacterHorizontalSfxSlotCtrl	10E0938	60	SfxSlotCtrl@0
-CharacterLockTargetCtrl	10DFA18		
-CharacterManager	10E16D8		
+CharacterLockTargetCtrl	10DFA18	58	
+CharacterManager	10E16D8	DB0	
 CharacterModelCtrl	10DFA68	4D0	GXDrawItem@0
 CharacterMovementCtrl	10E07F8		
-CharacterOperator	10DFAD8		
-CharacterRigidBody	10E0798		
+CharacterOperator	10DFAD8	30	
+CharacterRigidBody	10E0798	6F0	
 CharacterSfxSlotCtrl	10E08D8	60	SfxSlotCtrl@0
 CharacterSoundSlotCtrl	10C1F50	20	AppSoundSlotCtrl@0
 CharacterTimeActEventHandler	10E03E8	20	TimeActEventHandler@0
-ChrActionSfxCtrl	10BF120		
-ChrAi	10EDB78		ChrAiBase@0
+ChrActionSfxCtrl	10BF120	38	
+ChrAi	10EDB78	A80	ChrAiBase@0
 ChrAiBase	10EDD08		
 ChrAiManipulator	10E3AF8	28	ChrManipulator@0
 ChrAiMapObjectCtrl	10BE948		
@@ -163,13 +163,13 @@ ChrAiNavimeshCtrl	10EDE30
 ChrAsmCommonResData	10C0248	50	DLUT::DLReferenceCountObject@0
 ChrAsmCopyCtrl	10C0298	60	ChrAsmCtrl@0
 ChrAsmCopyModel	10C0388	1050	ChrAsmModel@0|GXDrawItem@0
-ChrAsmCopyModelFace	10C0428		ChrAsmModelFace@0|ChrAsmModelBase@0
+ChrAsmCopyModelFace	10C0428	130	ChrAsmModelFace@0|ChrAsmModelBase@0
 ChrAsmCtrl	10E0A38		
 ChrAsmModel	10E0B28	1040	GXDrawItem@0
 ChrAsmModelBase	10E0C08		
-ChrAsmModelFace	10E0D78		ChrAsmModelBase@0
+ChrAsmModelFace	10E0D78	120	ChrAsmModelBase@0
 ChrAsmModelMaterialPatch	10E0FD8		Flver::FlverModelMaterialPatch@0
-ChrAsmModelParts	10E0FF8		ChrAsmModelBase@0
+ChrAsmModelParts	10E0FF8	390	ChrAsmModelBase@0
 ChrAsmModelPose	10E1348		
 ChrAsmModelPoseBone	10E13E8	110	ChrAsmModelPose@0
 ChrAsmModelPoseDummyPolygon	10E1398	28	ChrAsmModelPose@0
@@ -178,35 +178,35 @@ ChrAsmResidentResManager	10C0840	C0
 ChrAsmResidentResource	10C0858	D0	ChrAsmResource@0
 ChrAsmResource	10E1498		
 ChrAttackDamageCtrl	10E44C8	1690	
-ChrAttackMotionCtrl	10E1AA0		ChrMotionSubComponent@0
+ChrAttackMotionCtrl	10E1AA0	70	ChrMotionSubComponent@0
 ChrBodyScale	10E1520		
 ChrClothCtrl	10E4248		
-ChrCollideNotifyComponent	10EE868		GameEntityCollideNotifyInterface@0|GameEntityComponent@0
+ChrCollideNotifyComponent	10EE868	38	GameEntityCollideNotifyInterface@0|GameEntityComponent@0
 ChrCollideReactionCtrl	10EE970	20	DLUT::DLNonCopyable@0
-ChrConditionMotionCtrl	10E2200		ChrMotionSubComponent@0
+ChrConditionMotionCtrl	10E2200	68	ChrMotionSubComponent@0
 ChrCullingGroupCtrl	10BFDD8	68	
 ChrDamageActionCtrl	10BF178		
-ChrDamageMotionCtrl	10E2330		ChrMotionSubComponent@0
+ChrDamageMotionCtrl	10E2330	A0	ChrMotionSubComponent@0
 ChrDamagePacketReceiver	10C1650		NetPacketReceiver@0
 ChrDeadActionCtrl	10BF308	78	
 ChrDeadPacketReceiver	10C1668		NetPacketReceiver@0
 ChrDodgeCtrl	10E0600		
-ChrDodgeMotionCtrl	10E2538		ChrMotionSubComponent@0
+ChrDodgeMotionCtrl	10E2538	90	ChrMotionSubComponent@0
 ChrDownActionCtrl	10BF148		
 ChrEquipBrokenActionCtrl	10BF348		
 ChrEquipPacketReceiver	10C1680	8	NetPacketReceiver@0
 ChrEquipSfxSlotCtrl	10C0C68	68	SfxSlotCtrl@0
 ChrEquipWeaponCtrl	10C0198	150	
-ChrEventActionCtrl	10E0638		
-ChrEventActionMotionCtrl	10E2710		ChrMotionSubComponent@0
-ChrEventBallistaActionCtrl	10BF3B8		ChrEventSubActionCtrl@0
-ChrEventDoorActionCtrl	10BF468		ChrEventSubActionCtrl@0
-ChrEventGimmickActionCtrl	10BF6D8		ChrEventSubActionCtrl@0
-ChrEventKickGimmickActionCtrl	10BF578		ChrEventSubActionCtrl@0
-ChrEventKindleBonfireActionCtrl	10BF628		ChrEventSubActionCtrl@0
-ChrEventLevelUpActionCtrl	10BF788		ChrEventSubActionCtrl@0
-ChrEventLightTorchActionCtrl	10BF838		ChrEventSubActionCtrl@0
-ChrEventPickUpItemActionCtrl	10BF8F8		ChrEventSubActionCtrl@0
+ChrEventActionCtrl	10E0638	C0	
+ChrEventActionMotionCtrl	10E2710	60	ChrMotionSubComponent@0
+ChrEventBallistaActionCtrl	10BF3B8	18	ChrEventSubActionCtrl@0
+ChrEventDoorActionCtrl	10BF468	10	ChrEventSubActionCtrl@0
+ChrEventGimmickActionCtrl	10BF6D8	10	ChrEventSubActionCtrl@0
+ChrEventKickGimmickActionCtrl	10BF578	10	ChrEventSubActionCtrl@0
+ChrEventKindleBonfireActionCtrl	10BF628	10	ChrEventSubActionCtrl@0
+ChrEventLevelUpActionCtrl	10BF788	10	ChrEventSubActionCtrl@0
+ChrEventLightTorchActionCtrl	10BF838	10	ChrEventSubActionCtrl@0
+ChrEventPickUpItemActionCtrl	10BF8F8	10	ChrEventSubActionCtrl@0
 ChrEventSubActionCtrl	10BF9A8		
 ChrEventTrackActionAttack	10E4078	28	MorphemeEventTrackAction@0
 ChrEventTrackActionAttackStagger	10C0E70	28	MorphemeEventTrackAction@0
@@ -231,33 +231,33 @@ ChrEventTrackActionTimeAct	10E41C8	68	MorphemeEventTrackAction@0
 ChrEventTrackActionUpperBody	10E41F0	28	MorphemeEventTrackAction@0
 ChrEventTrackHandler	10E4228		MorphemeEventTrackHandler@0
 ChrEventTriggerCtrl	10E47F8	68	
-ChrEventWhiteDoorActionCtrl	10BFA58		ChrEventSubActionCtrl@0
+ChrEventWhiteDoorActionCtrl	10BFA58	18	ChrEventSubActionCtrl@0
 ChrEzStateCtrl	10BE978	F0	CommonEzStateCtrl@0|EzStateCtrl@0|EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
 ChrFootEffectCtrl	10DFC00		
 ChrFullBodySfxCtrl	10BFE38	1870	
 ChrGameParamCalculator	10DFC18		
 ChrGrabActionCtrl	10E0648	380	
-ChrGrabMotionCtrl	10E2978		ChrMotionSubComponent@0
+ChrGrabMotionCtrl	10E2978	90	ChrMotionSubComponent@0
 ChrGrabPacketReceiver	10C1698	8	NetPacketReceiver@0
 ChrGuardActionCtrl	10E0678		
-ChrGuardMotionCtrl	10E2A50		ChrMotionSubComponent@0
-ChrHitBackMotionCtrl	10C12F8		ChrMotionSubComponent@0
+ChrGuardMotionCtrl	10E2A50	68	ChrMotionSubComponent@0
+ChrHitBackMotionCtrl	10C12F8	90	ChrMotionSubComponent@0
 ChrInput	10E3A38		
-ChrItemCtrl	10E06A0		
-ChrItemMotionCtrl	10C13C8		ChrMotionSubComponent@0
+ChrItemCtrl	10E06A0	38	
+ChrItemMotionCtrl	10C13C8	68	ChrMotionSubComponent@0
 ChrJumpAttackCtrl	10BFB28	30	
-ChrJumpCtrl	10E06C8		
-ChrJumpMotionCtrl	10E2B08		ChrMotionSubComponent@0
+ChrJumpCtrl	10E06C8	50	
+ChrJumpMotionCtrl	10E2B08	98	ChrMotionSubComponent@0
 ChrLadderCtrl	10E0720	C0	
-ChrLadderMotionCtrl	10E2CC0		ChrMotionSubComponent@0
-ChrLanternCtrl	10BFB58		
-ChrLightCtrl	10BFB78		
+ChrLadderMotionCtrl	10E2CC0	70	ChrMotionSubComponent@0
+ChrLanternCtrl	10BFB58	F8	
+ChrLightCtrl	10BFB78	2E0	
 ChrLockOnPacketReceiver	10C16B0	8	NetPacketReceiver@0
 ChrLogicalInput	10E3AE0	150	
 ChrLogicalInputFilter	10C1028		
 ChrLookAtCtrl	10E4488		
 ChrManipulator	10E3C58	20	
-ChrMorphemeCtrl	10DFF30		
+ChrMorphemeCtrl	10DFF30	48	
 ChrMorphemeNodeCtrl	10E39F8	48	
 ChrMorphemeTimeActEventHandler	10E0490	18	MorphemeTimeActEventHandler@0
 ChrMorphemeTimeActTrackAiCtrl	10C20A0	20	MorphemeTimeActTrack@0
@@ -265,40 +265,40 @@ ChrMorphemeTimeActTrackAttackCtrl	10E04C0	28	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackBulletCtrl	10E04E0	28	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackCameraCtrl	10E0500	28	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackChrCollidCtrl	10C20C0	20	MorphemeTimeActTrack@0
-ChrMorphemeTimeActTrackChrGenerateCtrl	10C20E0		MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackChrGenerateCtrl	10C20E0	28	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackChrItemCtrl	10C2100	28	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackChrModelCtrl	10C2120	28	MorphemeTimeActTrack@0
-ChrMorphemeTimeActTrackChrMoveCtrl	10C2148		MorphemeTimeActTrack@0
-ChrMorphemeTimeActTrackChrPartsCtrl	10C2168		MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackChrMoveCtrl	10C2148	28	MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackChrPartsCtrl	10C2168	28	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackDamageActionCtrl	10E0520	38	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackDamageCtrl	10E0540	28	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackDeadCtrl	10C2188	28	MorphemeTimeActTrack@0
-ChrMorphemeTimeActTrackEventCtrl	10C21A8		MorphemeTimeActTrack@0
-ChrMorphemeTimeActTrackFootEffectCtrl	10E0560		MorphemeTimeActTrack@0
-ChrMorphemeTimeActTrackGimmickCtrl	10C21C8		MorphemeTimeActTrack@0
-ChrMorphemeTimeActTrackLockOnCtrl	10C21E8		MorphemeTimeActTrack@0
-ChrMorphemeTimeActTrackObjGenerateCtrl	10C2208		MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackEventCtrl	10C21A8	30	MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackFootEffectCtrl	10E0560	28	MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackGimmickCtrl	10C21C8	20	MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackLockOnCtrl	10C21E8	28	MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackObjGenerateCtrl	10C2208	28	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackParryCtrl	10C2228	28	MorphemeTimeActTrack@0
-ChrMorphemeTimeActTrackSfxCtrl	10E0580		MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackSfxCtrl	10E0580	48	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackSoundCtrl	10E05A0	30	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackSoundCtrlCharacterInterface	10DF4F8	10	ChrMorphemeTimeActTrackSoundCtrlInterfaceBase@0
 ChrMorphemeTimeActTrackSoundCtrlInterfaceBase	10DF498		
-ChrMorphemeTimeActTrackSpEffectCtrl	10C2248		MorphemeTimeActTrack@0
-ChrMorphemeTimeActTrackStaminaCtrl	10E05C0		MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackSpEffectCtrl	10C2248	28	MorphemeTimeActTrack@0
+ChrMorphemeTimeActTrackStaminaCtrl	10E05C0	28	MorphemeTimeActTrack@0
 ChrMorphemeTimeActTrackWeaponCtrl	10E05E0	20	MorphemeTimeActTrack@0
 ChrMotionCtrl	10DFF98	70	
 ChrMotionPacketReceiver	10C16C8	8	NetPacketReceiver@0
 ChrMotionSubComponent	10C12D0		
-ChrMoveIkCtrl	10BFB88		
+ChrMoveIkCtrl	10BFB88	1A0	
 ChrNaviGraphLocationComponent	10E4838	40	NaviGraphLocationComponent@0|GameEntityComponent@0
 ChrNetAiManipulator	10C10D8	90	ChrManipulator@0
 ChrNetworkDataCtrl	10E4818	58	
 ChrNetworkManipulator	10E3DB8		ChrManipulator@0
-ChrNullOperator	10E1728		CharacterOperator@0
+ChrNullOperator	10E1728	30	CharacterOperator@0
 ChrObjGenerateCtrl	10BFBE0	18	
 ChrPadManipulator	10E3F18	140	ChrManipulator@0
 ChrParryActionCtrl	10BFC28	28	
-ChrPartialIkMotionCtrl	10E2E88		ChrMotionSubComponent@0
+ChrPartialIkMotionCtrl	10E2E88	38	ChrMotionSubComponent@0
 ChrPassiveActionMotionCtrl	10E31A8		ChrMotionSubComponent@0
 ChrPhysicalProxy	10E4398	110	
 ChrPhysicsCtrl	10E4408	28	
@@ -310,7 +310,7 @@ ChrResMorphemeObject	10C17E0	40	ChrResObjectBase@0
 ChrResObjectBase	10C1790		
 ChrResSoundObject	10C1808	30	ChrResObjectBase@0
 ChrResTimeActObject	10C1830	50	ChrResObjectBase@0
-ChrRopeMotionCtrl	10E33D0		ChrMotionSubComponent@0
+ChrRopeMotionCtrl	10E33D0	60	ChrMotionSubComponent@0
 ChrSpEffectCtrl	10BFEE0	20	
 ChrSpEffectSlotWatcher	10BFEF0	20	
 ChrStatusAbnormalities	10BFFC8	38	DLUT::DLReferenceCountObject@0
@@ -319,14 +319,14 @@ ChrStatusPacketReceiver	10C16E0	8	NetPacketReceiver@0
 ChrTexture	10C1FD8	68	MdlTexture@0|DLNonAtomicReferenceCountObject@0
 ChrTextureManager	10C2058	20	MdlTextureFactory@0
 ChrTurnCtrl	10E08A8		
-ChrWalkMotionCtrl	10E3440		ChrMotionSubComponent@0
+ChrWalkMotionCtrl	10E3440	98	ChrMotionSubComponent@0
 ChrWepSfxCtrl	10C1F40	1C58	
 ChrWetCtrl	10BFCD8	38	
 ChrWindCtrl	10BFD08		
 ClothModelCtrl	10DE790	40	Flver::FlverModelVertexStreamPatch@0
 CommonEzStateCtrl	10F43D8		EzStateCtrl@0|EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
 CommonbndFileCap	10C0D28	D0	FileResourceObject@0|ResourceObject@0
-CubeEnvRecordManager	10C2288		
+CubeEnvRecordManager	10C2288	28	
 CustomMeshParameter	127BCE8		hkReferencedObject@0|hkBaseObject@0
 CustomMeshTriangleParameter	127BD10		CustomMeshParameter@0|hkReferencedObject@0|hkBaseObject@0
 CustomParamStorageExtendedMeshShape	127BEA8		hkpStorageExtendedMeshShape@0|hkpExtendedMeshShape@0|hkpShapeCollection@0|hkpShape@0|hkpShapeBase@0|hkcdShape@0|hkReferencedObject@0|hkBaseObject@0|hkpShapeContainer@20
@@ -370,7 +370,7 @@ DLCM::Zlib::ZlibDecompressionStream	1157078	98	DLCM::DLDecompressionStream@0|DLI
 DLCM::Zlib::ZlibSPI	1144CF8		DLCM::DLCompressorSPI@0
 DLCM::Zlib::ZlibSeekableDecompressionStream	1157238	C8	DLCM::DLSeekableDecompressionStream@0|DLIO::DLSeekableInputStream@0|DLIO::DLInputStream@0
 DLCManagerBase	11DC528		
-DLCManager_Steam	11D5B68		DLCManagerBase@0
+DLCManager_Steam	11D5B68	48	DLCManagerBase@0
 DLCR::AES::AESDecrypter	1166728	10	DLCR::DLDecrypter@0
 DLCR::AES::AESDecryptionStream	1166808	68	DLCR::DLDecryptionStream@0|DLIO::DLPseudoAsyncInputStream@0|DLIO::DLInputStream@0
 DLCR::AES::AESEncrypter	11666E0		DLCR::DLEncrypter@0
@@ -462,10 +462,10 @@ DLGR::DLUnknownLetterFontRenderer	127B988	120	DLGR::DLRasterFontRenderer@0|DLGR:
 DLGR::DLVertexBuffer	11624E8	58	DLGR::DLGPUResource@0|DLGR::DLGfxReferenceCountObject@0|DLUT::DLReferenceCountObject@0
 DLGR::DLVertexDeclaration	1162658	40	DLGR::DLGPUResource@0|DLGR::DLGfxReferenceCountObject@0|DLUT::DLReferenceCountObject@0
 DLGR::DLVertexShader	1162388	60	DLGR::DLShader@0|DLGR::DLGPUResource@0|DLGR::DLGfxReferenceCountObject@0|DLUT::DLReferenceCountObject@0
-DLGRD::DLGenericDeviceLostEventHandler<DLGR::DLDrawDevice>	1162188		DLGRD::DLDeviceLostEventHandlerBase@0
-DLGRD::DLGenericDeviceLostEventHandler<DrawSystem>	11D5178		DLGRD::DLDeviceLostEventHandlerBase@0
-DLGRD::DLGenericDeviceLostEventHandler<DrawTimeQuery>	11DB498		DLGRD::DLDeviceLostEventHandlerBase@0
-DLGRD::DLGenericDeviceLostEventHandler<MainApp>	11D5700		DLGRD::DLDeviceLostEventHandlerBase@0
+DLGRD::DLGenericDeviceLostEventHandler<DLGR::DLDrawDevice>	1162188	10	DLGRD::DLDeviceLostEventHandlerBase@0
+DLGRD::DLGenericDeviceLostEventHandler<DrawSystem>	11D5178	10	DLGRD::DLDeviceLostEventHandlerBase@0
+DLGRD::DLGenericDeviceLostEventHandler<DrawTimeQuery>	11DB498	10	DLGRD::DLDeviceLostEventHandlerBase@0
+DLGRD::DLGenericDeviceLostEventHandler<MainApp>	11D5700	10	DLGRD::DLDeviceLostEventHandlerBase@0
 DLIO::DLBinder3EntryReader	115CF78		
 DLIO::DLBinder3FileDevice	11560F0	C8	DLIO::DLFileDevice@0
 DLIO::DLBinder3FileDevice::FileOperatorCreater	1156090	48	DLIO::DLBinder3FileDevice::OperatorCreaterBase@0
@@ -527,7 +527,7 @@ DLIOD::msvc90_windows::MicrosoftDiskFileDevice	114FDD8	58	DLIO::DLFileDevice@0
 DLIOD::msvc90_windows::MicrosoftDiskFileEnumeratorSPI	11554A8		DLIO::DLFileEnumeratorSPI@0
 DLIOD::msvc90_windows::MicrosoftDiskFileOperator	11555E8	D8	DLIO::DLFileOperator@0
 DLKR::DLAllocator	10C0688		
-DLKR::DLBackAllocator	10C0768		DLKR::DLAllocator@0
+DLKR::DLBackAllocator	10C0768	3C0	DLKR::DLAllocator@0
 DLKR::DLDummySyncObject	10C6250		DLKR::DLSyncObject@0|DLUT::DLNonCopyable@0
 DLKR::DLFastSmallObjectAllocator<DLKR::DLSingleThreadingPolicy>	126E3B0	38	DLUT::DLNonCopyable@0
 DLKR::DLPlainConditionSignal	1140AA8		DLKR::DLSyncObject@0|DLUT::DLNonCopyable@0
@@ -535,7 +535,7 @@ DLKR::DLPlainEventSignal	1270480		DLKR::DLSyncObject@0|DLUT::DLNonCopyable@0
 DLKR::DLPlainLightMutex	113CAF0	38	DLKR::DLSyncObject@0|DLUT::DLNonCopyable@0
 DLKR::DLPlainMutex	1141870		DLKR::DLSyncObject@0|DLUT::DLNonCopyable@0
 DLKR::DLPlainReadWriteLock	1140FA8		DLKR::DLSyncObject@0|DLUT::DLNonCopyable@0
-DLKR::DLPlainSemaphore	1158190		DLKR::DLSyncObject@0|DLUT::DLNonCopyable@0
+DLKR::DLPlainSemaphore	1158190	18	DLKR::DLSyncObject@0|DLUT::DLNonCopyable@0
 DLKR::DLPlainSingleSignal	1151A28		DLKR::DLSyncObject@0|DLUT::DLNonCopyable@0
 DLKR::DLPlainSpinLock	11408C0		DLKR::DLSyncObject@0|DLUT::DLNonCopyable@0
 DLKR::DLRunnable	10BD480		
@@ -825,74 +825,74 @@ DamageParamContainer	10E79B0
 DebugManager	11D5B20		
 DefaultCameraOperator	10F4988		PerspectiveCameraOperator@0|CameraOperator@0
 DelayedSendTask	1117FF0	58	Nauru::System::Task@0|DLUT::DLReferenceCountObject@0
-DemoAnimationSampler	10DE638		MdlAnimationSampler@0
+DemoAnimationSampler	10DE638	38	MdlAnimationSampler@0
 DemoCameraOperator	10F4A08		PerspectiveCameraOperator@0|CameraOperator@0
-DemoCharacterCtrl	10DFFE8		CharacterCtrlBase@0|GameEntity@0|GameObject@0
+DemoCharacterCtrl	10DFFE8	130	CharacterCtrlBase@0|GameEntity@0|GameObject@0
 DemoChrNaviGraphLocationComponent	10C1508	48	NaviGraphLocationComponent@0|GameEntityComponent@0
 DemoExtraResource	10C22F8		
 DemoManager	10F0680	78	
 DemoPacketCtrl	10C2308	10	NetPacketReceiver@0
 DemoResource	10F0690		
 DemoResourceObject	10F06A8	108	FileResourceObject@0|ResourceObject@0
-DemoSkeletalAnimation	10DE6A8		MdlSkeletalAnimation@0|DLUT::DLReferenceCountObject@0
+DemoSkeletalAnimation	10DE6A8	38	MdlSkeletalAnimation@0|DLUT::DLReferenceCountObject@0
 DemoSkeletalAnimationContainer	10DE6E8	20	MdlSkeletalAnimationContainer@0
 DemoTimeLineBase	10F0800		
-DemoTimeLineBlackOut	10C2328		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineCamera	10F0828		DemoTimeLineBase@0
+DemoTimeLineBlackOut	10C2328	40	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineCamera	10F0828	20	DemoTimeLineBase@0
 DemoTimeLineController::_DemoSfxSlot	10C23B8	40	DemoTimeLineSlotBase@0
 DemoTimeLineDispositionBase	10F0858		DemoTimeLineBase@0
-DemoTimeLineDummy	10C2428		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineEntireBodySfx	10C2468		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineFade	10C24A8		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineFilter	10C24E8		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineFocus	10C2578		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineLight	10C25B8		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineMetamorMineralization	10C2608		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineModelFade	10C2648		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineMotionBlur	10C26C8		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineObject	10C2708		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineSfx	10F08C8		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineSfx::_DemoSfxSlot	10F0898		DemoTimeLineSlotBase@0
-DemoTimeLineSfxSlot	10C2748		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineSfxSlotOneShot	10C2788		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
-DemoTimeLineSkeleton	10F0908		DemoTimeLineBase@0
+DemoTimeLineDummy	10C2428	80	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineEntireBodySfx	10C2468	38	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineFade	10C24A8	38	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineFilter	10C24E8	38	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineFocus	10C2578	30	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineLight	10C25B8	48	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineMetamorMineralization	10C2608	40	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineModelFade	10C2648	38	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineMotionBlur	10C26C8	38	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineObject	10C2708	38	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineSfx	10F08C8	50	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineSfx::_DemoSfxSlot	10F0898	40	DemoTimeLineSlotBase@0
+DemoTimeLineSfxSlot	10C2748	40	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineSfxSlotOneShot	10C2788	40	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineSkeleton	10F0908	E0	DemoTimeLineBase@0
 DemoTimeLineSlotBase	10C2818	40	
-DemoTimeLineSound	10F0998		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineSound	10F0998	180	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
 DemoTimeLineSound::_DemoSoundSlot	10F0968		DemoTimeLineSlotBase@0
-DemoTimeLineTalk	10C2848		DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
+DemoTimeLineTalk	10C2848	38	DemoTimeLineDispositionBase@0|DemoTimeLineBase@0
 DrawCommandThread	11DDB98		DLKR::DLRunnable@0
 DrawCommandThread::TaskMessage	11DDB60		DLKR::DLThreadMessage@0
 DrawContext	11DA738		IDrawContext@0
-DrawDeferredContext	11DB4B8		IDrawContext@0
-DrawNativeDeferredContext	11DB7E8		DrawContext@0|IDrawContext@0
+DrawDeferredContext	11DB4B8	1170	IDrawContext@0
+DrawNativeDeferredContext	11DB7E8	16D0	DrawContext@0|IDrawContext@0
 DrawNullContext	11DF168		IDrawContext@0
 DynamicBitset	129AFD8		DLUT::DLNonCopyable@0
 EnemyActionCtrl	10E64B8	1C0	EnemyActionCtrlBase@0|CharacterActionCtrl@0
 EnemyActionCtrlBase	10E6238		CharacterActionCtrl@0
-EnemyAttackMotionCtrl	10E6A28		ChrMotionSubComponent@0
-EnemyDamageActionCtrl	10C2888		EnemyPartsDamageActionCtrl@0|ChrDamageActionCtrl@0
-EnemyDodgeCtrl	10C2A08		ChrDodgeCtrl@0
-EnemyEquipBrokenActionCtrl	10C2A48		ChrEquipBrokenActionCtrl@0
+EnemyAttackMotionCtrl	10E6A28	70	ChrMotionSubComponent@0
+EnemyDamageActionCtrl	10C2888	5E0	EnemyPartsDamageActionCtrl@0|ChrDamageActionCtrl@0
+EnemyDodgeCtrl	10C2A08	30	ChrDodgeCtrl@0
+EnemyEquipBrokenActionCtrl	10C2A48	18	ChrEquipBrokenActionCtrl@0
 EnemyEquipHeapContainer	10C4DE8		ChrEquipHeapInterface@0
-EnemyEquipWeaponCtrl	10E7788		ChrEquipWeaponCtrl@0
-EnemyGeneratorAreaChrStatus	10ED2D0		
-EnemyGeneratorAreaCtrl	10ED2E0		
-EnemyGeneratorCtrl	10ED338		GameEntity@0|GameObject@0
+EnemyEquipWeaponCtrl	10E7788	178	ChrEquipWeaponCtrl@0
+EnemyGeneratorAreaChrStatus	10ED2D0	28	
+EnemyGeneratorAreaCtrl	10ED2E0	58	
+EnemyGeneratorCtrl	10ED338	90	GameEntity@0|GameObject@0
 EnemyGeneratorDeadCounter	10C9CD8	1DBB8	
 EnemyGeneratorManager	10ED520	440	
 EnemyGeneratorPacketCtrl	10ED530	8	NetPacketReceiver@0
 EnemyInput	10E68C8		ChrInput@0
-EnemyJumpMotionCtrl	10E6D40		ChrJumpMotionCtrl@0|ChrMotionSubComponent@0
+EnemyJumpMotionCtrl	10E6D40	98	ChrJumpMotionCtrl@0|ChrMotionSubComponent@0
 EnemyLockTargetCtrl	10E6738	68	CharacterLockTargetCtrl@0
-EnemyLookAtCtrl	10E7748		ChrLookAtCtrl@0
+EnemyLookAtCtrl	10E7748	B0	ChrLookAtCtrl@0
 EnemyMorphemeCtrl	10E6780	50	ChrMorphemeCtrl@0
 EnemyMorphemeNodeCtrl	10E6EB8	48	ChrMorphemeNodeCtrl@0
-EnemyMovementCtrl	10E6978		CharacterMovementCtrl@0
+EnemyMovementCtrl	10E6978	140	CharacterMovementCtrl@0
 EnemyOperator	10E67B8	F0	CharacterOperator@0
-EnemyPartialIkMotionCtrl	10E7118		ChrMotionSubComponent@0
-EnemyPartsDamageActionCtrl	10C2B38		ChrDamageActionCtrl@0
+EnemyPartialIkMotionCtrl	10E7118	38	ChrMotionSubComponent@0
+EnemyPartsDamageActionCtrl	10C2B38	5C0	ChrDamageActionCtrl@0
 EnemyQuickTurnCtrl	10C2CB8		
-EnemyWalkMotionCtrl	10E7580		ChrMotionSubComponent@0
+EnemyWalkMotionCtrl	10E7580	98	ChrMotionSubComponent@0
 EntityPrefabActionHandler	10EEB88		PrefabActionHandler@0
 EquipPanelGroup	10FAC98		
 EquipPanelGroupLsit	10FACB8		EquipPanelGroup@0
@@ -987,16 +987,16 @@ EventConditionSystem_IsActorExist	10EFD30	20	EventConditionBase@0
 EventConditionSystem_IsConditionGroupTrue	10EFCD0	20	EventConditionBase@0
 EventConditionSystem_IsTrue	10EFD00	10	EventConditionBase@0
 EventDrawCtrl	10C2F20		
-EventEzStateChrCtrl	10EF368		EventEzStateCtrl@0|CommonEzStateCtrl@0|EzStateCtrl@0|EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
-EventEzStateCtrl	10EF4F8		CommonEzStateCtrl@0|EzStateCtrl@0|EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
-EventEzStateObjCtrl	10EFDA8		EventEzStateCtrl@0|CommonEzStateCtrl@0|EzStateCtrl@0|EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
+EventEzStateChrCtrl	10EF368	F0	EventEzStateCtrl@0|CommonEzStateCtrl@0|EzStateCtrl@0|EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
+EventEzStateCtrl	10EF4F8	D0	CommonEzStateCtrl@0|EzStateCtrl@0|EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
+EventEzStateObjCtrl	10EFDA8	E0	EventEzStateCtrl@0|CommonEzStateCtrl@0|EzStateCtrl@0|EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
 EventEzStatePointCtrl	10EFE68	D8	EventEzStateCtrl@0|CommonEzStateCtrl@0|EzStateCtrl@0|EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
 EventFlagActionCtrl	10C2F30	108	
-EventFlagActionListener	10C2F40		
+EventFlagActionListener	10C2F40	28	
 EventFlagBuffer	10C2FA8	1940	
 EventFlagManager	10EFF58	130	
 EventGlobalValueCtrl	10F0398		
-EventGraveCtrl::EventGrave	10C3038		EventFlagActionListener@0
+EventGraveCtrl::EventGrave	10C3038	28	EventFlagActionListener@0
 EventKeyGuideCtrl	10EF228	B0	EventPointChrInsideCheckListener@0|PXPhantomOverlapListener@0
 EventKeyGuideManager	10EF268	2D0	
 EventMakerEvd	11D8530		
@@ -1012,7 +1012,7 @@ EventPacketConditionCtrl	10EF1A8	8	NetPacketReceiver@0
 EventPacketFlagCtrl	10EF1C0	8	NetPacketReceiver@0
 EventPacketResultCtrl	10EF1D8	8	NetPacketReceiver@0
 EventPhantomReturn	10C33F8		
-EventPointAreaCtrl	10F0148		
+EventPointAreaCtrl	10F0148	60	
 EventPointBulletEmitter	10F0198	28	GameEntity@0|GameObject@0
 EventPointChrInsideCheckListener	10C3268		PXPhantomOverlapListener@0
 EventPointChrInsideCheckManager	10C33E8	190	
@@ -1035,11 +1035,11 @@ EventSoundManager	10F0658	78
 EventTalkCtrl	10C3778	48	
 EventTalkManager	10C3828	58	
 EventTaskAreaCtrl	10C3888	48	
-EventTaskChrCtrl	10C3898		EventTaskCtrl@0
+EventTaskChrCtrl	10C3898	38	EventTaskCtrl@0
 EventTaskCtrl	10C38D8		
 EventTaskManager	10EF218	28	
-EventTaskNonOwnerCtrl	10C3918		EventTaskCtrl@0
-EventTaskObjCtrl	10C3958		EventTaskCtrl@0
+EventTaskNonOwnerCtrl	10C3918	30	EventTaskCtrl@0
+EventTaskObjCtrl	10C3958	40	EventTaskCtrl@0
 EventTaskPointCtrl	10C3998		EventTaskCtrl@0
 EventTimerManager	10F0468	48	
 EventValueBuffer	10C39D8	E20	
@@ -1080,7 +1080,7 @@ EzState::detail::EzStateMachineImpl	116C1D8	140	EzState::EzStateMachine@0|EzStat
 EzState::detail::EzStateManagerImpl	116DA10		
 EzState::detail::EzStateRegisterSet	116C6C8		
 EzStateCtrl	11D7A20		EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
-EzStateData	11DCC78		DLUT::DLReferenceCountObject@0
+EzStateData	11DCC78	20	DLUT::DLReferenceCountObject@0
 EzStateResourceObject	11D90C8	D0	FileResourceObject@0|ResourceObject@0
 FFX::FXActionHandler	118C1D8		
 FFX::FXActionHandlerPreprocessor	1196D08		
@@ -1108,7 +1108,7 @@ FFX::FXCallParamReal<unsigned int,24>	1289508		FFX::FXCallParam<unsigned int,24>
 FFX::FXCallParamRef<unsigned int,22>	1289EA8		FFX::FXCallParam<unsigned int,22>@0|FFX::FXParam@0
 FFX::FXCallParamRef<unsigned int,23>	1289F28		FFX::FXCallParam<unsigned int,23>@0|FFX::FXParam@0
 FFX::FXCallParamRef<unsigned int,24>	1289FA8		FFX::FXCallParam<unsigned int,24>@0|FFX::FXParam@0
-FFX::FXCluster	127D170		
+FFX::FXCluster	127D170	140	
 FFX::FXClusterAppearance	11ED7F8		
 FFX::FXClusterAppearance_Billboard	129C540		FFX::FXClusterAppearance@0
 FFX::FXClusterAppearance_Line	129C7C0		FFX::FXClusterAppearance@0
@@ -1198,7 +1198,7 @@ FFX::FXObjectRoot	118CBA0
 FFX::FXObjectType	118C8E8		FFX::FXCreatableEffect@0
 FFX::FXObjectTypeCollection	127F758		FFX::FXCreatableEffect@0
 FFX::FXParam	118C778		
-FFX::FXParticle	127D110		
+FFX::FXParticle	127D110	B0	
 FFX::FXParticleAppearance	11ED730		
 FFX::FXParticleAppearance_Billboard	129C118	40	FFX::FXParticleAppearance@0
 FFX::FXParticleAppearance_Distortion	129C288		FFX::FXParticleAppearance@0
@@ -1224,7 +1224,7 @@ FFX::FXSequenceParamRef<FFX::FXPlacement,18>	1289DE8		FFX::FXSequenceParam<FFX::
 FFX::FXSequenceParamRef<FFX::FXTick,37>	128A338		FFX::FXSequenceParam<FFX::FXTick,37>@0|FFX::FXParam@0
 FFX::FXSequenceParamRef<float,6>	1289908		FFX::FXSequenceParam<float,6>@0|FFX::FXParam@0
 FFX::FXSequenceParamRef<int,3>	1289768		FFX::FXSequenceParam<int,3>@0|FFX::FXParam@0
-FFX::FXSfxCtrl	118B578		
+FFX::FXSfxCtrl	118B578	68	
 FFX::FXSingleParamParentRef<DLMT::DL_VECTOR4AL,7>	118F2A8		FFX::FXSingleParam<DLMT::DL_VECTOR4AL,7>@0|FFX::FXParam@0
 FFX::FXSingleParamParentRef<FFX::FXTick,36>	118F3D8		FFX::FXSingleParam<FFX::FXTick,36>@0|FFX::FXParam@0
 FFX::FXSingleParamParentRef<float,4>	118F178		FFX::FXSingleParam<float,4>@0|FFX::FXParam@0
@@ -1549,18 +1549,18 @@ FX4CG::FXCGParticleAppearance_Distortion	1290A40	70	FFX::FXParticleAppearance_Di
 FX4CG::FXCGParticleAppearance_RadialBlur	1290B48	28	FFX::FXParticleAppearance_RadialBlur@0|FFX::FXParticleAppearance@0
 FX4CG::FXCGParticleAppearance_Tracer	12909C0	E8	FFX::FXParticleAppearance_Tracer@0|FFX::FXParticleAppearance@0
 FX4CG::FXCGParticleDrawEntity	11970C8	48	FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
-FX4CG::FXCGSfxCtrl	10BED70	58	FFX::FXSfxCtrl@0
+FX4CG::FXCGSfxCtrl	10BED70	68	FFX::FXSfxCtrl@0
 FX4CG::FXCGShaderContextEntity	11EE458		
 FX4CG::FXCGSystemwideDrawContextMain	1196F68		
-FaceGenCtl	10F91E8		
-FaceGenFlv2Tri	10F91F8		
+FaceGenCtl	10F91E8	20	
+FaceGenFlv2Tri	10F91F8	60	
 FaceGenGeometry	10F9210	48	
 FaceGenImageARGB	10F9238		
 FaceGenImageFloatCh3	10F9248		
 FaceGenImageRGB	10F9228		
-FaceGenManager	10F9AF0		DLKR::DLRunnable@0
+FaceGenManager	10F9AF0	268	DLKR::DLRunnable@0
 FaceGenParameter	10F9E10	210	DLUT::DLReferenceCountObject@0
-FaceGenSam	10FA040		
+FaceGenSam	10FA040	98	
 FaceGenSamEgm	10FA050		
 FaceGenSamEgt	10FA060		
 FaceGenSamMeanImage	10FA070		
@@ -1571,25 +1571,25 @@ FeAddProcessingMessageJob	10AF548	68	FeDoWhileJob@0|FeBasicJob@0|FeJob@0|DLUT::D
 FeBasicJob	10ADED0		FeJob@0|DLUT::DLReferenceCountObject@0
 FeBindResourceFileResourceObject	11D6718	130	FileResourceObject@0|ResourceObject@0
 FeBindResourceMemoryResourceObject	11D67B8	140	FeBindResourceFileResourceObject@0|FileResourceObject@0|ResourceObject@0
-FeCautionWindow	10B0160		FeSceneBase@0
+FeCautionWindow	10B0160	28	FeSceneBase@0
 FeCharaMakingEditParam	10BB0A8		FeCharaMakingEditParamBase@0
 FeCharaMakingWarehouse	10BB520		FeWarehouseBase@0
 FeCommandJob	10AEE48	28	FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
-FeCommonItemMenuInfo	10AFC40		FeSceneBase@0
-FeCommonItemNumSelect	10AFC70		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeCommonSelectWindow	10AFF68		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeCommonItemMenuInfo	10AFC40	50	FeSceneBase@0
+FeCommonItemNumSelect	10AFC70	C8	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeCommonSelectWindow	10AFF68	540	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
 FeComponentBase	11DDE48		
 FeComponentLinked	11DEFB8		FeComponentBase@0
 FeComponentMaskShape	11DE4E8	80	FeComponentLinked@0|FeComponentBase@0
-FeComponentObject	11DDFA8		FeComponentComposite@0|FeComponentLinked@0|FeComponentBase@0
+FeComponentObject	11DDFA8	A0	FeComponentComposite@0|FeComponentLinked@0|FeComponentBase@0
 FeComponentScene	11DE158	90	FeComponentComposite@0|FeComponentLinked@0|FeComponentBase@0
-FeComponentSprite	11DE318		FeComponentComposite@0|FeComponentLinked@0|FeComponentBase@0
-FeComponentTextField	11DE698		FeComponentLinked@0|FeComponentBase@0
+FeComponentSprite	11DE318	80	FeComponentComposite@0|FeComponentLinked@0|FeComponentBase@0
+FeComponentTextField	11DE698	88	FeComponentLinked@0|FeComponentBase@0
 FeComponentTextureMask	11DE848	C0	FeComponentLinked@0|FeComponentBase@0
-FeComponentTextureShape	11DEA18		FeComponentLinked@0|FeComponentBase@0
-FeDemoTalk	10B0068		FeSceneBase@0
+FeComponentTextureShape	11DEA18	80	FeComponentLinked@0|FeComponentBase@0
+FeDemoTalk	10B0068	28	FeSceneBase@0
 FeDoWhileJob	10AF5A8		FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
-FeDynamicCreateJob	10AF580		FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
+FeDynamicCreateJob	10AF580	28	FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
 FeFixResultJob	10ADEA8		FeJob@0|DLUT::DLReferenceCountObject@0
 FeFunctorJob<JOB_MEMBER_FUNCTOR_ARG0<ChrEquipmentAssembler,bool> >	10B52C0		FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
 FeFunctorJob<JOB_MEMBER_FUNCTOR_ARG0<ChrEquipmentAssembler,void> >	10B5250		FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
@@ -1668,7 +1668,7 @@ FeGroupCharaMakingTop	10BB138		FrontendEx::FexTabbedGroup@0|FrontendEx::FexGroup
 FeGroupCheckDialog	10AE8D8	58	FeGroupBase@0
 FeGroupCommonSort	10AFD18		FeGroupSortDialog@0|FeGroupListUD@0|FeGroupContainer@0|FeGroupBase@0
 FeGroupCreateNameEntry	10BC318		FrontendEx::FexGroupListUD@0|FrontendEx::FexGroupList<FeGroupListUD>@0|FeGroupListUD@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@50|FrontendEx::FeGroupStack@50
-FeGroupDirectionMessage	10B0E28		FrontendEx::FexGroupGrid@0|FrontendEx::FexGroupList<FeGroupGrid>@0|FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@58|FrontendEx::FeGroupStack@58
+FeGroupDirectionMessage	10B0E28	188	FrontendEx::FexGroupGrid@0|FrontendEx::FexGroupList<FeGroupGrid>@0|FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@58|FrontendEx::FeGroupStack@58
 FeGroupEndroll	10B09A8		FrontendEx::FexGroupListUD@0|FrontendEx::FexGroupList<FeGroupListUD>@0|FeGroupListUD@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@50|FrontendEx::FeGroupStack@50
 FeGroupInGameDefaultSettingCheck	10B58C8		FeGroupCheckDialog@0|FeGroupBase@0
 FeGroupInGameGroupSelect	10B6658		FrontendEx::FexGridControl@0|FrontendEx::FexGroupGrid@0|FrontendEx::FexGroupList<FeGroupGrid>@0|FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@58|FrontendEx::FeGroupStack@58
@@ -1720,10 +1720,10 @@ FeGroupNpcMenuShopSell::ShopSellItemList	10B7F60		ItemSelectDialog::ItemList@0|D
 FeGroupNpcMenuSpellDecrementState	10B77E8	3D78	FeItemSelectMenu@0|FeNpcItemSelectBaseMenu@0|FeItemSelectBaseMenu@0|FrontendEx::FexMenu<FrontendEx::FexGroupListLR>@0|FrontendEx::FexGroupListLR@0|FrontendEx::FexGroupList<FeGroupListLR>@0|FeGroupListLR@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@50|FrontendEx::FeGroupStack@50|FeInventoryJobFactory@C8|ItemSelectDialog::Listener@20A8
 FeGroupNpcMenuStatus	10B8558		FeGroupListUD@0|FeGroupContainer@0|FeGroupBase@0
 FeGroupNpcVowList	10B8368	248	FrontendEx::FexGroupGrid@0|FrontendEx::FexGroupList<FeGroupGrid>@0|FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@58|FrontendEx::FeGroupStack@58
-FeGroupRanking	10B0378		FrontendEx::FexGridControl@0|FrontendEx::FexGroupGrid@0|FrontendEx::FexGroupList<FeGroupGrid>@0|FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@58|FrontendEx::FeGroupStack@58|FrontendEx::FeGroupFactory@F8|FeRankingList::Listener@100|FeServerJobFactory@108|FeInventoryJobFactory@110
+FeGroupRanking	10B0378	7728	FrontendEx::FexGridControl@0|FrontendEx::FexGroupGrid@0|FrontendEx::FexGroupList<FeGroupGrid>@0|FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@58|FrontendEx::FeGroupStack@58|FrontendEx::FeGroupFactory@F8|FeRankingList::Listener@100|FeServerJobFactory@108|FeInventoryJobFactory@110
 FeGroupSemiautoSettingBase	10BDF88		FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0
 FeGroupSemiautoSettingBaseMaxInGameBuffer	10B3FF8		FeGroupSemiautoSettingBase@0|FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0
-FeGroupSemiautoSettingButton	10BE538		FeObjectButtonEx@0|FeObjectBase@0
+FeGroupSemiautoSettingButton	10BE538	68	FeObjectButtonEx@0|FeObjectBase@0
 FeGroupSortDialog	10BE0E8		FeGroupListUD@0|FeGroupContainer@0|FeGroupBase@0
 FeGroupTestBonfireLevelUp	10B9D78	1DD0	FrontendEx::FexGroupListUD@0|FrontendEx::FexGroupList<FeGroupListUD>@0|FeGroupListUD@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@50|FrontendEx::FeGroupStack@50|FeInventoryJobFactory@C0
 FeGroupTestBonfireLevelUpIconHelp	10B9C28		FrontendEx::FexIconHelpDialogBase@0|FeGroupListUD@0|FeGroupContainer@0|FeGroupBase@0
@@ -1755,10 +1755,10 @@ FeItemDataRepository	10AF2A0		DLUT::DLReferenceCountObject@0
 FeItemSelectBaseMenu	10B8BD8		FrontendEx::FexMenu<FrontendEx::FexGroupListLR>@0|FrontendEx::FexGroupListLR@0|FrontendEx::FexGroupList<FeGroupListLR>@0|FeGroupListLR@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@50|FrontendEx::FeGroupStack@50|FeInventoryJobFactory@C8
 FeItemSelectMenu	10B18F8		FeNpcItemSelectBaseMenu@0|FeItemSelectBaseMenu@0|FrontendEx::FexMenu<FrontendEx::FexGroupListLR>@0|FrontendEx::FexGroupListLR@0|FrontendEx::FexGroupList<FeGroupListLR>@0|FeGroupListLR@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@50|FrontendEx::FeGroupStack@50|FeInventoryJobFactory@C8|ItemSelectDialog::Listener@20A8
 FeItemTradeMenu	10B8FC8		FeNpcItemSelectBaseMenu@0|FeItemSelectBaseMenu@0|FrontendEx::FexMenu<FrontendEx::FexGroupListLR>@0|FrontendEx::FexGroupListLR@0|FrontendEx::FexGroupList<FeGroupListLR>@0|FeGroupListLR@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@50|FrontendEx::FeGroupStack@50|FeInventoryJobFactory@C8|ItemSelectDialog::Listener@20A8
-FeJobSequence::CalcConditionJob	10AF3F0		FeJobSequence::FeJobDecorator@0|FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
+FeJobSequence::CalcConditionJob	10AF3F0	28	FeJobSequence::FeJobDecorator@0|FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
 FeJobSequence::CaseCondition	10AF448	30	DLUT::DLReferenceCountObject@0
 FeJobSequence::FeJobDecorator	10AF3C0		FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
-FeJobSequence::IfElseJob	10AF420		FixOrderJobSequence@0|FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
+FeJobSequence::IfElseJob	10AF420	70	FixOrderJobSequence@0|FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
 FeJobSequence::SwitchJob	10AF468	C0	FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
 FeJobSequenceOK	10BAE20		FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
 FeJobUsableSubState	10BD128		FeSubStateBase@0|FrontendEx::FeGroupStack@10
@@ -1771,14 +1771,14 @@ FeNpcItemSelectBaseMenu	10B8DD8		FeItemSelectBaseMenu@0|FrontendEx::FexMenu<Fron
 FeNpcItemSelectBaseMenu::CategoryListAdapter	10B8DB0		CategoryListCtrl::CategoryList@0
 FeObjectButton	10BE468	68	FeObjectButtonEx@0|FeObjectBase@0
 FeObjectButtonEx	10BE398		FeObjectBase@0
-FeObjectWriteWordSelectButton	10B2298		FeObjectButton@0|FeObjectButtonEx@0|FeObjectBase@0
+FeObjectWriteWordSelectButton	10B2298	78	FeObjectButton@0|FeObjectButtonEx@0|FeObjectBase@0
 FeOperatorBase	10AFF08		
-FeOperatorCommon	10B0008		FeOperatorBase@0
-FeOperatorEndroll	10B06C8		FeOperatorBase@0
+FeOperatorCommon	10B0008	128	FeOperatorBase@0
+FeOperatorEndroll	10B06C8	178	FeOperatorBase@0
 FeOperatorFrontend	10FA628	470	FeOperatorBase@0
-FeOperatorIngame	10B3DF8		FeOperatorBase@0
+FeOperatorIngame	10B3DF8	AFE0	FeOperatorBase@0
 FeOperatorNowLoading	10FA0C8	3C0	FeOperatorBase@0
-FeOperatorNpcMenu	10B99B8		FeOperatorBase@0
+FeOperatorNpcMenu	10B99B8	D8	FeOperatorBase@0
 FeOperatorSpeciallyTreated	10B9B78		FeOperatorBase@0
 FeOperatorTestBonfire	10BABC8		FeOperatorBase@0
 FeOperatorTestCharaMaking	10BB0D8		FeOperatorBase@0
@@ -1791,45 +1791,45 @@ FeRegulationMessageAndSaveJob	10BC728	70	FixOrderJobSequence@0|FeBasicJob@0|FeJo
 FeRegulationSaveJob	10DA1C0	20	FeDoWhileJob@0|FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
 FeRenderContext	11DC630		
 FeRenderSystem	11D99E8	60	
-FeSceneAdoptionItem	10B0C08		FeSceneBase@0
+FeSceneAdoptionItem	10B0C08	1E0	FeSceneBase@0
 FeSceneBase	10AEB48		
-FeSceneBloodMassage	10FA7B0		FeSceneBase@0
-FeSceneBossHpGuage	10B0C68		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneCommonCursor	10B0190		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneCommonHelp	10B0098		FeSceneBase@0
-FeSceneCommonNetworkMessage	10B00C8		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneCommonSort	10B02A8		FeSceneBase@0
-FeSceneCoopPlayerHpGuage	10B0D10		FeSceneBase@0
+FeSceneBloodMassage	10FA7B0	178	FeSceneBase@0
+FeSceneBossHpGuage	10B0C68	E8	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneCommonCursor	10B0190	C0	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneCommonHelp	10B0098	20	FeSceneBase@0
+FeSceneCommonNetworkMessage	10B00C8	1E8	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneCommonSort	10B02A8	1E8	FeSceneBase@0
+FeSceneCoopPlayerHpGuage	10B0D10	E60	FeSceneBase@0
 FeSceneDirectionMessage	10B0D78		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30|FrontendEx::FeGroupFactory@B8
 FeSceneEndroll	10B0B40	3998	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneEnemyHpGuage	10B0FE8		FeSceneBase@0
-FeSceneEventMessage	10FA8A0		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneGuide	10FAB30		FeSceneBase@0
-FeSceneHpGuage	10FAB70		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneEnemyHpGuage	10B0FE8	1640	FeSceneBase@0
+FeSceneEventMessage	10FA8A0	C0	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneGuide	10FAB30	440	FeSceneBase@0
+FeSceneHpGuage	10FAB70	E8	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
 FeSceneInGame	10B5DB8		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneInGameMenu	10B3D80		FeSceneInGameMenuBase@0|FeSceneBase@0
-FeSceneInGameMenuBg	10B3DB8		FeSceneInGameMenuBase@0|FeSceneBase@0
-FeSceneLockOnSite	10FAC00		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneMapName	10FA7E0		FeSceneBase@0
+FeSceneInGameMenu	10B3D80	28	FeSceneInGameMenuBase@0|FeSceneBase@0
+FeSceneInGameMenuBg	10B3DB8	20	FeSceneInGameMenuBase@0|FeSceneBase@0
+FeSceneLockOnSite	10FAC00	100	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneMapName	10FA7E0	20	FeSceneBase@0
 FeSceneNowLoading	10B6A68		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30|FrontendEx::FeGroupFactory@B8
-FeSceneNpcMenu	10B9908		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30|FeInventoryJobFactory@B8
-FeScenePanelLEquip	10FACD8		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeScenePlayerNetCurrentKeyword	10FA720		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeScenePlayerVoiceChatIcon	10FA688		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneNpcMenu	10B9908	4A0	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30|FeInventoryJobFactory@B8
+FeScenePanelLEquip	10FACD8	690	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeScenePlayerNetCurrentKeyword	10FA720	C0	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeScenePlayerVoiceChatIcon	10FA688	B8	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
 FeSceneProgressBar	10BCD78	F0	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneRepatriationWindow	10B1098		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30|NetEventListener@B8
-FeSceneReticle	10FA5F0		FeSceneBase@0
-FeSceneServerMessage	10B11D8		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneSimpleBoardBegin	10FA930		FeSceneBase@0
-FeSceneSoul	10FAD70		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneSpecialEffectIcon	10B1278		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneSummonSignWindow	10B1310		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneTestBonfire	10BAC28		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
-FeSceneTestCharaMaking	10BB2F0		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneRepatriationWindow	10B1098	15E8	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30|NetEventListener@B8
+FeSceneReticle	10FA5F0	20	FeSceneBase@0
+FeSceneServerMessage	10B11D8	130	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneSimpleBoardBegin	10FA930	18	FeSceneBase@0
+FeSceneSoul	10FAD70	E8	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneSpecialEffectIcon	10B1278	C0	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneSummonSignWindow	10B1310	D0	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneTestBonfire	10BAC28	3040	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneTestCharaMaking	10BB2F0	4088	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
 FeSceneTitle	10BCAB0	F8	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
 FeSceneTitleDataList	10BC810	38	FeSceneBase@0
 FeSceneTitleUserPolicy	10BCE28	5E70	FeSceneBase@0
-FeSceneToleranceGuage	10FA810		FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
+FeSceneToleranceGuage	10FA810	E8	FrontendEx::FexScene@0|FeSceneBase@0|FrontendEx::FexLayoutSceneProxy@18|FrontendEx::FexLayoutResourceProxy@18|FrontendEx::FexMenuWindow@30|FrontendEx::FeGroupStack@30
 FeServerJob	10AF938	30	FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
 FeServerJobFactory	10B0318		
 FeServerShowDialogOnFailJob	10AF978	78	FixOrderJobSequence@0|FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
@@ -1929,10 +1929,10 @@ FeSubStateTitleTopMenu	10BDA68	18	FeSubStateBase@0
 FeSubStateTitleTopMenu::_TransitionNewGame	10BDA40	28	FeTransitionEqualValue<int>@0|FeTransitionBase@0
 FeSubStateTitleUserPolicy	10BD2C8		FeSubStateBase@0
 FeSubStateWarningNoCopy	10BD9A8		FeSubStateBase@0
-FeSystemSettingButton	10B29F8		FeObjectButtonEx@0|FeObjectBase@0
-FeTalk	10FA590		FeSceneBase@0
-FeTalkBack	10FA5C0		FeSceneBase@0
-FeTestBonfireSpellBookItemSelectMenu	10BA1D8		FeItemSelectBaseMenu@0|FrontendEx::FexMenu<FrontendEx::FexGroupListLR>@0|FrontendEx::FexGroupListLR@0|FrontendEx::FexGroupList<FeGroupListLR>@0|FeGroupListLR@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@50|FrontendEx::FeGroupStack@50|FeInventoryJobFactory@C8|ItemSelectDialog::Listener@320
+FeSystemSettingButton	10B29F8	70	FeObjectButtonEx@0|FeObjectBase@0
+FeTalk	10FA590	38	FeSceneBase@0
+FeTalkBack	10FA5C0	18	FeSceneBase@0
+FeTestBonfireSpellBookItemSelectMenu	10BA1D8	3BA8	FeItemSelectBaseMenu@0|FrontendEx::FexMenu<FrontendEx::FexGroupListLR>@0|FrontendEx::FexGroupListLR@0|FrontendEx::FexGroupList<FeGroupListLR>@0|FeGroupListLR@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@50|FrontendEx::FeGroupStack@50|FeInventoryJobFactory@C8|ItemSelectDialog::Listener@320
 FeTestBonfireSpellBookItemSelectMenu::SpellBookItemList	10BA1B0	4048	ItemSelectDialog::ItemList@0|DLUT::DLReferenceCountObject@0
 FeTestBonfireWarehouse	10BACC0		FeWarehouseBase@0|FeInventoryJobFactory@F8|FrontendEx::FeGroupFactory@100
 FeTextureHolder	11DEBC8		FeTextureProxy@0|DLUT::DLReferenceCountObject@0
@@ -1942,17 +1942,17 @@ FeTransitionEqualValue<int>	10BD440	28	FeTransitionBase@0
 FeTransitionEqualValue<signed char>	10BD7A8	28	FeTransitionBase@0
 FeWarehouseBase	10AFC08	F8	
 FeWarehouseNpcMenu	10B9AA8		FeWarehouseBase@0|FrontendEx::FeGroupFactory@F8
-FexButton	10B4B28		FeObjectButtonEx@0|FeObjectBase@0
+FexButton	10B4B28	E8	FeObjectButtonEx@0|FeObjectBase@0
 FexNullLayoutScene	10AE8C0		FrontendEx::FexLayoutSceneProxy@0|FrontendEx::FexLayoutResourceProxy@0
 FileChunkCtrl	11DD0C8		
-FileChunkCtrl_Windows	11DD108		FileChunkCtrl@0
+FileChunkCtrl_Windows	11DD108	48	FileChunkCtrl@0
 FileChunkSystem	11D8838		
 FileFontSet	11DD148	20	FontSet@0
 FileOperation	11DC5D8		DLUT::DLReferenceCountObject@0
 FilePostProcessor	11D7648		
 FileReadOperation	11DC058	90	FileOperation@0|DLUT::DLReferenceCountObject@0
 FileResourceObject	11D5BC8		ResourceObject@0
-FilterManager	11D6258		AppSystemMessageListener@0
+FilterManager	11D6258	3C8	AppSystemMessageListener@0
 FilterParamVer3::KatanaFilterParamReaderImplVer3	10F60B8		FilterParamVer2::KatanaFilterParamReaderImplVer2@0|FilterParamVer1::KatanaFilterParamReaderImplVer1@0|KatanaFilterParamReaderImplBase@0
 FixOrderJobSequence	10AF5E8	68	FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
 Flver::FlverModelData	11D9CF0	240	DLUT::DLReferenceCountObject@0
@@ -1988,7 +1988,7 @@ FrontendEx::ComponentSizeProperty	10AE430		FrontendEx::ComponentProperty_VECTOR2
 FrontendEx::ConfirmMessageDialog	10AE9E8		FeGroupCheckDialog@0|FeGroupBase@0
 FrontendEx::ConfirmMessageJob	10AF128	68	FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0
 FrontendEx::FeGroupFactory	10B02D8		
-FrontendEx::FexCommandSelectDialog	10AE118		FrontendEx::FexGridControl@0|FrontendEx::FexGroupGrid@0|FrontendEx::FexGroupList<FeGroupGrid>@0|FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@58|FrontendEx::FeGroupStack@58
+FrontendEx::FexCommandSelectDialog	10AE118	168	FrontendEx::FexGridControl@0|FrontendEx::FexGroupGrid@0|FrontendEx::FexGroupList<FeGroupGrid>@0|FeGroupGrid@0|FeGroupContainer@0|FeGroupBase@0|FrontendEx::FexMenuWindow@58|FrontendEx::FeGroupStack@58
 FrontendEx::FexCommandSelectDialog::Command	10AECC8	A8	DLUT::DLReferenceCountObject@0
 FrontendEx::FexCommandSelectDialog::CustomResourceProxy	10AECE8		FrontendEx::FexCommandSelectDialog::ResourceProxy@0|DLUT::DLReferenceCountObject@0
 FrontendEx::FexCommandSelectDialog::GridLayoutAdapter	10AE0B8	20	FrontendEx::FexGridControl::LayoutProxy@0|DLUT::DLReferenceCountObject@0
@@ -2317,7 +2317,7 @@ GXTestVolume	11DF870
 GXToneMapFilter	11E0780	510	GXFilterBase@0|GXDrawItem@0
 GXViewVolume	11DFB88		GXTestVolume@0
 GXViewVolumeLightCollector	11E1FB0		GXLightCollector@0
-GameDataManager	10F0BB0		
+GameDataManager	10F0BB0	E0	
 GameDataPlayerTempData	10C3B10	370	
 GameEntity	10ED0D8		GameObject@0
 GameEntityCollideNotifyInterface	10EAAD8		GameEntityComponent@0
@@ -2461,7 +2461,7 @@ KatanaDrawSystem	10F5428	1FE0	AppFlverShaderReloadListener@0|AppSystemMessageLis
 KatanaDrawSystem::TDrawScene<GameManager const >	10DEDC8		KatanaDrawSystem::IDrawScene@0
 KatanaDrawSystem::TDrawScene<ModelTestSceneImpl const >	10DEDB8		KatanaDrawSystem::IDrawScene@0
 KatanaFilterParamReaderImplBase	10F6058		
-KatanaFilterParamResourceObject	10F6148		FileResourceObject@0|ResourceObject@0
+KatanaFilterParamResourceObject	10F6148	120	FileResourceObject@0|ResourceObject@0
 KatanaMainApp	10DB028		MainApp@0
 KatanaSfxFlverModelRenderer	10F63A8	40	SfxFlverModelRenderer@0
 KatanaSfxFxActionHandler<SfxFxAdapterBase<FX4CG::FXCGAdapterBase<FFX::FXAdapter> > >	10F66E0	28	SfxFxActionHandler<SfxFxAdapterBase<FX4CG::FXCGAdapterBase<FFX::FXAdapter> > >@0|FFX::FXActionHandler@0
@@ -2480,24 +2480,24 @@ MapActionHandle	10EC0C0
 MapActionOwnershipComponent	10EC268	58	MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
 MapAreaBreakobjCtrl	10ECDE0		DLUT::DLNonCopyable@0
 MapAreaCtrl	10E8750		MapAreaInfo@0|DLUT::DLNonCopyable@0|MapInitialPoseModifierIf@80
-MapAreaCtrlOwner	10E87F0		MapAreaCtrl@0|MapAreaInfo@0|DLUT::DLNonCopyable@0|MapInitialPoseModifierIf@80
-MapAreaDebriCtrl	10C50E0		MapObjChangeBehaviorListener@0
-MapAreaFilterCtrl	10ED068		
+MapAreaCtrlOwner	10E87F0	210	MapAreaCtrl@0|MapAreaInfo@0|DLUT::DLNonCopyable@0|MapInitialPoseModifierIf@80
+MapAreaDebriCtrl	10C50E0	28	MapObjChangeBehaviorListener@0
+MapAreaFilterCtrl	10ED068	20	
 MapAreaInfo	10E8738		DLUT::DLNonCopyable@0
 MapAreaLightCtrl	10E8640		
-MapAreaMultiPlayZoneCtrl	10C7C40		
-MapAreaPlayGoDoorCtrl	10E87E0		MapGimmickListCtrl<MapObjPlayGoDoorComponent>@0
-MapAreaPointCloudCtrl	10EC960		
-MapAreaStatueCtrl	10C7870		MapGimmickListCtrl<MapObjStatueComponent>@0
-MapAreaSvrEventTreasureBoxCtrl	10E87C0		MapGimmickListCtrl<MapObjSvrEventTreasureBoxComponent>@0
-MapAreaWhiteDoorCtrl	10E87A0		MapGimmickListCtrl<MapObjWhiteDoorComponent>@0
+MapAreaMultiPlayZoneCtrl	10C7C40	20	
+MapAreaPlayGoDoorCtrl	10E87E0	18	MapGimmickListCtrl<MapObjPlayGoDoorComponent>@0
+MapAreaPointCloudCtrl	10EC960	48	
+MapAreaStatueCtrl	10C7870	20	MapGimmickListCtrl<MapObjStatueComponent>@0
+MapAreaSvrEventTreasureBoxCtrl	10E87C0	18	MapGimmickListCtrl<MapObjSvrEventTreasureBoxComponent>@0
+MapAreaWhiteDoorCtrl	10E87A0	20	MapGimmickListCtrl<MapObjWhiteDoorComponent>@0
 MapAreaWindCtrl	10ECEC8		
 MapBackreadComponent	10EB238		MapEntityComponent@0|GameEntityComponent@0
 MapBackreadEventListener	10C5218		
 MapBulletCtrl	10C5168	18	DLUT::DLNonCopyable@0
 MapBulletSlotComponent	10C5238	A0	MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30|MapTimeActEventHandler@40
-MapChameleonActiveObjCtrl	10C5128		DLUT::DLNonCopyable@0
-MapChameleonAreaData	10C5138		
+MapChameleonActiveObjCtrl	10C5128	30	DLUT::DLNonCopyable@0
+MapChameleonAreaData	10C5138	F0	
 MapChameleonManager	10C5148	80	DLUT::DLNonCopyable@0
 MapClothComponent	10EB918	B0	MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
 MapClothWindReactor	10C5380	80	MapWindReactor@0
@@ -2537,27 +2537,27 @@ MapGimmickListCtrl<MapObjStatueComponent>	10C7860
 MapGimmickListCtrl<MapObjSvrEventTreasureBoxComponent>	10E87B0		
 MapGimmickListCtrl<MapObjWhiteDoorComponent>	10E8790		
 MapGimmickTimeActEventHandler	10E9E18	20	MapTimeActEventHandler@0
-MapHitBackreadComponent	10EBD58		MapBackreadComponent@0|MapEntityComponent@0|GameEntityComponent@0
-MapHitBrightnessComponent	10C53B8		MapEntityComponent@0|GameEntityComponent@0
-MapHitConnectComponent	10C5528		MapEntityComponent@0|GameEntityComponent@0
+MapHitBackreadComponent	10EBD58	60	MapBackreadComponent@0|MapEntityComponent@0|GameEntityComponent@0
+MapHitBrightnessComponent	10C53B8	40	MapEntityComponent@0|GameEntityComponent@0
+MapHitConnectComponent	10C5528	48	MapEntityComponent@0|GameEntityComponent@0
 MapHitConnectComponent::_ConnectMap	10C5510		EventFlagActionListener@0
-MapHitDamageComponent	10C5628		GameEntityDamageInterface@0|GameEntityComponent@0
+MapHitDamageComponent	10C5628	30	GameEntityDamageInterface@0|GameEntityComponent@0
 MapHitEnemyWallContactListener	10E7E58	8	PXThroughContactListener@0|hkpContactListener@0
-MapHitMaterialSlotComponent	10C5728		MapEntityComponent@0|GameEntityComponent@0
-MapHitPhysicsComponent	10EBEA8		MapPhysicsComponent@0|MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
+MapHitMaterialSlotComponent	10C5728	50	MapEntityComponent@0|GameEntityComponent@0
+MapHitPhysicsComponent	10EBEA8	70	MapPhysicsComponent@0|MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
 MapHitWaterContactListener	10E7E98	8	PXThroughContactListener@0|hkpContactListener@0
 MapItemPackEntity	10C7958	30	GameEntity@0|GameObject@0
 MapItemPackEventWindowListener	10C3A38	10	MapItemPackListener@0
 MapItemPackNetworkCtrl	10C7B30		NetPacketReceiver@0
 MapItemPackSystemListener	10C7B08	8	MapItemPackListener@0
 MapLayer	10E8630		
-MapLightCtrl	10E8660		
+MapLightCtrl	10E8660	60	
 MapMdlAnimationComponent	10EBB08	68	MapPoseModifierComponent@0|MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
 MapModelComponent	10EB558	F0	MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
 MapModelPointCloudReceiveCtrl	10EB6C0	140	
 MapModelRumbleCtrl	10C5830		DLUT::DLNonCopyable@0
 MapModelWindReactor	10EB6D0	C0	MapWindReactor@0
-MapNvmInfoComponent	10EBFD8		MapEntityComponent@0|GameEntityComponent@0
+MapNvmInfoComponent	10EBFD8	48	MapEntityComponent@0|GameEntityComponent@0
 MapObjBackreadComponent	10EA1C8	58	MapBackreadComponent@0|MapEntityComponent@0|GameEntityComponent@0
 MapObjBonfireComponent	10C5848	68	MapObjGimmickComponent@0|MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
 MapObjChangeBehaviorListener	10C50C8		
@@ -2565,7 +2565,7 @@ MapObjChrCollideReactionCtrl	10EAA10		DLUT::DLNonCopyable@0
 MapObjChrOwnershipComponent	10EA318	38	MapEntityComponent@0|GameEntityComponent@0
 MapObjCollideNotifyComponent	10EAE28	40	GameEntityCollideNotifyInterface@0|GameEntityComponent@0
 MapObjDamageComponent	10EABF8	38	GameEntityDamageInterface@0|GameEntityComponent@0
-MapObjDamageGimmickCtrl	10EAF80		DLUT::DLNonCopyable@0
+MapObjDamageGimmickCtrl	10EAF80	20	DLUT::DLNonCopyable@0
 MapObjDmgCollideReactionCtrl	10EACF0	30	DLUT::DLNonCopyable@0
 MapObjDoorComponent	10C5A28	A0	MapObjGimmickComponent@0|MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
 MapObjEntityCollideReactionCtrl	10EAD00		DLUT::DLNonCopyable@0
@@ -2598,13 +2598,13 @@ MapObjTreasureBoxComponent	10C62B8	C0	MapObjGimmickComponent@0|MapEntityComponen
 MapObjWhiteDoorComponent	10C6458	B8	MapObjGimmickComponent@0|MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
 MapObjbndResourceObject	10E91B8	100	FileResourceObject@0|ResourceObject@0
 MapParamContainer	10E7ED8		
-MapPartsBackreadComponent	10EB0D8		MapBackreadComponent@0|MapEntityComponent@0|GameEntityComponent@0
+MapPartsBackreadComponent	10EB0D8	50	MapBackreadComponent@0|MapEntityComponent@0|GameEntityComponent@0
 MapPartsNaviGraphLocationComponent	10C71C8	40	NaviGraphLocationComponent@0|GameEntityComponent@0
 MapPhysicsComponent	10EB7B8		MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
 MapPhysicsManager	10C7C50		PXWorldEventListener@0
 MapPlayerLocationChecker	10C9CC0	C0	
 MapPoint	10E8600		
-MapPointWind	10ECE20		MapWind@0|DLUT::DLReferenceCountObject@0
+MapPointWind	10ECE20	80	MapWind@0|DLUT::DLReferenceCountObject@0
 MapPoseModifierComponent	10EBC48		MapEntityComponent@0|GameEntityComponent@0
 MapPrefabPartsBackreadComponent	10EA038	58	MapObjBackreadComponent@0|MapBackreadComponent@0|MapEntityComponent@0|GameEntityComponent@0
 MapProxyComponent<MapActionComponent>	10EC0E8		MapEntityComponent@0|GameEntityComponent@0
@@ -2614,21 +2614,21 @@ MapProxyComponent<MapObjPhysicsComponent>	10EA8A8		MapEntityComponent@0|GameEnti
 MapRegionAttribute	10E9B18		DLUT::DLReferenceCountObject@0
 MapRegionBase	10E9B30		DLUT::DLReferenceCountObject@0
 MapRegionCubeEnv	10E9B50	A0	MapRegionBase@0|DLUT::DLReferenceCountObject@0
-MapRegionCubeEnvAttribute	10E9B78		MapRegionAttribute@0|DLUT::DLReferenceCountObject@0
-MapRoute	10E8618		
+MapRegionCubeEnvAttribute	10E9B78	A0	MapRegionAttribute@0|DLUT::DLReferenceCountObject@0
+MapRoute	10E8618	70	
 MapSfxSlotComponent	10EB388	D0	MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30|MapTimeActEventHandler@40
 MapSfxSlotCtrl	10E86D8		SfxSlotCtrl@0
 MapSnapDataManager	10C7B90	78	
 MapSoundComponent	10EC488	68	MapEntityComponent@0|GameEntityComponent@0|MapBackreadEventListener@30
 MapSoundCtrl	10EC590		DLUT::DLNonCopyable@0
-MapSoundSlotCtrl	10C98A0		AppSoundSlotCtrl@0
-MapSoundTimeActEventHandler	10E9E48		MapTimeActEventHandler@0
+MapSoundSlotCtrl	10C98A0	20	AppSoundSlotCtrl@0
+MapSoundTimeActEventHandler	10E9E48	20	MapTimeActEventHandler@0
 MapStateActLocation	10C9B58	C0	EventPointChrInsideCheckListener@0|PXPhantomOverlapListener@0
 MapStateActManager	10C9BF8		StateActEventListener@0
-MapStateActPacketReceiver	10C9C58		NetPacketReceiver@0
+MapStateActPacketReceiver	10C9C58	8	NetPacketReceiver@0
 MapTargetComponent	10EC398	40	MapEntityComponent@0|GameEntityComponent@0
 MapTargetDirectionalWind	10ECE58	A0	MapWind@0|DLUT::DLReferenceCountObject@0
-MapTexture	10EC6B8		MdlTexture@0|DLNonAtomicReferenceCountObject@0
+MapTexture	10EC6B8	98	MdlTexture@0|DLNonAtomicReferenceCountObject@0
 MapTextureManager	10EC810	48	MdlTextureFactory@0
 MapTextureResolutionCtrl	10EC840	28	DLUT::DLNonCopyable@0
 MapTextureResolutionManager	10C9C70	20	
@@ -2643,7 +2643,7 @@ MapTimeActTrackGimmick	10E9F38	20	TimeActTrack@0
 MapTimeActTrackSfx	10E9F58	30	TimeActTrack@0
 MapTimeActTrackSound	10E9F78	38	TimeActTrack@0
 MapWind	10ECE90		DLUT::DLReferenceCountObject@0
-MapWindCtrl	10ECED8		
+MapWindCtrl	10ECED8	40	
 MapWindManager	10ECF08	38	
 MapWindReactor	10ECDF0		
 MapWorldList	10E9AF0	40	DLUT::DLReferenceCountObject@0
@@ -2653,7 +2653,7 @@ MaterialParam	10D0A18
 MaterialParamBoolFlag	11DA368		MaterialParam@0
 MaterialParamConstant	11DA218	30	MaterialParam@0
 MaterialParamDepthBias	11DA288	18	MaterialParam@0
-MaterialParamDummy	10DE1E8		MaterialParam@0
+MaterialParamDummy	10DE1E8	10	MaterialParam@0
 MaterialParamRenderState	11DA2F8	18	MaterialParam@0
 MdlAnimatedSkeleton	11D57A0	48	DLUT::DLReferenceCountObject@0
 MdlAnimationControl	11DC218		DLUT::DLReferenceCountObject@0
@@ -2667,12 +2667,12 @@ MdlMirroredSkeleton	11DAEE0		DLUT::DLReferenceCountObject@0
 MdlSkeletalAnimationContainer	10DE578		
 MdlSkeletalAnimationContainerList	11D9EB8		MdlSkeletalAnimationContainer@0
 MdlSkeleton	11D5718		DLUT::DLReferenceCountObject@0
-MdlTexture	10C1F98		DLNonAtomicReferenceCountObject@0
+MdlTexture	10C1F98	48	DLNonAtomicReferenceCountObject@0
 MdlTextureFactory	10C2048		
 Memory	10ACEC0	28	
-MemoryResourceObject	11D6A38		FileResourceObject@0|ResourceObject@0
+MemoryResourceObject	11D6A38	F8	FileResourceObject@0|ResourceObject@0
 MenuCameraOperator	10ACA98		PerspectiveCameraOperator@0|CameraOperator@0
-MessageResourceObject_ForRegulation	10D9BE8		MemoryResourceObject@0|FileResourceObject@0|ResourceObject@0
+MessageResourceObject_ForRegulation	10D9BE8	100	MemoryResourceObject@0|FileResourceObject@0|ResourceObject@0
 MetaInfo<DLMT::DL_VECTOR3AL,float,13,0,3>	11E12F8		MetaInfoBase@0
 MetaInfo<DLMT::DL_VECTOR4AL,float,14,0,3>	11E0EC0		MetaInfoBase@0
 MetaInfo<bool,bool,11,0,1>	10AD250		MetaInfoBase@0
@@ -2681,43 +2681,43 @@ MetaInfo<int,int,3,0,1>	10AD3D0		MetaInfoBase@0
 MetaInfo<unsigned char,unsigned char,5,0,1>	11E02E0		MetaInfoBase@0
 MetaInfo<unsigned int,unsigned int,7,0,1>	11E0728		MetaInfoBase@0
 MetaInfoBase	10AD240		
-MetaInfoCallbackObject<AppLightFilter>	10AD8F8		MetaInfoCallbackObjectBase@0
-MetaInfoCallbackObject<GXColorGradingCtrl>	11E0750		MetaInfoCallbackObjectBase@0
-MetaInfoCallbackObject<GXLensFlareFilter>	11E1588		MetaInfoCallbackObjectBase@0
+MetaInfoCallbackObject<AppLightFilter>	10AD8F8	18	MetaInfoCallbackObjectBase@0
+MetaInfoCallbackObject<GXColorGradingCtrl>	11E0750	18	MetaInfoCallbackObjectBase@0
+MetaInfoCallbackObject<GXLensFlareFilter>	11E1588	18	MetaInfoCallbackObjectBase@0
 MetaInfoCallbackObjectBase	10AD648		
-MetaInfoCallbackObject_1<AppLightFilter,unsigned int>	10AD8D8		MetaInfoCallbackObjectBase@0
-MetaInfoCombo<int>	11E0450		MetaInfoComboBase@0
+MetaInfoCallbackObject_1<AppLightFilter,unsigned int>	10AD8D8	20	MetaInfoCallbackObjectBase@0
+MetaInfoCombo<int>	11E0450	20	MetaInfoComboBase@0
 MetaInfoComboBase	11E0228		
 MetaInfoDLVector2ALYawPitch	10AD638		MetaInfo<DLMT::DL_VECTOR2AL,float,12,5,1>@0|MetaInfoBase@0
 MetaInfoDLVector4ALColor	10AD9A0		MetaInfo<DLMT::DL_VECTOR4AL,float,14,1,1>@0|MetaInfoBase@0
 MetaInfoDLVector4ALColor_A2	10AD618		MetaInfo<DLMT::DL_VECTOR4AL,float,14,2,1>@0|MetaInfoBase@0
 MetaInfoDLVector4ALColor_A8	10AD628		MetaInfo<DLMT::DL_VECTOR4AL,float,14,3,1>@0|MetaInfoBase@0
 MetaInfoInit<DLMT::DL_COLOR_32>	11DF850		MetaInfoInitBase@0
-MetaInfoInit<DLMT::DL_VECTOR2AL>	11DF7F0		MetaInfoInitBase@0
-MetaInfoInit<DLMT::DL_VECTOR3AL>	11DF810		MetaInfoInitBase@0
-MetaInfoInit<DLMT::DL_VECTOR4AL>	11DF830		MetaInfoInitBase@0
-MetaInfoInit<__int64>	11DF6B0		MetaInfoInitBase@0
-MetaInfoInit<bool>	11DF7D0		MetaInfoInitBase@0
-MetaInfoInit<double>	11DF7B0		MetaInfoInitBase@0
+MetaInfoInit<DLMT::DL_VECTOR2AL>	11DF7F0	20	MetaInfoInitBase@0
+MetaInfoInit<DLMT::DL_VECTOR3AL>	11DF810	20	MetaInfoInitBase@0
+MetaInfoInit<DLMT::DL_VECTOR4AL>	11DF830	20	MetaInfoInitBase@0
+MetaInfoInit<__int64>	11DF6B0	18	MetaInfoInitBase@0
+MetaInfoInit<bool>	11DF7D0	18	MetaInfoInitBase@0
+MetaInfoInit<double>	11DF7B0	18	MetaInfoInitBase@0
 MetaInfoInit<float>	11DF780		MetaInfoInitBase@0
-MetaInfoInit<int>	11DF680		MetaInfoInitBase@0
-MetaInfoInit<short>	11DF660		MetaInfoInitBase@0
-MetaInfoInit<signed char>	11DF630		MetaInfoInitBase@0
-MetaInfoInit<unsigned __int64>	11DF760		MetaInfoInitBase@0
-MetaInfoInit<unsigned char>	11DF6D0		MetaInfoInitBase@0
+MetaInfoInit<int>	11DF680	18	MetaInfoInitBase@0
+MetaInfoInit<short>	11DF660	18	MetaInfoInitBase@0
+MetaInfoInit<signed char>	11DF630	18	MetaInfoInitBase@0
+MetaInfoInit<unsigned __int64>	11DF760	18	MetaInfoInitBase@0
+MetaInfoInit<unsigned char>	11DF6D0	18	MetaInfoInitBase@0
 MetaInfoInit<unsigned int>	11DF730		MetaInfoInitBase@0
-MetaInfoInit<unsigned short>	11DF700		MetaInfoInitBase@0
+MetaInfoInit<unsigned short>	11DF700	18	MetaInfoInitBase@0
 MetaInfoInitBase	11DF600		
-MetaInfoParam<__int64>	11DF6A0		MetaInfoRangeBase@0
-MetaInfoParam<double>	11DF7A0		MetaInfoRangeBase@0
-MetaInfoParam<float>	10AD260		MetaInfoRangeBase@0
-MetaInfoParam<int>	10AD3C0		MetaInfoRangeBase@0
-MetaInfoParam<short>	11DF650		MetaInfoRangeBase@0
-MetaInfoParam<signed char>	11DF620		MetaInfoRangeBase@0
-MetaInfoParam<unsigned __int64>	11DF750		MetaInfoRangeBase@0
-MetaInfoParam<unsigned char>	10AD270		MetaInfoRangeBase@0
-MetaInfoParam<unsigned int>	11DF720		MetaInfoRangeBase@0
-MetaInfoParam<unsigned short>	11DF6F0		MetaInfoRangeBase@0
+MetaInfoParam<__int64>	11DF6A0	28	MetaInfoRangeBase@0
+MetaInfoParam<double>	11DF7A0	28	MetaInfoRangeBase@0
+MetaInfoParam<float>	10AD260	18	MetaInfoRangeBase@0
+MetaInfoParam<int>	10AD3C0	18	MetaInfoRangeBase@0
+MetaInfoParam<short>	11DF650	18	MetaInfoRangeBase@0
+MetaInfoParam<signed char>	11DF620	10	MetaInfoRangeBase@0
+MetaInfoParam<unsigned __int64>	11DF750	28	MetaInfoRangeBase@0
+MetaInfoParam<unsigned char>	10AD270	10	MetaInfoRangeBase@0
+MetaInfoParam<unsigned int>	11DF720	18	MetaInfoRangeBase@0
+MetaInfoParam<unsigned short>	11DF6F0	18	MetaInfoRangeBase@0
 MetaInfoRangeBase	10AD230		
 MetaInfoVectorColor32	10AD280		MetaInfo<DLMT::DL_COLOR_32,unsigned char,15,1,1>@0|MetaInfoBase@0
 ModelCtrl	11D5B48		
@@ -2729,8 +2729,8 @@ ModelTestSceneImpl	10DED80	5C0	GXDrawItem@0
 MorphemeAllocator	10D0ED8		NMP::MemoryAllocator@0
 MorphemeAnimBinderData	10F8018		DLUT::DLReferenceCountObject@0
 MorphemeAnimBinderDataResourceObject	10F8098	D0	FileResourceObject@0|ResourceObject@0
-MorphemeAnimContainer	10F8248		
-MorphemeAnimContainerResourceObject	10F8258		ResourceObject@0
+MorphemeAnimContainer	10F8248	48	
+MorphemeAnimContainerResourceObject	10F8258	90	ResourceObject@0
 MorphemeAnimData	10F83C0		DLUT::DLReferenceCountObject@0
 MorphemeBinderData	10F83F0	30	DLUT::DLReferenceCountObject@0
 MorphemeBinderDataResourceObject	10F8408	D0	FileResourceObject@0|ResourceObject@0
@@ -2781,7 +2781,7 @@ Nauru::Communication::UDPConnection	120FC38		Nauru::Communication::Connection@0|
 Nauru::Communication::UDPConnectionFactory	1120008		
 Nauru::Communication::UDPMessageConnection	120EC88		Nauru::Communication::UDPConnection@0|Nauru::Communication::Connection@0|DLUT::DLReferenceCountObject@0|CSNW::CSSocketEventListener@20|CSNW::CSSocketCryptoListener@28
 Nauru::Communication::Win32TCPConnectionManager	12112E0	C0	Nauru::Communication::TCPConnectionManager@0
-Nauru::Communication::Win32TCPSocketWrapper	1212C08		Nauru::Communication::TCPSocketWrapper@0
+Nauru::Communication::Win32TCPSocketWrapper	1212C08	10	Nauru::Communication::TCPSocketWrapper@0
 Nauru::NauruInternalMemoryObjectModel	111FF00		
 Nauru::Request::TCPRequestConnection	1211AD8	118	Nauru::Communication::TCPMessageConnection@0|Nauru::Communication::TCPConnection@0|Nauru::Communication::Connection@0|DLUT::DLReferenceCountObject@0
 Nauru::Request::TCPRequestConnectionFactory	120F338		Nauru::Communication::TCPConnectionFactory@0
@@ -2796,9 +2796,9 @@ Nauru::System::Task	1119330		DLUT::DLReferenceCountObject@0
 Nauru::System::TaskSystem	120F0E8	118	
 NaviGraphLocationComponent	10F0A88		GameEntityComponent@0
 NetAcceptMultiplayCtrl	10D6C08		NetMultiplayCtrl@0|DLUT::DLNonCopyable@0
-NetDuelAcceptMultiplayCtrl	10D6F18		NetAcceptMultiplayCtrl@0|NetMultiplayCtrl@0|DLUT::DLNonCopyable@0
+NetDuelAcceptMultiplayCtrl	10D6F18	1E0	NetAcceptMultiplayCtrl@0|NetMultiplayCtrl@0|DLUT::DLNonCopyable@0
 NetDuelJoinMultiplayCtrl	10D7678	10A0	NetJoinMultiplayCtrl@0|NetMultiplayCtrl@0|DLUT::DLNonCopyable@0
-NetEnemyManager	10FB580		NetPacketReceiver@0
+NetEnemyManager	10FB580	1A0	NetPacketReceiver@0
 NetEventListener	10B1038		
 NetIngameDuelJob::CallEventJob	10D36A8	20	NetJob::WaitUntilJob@0|NetJob::NetJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0
 NetIngameDuelJob::ConsumeStartItem	10D7068	20	NetJob::ImmediateResultJob@0|NetJob::NetJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0
@@ -2819,89 +2819,89 @@ NetNpcPhantomDirection	10D1278
 NetNpcPhantomDirection_GUSET	10D12D8		NetNpcPhantomDirection@0
 NetNpcPhantomDirection_HOST	10D12A8		NetNpcPhantomDirection@0
 NetNpcPhantomGenerateSync	10D1368		NetPacketReceiver@0
-NetNpcPhantomManager	10D1308		NetEventListener@0
+NetNpcPhantomManager	10D1308	2A0	NetEventListener@0
 NetP2pPacketAiData	10FB608	8	NetP2pPacketBase@0|NetPacketReceiver@0
 NetP2pPacketAiFlag	10FB5C8	8	NetP2pPacketBase@0|NetPacketReceiver@0
 NetP2pPacketAiGroup	10FB648	8	NetP2pPacketBase@0|NetPacketReceiver@0
 NetP2pPacketEventFlag	10FB688	8	NetP2pPacketBase@0|NetPacketReceiver@0
 NetP2pPacketSpEffect	10FB6C8	8	NetP2pPacketBase@0|NetPacketReceiver@0
 NetPacketReceiver	10BEEA0		
-NetParamContainer	10D0F10		DLUT::DLNonCopyable@0
+NetParamContainer	10D0F10	50	DLUT::DLNonCopyable@0
 NetPlayerManagerSync	10D1718		NetPacketReceiver@0
 NetPlayerSyncObject	10D15E0		NetSyncObject@0
-NetPlayerWatcher	10D0F20		DLUT::DLNonCopyable@0
-NetSessionManager	10FB878		INetSessionManager@0|DLUT::DLNonCopyable@0
+NetPlayerWatcher	10D0F20	100	DLUT::DLNonCopyable@0
+NetSessionManager	10FB878	2D0	INetSessionManager@0|DLUT::DLNonCopyable@0
 NetSessionManager::ExternalVoiceListener	10FB860		DLNR::NRExternalVoiceListener@0
-NetSummonAcceptMultiplayCtrl	10D7998		NetAcceptMultiplayCtrl@0|NetMultiplayCtrl@0|DLUT::DLNonCopyable@0|NetEventListener@10
+NetSummonAcceptMultiplayCtrl	10D7998	1C0	NetAcceptMultiplayCtrl@0|NetMultiplayCtrl@0|DLUT::DLNonCopyable@0|NetEventListener@10
 NetSummonJoinMultiplayCtrl	10D7BD8	10A0	NetJoinMultiplayCtrl@0|NetMultiplayCtrl@0|DLUT::DLNonCopyable@0|NetEventListener@10
 NetSummonPacketCtrl	10D80F8		NetPacketReceiver@0
 NetSummonSlotAreaManager	10D7B50		NetAreaEventLisnter@0
 NetSummonSlotCtrl	10D8120	230	DLUT::DLNonCopyable@0
 NetSvrBloodMessageHistory	10D1790	58	DLUT::DLNonCopyable@0
 NetSvrBloodMessageInterface	10D18A0		DLUT::DLNonCopyable@0
-NetSvrBloodMessageManager	10D1CA8		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0|INetSvrBloodMessageReceiver@8
+NetSvrBloodMessageManager	10D1CA8	B0	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0|INetSvrBloodMessageReceiver@8
 NetSvrBloodMessagePushNotifyBuffer	10D1DE8	70	INetSvrBloodMessageReceiver@0
 NetSvrBloodstainInterface	10D1FA8		DLUT::DLNonCopyable@0
-NetSvrBloodstainManager	10D21C8		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
+NetSvrBloodstainManager	10D21C8	C8	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
 NetSvrBreakInInterface	10D2680		DLUT::DLNonCopyable@0
-NetSvrBreakInManager	10D2928		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0|INetSvrBreakInReceiver@8
+NetSvrBreakInManager	10D2928	E0	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0|INetSvrBreakInReceiver@8
 NetSvrBreakInPushNotifyBuffer	10D2AF0	B0	INetSvrBreakInReceiver@0
-NetSvrBreakInSummonJob	10D2B18		NetSvrSummonJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0|NetEventListener@8
+NetSvrBreakInSummonJob	10D2B18	58	NetSvrSummonJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0|NetEventListener@8
 NetSvrClientInterface	10D5228	88	DLUT::DLNonCopyable@0
 NetSvrClientPushNotifyBuffer	10D2C68	68	INetSvrClientReceiver@0
 NetSvrCreateDisplayGhostJobBase	10D2C88		INetSvrJob@0|DLUT::DLNonCopyable@0
 NetSvrCreateHostJob	10D4568	18	INetSvrJob@0|DLUT::DLNonCopyable@0
-NetSvrCreateNetDisplayGhostJob	10D2CE8		NetSvrCreateDisplayGhostJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0
-NetSvrCreateNpcDisplayGhostJob	10D2D48		NetSvrCreateDisplayGhostJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0
+NetSvrCreateNetDisplayGhostJob	10D2CE8	58	NetSvrCreateDisplayGhostJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0
+NetSvrCreateNpcDisplayGhostJob	10D2D48	50	NetSvrCreateDisplayGhostJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0
 NetSvrDuelAcceptManager	10D3528		AbstractNetSvrMySignManager@0
 NetSvrDuelJoinManager	10D3E08		AbstractNetSvrMySignManager@0
-NetSvrDuelManager	10D3E18		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
+NetSvrDuelManager	10D3E18	1F0	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
 NetSvrFailFollowJobSequence	10D6588	28	NetSvrJobSequence@0|INetSvrJob@0|DLUT::DLNonCopyable@0
 NetSvrGhostContainer	10D3F08	200	DLUT::DLNonCopyable@0
 NetSvrGhostInterface	10D3FB8		DLUT::DLNonCopyable@0
-NetSvrGhostManager	10D4148		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
-NetSvrJob	10D45C8	30	INetSvrJob@0|DLUT::DLNonCopyable@0
-NetSvrJobProxy	10D4638	48	INetSvrJob@0|DLUT::DLNonCopyable@0
-NetSvrJobRunner	10D4738		DLUT::DLNonCopyable@0
+NetSvrGhostManager	10D4148	50	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
+NetSvrJob	10D45C8	40	INetSvrJob@0|DLUT::DLNonCopyable@0
+NetSvrJobProxy	10D4638	20	INetSvrJob@0|DLUT::DLNonCopyable@0
+NetSvrJobRunner	10D4738	38	DLUT::DLNonCopyable@0
 NetSvrJobSequence	10D4748	28	INetSvrJob@0|DLUT::DLNonCopyable@0
-NetSvrList	10D2DF8		DLUT::DLReferenceCountObject@0
-NetSvrLoginManager	10D4A18		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
-NetSvrManager	10D53A8		INetSvrManager@0|DLUT::DLNonCopyable@0|SignEventListener@8|INetSvrClientReceiver@10
+NetSvrList	10D2DF8	38	DLUT::DLReferenceCountObject@0
+NetSvrLoginManager	10D4A18	B0	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
+NetSvrManager	10D53A8	F0	INetSvrManager@0|DLUT::DLNonCopyable@0|SignEventListener@8|INetSvrClientReceiver@10
 NetSvrMemory	10D2E10		DLUT::DLNonCopyable@0
 NetSvrMirrorKnightSignInterface	10D4E10		INetSvrSummonSignInterface@0|DLUT::DLNonCopyable@0
-NetSvrMirrorKnightSignSummonJob	10D5128		NetSvrSummonJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0|NetEventListener@8
+NetSvrMirrorKnightSignSummonJob	10D5128	138	NetSvrSummonJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0|NetEventListener@8
 NetSvrMonitorJobBase	10D31E8	20	INetSvrJob@0|DLUT::DLNonCopyable@0|NetEventListener@8
 NetSvrNotifyInterface	10D5648	60	DLUT::DLNonCopyable@0
 NetSvrPlayerInterface	10D56E8		DLUT::DLNonCopyable@0
-NetSvrPlayerManager	10D5938		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
-NetSvrPreviewChrManager	10D32B8		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
+NetSvrPlayerManager	10D5938	400	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
+NetSvrPreviewChrManager	10D32B8	378	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0
 NetSvrPreviewChrProduct	10D32A8		DLUT::DLNonCopyable@0
-NetSvrProperties	10D55B8		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0|NetAreaEventLisnter@8
-NetSvrStateChartManager	10D5BE0		DLUT::DLNonCopyable@0
+NetSvrProperties	10D55B8	258	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0|NetAreaEventLisnter@8
+NetSvrStateChartManager	10D5BE0	A8	DLUT::DLNonCopyable@0
 NetSvrSummonJobBase	10D3418		INetSvrJob@0|DLUT::DLNonCopyable@0|NetEventListener@8
 NetSvrSummonSignInterface	10D5DB8		INetSvrSummonSignInterface@0|DLUT::DLNonCopyable@0
-NetSvrSummonSignManager	10D61F8		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0|INetSvrSummonSignReceiver@8
+NetSvrSummonSignManager	10D61F8	1478	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0|INetSvrSummonSignReceiver@8
 NetSvrSummonSignPushNotifyBuffer	10D6380	B0	INetSvrSummonSignReceiver@0
-NetSvrSummonSignSummonJob	10D63A8		NetSvrSummonJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0|NetEventListener@8
+NetSvrSummonSignSummonJob	10D63A8	68	NetSvrSummonJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0|NetEventListener@8
 NetSvrTimerJob	10D47B8		INetSvrJob@0|DLUT::DLNonCopyable@0
 NetSvrVisitorInterface	10D6770		DLUT::DLNonCopyable@0
-NetSvrVisitorManager	10D6968		AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0|INetSvrVisitorReceiver@8
+NetSvrVisitorManager	10D6968	F0	AbstractNetSvrSubManager@0|DLUT::DLNonCopyable@0|INetSvrVisitorReceiver@8
 NetSvrVisitorPushNotifyBuffer	10D6AF0	B0	
-NetSvrVisitorSummonJob	10D6B08		NetSvrSummonJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0|NetEventListener@8
-NetSyncDataManager	10D1608		NetPacketReceiver@0
+NetSvrVisitorSummonJob	10D6B08	58	NetSvrSummonJobBase@0|INetSvrJob@0|DLUT::DLNonCopyable@0|NetEventListener@8
+NetSyncDataManager	10D1608	1B0	NetPacketReceiver@0
 NetSyncObject	10D15B8	28	
 NetworkPlayerLockTargetCtrl	10CAB28	68	CharacterLockTargetCtrl@0
 NgpFileCap	11E2CA8	D0	FileResourceObject@0|ResourceObject@0
 NormalCameraOperator	10F4C18		PerspectiveCameraOperator@0|CameraOperator@0
 NpcItemSelectMenuComponent	10B86A8		ItemSelectMenuComponent@0
-NullStateActCtrl	10CFA78		IStateActCtrl@0
-NullStateActEntity	10CFC38		IStateActEntity@0
-NvBackreadSearch	11E2C10		NvEntity@0|DLUT::DLReferenceCountObject@0
+NullStateActCtrl	10CFA78	48	IStateActCtrl@0
+NullStateActEntity	10CFC38	8	IStateActEntity@0
+NvBackreadSearch	11E2C10	80	NvEntity@0|DLUT::DLReferenceCountObject@0
 NvLocationFinder	11E2C80		NvEntity@0|DLUT::DLReferenceCountObject@0
 NvNaviGatePathFindingContext	11E2F78	470	NvTaskContext@0|DLNonAtomicReferenceCountObject@0
 NvNaviGatePathFindingTask	11E3008	18	NvTask@0|MtTaskItem@0
-NvNaviGraphCostEstimator	10C4D28		
-NvNaviGraphCostUpdater	11E2F20		NvEntity@0|DLUT::DLReferenceCountObject@0
+NvNaviGraphCostEstimator	10C4D28	8	
+NvNaviGraphCostUpdater	11E2F20	D0	NvEntity@0|DLUT::DLReferenceCountObject@0
 NvNaviGraphData	11E2AF8	50	DLUT::DLReferenceCountObject@0
 NvNaviGraphHashTable<NvNaviGraphGate const >	11E2920	20	NvNaviGraphHashTableImpl@0
 NvNaviGraphHashTable<NvNaviGraphParts const >	11E2910	20	NvNaviGraphHashTableImpl@0
@@ -2916,8 +2916,8 @@ NvNaviPartsCollectTask	11E3068	18	NvTask@0|MtTaskItem@0
 NvNaviPolyNearestSearchContext	11E2F90	50	NvTaskContext@0|DLNonAtomicReferenceCountObject@0
 NvNaviPolyNearestSearchTask	11E3038	18	NvTask@0|MtTaskItem@0
 NvNavigationSystem	11E2980		
-NvRouteNavigator	11E2C60		NvEntity@0|DLUT::DLReferenceCountObject@0
-NvRoutePlanner	11E2C30		NvEntity@0|DLUT::DLReferenceCountObject@0
+NvRouteNavigator	11E2C60	A0	NvEntity@0|DLUT::DLReferenceCountObject@0
+NvRoutePlanner	11E2C30	A0	NvEntity@0|DLUT::DLReferenceCountObject@0
 NvTask	11E30C8		MtTaskItem@0
 NvTaskManager	11E2F40		MtTaskWorkerThreadEventHandler@0
 OrthoCameraOperator	11DB3E8		CameraOperator@0
@@ -2925,15 +2925,15 @@ PXAabbPhantom	11E4A88		PXPhantom@0|PXEntity@0|PXWorldQueryInterface@28
 PXBreakobjData	11E7BC0		DLUT::DLReferenceCountObject@0
 PXBreakobjResourceObject	11E47D8	D0	FileResourceObject@0|ResourceObject@0
 PXBulletBase	11E78B8		PXEntity@0
-PXBulletPhantom	11E34D8		PXBulletBase@0|PXEntity@0
-PXBulletRigidBody	11E4668		PXBulletBase@0|PXEntity@0|hkpContactListener@F0
+PXBulletPhantom	11E34D8	130	PXBulletBase@0|PXEntity@0
+PXBulletRigidBody	11E4668	120	PXBulletBase@0|PXEntity@0|hkpContactListener@F0
 PXCharacterControlBase	11E41B8		PXEntity@0|PXWorldPreSimulationListener@20|PXWorldPostSimulationListener@28
 PXCharacterRigidBody	11E42A8	240	PXCharacterControlBase@0|PXEntity@0|PXWorldPreSimulationListener@20|PXWorldPostSimulationListener@28
 PXCharacterRigidBodyContactListener	11E7AF8		hkpContactListener@0
 PXCloth	11E3BE8	D0	PXEntity@0
 PXClothBuffer	11E7C28		hclBuffer@0|hkReferencedObject@0|hkBaseObject@0
 PXClothCollidableSet	11E4190		
-PXClothForceManager	11E7A00		
+PXClothForceManager	11E7A00	20	
 PXClothGlobalDirectionWindAction	11E7BD8		hclSimpleWindAction@0|hclAction@0|hkReferencedObject@0|hkBaseObject@0
 PXClothInstantiationInput	11E3C30		hclInstantiationInput@8
 PXClothInstantiationOutput	11E3C40		hclInstantiationOutput@8
@@ -2943,7 +2943,7 @@ PXClothLocalPointWindAction	11E3758		hclAction@0|hkReferencedObject@0|hkBaseObje
 PXClothMesh	11E7C18		
 PXClothModelMappingData	11E3958		DLUT::DLReferenceCountObject@0
 PXClothStaticBuffer	11E7C88		hclBuffer@0|hkReferencedObject@0|hkBaseObject@0
-PXClothWorld	11E3740		
+PXClothWorld	11E3740	48	
 PXCollidingEntityCollector	11E3300		PXCollisionCollectorBase@0
 PXCollisionCollectorBase	11E3288		
 PXEntity	11E35A8		
@@ -2952,12 +2952,12 @@ PXFixedRigidBody	11E43E8	40	PXRigidBody@0|PXEntity@0
 PXGroupFilter	11E76C8		hkpCollisionFilter@0|hkReferencedObject@0|hkBaseObject@0|hkpCollidableCollidableFilter@10|hkpShapeCollectionFilter@18|hkpRayShapeCollectionFilter@20|hkpRayCollidableFilter@28
 PXKeyframedModelRigidBody	11E4138		PXModelRigidBody@0|PXEntity@0|PXWorldPreSimulationListener@A8
 PXKeyframedRigidBody	11E3CD8		PXRigidBody@0|PXEntity@0|PXWorldPreSimulationListener@40
-PXModelRigidBody	11E3EF8		PXEntity@0
+PXModelRigidBody	11E3EF8	A8	PXEntity@0
 PXModelRigidBodyContactListener	11E3878		hkpContactListener@0
 PXPhantom	11E7948		PXEntity@0
 PXPhantomOverlapListener	10C3248		
-PXRagdoll	11E4618		PXEntity@0
-PXRigidBody	11E3C88		PXEntity@0
+PXRagdoll	11E4618	1C0	PXEntity@0
+PXRigidBody	11E3C88	40	PXEntity@0
 PXSimpleShapePhantom	11E3618	60	PXPhantom@0|PXEntity@0|PXWorldQueryInterface@28
 PXSimpleShapePhantom::InternalPhantomOverlapListener	11E35F0		hkpPhantomOverlapListener@0
 PXSkeletonMapper	11E3A60		
@@ -2970,7 +2970,7 @@ PXUserDataBulletObject	10BF048		PXUserDataGameEntity@0|PXUserData@0
 PXUserDataCharacterCtrl	10E02D8		PXUserDataGameEntity@0|PXUserData@0
 PXUserDataGameEntity	10E79D8		PXUserData@0
 PXUserDataMapEntity	10E7C50		PXUserDataGameEntity@0|PXUserData@0
-PXWorld	11E34A0		PXWorldQueryInterface@0
+PXWorld	11E34A0	B8	PXWorldQueryInterface@0
 PadOwnershipManager	10E6228		
 ParamFileResourceObject	11D8DF8	F8	FileResourceObject@0|ResourceObject@0
 ParamFileResourceObject_ForRegulation	10D9AA8	F8	ParamFileResourceObject@0|FileResourceObject@0|ResourceObject@0
@@ -2978,38 +2978,38 @@ ParamWeaverModelData	11D9D98		DLUT::DLReferenceCountObject@0
 ParamWeaverPhysicsData	11D9DB0		DLUT::DLReferenceCountObject@0
 PerspectiveCameraOperator	11D46F8		CameraOperator@0
 PlayerActionCtrl	10E4968	270	CharacterActionCtrl@0
-PlayerAi	10BEB08		ChrAi@0|ChrAiBase@0
+PlayerAi	10BEB08	AD0	ChrAi@0|ChrAiBase@0
 PlayerAiManipulator	10CA1D8	30	ChrManipulator@0
 PlayerAiOperator	10CAB78	58	CharacterOperator@0
 PlayerCameraOperator	10F4808	180	PerspectiveCameraOperator@0|CameraOperator@0
 PlayerCtrl	10E4BB8	4A0	CharacterCtrl@0|CharacterCtrlBase@0|GameEntity@0|GameObject@0
-PlayerDamageActionCtrl	10C9CE8		ChrDamageActionCtrl@0
-PlayerDodgeCtrl	10E53E8		ChrDodgeCtrl@0
-PlayerEquipBrokenActionCtrl	10C9E68		ChrEquipBrokenActionCtrl@0
+PlayerDamageActionCtrl	10C9CE8	5E0	ChrDamageActionCtrl@0
+PlayerDodgeCtrl	10E53E8	40	ChrDodgeCtrl@0
+PlayerEquipBrokenActionCtrl	10C9E68	18	ChrEquipBrokenActionCtrl@0
 PlayerEquipHeapContainer	10C4D88		ChrEquipHeapInterface@0
 PlayerEquipHeapContainer::_PlayerEquipHeap	10E4618		DynamicHeapMemoryTemplate<WinAssertHeapStrategy<DLKR::DLDefaultHeapStrategy<DLKR::DLRegularHeap,DLKR::DLMultiThreadingPolicy> > >@0|HeapMemory@0
 PlayerEzStateCtrl	10BEA78	100	ChrEzStateCtrl@0|CommonEzStateCtrl@0|EzStateCtrl@0|EzState::EzStateEventListener@0|EzState::EzStateEnvironment@8
 PlayerGameParamCalculator	10E4EC8	18	ChrGameParamCalculator@0
 PlayerGhostManipulator	10CA338	1D0	PlayerNetworkManipulator@0|ChrNetworkManipulator@0|ChrManipulator@0
 PlayerHeapContainer	10C4D60		ChrHeapInterface@0
-PlayerJumpCtrl	10E5438		ChrJumpCtrl@0
+PlayerJumpCtrl	10E5438	70	ChrJumpCtrl@0
 PlayerLevelUpLayoutScene	10B9C08		FrontendEx::FexDynamicLayoutScene@0|FrontendEx::FexLayoutSceneProxy@0|FrontendEx::FexLayoutResourceProxy@0
-PlayerLockTargetCtrl	10E51E8		CharacterLockTargetCtrl@0
-PlayerLookAtCtrl	10E6078		ChrLookAtCtrl@0
+PlayerLockTargetCtrl	10E51E8	138	CharacterLockTargetCtrl@0
+PlayerLookAtCtrl	10E6078	90	ChrLookAtCtrl@0
 PlayerMorphemeCtrl	10E52A8	50	ChrMorphemeCtrl@0
 PlayerMorphemeNodeCtrl	10E5498	48	ChrMorphemeNodeCtrl@0
-PlayerMoveIkCtrl	10C9ED8		ChrMoveIkCtrl@0
-PlayerMovementCtrl	10E52E8		CharacterMovementCtrl@0
+PlayerMoveIkCtrl	10C9ED8	1B0	ChrMoveIkCtrl@0
+PlayerMovementCtrl	10E52E8	1C0	CharacterMovementCtrl@0
 PlayerNetworkManipulator	10CA918	1D0	ChrNetworkManipulator@0|ChrManipulator@0
-PlayerOperator	10CABE8		CharacterOperator@0
+PlayerOperator	10CABE8	38	CharacterOperator@0
 PlayerQuickStopCtrl	10C9F30		
 PlayerRemoteOperator	10CAC58	38	CharacterOperator@0
-PlayerStartUpMotionCtrl	10CAA70		ChrMotionSubComponent@0
-PlayerTurnCtrl	10E53B8		ChrTurnCtrl@0
+PlayerStartUpMotionCtrl	10CAA70	68	ChrMotionSubComponent@0
+PlayerTurnCtrl	10E53B8	30	ChrTurnCtrl@0
 PrefabActionHandler	10C6F28		
-PrefabBinaryData	11DAF08		DLUT::DLReferenceCountObject@0
+PrefabBinaryData	11DAF08	28	DLUT::DLReferenceCountObject@0
 PrefabLib::PfEvaluationFlowImpl	1105820	28	PrefabLib::PfEvaluationFlow@0|DLUT::DLNonCopyable@0
-PrefabOwnerComponent	10EE988		MapEntityComponent@0|GameEntityComponent@0
+PrefabOwnerComponent	10EE988	50	MapEntityComponent@0|GameEntityComponent@0
 PrefabPartsComponent	10EEA88	50	MapEntityComponent@0|GameEntityComponent@0
 PrefabPartsEntityFactory	10E9F98		
 PrefabStateActActionMaker	10C7088		PrefabActionHandler@0
@@ -3024,36 +3024,36 @@ RumbleCameraData	10F09D8
 RumbleManager	10F09E8		
 RumblePadData	10F0A70		
 SGLayer	11E8298		SGObject@0
-SGLayerDynamicTree	11E7DA8		SGLayer@0|SGObject@0
-SGLayerFlat	11E7E98		SGLayer@0|SGObject@0
+SGLayerDynamicTree	11E7DA8	A8	SGLayer@0|SGObject@0
+SGLayerFlat	11E7E98	98	SGLayer@0|SGObject@0
 SGObject	11E81D0		
 SGQuadTree	11E7D40		
 SGQuadTreeNode	11E8280	F0	
-SGRenderItem	11E7FD0		SGRenderObj@0|SGObject@0
+SGRenderItem	11E7FD0	70	SGRenderObj@0|SGObject@0
 SGRenderObj	11E8390		SGObject@0
 SGViewportExplorer	11E83A8		SGWorldExplorer@0
 SGVisbTestNode	11E7FB0	B0	
 SGVisbTestQueryHandle	11E83E8	28	GXDrawItem@0
-SGVisbTestSystem	11E7EE8		GXDrawItem@0
+SGVisbTestSystem	11E7EE8	68	GXDrawItem@0
 SGVisbTester	11E7FA0	2C0	GXDrawItem@0
-SGWorld	11E7D30		SGObject@0
+SGWorld	11E7D30	38	SGObject@0
 SGWorldExplorer	11E83F8		
 SGWorldRenderer	11E7FE8		SGViewportExplorer@0|SGWorldExplorer@0
 SaveDataBase	10DA238		
-SaveDataEnemy	10DA3A0		SaveDataBase@0
-SaveDataEvent	10DA3F0		SaveDataBase@0
-SaveDataGame	10DA288		SaveDataBase@0
-SaveDataGenerator	10DA3C8		SaveDataBase@0
-SaveDataGetObjItem	10DA468		SaveDataBase@0
-SaveDataItemInventory2	10DA418		SaveDataBase@0
-SaveDataItemPack	10DA440		SaveDataBase@0
-SaveDataLoadInfo	10DA2D8		SaveDataBase@0
-SaveDataLoadInfo2	10DA300		SaveDataLoadInfo@0|SaveDataBase@0
-SaveDataNetwork	10DA350		SaveDataBase@0
-SaveDataObj	10DA378		SaveDataBase@0
-SaveDataOption	10DA2B0		SaveDataBase@0
-SaveDataPlayer	10DA260		SaveDataBase@0
-SaveDataShopLineup	10DA328		SaveDataBase@0
+SaveDataEnemy	10DA3A0	10	SaveDataBase@0
+SaveDataEvent	10DA3F0	10	SaveDataBase@0
+SaveDataGame	10DA288	10	SaveDataBase@0
+SaveDataGenerator	10DA3C8	10	SaveDataBase@0
+SaveDataGetObjItem	10DA468	10	SaveDataBase@0
+SaveDataItemInventory2	10DA418	10	SaveDataBase@0
+SaveDataItemPack	10DA440	10	SaveDataBase@0
+SaveDataLoadInfo	10DA2D8	10	SaveDataBase@0
+SaveDataLoadInfo2	10DA300	10	SaveDataLoadInfo@0|SaveDataBase@0
+SaveDataNetwork	10DA350	10	SaveDataBase@0
+SaveDataObj	10DA378	10	SaveDataBase@0
+SaveDataOption	10DA2B0	10	SaveDataBase@0
+SaveDataPlayer	10DA260	10	SaveDataBase@0
+SaveDataShopLineup	10DA328	10	SaveDataBase@0
 SaveLoad2::SLBrokenFileErrorOperation	11B6EE0		SaveLoad2::SLErrorOperation@0
 SaveLoad2::SLConfirmOperation	11B6808		
 SaveLoad2::SLContentFormat	11B5AD8	1D8	
@@ -3079,7 +3079,7 @@ SaveLoad2::SLSessionManager	11B60F0	88
 SaveLoad2::SLSessionRunnable	11B6628	30	DLKR::DLRunnable@0
 SaveLoad2::SLSystemImpl	11B5D40		DLUP::DLUserPreferenceNotifyListener@0
 SaveLoad2::detail::SLSessionResultInfo	11B6670	18	DLUT::DLReferenceCountObject@0
-SaveLoadSystem	10DA4B8		
+SaveLoadSystem	10DA4B8	1B0	
 Scene	11DA6C8		
 SceneManager	11D9988	20	
 SearchEzStateCtrl	10EDF48		
@@ -3100,8 +3100,8 @@ SfxFxClusterAppearance_Billboard	11ED830	70	FFX::FXClusterAppearance@0
 SfxFxClusterAppearance_MultiTextureBillboard	11ED8D0	B0	FFX::FXClusterAppearance@0
 SfxFxClusterAppearance_PointSprite	11ED960	58	FFX::FXClusterAppearance@0
 SfxFxDefaultShaderContext	11EE508	30	FX4CG::FXCGShaderContextEntity@0
-SfxFxDrawEntityBlink	10F7598		FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
-SfxFxDrawEntityFlicker	10F7688		FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
+SfxFxDrawEntityBlink	10F7598	190	FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
+SfxFxDrawEntityFlicker	10F7688	B0	FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
 SfxFxDrawEntityHostBlink	10F76D8		FX4CG::FXCGDrawEntityHost@0
 SfxFxDrawEntityHostDirectionalLight	10DA5C8		FX4CG::FXCGDrawEntityHost@0
 SfxFxDrawEntityHostFlicker	10F7738		FX4CG::FXCGDrawEntityHost@0
@@ -3112,9 +3112,9 @@ SfxFxDrawEntityHostRadialBlur	10F77F8		FX4CG::FXCGDrawEntityHost@0
 SfxFxDrawEntityHostSpotLight	11EDBE8		FX4CG::FXCGDrawEntityHost@0
 SfxFxDrawEntityHostSwordTracer	10F7858		FX4CG::FXCGDrawEntityHost@0
 SfxFxDrawEntityHostTracer	10F78B8		FX4CG::FXCGDrawEntityHost@0
-SfxFxDrawEntityRadialBlur	10F79B8		FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
-SfxFxDrawEntitySwordTracer	10F7B98		FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
-SfxFxDrawEntityTracer	10F7D78		FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
+SfxFxDrawEntityRadialBlur	10F79B8	50	FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
+SfxFxDrawEntitySwordTracer	10F7B98	70	FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
+SfxFxDrawEntityTracer	10F7D78	60	FX4CG::FXCGDrawEntity@0|FX4CG::FXCGEntity@0
 SfxFxDrawPass	11ED078		FX4CG::FXCGDrawPass@0
 SfxFxGraphicsResourceManager	11EDA98	C8	FX4CG::FXCGGraphicsResourceManager@0|FFX::FXGraphicsResourceManager@0
 SfxFxMtUpdatePass	11ED298		FX4CG::FXCGDrawPass@0
@@ -3132,19 +3132,19 @@ SfxShaderResourceObject	11EE318	98	SfxResourceObject@0|ResourceObject@0
 SfxSlotCtrl	10F6688		
 SfxSystem	11E8608		
 SfxTextureResourceObject	11EE1C8	98	SfxResourceObject@0|ResourceObject@0
-SfxWindControl	11E8798		
+SfxWindControl	11E8798	80	
 ShowWorldInfoJob	10B9AD8	80	FixOrderJobSequence@0|FeBasicJob@0|FeJob@0|DLUT::DLReferenceCountObject@0|FeServerJobFactory@68
 SignBlockAllocStrategy	10CB218	28	
 SignEventAreaManager	10CB278	30	DLUT::DLNonCopyable@0
 SignInOutNotifyListener	10DA518	8	DLUP::DLUserPreferenceNotifyListener@0
-SignKeyGuideCtrl	10CB4B0		DLUT::DLNonCopyable@0
-SignKeyGuideEntity	10CB4C8		GameEntity@0|GameObject@0
+SignKeyGuideCtrl	10CB4B0	70	DLUT::DLNonCopyable@0
+SignKeyGuideEntity	10CB4C8	28	GameEntity@0|GameObject@0
 SignManager	10CB668		DLUT::DLNonCopyable@0
 SignPreviewCtrl	10CB338	60	DLUT::DLNonCopyable@0
 SignSet	10CB398		DLUT::DLNonCopyable@0
 SignSetCommonCtrl	10CB458		DLUT::DLNonCopyable@0
 SignSetCtrlManager	10CB4A0		DLUT::DLNonCopyable@0
-SimpleEditBox	11DC818		GuiFramework::GUIWidget@0|GuiFramework::GUIWindowBase@0|GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
+SimpleEditBox	11DC818	190	GuiFramework::GUIWidget@0|GuiFramework::GUIWindowBase@0|GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
 SimpleRegisterIndexModifier	11ED128		IDrawContext::RegisterIndexModifier@0
 SimpleTextEditorUtil	11DECA0	70	GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
 SoftKeyManager	11D7000	38	AppSystemMessageListener@0
@@ -3169,8 +3169,8 @@ SpEffectActionImpl_ChrStatus_ChangeWeaponParam	10CDA78	50	SpEffectActionCommon@0
 SpEffectActionImpl_ChrStatus_ChooseChameleon	10CBEA8	58	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
 SpEffectActionImpl_ChrStatus_ChooseNpcChameleon	10CBF78	50	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
 SpEffectActionImpl_ChrStatus_DamageBomb	10CC398	58	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
-SpEffectActionImpl_ChrStatus_DamageReflection	10CC2C8		SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
-SpEffectActionImpl_ChrStatus_DurabilityBullet	10CC548		SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
+SpEffectActionImpl_ChrStatus_DamageReflection	10CC2C8	78	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
+SpEffectActionImpl_ChrStatus_DurabilityBullet	10CC548	70	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
 SpEffectActionImpl_ChrStatus_Flag	10CC6E8	50	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
 SpEffectActionImpl_ChrStatus_JumpParam	10CC968	60	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
 SpEffectActionImpl_ChrStatus_LevelStatus	10CCF18	50	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
@@ -3207,8 +3207,8 @@ SpEffectActionImpl_ThrowColorStone	10CB9C8	50	SpEffectActionCommon@0|SpEffectAct
 SpEffectActionImpl_TimeExtend	10CDDB8	50	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
 SpEffectActionImpl_TimeShorteningExec	10CDC18	50	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
 SpEffectActionImpl_TimeShorteningResident	10CDB48	58	SpEffectActionCommon@0|SpEffectActionInterface@0|DLUT::DLReferenceCountObject@0
-SpEffectEach_AbnormalStateSub	10CE7D8		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_AbnormalStateSub>@38
-SpEffectEach_Basic	10CE820		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Basic>@38
+SpEffectEach_AbnormalStateSub	10CE7D8	68	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_AbnormalStateSub>@38
+SpEffectEach_Basic	10CE820	60	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Basic>@38
 SpEffectEach_Common	10CE850		
 SpEffectEach_CommonSlot<SpEffectEach_AbnormalStateSub>	10CE7C8		
 SpEffectEach_CommonSlot<SpEffectEach_Basic>	10CE810		
@@ -3223,17 +3223,17 @@ SpEffectEach_CommonSlot<SpEffectEach_Special>	10CF078
 SpEffectEach_CommonSlot<SpEffectEach_SpecialSub>	10CE9F0		
 SpEffectEach_CommonSlot<SpEffectEach_Spell>	10CEA30		
 SpEffectEach_CommonSlot<SpEffectEach_Status>	10CF0B8		
-SpEffectEach_Damage	10CE880		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Damage>@38
-SpEffectEach_Death	10CE8C0		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Death>@38
-SpEffectEach_Heal	10CE900		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Heal>@38
-SpEffectEach_HealSub	10CF048		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_HealSub>@38
-SpEffectEach_MultiPlay	10CE940		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_MultiPlay>@38
-SpEffectEach_Others	10CE980		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Others>@38
-SpEffectEach_Property	10CE9C0		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Property>@38
-SpEffectEach_Special	10CF088		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Special>@38
-SpEffectEach_SpecialSub	10CEA00		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_SpecialSub>@38
-SpEffectEach_Spell	10CEA40		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Spell>@38
-SpEffectEach_Status	10CF0C8		SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Status>@38
+SpEffectEach_Damage	10CE880	58	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Damage>@38
+SpEffectEach_Death	10CE8C0	58	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Death>@38
+SpEffectEach_Heal	10CE900	58	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Heal>@38
+SpEffectEach_HealSub	10CF048	68	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_HealSub>@38
+SpEffectEach_MultiPlay	10CE940	58	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_MultiPlay>@38
+SpEffectEach_Others	10CE980	58	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Others>@38
+SpEffectEach_Property	10CE9C0	80	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Property>@38
+SpEffectEach_Special	10CF088	60	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Special>@38
+SpEffectEach_SpecialSub	10CEA00	58	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_SpecialSub>@38
+SpEffectEach_Spell	10CEA40	58	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Spell>@38
+SpEffectEach_Status	10CF0C8	58	SpEffectEach_Common@0|SpEffectEach_CommonSlot<SpEffectEach_Status>@38
 SpEffectGroup_AbnormalStateSub	10CEAA8	130	SpEffectGroup_Common<SpEffectEach_AbnormalStateSub,3>@0
 SpEffectGroup_Basic	10CEB18		SpEffectGroup_Common<SpEffectEach_Basic,9>@0
 SpEffectGroup_Common<SpEffectEach_AbnormalStateSub,3>	10CEA70		
@@ -3267,17 +3267,17 @@ StateActActionContext	10CF540	68
 StateActActionMaker	10CF9E8		
 StateActCtrl	10CF668	40	IStateActCtrl@0
 StateActCtrlManager	10CF770		DLUT::DLNonCopyable@0
-StateActElapsedTimeManager	10CF7D0		DLUT::DLNonCopyable@0
+StateActElapsedTimeManager	10CF7D0	40	DLUT::DLNonCopyable@0
 StateActEventListener	10C9BA8		
 StateActGraph	10CFA48	40	DLNonAtomicReferenceCountObject@0
-StateActGraphManager	10CF880		DLUT::DLNonCopyable@0
+StateActGraphManager	10CF880	28	DLUT::DLNonCopyable@0
 StateActJudgePrefabActionHandler	10C7128		PrefabActionHandler@0
 StateActManager	10CFC20	288	DLUT::DLNonCopyable@0
 StateActState	10CFA60		DLUT::DLNonCopyable@0
-StatsManager	10C4E58		
+StatsManager	10C4E58	8	
 StatusDelayedSendTask	1117B40	58	Nauru::System::Task@0|DLUT::DLReferenceCountObject@0
 SubjectiveCameraOperator	10F4C98		PerspectiveCameraOperator@0|CameraOperator@0
-SummonSignSetCtrl	10CB698		SignSetCommonCtrl@0|DLUT::DLNonCopyable@0|ISummonSignSetCtrl@28|DLUT::DLNonCopyable@28
+SummonSignSetCtrl	10CB698	78	SignSetCommonCtrl@0|DLUT::DLNonCopyable@0|ISummonSignSetCtrl@28|DLUT::DLNonCopyable@28
 TFileReadOperationCb<BinderHeaderResourceObject,void *>	11D8CC8	90	FileReadOperation@0|FileOperation@0|DLUT::DLReferenceCountObject@0
 TFileReadOperationCb<BinderResourceObject,void *>	11D8B08	90	FileReadOperation@0|FileOperation@0|DLUT::DLReferenceCountObject@0
 TFileReadOperationCb<FileResourceObject,void *>	11D5D18	90	FileReadOperation@0|FileOperation@0|DLUT::DLReferenceCountObject@0
@@ -3309,9 +3309,9 @@ TPXFixedCollisionCollector<1>	10AC648		PXFixedCollisionCollector@0|PXCollisionCo
 TPXFixedCollisionCollector<20>	10F4B28		PXFixedCollisionCollector@0|PXCollisionCollector@0|PXCollisionCollectorBase@0
 TPXFixedCollisionCollector<2>	10BFD68		PXFixedCollisionCollector@0|PXCollisionCollector@0|PXCollisionCollectorBase@0
 TPXFixedCollisionCollector<8>	10E43A8		PXFixedCollisionCollector@0|PXCollisionCollector@0|PXCollisionCollectorBase@0
-TSGRenderItem<AppFlverModelCtrl>	10DB688		SGRenderItem@0|SGRenderObj@0|SGObject@0
-TSGRenderItem<CharacterModelCtrl>	10DFAC0		SGRenderItem@0|SGRenderObj@0|SGObject@0
-TSGRenderItem<ChrAsmModel>	10E0BC8		SGRenderItem@0|SGRenderObj@0|SGObject@0
+TSGRenderItem<AppFlverModelCtrl>	10DB688	70	SGRenderItem@0|SGRenderObj@0|SGObject@0
+TSGRenderItem<CharacterModelCtrl>	10DFAC0	70	SGRenderItem@0|SGRenderObj@0|SGObject@0
+TSGRenderItem<ChrAsmModel>	10E0BC8	70	SGRenderItem@0|SGRenderObj@0|SGObject@0
 TSignSet<BloodMessageParam>	10CADE8	40	SignSet@0|DLUT::DLNonCopyable@0
 TSignSet<BloodstainParam>	10CAFD8	40	SignSet@0|DLUT::DLNonCopyable@0
 TSignSet<SummonSignParam>	10CB7E8	40	SignSet@0|DLUT::DLNonCopyable@0
@@ -3319,13 +3319,13 @@ TThreadSuspendEventHandler<DrawCommandThread>	11DDB70		ISuspendEventHandler@0
 TThreadSuspendEventHandler<FaceGenManager>	10F9AC8		ISuspendEventHandler@0
 TTypeMemory<15>	10AD030		Memory@0
 TTypeMemory<3>	10DCCE0		Memory@0
-TargetBulletCtrl	10CFD88		TargetCtrl@0|GameObject@0
+TargetBulletCtrl	10CFD88	28	TargetCtrl@0|GameObject@0
 TargetCharacterCtrl	10ED5A8	28	TargetCtrl@0|GameObject@0
 TargetCtrl	10ED698		GameObject@0
 TargetGeneratorCtrl	10ED778	20	TargetCtrl@0|GameObject@0
 TargetManager	10ED868	8028	
-TargetMapCtrl	10ED878		TargetCtrl@0|GameObject@0
-TargetMapGeneralLocationCtrl	10ED9A8		TargetCtrl@0|GameObject@0
+TargetMapCtrl	10ED878	20	TargetCtrl@0|GameObject@0
+TargetMapGeneralLocationCtrl	10ED9A8	20	TargetCtrl@0|GameObject@0
 TexPathReplacer	10C9638		
 Texture2D	11D6FE0	20	TextureBase@0
 TextureBase	11DC640		
@@ -3338,7 +3338,7 @@ TextureResourceObject	11DB218	88	ResourceObject@0
 TextureVolume	129AFB8		TextureBase@0
 TimeActData	11DA688		
 TimeActEventHandler	10E03B0		
-TimeActPlayer	11DA628		TimeActPlayerBase@0
+TimeActPlayer	11DA628	90	TimeActPlayerBase@0
 TimeActPlayerBase	10F88B8		
 TimeActResourceObject	11D93A8	E8	FileResourceObject@0|ResourceObject@0
 TimeActTrack	11D8510		
@@ -3365,8 +3365,8 @@ ValueAccessorSlot<unsigned int>	10F5DA8	58	ValueAccessorSlotBase@0
 ValueAccessorSlot<unsigned short>	10F5D48	50	ValueAccessorSlotBase@0
 ValueAccessorSlotBase	10F5A48		
 VsdSoundResourceObject	11DAF28	D0	FileResourceObject@0|ResourceObject@0
-Win32LogWindowManager	11DC200		
-WindowsMouseDevice	11DCC38		MouseDevice@0
+Win32LogWindowManager	11DC200	A0	
+WindowsMouseDevice	11DCC38	30	MouseDevice@0
 WordChecker::detail::WCAlternationRule	11B9560	58	WordChecker::detail::WCRule@0
 WordChecker::detail::WCDeleteCharRule	11B90D0	70	WordChecker::detail::WCRule@0
 WordChecker::detail::WCExchangeRule	11B8B30	70	WordChecker::detail::WCRule@0
@@ -3378,7 +3378,7 @@ WordChecker::detail::WCSkipReadingRule	11B99F0	58	WordChecker::detail::WCRule@0
 WordChecker::detail::WCToLowerRule	11BA300	50	WordChecker::detail::WCRule@0
 WordCheckerFileCap	10D87E8	E8	FileResourceObject@0|ResourceObject@0
 XmlDoc	11D8698		DLUT::DLSaxEventListener@0
-_SaveDataEnd	10DA490		SaveDataBase@0
+_SaveDataEnd	10DA490	18	SaveDataBase@0
 _SfxCtrl	11ED720		FX4CG::FXCGSfxCtrl@0|FFX::FXSfxCtrl@0
 _ThreadTask	10D99D0		
 dantelion2::DLPanicException	1137A58		std::exception@0

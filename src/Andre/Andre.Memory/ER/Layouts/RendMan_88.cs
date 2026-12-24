@@ -8,5 +8,6 @@ namespace Andre.Memory.ER;
 public unsafe struct RendMan_88
 {
     [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x20)] public byte Unk_20;
 }

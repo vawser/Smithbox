@@ -9,5 +9,8 @@ public unsafe struct FD4StepTemplateInterface_FD4StepBaseInterface
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x119)] public byte Unk_119;
+    [FieldOffset(0x11E)] public byte Unk_11E;
+    [FieldOffset(0x11F)] public byte Unk_11F;
+    [FieldOffset(0x130)] public byte Unk_130;
     [FieldOffset(0x138)] public ulong Unk_138;
 }

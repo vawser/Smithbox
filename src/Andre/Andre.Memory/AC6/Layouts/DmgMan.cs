@@ -13,6 +13,7 @@ public unsafe struct DmgMan
     [FieldOffset(0x1C)] public float Unk_1C;
     [FieldOffset(0x68)] public ulong Unk_68;
     [FieldOffset(0x70)] public ulong Unk_70;
+    [FieldOffset(0x80)] public ulong Unk_80;
     [FieldOffset(0x8A)] public byte Unk_8A;
     [FieldOffset(0x8B)] public byte Unk_8B;
     [FieldOffset(0x8C)] public byte Unk_8C;

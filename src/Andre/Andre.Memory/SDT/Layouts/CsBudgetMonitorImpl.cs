@@ -16,5 +16,6 @@ public unsafe struct CsBudgetMonitorImpl
     [FieldOffset(0x2C)] public uint Unk_2C;
     [FieldOffset(0x30)] public float Unk_30;
     [FieldOffset(0x34)] public float Unk_34;
+    [FieldOffset(0x40)] public byte Unk_40;
     [FieldOffset(0x70)] public uint Unk_70;
 }

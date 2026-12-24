@@ -13,4 +13,5 @@ public unsafe struct CSWorldSceneDrawParamManager
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x20)] public ulong Unk_20;
     [FieldOffset(0x28)] public SprjFD4SceneDrawParam SceneDrawParam;
+    [FieldOffset(0x230)] public float Unk_230;
 }

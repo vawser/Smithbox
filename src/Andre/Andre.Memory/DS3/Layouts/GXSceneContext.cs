@@ -42,6 +42,7 @@ public unsafe struct GXSceneContext
     [FieldOffset(0x11E0)] public GXRenderToTexture GXRenderToTexture_11E0;
     [FieldOffset(0x1240)] public GXSSAOFilter GXSSAOFilter;
     [FieldOffset(0x14F0)] public ulong Unk_14F0;
+    [FieldOffset(0x14F8)] public ulong Unk_14F8;
     [FieldOffset(0x1520)] public GXCascadedShadowScene GXCascadedShadowScene;
     [FieldOffset(0x2D78)] public byte Unk_2D78;
     [FieldOffset(0x2DB8)] public GXScreenSpaceShadow GXScreenSpaceShadow;
@@ -65,7 +66,13 @@ public unsafe struct GXSceneContext
     [FieldOffset(0x3A40)] public GXLensSimulationFilter GXLensSimulationFilter;
     [FieldOffset(0x3BF0)] public GXLensSimulationFilter2 GXLensSimulationFilter2;
     [FieldOffset(0x3D70)] public GXMotionBlurFilter GXMotionBlurFilter;
+    [FieldOffset(0x3EB9)] public byte Unk_3EB9;
+    [FieldOffset(0x3EC8)] public byte Unk_3EC8;
     [FieldOffset(0x3F10)] public Vector4 Unk_3F10;
     [FieldOffset(0x3F20)] public Vector4 Unk_3F20;
+    [FieldOffset(0x40A8)] public float Unk_40A8;
+    [FieldOffset(0x40C0)] public float Unk_40C0;
+    [FieldOffset(0x413C)] public byte Unk_413C;
+    [FieldOffset(0x4144)] public ushort Unk_4144;
     [FieldOffset(0x415B)] public byte Unk_415B;
 }

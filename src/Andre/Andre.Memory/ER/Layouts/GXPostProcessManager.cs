@@ -8,7 +8,7 @@ namespace Andre.Memory.ER;
 public unsafe struct GXPostProcessManager
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
+    [FieldOffset(0x8)] [Source("1A60070 allocates the constant buffers from it")] public nint Allocator;
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x30)] public ulong Unk_30;
@@ -17,7 +17,7 @@ public unsafe struct GXPostProcessManager
     [FieldOffset(0x810)] public ulong Unk_810;
     [FieldOffset(0x8F0)] public ulong Unk_8F0;
     [FieldOffset(0x938)] public ulong Unk_938;
-    [FieldOffset(0x980)] public ulong Unk_980;
+    [FieldOffset(0x980)] [Source("1A60070 creates it with 0x40 bytes")] public nint ConstantBuffer;
     [FieldOffset(0x988)] public ulong Unk_988;
     [FieldOffset(0x990)] public ulong Unk_990;
     [FieldOffset(0x998)] public ulong Unk_998;

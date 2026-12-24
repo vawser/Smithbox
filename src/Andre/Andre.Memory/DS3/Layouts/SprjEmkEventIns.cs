@@ -12,6 +12,10 @@ public unsafe struct SprjEmkEventIns
     [FieldOffset(0x80)] public ulong Unk_80;
     [FieldOffset(0x88)] public ulong Unk_88;
     [FieldOffset(0xA0)] public uint Unk_A0;
+    [FieldOffset(0xD0)] public byte Unk_D0;
     [FieldOffset(0xD8)] public ulong Unk_D8;
     [FieldOffset(0xE0)] public ulong Unk_E0;
+    [FieldOffset(0x128)] public byte Unk_128;
+    [FieldOffset(0x129)] public byte Unk_129;
+    [FieldOffset(0x12A)] public byte Unk_12A;
 }

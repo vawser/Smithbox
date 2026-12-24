@@ -502,7 +502,7 @@
     {
       "Field": "attachEffectType",
       "Name": "Attach Effect Type",
-      "Description": "A field this bullet puts on other bullets while it flies.\n\nForce and Dark Force push bullets away, Flare ends them, Erase Bullets erases them, Absorb Bullets absorbs them, and Remote Detonation detonates them remotely. Only bullets with the matching flag are affected (Is Pushed by Force Fields, Is Ended by Flare Fields, Is Pushed by Dark Force Fields, Is Erased by Erase Fields, Is Absorbed by Absorb Fields, Can be Remotely Detonated)."
+      "Description": "A field this bullet puts on other bullets while it flies.\n\nForce, Flare and Dark Force push bullets away, Erase Bullets erases them, and Absorb Bullets absorbs them. Remote Detonation creates no field. Only bullets with the matching flag are affected (Is Pushed by Force Fields for both Force and Flare, Is Pushed by Dark Force Fields, Is Erased by Erase Fields, Is Absorbed by Absorb Fields)."
     },
     {
       "Field": "objGenerateTiming",

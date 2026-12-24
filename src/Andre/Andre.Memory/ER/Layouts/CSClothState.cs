@@ -8,6 +8,13 @@ namespace Andre.Memory.ER;
 public unsafe struct CSClothState
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x20)] public ulong Unk_20;
+
+    /// <summary>Start of the map from a cloth state number to the cloth parts in that state, one bit each; state 1 is the default</summary>
+    [FieldOffset(0x18)] [Source("std::map from an int to a 128-bit mask, filled by C4E800; each part is in one mask only")] public nint EntriesAllocator;
+
+    /// <summary>Head node of the map</summary>
+    [FieldOffset(0x20)] [Source("head node of that map, made by C4EF50")] public nint EntriesHead;
+
+    /// <summary>Number of states in the map, 0 = all parts are in state 1</summary>
+    [FieldOffset(0x28)] [Source("count of that map; while it is 0, C4E800 has nothing to do for state 1")] public long EntryCount;
 }

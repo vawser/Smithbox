@@ -65,7 +65,9 @@ public unsafe struct PlayerIns
     [FieldOffset(0x2120)] public uint Unk_2120;
     [FieldOffset(0x2128)] public float Unk_2128;
     [FieldOffset(0x212C)] public float Unk_212C;
+    [FieldOffset(0x2130)] public float Unk_2130;
     [FieldOffset(0x2138)] public float Unk_2138;
+    [FieldOffset(0x213C)] public byte Unk_213C;
     [FieldOffset(0x213D)] public byte Unk_213D;
     [FieldOffset(0x2140)] public ChrAsm* ChrAsm;
 
@@ -108,10 +110,14 @@ public unsafe struct PlayerIns
     [FieldOffset(0x2220)] public byte Unk_2220;
     [FieldOffset(0x2240)] public PlayerIns* Unk_2240;
     [FieldOffset(0x2248)] public byte Unk_2248;
+    [FieldOffset(0x2250)] public byte Unk_2250;
 
     /// <summary>Points to a NS_SPRJ::CSBloodMessageCreater</summary>
     [FieldOffset(0x2258)] public nint BloodMessageCreater;
     [FieldOffset(0x2264)] public byte Unk_2264;
+    [FieldOffset(0x2265)] public byte Unk_2265;
+    [FieldOffset(0x2266)] public byte Unk_2266;
+    [FieldOffset(0x2267)] public byte Unk_2267;
     [FieldOffset(0x2268)] public byte Unk_2268;
     [FieldOffset(0x226C)] public uint Unk_226C;
     [FieldOffset(0x2270)] public float Unk_2270;

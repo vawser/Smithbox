@@ -32,5 +32,6 @@ public unsafe struct SprjWorldAiManager
     [FieldOffset(0x4EB08)] public DLPlainLightMutex DLPlainLightMutex;
     [FieldOffset(0x4EB48)] public ulong Unk_4EB48;
     [FieldOffset(0x4EB50)] public byte Unk_4EB50;
+    [FieldOffset(0x4EB52)] public byte Unk_4EB52;
     [FieldOffset(0x4EB58)] public ulong Unk_4EB58;
 }

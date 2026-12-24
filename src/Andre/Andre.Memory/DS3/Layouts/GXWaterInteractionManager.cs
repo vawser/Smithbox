@@ -16,6 +16,7 @@ public unsafe struct GXWaterInteractionManager
     [FieldOffset(0x48)] public ulong Unk_48;
     [FieldOffset(0x50)] public ulong Unk_50;
     [FieldOffset(0x58)] public ulong Unk_58;
+    [FieldOffset(0x69)] public byte Unk_69;
 
     /// <summary>vtable of an embedded DLUT::DLLifecycleAdapter&lt;DLKR::DLPlainLightMutex&gt;, whose own fields aren't traced</summary>
     [FieldOffset(0x88)] public nint DLLifecycleAdapter_DLPlainLightMutex;

@@ -11,6 +11,8 @@ public unsafe struct ActionEdgeMngImp
     [FieldOffset(0x8)] public ulong Unk_8;
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x30)] public ulong Unk_30;
+    [FieldOffset(0x38)] public ulong Unk_38;
     [FieldOffset(0x70)] public ulong Unk_70;
     [FieldOffset(0x78)] public ulong Unk_78;
     [FieldOffset(0x110)] public SprjEzUpdateTask_SprjEzTask EzUpdateTask_SprjEzTask;

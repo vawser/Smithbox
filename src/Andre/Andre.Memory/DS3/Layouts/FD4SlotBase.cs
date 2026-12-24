@@ -11,6 +11,7 @@ public unsafe struct FD4SlotBase
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x38)] public ulong Unk_38;
     [FieldOffset(0x40)] public uint Unk_40;
+    [FieldOffset(0x44)] public uint Unk_44;
 
     /// <summary>vtable of an embedded FD4::FD4SlotBase, whose own fields aren't traced</summary>
     [FieldOffset(0x50)] public nint FD4SlotBase_50;

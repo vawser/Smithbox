@@ -8,6 +8,7 @@ namespace Andre.Memory.DS3;
 public unsafe struct MapItemMan_38
 {
     [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x8)] public ulong Unk_8;
     [FieldOffset(0x10)] public MapItemMan_38* Unk_10;
     [FieldOffset(0x18)] public MapItemMan_38* Unk_18;
     [FieldOffset(0x20)] public uint Unk_20;

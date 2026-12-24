@@ -10,7 +10,5 @@ public unsafe struct CSSessionQos
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x10)] public FD4Time FD4Time;
     [FieldOffset(0x20)] public ulong Unk_20;
-
-    /// <summary>vtable of an embedded DLIO::DLFileOutputStream, whose own fields aren't traced</summary>
-    [FieldOffset(0x80)] public nint DLFileOutputStream;
+    [FieldOffset(0x80)] public DLFileOutputStream DLFileOutputStream;
 }

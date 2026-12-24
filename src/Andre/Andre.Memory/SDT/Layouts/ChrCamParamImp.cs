@@ -24,4 +24,15 @@ public unsafe struct ChrCamParamImp
     [FieldOffset(0xC8)] public Vector4 Unk_C8;
     [FieldOffset(0xD8)] public Vector4 Unk_D8;
     [FieldOffset(0x3CC)] public uint Unk_3CC;
+    [FieldOffset(0x3D0)] public uint Unk_3D0;
+    [FieldOffset(0x3D4)] public uint Unk_3D4;
+    [FieldOffset(0x3D8)] public uint Unk_3D8;
+    [FieldOffset(0x3DC)] public uint Unk_3DC;
+    [FieldOffset(0x3E0)] public float Unk_3E0;
+    [FieldOffset(0x3E4)] public float Unk_3E4;
+    [FieldOffset(0x3E8)] public uint Unk_3E8;
+    [FieldOffset(0x3EC)] public uint Unk_3EC;
+    [FieldOffset(0x3F0)] public float Unk_3F0;
+    [FieldOffset(0x3F4)] public float Unk_3F4;
+    [FieldOffset(0x3F8)] public uint Unk_3F8;
 }

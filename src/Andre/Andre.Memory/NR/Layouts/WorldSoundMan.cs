@@ -22,6 +22,8 @@ public unsafe struct WorldSoundMan
     [FieldOffset(0x3F90)] public ulong Unk_3F90;
     [FieldOffset(0x3F98)] public ulong Unk_3F98;
     [FieldOffset(0x4008)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
+    [FieldOffset(0x4240)] public ulong Unk_4240;
+    [FieldOffset(0x4248)] public ulong Unk_4248;
     [FieldOffset(0x42E0)] public ulong Unk_42E0;
     [FieldOffset(0x42E8)] public ulong Unk_42E8;
 }

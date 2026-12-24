@@ -8,6 +8,7 @@ namespace Andre.Memory.NR;
 public unsafe struct WorldChrMan
 {
     [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x60)] public ulong Unk_60;
     [FieldOffset(0x1B8)] public ulong Unk_1B8;
     [FieldOffset(0x9910)] public ulong Unk_9910;
     [FieldOffset(0x9918)] public uint Unk_9918;
@@ -56,6 +57,7 @@ public unsafe struct WorldChrMan
     [FieldOffset(0x175D0)] public float Unk_175D0;
     [FieldOffset(0x175D4)] public byte Unk_175D4;
     [FieldOffset(0x175D8)] public float Unk_175D8;
+    [FieldOffset(0x175DC)] public byte Unk_175DC;
     [FieldOffset(0x17610)] public ulong Unk_17610;
 
     /// <summary>vtable of an embedded CS::CSEzUpdateTask&lt;CS::CSEzRabbitTask,CS::WorldChrManImp&gt;, whose own fields aren't traced</summary>

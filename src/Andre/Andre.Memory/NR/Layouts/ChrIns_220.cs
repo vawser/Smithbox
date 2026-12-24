@@ -8,5 +8,6 @@ namespace Andre.Memory.NR;
 public unsafe struct ChrIns_220
 {
     [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x28)] public ulong Unk_28;
 }

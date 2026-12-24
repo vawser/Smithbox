@@ -12,9 +12,8 @@ public unsafe struct CSActionButtonMan
     [FieldOffset(0x8)] public ulong Unk_8;
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x28)] public byte Unk_28;
-    [FieldOffset(0x29)] public byte Unk_29;
-    [FieldOffset(0x2A)] public byte Unk_2A;
+    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x28)] public uint Unk_28;
     [FieldOffset(0x2C)] public byte Unk_2C;
     [FieldOffset(0x30)] public uint Unk_30;
     [FieldOffset(0x34)] public uint Unk_34;
@@ -30,5 +29,6 @@ public unsafe struct CSActionButtonMan
     [FieldOffset(0xA9)] public byte Unk_A9;
     [FieldOffset(0xAA)] public byte Unk_AA;
     [FieldOffset(0xAB)] public byte Unk_AB;
+    [FieldOffset(0xAC)] public byte Unk_AC;
     [FieldOffset(0xAE)] public byte Unk_AE;
 }

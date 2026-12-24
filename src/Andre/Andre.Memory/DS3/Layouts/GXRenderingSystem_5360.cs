@@ -7,12 +7,10 @@ namespace Andre.Memory.DS3;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x78)]
 public unsafe struct GXRenderingSystem_5360
 {
-    [FieldOffset(0x9)] public byte Unk_9;
-    [FieldOffset(0xA)] public byte Unk_A;
-    [FieldOffset(0xB)] public byte Unk_B;
-    [FieldOffset(0xC)] public byte Unk_C;
-    [FieldOffset(0xD)] public byte Unk_D;
-    [FieldOffset(0xE)] public byte Unk_E;
+    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x8)] public byte Unk_8;
+    [FieldOffset(0x9)] public uint Unk_9;
+    [FieldOffset(0xD)] public ushort Unk_D;
     [FieldOffset(0xF)] public byte Unk_F;
     [FieldOffset(0x10)] public uint Unk_10;
     [FieldOffset(0x14)] public uint Unk_14;
@@ -25,6 +23,7 @@ public unsafe struct GXRenderingSystem_5360
     [FieldOffset(0x34)] public uint Unk_34;
     [FieldOffset(0x38)] public uint Unk_38;
     [FieldOffset(0x3C)] public uint Unk_3C;
+    [FieldOffset(0x40)] public ulong Unk_40;
     [FieldOffset(0x48)] public float Unk_48;
     [FieldOffset(0x4C)] public float Unk_4C;
     [FieldOffset(0x50)] public float Unk_50;
@@ -38,6 +37,7 @@ public unsafe struct GXRenderingSystem_5360
     [FieldOffset(0x6D)] public byte Unk_6D;
     [FieldOffset(0x6E)] public byte Unk_6E;
     [FieldOffset(0x74)] public byte Unk_74;
-    [FieldOffset(0x75)] public ushort Unk_75;
+    [FieldOffset(0x75)] public byte Unk_75;
+    [FieldOffset(0x76)] public byte Unk_76;
     [FieldOffset(0x77)] public byte Unk_77;
 }

@@ -26,7 +26,9 @@ public unsafe struct WorldChrMan_630
     [FieldOffset(0x420)] public byte Unk_420;
     [FieldOffset(0x5C78)] public ulong Unk_5C78;
     [FieldOffset(0x5C80)] public ulong Unk_5C80;
+    [FieldOffset(0x5C88)] public ulong Unk_5C88;
     [FieldOffset(0x6990)] public ulong Unk_6990;
     [FieldOffset(0x6998)] public ulong Unk_6998;
+    [FieldOffset(0x69A0)] public ulong Unk_69A0;
     [FieldOffset(0x69B0)] public DLNonCopyable DLNonCopyable;
 }

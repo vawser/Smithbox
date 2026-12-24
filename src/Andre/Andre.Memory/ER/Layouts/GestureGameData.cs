@@ -8,5 +8,7 @@ namespace Andre.Memory.ER;
 public unsafe struct GestureGameData
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public uint Unk_8;
+
+    /// <summary>Gestures the player has, -2 for an empty entry. Each value is the gesture ID times 2; the lowest bit is a flag set by the unlock and cleared separately.</summary>
+    [FieldOffset(0x8)] [Source("saved as one block, filled with -2; the unlock code writes the gesture ID times 2 plus 1")] public fixed int Gestures[64];
 }

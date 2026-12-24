@@ -15,4 +15,6 @@ public unsafe struct CSChrThrowModule
     /// Bit 1: DiedInThrow (state machine 276 自分が投げ死亡したか？)<br/>
     /// </summary>
     [FieldOffset(0x1C)] public uint Flags_1C;
+    public readonly bool ThrowEscaped => (Flags_1C >> 0 & 1) != 0;
+    public readonly bool DiedInThrow => (Flags_1C >> 1 & 1) != 0;
 }

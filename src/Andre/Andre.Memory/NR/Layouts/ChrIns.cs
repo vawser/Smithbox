@@ -5,7 +5,7 @@ namespace Andre.Memory.NR;
 
 /// <summary>CS::ChrIns. Its size isn't known: the struct ends at the last field found.</summary>
 [GameClass("CS::ChrIns", Vtable = 0x2C0BA90)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x588)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x594)]
 public unsafe struct ChrIns
 {
     [FieldOffset(0x0)] public FieldInsBase Base;
@@ -13,7 +13,7 @@ public unsafe struct ChrIns
     [FieldOffset(0x3C)] public uint Unk_3C;
     [FieldOffset(0x40)] public uint Unk_40;
     [FieldOffset(0x44)] public uint Unk_44;
-    [FieldOffset(0x50)] public ulong Unk_50;
+    [FieldOffset(0x50)] public WorldChrMan_17520* Unk_50;
     [FieldOffset(0x58)] public ulong Unk_58;
     [FieldOffset(0x60)] [Source("PlayerCtrl on a player")] public ChrCtrl* ChrCtrl;
     [FieldOffset(0x6C)] public uint Unk_6C;
@@ -26,6 +26,7 @@ public unsafe struct ChrIns
     [FieldOffset(0xB0)] [Source("state machine 333 DT取得")] public float DeltaTime;
     [FieldOffset(0xB4)] public uint Unk_B4;
     [FieldOffset(0xC8)] public CSTargetVelocityRecorder* TargetVelocityRecorder;
+    [FieldOffset(0xD0)] public byte Unk_D0;
     [FieldOffset(0xD1)] [Source("state machine 1118 ロック中か")] public byte IsLockedOn;
     [FieldOffset(0xE0)] public float Unk_E0;
     [FieldOffset(0xE4)] public float Unk_E4;
@@ -45,9 +46,11 @@ public unsafe struct ChrIns
 
     /// <summary>Bit 5: FlyingMove (state machine 264 飛行移動状態取得)</summary>
     [FieldOffset(0x1F2)] public byte Flags_1F2;
+    public readonly bool FlyingMove => (Flags_1F2 >> 5 & 1) != 0;
 
     /// <summary>Bit 1: PrecisionAiming (state machine 234 精密射撃中か)</summary>
     [FieldOffset(0x1F3)] public byte Flags_1F3;
+    public readonly bool PrecisionAiming => (Flags_1F3 >> 1 & 1) != 0;
     [FieldOffset(0x1F4)] public byte Unk_1F4;
     [FieldOffset(0x1F5)] public byte Unk_1F5;
     [FieldOffset(0x1F6)] public byte Unk_1F6;
@@ -56,6 +59,8 @@ public unsafe struct ChrIns
     [FieldOffset(0x1F9)] public byte Unk_1F9;
     [FieldOffset(0x1FA)] public byte Unk_1FA;
     [FieldOffset(0x1FB)] public byte Unk_1FB;
+    [FieldOffset(0x200)] public Vector4 Unk_200;
+    [FieldOffset(0x210)] public uint Unk_210;
     [FieldOffset(0x214)] public uint Unk_214;
     [FieldOffset(0x218)] public float Unk_218;
     [FieldOffset(0x220)] public ChrIns_220* Unk_220;
@@ -86,6 +91,8 @@ public unsafe struct ChrIns
     [FieldOffset(0x338)] public ulong Unk_338;
     [FieldOffset(0x348)] public ulong Unk_348;
     [FieldOffset(0x378)] public ChrIns_378* Unk_378;
+    [FieldOffset(0x380)] public float Unk_380;
+    [FieldOffset(0x384)] public byte Unk_384;
     [FieldOffset(0x3B8)] public CSFD4LocationHkaPoseImporter* CSFD4LocationHkaPoseImporter;
     [FieldOffset(0x3C0)] public CSFD4LocationHkaPoseImporter* CSFD4LocationHkaPoseImporter_3C0;
     [FieldOffset(0x3C8)] public CSFD4LocationAnimSkeletonToMdlObjIdxModifier* CSFD4LocationAnimSkeletonToMdlObjIdxModifier;
@@ -114,4 +121,5 @@ public unsafe struct ChrIns
     [FieldOffset(0x570)] public ulong Unk_570;
     [FieldOffset(0x578)] public ulong Unk_578;
     [FieldOffset(0x580)] public ulong Unk_580;
+    [FieldOffset(0x58C)] public ulong Unk_58C;
 }

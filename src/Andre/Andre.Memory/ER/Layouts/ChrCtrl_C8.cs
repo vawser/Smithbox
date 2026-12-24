@@ -14,5 +14,7 @@ public unsafe struct ChrCtrl_C8
     /// Bit 15: EndedByDexterityCancel (state machine 313 技量キャンセルでアニメ終了したか)<br/>
     /// </summary>
     [FieldOffset(0x1C)] public uint Flags_1C;
+    public readonly bool CanSpecialTransition => (Flags_1C >> 5 & 1) != 0;
+    public readonly bool EndedByDexterityCancel => (Flags_1C >> 15 & 1) != 0;
     [FieldOffset(0x3C)] [Source("state machine 405 遷移確定時のNpcAI攻撃要求ユニークID取得")] public byte NpcAiAttackRequestId;
 }

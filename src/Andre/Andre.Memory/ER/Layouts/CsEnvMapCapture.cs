@@ -8,6 +8,9 @@ namespace Andre.Memory.ER;
 public unsafe struct CsEnvMapCapture
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x8)] [Source("BB2DA0 container heap")] public nint Allocator;
+
+    /// <summary>List of the environment map captures in progress.</summary>
+    [FieldOffset(0x10)] [Source("BB2DA0 list head")] public nint CaptureList;
+    [FieldOffset(0x18)] [Source("BB2DA0 list size")] public long CaptureCount;
 }

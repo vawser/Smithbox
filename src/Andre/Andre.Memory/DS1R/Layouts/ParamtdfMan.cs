@@ -11,5 +11,6 @@ public unsafe struct ParamtdfMan
     [FieldOffset(0x28)] public ulong Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
     [FieldOffset(0x38)] public ulong Unk_38;
+    [FieldOffset(0x40)] public ulong Unk_40;
     [FieldOffset(0x48)] public ulong Unk_48;
 }

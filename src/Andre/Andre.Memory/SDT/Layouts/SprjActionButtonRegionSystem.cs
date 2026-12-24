@@ -11,4 +11,6 @@ public unsafe struct SprjActionButtonRegionSystem
     [FieldOffset(0xC)] public ulong Unk_C;
     [FieldOffset(0x14)] public byte Unk_14;
     [FieldOffset(0x18)] public uint Unk_18;
+    [FieldOffset(0x1C)] public byte Unk_1C;
+    [FieldOffset(0x1D)] public byte Unk_1D;
 }

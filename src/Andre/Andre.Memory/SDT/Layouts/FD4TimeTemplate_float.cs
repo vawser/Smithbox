@@ -8,5 +8,9 @@ namespace Andre.Memory.SDT;
 public unsafe struct FD4TimeTemplate_float
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public uint Unk_8;
+    [FieldOffset(0x8)] public float Unk_8;
+    [FieldOffset(0x10)] public sbyte Unk_10;
+    [FieldOffset(0x11)] public byte Unk_11;
+    [FieldOffset(0x12)] public ushort Unk_12;
+    [FieldOffset(0x18)] public FD4TimeTemplate_float* Unk_18;
 }

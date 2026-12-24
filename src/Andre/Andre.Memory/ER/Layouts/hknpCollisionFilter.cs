@@ -1,0 +1,11 @@
+using System.Runtime.InteropServices;
+
+namespace Andre.Memory.ER;
+
+/// <summary>hknpCollisionFilter. Its size isn't known: the struct ends at the last field found.</summary>
+[GameClass("hknpCollisionFilter", Vtable = 0x2B96E98)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x6B)]
+public unsafe struct hknpCollisionFilter
+{
+    [FieldOffset(0x0)] public hkReferencedObject Base;
+}

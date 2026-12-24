@@ -15,8 +15,9 @@ public static class Singletons
     public static readonly Singleton<BrokenEquipmentLog> BrokenEquipmentLog = new("FdpLogMessage::BrokenEquipmentLog", 0x478EBA8, new("48 8B 05 ?? ?? ?? ?? 48 8B 78 30 48 8B CB", 3, 7));
     public static readonly Singleton<CSDarkSight> CSDarkSight = new("CSDarkSight", 0x478C8C8, new("48 8B 0D ?? ?? ?? ?? 4C 8D 44 24 60 EB ??", 3, 7));
     public static readonly OpaqueSingleton CSDbgDistMeasure = new("CSDbgDistMeasure", 0x478CB88, new("48 89 2D ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 48 85 DB", 3, 7));
-    public static readonly OpaqueSingleton CSDbgHeatMapManager = new("NS_SPRJ::CSDbgHeatMapManagerImp", 0x4799CF0, new("48 83 3D ?? ?? ?? ?? 00 75 ?? 4C 8B 05 ?? ?? ?? ?? 4C 89 45 D7 BA 08 00 00 00 8D 4A 08", 3, 8));
+    public static readonly OpaqueSingleton CSDbgHeatMapManager = new("NS_SPRJ::CSDbgHeatMapManagerImp", 0x479B178, new("48 8B 05 ?? ?? ?? ?? 48 85 C0 75 ?? 4C 8B 05 ?? ?? ?? ?? 4C 89 45 D7 8D 50 08 8D 48 60", 3, 7));
     public static readonly Singleton<CSDbgSignboardMng> CSDbgSignboardMng = new("CSDbgSignboardMng", 0x478CBE8, new("48 89 2D ?? ?? ?? ?? 48 39 AF 48 B0 00 00", 3, 7));
+    public static readonly OpaqueSingleton CSDbgWalkRouteMng = new("CSDbgWalkRouteMng", 0x478CC10, new("48 89 05 ?? ?? ?? ?? 48 83 3D ?? ?? ?? ?? 00 75 ?? 4C 8B 05 ?? ?? ?? ?? 4C 89 45 D7 BA 08 00 00 00 8B CA", 3, 7));
     public static readonly Singleton<CSDlcImp> CSDlcImp = new("NS_SPRJ::CSDlcImp", 0x479B870, new("48 8B 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? 1B 4C CC FA", 3, 7));
     public static readonly Singleton<CSEblFileManager> CSEblFileManager = new("NS_SPRJ::CSEblFileManagerImpl", 0x4753B88, new("48 8B 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8B 49 30", 3, 7));
     public static readonly OpaqueSingleton CSEddRepository = new("NS_SPRJ::CSEddRepositoryImp", 0x47967A8, null);
@@ -32,7 +33,6 @@ public static class Singletons
     public static readonly Singleton<CSHkBehCustomManualSelectorGeneratorAdapter> CSHkBehCustomManualSelectorGeneratorAdapter = new("CSHkBehCustomManualSelectorGeneratorAdapter", 0x47944A0, new("48 89 05 ?? ?? ?? ?? 4C 8B 07 4C 89 05 ?? ?? ?? ??", 3, 7));
     public static readonly OpaqueSingleton CSKeyboardDebugMng = new("CSKeyboardDebugMng", 0x478CBC8, new("48 89 35 ?? ?? ?? ?? 48 8B 4D 37", 3, 7));
     public static readonly Singleton<CSLoadBalancerImp> CSLoadBalancerImp = new("NS_SPRJ::CSLoadBalancerImp", 0x479B9F8, new("48 8B 05 ?? ?? ?? ?? FF 40 5C 48 8B 03", 3, 7));
-    public static readonly Singleton<CSMapLayerManager> CSMapLayerManager = new("CSMapLayerManager", 0x478CCA0, new("48 8B 05 ?? ?? ?? ?? 8B 50 18 89 13", 3, 7));
     public static readonly OpaqueSingleton CSMapbndRepository = new("NS_SPRJ::CSMapbndRepositoryImp", 0x4796F48, null);
     public static readonly Singleton<CSMemoryImp> CSMemoryImp = new("NS_SPRJ::CSMemoryImp", 0x479C2F8, new("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 41 2B C4", 3, 7));
     public static readonly Singleton<CSMouseMan> CSMouseMan = new("CSMouseMan", 0x489F358, new("48 8B 0D ?? ?? ?? ?? 48 83 C4 28 E9 ?? ?? ?? ?? 90 4C 8B DC", 3, 7));
@@ -155,7 +155,7 @@ public static class Singletons
     public static readonly Singleton<ResMan> ResMan = new("NS_SPRJ::ResMan", 0x4768FE8, new("48 8B 0D ?? ?? ?? ?? 48 8B 41 08 48 83 C1 08", 3, 7));
     public static readonly Singleton<ResManager> ResManager = new("NS_SPRJ::ResManagerImp", 0x47982C0, new("48 8B 05 ?? ?? ?? ?? 48 8B 88 28 01 00 00", 3, 7));
     public static readonly Singleton<ResistGaugeMenuMan> ResistGaugeMenuMan = new("NS_SPRJ::ResistGaugeMenuManImpl", 0x475FE88, new("48 8B 05 ?? ?? ?? ?? 48 8B 58 08 41 8B F4", 3, 7));
-    public static readonly Singleton<RumbleMan> RumbleMan = new("NS_SPRJ::RumbleManImp", 0x4769268, new("48 8B 0D ?? ?? ?? ?? 66 C7 45 D7 01 01", 3, 7));
+    public static readonly OpaqueSingleton RumbleMan = new("NS_SPRJ::RumbleManImp", 0x4769268, new("48 8B 0D ?? ?? ?? ?? 66 C7 45 D7 01 01", 3, 7));
     public static readonly Singleton<RumblebndRepository> RumblebndRepository = new("NS_SPRJ::RumblebndRepositoryImp", 0x4798340, new("48 8B 0D ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 83 18 42 00 00", 3, 7));
     public static readonly Singleton<SaleItemLog> SaleItemLog = new("FdpLogMessage::SaleItemLog", 0x478EBE8, null);
     public static readonly Singleton<SaleItemLog_Sale_item_info_list> SaleItemLog_Sale_item_info_list = new("FdpLogMessage::SaleItemLog_Sale_item_info_list", 0x478EBA0, null);

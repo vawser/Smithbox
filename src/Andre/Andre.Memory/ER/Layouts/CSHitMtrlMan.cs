@@ -2,14 +2,20 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSHitMtrlManImp</summary>
+/// <summary>CS::CSHitMtrlManImp. Replaces ground materials while it rains</summary>
 [GameClass("CS::CSHitMtrlManImp", Vtable = 0x2A5DF78, Size = 0x28)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct CSHitMtrlMan
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ushort Unk_8;
-    [FieldOffset(0x10)] public ulong Unk_10;
+
+    /// <summary>WeatherParam row the table was made for</summary>
+    [FieldOffset(0x8)] [Source("picks the row of WeatherParam; the table is made again when it changes")] public short WeatherId;
+
+    /// <summary>Replacement for each material id 0 to 99; the hundreds of a larger id are kept</summary>
+    [FieldOffset(0x10)] [Source("100 numbers of 4 bytes, filled from replaceMateiralId_Rain where the weather makes the ground wet; 554E30 reads it by the material id modulo 100 and adds the hundreds back")] public nint RainMaterialIds;
     [FieldOffset(0x18)] public uint Unk_18;
-    [FieldOffset(0x20)] public HitMtrlConv* HitMtrlConv;
+
+    /// <summary>Converter through which physics asks for the replaced material</summary>
+    [FieldOffset(0x20)] [Source("made here and put in the global of its class")] public HitMtrlConv* MaterialConverter;
 }

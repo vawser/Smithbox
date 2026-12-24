@@ -7,6 +7,7 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x13A)]
 public unsafe struct CSMovie
 {
+    [FieldOffset(0x0)] public ulong Unk_0;
     [FieldOffset(0x8)] public ulong Unk_8;
     [FieldOffset(0x38)] public ulong Unk_38;
     [FieldOffset(0x58)] public ulong Unk_58;

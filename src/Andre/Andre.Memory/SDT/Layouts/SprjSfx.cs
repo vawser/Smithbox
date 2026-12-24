@@ -31,6 +31,7 @@ public unsafe struct SprjSfx
     [FieldOffset(0x88)] public float Unk_88;
     [FieldOffset(0xD0)] public uint Unk_D0;
     [FieldOffset(0xD8)] public uint Unk_D8;
+    [FieldOffset(0xE0)] public uint Unk_E0;
     [FieldOffset(0xE8)] public SprjFfxDebugDrawer* FfxDebugDrawer;
     [FieldOffset(0xF0)] public SprjSfx_F0* Unk_F0;
     [FieldOffset(0xF8)] public ulong Unk_F8;

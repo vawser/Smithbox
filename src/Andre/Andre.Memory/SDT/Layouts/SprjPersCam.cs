@@ -8,4 +8,8 @@ namespace Andre.Memory.SDT;
 public unsafe struct SprjPersCam
 {
     [FieldOffset(0x0)] public SprjCam Base;
+    [FieldOffset(0x50)] public uint Unk_50;
+    [FieldOffset(0x54)] public uint Unk_54;
+    [FieldOffset(0x58)] public uint Unk_58;
+    [FieldOffset(0x5C)] public uint Unk_5C;
 }

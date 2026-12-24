@@ -8,8 +8,12 @@ namespace Andre.Memory.ER;
 public unsafe struct GXVisbTestSystem
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x10)] public GXVisbTestQueryHandleManager GXVisbTestQueryHandleManager;
-    [FieldOffset(0x98)] public ulong Unk_98;
-    [FieldOffset(0xA0)] public ulong Unk_A0;
+    [FieldOffset(0x8)] [Source("constructor argument")] public nint Allocator;
+    [FieldOffset(0x10)] [Source("constructed in place")] public GXVisbTestQueryHandleManager QueryManager;
+
+    /// <summary>Vertices of the box drawn for a visibility test.</summary>
+    [FieldOffset(0x98)] [Source("static vertices, bound with a stride of 20h when boxes are tested")] public nint BoxVertexBuffer;
+
+    /// <summary>Indices of the box drawn for a visibility test.</summary>
+    [FieldOffset(0xA0)] [Source("static 16-bit indices, bound together with the vertices")] public nint BoxIndexBuffer;
 }

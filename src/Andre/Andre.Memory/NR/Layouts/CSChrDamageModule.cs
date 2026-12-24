@@ -8,7 +8,6 @@ namespace Andre.Memory.NR;
 public unsafe struct CSChrDamageModule
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x20)] public ulong Unk_20;
     [FieldOffset(0x28)] public ulong Unk_28;
@@ -20,6 +19,9 @@ public unsafe struct CSChrDamageModule
     /// Bit 3: LinkDamage (state machine 1013 リンクダメージが発生したか)<br/>
     /// </summary>
     [FieldOffset(0x78)] public byte Flags_78;
+    public readonly bool JamaisVuDamage => (Flags_78 >> 2 & 1) != 0;
+    public readonly bool LinkDamage => (Flags_78 >> 3 & 1) != 0;
+    [FieldOffset(0xA8)] public ulong Unk_A8;
     [FieldOffset(0xB0)] public ulong Unk_B0;
     [FieldOffset(0xB8)] public ulong Unk_B8;
 }

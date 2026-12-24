@@ -17,7 +17,7 @@
     {
       "Field": "GroundHitSfxId",
       "Name": "Ground Hit SFX ID",
-      "Description": "Appears unused by the game."
+      "Description": "SFX placed on the ground at random spots around the player, at random intervals, while this weather is active. -1: none."
     },
     {
       "Field": "SoundId",

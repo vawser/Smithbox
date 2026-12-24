@@ -17,28 +17,44 @@ public unsafe struct GXFlverDrawSystem
     [FieldOffset(0x120)] public ulong Unk_120;
     [FieldOffset(0x128)] public ulong Unk_128;
     [FieldOffset(0x198)] public ulong Unk_198;
-    [FieldOffset(0x1B0)] public ulong Unk_1B0;
-    [FieldOffset(0x1D8)] public ulong Unk_1D8;
-    [FieldOffset(0x1E0)] public ulong Unk_1E0;
-    [FieldOffset(0x200)] public ulong Unk_200;
+
+    /// <summary>Constant buffer with the material's parameters.</summary>
+    [FieldOffset(0x1B0)] [Source("named \"CB:CB_SLOT_MTD_PARAM\"")] public nint MaterialParamBuffer;
+
+    /// <summary>Constant buffer with values of the scene.</summary>
+    [FieldOffset(0x1D8)] [Source("named \"CB:CB_SLOT_PER_SCENE\"")] public nint PerSceneBuffer;
+
+    /// <summary>Constant buffer with values of the frame.</summary>
+    [FieldOffset(0x1E0)] [Source("named \"CB:CB_SLOT_PER_FRAME\"")] public nint PerFrameBuffer;
+
+    /// <summary>Constant buffer for painted models.</summary>
+    [FieldOffset(0x200)] [Source("named \"CB:PaintConstantBuffer\"")] public nint PaintBuffer;
     [FieldOffset(0x208)] public ulong Unk_208;
     [FieldOffset(0x210)] public ulong Unk_210;
     [FieldOffset(0x218)] public ulong Unk_218;
     [FieldOffset(0x220)] public ulong Unk_220;
     [FieldOffset(0x250)] public ulong Unk_250;
     [FieldOffset(0x350)] public ulong Unk_350;
-    [FieldOffset(0x450)] public ulong Unk_450;
-    [FieldOffset(0x458)] public nint Unk_458;
+
+    /// <summary>Constant buffer with the cube map cameras.</summary>
+    [FieldOffset(0x450)] [Source("named \"CubeCameraCB\"")] public nint CubeCameraBuffer;
+    [FieldOffset(0x458)] public GXFlverDrawSystem_458* Unk_458;
     [FieldOffset(0x488)] public ulong Unk_488;
-    [FieldOffset(0x490)] public ulong Unk_490;
+
+    /// <summary>Per-mesh information for GPU-driven drawing.</summary>
+    [FieldOffset(0x490)] [Source("named \"MeshDrawIndirectInfo\"")] public nint MeshDrawInfoBuffer;
+    [FieldOffset(0x498)] [Source("read view of MeshDrawInfoBuffer")] public nint MeshDrawInfoView;
+    [FieldOffset(0x4A0)] [Source("same size as MeshDrawInfoBuffer, written by the CPU")] public nint MeshDrawInfoUpload;
     [FieldOffset(0x4A8)] public ulong Unk_4A8;
     [FieldOffset(0x4B0)] public nint Unk_4B0;
     [FieldOffset(0x4B8)] public nint Unk_4B8;
-    [FieldOffset(0x4C0)] public ulong Unk_4C0;
-    [FieldOffset(0x4C8)] public ulong Unk_4C8;
-    [FieldOffset(0x4D0)] public ulong Unk_4D0;
-    [FieldOffset(0x4D8)] public ulong Unk_4D8;
-    [FieldOffset(0x4E0)] public ulong Unk_4E0;
+    [FieldOffset(0x4C0)] [Source("named \"InstanceIdxBuffer\"")] public nint InstanceIndexBuffer;
+    [FieldOffset(0x4C8)] [Source("read view of InstanceIndexBuffer")] public nint InstanceIndexView;
+    [FieldOffset(0x4D0)] [Source("write view of InstanceIndexBuffer")] public nint InstanceIndexWriteView;
+
+    /// <summary>Buffer in which each entry holds its own index.</summary>
+    [FieldOffset(0x4D8)] [Source("filled with 0, 1, 2 and so on")] public nint IdentityIndexBuffer;
+    [FieldOffset(0x4E0)] [Source("read view of IdentityIndexBuffer")] public nint IdentityIndexView;
     [FieldOffset(0x4E8)] public ulong Unk_4E8;
     [FieldOffset(0x518)] public ulong Unk_518;
     [FieldOffset(0x548)] public ulong Unk_548;
@@ -48,12 +64,25 @@ public unsafe struct GXFlverDrawSystem
     [FieldOffset(0x6A8)] public ulong Unk_6A8;
     [FieldOffset(0x700)] public ulong Unk_700;
 
-    /// <summary>Points to a GXBS::TGXStructuredBuffer&lt;GXSR::GXRC_TB_WIND&gt;</summary>
-    [FieldOffset(0x768)] public nint TGXStructuredBuffer_GXRC_TB_WIND;
-    [FieldOffset(0x7A0)] public ulong Unk_7A0;
-    [FieldOffset(0x7B0)] public ulong Unk_7B0;
-    [FieldOffset(0x7C0)] public ulong Unk_7C0;
-    [FieldOffset(0x7D8)] public ulong Unk_7D8;
+    /// <summary>Wind settings for the shaders.</summary>
+    [FieldOffset(0x768)] [Source("class known from its vtable; made with 256 entries of 60h bytes")] public TGXStructuredBuffer_GXRC_TB_WIND* WindBuffer;
+
+    /// <summary>Draw arguments written by the GPU.</summary>
+    [FieldOffset(0x7A0)] [Source("named \"VsIndirectArgsBuffer\"")] public nint IndirectArgsBuffer;
+    [FieldOffset(0x7A8)] [Source("write view of IndirectArgsBuffer")] public nint IndirectArgsWriteView;
+
+    /// <summary>Draw count written by the GPU.</summary>
+    [FieldOffset(0x7B0)] [Source("named \"VsCountBuffer\"")] public nint DrawCountBuffer;
+    [FieldOffset(0x7B8)] [Source("write view of DrawCountBuffer")] public nint DrawCountWriteView;
+
+    /// <summary>Which instances are visible, written by the GPU.</summary>
+    [FieldOffset(0x7C0)] [Source("named \"VisibleBuffer\"")] public nint VisibleBuffer;
+    [FieldOffset(0x7C8)] [Source("write view of VisibleBuffer")] public nint VisibleWriteView;
+    [FieldOffset(0x7D0)] [Source("read view of VisibleBuffer")] public nint VisibleView;
+
+    /// <summary>One-entry stand-in for VisibleBuffer.</summary>
+    [FieldOffset(0x7D8)] [Source("named \"DummyVisibleBuffer\", holds a single 4-byte entry")] public nint DummyVisibleBuffer;
+    [FieldOffset(0x7E0)] [Source("read view of DummyVisibleBuffer")] public nint DummyVisibleView;
     [FieldOffset(0x7F8)] public nint Unk_7F8;
     [FieldOffset(0x828)] public nint Unk_828;
     [FieldOffset(0x858)] public ulong Unk_858;
@@ -61,9 +90,13 @@ public unsafe struct GXFlverDrawSystem
     [FieldOffset(0x870)] public ulong Unk_870;
     [FieldOffset(0xC58)] public ulong Unk_C58;
     [FieldOffset(0x1058)] public ulong Unk_1058;
-    [FieldOffset(0x1060)] public ulong Unk_1060;
-    [FieldOffset(0x1078)] public nint Unk_1078;
-    [FieldOffset(0x1080)] public byte Unk_1080;
+
+    /// <summary>CameraFadeParam rows given to the renderer.</summary>
+    [FieldOffset(0x1060)] [Source("rows of an id and five numbers from CameraFadeParam")] public nint CameraFadeRowsBegin;
+    [FieldOffset(0x1068)] [Source("end of the same list")] public nint CameraFadeRowsEnd;
+    [FieldOffset(0x1070)] [Source("the list grows when the end reaches it")] public nint CameraFadeRowsCapacityEnd;
+    [FieldOffset(0x1078)] public GXFlverDrawSystem_1078* Unk_1078;
+    [FieldOffset(0x1080)] [Source("set after the GPU-driven buffers are made, cleared when they are released")] public bool HasIndirectDrawResources;
     [FieldOffset(0x1088)] public ulong Unk_1088;
     [FieldOffset(0x1090)] public ulong Unk_1090;
     [FieldOffset(0x1098)] public ulong Unk_1098;
@@ -73,5 +106,5 @@ public unsafe struct GXFlverDrawSystem
     [FieldOffset(0x10E0)] public ulong Unk_10E0;
     [FieldOffset(0x10E8)] public ulong Unk_10E8;
     [FieldOffset(0x10F0)] public ulong Unk_10F0;
-    [FieldOffset(0x1100)] public GXDepthStencilBuffer* GXDepthStencilBuffer;
+    [FieldOffset(0x1100)] [Source("class known from its constructor")] public GXDepthStencilBuffer* DepthBuffer;
 }

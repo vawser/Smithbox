@@ -4,8 +4,11 @@ namespace Andre.Memory.ER;
 
 /// <summary>CS::CSMsbParts. Its size isn't known: the struct ends at the last field found.</summary>
 [GameClass("CS::CSMsbParts", Vtable = 0x2BAB7B8)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x138)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct CSMsbParts
 {
-    [FieldOffset(0x0)] public DLNonCopyable Base;
+    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x30)] public ulong Unk_30;
+    [FieldOffset(0x38)] public ulong Unk_38;
 }

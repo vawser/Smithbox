@@ -18,9 +18,11 @@ public unsafe struct CSWindowImp
     [FieldOffset(0x30)] public ulong Unk_30;
     [FieldOffset(0x38)] public CSScreenModeCtrl* ScreenModeCtrl;
     [FieldOffset(0x40)] public byte Unk_40;
+    [FieldOffset(0x41)] public byte Unk_41;
     [FieldOffset(0x44)] public byte Unk_44;
     [FieldOffset(0x50)] public ulong Unk_50;
     [FieldOffset(0x58)] public ulong Unk_58;
+    [FieldOffset(0x60)] public byte Unk_60;
     [FieldOffset(0x61)] public byte Unk_61;
     [FieldOffset(0x62)] public byte Unk_62;
     [FieldOffset(0x63)] public byte Unk_63;

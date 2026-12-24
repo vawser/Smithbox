@@ -9,8 +9,7 @@ namespace Andre.Memory.ER;
 public unsafe struct CSCam
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public Vector4 Unk_10;
-    [FieldOffset(0x20)] public Vector4 Unk_20;
-    [FieldOffset(0x30)] public Vector4 Unk_30;
-    [FieldOffset(0x40)] public Vector4 Unk_40;
+
+    /// <summary>Position and orientation of the camera.</summary>
+    [FieldOffset(0x10)] [Source("last row is the camera position; copied to the renderer camera")] public Matrix4x4 WorldMatrix;
 }

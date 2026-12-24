@@ -2,7 +2,7 @@ class	vtable	size	bases
 AabbCollector	3C60AD8		hkcdAabbTreeQueries::AabbCollector@0
 AabbHitCollector	3E23A38		hknpCollisionQueryCollector@0|hkBaseObject@0
 AabbQuery	3C60AA8		hkcdAabbTreeQueries::AabbCollector@0
-BodyCollisionsTask	3E19A40		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+BodyCollisionsTask	3E19A40	970	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 CAutoCriticalSection	4027DB0		
 CCallResult<FromNet::FNSteamAPIWrapper,EncryptedAppTicketResponse_t>	3FFA890		CCallbackBase@0
 CCallbackBase	3FFA870		
@@ -122,10 +122,10 @@ DeprecatedDebugDisplayHandlerImpl	42102F8		hkReferencedObject@0|hkBaseObject@0|h
 ExitOnFlagCallback	3C9C0B0		hkaiNavMeshDeprecatedGenerationProgressCallback@0
 FaceCallbackCostModifierWrapper	3C9B1A8		hkaiAstarCostModifier@0|hkReferencedObject@0|hkBaseObject@0
 FaceCallbackEdgeFilterWrapper	3C9B1E0		hkaiAstarEdgeFilter@0|hkReferencedObject@0|hkBaseObject@0
-FindDynamicNeighborsTask	3E19880		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-FireParticlesCollidedWithBodiesCallbackTask	3E19B40		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-FireParticlesCollidedWithParticlesCallbackTask	3E19AB8		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-FireParticlesExitedBroadPhaseCallbackTask	3E19BC0		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+FindDynamicNeighborsTask	3E19880	60	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+FireParticlesCollidedWithBodiesCallbackTask	3E19B40	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+FireParticlesCollidedWithParticlesCallbackTask	3E19AB8	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+FireParticlesExitedBroadPhaseCallbackTask	3E19BC0	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 FromNet::FNClient	3FFCA68		
 FromNet::FNClientImpl	3FFCB10		FromNet::FNClient@0
 FromNet::FNClientProxy	4005EE8		SVFW::SFRefCountObj@0|SVFW::SFUnknown@0
@@ -153,7 +153,7 @@ FromNet::FNTicketSteam	3FFA518		FromNet::FNTicket@0|SVFW::SFRefCountObj@0|SVFW::
 FromNet::FNTicketSteam::RequestInfo	3FFA4F8		SVFW::SFRefCountObj@0|SVFW::SFUnknown@0
 FromNet::RequestStatusEntity	3FFC670		SVFW::SFRefCountObj@0|SVFW::SFUnknown@0
 FromNet::RequestStatusEntityImpl	3FFC6B0		FromNet::RequestStatusEntity@0|SVFW::SFRefCountObj@0|SVFW::SFUnknown@0
-GenerateMappingToPointsBufferTask	3E19698		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+GenerateMappingToPointsBufferTask	3E19698	930	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 IConvexOverlapImpl	3DDCA08		hkgpMesh::IConvexOverlap@0
 IConvexOverlapImpl::ShapeInterface	3DDC9E8		hkcdGskBase::ShapeInterface@0|hkcdGsk::ShapeInterface@0|hkcdGsk::Cache@8
 IsAwayFromBoundaryEdgesCollector	3C9A978		hkaiQueryMediator::AabbQueryFaceKeyCollector@0
@@ -165,17 +165,17 @@ NavMeshSectionRaycaster	3C9D470		hkcdAabbTreeQueries::RaycastCollector@0
 NavMeshSectionSpherecaster	3C9D4B0		hkcdAabbTreeQueries::RaycastCollector@0
 PainterQuery	3C60AC0		hkcdAabbTreeQueries::AabbCollector@0
 PairCollector	3E21A60		hkcdSimdTree::PairCollector@0
-ParticleParticleCollisionsTask	3E19908		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-ParticleParticleInterBranchCollisionsTask	3E199A0		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-ParticleParticleInterbranchSolveTask	3E197E8		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-ParticleParticleProcessEarlyOutStateTask	3E19560		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+ParticleParticleCollisionsTask	3E19908	80	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+ParticleParticleInterBranchCollisionsTask	3E199A0	60	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+ParticleParticleInterbranchSolveTask	3E197E8	90	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+ParticleParticleProcessEarlyOutStateTask	3E19560	930	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 Partitioner::BoundaryIntersectionQuery	3C60D50		hkcdAabbTreeQueries::AabbCollector@0
 PointQuery	3C60A78		hkcdAabbTreeQueries::AabbCollector@0
 PostStepTask	3E1DD88	10	hkTask@0
 PreStepTask	3E1DD28	20	hkTask@0
-PreparePartitionTreeBuffers	3E19618		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+PreparePartitionTreeBuffers	3E19618	940	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 QueryAndUpdateFacesForOverlapCollector	3C9C160		hkaiQueryMediator::AabbQueryFaceKeyCollector@0
-ReflectStrings	3CD88C0		hkReferencedObject@0|hkBaseObject@0
+ReflectStrings	3CD88C0	58	hkReferencedObject@0|hkBaseObject@0
 RemoveOverlapFromArrayCollector	3C9C210		hkaiQueryMediator::AabbQueryFaceKeyCollector@0
 RemoveOverlapFromSectionCollector	3C9C200		hkaiQueryMediator::AabbQueryFaceKeyCollector@0
 SVFW::ReqSeqIdWrapper	4007498		SVFW::SFRefCountObj@0|SVFW::SFUnknown@0
@@ -229,9 +229,9 @@ UnitTest::SimpleRelArray	3CBEA20		hkReferencedObject@0|hkBaseObject@0
 UnitTest::TypeVm::Record	3CC0458		hkReferencedObject@0|hkBaseObject@0
 UnitTest::UrlObject::Shape	3CBE630		hkReferencedObject@0|hkBaseObject@0
 UnitTest::UrlObject::TestGraph	3CC1148		hkReferencedObject@0|hkBaseObject@0
-UpdateParticleParticleInDirtyAabbsTask	3E19790		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-UpdateRigidBodyDirtyAabbsTask	3E19738		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-Win32FileSystemWatcher	3CE2708		hkFileSystem::Watcher@0|hkReferencedObject@0|hkBaseObject@0
+UpdateParticleParticleInDirtyAabbsTask	3E19790	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+UpdateRigidBodyDirtyAabbsTask	3E19738	930	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+Win32FileSystemWatcher	3CE2708	ECB0	hkFileSystem::Watcher@0|hkReferencedObject@0|hkBaseObject@0
 castTest::Interface0	3CC23F0		castTest::InterfaceBase@0|castTest::InterfaceOtherBase@8
 castTest::Interface1	3CC2F10		castTest::InterfaceBase@0
 castTest::Interface2	3CBA508		castTest::InterfaceBase@0
@@ -244,7 +244,7 @@ castTest::WithInterfaces	3CBB068		hkReferencedObject@0|hkBaseObject@0|castTest::
 charNode	41F8FE8		DNameNode@0
 hctClothSetup20151Options	3CBB250		hkReferencedObject@0|hkBaseObject@0
 hctClothSetupClothData20151Options	3CBFD18		hkReferencedObject@0|hkBaseObject@0
-hctClothSetupObjectData20151	3CBB7E8		hkReferencedObject@0|hkBaseObject@0
+hctClothSetupObjectData20151	3CBB7E8	50	hkReferencedObject@0|hkBaseObject@0
 hk::IsValueArray::Impl	3CD06C0		hkReflect::Detail::ArrayImpl@0|hkReflect::Detail::CompoundImpl@0|hkReflect::Detail::Impl@0
 hkAlignSceneToNodeOptions	3DEF648		hkReferencedObject@0|hkBaseObject@0
 hkArrayStreamWriter	3CD7520	40	hkStreamWriter@0|hkReferencedObject@0|hkBaseObject@0
@@ -252,7 +252,7 @@ hkAsyncTaskQueueThreadPool	3CC4A30	70	hkAsyncThreadPool@0|hkReferencedObject@0|h
 hkAsyncThreadPool	3CC4A00		hkReferencedObject@0|hkBaseObject@0
 hkBaseObject	3C60458		
 hkBatchTaskBase<hkReferencedTask,hkaiNavMeshCutFaceTask>	3C9E3B0	950	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-hkBatchTaskBase<hkReferencedTask,hkaiNavigatorUpdateTasks::UpdateNavigatorsTask>	3C9F428		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+hkBatchTaskBase<hkReferencedTask,hkaiNavigatorUpdateTasks::UpdateNavigatorsTask>	3C9F428	930	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkBatchTaskBase<hkReferencedTask,hkaiPathRequestsTasks::ProcessPathRequestsTask>	3C9F050		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkBatchTaskBase<hkReferencedTask,hkaiUpdateNavDataTasks::UpdateStalenessTask>	3C9E9D8	930	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkBatchTaskBase<hkReferencedTask,hkaiUpdateNavDataTasks::UpdateVolumeStalenessTask>	3C9EB08	950	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
@@ -260,7 +260,7 @@ hkBlockStreamAllocator	3CD7628		hkReferencedObject@0|hkBaseObject@0
 hkBlockStreamCommandWriter	420C038		hkSecondaryCommandDispatcher@0|hkReferencedObject@0|hkBaseObject@0
 hkBmpFileFormat	420C538		hkImageFileFormat@0|hkEnumerable<hkImageFileFormat>@8
 hkBsdSocket	3CE2900	60	hkSocket@0|hkReferencedObject@0|hkBaseObject@0
-hkBufferedStreamReader	3CE2888		hkSeekableStreamReader@0|hkStreamReader@0|hkReferencedObject@0|hkBaseObject@0
+hkBufferedStreamReader	3CE2888	40	hkSeekableStreamReader@0|hkStreamReader@0|hkReferencedObject@0|hkBaseObject@0
 hkBufferedStreamWriter	3CD75D0	38	hkStreamWriter@0|hkReferencedObject@0|hkBaseObject@0
 hkCheckingMemorySystem	3CE13F8		hkDebugMemorySystem@0|hkMemorySystem@0
 hkCheckingMemorySystem::AllocatorForwarder	3CE1388		hkMemoryAllocator@0
@@ -290,34 +290,34 @@ hkDebugMemorySystem	3CE1290		hkMemorySystem@0
 hkDefaultCompoundMeshBody	3DD95C0		hkMeshBody@0|hkReferencedObject@0|hkBaseObject@0
 hkDefaultCompoundMeshShape	3DDAC30	48	hkMeshShape@0|hkReferencedObject@0|hkBaseObject@0
 hkDefaultError	3CC6EE0	78	hkError@0|hkReferencedObject@0|hkBaseObject@0
-hkDefaultTaskQueue	3CC3B50		hkRefTaskQueue@0|hkReferencedObject@0|hkBaseObject@0|hkTaskQueue@18
+hkDefaultTaskQueue	3CC3B50	390	hkRefTaskQueue@0|hkReferencedObject@0|hkBaseObject@0|hkTaskQueue@18
 hkDefaultTaskQueue::CriticalSection	3CC3AF8		
 hkDefaultTaskQueue::EmptyTask	3CC3B18		hkTask@0
-hkDefaultTaskQueue::ThreadContext	3CC3C58		
+hkDefaultTaskQueue::ThreadContext	3CC3C58	1C0	
 hkDefaultTaskQueueDetail::AsyncThreadPoolContext	3CC3C88		hkDefaultTaskQueue::ThreadContext@0
 hkDefaultTaskQueueDetail::BlockingThreadContext	3CC3C68		hkDefaultTaskQueue::ThreadContext@0
 hkDefaultTaskQueueDetail::SpinningThreadContext	3CC3C78		hkDefaultTaskQueue::ThreadContext@0
 hkDefaultTaskQueueEx::ExecutionContext	3CC3CF8		hkTask::ExecutionContext@0
 hkDelayedFreeAllocator	3CE2EE8		hkMemoryAllocator@0
 hkDeprecatedDebugDisplayHandlerInterface	4210090		
-hkDisplayAABB	3DF0AF0		hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
-hkDisplayBox	3DF36D0		hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
+hkDisplayAABB	3DF0AF0	A0	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
+hkDisplayBox	3DF36D0	90	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
 hkDisplayCapsule	3DF0A90	B0	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
-hkDisplayCone	3DF0210		hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
-hkDisplayCylinder	3DF3700		hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
+hkDisplayCone	3DF0210	B0	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
+hkDisplayCylinder	3DF3700	B0	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
 hkDisplayGeometry	3DF01B0	80	hkReferencedObject@0|hkBaseObject@0
 hkDisplayMaterialDatas	3DF3670	78	hkReferencedObject@0|hkBaseObject@0
-hkDisplayMesh	3DF3730		hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
-hkDisplayPlane	3DF0240		hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
-hkDisplaySemiCircle	3DF01E0		hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
+hkDisplayMesh	3DF3730	A0	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
+hkDisplayPlane	3DF0240	C0	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
+hkDisplaySemiCircle	3DF01E0	C0	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
 hkDisplaySphere	3DF0AC0	A0	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
-hkDisplayTaperedCapsule	3DF3760		hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
+hkDisplayTaperedCapsule	3DF3760	B0	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
 hkDisplayWireframe	3DF03D8	90	hkDisplayGeometry@0|hkReferencedObject@0|hkBaseObject@0
 hkDynamicBlockStreamAllocator	3CC7668	68	hkBlockStreamAllocator@0|hkReferencedObject@0|hkBaseObject@0
-hkDynamicLibrary	3CD8DE0		hkReferencedObject@0|hkBaseObject@0
+hkDynamicLibrary	3CD8DE0	30	hkReferencedObject@0|hkBaseObject@0
 hkErrStream	3CC7810		hkOstream@0
-hkError	3CC77B0		hkReferencedObject@0|hkBaseObject@0
-hkErrorRouter	3CD5198		hkError@0|hkReferencedObject@0|hkBaseObject@0
+hkError	3CC77B0	58	hkReferencedObject@0|hkBaseObject@0
+hkErrorRouter	3CD5198	58	hkError@0|hkReferencedObject@0|hkBaseObject@0
 hkFileSystem	3CD5068		hkReferencedObject@0|hkBaseObject@0
 hkFileSystem::Iterator::Impl	3CE26B8		hkReferencedObject@0|hkBaseObject@0
 hkFileSystem::Watcher	3CD5038		hkReferencedObject@0|hkBaseObject@0
@@ -374,18 +374,18 @@ hkIo::Detail::ArrayWriteBufferImpl	3CCEB08	30	hkIo::Detail::WriteBufferImpl@0|hk
 hkIo::Detail::IoWritableBufferImpl	3CCEAB8	20	hkIo::Detail::WriteBufferImpl@0|hkReferencedObject@0|hkBaseObject@0
 hkIo::Detail::ReadBufferImpl	3CD4E20		
 hkIo::Detail::ReadableBase	3CE3270		hkBaseObject@0
-hkIo::Detail::StreamReaderImpl	3CD4E78		hkIo::Detail::ReadBufferImpl@0
-hkIo::Detail::StreamWriteBufferImpl	3CCEA08		hkIo::Detail::WriteBufferImpl@0|hkReferencedObject@0|hkBaseObject@0
+hkIo::Detail::StreamReaderImpl	3CD4E78	28	hkIo::Detail::ReadBufferImpl@0
+hkIo::Detail::StreamWriteBufferImpl	3CCEA08	38	hkIo::Detail::WriteBufferImpl@0|hkReferencedObject@0|hkBaseObject@0
 hkIo::Detail::WriteBufferImpl	3CCE9B8		hkReferencedObject@0|hkBaseObject@0
 hkIo::Readable	3CE1F18		hkIo::Detail::ReadableBase@0|hkBaseObject@0
 hkIo::Writable	3CE1F48		hkIo::Readable@0|hkIo::Detail::ReadableBase@0|hkBaseObject@0
-hkKeycodeData	3DDC940		hkKeycodeDataBase@0|hkReferencedObject@0|hkBaseObject@0
+hkKeycodeData	3DDC940	A28	hkKeycodeDataBase@0|hkReferencedObject@0|hkBaseObject@0
 hkKeycodeDataBase	3DDC920		hkReferencedObject@0|hkBaseObject@0
 hkLifoAllocator	3CB10F8		hkMemoryAllocator@0
 hkLocalFrame	3CD2EE8		hkReferencedObject@0|hkBaseObject@0
 hkLocalFrameCollector	3CD2F68		hkReferencedObject@0|hkBaseObject@0
 hkLocalFrameGroup	3CD2F90		hkReferencedObject@0|hkBaseObject@0
-hkLog::FileOutput	3CC6D38		hkLog::Output@0|hkReferencedObject@0|hkBaseObject@0
+hkLog::FileOutput	3CC6D38	28	hkLog::Output@0|hkReferencedObject@0|hkBaseObject@0
 hkLog::Output	3CC6CD8		hkReferencedObject@0|hkBaseObject@0
 hkLog::PrintOutput	3CC6D68		hkLog::Output@0|hkReferencedObject@0|hkBaseObject@0
 hkLog::Raii::CaptureOutput	3CC7740		hkLog::TextOutput@0|hkLog::Output@0|hkReferencedObject@0|hkBaseObject@0
@@ -418,20 +418,20 @@ hkMeshTexture::Sampler	3DDBF20	20	hkReferencedObject@0|hkBaseObject@0
 hkMeshVertexBuffer	3DDBE20		hkReferencedObject@0|hkBaseObject@0
 hkMonitorStreamAnalyzer::Node	3CCC408	110	hkMonitorStreamAnalyzer::NodeBase@0
 hkMonitorStreamAnalyzer::NodeBase	3CCC3F8		
-hkMonitorStreamAnalyzer::Tree	3CCC418		hkMonitorStreamAnalyzer::Node@0|hkMonitorStreamAnalyzer::NodeBase@0
+hkMonitorStreamAnalyzer::Tree	3CCC418	150	hkMonitorStreamAnalyzer::Node@0|hkMonitorStreamAnalyzer::NodeBase@0
 hkMonitorStreamColorTable	3CD1FB8		hkReferencedObject@0|hkBaseObject@0
 hkMonitorStreamContainer	3CD2B58		hkReferencedObject@0|hkBaseObject@0
 hkMonitorStreamContainerCache	3CD2B78		hkReferencedObject@0|hkBaseObject@0
 hkMonitorStreamParser::Node	3CE2688	80	hkMonitorStreamParser::NodeBase@0
 hkMonitorStreamParser::NodeBase	3CE2678		
 hkMonitorStreamParser::TimerStatsProvider	3CD1FF0		hkReferencedObject@0|hkBaseObject@0
-hkMonitorStreamParser::Tree	3CD1FD8		hkMonitorStreamParser::Node@0|hkMonitorStreamParser::NodeBase@0
+hkMonitorStreamParser::Tree	3CD1FD8	D8	hkMonitorStreamParser::Node@0|hkMonitorStreamParser::NodeBase@0
 hkMonitorStreamStringMap	3CD1F78		hkReferencedObject@0|hkBaseObject@0
 hkMonitorStreamTypeMap	3CD1F98		hkReferencedObject@0|hkBaseObject@0
-hkMultipleVertexBuffer	3DDB928		hkMeshVertexBuffer@0|hkReferencedObject@0|hkBaseObject@0
+hkMultipleVertexBuffer	3DDB928	168	hkMeshVertexBuffer@0|hkReferencedObject@0|hkBaseObject@0
 hkNetLobby	421A590		hkReferencedObject@0|hkBaseObject@0
 hkObjectRegistry<unsigned __int64>	3DF0420		
-hkObjectResource	3CD4B08		hkResource@0|hkReferencedObject@0|hkBaseObject@0
+hkObjectResource	3CD4B08	50	hkResource@0|hkReferencedObject@0|hkBaseObject@0
 hkObjectTypeRegistry<int>	3DF0408		
 hkOstream	3CC6F80		
 hkPaddedAllocator	3CE2E78		hkMemoryAllocator@0
@@ -566,7 +566,7 @@ hkReflect::Version::Detail::PatchHandler	3CD7858
 hkReflect::Version::Detail::PatchRemover	3CD7888		hkReflect::Version::Detail::PatchHandler@0
 hkReflect::Version::PatchInfoCache	3CD78A0	58	hkReferencedObject@0|hkBaseObject@0
 hkReflect::Version::PatchRegistry	3CD7838	1B8	hkReferencedObject@0|hkBaseObject@0
-hkReflect::Version::PatchSet	3CD78C0		hkReferencedObject@0|hkBaseObject@0
+hkReflect::Version::PatchSet	3CD78C0	80	hkReferencedObject@0|hkBaseObject@0
 hkReflect::Version::Patcher	3CC78A0	38	hkReflect::Version::PatcherInterface@0|hkReferencedObject@0|hkBaseObject@0
 hkReflect::Version::PatcherInterface	3CC7868		hkReferencedObject@0|hkBaseObject@0
 hkReflect::Version::PatcherInterface2014	3D0C2E8		hkReferencedObject@0|hkBaseObject@0
@@ -581,7 +581,7 @@ hkResourceHandle	3CD2BC8		hkResourceBase@0|hkReferencedObject@0|hkBaseObject@0
 hkResourceMap	3CD2CD0		
 hkScalarF_FloatImpl	3CD1AF8		hkReflect::Detail::FloatImpl@0|hkReflect::Detail::ValueImpl@0|hkReflect::Detail::Impl@0
 hkSecondaryCommandDispatcher	420C008	50	hkReferencedObject@0|hkBaseObject@0
-hkSeekableStreamReader	3CE2BA8		hkStreamReader@0|hkReferencedObject@0|hkBaseObject@0
+hkSeekableStreamReader	3CE2BA8	28	hkStreamReader@0|hkReferencedObject@0|hkBaseObject@0
 hkSerialize::Bundle	3CD4B80		
 hkSerialize::BundleBuilder	3CD4CA8		hkSerialize::IdFromVar@0|hkBaseObject@0
 hkSerialize::Detail::BundleWithRelocs<hkSerialize::Detail::IndexedBundle>	3CC7DF8		hkSerialize::Detail::IndexedBundle@0|hkSerialize::Bundle@0
@@ -690,7 +690,7 @@ hkSocket::WriterAdapter	3CD5248		hkStreamWriter@0|hkReferencedObject@0|hkBaseObj
 hkSolverAllocator	3CCCCC8		hkMemoryAllocator@0
 hkStackTracer	3CD6F80		
 hkStatsAllocator	3CE3050		hkMemoryAllocator@0
-hkStdioStreamReader	3CE3290		hkSeekableStreamReader@0|hkStreamReader@0|hkReferencedObject@0|hkBaseObject@0
+hkStdioStreamReader	3CE3290	28	hkSeekableStreamReader@0|hkStreamReader@0|hkReferencedObject@0|hkBaseObject@0
 hkStorageSkinnedMeshShape	3DDA348		hkSkinnedMeshShape@0|hkReferencedObject@0|hkBaseObject@0
 hkStreamReader	3CE2B58		hkReferencedObject@0|hkBaseObject@0
 hkStreamWriter	3CCE948	20	hkReferencedObject@0|hkBaseObject@0
@@ -752,10 +752,10 @@ hkWin32FileSystem::WatcherImpl	3CE2738	70	hkReferencedObject@0|hkBaseObject@0
 hkWin32StreamWriter	3CE32F8	20	hkStreamWriter@0|hkReferencedObject@0|hkBaseObject@0
 hkXmlLexAnalyzer	3CE2E58		hkReferencedObject@0|hkBaseObject@0
 hkXmlParser	3CD90A8		hkReferencedObject@0|hkBaseObject@0
-hkXmlParser::Characters	3CD9088		hkXmlParser::Node@0|hkReferencedObject@0|hkBaseObject@0
-hkXmlParser::EndElement	3CD9068		hkXmlParser::Node@0|hkReferencedObject@0|hkBaseObject@0
+hkXmlParser::Characters	3CD9088	28	hkXmlParser::Node@0|hkReferencedObject@0|hkBaseObject@0
+hkXmlParser::EndElement	3CD9068	28	hkXmlParser::Node@0|hkReferencedObject@0|hkBaseObject@0
 hkXmlParser::Node	3CD9028		hkReferencedObject@0|hkBaseObject@0
-hkXmlParser::StartElement	3CD9048		hkXmlParser::Node@0|hkReferencedObject@0|hkBaseObject@0
+hkXmlParser::StartElement	3CD9048	38	hkXmlParser::Node@0|hkReferencedObject@0|hkBaseObject@0
 hkXmlStreamParser	3CD8D88		hkReferencedObject@0|hkBaseObject@0
 hkaAngularReferenceFrame	3CADC90		hkaParameterizedReferenceFrame@0|hkaDefaultAnimatedReferenceFrame@0|hkaAnimatedReferenceFrame@0|hkReferencedObject@0|hkBaseObject@0
 hkaAnimatedReferenceFrame	3CACAA0		hkReferencedObject@0|hkBaseObject@0
@@ -809,11 +809,11 @@ hkaiCollisionAvoidance::Tasks::ScanCharacterAabbsTask	3C74CE8	40	hkReferencedTas
 hkaiCollisionAvoidance::Tasks::ScanObstacleGeneratorAabbsTask	3C74D40	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiCollisionAvoidance::Tasks::SortAabbsTask	3C74C90		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiCollisionAvoidance::Tasks::UpdateAndGatherObstacleAabbsTask	3C74C18	930	hkReferencedBatchTask<hkaiCollisionAvoidance::Tasks::UpdateAndGatherObstacleAabbsTask>@0|hkBatchTaskBase<hkReferencedTask,hkaiCollisionAvoidance::Tasks::UpdateAndGatherObstacleAabbsTask>@0|hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-hkaiCollisionAvoidanceCharacterViewer	3CA1210		hkProcess@0
-hkaiCollisionAvoidanceObstacleGeneratorViewer	3CA14C8		hkProcess@0
-hkaiCollisionAvoidanceSystemViewer	3CA2160		hkProcess@0
+hkaiCollisionAvoidanceCharacterViewer	3CA1210	90	hkProcess@0
+hkaiCollisionAvoidanceObstacleGeneratorViewer	3CA14C8	90	hkProcess@0
+hkaiCollisionAvoidanceSystemViewer	3CA2160	58	hkProcess@0
 hkaiConvexHullSilhouetteMerger	3C98720		hkaiSilhouetteMerger@0|hkReferencedObject@0|hkBaseObject@0
-hkaiConvexSilhouetteSet	3C8D540		hkReferencedObject@0|hkBaseObject@0
+hkaiConvexSilhouetteSet	3C8D540	70	hkReferencedObject@0|hkBaseObject@0
 hkaiCuttingGeometryInfo	3C75C40	68	hkReferencedObject@0|hkBaseObject@0
 hkaiDefaultAstarCostModifier	3C8E300		hkaiAstarCostModifier@0|hkReferencedObject@0|hkBaseObject@0
 hkaiDefaultAstarEdgeFilter	3C909C8		hkaiAstarEdgeFilter@0|hkReferencedObject@0|hkBaseObject@0
@@ -833,7 +833,7 @@ hkaiDirectedGraphInstanceData	3C9AE68	D0	hkReferencedObject@0|hkBaseObject@0
 hkaiDynamicUserEdgeSetInfo::ExternalEdges	3C932B0	60	hkReferencedObject@0|hkBaseObject@0
 hkaiEdgeGeometry	3C609B8		hkReferencedObject@0|hkBaseObject@0
 hkaiEdgeGeometryHitFilter	3C609E0		hkReferencedObject@0|hkBaseObject@0
-hkaiEdgeGeometryRaycaster	3C60A38		hkReferencedObject@0|hkBaseObject@0
+hkaiEdgeGeometryRaycaster	3C60A38	98	hkReferencedObject@0|hkBaseObject@0
 hkaiEdgePath	3C888C8		hkReferencedObject@0|hkBaseObject@0
 hkaiGatePath	3C95958	30	hkReferencedObject@0|hkBaseObject@0
 hkaiGeometrySegmentCaster	420AF68		hkReferencedObject@0|hkBaseObject@0
@@ -853,18 +853,18 @@ hkaiNavMeshBoundary::ShouldIncludeFaceHandler	3C9E308
 hkaiNavMeshClearanceCache	3C952C8	78	hkReferencedObject@0|hkBaseObject@0
 hkaiNavMeshClearanceCacheFillingTasks::CalculateClearanceTask	3C9F9C0	930	hkReferencedBatchTask<hkaiNavMeshClearanceCacheFillingTasks::CalculateClearanceTask>@0|hkBatchTaskBase<hkReferencedTask,hkaiNavMeshClearanceCacheFillingTasks::CalculateClearanceTask>@0|hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiNavMeshClearanceCacheFillingTasks::Context	3C9F878	70	hkReferencedObject@0|hkBaseObject@0
-hkaiNavMeshClearanceCacheFillingTasks::FireEventsTask	3C9FA68		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+hkaiNavMeshClearanceCacheFillingTasks::FireEventsTask	3C9FA68	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiNavMeshClearanceCacheFillingTasks::GetUncalculatedClearanceFacesTask	3C9F898	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiNavMeshClearanceCacheManager	3C885D0	30	hkReferencedObject@0|hkBaseObject@0
 hkaiNavMeshClearanceCacheSeeding::CacheDataSet	3C864C0	28	hkReferencedObject@0|hkBaseObject@0
-hkaiNavMeshClearanceCacheViewer	3CA0F90		hkProcess@0
+hkaiNavMeshClearanceCacheViewer	3CA0F90	58	hkProcess@0
 hkaiNavMeshClusteringTask	3C75DD0		hkaiDefaultTask@0|hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiNavMeshCollectionQueryMediator	3C93968	28	hkaiQueryMediator@0|hkReferencedObject@0|hkBaseObject@0
 hkaiNavMeshCutFaceTask	3C9E460	950	hkReferencedBatchTask<hkaiNavMeshCutFaceTask>@0|hkBatchTaskBase<hkReferencedTask,hkaiNavMeshCutFaceTask>@0|hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiNavMeshCutter	3C850B8	100	hkReferencedObject@0|hkBaseObject@0
 hkaiNavMeshDeprecatedErosion::Util::ErosionSelector	3C60B38		hkaiNavMeshSilhouetteSelector@0
 hkaiNavMeshDeprecatedGenerationProgressCallback	3C5FBC0		
-hkaiNavMeshDeprecatedGenerationUtilsSettings	3C60470		hkReferencedObject@0|hkBaseObject@0
+hkaiNavMeshDeprecatedGenerationUtilsSettings	3C60470	220	hkReferencedObject@0|hkBaseObject@0
 hkaiNavMeshFaceIterator	3C8F3F8		hkReferencedObject@0|hkBaseObject@0
 hkaiNavMeshFaceIterator::IterateAlongRayCollector	3C9BE10		
 hkaiNavMeshFaceIterator::IterateAroundPointCollector	3C9BE00		
@@ -891,7 +891,7 @@ hkaiNavMeshResetClearance::ResetClearanceMediatorCollectorSingleCache	3C9DBD0		h
 hkaiNavMeshResetClearance::ThreadSafeResetClearanceMediatorCollector	3C9DC30		hkaiQueryMediator::AabbQueryFaceKeyCollector@0
 hkaiNavMeshSilhouetteSelector	3C60B10		
 hkaiNavMeshSimplificationUtils::PlaneFitter	3C60D30		hkReferencedObject@0|hkBaseObject@0
-hkaiNavMeshStaticTreeFaceIterator	3C8DAA0		hkaiNavMeshFaceIterator@0|hkReferencedObject@0|hkBaseObject@0
+hkaiNavMeshStaticTreeFaceIterator	3C8DAA0	20	hkaiNavMeshFaceIterator@0|hkReferencedObject@0|hkBaseObject@0
 hkaiNavMeshTrivialFaceIterator	3C90AF0	20	hkaiNavMeshFaceIterator@0|hkReferencedObject@0|hkBaseObject@0
 hkaiNavMeshViewer	3CA0448	C0	hkProcess@0
 hkaiNavVolume	3C8A4A0		hkReferencedObject@0|hkBaseObject@0
@@ -906,26 +906,26 @@ hkaiNavVolumeInstanceQueryMediator	3C8EC60	28	hkaiVolumeQueryMediator@0|hkRefere
 hkaiNavVolumePathRequest	3C9A3F0		hkaiPathRequestBase@0|hkReferencedObject@0|hkBaseObject@0
 hkaiNavVolumePathRequestInfo	3C85B50		hkReferencedObject@0|hkBaseObject@0
 hkaiNavVolumeQueryMediator	3C90330		hkaiVolumeQueryMediator@0|hkReferencedObject@0|hkBaseObject@0
-hkaiNavVolumeStaticTreeCellIterator	3C85E58		hkaiNavVolumeCellIterator@0|hkReferencedObject@0|hkBaseObject@0
+hkaiNavVolumeStaticTreeCellIterator	3C85E58	20	hkaiNavVolumeCellIterator@0|hkReferencedObject@0|hkBaseObject@0
 hkaiNavVolumeTrivialCellIterator	3C88A10	20	hkaiNavVolumeCellIterator@0|hkReferencedObject@0|hkBaseObject@0
 hkaiNavVolumeViewer	3CA0838	70	hkProcess@0
 hkaiNavigator	3C9A908	270	hkReferencedObject@0|hkBaseObject@0
 hkaiNavigator::NavigatorSettings	3C996A8	E0	hkReferencedObject@0|hkBaseObject@0
 hkaiNavigator::PathRequest	3C87AE8	58	hkaiNavMeshPathRequest@0|hkaiPathRequestBase@0|hkReferencedObject@0|hkBaseObject@0
-hkaiNavigator::PathRequestInput	3C8EFB8		hkReferencedObject@0|hkBaseObject@0
+hkaiNavigator::PathRequestInput	3C8EFB8	50	hkReferencedObject@0|hkBaseObject@0
 hkaiNavigatorApiCommandViewer	3CA2370	68	hkProcess@0
 hkaiNavigatorManager	3C99158	30	hkReferencedObject@0|hkBaseObject@0
 hkaiNavigatorStalenessChecker	3C851B0	80	hkReferencedObject@0|hkBaseObject@0
-hkaiNavigatorUpdateTasks::AddStalenessMeshPathRequestsToManagerTask	3C9F6A0		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-hkaiNavigatorUpdateTasks::AddStalenessVolumePathRequestsToManagerTask	3C9F720		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+hkaiNavigatorUpdateTasks::AddStalenessMeshPathRequestsToManagerTask	3C9F6A0	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+hkaiNavigatorUpdateTasks::AddStalenessVolumePathRequestsToManagerTask	3C9F720	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiNavigatorUpdateTasks::Context	3C9F3E0	98	hkReferencedObject@0|hkBaseObject@0
 hkaiNavigatorUpdateTasks::FireEventsTask	3C9F7A0	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-hkaiNavigatorUpdateTasks::UpdateNavigatorsTask	3C9F4D8		hkReferencedBatchTask<hkaiNavigatorUpdateTasks::UpdateNavigatorsTask>@0|hkBatchTaskBase<hkReferencedTask,hkaiNavigatorUpdateTasks::UpdateNavigatorsTask>@0|hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-hkaiNavigatorUpdateTasks::UpdateVolumeNavigatorsTask	3C9F610		hkReferencedBatchTask<hkaiNavigatorUpdateTasks::UpdateVolumeNavigatorsTask>@0|hkBatchTaskBase<hkReferencedTask,hkaiNavigatorUpdateTasks::UpdateVolumeNavigatorsTask>@0|hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-hkaiNavigatorViewer	3CA1760		hkProcess@0
+hkaiNavigatorUpdateTasks::UpdateNavigatorsTask	3C9F4D8	930	hkReferencedBatchTask<hkaiNavigatorUpdateTasks::UpdateNavigatorsTask>@0|hkBatchTaskBase<hkReferencedTask,hkaiNavigatorUpdateTasks::UpdateNavigatorsTask>@0|hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+hkaiNavigatorUpdateTasks::UpdateVolumeNavigatorsTask	3C9F610	930	hkReferencedBatchTask<hkaiNavigatorUpdateTasks::UpdateVolumeNavigatorsTask>@0|hkBatchTaskBase<hkReferencedTask,hkaiNavigatorUpdateTasks::UpdateVolumeNavigatorsTask>@0|hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+hkaiNavigatorViewer	3CA1760	D8	hkProcess@0
 hkaiOverlapManager	3C8D308	190	hkReferencedObject@0|hkBaseObject@0|hkaiNavMeshSilhouetteSelector@18
 hkaiPairedEdgeFinder	3CA7F18		hkReferencedObject@0|hkBaseObject@0
-hkaiPairedEdgeFinder::AccelerationData	3CA7EF8		hkReferencedObject@0|hkBaseObject@0
+hkaiPairedEdgeFinder::AccelerationData	3CA7EF8	38	hkReferencedObject@0|hkBaseObject@0
 hkaiPairedEdgeFinder::PairedEdgeQuery	3CA7F38		hkcdAabbTreeQueries::AabbCollector@0
 hkaiPath	3C91640		hkReferencedObject@0|hkBaseObject@0
 hkaiPathRequestBase	3C8D620		hkReferencedObject@0|hkBaseObject@0
@@ -974,7 +974,7 @@ hkaiResolveEdgePenetrations::ResolveEdgePenetrationsCollector	3C9D858		hkaiQuery
 hkaiSearchExpansionRecord	3C86608		hkReferencedObject@0|hkBaseObject@0
 hkaiSelfIntersectBooleanFilter2	3C60AF0		hkaiBooleanFilter@0
 hkaiSilhouetteGenerator	3C75670		hkReferencedObject@0|hkBaseObject@0
-hkaiSilhouetteGeneratorViewer	3CA2660		hkProcess@0
+hkaiSilhouetteGeneratorViewer	3CA2660	88	hkProcess@0
 hkaiSilhouetteMerger	3C952E8		hkReferencedObject@0|hkBaseObject@0
 hkaiSilhouettePriorityController	3C9C0E0		hkReferencedObject@0|hkBaseObject@0
 hkaiSimpleSilhouetteMerger	3C97148		hkaiSilhouetteMerger@0|hkReferencedObject@0|hkBaseObject@0
@@ -997,7 +997,7 @@ hkaiUpdateNavDataTasks::Context	3C9E4D8	1F0	hkReferencedObject@0|hkBaseObject@0
 hkaiUpdateNavDataTasks::FireEventsTask	3C9ED28	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiUpdateNavDataTasks::GetAndClearModifiedAabbsTask	3C9E960	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiUpdateNavDataTasks::GetAndClearModifiedFacesTask	3C9E8E8	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-hkaiUpdateNavDataTasks::MatchStreamingFacesTask	3C9E808		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+hkaiUpdateNavDataTasks::MatchStreamingFacesTask	3C9E808	50	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiUpdateNavDataTasks::ResetClearanceAllTask	3C9E6B8	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiUpdateNavDataTasks::ResetClearanceFloodFillTask	3C9E798	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiUpdateNavDataTasks::ResetClearanceMediatorTask	3C9E728	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
@@ -1029,7 +1029,7 @@ hkaiWorldProcessingTasks::Context	3C9D8D8	98	hkReferencedObject@0|hkBaseObject@0
 hkaiWorldProcessingTasks::FireProcessingRunCommittedTask	3C9DA90	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiWorldProcessingTasks::JoinPathRequestManagerTask	3C9DA00	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkaiWorldReplayViewer	3CA0C50	88	hkProcess@0
-hkaiWorldViewer	3CA01B8		hkProcess@0
+hkaiWorldViewer	3CA01B8	58	hkProcess@0
 hkcdAabbTreeQueries::AabbCollector	3C60410		
 hkcdAabbTreeQueries::ClosestPointCollector	3C9C220		
 hkcdAabbTreeQueries::RaycastCollector	3C9D198		
@@ -1044,7 +1044,7 @@ hkcdGsk_Float3ShapeInterface	420C3E0		hkcdGskBase::ShapeInterface@0|hkcdGsk::Sha
 hkcdNewCellsCollection	3CE7C08	40	hkReferencedObject@0|hkBaseObject@0
 hkcdPlanarCsgOperand	3CE5398	30	hkReferencedObject@0|hkBaseObject@0
 hkcdPlanarEntity	3CE7098		hkReferencedObject@0|hkBaseObject@0
-hkcdPlanarGeometry	3CE78E8		hkcdPlanarEntity@0|hkReferencedObject@0|hkBaseObject@0
+hkcdPlanarGeometry	3CE78E8	38	hkcdPlanarEntity@0|hkReferencedObject@0|hkBaseObject@0
 hkcdPlanarGeometry::VertexStorage	3CE78C8	28	hkReferencedObject@0|hkBaseObject@0|hkArray<hkVector4d,hkContainerHeapAllocator>@18|hkArrayBase<hkVector4d>@18
 hkcdPlanarGeometryPlanesCollection	3CE7808	50	hkReferencedObject@0|hkBaseObject@0
 hkcdPlanarGeometryPolygonCollection	3CE77E8	D98	hkcdPlanarGeometryPrimitives::Collection<28>@0|hkReferencedObject@0|hkBaseObject@0
@@ -1052,7 +1052,7 @@ hkcdPlanarGeometryPrimitives::Collection<28>	3CE5210		hkReferencedObject@0|hkBas
 hkcdPlanarSolid	3CE7828	38	hkcdPlanarEntity@0|hkReferencedObject@0|hkBaseObject@0
 hkcdPlanarSolid::ArrayMgr	3CE7AF0		hkcdPlanarGeometryPrimitives::Collection<28>@0|hkReferencedObject@0|hkBaseObject@0
 hkcdPlanarSolid::NodeStorage	3CE4B58	40	hkReferencedObject@0|hkBaseObject@0
-hkcdSimdTree::BuildContext	3E17F18		
+hkcdSimdTree::BuildContext	3E17F18	1B00	
 hkcdSimdTree::ICustomRefit	3CE91F0		
 hkcdSimdTree::IParallelBuild::IRunnable	3CE91D8		
 hkcdSimdTree::LeafCollector	3E15B00		
@@ -1077,7 +1077,7 @@ hkcdSimdTreeUtils::Build::hkcdFinalizeTreeTask<hkcdSimdTreeUtils::Build::hkcdRef
 hkcdSimdTreeUtils::Build::hkcdFinalizeTreeTask<hkcdSimdTreeUtils::Build::hkcdRefitWithAabbWrapper>	3CE98A8	70	hkcdSimdTreeUtils::Build::hkcdBaseBuildTask<hkcdSimdTreeUtils::Build::hkcdRefitWithAabbWrapper>@0|hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hkcdSimdTreeUtils::Build::hkcdRefitWithAabbWrapper	3CE9288	38	hkReferencedObject@0|hkBaseObject@0
 hkcdSimdTreeUtils::Build::hkcdRefitWithAabbWrapper24	3CE92D0	160	hkReferencedObject@0|hkBaseObject@0
-hkcdStaticAabbTree	3CE9088		hkReferencedObject@0|hkBaseObject@0
+hkcdStaticAabbTree	3CE9088	20	hkReferencedObject@0|hkBaseObject@0
 hkcdStaticAabbTree::Impl	3CE7F80	50	hkReferencedObject@0|hkBaseObject@0
 hkcdStaticMeshTree::DefaultGeometryProvider	421A6E8		hkcdStaticMeshTree::GeometryProvider@0|hkGeometryUtils::IVertices@0
 hkcdStaticMeshTree::GeometryProvider	421A678		hkGeometryUtils::IVertices@0
@@ -1140,7 +1140,7 @@ hknpCharacterProxyInternals::QueryCollector	3E16198		hknpCollisionQueryCollector
 hknpCharacterProxyListener	3E1FA88	30	hkReferencedObject@0|hkBaseObject@0
 hknpCharacterProxyViewer	3E1F9B8	D8	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
 hknpCharacterProxyViewer::CharacterProxyListener	3E1FAF0	20	hknpCharacterProxyListener@0|hkReferencedObject@0|hkBaseObject@0
-hknpCharacterRigidBody	3E18B78		hkReferencedObject@0|hkBaseObject@0
+hknpCharacterRigidBody	3E18B78	90	hkReferencedObject@0|hkBaseObject@0
 hknpCharacterRigidBodyCinfo	3E093E0		hkReferencedObject@0|hkBaseObject@0
 hknpCharacterState	3E1A938		hkReferencedObject@0|hkBaseObject@0
 hknpCharacterStateClimbing	3E1A980	18	hknpCharacterState@0|hkReferencedObject@0|hkBaseObject@0
@@ -1158,23 +1158,23 @@ hknpCollisionFilter	3DF3A80	828	hkReferencedObject@0|hkBaseObject@0
 hknpCollisionQueryCollector	3C759B0		hkBaseObject@0
 hknpCollisionQueryDispatcher	3E19CE8	36B8	hkReferencedObject@0|hkBaseObject@0
 hknpCollisionSkinViewer	3E1FDB8	90	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
-hknpCollisionSkinViewer::ExpandableGeometry	3E1FD98		hkGeometry@0|hkReferencedObject@0|hkBaseObject@0
-hknpColorSchemeViewer	3E212E0		hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
+hknpCollisionSkinViewer::ExpandableGeometry	3E1FD98	48	hkGeometry@0|hkReferencedObject@0|hkBaseObject@0
+hknpColorSchemeViewer	3E212E0	98	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
 hknpCompositeCollisionDetector	3E1D808		hknpCollisionDetector@0
 hknpCompositeCompositeCollisionDetector	3E1DA10		hknpCompositeCollisionDetector@0|hknpCollisionDetector@0
 hknpCompositeQueryAabbViewer	3E1F4B0	80	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18|hknpModifier@78
 hknpCompositeShape	3E0C540		hknpShape@0|hkReferencedObject@0|hkBaseObject@0
-hknpCompoundShape	3E0E150		hknpCompositeShape@0|hknpShape@0|hkReferencedObject@0|hkBaseObject@0
+hknpCompoundShape	3E0E150	120	hknpCompositeShape@0|hknpShape@0|hkReferencedObject@0|hkBaseObject@0
 hknpCompoundShapeData	3E0ED98		hkReferencedObject@0|hkBaseObject@0
 hknpCompoundShapeEx::AabbOverlaps<0,hknpCollisionQueryCollector>	3E18998		hknpCompoundShapeEx::Accessor<0>@8|hkcdSimdTree::LeafCollector@0
 hknpCompoundShapeEx::AabbOverlaps<1,hknpCollisionQueryCollector>	3E18980		hknpCompoundShapeEx::Accessor<1>@8|hkcdSimdTree::LeafCollector@0
 hknpCompoundShapeEx::ScaleAndTransformCollector	3E188C8		hknpCollisionQueryCollector@0|hkBaseObject@0
-hknpCompoundShapeInternalsCdDynamicTreeKeyMask	3E11418		hknpCompoundShapeKeyMask@0|hknpShapeKeyMask@0|hkBaseObject@0
-hknpCompoundShapeInternalsSimdTreeKeyMask	3E10400		hknpCompoundShapeKeyMask@0|hknpShapeKeyMask@0|hkBaseObject@0
+hknpCompoundShapeInternalsCdDynamicTreeKeyMask	3E11418	30	hknpCompoundShapeKeyMask@0|hknpShapeKeyMask@0|hkBaseObject@0
+hknpCompoundShapeInternalsSimdTreeKeyMask	3E10400	38	hknpCompoundShapeKeyMask@0|hknpShapeKeyMask@0|hkBaseObject@0
 hknpCompoundShapeKeyMask	3E0F008		hknpShapeKeyMask@0|hkBaseObject@0
 hknpCompressedMeshShape	3E10228	78	hknpCompositeShape@0|hknpShape@0|hkReferencedObject@0|hkBaseObject@0
 hknpCompressedMeshShapeCinfo	3E15AB0		
-hknpCompressedMeshShapeData	4210510		hkReferencedObject@0|hkBaseObject@0
+hknpCompressedMeshShapeData	4210510	110	hkReferencedObject@0|hkBaseObject@0
 hknpCompressedMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>	3E15B90		hknpCompressedMeshShapeInternals::BaseUnaryQuery@0|hkcdStaticMeshTree::Queries<hkcdDefaultStaticMeshTree>::BaseUnaryQuery@0|hkcdSimdTree::LeafCollector@B0
 hknpCompressedMeshShapeInternals::BaseBinaryQuery	42105F0		hkcdStaticMeshTree::Queries<hkcdDefaultStaticMeshTree>::BaseBinaryQuery@0
 hknpCompressedMeshShapeInternals::BaseUnaryQuery	3E15B28		hkcdStaticMeshTree::Queries<hkcdDefaultStaticMeshTree>::BaseUnaryQuery@0
@@ -1243,7 +1243,7 @@ hknpExternMeshShapeGeometry	3E11D18		hkReferencedObject@0|hkBaseObject@0
 hknpFaceClipConvexConvexManifoldGenerator	3E235B8		hknpConvexConvexManifoldGenerator@0|hkReferencedObject@0|hkBaseObject@0
 hknpFinalizeNarrowPhaseGridTask	3E1C930	40	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hknpFinalizeNarrowPhasePairsTask	3E1C698	60	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
-hknpFireSignalTask	3E194F0		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
+hknpFireSignalTask	3E194F0	50	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hknpFirstPersonCharacter	3E10908		hkReferencedObject@0|hkBaseObject@0
 hknpFirstPersonGun	3E0D930		hkReferencedObject@0|hkBaseObject@0
 hknpFlipBackfaceCollisionModifier	3E1D640		hknpModifier@0
@@ -1268,7 +1268,7 @@ hknpHeightFieldShape	3E13BB8	C0	hknpCompositeShape@0|hknpShape@0|hkReferencedObj
 hknpHybridBPTreeVsTreeTask	3E21690	120	hkTask@0
 hknpHybridBpUpdateDirtyBodiesTask	3E214E8	10	hkTask@0
 hknpHybridBpUpdateTreeTask	3E21540	20	hkTask@0
-hknpHybridBroadPhase	3E18478		hknpBroadPhase@0
+hknpHybridBroadPhase	3E18478	1F0	hknpBroadPhase@0
 hknpHybridBroadphaseFinishQueryTask	3E21730	10	hkTask@0
 hknpHybridBroadphaseFinishUpdateTask	3E217B0	10	hkTask@0
 hknpInnerSphereViewer	3E1F1D0	78	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
@@ -1282,7 +1282,7 @@ hknpMalleableConstraintData	3DF3790	70	hkpWrappedConstraintData@0|hkpConstraintD
 hknpManifoldEventCreator	3E1D590		hknpModifier@0
 hknpManifoldViewer	3E1E048	98	hknpManifoldViewerBase@0|hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
 hknpManifoldViewerBase	3E237F8	98	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
-hknpManifoldViewerBase::WorldContext	3E238B0		hknpModifierManager::ManifoldProcessListener@0|hknpModifier@0
+hknpManifoldViewerBase::WorldContext	3E238B0	240	hknpModifierManager::ManifoldProcessListener@0|hknpModifier@0
 hknpMaskedCompoundShape	3E15930		hknpMaskedShape@0|hknpDecoratorShape@0|hknpShape@0|hkReferencedObject@0|hkBaseObject@0
 hknpMaskedShape	3E0C8A0	68	hknpDecoratorShape@0|hknpShape@0|hkReferencedObject@0|hkBaseObject@0
 hknpMaskedShape::MaskWrapper	3E0C510		hknpShapeKeyMask@0|hkBaseObject@0
@@ -1300,7 +1300,7 @@ hknpMotionTrailViewer	3E1F2C8	88	hknpViewer@0|hkReferencedObject@0|hkBaseObject@
 hknpMotionWeldingModifier	3E1D728		hknpWeldingModifier@0
 hknpMountedBallGun	3E1A8B0		hknpBallGun@0|hknpFirstPersonGun@0|hkReferencedObject@0|hkBaseObject@0
 hknpMultiThreadedShapeViewer	3E1E428	1A0	hknpShapeViewer@0|hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
-hknpMultiThreadedShapeViewer::ShapeDisplayGeometry	3E1E528		hkReferencedObject@0|hkBaseObject@0
+hknpMultiThreadedShapeViewer::ShapeDisplayGeometry	3E1E528	30	hkReferencedObject@0|hkBaseObject@0
 hknpMultiThreadedShapeViewer::UpdateTransformsTask	3E1E5E8	550	hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hknpMultithreadedSimulation	3E1C5E8	700	hknpSimulation@0
 hknpNeighborWeldingModifier	3E1D708		hknpWeldingModifier@0
@@ -1308,14 +1308,14 @@ hknpNullShapeTagCodec	3E1AEF0	20	hknpShapeTagCodec@0|hkReferencedObject@0|hkBase
 hknpPairCollisionFilter	3E15178	40	hknpCollisionFilter@0|hkReferencedObject@0|hkBaseObject@0
 hknpParticleCacheViewer	3E206A0	88	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
 hknpParticleContactViewer	3E20798	90	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
-hknpParticleContactViewer::WorldContext	3E20868		hknpModifier@0
+hknpParticleContactViewer::WorldContext	3E20868	68	hknpModifier@0
 hknpParticleEarlyOutStateViewer	3E205A8	80	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
 hknpParticleEventCreator	3E1DC18		hknpModifier@0
-hknpParticleShapeLibrary	3E21A40		hkReferencedObject@0|hkBaseObject@0
+hknpParticleShapeLibrary	3E21A40	30	hkReferencedObject@0|hkBaseObject@0
 hknpParticleSimulationContext	3E1DD08	538	hkReferencedObject@0|hkBaseObject@0
 hknpParticleSpheresViewer	3E20950	80	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
-hknpParticlesCollider	3E19458		hkReferencedObject@0|hkBaseObject@0
-hknpParticlesColliderShape	3E0DA48		hknpShape@0|hkReferencedObject@0|hkBaseObject@0
+hknpParticlesCollider	3E19458	1790	hkReferencedObject@0|hkBaseObject@0
+hknpParticlesColliderShape	3E0DA48	50	hknpShape@0|hkReferencedObject@0|hkBaseObject@0
 hknpParticlesCollisionFilter	3E23698		hknpCollisionFilter@0|hkReferencedObject@0|hkBaseObject@0
 hknpParticlesCollisionQueryCollector	3E21B18		hknpCollisionQueryCollector@0|hkBaseObject@0
 hknpParticlesDynamicHitsCollector	3E21B98		hknpParticlesCollisionQueryCollector@0|hknpCollisionQueryCollector@0|hkBaseObject@0
@@ -1392,7 +1392,7 @@ hknpTriangleShape	3E15408		hknpConvexShape@0|hknpShape@0|hkReferencedObject@0|hk
 hknpTriangleWeldingModifier	3E1D6F0		hknpWeldingModifier@0
 hknpTriggerModifier	3E1D2D0		hknpModifier@0
 hknpTyremarksInfo	3E14CF8		hkReferencedObject@0|hkBaseObject@0
-hknpTyremarksWheel	3E0E6D8		hkReferencedObject@0|hkBaseObject@0
+hknpTyremarksWheel	3E0E6D8	30	hkReferencedObject@0|hkBaseObject@0
 hknpUnaryAction	3E098E0	100	hknpAction@0|hkReferencedObject@0|hkBaseObject@0
 hknpVariableTimeStepUtil	3E1DCE8	38	hkReferencedObject@0|hkBaseObject@0
 hknpVehicleAerodynamics	3E09458		hkReferencedObject@0|hkBaseObject@0
@@ -1427,7 +1427,7 @@ hknpWeldingModifier	3E1D0A8	10
 hknpWeldingTriangleViewer	3E1E1C8	88	hknpManifoldViewerBase@0|hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
 hknpWorld	3E16828	BB0	hkReferencedObject@0|hkBaseObject@0|hknpWorldWriter@18|hknpWorldReader@20
 hknpWorldApiCommandViewer	3E20088	98	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
-hknpWorldApiCommandViewer::Dispatcher	3E20160		hkSecondaryCommandDispatcher@0|hkReferencedObject@0|hkBaseObject@0
+hknpWorldApiCommandViewer::Dispatcher	3E20160	90	hkSecondaryCommandDispatcher@0|hkReferencedObject@0|hkBaseObject@0
 hknpWorldInspectorViewer	3E1F648	80	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
 hknpWorldQueryViewer	3E20A78	88	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18|hknpProcessContext::QueryListener@78
 hknpWorldReader	3E166B8		
@@ -1435,7 +1435,7 @@ hknpWorldSnapshot	3E0C720	1C0	hkReferencedObject@0|hkBaseObject@0
 hknpWorldSnapshotViewer	3E1F888	80	hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18
 hknpWorldTask	3E1C808		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hknpWorldWriter	3E16438		
-hkp6DofConstraintData	3DDDD50		hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
+hkp6DofConstraintData	3DDDD50	410	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpAngularFrictionConstraintData	3DE54D8	D0	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpBallAndSocketConstraintData	3DE4CF0	90	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpCallbackConstraintMotor	3DE4968		hkpLimitedForceConstraintMotor@0|hkpConstraintMotor@0|hkReferencedObject@0|hkBaseObject@0
@@ -1448,16 +1448,16 @@ hkpHingeConstraintData	3DE34D8	100	hkpConstraintData@0|hkReferencedObject@0|hkBa
 hkpHingeLimitsData	3DE51D8	D0	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpLimitedForceConstraintMotor	3DE4218		hkpConstraintMotor@0|hkReferencedObject@0|hkBaseObject@0
 hkpLimitedHingeConstraintData	3DE4130	150	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
-hkpLinearClearanceConstraintData	3DE2D90		hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
+hkpLinearClearanceConstraintData	3DE2D90	180	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpLinearParametricCurve	3DE3170	50	hkpParametricCurve@0|hkReferencedObject@0|hkBaseObject@0
 hkpParametricCurve	3DE49B8		hkReferencedObject@0|hkBaseObject@0
-hkpPointToPathConstraintData	3DDDC68		hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
+hkpPointToPathConstraintData	3DDDC68	E0	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpPointToPlaneConstraintData	3DE4738	D0	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpPositionConstraintMotor	3DE4C48		hkpLimitedForceConstraintMotor@0|hkpConstraintMotor@0|hkReferencedObject@0|hkBaseObject@0
-hkpPrismaticConstraintData	3DE4FD0		hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
+hkpPrismaticConstraintData	3DE4FD0	140	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpPulleyConstraintData	3DE3018	A0	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpRackAndPinionConstraintData	3DE3CB0	D0	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
-hkpRagdollConstraintData	3DE2C38		hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
+hkpRagdollConstraintData	3DE2C38	1E0	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpRagdollLimitsData	3DE4850	120	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpRotationalConstraintData	3DE3708	B0	hkpConstraintData@0|hkReferencedObject@0|hkBaseObject@0
 hkpSpringDamperConstraintMotor	3DE4F48		hkpLimitedForceConstraintMotor@0|hkpConstraintMotor@0|hkReferencedObject@0|hkBaseObject@0
@@ -1481,7 +1481,7 @@ hkxEdgeSelectionChannel	3DEF288		hkReferencedObject@0|hkBaseObject@0
 hkxEnum	3DEF688		hkReferencedObject@0|hkBaseObject@0
 hkxEnvironment	3DEF7A0		hkReferencedObject@0|hkBaseObject@0
 hkxIkChainData	3DEE020		hkReferencedObject@0|hkBaseObject@0
-hkxIndexBuffer	3DEC5A8		hkReferencedObject@0|hkBaseObject@0
+hkxIndexBuffer	3DEC5A8	48	hkReferencedObject@0|hkBaseObject@0
 hkxLight	3DEAF08		hkReferencedObject@0|hkBaseObject@0
 hkxMaterial	3DEFAC8		hkxAttributeHolder@0|hkReferencedObject@0|hkBaseObject@0
 hkxMaterialEffect	3DEE8C0		hkReferencedObject@0|hkBaseObject@0

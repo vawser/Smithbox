@@ -13,6 +13,8 @@ public unsafe struct WorldSfxMan
     [FieldOffset(0x20)] public ulong Unk_20;
     [FieldOffset(0x28)] public uint Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
+    [FieldOffset(0x38)] public uint Unk_38;
+    [FieldOffset(0x40)] public ulong Unk_40;
     [FieldOffset(0x4690)] public ulong Unk_4690;
     [FieldOffset(0x4780)] public int Unk_4780;
 }

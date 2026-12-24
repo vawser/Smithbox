@@ -15,7 +15,7 @@ public unsafe struct CSMemoryImp
     [FieldOffset(0x28)] public uint Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
     [FieldOffset(0x38)] public CSMemoryImp_38* Unk_38;
-    [FieldOffset(0x40)] public int Unk_40;
+    [FieldOffset(0x40)] public uint Unk_40;
     [FieldOffset(0x48)] public int Unk_48;
     [FieldOffset(0x50)] public uint Unk_50;
     [FieldOffset(0x260)] public ulong Unk_260;

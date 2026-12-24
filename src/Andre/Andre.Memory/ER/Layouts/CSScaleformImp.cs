@@ -11,4 +11,5 @@ public unsafe struct CSScaleformImp
     [FieldOffset(0x8)] public CSScaleformSystem* ScaleformSystem;
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x20)] public byte Unk_20;
 }

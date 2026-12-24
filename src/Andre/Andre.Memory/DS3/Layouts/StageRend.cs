@@ -32,12 +32,17 @@ public unsafe struct StageRend
     [FieldOffset(0x510)] public byte Unk_510;
     [FieldOffset(0x514)] public Vector4 Unk_514;
     [FieldOffset(0x524)] public Vector4 Unk_524;
+    [FieldOffset(0x548)] public byte Unk_548;
+    [FieldOffset(0x550)] public Vector4 Unk_550;
     [FieldOffset(0x560)] public nint Unk_560;
 
     /// <summary>Points to a NS_SPRJ::CSColorChecker</summary>
     [FieldOffset(0x568)] public nint ColorChecker;
     [FieldOffset(0x570)] public byte Unk_570;
     [FieldOffset(0x571)] public byte Unk_571;
+    [FieldOffset(0x572)] public byte Unk_572;
+    [FieldOffset(0x573)] public byte Unk_573;
+    [FieldOffset(0x574)] public byte Unk_574;
     [FieldOffset(0x578)] public nint Unk_578;
     [FieldOffset(0x580)] public byte Unk_580;
 }

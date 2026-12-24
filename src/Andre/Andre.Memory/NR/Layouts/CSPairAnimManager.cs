@@ -14,6 +14,7 @@ public unsafe struct CSPairAnimManager
     [FieldOffset(0x48)] public ulong Unk_48;
     [FieldOffset(0x50)] public ulong Unk_50;
     [FieldOffset(0x58)] public ulong Unk_58;
+    [FieldOffset(0x60)] public float Unk_60;
     [FieldOffset(0x64)] public float Unk_64;
     [FieldOffset(0x68)] public ulong Unk_68;
     [FieldOffset(0x70)] public ulong Unk_70;
@@ -22,6 +23,7 @@ public unsafe struct CSPairAnimManager
     [FieldOffset(0xB8)] public ulong Unk_B8;
     [FieldOffset(0xC0)] public ulong Unk_C0;
     [FieldOffset(0xDC)] public byte Unk_DC;
+    [FieldOffset(0xDD)] public byte Unk_DD;
     [FieldOffset(0xE0)] public Vector4 Unk_E0;
     [FieldOffset(0xF0)] public uint Unk_F0;
     [FieldOffset(0xF4)] public uint Unk_F4;

@@ -7,6 +7,6 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct GXSceneContext_BF48
 {
-    [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x18)] public GXRenderTarget2D* GXRenderTarget2D;
+    [FieldOffset(0x20)] public GXRenderTarget2D* GXRenderTarget2D_20;
 }

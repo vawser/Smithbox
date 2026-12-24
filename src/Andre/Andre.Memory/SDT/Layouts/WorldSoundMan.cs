@@ -46,6 +46,7 @@ public unsafe struct WorldSoundMan
     [FieldOffset(0x1270)] public byte Unk_1270;
     [FieldOffset(0x1278)] public ulong Unk_1278;
     [FieldOffset(0x1288)] public SprjEzVoidTask_SprjEzTask EzVoidTask_SprjEzTask;
+    [FieldOffset(0x14A0)] public uint Unk_14A0;
     [FieldOffset(0x14B0)] public ulong Unk_14B0;
     [FieldOffset(0x14B8)] public ulong Unk_14B8;
     [FieldOffset(0x14C8)] public ulong Unk_14C8;

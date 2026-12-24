@@ -34,6 +34,11 @@ public unsafe struct GXFfxSceneCtrl
     [FieldOffset(0xD0)] public ulong Unk_D0;
     [FieldOffset(0xD8)] public uint Unk_D8;
     [FieldOffset(0xE0)] public ulong Unk_E0;
+    [FieldOffset(0xE8)] public ulong Unk_E8;
+    [FieldOffset(0xF0)] public ulong Unk_F0;
+    [FieldOffset(0xF8)] public ulong Unk_F8;
+    [FieldOffset(0x100)] public ulong Unk_100;
+    [FieldOffset(0x108)] public ulong Unk_108;
     [FieldOffset(0x14C)] public uint Unk_14C;
     [FieldOffset(0x150)] public GXRenderToTexture GXRenderToTexture;
     [FieldOffset(0x1B0)] public GXRenderToTexture GXRenderToTexture_1B0;

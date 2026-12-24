@@ -32,4 +32,5 @@ public unsafe struct SprjWorldTalkMan
     [FieldOffset(0x203C)] public uint Unk_203C;
     [FieldOffset(0x2040)] public byte Unk_2040;
     [FieldOffset(0x2042)] public byte Unk_2042;
+    [FieldOffset(0x2048)] public ulong Unk_2048;
 }

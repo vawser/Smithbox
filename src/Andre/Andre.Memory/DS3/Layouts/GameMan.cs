@@ -46,7 +46,8 @@ public unsafe struct GameMan
     [FieldOffset(0xAEC)] public uint Unk_AEC;
     [FieldOffset(0xB10)] public byte Unk_B10;
     [FieldOffset(0xB11)] public byte Unk_B11;
-    [FieldOffset(0xB14)] public ulong Unk_B14;
+    [FieldOffset(0xB14)] public uint Unk_B14;
+    [FieldOffset(0xB18)] public uint Unk_B18;
     [FieldOffset(0xB1C)] public uint Unk_B1C;
     [FieldOffset(0xB20)] public byte Unk_B20;
     [FieldOffset(0xB24)] public uint Unk_B24;
@@ -76,6 +77,7 @@ public unsafe struct GameMan
     [FieldOffset(0xC28)] public ulong Unk_C28;
     [FieldOffset(0xC30)] public uint Unk_C30;
     [FieldOffset(0xC38)] public ulong Unk_C38;
+    [FieldOffset(0xC40)] public uint Unk_C40;
     [FieldOffset(0xC48)] public ulong Unk_C48;
     [FieldOffset(0xC50)] public byte Unk_C50;
     [FieldOffset(0xC54)] public uint Unk_C54;

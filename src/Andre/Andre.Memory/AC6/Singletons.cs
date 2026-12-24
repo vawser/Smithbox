@@ -8,6 +8,7 @@ public static class Singletons
     public static readonly Singleton<AnimThreadMan> AnimThreadMan = new("AnimThreadMan", 0x4E00870, new("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? EB ?? 44 0F B6 75 B8", 3, 7));
     public static readonly Singleton<BehbndRepository> BehbndRepository = new("BehbndRepository", 0x4E23870, new("48 8B 0D ?? ?? ?? ?? 48 8B 83 98 00 00 00 48 89 44 24 20", 3, 7));
     public static readonly Singleton<CSActionButtonMan> CSActionButtonMan = new("CSActionButtonMan", 0x4E178A8, new("48 8B 05 ?? ?? ?? ?? 0F B6 40 23", 3, 7));
+    public static readonly Singleton<CSActionButtonRegionSystem> CSActionButtonRegionSystem = new("CSActionButtonRegionSystem", 0x4E179D8, new("48 8B 0D ?? ?? ?? ?? 8B 43 28 C6 44 24 38 01", 3, 7));
     public static readonly Singleton<CSAdhocDraw> CSAdhocDraw = new("CSAdhocDraw", 0x4E1E218, new("48 8B 05 ?? ?? ?? ?? 4C 8B 70 08 48 83 7F 28 00", 3, 7));
     public static readonly Singleton<CSAiAreaTeamManager> CSAiAreaTeamManager = new("CSAiAreaTeamManager", 0x4E086A8, new("48 83 3D ?? ?? ?? ?? 00 75 ?? 33 C0 48 83 C4 28", 3, 8));
     public static readonly Singleton<CSAiLuaPerfMonitor> CSAiLuaPerfMonitor = new("CSAiLuaPerfMonitor", 0x4E08760, new("48 83 3D ?? ?? ?? ?? 00 0F 95 84 24 98 00 00 00", 3, 8));
@@ -38,6 +39,8 @@ public static class Singletons
     public static readonly Singleton<CSEzWorkPool> CSEzWorkPool = new("CSEzWorkPool", 0x4F30EC0, new("48 8B 0D ?? ?? ?? ?? 4C 8B 71 18", 3, 7));
     public static readonly Singleton<CSFD4Location> CSFD4Location = new("CSFD4Location", 0x4E1BEC8, new("48 8B 0D ?? ?? ?? ?? 48 8B D3 E8 ?? ?? ?? ?? 90 48 85 DB", 3, 7));
     public static readonly Singleton<CSFD4MoWwisebankRepository> CSFD4MoWwisebankRepository = new("CSFD4MoWwisebankRepository", 0x4E2B310, new("48 8B 0D ?? ?? ?? ?? 4C 8B C3 48 8B D3", 3, 7));
+    public static readonly Singleton<CSFD4RumbleHkManager> CSFD4RumbleHkManager = new("CSFD4RumbleHkManager", 0x4E121B0, new("48 8B 0D ?? ?? ?? ?? 40 84 ED 75 ??", 3, 7));
+    public static readonly Singleton<CSFade> CSFade = new("CSFade", 0x4E1BDA8, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 74 ?? 41 83 CF 02", 3, 7));
     public static readonly Singleton<CSFakeLoadingScreen> CSFakeLoadingScreen = new("CSFakeLoadingScreen", 0x4E1ED90, new("48 8B 05 ?? ?? ?? ?? C6 40 08 00 48 83 C4 28", 3, 7));
     public static readonly Singleton<CSFeMan> CSFeMan = new("CSFeMan", 0x4E15708, new("48 8B 0D ?? ?? ?? ?? 41 0F B6 96 93 02 00 00", 3, 7));
     public static readonly Singleton<CSFile> CSFile = new("CSFile", 0x4E00C50, new("48 89 2D ?? ?? ?? ?? 48 8B B7 D8 00 00 00", 3, 7));
@@ -61,6 +64,7 @@ public static class Singletons
     public static readonly Singleton<CSLuaConsoleServer> CSLuaConsoleServer = new("CSLuaConsoleServer", 0x4F30FB8, new("48 8B 0D ?? ?? ?? ?? 4C 8B C6 48 8B D7 E8 ?? ?? ?? ?? 90 48 8B C3", 3, 7));
     public static readonly Singleton<CSLuaEventMan> CSLuaEventMan = new("CSLuaEventMan", 0x4E12930, new("48 8B 0D ?? ?? ?? ?? 45 33 F6 4C 89 74 24 20", 3, 7));
     public static readonly Singleton<CSMapbndRepository> CSMapbndRepository = new("CSMapbndRepository", 0x4E248E0, new("48 8B 0D ?? ?? ?? ?? 4C 8D 44 24 20 48 8B D7 E8 ?? ?? ?? ?? 90", 3, 7));
+    public static readonly Singleton<CSMemory> CSMemory = new("CSMemory", 0x4E2EB38, new("48 8B 05 ?? ?? ?? ?? 48 85 C0 75 ?? 4C 89 44 24 60", 3, 7));
     public static readonly Singleton<CSMenuMan> CSMenuMan = new("CSMenuMan", 0x4E15530, new("48 8B 1D ?? ?? ?? ?? 33 C0 89 44 24 20 48 85 DB", 3, 7));
     public static readonly Singleton<CSMissionFlagMan> CSMissionFlagMan = new("CSMissionFlagMan", 0x4E17078, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 74 ?? 41 B0 04", 3, 7));
     public static readonly Singleton<CSMissionHintRoute> CSMissionHintRoute = new("CSMissionHintRoute", 0x4E25640, new("48 8B 0D ?? ?? ?? ?? 4C 8B 47 08 48 8D 55 20 E8 ?? ?? ?? ?? 48 8B 47 08", 3, 7));
@@ -78,8 +82,10 @@ public static class Singletons
     public static readonly Singleton<CSPhotoModeMan> CSPhotoModeMan = new("CSPhotoModeMan", 0x4E12120, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 74 ?? 0F BA EB 07", 3, 7));
     public static readonly Singleton<CSPillarBoxMan> CSPillarBoxMan = new("CSPillarBoxMan", 0x4E1EE10, new("48 8B 05 ?? ?? ?? ?? C6 40 2D 01", 3, 7));
     public static readonly Singleton<CSPlatformNetworkMan> CSPlatformNetworkMan = new("CSPlatformNetworkMan", 0x4E22D20, new("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 89 47 08", 3, 7));
+    public static readonly Singleton<CSPlaygo> CSPlaygo = new("CSPlaygo", 0x4F2F610, new("48 8B 05 ?? ?? ?? ?? 80 78 5A 00", 3, 7));
     public static readonly Singleton<CSPlaylogSystem> CSPlaylogSystem = new("CSPlaylogSystem", 0x4F2FA80, new("48 8B 0D ?? ?? ?? ?? 4C 8D B6 D8 00 00 00", 3, 7));
     public static readonly Singleton<CSRapidReentryHelper> CSRapidReentryHelper = new("CSRapidReentryHelper", 0x4E07CA0, new("48 8B 0D ?? ?? ?? ?? 48 8B 53 78 48 83 C4 20", 3, 7));
+    public static readonly Singleton<CSRegulationManager> CSRegulationManager = new("CSRegulationManager", 0x4E2DC78, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 74 ?? 48 8B 52 58", 3, 7));
     public static readonly Singleton<CSReportSystem> CSReportSystem = new("CSReportSystem", 0x4F30258, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 74 ?? 48 8D 54 24 60 E8 ?? ?? ?? ?? 84 DB", 3, 7));
     public static readonly Singleton<CSResManager> CSResManager = new("CSResManager", 0x4E239D0, new("48 8B 3D ?? ?? ?? ?? 48 89 2D ?? ?? ?? ?? 48 85 FF", 3, 7));
     public static readonly Singleton<CSScaleform> CSScaleform = new("CSScaleform", 0x4E28818, new("48 8B 05 ?? ?? ?? ?? 48 8B 78 08 48 85 FF", 3, 7));
@@ -94,6 +100,7 @@ public static class Singletons
     public static readonly Singleton<CSTestUserNameManager> CSTestUserNameManager = new("CSTestUserNameManager", 0x4E226F8, new("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 41 B8 41 00 00 00", 3, 7));
     public static readonly Singleton<CSTrophy> CSTrophy = new("CSTrophy", 0x4F308D8, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 84 ?? ?? ?? ?? 8B 00", 3, 7));
     public static readonly Singleton<CSUgcServerInterface> CSUgcServerInterface = new("CSUgcServerInterface", 0x4E177C0, new("48 8B 0D ?? ?? ?? ?? 4C 8D 8D 80 00 00 00", 3, 7));
+    public static readonly Singleton<CSWindow> CSWindow = new("CSWindow", 0x4F34778, new("48 8B 0D ?? ?? ?? ?? 49 8D 96 68 01 00 00", 3, 7));
     public static readonly Singleton<CSWordChecker> CSWordChecker = new("CSWordChecker", 0x4E22790, new("48 89 1D ?? ?? ?? ?? E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B C8", 3, 7));
     public static readonly Singleton<CSWorldAiManager> CSWorldAiManager = new("CSWorldAiManager", 0x4E096D0, new("48 8B 05 ?? ?? ?? ?? 44 8B B7 BC 43 00 00", 3, 7));
     public static readonly Singleton<CSWorldGeomMan> CSWorldGeomMan = new("CSWorldGeomMan", 0x4E142C8, new("48 8B 35 ?? ?? ?? ?? 48 8D 54 24 40 49 8B CF", 3, 7));
@@ -120,6 +127,7 @@ public static class Singletons
     public static readonly Singleton<FD4FileManager> FD4FileManager = new("FD4FileManager", 0x4FE68A0, new("48 8B 05 ?? ?? ?? ?? 4C 8B 70 20", 3, 7));
     public static readonly Singleton<FD4FontManager> FD4FontManager = new("FD4FontManager", 0x4FE7530, new("4C 8B 05 ?? ?? ?? ?? 8B DA 4D 85 C0", 3, 7));
     public static readonly Singleton<FD4HkRumblebndRepository> FD4HkRumblebndRepository = new("FD4HkRumblebndRepository", 0x4FE6AB0, new("48 89 05 ?? ?? ?? ?? 48 89 7D D8", 3, 7));
+    public static readonly Singleton<FD4MqbRepository> FD4MqbRepository = new("FD4MqbRepository", 0x4FE74D8, new("48 8B 05 ?? ?? ?? ?? 48 83 C4 28 C3 56", 3, 7));
     public static readonly Singleton<FD4PadManager> FD4PadManager = new("FD4PadManager", 0x4FE6AE0, new("4C 8B 05 ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 83 EC 38", 3, 7));
     public static readonly Singleton<FD4ParamNametdfRepository> FD4ParamNametdfRepository = new("FD4ParamNametdfRepository", 0x4FE75F0, new("48 8B 05 ?? ?? ?? ?? 48 83 C4 28 C3 57", 3, 7));
     public static readonly Singleton<FD4ParamRepository> FD4ParamRepository = new("FD4ParamRepository", 0x4FE7610, new("48 83 3D ?? ?? ?? ?? 00 0F 95 C0 C3 CC E6 B3", 3, 8));
@@ -162,12 +170,13 @@ public static class Singletons
     public static readonly Singleton<NvvcRepository> NvvcRepository = new("NvvcRepository", 0x4E21BE0, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 85 ?? ?? ?? ?? E9 ?? ?? ?? ?? 40 55 48 83 EC 20 48 8B EA 8B 45 20", 3, 7));
     public static readonly Singleton<NvveRepository> NvveRepository = new("NvveRepository", 0x4E21D40, new("48 8B 0D ?? ?? ?? ?? 4D 8B CD 4D 8B C4 48 8B D6 E8 ?? ?? ?? ?? 48 8B F0 48 8D 05 ?? ?? ?? ??", 3, 7));
     public static readonly Singleton<OnavRepository> OnavRepository = new("OnavRepository", 0x4E25C00, new("48 89 05 ?? ?? ?? ?? 48 83 3D ?? ?? ?? ?? 00 75 ?? 4C 8B 05 ?? ?? ?? ?? 4C 89 45 20 BA 08 00 00 00 8D 4A 30", 3, 7));
-    public static readonly OpaqueSingleton ParamRepository = new("ParamRepository", 0x4E25EC8, new("48 8B 0D ?? ?? ?? ?? 4D 8B CE 4C 8B C3 48 8B D6", 3, 7));
+    public static readonly Singleton<ParamRepository> ParamRepository = new("ParamRepository", 0x4E25EC8, new("48 8B 0D ?? ?? ?? ?? 4D 8B CE 4C 8B C3 48 8B D6", 3, 7));
     public static readonly Singleton<PartsbndRepository> PartsbndRepository = new("PartsbndRepository", 0x4E24A40, new("48 8B 0D ?? ?? ?? ?? 48 8B 93 98 00 00 00 E8 ?? ?? ?? ?? 90", 3, 7));
     public static readonly Singleton<PlayerWarpToolProbe> PlayerWarpToolProbe = new("PlayerWarpToolProbe", 0x4E2D9F8, new("48 8B 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? 8B 12 48 8B 49 08", 3, 7));
     public static readonly Singleton<PpoRepository> PpoRepository = new("PpoRepository", 0x4E1D670, new("48 8B 0D ?? ?? ?? ?? 48 8B D5 E8 ?? ?? ?? ?? 90 EB ??", 3, 7));
-    public static readonly OpaqueSingleton PtidlRepository = new("PtidlRepository", 0x4E279A0, new("48 89 1D ?? ?? ?? ?? 48 85 DB 74 ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B CE", 3, 7));
+    public static readonly Singleton<PtidlRepository> PtidlRepository = new("PtidlRepository", 0x4E279A0, new("48 89 1D ?? ?? ?? ?? 48 85 DB 74 ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B CE", 3, 7));
     public static readonly Singleton<RendMan> RendMan = new("RendMan", 0x4E23028, new("48 8B 0D ?? ?? ?? ?? 49 8B F9 0F 29 74 24 40", 3, 7));
+    public static readonly Singleton<ScaleformTexRepository> ScaleformTexRepository = new("ScaleformTexRepository", 0x4E27C70, new("48 8B 0D ?? ?? ?? ?? 4C 8B C7 48 8D 55 97", 3, 7));
     public static readonly OpaqueSingleton ShaderbdleRepository = new("ShaderbdleRepository", 0x4E1CE90, new("48 8B 0D ?? ?? ?? ?? 4D 8B CC 4D 8B C7 48 8B D7", 3, 7));
     public static readonly Singleton<SoloParamRepository> SoloParamRepository = new("SoloParamRepository", 0x4E27300, new("48 8B 0D ?? ?? ?? ?? 45 33 C9 45 8D 41 29", 3, 7));
     public static readonly Singleton<SoundEventCheckMan> SoundEventCheckMan = new("SoundEventCheckMan", 0x4E2DAF8, new("48 48 83 3D ?? ?? ?? ?? 00 41 56", 4, 9));
@@ -175,7 +184,7 @@ public static class Singletons
     public static readonly Singleton<SystemParamRepository> SystemParamRepository = new("SystemParamRepository", 0x4E277B0, new("48 8B 0D ?? ?? ?? ?? 33 D2 48 83 C4 28 E9 ?? ?? ?? ?? CC", 3, 7));
     public static readonly Singleton<TpfRepository> TpfRepository = new("TpfRepository", 0x4E1DDF0, new("48 8B 0D ?? ?? ?? ?? 49 8B D6 E8 ?? ?? ?? ?? 90", 3, 7));
     public static readonly Singleton<UserConfig> UserConfig = new("UserConfig", 0x4F30958, new("48 8B 0D ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? 48 8D 55 DF", 3, 7));
-    public static readonly OpaqueSingleton UserMan = new("UserMan", 0x4F309D8, new("48 8B 05 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B CF", 3, 7));
+    public static readonly Singleton<UserMan> UserMan = new("UserMan", 0x4F309D8, new("48 8B 05 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B CF", 3, 7));
     public static readonly Singleton<VpoRepository> VpoRepository = new("VpoRepository", 0x4E1D840, new("48 8B 0D ?? ?? ?? ?? 48 8B D5 E8 ?? ?? ?? ?? 90 4C 89 27", 3, 7));
     public static readonly Singleton<WavbndRepository> WavbndRepository = new("WavbndRepository", 0x4E27CE8, new("48 8B 0D ?? ?? ?? ?? 4C 8B CD 4C 8B C6 48 8B D3 E8 ?? ?? ?? ?? 90", 3, 7));
     public static readonly Singleton<WorldAreaTime> WorldAreaTime = new("WorldAreaTime", 0x4E13DB0, new("48 8B 15 ?? ?? ?? ?? 32 DB 48 8B F1", 3, 7));

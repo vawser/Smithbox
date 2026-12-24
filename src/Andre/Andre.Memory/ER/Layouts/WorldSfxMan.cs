@@ -8,12 +8,29 @@ namespace Andre.Memory.ER;
 public unsafe struct WorldSfxMan
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public int Unk_18;
-    [FieldOffset(0x20)] public ulong Unk_20;
-    [FieldOffset(0x28)] public uint Unk_28;
-    [FieldOffset(0x30)] public ulong Unk_30;
-    [FieldOffset(0x38)] public uint Unk_38;
-    [FieldOffset(0x40)] public ulong Unk_40;
-    [FieldOffset(0x6220)] public int Unk_6220;
+
+    /// <summary>World info the layout is taken from</summary>
+    [FieldOffset(0x10)] [Source("areas and blocks are read from it in ABFE20")] public nint WorldInfo;
+
+    /// <summary>Number of normal map areas</summary>
+    [FieldOffset(0x18)] [Source("loop limit when the areas are built")] public int AreaCount;
+
+    /// <summary>Effect data of the normal map areas</summary>
+    [FieldOffset(0x20)] [Source("set to +50, elements CS::WorldAreaSfx")] public nint Areas;
+
+    /// <summary>Number of map blocks</summary>
+    [FieldOffset(0x28)] [Source("loop limit when the blocks are built")] public int BlockCount;
+
+    /// <summary>Effect data of the map blocks</summary>
+    [FieldOffset(0x30)] [Source("set to +590, elements CS::WorldBlockSfx of 78h bytes")] public nint Blocks;
+
+    /// <summary>Number of open-world areas</summary>
+    [FieldOffset(0x38)] [Source("loop limit when the grid areas are built")] public int GridAreaCount;
+
+    /// <summary>Effect data of the open-world areas</summary>
+    [FieldOffset(0x40)] [Source("set to +5F90, elements CS::WorldGridAreaSfx of 40h bytes")] public nint GridAreas;
+    [FieldOffset(0x6110)] public ulong Unk_6110;
+
+    /// <summary>Number of pointers in the list of all areas at +6110</summary>
+    [FieldOffset(0x6220)] [Source("incremented for each normal and grid area")] public int AllAreaCount;
 }

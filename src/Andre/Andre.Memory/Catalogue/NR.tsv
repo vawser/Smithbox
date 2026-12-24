@@ -2967,7 +2967,7 @@ FromNet::FNTicketSteam::RequestInfo	3155E90	50	SVFW::SFRefCountObj@0|SVFW::SFUnk
 FromNet::HttpRequestQueue	3158D10	B8	SVFW::SFRefCountObj@0|SVFW::SFUnknown@0
 FromNet::RequestStatusEntity	3155F90		SVFW::SFRefCountObj@0|SVFW::SFUnknown@0
 FromNet::RequestStatusEntityImpl	3155FD0	D0	FromNet::RequestStatusEntity@0|SVFW::SFRefCountObj@0|SVFW::SFUnknown@0
-GXBS::GXAtomicReferenceCountObject	2C94B70	18	
+GXBS::GXAtomicReferenceCountObject	2C94B70	20	
 GXBS::GXDrawItem	2C912F0	360	
 GXBS::GXModelVertexStreamPatch	2C93500		
 GXBS::GXShaderResourceView	2C94B88		GXBS::GXAtomicReferenceCountObject@0

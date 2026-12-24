@@ -31,12 +31,16 @@ public unsafe struct SprjGraphicsImp
     [FieldOffset(0x88)] public CSGxWorkerThreadCallback* GxWorkerThreadCallback;
     [FieldOffset(0x90)] public GXShaderContainer* GXShaderContainer;
     [FieldOffset(0x98)] public byte Unk_98;
+    [FieldOffset(0x99)] public byte Unk_99;
     [FieldOffset(0xA0)] public SprjRand_forDLRandomGenerator_DLRandomGeneratorXorshift Rand_forDLRandomGenerator_DLRandomGeneratorXorshift;
     [FieldOffset(0xB8)] public uint Unk_B8;
     [FieldOffset(0xBC)] public uint Unk_BC;
+    [FieldOffset(0xC0)] public uint Unk_C0;
     [FieldOffset(0xC4)] public uint Unk_C4;
     [FieldOffset(0xC8)] public byte Unk_C8;
     [FieldOffset(0xC9)] public byte Unk_C9;
     [FieldOffset(0xCA)] public byte Unk_CA;
+    [FieldOffset(0xCC)] public byte Unk_CC;
+    [FieldOffset(0xD0)] public uint Unk_D0;
     [FieldOffset(0xD6)] public byte Unk_D6;
 }

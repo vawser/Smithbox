@@ -48,7 +48,7 @@
       "Descriptions": [
         {
           "Language": "English",
-          "Text": "Ends other bullets that have Is Hit Flare when they touch it. Vanilla: moon flares."
+          "Text": "Redirects the homing of other bullets that have Is Drawn to Flare Fields to its own position, once per bullet. Vanilla: moon flares."
         }
       ]
     },
@@ -108,7 +108,7 @@
       "Descriptions": [
         {
           "Language": "English",
-          "Text": "Ends other bullets that have May Remote Detonate."
+          "Text": "Ends other bullets from the same shooter that have May Remote Detonate."
         }
       ]
     }

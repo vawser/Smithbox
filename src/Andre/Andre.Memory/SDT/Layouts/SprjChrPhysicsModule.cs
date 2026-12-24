@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.SDT;
@@ -24,10 +25,16 @@ public unsafe struct SprjChrPhysicsModule
     [FieldOffset(0x820)] public ulong Unk_820;
     [FieldOffset(0x828)] public ulong Unk_828;
     [FieldOffset(0x8D8)] public FD4TimeTemplate_float FD4TimeTemplate_float;
+    [FieldOffset(0x928)] public byte Unk_928;
+    [FieldOffset(0x929)] public byte Unk_929;
+    [FieldOffset(0x940)] public Vector4 Unk_940;
+    [FieldOffset(0x950)] public uint Unk_950;
+    [FieldOffset(0xA48)] public byte Unk_A48;
     [FieldOffset(0xAC8)] public ulong Unk_AC8;
     [FieldOffset(0xAD0)] public ulong Unk_AD0;
     [FieldOffset(0xB18)] public ulong Unk_B18;
     [FieldOffset(0xB20)] public ulong Unk_B20;
+    [FieldOffset(0xB28)] public ulong Unk_B28;
     [FieldOffset(0xBBC)] public byte Unk_BBC;
     [FieldOffset(0xD58)] public ulong Unk_D58;
     [FieldOffset(0xD60)] public ulong Unk_D60;

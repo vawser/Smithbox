@@ -12,7 +12,12 @@ public unsafe struct FrpgSessionManager
     [FieldOffset(0xA)] public byte Unk_A;
     [FieldOffset(0xC)] public uint Unk_C;
     [FieldOffset(0x10)] public DsPlayerDataMan* DsPlayerDataMan;
+    [FieldOffset(0x48)] public ulong Unk_48;
     [FieldOffset(0x50)] public ulong Unk_50;
+    [FieldOffset(0x60)] public ulong Unk_60;
+    [FieldOffset(0x68)] public ulong Unk_68;
+    [FieldOffset(0x78)] public ulong Unk_78;
+    [FieldOffset(0x80)] public ulong Unk_80;
     [FieldOffset(0x90)] public ulong Unk_90;
     [FieldOffset(0x98)] public ulong Unk_98;
     [FieldOffset(0xA0)] public ulong Unk_A0;
@@ -30,10 +35,14 @@ public unsafe struct FrpgSessionManager
     [FieldOffset(0x110)] public float Unk_110;
     [FieldOffset(0x114)] public byte Unk_114;
     [FieldOffset(0x115)] public byte Unk_115;
+    [FieldOffset(0x118)] public byte Unk_118;
     [FieldOffset(0x11C)] public byte Unk_11C;
     [FieldOffset(0x11D)] public byte Unk_11D;
     [FieldOffset(0x11F)] public byte Unk_11F;
+    [FieldOffset(0x120)] public ulong Unk_120;
     [FieldOffset(0x128)] public ulong Unk_128;
+    [FieldOffset(0x130)] public ulong Unk_130;
+    [FieldOffset(0x138)] public uint Unk_138;
     [FieldOffset(0x148)] public FD4Time FD4Time;
     [FieldOffset(0x158)] public FD4Time FD4Time_158;
     [FieldOffset(0x168)] public uint Unk_168;

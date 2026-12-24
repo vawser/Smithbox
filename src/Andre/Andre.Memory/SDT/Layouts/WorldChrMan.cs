@@ -15,7 +15,6 @@ public unsafe struct WorldChrMan
     [FieldOffset(0x28)] public uint Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
     [FieldOffset(0x40)] public uint Unk_40;
-    [FieldOffset(0x50)] public ulong Unk_50;
     [FieldOffset(0x58)] public uint Unk_58;
     [FieldOffset(0x88)] [Source("SpEffect give trace")] public PlayerIns* MainPlayer;
     [FieldOffset(0x98)] public byte Unk_98;

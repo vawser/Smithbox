@@ -11,6 +11,7 @@ public unsafe struct GXDrawSceneManager
     [FieldOffset(0x8)] public GXLinearAllocator GXLinearAllocator;
     [FieldOffset(0x50)] public ulong Unk_50;
     [FieldOffset(0x58)] public GXLinearAllocator* GXLinearAllocator_58;
+    [FieldOffset(0x60)] public ulong Unk_60;
     [FieldOffset(0x88)] public ulong Unk_88;
     [FieldOffset(0xA0)] public ulong Unk_A0;
     [FieldOffset(0x138)] public ulong Unk_138;

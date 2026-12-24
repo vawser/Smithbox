@@ -14,6 +14,7 @@ public unsafe struct FrpgNetMan
     [FieldOffset(0x20)] public ulong Unk_20;
     [FieldOffset(0x9E9)] public byte Unk_9E9;
     [FieldOffset(0x9EB)] public byte Unk_9EB;
+    [FieldOffset(0x9EC)] public byte Unk_9EC;
     [FieldOffset(0xA00)] public uint Unk_A00;
     [FieldOffset(0xA08)] public ulong Unk_A08;
     [FieldOffset(0xA10)] public ulong Unk_A10;

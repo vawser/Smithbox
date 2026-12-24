@@ -9,9 +9,7 @@ public unsafe struct GXVisbTestSystem
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x8)] public ulong Unk_8;
-
-    /// <summary>vtable of an embedded GXSG::GXVisbTestQueryHandleManager, whose own fields aren't traced</summary>
-    [FieldOffset(0x10)] public nint GXVisbTestQueryHandleManager;
+    [FieldOffset(0x10)] public GXVisbTestQueryHandleManager GXVisbTestQueryHandleManager;
     [FieldOffset(0x60)] public ulong Unk_60;
     [FieldOffset(0x68)] public ulong Unk_68;
 }

@@ -11,6 +11,7 @@ public unsafe struct CSGraphicsImp
     [FieldOffset(0x8)] public ulong Unk_8;
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x20)] public ulong Unk_20;
     [FieldOffset(0x40)] public ulong Unk_40;
     [FieldOffset(0x50)] public ulong Unk_50;
     [FieldOffset(0x58)] public ulong Unk_58;
@@ -23,6 +24,8 @@ public unsafe struct CSGraphicsImp
     [FieldOffset(0xE4)] public byte Unk_E4;
     [FieldOffset(0xE5)] public byte Unk_E5;
     [FieldOffset(0xE6)] public byte Unk_E6;
+    [FieldOffset(0xE8)] public byte Unk_E8;
+    [FieldOffset(0xEC)] public uint Unk_EC;
     [FieldOffset(0xF1)] public byte Unk_F1;
     [FieldOffset(0xF8)] public byte Unk_F8;
     [FieldOffset(0xFB)] public byte Unk_FB;

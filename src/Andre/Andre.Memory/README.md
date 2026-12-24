@@ -56,7 +56,14 @@ arithmetic, so it gives the address to read. Code loaded into the game can use `
   whose name the game doesn't give away.
 - `Unk_XX` is a field the game reads at that offset and size, whose meaning isn't known. An unsigned type there says
   nothing about the sign, and an 8-byte one is often a pointer.
-- `[Source]` says how a named field is known. "inferred" means it wasn't traced.
+- A field's summary says what it means, with units and values where they are known. Elden Ring has the most named fields; in the
+  other games most are still `Unk_XX`.
+- `[Source]` says how a named field is known; a number like `2C8B30` in it is a function's address, counted from the start of the
+  executable. "inferred" means the meaning wasn't proven.
+- `Flags_XX` holds single bits. Each known bit has a property of its own, such as `IsAwayFromPlayers`; read the whole struct or
+  the flags field to use it.
+- `First...` is the first of several entries that follow each other; the summary gives their number and size.
 - Space between fields is unknown, not unused.
 
-Everything here was traced from the games' executables. The files are ordinary source: rename and add fields by hand.
+Everything here was traced from the games' executables. The files are generated: change names in
+`Claude/Tools/MemoryLayoutSurvey/names` and generate them again, or a later run replaces the change.

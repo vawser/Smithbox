@@ -12,6 +12,7 @@ public unsafe struct GXVfxEffectorManager
     [FieldOffset(0x10)] public GXVfxEffectorManager_10* Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x28)] public ulong Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
     [FieldOffset(0x38)] public ulong Unk_38;
     [FieldOffset(0x40)] public ulong Unk_40;
@@ -24,12 +25,15 @@ public unsafe struct GXVfxEffectorManager
     [FieldOffset(0x78)] public ulong Unk_78;
     [FieldOffset(0x80)] public ulong Unk_80;
     [FieldOffset(0x88)] public ulong Unk_88;
+    [FieldOffset(0x94)] public uint Unk_94;
     [FieldOffset(0x98)] public uint Unk_98;
     [FieldOffset(0x9C)] public uint Unk_9C;
     [FieldOffset(0xA0)] public ulong Unk_A0;
     [FieldOffset(0xA8)] public ulong Unk_A8;
+    [FieldOffset(0xB0)] public ulong Unk_B0;
     [FieldOffset(0xB8)] public ulong Unk_B8;
     [FieldOffset(0xC0)] public ulong Unk_C0;
+    [FieldOffset(0xCC)] public uint Unk_CC;
     [FieldOffset(0xD0)] public uint Unk_D0;
     [FieldOffset(0xD4)] public uint Unk_D4;
 

@@ -36,6 +36,7 @@ public unsafe struct SprjScaleformSystem
 
     /// <summary>vtable of an embedded DLKR::DLPlainLightMutex, whose own fields aren't traced</summary>
     [FieldOffset(0xCA8)] public nint DLPlainLightMutex;
+    [FieldOffset(0x14E0)] public ulong Unk_14E0;
     [FieldOffset(0x14E8)] public ulong Unk_14E8;
     [FieldOffset(0x14F0)] public ulong Unk_14F0;
     [FieldOffset(0x1500)] public ulong Unk_1500;

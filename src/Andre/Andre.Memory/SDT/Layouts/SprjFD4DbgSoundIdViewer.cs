@@ -8,6 +8,11 @@ namespace Andre.Memory.SDT;
 public unsafe struct SprjFD4DbgSoundIdViewer
 {
     [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x8)] public ulong Unk_8;
+    [FieldOffset(0x10)] public float Unk_10;
+    [FieldOffset(0x14)] public float Unk_14;
+    [FieldOffset(0x18)] public uint Unk_18;
+    [FieldOffset(0x1C)] public byte Unk_1C;
     [FieldOffset(0x20)] public ulong Unk_20;
     [FieldOffset(0x28)] public ulong Unk_28;
     [FieldOffset(0x38)] public ulong Unk_38;

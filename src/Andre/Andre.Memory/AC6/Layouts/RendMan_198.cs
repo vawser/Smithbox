@@ -8,5 +8,6 @@ namespace Andre.Memory.AC6;
 public unsafe struct RendMan_198
 {
     [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0xB4)] public uint Unk_B4;
 }

@@ -8,5 +8,7 @@ namespace Andre.Memory.DS2S;
 public unsafe struct Texture2D
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public ulong Unk_10;
+
+    /// <summary>Points to a DLGR::DLTexture2D</summary>
+    [FieldOffset(0x10)] public nint DLTexture2D;
 }

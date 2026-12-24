@@ -7,6 +7,7 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x78)]
 public unsafe struct CSNetMan
 {
+    [FieldOffset(0x0)] public ulong Unk_0;
     [FieldOffset(0x8)] public uint Unk_8;
     [FieldOffset(0xC)] public uint Unk_C;
     [FieldOffset(0x10)] public byte Unk_10;

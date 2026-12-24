@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
@@ -8,6 +9,7 @@ namespace Andre.Memory.NR;
 public unsafe struct PadManipulator
 {
     [FieldOffset(0x0)] public ChrManipulator Base;
+    [FieldOffset(0xD0)] public Vector4 Unk_D0;
     [FieldOffset(0x1C4)] public ushort Unk_1C4;
     [FieldOffset(0x1D9)] public byte Unk_1D9;
 }

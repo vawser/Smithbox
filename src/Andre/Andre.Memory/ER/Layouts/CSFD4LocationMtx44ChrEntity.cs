@@ -8,4 +8,5 @@ namespace Andre.Memory.ER;
 public unsafe struct CSFD4LocationMtx44ChrEntity
 {
     [FieldOffset(0x0)] public CSFD4LocationMtx44Entity Base;
+    [FieldOffset(0xB0)] public ulong Unk_B0;
 }

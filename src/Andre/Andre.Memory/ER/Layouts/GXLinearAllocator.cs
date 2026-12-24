@@ -7,7 +7,8 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
 public unsafe struct GXLinearAllocator
 {
-    [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x28)] public ulong Unk_28;
-    [FieldOffset(0x30)] public uint Unk_30;
+    [FieldOffset(0x0)] public DLAllocator Base;
+    [FieldOffset(0x28)] [Source("start of the memory handed out one piece after the other")] public nint BufferStart;
+    [FieldOffset(0x30)] [Source("goes up with each allocation and down with each free")] public int AllocationCount;
+    [FieldOffset(0x38)] [Source("taken around every allocation")] public nint Lock;
 }

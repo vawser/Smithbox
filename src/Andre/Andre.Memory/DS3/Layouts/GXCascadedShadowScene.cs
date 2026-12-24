@@ -8,7 +8,10 @@ namespace Andre.Memory.DS3;
 public unsafe struct GXCascadedShadowScene
 {
     [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x8)] public ulong Unk_8;
     [FieldOffset(0x10)] public GXShadowMap GXShadowMap;
+    [FieldOffset(0x140)] public ulong Unk_140;
+    [FieldOffset(0x160)] public ulong Unk_160;
     [FieldOffset(0x170)] public GXLightViewVolume GXLightViewVolume;
 
     /// <summary>vtable of an embedded GXBS::GXTestVolume, whose own fields aren't traced</summary>
@@ -19,5 +22,8 @@ public unsafe struct GXCascadedShadowScene
 
     /// <summary>vtable of an embedded GXBS::GXTestVolume, whose own fields aren't traced</summary>
     [FieldOffset(0x810)] public nint GXTestVolume_810;
+    [FieldOffset(0xA30)] public ulong Unk_A30;
+    [FieldOffset(0xA38)] public ulong Unk_A38;
+    [FieldOffset(0xC09)] public byte Unk_C09;
     [FieldOffset(0xC28)] public DLLifecycleAdapter_DLPlainSpinLock DLLifecycleAdapter_DLPlainSpinLock;
 }

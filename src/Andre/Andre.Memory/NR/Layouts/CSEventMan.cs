@@ -19,9 +19,7 @@ public unsafe struct CSEventMan
     [FieldOffset(0x48)] public CSEventSosSignCtrl* EventSosSignCtrl;
     [FieldOffset(0x50)] public CSEventObjActExecInfo* EventObjActExecInfo;
     [FieldOffset(0x58)] public CSEventMan_58* Unk_58;
-
-    /// <summary>Points to a CS::CSEventGeneratorCtrl</summary>
-    [FieldOffset(0x60)] public nint EventGeneratorCtrl;
+    [FieldOffset(0x60)] public CSEventGeneratorCtrl* EventGeneratorCtrl;
 
     /// <summary>Points to a CS::CSEventSystemFlagCtrl</summary>
     [FieldOffset(0x68)] public nint EventSystemFlagCtrl;
@@ -33,4 +31,5 @@ public unsafe struct CSEventMan
 
     /// <summary>Points to a FD4::FD4StepTemplateBase&lt;CS::CSEventScenarioRecollectionCtrl,FD4::FD4StepBaseInterface&gt;</summary>
     [FieldOffset(0x98)] public nint FD4StepTemplateBase_CSEventScenarioRecollectionCtrl_FD4StepBaseInterfa;
+    [FieldOffset(0xA1)] public byte Unk_A1;
 }

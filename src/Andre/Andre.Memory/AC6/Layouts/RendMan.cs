@@ -22,6 +22,7 @@ public unsafe struct RendMan
     [FieldOffset(0x98)] public ulong Unk_98;
     [FieldOffset(0xA0)] public ulong Unk_A0;
     [FieldOffset(0x110)] public ulong Unk_110;
+    [FieldOffset(0x118)] public byte Unk_118;
     [FieldOffset(0x11C)] public float Unk_11C;
     [FieldOffset(0x120)] public uint Unk_120;
     [FieldOffset(0x130)] public ulong Unk_130;

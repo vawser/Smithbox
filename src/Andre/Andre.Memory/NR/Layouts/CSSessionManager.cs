@@ -28,6 +28,7 @@ public unsafe struct CSSessionManager
 
     /// <summary>vtable of an embedded DLTX::DLInplaceStr&lt;1,64,DLTX::DLCodedStr&lt;1&gt; &gt;, whose own fields aren't traced</summary>
     [FieldOffset(0xA8)] public nint DLInplaceStr_1_64_DLCodedStr_1;
+    [FieldOffset(0x160)] public byte Unk_160;
     [FieldOffset(0x168)] public CSSessionManager_168* Unk_168;
     [FieldOffset(0x170)] public uint Unk_170;
     [FieldOffset(0x178)] public CSPlayerDataMan* PlayerDataMan;
@@ -35,6 +36,7 @@ public unsafe struct CSSessionManager
     [FieldOffset(0x190)] public FD4Time FD4Time_190;
     [FieldOffset(0x1A0)] public CSSessionQos* SessionQos;
     [FieldOffset(0x1A8)] public byte Unk_1A8;
+    [FieldOffset(0x1B4)] public uint Unk_1B4;
     [FieldOffset(0x1B8)] public CSInitSyncStep* InitSyncStep;
     [FieldOffset(0x1C0)] public uint Unk_1C0;
 

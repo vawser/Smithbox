@@ -24,8 +24,12 @@ public unsafe struct GXLensSimulationFilter2
     [FieldOffset(0xE8)] public ulong Unk_E8;
     [FieldOffset(0xF0)] public ulong Unk_F0;
     [FieldOffset(0xF8)] public ulong Unk_F8;
+    [FieldOffset(0x100)] public ulong Unk_100;
+    [FieldOffset(0x110)] public ulong Unk_110;
     [FieldOffset(0x120)] public uint Unk_120;
     [FieldOffset(0x124)] public uint Unk_124;
+    [FieldOffset(0x130)] public ulong Unk_130;
+    [FieldOffset(0x140)] public ulong Unk_140;
     [FieldOffset(0x170)] public ulong Unk_170;
     [FieldOffset(0x188)] public ulong Unk_188;
     [FieldOffset(0x1A8)] public ulong Unk_1A8;

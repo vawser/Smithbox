@@ -29,10 +29,14 @@ public unsafe struct LockTgtMan
     [FieldOffset(0x31A0)] public ulong Unk_31A0;
     [FieldOffset(0x31B4)] public byte Unk_31B4;
     [FieldOffset(0x31B5)] public byte Unk_31B5;
+    [FieldOffset(0x31C0)] public ulong Unk_31C0;
     [FieldOffset(0x3228)] public ulong Unk_3228;
     [FieldOffset(0x3238)] public byte Unk_3238;
+    [FieldOffset(0x3239)] public byte Unk_3239;
     [FieldOffset(0x323B)] public byte Unk_323B;
     [FieldOffset(0x323C)] public float Unk_323C;
+    [FieldOffset(0x3240)] public byte Unk_3240;
+    [FieldOffset(0x3244)] public float Unk_3244;
     [FieldOffset(0x3250)] public byte Unk_3250;
     [FieldOffset(0x3251)] public byte Unk_3251;
     [FieldOffset(0x3252)] public byte Unk_3252;
@@ -51,6 +55,7 @@ public unsafe struct LockTgtMan
     [FieldOffset(0x3271)] public byte Unk_3271;
     [FieldOffset(0x3272)] public byte Unk_3272;
     [FieldOffset(0x3273)] public byte Unk_3273;
+    [FieldOffset(0x3274)] public byte Unk_3274;
     [FieldOffset(0x3275)] public byte Unk_3275;
     [FieldOffset(0x3276)] public byte Unk_3276;
     [FieldOffset(0x3277)] public byte Unk_3277;

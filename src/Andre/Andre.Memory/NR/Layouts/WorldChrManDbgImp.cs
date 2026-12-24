@@ -11,7 +11,16 @@ public unsafe struct WorldChrManDbgImp
     [FieldOffset(0x8)] public byte Unk_8;
     [FieldOffset(0x9)] public byte Unk_9;
     [FieldOffset(0xA)] public byte Unk_A;
+    [FieldOffset(0xB)] public byte Unk_B;
+    [FieldOffset(0x1C)] public uint Unk_1C;
+    [FieldOffset(0x20)] public uint Unk_20;
+    [FieldOffset(0x3C)] public float Unk_3C;
     [FieldOffset(0x40)] public float Unk_40;
+    [FieldOffset(0x44)] public float Unk_44;
+    [FieldOffset(0x48)] public float Unk_48;
+    [FieldOffset(0x4C)] public float Unk_4C;
+    [FieldOffset(0x50)] public float Unk_50;
+    [FieldOffset(0x54)] public float Unk_54;
     [FieldOffset(0x58)] public float Unk_58;
     [FieldOffset(0x5C)] public float Unk_5C;
     [FieldOffset(0x60)] public byte Unk_60;
@@ -32,6 +41,7 @@ public unsafe struct WorldChrManDbgImp
     [FieldOffset(0x88)] public uint Unk_88;
     [FieldOffset(0x8C)] public float Unk_8C;
     [FieldOffset(0x90)] public byte Unk_90;
+    [FieldOffset(0x94)] public float Unk_94;
     [FieldOffset(0x98)] public float Unk_98;
     [FieldOffset(0x9C)] public float Unk_9C;
     [FieldOffset(0xA0)] public float Unk_A0;
@@ -56,5 +66,7 @@ public unsafe struct WorldChrManDbgImp
     [FieldOffset(0xF0)] public uint Unk_F0;
     [FieldOffset(0xF4)] public uint Unk_F4;
     [FieldOffset(0xF8)] public byte Unk_F8;
+    [FieldOffset(0xFC)] public float Unk_FC;
+    [FieldOffset(0x100)] public float Unk_100;
     [FieldOffset(0x108)] public float Unk_108;
 }

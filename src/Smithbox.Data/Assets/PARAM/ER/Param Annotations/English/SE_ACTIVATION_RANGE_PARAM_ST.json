@@ -7,7 +7,7 @@
     {
       "Field": "activateRange",
       "Name": "Activation Range",
-      "Description": "The sound plays only while the player is within this distance (m) of the Sound region; checked continuously. 0 or less: always active."
+      "Description": "The sound plays only while the camera (not the player) is within this distance (m) of the Sound region; checked continuously. 0 or less: always active."
     }
   ]
 }

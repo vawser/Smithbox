@@ -35,7 +35,11 @@ public unsafe struct GameDataMan
     [FieldOffset(0xA4)] public uint Unk_A4;
     [FieldOffset(0xA8)] public uint Unk_A8;
     [FieldOffset(0xAC)] public float Unk_AC;
-    [FieldOffset(0xB0)] public FD4TimeTemplate_float FD4TimeTemplate_float;
+    [FieldOffset(0xB0)] public FD4Time FD4Time;
+    [FieldOffset(0xC0)] public byte Unk_C0;
+    [FieldOffset(0xC4)] public uint Unk_C4;
+    [FieldOffset(0xC8)] public uint Unk_C8;
+    [FieldOffset(0xCC)] public uint Unk_CC;
     [FieldOffset(0xE8)] public uint Unk_E8;
     [FieldOffset(0xEC)] public uint Unk_EC;
     [FieldOffset(0xF0)] public byte Unk_F0;
@@ -45,7 +49,6 @@ public unsafe struct GameDataMan
     [FieldOffset(0x100)] public ulong Unk_100;
     [FieldOffset(0x108)] public ulong Unk_108;
     [FieldOffset(0x110)] public ulong Unk_110;
-    [FieldOffset(0x118)] public ulong Unk_118;
     [FieldOffset(0x120)] public ulong Unk_120;
     [FieldOffset(0x129)] public byte Unk_129;
 }

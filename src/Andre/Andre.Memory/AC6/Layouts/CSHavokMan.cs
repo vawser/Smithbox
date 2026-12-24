@@ -4,15 +4,19 @@ namespace Andre.Memory.AC6;
 
 /// <summary>CSHavokMan. Its size isn't known: the struct ends at the last field found.</summary>
 [GameClass("CSHavokMan")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x130)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1F8)]
 public unsafe struct CSHavokMan
 {
+    [FieldOffset(0x0)] public uint Unk_0;
     [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x20)] public nint Unk_20;
-    [FieldOffset(0x28)] public nint Unk_28;
+    [FieldOffset(0x20)] public CSHavokMan_20* Unk_20;
+
+    /// <summary>Points to a hkDefaultTaskQueue</summary>
+    [FieldOffset(0x28)] public nint hkDefaultTaskQueue;
 
     /// <summary>Points to a hkCpuThreadPool</summary>
     [FieldOffset(0x30)] public nint hkCpuThreadPool;
+    [FieldOffset(0x38)] public ulong Unk_38;
     [FieldOffset(0x40)] public sbyte Unk_40;
     [FieldOffset(0x42)] public byte Unk_42;
     [FieldOffset(0x60)] public ulong Unk_60;
@@ -50,4 +54,9 @@ public unsafe struct CSHavokMan
     [FieldOffset(0xFC)] public uint Unk_FC;
     [FieldOffset(0x100)] public ulong Unk_100;
     [FieldOffset(0x128)] public ulong Unk_128;
+    [FieldOffset(0x150)] public ulong Unk_150;
+    [FieldOffset(0x178)] public ulong Unk_178;
+    [FieldOffset(0x1A0)] public ulong Unk_1A0;
+    [FieldOffset(0x1C8)] public ulong Unk_1C8;
+    [FieldOffset(0x1F0)] public ulong Unk_1F0;
 }

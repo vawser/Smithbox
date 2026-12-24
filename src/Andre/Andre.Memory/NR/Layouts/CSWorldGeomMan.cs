@@ -10,10 +10,12 @@ public unsafe struct CSWorldGeomMan
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x20)] public ulong Unk_20;
     [FieldOffset(0x30)] public CSWorldGeomMan_30* Unk_30;
     [FieldOffset(0x80)] public ulong Unk_80;
     [FieldOffset(0x90)] public Vector4 Unk_90;
+    [FieldOffset(0xB8)] public ulong Unk_B8;
     [FieldOffset(0xC0)] public ulong Unk_C0;
     [FieldOffset(0xC8)] public byte Unk_C8;
     [FieldOffset(0xC9)] public byte Unk_C9;
@@ -42,6 +44,7 @@ public unsafe struct CSWorldGeomMan
     [FieldOffset(0x19C)] public uint Unk_19C;
     [FieldOffset(0x1A0)] public uint Unk_1A0;
     [FieldOffset(0x1A4)] public byte Unk_1A4;
+    [FieldOffset(0x1A8)] public uint Unk_1A8;
     [FieldOffset(0x1AE)] public byte Unk_1AE;
     [FieldOffset(0x200)] public CSWorldGeomMan_200* Unk_200;
     [FieldOffset(0x208)] public CSWorldBlockGeomUpdaterMT* WorldBlockGeomUpdaterMT;

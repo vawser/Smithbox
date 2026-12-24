@@ -2,12 +2,49 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>FD4::FD4StepTemplateBase&lt;CS::CSSystemStep,FD4::FD4TaskBase&gt;. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("FD4::FD4StepTemplateBase<CS::CSSystemStep,FD4::FD4TaskBase>", Vtable = 0x2BD5E58)]
+/// <summary>FD4::FD4StepTemplateBase&lt;CS::CSSystemStep,FD4::FD4TaskBase&gt;. Step machine of the system, which is also a task: a table of steps, the step that runs now and the step asked for next</summary>
+[GameClass("FD4::FD4StepTemplateBase<CS::CSSystemStep,FD4::FD4TaskBase>", Vtable = 0x2BD5E58, Size = 0xB0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct FD4StepTemplateBase_CSSystemStep_FD4TaskBase
 {
-    [FieldOffset(0x0)] public FD4StepTemplateInterface_FD4TaskBase Base;
-    [FieldOffset(0xA8)] public byte Unk_A8;
-    [FieldOffset(0xAC)] public uint Unk_AC;
+    [FieldOffset(0x0)] public nint Vtable;
+
+    /// <summary>Table of the steps: 16 bytes per step, the step method and its name</summary>
+    [FieldOffset(0x10)] [Source("ctor argument; Execute indexes it by step in rows of 16 bytes")] public nint StepTable;
+
+    /// <summary>Components attached to steps by name; those of the current step run each frame before the step</summary>
+    [FieldOffset(0x18)] [Source("constructed here; Execute runs the components kept under the name of the step")] public FD4ComponentAttachSystemBase AttachedComponents;
+
+    /// <summary>Index of the step that runs now; -1 when the machine has finished</summary>
+    [FieldOffset(0x48)] [Source("Execute picks the row with it; the finished test compares it with -1")] public int CurrentStep;
+
+    /// <summary>Index of the step that runs next; -1 to finish</summary>
+    [FieldOffset(0x4C)] [Source("written by the step request, copied to CurrentStep")] public int NextStep;
+
+    /// <summary>True to go on to the next step in the same frame instead of the next one, at most 128 steps a frame</summary>
+    [FieldOffset(0x50)] [Source("assertion that the burst count passed its maximum, in the loop this member keeps going")] public bool RunNextStepNow;
+
+    /// <summary>Allocator used for the debug information of the machine</summary>
+    [FieldOffset(0x58)] [Source("constructor stores what the seed returns for the allocator; the component list and the string get the same one")] public nint Allocator;
+
+    /// <summary>How many times each step has run, one uint per step; null until the debug information is made</summary>
+    [FieldOffset(0x60)] [Source("allocated with one count per step, raised for the step that ran")] public nint StepRunCounts;
+
+    /// <summary>True if this machine may keep debug information</summary>
+    [FieldOffset(0x68)] [Source("constructor argument; tested before the debug information is made")] public bool IsDebugInfoAllowed;
+
+    /// <summary>True while the step counts, the step name and the forced debug step are in use</summary>
+    [FieldOffset(0x69)] [Source("gates the counts, the step name and the forced step in Execute")] public bool IsDebugInfoActive;
+
+    /// <summary>Text for the debug display of the machine</summary>
+    [FieldOffset(0x70)] [Source("inferred: string constructed here, emptied with the debug information when the machine is destroyed")] public DLString DebugText;
+
+    /// <summary>Name of the step that runs now, for debugging; only kept up to date while debug information is active</summary>
+    [FieldOffset(0xA0)] [Source("starts as NotExecuting, ends as State Finished")] public nint CurrentStepName;
+
+    /// <summary>True if DebugStep is to replace the next step, once</summary>
+    [FieldOffset(0xA8)] [Source("Execute tests and clears it before using DebugStep")] public bool HasDebugStep;
+
+    /// <summary>Step to jump to for debugging; -1 for none</summary>
+    [FieldOffset(0xAC)] [Source("replaces the step in Execute when HasDebugStep is set")] public int DebugStep;
 }

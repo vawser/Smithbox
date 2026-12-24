@@ -8,7 +8,6 @@ namespace Andre.Memory.SDT;
 public unsafe struct FD4StepTemplateBase_SprjSystemStep_FD4TaskBase
 {
     [FieldOffset(0x0)] public FD4StepTemplateInterface_FD4TaskBase Base;
-    [FieldOffset(0x98)] public ulong Unk_98;
     [FieldOffset(0xA8)] public byte Unk_A8;
     [FieldOffset(0xAC)] public uint Unk_AC;
 }

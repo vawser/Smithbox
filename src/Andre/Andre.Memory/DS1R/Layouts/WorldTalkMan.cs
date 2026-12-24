@@ -10,7 +10,7 @@ public unsafe struct WorldTalkMan
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public int Unk_18;
+    [FieldOffset(0x18)] public uint Unk_18;
     [FieldOffset(0x20)] public ulong Unk_20;
     [FieldOffset(0x28)] public uint Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
@@ -22,9 +22,13 @@ public unsafe struct WorldTalkMan
     [FieldOffset(0xC20)] public uint Unk_C20;
     [FieldOffset(0xC28)] public float Unk_C28;
     [FieldOffset(0xC2C)] public float Unk_C2C;
+    [FieldOffset(0xC30)] public ulong Unk_C30;
+    [FieldOffset(0xC38)] public byte Unk_C38;
     [FieldOffset(0xC40)] public Vector4 Unk_C40;
     [FieldOffset(0xC54)] public byte Unk_C54;
     [FieldOffset(0xC60)] public ulong Unk_C60;
+    [FieldOffset(0xC68)] public byte Unk_C68;
+    [FieldOffset(0xC69)] public byte Unk_C69;
     [FieldOffset(0xC70)] public ulong Unk_C70;
     [FieldOffset(0xC78)] public byte Unk_C78;
     [FieldOffset(0xC79)] public byte Unk_C79;

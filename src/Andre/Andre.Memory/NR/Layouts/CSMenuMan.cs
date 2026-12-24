@@ -12,6 +12,7 @@ public unsafe struct CSMenuMan
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x38)] public ulong Unk_38;
     [FieldOffset(0x40)] public byte Unk_40;
+    [FieldOffset(0x41)] public byte Unk_41;
     [FieldOffset(0x42)] public byte Unk_42;
     [FieldOffset(0x48)] public uint Unk_48;
     [FieldOffset(0x4D)] public byte Unk_4D;
@@ -41,6 +42,7 @@ public unsafe struct CSMenuMan
     [FieldOffset(0x8BC)] public byte Unk_8BC;
     [FieldOffset(0x8BD)] public byte Unk_8BD;
     [FieldOffset(0x8BE)] public byte Unk_8BE;
+    [FieldOffset(0x8BF)] public byte Unk_8BF;
     [FieldOffset(0x8C1)] public byte Unk_8C1;
     [FieldOffset(0x8C4)] public byte Unk_8C4;
     [FieldOffset(0x8C5)] public byte Unk_8C5;

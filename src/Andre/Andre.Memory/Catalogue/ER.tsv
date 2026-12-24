@@ -29,7 +29,7 @@ CCallbackImpl<1>	31FEFA8		CCallbackBase@0
 CCallbackImpl<20>	31FF098		CCallbackBase@0
 CCallbackImpl<24>	2BFD0B8		CCallbackBase@0
 CCallbackImpl<32>	31FF048		CCallbackBase@0
-CCallbackImpl<4>	2BDDBE0		CCallbackBase@0
+CCallbackImpl<4>	2BDDBE0	10	CCallbackBase@0
 CCallbackImpl<8>	3202910		CCallbackBase@0
 CCallbackImpl<9>	327DA10		CCallbackBase@0
 CS::ActPntManImp	2A92038	2440	
@@ -349,7 +349,7 @@ CS::CSEventWorldAreaTimeCtrl	2A7B2E8	100	CS::CSStepLocal<CS::CSEventWorldAreaTim
 CS::CSExpandedFilePathBase<FD4::FD4FilePathBase<FD4::tag_FD4_FILEPATH_BASE_DLTEMPSTRING> >	29D68F0		FD4::FD4FilePathBase<FD4::tag_FD4_FILEPATH_BASE_DLTEMPSTRING>@0|DLTX::DLBasicString<wchar_t,DLTX::DLTemporaryStringTraits,3>@8|std::basic_string<wchar_t,std::char_traits<wchar_t>,DLKR::DLStdAllocator<wchar_t,DLUT::DLTemporaryMemoryTraits> >@8|std::_String_alloc<std::_String_base_types<wchar_t,DLKR::DLStdAllocator<wchar_t,DLUT::DLTemporaryMemoryTraits> > >@8
 CS::CSExportFilePathBase<CS::tag_EXPORT_FILEPATH_BASE_DLSTRING>	2BE3538		DLTX::DLBasicString<wchar_t,DLTX::DLStringTraits,3>@8|std::basic_string<wchar_t,std::char_traits<wchar_t>,DLKR::DLStdAllocator<wchar_t,DLKR::DLDefaultMemoryAllocTraits> >@8|std::_String_alloc<std::_String_base_types<wchar_t,DLKR::DLStdAllocator<wchar_t,DLKR::DLDefaultMemoryAllocTraits> > >@8
 CS::CSExportFilePathBase<CS::tag_EXPORT_FILEPATH_BASE_DLTEMPSTRING>	2B58238		DLTX::DLBasicString<wchar_t,DLTX::DLTemporaryStringTraits,3>@8|std::basic_string<wchar_t,std::char_traits<wchar_t>,DLKR::DLStdAllocator<wchar_t,DLUT::DLTemporaryMemoryTraits> >@8|std::_String_alloc<std::_String_base_types<wchar_t,DLKR::DLStdAllocator<wchar_t,DLUT::DLTemporaryMemoryTraits> > >@8
-CS::CSExtparamResolver	2A7B6E0		DLEX::DLExtparamResolver@0
+CS::CSExtparamResolver	2A7B6E0	10	DLEX::DLExtparamResolver@0
 CS::CSExtparamResolver_forGlobal	2A7B780		CS::CSExtparamResolver@0|DLEX::DLExtparamResolver@0
 CS::CSExtparamResolver_forPlayerGameData	2A7BC40	18	CS::CSExtparamResolver@0|DLEX::DLExtparamResolver@0
 CS::CSExtparamResolver_forSfx	2A7BBC8	20	CS::CSExtparamResolver@0|DLEX::DLExtparamResolver@0
@@ -512,7 +512,7 @@ CS::CSFixedList<CS::DP_MAPOWNER_NOTIFY_WORLDBLOCK,256>	2B9C410
 CS::CSFixedList<CS::GetItemLogData,24>	2AD24B8		
 CS::CSFixedList<CS::MoWwiseSoundObj::PlayingSoundInfo,32>	2BCB8C0		
 CS::CSFixedList<CS::SummonMsgData,4>	2AD26F8		
-CS::CSFixedList<int,3>	2B4DD08		
+CS::CSFixedList<int,3>	2B4DD08	98	
 CS::CSFixedList<unsigned char,3>	2BC84F8		
 CS::CSFixedPosTarget	2A04F58		CS::CSNullTargetAccessor@0|CS::CSTargetAccessorBase@0
 CS::CSFlipperImp	2C01608	2E0	
@@ -1819,7 +1819,7 @@ CS::HvkAnim	29CD6C0	C0
 CS::IChrFinder	29D2D98		
 CS::IChrFinder_withoutPlayerReplay	2A509E0		CS::IChrFinder@0
 CS::IChrFinder_withoutReplay	29D2DB8		CS::IChrFinder@0
-CS::IGameDataElem	29E65F8		
+CS::IGameDataElem	29E65F8	8	
 CS::IKeywordDialogItem	2B0A6F0		CS::MenuViewItem@0|DLUT::DLReferenceCountObject@8
 CS::IconHelpDialog	2B095A8	2630	CS::CommandSelectDialog@0|CS::GenericListSelectDialog@0|CS::MenuWindow@0|CS::SceneObjModifier@0|DLUT::DLReferenceCountObject@0|CS::MenuJobRunnable@10|CS::ComponentStack@50
 CS::InGameStayStep	2B616D8	140	CS::CSStepTask<CS::InGameStayStep>@0|FD4::FD4StepTaskBase<CS::InGameStayStep>@0|FD4::FD4StepTemplateBase<CS::InGameStayStep,FD4::FD4TaskBase>@0|FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
@@ -1885,7 +1885,7 @@ CS::MenuGaitemShoppingSimulator	2AEAC40
 CS::MenuGaitemStatus	2AD9F28		DLUT::DLNonCopyable@0
 CS::MenuGestureInfo	2AAC4F8		CS::MenuViewItem@0
 CS::MenuGestureInfoList	2AB3540		CS::MenuViewItemList<CS::MenuGestureInfo>@0|CS::MenuViewItemListBase@0
-CS::MenuJob	2AAD7F0	28	DLUT::DLReferenceCountObject@0
+CS::MenuJob	2AAD7F0	10	DLUT::DLReferenceCountObject@0
 CS::MenuJobQueueRunner	2AADCD0		
 CS::MenuJobSequence::CalcConditionJob	2AA7AA8	20	CS::MenuJob@0|DLUT::DLReferenceCountObject@0
 CS::MenuJobSequence::CaseCondition	2AA7D88	30	DLUT::DLReferenceCountObject@0
@@ -2485,11 +2485,11 @@ DLCR2::RSResourceStreamHandle	32A37C8		DLCR2::RSResourceHandle@0
 DLCR2::RSResourceStreamLoadEvent	32A3788		DLCR2::RSResourceLoadEvent@0
 DLCR2::RSResourceStreamLoadEventQueue	32A3798		DLCR2::RSResourceLoadEventQueue@0
 DLCR2::RSResourceStreamRequest	32A37E0		DLCR2::RSResourceRequest@0
-DLCR2D::CachePoint	32A39D0		DLCR2D::Request@0
-DLCR2D::CacheSubRequest	32A3988		DLCR2D::Request@0
+DLCR2D::CachePoint	32A39D0	60	DLCR2D::Request@0
+DLCR2D::CacheSubRequest	32A3988	60	DLCR2D::Request@0
 DLCR2D::DecompressThread	32A36B8		DLKR::DLRunnable@0
 DLCR2D::Decompressor	32A3B18		
-DLCR2D::FileDevice	32A3620		DLKR::DLRunnable@0
+DLCR2D::FileDevice	32A3620	368	DLKR::DLRunnable@0
 DLCR2D::FileLoadRequest	32A3940	110	DLCR2D::Request@0
 DLCR2D::LoadManagerImpl	32A3608	E40	DLKR::DLRunnable@0
 DLCR2D::MemoryCacheFile	32A3840		DLCR2D::NativeFileBase@0
@@ -2582,13 +2582,13 @@ DLIO::DLFileDeviceImageSPI	30D4AD8
 DLIO::DLFileEnumeratorSPI	30CFFE8		
 DLIO::DLFileInputStream	30B8570		DLIO::DLSeekableInputStream@0|DLIO::DLInputStream@0
 DLIO::DLFileOperator	30C8EF0	68	
-DLIO::DLFileOutputStream	30B9468		DLIO::DLSeekableOutputStream@0|DLIO::DLOutputStream@0
+DLIO::DLFileOutputStream	30B9468	18	DLIO::DLSeekableOutputStream@0|DLIO::DLOutputStream@0
 DLIO::DLInputStream	29DE5B8		
 DLIO::DLInputStreamReader	30B8A28		DLIO::DLReader@0
 DLIO::DLMemoryInputStream	30B88E0		DLIO::DLSeekableInputStream@0|DLIO::DLInputStream@0
 DLIO::DLMemoryOutputStream	30B87A8		DLIO::DLSeekableOutputStream@0|DLIO::DLOutputStream@0
 DLIO::DLOutputStream	29D8730		
-DLIO::DLOutputStreamWriter	30BA4A0		DLIO::DLWriter@0
+DLIO::DLOutputStreamWriter	30BA4A0	10	DLIO::DLWriter@0
 DLIO::DLPseudoAsyncInputStream	30C1F60		DLIO::DLInputStream@0
 DLIO::DLPseudoAsyncOutputStream	30C1FD0		DLIO::DLOutputStream@0
 DLIO::DLReader	30B8968		
@@ -2597,7 +2597,7 @@ DLIO::DLSeekableOutputStream	29D8798		DLIO::DLOutputStream@0
 DLIO::DLSharedMemoryStream::SharedMemoryInputStream	30C1A38		DLIO::DLPseudoAsyncInputStream@0|DLIO::DLInputStream@0
 DLIO::DLSharedMemoryStream::SharedMemoryOutputStream	30C1AA8		DLIO::DLPseudoAsyncOutputStream@0|DLIO::DLOutputStream@0
 DLIO::DLStreamDomainDecorator	30DFC48		DLIO::DLSeekableInputStream@0|DLIO::DLInputStream@0
-DLIO::DLWriter	30BA3E0		
+DLIO::DLWriter	30BA3E0	8	
 DLIOD::DLBinder3FileEnumeratorSPI	30E24C8	10	DLIO::DLFileEnumeratorSPI@0
 DLIOD::DLBinder4FileEnumeratorSPI	30D0010		DLIO::DLFileEnumeratorSPI@0
 DLIOD::VirtualDiskFileOperator	30DA558	68	DLIO::DLFileOperator@0
@@ -2609,16 +2609,16 @@ DLKR::DLBackAllocator	2BE31E0		DLKR::DLAllocator@0
 DLKR::DLDummySyncObject	3037A68		DLUT::DLNonCopyable@0
 DLKR::DLFastSmallObjectAllocator<DLKR::DLMultiThreadingPolicy>	30C1768	60	DLUT::DLNonCopyable@0
 DLKR::DLPlainAdaptiveMutex<-1>	2A33738		DLKRD::PlainAdaptiveMutexImpl@0|DLUT::DLNonCopyable@0
-DLKR::DLPlainConditionSignal	30B9CA0		DLUT::DLNonCopyable@0
+DLKR::DLPlainConditionSignal	30B9CA0	10	DLUT::DLNonCopyable@0
 DLKR::DLPlainEventSignal	30C11F8		DLUT::DLNonCopyable@0
 DLKR::DLPlainLightMutex	30B7B40	30	DLUT::DLNonCopyable@0
 DLKR::DLPlainMultiThreadAccessChecker	30C1CF8		DLUT::DLNonCopyable@0
 DLKR::DLPlainMutex	30B9AE0		DLUT::DLNonCopyable@0
 DLKR::DLPlainReadWriteLock	30B9FF0		DLUT::DLNonCopyable@0
 DLKR::DLPlainSemaphore	30C0F88	18	DLUT::DLNonCopyable@0
-DLKR::DLPlainSingleSignal	30C08E8		DLUT::DLNonCopyable@0
+DLKR::DLPlainSingleSignal	30C08E8	10	DLUT::DLNonCopyable@0
 DLKR::DLPlainSpinLock	30B9958		DLUT::DLNonCopyable@0
-DLKR::DLRunnable	29D40A8		
+DLKR::DLRunnable	29D40A8	8	
 DLKR::DLSmallObjectAllocator<DLKR::DLMultiThreadingPolicy>	30BF3F8	78	DLUT::DLNonCopyable@0
 DLKR::DLSmallObjectAllocator<DLKR::DLSingleThreadingPolicy>	30BF3E8	50	DLUT::DLNonCopyable@0
 DLKR::DLTemporaryHeap	29CD690		DLUT::DLNonCopyable@0
@@ -2628,9 +2628,9 @@ DLKRD::HeapAllocator<DLKR::DLDebugHeap>	30D2218		DLKR::DLAllocator@0
 DLKRD::HeapAllocator<DLKR::DLSystemHeapImpl>	30C24E8		DLKR::DLAllocator@0
 DLKRD::HeapAllocator<DLKR::Win32RuntimeHeapImpl>	30CD130		DLKR::DLAllocator@0
 DLKRD::HeapAllocator<DLSZD::SelfDestructibleLinearHeap>	327B160		DLKR::DLAllocator@0
-DLKRD::PlainAdaptiveMutexImpl	30B9740		DLUT::DLNonCopyable@0
+DLKRD::PlainAdaptiveMutexImpl	30B9740	38	DLUT::DLNonCopyable@0
 DLLG::Condition::FilterByID	30D8C88	30	DLLG::DLLogCondition@0
-DLLG::DLAppender	30BCB88	48	
+DLLG::DLAppender	30BCB88	40	
 DLLG::DLCategory	2BF99A0	60	
 DLLG::DLCategoryRepository	30CC9C0		
 DLLG::DLConditionalAppender	30CB2B0	60	DLLG::DLAppender@0
@@ -2858,11 +2858,11 @@ DLSZD::DLXmlArchiveLoader	32787F8	11A0	DLSZ::DLArchiveLoader@0
 DLSZD::DLXmlArchiveLoader::DeserialSaxEventListener	3278788		DLUT::DLSaxEventListener@0
 DLSZD::DLXmlArchiveLoader::ParserTask	32787E0		DLKR::DLRunnable@0
 DLSZD::DLXmlArchiveSaver	32796C8	A0	DLSZ::DLArchiveSaver@0
-DLTX::DLAllocatedStr<0,DLTX::DLCodedStr<0> >	29E3B38		DLTX::DLCodedStr<0>@0|DLTX::DLTypedStr<char>@0|DLTX::DLRawStr@0
+DLTX::DLAllocatedStr<0,DLTX::DLCodedStr<0> >	29E3B38	60	DLTX::DLCodedStr<0>@0|DLTX::DLTypedStr<char>@0|DLTX::DLRawStr@0
 DLTX::DLAllocatedStr<1,DLTX::DLCodedStr<1> >	29D2D08	30	DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
 DLTX::DLAllocatedStr<3,DLTX::DLCodedStr<3> >	2BBEBE8		DLTX::DLCodedStr<3>@0|DLTX::DLTypedStr<char>@0|DLTX::DLRawStr@0
 DLTX::DLCodedStr<0>	29E3AF0		DLTX::DLTypedStr<char>@0|DLTX::DLRawStr@0
-DLTX::DLCodedStr<1>	29D2968		DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
+DLTX::DLCodedStr<1>	29D2968	20	DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
 DLTX::DLCodedStr<3>	29DC2B8		DLTX::DLTypedStr<char>@0|DLTX::DLRawStr@0
 DLTX::DLCustomAllocatedStr<0,DLTX::DLStrTempAllocatorFunctor,DLTX::DLCodedStr<0> >	29E3B80		DLTX::DLAllocatedStr<0,DLTX::DLCodedStr<0> >@0|DLTX::DLCodedStr<0>@0|DLTX::DLTypedStr<char>@0|DLTX::DLRawStr@0
 DLTX::DLCustomAllocatedStr<1,DLTX::DLStrTempAllocatorFunctor,DLTX::DLCodedStr<1> >	29D2D50		DLTX::DLAllocatedStr<1,DLTX::DLCodedStr<1> >@0|DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
@@ -2872,18 +2872,18 @@ DLTX::DLCustomAllocatedStr<3,DLTX::DLStrTempAllocatorFunctor,DLTX::DLCodedStr<3>
 DLTX::DLCustomHybridStr<1,7,CS::CSStrDebugAllocatorFunctor,DLTX::DLCodedStr<1> >	29D2A60		DLTX::DLHybridStr<1,7,DLTX::DLCodedStr<1> >@0|DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
 DLTX::DLCustomHybridStr<3,7,CS::CSStrDebugAllocatorFunctor,DLTX::DLCodedStr<3> >	29DC430		DLTX::DLHybridStr<3,7,DLTX::DLCodedStr<3> >@0|DLTX::DLCodedStr<3>@0|DLTX::DLTypedStr<char>@0|DLTX::DLRawStr@0
 DLTX::DLHybridStr<1,64,DLTX::DLCodedStr<1> >	29E3998		DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
-DLTX::DLHybridStr<1,7,DLTX::DLCodedStr<1> >	29D2A18		DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
+DLTX::DLHybridStr<1,7,DLTX::DLCodedStr<1> >	29D2A18	40	DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
 DLTX::DLHybridStr<3,7,DLTX::DLCodedStr<3> >	29DC3E8		DLTX::DLCodedStr<3>@0|DLTX::DLTypedStr<char>@0|DLTX::DLRawStr@0
 DLTX::DLInplaceStr<1,16,DLTX::DLCodedStr<1> >	2A8F680		DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
 DLTX::DLInplaceStr<1,32,DLTX::DLCodedStr<1> >	2A475A8		DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
 DLTX::DLInplaceStr<1,64,DLTX::DLCodedStr<1> >	2A81C68		DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
 DLTX::DLInplaceStr<1,8,DLTX::DLCodedStr<1> >	2A48800		DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
-DLTX::DLRawStr	29D28D8		
+DLTX::DLRawStr	29D28D8	20	
 DLTX::DLStrWeakReference<0,DLTX::DLCodedStr<0> >	2A35890		DLTX::DLCodedStr<0>@0|DLTX::DLTypedStr<char>@0|DLTX::DLRawStr@0
 DLTX::DLStrWeakReference<1,DLTX::DLCodedStr<1> >	2A247C0		DLTX::DLCodedStr<1>@0|DLTX::DLTypedStr<wchar_t>@0|DLTX::DLRawStr@0
 DLTX::DLStrWeakReference<3,DLTX::DLCodedStr<3> >	2C02D58		DLTX::DLCodedStr<3>@0|DLTX::DLTypedStr<char>@0|DLTX::DLRawStr@0
 DLTX::DLTypedStr<char>	29DC270		DLTX::DLRawStr@0
-DLTX::DLTypedStr<wchar_t>	29D2920		DLTX::DLRawStr@0
+DLTX::DLTypedStr<wchar_t>	29D2920	20	DLTX::DLRawStr@0
 DLUI::DLUserInputADConverter	30D8F88	58	DLUID::UserInputExtension@0
 DLUI::DLUserInputADConverterSetting	30CD290	8	DLUID::UserInputExtensionSetting@0
 DLUI::DLUserInputDAConverter	30D95F0	58	DLUID::UserInputExtension@0
@@ -2942,8 +2942,8 @@ DLUP::DLUserPreferenceNotifyService	30BD2E8
 DLUP::DLUserPreferenceNotifyServiceImpl	30C9888	70	DLUP::DLUserPreferenceNotifyService@0
 DLUP::DLUserPreferenceService	30B8F00		
 DLUT::DLBinder4FatData	30B5B30	28	DLUT::DLReferenceCountObject@0
-DLUT::DLNonCopyable	29CD680	138	
-DLUT::DLReferenceCountObject	29D31D8	38	
+DLUT::DLNonCopyable	29CD680	8	
+DLUT::DLReferenceCountObject	29D31D8	10	
 DLUT::DLSaxEventListener	2AC6A40		
 DLUT::DLXmlParser::DLSdMemoryStreamReader	30BD370		DLUTD::SdReaderBase@0
 DLUT::DLXmlParser::DLSdSimpleListener	30BD388		DLUTD::SdSAXListenerBase@0
@@ -2991,11 +2991,11 @@ FD4::DbgMenuCrossOKKeyAssign	2BDA030		FD4::DbgMenuKeyAssignTemplate<0>@0|FD4::FD
 FD4::DbgMenuKeyAssignTemplate<0>	2BDA010		FD4::FD4BaseKeyAssign@0
 FD4::DbgMenuKeyAssignTemplate<1>	2BD9FD0		FD4::FD4BaseKeyAssign@0
 FD4::FD4BasicHashString<FD4::FD4BasicHashStringTraits>	29E38E8		
-FD4::FD4BasicHashString<FD4::FD4ResNameHashStringTraits>	29D6718		
+FD4::FD4BasicHashString<FD4::FD4ResNameHashStringTraits>	29D6718	40	
 FD4::FD4BasicHashString<FD4::FD4ResNameTempHashStringTraits>	2B77280		
 FD4::FD4BasicHashString<FD4::FD4TempHashStringTraits>	2B4E830		
 FD4::FD4ComponentAttachSystemSeed	29D74D8		
-FD4::FD4ComponentBase	29F48A8	10	
+FD4::FD4ComponentBase	29F48A8	8	
 FD4::FD4DebugMenuItem	29D24E8		FD4::FD4DebugMenuComponent@0
 FD4::FD4DebugMenuModeChangeBasePad	2BD9CB8		
 FD4::FD4DelayDeleter_Delete<FD4::FD4HkClothModelCtrl>	2BFF2E0		FD4::FD4IDelayDeleter@0
@@ -3008,7 +3008,7 @@ FD4::FD4FileCapSeed	29D6788		FD4::FD4ResCapSeed@0|FD4::FD4ResCapHolderItemSeed@0
 FD4::FD4FileExt	29E45B8		FD4::FD4FilePathBase<FD4::tag_FD4_FILEPATH_BASE_DLSTRING>@0|DLTX::DLBasicString<wchar_t,DLTX::DLStringTraits,3>@8|std::basic_string<wchar_t,std::char_traits<wchar_t>,DLKR::DLStdAllocator<wchar_t,DLKR::DLDefaultMemoryAllocTraits> >@8|std::_String_alloc<std::_String_base_types<wchar_t,DLKR::DLStdAllocator<wchar_t,DLKR::DLDefaultMemoryAllocTraits> > >@8
 FD4::FD4FileLoadProcessData_Base	29E3C40		DLUT::DLReferenceCountObject@0
 FD4::FD4FileName	29E3E88		FD4::FD4FilePathBase<FD4::tag_FD4_FILEPATH_BASE_DLSTRING>@0|DLTX::DLBasicString<wchar_t,DLTX::DLStringTraits,3>@8|std::basic_string<wchar_t,std::char_traits<wchar_t>,DLKR::DLStdAllocator<wchar_t,DLKR::DLDefaultMemoryAllocTraits> >@8|std::_String_alloc<std::_String_base_types<wchar_t,DLKR::DLStdAllocator<wchar_t,DLKR::DLDefaultMemoryAllocTraits> > >@8
-FD4::FD4FilePathBase<FD4::tag_FD4_FILEPATH_BASE_DLSTRING>	29E1350		DLTX::DLBasicString<wchar_t,DLTX::DLStringTraits,3>@8|std::basic_string<wchar_t,std::char_traits<wchar_t>,DLKR::DLStdAllocator<wchar_t,DLKR::DLDefaultMemoryAllocTraits> >@8|std::_String_alloc<std::_String_base_types<wchar_t,DLKR::DLStdAllocator<wchar_t,DLKR::DLDefaultMemoryAllocTraits> > >@8
+FD4::FD4FilePathBase<FD4::tag_FD4_FILEPATH_BASE_DLSTRING>	29E1350	38	DLTX::DLBasicString<wchar_t,DLTX::DLStringTraits,3>@8|std::basic_string<wchar_t,std::char_traits<wchar_t>,DLKR::DLStdAllocator<wchar_t,DLKR::DLDefaultMemoryAllocTraits> >@8|std::_String_alloc<std::_String_base_types<wchar_t,DLKR::DLStdAllocator<wchar_t,DLKR::DLDefaultMemoryAllocTraits> > >@8
 FD4::FD4FilePathBase<FD4::tag_FD4_FILEPATH_BASE_DLTEMPSTRING>	29CD6A0		DLTX::DLBasicString<wchar_t,DLTX::DLTemporaryStringTraits,3>@8|std::basic_string<wchar_t,std::char_traits<wchar_t>,DLKR::DLStdAllocator<wchar_t,DLUT::DLTemporaryMemoryTraits> >@8|std::_String_alloc<std::_String_base_types<wchar_t,DLKR::DLStdAllocator<wchar_t,DLUT::DLTemporaryMemoryTraits> > >@8
 FD4::FD4HkEzDraw	2B83578		FD4::FD4EzDraw@0
 FD4::FD4ICallHolder	2A70C18	38	
@@ -3148,14 +3148,14 @@ FD4::FD4StepTemplateBase<CS::CSDebugChrCreator,FD4::FD4StepBaseInterface>	2A531B
 FD4::FD4StepTemplateBase<CS::CSDelayDeleteStep,FD4::FD4TaskBase>	2BFF918		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSDevInfoNotifyStep,FD4::FD4TaskBase>	2BD8340		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSDisplayGhost,FD4::FD4StepBaseInterface>	2A4B280		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::CSDistViewManagerImp,FD4::FD4StepBaseInterface>	2A5D8F0		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::CSDistViewManagerImp,FD4::FD4StepBaseInterface>	2A5D8F0	A8	FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSDrawStep,FD4::FD4TaskBase>	2B69CD0		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSDummyStep,FD4::FD4TaskBase>	2C06578		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::CSEventCutsceneWarpCtrl,FD4::FD4StepBaseInterface>	2A77148		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::CSEventFadeWarpCtrl,FD4::FD4StepBaseInterface>	2A781A8		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::CSEventCutsceneWarpCtrl,FD4::FD4StepBaseInterface>	2A77148	A8	FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::CSEventFadeWarpCtrl,FD4::FD4StepBaseInterface>	2A781A8	A8	FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSEventFlagResStep,FD4::FD4TaskBase>	2A733A0		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::CSEventNetworkErrorReturnTitleStep,FD4::FD4StepBaseInterface>	2A78FE0		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::CSEventWorldAreaTimeCtrl,FD4::FD4StepBaseInterface>	2A7B088		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::CSEventNetworkErrorReturnTitleStep,FD4::FD4StepBaseInterface>	2A78FE0	A8	FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::CSEventWorldAreaTimeCtrl,FD4::FD4StepBaseInterface>	2A7B088	A8	FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSEzTextlistSelector,FD4::FD4StepBaseInterface>	2A034A8		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSFD4LocationStep,FD4::FD4TaskBase>	2B70710		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSFD4MoWwisebankResCapTask,FD4::FD4TaskBase>	2BCC9B8		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
@@ -3173,7 +3173,7 @@ FD4::FD4StepTemplateBase<CS::CSModelViewerList,FD4::FD4StepBaseInterface>	29F4A7
 FD4::FD4StepTemplateBase<CS::CSModelViewerPlayerModelCtrl,FD4::FD4StepBaseInterface>	29F6448		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSModelViewerStep,FD4::FD4TaskBase>	29F78B0		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSMoveMapListStep,FD4::FD4TaskBase>	29FE2A0		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::CSMovieIns,FD4::FD4StepBaseInterface>	2BE4A20		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::CSMovieIns,FD4::FD4StepBaseInterface>	2BE4A20	A8	FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSMultiplayPrivilegeCheckStep,FD4::FD4StepBaseInterface>	2BA1C58		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSNetDomainCollector,FD4::FD4StepBaseInterface>	2B48748		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSNetFpsCheckStep,FD4::FD4StepBaseInterface>	2BA2788		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
@@ -3185,22 +3185,22 @@ FD4::FD4StepTemplateBase<CS::CSPrefetchForSlowStorageStep,FD4::FD4StepBaseInterf
 FD4::FD4StepTemplateBase<CS::CSQuickMatchingCtrl,FD4::FD4StepBaseInterface>	2B464A0		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSRegulationStep,FD4::FD4TaskBase>	2BDE810		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSRemoIns,FD4::FD4StepBaseInterface>	2B56DF8		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::CSRemoMan,FD4::FD4StepBaseInterface>	2B57D68		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::CSRemoMan,FD4::FD4StepBaseInterface>	2B57D68	A8	FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSRemoRes,FD4::FD4StepBaseInterface>	2B593F0		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSRemoStep,FD4::FD4TaskBase>	2B55690		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSReportSystemStep,FD4::FD4TaskBase>	2BFA098		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSResStep,FD4::FD4TaskBase>	2BA6850		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSScaleformStep,FD4::FD4TaskBase>	2BBF940		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::CSScreenModeCtrl,FD4::FD4StepBaseInterface>	2C02658		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::CSScreenModeCtrl,FD4::FD4StepBaseInterface>	2C02658	A8	FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSSfxViewerStep,FD4::FD4TaskBase>	2A00948		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSSoundStep,FD4::FD4TaskBase>	2BC95A0		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSStayInMultiplayAreaWarpStep,FD4::FD4StepBaseInterface>	2BA0368		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSSystemParamStep,FD4::FD4TaskBase>	2B5F000		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::CSSystemStep,FD4::FD4TaskBase>	2BD5E58		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::CSSystemStep,FD4::FD4TaskBase>	2BD5E58	B0	FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSTalkDynamicChrCtrl,FD4::FD4StepBaseInterface>	2C04518		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CSWwiseSoundTestStep,FD4::FD4TaskBase>	2A01DD0		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::CharaSelectStep,FD4::FD4TaskBase>	2B62E60		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::ChrRes,FD4::FD4StepBaseInterface>	2A41F38		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::ChrRes,FD4::FD4StepBaseInterface>	2A41F38	A8	FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::DbgRemoteStep,FD4::FD4TaskBase>	2BDAC78		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::EndingStep,FD4::FD4TaskBase>	2B5FCB0		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::GameRootStep,FD4::FD4TaskBase>	2B60978		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
@@ -3209,7 +3209,7 @@ FD4::FD4StepTemplateBase<CS::InGameStayStep,FD4::FD4TaskBase>	2B614E0		FD4::FD4S
 FD4::FD4StepTemplateBase<CS::InGameStep,FD4::FD4TaskBase>	2B62388		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::ModuleHavokBehaviorTestStep,FD4::FD4TaskBase>	29F8C60		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::ModuleLockFreeQueueTestStep,FD4::FD4TaskBase>	29F9F18		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateBase<CS::ModuleNaviMeshGenerateTestStep,FD4::FD4TaskBase>	29FAE58		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateBase<CS::ModuleNaviMeshGenerateTestStep,FD4::FD4TaskBase>	29FAE58	B0	FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::ModuleNaviMeshTestStep,FD4::FD4TaskBase>	29FBBF0		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::ModuleOffscreenRendTestStep,FD4::FD4TaskBase>	29FCAF8		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::ModuleTestSelectStep,FD4::FD4TaskBase>	29FD630		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
@@ -3220,8 +3220,8 @@ FD4::FD4StepTemplateBase<CS::TestNetStep,FD4::FD4TaskBase>	2B66898		FD4::FD4Step
 FD4::FD4StepTemplateBase<CS::TitleFlowStep,FD4::FD4TaskBase>	2A02808		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::TitleStep,FD4::FD4TaskBase>	2B68B60		FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>@0|FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4StepTemplateBase<CS::WanderGhostDrawSwitcher,FD4::FD4StepBaseInterface>	2A90200		FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>@0|FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>	29F49C0		FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
-FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>	29D75C8		FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateInterface<FD4::FD4StepBaseInterface>	29F49C0	8	FD4::FD4StepBaseInterface@0|FD4::FD4ComponentBase@0
+FD4::FD4StepTemplateInterface<FD4::FD4TaskBase>	29D75C8	10	FD4::FD4TaskBase@0|FD4::FD4ComponentBase@0
 FD4::FD4TaskCallBackerBase_Execute	2B69CB8	18	
 FD4::FD4TaskCallBacker_Execute<CS::CSDrawStep>	2B6A138		FD4::FD4TaskCallBackerBase_Execute@0
 FD4::FD4TaskManagerSeedBase<6>	2C06DC0		FD4::FD4TaskManagerSeedInterface@0
@@ -3417,33 +3417,33 @@ GXBS::GXMetaInfoDLVector4ALColor	2F2BC18		GXBS::GXMetaInfo<DLMT2::DL_VEC4AL,floa
 GXBS::GXMetaInfoDLVector4ALColor_HDR	2F16D10		GXBS::GXMetaInfo<DLMT2::DL_VEC4AL,float,14,1>@0|GXBS::GXMetaInfoBase@0
 GXBS::GXMetaInfoDLVector4ALColor_HDR_I100	2F1C908		GXBS::GXMetaInfo<DLMT2::DL_VEC4AL,float,14,1>@0|GXBS::GXMetaInfoBase@0
 GXBS::GXMetaInfoInit<DLMT2::DL_COLOR_U8>	304E550		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<DLMT2::DL_VEC2AL>	304E4F0		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<DLMT2::DL_VEC3AL>	304E510		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<DLMT2::DL_VEC4AL>	304E530		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<__int64>	3041140		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<bool>	304E4D0		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<double>	304E4B0		GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<DLMT2::DL_VEC2AL>	304E4F0	20	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<DLMT2::DL_VEC3AL>	304E510	20	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<DLMT2::DL_VEC4AL>	304E530	20	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<__int64>	3041140	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<bool>	304E4D0	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<double>	304E4B0	18	GXBS::GXMetaInfoInitBase@0
 GXBS::GXMetaInfoInit<float>	304E480		GXBS::GXMetaInfoInitBase@0
 GXBS::GXMetaInfoInit<int>	3041120	18	GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<short>	30410F0		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<signed char>	30410D0		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<unsigned __int64>	304E460		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<unsigned char>	304E3E0		GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<short>	30410F0	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<signed char>	30410D0	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<unsigned __int64>	304E460	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<unsigned char>	304E3E0	18	GXBS::GXMetaInfoInitBase@0
 GXBS::GXMetaInfoInit<unsigned int>	304E430		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<unsigned short>	304E410		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<wchar_t>	304E570		GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<unsigned short>	304E410	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<wchar_t>	304E570	18	GXBS::GXMetaInfoInitBase@0
 GXBS::GXMetaInfoInitBase	3040720		
-GXBS::GXMetaInfoParam<__int64>	304E3D0		GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<__int64>	304E3D0	28	GXBS::GXMetaInfoRangeBase@0
 GXBS::GXMetaInfoParam<bool>	2F16D40		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<double>	304E4A0		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<float>	2F16D00		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<int>	3041638		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<short>	304E3C0		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<signed char>	304E3B0		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<unsigned __int64>	304E450		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<unsigned char>	303FF18		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<unsigned int>	2F1C918		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<unsigned short>	304E400		GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<double>	304E4A0	28	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<float>	2F16D00	18	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<int>	3041638	18	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<short>	304E3C0	18	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<signed char>	304E3B0	10	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<unsigned __int64>	304E450	28	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<unsigned char>	303FF18	10	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<unsigned int>	2F1C918	18	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<unsigned short>	304E400	18	GXBS::GXMetaInfoRangeBase@0
 GXBS::GXMetaInfoRangeBase	2F16CE0		
 GXBS::GXMetaInfoVectorColor32	3044058		GXBS::GXMetaInfo<DLMT2::DL_COLOR_U8,unsigned char,15,1>@0|GXBS::GXMetaInfoBase@0
 GXBS::GXModelDC	305DBA8		
@@ -3451,7 +3451,7 @@ GXBS::GXModelData	2F0F8C0		GXBS::GXAtomicReferenceCountObject@0
 GXBS::GXModelInstanceManagerBase	2F1C490		
 GXBS::GXModelMaterialPatch	2F110F8		
 GXBS::GXModelMaterialSet	2F135E0		GXBS::GXMdlMaterialListener@0
-GXBS::GXModelResourceFactory	2F1A790		
+GXBS::GXModelResourceFactory	2F1A790	8	
 GXBS::GXModelTextureSet	2F094E0		GXBS::GXAtomicReferenceCountObject@0|GXBS::IGXModelTextureSetAccessor@10
 GXBS::GXModelVertexStreamPatch	2B78640		
 GXBS::GXMotionBlurFilter	3038128	1F0	GXBS::GXPostProcessEffect@0|GXBS::GXDrawItem@0
@@ -3466,7 +3466,7 @@ GXBS::GXPhysicalMemoryHeap	305A5B0	108	DLCG3::CGMemoryAllocator@0|DLCG3::CGInter
 GXBS::GXPixelShader	2F24D90		GXBS::IGXPixelShader@0|GXBS::IGXShader@0
 GXBS::GXPlaneListVolume	305E0C8		GXBS::GXTestVolume@0
 GXBS::GXPointLightViewVolume	3052B18		GXBS::GXCompositeTestVolume@0|GXBS::GXTestVolume@0
-GXBS::GXPostProcessEffect	3052750	380	GXBS::GXDrawItem@0
+GXBS::GXPostProcessEffect	3052750	8	GXBS::GXDrawItem@0
 GXBS::GXPostProcessManager	2F19F88		GXBS::GXSystemMessageListener@0
 GXBS::GXProxyDeviceContext	2F297C8	2638	GXBS::GXDeviceContext@0
 GXBS::GXRenderStateMaterialParam	30579A0	18	GXBS::GXMaterialParam@0
@@ -3570,12 +3570,12 @@ GXBS::IGXResourceRepository	2B73CD8		GXBS::IGXTextureRepository@0|GXBS::IGXShade
 GXBS::IGXShader	2F24CF8		
 GXBS::IGXShaderBundleDebugRepository	2B743D0		
 GXBS::IGXShaderBundleRepository	2B74450		
-GXBS::IGXShaderRepository	2B73C80		
+GXBS::IGXShaderRepository	2B73C80	8	
 GXBS::IGXTexture	2B7B168		GXBS::GXShaderResourceView@0|GXBS::GXAtomicReferenceCountObject@0
 GXBS::IGXTextureRepository	2B73C68		
 GXBS::IGXWorkerThreadCallback	2B6A608	10	
 GXBS::REXModelTextureSet	3053670		GXBS::IGXModelTextureSetAccessor@0
-GXBS::TGXStructuredBuffer<DLMT2::DL_VEC4AL>	3035E30		GXBS::GXStructuredBufferBase@0
+GXBS::TGXStructuredBuffer<DLMT2::DL_VEC4AL>	3035E30	30	GXBS::GXStructuredBufferBase@0
 GXBS::TGXStructuredBuffer<GXSR::GXLightingSystem::DEBUG_INFO>	3035998	30	GXBS::GXStructuredBufferBase@0
 GXBS::TGXStructuredBuffer<GXSR::GXLightingSystem::FramebufferFlatElement>	3035958	30	GXBS::GXStructuredBufferBase@0
 GXBS::TGXStructuredBuffer<GXSR::GXLightingSystem::LIGHT_INDICES_ST>	3035968	30	GXBS::GXStructuredBufferBase@0
@@ -3653,16 +3653,16 @@ GXFFX::GXFfxSceneCtrl	305F888	2E0	GXBS::GXSystemMessageListener@0
 GXFFX::GXFfxSoundHost	306F440		FFX::FXDrawEntityHost@0
 GXFFX::GXFfxSoundManager	2B7CE50		
 GXFFX::GXFfxSoundManager_Wwise	2B7CE98		GXFFX::GXFfxSoundManager@0
-GXFFX::GXFfxWaterInteractionSimulationAppearance	306EE98		FFX::FXAppearance@0
+GXFFX::GXFfxWaterInteractionSimulationAppearance	306EE98	38	FFX::FXAppearance@0
 GXFFX::I::GXCollisionFieldAreaAppearance	306D1B8	50	FFX::FXAppearance@0
 GXFFX::I::GXFfxAppearanceDistortion	306D0B0		FFX::FXAppearanceClusterAdapter<FFX::FXSingleAppearanceDistortion>@0|FFX::FXAppearance@0
 GXFFX::I::GXFfxDrawContext	3070FD0		GXFXCG::GXFXCGDrawContext@0|FFX::FXDrawContext@0
 GXFFX::I::GXFfxUpdater	3060398		GXBS::Tasks::GXParallelJob@0|GXBS::Tasks::IGXForTask@0
 GXFFX::I::GXFfxUpdater::DrawPass	3060358		FFX::FXDrawPass@0
 GXFFX::I::GXForceFieldCancelAreaAppearance	306D2F8	50	FFX::FXAppearance@0
-GXFFX::I::GXForceFieldGravityAreaAppearance	306D800		FFX::FXAppearance@0
-GXFFX::I::GXForceFieldTurbulenceAreaAppearance	306DDC0		FFX::FXAppearance@0
-GXFFX::I::GXForceFieldWindAreaAppearance	306DAE0		FFX::FXAppearance@0
+GXFFX::I::GXForceFieldGravityAreaAppearance	306D800	B8	FFX::FXAppearance@0
+GXFFX::I::GXForceFieldTurbulenceAreaAppearance	306DDC0	120	FFX::FXAppearance@0
+GXFFX::I::GXForceFieldWindAreaAppearance	306DAE0	140	FFX::FXAppearance@0
 GXFLV::GXFlverMaterial	303AC88	4E0	GXBS::GXMdlMaterial@0
 GXFLV::GXFlverModelDCBase	305DBD0		GXBS::GXModelDC@0
 GXFLV::GXFlverModelData	2F1FA08		GXBS::GXModelData@0|GXBS::GXAtomicReferenceCountObject@0
@@ -3738,8 +3738,8 @@ GXSG::GXVisbTester	2F17D58	340	GXBS::GXDrawItem@0|GXSG::GXSgEntity@10|GXSG::GXSg
 GXSG::IGXSgSceneContext	2F125F0		
 GXSG::IGXSgSceneImpl	2F109F0		
 GXSG::TGXSgEntity<GXFFX::GXFfxSceneCtrl>	305F910	90	GXSG::GXSgEntity@0|GXSG::GXSgDrawable@0|GXSG::GXSgObject@0|GXSG::GXSgTraverserAcceptor@10
-GXSPT::GXSpeedTreeInstanceHandler	307FFE8		GXSR::IGXModelInstanceHandler@0
-GXSPT::GXSpeedTreeVertexStreamPatch	307FFC0		GXBS::GXModelVertexStreamPatch@0
+GXSPT::GXSpeedTreeInstanceHandler	307FFE8	60	GXSR::IGXModelInstanceHandler@0
+GXSPT::GXSpeedTreeVertexStreamPatch	307FFC0	20	GXBS::GXModelVertexStreamPatch@0
 GXSR::GXAOFields	2F21190		GXBS::GXDrawItem@0
 GXSR::GXAOFieldsFileData	2F21170		
 GXSR::GXAOFieldsRenderer	2F21180	A0	
@@ -3898,7 +3898,7 @@ GXVFX::GXVfxDynamicCollisionSeed	306D220
 GXVFX::GXVfxDynamicEffectorBase	30624A8		
 GXVFX::I::GXVfxDynamicCancelForceFieldSeed	306D588		GXVFX::I::GXVfxDynamicForceFieldSeed@0
 GXVFX::I::GXVfxDynamicCollision	3062708	E0	GXVFX::I::GXVfxDynamicCollisionBase@0|GXVFX::GXVfxDynamicEffectorBase@0
-GXVFX::I::GXVfxDynamicForceField	3062970		GXVFX::I::GXVfxDynamicForceFieldBase@0|GXVFX::GXVfxDynamicEffectorBase@0
+GXVFX::I::GXVfxDynamicForceField	3062970	290	GXVFX::I::GXVfxDynamicForceFieldBase@0|GXVFX::GXVfxDynamicEffectorBase@0
 GXVFX::I::GXVfxDynamicForceFieldSeed	306D360		
 GXVFX::I::GXVfxDynamicGravityForceFieldSeed	306D868		GXVFX::I::GXVfxDynamicForceFieldSeed@0
 GXVFX::I::GXVfxDynamicTurbulenceForceFieldSeed	306DE28		GXVFX::I::GXVfxDynamicForceFieldSeed@0
@@ -3951,10 +3951,10 @@ GuiFramework::GUIInvoker1<GuiFramework::GUISlider::MOVE_INFO>	307BBC8	18	GuiFram
 GuiFramework::GUIInvoker1<GuiFramework::TGUIObjectPtr<GuiFramework::GUIListBoxItem> >	307F308	10	GuiFramework::GUIInvoker@0
 GuiFramework::GUIInvoker1<GuiFramework::TGUIObjectPtr<GuiFramework::GUIListViewItem> >	2A5CD68	10	GuiFramework::GUIInvoker@0
 GuiFramework::GUIInvoker1<GuiFramework::TGUIObjectWeakPtr<GuiFramework::GUIWindowBase> >	3074690	10	GuiFramework::GUIInvoker@0
-GuiFramework::GUIInvoker1<float>	30780A8		GuiFramework::GUIInvoker@0
-GuiFramework::GUIInvoker1<int>	3077190		GuiFramework::GUIInvoker@0
+GuiFramework::GUIInvoker1<float>	30780A8	10	GuiFramework::GUIInvoker@0
+GuiFramework::GUIInvoker1<int>	3077190	10	GuiFramework::GUIInvoker@0
 GuiFramework::GUIInvoker2<GuiFramework::TGUIObjectPtr<GuiFramework::GUIListViewItem>,int>	3077170	18	GuiFramework::GUIInvoker@0
-GuiFramework::GUIInvoker2<GuiFramework::TGUI_RECT<int>,GuiFramework::TGUI_RECT<int> >	3073BF8		GuiFramework::GUIInvoker@0
+GuiFramework::GUIInvoker2<GuiFramework::TGUI_RECT<int>,GuiFramework::TGUI_RECT<int> >	3073BF8	28	GuiFramework::GUIInvoker@0
 GuiFramework::GUIInvoker2<GuiFramework::TGUI_SIZE<int>,GuiFramework::TGUI_SIZE<int> >	307FA00	18	GuiFramework::GUIInvoker@0
 GuiFramework::GUILayoutItem	307FAE0		GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
 GuiFramework::GUILayoutItem_Window	307FEB0	20	GuiFramework::GUILayoutItem@0|GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0

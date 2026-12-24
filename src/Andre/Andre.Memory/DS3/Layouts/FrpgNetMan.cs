@@ -23,8 +23,12 @@ public unsafe struct FrpgNetMan
     [FieldOffset(0xA2B)] public byte Unk_A2B;
     [FieldOffset(0xA2D)] public byte Unk_A2D;
     [FieldOffset(0xA2F)] public byte Unk_A2F;
-    [FieldOffset(0xA3D)] public byte Unk_A3D;
-    [FieldOffset(0xA40)] public uint Unk_A40;
+    [FieldOffset(0xA30)] public uint Unk_A30;
+    [FieldOffset(0xA3D)] public uint Unk_A3D;
+    [FieldOffset(0xA41)] public byte Unk_A41;
+    [FieldOffset(0xA42)] public byte Unk_A42;
+    [FieldOffset(0xA43)] public byte Unk_A43;
+    [FieldOffset(0xA44)] public byte Unk_A44;
     [FieldOffset(0xA58)] public ulong Unk_A58;
     [FieldOffset(0xA60)] public ulong Unk_A60;
     [FieldOffset(0xA6C)] public uint Unk_A6C;
@@ -51,4 +55,5 @@ public unsafe struct FrpgNetMan
     /// <summary>Points to a NS_SPRJ::CSNetPenaltyManager</summary>
     [FieldOffset(0xBF0)] public nint NetPenaltyManager;
     [FieldOffset(0xBF8)] public SprjEzUpdateTask_SprjEzTask EzUpdateTask_SprjEzTask;
+    [FieldOffset(0xC28)] public ulong Unk_C28;
 }

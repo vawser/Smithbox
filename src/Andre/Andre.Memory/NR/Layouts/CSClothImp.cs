@@ -20,6 +20,8 @@ public unsafe struct CSClothImp
     [FieldOffset(0x3C)] public uint Unk_3C;
     [FieldOffset(0x40)] public byte Unk_40;
     [FieldOffset(0x41)] public byte Unk_41;
+    [FieldOffset(0x42)] public byte Unk_42;
+    [FieldOffset(0x43)] public byte Unk_43;
     [FieldOffset(0x44)] public byte Unk_44;
     [FieldOffset(0x48)] public uint Unk_48;
     [FieldOffset(0x4C)] public float Unk_4C;

@@ -471,8 +471,8 @@
     },
     {
       "Field": "isHitFlare",
-      "Name": "Is Ended by Flare Fields",
-      "Description": "On: the bullet is ended by bullets with Attach Effect Type 2 (Flare), such as the moon spells."
+      "Name": "Is Drawn to Flare Fields",
+      "Description": "On: a bullet with Attach Effect Type 2 (Flare), such as the moon spells, redirects this bullet's homing to where the flare is at that moment. This happens once per bullet and does not end it. From then on PlayerCommonParam's flare override homing values are used."
     },
     {
       "Field": "isUseBulletWallFilter",
@@ -532,7 +532,7 @@
     {
       "Field": "attachEffectType",
       "Name": "Attach Effect Type",
-      "Description": "A field this bullet puts on other bullets while it flies. Only bullets with the matching flag are affected (Is Pushed by Force Fields, Is Ended by Flare Fields, Is Pushed by Dark Force Fields, Is Erased by Erase Fields, Is Absorbed by Absorb Fields, Can be Remotely Detonated)."
+      "Description": "A field this bullet puts on other bullets while it flies. Only bullets with the matching flag are affected (Is Pushed by Force Fields, Is Drawn to Flare Fields, Is Pushed by Dark Force Fields, Is Erased by Erase Fields, Is Absorbed by Absorb Fields, Can be Remotely Detonated). Remote Detonation only affects bullets from the same shooter."
     },
     {
       "Field": "seId_Bullet1",

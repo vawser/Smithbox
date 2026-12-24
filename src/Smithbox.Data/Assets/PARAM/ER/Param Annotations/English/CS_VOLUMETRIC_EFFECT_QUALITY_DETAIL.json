@@ -12,7 +12,7 @@
     {
       "Field": "fogShadowEnabled",
       "Name": "Fog Shadow Enabled",
-      "Description": "Appears unused by the game."
+      "Description": "When on, the volumetric fog uses shadows at this level."
     },
     {
       "Field": "dmy",

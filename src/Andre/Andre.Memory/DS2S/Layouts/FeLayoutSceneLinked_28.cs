@@ -10,6 +10,7 @@ public unsafe struct FeLayoutSceneLinked_28
     [FieldOffset(0x8)] public ulong Unk_8;
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x24)] public uint Unk_24;
+    [FieldOffset(0x28)] public byte Unk_28;
 
     /// <summary>Points to a FeComponentScene</summary>
     [FieldOffset(0x30)] public nint FeComponentScene;

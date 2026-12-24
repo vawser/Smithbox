@@ -8,38 +8,26 @@ namespace Andre.Memory.ER;
 public unsafe struct GXSLODDataMaker
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x10)] public byte Unk_10;
-    [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x10)] [Source("set at the end of 1B59F50, cleared by 1B59D50")] public bool IsInitialized;
+    [FieldOffset(0x18)] [Source("every sub-object is allocated from it")] public nint Allocator;
     [FieldOffset(0x28)] public ulong Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
     [FieldOffset(0x48)] public ulong Unk_48;
     [FieldOffset(0x58)] public ulong Unk_58;
     [FieldOffset(0x60)] public ulong Unk_60;
     [FieldOffset(0x78)] public ulong Unk_78;
-
-    /// <summary>Points to a GXSR::GXSLODBillboardResource</summary>
-    [FieldOffset(0x90)] public nint GXSLODBillboardResource;
-
-    /// <summary>Points to a GXSR::GXSLODBillboardResource</summary>
-    [FieldOffset(0x98)] public nint GXSLODBillboardResource_98;
+    [FieldOffset(0x90)] public GXSLODBillboardResource* GXSLODBillboardResource;
+    [FieldOffset(0x98)] public GXSLODBillboardResource* GXSLODBillboardResource_98;
 
     /// <summary>vtable of an embedded GXSR::GXSLODBillboardResourceMetaDataBase, whose own fields aren't traced</summary>
     [FieldOffset(0xA0)] public nint GXSLODBillboardResourceMetaDataBase;
 
     /// <summary>vtable of an embedded GXSR::GXSLODBillboardResourceMetaDataBase, whose own fields aren't traced</summary>
     [FieldOffset(0x1B0)] public nint GXSLODBillboardResourceMetaDataBase_1B0;
-
-    /// <summary>Points to a GXSR::GXSLODBillboardTexProjectionOperator</summary>
-    [FieldOffset(0x2C0)] public nint GXSLODBillboardTexProjectionOperator;
-
-    /// <summary>Points to a GXSR::GXSLODProxyTexProjectionOperator</summary>
-    [FieldOffset(0x2C8)] public nint GXSLODProxyTexProjectionOperator;
-
-    /// <summary>Points to a GXSR::GXSLODItemProjector</summary>
-    [FieldOffset(0x2D0)] public nint GXSLODItemProjector;
-
-    /// <summary>Points to a GXSR::GXSLODDataMakerGUI</summary>
-    [FieldOffset(0x2D8)] public nint GXSLODDataMakerGUI;
+    [FieldOffset(0x2C0)] public GXSLODBillboardTexProjectionOperator* GXSLODBillboardTexProjectionOperator;
+    [FieldOffset(0x2C8)] public GXSLODProxyTexProjectionOperator* GXSLODProxyTexProjectionOperator;
+    [FieldOffset(0x2D0)] public GXSLODItemProjector* GXSLODItemProjector;
+    [FieldOffset(0x2D8)] public GXSLODDataMakerGUI* GXSLODDataMakerGUI;
     [FieldOffset(0x2E0)] public GXSLODPreviewer GXSLODPreviewer;
     [FieldOffset(0x580)] public GXSLODCaptureOperator GXSLODCaptureOperator;
 

@@ -8,7 +8,5 @@ namespace Andre.Memory.ER;
 public unsafe struct CSEzDraw
 {
     [FieldOffset(0x0)] public FD4HkEzDraw Base;
-
-    /// <summary>vtable of an embedded DLKR::DLPlainLightMutex, whose own fields aren't traced</summary>
-    [FieldOffset(0x28)] public nint DLPlainLightMutex;
+    [FieldOffset(0x28)] public DLPlainLightMutex DLPlainLightMutex;
 }

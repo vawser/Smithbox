@@ -8,9 +8,10 @@ namespace Andre.Memory.ER;
 public unsafe struct GXEnvCbManager
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0xC8)] public ulong Unk_C8;
+    [FieldOffset(0x8)] [Source("buffers owned by the manager, freed with it")] public fixed ulong Buffers[16];
+    [FieldOffset(0xC8)] [Source("constant data is written through it")] public nint UploadBuffer;
     [FieldOffset(0xD0)] public ulong Unk_D0;
     [FieldOffset(0xD8)] public ulong Unk_D8;
-    [FieldOffset(0xF0)] public ulong Unk_F0;
+    [FieldOffset(0xE8)] [Source("constructor argument")] public GXEnvironmentManager* EnvironmentManager;
+    [FieldOffset(0xF0)] [Source("constructor argument")] public nint Allocator;
 }

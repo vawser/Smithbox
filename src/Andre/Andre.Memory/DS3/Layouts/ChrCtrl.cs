@@ -47,6 +47,7 @@ public unsafe struct ChrCtrl
     [FieldOffset(0x238)] public ulong Unk_238;
     [FieldOffset(0x240)] public ulong Unk_240;
     [FieldOffset(0x2C1)] public byte Unk_2C1;
+    [FieldOffset(0x2D8)] public uint Unk_2D8;
     [FieldOffset(0x2E4)] public uint Unk_2E4;
     [FieldOffset(0x2EC)] public float Unk_2EC;
     [FieldOffset(0x318)] public ulong Unk_318;

@@ -9,6 +9,7 @@ public unsafe struct ClockViewModel
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x3C)] public float Unk_3C;
+    [FieldOffset(0x44)] public byte Unk_44;
     [FieldOffset(0x4C)] public float Unk_4C;
     [FieldOffset(0x50)] public float Unk_50;
     [FieldOffset(0x54)] public float Unk_54;

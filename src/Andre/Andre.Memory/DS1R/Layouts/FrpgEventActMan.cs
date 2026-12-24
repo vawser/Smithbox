@@ -20,6 +20,8 @@ public unsafe struct FrpgEventActMan
     [FieldOffset(0x40)] public uint Unk_40;
     [FieldOffset(0x44)] public uint Unk_44;
     [FieldOffset(0x48)] public uint Unk_48;
-    [FieldOffset(0x4C)] public uint Unk_4C;
+    [FieldOffset(0x4C)] public byte Unk_4C;
+    [FieldOffset(0x4E)] public byte Unk_4E;
+    [FieldOffset(0x4F)] public byte Unk_4F;
     [FieldOffset(0x58)] public ulong Unk_58;
 }

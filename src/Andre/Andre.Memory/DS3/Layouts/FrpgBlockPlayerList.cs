@@ -12,6 +12,4 @@ public unsafe struct FrpgBlockPlayerList
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x20)] public ulong Unk_20;
-    [FieldOffset(0x2C)] public float Unk_2C;
-    [FieldOffset(0x35)] public byte Unk_35;
 }

@@ -9,4 +9,5 @@ public unsafe struct SprjChrMaterialModule
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x8)] public SprjChrMaterialModule_8* Unk_8;
+    [FieldOffset(0x10)] public ushort Unk_10;
 }

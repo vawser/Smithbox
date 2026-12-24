@@ -24,6 +24,9 @@ public unsafe struct SprjSfx_60
     [FieldOffset(0x60)] public ulong Unk_60;
     [FieldOffset(0x68)] public uint Unk_68;
     [FieldOffset(0x70)] public ulong Unk_70;
+    [FieldOffset(0xE0)] public ulong Unk_E0;
+    [FieldOffset(0x100)] public GXRenderTarget2D* GXRenderTarget2D;
+    [FieldOffset(0x108)] public GXRenderTarget2D* GXRenderTarget2D_108;
     [FieldOffset(0x110)] public SprjFfxDebugDrawer* FfxDebugDrawer;
     [FieldOffset(0x4B0)] public byte Unk_4B0;
     [FieldOffset(0x4C8)] public ulong Unk_4C8;

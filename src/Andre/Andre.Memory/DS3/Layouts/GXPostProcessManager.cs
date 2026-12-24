@@ -26,6 +26,10 @@ public unsafe struct GXPostProcessManager
     [FieldOffset(0xB58)] public ulong Unk_B58;
     [FieldOffset(0xC58)] public ulong Unk_C58;
     [FieldOffset(0xC60)] public ulong Unk_C60;
-    [FieldOffset(0xCB8)] public ulong Unk_CB8;
+    [FieldOffset(0xC78)] public ulong Unk_C78;
+    [FieldOffset(0xC80)] public ulong Unk_C80;
+
+    /// <summary>Points to a GXBS::GXYebis2Filter</summary>
+    [FieldOffset(0xCB8)] public nint GXYebis2Filter;
     [FieldOffset(0xCC0)] public ulong Unk_CC0;
 }

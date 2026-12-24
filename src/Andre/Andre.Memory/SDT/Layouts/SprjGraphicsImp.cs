@@ -45,6 +45,7 @@ public unsafe struct SprjGraphicsImp
     [FieldOffset(0xD1)] public byte Unk_D1;
     [FieldOffset(0xD2)] public byte Unk_D2;
     [FieldOffset(0xD4)] public byte Unk_D4;
+    [FieldOffset(0xD8)] public uint Unk_D8;
     [FieldOffset(0xDF)] public byte Unk_DF;
     [FieldOffset(0xE0)] public byte Unk_E0;
 }

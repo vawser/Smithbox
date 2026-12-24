@@ -13,11 +13,13 @@ public unsafe struct FrpgHavokMan
     [FieldOffset(0x28)] public CSHkThreadLocalProcess* HkThreadLocalProcess;
     [FieldOffset(0x38)] public FrpgPhysWorld* PhysWorld;
     [FieldOffset(0x48)] public ulong Unk_48;
+    [FieldOffset(0x50)] public ulong Unk_50;
     [FieldOffset(0x68)] public ulong Unk_68;
     [FieldOffset(0x70)] public ulong Unk_70;
     [FieldOffset(0x78)] public ulong Unk_78;
     [FieldOffset(0x80)] public ulong Unk_80;
     [FieldOffset(0xD8)] public ulong Unk_D8;
+    [FieldOffset(0xE0)] public ulong Unk_E0;
     [FieldOffset(0xE8)] public uint Unk_E8;
     [FieldOffset(0xED)] public byte Unk_ED;
     [FieldOffset(0xF0)] public float Unk_F0;
@@ -29,6 +31,7 @@ public unsafe struct FrpgHavokMan
     [FieldOffset(0x1C0)] public SprjEzUpdateTask_SprjEzTask EzUpdateTask_SprjEzTask_1C0;
     [FieldOffset(0x1E8)] public SprjEzUpdateTask_SprjEzTask EzUpdateTask_SprjEzTask_1E8;
     [FieldOffset(0x210)] public ulong Unk_210;
+    [FieldOffset(0x219)] public byte Unk_219;
     [FieldOffset(0x21C)] public uint Unk_21C;
     [FieldOffset(0x220)] public byte Unk_220;
     [FieldOffset(0x221)] public byte Unk_221;

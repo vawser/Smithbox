@@ -43,17 +43,19 @@ public unsafe struct ChrIns
 
     /// <summary>Bit 0: PrecisionAiming (state machine 234 精密射撃中か)</summary>
     [FieldOffset(0x1A11)] public byte Flags_1A11;
+    public readonly bool PrecisionAiming => (Flags_1A11 >> 0 & 1) != 0;
     [FieldOffset(0x1A12)] public byte Unk_1A12;
     [FieldOffset(0x1A13)] public byte Unk_1A13;
     [FieldOffset(0x1A14)] public byte Unk_1A14;
+    [FieldOffset(0x1A15)] public byte Unk_1A15;
+    [FieldOffset(0x1A16)] public byte Unk_1A16;
     [FieldOffset(0x1A18)] public float Unk_1A18;
     [FieldOffset(0x1A24)] public uint Unk_1A24;
     [FieldOffset(0x1A28)] public ChrIns_1A28* Unk_1A28;
     [FieldOffset(0x1A34)] public uint Unk_1A34;
     [FieldOffset(0x1A40)] public byte Unk_1A40;
     [FieldOffset(0x1A44)] public float Unk_1A44;
-    [FieldOffset(0x1A48)] public float Unk_1A48;
-    [FieldOffset(0x1A4C)] public float Unk_1A4C;
+    [FieldOffset(0x1A48)] public ulong Unk_1A48;
     [FieldOffset(0x1A50)] public float Unk_1A50;
     [FieldOffset(0x1A54)] public float Unk_1A54;
     [FieldOffset(0x1A58)] public float Unk_1A58;
@@ -84,11 +86,15 @@ public unsafe struct ChrIns
     [FieldOffset(0x1B30)] public float Unk_1B30;
     [FieldOffset(0x1B34)] public byte Unk_1B34;
     [FieldOffset(0x1B40)] public ChrAttachSys ChrAttachSys;
+    [FieldOffset(0x1B88)] public ulong Unk_1B88;
     [FieldOffset(0x1B94)] public float Unk_1B94;
     [FieldOffset(0x1B98)] public byte Unk_1B98;
+    [FieldOffset(0x1BE8)] public byte Unk_1BE8;
     [FieldOffset(0x1BEC)] public byte Unk_1BEC;
     [FieldOffset(0x1BF0)] public float Unk_1BF0;
     [FieldOffset(0x1BF4)] public float Unk_1BF4;
+    [FieldOffset(0x1BF8)] public byte Unk_1BF8;
+    [FieldOffset(0x1BFA)] public byte Unk_1BFA;
     [FieldOffset(0x1C00)] public SprjEzVoidTask_SprjEzRabbitNoUpdateTask EzVoidTask_SprjEzRabbitNoUpdateTask;
     [FieldOffset(0x1C30)] public SprjEzVoidTask_SprjEzRabbitNoUpdateTask EzVoidTask_SprjEzRabbitNoUpdateTask_1C30;
     [FieldOffset(0x1C60)] public SprjEzVoidTask_SprjEzRabbitNoUpdateTask EzVoidTask_SprjEzRabbitNoUpdateTask_1C60;
@@ -117,6 +123,8 @@ public unsafe struct ChrIns
     [FieldOffset(0x1F9C)] public float Unk_1F9C;
     [FieldOffset(0x1FA0)] public float Unk_1FA0;
     [FieldOffset(0x1FA4)] public float Unk_1FA4;
+    [FieldOffset(0x1FA9)] public byte Unk_1FA9;
+    [FieldOffset(0x1FAC)] public ulong Unk_1FAC;
     [FieldOffset(0x1FB8)] public ulong Unk_1FB8;
     [FieldOffset(0x1FC0)] public ChrIns_1FC0* Unk_1FC0;
     [FieldOffset(0x1FC8)] public uint Unk_1FC8;

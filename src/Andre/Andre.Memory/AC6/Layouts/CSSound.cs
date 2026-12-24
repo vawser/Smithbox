@@ -8,6 +8,7 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x414C)]
 public unsafe struct CSSound
 {
+    [FieldOffset(0x0)] public ulong Unk_0;
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x20)] public ulong Unk_20;
     [FieldOffset(0x38)] public ulong Unk_38;
@@ -41,6 +42,10 @@ public unsafe struct CSSound
     [FieldOffset(0x3FB8)] public byte Unk_3FB8;
     [FieldOffset(0x3FB9)] public byte Unk_3FB9;
     [FieldOffset(0x3FBA)] public byte Unk_3FBA;
+    [FieldOffset(0x3FBB)] public byte Unk_3FBB;
+    [FieldOffset(0x3FBC)] public float Unk_3FBC;
+    [FieldOffset(0x3FC0)] public float Unk_3FC0;
+    [FieldOffset(0x3FC4)] public float Unk_3FC4;
     [FieldOffset(0x3FD4)] public uint Unk_3FD4;
     [FieldOffset(0x3FE0)] public ulong Unk_3FE0;
     [FieldOffset(0x3FE8)] public ulong Unk_3FE8;
@@ -48,10 +53,12 @@ public unsafe struct CSSound
     [FieldOffset(0x4000)] public ulong Unk_4000;
     [FieldOffset(0x4010)] public ulong Unk_4010;
     [FieldOffset(0x4018)] public ulong Unk_4018;
+    [FieldOffset(0x4020)] public ulong Unk_4020;
     [FieldOffset(0x4028)] public CSSound_4028* Unk_4028;
     [FieldOffset(0x4040)] public Vector4 Unk_4040;
     [FieldOffset(0x4060)] public float Unk_4060;
     [FieldOffset(0x4064)] public float Unk_4064;
+    [FieldOffset(0x40C0)] public uint Unk_40C0;
     [FieldOffset(0x40C4)] public float Unk_40C4;
     [FieldOffset(0x40C8)] public float Unk_40C8;
     [FieldOffset(0x40CC)] public float Unk_40CC;

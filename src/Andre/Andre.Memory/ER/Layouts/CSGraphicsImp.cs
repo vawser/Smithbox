@@ -34,18 +34,33 @@ public unsafe struct CSGraphicsImp
     /// <summary>Points to a GXBS::IGXWorkerThreadCallback</summary>
     [FieldOffset(0x88)] public nint IGXWorkerThreadCallback;
     [FieldOffset(0x90)] public GXShaderContainer* GXShaderContainer;
-    [FieldOffset(0x98)] public CSGraphicsImp_98* Unk_98;
-    [FieldOffset(0xA8)] public byte Unk_A8;
+
+    /// <summary>Draws trees made with SpeedTree.</summary>
+    [FieldOffset(0x98)] [Source("makes the SpeedTree instance handler and vertex stream patch")] public GXSpeedTreeRenderer* SpeedTreeRenderer;
+
+    /// <summary>The renderer is set up.</summary>
+    [FieldOffset(0xA8)] [Source("set at the end of the setup; nothing is drawn before")] public bool IsReady;
     [FieldOffset(0xA9)] public byte Unk_A9;
     [FieldOffset(0xB0)] public CSRand_forDLRandomGenerator_DLRandomGeneratorXorshift Rand_forDLRandomGenerator_DLRandomGeneratorXorshift;
-    [FieldOffset(0xD4)] public byte Unk_D4;
-    [FieldOffset(0xD5)] public byte Unk_D5;
-    [FieldOffset(0xD6)] public byte Unk_D6;
+    [FieldOffset(0xCC)] [Source("1 while RendManImp draws")] public int RenderManDrawActive;
+
+    /// <summary>Asks for the next frame not to be drawn.</summary>
+    [FieldOffset(0xD4)] [Source("set when the flipper asks for it; cleared once the frame is decided")] public bool SkipFrameRequested;
+
+    /// <summary>Forces the next frame to be drawn.</summary>
+    [FieldOffset(0xD5)] [Source("set when a queued screen capture starts; when it is on the frame is drawn even if D4h asks to skip it, then cleared")] public bool DrawFrameRequested;
+
+    /// <summary>This frame is not drawn.</summary>
+    [FieldOffset(0xD6)] [Source("SkipFrameRequested, or false while DrawFrameRequested is set")] public bool IsFrameSkipped;
     [FieldOffset(0xD7)] public byte Unk_D7;
-    [FieldOffset(0xD8)] public byte Unk_D8;
-    [FieldOffset(0xDC)] public uint Unk_DC;
+    [FieldOffset(0xD8)] [Source("set after drawing and cleared once the picture is shown")] public bool PresentPending;
+
+    /// <summary>Screen refreshes to wait for.</summary>
+    [FieldOffset(0xDC)] [Source("copied from the flipper and given to the device before showing the picture")] public int PresentInterval;
     [FieldOffset(0xE1)] public byte Unk_E1;
-    [FieldOffset(0xE8)] public byte Unk_E8;
-    [FieldOffset(0xEB)] public byte Unk_EB;
+    [FieldOffset(0xE8)] [Source("copied to the load balancer's own switch")] public bool IsLoadBalancerEnabled;
+
+    /// <summary>Keeps the picture still for one frame.</summary>
+    [FieldOffset(0xEB)] [Source("set when a queued screen capture starts; the next frame time is 0, then this is cleared")] public bool UseZeroFrameTime;
     [FieldOffset(0x128)] public ulong Unk_128;
 }

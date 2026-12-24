@@ -27,6 +27,7 @@ public unsafe struct GIMapMakerImp
     [FieldOffset(0xC0)] public ulong Unk_C0;
     [FieldOffset(0xC8)] public byte Unk_C8;
     [FieldOffset(0xCC)] public uint Unk_CC;
+    [FieldOffset(0xD0)] public byte Unk_D0;
     [FieldOffset(0xD1)] public byte Unk_D1;
     [FieldOffset(0xD2)] public byte Unk_D2;
     [FieldOffset(0xD3)] public byte Unk_D3;
@@ -38,5 +39,6 @@ public unsafe struct GIMapMakerImp
     [FieldOffset(0x118)] public ulong Unk_118;
     [FieldOffset(0x120)] public ulong Unk_120;
     [FieldOffset(0x138)] public uint Unk_138;
-    [FieldOffset(0x13C)] public ulong Unk_13C;
+    [FieldOffset(0x13C)] public int Unk_13C;
+    [FieldOffset(0x140)] public float Unk_140;
 }

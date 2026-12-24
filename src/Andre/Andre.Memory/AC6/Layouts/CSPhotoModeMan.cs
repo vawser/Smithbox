@@ -11,6 +11,7 @@ public unsafe struct CSPhotoModeMan
     [FieldOffset(0x0)] public ulong Unk_0;
     [FieldOffset(0x10)] public byte Unk_10;
     [FieldOffset(0x11)] public byte Unk_11;
+    [FieldOffset(0x12)] public byte Unk_12;
     [FieldOffset(0x14)] public float Unk_14;
     [FieldOffset(0x30)] public Vector4 Unk_30;
     [FieldOffset(0x40)] public Vector4 Unk_40;

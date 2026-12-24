@@ -10,5 +10,10 @@ public unsafe struct FrpgMenuDlgStartTab
     [FieldOffset(0x0)] public FrpgMenuDialog Base;
     [FieldOffset(0x218)] public ulong Unk_218;
     [FieldOffset(0x220)] public ulong Unk_220;
+    [FieldOffset(0x228)] public ulong Unk_228;
+    [FieldOffset(0x248)] public ushort Unk_248;
+    [FieldOffset(0x24C)] public uint Unk_24C;
+    [FieldOffset(0x250)] public ushort Unk_250;
     [FieldOffset(0x258)] public ulong Unk_258;
+    [FieldOffset(0x260)] public byte Unk_260;
 }

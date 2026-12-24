@@ -8,8 +8,10 @@ namespace Andre.Memory.SDT;
 public unsafe struct CSMouseMan
 {
     [FieldOffset(0x0)] public byte Unk_0;
+    [FieldOffset(0x2)] public byte Unk_2;
     [FieldOffset(0x3)] public byte Unk_3;
     [FieldOffset(0x4)] public float Unk_4;
+    [FieldOffset(0x8)] public uint Unk_8;
     [FieldOffset(0xC)] public float Unk_C;
     [FieldOffset(0x10)] public float Unk_10;
     [FieldOffset(0x14)] public float Unk_14;

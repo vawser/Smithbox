@@ -1,0 +1,28 @@
+using System.Runtime.InteropServices;
+
+namespace Andre.Memory.ER;
+
+/// <summary>CS::CSDistViewManagerImp. Runs the far view (telescope) camera</summary>
+[GameClass("CS::CSDistViewManagerImp", Vtable = 0x2A5DB88, Size = 0x108)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x108)]
+public unsafe struct DistViewMan
+{
+    [FieldOffset(0x0)] public CSStepLocal_CSDistViewManager Base;
+
+    /// <summary>Camera used for the far view.</summary>
+    [FieldOffset(0xA8)] [Source("set by its setter, update moves it")] public CSDistViewCam* Camera;
+    [FieldOffset(0xB0)] public CSEzUpdateTask_CSEzTask EzUpdateTask_CSEzTask;
+
+    /// <summary>Far view that was asked for; -1 for none.</summary>
+    [FieldOffset(0xD8)] [Source("EMEVD 2003[75] Use Far-view Camera, Far-view ID argument")] public int FarViewId;
+
+    /// <summary>Entity ID of the asset the camera is placed at.</summary>
+    [FieldOffset(0xDC)] [Source("EMEVD 2003[75] Asset Entity ID argument")] public int AssetEntityId;
+
+    /// <summary>Dummy poly the camera is placed at.</summary>
+    [FieldOffset(0xE0)] [Source("EMEVD 2003[75] Dummypoly ID argument, looked up on that asset")] public int DummyPolyId;
+    [FieldOffset(0xE8)] public ulong Unk_E8;
+    [FieldOffset(0xF0)] public ulong Unk_F0;
+    [FieldOffset(0x100)] public ushort Unk_100;
+    [FieldOffset(0x102)] public byte Unk_102;
+}

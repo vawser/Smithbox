@@ -7,6 +7,8 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB8)]
 public unsafe struct CSMenuMan_6D8
 {
+    [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x80)] public uint Unk_80;
     [FieldOffset(0x84)] public uint Unk_84;
     [FieldOffset(0x98)] public ulong Unk_98;
     [FieldOffset(0xB0)] public ulong Unk_B0;

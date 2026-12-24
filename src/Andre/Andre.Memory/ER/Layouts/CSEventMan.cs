@@ -26,11 +26,11 @@ public unsafe struct CSEventMan
     /// <summary>Points to a CS::CSEventSystemFlagCtrl</summary>
     [FieldOffset(0xB0)] public nint EventSystemFlagCtrl;
     [FieldOffset(0xB8)] public CSEventTurnCtrl* EventTurnCtrl;
-    [FieldOffset(0xC0)] public CSEventWorldAreaTimeCtrl* EventWorldAreaTimeCtrl;
+    [FieldOffset(0xC0)] public WorldAreaTimeChange* WorldAreaTimeChange;
     [FieldOffset(0xC8)] public CSEventFadeWarpCtrl* EventFadeWarpCtrl;
-    [FieldOffset(0xD0)] public CSEventMan_D0* Unk_D0;
-    [FieldOffset(0xD8)] public CSEventMan_D8* Unk_D8;
-    [FieldOffset(0xE0)] public CSEventMan_E0* Unk_E0;
+    [FieldOffset(0xD0)] public EventFadeCtrl* Unk_D0;
+    [FieldOffset(0xD8)] public CSEventReduceBloodStainSoulCtrl* Unk_D8;
+    [FieldOffset(0xE0)] public EventRetryPointCtrl* Unk_E0;
     [FieldOffset(0xE8)] public CSEventNetworkErrorReturnTitleStep* EventNetworkErrorReturnTitleStep;
     [FieldOffset(0xF0)] public CSEventCutsceneWarpCtrl* EventCutsceneWarpCtrl;
 }

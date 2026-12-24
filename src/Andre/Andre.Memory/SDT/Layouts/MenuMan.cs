@@ -52,6 +52,7 @@ public unsafe struct MenuMan
     [FieldOffset(0x1FB0)] public ulong Unk_1FB0;
     [FieldOffset(0x1FB8)] public byte Unk_1FB8;
     [FieldOffset(0x1FC0)] public int Unk_1FC0;
+    [FieldOffset(0x2108)] public uint Unk_2108;
     [FieldOffset(0x2120)] public uint Unk_2120;
     [FieldOffset(0x2128)] public uint Unk_2128;
     [FieldOffset(0x213C)] public byte Unk_213C;

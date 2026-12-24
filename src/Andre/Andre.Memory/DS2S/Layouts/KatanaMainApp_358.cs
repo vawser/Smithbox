@@ -8,7 +8,11 @@ namespace Andre.Memory.DS2S;
 public unsafe struct KatanaMainApp_358
 {
     [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x18)] public ulong Unk_18;
+
+    /// <summary>Points to a DLKR::DLPlainSemaphore</summary>
+    [FieldOffset(0x20)] public nint DLPlainSemaphore;
+    [FieldOffset(0x60)] public uint Unk_60;
 
     /// <summary>vtable of an embedded MtTaskQueueOut, whose own fields aren't traced</summary>
     [FieldOffset(0x68)] public nint MtTaskQueueOut;

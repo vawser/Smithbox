@@ -14,6 +14,7 @@ public unsafe struct CSBulletIns
     [FieldOffset(0x60)] public ulong Unk_60;
     [FieldOffset(0x70)] public ulong Unk_70;
     [FieldOffset(0x78)] public ulong Unk_78;
+    [FieldOffset(0x80)] public ulong Unk_80;
     [FieldOffset(0x88)] public ulong Unk_88;
     [FieldOffset(0x90)] public uint Unk_90;
     [FieldOffset(0x94)] public uint Unk_94;

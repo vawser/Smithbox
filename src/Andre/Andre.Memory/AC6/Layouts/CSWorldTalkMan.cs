@@ -35,6 +35,9 @@ public unsafe struct CSWorldTalkMan
     [FieldOffset(0x5224)] public float Unk_5224;
     [FieldOffset(0x5228)] public float Unk_5228;
     [FieldOffset(0x522C)] public byte Unk_522C;
+    [FieldOffset(0x5230)] public float Unk_5230;
+    [FieldOffset(0x5234)] public float Unk_5234;
+    [FieldOffset(0x5238)] public float Unk_5238;
     [FieldOffset(0x5250)] public ulong Unk_5250;
     [FieldOffset(0x525D)] public byte Unk_525D;
     [FieldOffset(0x525E)] public byte Unk_525E;

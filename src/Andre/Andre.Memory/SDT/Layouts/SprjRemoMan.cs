@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.SDT;
@@ -18,6 +19,11 @@ public unsafe struct SprjRemoMan
     /// <summary>Points to a NS_SPRJ::SprjRemoFactory</summary>
     [FieldOffset(0xD8)] public nint RemoFactory;
     [FieldOffset(0xE0)] public nint Unk_E0;
+    [FieldOffset(0xF0)] public Vector4 Unk_F0;
+    [FieldOffset(0x100)] public Vector4 Unk_100;
+    [FieldOffset(0x110)] public Vector4 Unk_110;
+    [FieldOffset(0x120)] public Vector4 Unk_120;
+    [FieldOffset(0x130)] public ulong Unk_130;
     [FieldOffset(0x144)] public uint Unk_144;
     [FieldOffset(0x158)] public ulong Unk_158;
     [FieldOffset(0x160)] public ulong Unk_160;

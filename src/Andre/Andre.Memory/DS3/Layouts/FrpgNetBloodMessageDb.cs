@@ -28,12 +28,15 @@ public unsafe struct FrpgNetBloodMessageDb
     [FieldOffset(0x88)] public ulong Unk_88;
     [FieldOffset(0x90)] public ulong Unk_90;
     [FieldOffset(0x98)] public ulong Unk_98;
+    [FieldOffset(0xA0)] public uint Unk_A0;
     [FieldOffset(0xC0)] public ulong Unk_C0;
     [FieldOffset(0xD0)] public ulong Unk_D0;
     [FieldOffset(0xD8)] public ulong Unk_D8;
+    [FieldOffset(0xF8)] public ulong Unk_F8;
     [FieldOffset(0x100)] public ulong Unk_100;
     [FieldOffset(0x108)] public ulong Unk_108;
     [FieldOffset(0x110)] public ulong Unk_110;
+    [FieldOffset(0x130)] public ulong Unk_130;
     [FieldOffset(0x138)] public ulong Unk_138;
     [FieldOffset(0x140)] public ulong Unk_140;
 }

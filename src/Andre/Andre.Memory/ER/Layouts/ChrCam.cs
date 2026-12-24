@@ -14,7 +14,5 @@ public unsafe struct ChrCam
 
     /// <summary>Points to a CS::ChrAimCam</summary>
     [FieldOffset(0x68)] public nint ChrAimCam;
-
-    /// <summary>Points to a CS::CSDistViewCam</summary>
-    [FieldOffset(0x70)] public nint DistViewCam;
+    [FieldOffset(0x70)] public CSDistViewCam* DistViewCam;
 }

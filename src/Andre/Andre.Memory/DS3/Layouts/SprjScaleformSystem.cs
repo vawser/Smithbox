@@ -35,12 +35,16 @@ public unsafe struct SprjScaleformSystem
     [FieldOffset(0x9C0)] public ulong Unk_9C0;
     [FieldOffset(0x9D0)] public ulong Unk_9D0;
     [FieldOffset(0xAE0)] public ulong Unk_AE0;
+    [FieldOffset(0xBF0)] public ulong Unk_BF0;
     [FieldOffset(0xC30)] public ulong Unk_C30;
     [FieldOffset(0xC38)] public DLPlainLightMutex DLPlainLightMutex;
+    [FieldOffset(0x1478)] public ulong Unk_1478;
     [FieldOffset(0x1480)] public ulong Unk_1480;
+    [FieldOffset(0x1488)] public ulong Unk_1488;
     [FieldOffset(0x1490)] public ulong Unk_1490;
     [FieldOffset(0x1498)] public ulong Unk_1498;
     [FieldOffset(0x14A8)] public ulong Unk_14A8;
+    [FieldOffset(0x14B0)] public byte Unk_14B0;
     [FieldOffset(0x14B8)] public ulong Unk_14B8;
 
     /// <summary>Points to a global4929E28</summary>

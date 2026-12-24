@@ -9,9 +9,20 @@ public unsafe struct CSGaitemImp
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x19008)] public ulong Unk_19008;
+
+    /// <summary>Position of the next free index to hand out.</summary>
+    [FieldOffset(0x19008)] [Source("next position in the ring of 5120 free indices when an item instance is created")] public int FreeIndexRead;
+
+    /// <summary>Position where the next freed index is stored.</summary>
+    [FieldOffset(0x1900C)] [Source("position in the same ring where the index of a deleted instance is put")] public int FreeIndexWrite;
     [FieldOffset(0x19010)] public CSRand_forDLRandomGenerator_DLRandomGeneratorXorshift Rand_forDLRandomGenerator_DLRandomGeneratorXorshift;
-    [FieldOffset(0x19028)] public ulong Unk_19028;
-    [FieldOffset(0x19030)] public byte Unk_19030;
-    [FieldOffset(0x19031)] public byte Unk_19031;
+
+    /// <summary>Temporary table of item handles used while saving or loading, null otherwise.</summary>
+    [FieldOffset(0x19028)] [Source("5120 ints allocated at the start of the save or load and set to -1")] public nint SaveHandleTable;
+
+    /// <summary>True while item instances are being written to a save.</summary>
+    [FieldOffset(0x19030)] [Source("asserted off, then set at the start of the player save write and cleared at its end")] public bool IsSaving;
+
+    /// <summary>True while item instances are being read from a save.</summary>
+    [FieldOffset(0x19031)] [Source("asserted off, then set at the start of the player save read and cleared at its end")] public bool IsLoading;
 }

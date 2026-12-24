@@ -18,5 +18,6 @@ public unsafe struct CSPlaygoImp
     [FieldOffset(0x44)] public uint Unk_44;
     [FieldOffset(0x48)] public ulong Unk_48;
     [FieldOffset(0x50)] public ulong Unk_50;
+    [FieldOffset(0x5B)] public byte Unk_5B;
     [FieldOffset(0x60)] public ulong Unk_60;
 }

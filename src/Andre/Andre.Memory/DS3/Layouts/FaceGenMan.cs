@@ -26,5 +26,6 @@ public unsafe struct FaceGenMan
     [FieldOffset(0x130)] public DLPlainLightMutex DLPlainLightMutex_130;
     [FieldOffset(0x168)] public ulong Unk_168;
     [FieldOffset(0x180)] public ulong Unk_180;
+    [FieldOffset(0x188)] public ulong Unk_188;
     [FieldOffset(0x198)] public SprjEzUpdateTask_SprjEzTask EzUpdateTask_SprjEzTask;
 }

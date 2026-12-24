@@ -28,6 +28,7 @@ public unsafe struct SprjWorldTalkMan
     [FieldOffset(0x210C)] public float Unk_210C;
     [FieldOffset(0x2110)] public float Unk_2110;
     [FieldOffset(0x2114)] public float Unk_2114;
+    [FieldOffset(0x2118)] public float Unk_2118;
     [FieldOffset(0x211C)] public ulong Unk_211C;
     [FieldOffset(0x2124)] public byte Unk_2124;
     [FieldOffset(0x2130)] public Vector4 Unk_2130;
@@ -41,4 +42,6 @@ public unsafe struct SprjWorldTalkMan
     [FieldOffset(0x2170)] public byte Unk_2170;
     [FieldOffset(0x2172)] public byte Unk_2172;
     [FieldOffset(0x2178)] public SprjWorldTalkMan_2178* Unk_2178;
+    [FieldOffset(0x2184)] public float Unk_2184;
+    [FieldOffset(0x2188)] public float Unk_2188;
 }

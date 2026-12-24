@@ -15,6 +15,7 @@ public unsafe struct CSArenaManager
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x20)] public byte Unk_20;
     [FieldOffset(0x21)] public byte Unk_21;
+    [FieldOffset(0x28)] public ulong Unk_28;
     [FieldOffset(0x1E8)] public ulong Unk_1E8;
     [FieldOffset(0x1F0)] public byte Unk_1F0;
 }

@@ -17,6 +17,7 @@ public unsafe struct GXRenderingSystem
     [FieldOffset(0x28)] public ulong Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
     [FieldOffset(0x38)] public ulong Unk_38;
+    [FieldOffset(0x40)] public ulong Unk_40;
     [FieldOffset(0x48)] public ulong Unk_48;
     [FieldOffset(0x50)] public GXSceneContext GXSceneContext;
     [FieldOffset(0x11330)] public GXEnvironmentManager GXEnvironmentManager;
@@ -28,11 +29,11 @@ public unsafe struct GXRenderingSystem
     [FieldOffset(0x12070)] public GXRendererResourceManager* GXRendererResourceManager;
     [FieldOffset(0x12078)] public GXRenderingSystem_12078* Unk_12078;
     [FieldOffset(0x12080)] public GXRenderingSystem_12080* Unk_12080;
-    [FieldOffset(0x12090)] public byte Unk_12090;
-    [FieldOffset(0x12091)] public byte Unk_12091;
-    [FieldOffset(0x12092)] public byte Unk_12092;
+    [FieldOffset(0x12090)] public uint Unk_12090;
+    [FieldOffset(0x12095)] public byte Unk_12095;
     [FieldOffset(0x12096)] public byte Unk_12096;
-    [FieldOffset(0x1209C)] public ulong Unk_1209C;
+    [FieldOffset(0x1209C)] public float Unk_1209C;
+    [FieldOffset(0x120A4)] public ulong Unk_120A4;
     [FieldOffset(0x120B0)] public float Unk_120B0;
     [FieldOffset(0x120B4)] public float Unk_120B4;
     [FieldOffset(0x120B8)] public float Unk_120B8;

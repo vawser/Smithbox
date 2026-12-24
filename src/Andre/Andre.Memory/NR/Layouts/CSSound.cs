@@ -5,7 +5,7 @@ namespace Andre.Memory.NR;
 
 /// <summary>CS::CSSoundImp. Its size isn't known: the struct ends at the last field found.</summary>
 [GameClass("CS::CSSoundImp", Vtable = 0x2CB6528)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x4E0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x506)]
 public unsafe struct CSSound
 {
     [FieldOffset(0x0)] public nint Vtable;
@@ -29,9 +29,11 @@ public unsafe struct CSSound
     [FieldOffset(0x218)] public ulong Unk_218;
     [FieldOffset(0x220)] public ulong Unk_220;
     [FieldOffset(0x228)] public ulong Unk_228;
+    [FieldOffset(0x260)] public float Unk_260;
     [FieldOffset(0x264)] public float Unk_264;
     [FieldOffset(0x268)] public ulong Unk_268;
     [FieldOffset(0x270)] public ulong Unk_270;
+    [FieldOffset(0x278)] public ulong Unk_278;
     [FieldOffset(0x280)] public Vector4 Unk_280;
     [FieldOffset(0x290)] public byte Unk_290;
     [FieldOffset(0x2A0)] public ulong Unk_2A0;
@@ -41,11 +43,15 @@ public unsafe struct CSSound
     [FieldOffset(0x2C8)] public uint Unk_2C8;
     [FieldOffset(0x2D0)] public byte Unk_2D0;
     [FieldOffset(0x2D2)] public byte Unk_2D2;
+    [FieldOffset(0x2D4)] public uint Unk_2D4;
+    [FieldOffset(0x2D8)] public byte Unk_2D8;
     [FieldOffset(0x2E0)] public ulong Unk_2E0;
     [FieldOffset(0x2E8)] public ulong Unk_2E8;
     [FieldOffset(0x2F0)] public ulong Unk_2F0;
     [FieldOffset(0x2F8)] public ulong Unk_2F8;
     [FieldOffset(0x300)] public byte Unk_300;
+    [FieldOffset(0x304)] public float Unk_304;
+    [FieldOffset(0x308)] public byte Unk_308;
     [FieldOffset(0x310)] public ulong Unk_310;
     [FieldOffset(0x318)] public ulong Unk_318;
     [FieldOffset(0x320)] public float Unk_320;
@@ -66,5 +72,7 @@ public unsafe struct CSSound
     [FieldOffset(0x390)] public ulong Unk_390;
     [FieldOffset(0x398)] public ulong Unk_398;
     [FieldOffset(0x3A0)] public byte Unk_3A0;
+    [FieldOffset(0x3A2)] public byte Unk_3A2;
     [FieldOffset(0x3A8)] public DLNonCopyable DLNonCopyable_3A8;
+    [FieldOffset(0x504)] public ushort Unk_504;
 }

@@ -4,8 +4,9 @@ namespace Andre.Memory.SDT;
 
 /// <summary>What NS_SPRJ::SprjFileImp points to at 0x10. It has no vtable, so the game doesn't tell its name.</summary>
 [GameClass("NS_SPRJ::SprjFileImp+10")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1F4)]
 public unsafe struct SprjFileImp_10
 {
     [FieldOffset(0x0)] public ulong Unk_0;
+    [FieldOffset(0x1F3)] public byte Unk_1F3;
 }

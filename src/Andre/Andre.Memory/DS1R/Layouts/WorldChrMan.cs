@@ -32,4 +32,5 @@ public unsafe struct WorldChrMan
     [FieldOffset(0x1EF8)] public ulong Unk_1EF8;
     [FieldOffset(0x1F08)] public ulong Unk_1F08;
     [FieldOffset(0x1F10)] public ulong Unk_1F10;
+    [FieldOffset(0x1F2C)] public byte Unk_1F2C;
 }

@@ -50,6 +50,7 @@ public unsafe struct PlayerIns
     [FieldOffset(0x2080)] public nint Unk_2080;
     [FieldOffset(0x2088)] public ulong Unk_2088;
     [FieldOffset(0x2090)] public ulong Unk_2090;
+    [FieldOffset(0x2098)] public byte Unk_2098;
     [FieldOffset(0x2099)] public byte Unk_2099;
     [FieldOffset(0x20A0)] public ChrAsm* ChrAsm;
 
@@ -80,6 +81,7 @@ public unsafe struct PlayerIns
     [FieldOffset(0x217C)] public uint Unk_217C;
     [FieldOffset(0x2180)] public PlayerIns* Unk_2180;
     [FieldOffset(0x2188)] public byte Unk_2188;
+    [FieldOffset(0x2196)] public byte Unk_2196;
     [FieldOffset(0x2197)] public byte Unk_2197;
     [FieldOffset(0x2198)] public uint Unk_2198;
 }

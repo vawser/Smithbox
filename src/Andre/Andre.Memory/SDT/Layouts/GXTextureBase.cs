@@ -10,4 +10,6 @@ public unsafe struct GXTextureBase
     [FieldOffset(0x0)] public IGXTexture Base;
     [FieldOffset(0x30)] public ulong Unk_30;
     [FieldOffset(0x40)] public ulong Unk_40;
+    [FieldOffset(0x48)] public ulong Unk_48;
+    [FieldOffset(0x68)] public ulong Unk_68;
 }

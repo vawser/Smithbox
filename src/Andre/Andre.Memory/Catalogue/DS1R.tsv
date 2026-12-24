@@ -316,18 +316,18 @@ DLHG::HGDrawPlan_AddFlushRenderTargetEntitySeed	1605C60		DLHG::HGDrawPlanContain
 DLHG::HGDrawPlan_AddLight	160E028	18	DLHG::HGDrawPlan_Add<14>@0|DLHG::HGDrawPlan@0
 DLHG::HGDrawPlan_AddLightEntity	160FFA8	40	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddLightEntitySeed	1605BE0		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
-DLHG::HGDrawPlan_AddScissorBox	160DCF0		DLHG::HGDrawPlan_Add<24>@0|DLHG::HGDrawPlan@0
+DLHG::HGDrawPlan_AddScissorBox	160DCF0	20	DLHG::HGDrawPlan_Add<24>@0|DLHG::HGDrawPlan@0
 DLHG::HGDrawPlan_AddScissorBoxEntity	1610B38	40	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddScissorBoxEntitySeed	1605AA0		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
 DLHG::HGDrawPlan_AddScreenShotEntity	160FD68	50	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddScreenShotEntitySeed	1605C20		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
-DLHG::HGDrawPlan_AddSurfaceScissorBox	160DC98		DLHG::HGDrawPlan_Add<25>@0|DLHG::HGDrawPlan@0
+DLHG::HGDrawPlan_AddSurfaceScissorBox	160DC98	18	DLHG::HGDrawPlan_Add<25>@0|DLHG::HGDrawPlan@0
 DLHG::HGDrawPlan_AddSurfaceScissorBoxEntity	1610C70	40	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddSurfaceScissorBoxEntitySeed	1605A80		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
-DLHG::HGDrawPlan_AddSurfaceViewportRect	160DD50		DLHG::HGDrawPlan_Add<22>@0|DLHG::HGDrawPlan@0
+DLHG::HGDrawPlan_AddSurfaceViewportRect	160DD50	18	DLHG::HGDrawPlan_Add<22>@0|DLHG::HGDrawPlan@0
 DLHG::HGDrawPlan_AddSurfaceViewportRectEntity	16108F0	40	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddSurfaceViewportRectEntitySeed	1605AE0		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
-DLHG::HGDrawPlan_AddSwapTexture	160DC38		DLHG::HGDrawPlan_Add<27>@0|DLHG::HGDrawPlan@0
+DLHG::HGDrawPlan_AddSwapTexture	160DC38	18	DLHG::HGDrawPlan_Add<27>@0|DLHG::HGDrawPlan@0
 DLHG::HGDrawPlan_AddSwapTextureEntity	1610EC0	40	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddSwapTextureEntitySeed	1605A40		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
 DLHG::HGDrawPlan_AddTargetSceneEntity	160F6F0	50	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
@@ -335,10 +335,10 @@ DLHG::HGDrawPlan_AddTargetSceneEntitySeed	1605CC0		DLHG::HGDrawPlanContainerEnti
 DLHG::HGDrawPlan_AddTargetSurface	160E950	18	DLHG::HGDrawPlan_Add<2>@0|DLHG::HGDrawPlan@0
 DLHG::HGDrawPlan_AddTargetSurfaceEntity	160EE88	40	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddTargetSurfaceEntitySeed	1605DA0		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
-DLHG::HGDrawPlan_AddTextureScissorBox	160DC68		DLHG::HGDrawPlan_Add<26>@0|DLHG::HGDrawPlan@0
+DLHG::HGDrawPlan_AddTextureScissorBox	160DC68	18	DLHG::HGDrawPlan_Add<26>@0|DLHG::HGDrawPlan@0
 DLHG::HGDrawPlan_AddTextureScissorBoxEntity	1610DA0	40	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddTextureScissorBoxEntitySeed	1605A60		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
-DLHG::HGDrawPlan_AddTextureViewportRect	160DD20		DLHG::HGDrawPlan_Add<23>@0|DLHG::HGDrawPlan@0
+DLHG::HGDrawPlan_AddTextureViewportRect	160DD20	18	DLHG::HGDrawPlan_Add<23>@0|DLHG::HGDrawPlan@0
 DLHG::HGDrawPlan_AddTextureViewportRectEntity	1610A20	40	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddTextureViewportRectEntitySeed	1605AC0		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
 DLHG::HGDrawPlan_AddViewport	160DE90	28	DLHG::HGDrawPlan_Add<19>@0|DLHG::HGDrawPlan@0
@@ -347,7 +347,7 @@ DLHG::HGDrawPlan_AddViewportEntitySeed	1605B40		DLHG::HGDrawPlanContainerEntityS
 DLHG::HGDrawPlan_AddViewportRect	160DE08	20	DLHG::HGDrawPlan_Add<20>@0|DLHG::HGDrawPlan@0
 DLHG::HGDrawPlan_AddViewportRectEntity	16106A8	40	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddViewportRectEntitySeed	1605B20		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
-DLHG::HGDrawPlan_AddViewportZ	160DDB0		DLHG::HGDrawPlan_Add<21>@0|DLHG::HGDrawPlan@0
+DLHG::HGDrawPlan_AddViewportZ	160DDB0	18	DLHG::HGDrawPlan_Add<21>@0|DLHG::HGDrawPlan@0
 DLHG::HGDrawPlan_AddViewportZEntity	16107C0	40	DLHG::HGDrawPlanContainerEntity@0|DLHG::HGEntity@0
 DLHG::HGDrawPlan_AddViewportZEntitySeed	1605B00		DLHG::HGDrawPlanContainerEntitySeed@0|DLHG::HGEntitySeed@0
 DLHG::HGDrawPlan_Begin<10>	160E138		DLHG::HGDrawPlan@0
@@ -2278,7 +2278,7 @@ NS_FRPG::EsdFileCap	13888F0	58	NS_FRPG::FileCap@0|NS_FRPG::ResCap@0
 NS_FRPG::EsdMan	1373460	28	
 NS_FRPG::EsdResCap	1373588	50	NS_FRPG::ResCap@0
 NS_FRPG::EventCondition	12AD800		
-NS_FRPG::EventConditionGroup	13FB248		
+NS_FRPG::EventConditionGroup	13FB248	28	
 NS_FRPG::EzDraw	12E5C68	50	
 NS_FRPG::EzDrawCommandBuffer	12E5D48	D0	NS_FRPG::FrpgDrawCommandBuffer@0
 NS_FRPG::EzDrawDc	12E5F88	50	
@@ -2427,7 +2427,7 @@ NS_FRPG::FrpgFgFgEditIns	13DFE70	3B0	NS_FRPG::FrpgFgFgIns@0
 NS_FRPG::FrpgFgFgIns	13E0100	A0	
 NS_FRPG::FrpgFgGeoIns	13E0758	90	
 NS_FRPG::FrpgFgImageARGB	13E0968		
-NS_FRPG::FrpgFgImageFloatCh3	13E0978		
+NS_FRPG::FrpgFgImageFloatCh3	13E0978	28	
 NS_FRPG::FrpgFgImageRGB	13E0850		
 NS_FRPG::FrpgFgMeanImageIns	13E0860	20	
 NS_FRPG::FrpgFgTextureIns	13E0988	70	

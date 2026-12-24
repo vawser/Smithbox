@@ -1526,33 +1526,33 @@ GXBS::GXMetaInfoDLVector4ALColor	323FD90		GXBS::GXMetaInfo<DLMT2::DL_VEC4AL,floa
 GXBS::GXMetaInfoDLVector4ALColor_HDR	323E648		GXBS::GXMetaInfo<DLMT2::DL_VEC4AL,float,14,1>@0|GXBS::GXMetaInfoBase@0
 GXBS::GXMetaInfoDLVector4ALColor_HDR_I100	3256290		GXBS::GXMetaInfo<DLMT2::DL_VEC4AL,float,14,1>@0|GXBS::GXMetaInfoBase@0
 GXBS::GXMetaInfoInit<DLMT2::DL_COLOR_U8>	325E9B8		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<DLMT2::DL_VEC2AL>	325E898		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<DLMT2::DL_VEC3AL>	325E9F8		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<DLMT2::DL_VEC4AL>	325E9D8		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<__int64>	32542D8		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<bool>	325E8B8		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<double>	325E8D8		GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<DLMT2::DL_VEC2AL>	325E898	20	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<DLMT2::DL_VEC3AL>	325E9F8	20	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<DLMT2::DL_VEC4AL>	325E9D8	20	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<__int64>	32542D8	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<bool>	325E8B8	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<double>	325E8D8	18	GXBS::GXMetaInfoInitBase@0
 GXBS::GXMetaInfoInit<float>	325E8F8		GXBS::GXMetaInfoInitBase@0
 GXBS::GXMetaInfoInit<int>	3254298	18	GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<short>	32542B8		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<signed char>	3254278		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<unsigned __int64>	325E918		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<unsigned char>	325E978		GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<short>	32542B8	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<signed char>	3254278	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<unsigned __int64>	325E918	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<unsigned char>	325E978	18	GXBS::GXMetaInfoInitBase@0
 GXBS::GXMetaInfoInit<unsigned int>	325E938		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<unsigned short>	325E958		GXBS::GXMetaInfoInitBase@0
-GXBS::GXMetaInfoInit<wchar_t>	325E998		GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<unsigned short>	325E958	18	GXBS::GXMetaInfoInitBase@0
+GXBS::GXMetaInfoInit<wchar_t>	325E998	18	GXBS::GXMetaInfoInitBase@0
 GXBS::GXMetaInfoInitBase	3254338		
-GXBS::GXMetaInfoParam<__int64>	325E868		GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<__int64>	325E868	28	GXBS::GXMetaInfoRangeBase@0
 GXBS::GXMetaInfoParam<bool>	323E490		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<double>	325E838		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<float>	323E460		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<int>	3254CB0		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<short>	325E878		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<signed char>	325E888		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<unsigned __int64>	325E848		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<unsigned char>	3252660		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<unsigned int>	3252CD0		GXBS::GXMetaInfoRangeBase@0
-GXBS::GXMetaInfoParam<unsigned short>	325E858		GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<double>	325E838	28	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<float>	323E460	18	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<int>	3254CB0	18	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<short>	325E878	18	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<signed char>	325E888	10	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<unsigned __int64>	325E848	28	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<unsigned char>	3252660	10	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<unsigned int>	3252CD0	18	GXBS::GXMetaInfoRangeBase@0
+GXBS::GXMetaInfoParam<unsigned short>	325E858	18	GXBS::GXMetaInfoRangeBase@0
 GXBS::GXMetaInfoRangeBase	323E668		
 GXBS::GXMetaInfoVectorColor32	3256AF0		GXBS::GXMetaInfo<DLMT2::DL_COLOR_U8,unsigned char,15,1>@0|GXBS::GXMetaInfoBase@0
 GXBS::GXModelDC	3260DE8		
@@ -1601,7 +1601,7 @@ GXBS::GXShaderResourceView	2B5C590		GXBS::GXNonAtomicReferenceCountObject@0
 GXBS::GXSimpleDrawContextImplBase	3241918		GXBS::IGXSimpleDrawContextImpl@0
 GXBS::GXSmdMaterialParamSolver	3261C90		GXBS::GXMtdMaterialParamSolver@0
 GXBS::GXSphereVolume	3262AE8		GXBS::GXTestVolume@0
-GXBS::GXStructuredBuffer<DLMT2::DL_VEC4AL>	3259CE0		GXBS::GXStructuredBufferBase@0
+GXBS::GXStructuredBuffer<DLMT2::DL_VEC4AL>	3259CE0	30	GXBS::GXStructuredBufferBase@0
 GXBS::GXStructuredBuffer<GXSR::GXLightingSystem::DEBUG_INFO>	3251F30	30	GXBS::GXStructuredBufferBase@0
 GXBS::GXStructuredBuffer<GXSR::GXLightingSystem::LIGHT_INDICES_ST>	3251F00	30	GXBS::GXStructuredBufferBase@0
 GXBS::GXStructuredBuffer<GXSR::GXLightingSystem::LOOKUP_ST>	3251F50	30	GXBS::GXStructuredBufferBase@0
@@ -1699,7 +1699,7 @@ GXBS::IGXTextureRepository	2B5BB48
 GXBS::IGXWorkerThreadCallback	2B5F368	10	
 GXBS::REXModelTextureSet	3260EA0		GXBS::IGXModelTextureSetAccessor@0
 GXBS::Tasks::GXInternalForTask	3247A50		GXBS::Tasks::IGXTask@0
-GXBS::Tasks::GXParallelJob	3239980		GXBS::Tasks::IGXForTask@0
+GXBS::Tasks::GXParallelJob	3239980	E0	GXBS::Tasks::IGXForTask@0
 GXBS::Tasks::GXWorkerThread	3263D30		GXBS::GXThreadBase@0|DLKR::DLRunnable@0
 GXBS::Tasks::IGXForTask	3239998		
 GXBS::Tasks::IGXTask	3241A78		
@@ -1721,7 +1721,7 @@ GXFFX::GXFfxFlverModelData	32730F0	78
 GXFFX::GXFfxFlverModelDataAdapter	3273460	30	GXFFX::GXFfxModelDataBase@0|DLUT::DLReferenceCountObject@0
 GXFFX::GXFfxFlverModelRenderer	32726F0	38	
 GXFFX::GXFfxGraphicsResourceManager	3272550	198	FX4CG2::FXCG2GraphicsResourceManager@0|FFX::FXGraphicsResourceManager@0
-GXFFX::GXFfxLensFlareAppearance	326BD60		FFX::FXAppearance@0
+GXFFX::GXFfxLensFlareAppearance	326BD60	1E0	FFX::FXAppearance@0
 GXFFX::GXFfxListView	32728D0	1B0	GXFFX::GXFfxListViewBase@0|GuiFramework::GUIListView@0|GuiFramework::GUIWidget@0|GuiFramework::GUIWindowBase@0|GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
 GXFFX::GXFfxListViewBase	32731D8		GuiFramework::GUIListView@0|GuiFramework::GUIWidget@0|GuiFramework::GUIWindowBase@0|GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
 GXFFX::GXFfxManager	32725E8	28	FFX::FXManagerWrapper@0
@@ -1736,14 +1736,14 @@ GXFFX::GXFfxSoundHost	326AA00		FFX::FXDrawEntityHost@0
 GXFFX::GXFfxSoundManager	2B5E3B0		
 GXFFX::GXFfxSoundManager_Fmod	2B5E3F8		GXFFX::GXFfxSoundManager@0
 GXFFX::GXFfxTestSoundManager	3269FE0		GXFFX::GXFfxSoundManager_Wwise@0|GXFFX::GXFfxSoundManager@0
-GXFFX::GXFfxWaterInteractionSimulationAppearance	326BCF8		FFX::FXAppearance@0
+GXFFX::GXFfxWaterInteractionSimulationAppearance	326BCF8	30	FFX::FXAppearance@0
 GXFFX::GXForceFieldCancelAreaAppearance	326ACC8	48	FFX::FXAppearance@0
-GXFFX::GXForceFieldGravityAreaAppearance	326B490		FFX::FXAppearance@0
-GXFFX::GXForceFieldTurbulenceAreaAppearance	326B720		FFX::FXAppearance@0
-GXFFX::GXForceFieldWindAreaAppearance	326B180		FFX::FXAppearance@0
+GXFFX::GXForceFieldGravityAreaAppearance	326B490	B0	FFX::FXAppearance@0
+GXFFX::GXForceFieldTurbulenceAreaAppearance	326B720	110	FFX::FXAppearance@0
+GXFFX::GXForceFieldWindAreaAppearance	326B180	130	FFX::FXAppearance@0
 GXFFX::GXVfxParticleAppearanceLightShaft	326AC60	110	FFX::FXAppearance@0
-GXFFX::GXVfxSparkParticleAppearance	326B410		FFX::FXAppearance@0
-GXFFX::GXVfxStandardParticleAppearance	326ABC8		FFX::FXAppearance@0
+GXFFX::GXVfxSparkParticleAppearance	326B410	3040	FFX::FXAppearance@0
+GXFFX::GXVfxStandardParticleAppearance	326ABC8	3040	FFX::FXAppearance@0
 GXFLV::GXFlverMaterial	325B990	6E0	GXBS::GXMdlMaterial@0
 GXFLV::GXFlverModelDCBase	3260E08		GXBS::GXModelDC@0
 GXFLV::GXFlverModelData	3243F70		GXBS::GXModelData@0|DLUT::DLReferenceCountObject@0
@@ -1792,12 +1792,12 @@ GXSG::TGXSgEntity<GXFFX::GXFfxSceneCtrl>	3269E50		GXSG::GXSgEntity@0|GXSG::GXSgD
 GXSR::GUIListViewItemComparerFloat	32614D8		GuiFramework::GUIListViewItemComparer@0
 GXSR::GUIListViewItemComparerUint	32614C8		GuiFramework::GUIListViewItemComparer@0
 GXSR::GUIListViewItemComparerWchar	32614E8		GuiFramework::GUIListViewItemComparer@0
-GXSR::GXAOFields	3244430		GXBS::GXDrawItem@0
+GXSR::GXAOFields	3244430	58	GXBS::GXDrawItem@0
 GXSR::GXAOFieldsFileData	3244458		
 GXSR::GXAOFieldsRenderer	3244448	A0	
 GXSR::GXAboveShadowManager	324AAC8		
 GXSR::GXAdhocModelData	32414C0		GXBS::IGXModelData@0
-GXSR::GXBloodyMaterialPatch	32415C0		GXBS::GXModelMaterialPatch@0
+GXSR::GXBloodyMaterialPatch	32415C0	10	GXBS::GXModelMaterialPatch@0
 GXSR::GXBoxRenderer	3268A38	68	
 GXSR::GXCascadedShadowScene	32489B8		GXBS::GXDrawItem@0
 GXSR::GXCloudShadow	324B9B8	70	
@@ -1806,7 +1806,7 @@ GXSR::GXDecalCullCallback	32413D8
 GXSR::GXDecalManager	32413E8	4F0	
 GXSR::GXDecalReceiver	32415A8	78	GXSG::GXSgDecalReceiver@0|GXSG::GXSgObject@0
 GXSR::GXDecalTraverser	3260CB0		GXSG::GXSgTraverser@0
-GXSR::GXDecalVertexStreamPatch	32415E8		GXBS::GXModelVertexStreamPatch@0
+GXSR::GXDecalVertexStreamPatch	32415E8	10	GXBS::GXModelVertexStreamPatch@0
 GXSR::GXDefaultPaintDecalTexturePatch	32431B0		GXBS::GXModelMaterialPatch@0
 GXSR::GXDeferredDecal	3260BD8	340	GXSR::GXDecalBase@0|GXBS::GXDrawItem@0
 GXSR::GXDeferredDecalRenderer	3260BC0	8	
@@ -1854,7 +1854,7 @@ GXSR::GXObbVolumeLightCollector	32661B8		GXSR::GXLightCollector@0
 GXSR::GXPaintDecal	3260C68		GXSR::GXDecalBase@0|GXBS::GXDrawItem@0
 GXSR::GXPaintMaterialPatch	3260ED0		GXBS::GXModelMaterialPatch@0
 GXSR::GXPaintRenderTarget	32401E0	C8	DLUT::DLReferenceCountObject@0
-GXSR::GXPaintVertexBuffer	3260EB8		
+GXSR::GXPaintVertexBuffer	3260EB8	28	
 GXSR::GXPointLight	3249318	1F0	GXSR::GXLightBase@0|GXBS::GXNonAtomicReferenceCountObject@0
 GXSR::GXRenderCommandRunner	325AF50	820	GXBS::GXCommandRunner@0
 GXSR::GXRenderContext	3260D30		GXBS::IGXRenderContext@0
@@ -1896,10 +1896,10 @@ GXSR::GXSgBaseSceneImpl	3248260	38	GXSR::GXSgSceneImpl@0|GXSG::IGXSgSceneImpl@0
 GXSR::GXSgCompositeScene	3248150	100	GXSG::GXSgCompositeSceneBase@0|GXSG::GXSgScene@0|GXSG::GXSgObject@0
 GXSR::GXSgDrawScene	3248338		GXSR::GXRenderingSystem::IDrawScene@0
 GXSR::GXSgDrawableSceneImpl	32631A8	30	GXSG::IGXSgSceneImpl@0
-GXSR::GXSgEnvMapSceneImpl	32482F0		GXSR::GXSgSceneImpl@0|GXSG::IGXSgSceneImpl@0
+GXSR::GXSgEnvMapSceneImpl	32482F0	38	GXSR::GXSgSceneImpl@0|GXSG::IGXSgSceneImpl@0
 GXSR::GXSgPaintSceneImpl	32482A8	18	GXSR::GXSgSceneImpl@0|GXSG::IGXSgSceneImpl@0
 GXSR::GXSgReflectSceneImpl	3248398	20	GXSR::GXSgSceneImpl@0|GXSG::IGXSgSceneImpl@0
-GXSR::GXSgSLODCaptureSceneImpl	3248218		GXSR::GXSgSceneImpl@0|GXSG::IGXSgSceneImpl@0
+GXSR::GXSgSLODCaptureSceneImpl	3248218	20	GXSR::GXSgSceneImpl@0|GXSG::IGXSgSceneImpl@0
 GXSR::GXSgSceneFactory	2B69C00		
 GXSR::GXSgShadowSceneImpl	3248350	20	GXSR::GXSgSceneImpl@0|GXSG::IGXSgSceneImpl@0
 GXSR::GXSgVisibilityTestSceneImpl	32481D0	38	GXSR::GXSgSceneImpl@0|GXSG::IGXSgSceneImpl@0
@@ -1945,15 +1945,15 @@ GXSR::GXUpdateJob<GXSR::GXShadowParamManager>	323FFD8	10	GXSR::IGXUpdateJob@0
 GXSR::GXUpdateJob<GXSR::GXVolumetricFogParamManager>	323FFC8	10	GXSR::IGXUpdateJob@0
 GXSR::GXUpdateJob<GXSR::GXWetParamManager>	323FFB8	10	GXSR::IGXUpdateJob@0
 GXSR::GXViewSpaceShadowVolume	324AAE8		GXBS::GXDrawItem@0
-GXSR::GXViewSpaceShadowVolumeImpl	3264B58		GXSR::GXFlverShaderReloadListener@0
+GXSR::GXViewSpaceShadowVolumeImpl	3264B58	120	GXSR::GXFlverShaderReloadListener@0
 GXSR::GXViewVolumeLightCollector	3266130		GXSR::GXLightCollector@0
 GXSR::GXVolumetricFogParam	3254368	170	DLUT::DLNonCopyable@0
-GXSR::GXVoxelRenderer	3264C90		
-GXSR::GXWaterHeightMap	3261B78		
+GXSR::GXVoxelRenderer	3264C90	60	
+GXSR::GXWaterHeightMap	3261B78	160	
 GXSR::GXWaterInteractionManager	3244498		GXBS::GXDrawItem@0
 GXSR::GXWaterInteractionManager::GXWaterInteractionHandle	32444B0	10	GXSR::IGXModelWaterInteractionParam@0
 GXSR::GXWaterInteractionManager::GXWaterInteractionMaterialPatch	32444D0	18	GXBS::GXModelMaterialPatch@0
-GXSR::GXWaterNormalMap	3261C18		
+GXSR::GXWaterNormalMap	3261C18	48	
 GXSR::GXWaveTerrain	324DD70	38	
 GXSR::GXWetParam	325AC98	90	DLUT::DLNonCopyable@0
 GXSR::GXWorld	323FDB8	38	GXSG::GXSgWorld@0|GXSG::GXSgObject@0
@@ -1977,7 +1977,7 @@ GXVFX::GXVFX_DYNAMIC_FORCE_FILED_RECEIV_PARAM	2B4C3C0		GXSR::IGXModelWindParam@0
 GXVFX::GXVfxDynamicCancelForceFieldSeed	326AF58		GXVFX::GXVfxDynamicForceFieldSeed@0
 GXVFX::GXVfxDynamicCollision	326A470	E0	GXVFX::GXVfxDynamicCollisionBase@0|GXVFX::GXVfxDynamicEffectorBase@0
 GXVFX::GXVfxDynamicCollisionSeed	326BA18		
-GXVFX::GXVfxDynamicEffectorBase	326A6D8		
+GXVFX::GXVfxDynamicEffectorBase	326A6D8	2D0	
 GXVFX::GXVfxDynamicForceField	326A1E8		GXVFX::GXVfxDynamicForceFieldBase@0|GXVFX::GXVfxDynamicEffectorBase@0
 GXVFX::GXVfxDynamicForceFieldSeed	326AD30		
 GXVFX::GXVfxDynamicGravityForceFieldSeed	326B4F8		GXVFX::GXVfxDynamicForceFieldSeed@0
@@ -2011,14 +2011,14 @@ GuiFramework::GUIHeapList	3277410	1A8	GuiFramework::GUIListView@0|GuiFramework::
 GuiFramework::GUIHeapListItemHost	3277658	18	GuiFramework::GUIListViewItemHost@0|GuiFramework::GUIObject@0
 GuiFramework::GUIInvoker	3273AD0		
 GuiFramework::GUIInvoker0	3273AF0	8	GuiFramework::GUIInvoker@0
-GuiFramework::GUIInvoker1<GuiFramework::GUISlider::MOVE_INFO>	3279290		GuiFramework::GUIInvoker@0
+GuiFramework::GUIInvoker1<GuiFramework::GUISlider::MOVE_INFO>	3279290	18	GuiFramework::GUIInvoker@0
 GuiFramework::GUIInvoker1<GuiFramework::TGUIObjectPtr<GuiFramework::GUIListBoxItem> >	327A920	10	GuiFramework::GUIInvoker@0
 GuiFramework::GUIInvoker1<GuiFramework::TGUIObjectPtr<GuiFramework::GUIListViewItem> >	3277028	10	GuiFramework::GUIInvoker@0
 GuiFramework::GUIInvoker1<GuiFramework::TGUIObjectWeakPtr<GuiFramework::GUIWindowBase> >	3273DE8	10	GuiFramework::GUIInvoker@0
 GuiFramework::GUIInvoker1<float>	32753F0	10	GuiFramework::GUIInvoker@0
-GuiFramework::GUIInvoker1<int>	3277068		GuiFramework::GUIInvoker@0
+GuiFramework::GUIInvoker1<int>	3277068	10	GuiFramework::GUIInvoker@0
 GuiFramework::GUIInvoker2<GuiFramework::TGUIObjectPtr<GuiFramework::GUIListViewItem>,int>	3277048	18	GuiFramework::GUIInvoker@0
-GuiFramework::GUIInvoker2<GuiFramework::TGUI_RECT<int>,GuiFramework::TGUI_RECT<int> >	32738C0		GuiFramework::GUIInvoker@0
+GuiFramework::GUIInvoker2<GuiFramework::TGUI_RECT<int>,GuiFramework::TGUI_RECT<int> >	32738C0	28	GuiFramework::GUIInvoker@0
 GuiFramework::GUIInvoker2<GuiFramework::TGUI_SIZE<int>,GuiFramework::TGUI_SIZE<int> >	327AEF8	18	GuiFramework::GUIInvoker@0
 GuiFramework::GUILayoutItem	327B078		GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
 GuiFramework::GUILayoutItem_Window	327B2B8	20	GuiFramework::GUILayoutItem@0|GuiFramework::GUIMsgReceiver@0|GuiFramework::GUIObject@0
@@ -5582,7 +5582,7 @@ hknpConvexConvexCollisionDetector	2DBEE48		hknpCollisionDetector@0
 hknpConvexConvexShapeBaseInterface	30D4908		hkcdGskBase::ShapeInterface@0|hkcdGsk::ShapeInterface@0
 hknpConvexPolytopeShape	2DB9A28		hknpConvexShape@0|hknpShape@0|hkReferencedObject@0|hkBaseObject@0
 hknpConvexPolytopeShape::Connectivity	2DB6648		hkReferencedObject@0|hkBaseObject@0
-hknpConvexShape	2DB9850		hknpShape@0|hkReferencedObject@0|hkBaseObject@0
+hknpConvexShape	2DB9850	8	hknpShape@0|hkReferencedObject@0|hkBaseObject@0
 hknpCylinderShape	2DB9CF8		hknpConvexPolytopeShape@0|hknpConvexShape@0|hknpShape@0|hkReferencedObject@0|hkBaseObject@0
 hknpDeactivationMaintenanceTask	2DBE8B0		hkReferencedTask@0|hkReferencedObject@0|hkBaseObject@0|hkTask@20
 hknpDeactivationViewer	2DBFE18		hknpViewer@0|hkReferencedObject@0|hkBaseObject@0|hkProcess@18|hknpProcessContextListener@50

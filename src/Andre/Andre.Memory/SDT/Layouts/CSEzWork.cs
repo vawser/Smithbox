@@ -10,6 +10,7 @@ public unsafe struct CSEzWork
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
+    [FieldOffset(0x20)] public ulong Unk_20;
 
     /// <summary>vtable of an embedded DLUT::DLLifecycleAdapter&lt;NS_SPRJ::CSPlainSceAdaptiveMutex&lt;-1&gt; &gt;, whose own fields aren't traced</summary>
     [FieldOffset(0x28)] public nint DLLifecycleAdapter_CSPlainSceAdaptiveMutex_1;

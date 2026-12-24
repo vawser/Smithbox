@@ -8,12 +8,15 @@ namespace Andre.Memory.ER;
 public unsafe struct CSPhysWorld
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
+
+    /// <summary>
+    /// Havok's physics world<br/>
+    /// Points to a hknpWorld<br/>
+    /// </summary>
+    [FieldOffset(0x8)] [Source("created by 18A9CC0 in the constructor")] public nint World;
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x20)] public ulong Unk_20;
-
-    /// <summary>vtable of an embedded DLKR::DLPlainLightMutex, whose own fields aren't traced</summary>
-    [FieldOffset(0x38)] public nint DLPlainLightMutex;
+    [FieldOffset(0x38)] public DLPlainLightMutex DLPlainLightMutex;
     [FieldOffset(0x68)] public ulong Unk_68;
 }

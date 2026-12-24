@@ -8,6 +8,7 @@ namespace Andre.Memory.NR;
 public unsafe struct PlayerGameData
 {
     [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x8)] public uint Unk_8;
     [FieldOffset(0x34)] [Source("base stat, read when the effective stats are computed")] public int Vigor;
     [FieldOffset(0x38)] [Source("base stat, read when the effective stats are computed")] public int Mind;
     [FieldOffset(0x3C)] [Source("base stat, read when the effective stats are computed")] public int Endurance;
@@ -21,6 +22,8 @@ public unsafe struct PlayerGameData
     [FieldOffset(0x6C)] [Source("state machine player stat getter")] public int Runes;
     [FieldOffset(0x70)] [Source("state machine player stat getter")] public int TotalRunes;
     [FieldOffset(0xBE)] [Source("state machine player stat getter")] public byte Gender;
+    [FieldOffset(0xC7)] public byte Unk_C7;
+    [FieldOffset(0xE8)] public uint Unk_E8;
     [FieldOffset(0x1B8)] [Source("base stat plus the active SpEffects' change, at most 99; state machine player stat getter")] public int EffectiveVigor;
     [FieldOffset(0x1BC)] [Source("base stat plus the active SpEffects' change, at most 99; state machine player stat getter")] public int EffectiveMind;
     [FieldOffset(0x1C0)] [Source("base stat plus the active SpEffects' change, at most 99; state machine player stat getter")] public int EffectiveEndurance;
@@ -42,4 +45,5 @@ public unsafe struct PlayerGameData
     [FieldOffset(0x830)] public MenuRefSpecialEffect* MenuRefSpecialEffect;
     [FieldOffset(0x840)] public MenuRefSpecialEffect* MenuRefSpecialEffect_840;
     [FieldOffset(0x858)] public ulong Unk_858;
+    [FieldOffset(0x868)] public uint Unk_868;
 }

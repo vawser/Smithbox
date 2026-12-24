@@ -2,16 +2,20 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSNetBonfireDb</summary>
+/// <summary>CS::CSNetBonfireDb. State of the graces, kept apart for the own world and the world of a host</summary>
 [GameClass("CS::CSNetBonfireDb", Vtable = 0x29CF920, Size = 0x38)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct CSNetBonfireDb
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x20)] public ulong Unk_20;
-    [FieldOffset(0x28)] public ulong Unk_28;
-    [FieldOffset(0x30)] public ulong Unk_30;
+    [FieldOffset(0x8)] [Source("1CA7A0 adds to this list when GameMan's world state slot is 0")] public nint OwnWorldGracesAllocator;
+
+    /// <summary>List of the graces of the player's own world (CSNetBonfireDbItem).</summary>
+    [FieldOffset(0x10)] [Source("1C98C0 writes it to the save")] public nint OwnWorldGracesHead;
+    [FieldOffset(0x18)] [Source("1CA1C0 empties the list until it is 0")] public long OwnWorldGraceCount;
+    [FieldOffset(0x20)] [Source("1CA7A0 adds to this list when GameMan's world state slot is 1")] public nint OtherWorldGracesAllocator;
+
+    /// <summary>List of the graces of the host's world while in multiplayer.</summary>
+    [FieldOffset(0x28)] [Source("1CA1C0 empties it, never written to the save")] public nint OtherWorldGracesHead;
+    [FieldOffset(0x30)] [Source("1CA1C0 empties the list until it is 0")] public long OtherWorldGraceCount;
 }

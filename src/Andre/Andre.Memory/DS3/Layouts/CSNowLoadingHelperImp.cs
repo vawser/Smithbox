@@ -14,4 +14,5 @@ public unsafe struct CSNowLoadingHelperImp
     [FieldOffset(0x40)] public uint Unk_40;
     [FieldOffset(0x44)] public uint Unk_44;
     [FieldOffset(0x48)] public uint Unk_48;
+    [FieldOffset(0x4D)] public byte Unk_4D;
 }

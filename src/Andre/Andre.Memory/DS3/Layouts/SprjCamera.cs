@@ -13,4 +13,5 @@ public unsafe struct SprjCamera
     [FieldOffset(0x18)] public SprjPersCam* PersCam_18;
     [FieldOffset(0x20)] public SprjPersCam* PersCam_20;
     [FieldOffset(0x28)] public uint Unk_28;
+    [FieldOffset(0x30)] public ulong Unk_30;
 }

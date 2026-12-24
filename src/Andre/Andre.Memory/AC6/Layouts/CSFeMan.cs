@@ -12,6 +12,7 @@ public unsafe struct CSFeMan
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x78)] public ulong Unk_78;
+    [FieldOffset(0x88)] public byte Unk_88;
     [FieldOffset(0x6A0)] public uint Unk_6A0;
     [FieldOffset(0x6A4)] public uint Unk_6A4;
     [FieldOffset(0x6B8)] public ulong Unk_6B8;
@@ -25,12 +26,14 @@ public unsafe struct CSFeMan
     [FieldOffset(0x2310)] public ulong Unk_2310;
     [FieldOffset(0x2CD8)] public float Unk_2CD8;
     [FieldOffset(0x2E21)] public byte Unk_2E21;
+    [FieldOffset(0x35F0)] public Vector4 Unk_35F0;
     [FieldOffset(0x3608)] public ulong Unk_3608;
     [FieldOffset(0x3620)] public ulong Unk_3620;
     [FieldOffset(0x36E0)] public ulong Unk_36E0;
     [FieldOffset(0x3718)] public int Unk_3718;
     [FieldOffset(0x3720)] public uint Unk_3720;
     [FieldOffset(0x3728)] public uint Unk_3728;
+    [FieldOffset(0x3734)] public float Unk_3734;
     [FieldOffset(0x3740)] public Vector4 Unk_3740;
     [FieldOffset(0x3754)] public byte Unk_3754;
     [FieldOffset(0x3757)] public byte Unk_3757;
@@ -63,6 +66,7 @@ public unsafe struct CSFeMan
     [FieldOffset(0x53BC)] public float Unk_53BC;
     [FieldOffset(0x53C0)] public float Unk_53C0;
     [FieldOffset(0x53D8)] public ulong Unk_53D8;
+    [FieldOffset(0x53E0)] public byte Unk_53E0;
     [FieldOffset(0x53E4)] public uint Unk_53E4;
     [FieldOffset(0x53F1)] public byte Unk_53F1;
     [FieldOffset(0x53F4)] public uint Unk_53F4;

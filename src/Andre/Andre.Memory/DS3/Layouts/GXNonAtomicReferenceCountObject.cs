@@ -14,5 +14,6 @@ public unsafe struct GXNonAtomicReferenceCountObject
 
     /// <summary>Points to a global4929E28</summary>
     [FieldOffset(0x30)] public nint Global_4929E28;
+    [FieldOffset(0x40)] public ulong Unk_40;
     [FieldOffset(0x48)] public ulong Unk_48;
 }

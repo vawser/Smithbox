@@ -8,5 +8,7 @@ namespace Andre.Memory.ER;
 public unsafe struct CSEventBloodStainCtrl
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
+
+    /// <summary>The bloodstain object of the player, null for none.</summary>
+    [FieldOffset(0x8)] [Source("setter 5FD3A0, getter 5FCF30; 5FCF40 resets the object but keeps the pointer")] public nint PlayerBloodStain;
 }

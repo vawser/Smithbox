@@ -8,5 +8,7 @@ namespace Andre.Memory.DS1R;
 public unsafe struct RepositoryData
 {
     [FieldOffset(0x0)] public IGameDataElem Base;
+    [FieldOffset(0x10)] public uint Unk_10;
+    [FieldOffset(0x1A)] public byte Unk_1A;
     [FieldOffset(0x10010)] public uint Unk_10010;
 }

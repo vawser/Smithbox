@@ -12,7 +12,8 @@ public unsafe struct CSNetMan
     [FieldOffset(0x9)] public byte Unk_9;
     [FieldOffset(0xA)] public byte Unk_A;
     [FieldOffset(0xB)] public byte Unk_B;
-    [FieldOffset(0xC)] public ushort Unk_C;
+    [FieldOffset(0xC)] public byte Unk_C;
+    [FieldOffset(0xD)] public byte Unk_D;
     [FieldOffset(0xE)] public byte Unk_E;
     [FieldOffset(0xF)] public byte Unk_F;
     [FieldOffset(0x10)] public byte Unk_10;
@@ -27,7 +28,7 @@ public unsafe struct CSNetMan
     [FieldOffset(0x48)] public CSNetMan_48* Unk_48;
     [FieldOffset(0x50)] public CSNetMan_50* Unk_50;
     [FieldOffset(0x58)] public CSNetMan_58* Unk_58;
-    [FieldOffset(0x60)] public nint Unk_60;
+    [FieldOffset(0x60)] public CSNetMan_60* Unk_60;
     [FieldOffset(0x68)] public CSNetMan_68* Unk_68;
 
     /// <summary>Points to a CS::CSNetPenaltyManager</summary>

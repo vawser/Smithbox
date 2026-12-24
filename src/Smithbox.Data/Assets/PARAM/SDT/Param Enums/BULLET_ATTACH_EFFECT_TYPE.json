@@ -48,7 +48,7 @@
       "Descriptions": [
         {
           "Language": "English",
-          "Text": "Ends other bullets that have Is Hit Flare when they touch it. Vanilla: moon flares."
+          "Text": "While flying, pushes away other bullets that have Is Pushed by Force Fields, like Force. It does not end them."
         }
       ]
     },
@@ -108,7 +108,7 @@
       "Descriptions": [
         {
           "Language": "English",
-          "Text": "Ends other bullets that have May Remote Detonate."
+          "Text": "Creates no field."
         }
       ]
     }

@@ -26,6 +26,7 @@ public unsafe struct SprjBulletManager_28
     [FieldOffset(0x810)] public uint Unk_810;
     [FieldOffset(0x838)] public ulong Unk_838;
     [FieldOffset(0x840)] public ulong Unk_840;
+    [FieldOffset(0x850)] public float Unk_850;
     [FieldOffset(0x858)] public SprjBulletManager_28* Unk_858;
     [FieldOffset(0x860)] public SprjRand_forDLRandomGenerator_DLRandomGeneratorXorshift Rand_forDLRandomGenerator_DLRandomGeneratorXorshift;
     [FieldOffset(0x880)] public ulong Unk_880;

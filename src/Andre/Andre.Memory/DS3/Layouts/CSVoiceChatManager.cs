@@ -8,6 +8,6 @@ namespace Andre.Memory.DS3;
 public unsafe struct CSVoiceChatManager
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ushort Unk_8;
+    [FieldOffset(0x9)] public byte Unk_9;
     [FieldOffset(0xA)] public byte Unk_A;
 }

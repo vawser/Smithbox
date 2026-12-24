@@ -10,5 +10,5 @@ public unsafe struct GetItemLog
     [FieldOffset(0x0)] public MessageLite Base;
     [FieldOffset(0x38)] public uint Unk_38;
     [FieldOffset(0x40)] public ulong Unk_40;
-    [FieldOffset(0x48)] public ulong Unk_48;
+    [FieldOffset(0x48)] public uint Unk_48;
 }

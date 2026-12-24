@@ -15,9 +15,11 @@ public unsafe struct GXSLODDataMaker
     [FieldOffset(0x28)] public ulong Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
     [FieldOffset(0x48)] public ulong Unk_48;
+    [FieldOffset(0x50)] public byte Unk_50;
     [FieldOffset(0x58)] public ulong Unk_58;
     [FieldOffset(0x60)] public ulong Unk_60;
     [FieldOffset(0x78)] public ulong Unk_78;
+    [FieldOffset(0x88)] public uint Unk_88;
 
     /// <summary>Points to a GXSR::GXSLODBillboardResource</summary>
     [FieldOffset(0x90)] public nint GXSLODBillboardResource;
@@ -39,6 +41,7 @@ public unsafe struct GXSLODDataMaker
 
     /// <summary>Points to a GXSR::GXSLODDataMakerGUI</summary>
     [FieldOffset(0x190)] public nint GXSLODDataMakerGUI;
+    [FieldOffset(0x198)] public ulong Unk_198;
     [FieldOffset(0x1A0)] public GXSLODPreviewer GXSLODPreviewer;
     [FieldOffset(0x3C0)] public ulong Unk_3C0;
     [FieldOffset(0x3C8)] public ulong Unk_3C8;

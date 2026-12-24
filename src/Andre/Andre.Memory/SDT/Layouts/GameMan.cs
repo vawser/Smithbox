@@ -149,9 +149,7 @@ public unsafe struct GameMan
     [FieldOffset(0xD97)] public byte Unk_D97;
     [FieldOffset(0xD9A)] public byte Unk_D9A;
     [FieldOffset(0xDA0)] public FD4TimeTemplate_float FD4TimeTemplate_float;
-
-    /// <summary>Points to a NS_SPRJ::CSResourceItemLotterySim</summary>
-    [FieldOffset(0xDC0)] public nint ResourceItemLotterySim;
+    [FieldOffset(0xDC0)] public CSResourceItemLotterySim* ResourceItemLotterySim;
     [FieldOffset(0xDD0)] public FD4FilePathBase_tag_FD4_FILEPATH_BASE_DLSTRING FD4FilePathBase_tag_FD4_FILEPATH_BASE_DLSTRING;
     [FieldOffset(0xE08)] public byte Unk_E08;
     [FieldOffset(0xE30)] public ulong Unk_E30;

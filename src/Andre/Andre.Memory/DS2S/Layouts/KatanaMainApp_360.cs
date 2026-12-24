@@ -4,7 +4,7 @@ namespace Andre.Memory.DS2S;
 
 /// <summary>What KatanaMainApp points to at 0x360. It has no vtable, so the game doesn't tell its name.</summary>
 [GameClass("KatanaMainApp+360")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x16C)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x19C)]
 public unsafe struct KatanaMainApp_360
 {
     [FieldOffset(0x8)] public float Unk_8;
@@ -25,4 +25,5 @@ public unsafe struct KatanaMainApp_360
     [FieldOffset(0x108)] public uint Unk_108;
     [FieldOffset(0x120)] public uint Unk_120;
     [FieldOffset(0x168)] public float Unk_168;
+    [FieldOffset(0x198)] public float Unk_198;
 }

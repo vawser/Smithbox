@@ -4,7 +4,7 @@ namespace Andre.Memory.NR;
 
 /// <summary>CS::CSPinManImp. Its size isn't known: the struct ends at the last field found.</summary>
 [GameClass("CS::CSPinManImp", Vtable = 0x2C79EC8)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x59)]
 public unsafe struct CSPinMan
 {
     [FieldOffset(0x0)] public nint Vtable;
@@ -20,4 +20,6 @@ public unsafe struct CSPinMan
     [FieldOffset(0x39)] public byte Unk_39;
     [FieldOffset(0x40)] public float Unk_40;
     [FieldOffset(0x48)] public ulong Unk_48;
+    [FieldOffset(0x50)] public ulong Unk_50;
+    [FieldOffset(0x58)] public byte Unk_58;
 }

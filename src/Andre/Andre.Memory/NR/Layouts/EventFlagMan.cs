@@ -7,6 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x190)]
 public unsafe struct EventFlagMan
 {
+    [FieldOffset(0x8)] public ulong Unk_8;
     [FieldOffset(0x10)] [Source("event flag viewer trace: 7 digits of a flag ID say its block")] public int BlockDigits;
     [FieldOffset(0x14)] [Source("event flag viewer trace: 10 to the power of BlockDigits")] public int BlockModulo;
     [FieldOffset(0x18)] [Source("event flag viewer trace: the last 3 digits say the flag in the block")] public int FlagDigits;
@@ -15,6 +16,8 @@ public unsafe struct EventFlagMan
     [FieldOffset(0x24)] [Source("event flag viewer trace")] public int SlotCount;
     [FieldOffset(0x28)] [Source("event flag viewer trace: the flags, BytesPerBlock for each slot, fixed while the game runs")] public nint Buffer;
     [FieldOffset(0x38)] [Source("event flag viewer trace: head of the map from block to slot")] public nint BlockTreeHead;
+    [FieldOffset(0x48)] public ulong Unk_48;
+    [FieldOffset(0x50)] public ulong Unk_50;
     [FieldOffset(0x58)] public ulong Unk_58;
     [FieldOffset(0x78)] public uint Unk_78;
     [FieldOffset(0x7C)] public byte Unk_7C;
@@ -34,12 +37,15 @@ public unsafe struct EventFlagMan
     [FieldOffset(0xF0)] public ulong Unk_F0;
     [FieldOffset(0xF8)] public ulong Unk_F8;
     [FieldOffset(0x100)] public ulong Unk_100;
+    [FieldOffset(0x108)] public ulong Unk_108;
     [FieldOffset(0x110)] public ulong Unk_110;
     [FieldOffset(0x118)] public ulong Unk_118;
     [FieldOffset(0x120)] public ulong Unk_120;
+    [FieldOffset(0x128)] public ulong Unk_128;
     [FieldOffset(0x130)] public ulong Unk_130;
     [FieldOffset(0x138)] public ulong Unk_138;
     [FieldOffset(0x140)] public ulong Unk_140;
+    [FieldOffset(0x148)] public ulong Unk_148;
     [FieldOffset(0x150)] public ulong Unk_150;
     [FieldOffset(0x158)] public uint Unk_158;
     [FieldOffset(0x168)] public ulong Unk_168;

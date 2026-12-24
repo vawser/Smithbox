@@ -19,10 +19,12 @@ public static class Singletons
     public static readonly Singleton<CSBulletManager> CSBulletManager = new("CS::CSBulletManagerImp", 0x3C0AE30, new("48 8B 0D ?? ?? ?? ?? 48 8B 93 40 03 00 00", 3, 7));
     public static readonly Singleton<CSCamera> CSCamera = new("CS::CSCameraImp", 0x3C0B0E8, new("48 8B 0D ?? ?? ?? ?? 48 8D 96 E0 00 00 00", 3, 7));
     public static readonly Singleton<CSCheatEOSImp> CSCheatEOSImp = new("CS::CSCheatEOSImp", 0x3C2C1A0, new("48 8B 05 ?? ?? ?? ?? 83 B8 A0 00 00 00 00", 3, 7));
+    public static readonly Singleton<CSChrAimCamAssistMan> CSChrAimCamAssistMan = new("CS::CSChrAimCamAssistManImpl", 0x3C0B320, new("4C 8B 35 ?? ?? ?? ?? 41 80 BE A0 00 00 00 00", 3, 7));
     public static readonly Singleton<CSClothImp> CSClothImp = new("CS::CSClothImp", 0x3C1DF70, new("48 8B 05 ?? ?? ?? ?? 80 78 44 00", 3, 7));
     public static readonly OpaqueSingleton CSDbgDistMeasureImp = new("CS::CSDbgDistMeasureImp", 0x3C102A8, new("48 8B 05 ?? ?? ?? ?? 48 85 C0 75 ?? 4C 8B 05 ?? ?? ?? ?? 4C 89 45 D7 8D 50 10", 3, 7));
     public static readonly Singleton<CSDbgSignboardMngImp> CSDbgSignboardMngImp = new("CS::CSDbgSignboardMngImp", 0x3C10698, new("48 8B 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC 3B 11", 3, 7));
     public static readonly Singleton<CSDeathBoxInsMan> CSDeathBoxInsMan = new("CS::CSDeathBoxInsManImpl", 0x3C0F590, new("48 89 05 ?? ?? ?? ?? E8 ?? ?? ?? ?? 3C 02 75 ??", 3, 7));
+    public static readonly OpaqueSingleton CSDebugBankPlayerMngImp = new("CS::CSDebugBankPlayerMngImp", 0x3C2A128, new("48 89 2D ?? ?? ?? ?? E9 ?? ?? ?? ?? 33 C9 E9 ?? ?? ?? ??", 3, 7));
     public static readonly Singleton<CSDelayDeleteMan> CSDelayDeleteMan = new("CS::CSDelayDeleteManImp", 0x442FB88, new("48 8B 0D ?? ?? ?? ?? 45 8B C6 E8 ?? ?? ?? ??", 3, 7));
     public static readonly Singleton<CSDistViewManager> CSDistViewManager = new("CS::CSDistViewManagerImp", 0x3C10808, new("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 49 8B CE", 3, 7));
     public static readonly Singleton<CSDlcImp> CSDlcImp = new("CS::CSDlcImp", 0x3C2D218, new("48 8B 0D ?? ?? ?? ?? C7 44 24 50 00 00 00 00", 3, 7));
@@ -81,6 +83,7 @@ public static class Singletons
     public static readonly Singleton<CSNetMan> CSNetMan = new("CS::CSNetManImp", 0x3C046A8, new("48 8B 0D ?? ?? ?? ?? 48 8B 49 40 48 8B D7", 3, 7));
     public static readonly Singleton<CSNetworkUserManager> CSNetworkUserManager = new("CS::CSNetworkUserManagerImp", 0x3C21E50, new("48 8B 0D ?? ?? ?? ?? 48 83 C1 78", 3, 7));
     public static readonly Singleton<CSNowLoadingHelperImp> CSNowLoadingHelperImp = new("CS::CSNowLoadingHelperImp", 0x3C09860, new("48 8B 0D ?? ?? ?? ?? 48 83 C4 70", 3, 7));
+    public static readonly Singleton<CSNpcBotMan> CSNpcBotMan = new("CS::CSNpcBotManImpl", 0x3C0B518, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 85 ?? ?? ?? ?? C3 0F 57 C0", 3, 7));
     public static readonly Singleton<CSOpenChrActivateThresholdRegionMan> CSOpenChrActivateThresholdRegionMan = new("CS::CSOpenChrActivateThresholdRegionManImpl", 0x3C17B48, new("48 83 3D ?? ?? ?? ?? 00 75 ?? 4C 8B 05 ?? ?? ?? ?? 4C 89 45 30 BA 08 00 00 00 B9 58 02 00 00", 3, 8));
     public static readonly OpaqueSingleton CSPS5ActivityImp = new("CS::CSPS5ActivityImp", 0x442F288, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 74 ?? 8B 17", 3, 7));
     public static readonly Singleton<CSPairAnimManager> CSPairAnimManager = new("CS::CSPairAnimManagerImp", 0x3C0EEE0, new("48 8B 0D ?? ?? ?? ?? 48 8B 97 D0 03 00 00", 3, 7));
@@ -168,7 +171,7 @@ public static class Singletons
     public static readonly OpaqueSingleton MsbRepository = new("CS::MsbRepositoryImp", 0x3C24388, new("48 8B 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? B0 01 C3", 3, 7));
     public static readonly Singleton<MsgCheckReportImp> MsgCheckReportImp = new("CS::MsgCheckReportImp", 0x442F688, new("48 8B 3D ?? ?? ?? ?? 48 89 5C 24 30", 3, 7));
     public static readonly Singleton<MsgRepository> MsgRepository = new("CS::MsgRepositoryImp", 0x3C246A8, new("48 8B 05 ?? ?? ?? ?? 8B 14 0F 48 8B C8", 3, 7));
-    public static readonly OpaqueSingleton MsgTagMan = new("CS::MsgTagManImp", 0x3C246B0, new("48 8B 0D ?? ?? ?? ?? 44 8B 45 A8", 3, 7));
+    public static readonly Singleton<MsgTagMan> MsgTagMan = new("CS::MsgTagManImp", 0x3C246B0, new("48 8B 0D ?? ?? ?? ?? 44 8B 45 A8", 3, 7));
     public static readonly Singleton<MtdRepository> MtdRepository = new("CS::MtdRepositoryImp", 0x3C1B6F0, new("48 8B 0D ?? ?? ?? ?? 48 8B 14 3E", 3, 7));
     public static readonly Singleton<NetLocalDebugBufferQueueImp> NetLocalDebugBufferQueueImp = new("CS::NetLocalDebugBufferQueueImp", 0x3C22150, new("48 8B 0D ?? ?? ?? ?? 8B 83 D0 00 00 00", 3, 7));
     public static readonly OpaqueSingleton NvaRepository = new("CS::NvaRepositoryImp", 0x3C21398, new("48 8B 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8B 41 48", 3, 7));
@@ -182,6 +185,7 @@ public static class Singletons
     public static readonly Singleton<RendMan> RendMan = new("CS::RendManImp", 0x3C22750, new("48 8B 2D ?? ?? ?? ?? 48 89 78 E8", 3, 7));
     public static readonly Singleton<RumbleMan> RumbleMan = new("CS::RumbleManImp", 0x3C10BE8, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 29 45 F0", 3, 7));
     public static readonly OpaqueSingleton RumblebndRepository = new("CS::RumblebndRepositoryImp", 0x3C28CA8, new("48 8B 0D ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 83 18 52 00 00", 3, 7));
+    public static readonly Singleton<ScaleformTexRepository> ScaleformTexRepository = new("CS::ScaleformTexRepositoryImp", 0x3C28D98, new("48 8B 0D ?? ?? ?? ?? 4D 8B C7 48 8D 54 24 20", 3, 7));
     public static readonly OpaqueSingleton ShaderbdleRepository = new("CS::ShaderbdleRepositoryImp", 0x3C1B928, new("48 8B 0D ?? ?? ?? ?? 44 88 64 24 20", 3, 7));
     public static readonly Singleton<SmallBaseAttachPointMan> SmallBaseAttachPointMan = new("CS::SmallBaseAttachPointManImp", 0x3C12538, new("48 83 3D ?? ?? ?? ?? 00 74 ?? 48 8D 45 38", 3, 8));
     public static readonly Singleton<SoundEventCheckMan> SoundEventCheckMan = new("CS::SoundEventCheckManImp", 0x3C2D128, new("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 8F E0 01 00 00", 3, 7));

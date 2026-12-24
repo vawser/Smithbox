@@ -15,4 +15,5 @@ public unsafe struct CSWorldSceneDrawParamManager
 
     /// <summary>vtable of an embedded NS_SPRJ::SprjFD4SceneDrawParam, whose own fields aren't traced</summary>
     [FieldOffset(0x28)] public nint SceneDrawParam;
+    [FieldOffset(0x1D0)] public float Unk_1D0;
 }

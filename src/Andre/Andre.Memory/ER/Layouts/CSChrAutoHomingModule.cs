@@ -7,7 +7,7 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct CSChrAutoHomingModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)] public CSChrModuleBase Base;
     [FieldOffset(0x40)] public ulong Unk_40;
     [FieldOffset(0x48)] public ulong Unk_48;
     [FieldOffset(0x80)] public ulong Unk_80;

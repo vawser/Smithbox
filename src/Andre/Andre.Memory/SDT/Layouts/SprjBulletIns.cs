@@ -39,4 +39,6 @@ public unsafe struct SprjBulletIns
     [FieldOffset(0xCB0)] public SprjBulletState BulletState_CB0;
     [FieldOffset(0xCE8)] public SprjBulletState BulletState_CE8;
     [FieldOffset(0xD18)] public SprjBulletIns* Unk_D18;
+    [FieldOffset(0xD20)] public ulong Unk_D20;
+    [FieldOffset(0xD28)] public ulong Unk_D28;
 }

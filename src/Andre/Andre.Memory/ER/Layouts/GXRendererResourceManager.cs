@@ -8,6 +8,7 @@ namespace Andre.Memory.ER;
 public unsafe struct GXRendererResourceManager
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public nint Unk_8;
-    [FieldOffset(0x10)] public ulong Unk_10;
+    [FieldOffset(0x8)] [Source("same constructor as the renderer's texture pool")] public GXRenderTexturePool* TexturePool;
+    [FieldOffset(0x10)] [Source("constructor argument")] public nint Allocator;
+    [FieldOffset(0x18)] [Source("critical section, taken when a request begins and released when it ends")] public nint Lock;
 }

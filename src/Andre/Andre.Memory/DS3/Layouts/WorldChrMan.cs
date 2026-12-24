@@ -16,6 +16,7 @@ public unsafe struct WorldChrMan
     [FieldOffset(0x28)] public ulong Unk_28;
     [FieldOffset(0x38)] public uint Unk_38;
     [FieldOffset(0x50)] public uint Unk_50;
+    [FieldOffset(0x78)] public uint Unk_78;
     [FieldOffset(0x80)] [Source("SpEffect give trace")] public PlayerIns* MainPlayer;
     [FieldOffset(0x88)] public ReplayGhostIns* ReplayGhostIns;
     [FieldOffset(0x90)] public byte Unk_90;
@@ -36,6 +37,7 @@ public unsafe struct WorldChrMan
     [FieldOffset(0x648)] public WorldChrMan_648* Unk_648;
     [FieldOffset(0x650)] public CSChrThread* ChrThread;
     [FieldOffset(0x65C)] public uint Unk_65C;
+    [FieldOffset(0x1A0C)] public byte Unk_1A0C;
     [FieldOffset(0x1FA0)] public ulong Unk_1FA0;
     [FieldOffset(0x2FE0)] public ulong Unk_2FE0;
     [FieldOffset(0x2FF0)] public uint Unk_2FF0;
@@ -51,6 +53,7 @@ public unsafe struct WorldChrMan
     [FieldOffset(0x3040)] public float Unk_3040;
     [FieldOffset(0x3044)] public byte Unk_3044;
     [FieldOffset(0x3048)] public float Unk_3048;
+    [FieldOffset(0x304C)] public ushort Unk_304C;
     [FieldOffset(0x3050)] public WorldChrManDbgImp* WorldChrManDbgImp_3050;
     [FieldOffset(0x3058)] public WorldChrManDbgImp* WorldChrManDbgImp_3058;
     [FieldOffset(0x3060)] public WorldChrManDbgImp* WorldChrManDbgImp_3060;

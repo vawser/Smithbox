@@ -35,7 +35,6 @@ public static class Singletons
     public static readonly Singleton<CSHkBehCustomManualSelectorGeneratorAdapterImpl> CSHkBehCustomManualSelectorGeneratorAdapterImpl = new("NS_SPRJ::CSHkBehCustomManualSelectorGeneratorAdapterImpl", 0x3D91D88, new("48 89 05 ?? ?? ?? ?? 4C 8B 03 4C 89 05 ?? ?? ?? ??", 3, 7));
     public static readonly Singleton<CSHkShapeRepository> CSHkShapeRepository = new("NS_SPRJ::CSHkShapeRepositoryImp", 0x3D93160, new("48 8B 0D ?? ?? ?? ?? C6 44 24 20 00 0F 28 DF", 3, 7));
     public static readonly Singleton<CSItemGetEffectImp> CSItemGetEffectImp = new("NS_SPRJ::CSItemGetEffectImp", 0x3D88928, new("48 8B 0D ?? ?? ?? ?? 83 B8 EC 20 00 00 FF", 3, 7));
-    public static readonly Singleton<CSKeyboardDebugMngImp> CSKeyboardDebugMngImp = new("NS_SPRJ::CSKeyboardDebugMngImp", 0x3D883F0, new("48 8B 35 ?? ?? ?? ?? 33 FF 48 8B E9", 3, 7));
     public static readonly Singleton<CSLoadBalancerImp> CSLoadBalancerImp = new("NS_SPRJ::CSLoadBalancerImp", 0x3D9C7E0, new("48 8B 05 ?? ?? ?? ?? FF 40 5C 48 8B 03", 3, 7));
     public static readonly OpaqueSingleton CSMapPartsGroupRepository = new("NS_SPRJ::CSMapPartsGroupRepositoryImp", 0x3D97DF0, new("48 8B 0D ?? ?? ?? ?? 40 88 6C 24 20 4C 8B CF", 3, 7));
     public static readonly OpaqueSingleton CSMapbndRepository = new("NS_SPRJ::CSMapbndRepositoryImp", 0x3D95DB8, null);

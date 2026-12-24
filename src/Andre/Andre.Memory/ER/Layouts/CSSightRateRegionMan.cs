@@ -2,15 +2,20 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSSightRateRegionManImpl. Its size isn't known: the struct ends at the last field found.</summary>
+/// <summary>CS::CSSightRateRegionManImpl. Its size isn't known: the struct ends at the last field found. Map regions that change how far enemies see a character standing in them</summary>
 [GameClass("CS::CSSightRateRegionManImpl")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x270)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x260)]
 public unsafe struct CSSightRateRegionMan
 {
-    [FieldOffset(0x0)] public ulong Unk_0;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x30)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
-    [FieldOffset(0x260)] public ulong Unk_260;
-    [FieldOffset(0x268)] public ulong Unk_268;
+    /// <summary>Memory source of RegionMap</summary>
+    [FieldOffset(0x0)] [Source("constructor 346760 stores it, 346AA0 frees the map head with it")] public nint RegionMapAllocator;
+
+    /// <summary>Head node of the map from map block ID to its loaded sight regions</summary>
+    [FieldOffset(0x8)] [Source("function 346B90 walks it for a CS::CSSightRateRegionIns that holds the character; 3FFA50 uses the result for ChrIns.AiSightRate")] public nint RegionMap;
+
+    /// <summary>Number of loaded sight regions</summary>
+    [FieldOffset(0x10)] [Source("tree insert 346400 adds one")] public long RegionCount;
+    [FieldOffset(0x20)] public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
+    [FieldOffset(0x250)] public ulong Unk_250;
+    [FieldOffset(0x258)] public ulong Unk_258;
 }

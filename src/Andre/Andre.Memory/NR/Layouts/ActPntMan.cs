@@ -4,11 +4,12 @@ namespace Andre.Memory.NR;
 
 /// <summary>CS::ActPntManImp. Its size isn't known: the struct ends at the last field found.</summary>
 [GameClass("CS::ActPntManImp", Vtable = 0x2C36560)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2439)]
 public unsafe struct ActPntMan
 {
     [FieldOffset(0x0)] public nint Vtable;
     [FieldOffset(0x10)] public ulong Unk_10;
     [FieldOffset(0x18)] public ulong Unk_18;
     [FieldOffset(0x20)] public ulong Unk_20;
+    [FieldOffset(0x2438)] public byte Unk_2438;
 }

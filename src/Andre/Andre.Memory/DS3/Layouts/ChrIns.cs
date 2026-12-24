@@ -44,6 +44,7 @@ public unsafe struct ChrIns
 
     /// <summary>Bit 2: PrecisionAiming (state machine 234 精密射撃中か)</summary>
     [FieldOffset(0x1A09)] public byte Flags_1A09;
+    public readonly bool PrecisionAiming => (Flags_1A09 >> 2 & 1) != 0;
     [FieldOffset(0x1A0A)] public byte Unk_1A0A;
     [FieldOffset(0x1A0B)] public byte Unk_1A0B;
     [FieldOffset(0x1A0C)] public byte Unk_1A0C;
@@ -84,15 +85,18 @@ public unsafe struct ChrIns
     [FieldOffset(0x1AB8)] public uint Unk_1AB8;
     [FieldOffset(0x1AC1)] public byte Unk_1AC1;
     [FieldOffset(0x1AC8)] public ulong Unk_1AC8;
+    [FieldOffset(0x1ADC)] public byte Unk_1ADC;
     [FieldOffset(0x1ADD)] public ushort Unk_1ADD;
     [FieldOffset(0x1AE0)] public ChrAttachSys ChrAttachSys;
     [FieldOffset(0x1B20)] public ulong Unk_1B20;
     [FieldOffset(0x1B34)] public float Unk_1B34;
     [FieldOffset(0x1B38)] public byte Unk_1B38;
+    [FieldOffset(0x1B80)] public byte Unk_1B80;
     [FieldOffset(0x1B84)] public float Unk_1B84;
     [FieldOffset(0x1B89)] public byte Unk_1B89;
     [FieldOffset(0x1B8C)] public float Unk_1B8C;
     [FieldOffset(0x1B90)] public float Unk_1B90;
+    [FieldOffset(0x1B94)] public byte Unk_1B94;
     [FieldOffset(0x1B96)] public byte Unk_1B96;
     [FieldOffset(0x1BA0)] public SprjEzVoidTask_SprjEzRabbitNoUpdateTask EzVoidTask_SprjEzRabbitNoUpdateTask;
     [FieldOffset(0x1BD0)] public SprjEzVoidTask_SprjEzRabbitNoUpdateTask EzVoidTask_SprjEzRabbitNoUpdateTask_1BD0;
@@ -122,6 +126,8 @@ public unsafe struct ChrIns
     [FieldOffset(0x1F5C)] public float Unk_1F5C;
     [FieldOffset(0x1F60)] public float Unk_1F60;
     [FieldOffset(0x1F64)] public float Unk_1F64;
+    [FieldOffset(0x1F68)] public byte Unk_1F68;
+    [FieldOffset(0x1F6C)] public ulong Unk_1F6C;
     [FieldOffset(0x1F78)] public ulong Unk_1F78;
     [FieldOffset(0x1F80)] public ulong Unk_1F80;
     [FieldOffset(0x1F90)] [Source("table of the character's modules")] public ChrModules* Modules;

@@ -2,15 +2,16 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>DLLG::DLAppender</summary>
-[GameClass("DLLG::DLAppender", Vtable = 0x30BCB88, Size = 0x48)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x48)]
+/// <summary>DLLG::DLAppender. Destination of log messages</summary>
+[GameClass("DLLG::DLAppender", Vtable = 0x30BCB88, Size = 0x40)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct DLAppender
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x10)] public ulong Unk_10;
-    [FieldOffset(0x18)] public ulong Unk_18;
-    [FieldOffset(0x30)] public ulong Unk_30;
-    [FieldOffset(0x40)] public ulong Unk_40;
+
+    /// <summary>The layout that turns messages into text</summary>
+    [FieldOffset(0x8)] [Source("the write function passes each message and the writer to it, and asks it for the opening and closing text of a file")] public DLLayout* Layout;
+
+    /// <summary>Name of the destination</summary>
+    [FieldOffset(0x10)] [Source("constructor argument; returned by the name function")] public DLString Name;
 }

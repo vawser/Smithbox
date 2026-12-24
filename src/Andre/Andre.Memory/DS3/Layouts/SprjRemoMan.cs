@@ -18,6 +18,7 @@ public unsafe struct SprjRemoMan
     /// <summary>Points to a NS_SPRJ::SprjRemoFactory</summary>
     [FieldOffset(0xE8)] public nint RemoFactory;
     [FieldOffset(0xF0)] public nint Unk_F0;
+    [FieldOffset(0x140)] public ulong Unk_140;
     [FieldOffset(0x154)] public uint Unk_154;
     [FieldOffset(0x168)] public ulong Unk_168;
     [FieldOffset(0x180)] public ulong Unk_180;

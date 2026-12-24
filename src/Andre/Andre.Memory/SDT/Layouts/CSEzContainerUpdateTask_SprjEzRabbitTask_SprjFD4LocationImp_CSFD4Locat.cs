@@ -10,6 +10,7 @@ public unsafe struct CSEzContainerUpdateTask_SprjEzRabbitTask_SprjFD4LocationImp
     [FieldOffset(0x0)] public SprjEzRabbitTask Base;
     [FieldOffset(0x28)] public ulong Unk_28;
     [FieldOffset(0x30)] public ulong Unk_30;
+    [FieldOffset(0x40)] public ulong Unk_40;
     [FieldOffset(0x440)] public SprjEzUpdateTask_SprjEzRabbitNoUpdateTask EzUpdateTask_SprjEzRabbitNoUpdateTask;
     [FieldOffset(0x470)] public uint Unk_470;
     [FieldOffset(0x474)] public uint Unk_474;

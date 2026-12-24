@@ -2,19 +2,49 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>FD4::FD4StepTemplateBase&lt;CS::CSEventCutsceneWarpCtrl,FD4::FD4StepBaseInterface&gt;. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("FD4::FD4StepTemplateBase<CS::CSEventCutsceneWarpCtrl,FD4::FD4StepBaseInterface>", Vtable = 0x2A77148)]
+/// <summary>FD4::FD4StepTemplateBase&lt;CS::CSEventCutsceneWarpCtrl,FD4::FD4StepBaseInterface&gt;. Step machine of the warp that follows a cutscene: a table of steps, the step that runs now and the step asked for next</summary>
+[GameClass("FD4::FD4StepTemplateBase<CS::CSEventCutsceneWarpCtrl,FD4::FD4StepBaseInterface>", Vtable = 0x2A77148, Size = 0xA8)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct FD4StepTemplateBase_CSEventCutsceneWarpCtrl_FD4StepBaseInterface
 {
     [FieldOffset(0x0)] public nint Vtable;
-    [FieldOffset(0x8)] public ulong Unk_8;
-    [FieldOffset(0x40)] public uint Unk_40;
-    [FieldOffset(0x44)] public int Unk_44;
-    [FieldOffset(0x48)] public byte Unk_48;
-    [FieldOffset(0x58)] public ulong Unk_58;
-    [FieldOffset(0x60)] public byte Unk_60;
-    [FieldOffset(0x61)] public byte Unk_61;
-    [FieldOffset(0xA0)] public byte Unk_A0;
-    [FieldOffset(0xA4)] public uint Unk_A4;
+
+    /// <summary>Table of the steps: 16 bytes per step, the step method and its name</summary>
+    [FieldOffset(0x8)] [Source("Execute indexes it by step in rows of 16 bytes")] public nint StepTable;
+
+    /// <summary>Components attached to steps by name; those of the current step run each frame before the step</summary>
+    [FieldOffset(0x10)] [Source("constructed here; Execute runs the components kept under the name of the step")] public FD4ComponentAttachSystemBase AttachedComponents;
+
+    /// <summary>Index of the step that runs now; -1 when the machine has finished</summary>
+    [FieldOffset(0x40)] [Source("Execute picks the row with it; the finished test compares it with -1")] public int CurrentStep;
+
+    /// <summary>Index of the step that runs next; -1 to finish</summary>
+    [FieldOffset(0x44)] [Source("written by the step request, copied to CurrentStep; assertion about an undefined destination step")] public int NextStep;
+
+    /// <summary>True to go on to the next step in the same frame instead of the next one, at most 128 steps a frame</summary>
+    [FieldOffset(0x48)] [Source("the loop in Execute goes on while it is set")] public bool RunNextStepNow;
+
+    /// <summary>Allocator used for the debug information of the machine</summary>
+    [FieldOffset(0x50)] [Source("constructor stores what the seed returns for the allocator; the component list and the string get the same one")] public nint Allocator;
+
+    /// <summary>How many times each step has run, one uint per step; null until the debug information is made</summary>
+    [FieldOffset(0x58)] [Source("allocated with one count per step, raised for the step that ran")] public nint StepRunCounts;
+
+    /// <summary>True if this machine may keep debug information</summary>
+    [FieldOffset(0x60)] [Source("tested before the debug information is made")] public bool IsDebugInfoAllowed;
+
+    /// <summary>True while the step counts, the step name and the forced debug step are in use</summary>
+    [FieldOffset(0x61)] [Source("gates the counts, the step name and the forced step in Execute")] public bool IsDebugInfoActive;
+
+    /// <summary>Text for the debug display of the machine</summary>
+    [FieldOffset(0x68)] [Source("inferred: string constructed here, emptied with the debug information when the machine is destroyed")] public DLString DebugText;
+
+    /// <summary>Name of the step that runs now, for debugging; only kept up to date while debug information is active</summary>
+    [FieldOffset(0x98)] [Source("Execute copies the name from the step table, ends as State Finished")] public nint CurrentStepName;
+
+    /// <summary>True if DebugStep is to replace the next step, once</summary>
+    [FieldOffset(0xA0)] [Source("Execute tests and clears it before using DebugStep")] public bool HasDebugStep;
+
+    /// <summary>Step to jump to for debugging; -1 for none</summary>
+    [FieldOffset(0xA4)] [Source("replaces the step in Execute when HasDebugStep is set")] public int DebugStep;
 }

@@ -22,6 +22,7 @@ public unsafe struct GameMan
     [FieldOffset(0xA70)] [Source("world reload trace")] public int SaveSlot;
     [FieldOffset(0xA74)] public uint Unk_A74;
     [FieldOffset(0xA80)] public uint Unk_A80;
+    [FieldOffset(0xA90)] public Vector4 Unk_A90;
     [FieldOffset(0xAA0)] public uint Unk_AA0;
     [FieldOffset(0xAA4)] public ulong Unk_AA4;
     [FieldOffset(0xAAC)] public byte Unk_AAC;
@@ -121,6 +122,7 @@ public unsafe struct GameMan
     [FieldOffset(0xD80)] public uint Unk_D80;
     [FieldOffset(0xD90)] public uint Unk_D90;
     [FieldOffset(0xD98)] public ulong Unk_D98;
+    [FieldOffset(0xDA0)] public uint Unk_DA0;
     [FieldOffset(0xDA8)] public ulong Unk_DA8;
     [FieldOffset(0xDBC)] public uint Unk_DBC;
     [FieldOffset(0xDC0)] public byte Unk_DC0;

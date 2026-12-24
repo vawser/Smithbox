@@ -5,7 +5,7 @@ namespace Andre.Memory.NR;
 
 /// <summary>CS::GameDataMan. Its size isn't known: the struct ends at the last field found.</summary>
 [GameClass("CS::GameDataMan")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x86C)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x849)]
 public unsafe struct GameDataMan
 {
     [FieldOffset(0x0)] public uint Unk_0;
@@ -65,6 +65,7 @@ public unsafe struct GameDataMan
     [FieldOffset(0x114)] public byte Unk_114;
     [FieldOffset(0x11C)] public byte Unk_11C;
     [FieldOffset(0x11D)] public byte Unk_11D;
+    [FieldOffset(0x120)] public ulong Unk_120;
     [FieldOffset(0x128)] public ulong Unk_128;
     [FieldOffset(0x130)] public ulong Unk_130;
     [FieldOffset(0x140)] public ulong Unk_140;
@@ -94,12 +95,13 @@ public unsafe struct GameDataMan
     [FieldOffset(0x1D8)] public Vector4 Unk_1D8;
     [FieldOffset(0x368)] public Vector4 Unk_368;
     [FieldOffset(0x388)] public Vector4 Unk_388;
+    [FieldOffset(0x3D8)] public ulong Unk_3D8;
     [FieldOffset(0x3E0)] public ulong Unk_3E0;
     [FieldOffset(0x3E8)] public ulong Unk_3E8;
     [FieldOffset(0x3F0)] public ulong Unk_3F0;
     [FieldOffset(0x3F8)] public Vector4 Unk_3F8;
     [FieldOffset(0x440)] public ulong Unk_440;
+    [FieldOffset(0x450)] public uint Unk_450;
     [FieldOffset(0x710)] public byte Unk_710;
     [FieldOffset(0x848)] public byte Unk_848;
-    [FieldOffset(0x868)] public uint Unk_868;
 }

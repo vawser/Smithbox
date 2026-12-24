@@ -8,7 +8,5 @@ namespace Andre.Memory.ER;
 public unsafe struct ScriptLuaBase
 {
     [FieldOffset(0x0)] public nint Vtable;
-
-    /// <summary>Points to a DLLU::DLLuaDetail&lt;DLLU::DLLuaVersionTag50&gt;</summary>
-    [FieldOffset(0xB8)] public nint DLLuaDetail_DLLuaVersionTag50;
+    [FieldOffset(0xB8)] public DLLuaDetail_DLLuaVersionTag50* DLLuaDetail_DLLuaVersionTag50;
 }

@@ -7,7 +7,7 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x120)]
 public unsafe struct CSChrCliffWindModule
 {
-    [FieldOffset(0x0)] public nint Vtable;
+    [FieldOffset(0x0)] public CSChrModuleBase Base;
 
     /// <summary>vtable of an embedded FD4::FD4TimeTemplate&lt;float&gt;, whose own fields aren't traced</summary>
     [FieldOffset(0x10)] public nint FD4TimeTemplate_float;

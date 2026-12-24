@@ -62,6 +62,17 @@ public unsafe struct StageRend
     /// <summary>Points to a Gsv::GsvGizmoManager</summary>
     [FieldOffset(0x770)] public nint GsvGizmoManager;
     [FieldOffset(0x778)] public nint Unk_778;
+    [FieldOffset(0x780)] public float Unk_780;
+    [FieldOffset(0x784)] public float Unk_784;
+    [FieldOffset(0x788)] public float Unk_788;
+    [FieldOffset(0x78C)] public float Unk_78C;
+    [FieldOffset(0x790)] public float Unk_790;
+    [FieldOffset(0x794)] public float Unk_794;
+    [FieldOffset(0x798)] public float Unk_798;
+    [FieldOffset(0x79C)] public float Unk_79C;
+    [FieldOffset(0x7A0)] public float Unk_7A0;
+    [FieldOffset(0x7A4)] public float Unk_7A4;
+    [FieldOffset(0x7A8)] public float Unk_7A8;
     [FieldOffset(0x7B0)] public ulong Unk_7B0;
     [FieldOffset(0x7B8)] public byte Unk_7B8;
     [FieldOffset(0x7B9)] public byte Unk_7B9;

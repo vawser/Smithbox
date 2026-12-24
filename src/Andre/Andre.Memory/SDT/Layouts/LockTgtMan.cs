@@ -17,6 +17,17 @@ public unsafe struct LockTgtMan
     [FieldOffset(0x2832)] public byte Unk_2832;
     [FieldOffset(0x2838)] public ChrCam* ChrCam;
     [FieldOffset(0x2840)] public uint Unk_2840;
+    [FieldOffset(0x2844)] public float Unk_2844;
+    [FieldOffset(0x2848)] public float Unk_2848;
+    [FieldOffset(0x284C)] public uint Unk_284C;
+    [FieldOffset(0x2850)] public float Unk_2850;
+    [FieldOffset(0x2860)] public float Unk_2860;
+    [FieldOffset(0x286C)] public float Unk_286C;
+    [FieldOffset(0x2878)] public float Unk_2878;
+    [FieldOffset(0x2884)] public float Unk_2884;
+    [FieldOffset(0x2890)] public float Unk_2890;
+    [FieldOffset(0x289C)] public float Unk_289C;
+    [FieldOffset(0x2908)] public uint Unk_2908;
     [FieldOffset(0x291C)] public float Unk_291C;
     [FieldOffset(0x2920)] public float Unk_2920;
     [FieldOffset(0x2924)] public float Unk_2924;

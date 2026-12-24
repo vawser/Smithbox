@@ -4,7 +4,7 @@ namespace Andre.Memory.DS3;
 
 /// <summary>SprjBulletManager. Its size isn't known: the struct ends at the last field found.</summary>
 [GameClass("SprjBulletManager")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1C1)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1C8)]
 public unsafe struct SprjBulletManager
 {
     [FieldOffset(0x0)] public ulong Unk_0;
@@ -57,4 +57,5 @@ public unsafe struct SprjBulletManager
     [FieldOffset(0x1A8)] public ulong Unk_1A8;
     [FieldOffset(0x1B8)] public ulong Unk_1B8;
     [FieldOffset(0x1C0)] public byte Unk_1C0;
+    [FieldOffset(0x1C4)] public float Unk_1C4;
 }

@@ -18,6 +18,8 @@ public unsafe struct SprjChrPhysicsModule
     [FieldOffset(0xB8)] public ulong Unk_B8;
     [FieldOffset(0xC0)] public ulong Unk_C0;
     [FieldOffset(0x1D9)] public byte Unk_1D9;
+    [FieldOffset(0x1F0)] public uint Unk_1F0;
+    [FieldOffset(0x1F4)] public uint Unk_1F4;
     [FieldOffset(0x2D8)] public byte Unk_2D8;
     [FieldOffset(0x310)] [Source("state machine 2012 壁に当たっているか")] public byte IsTouchingWall;
     [FieldOffset(0x38C)] public byte Unk_38C;

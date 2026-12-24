@@ -18,15 +18,11 @@ public unsafe struct SprjEventMan
 
     /// <summary>Points to a NS_SPRJ::SprjEventSoundCtrl</summary>
     [FieldOffset(0x30)] public nint EventSoundCtrl;
-
-    /// <summary>Points to a NS_SPRJ::SprjEventDamageInfo</summary>
-    [FieldOffset(0x38)] public nint EventDamageInfo;
+    [FieldOffset(0x38)] public SprjEventDamageInfo* EventDamageInfo;
     [FieldOffset(0x40)] public SprjEventDamObjHitInfo* EventDamObjHitInfo;
     [FieldOffset(0x48)] public SprjEventDamWallHitInfo* EventDamWallHitInfo;
     [FieldOffset(0x50)] public SprjEventContactChrInfo* EventContactChrInfo;
-
-    /// <summary>Points to a NS_SPRJ::SprjEventRigidHitInfo</summary>
-    [FieldOffset(0x58)] public nint EventRigidHitInfo;
+    [FieldOffset(0x58)] public SprjEventRigidHitInfo* EventRigidHitInfo;
     [FieldOffset(0x60)] public SprjEventSosSignCtrl* EventSosSignCtrl;
     [FieldOffset(0x68)] public SprjEventMultiWallCtrl* EventMultiWallCtrl;
     [FieldOffset(0x70)] public SprjEventObjActExecInfo* EventObjActExecInfo;
