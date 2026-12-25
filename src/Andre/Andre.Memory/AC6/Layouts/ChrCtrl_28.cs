@@ -1,0 +1,13 @@
+using System.Runtime.InteropServices;
+
+namespace Andre.Memory.AC6;
+
+/// <summary>What CS::ChrCtrl points to at 0x28. It has no vtable, so the game doesn't tell its name.</summary>
+[GameClass("CS::ChrCtrl+28")]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x8)]
+public unsafe struct ChrCtrl_28
+{
+    /// <summary>Not named yet. Seen: passed as r8 to virtual 0 of CS::ChrCtrl+28.</summary>
+    [FieldOffset(0x0)]
+    public ulong Unk_0;
+}

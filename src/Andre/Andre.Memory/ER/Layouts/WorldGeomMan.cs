@@ -283,15 +283,15 @@ public unsafe struct WorldGeomMan
     [Source("cleared when a reset starts, set when the index reaches the count")]
     public bool IsResetFinished;
 
-    /// <summary>Counts from 40 to 0 over and over while the assets are not ready.</summary>
+    /// <summary>Counts from 40 to 0 over and over while the shapes of broken assets are captured. Only used by the developers.</summary>
     [FieldOffset(0x170)]
-    [Source("6D50B0 counts it down from 40 while the check below fails and starts again at 40, nothing else reads it")]
-    public int NotReadyCountdown;
+    [Source("6D50B0 counts it down from 40 while the capture (6AAA00) isn't done and starts again at 40, nothing else reads it")]
+    public int BreakCaptureCountdown;
 
-    /// <summary>The assets around the asked position have finished loading.</summary>
+    /// <summary>The capture of the shapes of the map's broken assets has finished. Only used by the developers.</summary>
     [FieldOffset(0x174)]
-    [Source("6D50B0 stores the answer of the block at the position and the larger tiles over it")]
-    public bool IsReady;
+    [Source("6D50B0 stores the answer of 6AAA00, which breaks each asset of a block and writes \"cap_breakgeom:\" files (6B3330)")]
+    public bool IsBreakCaptureDone;
 
     /// <summary>Map ID of the map setting entry; -1 for none.</summary>
     [FieldOffset(0x178)]

@@ -22,7 +22,7 @@ public unsafe struct FD4StepTemplateBase_CSQuickMatchingCtrl_FD4StepBaseInterfac
 
     /// <summary>Index of the step that runs now; -1 when the machine has finished. 23 is the expedition itself.</summary>
     [FieldOffset(0x40)]
-    [Source("Execute B4E360 picks the row with it; the finished test B4F440 compares it with -1")]
+    [Source("Execute B4E360 picks the row with it; the finished test B4F440 compares it with -1; B4F910 goes on from 22 to 23, B4F500 tests 23")]
     public int CurrentStep;
 
     /// <summary>Index of the step that runs next; -1 to finish</summary>

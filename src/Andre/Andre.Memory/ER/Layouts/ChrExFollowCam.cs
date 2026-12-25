@@ -16,15 +16,15 @@ public unsafe struct ChrExFollowCam
     [Source("3B5410 sets it; 3B7BF0 reads the stick input through it")]
     public ChrCam* Owner;
 
-    /// <summary>Movement in metres that carries the player and the camera along.</summary>
+    /// <summary>Movement in metres of the object under the player, which carries the player and the camera along.</summary>
     [FieldOffset(0x120)]
-    [Source("3B11D0 copies it from the physics module's ExtraMove, 3B5AD0 adds it to all positions of the camera")]
-    public Vector4 ExtraMove;
+    [Source("3B11D0 copies it from the physics module's GroundMove, 3B5AD0 adds it to all positions of the camera")]
+    public Vector4 GroundMove;
 
-    /// <summary>Turn in radians that carries the camera along.</summary>
+    /// <summary>Turn in radians of the object under the player, which carries the camera along.</summary>
     [FieldOffset(0x130)]
-    [Source("copied beside ExtraMove; 3B5AD0 turns the camera around the player by its second value")]
-    public Vector4 ExtraTurn;
+    [Source("copied beside GroundMove; 3B5AD0 turns the camera around the player by its second value")]
+    public Vector4 GroundTurn;
 
     /// <summary>1 while the player turns the camera, then falls to 0.</summary>
     [FieldOffset(0x140)]
@@ -48,7 +48,7 @@ public unsafe struct ChrExFollowCam
 
     /// <summary>Pitch in radians the camera goes back to.</summary>
     [FieldOffset(0x160)]
-    [Source("3B7BF0 stores the pitch on input and moves the pitch back towards it at PitchReturnRate")]
+    [Source("3B7BF0 stores the pitch on input and otherwise moves the pitch back towards it; PitchKeepRate sets how fast")]
     public float RestPitch;
 
     /// <summary>Offset in metres from the character to the point the camera follows.</summary>
@@ -76,10 +76,10 @@ public unsafe struct ChrExFollowCam
     [Source("3B7570 sets 0.1 or 0.15")]
     public float DefaultFollowRate;
 
-    /// <summary>How fast the pitch goes back to RestPitch.</summary>
+    /// <summary>Share of the difference between the pitch and RestPitch that is left after 1/30 second; smaller means a faster return.</summary>
     [FieldOffset(0x1E0)]
-    [Source("3B7BF0 multiplies the way from the pitch to RestPitch by it")]
-    public float PitchReturnRate;
+    [Source("3B7BF0 multiplies the difference between the pitch and RestPitch by it, by 30 times the frame time; the constructor 3B3730 sets 0.3")]
+    public float PitchKeepRate;
 
     /// <summary>The camera lags behind the player a little; off, it stays in place.</summary>
     [FieldOffset(0x240)]

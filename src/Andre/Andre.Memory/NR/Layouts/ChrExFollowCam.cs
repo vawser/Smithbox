@@ -16,15 +16,15 @@ public unsafe struct ChrExFollowCam
     [Source("3725A0 sets it; 375980 reads the stick input through it")]
     public ChrCam* Owner;
 
-    /// <summary>Movement in metres that carries the player and the camera along.</summary>
+    /// <summary>Movement in metres of the object under the player, which carries the player and the camera along.</summary>
     [FieldOffset(0x120)]
-    [Source("36D740 copies it from the physics module's ExtraMove (+190)")]
-    public Vector4 ExtraMove;
+    [Source("36D740 copies it from the physics module's GroundMove (+190)")]
+    public Vector4 GroundMove;
 
-    /// <summary>Turn in radians that carries the camera along.</summary>
+    /// <summary>Turn in radians of the object under the player, which carries the camera along.</summary>
     [FieldOffset(0x130)]
-    [Source("36D740 copies it beside ExtraMove (+1A0)")]
-    public Vector4 ExtraTurn;
+    [Source("36D740 copies it beside GroundMove (+1A0)")]
+    public Vector4 GroundTurn;
 
     /// <summary>1 while the player turns the camera, then falls to 0.</summary>
     [FieldOffset(0x140)]
@@ -76,9 +76,9 @@ public unsafe struct ChrExFollowCam
     [Source("374F50 sets 0.1 or 0.15")]
     public float DefaultFollowRate;
 
-    /// <summary>How fast the pitch goes back to RestPitch.</summary>
+    /// <summary>How fast the pitch goes back to RestPitch. In Elden Ring the same place is the share of the way that is kept, so a smaller value may mean faster here too.</summary>
     [FieldOffset(0x210)]
-    [Source("1708755, the end of the turn function 375980, multiplies the way from the pitch to RestPitch by it")]
+    [Source("inferred: 1708755, the end of the turn function 375980, multiplies the way from the pitch to RestPitch by it")]
     public float PitchReturnRate;
 
     /// <summary>The camera lags behind the player a little; off, it stays in place.</summary>

@@ -120,9 +120,9 @@ public unsafe struct GXCompartmentShadowScene
     [Source("1B81EF0 writes one matrix per cascade")]
     public fixed float CascadeMatrices[64];
 
-    /// <summary>Four numbers per cascade, its offset and size inside the shadow map.</summary>
+    /// <summary>Four numbers per cascade, its size and then its offset inside the shadow map.</summary>
     [FieldOffset(0xC40)]
-    [Source("1B81EF0 scales and moves each cascade's matrix with them")]
+    [Source("1B81EF0 scales each cascade's matrix with the first two and moves it with the last two; the far edge is offset plus size")]
     public fixed float CascadeUvRects[16];
 
     [FieldOffset(0xC80)]

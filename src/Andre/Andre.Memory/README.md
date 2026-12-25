@@ -57,8 +57,8 @@ arithmetic, so it gives the address to read. Code loaded into the game can use `
 - `Unk_XX` is a field the game reads at that offset and size, whose meaning isn't known. "Not named yet. Seen: ..." in its
   summary lists what the game's code does with it. That is a clue, not a meaning. An unsigned type there says
   nothing about the sign, and an 8-byte one is often a pointer.
-- A field's summary says what it means, with units and values where they are known. Elden Ring and Nightreign have the most named
-  fields; in the other games most are still `Unk_XX`.
+- A field's summary says what it means, with units and values where they are known. Elden Ring, Nightreign and
+  Armored Core VI have the most named fields; in the other games most are still `Unk_XX`.
 - `[Source]` says how a named field is known; a number like `2C8B30` in it is a function's address, counted from the start of the
   executable. "inferred" means the meaning wasn't proven.
 - `Flags_XX` holds single bits, or small numbers a few bits wide. Each known one has a property of its own, such as

@@ -157,7 +157,7 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 15: HookshotMode (state machine 410 フックショットモード中か)<br/>
     /// Bit 17: IsUnableToDieByAnim. HP stops at 1 during this part of the animation (time act event 0 type 96 sets it; HP setter 427BC0 and can't-die check 4272D0 then keep 1 HP)<br/>
     /// Bit 18: IsPreciseShootingPossible. Precision aiming is allowed (behaviour script act 2012 SetIsPreciseShootingPossible)<br/>
-    /// Bit 21: ForcesSuperArmorBreak. The attack breaks the target's stance whatever is left of it (time act event 0 type 102 sets it; the stance damage code 48D980 reads it for the break)<br/>
+    /// Bit 21: StanceBreaksWhenHit. A hit breaks the character's stance at once during this part of the animation, whatever is left of it (time act event 0 type 102 sets it; the stance damage code 48D980 reads it from the owner of the super armor module, the character that is hit)<br/>
     /// Bit 24: HasAimYawOffset. AimYawOffset counts for this frame (time act event 705 sets it with AimYawOffset; 3C9D20 uses that only while it is set)<br/>
     /// Bit 25: IsFadedByAnim. The animation fades the character out or in (time act event 197 sets it together with the opacity it works out; 499D40 updates no body effects while it is set)<br/>
     /// Bit 26: CanDualCast (state machine 331 二重詠唱可能か)<br/>
@@ -179,7 +179,7 @@ public unsafe struct CSChrActionFlagModule
     public readonly bool HookshotMode => (Flags_58 >> 15 & 1) != 0;
     public readonly bool IsUnableToDieByAnim => (Flags_58 >> 17 & 1) != 0;
     public readonly bool IsPreciseShootingPossible => (Flags_58 >> 18 & 1) != 0;
-    public readonly bool ForcesSuperArmorBreak => (Flags_58 >> 21 & 1) != 0;
+    public readonly bool StanceBreaksWhenHit => (Flags_58 >> 21 & 1) != 0;
     public readonly bool HasAimYawOffset => (Flags_58 >> 24 & 1) != 0;
     public readonly bool IsFadedByAnim => (Flags_58 >> 25 & 1) != 0;
     public readonly bool CanDualCast => (Flags_58 >> 26 & 1) != 0;

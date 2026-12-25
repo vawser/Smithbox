@@ -74,9 +74,9 @@ public unsafe struct CSWorldGeomIns
     [Source("7007A0 copies PartsDrawParam.DistantViewModel_PlayDist, 705480 adds and subtracts it")]
     public float DistantModelPlayDist;
 
-    /// <summary>Distance in metres to the player in which a limited asset is loaded; 0 or less for no limit.</summary>
+    /// <summary>The asset is not loaded while the player is nearer than this distance in metres; 0 or less for no limit.</summary>
     [FieldOffset(0x170)]
-    [Source("7007A0 copies PartsDrawParam.LimtedActivate_BorderDist_forGrid (E968D0), 705790 compares the player's distance with it")]
+    [Source("7007A0 copies PartsDrawParam.LimtedActivate_BorderDist_forGrid (E968D0), 705790 treats the asset as out of range while the player is nearer than it")]
     public float LimitedActivateDist;
 
     /// <summary>Play in metres around LimitedActivateDist.</summary>
@@ -211,7 +211,7 @@ public unsafe struct CSWorldGeomIns
     /// Bit 18: IsInDisplayGroup. One of the asset's display groups is on (7019E0 clears and sets it from the shared bits of DisplayGroups and the groups in use)<br/>
     /// Bit 19: WasInDisplayGroup. IsInDisplayGroup of the update before (7019E0 copies IsInDisplayGroup here before it works the new value out, and starts a fade when they differ)<br/>
     /// Bit 20: IsLoadStepReached. No load or unload of the asset is running (7070A0 sets it when LoadStep gets to the wanted step, 7019E0 clears it when a new step is asked for)<br/>
-    /// Bit 23: IsNearForLimitedLoad. The player is near enough for a limited asset (705790 sets it inside LimitedActivateDist and clears it outside)<br/>
+    /// Bit 23: IsInsideLimitedActivateDist. The player is nearer than LimitedActivateDist, so the asset isn't loaded (705790 sets it inside LimitedActivateDist and clears it outside)<br/>
     /// Bit 28-31: BreakState. How broken the asset is, and which of its models and collisions are used: 0 intact, 1 broken, 2 second broken version. The code allows 3, but nothing found sets it (constructor 6F4770 sets 0; 6F9650 passes 1 and does nothing unless it is 0; 6F9200 passes 2 when the collision file has a second broken collision; 6FB1A0 limits it to 3)<br/>
     /// </summary>
     [FieldOffset(0x278)]
@@ -221,7 +221,7 @@ public unsafe struct CSWorldGeomIns
     public readonly bool IsInDisplayGroup => (Flags_278 >> 18 & 1) != 0;
     public readonly bool WasInDisplayGroup => (Flags_278 >> 19 & 1) != 0;
     public readonly bool IsLoadStepReached => (Flags_278 >> 20 & 1) != 0;
-    public readonly bool IsNearForLimitedLoad => (Flags_278 >> 23 & 1) != 0;
+    public readonly bool IsInsideLimitedActivateDist => (Flags_278 >> 23 & 1) != 0;
     public readonly int BreakState => (int)(Flags_278 >> 28 & 0xF);
 
     /// <summary>Not named yet. Seen: changed by a calculation with itself (or a calculation with CS::CSWorldGeomIns+27C); bits 4 tested; bits 10h tested.</summary>

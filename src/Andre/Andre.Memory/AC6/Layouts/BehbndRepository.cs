@@ -2,11 +2,11 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.AC6;
 
-/// <summary>BehbndRepository. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("BehbndRepository")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x8)]
+/// <summary>CS::BehbndRepositoryImp</summary>
+[GameClass("CS::BehbndRepositoryImp", Vtable = 0x3AE4110, Size = 0xA0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct BehbndRepository
 {
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    public FD4ResCap Base;
 }

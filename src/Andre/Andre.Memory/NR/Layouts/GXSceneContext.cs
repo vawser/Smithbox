@@ -317,18 +317,20 @@ public unsafe struct GXSceneContext
     [Source("base 2 logarithm of the tone map filter's value plus ExposureBias; copied to the child context")]
     public float Exposure;
 
+    /// <summary>Sum of all moves of the world origin, wrapped at BaseShiftLength.</summary>
     [FieldOffset(0xCA00)]
-    [Source("frame time added each step, wrapped at the next member")]
-    public Vector4 WrappedTime;
+    [Source("1BBFA20 adds the move of the world origin it is given and wraps the sum at BaseShiftLength; 1BBD760 copies it into the shader values of the scene")]
+    public Vector4 WrappedWorldShift;
 
-    /// <summary>WrappedTime starts again from 0 at this value.</summary>
+    /// <summary>WrappedWorldShift starts again from 0 at this value, in metres.</summary>
     [FieldOffset(0xCA10)]
-    [Source("set to 128; function 1BBFA20 divides WrappedTime by it and keeps the remainder")]
-    public float TimeWrapLength;
+    [Source("the constructor 1BBA7B0 sets 128; 1BBFA20 divides WrappedWorldShift by it and keeps the remainder")]
+    public float BaseShiftLength;
 
+    /// <summary>Sum of all moves of the world origin.</summary>
     [FieldOffset(0xCA20)]
-    [Source("frame time added each step without wrapping")]
-    public Vector4 TotalTime;
+    [Source("1BBFA20 adds the move of the world origin without wrapping; 1BBD760 copies it into the shader values of the scene")]
+    public Vector4 TotalWorldShift;
 
     /// <summary>Hue shift of the environment map, in radians.</summary>
     [FieldOffset(0xCA30)]

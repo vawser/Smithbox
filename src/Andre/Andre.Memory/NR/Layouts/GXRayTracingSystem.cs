@@ -194,10 +194,10 @@ public unsafe struct GXRayTracingSystem
     [Source("1C19CE0 and 1C1A550 do nothing when it is 0")]
     public bool CountsBuilds;
 
-    /// <summary>Number of free ray tracing world ids, 8 at most.</summary>
+    /// <summary>Number of free ids, 8 at most, under which the graphics card signals that the update of a ray tracing world is done.</summary>
     [FieldOffset(0x1E0)]
-    [Source("1C1A620 takes an id and lowers it; 1C1A6B0 gives one back")]
-    public ulong FreeWorldIdCount;
+    [Source("1C1A620 takes an id and lowers it; 1C1A6B0 gives one back; 1C64520 signals the end of a world update under such an id")]
+    public ulong FreeSignalIdCount;
 
     /// <summary>Debug: menu of the ray tracing system.</summary>
     [FieldOffset(0x1E8)]

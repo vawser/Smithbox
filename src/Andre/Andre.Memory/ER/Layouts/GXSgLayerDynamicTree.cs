@@ -27,14 +27,14 @@ public unsafe struct GXSgLayerDynamicTree
 
     [FieldOffset(0x78)]
     [Source("start of the table that 1AEAC90 fills; 1AEB4D0 frees the table")]
-    public nint LayersAllocator;
+    public nint EntityListsAllocator;
 
     [FieldOffset(0x80)]
-    [Source("1AEAF80 asks 1AEAC90 for 13 layers; 1AEB140 counts up to it")]
-    public ulong LayerCount;
+    [Source("1AEAF80 asks 1AEAC90 for 13 lists; 1AEB140 counts up to it")]
+    public ulong EntityListCount;
 
-    /// <summary>One list of objects for each layer.</summary>
+    /// <summary>Lists of the entities in the tree; the address of an entity decides its list.</summary>
     [FieldOffset(0x88)]
-    [Source("1AEB3E0 and 1AEB590 pick the list of a layer from it, 20h bytes each")]
-    public nint Layers;
+    [Source("1AEB3E0 and 1AEB590 pick a list by the address of the entity modulo 13, 20h bytes each")]
+    public nint EntityLists;
 }

@@ -152,10 +152,10 @@ public unsafe struct CSSessionManager
     [Source("3FAF60 uses it as the player count where MultiPlayCorrectionParam.bOverrideSpEffect is 0, CB5FE0 sends it to each player who joins")]
     public int OtherPlayerCountOverride;
 
-    /// <summary>OtherPlayerCountOverride is kept up to date.</summary>
+    /// <summary>OtherPlayerCountOverride follows the number of players; off during a boss fight, so that the number stays.</summary>
     [FieldOffset(0x178)]
-    [Source("update CB2B40 fills OtherPlayerCountOverride from the number of guests only while it is set and with 0 otherwise; 257C90 sets it, 255AB0 clears it")]
-    public bool IsGuestCountOverridden;
+    [Source("update CB2B40 counts OtherPlayerCountOverride anew only while it is set; 255AB0 clears it at the start of a boss fight, 257C90 sets it at the end")]
+    public bool IsPlayerCountUpdated;
 
     [FieldOffset(0x180)]
     [Source("created by the constructor")]

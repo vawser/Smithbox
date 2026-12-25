@@ -125,7 +125,7 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 15: IsTurningDisabled. The current animation doesn't let the character turn (time act event 0 type 7 sets it; the movement update 3CC000 leaves the turning speed out while it is set)<br/>
     /// Bit 17: IsUnableToDieByAnim. HP stops at 1 during this part of the animation (time act event 0 type 96 sets it; can't-die check 437D30 reads it)<br/>
     /// Bit 18: IsPreciseShootingPossible. Precision aiming is allowed (behaviour script act 2012 SetIsPreciseShootingPossible)<br/>
-    /// Bit 21: ForcesSuperArmorBreak. The attack breaks the target's stance whatever is left of it (time act event 0 type 102 sets it; the stance damage code 47E4E0 reads it for the break)<br/>
+    /// Bit 21: StanceBreaksWhenHit. A hit breaks the character's stance at once during this part of the animation, whatever is left of it (time act event 0 type 102 sets it; the stance damage code 47E4E0 reads it from the owner of the super armor module, the character that is hit)<br/>
     /// Bit 24: HasAimYawOffset. AimYawOffset counts for this frame (time act event 705 (42BE00) sets it with AimYawOffset; the debug drawing 3EA4D0 uses that only while it is set)<br/>
     /// Bit 25: IsFadedByAnim. The animation fades the character out or in (time act event 197 (429FC0) sets it together with the opacity it works out; 488B80 updates no body effects while it is set)<br/>
     /// Bit 26: CanDualCast (state machine 331 二重詠唱可能か)<br/>
@@ -147,7 +147,7 @@ public unsafe struct CSChrActionFlagModule
     public readonly bool IsTurningDisabled => (AnimFlags >> 15 & 1) != 0;
     public readonly bool IsUnableToDieByAnim => (AnimFlags >> 17 & 1) != 0;
     public readonly bool IsPreciseShootingPossible => (AnimFlags >> 18 & 1) != 0;
-    public readonly bool ForcesSuperArmorBreak => (AnimFlags >> 21 & 1) != 0;
+    public readonly bool StanceBreaksWhenHit => (AnimFlags >> 21 & 1) != 0;
     public readonly bool HasAimYawOffset => (AnimFlags >> 24 & 1) != 0;
     public readonly bool IsFadedByAnim => (AnimFlags >> 25 & 1) != 0;
     public readonly bool CanDualCast => (AnimFlags >> 26 & 1) != 0;

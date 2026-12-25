@@ -652,7 +652,7 @@ public unsafe struct GXToneMapFilter
     [Source("function 1D68C80 loads \"ToneMapDynamicResolutionVS\"")]
     public nint DynamicResolutionVertexShader;
 
-    /// <summary>Pixel shaders in this order: 1-4 write the tone curve, 5-13 tone map modes, 14-19 auto exposure, 20 local exposure, 21-26 bloom, 27 shows the lookup texture, 28-33 final image.</summary>
+    /// <summary>Pixel shaders, counted from 0: 0 halves the picture, 1-4 write the tone curve, 5-13 tone map modes, 14-19 auto exposure, 20 local exposure, 21-26 bloom, 27 shows the lookup texture, 28-33 final image.</summary>
     [FieldOffset(0xE58)]
     [Source("function 1D68C80 loads the 34 \"ToneMap_\" names listed at 3AB18D0, from DownSample2x2 to PostOETFFeedBack")]
     public fixed ulong PixelShaders[34];

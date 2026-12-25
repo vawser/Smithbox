@@ -7,9 +7,11 @@ namespace Andre.Memory.AC6;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x127)]
 public unsafe struct CSDrawGroupDebugManager
 {
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x125)]
     public byte Unk_125;
 
+    /// <summary>Not named yet. Seen: compared with 0; copied to another object.</summary>
     [FieldOffset(0x126)]
     public byte Unk_126;
 }

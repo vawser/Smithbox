@@ -117,12 +117,12 @@ public unsafe struct CSChrPhysicsModule
     public nint CapsuleShape;
 
     /// <summary>
-    /// Shape that is cast down to find how far the character may be pulled to the ground.<br/>
+    /// Shape that is cast up to find how far the character may be lifted before it moves.<br/>
     /// Points to a hknpShape<br/>
     /// </summary>
     [FieldOffset(0xB8)]
-    [Source("464BD0 builds it; 464840 casts it down by GroundSnapDistance to find how far the capsule may drop")]
-    public nint SnapTestShape;
+    [Source("464BD0 builds it; 464840 casts it up by GroundSnapDistance to find how far the capsule may be lifted")]
+    public nint StepUpTestShape;
 
     /// <summary>
     /// Shape that is cast down to find the ground.<br/>
@@ -152,14 +152,14 @@ public unsafe struct CSChrPhysicsModule
     [Source("update 460AA0 copies it from its argument; 467F00 adds it to Rotation")]
     public Quaternion MoveRotation;
 
-    /// <summary>How far the proxies were lowered to the ground in this update.</summary>
+    /// <summary>How far in metres the proxies were lifted before the move of this update, so that the character climbs steps.</summary>
     [FieldOffset(0x100)]
-    [Source("466070 stores the snap distance it really uses, shortened by 464840; 461700 clears it")]
-    public float AppliedGroundSnap;
+    [Source("466070 adds it to the height of the proxies: GroundSnapDistance, shortened by 464840; 461700 clears it")]
+    public float AppliedStepUp;
 
-    /// <summary>How far below the feet the character still sticks to the ground.</summary>
+    /// <summary>How far below the feet the character still sticks to the ground, and how far it is lifted to climb steps.</summary>
     [FieldOffset(0x104)]
-    [Source("468B20 accepts ground up to this far below; 460AA0 sets it")]
+    [Source("468B20 accepts ground up to this far below; 466070 lifts the proxies by it before the move; 460AA0 sets it")]
     public float GroundSnapDistance;
 
     /// <summary>Replaces GroundSnapDistance for one update; -1 is off.</summary>
@@ -217,15 +217,15 @@ public unsafe struct CSChrPhysicsModule
     [Source("467F00 turns the character by its Y times the frame time; 4614F0 clears it after each update")]
     public Vector4 ExtraTurnVelocity;
 
-    /// <summary>Movement in metres added in each update.</summary>
+    /// <summary>Movement in metres of the object under the character in this update; the character is moved along.</summary>
     [FieldOffset(0x180)]
-    [Source("466070 and 465DA0 add it to Position and FallStartPosition in every update")]
-    public Vector4 ExtraMove;
+    [Source("3FFC20 works out the movement of the object behind GroundInsHandle (45CA70) and stores it, else zero; 466070 and 465DA0 add it to Position and FallStartPosition")]
+    public Vector4 GroundMove;
 
-    /// <summary>Rotation in radians added in each update; only Y, the turn around the vertical axis, is used.</summary>
+    /// <summary>Turn in radians of the object under the character in this update; only Y, the turn around the vertical axis, is used.</summary>
     [FieldOffset(0x190)]
-    [Source("467F00 adds its Y to ExtraTurnVelocity times the frame time and turns the character by the sum")]
-    public Vector4 ExtraTurn;
+    [Source("3FFC20 stores it beside GroundMove; 467F00 adds its Y to ExtraTurnVelocity times the frame time and turns the character by the sum")]
+    public Vector4 GroundTurn;
 
     /// <summary>The character hangs in the air without falling.</summary>
     [FieldOffset(0x1A0)]

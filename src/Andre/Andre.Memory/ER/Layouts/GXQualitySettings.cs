@@ -321,10 +321,10 @@ public unsafe struct GXQualitySettings
     [Source("copied from Gconfig_VolumetricEffectQuality.fogVolumeEdgeCorrectionLevel")]
     public byte FogVolumeEdgeCorrectionLevel;
 
-    /// <summary>The param's number is reduced to yes or no.</summary>
+    /// <summary>Added to the sample count of each fog volume, which stays between 8 and 64; 0 changes nothing.</summary>
     [FieldOffset(0xC9)]
-    [Source("Gconfig_VolumetricEffectQuality.fogVolumeRayMarcingSampleCountOffset is not 0")]
-    public bool FogVolumeHasSampleOffset;
+    [Source("copied from Gconfig_VolumetricEffectQuality.fogVolumeRayMarcingSampleCountOffset; 1A3A380 and 1A3AAB0 add it as a signed number to the ray marching sample count of a fog volume")]
+    public sbyte FogVolumeSampleOffset;
 
     [FieldOffset(0xCA)]
     [Source("copied from Gconfig_VolumetricEffectQuality.fogVolumeShadowEnabled")]
