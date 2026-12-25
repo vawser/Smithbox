@@ -7,11 +7,15 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x889)]
 public unsafe struct CSPcKeyConfigImp
 {
+    /// <summary>Default of ButtonPromptKind.</summary>
     [FieldOffset(0x0)]
-    public byte Unk_0;
+    [Source("243330 copies it to ButtonPromptKind on a reset")]
+    public sbyte DefaultButtonPromptKind;
 
+    /// <summary>Which buttons prompts show: 0 = controller, 1 = keyboard and mouse.</summary>
     [FieldOffset(0x4)]
-    public byte Unk_4;
+    [Source("242BD0 picks the key of an action by it; 754720 and 754ED0 pick other pictures and texts")]
+    public sbyte ButtonPromptKind;
 
     /// <summary>Default keys of the 54 actions, 5 numbers each.</summary>
     [FieldOffset(0x8)]
@@ -23,8 +27,10 @@ public unsafe struct CSPcKeyConfigImp
     [Source("written by the key settings menu and the save load")]
     public fixed int KeyBindings[270];
 
+    /// <summary>Default mouse settings, in the order of the settings from MouseSensitivity on.</summary>
     [FieldOffset(0x878)]
-    public ulong Unk_878;
+    [Source("243330 and 95CFE0 copy the 8 bytes over the mouse settings that follow")]
+    public fixed byte DefaultMouseSettings[8];
 
     /// <summary>Mouse camera speed.</summary>
     [FieldOffset(0x880)]

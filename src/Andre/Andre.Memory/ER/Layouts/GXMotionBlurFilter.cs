@@ -11,47 +11,86 @@ public unsafe struct GXMotionBlurFilter
     public nint Vtable;
 
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("function 1B4A240 stores its argument; the caller passes GXRenderingSystem.PostProcessManager")]
+    public GXPostProcessManager* PostProcessManager;
 
+    /// <summary>Width of the picture in pixels.</summary>
+    [FieldOffset(0x10)]
+    [Source("function 1B4A240 copies its options here; 1B4B8B0 makes BlurTarget0 and 1 with it")]
+    public int Width;
+
+    /// <summary>Height of the picture in pixels.</summary>
     [FieldOffset(0x14)]
-    public uint Unk_14;
+    [Source("function 1B4A240; 1B4B8B0 makes BlurTarget0 and 1 with it")]
+    public int Height;
 
+    /// <summary>Pixel format of the picture (DXGI number).</summary>
+    [FieldOffset(0x18)]
+    [Source("function 1B4A240; 1B4B8B0 makes BlurTarget0 and 1 with it")]
+    public int ColorFormat;
+
+    /// <summary>Width of the image with the movement of each pixel. Halved when it is as big as the picture and ForceScaledVelocityBuffer is on.</summary>
+    [FieldOffset(0x1C)]
+    [Source("function 1B4A240; 1B4B8B0 makes VelocityTarget with it")]
+    public int VelocityWidth;
+
+    [FieldOffset(0x20)]
+    [Source("function 1B4A240; 1B4B8B0 makes VelocityTarget with it")]
+    public int VelocityHeight;
+
+    /// <summary>Pixel format of the image with the movement of each pixel (DXGI number).</summary>
     [FieldOffset(0x24)]
-    public uint Unk_24;
+    [Source("function 1B4A240; 22h (two 16 bit floats) for the second filter")]
+    public int VelocityFormat;
 
+    [FieldOffset(0x28)]
+    [Source("function 1B4B8B0 makes no targets when it is set")]
+    public bool SkipsTargets;
+
+    /// <summary>Set for the second filter, which blurs fur.</summary>
     [FieldOffset(0x29)]
-    public byte Unk_29;
+    [Source("function 1A20880 sets it in the options of GXSceneContext.MotionBlurFilter2 only")]
+    public bool IsFurBlur;
 
-    [FieldOffset(0x38)]
-    public ulong Unk_38;
+    [FieldOffset(0x2C)]
+    [Source("function 1B4A240 sets it at its end")]
+    public bool IsCreated;
 
-    [FieldOffset(0x40)]
-    public ulong Unk_40;
+    /// <summary>Pixel shaders in this order: 1 plain blur, 2-3 camera movement, 4 old widening, 5-8 packing and shrinking the movement image, 9-13 widening it, 14-21 the blur, each kind normal and in both directions.</summary>
+    [FieldOffset(0x30)]
+    [Source("1B4A240 loads the 21 \"MotionBlur\" names listed at 3C2C540")]
+    public fixed ulong PixelShaders[21];
 
-    [FieldOffset(0x48)]
-    public ulong Unk_48;
-
-    [FieldOffset(0x70)]
-    public ulong Unk_70;
-
+    /// <summary>First of two images the blur is drawn into in turn.</summary>
     [FieldOffset(0x160)]
-    public ulong Unk_160;
+    [Source("1B4B8B0 makes it at full size; 1B4C830 blurs into the two in turn")]
+    public GXRenderTarget2D* BlurTarget0;
 
+    /// <summary>Second of two images the blur is drawn into in turn.</summary>
     [FieldOffset(0x168)]
-    public ulong Unk_168;
+    [Source("1B4B8B0 makes it like BlurTarget0")]
+    public GXRenderTarget2D* BlurTarget1;
 
+    /// <summary>Movement and depth of each pixel.</summary>
     [FieldOffset(0x170)]
-    public ulong Unk_170;
+    [Source("1B4B8B0 makes it at the velocity size; 1B4BBD0 draws movement and depth into it")]
+    public GXRenderTarget2D* VelocityTarget;
 
+    /// <summary>First of two small movement images, widened in turn.</summary>
     [FieldOffset(0x178)]
-    public ulong Unk_178;
+    [Source("1B4B8B0 makes it half as big as VelocityTarget; 1B4B420 shrinks VelocityTarget into it")]
+    public GXRenderTarget2D* SmallVelocityTarget0;
 
+    /// <summary>Second of two small movement images, widened in turn.</summary>
     [FieldOffset(0x180)]
-    public ulong Unk_180;
+    [Source("1B4B8B0 makes it like SmallVelocityTarget0; 1B4B0B0 and 1B4ADF0 widen the movement into it")]
+    public GXRenderTarget2D* SmallVelocityTarget1;
 
+    /// <summary>Not named yet. Seen: address passed as rdx to 19F24D0; passed as rcx to 1AF1CA0; tested for 0.</summary>
     [FieldOffset(0x188)]
     public ulong Unk_188;
 
+    /// <summary>Not named yet. Seen: address passed as rdx to 19F24D0; passed as rcx to 1AF1CA0; copied to another object.</summary>
     [FieldOffset(0x190)]
     public ulong Unk_190;
 
@@ -116,9 +155,12 @@ public unsafe struct GXMotionBlurFilter
     [Source("1B4A790 stores the chosen time")]
     public float SimulationTime;
 
+    /// <summary>Not named yet. Seen: set to 1.</summary>
     [FieldOffset(0x1D8)]
     public byte Unk_1D8;
 
+    /// <summary>Constant buffer of the motion blur shaders.</summary>
     [FieldOffset(0x1E0)]
-    public ulong Unk_1E0;
+    [Source("1B4A240 makes it with 140h bytes; 1B4C830 fills it")]
+    public nint ConstantBuffer;
 }

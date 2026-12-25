@@ -32,6 +32,7 @@ public unsafe struct CSCamera
     [Source("picks which of the three source cameras is copied to the result, low six bits cleared after each update")]
     public int SourceFlags;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x30)]
     public ulong Unk_30;
 }

@@ -17,6 +17,7 @@ public unsafe struct CSSightRateRegionMan
     [Source("300200 adds the regions of a map block, 3003D0 takes them out; 300000, called for each character, searches it")]
     public nint RegionMap;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 

@@ -29,10 +29,12 @@ public unsafe struct GXRenderToTexture
     public bool IsDepthPooled;
 
     [FieldOffset(0x13)]
-    public byte Unk_13;
+    [Source("1AFBE10 sets it when it takes the colour texture from RenderTargetPool; 1AFBB90 gives it back there")]
+    public bool IsColorFromTargetPool;
 
     [FieldOffset(0x14)]
-    public byte Unk_14;
+    [Source("1AFBE10 sets it when it takes the depth texture from RenderTargetPool; 1AFBB90 gives it back there")]
+    public bool IsDepthFromTargetPool;
 
     [FieldOffset(0x18)]
     [Source("1AFC590 creates it")]
@@ -78,6 +80,8 @@ public unsafe struct GXRenderToTexture
     [Source("1AFBB90 returns the pooled textures to it")]
     public nint TexturePool;
 
+    /// <summary>A second pool the targets can come from.</summary>
     [FieldOffset(0x60)]
-    public ulong Unk_60;
+    [Source("1AFBB90 returns the textures to it (1B509A0, 1B50790)")]
+    public nint RenderTargetPool;
 }

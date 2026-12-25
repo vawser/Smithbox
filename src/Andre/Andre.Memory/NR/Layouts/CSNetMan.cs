@@ -11,6 +11,7 @@ public unsafe struct CSNetMan
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x8)]
     public byte Unk_8;
 
@@ -29,6 +30,7 @@ public unsafe struct CSNetMan
     [Source("the session's cleanup DF61E0 sets it, update 187710 clears it at its end, joining B1A790 gives up when it is set")]
     public bool HasSessionJustEnded;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSServerInterfaceImpl+170; tested for 0; set to 0.</summary>
     [FieldOffset(0xC)]
     public byte Unk_C;
 
@@ -37,6 +39,7 @@ public unsafe struct CSNetMan
     [Source("update 187710 sets it when E090E0 and DECB10 are both true, the same two tests as in Elden Ring")]
     public bool HasResumedFromSuspend;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xE)]
     public byte Unk_E;
 

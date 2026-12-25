@@ -31,22 +31,29 @@ public unsafe struct CSWorldSceneDrawParamManager
     [FieldOffset(0x308)]
     public ulong Unk_308;
 
+    /// <summary>Marks the maps' GPARAM settings, so that they follow a cutscene's time of day.</summary>
     [FieldOffset(0x310)]
-    public uint Unk_310;
+    [Source("inferred: BF00E0 passes it with the cutscene's time to 1BF0730, like Elden Ring's ABB970")]
+    public int MapGparamId;
 
+    /// <summary>Marks a cutscene's own GPARAM settings.</summary>
     [FieldOffset(0x314)]
-    public uint Unk_314;
+    [Source("inferred: BEFEA0 copies C0 of the cutscene's resources; BF00E0 gives the settings with this id the cutscene's time")]
+    public int CutsceneGparamId0;
 
     [FieldOffset(0x318)]
-    public uint Unk_318;
+    [Source("inferred: BEFEA0 copies C8 of the cutscene's resources; BF00E0 uses it like CutsceneGparamId0")]
+    public int CutsceneGparamId1;
 
     /// <summary>The cutscene's time of day is used in place of the map's.</summary>
     [FieldOffset(0x31C)]
     [Source("BEFEA0 sets it when a cutscene gives its time; BEFF80 clears it when the cutscene ends")]
     public bool IsCutsceneTimeActive;
 
+    /// <summary>The cutscene's time still has to be passed on.</summary>
     [FieldOffset(0x31D)]
-    public byte Unk_31D;
+    [Source("BEFEA0 sets it; BF00E0 passes the time on once and clears it")]
+    public bool HasNewCutsceneTime;
 
     /// <summary>A weather change waits to be handed to the maps.</summary>
     [FieldOffset(0x31E)]

@@ -10,10 +10,12 @@ public unsafe struct CSChrDataModule
     [FieldOffset(0x0)]
     public CSChrModuleBase Base;
 
-    /// <summary>vtable of an embedded CS::CSMsbPartsEne, whose own fields aren't traced</summary>
+    /// <summary>The character's part in the map file; its PartData is null when the character wasn't placed by one.</summary>
     [FieldOffset(0x10)]
-    public nint MsbPartsEne;
+    [Source("vtable of an embedded CS::CSMsbPartsEne, whose own fields aren't traced")]
+    public nint MsbPart;
 
+    /// <summary>Not named yet. Seen: compared with 0; points to an object: reads its +68 (UInt64).</summary>
     [FieldOffset(0x28)]
     public ulong Unk_28;
 
@@ -21,6 +23,10 @@ public unsafe struct CSChrDataModule
     [FieldOffset(0x60)]
     [Source("function 438CB0 stores it, 437770 looks the part up in it")]
     public nint MsbResource;
+
+    /// <summary>Not named yet. Seen: passed as r8 to 5CD428C; set to 0.</summary>
+    [FieldOffset(0x68)]
+    public ulong Unk_68;
 
     /// <summary>Index of the character's part in its map file; -1 when it wasn't placed by one.</summary>
     [FieldOffset(0x70)]
@@ -37,17 +43,60 @@ public unsafe struct CSChrDataModule
     [Source("function 438CB0 takes it from the MSB resource")]
     public uint MsbBlockId;
 
+    /// <summary>Same map as BlockId, in the form the game hands to its map functions.</summary>
+    [FieldOffset(0x7C)]
+    [Source("438CB0 copies BlockId into it part by part (1B76E0) and writes its bytes into the character's name as a map number")]
+    public uint OwnBlockId;
+
+    /// <summary>Same map as MsbBlockId, in the form the game hands to its map functions.</summary>
+    [FieldOffset(0x80)]
+    [Source("438CB0 copies MsbBlockId into it part by part (1B76E0); getter 4378A0")]
+    public uint OwnMsbBlockId;
+
+    /// <summary>Characters of the map block this character was placed for.</summary>
+    [FieldOffset(0x88)]
+    [Source("438CB0 stores what 5096D0 finds in the world's areas for MsbBlockId; 4E8730 reads the block info behind it")]
+    public WorldBlockChr* WorldBlockChr;
+
+    /// <summary>Allocator of the AnimSound map.</summary>
     [FieldOffset(0x90)]
-    public ulong Unk_90;
+    [Source("DLMap: allocator at the start, 436950 frees the head node with it")]
+    public nint AnimSoundAllocator;
 
+    /// <summary>Head node of the map of sound objects made by the character's animations.</summary>
     [FieldOffset(0x98)]
-    public ulong Unk_98;
+    [Source("std::map head of 48-byte nodes; 4395D0 sends the character's sound switches to each node's sound object at 28")]
+    public nint AnimSoundHead;
 
+    /// <summary>Number of sound objects in the AnimSound map.</summary>
+    [FieldOffset(0xA0)]
+    [Source("std::map size behind the head")]
+    public long AnimSoundCount;
+
+    /// <summary>Allocator of the Sound list.</summary>
     [FieldOffset(0xA8)]
-    public ulong Unk_A8;
+    [Source("DLList: allocator at the start, 436950 frees the head node with it")]
+    public nint SoundAllocator;
 
+    /// <summary>Head node of the list of the character's other sound objects.</summary>
     [FieldOffset(0xB0)]
-    public ulong Unk_B0;
+    [Source("std::list head; 437EC0 and 4395D0 send the sound switches to each node's sound object at 10")]
+    public nint SoundHead;
+
+    /// <summary>Number of sound objects in the Sound list.</summary>
+    [FieldOffset(0xB8)]
+    [Source("439480 lowers it when it takes a sound object out")]
+    public long SoundCount;
+
+    /// <summary>Number that names the same placed enemy for all players; 0 without a map part.</summary>
+    [FieldOffset(0xC0)]
+    [Source("438CB0 puts the character's model number (14 bits, with bit 28 set) above the part's instance number (14 bits); 4E8730 sends it to the other players and 495F20 finds the character by it")]
+    public uint PartInstanceKey;
+
+    /// <summary>Name the character was created with.</summary>
+    [FieldOffset(0x108)]
+    [Source("438CB0 copies it from its argument; the 32 characters in front of it (C8) are its own buffer")]
+    public DLString CreationName;
 
     /// <summary>Current HP.</summary>
     [FieldOffset(0x138)]
@@ -104,10 +153,20 @@ public unsafe struct CSChrDataModule
     [Source("HP setter 4374E0 adds the lost HP times a rate to it while state 449 is active; HUD adds it to HP")]
     public float RecoverableHp;
 
+    /// <summary>Part of RecoverableHp that doesn't drain until the delay is over.</summary>
+    [FieldOffset(0x164)]
+    [Source("439340 clears it together with the delay and drains RecoverableHp only down to it")]
+    public float DelayedRecoverableHp;
+
     /// <summary>Time left before the recoverable HP starts to drain.</summary>
     [FieldOffset(0x168)]
     [Source("inferred: HP setter 4374E0 sets it to 4 times a rate on damage when it has run out; the countdown was not found")]
     public float RecoverableHpDelay;
+
+    /// <summary>HP won back but not yet added to Hp; the part below 1 waits here.</summary>
+    [FieldOffset(0x16C)]
+    [Source("HP won back is added here, whole points move to Hp in 439340")]
+    public float PendingHpRecovery;
 
     /// <summary>ChrActivateConditionParam row that says when the character is present; 0 is always.</summary>
     [FieldOffset(0x170)]
@@ -124,12 +183,42 @@ public unsafe struct CSChrDataModule
     [Source("ChrActivateConditionParam.timeEndHour and timeEndMin (438B60), hours times 60 plus minutes")]
     public int ActiveTimeEnd;
 
+    /// <summary>Maximum HP used to raise the current HP when the maximum grows; special effects that don't change the current HP are left out of it.</summary>
+    [FieldOffset(0x18C)]
+    [Source("437FA0 computes the maximum with 4FCD10's first argument set and heals by as much as it has grown")]
+    public int ExpectedMaxHp;
+
+    /// <summary>Maximum FP used to raise the current FP when the maximum grows.</summary>
+    [FieldOffset(0x190)]
+    [Source("4380B0 computes it from BaseMaxFp and raises Fp by as much as it has grown")]
+    public int ExpectedMaxFp;
+
+    /// <summary>Maximum stamina used to raise the current stamina when the maximum grows.</summary>
+    [FieldOffset(0x194)]
+    [Source("4381B0 computes it from BaseMaxStamina and raises Stamina by as much as it has grown")]
+    public int ExpectedMaxStamina;
+
+    /// <summary>Bit 0: IsSoundStateReset. The states below are read from the character again before they are sent to the sound engine (4395D0 works out all sound states anew while it is set, then clears it; the constructor sets it)</summary>
+    [FieldOffset(0x198)]
+    public byte Flags_198;
+    public readonly bool IsSoundStateReset => (Flags_198 >> 0 & 1) != 0;
+
+    /// <summary>Not named yet. Seen: set to the result of virtual 110 of CS::ChrIns; compared with the result of virtual 110 of CS::ChrIns; set to 0.</summary>
+    [FieldOffset(0x199)]
+    public byte Unk_199;
+
     /// <summary>
+    /// Bit 0: IsSoundOccluded. The character stands in another sound occlusion area than the listener (4395D0 compares the character's EasyOcclusionId with the one of CSSoundImp)<br/>
+    /// Bit 2: IsIndoor. The sounds of the character are played as indoors (4395D0 stores 3F3D90, the test of the character's OutdoorIndoorType)<br/>
+    /// Bit 3: IsListenerIndoor. The listener is indoors (4395D0 copies whether OutdoorIndoor of CSSoundImp isn't 0)<br/>
     /// Bit 6: IsStaminaLossDisabled. Stamina can't go down while it is set, unless the caller forces it (stamina setter 438A80 ignores any decrease while it is set)<br/>
     /// Bit 7: IsUnableToDie. HP stops at 1 (can't-die check 437D30 (state machine 1101))<br/>
     /// </summary>
     [FieldOffset(0x19A)]
     public byte Flags_19A;
+    public readonly bool IsSoundOccluded => (Flags_19A >> 0 & 1) != 0;
+    public readonly bool IsIndoor => (Flags_19A >> 2 & 1) != 0;
+    public readonly bool IsListenerIndoor => (Flags_19A >> 3 & 1) != 0;
     public readonly bool IsStaminaLossDisabled => (Flags_19A >> 6 & 1) != 0;
     public readonly bool IsUnableToDie => (Flags_19A >> 7 & 1) != 0;
 
@@ -144,18 +233,20 @@ public unsafe struct CSChrDataModule
     public readonly bool IsNoFpConsume => (Flags_19B >> 2 & 1) != 0;
     public readonly bool IsNoStaminaConsume => (Flags_19B >> 3 & 1) != 0;
 
-    [FieldOffset(0x228)]
-    public ulong Unk_228;
+    /// <summary>Name of the character for debugging.</summary>
+    [FieldOffset(0x220)]
+    [Source("438CB0 fills it with the map part's name, its map number or the creation name with an ending such as _Replay; the debug text 3F21D0 shows it")]
+    public DLString Name;
 
-    [FieldOffset(0x240)]
-    public ulong Unk_240;
-
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 116780.</summary>
     [FieldOffset(0x250)]
     public ulong Unk_250;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x258)]
     public ulong Unk_258;
 
+    /// <summary>Not named yet. Seen: compared with 8; set to 7.</summary>
     [FieldOffset(0x270)]
     public ulong Unk_270;
 }

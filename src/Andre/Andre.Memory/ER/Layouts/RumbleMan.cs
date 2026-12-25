@@ -35,6 +35,7 @@ public unsafe struct RumbleMan
     [Source("std::deque of port numbers")]
     public nint UsedPortsAllocator;
 
+    /// <summary>Not named yet. Seen: set to the result of 5683C0; copied to another object; set to 0.</summary>
     [FieldOffset(0x5230)]
     public ulong Unk_5230;
 
@@ -63,6 +64,7 @@ public unsafe struct RumbleMan
     [Source("setting \"PS5.Ext.UserInput.AudioVibration.PortNum\"")]
     public byte AudioVibrationPortCount;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x5260)]
     public ulong Unk_5260;
 }

@@ -49,14 +49,25 @@ public unsafe struct FadePlate
     [Source("update squares the fade rate, which goes from 0 to 1, for 1 and takes its square root for 2")]
     public byte Easing;
 
+    /// <summary>Allocator of the name.</summary>
     [FieldOffset(0x68)]
-    public ulong Unk_68;
+    [Source("B3C860 frees long names with it")]
+    public nint NameAllocator;
 
+    /// <summary>Name of the plate for debugging.</summary>
     [FieldOffset(0x70)]
-    public ulong Unk_70;
+    [Source("B3C750 stores the given name or FadePlate; text of up to 7 characters lies here itself, B3C860")]
+    public nint Name;
 
+    /// <summary>Number of characters of the name.</summary>
+    [FieldOffset(0x80)]
+    [Source("B3C860 sets it to 0 with the name")]
+    public long NameLength;
+
+    /// <summary>Room of the name.</summary>
     [FieldOffset(0x88)]
-    public ulong Unk_88;
+    [Source("B3C860 compares it with 8 to tell whether the text has its own memory")]
+    public long NameCapacity;
 
     /// <summary>vtable of an embedded FD4::FD4TimeTemplate&lt;float&gt;, whose own fields aren't traced</summary>
     [FieldOffset(0xA8)]

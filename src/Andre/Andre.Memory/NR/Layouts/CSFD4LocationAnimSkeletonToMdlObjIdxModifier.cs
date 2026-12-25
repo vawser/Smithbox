@@ -10,6 +10,11 @@ public unsafe struct CSFD4LocationAnimSkeletonToMdlObjIdxModifier
     [FieldOffset(0x0)]
     public CSFD4LocationModifier Base;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +4 (UInt32); points to an object: reads its +8 (UInt64); set to argument r9.</summary>
+    [FieldOffset(0x88)]
+    public ulong Unk_88;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +8 (UInt8); add 4; tested for 0.</summary>
     [FieldOffset(0x90)]
     public ulong Unk_90;
 }

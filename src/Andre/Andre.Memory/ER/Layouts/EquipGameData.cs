@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::EquipGameData. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::EquipGameData", Vtable = 0x29E7880)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x3F9)]
+/// <summary>CS::EquipGameData</summary>
+[GameClass("CS::EquipGameData", Vtable = 0x29E7880, Size = 0x4B0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x4B0)]
 public unsafe struct EquipGameData
 {
     [FieldOffset(0x0)]

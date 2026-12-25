@@ -7,14 +7,19 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x160)]
 public unsafe struct GXSsrRenderer
 {
+    /// <summary>The textures for the reflections were made.</summary>
     [FieldOffset(0x8)]
-    public byte Unk_8;
+    [Source("1DB95A0 clears it with the textures; 1DB9460 does nothing without it")]
+    public bool HasTextures;
 
+    /// <summary>Shader resource views of a texture, one per mip level.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("1DB95A0 releases one entry for each mip level")]
+    public nint MipViews;
 
     [FieldOffset(0x18)]
-    public uint Unk_18;
+    [Source("1DB95A0 releases that many entries of MipViews")]
+    public uint MipCount;
 
     /// <summary>Reflections are switched on by the GPARAM row.</summary>
     [FieldOffset(0x1C)]
@@ -81,8 +86,10 @@ public unsafe struct GXSsrRenderer
     [Source("function 1BBE100 reports reflections only when this and GparamEnabled are on; starts as on")]
     public bool IsEnabled;
 
+    /// <summary>The settings are not taken from the GPARAM.</summary>
     [FieldOffset(0x71)]
-    public byte Unk_71;
+    [Source("1DB9460 does not copy the GPARAM values when it is set")]
+    public bool KeepsSettings;
 
     /// <summary>GPARAM id and time id to blend from.</summary>
     [FieldOffset(0x78)]
@@ -102,9 +109,11 @@ public unsafe struct GXSsrRenderer
     [Source("constructed in place at 1DB8E77")]
     public GXDepthStencilBuffer DepthBuffer;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as rdx to 1C46740; passed as rcx to virtual 0 of GXBS::GXRenderTarget2D.</summary>
     [FieldOffset(0x130)]
     public ulong Unk_130;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as rdx to 1C46740; passed as rcx to virtual 0 of GXBS::GXRenderTarget2D.</summary>
     [FieldOffset(0x138)]
     public ulong Unk_138;
 

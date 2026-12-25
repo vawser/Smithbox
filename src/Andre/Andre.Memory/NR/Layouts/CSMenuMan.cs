@@ -15,15 +15,20 @@ public unsafe struct CSMenuMan
     [Source("members read through it in 68 functions, such as GetGenericDialogButtonResult (866920)")]
     public CSMenuData* MenuData;
 
+    /// <summary>Works out the player's status values for the menus</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("826EC0 hands it to the MenuPlayerChrStatus it builds (82B5E0); made in constructor 7B3D10")]
+    public PlayerStatusCalculator* StatusCalculator;
 
+    /// <summary>Not named yet. Seen: is an index into a table; set to 0.</summary>
     [FieldOffset(0x38)]
     public ulong Unk_38;
 
+    /// <summary>Not named yet. Seen: returned by 7B5140; set through 7B57C0 to 1, by C3CAF0; set through 7B57C0 to 1, by C20B20.</summary>
     [FieldOffset(0x40)]
     public byte Unk_40;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0; set to 1.</summary>
     [FieldOffset(0x41)]
     public byte Unk_41;
 
@@ -62,9 +67,11 @@ public unsafe struct CSMenuMan
     [Source("set to 1 by SystemInfoDialog (9FFD60), cleared when a MessageBoxDialog ends (A00480); gives bit 2 of OpenMenuFlags (7B58F0)")]
     public int IsMessageBoxOpen;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x144)]
     public uint Unk_144;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x14C)]
     public uint Unk_14C;
 
@@ -88,9 +95,11 @@ public unsafe struct CSMenuMan
     [Source("tested by the action button prompt code (7C67E0) and by the HUD shortcut code that switches items and weapons (7D1490)")]
     public int IsActionPromptBlocked;
 
+    /// <summary>Not named yet. Seen: set to CS::CSMenuManImp+340.</summary>
     [FieldOffset(0x340)]
     public uint Unk_340;
 
+    /// <summary>Not named yet. Seen: set to CS::CSMenuManImp+348.</summary>
     [FieldOffset(0x348)]
     public uint Unk_348;
 
@@ -104,16 +113,31 @@ public unsafe struct CSMenuMan
     [Source("compared with CSPopupMenu.TalkMenuId before TalkMenuSelection is used")]
     public int TalkMenuSelectionId;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 1.</summary>
     [FieldOffset(0x4A8)]
     public uint Unk_4A8;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x4AC)]
     public uint Unk_4AC;
 
+    /// <summary>Kind of controller in use at the last update</summary>
+    [FieldOffset(0x66C)]
+    [Source("update 7B5C50 stores the pad type of 1EAE30 and reloads the button pictures when it changes")]
+    public byte LastPadType;
+
+    /// <summary>True when keyboard keys were shown at the last update</summary>
+    [FieldOffset(0x66D)]
+    [Source("update 7B5C50 stores the answer of CSPcKeyConfigImp (1EAE60) and reloads the button pictures when it changes")]
+    public bool WasKeyboardInput;
+
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x66E)]
     public byte Unk_66E;
 
+    /// <summary>Menu that opens when the player uses certain goods or spells</summary>
     [FieldOffset(0x670)]
+    [Source("constructor 7B3D10 calls 822670 on it")]
     public CSPlayerMenuCtrl PlayerMenuCtrl;
 
     /// <summary>True to show the black back screen this frame; must be set again every frame</summary>
@@ -131,24 +155,32 @@ public unsafe struct CSMenuMan
     [Source("tested against null by the pad, HUD and menu open checks")]
     public nint LoadingScreenJob;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 7B2F30; passed as rcx to 8E0680.</summary>
     [FieldOffset(0x7B0)]
     public ulong Unk_7B0;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 1.</summary>
     [FieldOffset(0x870)]
     public byte Unk_870;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x871)]
     public byte Unk_871;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x872)]
     public byte Unk_872;
 
+    /// <summary>Queue of the system messages shown over the game</summary>
     [FieldOffset(0x878)]
-    public ulong Unk_878;
+    [Source("7BEE60 hands it to the HUD, 187710 adds a message")]
+    public FeSystemAnnounceViewModel* SystemAnnounce;
 
+    /// <summary>Not named yet. Seen: returned by 777110; returned by 879220; passed as rcx to 774E30.</summary>
     [FieldOffset(0x880)]
     public ulong Unk_880;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 28 of CS::CSMenuManImp.</summary>
     [FieldOffset(0x888)]
     public ulong Unk_888;
 
@@ -157,6 +189,7 @@ public unsafe struct CSMenuMan
     [Source("read when the popup menus are made (7B54CA); made from the save data chunk CustomShop_TabFlag_%u (7B4164)")]
     public nint CustomShopTabFlags;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x8B8)]
     public byte Unk_8B8;
 
@@ -175,6 +208,7 @@ public unsafe struct CSMenuMan
     [Source("the text lookup returns a fixed string instead of the message (7B1E70, 7B2250)")]
     public bool AreTextsReplaced;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x8BE)]
     public byte Unk_8BE;
 
@@ -183,15 +217,18 @@ public unsafe struct CSMenuMan
     [Source("makes ShopLineupParam::IsRelease return true for every row (E9C500)")]
     public bool IsShopStockUnlocked;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x8C1)]
     public byte Unk_8C1;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x8C4)]
     public byte Unk_8C4;
 
     [FieldOffset(0x8C5)]
     public byte Unk_8C5;
 
+    /// <summary>Not named yet. Seen: compared with 3.</summary>
     [FieldOffset(0x8C6)]
     public byte Unk_8C6;
 }

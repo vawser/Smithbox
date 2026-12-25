@@ -10,15 +10,19 @@ public unsafe struct CSMenuData
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 
+    /// <summary>Not named yet. Seen: compared with 8; set to 7.</summary>
     [FieldOffset(0x38)]
     public ulong Unk_38;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x50)]
     public byte Unk_50;
 
@@ -32,6 +36,7 @@ public unsafe struct CSMenuData
     [Source("01_020_Sign sets 2 when it opens, then 1 or 2 for the button (7B8EE0); read by the summon sign conditions")]
     public byte SignDialogResult;
 
+    /// <summary>Not named yet. Seen: returned by 80E6E0; set to 2; set to 1.</summary>
     [FieldOffset(0x54)]
     public byte Unk_54;
 
@@ -40,9 +45,11 @@ public unsafe struct CSMenuData
     [Source("set by the command selection dialog jobs, read by 80E6E0")]
     public int CommandSelectResult;
 
+    /// <summary>Not named yet. Seen: compared with 0; tested for 0; set to 0.</summary>
     [FieldOffset(0x5C)]
     public byte Unk_5C;
 
+    /// <summary>Not named yet. Seen: set to 0; set to 1.</summary>
     [FieldOffset(0x5D)]
     public byte Unk_5D;
 
@@ -51,9 +58,11 @@ public unsafe struct CSMenuData
     [Source("written by the map step (AFBEB0); tested before popup menus and summon messages")]
     public bool ArePopupMenusBlocked;
 
+    /// <summary>Not named yet. Seen: passed as xmm0 to 659490 doc State Info (ER)/4. Entries (part 4).md:470 …  - 417: `140659490` (the message system).…; set to std::_Func_base&lt;void&gt;+8 (CS::CSMenuFaceData); set to 0.</summary>
     [FieldOffset(0x60)]
     public ushort Unk_60;
 
+    /// <summary>Not named yet. Seen: shr 10h; set to std::_Func_base&lt;void&gt;+10; tested for 0.</summary>
     [FieldOffset(0x68)]
     public uint Unk_68;
 
@@ -66,6 +75,7 @@ public unsafe struct CSMenuData
     [FieldOffset(0x70)]
     public nint MenuGaitemUseState;
 
+    /// <summary>Not named yet. Seen: compared with 2; compared with 0; compared with 1.</summary>
     [FieldOffset(0x78)]
     public byte Unk_78;
 
@@ -97,15 +107,19 @@ public unsafe struct CSMenuData
     [Source("ESD DidYouDoSomethingInTheMenu(4) returns it; ClearTalkActionState clears it")]
     public bool DidMenuAction4;
 
+    /// <summary>Not named yet. Seen: tested for 0.</summary>
     [FieldOffset(0xB0)]
     public ulong Unk_B0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0xB8)]
     public ulong Unk_B8;
 
+    /// <summary>Not named yet. Seen: compared with 0; points to an object: reads its +0 (UInt16); set to 0.</summary>
     [FieldOffset(0xC0)]
     public ulong Unk_C0;
 
+    /// <summary>Not named yet. Seen: compared with 8; set to 7.</summary>
     [FieldOffset(0xD8)]
     public ulong Unk_D8;
 }

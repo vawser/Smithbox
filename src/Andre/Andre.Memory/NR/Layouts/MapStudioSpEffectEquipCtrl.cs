@@ -10,6 +10,7 @@ public unsafe struct MapStudioSpEffectEquipCtrl
     [FieldOffset(0x0)]
     public SpEffectEquipCtrl Base;
 
+    /// <summary>Not named yet. Seen: set to a calculation with CS::ChrIns+1F9 Flags_1F9 {6:IsRebornBuddy, 0:IsLocalPlayerBeast, 3:IsOutsideSafeZone}; compared with 0.</summary>
     [FieldOffset(0x28)]
     public byte Unk_28;
 }

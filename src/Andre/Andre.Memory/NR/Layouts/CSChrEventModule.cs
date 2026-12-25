@@ -22,7 +22,7 @@ public unsafe struct CSChrEventModule
 
     /// <summary>Animation the character idles in instead of its usual one; -1 is none.</summary>
     [FieldOffset(0x20)]
-    [Source("env 251 GetSpecialStayAnimID returns it (42A470); 42A570 and 42A6D0 set it and request it")]
+    [Source("env 251 GetSpecialStayAnimID returns it (42A470); 42A570 and 42A6D0 set it and request it; state machine 251 特殊待機アニメID取得")]
     public int SpecialIdleAnimId;
 
     /// <summary>
@@ -39,6 +39,7 @@ public unsafe struct CSChrEventModule
     [Source("behaviour script act 108 SendMessageIDToEvents and a time act event set it (42A640); 42A7B0 resets it to -1 each frame")]
     public int MessageId;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x70)]
     public byte Unk_70;
 }

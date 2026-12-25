@@ -15,16 +15,25 @@ public unsafe struct WorldBlockGeomUpdater
     [Source("entries of 0x28 bytes, one started per batch")]
     public nint TaskFragments;
 
+    /// <summary>First of the pointers to the blocks to update this frame.</summary>
+    [FieldOffset(0x10)]
+    [Source("6BA7D0 takes the block for each work piece from the 64 places that start here")]
+    public nint Blocks;
+
     /// <summary>Number of blocks to update this frame.</summary>
     [FieldOffset(0x218)]
     [Source("update adds blocks up to 64")]
     public long BlockCount;
 
+    /// <summary>Work group the pieces run in.</summary>
     [FieldOffset(0x220)]
-    public ulong Unk_220;
+    [Source("6BA7D0 makes it with E846D0 and starts every work piece in it")]
+    public nint WorkGroup;
 
+    /// <summary>Function object that is run for each block.</summary>
     [FieldOffset(0x260)]
-    public ulong Unk_260;
+    [Source("6BA9F0 stores the function object copied from the caller, 6BA7D0 gives it to every work piece")]
+    public nint UpdateFunction;
 
     /// <summary>Number of work pieces that are running.</summary>
     [FieldOffset(0x268)]

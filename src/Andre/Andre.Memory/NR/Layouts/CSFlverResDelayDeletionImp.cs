@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSFlverResDelayDeletionImp. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSFlverResDelayDeletionImp", Vtable = 0x2C91878)]
+/// <summary>CS::CSFlverResDelayDeletionImp</summary>
+[GameClass("CS::CSFlverResDelayDeletionImp", Vtable = 0x2C91878, Size = 0xF0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xF0)]
 public unsafe struct CSFlverResDelayDeletionImp
 {
@@ -48,6 +48,7 @@ public unsafe struct CSFlverResDelayDeletionImp
     [Source("C9B350 waits for the tasks and clears it")]
     public bool IsDeletionStarted;
 
+    /// <summary>Not named yet. Seen: compared with the result of 214EAB0; points to an object: reads its +20 (UInt64); passed as r8 to 214EAB0.</summary>
     [FieldOffset(0xE8)]
     public ulong Unk_E8;
 }

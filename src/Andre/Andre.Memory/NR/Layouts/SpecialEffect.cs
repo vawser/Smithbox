@@ -30,9 +30,12 @@ public unsafe struct SpecialEffect
     [Source("50ACD0 sets it when 511420 finds an entry with time left")]
     public bool HasLiveEffects;
 
+    /// <summary>Bit 0: HasAilmentEnded. An ailment of the player has just ended (50ACD0 and 50A1E0 set it when a player's effect with an ailment state info ends; 50ACD0 then gives the player PlayerCommonParam.tenacityEffectId and tenacityRelicAddEffectId and clears it)</summary>
     [FieldOffset(0x21)]
-    public byte Unk_21;
+    public byte Flags_21;
+    public readonly bool HasAilmentEnded => (Flags_21 >> 0 & 1) != 0;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x22)]
     public byte Unk_22;
 

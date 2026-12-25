@@ -10,12 +10,17 @@ public unsafe struct CSHkAiPhysicsProxyListener
     [FieldOffset(0x0)]
     public hkaiPhysicsWorldListener Base;
 
+    /// <summary>Not named yet. Seen: compared with 0; points to an object: reads its +0 (UInt64); points to an object: calls its virtual 8.</summary>
     [FieldOffset(0x90)]
     public ulong Unk_90;
 
+    /// <summary>Makes the silhouettes of physics bodies for the navmesh</summary>
     [FieldOffset(0x98)]
-    public ulong Unk_98;
+    [Source("BFC6B0 creates it, BFC740 deletes it")]
+    public CSHkAiSilhouetteGeneratorHelper* SilhouetteHelper;
 
+    /// <summary>AI world the listener belongs to</summary>
     [FieldOffset(0xA0)]
-    public ulong Unk_A0;
+    [Source("BFCEC0 passes it to BE2080, a function of the AI world")]
+    public CSHkAiWorld* AiWorld;
 }

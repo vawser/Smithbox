@@ -50,47 +50,15 @@ public unsafe struct WorldBlockMap
     [Source("update adds 1 while IsReady is set and stops when IsReadyForFrames is set")]
     public int ReadyFrameCount;
 
+    /// <summary>Another set of display groups kept beside the main one. A change makes the block choose its pieces again.</summary>
     [FieldOffset(0x28)]
-    public uint Unk_28;
+    [Source("76BB90 compares it with its copy, a change picks the shown pieces again")]
+    public fixed uint SecondDisplayMask[8];
 
-    [FieldOffset(0x2C)]
-    public uint Unk_2C;
-
-    [FieldOffset(0x30)]
-    public float Unk_30;
-
-    [FieldOffset(0x34)]
-    public uint Unk_34;
-
-    [FieldOffset(0x38)]
-    public byte Unk_38;
-
-    [FieldOffset(0x39)]
-    public byte Unk_39;
-
-    [FieldOffset(0x3A)]
-    public byte Unk_3A;
-
-    [FieldOffset(0x3B)]
-    public byte Unk_3B;
-
-    [FieldOffset(0x3C)]
-    public byte Unk_3C;
-
-    [FieldOffset(0x3D)]
-    public byte Unk_3D;
-
+    /// <summary>That mask at the last change.</summary>
     [FieldOffset(0x48)]
-    public uint Unk_48;
-
-    [FieldOffset(0x4C)]
-    public uint Unk_4C;
-
-    [FieldOffset(0x50)]
-    public uint Unk_50;
-
-    [FieldOffset(0x54)]
-    public uint Unk_54;
+    [Source("76BB90 copies the mask here after comparing them")]
+    public fixed uint PreviousSecondDisplayMask[8];
 
     /// <summary>Display groups shown now, one bit each.</summary>
     [FieldOffset(0x68)]
@@ -102,53 +70,15 @@ public unsafe struct WorldBlockMap
     [Source("update copies the display mask here")]
     public fixed uint PreviousDisplayMask[8];
 
+    /// <summary>Groups whose pieces stay loaded but are not shown, one bit each. Tested against the display and draw groups of the MSB together.</summary>
     [FieldOffset(0xA8)]
-    public uint Unk_A8;
+    [Source("76BB90 compares it with its copy beside the display mask, 76EC80 hands it with DisplayMask to 75E550 for the pieces swapped by distance, as in ER")]
+    public fixed uint LoadMask[8];
 
-    [FieldOffset(0xAC)]
-    public uint Unk_AC;
-
-    [FieldOffset(0xB0)]
-    public uint Unk_B0;
-
-    [FieldOffset(0xB4)]
-    public uint Unk_B4;
-
-    [FieldOffset(0xB8)]
-    public uint Unk_B8;
-
-    [FieldOffset(0xBC)]
-    public uint Unk_BC;
-
-    [FieldOffset(0xC0)]
-    public uint Unk_C0;
-
-    [FieldOffset(0xC4)]
-    public uint Unk_C4;
-
+    /// <summary>That mask at the last change.</summary>
     [FieldOffset(0xC8)]
-    public uint Unk_C8;
-
-    [FieldOffset(0xCC)]
-    public uint Unk_CC;
-
-    [FieldOffset(0xD0)]
-    public uint Unk_D0;
-
-    [FieldOffset(0xD4)]
-    public uint Unk_D4;
-
-    [FieldOffset(0xD8)]
-    public uint Unk_D8;
-
-    [FieldOffset(0xDC)]
-    public uint Unk_DC;
-
-    [FieldOffset(0xE0)]
-    public uint Unk_E0;
-
-    [FieldOffset(0xE4)]
-    public uint Unk_E4;
+    [Source("76BB90 copies the mask here after comparing them")]
+    public fixed uint PreviousLoadMask[8];
 
     /// <summary>Number of map pieces.</summary>
     [FieldOffset(0xE8)]
@@ -170,8 +100,15 @@ public unsafe struct WorldBlockMap
     [Source("MapIns entries of 0x2B0 bytes")]
     public nint ExtraMapPieces;
 
+    /// <summary>Number of active map pieces at the last pass.</summary>
+    [FieldOffset(0x108)]
+    [Source("76BB90 sets it to 0 when it starts, 76EC80 copies ActiveCount here at its end")]
+    public int UpdatedPieceCount;
+
+    /// <summary>Allocator of the piece pointer list and the index list.</summary>
     [FieldOffset(0x118)]
-    public ulong Unk_118;
+    [Source("76BAA0 frees both lists with it")]
+    public nint PieceListAllocator;
 
     /// <summary>Array of pointers to the map pieces, used through the active indices.</summary>
     [FieldOffset(0x128)]
@@ -213,24 +150,56 @@ public unsafe struct WorldBlockMap
     [Source("update counts wanted pieces that are finished, IsReady compares it with the wanted count")]
     public int WantedFinishedCount;
 
+    /// <summary>Seconds to add to the next update.</summary>
+    [FieldOffset(0x154)]
+    [Source("76EC80 adds it to the frame time and sets it to 0")]
+    public float UpdateTimeLeftOver;
+
+    /// <summary>Number of entries in the entity ID list.</summary>
+    [FieldOffset(0x158)]
+    [Source("76E8F0 clears it with the list")]
+    public int EntityIdCount;
+
+    /// <summary>List of the entity IDs of the pieces.</summary>
     [FieldOffset(0x160)]
-    public ulong Unk_160;
+    [Source("76E8F0 frees it beside the group list, same order as in ER")]
+    public nint EntityIds;
 
+    /// <summary>Number of entries in the group ID list.</summary>
     [FieldOffset(0x168)]
-    public uint Unk_168;
+    [Source("76E8F0 passes it with the list to the function that takes the pieces out of their groups")]
+    public int EntityGroupIdCount;
 
+    /// <summary>List of the entity group IDs of the pieces, 16 bytes per entry.</summary>
     [FieldOffset(0x170)]
-    public ulong Unk_170;
+    [Source("76E8F0 passes it to that function and frees it")]
+    public nint EntityGroupIds;
 
+    /// <summary>Allocator of the list after it.</summary>
     [FieldOffset(0x178)]
-    public ulong Unk_178;
+    [Source("76BAA0 frees the list with it")]
+    public nint DistanceSwitchAllocator;
 
+    /// <summary>Start of the list of map pieces that are swapped with other parts by the distance to the camera.</summary>
     [FieldOffset(0x180)]
-    public ulong Unk_180;
+    [Source("76EC80 calls 75E550 for each with the camera position and both masks, as in ER, 76BAA0 frees the list")]
+    public nint DistanceSwitchPieces;
 
+    /// <summary>End of that list.</summary>
+    [FieldOffset(0x188)]
+    [Source("76EC80 stops there")]
+    public nint DistanceSwitchPiecesEnd;
+
+    /// <summary>End of the memory of that list.</summary>
+    [FieldOffset(0x190)]
+    [Source("end of the memory of the vector")]
+    public nint DistanceSwitchPiecesCapacityEnd;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rdx to 1F80D85.</summary>
     [FieldOffset(0x1B0)]
     public ulong Unk_1B0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +8 (UInt64); address passed as rcx to 1F80D85; copied to another object.</summary>
     [FieldOffset(0x1B8)]
     public ulong Unk_1B8;
 
@@ -243,4 +212,9 @@ public unsafe struct WorldBlockMap
     [FieldOffset(0x1CC)]
     [Source("inferred: 76C780 clears it with the fading flag, the same function as in ER where it counts down from 1.5; the countdown itself was not found")]
     public float FadeTimeLeft;
+
+    /// <summary>Seconds after a fade of the block before its pieces are set to fully shown again in every update; -1 when it has run out.</summary>
+    [FieldOffset(0x1D0)]
+    [Source("76EC80 sets 0.5 when a fade ends and counts it down; while it is not above 0 each update goes through every piece")]
+    public float FadeRecheckTime;
 }

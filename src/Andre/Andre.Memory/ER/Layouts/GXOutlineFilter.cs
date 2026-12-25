@@ -10,6 +10,7 @@ public unsafe struct GXOutlineFilter
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: set to the result of 1C8D860; passed as rcx to 1C8D9A0; passed as rcx to 1C8DEA0.</summary>
     [FieldOffset(0x8)]
     public nint Unk_8;
 }

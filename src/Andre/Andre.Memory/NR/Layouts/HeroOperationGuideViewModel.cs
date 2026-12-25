@@ -10,6 +10,7 @@ public unsafe struct HeroOperationGuideViewModel
     [FieldOffset(0x0)]
     public MenuViewModel Base;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x11)]
     public byte Unk_11;
 }

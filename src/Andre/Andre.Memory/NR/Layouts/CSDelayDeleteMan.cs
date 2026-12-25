@@ -22,8 +22,10 @@ public unsafe struct CSDelayDeleteMan
     [Source("FA7470 adds a job by its delay; FA88A0 takes queue 0 and moves the others one down")]
     public nint DelayQueues;
 
+    /// <summary>Memory of the prepared job nodes</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("FA6FD0 frees it together with the queues, with the count in front of it")]
+    public nint NodePool;
 
     /// <summary>First unused job node; null for none</summary>
     [FieldOffset(0x20)]
@@ -65,6 +67,11 @@ public unsafe struct CSDelayDeleteMan
     [Source("FA7470 sets it when no free node is left and one has to be allocated")]
     public bool IsNodeAllocated;
 
+    /// <summary>False to run all jobs that are due, however long it takes</summary>
+    [FieldOffset(0x54)]
+    [Source("same use as in ER: C28060 at the end of a map clears it until no job is left and then sets it")]
+    public bool IsTimeLimited;
+
     /// <summary>Number of jobs run in the last round</summary>
     [FieldOffset(0x5C)]
     [Source("FA8670 clears it at its start and raises it for each job")]
@@ -95,11 +102,15 @@ public unsafe struct CSDelayDeleteMan
     [Source("FA88A0 uses it as the end of that list and clears it with it")]
     public nint LastWorkerJob;
 
+    /// <summary>Next job a worker thread takes; null once all are taken</summary>
     [FieldOffset(0x88)]
-    public ulong Unk_88;
+    [Source("FA8560, run by several workers at once, takes the next job from it with a compare and exchange")]
+    public nint NextWorkerJob;
 
+    /// <summary>The group of the work given to the worker threads</summary>
     [FieldOffset(0x90)]
-    public ulong Unk_90;
+    [Source("FA88A0 gives it to each piece of work and asks with it if all are done; FA6FD0 lets go of it")]
+    public nint WorkHandle;
 
     /// <summary>True while the worker thread handles jobs</summary>
     [FieldOffset(0x98)]

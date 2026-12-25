@@ -22,6 +22,7 @@ public unsafe struct GXEnvironmentMapCapture
     [Source("CapturedCube is copied into it once all faces are drawn; both filters read it")]
     public GXTextureCube* WorkingCube;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xCA90)]
     public uint Unk_CA90;
 
@@ -34,12 +35,14 @@ public unsafe struct GXEnvironmentMapCapture
     [Source("the capture runs even when none is requested")]
     public bool IsForced;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xCAC9)]
     public byte Unk_CAC9;
 
     [FieldOffset(0xCAF0)]
     public byte Unk_CAF0;
 
+    /// <summary>Not named yet. Seen: passed as r9 to 1C86D20; set to argument rdx.</summary>
     [FieldOffset(0xCAF1)]
     public byte Unk_CAF1;
 
@@ -48,6 +51,7 @@ public unsafe struct GXEnvironmentMapCapture
     [Source("cube face the camera is turned to")]
     public int FaceIndex;
 
+    /// <summary>Not named yet. Seen: returned by 1C88720; passed as xmm0 to 1C88BE0; asked for through 1C88720 by 1C34970.</summary>
     [FieldOffset(0xCB38)]
     public byte Unk_CB38;
 
@@ -64,8 +68,10 @@ public unsafe struct GXEnvironmentMapCapture
     [Source("made with the diffuse size, samples and mip count")]
     public GXEnvMapFilter* DiffuseFilter;
 
+    /// <summary>The captured cube lights the scene.</summary>
     [FieldOffset(0xCB90)]
-    public byte Unk_CB90;
+    [Source("getter 1C88730; 1C34970 takes the cube from 1C88AD0 instead of the scene's own when it is set")]
+    public bool UsesSpecularCube;
 
     [FieldOffset(0xCB99)]
     [Source("function 1C88610 does not run the specular filter when set")]
@@ -108,6 +114,7 @@ public unsafe struct GXEnvironmentMapCapture
     [Source("constructor 1C882F0 sets 7")]
     public int SpecularMipCount;
 
+    /// <summary>Not named yet. Seen: compared with 2.</summary>
     [FieldOffset(0xCBF0)]
     public uint Unk_CBF0;
 

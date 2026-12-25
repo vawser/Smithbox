@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::FlverShaderGroupRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded shader groups for models</summary>
-[GameClass("CS::FlverShaderGroupRepositoryImp", Vtable = 0x2C93FC8)]
+/// <summary>CS::FlverShaderGroupRepositoryImp. Holds the loaded shader groups for models</summary>
+[GameClass("CS::FlverShaderGroupRepositoryImp", Vtable = 0x2C93FC8, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct FlverShaderGroupRepository
 {

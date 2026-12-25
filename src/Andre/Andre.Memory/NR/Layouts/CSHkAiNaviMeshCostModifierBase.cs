@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSHkAiNaviMeshCostModifierBase. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSHkAiNaviMeshCostModifierBase", Vtable = 0x2C998D0)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
+/// <summary>CS::CSHkAiNaviMeshCostModifierBase</summary>
+[GameClass("CS::CSHkAiNaviMeshCostModifierBase", Vtable = 0x2C998D0, Size = 0x48)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x48)]
 public unsafe struct CSHkAiNaviMeshCostModifierBase
 {
     [FieldOffset(0x0)]

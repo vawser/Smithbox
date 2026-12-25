@@ -7,8 +7,10 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x3A0)]
 public unsafe struct WorldMapPointMan
 {
+    /// <summary>Allocator of the point tree.</summary>
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("BAD740 frees the entries of the tree after it with it")]
+    public nint MapPointAllocator;
 
     /// <summary>Tree of each loaded map's world map points, by map ID.</summary>
     [FieldOffset(0x8)]
@@ -20,6 +22,7 @@ public unsafe struct WorldMapPointMan
     [Source("BAE160 clears it with the tree before it")]
     public long MapCount;
 
+    /// <summary>Not named yet. Seen: compared with 0; address passed as rcx to BACF30; address passed as rcx to BACF90.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 
@@ -46,8 +49,10 @@ public unsafe struct WorldMapPointMan
     [Source("BAD040 keeps a point here only while the player is in its area or it is the player's own point")]
     public nint InsidePoints;
 
+    /// <summary>Newest entry of the inside list.</summary>
     [FieldOffset(0x130)]
-    public ulong Unk_130;
+    [Source("BAD040 takes the ID for the sound engine from the entry this points to")]
+    public nint LastInsidePoint;
 
     /// <summary>Map point the sound engine was last told about; -1 for none.</summary>
     [FieldOffset(0x148)]
@@ -59,15 +64,24 @@ public unsafe struct WorldMapPointMan
     [Source("63D850 uses it before the other sources for the place name kept by FieldArea when it is not negative; what writes it was not found")]
     public int SavePlaceNameId;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x150)]
     public ulong Unk_150;
 
     [FieldOffset(0x158)]
     public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x388)]
     public ulong Unk_388;
 
+    /// <summary>Allocator of the tree after it.</summary>
+    [FieldOffset(0x390)]
+    [Source("BABD40 frees the tree that starts here")]
+    public nint DiscoveryPointAllocator;
+
+    /// <summary>Tree of the discovery points of the loaded maps.</summary>
     [FieldOffset(0x398)]
-    public ulong Unk_398;
+    [Source("BADEB0 looks the map point ID up here, BABD40 empties it")]
+    public nint DiscoveryPoints;
 }

@@ -193,8 +193,10 @@ public unsafe struct LockTgtMan
     [Source("function 757D20 counts it up while the target is out of range")]
     public float LockKeepTimer;
 
+    /// <summary>Memory source of the list of weakened parts</summary>
     [FieldOffset(0x2980)]
-    public ulong Unk_2980;
+    [Source("757D20 makes the list at ScratchedPartsBegin larger with it, 7570D0 frees it")]
+    public nint ScratchedPartsAllocator;
 
     /// <summary>Start of the parts of characters in lock-on range that are weakened as set in ScratchedPartsParam: character handle, part index at +8, position at +10</summary>
     [FieldOffset(0x2988)]
@@ -211,6 +213,7 @@ public unsafe struct LockTgtMan
     [Source("function 757D20 grows the list when ScratchedPartsEnd reaches it")]
     public nint ScratchedPartsCapacityEnd;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x29A0)]
     public ulong Unk_29A0;
 
@@ -259,6 +262,7 @@ public unsafe struct LockTgtMan
     [Source("function 757D20 counts the HiddenKeepTime timer only when it is set")]
     public bool LoseHiddenTarget;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x29B4)]
     public byte Unk_29B4;
 }

@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSStepLocal&lt;CS::CSInitSyncStep&gt;. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSStepLocal<CS::CSInitSyncStep>", Vtable = 0x2CA0EA8)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xD8)]
+/// <summary>CS::CSStepLocal&lt;CS::CSInitSyncStep&gt;</summary>
+[GameClass("CS::CSStepLocal<CS::CSInitSyncStep>", Vtable = 0x2CA0EA8, Size = 0xA8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct CSStepLocal_CSInitSyncStep
 {
     [FieldOffset(0x0)]

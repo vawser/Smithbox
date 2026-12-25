@@ -2,32 +2,47 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSTargetBankManagerImp. Its size isn't known: the struct ends at the last field found.</summary>
+/// <summary>CS::CSTargetBankManagerImp. Its size isn't known: the struct ends at the last field found. Keeps a list of the characters that can be targets, so searches need not go through all</summary>
 [GameClass("CS::CSTargetBankManagerImp")]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x95)]
 public unsafe struct CSTargetBankManager
 {
+    /// <summary>Allocator of the list</summary>
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("32AEF0 frees the list through it")]
+    public nint Allocator;
 
+    /// <summary>Characters that can be targets, 8 bytes each</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("32B220 fills it from the players and the other character sets")]
+    public nint TargetsBegin;
 
+    /// <summary>End of the entries in TargetsBegin</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("32B220 raises it for each character")]
+    public nint TargetsEnd;
 
+    /// <summary>End of the memory of TargetsBegin</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("32B220 makes the list larger when TargetsEnd reaches it")]
+    public nint TargetsCapacityEnd;
 
+    /// <summary>Time between two updates of the list, in seconds</summary>
     [FieldOffset(0x20)]
-    public float Unk_20;
+    [Source("32B220 makes the list again once ElapsedTime reaches it")]
+    public float UpdateInterval;
 
+    /// <summary>Time since the last update of the list, in seconds</summary>
     [FieldOffset(0x24)]
-    public float Unk_24;
+    [Source("32B220 adds the frame time and clears it with each update")]
+    public float ElapsedTime;
 
+    /// <summary>Not named yet. Seen: changed by a calculation with itself (sub a calculation with a calculation with a calculation with argument rdx); points to a table of 1-byte steps (UInt8); used in add with a calculation with argument xmm1.</summary>
     [FieldOffset(0x8C)]
     public uint Unk_8C;
 
+    /// <summary>True to make the list again on the next frame</summary>
     [FieldOffset(0x94)]
-    public byte Unk_94;
+    [Source("32B220 also makes the list again when it is set, then clears it")]
+    public bool IsUpdateRequested;
 }

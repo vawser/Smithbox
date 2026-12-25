@@ -11,6 +11,7 @@ public unsafe struct CSTargetVelocityRecorder
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: shl 4.</summary>
     [FieldOffset(0xF18)]
     public ulong Unk_F18;
 

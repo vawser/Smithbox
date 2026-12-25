@@ -20,30 +20,49 @@ public unsafe struct CSNetworkUserManager
     [Source("index into the table of result codes in DEC690: 0 and 1 are 2001 and 2000, 2 is 1000, the rest are errors of 3000 and up")]
     public int UserServiceState;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 28 of CS::CSNetworkUserManagerImp.</summary>
     [FieldOffset(0x90)]
     public ulong Unk_90;
 
+    [FieldOffset(0xB8)]
+    [Source("first member of the list DEA740 adds to")]
+    public nint TextChecksAllocator;
+
+    /// <summary>List of requests the platform answers.</summary>
     [FieldOffset(0xC0)]
-    public ulong Unk_C0;
+    [Source("DEA740, called for the text check E01F60, adds a request here once the platform library 257DBF0 has taken it")]
+    public nint TextChecksHead;
 
     [FieldOffset(0xC8)]
-    public ulong Unk_C8;
+    [Source("DEA740 raises it")]
+    public long TextCheckCount;
 
+    [FieldOffset(0xD0)]
+    [Source("first member of the list DEA960 adds to")]
+    public nint WideTextChecksAllocator;
+
+    /// <summary>List of requests the platform answers.</summary>
     [FieldOffset(0xD8)]
-    public ulong Unk_D8;
+    [Source("DEA960, called for the text check E01F60, adds a request here once the platform library 257DC00 has taken it")]
+    public nint WideTextChecksHead;
 
     [FieldOffset(0xE0)]
-    public ulong Unk_E0;
+    [Source("count of the list DEA960 adds to; it is tested there against the largest number")]
+    public long WideTextCheckCount;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xE8)]
     public uint Unk_E8;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x108)]
     public ulong Unk_108;
 
+    /// <summary>Not named yet. Seen: compared with CS::CSNetworkUserManagerImp+118; tested for 0; set to 0.</summary>
     [FieldOffset(0x110)]
     public ulong Unk_110;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x118)]
     public ulong Unk_118;
 }

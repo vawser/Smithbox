@@ -37,6 +37,7 @@ public unsafe struct CSTargetBankManager
     [Source("2E0900 adds the frame time and clears it with each update")]
     public float ElapsedTime;
 
+    /// <summary>Not named yet. Seen: changed by a calculation with itself (sub a calculation with a calculation with a calculation with argument rdx); points to a table of 1-byte steps (UInt8); used in add with a calculation with argument xmm1.</summary>
     [FieldOffset(0x8C)]
     public uint Unk_8C;
 

@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>GXSR::GXViewSpaceShadowVolume. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("GXSR::GXViewSpaceShadowVolume", Vtable = 0x303CD58)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
+/// <summary>GXSR::GXViewSpaceShadowVolume</summary>
+[GameClass("GXSR::GXViewSpaceShadowVolume", Vtable = 0x303CD58, Size = 0x40)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct GXViewSpaceShadowVolume
 {
     [FieldOffset(0x0)]
@@ -14,6 +14,7 @@ public unsafe struct GXViewSpaceShadowVolume
     [Source("constructor argument")]
     public nint Allocator;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; passed as rcx to 1C80790.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 
@@ -36,6 +37,7 @@ public unsafe struct GXViewSpaceShadowVolume
     [Source("inferred: tested before the volume is drawn, cleared by the constructor and when its texture is released; nothing was seen that sets it")]
     public bool IsCreated;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; passed as rcx to 1A98AF0.</summary>
     [FieldOffset(0x28)]
     public ulong Unk_28;
 }

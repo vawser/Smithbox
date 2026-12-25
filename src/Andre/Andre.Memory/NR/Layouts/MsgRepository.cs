@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::MsgRepositoryImp. Its size isn't known: the struct ends at the last field found. All loaded message files (FMG), found by category</summary>
-[GameClass("CS::MsgRepositoryImp", Vtable = 0x2CA9688)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
+/// <summary>CS::MsgRepositoryImp. All loaded message files (FMG), found by category</summary>
+[GameClass("CS::MsgRepositoryImp", Vtable = 0x2CA9688, Size = 0x48)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x48)]
 public unsafe struct MsgRepository
 {
     [FieldOffset(0x0)]
@@ -25,9 +25,11 @@ public unsafe struct MsgRepository
     [Source("bounds the second index of the lookup (27F4D20); E5A640 passes 0x206")]
     public uint CategoryCount;
 
+    /// <summary>Not named yet. Seen: points to a table of 8-byte steps (UInt64); points to an object: reads its +FFFFFFFFFFFFFFF0 (UInt64); passed as rcx to 215CDB0.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x28)]
     public ulong Unk_28;
 

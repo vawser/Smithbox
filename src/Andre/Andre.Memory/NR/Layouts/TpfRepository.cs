@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::TpfRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded texture files (TPF)</summary>
-[GameClass("CS::TpfRepositoryImp", Vtable = 0x2C95850)]
+/// <summary>CS::TpfRepositoryImp. Holds the loaded texture files (TPF)</summary>
+[GameClass("CS::TpfRepositoryImp", Vtable = 0x2C95850, Size = 0xA8)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct TpfRepository
 {
@@ -15,6 +15,7 @@ public unsafe struct TpfRepository
     [Source("constructor CC6430 has it set up as a resource table by 27D3820")]
     public FD4ResCapHashHolder ResCaps;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0xA0)]
     public ulong Unk_A0;
 }

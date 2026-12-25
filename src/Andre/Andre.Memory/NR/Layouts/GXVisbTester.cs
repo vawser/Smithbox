@@ -7,9 +7,12 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA9)]
 public unsafe struct GXVisbTester
 {
+    /// <summary>The system that made the tester.</summary>
     [FieldOffset(0x98)]
-    public ulong Unk_98;
+    [Source("1BD4390 passes it on as the test system")]
+    public GXVisbTestSystem* VisibilityTestSystem;
 
     [FieldOffset(0xA8)]
-    public byte Unk_A8;
+    [Source("update 53BE1A4 resets the results when it is 0 and leaves at 1BD5525")]
+    public bool IsEnabled;
 }

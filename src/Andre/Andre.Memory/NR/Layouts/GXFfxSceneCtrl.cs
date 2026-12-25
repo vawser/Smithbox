@@ -8,6 +8,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2F9)]
 public unsafe struct GXFfxSceneCtrl
 {
+    /// <summary>Not named yet. Seen: passed as r8 to virtual 0 of GXFFX::GXFfxSceneCtrl; passed as rcx to 1E951E0.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 
@@ -37,21 +38,28 @@ public unsafe struct GXFfxSceneCtrl
     [Source("EDAB3B stores the effect manager's +58 here")]
     public nint SoundManager;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 2123BA0.</summary>
     [FieldOffset(0x50)]
     public uint Unk_50;
 
+    /// <summary>Not named yet. Seen: set to the result of 1EAFFF0; passed as rcx to 215CDB0; passed as rcx to 1EAFA70.</summary>
     [FieldOffset(0x70)]
     public ulong Unk_70;
 
-    /// <summary>Counter that is collected during the frame</summary>
+    /// <summary>Bit mask of the draw groups whose effects are hidden, collected during the frame</summary>
     [FieldOffset(0x110)]
-    [Source("1E936D0 copies it to +114 and clears it each frame")]
-    public int CurrentFrameCount;
+    [Source("EDE210 adds the inverse of the current draw mask to it by OR; 1E936D0 copies it to +114 and clears it each frame")]
+    public uint HiddenDrawMask;
 
-    /// <summary>Value the counter reached in the last frame</summary>
+    /// <summary>Mask of hidden draw groups collected in the last frame</summary>
     [FieldOffset(0x114)]
     [Source("1E93931 copies +110 into it at the start of the frame")]
-    public int PreviousFrameCount;
+    public uint LastHiddenDrawMask;
+
+    /// <summary>Scene the effects are drawn in</summary>
+    [FieldOffset(0x118)]
+    [Source("1E92F20 stores it; EDE7C0 and EDFB10 add and remove the layer in it")]
+    public nint RenderScene;
 
     /// <summary>Draws the effect IDs, boxes and spheres for debugging</summary>
     [FieldOffset(0x120)]
@@ -68,22 +76,55 @@ public unsafe struct GXFfxSceneCtrl
     [Source("debug menu \"Disable - Denial No Suffix Texture\"")]
     public bool DisableDenialNoSuffixTexture;
 
+    /// <summary>Handle of the effector of the scene control</summary>
+    [FieldOffset(0x190)]
+    [Source("1E91F70 passes its address to the effector manager")]
+    public nint EffectorHandle;
+
     /// <summary>Debug: work-around for the trail shader</summary>
     [FieldOffset(0x1B8)]
     [Source("debug menu \"Enable TraceShaderWorkAround\"")]
     public bool EnableTraceShaderWorkaround;
 
+    /// <summary>Allocator of UsedResources</summary>
+    [FieldOffset(0x1F8)]
+    [Source("1E94B00 passes it as the head of the vector at +200")]
+    public nint UsedResourcesAllocator;
+
+    /// <summary>Start of the list of effect IDs that came into use</summary>
+    [FieldOffset(0x200)]
+    [Source("start of the vector that 1E94B00 adds to")]
+    public nint UsedResourcesBegin;
+
+    /// <summary>End of the list of effect IDs that came into use</summary>
     [FieldOffset(0x208)]
-    public ulong Unk_208;
+    [Source("1E94B00 writes the effect ID there and moves it on")]
+    public nint UsedResourcesEnd;
 
+    /// <summary>End of the memory of the list of effect IDs that came into use</summary>
     [FieldOffset(0x210)]
-    public ulong Unk_210;
+    [Source("1E94B00 compares the end with it")]
+    public nint UsedResourcesCapacityEnd;
 
+    /// <summary>Allocator of ReleasedResources</summary>
+    [FieldOffset(0x218)]
+    [Source("1E94A80 passes it as the head of the vector at +220")]
+    public nint ReleasedResourcesAllocator;
+
+    /// <summary>Start of the list of effect IDs no longer used</summary>
+    [FieldOffset(0x220)]
+    [Source("start of the vector that 1E94A80 adds to")]
+    public nint ReleasedResourcesBegin;
+
+    /// <summary>End of the list of effect IDs no longer used</summary>
     [FieldOffset(0x228)]
-    public ulong Unk_228;
+    [Source("1E94A80 writes the effect ID there and moves it on")]
+    public nint ReleasedResourcesEnd;
 
+    /// <summary>End of the memory of the list of effect IDs no longer used</summary>
     [FieldOffset(0x230)]
-    public ulong Unk_230;
+    [Source("1E94A80 compares the end with it")]
+    public nint ReleasedResourcesCapacityEnd;
 
     /// <summary>Debug: hides the post-process effects</summary>
     [FieldOffset(0x239)]

@@ -53,8 +53,10 @@ public unsafe struct CSBulletManager
     [Source("counts emitters allocated when the pool is empty")]
     public int ExtraEmitterCount;
 
+    /// <summary>Running number that gives each extra emitter its own handle</summary>
     [FieldOffset(0x3C)]
-    public uint Unk_3C;
+    [Source("3A7CC0 only ever counts up when the emitter pool is empty and uses it in the handle")]
+    public int ExtraEmitterCounter;
 
     /// <summary>Pool of 4 per-owner hit SFX sets</summary>
     [FieldOffset(0x40)]
@@ -76,6 +78,11 @@ public unsafe struct CSBulletManager
     [Source("counts sets allocated when the pool is empty, capped at 1C hex")]
     public int ExtraHitSfxSetCount;
 
+    /// <summary>Running number that gives each extra hit SFX set its own handle</summary>
+    [FieldOffset(0x5C)]
+    [Source("3A3BD0 only ever counts up when the pool of sets is empty")]
+    public int ExtraHitSfxSetCounter;
+
     /// <summary>Game camera handed to the emitters</summary>
     [FieldOffset(0x60)]
     [Source("B014E0 sets it each frame from the same object that 3B11D0 updates; copied to each emitter")]
@@ -91,8 +98,14 @@ public unsafe struct CSBulletManager
     [Source("3A4DF0 walks the list")]
     public BulletField* FirstBulletField;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 0 of CS::CSBulletManagerImp; nop.</summary>
     [FieldOffset(0x78)]
     public uint Unk_78;
+
+    /// <summary>Memory source of the emitter messages</summary>
+    [FieldOffset(0x80)]
+    [Source("destructor 3A1E10 frees the list behind it; 3AB2E0 grows it")]
+    public nint EmitterSyncAllocator;
 
     /// <summary>Start of the emitter messages waiting to be sent to other players</summary>
     [FieldOffset(0x88)]
@@ -104,11 +117,19 @@ public unsafe struct CSBulletManager
     [Source("elements of C0 sent as packet 3F")]
     public nint EmitterSyncEnd;
 
+    /// <summary>End of the memory reserved for the emitter messages</summary>
+    [FieldOffset(0x98)]
+    [Source("3AB2E0 compares EmitterSyncEnd with it and grows the list")]
+    public nint EmitterSyncCapacityEnd;
+
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 0 of CS::CSBulletManagerImp.</summary>
     [FieldOffset(0xA0)]
     public ulong Unk_A0;
 
+    /// <summary>Memory source of the destroyed emitter IDs</summary>
     [FieldOffset(0xA8)]
-    public ulong Unk_A8;
+    [Source("destructor 3A1E10 frees EmitterDestroySyncBegin with it")]
+    public nint EmitterDestroySyncAllocator;
 
     /// <summary>Start of the IDs of destroyed emitters to tell other players about</summary>
     [FieldOffset(0xB0)]
@@ -120,14 +141,19 @@ public unsafe struct CSBulletManager
     [Source("elements of 4 sent as packet 3B")]
     public nint EmitterDestroySyncEnd;
 
+    /// <summary>End of the memory reserved for the destroyed emitter IDs</summary>
     [FieldOffset(0xC0)]
-    public ulong Unk_C0;
+    [Source("3A44C0 compares EmitterDestroySyncEnd with it")]
+    public nint EmitterDestroySyncCapacityEnd;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 10 of CS::CSBulletManagerImp; nop.</summary>
     [FieldOffset(0xC8)]
     public ulong Unk_C8;
 
+    /// <summary>Memory source of the received bullet creation messages</summary>
     [FieldOffset(0xD0)]
-    public ulong Unk_D0;
+    [Source("destructor 3A1E10 frees the list behind it")]
+    public nint ReceivedShotsAllocator;
 
     /// <summary>Start of the bullet creation messages received from other players</summary>
     [FieldOffset(0xD8)]
@@ -139,11 +165,19 @@ public unsafe struct CSBulletManager
     [Source("elements of F0 read from packet 40")]
     public nint ReceivedShotsEnd;
 
+    /// <summary>End of the memory reserved for the received bullet creation messages</summary>
+    [FieldOffset(0xE8)]
+    [Source("destructor 3A1E10 clears it beside the begin and end")]
+    public nint ReceivedShotsCapacityEnd;
+
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 0 of CS::CSBulletManagerImp; nop.</summary>
     [FieldOffset(0xF0)]
     public uint Unk_F0;
 
+    /// <summary>Memory source of the homing target changes to send</summary>
     [FieldOffset(0xF8)]
-    public ulong Unk_F8;
+    [Source("destructor 3A1E10 frees the list behind it")]
+    public nint TargetChangeSendAllocator;
 
     /// <summary>Start of the homing target changes to send</summary>
     [FieldOffset(0x100)]
@@ -155,8 +189,15 @@ public unsafe struct CSBulletManager
     [Source("elements of 2C sent as packet 41")]
     public nint TargetChangeSendEnd;
 
+    /// <summary>End of the memory reserved for the homing target changes to send</summary>
+    [FieldOffset(0x110)]
+    [Source("3AB3B0 compares TargetChangeSendEnd with it")]
+    public nint TargetChangeSendCapacityEnd;
+
+    /// <summary>Memory source of the homing target changes to apply</summary>
     [FieldOffset(0x120)]
-    public ulong Unk_120;
+    [Source("destructor 3A1E10 frees the list behind it")]
+    public nint TargetChangeReceivedAllocator;
 
     /// <summary>Start of the homing target changes to apply, both from this game and from other players</summary>
     [FieldOffset(0x128)]
@@ -168,11 +209,19 @@ public unsafe struct CSBulletManager
     [Source("3A3CD0 searches it with the bullet's IDs")]
     public nint TargetChangeReceivedEnd;
 
+    /// <summary>End of the memory reserved for the homing target changes to apply</summary>
+    [FieldOffset(0x138)]
+    [Source("3AB450 compares TargetChangeReceivedEnd with it")]
+    public nint TargetChangeReceivedCapacityEnd;
+
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 0 of CS::CSBulletManagerImp.</summary>
     [FieldOffset(0x140)]
     public ulong Unk_140;
 
+    /// <summary>Memory source of the bullet hit messages</summary>
     [FieldOffset(0x148)]
-    public ulong Unk_148;
+    [Source("destructor 3A1E10 frees the list behind it")]
+    public nint HitSyncAllocator;
 
     /// <summary>Start of the bullet hit messages to send</summary>
     [FieldOffset(0x150)]
@@ -184,26 +233,55 @@ public unsafe struct CSBulletManager
     [Source("elements of 70 sent as packet 3E")]
     public nint HitSyncEnd;
 
+    /// <summary>End of the memory reserved for the bullet hit messages</summary>
+    [FieldOffset(0x160)]
+    [Source("destructor 3A1E10 clears it beside the begin and end")]
+    public nint HitSyncCapacityEnd;
+
+    /// <summary>Memory source of CreateLimitGroups</summary>
+    [FieldOffset(0x168)]
+    [Source("38A310 and 38A0F0 receive the map from here on and read its head node at +8")]
+    public nint CreateLimitGroupsAllocator;
+
+    /// <summary>Head node of the map from Bullet.createLimitGroupId to the IDs of its live emitters</summary>
+    [FieldOffset(0x170)]
+    [Source("38A310 checks BulletCreateLimitParam.limitNum_byGroup against the entry of a group, 38A0F0 adds an emitter and 38A020 removes one")]
+    public nint CreateLimitGroups;
+
+    /// <summary>Memory source of LimitedHitSfx</summary>
     [FieldOffset(0x180)]
-    public ulong Unk_180;
+    [Source("destructor 3A1E10 frees the list behind it")]
+    public nint LimitedHitSfxAllocator;
 
+    /// <summary>Start of the list of hit SFX whose number is limited</summary>
     [FieldOffset(0x188)]
-    public ulong Unk_188;
+    [Source("3A29E0 walks entries of 420h bytes, each an SFX, and stops them")]
+    public nint LimitedHitSfxBegin;
 
+    /// <summary>End of the limited hit SFX</summary>
     [FieldOffset(0x190)]
-    public ulong Unk_190;
+    [Source("3AB4F0 builds a new SFX here and moves it on by 420h")]
+    public nint LimitedHitSfxEnd;
+
+    /// <summary>End of the memory for the limited hit SFX</summary>
+    [FieldOffset(0x198)]
+    [Source("3AB4F0 compares LimitedHitSfxEnd with it")]
+    public nint LimitedHitSfxCapacityEnd;
 
     /// <summary>Homing target changes arrived this frame</summary>
     [FieldOffset(0x1A0)]
     [Source("3A7D60 clears it, then sets it on receipt")]
     public bool HasReceivedTargetChanges;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x1A8)]
     public ulong Unk_1A8;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 38FA40; tested for 0; set to 0.</summary>
     [FieldOffset(0x1B0)]
     public ulong Unk_1B0;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 396B00; tested for 0; set to 0.</summary>
     [FieldOffset(0x1B8)]
     public ulong Unk_1B8;
 
@@ -212,6 +290,7 @@ public unsafe struct CSBulletManager
     [Source("3966F0 draws each bullet when set")]
     public bool DebugDrawBullets;
 
+    /// <summary>Not named yet. Seen: shufps CSBulletManager&lt;CS::CSBulletManagerImp&gt;+1C4; used in shufps with CSBulletManager&lt;CS::CSBulletManagerImp&gt;+1C4.</summary>
     [FieldOffset(0x1C4)]
     public float Unk_1C4;
 
@@ -320,8 +399,10 @@ public unsafe struct CSBulletManager
     [Source("target of the 1EB, 1EE and 1F0 options")]
     public Vector4 DebugTargetPosition;
 
+    /// <summary>Memory source of the reachable points</summary>
     [FieldOffset(0x250)]
-    public ulong Unk_250;
+    [Source("3A6910 fills the list behind it, destructor 3A1E10 frees it")]
+    public nint DebugReachablePointsAllocator;
 
     /// <summary>Start of the reachable points found for +1E8</summary>
     [FieldOffset(0x258)]
@@ -333,6 +414,12 @@ public unsafe struct CSBulletManager
     [Source("3A6910 fills it")]
     public nint DebugReachablePointsEnd;
 
+    /// <summary>End of the memory reserved for the reachable points</summary>
+    [FieldOffset(0x268)]
+    [Source("3AB620 sets it with the begin and end")]
+    public nint DebugReachableCapacityEnd;
+
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x270)]
     public byte Unk_270;
 

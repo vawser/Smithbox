@@ -36,6 +36,7 @@ public unsafe struct GXSpeedTreeRenderer
     [Source("number of entries made in the two arrays that follow")]
     public uint SlotCount;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 1EC9340; address passed as rcx to 1E956C0; passed as rcx to 1E9F0E0.</summary>
     [FieldOffset(0x58)]
     public ulong Unk_58;
 
@@ -47,6 +48,7 @@ public unsafe struct GXSpeedTreeRenderer
     [Source("array of SlotCount entries, all cleared at creation")]
     public nint SlotStates;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x90)]
     public ulong Unk_90;
 }

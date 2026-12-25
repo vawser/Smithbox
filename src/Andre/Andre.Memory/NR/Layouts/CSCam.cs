@@ -3,8 +3,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSCam. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSCam", Vtable = 0x2C3B3D0)]
+/// <summary>CS::CSCam</summary>
+[GameClass("CS::CSCam", Vtable = 0x2C3B3D0, Size = 0x50)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
 public unsafe struct CSCam
 {

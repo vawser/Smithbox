@@ -19,6 +19,7 @@ public static class Singletons
     public static readonly Singleton<CSCamera> CSCamera = new("CS::CSCameraImp", 0x3D699E8, new("48 8B 0D ?? ?? ?? ?? 48 8D 97 E0 00 00 00", 3, 7));
     public static readonly Singleton<CSCheatEOS> CSCheatEOS = new("CS::CSCheatEOSImp", 0x3D8C660, new("48 8B 05 ?? ?? ?? ?? 83 B8 9C 00 00 00 00", 3, 7));
     public static readonly Singleton<CSClothImp> CSClothImp = new("CS::CSClothImp", 0x3D7CFB8, new("48 8B 05 ?? ?? ?? ?? 80 78 44 00", 3, 7));
+    public static readonly OpaqueSingleton CSDebugBankPlayerMngImp = new("CS::CSDebugBankPlayerMngImp", 0x3D8AB20, new("48 89 2D ?? ?? ?? ?? 48 8B 8F 10 01 00 00", 3, 7));
     public static readonly OpaqueSingleton CSDebugScreenNotifyMsgMan = new("CS::CSDebugScreenNotifyMsgManImp", 0x3D6E458, new("48 8B 05 ?? ?? ?? ?? 44 88 B0 88 00 00 00", 3, 7));
     public static readonly Singleton<CSDelayDeleteMan> CSDelayDeleteMan = new("CS::CSDelayDeleteManImp", 0x4590748, new("48 8B 0D ?? ?? ?? ?? 48 8B 93 B8 28 00 00", 3, 7));
     public static readonly Singleton<CSDisableHorseOverrideRegionMan> CSDisableHorseOverrideRegionMan = new("CS::CSDisableHorseOverrideRegionManImpl", 0x3D75658, new("48 89 1D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 83 C4 60", 3, 7));
@@ -76,7 +77,6 @@ public static class Singletons
     public static readonly Singleton<CSMenuMan> CSMenuMan = new("CS::CSMenuManImp", 0x3D72840, new("48 8B 05 ?? ?? ?? ?? 48 8B 40 08 80 78 5C 00", 3, 7));
     public static readonly Singleton<CSMouseMan> CSMouseMan = new("CS::CSMouseManImp", 0x458E8C0, new("48 8B 05 ?? ?? ?? ?? 48 85 C0 74 ?? C6 40 0C 01", 3, 7));
     public static readonly Singleton<CSMovieImp> CSMovieImp = new("CS::CSMovieImp", 0x458E948, new("48 8B 1D ?? ?? ?? ?? 48 8B F9 8B B1 E4 01 00 00", 3, 7));
-    public static readonly Singleton<CSMsbPointMan> CSMsbPointMan = new("CS::CSMsbPointManImp", 0x3D84508, new("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 57 08", 3, 7));
     public static readonly Singleton<CSMtmskRepository> CSMtmskRepository = new("CS::CSMtmskRepositoryImp", 0x3D73C80, new("48 8B 0D ?? ?? ?? ?? 4D 8B CE 4C 8B C7", 3, 7));
     public static readonly Singleton<CSMultiForbiddenRegionImpl> CSMultiForbiddenRegionImpl = new("CS::CSMultiForbiddenRegionImpl", 0x3D75878, new("48 8B 05 ?? ?? ?? ?? 48 85 C0 74 ?? 0F B6 40 30", 3, 7));
     public static readonly Singleton<CSNetMan> CSNetMan = new("CS::CSNetManImp", 0x3D61EE0, new("48 8B 05 ?? ?? ?? ?? 0F B6 48 10", 3, 7));
@@ -123,6 +123,7 @@ public static class Singletons
     public static readonly Singleton<CpoRepository> CpoRepository = new("CS::CpoRepositoryImp", 0x3D7A468, new("48 89 2D ?? ?? ?? ?? 48 8B 3D ?? ?? ?? ?? 48 85 FF 74 ?? 48 8B CF E8 ?? ?? ?? ?? 48 8B CF", 3, 7));
     public static readonly Singleton<CsPerformanceMarkerImp> CsPerformanceMarkerImp = new("CS::CsPerformanceMarkerImp", 0x458F288, new("48 8B 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8B C4 41 56", 3, 7));
     public static readonly Singleton<CsResMemStatisticsImpl> CsResMemStatisticsImpl = new("CS::CsResMemStatisticsImpl", 0x3D892C8, new("48 8B 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? 48 8B 41 38", 3, 7));
+    public static readonly Singleton<DLLogManager> DLLogManager = new("DLLG::DLLogManagerImpl", 0x484D550, new("C6 05 ?? ?? ?? ?? 01 48 83 C4 28 C3 4C 89 44 24 18", 2, 7));
     public static readonly Singleton<DistViewMan> DistViewMan = new("CS::CSDistViewManagerImp", 0x3D6E650, new("4C 39 35 ?? ?? ?? ?? 74 ?? 48 8D 44 24 60", 3, 7));
     public static readonly Singleton<DmgHitRecordMan> DmgHitRecordMan = new("CS::DmgHitRecordManImp", 0x3D6D368, new("48 8B 0D ?? ?? ?? ?? F3 0F 10 97 60 09 00 00", 3, 7));
     public static readonly Singleton<DmgMan> DmgMan = new("CS::DmgManImpl", 0x3D6D408, new("48 8B 0D ?? ?? ?? ?? 8B 57 5C E8 ?? ?? ?? ??", 3, 7));
@@ -141,6 +142,7 @@ public static class Singletons
     public static readonly Singleton<FlverRepository> FlverRepository = new("CS::FlverRepositoryImp", 0x3D79908, new("48 8B 0D ?? ?? ?? ?? C6 44 24 28 01", 3, 7));
     public static readonly Singleton<FlverShaderGroupRepository> FlverShaderGroupRepository = new("CS::FlverShaderGroupRepositoryImp", 0x3D7A728, null);
     public static readonly Singleton<FontRepository> FontRepository = new("CS::FontRepositoryImp", 0x3D79A68, null);
+    public static readonly Singleton<GUISystem> GUISystem = new("GuiFramework::GUISystem", 0x47FE170, new("48 89 1D ?? ?? ?? ?? 48 8B 4F 18", 3, 7));
     public static readonly Singleton<GXFfxSceneCtrl> GXFfxSceneCtrl = new("GXFFX::GXFfxSceneCtrl", 0x47FD278, new("48 8B 1D ?? ?? ?? ?? 48 8D BB A8 01 00 00", 3, 7));
     public static readonly Singleton<GXRayTracingSystem> GXRayTracingSystem = new("GXRT::GXRayTracingSystem", 0x47F6878, new("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 47 18", 3, 7));
     public static readonly Singleton<GXRenderingSystem> GXRenderingSystem = new("GXSR::GXRenderingSystem", 0x47F67C8, new("4C 8B 05 ?? ?? ?? ?? 49 8B 95 A8 04 00 00", 3, 7));
@@ -169,10 +171,12 @@ public static class Singletons
     public static readonly Singleton<MoWwiseMan> MoWwiseMan = new("CS::MoWwiseManImp", 0x3D8B348, new("48 8B 05 ?? ?? ?? ?? 0F 10 A0 F0 02 00 00", 3, 7));
     public static readonly Singleton<ModuleNaviMeshGenerateTestStep> ModuleNaviMeshGenerateTestStep = new("CS::ModuleNaviMeshGenerateTestStep", 0x3D67400, new("48 89 1D ?? ?? ?? ?? 48 8B C3 48 8B 5C 24 58", 3, 7));
     public static readonly Singleton<MpwRepository> MpwRepository = new("CS::MpwRepositoryImp", 0x3D83F78, new("48 8B 0D ?? ?? ?? ?? 48 8B D3 E8 ?? ?? ?? ?? 4C 8B E8 48 83 7D 58 08", 3, 7));
+    public static readonly Singleton<MsbPointMan> MsbPointMan = new("CS::CSMsbPointManImp", 0x3D84508, new("48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 57 08", 3, 7));
     public static readonly Singleton<MsbRepository> MsbRepository = new("CS::MsbRepositoryImp", 0x3D84248, new("48 8B 0D ?? ?? ?? ?? 40 88 6C 24 20 4D 8B CE", 3, 7));
     public static readonly Singleton<MsgRepository> MsgRepository = new("CS::MsgRepositoryImp", 0x3D84588, new("48 8B 0D ?? ?? ?? ?? 8B D7 FF 55 00", 3, 7));
     public static readonly Singleton<MsgTagMan> MsgTagMan = new("CS::MsgTagManImp", 0x3D84590, new("48 8B 0D ?? ?? ?? ?? 4C 8D 46 04", 3, 7));
     public static readonly Singleton<MtdRepository> MtdRepository = new("CS::MtdRepositoryImp", 0x3D7A130, new("48 8B 0D ?? ?? ?? ?? 48 8B 14 3E", 3, 7));
+    public static readonly Singleton<NetLocalDebugBufferQueueImp> NetLocalDebugBufferQueueImp = new("CS::NetLocalDebugBufferQueueImp", 0x3D81948, new("4C 8B 0D ?? ?? ?? ?? 41 8B 8E F0 00 00 00", 3, 7));
     public static readonly Singleton<NvaRepository> NvaRepository = new("CS::NvaRepositoryImp", 0x3D80428, new("48 8B 0D ?? ?? ?? ?? 48 8B D3 E8 ?? ?? ?? ?? 48 8B D8 48 83 7C 24 50 08", 3, 7));
     public static readonly Singleton<NvcRepository> NvcRepository = new("CS::NvcRepositoryImp", 0x3D80588, new("48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 84 ?? ?? ?? ?? E9 ?? ?? ?? ?? E9 ?? ?? ?? ??", 3, 7));
     public static readonly Singleton<OnavRepository> OnavRepository = new("CS::OnavRepositoryImp", 0x3D87BB8, new("48 89 05 ?? ?? ?? ?? 48 83 3D ?? ?? ?? ?? 00 75 ?? 4C 8B 05 ?? ?? ?? ?? 4C 89 45 20 BA 08 00 00 00 8D 4A 40", 3, 7));

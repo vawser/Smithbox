@@ -129,9 +129,11 @@ public unsafe struct PadManipulator
     [Source("3BA240 adds the frame time while the movement is below 0.01 and clears it otherwise")]
     public float UncontrolledTime;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0; set to 1.</summary>
     [FieldOffset(0x1CC)]
     public ushort Unk_1CC;
 
+    /// <summary>Not named yet. Seen: mulss 0.0175f; set to 0.</summary>
     [FieldOffset(0x1D0)]
     public float Unk_1D0;
 

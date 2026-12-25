@@ -34,6 +34,7 @@ public unsafe struct CSChrGrassHitModule
     [Source("update 44F850 adds it to CheckTimer")]
     public float CheckInterval;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x30)]
     public ulong Unk_30;
 

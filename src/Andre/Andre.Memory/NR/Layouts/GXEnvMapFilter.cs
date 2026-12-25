@@ -19,20 +19,35 @@ public unsafe struct GXEnvMapFilter
     [Source("1CD13F0 loads \"CubeMapFilteringPSShader\"")]
     public nint PixelShader;
 
+    /// <summary>How the vertices are read by the shader.</summary>
+    [FieldOffset(0x20)]
+    [Source("1CD13F0 creates it for the vertex shader from a list of two elements")]
+    public nint InputLayout;
+
+    /// <summary>Constant buffer for the filter shader.</summary>
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("1CD12F0 releases it as a constant buffer")]
+    public nint FilterConstants;
 
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("1CD12F0 releases it; 1CD1B30 makes it, same place as in Elden Ring")]
+    public nint VertexBuffer;
 
     [FieldOffset(0x38)]
-    public ulong Unk_38;
+    [Source("1CD12F0 releases it, same place as in Elden Ring")]
+    public nint IndexBuffer;
 
+    /// <summary>Not named yet. Seen: compared with GXSR::GXEnvMapFilter+50; points to an object: reads its +0 (UInt64); add 8.</summary>
     [FieldOffset(0x48)]
     public ulong Unk_48;
 
+    /// <summary>Not named yet. Seen: compared with a calculation with GXSR::GXEnvMapFilter+48; compared with GXSR::GXEnvMapFilter+48.</summary>
     [FieldOffset(0x50)]
     public ulong Unk_50;
+
+    [FieldOffset(0x60)]
+    [Source("allocator of the list at TargetsBegin (1CD1850)")]
+    public nint TargetsAllocator;
 
     /// <summary>List of images drawn into, three pointers for each step.</summary>
     [FieldOffset(0x68)]
@@ -47,6 +62,12 @@ public unsafe struct GXEnvMapFilter
     [Source("1CD1850 grows the list when it is too small")]
     public nint TargetsCapacityEnd;
 
+    /// <summary>Cube face that is filtered this time.</summary>
+    [FieldOffset(0xA0)]
+    [Source("1CD1850 resets it, same place as in Elden Ring")]
+    public int FaceIndex;
+
+    /// <summary>Not named yet. Seen: compared with 5; set to 0.</summary>
     [FieldOffset(0xA8)]
     public uint Unk_A8;
 }

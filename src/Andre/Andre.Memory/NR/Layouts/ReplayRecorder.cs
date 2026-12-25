@@ -53,6 +53,7 @@ public unsafe struct ReplayRecorder
     [Source("taken with StartPosition, -1 before the first")]
     public int StartMapId;
 
+    /// <summary>Not named yet. Seen: compared with -1.</summary>
     [FieldOffset(0x5C)]
     public uint Unk_5C;
 

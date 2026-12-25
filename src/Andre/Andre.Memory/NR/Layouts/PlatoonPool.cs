@@ -31,11 +31,15 @@ public unsafe struct PlatoonPool
     [Source("list size beside its head")]
     public long UsedPlatoonSlotCount;
 
+    /// <summary>Bucket array of the hash map, two list entries per bucket.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("27D320 indexes it with the hash and the mask")]
+    public nint UsedPlatoonSlotBucketsBegin;
 
+    /// <summary>Bucket count minus one.</summary>
     [FieldOffset(0x60)]
-    public ulong Unk_60;
+    [Source("27D320 ands the hash with it")]
+    public ulong UsedPlatoonSlotBucketMask;
 
     /// <summary>List of extra platoons made while the pool was empty.</summary>
     [FieldOffset(0x70)]

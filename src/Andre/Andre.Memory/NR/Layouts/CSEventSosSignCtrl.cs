@@ -10,6 +10,7 @@ public unsafe struct CSEventSosSignCtrl
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +69 (UInt8); returned by 61E1D0; passed as rdx to 73C6D0.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 

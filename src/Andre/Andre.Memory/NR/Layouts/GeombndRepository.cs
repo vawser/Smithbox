@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::GeombndRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded asset binders (GEOMBND)</summary>
-[GameClass("CS::GeombndRepositoryImp", Vtable = 0x2CA5430)]
+/// <summary>CS::GeombndRepositoryImp. Holds the loaded asset binders (GEOMBND)</summary>
+[GameClass("CS::GeombndRepositoryImp", Vtable = 0x2CA5430, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct GeombndRepository
 {

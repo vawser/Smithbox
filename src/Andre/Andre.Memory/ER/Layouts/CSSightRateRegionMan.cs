@@ -25,9 +25,11 @@ public unsafe struct CSSightRateRegionMan
     [FieldOffset(0x20)]
     public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 5A67280.</summary>
     [FieldOffset(0x250)]
     public ulong Unk_250;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as r9 to 5A67280.</summary>
     [FieldOffset(0x258)]
     public ulong Unk_258;
 }

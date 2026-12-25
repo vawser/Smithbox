@@ -45,11 +45,55 @@ public unsafe struct CSChrActionRequestModule
     [Source("function 408220 removes these bits from Requests")]
     public ulong DisabledRequests;
 
-    [FieldOffset(0x58)]
-    public ulong Unk_58;
+    /// <summary>The module itself, for the part that keeps the actions of each slot.</summary>
+    [FieldOffset(0x48)]
+    [Source("function 4073F0 stores its owner here; 4084B0 reads the queued requests through it")]
+    public CSChrActionRequestModule* SlotOwner;
 
+    /// <summary>Allocator of the SlotAccepted list.</summary>
+    [FieldOffset(0x50)]
+    [Source("DLVector: allocator at the start")]
+    public nint SlotAcceptedAllocator;
+
+    /// <summary>First entry; each has a slot number and the accepted requests of that slot.</summary>
+    [FieldOffset(0x58)]
+    [Source("DLVector of 16-byte entries: 408220 looks for the slot and takes its bits as accepted requests")]
+    public nint SlotAcceptedBegin;
+
+    /// <summary>Address after the last SlotAccepted entry.</summary>
+    [FieldOffset(0x60)]
+    [Source("DLVector: end of the used entries")]
+    public nint SlotAcceptedEnd;
+
+    /// <summary>Address after the last SlotAccepted entry there is room for.</summary>
+    [FieldOffset(0x68)]
+    [Source("DLVector: end of the buffer")]
+    public nint SlotAcceptedCapacityEnd;
+
+    /// <summary>Allocator of the SlotCancelable list.</summary>
+    [FieldOffset(0x70)]
+    [Source("DLVector: allocator at the start")]
+    public nint SlotCancelableAllocator;
+
+    /// <summary>First entry; each has a slot number and the actions that can cancel the animation of that slot.</summary>
     [FieldOffset(0x78)]
-    public ulong Unk_78;
+    [Source("DLVector of 16-byte entries: 4084B0 accepts a queued request for each slot whose bits allow it")]
+    public nint SlotCancelableBegin;
+
+    /// <summary>Address after the last SlotCancelable entry.</summary>
+    [FieldOffset(0x80)]
+    [Source("DLVector: end of the used entries")]
+    public nint SlotCancelableEnd;
+
+    /// <summary>Address after the last SlotCancelable entry there is room for.</summary>
+    [FieldOffset(0x88)]
+    [Source("DLVector: end of the buffer")]
+    public nint SlotCancelableCapacityEnd;
+
+    /// <summary>Slot whose animation the time act events belong to at the moment.</summary>
+    [FieldOffset(0x90)]
+    [Source("function 4080B0 marks an action as cancelable for this slot; 408220 shows it when ShownSlot is negative")]
+    public int CurrentSlot;
 
     /// <summary>Actions whose input is remembered during this part of the animation.</summary>
     [FieldOffset(0x98)]
@@ -83,10 +127,14 @@ public unsafe struct CSChrActionRequestModule
     [Source("state machine 1104 ジェスチャーIDを取得")]
     public uint GestureId;
 
-    /// <summary>Bit 0: HasMoveRequest. The character is asked to move (state machine 1110 MovementRequest)</summary>
+    /// <summary>
+    /// Bit 0: HasMoveRequest. The character is asked to move (state machine 1110 MovementRequest)<br/>
+    /// Bit 1: HadMoveRequest. HasMoveRequest of the last update, for an animation that lets a move be queued (update 408220 copies HasMoveRequest into it, but only while bit 1 of the flags at 100 is set; no code seen sets that bit)<br/>
+    /// </summary>
     [FieldOffset(0xFC)]
     public byte Flags_FC;
     public readonly bool HasMoveRequest => (Flags_FC >> 0 & 1) != 0;
+    public readonly bool HadMoveRequest => (Flags_FC >> 1 & 1) != 0;
 
     /// <summary>
     /// Bit 0: IsInputQueueResetRequested. Forgets the queued requests at the next update (behaviour script act 9101 ResetInputQueue)<br/>
@@ -108,4 +156,44 @@ public unsafe struct CSChrActionRequestModule
     public readonly bool IsAiEndureCancelPossible => (Flags_100 >> 7 & 1) != 0;
     public readonly bool IsAiBackstabCancelPossible => (Flags_100 >> 8 & 1) != 0;
     public readonly bool IsCancelDisabled => (Flags_100 >> 11 & 1) != 0;
+
+    /// <summary>NewRequests of the last update, kept for display.</summary>
+    [FieldOffset(0x108)]
+    [Source("update 408220 copies NewRequests here at its end")]
+    public ulong LastNewRequests;
+
+    /// <summary>AcceptedRequests of the last update, kept for display.</summary>
+    [FieldOffset(0x110)]
+    [Source("update 408220 copies AcceptedRequests, or those of one slot, here")]
+    public ulong LastAcceptedRequests;
+
+    /// <summary>QueuedRequests of the last update, kept for display.</summary>
+    [FieldOffset(0x118)]
+    [Source("update 408220 copies QueuedRequests here")]
+    public ulong LastQueuedRequests;
+
+    /// <summary>QueueableActions of the last update, kept for display.</summary>
+    [FieldOffset(0x120)]
+    [Source("update 408220 copies QueueableActions here beside LastQueueableActions")]
+    public ulong LastQueueableShown;
+
+    /// <summary>CancelableActions of the last update, kept for display.</summary>
+    [FieldOffset(0x128)]
+    [Source("update 408220 copies CancelableActions, or those of one slot, here")]
+    public ulong LastCancelableActions;
+
+    /// <summary>AiActionType of the last update, kept for display.</summary>
+    [FieldOffset(0x130)]
+    [Source("update 408220 copies AiActionType here")]
+    public int LastAiActionType;
+
+    /// <summary>Debug: slot whose actions are shown; -1 for the current one.</summary>
+    [FieldOffset(0x134)]
+    [Source("update 408220 takes the actions kept for display from this slot, or from CurrentSlot when it is negative")]
+    public int ShownSlot;
+
+    /// <summary>Requests are accepted for each slot on its own.</summary>
+    [FieldOffset(0x138)]
+    [Source("functions 4079C0, 4080B0 and 408220 use the lists of the slots only while it is set; starts as true")]
+    public bool KeepsSlotActions;
 }

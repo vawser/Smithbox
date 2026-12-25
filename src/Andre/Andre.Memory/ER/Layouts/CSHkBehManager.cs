@@ -7,37 +7,73 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x6E)]
 public unsafe struct CSHkBehManager
 {
+    /// <summary>Heap of the behavior manager</summary>
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("constructor C1F300 stores the heap in it")]
+    public nint Allocator;
 
     /// <summary>Havok behavior world that runs all behavior graphs</summary>
     [FieldOffset(0x8)]
     [Source("created by C20F80 in C20850, stepped in C207D0")]
     public CSHkBehWorld* BehaviorWorld;
 
-    [FieldOffset(0x18)]
-    public ulong Unk_18;
+    /// <summary>Havok scheduler of the tasks</summary>
+    [FieldOffset(0x10)]
+    [Source("constructor C1F300; same four pointers as in the Havok manager (C58A50)")]
+    public nint TaskScheduler;
 
+    /// <summary>
+    /// Queue of the Havok tasks<br/>
+    /// Points to a hkDefaultTaskQueue<br/>
+    /// </summary>
+    [FieldOffset(0x18)]
+    [Source("constructor C1F300; same four pointers as in the Havok manager (C58A50)")]
+    public nint TaskQueue;
+
+    /// <summary>
+    /// Threads that run the Havok tasks<br/>
+    /// Points to a CS::CSHkCpuThreadPool<br/>
+    /// </summary>
+    [FieldOffset(0x20)]
+    [Source("constructor C1F300; same four pointers as in the Havok manager (C58AD0)")]
+    public nint ThreadPool;
+
+    /// <summary>Pointer to the way tasks run: 0 on one thread, 1 task queue, 2 task scheduler</summary>
+    [FieldOffset(0x28)]
+    [Source("constructor C1F300; points at the int that C58BF0 tests")]
+    public nint ThreadMode;
+
+    /// <summary>Told by the behavior world about its events</summary>
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("constructor C1F300 creates it")]
+    public CSHkBehWorldListener* WorldListener;
 
     /// <summary>Builds the behavior characters while their files load</summary>
     [FieldOffset(0x38)]
     [Source("destroyed through C13CA0, updated in C20790")]
     public CSHkBehCharaCreater* CharacterCreator;
 
+    /// <summary>First scene modifier of the behavior world</summary>
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("constructor C1F300 creates it")]
+    public CSHkBehStartSceneModifier* StartSceneModifier;
 
+    /// <summary>Scene modifier that moves the character proxies</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("constructor C1F300 creates it")]
+    public CSHkBehCharaProxySceneModifier* CharaProxySceneModifier;
 
+    /// <summary>Scene modifier for foot IK</summary>
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("constructor C1F300 creates it")]
+    public CSHkBehFootIkSceneModifier* FootIkSceneModifier;
 
+    /// <summary>Scene modifier for hand IK</summary>
     [FieldOffset(0x58)]
-    public ulong Unk_58;
+    [Source("constructor C1F300 creates it")]
+    public CSHkBehHandIkSceneModifier* HandIkSceneModifier;
 
+    /// <summary>Not named yet. Seen: is an index into a table.</summary>
     [FieldOffset(0x68)]
     public int Unk_68;
 
@@ -46,6 +82,7 @@ public unsafe struct CSHkBehManager
     [Source("C207D0 then runs \"TthkbWorld::customStepMultithreaded\", else \"stepSingleThreaded\"")]
     public bool IsMultithreaded;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x6D)]
     public byte Unk_6D;
 }

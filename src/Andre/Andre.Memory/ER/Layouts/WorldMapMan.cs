@@ -55,17 +55,30 @@ public unsafe struct WorldMapMan
     [Source("counts the pointer array after it")]
     public int AllAreaCount;
 
+    /// <summary>First of the pointers to the areas of both kinds; the others follow it.</summary>
     [FieldOffset(0x58)]
-    public ulong Unk_58;
+    [Source("first of the pointers that 732280, 732850 and 7327D0 walk, AllAreaCount of them")]
+    public nint AllAreas;
 
+    /// <summary>Allocator of the tree after it.</summary>
     [FieldOffset(0x19F50)]
-    public ulong Unk_19F50;
+    [Source("732040 frees the tree after it with it")]
+    public nint BlockTreeAllocator;
 
+    /// <summary>Tree of the loaded map blocks by map ID.</summary>
     [FieldOffset(0x19F58)]
-    public ulong Unk_19F58;
+    [Source("732490 looks a map's block up in it by map ID")]
+    public nint BlockTree;
 
+    /// <summary>Number of blocks in the tree.</summary>
+    [FieldOffset(0x19F60)]
+    [Source("732040 sets it to 0 with the tree")]
+    public long BlockTreeCount;
+
+    /// <summary>Allocator of the reload list.</summary>
     [FieldOffset(0x19F68)]
-    public ulong Unk_19F68;
+    [Source("732040 frees the list after it with it")]
+    public nint ReloadListAllocator;
 
     /// <summary>Linked list of map piece models waiting to be reloaded.</summary>
     [FieldOffset(0x19F70)]
@@ -82,6 +95,22 @@ public unsafe struct WorldMapMan
     [Source("set to 10 when a model is added, update counts it down")]
     public float ReloadTimer;
 
+    /// <summary>Number of map pieces at the last update.</summary>
+    [FieldOffset(0x19F84)]
+    [Source("732280 sets 0 and gives it to 72A230, which adds up the map pieces of the blocks")]
+    public int PieceCount;
+
+    /// <summary>Pieces that should be loaded in the block that was updated last; not a sum over the blocks.</summary>
+    [FieldOffset(0x19F88)]
+    [Source("732280 gives it to 72A230 for each block, which stores the block's WantedCount in it")]
+    public int WantedPieceCount;
+
+    /// <summary>How many of them were finished.</summary>
+    [FieldOffset(0x19F8C)]
+    [Source("732280 gives it to 72A230 for each block, which stores the block's WantedFinishedCount in it")]
+    public int FinishedPieceCount;
+
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x19FA8)]
     public byte Unk_19FA8;
 }

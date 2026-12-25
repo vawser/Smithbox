@@ -45,8 +45,10 @@ public unsafe struct WorldObjActMan
     [Source("array the grid area loops walk")]
     public nint GridAreas;
 
+    /// <summary>First of the pointers to the areas of both kinds; the others follow it.</summary>
     [FieldOffset(0x9DA0)]
-    public ulong Unk_9DA0;
+    [Source("first of the pointers that 5C3E10 walks, AllAreaCount of them")]
+    public nint AllAreas;
 
     /// <summary>Number of areas of both kinds.</summary>
     [FieldOffset(0x9EB0)]
@@ -81,6 +83,7 @@ public unsafe struct WorldObjActMan
     [Source("5C4840 subtracts delta time and checks when it reaches 0")]
     public float ReceiveTimer;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x9F48)]
     public ushort Unk_9F48;
 }

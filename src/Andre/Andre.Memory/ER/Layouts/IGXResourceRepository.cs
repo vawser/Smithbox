@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>GXBS::IGXResourceRepository. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("GXBS::IGXResourceRepository", Vtable = 0x2B73CD8)]
+/// <summary>GXBS::IGXResourceRepository</summary>
+[GameClass("GXBS::IGXResourceRepository", Vtable = 0x2B73CD8, Size = 0x10)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct IGXResourceRepository
 {

@@ -22,6 +22,7 @@ public unsafe struct BlockPool
     [Source("list 21DD740 takes the next block from")]
     public nint FreeBlocks;
 
+    /// <summary>Not named yet. Seen: returned by 21DD840; passed as xmm0 to 216BA10; asked for through 21DD840 by 2143A50.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 

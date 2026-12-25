@@ -20,6 +20,11 @@ public unsafe struct CSBulletState
     [Source("3540B0 and 355270 look the BulletParam row up with it")]
     public int BulletId;
 
+    /// <summary>Seconds until the size of the hitbox is set again</summary>
+    [FieldOffset(0x18)]
+    [Source("347EF0 counts it down from 1/6 s and then sets the hit size again (3632F0)")]
+    public float RadiusUpdateTimer;
+
     /// <summary>Time spent in the state, in seconds</summary>
     [FieldOffset(0x1C)]
     [Source("34CA20 divides it by Bullet.spreadTime to grow the hit radius")]

@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::SummonMsgQueue. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::SummonMsgQueue", Vtable = 0x2AD2708)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x250)]
+/// <summary>CS::SummonMsgQueue</summary>
+[GameClass("CS::SummonMsgQueue", Vtable = 0x2AD2708, Size = 0x280)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x280)]
 public unsafe struct SummonMsgQueue
 {
     [FieldOffset(0x0)]

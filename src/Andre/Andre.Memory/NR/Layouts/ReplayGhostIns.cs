@@ -10,11 +10,15 @@ public unsafe struct ReplayGhostIns
     [FieldOffset(0x0)]
     public PlayerIns Base;
 
+    /// <summary>The recording this ghost plays.</summary>
     [FieldOffset(0x7A0)]
-    public ulong Unk_7A0;
+    [Source("constructor 4FD7B0 stores it and raises its reference count; 4FDFE0 dresses the ghost from it")]
+    public ReplayData* Replay;
 
+    /// <summary>Other than 0: the ghost fades out.</summary>
     [FieldOffset(0x7AC)]
-    public uint Unk_7AC;
+    [Source("4FE420 lowers Opacity when it isn't 0")]
+    public int FadeOutRequest;
 
     /// <summary>Opacity of the ghost; 0 or less is invisible.</summary>
     [FieldOffset(0x7B0)]
@@ -26,9 +30,13 @@ public unsafe struct ReplayGhostIns
     [Source("same use as in ER, function 4FD7B0")]
     public bool IsBonfireGhost;
 
-    [FieldOffset(0x7B5)]
-    public ushort Unk_7B5;
+    /// <summary>The ghost is of a player with the same group password.</summary>
+    [FieldOffset(0x7B6)]
+    [Source("4FDE90 uses NetworkParam.replayBonfirePhantomParamIdForCodename when set")]
+    public bool IsGroupMember;
 
+    /// <summary>The player has already touched this ghost.</summary>
     [FieldOffset(0x7B7)]
-    public byte Unk_7B7;
+    [Source("4FE4F0 gives NetworkParam.replayGhostTouchSpEffectId and writes the play log once, then sets it")]
+    public bool HasTouchBeenHandled;
 }

@@ -13,12 +13,15 @@ public unsafe struct CSQuickMatchingCtrl
     [FieldOffset(0xB8)]
     public FD4Time FD4Time;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 116780.</summary>
     [FieldOffset(0xE8)]
     public ulong Unk_E8;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0xF0)]
     public ulong Unk_F0;
 
+    /// <summary>Not named yet. Seen: compared with 8; set to 7.</summary>
     [FieldOffset(0x108)]
     public ulong Unk_108;
 
@@ -40,9 +43,11 @@ public unsafe struct CSQuickMatchingCtrl
     [FieldOffset(0x170)]
     public FD4Time FD4Time_170;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x188)]
     public byte Unk_188;
 
+    /// <summary>Not named yet. Seen: compared with 10h; set to Fh.</summary>
     [FieldOffset(0x1A0)]
     public ulong Unk_1A0;
 }

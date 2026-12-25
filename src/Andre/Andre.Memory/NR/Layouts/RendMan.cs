@@ -2,29 +2,37 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::RendManImp. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::RendManImp", Vtable = 0x2CA4C48)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xF0)]
+/// <summary>CS::RendManImp</summary>
+[GameClass("CS::RendManImp", Vtable = 0x2CA4C48, Size = 0xF8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xF8)]
 public unsafe struct RendMan
 {
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>List of the scenes that are drawn.</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("E13CF0 passes it to the constructor of StageRend, which keeps it as SceneList")]
+    public RendMan_8* SceneList;
 
     [FieldOffset(0x10)]
     public StageRend* StageRend;
 
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("E13CF0 adds SgEzDraw to it through its virtual 10; same place and use in Elden Ring (CC9120)")]
+    public GXSgLayerFlat* GXSgLayerFlat;
 
+    /// <summary>Debug drawing that is part of the scene.</summary>
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("E13CF0 adds it to the layer")]
+    public CSSgEzDraw* SgEzDraw;
 
+    /// <summary>Debug lines and text drawn in the world.</summary>
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("E13490 draws it with the stage's camera (E16710); the 27D21B0 family adds to it all over the game")]
+    public CSEzDraw* EzDraw;
 
+    /// <summary>Not named yet. Seen: points to a table of 8-byte steps (UInt64); compared with 0; points to an object: reads its +20 (Int32).</summary>
     [FieldOffset(0x30)]
     public ulong Unk_30;
 
@@ -38,9 +46,11 @@ public unsafe struct RendMan
     [Source("E132E0 draws it; C52E90 calls that right after the interface pass E13210")]
     public CSEzDraw* AfterUiEzDraw;
 
+    /// <summary>Not named yet. Seen: points to a table of 8-byte steps (UInt64); points to an object: reads its +20 (Int32); points to an object: reads its +20 (UInt32).</summary>
     [FieldOffset(0x48)]
     public ulong Unk_48;
 
+    /// <summary>Not named yet. Seen: passed as rcx to CF7590; passed as rcx to CF7610.</summary>
     [FieldOffset(0x50)]
     public ulong Unk_50;
 
@@ -49,6 +59,7 @@ public unsafe struct RendMan
     [Source("E13230 draws it, near the end of C52E90")]
     public CSEzDraw* LastEzDraw;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as rcx to 6BE3FC6; passed as rcx to 1351F65.</summary>
     [FieldOffset(0x88)]
     public ulong Unk_88;
 
@@ -137,9 +148,11 @@ public unsafe struct RendMan
     [Source("C6D510, C6D5D0, 207470, 207790 and A2E730 do their ray tracing work only when it is set")]
     public bool IsRayTracingAvailable;
 
+    /// <summary>Not named yet. Seen: set to a new object of 88h bytes; compared with 0; returned by E13B30.</summary>
     [FieldOffset(0xE0)]
     public RendMan_E0* Unk_E0;
 
+    /// <summary>Not named yet. Seen: set to the result of 13E537E; compared with 0; returned by E13B20.</summary>
     [FieldOffset(0xE8)]
     public RendMan_E8* Unk_E8;
 }

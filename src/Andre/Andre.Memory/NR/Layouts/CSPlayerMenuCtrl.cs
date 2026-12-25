@@ -15,6 +15,7 @@ public unsafe struct CSPlayerMenuCtrl
     [Source("item of the request when EquipParamGoods.opmeMenuType is set; -1 for none")]
     public int GoodsId;
 
+    /// <summary>Not named yet. Seen: returned by 8228A0 virtual CS::CSPlayerMenuCtrl[A0]; set to argument r8.</summary>
     [FieldOffset(0xC)]
     public uint Unk_C;
 
@@ -28,6 +29,7 @@ public unsafe struct CSPlayerMenuCtrl
     [Source("1 when asked for (822C50, 822CE0), 3 or 4 when answered (822E90), 5 when closed or cancelled (822830)")]
     public int State;
 
+    /// <summary>Not named yet. Seen: returned by 822880 virtual CS::CSPlayerMenuCtrl[A8].</summary>
     [FieldOffset(0x18)]
     public uint Unk_18;
 
@@ -35,9 +37,11 @@ public unsafe struct CSPlayerMenuCtrl
     [FieldOffset(0x20)]
     public nint ChrMenuFlags;
 
+    /// <summary>Not named yet. Seen: bits 10h tested; bits 1 tested; bits 6 tested.</summary>
     [FieldOffset(0x28)]
     public uint Unk_28;
 
+    /// <summary>Not named yet. Seen: returned by 822870 virtual CS::CSPlayerMenuCtrl[50]; set to argument r8; set to -1.</summary>
     [FieldOffset(0x40)]
     public uint Unk_40;
 }

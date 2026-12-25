@@ -25,9 +25,11 @@ public unsafe struct CSHkShapeRepository
     [Source("count of the std::map")]
     public long ShapeCount;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x28)]
     public byte Unk_28;
 }

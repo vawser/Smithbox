@@ -25,6 +25,7 @@ public unsafe struct MsgRepository
     [Source("bounds the second index of the lookup (2671370)")]
     public uint CategoryCount;
 
+    /// <summary>Not named yet. Seen: points to a table of 8-byte steps (UInt64); points to an object: reads its +FFFFFFFFFFFFFFF0 (UInt64); passed as rcx to 1EC9340.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 

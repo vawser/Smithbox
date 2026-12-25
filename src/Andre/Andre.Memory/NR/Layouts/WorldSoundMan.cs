@@ -48,8 +48,10 @@ public unsafe struct WorldSoundMan
     [FieldOffset(0x48)]
     public WorldBlockSound* WorldBlockSound;
 
+    /// <summary>Pointers to all areas, dungeon and open field</summary>
     [FieldOffset(0x3E90)]
-    public ulong Unk_3E90;
+    [Source("C1B840 fills it, up to AllAreaCount at +3F80")]
+    public fixed ulong AllAreas[30];
 
     /// <summary>Number of areas of both kinds</summary>
     [FieldOffset(0x3F80)]
@@ -66,21 +68,27 @@ public unsafe struct WorldSoundMan
     [Source("holds CSSoundOcclusionBox, Portal and Route objects")]
     public SoundOcclusionMan* SoundOcclusionMan;
 
+    /// <summary>Tells Wwise how near the closest source of each kind is</summary>
     [FieldOffset(0x3F98)]
-    public ulong Unk_3F98;
+    [Source("C1BE20 frees it; C1D220 gives it the points of each new map")]
+    public NearestSourceTracker* NearestSourceTracker;
 
     [FieldOffset(0x4008)]
     public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 1DB080.</summary>
     [FieldOffset(0x4240)]
     public ulong Unk_4240;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +8 (UInt64); address passed as rcx to 5B0BD0.</summary>
     [FieldOffset(0x4248)]
     public ulong Unk_4248;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rdx to 127CCE6.</summary>
     [FieldOffset(0x42E0)]
     public ulong Unk_42E0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +8 (UInt64); address passed as rcx to 127CCE6.</summary>
     [FieldOffset(0x42E8)]
     public ulong Unk_42E8;
 }

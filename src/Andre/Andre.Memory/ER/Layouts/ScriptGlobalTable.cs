@@ -21,5 +21,6 @@ public unsafe struct ScriptGlobalTable
     public nint Buckets;
 
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("373100 takes the memory for new names from it")]
+    public nint Allocator;
 }

@@ -10,6 +10,10 @@ public unsafe struct CSDeathBoxInsMan
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    [FieldOffset(0x8)]
+    [Source("first member of the tree at DeathBoxMap")]
+    public nint DeathBoxAllocator;
+
     /// <summary>Head of a tree map with all boxes that are placed.</summary>
     [FieldOffset(0x10)]
     [Source("53E600 goes through it to find the nearest box, 53F7C0 counts the boxes that were not opened")]
@@ -20,16 +24,37 @@ public unsafe struct CSDeathBoxInsMan
     public ulong DeathBoxCount;
 
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("first member of the job queue counted at 48")]
+    public nint JobQueueAllocator;
 
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("second member of the same queue (80CAD0)")]
+    public nint JobQueueProxy;
 
+    /// <summary>Table of the blocks that hold the waiting jobs.</summary>
+    [FieldOffset(0x30)]
+    [Source("80C9D0 finds the first job through it")]
+    public nint JobQueueBlocks;
+
+    /// <summary>Size of the block table.</summary>
+    [FieldOffset(0x38)]
+    [Source("80C9D0 wraps the position with it")]
+    public ulong JobQueueBlockCount;
+
+    /// <summary>Position of the first waiting job.</summary>
+    [FieldOffset(0x40)]
+    [Source("80C9D0 reads the first job at it")]
+    public ulong JobQueueStart;
+
+    /// <summary>Jobs waiting.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("element count of the queue that starts at 20")]
+    public ulong QueuedJobCount;
 
+    /// <summary>The job that runs now.</summary>
     [FieldOffset(0x58)]
-    public ulong Unk_58;
+    [Source("53E600 runs it")]
+    public nint RunningJob;
 
     /// <summary>Figure of the dead player at the nearest box.</summary>
     [FieldOffset(0x60)]

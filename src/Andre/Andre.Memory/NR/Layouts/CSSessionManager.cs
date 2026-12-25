@@ -65,8 +65,10 @@ public unsafe struct CSSessionManager
     [Source("DF4830 sets it with a flag of the session's settings; DF1F20 then sends to every player in turn instead of once to the group")]
     public bool SendsToEachPlayer;
 
+    /// <summary>A session nobody joins is closed after a while.</summary>
     [FieldOffset(0x1F)]
-    public byte Unk_1F;
+    [Source("inferred: update DF2A20 leaves the session when RoomTimeRemaining is over only while it is set, DF2910 tests it too, clean-up DF6350 clears it; nothing sets it")]
+    public bool IsEmptySessionClosed;
 
     /// <summary>Updates left until the session is dropped after a service error; 0 for none.</summary>
     [FieldOffset(0x20)]
@@ -88,8 +90,10 @@ public unsafe struct CSSessionManager
     [Source("DF1180 stores the platform request, update DF2A20 polls it and then clears the session")]
     public int LeaveRequest;
 
+    /// <summary>Which player looks after which map block.</summary>
     [FieldOffset(0x30)]
-    public CSSessionManager_30* Unk_30;
+    [Source("constructor DEE0F0 stores it, DD5A30 adds a map block to it")]
+    public MapOwnerTable* MapOwners;
 
     [FieldOffset(0x38)]
     [Source("created by the constructor")]
@@ -104,6 +108,10 @@ public unsafe struct CSSessionManager
     [Source("index into the table of result codes in DEC690: 0 and 1 are 2001 and 2000, 2 is 1000, the rest are errors of 3000 and up")]
     public int SessionServiceState;
 
+    [FieldOffset(0x70)]
+    [Source("first member of the vector of players at 78")]
+    public nint PlayersAllocator;
+
     /// <summary>Players in the session including the own one, 0xF0 bytes each.</summary>
     [FieldOffset(0x78)]
     [Source("DF5AE0 adds a player who joined, update DF2A20 removes the ones who left")]
@@ -117,6 +125,11 @@ public unsafe struct CSSessionManager
     [Source("DF4830 reserves MaxPlayers entries")]
     public nint PlayersCapacityEnd;
 
+    /// <summary>The host as the platform library knows them, while in someone else's session.</summary>
+    [FieldOffset(0x90)]
+    [Source("DF2550 sends to it, DF1F20 reads the packets that came from it, clean-up DF61E0 lets go of it through 257DFA0")]
+    public nint HostPlayer;
+
     /// <summary>User ID of the host while in someone else's session.</summary>
     [FieldOffset(0xA0)]
     [Source("item code 57D640 compares it with the owner of an item, DF1F20 reads the messages that came from it, the cleanup DF61E0 empties it")]
@@ -126,13 +139,14 @@ public unsafe struct CSSessionManager
     [FieldOffset(0xA8)]
     public nint DLInplaceStr_1_64_DLCodedStr_1;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x160)]
     public byte Unk_160;
 
     /// <summary>Numbers of up to three players by user ID, so that a player who comes back keeps the number.</summary>
     [FieldOffset(0x168)]
     [Source("DF1460 fills it with the user ID and number of each player, DF5AE0 looks a new player up in it")]
-    public CSSessionManager_168* PlayerNumbers;
+    public PlayerNumberTable* PlayerNumbers;
 
     /// <summary>Most players in the session, 3.</summary>
     [FieldOffset(0x170)]
@@ -155,14 +169,17 @@ public unsafe struct CSSessionManager
     [Source("created by the constructor")]
     public CSSessionQos* SessionQos;
 
+    /// <summary>How the players leave for the new map.</summary>
     [FieldOffset(0x1A8)]
-    public byte Unk_1A8;
+    [Source("argument of DF2910, which starts leaving for a new map; 610010 and 6061F0 pass 1, MoveMapStep C347D0 reads it")]
+    public bool IsMovingTogether;
 
     /// <summary>Seconds until the player is sent home; negative when not running.</summary>
     [FieldOffset(0x1AC)]
     [Source("update DF2A20 sets it to 0 on a session event with code 81040007, counts it down and calls the kick out event below 0")]
     public float KickOutRemaining;
 
+    /// <summary>Not named yet. Seen: set to the result of E09070; set to 0.</summary>
     [FieldOffset(0x1B4)]
     public uint Unk_1B4;
 
@@ -180,35 +197,48 @@ public unsafe struct CSSessionManager
     [FieldOffset(0x1C8)]
     public nint FixedList_MEMBER_LEAVE_INFO_FOR_SERVER_LOG_30;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x1F0)]
     public byte Unk_1F0;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x218)]
     public byte Unk_218;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x240)]
     public byte Unk_240;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x268)]
     public byte Unk_268;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x290)]
     public byte Unk_290;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x2B8)]
     public byte Unk_2B8;
 
+    /// <summary>Records of members who left, for the server log; 30 at most.</summary>
     [FieldOffset(0x684)]
-    public uint Unk_684;
+    [Source("DF71A0 raises it when it adds a record and drops the oldest at 30, DF1180 empties the list")]
+    public int LeaveRecordCount;
 
+    /// <summary>Newest record of a member who left.</summary>
     [FieldOffset(0x688)]
-    public ulong Unk_688;
+    [Source("DF0440 reads the reason of leaving from it for the play log B2E1F0")]
+    public nint NewestLeaveRecord;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +18 (UInt64); tested for 0.</summary>
     [FieldOffset(0x6A0)]
     public ulong Unk_6A0;
 
+    /// <summary>Result and code of the error that ended the last session.</summary>
     [FieldOffset(0x6B8)]
-    public ulong Unk_6B8;
+    [Source("update DF2A20 stores the result pair of a lost session, DF1180 clears it, DF03E0 hands it to the play log B2E1F0")]
+    public ulong LastErrorResult;
 
     /// <summary>Seconds towards the next of the 15 network sends a second.</summary>
     [FieldOffset(0x6C0)]
@@ -266,17 +296,42 @@ public unsafe struct CSSessionManager
     [Source("DF6E70 creates it as \"AES/CTRNW/Null/Null\", DF4830 hands it to the network session, DF61E0 deletes it")]
     public nint SecondCipher;
 
+    /// <summary>Test switch: every player counts as blocked.</summary>
     [FieldOffset(0x743)]
-    public byte Unk_743;
+    [Source("DDE430 gives the same answer as for a player on the block list while it is set; nothing sets it")]
+    public bool IsBlockTest;
 
+    /// <summary>Test switch: shows the members of the session on the screen.</summary>
     [FieldOffset(0x744)]
-    public ushort Unk_744;
+    [Source("DEFD80 writes the host, the own machine and the other players of the session on the screen only while it is set")]
+    public bool IsDebugDisplayOn;
+
+    /// <summary>Test switch: packets aren't sent to each player one by one.</summary>
+    [FieldOffset(0x745)]
+    [Source("DF4830 leaves SendsToEachPlayer off when it is set; nothing sets it")]
+    public bool IsSendToEachDisabled;
 
     [FieldOffset(0x750)]
-    public ulong Unk_750;
+    [Source("first member of the vector at 758")]
+    public nint DelayedPacketsAllocator;
 
+    /// <summary>Packets held back to act like a slow connection.</summary>
     [FieldOffset(0x758)]
-    public ulong Unk_758;
+    [Source("inferred: destructor DEF2F0 frees it; same place before the random numbers for the delays as the held back packets of the session")]
+    public nint DelayedPacketsBegin;
+
+    [FieldOffset(0x760)]
+    [Source("end of the same vector")]
+    public nint DelayedPacketsEnd;
+
+    [FieldOffset(0x768)]
+    [Source("vector end of storage")]
+    public nint DelayedPacketsCapacityEnd;
+
+    /// <summary>Random numbers for the delays.</summary>
+    [FieldOffset(0x780)]
+    [Source("inferred: constructor DEE0F0 stores the random generator 6AF4E0 returns behind the held back packets")]
+    public nint SendDelayRandom;
 
     /// <summary>vtable of an embedded DLUT::DLNonCopyable, whose own fields aren't traced</summary>
     [FieldOffset(0x790)]
@@ -308,7 +363,8 @@ public unsafe struct CSSessionManager
     public bool IsReceiveStatsOn;
 
     [FieldOffset(0x7E0)]
-    public ulong Unk_7E0;
+    [Source("first member of the list at 7E8")]
+    public nint RecentErrorsAllocator;
 
     /// <summary>List of recent session errors, newest first.</summary>
     [FieldOffset(0x7E8)]
@@ -320,9 +376,11 @@ public unsafe struct CSSessionManager
     [Source("DF4580 drops the oldest at 6")]
     public long RecentErrorCount;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; tested for 0.</summary>
     [FieldOffset(0x820)]
     public ulong Unk_820;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x828)]
     public ulong Unk_828;
 }

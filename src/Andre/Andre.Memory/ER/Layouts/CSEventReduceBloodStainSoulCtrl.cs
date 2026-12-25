@@ -22,7 +22,8 @@ public unsafe struct CSEventReduceBloodStainSoulCtrl
     public int SaveSlot;
 
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("list allocator, 607FA0 frees with it")]
+    public nint EntriesAllocator;
 
     /// <summary>Head of the list of rune amounts that events added.</summary>
     [FieldOffset(0x18)]

@@ -30,9 +30,11 @@ public unsafe struct GameDataMan
     [Source("2 bytes, one per net player; 200AA0 sets bits, 1Fh is ready, 0 is free")]
     public nint NetPlayerSlotState;
 
+    /// <summary>Not named yet. Seen: compared with a calculation with GameDataMan&lt;CS::GameDataMan&gt;+1C NetPlayerSlotState+4; set to a calculation with the result of 50C230; is an index into a table.</summary>
     [FieldOffset(0x20)]
     public uint Unk_20;
 
+    /// <summary>Not named yet. Seen: copied to GameDataMan&lt;CS::GameDataMan&gt;+20; set to the result of 6C9180; passed as rdx to 427B80.</summary>
     [FieldOffset(0x24)]
     public uint Unk_24;
 
@@ -46,6 +48,7 @@ public unsafe struct GameDataMan
     [Source("1FA740 creates it; 1F0160 marks items in it")]
     public CSGaitemGameData* GaitemGameData;
 
+    /// <summary>Not named yet. Seen: used in EMEVD 2007[22] Unknown Text 2007[22]; points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0.</summary>
     [FieldOffset(0x38)]
     public ulong Unk_38;
 
@@ -54,8 +57,10 @@ public unsafe struct GameDataMan
     [Source("1FA740 creates it (20F3F0); C3D3A0 updates it during an expedition")]
     public ResultGameData* ResultGameData;
 
+    /// <summary>The six relics of each of the three players, by player number.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("DDFCA0 and DE32A0 store the relics each player sends (1DD0E0), 1DCBA0 packs them, 1DCDA0 hands out the effects")]
+    public nint PartyRelics;
 
     /// <summary>Statistics of each Nightfarer.</summary>
     [FieldOffset(0x50)]
@@ -70,6 +75,7 @@ public unsafe struct GameDataMan
     [Source("1FA740 creates it (1E6530)")]
     public nint MainScenarioData;
 
+    /// <summary>Not named yet. Seen: used in EMEVD 2004[92] Change Hero Garb Menu Selection; passed as rcx to 1E55C0; passed as r8 to 1E55C0.</summary>
     [FieldOffset(0x60)]
     public ulong Unk_60;
 
@@ -93,11 +99,14 @@ public unsafe struct GameDataMan
     [Source("1FA740 creates it")]
     public CSArchiveUnlockedData* ArchiveUnlockedData;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; points to an object: calls its virtual 10.</summary>
     [FieldOffset(0x88)]
     public ulong Unk_88;
 
+    /// <summary>Block of 2Ch bytes that is kept in the save and emptied when an expedition starts or ends.</summary>
     [FieldOffset(0x90)]
-    public ulong Unk_90;
+    [Source("inferred: 1FED40 and 2014A0 load and save its 2Ch bytes, 200530, 200AF0 and 201040 clear it")]
+    public nint SavedBlock2C;
 
     /// <summary>Game options of the profile, one byte each.</summary>
     [FieldOffset(0x98)]
@@ -114,6 +123,7 @@ public unsafe struct GameDataMan
     [Source("1FA740 creates it")]
     public CSMenuProfileSaveLoad* MenuProfileSaveLoad;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; points to an object: calls its virtual 10.</summary>
     [FieldOffset(0xB0)]
     public ulong Unk_B0;
 
@@ -133,9 +143,11 @@ public unsafe struct GameDataMan
     [Source("1FA740 creates it")]
     public nint PcOptionData;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +2 (UInt16); add 8; tested for 0.</summary>
     [FieldOffset(0xC8)]
     public ulong Unk_C8;
 
+    /// <summary>Not named yet. Seen: is an index into a table; points to an object: reads its +0 (UInt16); passed as rdx to 26909A0.</summary>
     [FieldOffset(0xD0)]
     public ulong Unk_D0;
 
@@ -204,8 +216,10 @@ public unsafe struct GameDataMan
     [Source("729200 sets it when a death takes levels; C3F5E0 shows the message and clears it")]
     public bool IsLevelLossMessagePending;
 
+    /// <summary>The next expedition uses the fixed map.</summary>
     [FieldOffset(0xE8)]
-    public byte Unk_E8;
+    [Source("ESD 181 SetUpFixedMapWarp (FDEE30) sets it, 200AF0 then resets the event flags of the fixed map, 201040 clears it")]
+    public bool IsFixedMapPending;
 
     /// <summary>True while an expedition is running.</summary>
     [FieldOffset(0xE9)]
@@ -222,19 +236,24 @@ public unsafe struct GameDataMan
     [Source("saved copy of the character type, valid from -1 to 23; put back when the map is set up")]
     public int SavedCharacterType;
 
+    /// <summary>SavedCharacterType holds a value that still has to be put back.</summary>
     [FieldOffset(0xF4)]
-    public byte Unk_F4;
+    [Source("1FED40 loads it with SavedCharacterType, 6B24A0 clears it; same as in ER")]
+    public bool HasSavedCharacterType;
 
     /// <summary>Play time of the character in milliseconds.</summary>
     [FieldOffset(0xF8)]
     [Source("frame time added every frame, stopped at 999:59:59; 1FE760 divides by 1000")]
     public uint PlayTime;
 
+    /// <summary>Not named yet. Seen: returned by 1FEAD0; set to 0.</summary>
     [FieldOffset(0xFC)]
     public byte Unk_FC;
 
+    /// <summary>Name (NpcName text) that the record gives for a lost expedition, or -1 for none.</summary>
     [FieldOffset(0x100)]
-    public uint Unk_100;
+    [Source("607FF0 stores it from the event code 58CBA0 and from the other players (DDA1A0); when the expedition is lost, GameClearOrOver (C322E0) records event 9500 with it as a character name (867730, kind 1), or event 9501 when it is -1")]
+    public int DefeatNpcNameId;
 
     /// <summary>What protects the runes on this death, 0 for nothing.</summary>
     [FieldOffset(0x104)]
@@ -246,8 +265,10 @@ public unsafe struct GameDataMan
     [Source("set to \"DeathPenaltyProtection is not 0\" on death")]
     public bool HasDeathPenaltyProtection;
 
+    /// <summary>The restart after a death plays the other start animation.</summary>
     [FieldOffset(0x109)]
-    public byte Unk_109;
+    [Source("40F9C0 sets it, 5BB680 clears it, death restart 5C2770 then uses event 3010 instead of 3000")]
+    public bool HasOtherDeathStart;
 
     /// <summary>Version of the game the character was created with, not the running version.</summary>
     [FieldOffset(0x10C)]
@@ -301,8 +322,10 @@ public unsafe struct GameDataMan
     [Source("set when NetPenaltyPoints reaches the limit")]
     public bool IsNetPenalized;
 
+    /// <summary>A session with other players was started and not ended yet.</summary>
     [FieldOffset(0x141)]
-    public byte Unk_141;
+    [Source("getter 1FEC80, read by 1891F0; same as in ER")]
+    public bool IsNetSessionUnfinished;
 
     /// <summary>Network penalty points.</summary>
     [FieldOffset(0x142)]
@@ -314,18 +337,27 @@ public unsafe struct GameDataMan
     [Source("starts at netPenaltyForgiveItemLimitTime")]
     public float NetPenaltyTime;
 
+    /// <summary>Play log record that hasn't been sent yet.</summary>
     [FieldOffset(0x148)]
-    public ulong Unk_148;
+    [Source("1FFB10 and AF8080 fill its 80h bytes, B2E1F0 sends it, 1FCF50 empties it")]
+    public nint UnsentPlaylogRecord;
 
+    /// <summary>What is needed to join the last session again.</summary>
     [FieldOffset(0x150)]
-    public ulong Unk_150;
+    [Source("1FE9B0 returns it to 88A340 and B46D30, 2022D0 stores it")]
+    public nint RejoinInfo;
 
+    /// <summary>Matchmaking has found other players.</summary>
     [FieldOffset(0x158)]
-    public byte Unk_158;
+    [Source("2021E0 sets it, 8872A0 and B4C870 clear it, menu job 890940 waits for it")]
+    public bool IsMatchFound;
 
+    /// <summary>The connection to the other players was lost.</summary>
     [FieldOffset(0x159)]
-    public byte Unk_159;
+    [Source("DE7650 sets it through 2021C0, menu job 890C50 shows the message for it")]
+    public bool IsSessionLost;
 
+    /// <summary>Not named yet. Seen: returned by 1FE1F0; passed as xmm0 to 80D210; tested for 0.</summary>
     [FieldOffset(0x15A)]
     public byte Unk_15A;
 
@@ -339,8 +371,10 @@ public unsafe struct GameDataMan
     [Source("200230 picks a flag from GameSystemCommonParam shopVariationStartFlag to shopVariationEndFlag; 200480 turns it on")]
     public int ShopVariationFlagId;
 
+    /// <summary>Map to load instead of the usual one, or -1.</summary>
     [FieldOffset(0x164)]
-    public uint Unk_164;
+    [Source("getter 1FE1D0, used by C27870 and C39390 when it isn't -1")]
+    public int MapIdOverride;
 
     /// <summary>Statistics of the character over all expeditions.</summary>
     [FieldOffset(0x168)]
@@ -352,6 +386,7 @@ public unsafe struct GameDataMan
     [Source("1FB320, 1FD180 and 1FD620")]
     public ExpeditionRewards Rewards;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as r8 to 1FA350.</summary>
     [FieldOffset(0x3D8)]
     public ulong Unk_3D8;
 
@@ -365,14 +400,18 @@ public unsafe struct GameDataMan
     [Source("1FDAB0")]
     public nint RewardViewItemsEnd;
 
+    /// <summary>Not named yet. Seen: compared with GameDataMan&lt;CS::GameDataMan&gt;+3E8 RewardViewItemsEnd; set to 0.</summary>
     [FieldOffset(0x3F0)]
     public ulong Unk_3F0;
 
+    /// <summary>Not named yet. Seen: compared with argument rcx.</summary>
     [FieldOffset(0x3F8)]
     public Vector4 Unk_3F8;
 
+    /// <summary>Debug menu object for the player data.</summary>
     [FieldOffset(0x440)]
-    public ulong Unk_440;
+    [Source("inferred: made with the texts \"Player Game Data\" of the debug menu")]
+    public nint DebugMenu;
 
     /// <summary>CharaInitParam ID last applied to the player.</summary>
     [FieldOffset(0x44C)]

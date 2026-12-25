@@ -138,6 +138,7 @@ public unsafe struct GXQualitySettings
     [Source("copied from Gconfig_ShadowQuality.maxFilterLevel")]
     public int ShadowMaxFilterLevel;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x50)]
     public byte Unk_50;
 

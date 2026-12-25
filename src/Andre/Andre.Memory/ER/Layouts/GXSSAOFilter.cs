@@ -2,27 +2,37 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>GXBS::GXSSAOFilter. Its size isn't known: the struct ends at the last field found. Ambient occlusion: darkens creases and contact areas, calculated in screen space.</summary>
-[GameClass("GXBS::GXSSAOFilter", Vtable = 0x303CDE8)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x268)]
+/// <summary>GXBS::GXSSAOFilter. Ambient occlusion: darkens creases and contact areas, calculated in screen space.</summary>
+[GameClass("GXBS::GXSSAOFilter", Vtable = 0x303CDE8, Size = 0x2A0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2A0)]
 public unsafe struct GXSSAOFilter
 {
     [FieldOffset(0x0)]
     public nint Vtable;
+
+    /// <summary>The texture whose size the filter is made for.</summary>
+    [FieldOffset(0x8)]
+    [Source("first word of the setup 1B876D0 copies; it takes the width and height from this texture")]
+    public nint SizeSourceTexture;
 
     /// <summary>Varies the samples from frame to frame when reprojection is off.</summary>
     [FieldOffset(0x10)]
     [Source("inferred: 1B890F0 sets FrameParity from the frame counter only when it is not 0; the constructor sets 0")]
     public bool AlternatesSamples;
 
+    /// <summary>Half size work image.</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("1B876D0 takes it from the pool, half the size")]
+    public GXRenderTarget2D* HalfTexture0;
 
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("1B876D0 takes it from the pool, half the size")]
+    public GXRenderTarget2D* HalfTexture1;
 
+    /// <summary>Half size depth.</summary>
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("1B876D0 makes it half size with one float per pixel; 1B890F0 uses it when the caller gives no depth")]
+    public GXRenderTarget2D* HalfDepthTexture;
 
     [FieldOffset(0x30)]
     public GXRenderToTexture GXRenderToTexture;
@@ -31,13 +41,16 @@ public unsafe struct GXSSAOFilter
     public GXRenderToTexture GXRenderToTexture_98;
 
     [FieldOffset(0x100)]
-    public ulong Unk_100;
+    [Source("1B876D0 makes it with 30h bytes; 1B890F0 fills it once and binds it for all passes")]
+    public nint CommonConstantBuffer;
 
     [FieldOffset(0x110)]
-    public ulong Unk_110;
+    [Source("1B876D0 makes it with 100h bytes; 1B87F60, the pass that calculates the occlusion, fills it")]
+    public nint AoConstantBuffer;
 
     [FieldOffset(0x120)]
-    public ulong Unk_120;
+    [Source("1B876D0 makes it with 130h bytes; 1B890F0 fills it with the settings")]
+    public nint SettingsConstantBuffer;
 
     [FieldOffset(0x134)]
     [Source("same layout and defaults as the SSAO settings labelled in 1C360A0")]
@@ -115,17 +128,18 @@ public unsafe struct GXSSAOFilter
     [Source("same layout and default (4000); label PrecisionDepth")]
     public float PrecisionDepth;
 
+    /// <summary>Height the filter was made for, in pixels.</summary>
     [FieldOffset(0x174)]
-    public uint Unk_174;
+    [Source("1B876D0 stores the height of SizeSourceTexture; 1B890F0 divides it by 1080")]
+    public int Height;
 
     /// <summary>Alternates 0 and 1 to vary the samples between frames.</summary>
     [FieldOffset(0x204)]
     [Source("1B890F0 stores the frame counter's lowest bit, or 0 when AlternatesSamples is 0; not written while reprojection is used")]
     public uint FrameParity;
 
-    [FieldOffset(0x228)]
-    public ulong Unk_228;
-
-    [FieldOffset(0x260)]
-    public ulong Unk_260;
+    /// <summary>Pixel shaders of the passes.</summary>
+    [FieldOffset(0x208)]
+    [Source("1B876D0 loads the 18 names listed at 3C2C6D0, from DepthScale2x2 to CopyExternalAOTExtureReProj")]
+    public fixed ulong PixelShaders[18];
 }

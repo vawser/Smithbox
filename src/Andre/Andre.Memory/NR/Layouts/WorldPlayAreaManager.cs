@@ -8,8 +8,10 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x64A)]
 public unsafe struct WorldPlayAreaManager
 {
+    /// <summary>The object that works out where the circles go.</summary>
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("6917C0 runs 6879E0 and 687850 on it and takes the finished circles from it")]
+    public nint CirclePlacer;
 
     /// <summary>Random seed the circles of this session were placed with.</summary>
     [FieldOffset(0x8)]
@@ -26,8 +28,14 @@ public unsafe struct WorldPlayAreaManager
     [Source("68C6B0 copies it from GameMan+B5C, 6917C0 stores it with the finished circles, 68C990 takes it back")]
     public int StartPatternId;
 
+    /// <summary>Which set of rows the placement of the circles uses.</summary>
     [FieldOffset(0x14)]
-    public ushort Unk_14;
+    [Source("inferred: 68C6B0 stores a value of the matching (0, 1 or 2); 68FB80 adds 10 to the rows it uses for 2")]
+    public byte PlacementVariant;
+
+    /// <summary>Not named yet. Seen: passed as r9 to 68FB80; set to 0.</summary>
+    [FieldOffset(0x15)]
+    public byte Unk_15;
 
     /// <summary>Seed of the placement that is running.</summary>
     [FieldOffset(0x18)]
@@ -44,8 +52,10 @@ public unsafe struct WorldPlayAreaManager
     [Source("68C6B0 copies the second value of the map pattern; 6917C0 starts the second placement with it")]
     public int Day2PlayAreaId;
 
+    /// <summary>The finished circles are not handed on to the rest of the game.</summary>
     [FieldOffset(0x24)]
-    public uint Unk_24;
+    [Source("inferred: 6917C0 doesn't copy the finished circles to the shared place while it is set, 68C6B0 clears it")]
+    public bool KeepsResultLocal;
 
     /// <summary>Progress of the circle placement: 0 none, 1 requested, 2 placing Day 1, 3 placing Day 2, 4 done and about to be published.</summary>
     [FieldOffset(0x2C)]
@@ -412,6 +422,7 @@ public unsafe struct WorldPlayAreaManager
     [Source("692350 multiplies half the depth by it for the length of the edge")]
     public float FixedAreaEdgeDepthScale;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x290)]
     public byte Unk_290;
 
@@ -580,6 +591,7 @@ public unsafe struct WorldPlayAreaManager
     [Source("68E3D0 turns the effect to the normal of the ground with it")]
     public bool AlignGroundEffectToGround;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 6994C0.</summary>
     [FieldOffset(0x350)]
     public ulong Unk_350;
 
@@ -647,6 +659,7 @@ public unsafe struct WorldPlayAreaManager
     [Source("694580 adds every point whose number can be divided by it")]
     public int BorderSoundPointStep;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 27FC30.</summary>
     [FieldOffset(0x3B8)]
     public ulong Unk_3B8;
 
@@ -659,6 +672,7 @@ public unsafe struct WorldPlayAreaManager
     [Source("end of the vector that starts at BorderSoundPointsBegin")]
     public nint BorderSoundPointsEnd;
 
+    /// <summary>Not named yet. Seen: compared with CS::WorldPlayAreaManagerImp+3C8 BorderSoundPointsEnd; set to 0.</summary>
     [FieldOffset(0x3D0)]
     public ulong Unk_3D0;
 
@@ -697,9 +711,11 @@ public unsafe struct WorldPlayAreaManager
     [Source("692350 adds it to CircleRadius")]
     public float EdgeEffectRadiusOffset;
 
+    /// <summary>Not named yet. Seen: compared with CS::WorldPlayAreaManagerImp+3F8; set to CS::WorldPlayAreaManagerImp+3F8.</summary>
     [FieldOffset(0x3F4)]
     public float Unk_3F4;
 
+    /// <summary>Not named yet. Seen: copied to CS::WorldPlayAreaManagerImp+3F4; compared with CS::WorldPlayAreaManagerImp+3F4.</summary>
     [FieldOffset(0x3F8)]
     public float Unk_3F8;
 
@@ -718,6 +734,7 @@ public unsafe struct WorldPlayAreaManager
     [Source("68F1D0 replaces the ground height with the camera height with it")]
     public bool EdgeEffectAtCameraHeight;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rdx to 688BC0.</summary>
     [FieldOffset(0x408)]
     public ulong Unk_408;
 
@@ -799,6 +816,7 @@ public unsafe struct WorldPlayAreaManager
     [Source("68E060 compares it with the wanted state and switches the filter over 3 seconds")]
     public bool IsOutsideFilterApplied;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 1C8CE0.</summary>
     [FieldOffset(0x478)]
     public ulong Unk_478;
 
@@ -811,6 +829,7 @@ public unsafe struct WorldPlayAreaManager
     [Source("end of the vector that starts at TextureReplaceSourceBegin")]
     public nint TextureReplaceSourceEnd;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 1C8CE0.</summary>
     [FieldOffset(0x498)]
     public ulong Unk_498;
 
@@ -823,6 +842,7 @@ public unsafe struct WorldPlayAreaManager
     [Source("end of the vector that starts at TextureReplaceTargetBegin")]
     public nint TextureReplaceTargetEnd;
 
+    /// <summary>Not named yet. Seen: address passed as r9 to F8BE90; address passed as r9 to E847C0; set to 0.</summary>
     [FieldOffset(0x4B8)]
     public uint Unk_4B8;
 
@@ -836,6 +856,7 @@ public unsafe struct WorldPlayAreaManager
     [Source("68E060 copies WorldAreaWeather CurrentWeather")]
     public int CurrentWeather;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 687790; passed as rdx to 653630; set to 0.</summary>
     [FieldOffset(0x4C8)]
     public ulong Unk_4C8;
 

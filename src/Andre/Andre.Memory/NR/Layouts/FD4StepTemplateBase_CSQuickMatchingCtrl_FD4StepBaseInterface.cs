@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>FD4::FD4StepTemplateBase&lt;CS::CSQuickMatchingCtrl,FD4::FD4StepBaseInterface&gt;. Its size isn't known: the struct ends at the last field found. Step machine of the matching: a table of steps, the step that runs now and the step asked for next</summary>
-[GameClass("FD4::FD4StepTemplateBase<CS::CSQuickMatchingCtrl,FD4::FD4StepBaseInterface>", Vtable = 0x2C76A48)]
+/// <summary>FD4::FD4StepTemplateBase&lt;CS::CSQuickMatchingCtrl,FD4::FD4StepBaseInterface&gt;. Step machine of the matching: a table of steps, the step that runs now and the step asked for next</summary>
+[GameClass("FD4::FD4StepTemplateBase<CS::CSQuickMatchingCtrl,FD4::FD4StepBaseInterface>", Vtable = 0x2C76A48, Size = 0xA8)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct FD4StepTemplateBase_CSQuickMatchingCtrl_FD4StepBaseInterface
 {
@@ -50,9 +50,11 @@ public unsafe struct FD4StepTemplateBase_CSQuickMatchingCtrl_FD4StepBaseInterfac
     [Source("constructor B49E00 clears it; gates the counts, the step name and the forced step in Execute B4E360")]
     public bool IsDebugInfoActive;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x70)]
     public ulong Unk_70;
 
+    /// <summary>Not named yet. Seen: compared with 8.</summary>
     [FieldOffset(0x88)]
     public ulong Unk_88;
 

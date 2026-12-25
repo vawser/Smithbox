@@ -16,12 +16,15 @@ public unsafe struct CSFlverResDelayDeletionImp
     [FieldOffset(0x30)]
     public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask_30;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to B57AE0.</summary>
     [FieldOffset(0x58)]
     public ulong Unk_58;
 
+    /// <summary>Not named yet. Seen: is an index into a table; points to a table of 1-byte steps (UInt32); points to a table of 8-byte steps (UInt32).</summary>
     [FieldOffset(0x60)]
     public ulong Unk_60;
 
+    /// <summary>Not named yet. Seen: compared with -1; passed as rdx to B577F0; shr 20h.</summary>
     [FieldOffset(0x68)]
     public ulong Unk_68;
 
@@ -45,6 +48,7 @@ public unsafe struct CSFlverResDelayDeletionImp
     [FieldOffset(0xA0)]
     public DLPlainLightMutex DLPlainLightMutex;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0xD0)]
     public ulong Unk_D0;
 
@@ -53,6 +57,7 @@ public unsafe struct CSFlverResDelayDeletionImp
     [Source("B57CD0 sets it when it hands the deletion tasks to worker threads; B57EB0 waits for them and clears it")]
     public bool IsDeletionStarted;
 
+    /// <summary>Not named yet. Seen: compared with the result of 1EBD6E0; points to an object: reads its +20 (UInt64); passed as r8 to 1EBD6E0.</summary>
     [FieldOffset(0xE8)]
     public ulong Unk_E8;
 }

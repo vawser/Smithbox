@@ -15,11 +15,8 @@ public unsafe struct FgModel
     [Source("constructor 191C30 stores its argument")]
     public ChrAsmModelRes* ModelRes;
 
-    /// <summary>
-    /// The generated face<br/>
-    /// Points to a CS::CSFgFgIns<br/>
-    /// </summary>
+    /// <summary>The generated face</summary>
     [FieldOffset(0x18)]
     [Source("constructor 191C30 makes it with the face manager")]
-    public nint FgIns;
+    public CSFgFgIns* FgIns;
 }

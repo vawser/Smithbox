@@ -12,16 +12,20 @@ public unsafe struct DmgMan
     [Source("function 528390 walks the attacks from here")]
     public nint FirstAttack;
 
+    /// <summary>First unused attack of the pool</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("528690 takes an attack from here and allocates one only when it is 0; 528C40 puts one back")]
+    public DmgAttack* FirstFreeAttack;
 
     /// <summary>Pool of 128 attack entries, 768 bytes each</summary>
     [FieldOffset(0x18)]
     [Source("function 528320 picks the entry by the upper part of the attack's handle")]
     public nint AttackPool;
 
+    /// <summary>Number for the next attack that doesn't fit into the pool</summary>
     [FieldOffset(0x20)]
-    public uint Unk_20;
+    [Source("528690 builds the handle of an attack allocated beyond the pool from it and counts it up")]
+    public int NextHeapAttackNumber;
 
     [FieldOffset(0x24)]
     public float Unk_24;
@@ -47,6 +51,7 @@ public unsafe struct DmgMan
     [Source("function 526FA0 adds one and keeps it below 16")]
     public int NextShapeCastTask;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 522350; tested for 0.</summary>
     [FieldOffset(0xA0)]
     public ulong Unk_A0;
 
@@ -60,8 +65,10 @@ public unsafe struct DmgMan
     [Source("function 524340 draws each hit when it is set")]
     public bool DebugDrawHits;
 
+    /// <summary>Writes the values of each active attack on the screen</summary>
     [FieldOffset(0xAA)]
-    public byte Unk_AA;
+    [Source("527280 calls 521B90 for each active attack when it is set, which writes the attack's values on the screen")]
+    public bool DebugDrawAttackText;
 
     [FieldOffset(0xAB)]
     public byte Unk_AB;
@@ -71,6 +78,7 @@ public unsafe struct DmgMan
     [Source("function 4418E0 draws a sphere at the attack's start position and one at the farthest point reached when it is set")]
     public bool DebugDrawAttackReach;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xAF)]
     public byte Unk_AF;
 }

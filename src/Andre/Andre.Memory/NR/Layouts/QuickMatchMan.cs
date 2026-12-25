@@ -22,6 +22,29 @@ public unsafe struct QuickMatchMan
     [Source("B67190 and B671D0 store the lobby context here once matching has started, B67240 clears it")]
     public nint ActiveContext;
 
+    [FieldOffset(0x18)]
+    [Source("first member of the job queue counted at 40")]
+    public nint JobQueueAllocator;
+
+    [FieldOffset(0x20)]
+    [Source("second member of the same queue (80CAD0)")]
+    public nint JobQueueProxy;
+
+    /// <summary>Table of the blocks that hold the waiting jobs.</summary>
+    [FieldOffset(0x28)]
+    [Source("80C9D0 finds the first job through it")]
+    public nint JobQueueBlocks;
+
+    /// <summary>Size of the block table.</summary>
+    [FieldOffset(0x30)]
+    [Source("80C9D0 wraps the position with it")]
+    public ulong JobQueueBlockCount;
+
+    /// <summary>Position of the first waiting job.</summary>
+    [FieldOffset(0x38)]
+    [Source("80C9D0 reads the first job at it")]
+    public ulong JobQueueStart;
+
     /// <summary>Jobs waiting.</summary>
     [FieldOffset(0x40)]
     [Source("update B674F0 starts the next one when it isn't 0")]
@@ -32,6 +55,7 @@ public unsafe struct QuickMatchMan
     [Source("update B674F0 moves the next job of the queue here")]
     public nint RunningJob;
 
+    /// <summary>Not named yet. Seen: passed as rcx to B474C0; copied to another object.</summary>
     [FieldOffset(0x58)]
     public byte Unk_58;
 
@@ -61,8 +85,14 @@ public unsafe struct QuickMatchMan
     [FieldOffset(0x6D)]
     public byte Unk_6D;
 
+    [FieldOffset(0x70)]
+    [Source("first member of the string at 78")]
+    public nint PasswordAllocator;
+
+    /// <summary>Text of the match password up to 7 characters, otherwise a pointer to it.</summary>
     [FieldOffset(0x78)]
-    public ulong Unk_78;
+    [Source("the constructor B66940 makes the string, its text goes to the lobby context")]
+    public nint Password;
 
     /// <summary>Characters in the match password.</summary>
     [FieldOffset(0x88)]
@@ -74,6 +104,7 @@ public unsafe struct QuickMatchMan
     [Source("capacity of the same string object")]
     public long PasswordCapacity;
 
+    /// <summary>Not named yet. Seen: compared with 2.</summary>
     [FieldOffset(0xA0)]
     public uint Unk_A0;
 

@@ -30,6 +30,7 @@ public unsafe struct ResultGameData
     [Source("starts at 1; 211350 gives it to the new record, 210C20 and 213380 count it up at the end")]
     public int NextRunId;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x908)]
     public byte Unk_908;
 

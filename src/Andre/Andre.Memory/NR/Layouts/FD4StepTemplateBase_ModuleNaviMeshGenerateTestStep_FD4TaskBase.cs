@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>FD4::FD4StepTemplateBase&lt;CS::ModuleNaviMeshGenerateTestStep,FD4::FD4TaskBase&gt;. Its size isn't known: the struct ends at the last field found. Step machine of the navmesh generation test, which is also a task</summary>
-[GameClass("FD4::FD4StepTemplateBase<CS::ModuleNaviMeshGenerateTestStep,FD4::FD4TaskBase>", Vtable = 0x2BF2D08)]
+/// <summary>FD4::FD4StepTemplateBase&lt;CS::ModuleNaviMeshGenerateTestStep,FD4::FD4TaskBase&gt;. Step machine of the navmesh generation test, which is also a task</summary>
+[GameClass("FD4::FD4StepTemplateBase<CS::ModuleNaviMeshGenerateTestStep,FD4::FD4TaskBase>", Vtable = 0x2BF2D08, Size = 0xB0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct FD4StepTemplateBase_ModuleNaviMeshGenerateTestStep_FD4TaskBase
 {
@@ -50,6 +50,7 @@ public unsafe struct FD4StepTemplateBase_ModuleNaviMeshGenerateTestStep_FD4TaskB
     [Source("gates the counts, the step name and the forced step in Execute")]
     public bool IsDebugInfoActive;
 
+    /// <summary>Not named yet. Seen: compared with 8.</summary>
     [FieldOffset(0x90)]
     public ulong Unk_90;
 

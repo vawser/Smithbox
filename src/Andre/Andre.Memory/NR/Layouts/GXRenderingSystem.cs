@@ -8,6 +8,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x14150)]
 public unsafe struct GXRenderingSystem
 {
+    /// <summary>Not named yet. Seen: nop.</summary>
     [FieldOffset(0x0)]
     public uint Unk_0;
 
@@ -32,8 +33,10 @@ public unsafe struct GXRenderingSystem
     [Source("third pointer of the same list, cleared with the other two by constructor 1BA4950")]
     public nint FreeSceneManagersCapacityEnd;
 
+    /// <summary>Frame in which the draw scene manager was last emptied.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("1BA6910 compares it with the frame counter of the graphics core and stores that counter")]
+    public ulong LastResetFrame;
 
     /// <summary>Frame in which the render scale was last worked out.</summary>
     [FieldOffset(0x50)]
@@ -44,30 +47,41 @@ public unsafe struct GXRenderingSystem
     [Source("scene context set up by 1BBE200 with the renderer's own settings")]
     public GXSceneContext MainContext;
 
+    /// <summary>Lights of the loaded maps.</summary>
     [FieldOffset(0xCAF8)]
-    public ulong Unk_CAF8;
+    [Source("1C3F980 creates it; 1BC5850 gives it the loaded resources")]
+    public nint LightManager;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: reads its +8 (UInt64); passed as rcx to 1A163F1.</summary>
     [FieldOffset(0xCB00)]
     public ulong Unk_CB00;
 
+    /// <summary>Keeps and blends the GPARAM values for the directional lights.</summary>
     [FieldOffset(0xCB08)]
-    public ulong Unk_CB08;
+    [Source("1C3F980 creates it with 9A0h bytes; 1BCEAC0 names its values \"Angle\" and so on")]
+    public nint DirectionalLightParams;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64).</summary>
     [FieldOffset(0xCBD8)]
     public ulong Unk_CBD8;
 
+    /// <summary>Not named yet. Seen: copied to another object.</summary>
     [FieldOffset(0xCC08)]
     public ulong Unk_CC08;
 
+    /// <summary>Not named yet. Seen: compared with argument rdx; compared with GXRenderingSystem&lt;GXSR::GXRenderingSystem&gt;+D2AC.</summary>
     [FieldOffset(0xCC90)]
     public uint Unk_CC90;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64).</summary>
     [FieldOffset(0xCDF0)]
     public ulong Unk_CDF0;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 1.</summary>
     [FieldOffset(0xD228)]
     public byte Unk_D228;
 
+    /// <summary>Not named yet. Seen: tested for 0.</summary>
     [FieldOffset(0xD248)]
     public ulong Unk_D248;
 
@@ -77,63 +91,167 @@ public unsafe struct GXRenderingSystem
     [FieldOffset(0xD2AC)]
     public uint Unk_D2AC;
 
+    /// <summary>Fog volumes placed in the map.</summary>
     [FieldOffset(0xD2C0)]
-    public ulong Unk_D2C0;
+    [Source("1C3F980 creates it with 238h bytes; 1BDA9C0 is the same function as in ER")]
+    public nint FogVolumes;
 
+    /// <summary>Keeps and blends the GPARAM values for the sea waves.</summary>
+    [FieldOffset(0xD2C8)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint SeaWaveParams;
+
+    /// <summary>Keeps and blends the GPARAM values for ambient occlusion.</summary>
+    [FieldOffset(0xD2D0)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint SsaoParams;
+
+    /// <summary>Keeps and blends the GPARAM values for the general picture settings.</summary>
     [FieldOffset(0xD2D8)]
-    public ulong Unk_D2D8;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint SettingInfoParams;
 
+    /// <summary>Keeps and blends the GPARAM values for tone mapping.</summary>
     [FieldOffset(0xD2E0)]
-    public ulong Unk_D2E0;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint ToneParams;
 
+    /// <summary>Keeps and blends the GPARAM values for colour correction of the HDR picture.</summary>
+    [FieldOffset(0xD2E8)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it; setup 1D824A0 names \"HDRColorCorrection Param\"")]
+    public nint HdrColorCorrectionParams;
+
+    /// <summary>Keeps and blends the GPARAM values for bloom.</summary>
+    [FieldOffset(0xD2F0)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint BloomParams;
+
+    /// <summary>Keeps and blends the GPARAM values for light shafts.</summary>
+    [FieldOffset(0xD2F8)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint LightShaftParams;
+
+    /// <summary>Keeps and blends the GPARAM values for anti-aliasing.</summary>
+    [FieldOffset(0xD300)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint AntiAliasParams;
+
+    /// <summary>Keeps and blends the GPARAM values for motion blur.</summary>
     [FieldOffset(0xD308)]
-    public ulong Unk_D308;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint MotionBlurParams;
 
+    /// <summary>Keeps and blends the GPARAM values for the second motion blur.</summary>
     [FieldOffset(0xD310)]
-    public ulong Unk_D310;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint MotionBlur2Params;
 
+    /// <summary>Keeps and blends the GPARAM values for feedback blur.</summary>
+    [FieldOffset(0xD318)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint FeedbackBlurParams;
+
+    /// <summary>Keeps and blends the GPARAM values for colour grading.</summary>
+    [FieldOffset(0xD320)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint ColorGradingParams;
+
+    /// <summary>Keeps and blends the GPARAM values for glow.</summary>
+    [FieldOffset(0xD328)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint GlowParams;
+
+    /// <summary>Keeps and blends the GPARAM values for depth of field.</summary>
+    [FieldOffset(0xD330)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint LensSimulationParams;
+
+    /// <summary>Keeps and blends the GPARAM values for shadows.</summary>
     [FieldOffset(0xD338)]
-    public ulong Unk_D338;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint ShadowParams;
 
+    /// <summary>Keeps and blends the GPARAM values for water ripples.</summary>
     [FieldOffset(0xD340)]
-    public ulong Unk_D340;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it; setup 1D9A300 names \"WaterInteraction Simulation Param\"")]
+    public nint WaterInteractionParams;
 
+    /// <summary>Keeps and blends the GPARAM values for marks left in snow.</summary>
     [FieldOffset(0xD348)]
-    public ulong Unk_D348;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it; setup 1DB2A20 names \"Snow Interaction Param\"")]
+    public nint SnowInteractionParams;
 
+    /// <summary>Keeps and blends the GPARAM values for cloud shadows.</summary>
     [FieldOffset(0xD350)]
-    public ulong Unk_D350;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint CloudShadowParams;
 
+    /// <summary>Keeps and blends the GPARAM values for wetness.</summary>
+    [FieldOffset(0xD358)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint WetParams;
+
+    /// <summary>Keeps and blends the GPARAM values for screen space reflections.</summary>
     [FieldOffset(0xD360)]
-    public ulong Unk_D360;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint SsrParams;
 
+    /// <summary>Keeps and blends the GPARAM values for volumetric fog.</summary>
     [FieldOffset(0xD368)]
-    public ulong Unk_D368;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint VolumetricFogParams;
 
+    /// <summary>Keeps and blends the GPARAM values for fog volumes.</summary>
+    [FieldOffset(0xD370)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint FogVolumeParams;
+
+    /// <summary>Keeps and blends the GPARAM values for the environment map setup.</summary>
     [FieldOffset(0xD378)]
-    public ulong Unk_D378;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint EnvironmentConfigParams;
 
+    /// <summary>Keeps and blends the GPARAM values for the shadow map seen from above.</summary>
+    [FieldOffset(0xD380)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it; setup 1DAB8E0 names \"AboveShadow Param\"")]
+    public nint AboveShadowParams;
+
+    /// <summary>Keeps and blends the GPARAM values for the effect at the border of the play area.</summary>
     [FieldOffset(0xD388)]
-    public ulong Unk_D388;
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it; setup 1DB6B80 names \"PlayAreaEffect Param\"")]
+    public nint PlayAreaEffectParams;
 
+    /// <summary>Keeps and blends the GPARAM values for ray tracing.</summary>
+    [FieldOffset(0xD390)]
+    [Source("1C3F980 creates it; 1C3E6F0 loads the groups of a GPARAM file into it")]
+    public nint RayTracingParams;
+
+    /// <summary>Loaded GPARAM files and their groups.</summary>
     [FieldOffset(0xD398)]
-    public ulong Unk_D398;
+    [Source("1C3F980 creates it; 1C3E6F0 asks it for the loaded file first and 1BEDF90 looks up groups in it")]
+    public nint GparamTable;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 1D64C80; passed as r8 to 334012.</summary>
     [FieldOffset(0xD538)]
     public ulong Unk_D538;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 1E50260.</summary>
     [FieldOffset(0xD540)]
     public ulong Unk_D540;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 1D9BF70; passed as r8 to 1D97C5A; tested for 0.</summary>
     [FieldOffset(0xD548)]
     public ulong Unk_D548;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 8; tested for 0.</summary>
     [FieldOffset(0xD550)]
     public ulong Unk_D550;
 
+    /// <summary>Not named yet. Seen: used in shufps with GXRenderingSystem&lt;GXSR::GXRenderingSystem&gt;+D560; shufps GXRenderingSystem&lt;GXSR::GXRenderingSystem&gt;+D560.</summary>
     [FieldOffset(0xD560)]
     public Vector4 Unk_D560;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to 214EAE0; tested for 0; set to 0.</summary>
     [FieldOffset(0xD590)]
     public uint Unk_D590;
 
@@ -171,12 +289,15 @@ public unsafe struct GXRenderingSystem
     [Source("scene contexts add and remove themselves with 1BA6710 and 1BAC180")]
     public GXQualityListenerList* QualityListeners;
 
+    /// <summary>Not named yet. Seen: copied to another object; set to 1.</summary>
     [FieldOffset(0xDA80)]
     public byte Unk_DA80;
 
+    /// <summary>Not named yet. Seen: copied to another object.</summary>
     [FieldOffset(0xDA84)]
     public uint Unk_DA84;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xDA88)]
     public byte Unk_DA88;
 
@@ -186,6 +307,7 @@ public unsafe struct GXRenderingSystem
     [FieldOffset(0xDA8A)]
     public byte Unk_DA8A;
 
+    /// <summary>Not named yet. Seen: set to argument rcx; set through 1BACB70 to 0, by C57910.</summary>
     [FieldOffset(0xDA8E)]
     public byte Unk_DA8E;
 
@@ -261,9 +383,11 @@ public unsafe struct GXRenderingSystem
     [Source("function 1BACE70 and the shader constants take time 0 instead of TotalTime when it is set")]
     public bool UseZeroTime;
 
+    /// <summary>Not named yet. Seen: compared with 0; compared with 1; copied to another object.</summary>
     [FieldOffset(0xDB18)]
     public byte Unk_DB18;
 
+    /// <summary>Not named yet. Seen: used in add with GXRenderingSystem&lt;GXSR::GXRenderingSystem&gt;+DB70; add GXRenderingSystem&lt;GXSR::GXRenderingSystem&gt;+DB70; tested for 0.</summary>
     [FieldOffset(0xDB70)]
     public uint Unk_DB70;
 
@@ -273,12 +397,15 @@ public unsafe struct GXRenderingSystem
     [FieldOffset(0xDB8C)]
     public uint Unk_DB8C;
 
+    /// <summary>Not named yet. Seen: compared with 1.</summary>
     [FieldOffset(0xDBD8)]
     public uint Unk_DBD8;
 
+    /// <summary>Not named yet. Seen: is an index into a table; tested for 0.</summary>
     [FieldOffset(0x14038)]
     public uint Unk_14038;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 11D620.</summary>
     [FieldOffset(0x14078)]
     public ulong Unk_14078;
 

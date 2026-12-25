@@ -35,12 +35,15 @@ public unsafe struct GXSceneContext
     [Source("tested bit by bit when creating targets and filters")]
     public ulong FeatureFlags;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x50)]
     public byte Unk_50;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x53)]
     public byte Unk_53;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x54)]
     public byte Unk_54;
 
@@ -54,6 +57,7 @@ public unsafe struct GXSceneContext
     [Source("written from the SettingInfo GPARAM \"BG Color\"; the same entry is looked up for both ends of the blend")]
     public uint BackgroundColor;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xA4)]
     public uint Unk_A4;
 
@@ -170,6 +174,7 @@ public unsafe struct GXSceneContext
     [FieldOffset(0xB68)]
     public GXRenderToTexture GXRenderToTexture_B68;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; tested for 0.</summary>
     [FieldOffset(0xBD0)]
     public ulong Unk_BD0;
 
@@ -182,9 +187,11 @@ public unsafe struct GXSceneContext
     [FieldOffset(0xBE8)]
     public GXRenderTarget2D* GXRenderTarget2D_BE8;
 
+    /// <summary>Not named yet. Seen: set to a pointer to GXBS::GXAtomicReferenceCountObject+0 (on GXBS::GXRenderTarget2D); compared with the result of 1B50230; compared with 0.</summary>
     [FieldOffset(0xBF0)]
     public ulong Unk_BF0;
 
+    /// <summary>Not named yet. Seen: set to a pointer to GXBS::GXAtomicReferenceCountObject+0 (on GXBS::GXRenderTarget2D); compared with the result of 1B50230; compared with 0.</summary>
     [FieldOffset(0xBF8)]
     public ulong Unk_BF8;
 
@@ -200,9 +207,11 @@ public unsafe struct GXSceneContext
     [FieldOffset(0xD40)]
     public GXSSAOFilter GXSSAOFilter;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; passed as rcx to 1B55DF0.</summary>
     [FieldOffset(0xFE0)]
     public ulong Unk_FE0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; tested for 0.</summary>
     [FieldOffset(0xFE8)]
     public ulong Unk_FE8;
 
@@ -247,12 +256,15 @@ public unsafe struct GXSceneContext
     [FieldOffset(0xBE20)]
     public GXWaterInteractionManager GXWaterInteractionManager;
 
+    /// <summary>Screen space reflections.</summary>
     [FieldOffset(0xBF18)]
-    public GXSsrRenderer* Unk_BF18;
+    [Source("1BD69F0 and 1BD7050 work on it when IsSsrActive is set")]
+    public GXSsrRenderer* SsrRenderer;
 
     [FieldOffset(0xBF20)]
     public GXSkySimulation GXSkySimulation;
 
+    /// <summary>Not named yet. Seen: set to a new object of 28h bytes; passed as rcx to 1AEBC10; tested for 0.</summary>
     [FieldOffset(0xBF48)]
     public GXSceneContext_BF48* Unk_BF48;
 
@@ -272,19 +284,25 @@ public unsafe struct GXSceneContext
     public GXLensSimulationFilter2* GXLensSimulationFilter2;
 
     [FieldOffset(0xC098)]
-    public GXMotionBlurFilter* GXMotionBlurFilter;
+    [Source("function 1A1BF80 releases it and 1A20880 makes its targets; gets the blended rows of the first motion blur slot")]
+    public GXMotionBlurFilter* MotionBlurFilter;
 
     [FieldOffset(0xC0A0)]
-    public GXMotionBlurFilter* GXMotionBlurFilter_C0A0;
+    [Source("released and updated beside the first one in 1A1BF80 and 1A1F2D0")]
+    public GXMotionBlurFilter* MotionBlurFilter2;
 
+    /// <summary>Draws wet surfaces.</summary>
     [FieldOffset(0xC0B0)]
-    public GXSceneContext_C0B0* Unk_C0B0;
+    [Source("1A20880 creates it when the feature is on; 1B516C0 loads the GXRend_Wet shaders")]
+    public GXWetRenderer* WetRenderer;
 
     [FieldOffset(0xC0B8)]
     public GXCloudShadow* GXCloudShadow;
 
+    /// <summary>Ray tracing textures and settings.</summary>
     [FieldOffset(0xC0C0)]
-    public GXSceneRayTracing* Unk_C0C0;
+    [Source("1A1F5C0 and 1A20210 work on it")]
+    public GXSceneRayTracing* RayTracing;
 
     [FieldOffset(0xC0CA)]
     [Source("cleared when the SSAO feature bit is off")]
@@ -346,20 +364,14 @@ public unsafe struct GXSceneContext
     [Source("set when the sea wave render object is created")]
     public bool IsSeaWaveActive;
 
+    /// <summary>Not named yet. Seen: changed by a calculation with itself (unpcklps a calculation with GXSR::GXSceneContext+C120).</summary>
     [FieldOffset(0xC120)]
     public Vector4 Unk_C120;
 
+    /// <summary>Sum of the shifts of the world origin so far.</summary>
     [FieldOffset(0xC130)]
-    public float Unk_C130;
-
-    [FieldOffset(0xC134)]
-    public float Unk_C134;
-
-    [FieldOffset(0xC138)]
-    public float Unk_C138;
-
-    [FieldOffset(0xC13C)]
-    public float Unk_C13C;
+    [Source("1A1F2D0 adds every shift of the world origin to it, the same shift that the shadow scenes and the sky get")]
+    public Vector4 WorldShift;
 
     /// <summary>Fourteen pairs of GPARAM id and time id to blend from, one pair per GPARAM type.</summary>
     [FieldOffset(0xC248)]
@@ -446,6 +458,7 @@ public unsafe struct GXSceneContext
     [Source("weight for the ray tracing pair")]
     public float RayTracingBlend;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXSceneContext+C405; set to 0.</summary>
     [FieldOffset(0xC404)]
     public byte Unk_C404;
 
@@ -457,17 +470,25 @@ public unsafe struct GXSceneContext
     [FieldOffset(0xC425)]
     public byte Unk_C425;
 
+    /// <summary>Exposure is worked out from the tone mapping.</summary>
     [FieldOffset(0xC427)]
-    public byte Unk_C427;
+    [Source("1A1F5C0 then sets Exposure from the tone map filter each update")]
+    public bool ExposureFollowsToneMap;
 
+    /// <summary>Added to the exposure, in stops.</summary>
     [FieldOffset(0xC428)]
-    public float Unk_C428;
+    [Source("1A1F5C0 adds it to the base 2 logarithm of the tone map filter's ExposureScale")]
+    public float ExposureBias;
 
+    /// <summary>Test switch: the exposure changes at random every frame.</summary>
     [FieldOffset(0xC42C)]
-    public byte Unk_C42C;
+    [Source("1A1F5C0 sets Exposure to a random number from -8 to 8 each update when it is set")]
+    public bool RandomizesExposure;
 
+    /// <summary>Exposure in stops.</summary>
     [FieldOffset(0xC430)]
-    public float Unk_C430;
+    [Source("base 2 logarithm of the tone map filter's ExposureScale plus ExposureBias, 1A1F5C0; copied to the child context")]
+    public float Exposure;
 
     [FieldOffset(0xC440)]
     [Source("frame time added each step, wrapped at the next member")]
@@ -481,9 +502,12 @@ public unsafe struct GXSceneContext
     [Source("frame time added each step without wrapping")]
     public Vector4 TotalTime;
 
+    /// <summary>The environment map colour is not taken from the GPARAM.</summary>
     [FieldOffset(0xC498)]
-    public byte Unk_C498;
+    [Source("1A1F5C0 leaves the environment map colour values at C470 to C497 alone when set")]
+    public bool KeepsEnvMapColor;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 13B4E0; tested for 0; set to 0.</summary>
     [FieldOffset(0xC4A8)]
     public ulong Unk_C4A8;
 }

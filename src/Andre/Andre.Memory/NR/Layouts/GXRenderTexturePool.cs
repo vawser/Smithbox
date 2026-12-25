@@ -12,7 +12,8 @@ public unsafe struct GXRenderTexturePool
     public nint Allocator;
 
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("1D39930 frees the list RenderTargetsBegin with it")]
+    public nint RenderTargetsAllocator;
 
     /// <summary>Pooled render targets.</summary>
     [FieldOffset(0x10)]
@@ -28,7 +29,8 @@ public unsafe struct GXRenderTexturePool
     public nint RenderTargetsCapacityEnd;
 
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("1D39930 frees the list DepthBuffersBegin with it")]
+    public nint DepthBuffersAllocator;
 
     /// <summary>Pooled depth buffers.</summary>
     [FieldOffset(0x30)]
@@ -44,7 +46,8 @@ public unsafe struct GXRenderTexturePool
     public nint DepthBuffersCapacityEnd;
 
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("1D39930 frees the list TexturesBegin with it")]
+    public nint TexturesAllocator;
 
     /// <summary>Pooled 2D textures.</summary>
     [FieldOffset(0x50)]

@@ -7,9 +7,17 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x38)]
 public unsafe struct ChrNavmeshPosition
 {
+    /// <summary>Navmesh face under the character; null when none was found.</summary>
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("2E56F0 looks the face up again when the character moved (C3C1A0)")]
+    public nint CurrentFace;
 
+    /// <summary>Navmesh face of the update before.</summary>
+    [FieldOffset(0x8)]
+    [Source("2E56F0 moves CurrentFace here before each search")]
+    public nint PreviousFace;
+
+    /// <summary>Not named yet. Seen: passed as rdx to C3C1A0; set to -1.</summary>
     [FieldOffset(0x10)]
     public uint Unk_10;
 

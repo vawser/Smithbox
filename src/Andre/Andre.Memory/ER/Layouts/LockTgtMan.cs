@@ -63,8 +63,10 @@ public unsafe struct LockTgtMan
     [Source("function 719450 compares the stick's largest tilt with it")]
     public float FlickMinTilt;
 
+    /// <summary>Largest angle, in radians, between the stick or mouse direction and a target for the lock to switch to it</summary>
     [FieldOffset(0x2850)]
-    public float Unk_2850;
+    [Source("719A60 compares its cosine with the angle, on screen, between the input and each other candidate")]
+    public float SwitchMaxAngle;
 
     /// <summary>Right stick over the last 16 frames, newest first: X, Y and tilt for each; only filled while locked on with UseFlickSwitch on</summary>
     [FieldOffset(0x2854)]
@@ -201,9 +203,11 @@ public unsafe struct LockTgtMan
     [Source("function 717560 counts it up while the target is out of range")]
     public float LockKeepTimer;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x2980)]
     public ulong Unk_2980;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x298A)]
     public byte Unk_298A;
 
@@ -252,6 +256,7 @@ public unsafe struct LockTgtMan
     [Source("function 717560 counts the HiddenKeepTime timer only when it is set")]
     public bool LoseHiddenTarget;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x2994)]
     public ushort Unk_2994;
 }

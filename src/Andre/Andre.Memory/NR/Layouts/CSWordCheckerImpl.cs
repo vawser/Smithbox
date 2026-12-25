@@ -13,8 +13,9 @@ public unsafe struct CSWordCheckerImpl
     /// <summary>Word filter built from the blocked word list</summary>
     [FieldOffset(0x8)]
     [Source("0xC8 byte object made in the constructor (E02D6D)")]
-    public CSWordCheckerImpl_8* Filter;
+    public BlockedWordFilter* Filter;
 
+    /// <summary>Not named yet. Seen: passed as rdx to virtual 30 of CS::CSFileImp; tested for 0; set to 0.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 }

@@ -61,6 +61,7 @@ public unsafe struct GXLoadBalancer
     [Source("copied from LoadBalancerParam.upAfterChangeSleep")]
     public int WaitAfterRaise;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x30)]
     public byte Unk_30;
 

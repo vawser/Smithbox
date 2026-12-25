@@ -165,6 +165,7 @@ public unsafe struct GXLensSimulationFilter2
     [Source("1BDB200 copies the size it creates the images with")]
     public uint Height;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x99)]
     public byte Unk_99;
 
@@ -223,41 +224,40 @@ public unsafe struct GXLensSimulationFilter2
     [Source("1BDB200 names it LensSim 2x2CoCTexture[1]")]
     public GXRenderTarget2D* HalfCocTexture1;
 
+    /// <summary>Blurred image of the last and of this frame.</summary>
     [FieldOffset(0x108)]
-    public ulong Unk_108;
+    [Source("1BD91B0 swaps them each frame around the LensSimu2_ScaledTemporal pass of the settings")]
+    public fixed ulong TempAAHistoryTextures[2];
 
+    /// <summary>A second pair of history images, for the pass the renderer asks for itself.</summary>
     [FieldOffset(0x118)]
-    public ulong Unk_118;
+    [Source("1BD91B0 swaps them each frame when the caller asks for the temporal pass instead of the settings")]
+    public fixed ulong AlternateHistoryTextures[2];
 
+    /// <summary>The history image read this frame.</summary>
     [FieldOffset(0x128)]
-    public uint Unk_128;
+    [Source("1BD91B0 picks one of TempAAHistoryTextures and sets it to 1 minus itself")]
+    public int TempAAHistoryIndex;
 
     [FieldOffset(0x12C)]
-    public uint Unk_12C;
+    [Source("1BD91B0 picks one of AlternateHistoryTextures and sets it to 1 minus itself")]
+    public int AlternateHistoryIndex;
 
     [FieldOffset(0x138)]
-    public ulong Unk_138;
+    [Source("1BDB200 makes it with C0h bytes; every pass fills it")]
+    public nint ConstantBuffer;
 
     [FieldOffset(0x148)]
-    public ulong Unk_148;
+    [Source("1BDB200 makes it with 400h bytes; 1BDBF60 fills it with the sample table from 3C2C8E0, turned by the diaphragm rotation")]
+    public nint BlurSamplesConstantBuffer;
 
     /// <summary>When true, the settings above keep their values and new ones are not copied in.</summary>
     [FieldOffset(0x158)]
     [Source("1BDDCC0 copies the settings only while it is 0; the constructor sets 0")]
     public bool IgnoresSettings;
 
-    [FieldOffset(0x178)]
-    public ulong Unk_178;
-
-    [FieldOffset(0x180)]
-    public ulong Unk_180;
-
-    [FieldOffset(0x1A0)]
-    public ulong Unk_1A0;
-
-    [FieldOffset(0x1B8)]
-    public ulong Unk_1B8;
-
-    [FieldOffset(0x1C0)]
-    public ulong Unk_1C0;
+    /// <summary>Pixel shaders of the passes.</summary>
+    [FieldOffset(0x160)]
+    [Source("1BDB200 loads the 21 \"LensSimu2_\" names listed at 3C2CA10, from DownSample2x2RGBMF to Debug")]
+    public fixed ulong PixelShaders[21];
 }

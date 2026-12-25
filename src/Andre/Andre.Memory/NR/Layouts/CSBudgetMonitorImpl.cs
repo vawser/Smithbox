@@ -37,9 +37,11 @@ public unsafe struct CSBudgetMonitorImpl
     [Source("F1A060 passes it to F190D0, which draws the first entry there and moves down 18 for each line")]
     public float DrawY;
 
+    /// <summary>Not named yet. Seen: passed as r9 to F190D0.</summary>
     [FieldOffset(0x40)]
     public byte Unk_40;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x70)]
     public uint Unk_70;
 }

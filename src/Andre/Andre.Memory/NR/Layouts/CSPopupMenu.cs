@@ -20,6 +20,7 @@ public unsafe struct CSPopupMenu
     [Source("set when a popup window is opened (850CA0); 8675A0 answers is-open by testing it")]
     public nint CurrentMenuJob;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 2888918; set to 0.</summary>
     [FieldOffset(0x170)]
     public ulong Unk_170;
 
@@ -43,20 +44,29 @@ public unsafe struct CSPopupMenu
     [Source("taken from the talk script by ESD commands 1 and 112; compared with CSMenuManImp.TalkMenuSelectionId")]
     public int TalkMenuId;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 50; address passed as rcx to 851460.</summary>
     [FieldOffset(0x1A0)]
     public ulong Unk_1A0;
 
+    /// <summary>Blocks of the queue of system messages</summary>
     [FieldOffset(0x1B0)]
-    public ulong Unk_1B0;
+    [Source("block table of the queue; 84E040 adds a text, 84D970 takes the first one off when its dialog AA24D0 closes")]
+    public nint AnnounceMap;
 
+    /// <summary>Number of places in AnnounceMap</summary>
     [FieldOffset(0x1B8)]
-    public ulong Unk_1B8;
+    [Source("same queue, 84E040")]
+    public ulong AnnounceMapSize;
 
+    /// <summary>Place of the oldest system message in the queue</summary>
     [FieldOffset(0x1C0)]
-    public ulong Unk_1C0;
+    [Source("same queue, 84D970 sets it to 0 when empty")]
+    public ulong AnnounceOffset;
 
+    /// <summary>Number of system messages waiting to be shown, 4 at most</summary>
     [FieldOffset(0x1C8)]
-    public ulong Unk_1C8;
+    [Source("84E040 adds a text only while fewer than 4 wait")]
+    public ulong AnnounceCount;
 
     /// <summary>False to keep tutorial messages from being shown</summary>
     [FieldOffset(0x1D8)]
@@ -116,6 +126,7 @@ public unsafe struct CSPopupMenu
     [Source("constructor 8E2090 called from 84C120 with MultiPlay and Keyword")]
     public NetworkViewModel* Network;
 
+    /// <summary>Not named yet. Seen: returned by 84DC20; passed as xmm0 to 7B6A80; asked for through 84DC20 by 7B5C50.</summary>
     [FieldOffset(0x268)]
     public ulong Unk_268;
 
@@ -154,9 +165,11 @@ public unsafe struct CSPopupMenu
     [Source("constructor 8E87E0 called from 84C120; read by _UpdateRecollectionPanel (7CE920)")]
     public PersonalScenarioViewModel* Remembrance;
 
+    /// <summary>Not named yet. Seen: compared with 0; passed as rdx to C20690; set to 0.</summary>
     [FieldOffset(0x2A8)]
     public byte Unk_2A8;
 
+    /// <summary>Not named yet. Seen: compared with 0; address passed as rcx to 80D630.</summary>
     [FieldOffset(0x2B0)]
     public ulong Unk_2B0;
 
@@ -170,6 +183,7 @@ public unsafe struct CSPopupMenu
     [Source("827FA0 and A46170 then show DummyText0123456789 instead of the real name")]
     public bool IsDummyTextUsed;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 769FEE0.</summary>
     [FieldOffset(0x390)]
     public ulong Unk_390;
 }

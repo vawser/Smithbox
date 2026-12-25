@@ -10,6 +10,8 @@ public unsafe struct TWorldShiftMessageListenerProxy_GameMan
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Object that is told when the world is moved.</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("6E24C00 adds the world shift to the position kept at A50 of it")]
+    public GameMan* Target;
 }

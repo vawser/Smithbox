@@ -25,6 +25,7 @@ public unsafe struct DLFileAppender
     [Source("text pointer of the string at 90, set from the path argument; split into name and extension for the next file")]
     public nint FilePath;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0xB8)]
     public ulong Unk_B8;
 

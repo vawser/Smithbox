@@ -72,6 +72,11 @@ public unsafe struct WorldAreaWeather
     [Source("cutscene start sets 0, or 1 when the weather has a WetTime")]
     public float CutsceneWetness;
 
+    /// <summary>Outdoor share during a cutscene, 1 outside and 0 inside.</summary>
+    [FieldOffset(0x24)]
+    [Source("648AD0 sets 1 or the value for the cutscene's indoor state beside CutsceneWetness")]
+    public float CutsceneOutdoorRate;
+
     /// <summary>Map area number the current weather was chosen for.</summary>
     [FieldOffset(0x28)]
     [Source("copied from the request when it is applied")]
@@ -287,15 +292,30 @@ public unsafe struct WorldAreaWeather
     [Source("compared with WeatherParam.SfxId, recreated on change")]
     public int SfxId;
 
+    /// <summary>Handle of the running weather effect.</summary>
+    [FieldOffset(0x100)]
+    [Source("649590 stops and starts the effect of WeatherParam.SfxId in it")]
+    public nint SfxHandle;
+
     /// <summary>Extra effect shown outdoors; -1 for none.</summary>
     [FieldOffset(0x108)]
     [Source("WeatherParam.SfxIdOutdoor is stored here")]
     public int OutdoorSfxId;
 
+    /// <summary>Handle of the running outdoor effect.</summary>
+    [FieldOffset(0x110)]
+    [Source("649590 starts OutdoorSfxId in it")]
+    public nint OutdoorSfxHandle;
+
     /// <summary>Extra effect shown indoors; -1 for none. Walking indoors only checks that it is set and then starts the outdoor effect's ID.</summary>
     [FieldOffset(0x118)]
     [Source("WeatherParam.SfxIdInoor is stored here; 649590 starts it when the weather changes, 64CDB0 starts OutdoorSfxId instead when the player walks indoors")]
     public int IndoorSfxId;
+
+    /// <summary>Handle of the running indoor effect.</summary>
+    [FieldOffset(0x120)]
+    [Source("649590 starts IndoorSfxId in it")]
+    public nint IndoorSfxHandle;
 
     /// <summary>Sound object the weather sound plays on.</summary>
     [FieldOffset(0x130)]
@@ -311,6 +331,11 @@ public unsafe struct WorldAreaWeather
     [FieldOffset(0x13C)]
     [Source("6498D0 writes WeatherParam.SoundId and puts the none value back before the sound is started")]
     public int SoundId;
+
+    /// <summary>Handle of the running weather sound.</summary>
+    [FieldOffset(0x140)]
+    [Source("6498D0 stops and starts the sound of WeatherParam.SoundId in it")]
+    public nint SoundHandle;
 
     /// <summary>Wind effect in use; -1 for none.</summary>
     [FieldOffset(0x148)]
@@ -332,24 +357,35 @@ public unsafe struct WorldAreaWeather
     [Source("apply copies it to the override and recreates the wind effect")]
     public int RequestedWindSfxIdOverride;
 
+    /// <summary>Allocator of the wind effect tree.</summary>
     [FieldOffset(0x158)]
-    public ulong Unk_158;
+    [Source("6462C0 frees the entries of the tree after it with it")]
+    public nint WindSfxAllocator;
 
     /// <summary>Head of the tree of wind effects, one per loaded map block.</summary>
     [FieldOffset(0x160)]
     [Source("wind effects are added and removed per map block here")]
     public nint WindSfxTree;
 
+    /// <summary>Number of effects in the wind effect tree.</summary>
+    [FieldOffset(0x168)]
+    [Source("6462C0 compares it with the most a tree can hold and adds 1")]
+    public long WindSfxCount;
+
     /// <summary>Seconds until the indoor and outdoor effects may switch again.</summary>
     [FieldOffset(0x170)]
     [Source("set to 3 on a switch and counted down, no new switch until it is up")]
     public float IndoorSwitchTimer;
 
+    /// <summary>The wind effects are shown now.</summary>
     [FieldOffset(0x174)]
-    public byte Unk_174;
+    [Source("64B260 stores the wanted state here, changes every wind effect and tells the player's cliff wind module the opposite")]
+    public bool IsWindSfxShown;
 
+    /// <summary>The wind effects should be shown; hiding must be asked for every frame.</summary>
     [FieldOffset(0x175)]
-    public byte Unk_175;
+    [Source("64B260 compares it with the state now and sets it back to 1 each time")]
+    public bool WantsWindSfxShown;
 
     /// <summary>How wet the world is, 0 dry to 1 wet.</summary>
     [FieldOffset(0x178)]
@@ -396,8 +432,10 @@ public unsafe struct WorldAreaWeather
     [Source("caps an asset's remaining life when the map's asset limit ID no longer matches")]
     public float AssetLimitLifetime;
 
+    /// <summary>Allocator of the created asset tree.</summary>
     [FieldOffset(0x1A0)]
-    public ulong Unk_1A0;
+    [Source("646000 frees the entries of the tree after it with it")]
+    public nint CreatedAssetAllocator;
 
     /// <summary>Head of the tree of assets the weather created, by slot number.</summary>
     [FieldOffset(0x1A8)]
@@ -409,8 +447,10 @@ public unsafe struct WorldAreaWeather
     [Source("size beside the tree head")]
     public long CreatedAssetCount;
 
+    /// <summary>Allocator of the elapsed time tree.</summary>
     [FieldOffset(0x1B8)]
-    public ulong Unk_1B8;
+    [Source("646590 frees the entries of the tree after it with it")]
+    public nint ElapsedTimeAssetAllocator;
 
     /// <summary>Head of the tree of asset rows that are created after a weather has lasted a while.</summary>
     [FieldOffset(0x1C0)]
@@ -467,6 +507,7 @@ public unsafe struct WorldAreaWeather
     [Source("added to the ground point's height")]
     public float GroundHitSfxOffsetY;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x1F8)]
     public ulong Unk_1F8;
 

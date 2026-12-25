@@ -200,7 +200,7 @@ public static class Singletons
     public static readonly Singleton<WorldAreaTime> WorldAreaTime = new("CS::WorldAreaTimeImp", 0x3C125D8, new("48 8B 0D ?? ?? ?? ?? 8B 89 E0 00 00 00", 3, 7));
     public static readonly Singleton<WorldAreaWeather> WorldAreaWeather = new("CS::WorldAreaWeatherImp", 0x3C12648, new("48 8B 05 ?? ?? ?? ?? 48 8B 40 38", 3, 7));
     public static readonly Singleton<WorldChrMan> WorldChrMan = new("CS::WorldChrManImp", 0x3C0F0A8, new("48 8B 15 ?? ?? ?? ?? 4C 8B 82 E8 74 01 00", 3, 7));
-    public static readonly Singleton<WorldChrManDbgImp> WorldChrManDbgImp = new("CS::WorldChrManDbgImp", 0x3C0F338, new("48 8B 0D ?? ?? ?? ?? 80 B9 EC 00 00 00 00", 3, 7));
+    public static readonly Singleton<WorldChrManDbg> WorldChrManDbg = new("CS::WorldChrManDbgImp", 0x3C0F338, new("48 8B 0D ?? ?? ?? ?? 80 B9 EC 00 00 00 00", 3, 7));
     public static readonly Singleton<WorldGeomMan> WorldGeomMan = new("CS::CSWorldGeomManImp", 0x3C134F8, new("48 8B 0D ?? ?? ?? ?? 41 8B F0 48 89 44 24 20", 3, 7));
     public static readonly Singleton<WorldHitMan> WorldHitMan = new("CS::WorldHitManImp", 0x3C13B30, new("48 8B 0D ?? ?? ?? ?? 44 8B 43 10 48 8D 54 24 34", 3, 7));
     public static readonly Singleton<WorldMapMan> WorldMapMan = new("CS::WorldMapManImp", 0x3C13D90, new("48 8B 0D ?? ?? ?? ?? 83 E0 0F C1 E2 08", 3, 7));

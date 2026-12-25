@@ -22,7 +22,8 @@ public unsafe struct GoalPool
     public nint FreeSlots;
 
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("list allocator of the hash map, 2CB250 frees with it")]
+    public nint UsedSlotAllocator;
 
     /// <summary>Head of the list behind the hash map from block to slot.</summary>
     [FieldOffset(0x30)]
@@ -34,13 +35,26 @@ public unsafe struct GoalPool
     public long UsedSlotCount;
 
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("2CB250 frees the bucket array with it")]
+    public nint UsedSlotBucketsAllocator;
 
+    /// <summary>Bucket array of the hash map, two list entries per bucket.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("2CAC90 indexes it with the hash and the mask")]
+    public nint UsedSlotBucketsBegin;
 
+    [FieldOffset(0x50)]
+    [Source("2CB250 clears it with the begin pointer")]
+    public nint UsedSlotBucketsEnd;
+
+    [FieldOffset(0x58)]
+    [Source("2CB250 clears it with the begin pointer")]
+    public nint UsedSlotBucketsCapacityEnd;
+
+    /// <summary>Bucket count minus one.</summary>
     [FieldOffset(0x60)]
-    public ulong Unk_60;
+    [Source("2CAC90 ands the hash with it")]
+    public ulong UsedSlotBucketMask;
 
     /// <summary>List of extra blocks made while the pool was empty.</summary>
     [FieldOffset(0x70)]

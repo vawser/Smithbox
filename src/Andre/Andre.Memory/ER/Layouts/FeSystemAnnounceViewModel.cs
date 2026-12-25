@@ -15,6 +15,7 @@ public unsafe struct FeSystemAnnounceViewModel
     [Source("queue constructed here")]
     public nint Allocator;
 
+    /// <summary>Not named yet. Seen: set to the result of 8434D0; set to 0.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 

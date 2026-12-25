@@ -8,7 +8,8 @@ namespace Andre.Memory.ER;
 public unsafe struct AiSoundManager
 {
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("vector allocator, 34A0C0 frees and 34A790 takes memory with it")]
+    public nint SoundsAllocator;
 
     /// <summary>Array of sounds of 0x90 bytes each.</summary>
     [FieldOffset(0x8)]

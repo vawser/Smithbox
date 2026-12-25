@@ -67,11 +67,15 @@ public unsafe struct StageRend
     [Source("taken from the world, updated by a function with GXRtWorld::Update messages")]
     public nint RayTracingWorld;
 
+    /// <summary>Leaves far models out of ray tracing.</summary>
     [FieldOffset(0x388)]
-    public StageRend_388* Unk_388;
+    [Source("function E16A20 updates it with C504B0 each frame; C503E0 uses it to say whether a model takes part in ray tracing")]
+    public CSRayTracingCuller* RayTracingCuller;
 
+    /// <summary>List of the scenes that are drawn.</summary>
     [FieldOffset(0x390)]
-    public ulong Unk_390;
+    [Source("constructor E14620 stores its argument; 1C8EC70 adds a scene to it and 1C8EFE0 takes one out")]
+    public RendMan_8* SceneList;
 
     /// <summary>Scene drawn for the game world.</summary>
     [FieldOffset(0x398)]
@@ -141,18 +145,23 @@ public unsafe struct StageRend
     [Source("taken before the other override; cleared after use")]
     public CSFD4SceneDrawParam* SceneDrawParamOverride2;
 
+    /// <summary>Not named yet. Seen: set to 0; set to 1.</summary>
     [FieldOffset(0x6D0)]
     public byte Unk_6D0;
 
+    /// <summary>Not named yet. Seen: set through E161B0 to 4, by 627480; set through E161B0 to 4, by 627450; set to argument rdx.</summary>
     [FieldOffset(0x704)]
     public uint Unk_704;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 1.</summary>
     [FieldOffset(0x708)]
     public uint Unk_708;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 1.</summary>
     [FieldOffset(0x70C)]
     public uint Unk_70C;
 
+    /// <summary>Not named yet. Seen: compared with 1; tested for 0; set to 1.</summary>
     [FieldOffset(0x710)]
     public uint Unk_710;
 
@@ -161,8 +170,10 @@ public unsafe struct StageRend
     [Source("setter E16250, called by the world's weather, passes a new value on to the scene context's above shadow object at 8F40")]
     public bool AboveShadowEnabled;
 
+    /// <summary>Creates and tracks decals.</summary>
     [FieldOffset(0x720)]
-    public StageRend_720* Unk_720;
+    [Source("made by constructor E14620 with C65D00")]
+    public CSDecalManager* DecalManager;
 
     /// <summary>The distance for high resolution textures is reduced after a load.</summary>
     [FieldOffset(0x728)]
@@ -211,21 +222,27 @@ public unsafe struct StageRend
     public float PreviousTextureReturnDistanceRate;
 
     [FieldOffset(0x744)]
-    public float Unk_744;
+    [Source("function E16A20 multiplies it with TextureDistanceFactor2 for the texture distance; starts at 1")]
+    public float TextureDistanceFactor1;
 
     [FieldOffset(0x748)]
-    public float Unk_748;
+    [Source("function E16A20 multiplies it with TextureDistanceFactor1; starts at 1")]
+    public float TextureDistanceFactor2;
 
     /// <summary>Cuts the texture distance when memory runs short: 1, 0.5, 0.25, 0.1 or 0.</summary>
     [FieldOffset(0x74C)]
     [Source("result of the memory load balancer, 1 without it; one factor of TextureLodDistanceRate")]
     public float MemoryLoadRate;
 
+    /// <summary>Environment maps of the loaded map blocks.</summary>
     [FieldOffset(0x758)]
-    public StageRend_758* Unk_758;
+    [Source("made by constructor E14620 with C6D910; function 65B780 waits until its blocks are ready")]
+    public CSEnvMapManager* EnvMapManager;
 
+    /// <summary>Map blocks with lights that depend on regions.</summary>
     [FieldOffset(0x760)]
-    public StageRend_760* Unk_760;
+    [Source("function E16A20 calls C7A350, which updates every map block in it with the player's and the camera's position")]
+    public CSRegionLightManager* RegionLightManager;
 
     /// <summary>Places and draws the grass of the map.</summary>
     [FieldOffset(0x768)]
@@ -299,9 +316,11 @@ public unsafe struct StageRend
     [Source("switches the camera to orthographic for one frame, then cleared")]
     public bool UseOrthographic;
 
+    /// <summary>Not named yet. Seen: copied to another object.</summary>
     [FieldOffset(0x7B9)]
     public byte Unk_7B9;
 
+    /// <summary>Not named yet. Seen: copied to another object; set to 1f.</summary>
     [FieldOffset(0x7BC)]
     public uint Unk_7BC;
 }

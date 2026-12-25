@@ -64,6 +64,7 @@ public unsafe struct GXCamera
     [Source("function 1BF7930 moves the finished projection by minus twice this value, only when its last argument is set")]
     public float PictureOffsetY;
 
+    /// <summary>Not named yet. Seen: copied to CS::StageRend+20+7C; copied to GXBS::GXViewVolume+2BC; copied to another object.</summary>
     [FieldOffset(0x7C)]
     public uint Unk_7C;
 
@@ -105,12 +106,15 @@ public unsafe struct GXCamera
     [Source("function 1BF8830 adds it times the picture height at the near plane to the top and bottom planes")]
     public float FrustumShiftY;
 
+    /// <summary>Not named yet. Seen: copied to GXBS::GXViewVolume+2E0; copied to CS::StageRend+20+A0; passed as xmm0 to virtual 18 of CS::CSPersCam.</summary>
     [FieldOffset(0xA0)]
     public Vector4 Unk_A0;
 
+    /// <summary>Not named yet. Seen: copied to GXBS::GXViewVolume+2F0; copied to CS::StageRend+20+B0; passed as xmm1 to 1C0547F.</summary>
     [FieldOffset(0xB0)]
     public Vector4 Unk_B0;
 
+    /// <summary>Not named yet. Seen: copied to GXBS::GXViewVolume+300; copied to CS::StageRend+20+C0; returned by 1DF5C80.</summary>
     [FieldOffset(0xC0)]
     public uint Unk_C0;
 }

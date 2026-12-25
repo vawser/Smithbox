@@ -11,10 +11,13 @@ public unsafe struct CSFadeImp
     public nint Vtable;
 
     [FieldOffset(0x8)]
+    [Source("B3E810 creates it and hands it each plate; B3E9B0 deletes it")]
     public FadeSystem* FadeSystem;
 
+    /// <summary>The plates that darken or color the screen, one per kind of fade.</summary>
     [FieldOffset(0x10)]
-    public FadePlate* FadePlate;
+    [Source("B3E810 creates nine plates here; B3E9B0 releases them")]
+    public fixed ulong FadePlates[9];
 
     /// <summary>Off means no fade is shown.</summary>
     [FieldOffset(0x58)]

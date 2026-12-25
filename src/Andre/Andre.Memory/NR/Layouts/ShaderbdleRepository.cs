@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::ShaderbdleRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded shader bundles</summary>
-[GameClass("CS::ShaderbdleRepositoryImp", Vtable = 0x2C93948)]
+/// <summary>CS::ShaderbdleRepositoryImp. Holds the loaded shader bundles</summary>
+[GameClass("CS::ShaderbdleRepositoryImp", Vtable = 0x2C93948, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct ShaderbdleRepository
 {

@@ -18,6 +18,7 @@ public unsafe struct CSHavokMan
     [FieldOffset(0x10)]
     public CSHkThreadLocalProcess* HkThreadLocalProcess;
 
+    /// <summary>Not named yet. Seen: compared with 0; passed as rdx to 544859B; passed as rcx to 4CECD20.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 
@@ -42,8 +43,10 @@ public unsafe struct CSHavokMan
     [Source("class created in C519A0")]
     public nint ThreadPool;
 
+    /// <summary>Pointer to the way tasks run: 0 on one thread, 1 task queue, 2 task scheduler</summary>
     [FieldOffset(0x38)]
-    public ulong Unk_38;
+    [Source("points at the int that C58BF0 and C519A0 test")]
+    public nint ThreadMode;
 
     /// <summary>Number of threads that run physics</summary>
     [FieldOffset(0x40)]
@@ -55,12 +58,17 @@ public unsafe struct CSHavokMan
     [Source("when set, each thread gets a 2,000,000-byte timer buffer")]
     public bool UseThreadTimers;
 
+    /// <summary>Not named yet. Seen: passed as rcx to C582F0; passed as rcx to C57E40; passed as rcx to E1D770.</summary>
     [FieldOffset(0x48)]
     public ulong Unk_48;
 
     /// <summary>vtable of an embedded DLKR::DLPlainAdaptiveMutex&lt;-1&gt;, whose own fields aren't traced</summary>
     [FieldOffset(0x50)]
     public nint DLPlainAdaptiveMutex_1;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +30 (Int32); points to an object: reads its +28 (UInt64); points to an object: reads its +40 (Int32).</summary>
+    [FieldOffset(0x70)]
+    public ulong Unk_70;
 
     /// <summary>
     /// Memory for the streams of a physics step<br/>
@@ -70,10 +78,14 @@ public unsafe struct CSHavokMan
     [Source("class created in C51D10")]
     public nint StreamAllocator;
 
+    /// <summary>Memory for the bodies, motions and constraints of the physics world</summary>
     [FieldOffset(0x90)]
-    public CSHavokBufferCapacity* HavokBufferCapacity;
+    [Source("C51D10 creates it before the physics world and gives it the world")]
+    public CSHavokBufferCapacity* BufferCapacity;
 
+    /// <summary>Physics world of the game</summary>
     [FieldOffset(0x98)]
+    [Source("C51D10 creates it; used by nearly all ray and shape casts")]
     public CSPhysWorld* PhysWorld;
 
     /// <summary>
@@ -170,6 +182,7 @@ public unsafe struct CSHavokMan
     [FieldOffset(0x1D8)]
     public CSEzUpdateTask_CSEzTask EzUpdateTask_CSEzTask_1D8;
 
+    /// <summary>Not named yet. Seen: set to the result of 55ADB57 sets up or destroys hkReferencedObject; compared with 0; passed as rcx to 1684500.</summary>
     [FieldOffset(0x200)]
     public ulong Unk_200;
 
@@ -188,9 +201,12 @@ public unsafe struct CSHavokMan
     [Source("C7C1B0 and C7C350 set the limits only when it is on")]
     public bool LimitRagdollContactImpulse;
 
+    /// <summary>Whether ragdoll bodies added to the physics world are also given to the cloth</summary>
     [FieldOffset(0x212)]
-    public byte Unk_212;
+    [Source("inferred: C7AE40 hands the bodies it adds to the world to the cloth manager (C4BC20) only when it is set; C4C350 then makes a cloth collidable for each")]
+    public bool AddRagdollsToCloth;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x213)]
     public byte Unk_213;
 }

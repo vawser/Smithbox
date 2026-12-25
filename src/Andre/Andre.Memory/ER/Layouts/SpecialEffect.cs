@@ -15,8 +15,10 @@ public unsafe struct SpecialEffect
     [Source("4FBCF0 walks it over +30, 4FC4A0 appends to its end")]
     public SpEffectEntry* FirstEntry;
 
+    /// <summary>The character the effects are on</summary>
     [FieldOffset(0x10)]
-    public ChrIns* ChrIns;
+    [Source("3E75BC stores the character; 4F4720 and 4FDF40 read the character through it")]
+    public ChrIns* Character;
 
     /// <summary>Accumulator gauges filled by SpEffectParam.accumuVal</summary>
     [FieldOffset(0x18)]

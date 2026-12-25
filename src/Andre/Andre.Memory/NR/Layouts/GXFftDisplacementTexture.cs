@@ -1,26 +1,54 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
 /// <summary>GXBS::GXFftDisplacementTexture. Its size isn't known: the struct ends at the last field found.</summary>
 [GameClass("GXBS::GXFftDisplacementTexture")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xE0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0E0)]
 public unsafe struct GXFftDisplacementTexture
 {
+    [FieldOffset(0x8)]
+    [Source("the constructor 1E71A80 stores its argument; 1E71E30 allocates everything from it")]
+    public nint Allocator;
+
+    /// <summary>Sideways movement of the water surface.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("1E71E30 creates it 64 by 64; 1E73E40 uploads DisplacementPixels to it")]
+    public GXTexture2D* DisplacementTexture;
 
+    /// <summary>Slope of the water surface.</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("1E71E30 creates it 64 by 64; 1E73E40 uploads NormalPixels to it")]
+    public GXTexture2D* NormalTexture;
 
+    /// <summary>Height of the water surface.</summary>
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("1E71E30 creates it 64 by 64; 1E73E40 uploads HeightPixels to it")]
+    public GXTexture2D* HeightTexture;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 8; passed as rcx to 215CDB0.</summary>
     [FieldOffset(0x28)]
     public ulong Unk_28;
 
+    /// <summary>State of the random numbers the waves are made with.</summary>
+    [FieldOffset(0x30)]
+    [Source("1E72200 sets it to 1 and steps it for each random number")]
+    public int RandomSeed;
+
+    [FieldOffset(0x34)]
+    [Source("1E72790 adds up the memory sizes of the three textures here")]
+    public uint TextureMemorySize;
+
+    /// <summary>Seconds the waves have been moving.</summary>
+    [FieldOffset(0x38)]
+    [Source("1E72790 adds the frame time and turns the waves by it")]
+    public float Time;
+
+    /// <summary>Direction of the wind as a vector.</summary>
     [FieldOffset(0x3C)]
-    public ulong Unk_3C;
+    [Source("1E72200 sets it to the cosine and sine of WindAngle")]
+    public Vector2 WindDirection;
 
     /// <summary>Direction of the wind that makes the fine waves, in degrees.</summary>
     [FieldOffset(0x44)]
@@ -39,33 +67,101 @@ public unsafe struct GXFftDisplacementTexture
     [Source("6E8EEB2 copies it; label in 1D969D0; 1E71A80 default 0.2")]
     public float WaveNumberCoefficient;
 
+    [FieldOffset(0x5C)]
+    [Source("1E72200 copies WindDirection here")]
+    public Vector2 LastWindDirection;
+
+    [FieldOffset(0x64)]
+    [Source("1E72200 copies WindAngle here; 1E72790 makes the waves anew when the two differ")]
+    public float LastWindAngle;
+
+    [FieldOffset(0x68)]
+    [Source("1E72200 copies WindSpeed here; 1E72790 makes the waves anew when the two differ")]
+    public float LastWindSpeed;
+
+    [FieldOffset(0x6C)]
+    [Source("1E72200 copies WaveAmplitude here; 1E72790 makes the waves anew when the two differ")]
+    public float LastWaveAmplitude;
+
+    [FieldOffset(0x70)]
+    [Source("1E72200 copies WaveNumberCoefficient here; 1E72790 makes the waves anew when the two differ")]
+    public float LastWaveNumberCoefficient;
+
+    /// <summary>Work table of the Fourier transform. Its first number is 0 while the tables are not filled.</summary>
     [FieldOffset(0x80)]
-    public ulong Unk_80;
+    [Source("1E71E30 allocates it with 2 plus the square root of the size, as the Fourier transform needs for swapping")]
+    public nint TransformIndexTable;
 
+    /// <summary>Rows of the wave tables, 64.</summary>
+    [FieldOffset(0x88)]
+    [Source("1E71E30 sets it to 64 and makes the tables with it")]
+    public int RowCount;
+
+    /// <summary>Numbers in a row of the wave tables, 128: 64 pairs.</summary>
+    [FieldOffset(0x8C)]
+    [Source("1E71E30 sets it to 128 and makes the tables with it")]
+    public int ColumnCount;
+
+    /// <summary>Number of entries in TransformTable.</summary>
+    [FieldOffset(0x90)]
+    [Source("1E71E30 computes it and allocates TransformTable with it")]
+    public int TransformTableLength;
+
+    /// <summary>Heights of the water, 64 rows of doubles.</summary>
     [FieldOffset(0x98)]
-    public ulong Unk_98;
+    [Source("1E72790 fills it from the waves and transforms it; HeightPixels is made from it")]
+    public nint HeightTable;
 
+    /// <summary>Sine and cosine table of the Fourier transform.</summary>
     [FieldOffset(0xA0)]
-    public ulong Unk_A0;
+    [Source("1E71E30 allocates TransformTableLength doubles; passed to the Fourier transform")]
+    public nint TransformTable;
 
+    /// <summary>Strength of each wave before it moves.</summary>
     [FieldOffset(0xA8)]
-    public ulong Unk_A8;
+    [Source("1E72200 fills it with random numbers shaped by wind speed, direction and amplitude")]
+    public nint InitialWaveTable;
 
+    /// <summary>How fast each wave turns.</summary>
     [FieldOffset(0xB0)]
-    public ulong Unk_B0;
+    [Source("1E72200 fills it with the square root of wave number times 9.80665")]
+    public nint WaveFrequencyTable;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as rcx to 214E790; tested for 0.</summary>
     [FieldOffset(0xB8)]
     public ulong Unk_B8;
 
+    /// <summary>Sideways movement of the water, first direction.</summary>
     [FieldOffset(0xC0)]
-    public ulong Unk_C0;
+    [Source("1E72790 fills it from HeightTable and WaveDirectionTable and transforms it")]
+    public nint DisplacementXTable;
 
+    /// <summary>Sideways movement of the water, second direction.</summary>
     [FieldOffset(0xC8)]
-    public ulong Unk_C8;
+    [Source("1E72790 fills it from HeightTable and WaveDirectionTable and transforms it")]
+    public nint DisplacementZTable;
 
+    /// <summary>Direction each wave runs in.</summary>
     [FieldOffset(0xD0)]
-    public ulong Unk_D0;
+    [Source("1E72200 fills it with the direction of each wave, two doubles each")]
+    public nint WaveDirectionTable;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as rcx to 214E790; tested for 0.</summary>
     [FieldOffset(0xD8)]
     public ulong Unk_D8;
+
+    /// <summary>Two 16 bit numbers for each of the 64 by 64 pixels; the first is the height.</summary>
+    [FieldOffset(0xE0)]
+    [Source("1E72790 packs HeightTable into it; 1E73E40 uploads it to HeightTexture")]
+    public fixed uint HeightPixels[4096];
+
+    /// <summary>Four bytes for each of the 64 by 64 pixels.</summary>
+    [FieldOffset(0x40E0)]
+    [Source("1E72790 packs the slopes into it; 1E73E40 uploads it to NormalTexture")]
+    public fixed uint NormalPixels[4096];
+
+    /// <summary>Two 16 bit numbers for each of the 64 by 64 pixels.</summary>
+    [FieldOffset(0x80E0)]
+    [Source("1E72790 packs the two displacement tables into it; 1E73E40 uploads it to DisplacementTexture")]
+    public fixed uint DisplacementPixels[4096];
 }

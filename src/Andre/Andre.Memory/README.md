@@ -54,15 +54,18 @@ arithmetic, so it gives the address to read. Code loaded into the game can use `
 
 - A class has the game's own name, without `Imp` on managers. `ChrIns_198` is what `ChrIns` points to at 0x198, for a class
   whose name the game doesn't give away.
-- `Unk_XX` is a field the game reads at that offset and size, whose meaning isn't known. An unsigned type there says
+- `Unk_XX` is a field the game reads at that offset and size, whose meaning isn't known. "Not named yet. Seen: ..." in its
+  summary lists what the game's code does with it. That is a clue, not a meaning. An unsigned type there says
   nothing about the sign, and an 8-byte one is often a pointer.
 - A field's summary says what it means, with units and values where they are known. Elden Ring and Nightreign have the most named
   fields; in the other games most are still `Unk_XX`.
 - `[Source]` says how a named field is known; a number like `2C8B30` in it is a function's address, counted from the start of the
   executable. "inferred" means the meaning wasn't proven.
-- `Flags_XX` holds single bits. Each known bit has a property of its own, such as `IsAwayFromPlayers`; read the whole struct or
+- `Flags_XX` holds single bits, or small numbers a few bits wide. Each known one has a property of its own, such as
+  `IsAwayFromPlayers` or `BreakState`; read the whole struct or
   the flags field to use it.
 - `First...` is the first of several entries that follow each other; the summary gives their number and size.
+- `Base` is the class this one is built on. What both share is read through it, such as `FieldInsHandle` of a character.
 - Space between fields is unknown, not unused.
 
 Everything here was traced from the games' executables. The files are generated: change names in

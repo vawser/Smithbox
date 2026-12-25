@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSCheatDetectionTitleModule. Its size isn't known: the struct ends at the last field found. The cheat detection's own thread.</summary>
-[GameClass("CS::CSCheatDetectionTitleModule", Vtable = 0x2BCF938)]
+/// <summary>CS::CSCheatDetectionTitleModule. The cheat detection's own thread.</summary>
+[GameClass("CS::CSCheatDetectionTitleModule", Vtable = 0x2BCF938, Size = 0x18)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSCheatDetectionTitleModule
 {

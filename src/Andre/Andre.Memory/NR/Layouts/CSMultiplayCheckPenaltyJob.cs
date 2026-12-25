@@ -20,6 +20,7 @@ public unsafe struct CSMultiplayCheckPenaltyJob
     [Source("first argument of the constructor B1CE80; AFEFF0 and AFF010 pass the object at CSServerInterfaceImpl+28")]
     public nint Owner;
 
+    /// <summary>Not named yet. Seen: set through B1CE80 to argument rdx, by B1D4B0; set to argument r8.</summary>
     [FieldOffset(0x80)]
     public ulong Unk_80;
 }

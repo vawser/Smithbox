@@ -10,6 +10,7 @@ public unsafe struct CSFD4DbgSoundPlayer
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x28)]
     public ulong Unk_28;
 }

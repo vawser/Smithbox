@@ -8,11 +8,19 @@ namespace Andre.Memory.ER;
 public unsafe struct GXSpeedTreeVertexStreamPatch
 {
     [FieldOffset(0x0)]
-    public GXModelVertexStreamPatch Base;
+    public nint Vtable;
 
+    /// <summary>Not named yet. Seen: set to a pointer to GXSpeedTreeRenderer&lt;CS::CSGraphicsImp+98&gt;+0 VertexStreamPatch; points to an object: reads its +68 (UInt64).</summary>
+    [FieldOffset(0x8)]
+    public GXSpeedTreeRenderer* Unk_8;
+
+    /// <summary>Buffer with the placement of each tree.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("1DBDAB0 copies it from the member InstanceBuffer of the renderer; 1DBDF60 sets it as a vertex buffer")]
+    public nint InstanceBuffer;
 
+    /// <summary>View used to read the buffer in shaders.</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("1DBDAB0 copies it from the member InstanceBufferView of the renderer")]
+    public nint InstanceBufferView;
 }

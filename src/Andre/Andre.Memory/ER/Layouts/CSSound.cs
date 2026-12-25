@@ -175,8 +175,10 @@ public unsafe struct CSSound
     [Source("DAD4D0 sets it when a cutscene draws during the mute and then compares +154 with +158")]
     public bool HasCutsceneDrawnInMute;
 
+    /// <summary>Whether the player is a guest in someone else's session</summary>
     [FieldOffset(0x14B)]
-    public byte Unk_14B;
+    [Source("DB1A00 sets it each update to whether SessionState is 6; 42B010 reads it")]
+    public bool IsInOthersSession;
 
     /// <summary>Seconds sound has been muted without a cutscene; the mute ends at 3</summary>
     [FieldOffset(0x150)]
@@ -198,9 +200,11 @@ public unsafe struct CSSound
     [Source("passed to DA5B40 for the SoundCutsceneParam row")]
     public int MapEnterCutsceneId;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x160)]
     public ulong Unk_160;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x168)]
     public ulong Unk_168;
 
@@ -214,9 +218,12 @@ public unsafe struct CSSound
     [Source("same request as +170, one for each language 0-6")]
     public nint VoiceEventInfoFiles;
 
+    /// <summary>File with the extra sound event info of the DLC</summary>
     [FieldOffset(0x1B0)]
-    public ulong Unk_1B0;
+    [Source("DAA6F0 requests AdditionalEventInfo_dlc02.moaeibnd")]
+    public nint DlcEventInfoFile;
 
+    /// <summary>Not named yet. Seen: set to the result of 1F3200; points to an object: reads its +88 (UInt8); passed as rdx to virtual 30 of CS::CSFileImp.</summary>
     [FieldOffset(0x1B8)]
     public ulong Unk_1B8;
 
@@ -268,16 +275,20 @@ public unsafe struct CSSound
     [Source("created as \"ResidentEnvSound\", plays the event of SoundCommonIngameParam row 1")]
     public MoWwiseSoundObj* ResidentEnvSoundObj;
 
+    /// <summary>Effector at the player's position, used to read the effects that touch it</summary>
     [FieldOffset(0x260)]
-    public ulong Unk_260;
+    [Source("DAC320 creates an effector with 1C97260 at the main player's position; DB2DA0 updates it; DAD3E0 frees it")]
+    public nint EffectorHandle;
 
     /// <summary>Test of how far the listener is indoors</summary>
     [FieldOffset(0x268)]
     [Source("registered with the render stage as \"SoundListerTester\"")]
     public nint ListenerIndoorProbe;
 
+    /// <summary>Position of the shape that probes whether the listener is indoors</summary>
     [FieldOffset(0x280)]
-    public Vector4 Unk_280;
+    [Source("DB29F0 writes it and draws the probe shape there")]
+    public Vector4 ListenerProbePosition;
 
     /// <summary>Size of the listener's indoor test</summary>
     [FieldOffset(0x290)]
@@ -349,6 +360,7 @@ public unsafe struct CSSound
     [Source("DB14A0 starts it when +2F4 changes (SoundCommonIngameParam row 201, 2 s) and lets +2F4 change again when it has run out")]
     public float CommonPlaceTypeDelay;
 
+    /// <summary>Not named yet. Seen: set to CS::CSSoundImp+300 CutsceneReverbType; compared with CS::CSSoundImp+300 CutsceneReverbType.</summary>
     [FieldOffset(0x2FC)]
     public uint Unk_2FC;
 
@@ -392,20 +404,30 @@ public unsafe struct CSSound
     [Source("DB1A00 sets it from the sound region, a cutscene or the map and sends RTPC OutdoorIndoor")]
     public int OutdoorIndoor;
 
+    /// <summary>Simple occlusion ID last sent to Wwise</summary>
     [FieldOffset(0x318)]
-    public byte Unk_318;
+    [Source("DB1A00 compares it before it sends the state EasyOcclusionID")]
+    public byte EasyOcclusionId;
 
+    /// <summary>Seconds the player height of the map kind just left is still kept</summary>
     [FieldOffset(0x31C)]
-    public float Unk_31C;
+    [Source("DB1A00 starts it at 7 when the kind of map changes, counts it down and sets the other map kind's height RTPC to 0 when it runs out")]
+    public float PlayerHeightKeepTime;
 
+    /// <summary>Whether the player is on an open field map: 0 no, 1 yes, 255 no map yet</summary>
     [FieldOffset(0x320)]
-    public byte Unk_320;
+    [Source("DB1A00 picks RTPC 1Dh PlayerPosHeight_Open when it is 1 and 1Ch PlayerPosHeight_Legacy when 0")]
+    public byte IsOpenFieldMap;
 
+    /// <summary>Chooses and plays the background music</summary>
     [FieldOffset(0x328)]
-    public SoundBgmController* Unk_328;
+    [Source("DB65A0 and DB6640 leave the music requests of event scripts in it")]
+    public SoundBgmController* BgmController;
 
+    /// <summary>Plays random environment sounds around the player</summary>
     [FieldOffset(0x330)]
-    public SoundAutoEnvSpawner* Unk_330;
+    [Source("same use as in NR")]
+    public SoundAutoEnvSpawner* AutoEnvSpawner;
 
     /// <summary>Seconds left of the fade to silence; -1 = no fade</summary>
     [FieldOffset(0x338)]
@@ -417,6 +439,7 @@ public unsafe struct CSSound
     [Source("multiplied into MasterVolume; DACBD0 sets 0 at map end and 1 in game")]
     public float MapFadeVolume;
 
+    /// <summary>Not named yet. Seen: mulss CS::CSSoundImp+33C MapFadeVolume; set to 1f.</summary>
     [FieldOffset(0x340)]
     public float Unk_340;
 
@@ -430,6 +453,7 @@ public unsafe struct CSSound
     [Source("the window procedure E94690 sets 0 on WM_CLOSE; multiplied into MasterVolume")]
     public float WindowVolume;
 
+    /// <summary>Not named yet. Seen: used in mulss with a calculation with CS::CSSoundImp+340; set to 1f.</summary>
     [FieldOffset(0x34C)]
     public float Unk_34C;
 
@@ -463,24 +487,41 @@ public unsafe struct CSSound
     [Source("when 0 banks are loaded and unloaded at once")]
     public bool IsVoiceBankUnloadDelayed;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x378)]
     public ulong Unk_378;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 4F353F0; set to 0.</summary>
     [FieldOffset(0x388)]
     public ulong Unk_388;
 
-    /// <summary>Points to a CS::CSFD4MoWwiseDbgSoundIdViewer</summary>
+    /// <summary>
+    /// Debug: shows the IDs of the sounds that play<br/>
+    /// Points to a CS::CSFD4MoWwiseDbgSoundIdViewer<br/>
+    /// </summary>
     [FieldOffset(0x390)]
-    public nint CSFD4MoWwiseDbgSoundIdViewer;
+    [Source("same type as in NR")]
+    public nint DebugSoundIdViewer;
 
+    /// <summary>Debug: plays sounds picked by hand</summary>
     [FieldOffset(0x398)]
-    public CSFD4DbgSoundPlayer* CSFD4DbgSoundPlayer;
+    [Source("same type as in NR")]
+    public CSFD4DbgSoundPlayer* DebugSoundPlayer;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x3A0)]
     public byte Unk_3A0;
 
+    /// <summary>Debug: draws the shape that probes whether the listener is indoors</summary>
     [FieldOffset(0x3A2)]
-    public uint Unk_3A2;
+    [Source("DB29F0 draws the shape at +280 with the size at +2A0 when it is set")]
+    public bool DrawListenerProbe;
+
+    [FieldOffset(0x3A4)]
+    public byte Unk_3A4;
+
+    [FieldOffset(0x3A5)]
+    public byte Unk_3A5;
 
     /// <summary>Debug: play region and asset sounds whatever the distance</summary>
     [FieldOffset(0x3A6)]
@@ -502,12 +543,15 @@ public unsafe struct CSSound
     [Source("ORed into state IsMultiVisionEvent")]
     public bool ForceMultiVisionEvent;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x3F8)]
     public ulong Unk_3F8;
 
+    /// <summary>Not named yet. Seen: compared with CS::CSSoundImp+408; points to an object: reads its +0 (UInt64); points to an object: reads its +8 (UInt64).</summary>
     [FieldOffset(0x400)]
     public ulong Unk_400;
 
+    /// <summary>Not named yet. Seen: compared with a calculation with CS::CSSoundImp+400; compared with CS::CSSoundImp+400; set to 0.</summary>
     [FieldOffset(0x408)]
     public ulong Unk_408;
 
@@ -521,6 +565,8 @@ public unsafe struct CSSound
     [Source("used when +435 is set")]
     public short ForcedEnvPlaceType;
 
+    /// <summary>Debug: simple occlusion ID to use, negative = none</summary>
     [FieldOffset(0x438)]
-    public ushort Unk_438;
+    [Source("DB1A00 uses it in place of the ID of the map when it is not negative")]
+    public short ForcedEasyOcclusionId;
 }

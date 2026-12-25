@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>FD4::ScriptLuaBase. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("FD4::ScriptLuaBase", Vtable = 0x2A26F40)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0)]
+/// <summary>FD4::ScriptLuaBase</summary>
+[GameClass("FD4::ScriptLuaBase", Vtable = 0x2A26F40, Size = 0xC8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC8)]
 public unsafe struct ScriptLuaBase
 {
     [FieldOffset(0x0)]

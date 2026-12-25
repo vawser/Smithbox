@@ -11,6 +11,11 @@ public unsafe struct MoWwiseMan
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Function that builds the path of a streamed sound file</summary>
+    [FieldOffset(0x98)]
+    [Source("function pointer; the function DC5580 builds wem/%c%c/%s paths")]
+    public nint BuildWemPath;
+
     /// <summary>Whether Wwise failed to start</summary>
     [FieldOffset(0x290)]
     [Source("set when the Wwise start-up fails")]
@@ -34,24 +39,35 @@ public unsafe struct MoWwiseMan
     [Source("product of the CSSoundImp volumes, clamped to 0-1, sent as MasterVolume")]
     public float MasterVolume;
 
+    /// <summary>Master volume of the sound options, 0-1</summary>
     [FieldOffset(0x328)]
-    public float Unk_328;
+    [Source("DC67C0 stores it from option byte +20 divided by 10")]
+    public float InGameMasterVolume;
 
+    /// <summary>Music volume of the sound options, 0-1</summary>
     [FieldOffset(0x32C)]
-    public float Unk_32C;
+    [Source("DC6640 stores it from option byte +4 divided by 10")]
+    public float BgmVolume;
 
+    /// <summary>Sound effect volume of the sound options, 0-1</summary>
     [FieldOffset(0x330)]
-    public float Unk_330;
+    [Source("DC6AD0 stores it from option byte +5 divided by 10")]
+    public float SeVolume;
 
+    /// <summary>Voice volume of the sound options, 0-1</summary>
     [FieldOffset(0x334)]
-    public float Unk_334;
+    [Source("DC75C0 stores it; DC5C00 copies it to the sent values")]
+    public float VoiceVolume;
 
+    /// <summary>Not named yet. Seen: copied to CS::MoWwiseManImp+D64; set to 1f.</summary>
     [FieldOffset(0x338)]
     public uint Unk_338;
 
+    /// <summary>Not named yet. Seen: copied to CS::MoWwiseManImp+B0; tested for 0; set to 0.</summary>
     [FieldOffset(0x340)]
     public ulong Unk_340;
 
+    /// <summary>Not named yet. Seen: copied to CS::MoWwiseManImp+B8; tested for 0; set to 0.</summary>
     [FieldOffset(0x348)]
     public ulong Unk_348;
 
@@ -158,12 +174,15 @@ public unsafe struct MoWwiseMan
     [Source("state hash sent to RestoreTower; from event flag 330")]
     public uint RestoreTowerState;
 
+    /// <summary>Not named yet. Seen: set to the result of 1F206F0; points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0xB98)]
     public ulong Unk_B98;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0xBA0)]
     public ulong Unk_BA0;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0xBC0)]
     public ulong Unk_BC0;
 
@@ -172,9 +191,11 @@ public unsafe struct MoWwiseMan
     [Source("used instead of the wanted type when it isn't -1")]
     public int ForcedReverbType;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0xD70)]
     public ulong Unk_D70;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0xD78)]
     public ulong Unk_D78;
 }

@@ -8,6 +8,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x160)]
 public unsafe struct GXVfxEffectorManager
 {
+    /// <summary>Not named yet. Seen: passed as r8 to virtual 0 of GXVFX::I::GXVfxEffectorManager.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 
@@ -51,6 +52,7 @@ public unsafe struct GXVfxEffectorManager
     [Source("1E98870 and 1E98CF0 pass it to each new effector")]
     public Matrix4x4 DefaultTransform;
 
+    /// <summary>Not named yet. Seen: passed as xmm0 to 214E8D0; copied to another object.</summary>
     [FieldOffset(0x90)]
     public Vector4 Unk_90;
 
@@ -123,6 +125,11 @@ public unsafe struct GXVfxEffectorManager
     [FieldOffset(0x130)]
     [Source("end of the vector at +128 (1E99E70)")]
     public nint TimedEffectorsEnd;
+
+    /// <summary>Allocator of the list of effectors waiting to be removed</summary>
+    [FieldOffset(0x140)]
+    [Source("1E99E70 passes it as the head of the vector at +148 when it adds an effector (724F00)")]
+    public nint PendingRemovalsAllocator;
 
     /// <summary>Start of the effector handles to be removed</summary>
     [FieldOffset(0x148)]

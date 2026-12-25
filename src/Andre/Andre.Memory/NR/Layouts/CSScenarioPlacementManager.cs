@@ -11,7 +11,8 @@ public unsafe struct CSScenarioPlacementManager
     public nint Vtable;
 
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("first member of the tree at PlacementMap")]
+    public nint PlacementMapAllocator;
 
     /// <summary>Head of a tree map from the number of a place to the ScenarioPlacementParam row used there.</summary>
     [FieldOffset(0x10)]

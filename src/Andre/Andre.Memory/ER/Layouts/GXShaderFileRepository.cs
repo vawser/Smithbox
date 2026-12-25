@@ -20,7 +20,8 @@ public unsafe struct GXShaderFileRepository
     public float MaxLoadFactor;
 
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("1A01890 makes the list head at FileListHead from it; 19FD8F0 frees the entries with it")]
+    public nint FileListAllocator;
 
     /// <summary>Loaded shader files.</summary>
     [FieldOffset(0x20)]
@@ -32,7 +33,8 @@ public unsafe struct GXShaderFileRepository
     public ulong FileCount;
 
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("19FD8F0 frees the bucket array with it")]
+    public nint BucketsAllocator;
 
     [FieldOffset(0x38)]
     [Source("bucket array of the hash map, 8 buckets at first")]

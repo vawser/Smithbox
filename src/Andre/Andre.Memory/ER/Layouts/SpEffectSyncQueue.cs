@@ -7,6 +7,7 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1018)]
 public unsafe struct SpEffectSyncQueue
 {
+    /// <summary>Not named yet. Seen: set to a pointer to CS::CSEzTask+0 (on FD4::FD4EzUpdateTask&lt;CS::CSEzTask,CS::WorldChrManImp&gt;); set to a pointer to CS::CSEzTask+0 (on CS::CSEzUpdateTask&lt;CS::CSEzRabbitTask,CS::WorldChrManImp&gt;); compared with argument rdx.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 

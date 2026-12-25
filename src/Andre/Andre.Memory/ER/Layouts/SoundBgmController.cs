@@ -45,11 +45,23 @@ public unsafe struct SoundBgmController
     [Source("set by EMEVD 2010[10] Set Boss BGM; DB89F0 sets it to -1 once handled")]
     public int BossBgmIndex;
 
+    /// <summary>Request of an event script: 1 play, 2 stop</summary>
+    [FieldOffset(0x200)]
+    [Source("DB65A0 writes 1 and DB6640 writes 2 (EMEVD 2010[07])")]
+    public short ResidentBgmRequest;
+
+    /// <summary>Seconds the music stays silent</summary>
+    [FieldOffset(0x220)]
+    [Source("DB6610 writes it")]
+    public float SuppressTime;
+
     /// <summary>Sound object the music plays on</summary>
     [FieldOffset(0x230)]
     [Source("DB65A0 plays on it, DB6640 stops it")]
     public MoWwiseSoundObj* BgmSoundObj;
 
+    /// <summary>Debug: seconds of silence to use</summary>
     [FieldOffset(0x1620)]
-    public float Unk_1620;
+    [Source("DB6610 uses it instead of its argument when it is above 0")]
+    public float ForcedSuppressTime;
 }

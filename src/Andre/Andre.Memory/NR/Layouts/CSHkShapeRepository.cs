@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSHkShapeRepositoryImp. Its size isn't known: the struct ends at the last field found. Shares character capsules, so characters of the same size use one Havok shape</summary>
-[GameClass("CS::CSHkShapeRepositoryImp", Vtable = 0x2C9EBC8)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x29)]
+/// <summary>CS::CSHkShapeRepositoryImp. Shares character capsules, so characters of the same size use one Havok shape</summary>
+[GameClass("CS::CSHkShapeRepositoryImp", Vtable = 0x2C9EBC8, Size = 0x30)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct CSHkShapeRepository
 {
     [FieldOffset(0x0)]
@@ -25,9 +25,11 @@ public unsafe struct CSHkShapeRepository
     [Source("count of the map, compared with the limit in DA0AFD")]
     public long ShapeCount;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x28)]
     public byte Unk_28;
 }

@@ -15,6 +15,7 @@ public unsafe struct ScaleformTexRepository
     [Source("set by the Scaleform loader (D7B650), textures are made and freed through it")]
     public nint TextureManager;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; points to an object: calls its virtual 50.</summary>
     [FieldOffset(0x80)]
     public ulong Unk_80;
 
@@ -28,12 +29,21 @@ public unsafe struct ScaleformTexRepository
     [Source("size of that tree")]
     public ulong TextureCount;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; points to an object: calls its virtual 50.</summary>
     [FieldOffset(0x98)]
     public ulong Unk_98;
 
+    /// <summary>Parts of the menu textures by name, as listed in the texture layout files, a tree</summary>
     [FieldOffset(0xA0)]
-    public ulong Unk_A0;
+    [Source("D67C90 fills it from the SubTexture entries of a TextureAtlas file; D675A0 looks up an image by name and returns its size")]
+    public nint SubImages;
 
+    /// <summary>Number of entries in SubImages</summary>
+    [FieldOffset(0xA8)]
+    [Source("D67080 sets it to 0 as it empties SubImages; D64BA0 adds one for each new entry")]
+    public ulong SubImageCount;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; points to an object: calls its virtual 50.</summary>
     [FieldOffset(0xB0)]
     public ulong Unk_B0;
 
@@ -47,9 +57,11 @@ public unsafe struct ScaleformTexRepository
     [Source("size of that tree")]
     public ulong ImageCount;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to D6B3E0.</summary>
     [FieldOffset(0xC8)]
     public ulong Unk_C8;
 
+    /// <summary>Not named yet. Seen: set to the result of D68380; points to an object: reads its +0 (UInt64); passed as r9 to D6B3E0.</summary>
     [FieldOffset(0xD0)]
     public ulong Unk_D0;
 }

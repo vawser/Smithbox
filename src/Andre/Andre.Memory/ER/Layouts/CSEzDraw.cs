@@ -9,7 +9,4 @@ public unsafe struct CSEzDraw
 {
     [FieldOffset(0x0)]
     public FD4HkEzDraw Base;
-
-    [FieldOffset(0x28)]
-    public DLPlainLightMutex DLPlainLightMutex;
 }

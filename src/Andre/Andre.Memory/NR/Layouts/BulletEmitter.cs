@@ -63,20 +63,33 @@ public unsafe struct BulletEmitter
     [Source("function 347700 looks the Magic row up with it to take FP for every round after the first; skipped when negative")]
     public int MagicId;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 6C5E80.</summary>
     [FieldOffset(0x350)]
     public uint Unk_350;
 
+    /// <summary>Not named yet. Seen: passed as xmm0 to 3C7F40; passed as xmm0 to 6C2DD0.</summary>
     [FieldOffset(0x454)]
     public Vector4 Unk_454;
 
+    /// <summary>Memory source of the targets</summary>
+    [FieldOffset(0x470)]
+    [Source("first member of the list 342590 shortens to one entry")]
+    public nint TargetsAllocator;
+
+    /// <summary>First of the targets of the shot, one or more; each has the kind, the character, the lock-on point and a place</summary>
     [FieldOffset(0x478)]
-    public ulong Unk_478;
+    [Source("342590 resets the entries of the list from here on, 344150 picks one of them")]
+    public nint TargetsBegin;
 
+    /// <summary>End of the targets of the shot</summary>
     [FieldOffset(0x480)]
-    public ulong Unk_480;
+    [Source("342590 moves it back when it empties the list")]
+    public nint TargetsEnd;
 
+    /// <summary>End of the memory reserved for the targets</summary>
     [FieldOffset(0x488)]
-    public ulong Unk_488;
+    [Source("342590 works out from it how many entries fit")]
+    public nint TargetsCapacityEnd;
 
     [FieldOffset(0x490)]
     public byte Unk_490;
@@ -86,29 +99,26 @@ public unsafe struct BulletEmitter
     [Source("function 343280 clears IsFiring at the end of the update when it is set")]
     public bool IsSingleRound;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x495)]
     public byte Unk_495;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x496)]
     public byte Unk_496;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x499)]
     public byte Unk_499;
 
+    /// <summary>Not named yet. Seen: passed as xmm3 to 3D15B0.</summary>
     [FieldOffset(0x4B4)]
     public float Unk_4B4;
 
+    /// <summary>Where the bullets start and which way they face when they don't follow a dummy poly</summary>
     [FieldOffset(0x4C0)]
-    public Vector4 Unk_4C0;
-
-    [FieldOffset(0x4D0)]
-    public Vector4 Unk_4D0;
-
-    [FieldOffset(0x4E0)]
-    public Vector4 Unk_4E0;
-
-    [FieldOffset(0x4F0)]
-    public Vector4 Unk_4F0;
+    [Source("345ED0 returns the four rows unless the shooter's dummy poly is looked up")]
+    public Matrix4x4 LaunchTransform;
 
     /// <summary>ID that names the emitter in network messages, or -1</summary>
     [FieldOffset(0x500)]
@@ -125,12 +135,15 @@ public unsafe struct BulletEmitter
     [Source("function 343080 makes it with 52EFD0 when Bullet.isUseSharedHitList is on or Bullet.attachEffectType is set")]
     public DmgHitRecord* SharedHitRecord;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +28 (UInt32); passed as rcx to 52DBF0; tested for 0.</summary>
     [FieldOffset(0x530)]
     public ulong Unk_530;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x540)]
     public ulong Unk_540;
 
+    /// <summary>Not named yet. Seen: set to BulletEmitter&lt;CS::CSBulletManagerImp+28&gt;+0 Handle; compared with -1.</summary>
     [FieldOffset(0x548)]
     public uint Unk_548;
 
@@ -144,14 +157,17 @@ public unsafe struct BulletEmitter
     [Source("functions 35CDA0 and 361890 follow it")]
     public BulletEmitter* Next;
 
-    [FieldOffset(0x570)]
-    public CSRand_forDLRandomGenerator_DLRandomGeneratorXorshift Rand_forDLRandomGenerator_DLRandomGeneratorXorshift;
+    /// <summary>State of the random number generator of the shot</summary>
+    [FieldOffset(0x578)]
+    [Source("341B20 and 343080 set up the random number generator here, as they do for CSRand")]
+    public nint RandomState;
 
     /// <summary>Game camera</summary>
     [FieldOffset(0x588)]
     [Source("function 35CDA0 copies it from the bullet manager each frame")]
     public nint Camera;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +20 (UInt64); tested for 0; set to 0.</summary>
     [FieldOffset(0x590)]
     public ulong Unk_590;
 }

@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSRandXorshift. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSRandXorshift", Vtable = 0x2BDA460)]
+/// <summary>CS::CSRandXorshift</summary>
+[GameClass("CS::CSRandXorshift", Vtable = 0x2BDA460, Size = 0x18)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSRandXorshift
 {

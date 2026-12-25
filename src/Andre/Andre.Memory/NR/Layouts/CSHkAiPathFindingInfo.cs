@@ -10,12 +10,21 @@ public unsafe struct CSHkAiPathFindingInfo
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>
+    /// Input of the Havok path search<br/>
+    /// Points to a hkaiPathfindingUtil::FindPathInput<br/>
+    /// </summary>
     [FieldOffset(0x38)]
-    public ulong Unk_38;
+    [Source("D34BA0 creates it (14EB840), D34A20 frees it")]
+    public nint Input;
 
+    /// <summary>Work memory for the open nodes of the search</summary>
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("inferred: D34BA0 makes a buffer of the size of ER's buffer of the open set; D34A20 frees it")]
+    public nint OpenSetBuffer;
 
+    /// <summary>Work memory for the state of the search</summary>
     [FieldOffset(0x58)]
-    public ulong Unk_58;
+    [Source("inferred: D34BA0 makes a buffer of the size of ER's buffer of the search state; D34A20 frees it")]
+    public nint SearchStateBuffer;
 }

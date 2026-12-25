@@ -10,6 +10,7 @@ public unsafe struct CSEmkEventIns
     [FieldOffset(0x0)]
     public CSEventIns Base;
 
+    /// <summary>Not named yet. Seen: used in EMEVD 2000[00] Initialize Event; passed as r9 to 5AB8A0; copied to another object.</summary>
     [FieldOffset(0x8C)]
     public byte Unk_8C;
 
@@ -67,11 +68,14 @@ public unsafe struct CSEmkEventIns
     [Source("596E50 of the cutscene instructions sets it, 5AB010 clears it when the wait is over")]
     public bool IsWaitingForCutscene;
 
+    /// <summary>Not named yet. Seen: returned by 5AAF80 virtual CS::CSEmkEventIns[60]; set to argument rdx; set to 0.</summary>
     [FieldOffset(0xD9)]
     public byte Unk_D9;
 
+    /// <summary>How much the event writes to the debug log, 0 for nothing.</summary>
     [FieldOffset(0xDA)]
-    public byte Unk_DA;
+    [Source("the event's function 5AAF70 returns it and 5AB000 sets it; from 1 on 5AB010 logs the end of a wait")]
+    public byte LogLevel;
 
     [FieldOffset(0xDB)]
     public byte Unk_DB;

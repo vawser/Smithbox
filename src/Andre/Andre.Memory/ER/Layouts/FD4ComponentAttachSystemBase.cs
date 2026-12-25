@@ -26,4 +26,9 @@ public unsafe struct FD4ComponentAttachSystemBase
     [FieldOffset(0x20)]
     [Source("taken from the constructor argument")]
     public nint ComponentAllocator;
+
+    /// <summary>Allocator of the short-lived lists made while the components run</summary>
+    [FieldOffset(0x28)]
+    [Source("265A640 makes its list of finished components with it")]
+    public nint WorkListAllocator;
 }

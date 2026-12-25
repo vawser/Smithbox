@@ -23,7 +23,8 @@ public unsafe struct PlatoonPool
     public nint FreePlatoonSlots;
 
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("list allocator of the hash map, 2CCF90 frees with it")]
+    public nint UsedPlatoonSlotAllocator;
 
     /// <summary>Head of the list behind the hash map from platoon to slot.</summary>
     [FieldOffset(0x30)]
@@ -35,13 +36,26 @@ public unsafe struct PlatoonPool
     public long UsedPlatoonSlotCount;
 
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("2CCF90 frees the bucket array with it")]
+    public nint UsedPlatoonSlotBucketsAllocator;
 
+    /// <summary>Bucket array of the hash map, two list entries per bucket.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("2CC600 indexes it with the hash and the mask")]
+    public nint UsedPlatoonSlotBucketsBegin;
 
+    [FieldOffset(0x50)]
+    [Source("2CCF90 clears it with the begin pointer")]
+    public nint UsedPlatoonSlotBucketsEnd;
+
+    [FieldOffset(0x58)]
+    [Source("2CCF90 clears it with the begin pointer")]
+    public nint UsedPlatoonSlotBucketsCapacityEnd;
+
+    /// <summary>Bucket count minus one.</summary>
     [FieldOffset(0x60)]
-    public ulong Unk_60;
+    [Source("2CC600 ands the hash with it")]
+    public ulong UsedPlatoonSlotBucketMask;
 
     [FieldOffset(0x70)]
     [Source("platoons taken from the heap when no slot is free")]
@@ -63,7 +77,8 @@ public unsafe struct PlatoonPool
     public nint FreeMemberArraySlots;
 
     [FieldOffset(0x98)]
-    public ulong Unk_98;
+    [Source("list allocator of the hash map, 2CCF90 frees with it")]
+    public nint UsedMemberSlotAllocator;
 
     /// <summary>Head of the list behind the hash map from member array to slot.</summary>
     [FieldOffset(0xA0)]
@@ -75,13 +90,26 @@ public unsafe struct PlatoonPool
     public long UsedMemberArraySlotCount;
 
     [FieldOffset(0xB0)]
-    public ulong Unk_B0;
+    [Source("2CCF90 frees the bucket array with it")]
+    public nint UsedMemberSlotBucketsAllocator;
 
+    /// <summary>Bucket array of the hash map, two list entries per bucket.</summary>
     [FieldOffset(0xB8)]
-    public ulong Unk_B8;
+    [Source("2CC440 indexes it with the hash and the mask")]
+    public nint UsedMemberSlotBucketsBegin;
 
+    [FieldOffset(0xC0)]
+    [Source("2CCF90 clears it with the begin pointer")]
+    public nint UsedMemberSlotBucketsEnd;
+
+    [FieldOffset(0xC8)]
+    [Source("2CCF90 clears it with the begin pointer")]
+    public nint UsedMemberSlotBucketsCapacityEnd;
+
+    /// <summary>Bucket count minus one.</summary>
     [FieldOffset(0xD0)]
-    public ulong Unk_D0;
+    [Source("2CC440 ands the hash with it")]
+    public ulong UsedMemberSlotBucketMask;
 
     [FieldOffset(0xE0)]
     [Source("arrays taken from the heap when no slot is free")]

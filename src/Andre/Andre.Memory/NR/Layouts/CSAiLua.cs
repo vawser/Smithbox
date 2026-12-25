@@ -18,6 +18,8 @@ public unsafe struct CSAiLua
     [Source("371910 counts it down by the frame time and then starts the collection")]
     public float GarbageCollectTimer;
 
+    /// <summary>Handle of the background job that collects the garbage.</summary>
     [FieldOffset(0xD8)]
-    public ulong Unk_D8;
+    [Source("constructor 327180 makes it, 327D80 starts the collection with it and 327940 waits for it before it frees it")]
+    public nint GarbageCollectWork;
 }

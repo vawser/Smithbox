@@ -10,6 +10,10 @@ public unsafe struct CSInitSyncStep
     [FieldOffset(0x0)]
     public CSStepLocal_CSInitSyncStep Base;
 
+    /// <summary>Not named yet. Seen: set to the result of 6AA2B40; set to 0.</summary>
+    [FieldOffset(0xC8)]
+    public nint Unk_C8;
+
     /// <summary>How far the synchronisation has come: 0 none, 1 just joined, 2 to 5 stages of loading the world, 6 done. Starts at 2 when the host sends everyone home</summary>
     [FieldOffset(0xD8)]
     [Source("DCD260 sets 1 when a join starts (DF2A20) and 2 when a guest is sent home (DF2910); the steps DCD9B0, DCD8E0, DCF210 and DCD810 wait for 2, 3, 4 and 5; DF28B0 raises 2 to 3, DF2870 3 or 4 to 5, DCD6E0 5 to 6; DCD0E0 picks the step to go on with by it")]

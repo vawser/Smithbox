@@ -3,16 +3,17 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>GXSR::GXCascadedShadowScene. Its size isn't known: the struct ends at the last field found. The sun's shadows, drawn as up to four shadow maps (cascades) that cover growing distances from the camera.</summary>
-[GameClass("GXSR::GXCascadedShadowScene", Vtable = 0x2F27B78)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2B80)]
+/// <summary>GXSR::GXCascadedShadowScene. The sun's shadows, drawn as up to four shadow maps (cascades) that cover growing distances from the camera.</summary>
+[GameClass("GXSR::GXCascadedShadowScene", Vtable = 0x2F27B78, Size = 0x2BD0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2BD0)]
 public unsafe struct GXCascadedShadowScene
 {
     [FieldOffset(0x0)]
     public nint Vtable;
 
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("1AE5DF0 makes the shadow maps with it")]
+    public nint Allocator;
 
     /// <summary>The shadow map all cascades are drawn into.</summary>
     [FieldOffset(0x10)]
@@ -36,11 +37,15 @@ public unsafe struct GXCascadedShadowScene
     [Source("1AE5DF0, text CacheShadowMap")]
     public GXShadowMap* CachedShadowMap3;
 
+    /// <summary>Shadow map the kept cascades are drawn into.</summary>
     [FieldOffset(0x180)]
-    public ulong Unk_180;
+    [Source("1AE5DF0 names its texture CacheRenderShadowMap")]
+    public GXShadowMap* CacheRenderShadowMap;
 
+    /// <summary>Copies the depth of the kept shadow maps.</summary>
     [FieldOffset(0x910)]
-    public ulong Unk_910;
+    [Source("1AE5DF0 makes it and loads \"GXRend_CopyShadowMapDepth\" for it (1AE6920)")]
+    public nint DepthCopier;
 
     /// <summary>Settings of shadow cascade 0, 0 being the nearest.</summary>
     [FieldOffset(0x918)]
@@ -87,32 +92,42 @@ public unsafe struct GXCascadedShadowScene
     [Source("1AE82D0: each split * Cascade Fade Range Scale")]
     public fixed float CascadeFadeRanges[3];
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2350; address passed as rcx to 2520290.</summary>
     [FieldOffset(0xBE0)]
     public Vector4 Unk_BE0;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2360.</summary>
     [FieldOffset(0xBF0)]
     public Vector4 Unk_BF0;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2370.</summary>
     [FieldOffset(0xC00)]
     public Vector4 Unk_C00;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2380.</summary>
     [FieldOffset(0xC10)]
     public Vector4 Unk_C10;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2390.</summary>
     [FieldOffset(0xC20)]
     public Vector4 Unk_C20;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+23A0.</summary>
     [FieldOffset(0xC30)]
     public Vector4 Unk_C30;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+23B0.</summary>
     [FieldOffset(0xC40)]
     public Vector4 Unk_C40;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+23C0.</summary>
     [FieldOffset(0xC50)]
     public Vector4 Unk_C50;
 
+    /// <summary>One matrix of 16 numbers per cascade, from the world to its shadow map.</summary>
     [FieldOffset(0xC60)]
-    public Vector4 Unk_C60;
+    [Source("1AE6F00 copies the block for the renderer; same place in the block as in GXCompartmentShadowScene, where 1B81EF0 fills it")]
+    public fixed float CascadeMatrices[64];
 
     /// <summary>Area of the first cascade in the shadow map: left, top, right, bottom in pixels.</summary>
     [FieldOffset(0xD70)]
@@ -135,29 +150,38 @@ public unsafe struct GXCascadedShadowScene
     public byte Unk_E12;
 
     [FieldOffset(0xE38)]
-    public byte Unk_E38;
+    [Source("1AE5DF0 sets it at the end")]
+    public bool IsCreated;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+24E0.</summary>
     [FieldOffset(0xE50)]
     public Vector4 Unk_E50;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+24F0.</summary>
     [FieldOffset(0xE60)]
     public Vector4 Unk_E60;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2500.</summary>
     [FieldOffset(0xE70)]
     public Vector4 Unk_E70;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2510.</summary>
     [FieldOffset(0xE80)]
     public Vector4 Unk_E80;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2520.</summary>
     [FieldOffset(0xE90)]
     public Vector4 Unk_E90;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2530.</summary>
     [FieldOffset(0xEA0)]
     public Vector4 Unk_EA0;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2540.</summary>
     [FieldOffset(0xEB0)]
     public Vector4 Unk_EB0;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2550; passed as xmm1 to 1EBD760.</summary>
     [FieldOffset(0xEC0)]
     public Vector4 Unk_EC0;
 
@@ -166,15 +190,27 @@ public unsafe struct GXCascadedShadowScene
     [Source("1AE82D0; label Cascade Count; 1AE4720 loops over it")]
     public int CascadeCount;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2B70; compared with GXSR::GXCascadedShadowScene+2B70; points to an object: calls its virtual 0.</summary>
     [FieldOffset(0x1700)]
     public ulong Unk_1700;
 
+    /// <summary>Not named yet. Seen: copied to GXSR::GXCascadedShadowScene+2B78; compared with GXSR::GXCascadedShadowScene+2B78; points to an object: calls its virtual 0.</summary>
     [FieldOffset(0x1708)]
     public ulong Unk_1708;
 
+    [FieldOffset(0x1710)]
+    [Source("made by 1F0C790 like ChangedAreaLock of CSHkAiWorld")]
+    public DLPlainSpinLock Lock;
+
+    [FieldOffset(0x1720)]
+    [Source("1AE5DF0 stores the argument and takes the areas of the cascades from it")]
+    public nint ShadowAtlas;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; set to GXSR::GXCascadedShadowScene+1700.</summary>
     [FieldOffset(0x2B70)]
     public ulong Unk_2B70;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; set to GXSR::GXCascadedShadowScene+1708.</summary>
     [FieldOffset(0x2B78)]
     public ulong Unk_2B78;
 }

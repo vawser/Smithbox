@@ -27,14 +27,24 @@ public unsafe struct CSTeamSessionManager
     [Source("DFD940 starts leaving and stores the request; DFE740 waits for it")]
     public int LeaveRequestId;
 
+    /// <summary>Key object for the packets of the party.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("E00920 makes both ciphers with it, DFCDC0 deletes it")]
+    public nint CipherKey;
 
+    /// <summary>One of the two cipher objects of the party.</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("E00920 makes it with CipherKey, DFCDC0 deletes it")]
+    public nint FirstCipher;
 
+    /// <summary>The other cipher object of the party.</summary>
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("E00920 makes it with CipherKey, DFCDC0 deletes it")]
+    public nint SecondCipher;
+
+    [FieldOffset(0x28)]
+    [Source("first member of the vector at 30")]
+    public nint MembersAllocator;
 
     /// <summary>Members of the session, 240 bytes each.</summary>
     [FieldOffset(0x30)]
@@ -51,13 +61,21 @@ public unsafe struct CSTeamSessionManager
     public nint MembersCapacityEnd;
 
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("first member of the vector at 50")]
+    public nint MemberDataAllocator;
 
+    /// <summary>Numbers of the player data in use for the members, 4 bytes each.</summary>
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("1FDE00 lets go of each entry; DFE740 empties the vector when no matching runs")]
+    public nint MemberDataBegin;
 
     [FieldOffset(0x58)]
-    public ulong Unk_58;
+    [Source("end of the vector that starts at MemberDataBegin")]
+    public nint MemberDataEnd;
+
+    [FieldOffset(0x60)]
+    [Source("vector end of storage")]
+    public nint MemberDataCapacityEnd;
 
     /// <summary>Platform ID of the player who owns the session, 0 for none.</summary>
     [FieldOffset(0x68)]
@@ -69,8 +87,10 @@ public unsafe struct CSTeamSessionManager
     [Source("DFD0C0, E00E20, DFE740, DFF900 and DFD940 set it when they start a step")]
     public byte Phase;
 
+    /// <summary>An invitation is being handled, so no other is taken.</summary>
     [FieldOffset(0x71)]
-    public byte Unk_71;
+    [Source("DFD9F0 ignores a new invitation while it is set; DFE650 passes it on to the platform library")]
+    public bool IsInvitationBlocked;
 
     /// <summary>Seconds left to receive the data of the other members after joining.</summary>
     [FieldOffset(0x78)]
@@ -81,6 +101,11 @@ public unsafe struct CSTeamSessionManager
     [FieldOffset(0x88)]
     [Source("vtable of an embedded FD4::FD4Time, whose own fields aren't traced")]
     public nint JoinDelay;
+
+    /// <summary>Number that came with the invitation.</summary>
+    [FieldOffset(0x98)]
+    [Source("inferred: DFD9F0 stores the third value of the invitation event")]
+    public int InvitationId;
 
     /// <summary>Step of joining another party: 0 none, 1 leave the old session, 2 wait until it was left, 3 wait for JoinDelay, 4 join.</summary>
     [FieldOffset(0x9C)]
@@ -110,6 +135,7 @@ public unsafe struct CSTeamSessionManager
     [FieldOffset(0xDE)]
     public byte Unk_DE;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xDF)]
     public byte Unk_DF;
 }

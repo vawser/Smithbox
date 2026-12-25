@@ -49,23 +49,35 @@ public unsafe struct CSActionButtonMan
     [Source("B8E7B0 clears the two selection requests while it is off")]
     public bool IsSwitchAllowed;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+36C1; compared with 0; set to 0.</summary>
     [FieldOffset(0x2C)]
     public byte Unk_2C;
 
+    /// <summary>ActionButtonParam row of the shown prompt, -1 for none.</summary>
     [FieldOffset(0x30)]
-    public uint Unk_30;
+    [Source("B8DE50 copies the ID of the selected entry, 7C67E0 reads the ActionButtonParam row of it (E6B060)")]
+    public int DisplayedParamId;
 
     /// <summary>ActionButtonText ID of the shown prompt, -1 for none.</summary>
     [FieldOffset(0x34)]
     [Source("B8DE50 copies it from the selected entry, 7C67E0 of the HUD shows it")]
     public int DisplayedTextId;
 
+    /// <summary>The shown prompt has a text of its own instead of the param's.</summary>
     [FieldOffset(0x38)]
-    public Vector4 Unk_38;
+    [Source("B8DE50 copies it from the selected entry and then takes OverrideTextId for DisplayedTextId")]
+    public bool HasOverrideText;
 
+    /// <summary>Text ID of the shown prompt's own text, -1 for none.</summary>
+    [FieldOffset(0x3C)]
+    [Source("B8DE50 puts it into DisplayedTextId when HasOverrideText is set and it isn't negative")]
+    public int OverrideTextId;
+
+    /// <summary>Not named yet. Seen: passed as xmm1 to 7B6A80.</summary>
     [FieldOffset(0x48)]
     public Vector4 Unk_48;
 
+    /// <summary>Not named yet. Seen: passed as xmm0 to 7B6A80.</summary>
     [FieldOffset(0x58)]
     public Vector4 Unk_58;
 
@@ -74,14 +86,19 @@ public unsafe struct CSActionButtonMan
     [Source("B8DE50 copies it from the selected entry, 7C67E0 gives it to CSFeMan.ItemSummary")]
     public int DisplayedItemId;
 
+    /// <summary>Not named yet. Seen: set to -1.</summary>
     [FieldOffset(0x70)]
     public ulong Unk_70;
 
+    /// <summary>The shown prompt has a place in the world.</summary>
     [FieldOffset(0x78)]
-    public byte Unk_78;
+    [Source("7C67E0 uses PromptPosition only when it is set")]
+    public bool HasPromptPosition;
 
-    [FieldOffset(0x84)]
-    public uint Unk_84;
+    /// <summary>World position the prompt is shown at.</summary>
+    [FieldOffset(0x7C)]
+    [Source("B8DE50 copies it from the selected entry; 7C67E0 adds the param row's offset and turns it into a screen position")]
+    public Vector3 PromptPosition;
 
     /// <summary>vtable of an embedded FD4::FD4Time, whose own fields aren't traced</summary>
     [FieldOffset(0x88)]
@@ -101,14 +118,19 @@ public unsafe struct CSActionButtonMan
     [Source("B8E7B0 adds the frame time while the button is down and compares it with GameSystemCommonParam.unknown_2D8")]
     public float ButtonHoldTime;
 
+    /// <summary>A prompt has used the button press.</summary>
+    [FieldOffset(0xA8)]
+    [Source("B8D870 sets it when a prompt answers the button press")]
+    public bool RequestTaken;
+
     [FieldOffset(0xA9)]
     [Source("B8E7B0 sets it when the button is let go, B8D870 runs the selected prompt when set")]
     public bool ExecuteRequested;
 
-    /// <summary>The button for mounting was pressed.</summary>
+    /// <summary>The button that skips a talk line was pressed; it only counts for the prompt that skips talk.</summary>
     [FieldOffset(0xAA)]
-    [Source("B8D870 accepts it only for ActionButtonParam 6001")]
-    public bool RideExecuteRequested;
+    [Source("B8D870 accepts it only for ActionButtonParam 6001, the prompt that skips talk, which C35830 offers while a talk text is shown")]
+    public bool TalkSkipRequested;
 
     /// <summary>The second button of the prompt was pressed.</summary>
     [FieldOffset(0xAB)]

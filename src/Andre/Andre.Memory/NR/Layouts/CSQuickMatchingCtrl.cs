@@ -21,10 +21,27 @@ public unsafe struct CSQuickMatchingCtrl
     public nint StepJob;
 
     [FieldOffset(0xB8)]
-    public ulong Unk_B8;
+    [Source("first member of the job queue counted at E0")]
+    public nint JobQueueAllocator;
 
     [FieldOffset(0xC0)]
-    public ulong Unk_C0;
+    [Source("second member of the same queue (80CAD0)")]
+    public nint JobQueueProxy;
+
+    /// <summary>Table of the blocks that hold the waiting jobs.</summary>
+    [FieldOffset(0xC8)]
+    [Source("80C9D0 finds the first job through it")]
+    public nint JobQueueBlocks;
+
+    /// <summary>Size of the block table.</summary>
+    [FieldOffset(0xD0)]
+    [Source("80C9D0 wraps the position with it")]
+    public ulong JobQueueBlockCount;
+
+    /// <summary>Position of the first waiting job.</summary>
+    [FieldOffset(0xD8)]
+    [Source("80C9D0 reads the first job at it")]
+    public ulong JobQueueStart;
 
     /// <summary>Background jobs waiting.</summary>
     [FieldOffset(0xE0)]
@@ -84,6 +101,11 @@ public unsafe struct CSQuickMatchingCtrl
     [FieldOffset(0x113)]
     [Source("update B5DA90 sets it from the session's hosting state")]
     public bool IsHost;
+
+    /// <summary>Option of the matching: penalties are off.</summary>
+    [FieldOffset(0x116)]
+    [Source("constructor B49E00 stores the option Game.Network.QuickMatch.IsDisablePenalty (76C6AFE)")]
+    public bool IsPenaltyDisabled;
 
     /// <summary>Login state at the previous update.</summary>
     [FieldOffset(0x117)]
@@ -154,9 +176,16 @@ public unsafe struct CSQuickMatchingCtrl
     [FieldOffset(0x1C0)]
     public nint FD4Time_1C0;
 
+    /// <summary>Kind of the match: 0 for the usual one, 1 for one at the place of the player.</summary>
+    [FieldOffset(0x1F4)]
+    [Source("inferred: B56A90 copies it from the match's settings; the request B44630 names the player's own place for 1 and map m60_42_36_00 for 0")]
+    public byte MatchKind;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x200)]
     public ulong Unk_200;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x208)]
     public ulong Unk_208;
 
@@ -170,12 +199,19 @@ public unsafe struct CSQuickMatchingCtrl
     [Source("STEP_HostMultiGameIdWait sets it to the start once the pairs are used")]
     public nint MemberNumbersEnd;
 
+    [FieldOffset(0x240)]
+    [Source("vector end of storage")]
+    public nint MemberNumbersCapacityEnd;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 1F3BF82.</summary>
     [FieldOffset(0x248)]
     public ulong Unk_248;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 1F3BF82; tested for 0; set to 0.</summary>
     [FieldOffset(0x250)]
     public ulong Unk_250;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 1F3BF82; set to 0.</summary>
     [FieldOffset(0x258)]
     public ulong Unk_258;
 

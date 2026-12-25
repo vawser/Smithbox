@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>FD4::FD4StepTemplateBase&lt;CS::CSRemoMan,FD4::FD4StepBaseInterface&gt;. Its size isn't known: the struct ends at the last field found. Step machine of the cutscene manager: a table of steps, the step that runs now and the step asked for next</summary>
-[GameClass("FD4::FD4StepTemplateBase<CS::CSRemoMan,FD4::FD4StepBaseInterface>", Vtable = 0x2C80770)]
+/// <summary>FD4::FD4StepTemplateBase&lt;CS::CSRemoMan,FD4::FD4StepBaseInterface&gt;. Step machine of the cutscene manager: a table of steps, the step that runs now and the step asked for next</summary>
+[GameClass("FD4::FD4StepTemplateBase<CS::CSRemoMan,FD4::FD4StepBaseInterface>", Vtable = 0x2C80770, Size = 0xA8)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct FD4StepTemplateBase_CSRemoMan_FD4StepBaseInterface
 {

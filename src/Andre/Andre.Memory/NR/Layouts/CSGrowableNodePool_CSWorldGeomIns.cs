@@ -20,6 +20,7 @@ public unsafe struct CSGrowableNodePool_CSWorldGeomIns
     [Source("inferred: destructor 6E28D0 frees it as an aligned block, the only one of the two; the other holds plain numbers in ER")]
     public nint Items;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 1678FB5; tested for 0; set to 0.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 }

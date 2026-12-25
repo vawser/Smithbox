@@ -10,6 +10,7 @@ public unsafe struct CSLuaEventProxy
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: set to the result of 2155400; passed as rcx to 21552B0.</summary>
     [FieldOffset(0x8)]
     public ulong Unk_8;
 
@@ -17,12 +18,15 @@ public unsafe struct CSLuaEventProxy
     [Source("constructor builds it here")]
     public CSLuaEventMsgMap MessageMap;
 
+    /// <summary>Not named yet. Seen: set to 0; set to 1; set to 101h.</summary>
     [FieldOffset(0x52)]
     public byte Unk_52;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x53)]
     public byte Unk_53;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x54)]
     public byte Unk_54;
 
@@ -31,6 +35,7 @@ public unsafe struct CSLuaEventProxy
     [Source("5BCE10 copies it to CSActionButtonMan.IsBlockedByEvent")]
     public bool BlocksActionPrompts;
 
+    /// <summary>Not named yet. Seen: bits 1 tested; shr 6; shr 4.</summary>
     [FieldOffset(0x58)]
     public uint Unk_58;
 }

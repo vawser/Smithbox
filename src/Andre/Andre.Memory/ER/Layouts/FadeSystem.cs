@@ -11,8 +11,10 @@ public unsafe struct FadeSystem
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Allocator of the plate list.</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("B3CD50 frees the entries of the list after it with it")]
+    public nint PlateAllocator;
 
     /// <summary>Tree of fade plates by ID.</summary>
     [FieldOffset(0x10)]

@@ -16,8 +16,10 @@ public unsafe struct ChrModules
     [FieldOffset(0x10)]
     public CSChrBehaviorScriptModule* BehaviorScript;
 
+    /// <summary>Animations whose time act events are being played.</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("3C74F0 gives it to the functions of CSChrTimeActModule (417360)")]
+    public CSChrTimeActModule* TimeAct;
 
     [FieldOffset(0x20)]
     public CSChrResistModule* Resist;
@@ -42,8 +44,10 @@ public unsafe struct ChrModules
     [FieldOffset(0x50)]
     public CSChrTalkModule* Talk;
 
+    /// <summary>Animations asked for by events and talk scripts.</summary>
     [FieldOffset(0x58)]
-    public ChrModules_58* Unk_58;
+    [Source("3C74F0 gives it to the functions of CSChrEventModule (42A0B0)")]
+    public CSChrEventModule* Event;
 
     [FieldOffset(0x60)]
     [Source("constructor")]
@@ -84,11 +88,15 @@ public unsafe struct ChrModules
     [FieldOffset(0xB0)]
     public CSChrSfxModule* Sfx;
 
+    /// <summary>Visual effects on the character.</summary>
     [FieldOffset(0xB8)]
-    public ulong Unk_B8;
+    [Source("3C74F0 hands it to 499750, a function of CSChrVfxModule")]
+    public CSChrVfxModule* Vfx;
 
+    /// <summary>Values that the behavior graph is given.</summary>
     [FieldOffset(0xC0)]
-    public ulong Unk_C0;
+    [Source("3C9D20 hands it to 3FBBA0, a function of CSChrBehaviorDataModule")]
+    public CSChrBehaviorDataModule* BehaviorData;
 
     [FieldOffset(0xD0)]
     public CSChrModelParamModifierModule* ModelParamModifier;

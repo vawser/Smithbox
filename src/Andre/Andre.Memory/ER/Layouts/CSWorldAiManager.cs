@@ -42,8 +42,10 @@ public unsafe struct CSWorldAiManager
     [Source("constructor builds CSWorldGridAreaAi here")]
     public CSWorldGridAreaAi* GridAreas;
 
+    /// <summary>Pointers to all CSWorldAreaAi and CSWorldGridAreaAi, AllAreaCount of them are used.</summary>
     [FieldOffset(0x6820)]
-    public ulong Unk_6820;
+    [Source("constructor 378790 fills it with the addresses of the areas, then of the grid areas; 37DDD0 searches it by area number")]
+    public fixed long AllAreas[34];
 
     /// <summary>How many entries of the pointer list before it (areas first, then grid areas) are used.</summary>
     [FieldOffset(0x6930)]
@@ -65,8 +67,25 @@ public unsafe struct CSWorldAiManager
     [Source("constructor gives it the Lua state of AiLua, 37CF30 asks it for the globals of each luabnd")]
     public ScriptGlobalTable* ScriptGlobals;
 
+    /// <summary>Lua globals that aiCommon.luabnd defined, so they can be removed when it is unloaded.</summary>
+    [FieldOffset(0x6948)]
+    [Source("37D000 stores what ScriptGlobals returned for aiCommon.luabnd, 373210 takes the names out again")]
+    public nint CommonGlobals;
+
+    /// <summary>The same for aiCommon_DLC01.luabnd.</summary>
+    [FieldOffset(0x6950)]
+    [Source("37D000 stores it for the second common file, aiCommon_DLC01.luabnd; 37B530 removes the names on a reload")]
+    public nint CommonDlc01Globals;
+
+    /// <summary>The same for aiCommon_DLC02.luabnd.</summary>
+    [FieldOffset(0x6958)]
+    [Source("37D000 stores it for the third common file, aiCommon_DLC02.luabnd; 37B530 removes the names on a reload")]
+    public nint CommonDlc02Globals;
+
+    /// <summary>Script file whose goals are being registered, else null.</summary>
     [FieldOffset(0x6960)]
-    public ulong Unk_6960;
+    [Source("2DF270 puts the loaded script file here while it runs it and clears it after; 37D710 (REGISTER_GOAL) then adds the goal to that file instead of a map block")]
+    public nint RegisteringScript;
 
     /// <summary>Set it to make the game read the AI scripts again from its files.</summary>
     [FieldOffset(0x6968)]
@@ -86,8 +105,10 @@ public unsafe struct CSWorldAiManager
     [Source("37B530 sets it after giving every character its AI again")]
     public bool ReloadFinished;
 
+    /// <summary>First script file still loading during a script reload.</summary>
     [FieldOffset(0x6970)]
-    public ulong Unk_6970;
+    [Source("37B530 hands it to each script file it starts to load and goes on when it is null again")]
+    public nint PendingScriptLoads;
 
     /// <summary>File handle of aiCommon.luabnd, only during a script reload.</summary>
     [FieldOffset(0x6988)]
@@ -110,7 +131,8 @@ public unsafe struct CSWorldAiManager
     public nint MapScriptFile;
 
     [FieldOffset(0x69A8)]
-    public ulong Unk_69A8;
+    [Source("map allocator, 377220")]
+    public nint CommonGoalsAllocator;
 
     /// <summary>Head of the map from goal ID to the goals that the common scripts registered.</summary>
     [FieldOffset(0x69B0)]
@@ -122,7 +144,8 @@ public unsafe struct CSWorldAiManager
     public long CommonGoalCount;
 
     [FieldOffset(0x69C0)]
-    public ulong Unk_69C0;
+    [Source("map allocator beside CommonLogicHead, 378790")]
+    public nint CommonLogicAllocator;
 
     /// <summary>Head of the map from logic ID to the logic functions that the common scripts registered.</summary>
     [FieldOffset(0x69C8)]
@@ -146,24 +169,46 @@ public unsafe struct CSWorldAiManager
     [Source("debug menu text AI音管理, 34A1B0 adds sounds described by AiSoundParam")]
     public AiSoundManager* AiSounds;
 
+    /// <summary>An enemy fighting the player, for each threat level. The battle music is picked from it.</summary>
     [FieldOffset(0x7630)]
-    public ulong Unk_7630;
+    [Source("5075C0 stores the handle of each enemy whose best battle target is the main player under its threat level (NpcParam +160), called by the update job 37DF40; -1 for none")]
+    public fixed long BattleEnemies[32];
 
+    /// <summary>An enemy with the player among its battle targets, for each threat level.</summary>
+    [FieldOffset(0x7730)]
+    [Source("5075C0 stores the handle of each enemy that has the main player among its battle targets, 37CE70 tests it")]
+    public fixed long AnyBattleEnemies[32];
+
+    /// <summary>An enemy that has noticed the player but doesn't fight yet, for each threat level.</summary>
     [FieldOffset(0x7830)]
-    public ulong Unk_7830;
+    [Source("5075C0 stores the handle of each enemy whose alert target is the main player, 37CEA0 answers 1 for it and 2 for BattleEnemies")]
+    public fixed long AlertedEnemies[32];
 
-    [FieldOffset(0x79D2)]
-    public byte Unk_79D2;
+    /// <summary>Highest CSTargetingSystem.TargetState towards the player, for each threat level.</summary>
+    [FieldOffset(0x7930)]
+    [Source("5075C0 keeps the highest target state towards the main player that the enemies of each threat level have")]
+    public fixed int ThreatTargetStates[32];
 
-    [FieldOffset(0x79D3)]
-    public byte Unk_79D3;
+    /// <summary>How alarmed the enemies of each threat level are, 0 to 2, for the battle music.</summary>
+    [FieldOffset(0x79B0)]
+    [Source("5075C0 keeps the highest result of 3F1D30, which is 1 for an alerted enemy; the battle music update DB89F0 reads it through 37CE00")]
+    public fixed byte ThreatAlerts[32];
 
-    [FieldOffset(0x79D4)]
-    public byte Unk_79D4;
+    /// <summary>2 when a hostile player of this threat level is near, for the battle music.</summary>
+    [FieldOffset(0x79D0)]
+    [Source("5075C0 sets the one of an invader's RoleParam.threatLv to 2 while the main player is near or the notice time runs")]
+    public fixed byte RemotePlayerThreats[32];
 
+    /// <summary>Handle of the background job that fills the threat level tables.</summary>
+    [FieldOffset(0x79F0)]
+    [Source("37E3F0 waits for it and starts the threat level job 37DF40 with it, the same handle type as CSDelayDeleteManImp WorkHandle")]
+    public nint UpdateWorkHandle;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; points to an object: calls its virtual 8.</summary>
     [FieldOffset(0x79F8)]
     public ulong Unk_79F8;
 
+    /// <summary>Not named yet. Seen: set to the result of 355290; points to an object: reads its +8 (UInt64); copied to another object.</summary>
     [FieldOffset(0x7A00)]
     public ulong Unk_7A00;
 
@@ -173,7 +218,8 @@ public unsafe struct CSWorldAiManager
     public bool NavimeshCostDirty;
 
     [FieldOffset(0x7A18)]
-    public ulong Unk_7A18;
+    [Source("vector allocator")]
+    public nint NavimeshCostPartsAllocator;
 
     /// <summary>Pairs of map ID and navmesh index whose path cost is changed by a character at the moment; 8 bytes each.</summary>
     [FieldOffset(0x7A20)]
@@ -217,23 +263,34 @@ public unsafe struct CSWorldAiManager
     public RuntimePlatoonList* PlatoonList;
 
     [FieldOffset(0x7A68)]
-    public ulong Unk_7A68;
+    [Source("map allocator")]
+    public nint PlatoonByEntityIdAllocator;
 
     /// <summary>Head of the map from the entity ID of a platoon's MSB event to the platoon.</summary>
     [FieldOffset(0x7A70)]
     [Source("3540D0 adds a platoon under the number that CF5FA0 reads from its MSB event, which is the entity ID of the event data; 37C290 searches it")]
     public nint PlatoonByEntityIdHead;
 
+    [FieldOffset(0x7A78)]
+    [Source("map size beside its head")]
+    public long PlatoonByEntityIdCount;
+
     [FieldOffset(0x7A80)]
-    public ulong Unk_7A80;
+    [Source("set allocator")]
+    public nint StragglerPlatoonsAllocator;
 
     /// <summary>Head of the set of platoons that can be woken up as stragglers.</summary>
     [FieldOffset(0x7A88)]
     [Source("37E3F0 walks it and compares each distance with GameSystemCommonParam.StragglerActivateDist")]
     public nint StragglerPlatoonsHead;
 
+    [FieldOffset(0x7A90)]
+    [Source("set size beside its head")]
+    public long StragglerPlatoonCount;
+
     [FieldOffset(0x7A98)]
-    public ulong Unk_7A98;
+    [Source("vector allocator")]
+    public nint NearStragglersAllocator;
 
     /// <summary>Platoon handles of 8 bytes; the player's state info 382 wakes these up.</summary>
     [FieldOffset(0x7AA0)]
@@ -249,7 +306,8 @@ public unsafe struct CSWorldAiManager
     public nint NearStragglersCapacityEnd;
 
     [FieldOffset(0x7AB8)]
-    public ulong Unk_7AB8;
+    [Source("vector allocator")]
+    public nint FormationUpdatesAllocator;
 
     /// <summary>Platoon handles of 8 bytes that need a formation update this frame.</summary>
     [FieldOffset(0x7AC0)]
@@ -273,6 +331,11 @@ public unsafe struct CSWorldAiManager
     [Source("37A7A0 counts the jobs it makes")]
     public int FormationJobCount;
 
+    /// <summary>Handle of the background jobs that update the formations.</summary>
+    [FieldOffset(0x7AE8)]
+    [Source("37C040, the function of EndFormationTask, waits for it")]
+    public nint FormationWorkHandle;
+
     [FieldOffset(0x7AF0)]
     [Source("its function is 37A7A0 with the text BeginUpdateFormation")]
     public CSEzVoidTask_CSEzTask BeginFormationTask;
@@ -281,39 +344,72 @@ public unsafe struct CSWorldAiManager
     [Source("its function waits for and frees FormationJobs")]
     public CSEzVoidTask_CSEzTask EndFormationTask;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 10000h.</summary>
     [FieldOffset(0x7B40)]
     public byte Unk_7B40;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x7B42)]
     public byte Unk_7B42;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 100h.</summary>
     [FieldOffset(0x7B64)]
     public byte Unk_7B64;
 
+    /// <summary>AI jumps follow the arc described by the values below.</summary>
     [FieldOffset(0x7B65)]
-    public byte Unk_7B65;
+    [Source("2D2C10 takes an AI jump's position from 37AC50 when it is set, else from a simpler fall")]
+    public bool UseJumpArc;
 
+    /// <summary>Where the highest point of a jump upwards lies, 0 at the start and 1 at the target.</summary>
     [FieldOffset(0x7B68)]
-    public ulong Unk_7B68;
+    [Source("37AC50 takes it when the target is higher than the start, times the distance")]
+    public float JumpUpApexRatio;
 
+    /// <summary>Height of the arc above the target for a jump upwards.</summary>
+    [FieldOffset(0x7B6C)]
+    [Source("37AC50 adds the height difference to it")]
+    public float JumpUpApexHeight;
+
+    /// <summary>Where the highest point of a jump downwards lies, 0 at the start and 1 at the target.</summary>
     [FieldOffset(0x7B70)]
-    public float Unk_7B70;
+    [Source("37AC50 takes it when the target isn't higher than the start, times the distance")]
+    public float JumpDownApexRatio;
 
+    /// <summary>Height of the arc above the start for a jump downwards.</summary>
     [FieldOffset(0x7B74)]
-    public float Unk_7B74;
+    [Source("37AC50")]
+    public float JumpDownApexHeight;
 
+    /// <summary>Gives a short jump between points of about the same height a flatter arc.</summary>
     [FieldOffset(0x7B78)]
-    public byte Unk_7B78;
+    [Source("37AC50 uses the two values below only when it is set")]
+    public bool AdjustLevelJumps;
 
+    /// <summary>Up to this height difference a jump counts as level.</summary>
     [FieldOffset(0x7B7C)]
-    public float Unk_7B7C;
+    [Source("37AC50 compares it with the height difference of start and target")]
+    public float LevelJumpMaxHeight;
 
+    /// <summary>Height of a level jump's arc, as a share of a quarter of its length.</summary>
     [FieldOffset(0x7B80)]
-    public ulong Unk_7B80;
+    [Source("37AC50 multiplies a quarter of the distance with it to get the arc's height")]
+    public float LevelJumpArcScale;
+
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
+    [FieldOffset(0x7B86)]
+    public byte Unk_7B86;
 
     [FieldOffset(0x7B90)]
-    public ulong Unk_7B90;
+    [Source("map allocator, 2D11A0")]
+    public nint JumpRecordsAllocator;
 
+    /// <summary>Head of the map of recorded AI jumps, for tests.</summary>
     [FieldOffset(0x7B98)]
-    public ulong Unk_7B98;
+    [Source("2D1860 stores the distance and height difference of a jump here under the character's handle while +7B64 is set")]
+    public nint JumpRecordsHead;
+
+    [FieldOffset(0x7BA0)]
+    [Source("map size beside its head")]
+    public long JumpRecordCount;
 }

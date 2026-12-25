@@ -90,9 +90,11 @@ public unsafe struct CSSoundRegionCheckList
     [Source("region that contains the player so far")]
     public nint FoundRegion;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x68)]
     public ulong Unk_68;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x70)]
     public ulong Unk_70;
 }

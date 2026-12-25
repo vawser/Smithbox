@@ -51,6 +51,7 @@ public unsafe struct CSNowLoadingHelperImp
     [Source("receives PictureMovie before the next one is loaded (2A2930)")]
     public nint LastPictureMovie;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xED)]
     public byte Unk_ED;
 

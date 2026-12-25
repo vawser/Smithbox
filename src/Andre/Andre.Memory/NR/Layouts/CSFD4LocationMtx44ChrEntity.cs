@@ -10,6 +10,8 @@ public unsafe struct CSFD4LocationMtx44ChrEntity
     [FieldOffset(0x0)]
     public CSFD4LocationMtx44Entity Base;
 
+    /// <summary>The character; null for none.</summary>
     [FieldOffset(0xB0)]
-    public ulong Unk_B0;
+    [Source("C80D10 passes it to 3D87A0, a function of ChrIns, and builds the matrix from the answer")]
+    public ChrIns* Character;
 }

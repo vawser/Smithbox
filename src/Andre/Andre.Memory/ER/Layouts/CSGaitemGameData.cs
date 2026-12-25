@@ -10,6 +10,7 @@ public unsafe struct CSGaitemGameData
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x1B590)]
     public ulong Unk_1B590;
 }

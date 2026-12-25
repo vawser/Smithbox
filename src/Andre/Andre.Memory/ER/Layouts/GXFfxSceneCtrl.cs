@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
@@ -10,8 +11,10 @@ public unsafe struct GXFfxSceneCtrl
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Entity that puts the effects into a render layer</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("1CA5DB0 creates it and links it to the scene control")]
+    public GXSgEntity* SceneEntity;
 
     /// <summary>Allocator of the effect scene</summary>
     [FieldOffset(0x10)]
@@ -31,56 +34,75 @@ public unsafe struct GXFfxSceneCtrl
     [Source("set by the constructor, class seen at the call in 1CA7560")]
     public GXFfxGraphicsResourceManager* GraphicsResourceManager;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 1AD4E30; set to 23h.</summary>
     [FieldOffset(0x3C)]
     public uint Unk_3C;
 
+    /// <summary>Whether this object started the effect library</summary>
     [FieldOffset(0x44)]
-    public byte Unk_44;
+    [Source("the constructor starts the library (1D27010) when it is 0 and sets it; 1CA5970 stops it again")]
+    public bool OwnsEffectLibrary;
 
     /// <summary>Points to a CS::CSFfxSoundManager</summary>
     [FieldOffset(0x48)]
     public nint FfxSoundManager;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 1E95830; set through 1C9EEF0 to 200000h, by D90460 sets up or destroys CS::CSSfxImp; set to argument r8.</summary>
     [FieldOffset(0x50)]
     public uint Unk_50;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 1EC9340; address passed as rcx to 1E95830; passed as rcx to 1E9F0E0.</summary>
     [FieldOffset(0x58)]
     public ulong Unk_58;
 
+    /// <summary>Not named yet. Seen: is an index into a table; passed as rcx to 1EBD580; tested for 0.</summary>
     [FieldOffset(0x60)]
     public ulong Unk_60;
 
+    /// <summary>Not named yet. Seen: set to global47F6400+28; set to 0.</summary>
     [FieldOffset(0x68)]
     public uint Unk_68;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 1EC9340; passed as rcx to 1CBD120; tested for 0.</summary>
     [FieldOffset(0x70)]
     public ulong Unk_70;
 
+    /// <summary>Not named yet. Seen: copied to GXFFX::GXFfxSceneCtrl+188.</summary>
     [FieldOffset(0x7F)]
     public uint Unk_7F;
 
+    /// <summary>Not named yet. Seen: copied to GXFFX::GXFfxSceneCtrl+18C.</summary>
     [FieldOffset(0x87)]
     public uint Unk_87;
 
+    /// <summary>Not named yet. Seen: copied to GXFFX::GXFfxSceneCtrl+190.</summary>
     [FieldOffset(0x8F)]
     public uint Unk_8F;
 
-    /// <summary>Counter that is collected during the frame</summary>
+    /// <summary>Bit mask of the draw groups whose effects are hidden, collected during the frame</summary>
     [FieldOffset(0xF0)]
-    [Source("1CA7560 copies it to +F4 and clears it each frame")]
-    public int CurrentFrameCount;
+    [Source("D94320 adds the inverse of the current draw mask to it by OR; 1CA7560 copies it to +F4 and clears it each frame")]
+    public uint HiddenDrawMask;
 
-    /// <summary>Value the counter reached in the last frame</summary>
+    /// <summary>Mask of hidden draw groups collected in the last frame</summary>
     [FieldOffset(0xF4)]
-    [Source("copy of +F0 taken at the start of the frame")]
-    public int PreviousFrameCount;
+    [Source("1CA7560 copies +F0 into it at the start of the frame")]
+    public uint LastHiddenDrawMask;
 
+    /// <summary>Render scene the effects are in</summary>
+    [FieldOffset(0xF8)]
+    [Source("1CA6FE0 stores it and registers the object for system messages, 0 when taken out")]
+    public nint RenderScene;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 8; tested for 0.</summary>
     [FieldOffset(0x100)]
     public ulong Unk_100;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 8; tested for 0.</summary>
     [FieldOffset(0x108)]
     public ulong Unk_108;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 8; tested for 0.</summary>
     [FieldOffset(0x110)]
     public ulong Unk_110;
 
@@ -89,6 +111,7 @@ public unsafe struct GXFfxSceneCtrl
     [Source("1CA7560 switches its drawing from +203 and +204")]
     public SfxDebugDrawer* DebugDrawer;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 1CA0540 sets up or destroys RootUpdatePass; passed as r9 to 1CA70A0; set to GXFFX::GXFfxSceneCtrl+67.</summary>
     [FieldOffset(0x160)]
     public uint Unk_160;
 
@@ -102,18 +125,29 @@ public unsafe struct GXFfxSceneCtrl
     [Source("debug menu \"Disable - Denial No Suffix Texture\"")]
     public bool DisableDenialNoSuffixTexture;
 
-    [FieldOffset(0x180)]
-    public ulong Unk_180;
+    /// <summary>Handle of the effector that holds the colliders for effects</summary>
+    [FieldOffset(0x178)]
+    [Source("1CA5DB0 takes it from the effector manager (1C97260); 1CA7560 reads the colliders with it")]
+    public nint EffectorHandle;
 
+    /// <summary>Texture with one row of 512 computed values, bound before the effects are drawn</summary>
+    [FieldOffset(0x180)]
+    [Source("constructor 1C9EEF0 has 1C9D440 create it, 512 by 1, and fill each texel with a function; 1CA5280 binds it before drawing")]
+    public GXTexture2D* LookupTexture;
+
+    /// <summary>Not named yet. Seen: passed as r8 to 1CA01A0 sets up or destroys GXFFX::I::GXFfxUpdater; set to GXFFX::GXFfxSceneCtrl+7F.</summary>
     [FieldOffset(0x188)]
     public uint Unk_188;
 
+    /// <summary>Not named yet. Seen: set to GXFFX::GXFfxSceneCtrl+87.</summary>
     [FieldOffset(0x18C)]
     public uint Unk_18C;
 
+    /// <summary>Not named yet. Seen: set to GXFFX::GXFfxSceneCtrl+8F.</summary>
     [FieldOffset(0x190)]
     public uint Unk_190;
 
+    /// <summary>Not named yet. Seen: set to the result of 1EBD430; tested for 0; set to 0.</summary>
     [FieldOffset(0x198)]
     public ulong Unk_198;
 
@@ -122,26 +156,55 @@ public unsafe struct GXFfxSceneCtrl
     [Source("debug menu \"Enable TraceShaderWorkAround\"")]
     public bool EnableTraceShaderWorkaround;
 
+    /// <summary>Lock of the two lists of effect files</summary>
+    [FieldOffset(0x1A8)]
+    [Source("1CA7FD0, 1CA7F60 and 1CA9760 take it around both lists")]
+    public nint ResourceListLock;
+
+    /// <summary>Allocator of the list of used effect files</summary>
     [FieldOffset(0x1B8)]
-    public ulong Unk_1B8;
+    [Source("head of the vector that 1CA7FD0 appends to")]
+    public nint UsedResourcesAllocator;
 
+    /// <summary>Start of the list of effect IDs whose files got a user</summary>
     [FieldOffset(0x1C0)]
-    public ulong Unk_1C0;
+    [Source("1CA9760 calls the game's function that raises the use count (D99730) for each ID")]
+    public nint UsedResourcesBegin;
 
+    /// <summary>End of the list of effect IDs whose files got a user</summary>
     [FieldOffset(0x1C8)]
-    public ulong Unk_1C8;
+    [Source("1CA9760 sets it back to the start after the frame")]
+    public nint UsedResourcesEnd;
 
+    /// <summary>End of the memory of that list</summary>
+    [FieldOffset(0x1D0)]
+    [Source("third pointer of the vector at +1C0 (1C9EEF0)")]
+    public nint UsedResourcesCapacityEnd;
+
+    /// <summary>Allocator of the list of released effect files</summary>
     [FieldOffset(0x1D8)]
-    public ulong Unk_1D8;
+    [Source("head of the vector that 1CA7F60 appends to")]
+    public nint ReleasedResourcesAllocator;
 
+    /// <summary>Start of the list of effect IDs whose files lost a user</summary>
     [FieldOffset(0x1E0)]
-    public ulong Unk_1E0;
+    [Source("1CA9760 calls the game's function that lowers the use count (D99600) for each ID")]
+    public nint ReleasedResourcesBegin;
 
+    /// <summary>End of the list of effect IDs whose files lost a user</summary>
     [FieldOffset(0x1E8)]
-    public ulong Unk_1E8;
+    [Source("1CA9760 sets it back to the start after the frame")]
+    public nint ReleasedResourcesEnd;
 
+    /// <summary>End of the memory of that list</summary>
+    [FieldOffset(0x1F0)]
+    [Source("third pointer of the vector at +1E0 (1C9EEF0)")]
+    public nint ReleasedResourcesCapacityEnd;
+
+    /// <summary>Whether the game is told which effect files are in use</summary>
     [FieldOffset(0x1F8)]
-    public byte Unk_1F8;
+    [Source("1CA7560 runs 1CA9760 only when it is set")]
+    public bool ReportsResourceUse;
 
     /// <summary>Debug: hides the post-process effects</summary>
     [FieldOffset(0x1F9)]
@@ -213,6 +276,7 @@ public unsafe struct GXFfxSceneCtrl
     [Source("debug menu \"PlaySpeed Rate\", multiplied with the frame time in 1CA7560")]
     public float PlaySpeed;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 60.</summary>
     [FieldOffset(0x210)]
     public ulong Unk_210;
 
@@ -266,9 +330,11 @@ public unsafe struct GXFfxSceneCtrl
     [Source("debug menu \"SfxCreate-Distance\"")]
     public float DebugCreateDistance;
 
+    /// <summary>Not named yet. Seen: set to the result of 1F206F0; points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x278)]
     public ulong Unk_278;
 
+    /// <summary>Not named yet. Seen: set to the result of 1CA80A0; points to an object: reads its +0 (UInt64); points to an object: reads its +8 (UInt64).</summary>
     [FieldOffset(0x280)]
     public ulong Unk_280;
 
@@ -277,6 +343,7 @@ public unsafe struct GXFfxSceneCtrl
     [Source("debug menu \"Debug Force ColorBlendMode\" in 1CA24B0 with its choices")]
     public int ForcedColorBlendMode;
 
+    /// <summary>Not named yet. Seen: set to 1388h.</summary>
     [FieldOffset(0x294)]
     public uint Unk_294;
 
@@ -284,6 +351,11 @@ public unsafe struct GXFfxSceneCtrl
     [FieldOffset(0x29C)]
     [Source("debug menu, group \"Gravity Direction\"")]
     public bool OverrideGravityDirection;
+
+    /// <summary>Debug: yaw and pitch of the gravity direction</summary>
+    [FieldOffset(0x2A0)]
+    [Source("debug menu, yaw and pitch control (1D80C80) next to DirX, DirY and DirZ")]
+    public Vector2 GravityAngle;
 
     /// <summary>Debug: X part of the gravity direction</summary>
     [FieldOffset(0x2A8)]
@@ -310,6 +382,18 @@ public unsafe struct GXFfxSceneCtrl
     [Source("debug menu \"Disable - Debugger Proceed\"")]
     public bool DisableDebuggerProceed;
 
+    /// <summary>Allocator of the list at LightListHead</summary>
+    [FieldOffset(0x2C0)]
+    [Source("head of the list made by 1CA8040")]
+    public nint LightListAllocator;
+
+    /// <summary>Sentinel node of the list of effect lights shown for debugging</summary>
     [FieldOffset(0x2C8)]
-    public ulong Unk_2C8;
+    [Source("1CA5280 walks it and writes \"Light[ID][index]\" at each entry within 50 m")]
+    public nint LightListHead;
+
+    /// <summary>Number of effect lights in the list</summary>
+    [FieldOffset(0x2D0)]
+    [Source("count of the list at +2C8 (1C9EEF0)")]
+    public long LightCount;
 }

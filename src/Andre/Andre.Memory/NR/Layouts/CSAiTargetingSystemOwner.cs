@@ -14,6 +14,8 @@ public unsafe struct CSAiTargetingSystemOwner
     [Source("constructor 2FEBD0")]
     public nint AiThink;
 
+    /// <summary>The character the AI controls.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("2FEE40 and 2FEEF0 hand it to the character functions 3C92F0 and 3CFD70, same place as in ER")]
+    public ChrIns* Character;
 }

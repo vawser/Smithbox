@@ -10,6 +10,7 @@ public unsafe struct CSEventMan_88
     [FieldOffset(0x0)]
     public ulong Unk_0;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 50 of CS::CSEventManImp+88; address passed as rcx to 6151C0; address passed as rcx to 615260.</summary>
     [FieldOffset(0xF0)]
     public ulong Unk_F0;
 

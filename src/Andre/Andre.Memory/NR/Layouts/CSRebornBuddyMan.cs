@@ -8,7 +8,8 @@ namespace Andre.Memory.NR;
 public unsafe struct CSRebornBuddyMan
 {
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("first member of the tree at ControlMap")]
+    public nint ControlMapAllocator;
 
     /// <summary>Head of a tree map from the handle of a player to the RebornBuddyControl of that player.</summary>
     [FieldOffset(0x8)]
@@ -24,6 +25,8 @@ public unsafe struct CSRebornBuddyMan
     [FieldOffset(0x28)]
     public nint DLNonCopyable;
 
+    /// <summary>Debug menu of the raised enemies.</summary>
     [FieldOffset(0x58)]
-    public ulong Unk_58;
+    [Source("393C00 stores the address of a fixed object that many classes share; 3937F0 adds a line for each control")]
+    public nint DebugMenu;
 }

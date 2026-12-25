@@ -10,6 +10,7 @@ public unsafe struct FD4StepBase_WanderGhostDrawSwitcher
     [FieldOffset(0x0)]
     public FD4StepTemplateBase_WanderGhostDrawSwitcher_FD4StepBaseInterface Base;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; tested for 0.</summary>
     [FieldOffset(0xC0)]
     public ulong Unk_C0;
 }

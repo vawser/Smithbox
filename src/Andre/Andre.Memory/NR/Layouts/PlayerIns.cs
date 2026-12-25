@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
@@ -26,14 +27,13 @@ public unsafe struct PlayerIns
     public NetAIManipulator* NetAIManipulator;
 
     [FieldOffset(0x5B8)]
-    [Source("vtable of an embedded CS::PlayerSessionHolder, whose own fields aren't traced")]
-    public nint SessionHolder;
+    [Source("constructor")]
+    public PlayerSessionHolder SessionHolder;
 
-    [FieldOffset(0x5D0)]
-    public ulong Unk_5D0;
-
+    /// <summary>BudgetParam row of the map block the player is in; -1 none.</summary>
     [FieldOffset(0x5E0)]
-    public uint Unk_5E0;
+    [Source("66F130 stores the row and applies it (E87160); 66B880 reads it")]
+    public int BudgetParamId;
 
     /// <summary>Records movement for bloodstains and ghosts.</summary>
     [FieldOffset(0x5F0)]
@@ -55,8 +55,10 @@ public unsafe struct PlayerIns
     [Source("670580 lowers it while aiming, over PlayerCommonParam.snipeModeDrawAlpha_FadeTime")]
     public float PrecisionAimOpacity;
 
+    /// <summary>Receives the hits that other players landed on this player.</summary>
     [FieldOffset(0x608)]
-    public ulong Unk_608;
+    [Source("675D20 reads hits from it (DDAFC0) and gives them to the damage module (441060)")]
+    public nint DamagePacketReader;
 
     [FieldOffset(0x610)]
     [Source("constructor")]
@@ -106,8 +108,20 @@ public unsafe struct PlayerIns
     [Source("670840 counts with it; PlayerCommonParam.statusGaugeStackTriggerInterval is its length")]
     public float StatusGaugeStackTimer;
 
+    /// <summary>The player is drawn from its equipment parts and not from one whole model.</summary>
+    [FieldOffset(0x660)]
+    [Source("674AE0 shows the model of the equipment parts when set; constructor sets 1")]
+    public bool IsAsmModelUsed;
+
+    /// <summary>The files of the equipment parts are loaded.</summary>
+    [FieldOffset(0x661)]
+    [Source("670C40 stores the result of ADA590, which is true when nothing is left to load; 6672A0 clears it when it deletes AsmModelRes")]
+    public bool IsAsmModelResLoaded;
+
+    /// <summary>Weapon types and arm style seen at the last update.</summary>
     [FieldOffset(0x668)]
-    public ulong Unk_668;
+    [Source("675D20 lets 4DC4B0 compare it with the weapons in hand")]
+    public WeaponStance* WeaponStance;
 
     /// <summary>Equipment worn, as used to build the model.</summary>
     [FieldOffset(0x670)]
@@ -124,6 +138,11 @@ public unsafe struct PlayerIns
     [Source("constructor")]
     public CSChrAsmModelIns* AsmModelIns;
 
+    /// <summary>Scales of the body parts from the character's face settings.</summary>
+    [FieldOffset(0x688)]
+    [Source("675D20 copies them from PlayerGameData+6B8 each update")]
+    public fixed float BodyScales[7];
+
     /// <summary>Scale of the body in this frame.</summary>
     [FieldOffset(0x6A4)]
     [Source("6768E0: 1 plus (CharacterScale minus 1) times a factor of the animation")]
@@ -138,6 +157,26 @@ public unsafe struct PlayerIns
     [Source("66CE80 and 670280 read CharaInitParam.CharacterScale")]
     public float CharacterScale;
 
+    /// <summary>Lowest corner of the box around the drawn parts.</summary>
+    [FieldOffset(0x6C0)]
+    [Source("6768E0 has ADD0C0 join the boxes of all equipment parts here")]
+    public Vector4 ModelBoundsMin;
+
+    /// <summary>Highest corner of the box around the drawn parts.</summary>
+    [FieldOffset(0x6D0)]
+    [Source("6768E0 has ADD0C0 join the boxes of all equipment parts here")]
+    public Vector4 ModelBoundsMax;
+
+    /// <summary>ModelBoundsMin and ModelBoundsMax are filled in.</summary>
+    [FieldOffset(0x6E0)]
+    [Source("6768E0 stores whether ADD0C0 found any part")]
+    public bool HasModelBounds;
+
+    /// <summary>A part of the model was drawn within the last 10 frames.</summary>
+    [FieldOffset(0x6E1)]
+    [Source("6768E0 stores the result of ADDA20: a part was drawn in the last 10 frames (C6C600)")]
+    public bool WasModelDrawnRecently;
+
     /// <summary>Time without damage left (seconds).</summary>
     [FieldOffset(0x6E4)]
     [Source("675D20 counts it down; GameSystemCommonParam.invincibleTimer_forNetPC and invincibleTimer_forNetPC_initSync set it")]
@@ -147,6 +186,16 @@ public unsafe struct PlayerIns
     [FieldOffset(0x6E8)]
     [Source("674C60 (_UpdateEstusCountHeal) sets GameSystemCommonParam.FlaskRechargeTimer and counts down to 0")]
     public float FlaskRechargeTimer;
+
+    /// <summary>Which equipment parts follow the weapon animation.</summary>
+    [FieldOffset(0x704)]
+    [Source("676E60 picks how the parts are animated with it (ADEFC0 for 1, ADEEF0 for other values, another way for 0); 1 when created")]
+    public int AsmAnimMode;
+
+    /// <summary>Offset for the animation of the weapon parts; 1000000 none.</summary>
+    [FieldOffset(0x70C)]
+    [Source("676E60 passes it to the weapon parts unless it is 1000000; 66F880 stores it for an animation event")]
+    public int AsmAnimIdOffset;
 
     /// <summary>0 none, 1 down and waiting for help, 2 being revived.</summary>
     [FieldOffset(0x710)]
@@ -203,11 +252,20 @@ public unsafe struct PlayerIns
     [Source("66E4A0 sets 1, 66E8E0 sets 2, 66E3D0 clears it")]
     public byte RespawnState;
 
+    /// <summary>Memory the entries of RecentCraftBulletList come from.</summary>
     [FieldOffset(0x740)]
-    public ulong Unk_740;
+    [Source("memory of the std::list at 748; 675D20 gives entries back through it")]
+    public nint RecentCraftBulletAllocator;
 
+    /// <summary>Bullets of crafted items thrown in the last 10 seconds, which count once for the skill with crafted items.</summary>
     [FieldOffset(0x748)]
-    public ulong Unk_748;
+    [Source("66F040 adds the handle of a bullet from a crafted item with 10 s; 34DD20 looks the bullet up when it hits and removes it")]
+    public nint RecentCraftBulletList;
+
+    /// <summary>Number of bullets in RecentCraftBulletList.</summary>
+    [FieldOffset(0x750)]
+    [Source("std::list count; 66F040 adds 1, 675D20 and 669A20 take 1 off")]
+    public ulong RecentCraftBulletCount;
 
     /// <summary>
     /// Bit 0: IsReplayRecordingPaused. ReplayRecorder doesn't record (6757A0 doesn't run the recorder 4F0360 while it is set, and clears it on the ground)<br/>
@@ -218,6 +276,7 @@ public unsafe struct PlayerIns
     public readonly bool IsReplayRecordingPaused => (Flags_758 >> 0 & 1) != 0;
     public readonly bool IsDeathResetRunning => (Flags_758 >> 3 & 1) != 0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 78; points to an object: calls its virtual 110.</summary>
     [FieldOffset(0x760)]
     public ulong Unk_760;
 
@@ -226,8 +285,19 @@ public unsafe struct PlayerIns
     [Source("the camera code F22FE0 uses this character instead of the main player when it is found; -1 none")]
     public ulong CameraTargetHandle;
 
+    /// <summary>Not named yet. Seen: set to a new object of D0h bytes; points to an object: reads its +10 (UInt64); returned by 66E620.</summary>
     [FieldOffset(0x770)]
     public ulong Unk_770;
+
+    /// <summary>One bit per type of effect that isn't shown in this frame.</summary>
+    [FieldOffset(0x778)]
+    [Source("66D210 answers with it whether an effect of a type may be shown (called by the SFX module, 489130 and 489D60); the frame update 6758A0 puts NextHiddenSfxTypes into it")]
+    public int HiddenSfxTypes;
+
+    /// <summary>One bit per type of effect to hide in the next frame.</summary>
+    [FieldOffset(0x77C)]
+    [Source("66F110 sets the bit of a type; the frame update 6758A0 moves it to HiddenSfxTypes and clears it")]
+    public int NextHiddenSfxTypes;
 
     /// <summary>SpEffect for being outside the play area circle; -1 none.</summary>
     [FieldOffset(0x780)]

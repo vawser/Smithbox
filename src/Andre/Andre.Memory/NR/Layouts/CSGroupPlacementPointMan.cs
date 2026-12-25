@@ -7,8 +7,10 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x27A)]
 public unsafe struct CSGroupPlacementPointMan
 {
+    /// <summary>Allocator of PointMap</summary>
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("B99060 frees the nodes of PointMap through it")]
+    public nint PointMapAllocator;
 
     /// <summary>Head node of the map from map block to its placement points</summary>
     [FieldOffset(0x8)]
@@ -25,9 +27,11 @@ public unsafe struct CSGroupPlacementPointMan
     [Source("update B988D0 lowers it when a point is taken out")]
     public nint ActivePointsEnd;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x278)]
     public byte Unk_278;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x279)]
     public byte Unk_279;
 }

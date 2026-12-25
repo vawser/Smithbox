@@ -127,17 +127,24 @@ public unsafe struct GXSceneContext
     [Source("function 1BC16C0 makes it and calls it \"DepthTexture\"")]
     public GXDepthStencilBuffer* DepthTexture;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 1D2EB70; tested for 0.</summary>
     [FieldOffset(0xEC0)]
     public ulong Unk_EC0;
 
+    /// <summary>The first cascaded shadow scene has been set up.</summary>
     [FieldOffset(0x1EA0)]
-    public byte Unk_1EA0;
+    [Source("1BBFA20 moves the shadow scene at F90 with the world only when it is set")]
+    public bool IsCascadedShadowCreated;
 
+    /// <summary>The second cascaded shadow scene has been set up.</summary>
     [FieldOffset(0x4C30)]
-    public byte Unk_4C30;
+    [Source("1BBFA20 moves the shadow scene at 3D20 with the world only when it is set")]
+    public bool IsCascadedShadow2Created;
 
+    /// <summary>The shadow map seen from above has been set up.</summary>
     [FieldOffset(0x9E70)]
-    public byte Unk_9E70;
+    [Source("1BBFA20 moves the above shadow manager at 8F40 with the world only when it is set")]
+    public bool IsAboveShadowCreated;
 
     /// <summary>Points to a GXSR::GXCascadedShadowScene</summary>
     [FieldOffset(0xBE18)]
@@ -150,14 +157,16 @@ public unsafe struct GXSceneContext
     public nint ParentCascadedShadow2;
 
     [FieldOffset(0xBEDC)]
-    public byte Unk_BEDC;
+    [Source("1BBFA20 passes the shift to the view space shadow volume at BEB8 only when it is set")]
+    public bool IsShadowVolumeCreated;
 
     [FieldOffset(0xC260)]
     [Source("6830h-byte object; function 1BBFE00 gives it the blended \"Snow Interaction\" GPARAM rows of slot 35")]
     public nint SnowInteraction;
 
     [FieldOffset(0xC398)]
-    public byte Unk_C398;
+    [Source("1BBFA20 passes the shift to the volumetric fog at C388 only when it is set")]
+    public bool IsVolumetricFogCreated;
 
     [FieldOffset(0xC3B8)]
     [Source("gets the blended rows of slot 1")]
@@ -268,17 +277,10 @@ public unsafe struct GXSceneContext
     [FieldOffset(0xC590)]
     public Vector4 Unk_C590;
 
+    /// <summary>Sum of the shifts of the world origin so far.</summary>
     [FieldOffset(0xC5A0)]
-    public float Unk_C5A0;
-
-    [FieldOffset(0xC5A4)]
-    public float Unk_C5A4;
-
-    [FieldOffset(0xC5A8)]
-    public float Unk_C5A8;
-
-    [FieldOffset(0xC5AC)]
-    public float Unk_C5AC;
+    [Source("1BBFA20 adds every shift of the world origin to it, the same shift that the shadow scenes get")]
+    public Vector4 WorldShift;
 
     /// <summary>37 pairs of GPARAM id and time id to blend from, one per GPARAM type: 0 SettingInfo, 1 tone map, 3 bloom, 4 colour grading, 6 and 29 motion blur, 9 light shaft, 14 cloud shadow, 17 water interaction, 28 volumetric fog, 31 EnvironmentConfig, 34 colour correction, 35 snow interaction, 36 play area effect.</summary>
     [FieldOffset(0xC6C8)]

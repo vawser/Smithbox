@@ -7,6 +7,7 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x3D)]
 public unsafe struct ChrCtrl_C8
 {
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 

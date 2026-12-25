@@ -25,11 +25,13 @@ public unsafe struct CSChrThrowModule
     public readonly bool IsThrowDeathRequested => (Flags_18 >> 1 & 1) != 0;
 
     /// <summary>
+    /// Flags of the frame before.<br/>
     /// Bit 0: ThrowEscaped (state machine 275 投げ抜けされたか？)<br/>
     /// Bit 1: DiedInThrow (state machine 276 自分が投げ死亡したか？)<br/>
     /// </summary>
     [FieldOffset(0x1C)]
-    public uint Flags_1C;
-    public readonly bool ThrowEscaped => (Flags_1C >> 0 & 1) != 0;
-    public readonly bool DiedInThrow => (Flags_1C >> 1 & 1) != 0;
+    [Source("function 490EF0 copies the word at 18 into it before clearing that")]
+    public uint PreviousFlags;
+    public readonly bool ThrowEscaped => (PreviousFlags >> 0 & 1) != 0;
+    public readonly bool DiedInThrow => (PreviousFlags >> 1 & 1) != 0;
 }

@@ -44,4 +44,8 @@ public unsafe struct CSChrResistModule
     [FieldOffset(0xB8)]
     [Source("state machine 409 IsStatusEffectTriggered")]
     public uint TriggeredFlags;
+
+    /// <summary>Not named yet. Seen: set to 0.</summary>
+    [FieldOffset(0xBC)]
+    public byte Unk_BC;
 }

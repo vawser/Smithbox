@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>GXSR::GXFlverResourceFactory. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("GXSR::GXFlverResourceFactory", Vtable = 0x2F1A808)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB8)]
+/// <summary>GXSR::GXFlverResourceFactory</summary>
+[GameClass("GXSR::GXFlverResourceFactory", Vtable = 0x2F1A808, Size = 0xC0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC0)]
 public unsafe struct GXFlverResourceFactory
 {
     [FieldOffset(0x0)]

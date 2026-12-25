@@ -13,6 +13,7 @@ public unsafe struct CSMenuData
     [FieldOffset(0x18)]
     public DLAllocatedStr_1_DLCodedStr_1 DLAllocatedStr_1_DLCodedStr_1;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x58)]
     public byte Unk_58;
 
@@ -31,9 +32,11 @@ public unsafe struct CSMenuData
     [Source("SystemInfoDialog sets 0 when made (AA23B0), 2 for one button (AA2470) and 1 for the other (AA24D0)")]
     public byte QuitDialogResult;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x62)]
     public byte Unk_62;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0; set to 1.</summary>
     [FieldOffset(0x63)]
     public byte Unk_63;
 
@@ -42,6 +45,7 @@ public unsafe struct CSMenuData
     [Source("written by the map step (C37850); tested by 8507D0 beside IsInGameHudActive and LoadingScreenJob before a popup menu opens")]
     public bool ArePopupMenusBlocked;
 
+    /// <summary>Not named yet. Seen: returned by 866900; set to 2; set to 0.</summary>
     [FieldOffset(0x72)]
     public byte Unk_72;
 
@@ -54,12 +58,15 @@ public unsafe struct CSMenuData
     [FieldOffset(0x78)]
     public nint MenuGaitemUseState;
 
+    /// <summary>Not named yet. Seen: compared with 2; compared with 0; tested for 0.</summary>
     [FieldOffset(0x80)]
     public byte Unk_80;
 
+    /// <summary>Not named yet. Seen: used in cmovns with the result of 1F2610; tested for 0.</summary>
     [FieldOffset(0x88)]
     public uint Unk_88;
 
+    /// <summary>Not named yet. Seen: copied to another object; set to 0.</summary>
     [FieldOffset(0x8C)]
     public uint Unk_8C;
 
@@ -128,6 +135,7 @@ public unsafe struct CSMenuData
     [Source("ESD DidYouDoSomethingInTheMenu(12) returns it (FD8C90)")]
     public bool DidMenuAction12;
 
+    /// <summary>Not named yet. Seen: returned by 866940; add.</summary>
     [FieldOffset(0xA4)]
     public uint Unk_A4;
 

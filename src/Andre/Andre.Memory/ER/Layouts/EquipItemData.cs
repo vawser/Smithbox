@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::EquipItemData. Its size isn't known: the struct ends at the last field found. Quick items (10 slots), pouch items (6 slots) and the equipped Great Rune of one player. Each slot is two numbers: the item handle and the inventory entry index.</summary>
-[GameClass("CS::EquipItemData", Vtable = 0x29E80D8)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA4)]
+/// <summary>CS::EquipItemData. Quick items (10 slots), pouch items (6 slots) and the equipped Great Rune of one player. Each slot is two numbers: the item handle and the inventory entry index.</summary>
+[GameClass("CS::EquipItemData", Vtable = 0x29E80D8, Size = 0xA8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct EquipItemData
 {
     [FieldOffset(0x0)]

@@ -10,9 +10,11 @@ public unsafe struct CSPauseMan
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: set to 0; set to 1.</summary>
     [FieldOffset(0x8)]
     public byte Unk_8;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 1.</summary>
     [FieldOffset(0x9)]
     public byte Unk_9;
 }

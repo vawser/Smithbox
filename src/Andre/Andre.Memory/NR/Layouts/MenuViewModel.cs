@@ -10,6 +10,7 @@ public unsafe struct MenuViewModel
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: compared with 0; compared with argument rdx; set to 0.</summary>
     [FieldOffset(0x8)]
     public ulong Unk_8;
 }

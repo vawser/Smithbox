@@ -10,6 +10,7 @@ public unsafe struct NpcMutateSpEffectEquipCtrl
     [FieldOffset(0x0)]
     public SpEffectEquipCtrl Base;
 
+    /// <summary>Not named yet. Seen: compared with 0; points to an object: reads its +0 (UInt64); set to argument rdx.</summary>
     [FieldOffset(0x28)]
     public ulong Unk_28;
 }

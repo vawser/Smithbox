@@ -8,7 +8,7 @@ namespace Andre.Memory.ER;
 public unsafe struct GXLinearAllocator
 {
     [FieldOffset(0x0)]
-    public DLAllocator Base;
+    public nint Vtable;
 
     [FieldOffset(0x28)]
     [Source("start of the memory handed out one piece after the other")]

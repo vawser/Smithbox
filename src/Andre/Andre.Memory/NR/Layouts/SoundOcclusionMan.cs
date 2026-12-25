@@ -52,18 +52,29 @@ public unsafe struct SoundOcclusionMan
     [Source("map count of +30; BFF330 skips the walk when it is 0")]
     public long RouteCount;
 
+    /// <summary>Allocator of the list at BoxListHead</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("BFF330 and BFEC20 free the nodes of the list with it")]
+    public nint BoxListAllocator;
 
+    /// <summary>Head node of a second list of occlusion boxes, apart from the map Boxes</summary>
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("BFF330 takes a box out of it before it deletes the box; BFEC20 empties it")]
+    public nint BoxListHead;
 
+    /// <summary>Number of boxes in that list</summary>
+    [FieldOffset(0x58)]
+    [Source("BFF330 lowers it")]
+    public long BoxListCount;
+
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x78)]
     public ulong Unk_78;
 
     [FieldOffset(0x88)]
     public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x358)]
     public byte Unk_358;
 }

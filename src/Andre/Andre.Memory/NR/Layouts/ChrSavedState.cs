@@ -13,8 +13,10 @@ public unsafe struct ChrSavedState
     [Source("42A0B0, 42A5E0 and 42A570 write it together with the event module")]
     public int EventAnimId;
 
+    /// <summary>Saved state of each ragdoll body, RagdollBodyCount entries.</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("DB4240 allocates it and copies the state of each body into it")]
+    public nint RagdollBodyStates;
 
     /// <summary>Number of ragdoll bodies with a saved state; 0 none.</summary>
     [FieldOffset(0x10)]

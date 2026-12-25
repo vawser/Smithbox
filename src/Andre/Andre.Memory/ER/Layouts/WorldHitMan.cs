@@ -51,8 +51,10 @@ public unsafe struct WorldHitMan
     [Source("WorldGridAreaHit entries of 0x38 bytes")]
     public nint GridAreas;
 
+    /// <summary>First of the pointers to the areas of both kinds; the others follow it.</summary>
     [FieldOffset(0x150E0)]
-    public ulong Unk_150E0;
+    [Source("first of the pointers that 711270, 711940 and 712B20 walk, AllAreaCount of them")]
+    public nint AllAreas;
 
     /// <summary>Number of areas of both kinds.</summary>
     [FieldOffset(0x151F0)]
@@ -79,23 +81,37 @@ public unsafe struct WorldHitMan
     [Source("player position plus (half of the border distance plus MapLoHiChangePlayDist)")]
     public Vector4 OverlapBoxMax;
 
+    /// <summary>Number of collisions in the blocks that were updated.</summary>
+    [FieldOffset(0x15240)]
+    [Source("70EAF0 adds the number of collisions of each block to it")]
+    public int CollisionCount;
+
+    /// <summary>Collision that is marked in the debug view; null for none.</summary>
     [FieldOffset(0x15250)]
-    public ulong Unk_15250;
+    [Source("inferred: 712B20 sets the two debug draw bits (+313) of this and the next collision, 712A90 is given the player's ground collision for it")]
+    public nint MarkedHit;
 
+    /// <summary>Second marked collision; null for none.</summary>
     [FieldOffset(0x15258)]
-    public ulong Unk_15258;
+    [Source("inferred: 712B20 handles it like the one before")]
+    public nint SecondMarkedHit;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 710B20.</summary>
     [FieldOffset(0x152C0)]
     public ulong Unk_152C0;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x152C8)]
     public ulong Unk_152C8;
 
+    /// <summary>Not named yet. Seen: compared with 0; points to an object: reads its +0 (UInt64); points to an object: calls its virtual 30.</summary>
     [FieldOffset(0x152E0)]
     public ulong Unk_152E0;
 
+    /// <summary>Allocator of the reload list.</summary>
     [FieldOffset(0x152E8)]
-    public ulong Unk_152E8;
+    [Source("711090 frees the list after it with it")]
+    public nint ReloadListAllocator;
 
     /// <summary>Linked list of collision files waiting to be reloaded.</summary>
     [FieldOffset(0x152F0)]

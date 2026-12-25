@@ -20,6 +20,7 @@ public unsafe struct CSGxLoadBalancerHelperImp
     [Source("E10200 copies GXLoadBalancer Load")]
     public int Load;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSGxLoadBalancerHelperImp+10; address passed as rcx to 1EBD710; set to 0.</summary>
     [FieldOffset(0x14)]
     public uint Unk_14;
 

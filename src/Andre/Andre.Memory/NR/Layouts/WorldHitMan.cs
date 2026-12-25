@@ -51,14 +51,18 @@ public unsafe struct WorldHitMan
     [Source("751D80 walks it in steps of 0x38 bytes")]
     public nint GridAreas;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +10 (UInt32).</summary>
     [FieldOffset(0x3EA0)]
     public ulong Unk_3EA0;
 
+    /// <summary>Not named yet. Seen: tested for 0.</summary>
     [FieldOffset(0x3F90)]
     public int Unk_3F90;
 
+    /// <summary>First of the pointers to the areas of both kinds; the others follow it.</summary>
     [FieldOffset(0xDE40)]
-    public ulong Unk_DE40;
+    [Source("first of the pointers that 7511B0, 7517E0 and 753130 walk, AllAreaCount of them")]
+    public nint AllAreas;
 
     /// <summary>Number of areas of both kinds.</summary>
     [FieldOffset(0xDF30)]
@@ -90,11 +94,23 @@ public unsafe struct WorldHitMan
     [Source("7511B0 writes player position plus (half the border distance plus MapLoHiChangePlayDist)")]
     public Vector4 OverlapBoxMax;
 
+    /// <summary>Number of collisions in the blocks that were updated.</summary>
+    [FieldOffset(0xDF80)]
+    [Source("7511B0 sets 0 and gives it to the update of each area as the first counter")]
+    public int CollisionCount;
+
+    /// <summary>Not named yet. Seen: passed as rdx to E1EB05; tested for 0.</summary>
     [FieldOffset(0xE008)]
     public ulong Unk_E008;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xE020)]
     public ulong Unk_E020;
+
+    /// <summary>Allocator of the reload list.</summary>
+    [FieldOffset(0xE028)]
+    [Source("750E80 frees the list that starts here")]
+    public nint ReloadListAllocator;
 
     /// <summary>Linked list of collision files waiting to be reloaded.</summary>
     [FieldOffset(0xE030)]

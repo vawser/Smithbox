@@ -7,6 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1)]
 public unsafe struct AnimThreadMan
 {
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x0)]
     public byte Unk_0;
 }

@@ -2,17 +2,31 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSWorldGridAreaTalk. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSWorldGridAreaTalk", Vtable = 0x2C060B0)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x90)]
+/// <summary>CS::CSWorldGridAreaTalk. Talk data of a map area made of tiles, which come and go</summary>
+[GameClass("CS::CSWorldGridAreaTalk", Vtable = 0x2C060B0, Size = 0x98)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x98)]
 public unsafe struct CSWorldGridAreaTalk
 {
     [FieldOffset(0x0)]
     public CSWorldAreaTalkBase Base;
 
-    [FieldOffset(0x80)]
-    public ulong Unk_80;
+    /// <summary>World information of the map area, the same as in the base</summary>
+    [FieldOffset(0x78)]
+    [Source("constructor EB2110 stores the argument it also gives to the base")]
+    public nint BlocksAreaInfo;
 
+    /// <summary>Allocator of Blocks</summary>
+    [FieldOffset(0x80)]
+    [Source("EB2A20 adds the nodes of Blocks through it")]
+    public nint BlocksAllocator;
+
+    /// <summary>Head node of the map from map ID to the talk data of the block</summary>
     [FieldOffset(0x88)]
-    public ulong Unk_88;
+    [Source("EB2A20 looks the map ID up in it and adds a new CSWorldBlockTalk")]
+    public nint Blocks;
+
+    /// <summary>Number of blocks in Blocks</summary>
+    [FieldOffset(0x90)]
+    [Source("constructor EB2110 clears it with the new map")]
+    public ulong BlockCount;
 }

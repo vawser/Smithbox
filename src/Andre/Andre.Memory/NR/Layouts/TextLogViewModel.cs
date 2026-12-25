@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::TextLogViewModel. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::TextLogViewModel", Vtable = 0x2C47760)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1130)]
+/// <summary>CS::TextLogViewModel</summary>
+[GameClass("CS::TextLogViewModel", Vtable = 0x2C47760, Size = 0x12C8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x12C8)]
 public unsafe struct TextLogViewModel
 {
     [FieldOffset(0x0)]

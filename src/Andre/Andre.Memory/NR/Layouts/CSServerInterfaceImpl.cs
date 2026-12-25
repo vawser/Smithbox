@@ -27,6 +27,7 @@ public unsafe struct CSServerInterfaceImpl
     [Source("update B40510 runs its timer of 60 seconds, B42BC0 queues CSPlayerUpdatePlayerStatusJob")]
     public nint PlayerStatusSender;
 
+    /// <summary>Not named yet. Seen: passed as rcx to B1E670; passed as rcx to 7180E14; passed as rcx to B1E650.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 
@@ -88,10 +89,27 @@ public unsafe struct CSServerInterfaceImpl
     public nint AnnouncementJob;
 
     [FieldOffset(0x88)]
-    public ulong Unk_88;
+    [Source("first member of the job queue counted at B0")]
+    public nint PlayerStatusQueueAllocator;
 
     [FieldOffset(0x90)]
-    public ulong Unk_90;
+    [Source("second member of the same queue (80CAD0)")]
+    public nint PlayerStatusQueueProxy;
+
+    /// <summary>Table of the blocks that hold the waiting jobs.</summary>
+    [FieldOffset(0x98)]
+    [Source("80C9D0 finds the first job through it")]
+    public nint PlayerStatusQueueBlocks;
+
+    /// <summary>Size of the block table.</summary>
+    [FieldOffset(0xA0)]
+    [Source("80C9D0 wraps the position with it")]
+    public ulong PlayerStatusQueueBlockCount;
+
+    /// <summary>Position of the first waiting job.</summary>
+    [FieldOffset(0xA8)]
+    [Source("80C9D0 reads the first job at it")]
+    public ulong PlayerStatusQueueStart;
 
     /// <summary>Player status updates and pings waiting.</summary>
     [FieldOffset(0xB0)]
@@ -104,10 +122,27 @@ public unsafe struct CSServerInterfaceImpl
     public nint PlayerStatusJob;
 
     [FieldOffset(0xC8)]
-    public ulong Unk_C8;
+    [Source("AFFEE0 adds CSCheatStatusJob to this queue")]
+    public nint CheatStatusQueueAllocator;
 
     [FieldOffset(0xD0)]
-    public ulong Unk_D0;
+    [Source("second member of the same queue (80CAD0)")]
+    public nint CheatStatusQueueProxy;
+
+    /// <summary>Table of the blocks that hold the waiting jobs.</summary>
+    [FieldOffset(0xD8)]
+    [Source("80C9D0 finds the first job through it")]
+    public nint CheatStatusQueueBlocks;
+
+    /// <summary>Size of the block table.</summary>
+    [FieldOffset(0xE0)]
+    [Source("80C9D0 wraps the position with it")]
+    public ulong CheatStatusQueueBlockCount;
+
+    /// <summary>Position of the first waiting job.</summary>
+    [FieldOffset(0xE8)]
+    [Source("80C9D0 reads the first job at it")]
+    public ulong CheatStatusQueueStart;
 
     /// <summary>Anti-cheat status reports that wait for their turn.</summary>
     [FieldOffset(0xF0)]
@@ -133,16 +168,30 @@ public unsafe struct CSServerInterfaceImpl
     public long MatchMessageCount;
 
     [FieldOffset(0x120)]
-    public ulong Unk_120;
+    [Source("first member of the list at 128")]
+    public nint InvitationsAllocator;
 
+    /// <summary>List of invitations and matching messages from the server.</summary>
     [FieldOffset(0x128)]
-    public ulong Unk_128;
+    [Source("inferred: AFE4F0 looks a message up in it for the matching step B539F0, AFD840 empties it")]
+    public nint InvitationsHead;
+
+    [FieldOffset(0x130)]
+    [Source("AFD840 lowers it with each entry it frees")]
+    public long InvitationCount;
 
     [FieldOffset(0x138)]
-    public ulong Unk_138;
+    [Source("first member of the list at 140")]
+    public nint RestartMessagesAllocator;
 
+    /// <summary>List of matching messages for a search that starts again.</summary>
     [FieldOffset(0x140)]
-    public ulong Unk_140;
+    [Source("inferred: AFE4F0 looks a message up in it, B02F40 uses it when the search starts again, AFD840 empties it")]
+    public nint RestartMessagesHead;
+
+    [FieldOffset(0x148)]
+    [Source("AFD840 lowers it with each entry it frees")]
+    public long RestartMessageCount;
 
     [FieldOffset(0x150)]
     [Source("allocator of the list AFF0B0 fills")]
@@ -162,6 +211,7 @@ public unsafe struct CSServerInterfaceImpl
     [Source("AFF0B0 keeps the highest number received, update AFF630 passes it to CSGetIngameAnnounceJob")]
     public long LastAnnouncementNumber;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to CSNetMan&lt;CS::CSNetManImp&gt;+C.</summary>
     [FieldOffset(0x170)]
     public byte Unk_170;
 
@@ -170,8 +220,10 @@ public unsafe struct CSServerInterfaceImpl
     [Source("B19E50 calls AFF090 when a request fails with code 13 or 14 and leaves it alone at 10000 and 10005; all other results clear it through AFE3F0; AFE300 reads it")]
     public bool HasRequestFailed;
 
+    /// <summary>The server has an announcement for the game.</summary>
     [FieldOffset(0x172)]
-    public byte Unk_172;
+    [Source("CSGetIngameAnnounceJob AEFD00 stores its answer through AFF0A0, the title flow 88AE90 sets an event flag to it")]
+    public bool HasAnnouncement;
 
     /// <summary>Seconds until the next ping to the server.</summary>
     [FieldOffset(0x180)]
@@ -219,10 +271,13 @@ public unsafe struct CSServerInterfaceImpl
     public bool UsesDevServer;
 
     [FieldOffset(0x1E0)]
-    public ulong Unk_1E0;
+    [Source("first member of the string at 1E8")]
+    public nint ServerAddressAllocator;
 
+    /// <summary>Text of the address the login uses.</summary>
     [FieldOffset(0x1E8)]
-    public ulong Unk_1E8;
+    [Source("LoginJob B1BF30 fills it through B1B780, destructor AF7700 frees it")]
+    public nint ServerAddress;
 
     /// <summary>Characters in the server address used by the login.</summary>
     [FieldOffset(0x1F8)]
@@ -235,13 +290,21 @@ public unsafe struct CSServerInterfaceImpl
     public long ServerAddressCapacity;
 
     [FieldOffset(0x210)]
-    public ulong Unk_210;
+    [Source("first member of the vector at 218")]
+    public nint ServerAddressesAllocator;
 
+    /// <summary>Addresses of the game server the login can use.</summary>
     [FieldOffset(0x218)]
-    public ulong Unk_218;
+    [Source("inferred: destructor AF7700 frees strings in it, behind the address the login uses")]
+    public nint ServerAddressesBegin;
 
     [FieldOffset(0x220)]
-    public ulong Unk_220;
+    [Source("end of the same vector")]
+    public nint ServerAddressesEnd;
+
+    [FieldOffset(0x228)]
+    [Source("vector end of storage")]
+    public nint ServerAddressesCapacityEnd;
 
     /// <summary>Error of the last login; 0 = none.</summary>
     [FieldOffset(0x234)]
@@ -263,18 +326,23 @@ public unsafe struct CSServerInterfaceImpl
     [Source("update AFF630 counts it up and clears it when it asks for announcements")]
     public float AnnouncementElapsed;
 
+    /// <summary>Not named yet. Seen: passed as rcx to AF7CD0; passed as rcx to F61390; tested for 0.</summary>
     [FieldOffset(0x248)]
     public ulong Unk_248;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x250)]
     public byte Unk_250;
 
+    /// <summary>Not named yet. Seen: copied to another object.</summary>
     [FieldOffset(0x254)]
     public uint Unk_254;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x258)]
     public byte Unk_258;
 
+    /// <summary>Not named yet. Seen: copied to another object.</summary>
     [FieldOffset(0x25C)]
     public uint Unk_25C;
 

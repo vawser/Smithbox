@@ -20,12 +20,15 @@ public unsafe struct CSMemoryImp
     [Source("the maps and heap entries are allocated with it; registered as FD4Engine.MemMan")]
     public nint OwnAllocator;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 
+    /// <summary>Not named yet. Seen: set to a new object of 20h bytes; tested for 0; set to 0.</summary>
     [FieldOffset(0x20)]
     public nint Unk_20;
 
+    /// <summary>Not named yet. Seen: set to a new object of 20h bytes; set to 0.</summary>
     [FieldOffset(0x38)]
     public nint Unk_38;
 
@@ -34,12 +37,15 @@ public unsafe struct CSMemoryImp
     [Source("raised for every heap made and written to its entry")]
     public uint LastHeapId;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x260)]
     public ulong Unk_260;
 
+    /// <summary>Not named yet. Seen: compared with 8; set to 7.</summary>
     [FieldOffset(0x278)]
     public ulong Unk_278;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x2B0)]
     public byte Unk_2B0;
 }

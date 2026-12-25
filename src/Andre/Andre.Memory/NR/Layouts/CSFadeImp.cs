@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSFadeImp. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSFadeImp", Vtable = 0x2C8ED70)]
+/// <summary>CS::CSFadeImp</summary>
+[GameClass("CS::CSFadeImp", Vtable = 0x2C8ED70, Size = 0x60)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x60)]
 public unsafe struct CSFadeImp
 {
@@ -11,10 +11,13 @@ public unsafe struct CSFadeImp
     public nint Vtable;
 
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("C78DE0 calls its virtual 28 and deletes it")]
+    public FadeSystem* FadeSystem;
 
+    /// <summary>The plates that darken or color the screen, one per kind of fade.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("C78DE0 releases nine plates here; C79500 updates them")]
+    public fixed ulong FadePlates[9];
 
     /// <summary>Off means no fade is shown.</summary>
     [FieldOffset(0x58)]

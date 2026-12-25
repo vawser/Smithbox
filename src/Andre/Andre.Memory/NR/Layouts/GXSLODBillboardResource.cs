@@ -8,12 +8,13 @@ namespace Andre.Memory.NR;
 public unsafe struct GXSLODBillboardResource
 {
     [FieldOffset(0x10)]
-    public byte Unk_10;
+    [Source("1E5E310 sets it at the end and does nothing when it is already set")]
+    public bool IsReady;
 
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("1E5E310 stores it; 1E5E260 frees with it")]
+    public nint Allocator;
 
-    /// <summary>Points to a GXSR::GXSLODBillboardTexture</summary>
     [FieldOffset(0x150)]
-    public nint GXSLODBillboardTexture;
+    public GXSLODBillboardTexture* GXSLODBillboardTexture;
 }

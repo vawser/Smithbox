@@ -382,8 +382,10 @@ public unsafe struct WorldAreaWeather
     [Source("apply copies it to the override and recreates the wind effect")]
     public int RequestedWindSfxIdOverride;
 
+    /// <summary>Allocator of the wind effect tree.</summary>
     [FieldOffset(0x158)]
-    public ulong Unk_158;
+    [Source("65DAB0 frees the entries of the tree after it with it")]
+    public nint WindSfxAllocator;
 
     /// <summary>Head of the tree of wind effects, one per loaded map block.</summary>
     [FieldOffset(0x160)]
@@ -400,11 +402,15 @@ public unsafe struct WorldAreaWeather
     [Source("6640F0 sets it to 3 on a switch and counts it down, no new switch until it is up")]
     public float IndoorSwitchTimer;
 
+    /// <summary>The wind effects are shown now.</summary>
     [FieldOffset(0x174)]
-    public byte Unk_174;
+    [Source("65F770 stores the wanted state here when it differs")]
+    public bool IsWindSfxShown;
 
+    /// <summary>The wind effects should be shown; hiding must be asked for every frame.</summary>
     [FieldOffset(0x175)]
-    public byte Unk_175;
+    [Source("65F770 compares it with the state now and sets it back to 1 each time")]
+    public bool WantsWindSfxShown;
 
     /// <summary>How wet the world is, 0 dry to 1 wet.</summary>
     [FieldOffset(0x178)]
@@ -456,6 +462,11 @@ public unsafe struct WorldAreaWeather
     [Source("caps an asset's remaining life when the map's asset limit ID no longer matches")]
     public float AssetLimitLifetime;
 
+    /// <summary>Allocator of the created asset tree.</summary>
+    [FieldOffset(0x1A0)]
+    [Source("65DAB0 and 664AA0 free the entries of the tree after it with it")]
+    public nint CreatedAssetAllocator;
+
     /// <summary>Head of the tree of assets the weather created, by slot number.</summary>
     [FieldOffset(0x1A8)]
     [Source("one entry per WeatherAssetCreateParam slot, with delay, life and state")]
@@ -465,6 +476,11 @@ public unsafe struct WorldAreaWeather
     [FieldOffset(0x1B0)]
     [Source("65D180 sets up the tree with its size here")]
     public long CreatedAssetCount;
+
+    /// <summary>Allocator of the elapsed time tree.</summary>
+    [FieldOffset(0x1B8)]
+    [Source("65DAB0 has 65D860 free the tree after it with it")]
+    public nint ElapsedTimeAssetAllocator;
 
     /// <summary>Head of the tree of asset rows that are created after a weather has lasted a while.</summary>
     [FieldOffset(0x1C0)]
@@ -521,6 +537,7 @@ public unsafe struct WorldAreaWeather
     [Source("added to the ground point's height")]
     public float GroundHitSfxOffsetY;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x1F8)]
     public ulong Unk_1F8;
 

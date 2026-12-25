@@ -11,12 +11,16 @@ public unsafe struct CSNetMan
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: set to the result of CC53A0; copied to another object.</summary>
     [FieldOffset(0x8)]
     public uint Unk_8;
 
+    /// <summary>Largest platform network number in the session, 0 when a player has none.</summary>
     [FieldOffset(0xC)]
-    public uint Unk_C;
+    [Source("CB2800 works it out from PlatformNetworkNumber of all players of the session; starts from CC53A0")]
+    public int SessionPlatformNetworkNumber;
 
+    /// <summary>Not named yet. Seen: compared with 0; tested for 0; set to 0.</summary>
     [FieldOffset(0x10)]
     public byte Unk_10;
 
@@ -35,6 +39,7 @@ public unsafe struct CSNetMan
     [Source("inferred: set when CB69B0 clears the session, makes JoinSessionWaitJob fail")]
     public bool HasSessionClosed;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSServerInterfaceImpl+10C; compared with 0; tested for 0.</summary>
     [FieldOffset(0x14)]
     public byte Unk_14;
 
@@ -43,6 +48,7 @@ public unsafe struct CSNetMan
     [Source("online mode step raises OnSuspendResumeLanDisconnect")]
     public bool HasResumedFromSuspend;
 
+    /// <summary>Not named yet. Seen: compared with 0; used in or with a calculation with CSCheatEOS&lt;CS::CSCheatEOSImp&gt;+78 HasFailed.</summary>
     [FieldOffset(0x16)]
     public byte Unk_16;
 
@@ -61,6 +67,7 @@ public unsafe struct CSNetMan
     [Source("online mode step raises OnDisconnectGameServer")]
     public bool HasGameServerDisconnected;
 
+    /// <summary>Not named yet. Seen: used in or with CSCheatEOS&lt;CS::CSCheatEOSImp&gt;+78 HasFailed; set to 0.</summary>
     [FieldOffset(0x1A)]
     public byte Unk_1A;
 
@@ -160,14 +167,20 @@ public unsafe struct CSNetMan
     [Source("allocated by 1CD9C0")]
     public CSNetPenaltyManager* PenaltyManager;
 
-    [FieldOffset(0xC8)]
-    public CSEzUpdateTask_CSEzTask EzUpdateTask_CSEzTask;
+    /// <summary>Not named yet. Seen: set through 1CB480 to the result of 1EBD430, by DF3270 step "CSSystemStep::STEP_Init_forBootPhase4"; set to argument rcx.</summary>
+    [FieldOffset(0xE0)]
+    public CSNetMan* Unk_E0;
+
+    [FieldOffset(0xE8)]
+    [Source("constructor 1CB480 stores the member function the task calls")]
+    public nint TaskFunction;
 
     /// <summary>When set, everything online counts as coming from the player's own password group. Nothing was found that sets it.</summary>
     [FieldOffset(0xF3)]
     [Source("inferred: only the constructor writes it (0) and the update skips it, A13A50 and A13EF0 then answer \"own group\" without comparing the player's group passwords, 60BB00 picks sosSignSfxId by it")]
     public bool ForceGroupPassword;
 
+    /// <summary>Not named yet. Seen: set to a new object of 30h bytes; passed as rcx to A55980; passed as rcx to A55940.</summary>
     [FieldOffset(0xF8)]
     public CSNetMan_F8* Unk_F8;
 }

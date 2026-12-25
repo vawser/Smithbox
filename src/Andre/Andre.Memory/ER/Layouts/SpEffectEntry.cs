@@ -106,6 +106,7 @@ public unsafe struct SpEffectEntry
     /// Bit 0: IsConditionFailed. Waiting: a condition such as SpEffectParam.conditionHp isn't met (5000B0 sets it when conditionHp or another condition fails)<br/>
     /// Bit 1: IsTriggerPending. The conditions are met but the effect hasn't started yet (5000B0 sets it once the conditions hold, 501ED0 clears it when it triggers the effect; the time isn't counted down before)<br/>
     /// Bit 2: IsTriggered. The effect triggers this frame, so its per-trigger values (HP change...) count (502070 sets it when the interval has run out)<br/>
+    /// Bit 3: IsBetweenTriggers. The effect runs but doesn't trigger this frame (501ED0 sets it instead of IsTriggered while IntervalTimer is above 0)<br/>
     /// Bit 18: IsSuspended. Switched off: another effect with a lower categoryPriority is active, or the effect isn't meant for this character (4FBEE0 sets it on all but the lowest categoryPriority of categories 1000 and 1002; the apply code sets it when the vow type (D538C0) or character type (501DC0) doesn't fit)<br/>
     /// Bit 19: IsSuspendedByCategory. Switched off while an effect of spCategory 1 is active (4FC530 sets it on category 10002 effects while a category 1 effect is on)<br/>
     /// Bit 31: IsInvalid. The SpEffectParam row wasn't found (4FFEC0 sets it when the row doesn't exist)<br/>
@@ -115,9 +116,15 @@ public unsafe struct SpEffectEntry
     public readonly bool IsConditionFailed => (Flags_60 >> 0 & 1) != 0;
     public readonly bool IsTriggerPending => (Flags_60 >> 1 & 1) != 0;
     public readonly bool IsTriggered => (Flags_60 >> 2 & 1) != 0;
+    public readonly bool IsBetweenTriggers => (Flags_60 >> 3 & 1) != 0;
     public readonly bool IsSuspended => (Flags_60 >> 18 & 1) != 0;
     public readonly bool IsSuspendedByCategory => (Flags_60 >> 19 & 1) != 0;
     public readonly bool IsInvalid => (Flags_60 >> 31 & 1) != 0;
+
+    /// <summary>Handle of the character that gave the effect, or -1</summary>
+    [FieldOffset(0x68)]
+    [Source("4FB790 takes it from the character that gives the effect, -1 when that is the owner itself; 4FDF40 stores it; 4FC7D0 names it as the source of ailment damage")]
+    public ulong ApplierHandle;
 
     /// <summary>
     /// Bit 0: IsEndForced. Ends now because its condition failed and SpEffectParam.isWaitModeDelete is on (5000B0 sets it with isWaitModeDelete when a condition fails)<br/>

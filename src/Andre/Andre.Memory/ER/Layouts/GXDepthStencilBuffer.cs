@@ -20,9 +20,8 @@ public unsafe struct GXDepthStencilBuffer
     [Source("1AE1F50 creates one per slice with the read-only depth flag set where DepthStencilViews has it off; 1AE2710 returns one")]
     public nint ReadOnlyDepthViews;
 
+    /// <summary>A second view to read the texture in shaders, in another format.</summary>
     [FieldOffset(0x80)]
-    public ulong Unk_80;
-
-    [FieldOffset(0x9C)]
-    public byte Unk_9C;
+    [Source("1AE1F50 makes it through 19F3EB0, the function that makes ShaderResourceView, when the texture has a second read format")]
+    public nint SecondShaderResourceView;
 }

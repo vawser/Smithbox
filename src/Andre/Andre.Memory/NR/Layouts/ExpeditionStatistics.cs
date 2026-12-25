@@ -42,6 +42,11 @@ public unsafe struct ExpeditionStatistics
     [Source("2034F0 keeps the highest DeepNightWinStreak")]
     public int BestDeepNightWinStreak;
 
+    /// <summary>How often an event has finished an expedition for the player.</summary>
+    [FieldOffset(0x1C)]
+    [Source("EMEVD 2003[103] Finalize Expedition (58CBA0) raises it through 1FC230, at most 999999")]
+    public int FinalizedExpeditions;
+
     /// <summary>Highest depth reached in Deep of Night.</summary>
     [FieldOffset(0x20)]
     [Source("inferred: 6AB0A0 turns the matching rating into it, kept when higher")]
@@ -66,6 +71,11 @@ public unsafe struct ExpeditionStatistics
     [FieldOffset(0x30)]
     [Source("729200 adds the runes lost by a death through 1FC060")]
     public int RunesLost;
+
+    /// <summary>Marked enemies defeated.</summary>
+    [FieldOffset(0x38)]
+    [Source("1FC090 raises it from ChrIns _Dead (3DD3D0) when a marked enemy dies, and 526300")]
+    public int FlaggedEnemiesDefeated;
 
     /// <summary>Totals of all expeditions outside Deep of Night.</summary>
     [FieldOffset(0x48)]

@@ -15,6 +15,7 @@ public unsafe struct IvInfoRepository
     [Source("constructed here as a resource table; look-up and release go through it")]
     public FD4ResCapHashHolder ResCaps;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0xA8)]
     public ulong Unk_A8;
 }

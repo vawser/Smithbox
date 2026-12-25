@@ -10,6 +10,7 @@ public unsafe struct CSPlacementDebugManager
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: tested for 0.</summary>
     [FieldOffset(0x1450)]
     public ulong Unk_1450;
 }

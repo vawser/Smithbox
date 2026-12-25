@@ -59,9 +59,6 @@ public unsafe struct CSNetSosDb
     [Source("1D70A0 passes it to the new sign item as its remaining time")]
     public float OwnSignLifeTime;
 
-    [FieldOffset(0x58)]
-    public byte Unk_58;
-
     /// <summary>Multiplay type of the player's own sign; first byte of the copied sign info.</summary>
     [FieldOffset(0x5C)]
     [Source("1D9030 copies the sign info here, 1D8550 and 1D8A30 read its first byte as the type")]
@@ -82,6 +79,7 @@ public unsafe struct CSNetSosDb
     [Source("the server's answer stores it, withdrawing the sign clears it")]
     public ulong OwnSignId;
 
+    /// <summary>Not named yet. Seen: copied to another object; set to 1.</summary>
     [FieldOffset(0x280)]
     public uint Unk_280;
 
@@ -125,7 +123,8 @@ public unsafe struct CSNetSosDb
     public long PendingPoolCount;
 
     [FieldOffset(0x4E8)]
-    public ulong Unk_4E8;
+    [Source("first member of the vector at 4F0")]
+    public nint PoolAreasAllocator;
 
     /// <summary>Areas whose summoning pools the player's sign is sent to, 8 bytes each.</summary>
     [FieldOffset(0x4F0)]
@@ -161,10 +160,12 @@ public unsafe struct CSNetSosDb
     public nint CreateSignJob;
 
     [FieldOffset(0x528)]
-    public ulong Unk_528;
+    [Source("first member of the job queue counted at 550")]
+    public nint CreateSignQueueAllocator;
 
     [FieldOffset(0x530)]
-    public ulong Unk_530;
+    [Source("second member of the same queue (7A9A00)")]
+    public nint CreateSignQueueProxy;
 
     /// <summary>Sign creations waiting.</summary>
     [FieldOffset(0x550)]
@@ -177,18 +178,22 @@ public unsafe struct CSNetSosDb
     public nint SignJob;
 
     [FieldOffset(0x568)]
-    public ulong Unk_568;
+    [Source("first member of the job queue counted at 590")]
+    public nint SignQueueAllocator;
 
     [FieldOffset(0x570)]
-    public ulong Unk_570;
+    [Source("second member of the same queue (7A9A00)")]
+    public nint SignQueueProxy;
 
     /// <summary>Updates, removals and downloads waiting.</summary>
     [FieldOffset(0x590)]
     [Source("1CBE00 empties the queue until this is 0")]
     public long QueuedSignJobs;
 
+    /// <summary>Function that makes the regular download job of the first sign kind.</summary>
     [FieldOffset(0x5D8)]
-    public ulong Unk_5D8;
+    [Source("constructor 1CFD90 stores it with the timer, A5CD00 lets it make the next job when the time is up")]
+    public nint DownloadCallback;
 
     /// <summary>Seconds between downloads of one of the two sign kinds.</summary>
     [FieldOffset(0x5E0)]
@@ -200,8 +205,10 @@ public unsafe struct CSNetSosDb
     [Source("1D2620 zeroes it when the furlcalling remedy is used")]
     public float DownloadRemaining;
 
+    /// <summary>Function that makes the regular download job of the other sign kind.</summary>
     [FieldOffset(0x620)]
-    public ulong Unk_620;
+    [Source("constructor 1CFD90 stores it with the timer, A5CD00 lets it make the next job when the time is up")]
+    public nint SecondDownloadCallback;
 
     /// <summary>Seconds between downloads of the other sign kind.</summary>
     [FieldOffset(0x628)]
@@ -213,8 +220,10 @@ public unsafe struct CSNetSosDb
     [Source("1D2620 zeroes it when the furlcalling remedy is used")]
     public float SecondDownloadRemaining;
 
+    /// <summary>Function that makes the regular update job of the player's own sign.</summary>
     [FieldOffset(0x668)]
-    public ulong Unk_668;
+    [Source("constructor 1CFD90 stores it with the timer, A5CD00 lets it make the next job when the time is up")]
+    public nint UpdateCallback;
 
     /// <summary>Seconds between telling the server that the player's own sign is still there.</summary>
     [FieldOffset(0x670)]
@@ -226,6 +235,7 @@ public unsafe struct CSNetSosDb
     [Source("part of the timer 1D33A0 sets up")]
     public float UpdateRemaining;
 
+    /// <summary>Not named yet. Seen: copied to another object; set to 0.</summary>
     [FieldOffset(0x678)]
     public uint Unk_678;
 }

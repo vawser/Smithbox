@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSChrModuleBase. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSChrModuleBase", Vtable = 0x2A3AB90)]
+/// <summary>CS::CSChrModuleBase</summary>
+[GameClass("CS::CSChrModuleBase", Vtable = 0x2A3AB90, Size = 0x10)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct CSChrModuleBase
 {

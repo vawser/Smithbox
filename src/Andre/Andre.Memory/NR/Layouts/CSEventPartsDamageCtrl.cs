@@ -15,8 +15,14 @@ public unsafe struct CSEventPartsDamageCtrl
     [Source("EMEVD 2004[22] fills a free entry")]
     public fixed long PartDamages[40];
 
+    /// <summary>Number of part damage objects made so far.</summary>
     [FieldOffset(0x148)]
-    public uint Unk_148;
+    [Source("617CD0 adds 1 for each part damage it makes and spreads their work over a second by the count modulo 30")]
+    public int CreatedCount;
+
+    [FieldOffset(0x150)]
+    [Source("list allocator beside ListHead, constructor 6175E0")]
+    public nint ListAllocator;
 
     [FieldOffset(0x158)]
     [Source("list head next to its allocator and count")]

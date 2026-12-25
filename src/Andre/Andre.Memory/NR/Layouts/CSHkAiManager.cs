@@ -12,6 +12,7 @@ public unsafe struct CSHkAiManager
     [Source("constructor makes a CSHkAiWorld")]
     public CSHkAiWorld* HkAiWorld;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 25A878; passed as rcx to 518B13; passed as rcx to 1719DDD.</summary>
     [FieldOffset(0x30)]
     public ulong Unk_30;
 }

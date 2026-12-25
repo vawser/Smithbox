@@ -7,6 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x68)]
 public unsafe struct GXTexture2D
 {
+    /// <summary>Not named yet. Seen: passed as r8 to virtual 8 of GXBS::GXTexture2D.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 

@@ -12,8 +12,10 @@ public unsafe struct GoalPool
     [Source("27B5D0 allocates all blocks at once, 0x7A00 bytes each")]
     public nint Objects;
 
+    /// <summary>Slot records: in use, index, block, next free slot.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("27B940 frees and clears it beside Objects")]
+    public nint Slots;
 
     /// <summary>First record of the list of free slots.</summary>
     [FieldOffset(0x18)]
@@ -24,6 +26,21 @@ public unsafe struct GoalPool
     [FieldOffset(0x30)]
     [Source("giving a block back finds its slot here")]
     public nint UsedSlotsHead;
+
+    /// <summary>List size beside its head.</summary>
+    [FieldOffset(0x38)]
+    [Source("27B290 compares it with the greatest list size before it adds a slot")]
+    public long UsedSlotCount;
+
+    /// <summary>Bucket array of the hash map, two list entries per bucket.</summary>
+    [FieldOffset(0x48)]
+    [Source("27B290 indexes it with the hash and the mask")]
+    public nint UsedSlotBucketsBegin;
+
+    /// <summary>Bucket count minus one.</summary>
+    [FieldOffset(0x60)]
+    [Source("27B290 ands the hash with it")]
+    public ulong UsedSlotBucketMask;
 
     /// <summary>List of extra blocks made while the pool was empty.</summary>
     [FieldOffset(0x70)]

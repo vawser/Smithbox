@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSGraphicsImp. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSGraphicsImp", Vtable = 0x2C8C848)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xFC)]
+/// <summary>CS::CSGraphicsImp</summary>
+[GameClass("CS::CSGraphicsImp", Vtable = 0x2C8C848, Size = 0x140)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x140)]
 public unsafe struct CSGraphicsImp
 {
     [FieldOffset(0x0)]
@@ -52,6 +52,7 @@ public unsafe struct CSGraphicsImp
     [Source("class known from its constructor")]
     public GXVisbTestSystem* VisibilityTestSystem;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 10; points to an object: calls its virtual 8.</summary>
     [FieldOffset(0x98)]
     public ulong Unk_98;
 

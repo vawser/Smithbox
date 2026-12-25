@@ -3,9 +3,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>GXSG::GXSgEntity. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("GXSG::GXSgEntity", Vtable = 0x2C8E780)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x70)]
+/// <summary>GXSG::GXSgEntity</summary>
+[GameClass("GXSG::GXSgEntity", Vtable = 0x2C8E780, Size = 0x80)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct GXSgEntity
 {
     [FieldOffset(0x0)]
@@ -21,9 +21,13 @@ public unsafe struct GXSgEntity
     [Source("constructor C6AC70 starts it at the lowest float, the other corner of an empty box")]
     public Vector4 BoundsMax;
 
+    /// <summary>The tester that checks whether the object can be seen.</summary>
     [FieldOffset(0x60)]
-    public ulong Unk_60;
+    [Source("1C2FD70 takes VisibilityItem out of it with 1BD3BA0, which works on the item list of the tester")]
+    public GXVisbTester* VisibilityTester;
 
+    /// <summary>The object's entry in the visibility tester.</summary>
     [FieldOffset(0x68)]
-    public ulong Unk_68;
+    [Source("1C2FD70 passes it to 1BD3BA0, which removes it from the list and deletes it")]
+    public nint VisibilityItem;
 }

@@ -10,9 +10,11 @@ public unsafe struct EzActionExecCtrl
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: returned by 28ACF0 virtual CS::EzActionExecCtrl[8]; set to 0.</summary>
     [FieldOffset(0x18)]
     public uint Unk_18;
 
+    /// <summary>Not named yet. Seen: returned by 28ACD0 virtual CS::EzActionExecCtrl[0]; set to 0.</summary>
     [FieldOffset(0x1C)]
     public byte Unk_1C;
 }

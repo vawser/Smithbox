@@ -10,81 +10,80 @@ public unsafe struct SoloParamRepository
     [FieldOffset(0x0)]
     public FD4ResCap Base;
 
-    [FieldOffset(0xB30)]
-    public uint Unk_B30;
+    /// <summary>The loaded params: one slot for each kind of param, with the files loaded for it.</summary>
+    [FieldOffset(0x80)]
+    [Source("D50310 and D500F0: 194 slots of 48h bytes, a count and up to 8 pointers")]
+    public fixed byte ParamSlots[13968];
 
-    [FieldOffset(0xB38)]
-    public ulong Unk_B38;
-
-    [FieldOffset(0xC98)]
-    public uint Unk_C98;
-
-    [FieldOffset(0xCA0)]
-    public ulong Unk_CA0;
-
-    [FieldOffset(0x22D0)]
-    public uint Unk_22D0;
-
-    [FieldOffset(0x22D8)]
-    public ulong Unk_22D8;
-
-    [FieldOffset(0x2630)]
-    public uint Unk_2630;
-
-    [FieldOffset(0x2638)]
-    public ulong Unk_2638;
-
-    [FieldOffset(0x2678)]
-    public uint Unk_2678;
-
-    [FieldOffset(0x2680)]
-    public ulong Unk_2680;
-
-    [FieldOffset(0x3680)]
-    public uint Unk_3680;
-
-    [FieldOffset(0x3688)]
-    public ulong Unk_3688;
+    /// <summary>Which weapon becomes which when it is reinforced.</summary>
+    [FieldOffset(0x3710)]
+    [Source("vtable of an embedded CS::CSWepReinforceTree, whose own fields aren't traced")]
+    public nint WeaponReinforceTree;
 
     [FieldOffset(0x3728)]
-    public ulong Unk_3728;
+    [Source("first member of the vector at 3730")]
+    public nint BuddyStoneIndexAllocator;
 
+    /// <summary>First entry of a sorted list from a spirit ash statue's entity ID to its BuddyStoneParam row.</summary>
     [FieldOffset(0x3730)]
-    public ulong Unk_3730;
+    [Source("D50A50 fills it from BuddyStoneParam.talkChrEntityId, D502A0 searches it")]
+    public nint BuddyStoneIndexBegin;
 
     [FieldOffset(0x3738)]
-    public ulong Unk_3738;
+    [Source("end of the vector that starts at BuddyStoneIndexBegin")]
+    public nint BuddyStoneIndexEnd;
 
     [FieldOffset(0x3740)]
-    public ulong Unk_3740;
+    [Source("vector end of storage")]
+    public nint BuddyStoneIndexCapacityEnd;
 
     [FieldOffset(0x3748)]
-    public ulong Unk_3748;
+    [Source("first member of the vector at 3750")]
+    public nint BonfireWarpIndexAllocator;
 
+    /// <summary>First entry of a sorted list from a Site of Grace's entity ID to its BonfireWarpParam row.</summary>
     [FieldOffset(0x3750)]
-    public ulong Unk_3750;
+    [Source("D508B0 fills it from BonfireWarpParam.bonfireEntityId, D50230 searches it")]
+    public nint BonfireWarpIndexBegin;
 
     [FieldOffset(0x3758)]
-    public ulong Unk_3758;
+    [Source("end of the vector that starts at BonfireWarpIndexBegin")]
+    public nint BonfireWarpIndexEnd;
 
     [FieldOffset(0x3760)]
-    public ulong Unk_3760;
+    [Source("vector end of storage")]
+    public nint BonfireWarpIndexCapacityEnd;
 
     [FieldOffset(0x3768)]
-    public ulong Unk_3768;
+    [Source("first member of the map at 3770")]
+    public nint WeatherAssetMapAllocator;
 
+    /// <summary>Rows of WeatherAssetReplaceParam grouped by the map they are for.</summary>
     [FieldOffset(0x3770)]
-    public ulong Unk_3770;
+    [Source("D511B0 fills it, D4FF00 looks a map up for D552E0")]
+    public nint WeatherAssetMap;
+
+    [FieldOffset(0x3778)]
+    [Source("element count of the map at WeatherAssetMap")]
+    public long WeatherAssetCount;
 
     [FieldOffset(0x3780)]
-    public ulong Unk_3780;
+    [Source("first member of the map at 3788")]
+    public nint DistantViewPartsMapAllocator;
 
+    /// <summary>Rows of LegacyDistantViewPartsReplaceParam grouped by the map they are for.</summary>
     [FieldOffset(0x3788)]
-    public ulong Unk_3788;
+    [Source("D50E40 fills it, D4FD20 looks a map up for D2ED20 and D2F470")]
+    public nint DistantViewPartsMap;
 
+    [FieldOffset(0x3790)]
+    [Source("element count of the map at DistantViewPartsMap")]
+    public long DistantViewPartsCount;
+
+    /// <summary>Points to a DLKR::DLAllocator</summary>
     [FieldOffset(0x3798)]
     [Source("allocator of the map built from ChrEquipModelParam")]
-    public DLAllocator* EquipModelMapAllocator;
+    public nint EquipModelMapAllocator;
 
     /// <summary>Look-up from an equipment model to its ChrEquipModelParam row.</summary>
     [FieldOffset(0x37A0)]
@@ -96,8 +95,15 @@ public unsafe struct SoloParamRepository
     public long EquipModelMapCount;
 
     [FieldOffset(0x37B0)]
-    public ulong Unk_37B0;
+    [Source("first member of the map at 37B8")]
+    public nint PlayRegionMapAllocator;
 
+    /// <summary>Map from a matching area ID to its PlayRegionParam row.</summary>
     [FieldOffset(0x37B8)]
-    public ulong Unk_37B8;
+    [Source("D51020 fills it from PlayRegionParam.matchAreaId, D4FEB0 searches it for D33E30")]
+    public nint PlayRegionMap;
+
+    [FieldOffset(0x37C0)]
+    [Source("element count of the map at PlayRegionMap")]
+    public long PlayRegionMapCount;
 }

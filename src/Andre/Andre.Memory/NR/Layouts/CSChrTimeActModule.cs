@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSChrTimeActModule. Its size isn't known: the struct ends at the last field found. Animations whose time act events are being played</summary>
-[GameClass("CS::CSChrTimeActModule", Vtable = 0x2C10678)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xFD)]
+/// <summary>CS::CSChrTimeActModule. Animations whose time act events are being played</summary>
+[GameClass("CS::CSChrTimeActModule", Vtable = 0x2C10678, Size = 0x100)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x100)]
 public unsafe struct CSChrTimeActModule
 {
     [FieldOffset(0x0)]
@@ -40,6 +40,7 @@ public unsafe struct CSChrTimeActModule
     [Source("behaviour script act 2020, function 417B10")]
     public int SpecialInterpolationAnimId;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xFC)]
     public byte Unk_FC;
 }

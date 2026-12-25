@@ -20,8 +20,9 @@ public unsafe struct CSHitMtrlMan
     [Source("100 numbers of 4 bytes, filled from replaceMateiralId_Rain where the weather makes the ground wet; 554E30 reads it by the material id modulo 100 and adds the hundreds back")]
     public nint RainMaterialIds;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSHitMtrlManImp+7C; copied to CS::CSHitMtrlManImp+1C; compared with 0.</summary>
     [FieldOffset(0x18)]
-    public uint Unk_18;
+    public ulong Unk_18;
 
     /// <summary>Converter through which physics asks for the replaced material</summary>
     [FieldOffset(0x20)]

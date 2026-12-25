@@ -45,11 +45,8 @@ public unsafe struct CSEzWork
     public nint DLPlainAdaptiveMutex_1_70;
 
     [FieldOffset(0xA8)]
-    [Source("vtable of an embedded CS::CSEzUpdateTask<CS::CSEzRabbitTask,CS::CSEzWork>, whose own fields aren't traced")]
-    public nint FinishTask;
-
-    [FieldOffset(0xC8)]
-    public CSEzWork* Unk_C8;
+    [Source("same use as in ER, function FB02D0")]
+    public CSEzUpdateTask_CSEzRabbitTask_CSEzWork FinishTask;
 
     [FieldOffset(0xD8)]
     [Source("list allocator")]
@@ -60,6 +57,7 @@ public unsafe struct CSEzWork
     [Source("the constructor adds each numbered thread, FB10D0 wakes them")]
     public nint ThreadsHead;
 
+    /// <summary>Not named yet. Seen: inc; tested for 0; set to 0.</summary>
     [FieldOffset(0xE8)]
     public ulong Unk_E8;
 }

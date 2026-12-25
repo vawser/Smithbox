@@ -108,6 +108,7 @@ public unsafe struct SoundRegionMan
     [Source("from the region at +2C0; DB1A00 uses it instead of MapDefaultInfoParam.isDisableAutoCliffWind")]
     public sbyte DisablesCliffWind;
 
+    /// <summary>Not named yet. Seen: passed as rcx to AD26E0; passed as rcx to AD2710; passed as rcx to E1D770.</summary>
     [FieldOffset(0x370)]
     public ulong Unk_370;
 

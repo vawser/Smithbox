@@ -10,6 +10,7 @@ public unsafe struct CSDlcPlatformImp_forSteam
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: returned by E0A8D0 virtual CS::CSDlcPlatformImp_forSteam[38]; set to 0; set to 2.</summary>
     [FieldOffset(0x8)]
     public uint Unk_8;
 

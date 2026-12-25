@@ -10,8 +10,9 @@ public unsafe struct CSChrFallModule
     [FieldOffset(0x0)]
     public CSChrModuleBase Base;
 
+    /// <summary>Not named yet. Seen: set to a new object of 40h bytes; compared with 0; tested for 0.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    public nint Unk_10;
 
     /// <summary>Time in seconds the falling character has hung on something without landing.</summary>
     [FieldOffset(0x18)]

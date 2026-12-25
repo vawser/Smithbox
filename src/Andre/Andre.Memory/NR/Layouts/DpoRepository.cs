@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::DpoRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded domain shaders (DPO)</summary>
-[GameClass("CS::DpoRepositoryImp", Vtable = 0x2C93D58)]
+/// <summary>CS::DpoRepositoryImp. Holds the loaded domain shaders (DPO)</summary>
+[GameClass("CS::DpoRepositoryImp", Vtable = 0x2C93D58, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct DpoRepository
 {

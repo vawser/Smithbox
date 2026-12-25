@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSEmkResManImp. Its size isn't known: the struct ends at the last field found. Loads and keeps the event scripts.</summary>
-[GameClass("CS::CSEmkResManImp", Vtable = 0x2CA6760)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x4F8)]
+/// <summary>CS::CSEmkResManImp. Loads and keeps the event scripts.</summary>
+[GameClass("CS::CSEmkResManImp", Vtable = 0x2CA6760, Size = 0x500)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x500)]
 public unsafe struct CSEmkResMan
 {
     [FieldOffset(0x0)]
@@ -35,12 +35,42 @@ public unsafe struct CSEmkResMan
     [Source("E26BE0 requests event:/common_func.emevd")]
     public nint CommonFuncEmevdFile;
 
+    [FieldOffset(0x4B8)]
+    [Source("first member of the tree at 4C0")]
+    public nint AreaScriptsAllocator;
+
+    /// <summary>Map from an area number to its event script.</summary>
     [FieldOffset(0x4C0)]
-    public ulong Unk_4C0;
+    [Source("E25500 looks a number up to 99 up in it and tells the area loader 623E80 whether the script is loaded")]
+    public nint AreaScripts;
 
+    [FieldOffset(0x4C8)]
+    [Source("element count of the tree at AreaScripts, set to 0 by constructor E24E00")]
+    public ulong AreaScriptCount;
+
+    [FieldOffset(0x4D0)]
+    [Source("first member of the tree at 4D8")]
+    public nint BlockScriptsAllocator;
+
+    /// <summary>Map from a packed map ID to the event script of that map block.</summary>
     [FieldOffset(0x4D8)]
-    public ulong Unk_4D8;
+    [Source("E25C20 looks a map ID up in it for WorldBlockRes 67A070")]
+    public nint BlockScripts;
 
+    [FieldOffset(0x4E0)]
+    [Source("element count of the tree at BlockScripts, set to 0 by constructor E24E00")]
+    public ulong BlockScriptCount;
+
+    [FieldOffset(0x4E8)]
+    [Source("first member of the tree at 4F0")]
+    public nint LodScriptsAllocator;
+
+    /// <summary>Map from a packed map ID to the event script of that distant map block.</summary>
     [FieldOffset(0x4F0)]
-    public ulong Unk_4F0;
+    [Source("E262D0 looks a map ID up in it for WorldLodBlockRes 64FB50")]
+    public nint LodScripts;
+
+    [FieldOffset(0x4F8)]
+    [Source("element count of the tree at LodScripts, set to 0 by constructor E24E00")]
+    public ulong LodScriptCount;
 }

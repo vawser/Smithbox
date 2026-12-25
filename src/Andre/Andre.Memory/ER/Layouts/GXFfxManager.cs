@@ -16,6 +16,8 @@ public unsafe struct GXFfxManager
     [FieldOffset(0x10)]
     public ulong Unk_10;
 
+    /// <summary>Scene control the manager belongs to</summary>
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("constructor 1CCC8C0 stores its argument, called by the scene control; 1CCCCB0 hands it to each new adapter")]
+    public GXFfxSceneCtrl* SceneControl;
 }

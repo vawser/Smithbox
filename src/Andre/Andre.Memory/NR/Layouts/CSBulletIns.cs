@@ -9,10 +9,7 @@ namespace Andre.Memory.NR;
 public unsafe struct CSBulletIns
 {
     [FieldOffset(0x0)]
-    public nint Vtable;
-
-    [FieldOffset(0x8)]
-    public ulong Unk_8;
+    public FieldInsBase Base;
 
     /// <summary>Current position</summary>
     [FieldOffset(0x10)]
@@ -44,6 +41,7 @@ public unsafe struct CSBulletIns
     [Source("354AF0 takes it from the call and advances the random generator by it")]
     public int ShotNumber;
 
+    /// <summary>Not named yet. Seen: is an index into a table.</summary>
     [FieldOffset(0x5C)]
     public uint Unk_5C;
 
@@ -62,14 +60,20 @@ public unsafe struct CSBulletIns
     [Source("353CB0 stops it as HitSfxDeleteType says and drops the reference")]
     public nint Sfx;
 
+    /// <summary>Object the bullet's sounds play on</summary>
     [FieldOffset(0x70)]
-    public ulong Unk_70;
+    [Source("354420 plays the bullet's sounds on it, 353BB0 stops and frees it")]
+    public MoWwiseSoundObj* Sound;
 
+    /// <summary>Running sound of the bullet; an invalid ID when there is none</summary>
     [FieldOffset(0x78)]
-    public ulong Unk_78;
+    [Source("353BB0 stops the sound with it and then stores an invalid ID, as in ER")]
+    public ulong SoundPlayId1;
 
+    /// <summary>Second running sound of the bullet; an invalid ID when there is none</summary>
     [FieldOffset(0x80)]
-    public ulong Unk_80;
+    [Source("353BB0 stops the sound with it and then stores an invalid ID, as in ER")]
+    public ulong SoundPlayId2;
 
     /// <summary>The states the bullet goes through, in order</summary>
     [FieldOffset(0x88)]
@@ -111,17 +115,28 @@ public unsafe struct CSBulletIns
     [Source("353590 looks up EquipParamGoods with it (isEstablishment), nothing happens when negative")]
     public int GoodsId;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +98 (UInt64); points to an object: reads its +0 (UInt64); points to an object: reads its +68 (UInt64).</summary>
     [FieldOffset(0x1B8)]
     public ulong Unk_1B8;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +28 (UInt64); points to an object: reads its +10 (UInt64); copied to another object.</summary>
     [FieldOffset(0x1D8)]
     public ulong Unk_1D8;
 
+    /// <summary>First of the targets the shot was given, one or more</summary>
     [FieldOffset(0x1E8)]
-    public ulong Unk_1E8;
+    [Source("33CA20 copies the entries of 50h bytes, 34CCF0 picks one of them")]
+    public nint TargetsBegin;
 
+    /// <summary>End of the targets of the shot</summary>
+    [FieldOffset(0x1F0)]
+    [Source("33CA20 copies the entries up to it")]
+    public nint TargetsEnd;
+
+    /// <summary>Its hits are sent to the other players</summary>
     [FieldOffset(0x20B)]
-    public byte Unk_20B;
+    [Source("3540B0 adds a bullet hit message for the other players when it is set")]
+    public bool IsHitSynced;
 
     /// <summary>Uses the override speed</summary>
     [FieldOffset(0x218)]
@@ -143,11 +158,17 @@ public unsafe struct CSBulletIns
     [Source("same use as in ER, function 34EEE0")]
     public int EmitterSyncId;
 
+    /// <summary>Random number generator of the shot</summary>
+    [FieldOffset(0x278)]
+    [Source("354AF0 takes numbers from it after it advanced it by ShotNumber")]
+    public nint Random;
+
     /// <summary>List of what was already hit, shared by the bullets of one shot</summary>
     [FieldOffset(0x298)]
     [Source("343080 makes it from Bullet.isUseSharedHitList and dmgHitRecordLifeTime, counted by reference")]
     public DmgHitRecord* SharedHitRecord;
 
+    /// <summary>Not named yet. Seen: compared with -1; copied to another object.</summary>
     [FieldOffset(0x2B8)]
     public uint Unk_2B8;
 
@@ -206,6 +227,31 @@ public unsafe struct CSBulletIns
     [Source("constructor 34A1A0 builds it with TargetingOwner")]
     public CSTargetingSystemBase TargetingSystem;
 
+    /// <summary>What the bullet homes in on: 0 nothing, 1 to 3 a point on a character, 4 a point on the map, 5 a height above a character's feet</summary>
+    [FieldOffset(0x530)]
+    [Source("348EE0 works out the target's place by it")]
+    public byte TargetKind;
+
+    /// <summary>Character that is homed in on</summary>
+    [FieldOffset(0x538)]
+    [Source("348D90 sends it for the kinds 1, 2, 3 and 5; constructor 348260 sets -1")]
+    public ulong TargetHandle;
+
+    /// <summary>Lock-on point that is homed in on</summary>
+    [FieldOffset(0x540)]
+    [Source("constructor 348260 clears it; 348D90 tells the other players whether there is one")]
+    public nint TargetLockPoint;
+
+    /// <summary>Place on the map that is homed in on, for kind 4</summary>
+    [FieldOffset(0x564)]
+    [Source("348D90 sends it in place of the character for kind 4")]
+    public Vector3 MapTargetPosition;
+
+    /// <summary>Map MapTargetPosition is relative to</summary>
+    [FieldOffset(0x570)]
+    [Source("348D90 sends it with MapTargetPosition; constructor 348260 sets -1")]
+    public int MapTargetMapId;
+
     /// <summary>
     /// Bit 0: IsActive. The bullet is live (set when the bullet starts, cleared when it is freed)<br/>
     /// Bit 1: IsStateFinished. The current state is over (set by the state update, moves the sequence on)<br/>
@@ -241,8 +287,10 @@ public unsafe struct CSBulletIns
     [Source("row +9E, Bullet.bulletSfxDeleteType_byHit; -1 none")]
     public sbyte HitSfxDeleteType;
 
+    /// <summary>How the SFX goes away when it was not a hit that ended the bullet, or -1 for what the row says</summary>
     [FieldOffset(0x584)]
-    public byte Unk_584;
+    [Source("353CB0 uses it when HitSfxDeleteType is -1, and the Bullet row when both are")]
+    public sbyte EndSfxDeleteType;
 
     /// <summary>Handles state 1, waiting</summary>
     [FieldOffset(0x590)]
@@ -264,9 +312,11 @@ public unsafe struct CSBulletIns
     [Source("list link of the manager")]
     public CSBulletIns* Next;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +20 (UInt64); tested for 0; set to 0.</summary>
     [FieldOffset(0x620)]
     public ulong Unk_620;
 
+    /// <summary>Not named yet. Seen: compared with 0; passed as rdx to virtual 48 of CS::CSBulletIns; set to 0.</summary>
     [FieldOffset(0x628)]
     public ulong Unk_628;
 }

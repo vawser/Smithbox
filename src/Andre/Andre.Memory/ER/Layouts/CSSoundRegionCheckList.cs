@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSSoundRegionCheckList. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSSoundRegionCheckList", Vtable = 0x2B5D460)]
+/// <summary>CS::CSSoundRegionCheckList</summary>
+[GameClass("CS::CSSoundRegionCheckList", Vtable = 0x2B5D460, Size = 0x78)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x78)]
 public unsafe struct CSSoundRegionCheckList
 {
@@ -90,9 +90,11 @@ public unsafe struct CSSoundRegionCheckList
     [Source("region that contains the player so far")]
     public nint FoundRegion;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x68)]
     public ulong Unk_68;
 
+    /// <summary>Not named yet. Seen: compared with 0; tested for 0; set to 0.</summary>
     [FieldOffset(0x70)]
     public ulong Unk_70;
 }

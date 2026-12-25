@@ -22,15 +22,18 @@ public unsafe struct CSRemo
     [Source("59258B7 writes the block number of a map ID, at most 99")]
     public int MapBlock;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x2C)]
     public byte Unk_2C;
 
     [FieldOffset(0x2D)]
     public byte Unk_2D;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x2E)]
     public byte Unk_2E;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x2F)]
     public byte Unk_2F;
 }

@@ -12,7 +12,8 @@ public unsafe struct GXVisibilityQueryPool
     public nint Allocator;
 
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("1B4EB40 frees the list FreeQueriesBegin with it; 1B4EC90 grows it")]
+    public nint FreeQueriesAllocator;
 
     [FieldOffset(0x10)]
     [Source("queries are taken from here; function 1B4EDF0 puts released ones back")]
@@ -27,7 +28,8 @@ public unsafe struct GXVisibilityQueryPool
     public nint FreeQueriesCapacityEnd;
 
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("1B4EB40 frees the list ActiveQueriesBegin with it; 1B4EC90 grows it")]
+    public nint ActiveQueriesAllocator;
 
     /// <summary>Queries in use.</summary>
     [FieldOffset(0x30)]
@@ -43,7 +45,8 @@ public unsafe struct GXVisibilityQueryPool
     public nint ActiveQueriesCapacityEnd;
 
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("1B4EB40 frees the list ReleasedQueriesBegin with it")]
+    public nint ReleasedQueriesAllocator;
 
     /// <summary>Queries that are no longer needed and go back to the free list.</summary>
     [FieldOffset(0x50)]

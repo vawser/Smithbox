@@ -10,9 +10,11 @@ public unsafe struct CSPrefetchForSlowStorageStep
     [FieldOffset(0x0)]
     public CSStepLocal_CSPrefetchForSlowStorageStep Base;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 10B370.</summary>
     [FieldOffset(0xA8)]
     public ulong Unk_A8;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: reads its +8 (UInt64).</summary>
     [FieldOffset(0xB0)]
     public ulong Unk_B0;
 }

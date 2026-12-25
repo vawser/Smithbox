@@ -38,8 +38,10 @@ public unsafe struct BulletField
     [Source("3A92E0 compares the distance with it")]
     public float Radius;
 
+    /// <summary>A bullet that enters loses its velocity before it is pushed</summary>
     [FieldOffset(0x38)]
-    public byte Unk_38;
+    [Source("3A92E0 sets the velocity to 0 (399E50) before the push when it is set")]
+    public bool StopsBullets;
 
     /// <summary>Bullet.attachEffectType: 1 pushes force-magic bullets, 2 draws flare bullets to it, 3 pushes dark force-magic bullets, 4 and 5 erase bullets with the A or B flag, 6 detonates remotely</summary>
     [FieldOffset(0x39)]

@@ -14,6 +14,7 @@ public unsafe struct KeywordViewModel
     [FieldOffset(0x10)]
     public nint MenuInputHistory;
 
+    /// <summary>Not named yet. Seen: tested for 0.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 

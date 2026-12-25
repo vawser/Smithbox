@@ -10,6 +10,7 @@ public unsafe struct CSChrBehaviorSyncModule
     [FieldOffset(0x0)]
     public CSChrModuleBase Base;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 

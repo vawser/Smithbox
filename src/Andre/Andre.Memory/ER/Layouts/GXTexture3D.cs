@@ -25,6 +25,7 @@ public unsafe struct GXTexture3D
     [Source("1A063F0 creates one, for the last mip level; no loop")]
     public nint UnorderedAccessView;
 
+    /// <summary>Not named yet. Seen: returned by 1A06120 virtual GXBS::GXTexture3D[68]; set to 0.</summary>
     [FieldOffset(0x58)]
     public uint Unk_58;
 }

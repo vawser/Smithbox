@@ -60,6 +60,7 @@ public unsafe struct CSEventMan
     [Source("constructor 5F5540 makes it with 6115E0")]
     public CSEventFadeWarpCtrl* FadeWarpCtrl;
 
+    /// <summary>Not named yet. Seen: set to a new object of 1D8h bytes; passed as rcx to 614540; passed as rcx to 614590.</summary>
     [FieldOffset(0x88)]
     public CSEventMan_88* Unk_88;
 
@@ -70,6 +71,8 @@ public unsafe struct CSEventMan
     [FieldOffset(0x98)]
     public nint FD4StepTemplateBase_CSEventScenarioRecollectionCtrl_FD4StepBaseInterfa;
 
+    /// <summary>The event flag for night is set.</summary>
     [FieldOffset(0xA1)]
-    public byte Unk_A1;
+    [Source("5F7930 stores the state of the event flag GameSystemCommonParam.nightTimeFlag here at each update")]
+    public bool IsNight;
 }

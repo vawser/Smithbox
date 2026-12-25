@@ -9,4 +9,7 @@ public unsafe struct CSEzUpdateTask_CSEzRabbitTask_WorldChrMan
 {
     [FieldOffset(0x0)]
     public CSEzRabbitTask Base;
+
+    [FieldOffset(0x20)]
+    public WorldChrMan* WorldChrMan;
 }

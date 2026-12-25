@@ -10,6 +10,7 @@ public unsafe struct MsgTagMan
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x5C8C)]
     public byte Unk_5C8C;
 }

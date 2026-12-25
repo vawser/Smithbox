@@ -135,16 +135,24 @@ public unsafe struct CSFlipperImp
     [Source("set each frame by a playing cutscene (CSRemoMan), cleared each frame")]
     public bool IsFixedStepAsked;
 
+    /// <summary>Debug: True to show the frame rate</summary>
+    [FieldOffset(0x2CB)]
+    [Source("E85E40 stores the setting Graphics.DbgDraw.DispFps")]
+    public bool IsFpsShown;
+
     /// <summary>Speed of the whole game; 1 is normal, 0.5 is half speed</summary>
     [FieldOffset(0x2CC)]
     [Source("multiplied with DeltaTime for the time step of all tasks (DED8D0); 1 by default")]
     public float TimeScale;
 
+    /// <summary>Not named yet. Seen: set to the result of 57560DD.</summary>
     [FieldOffset(0x2D0)]
     public byte Unk_2D0;
 
+    /// <summary>Seconds that CatchUpDelay starts from</summary>
     [FieldOffset(0x2D4)]
-    public float Unk_2D4;
+    [Source("E85E70 copies it to CatchUpDelay")]
+    public float CatchUpDelayLength;
 
     /// <summary>Seconds left before the timing may make up for late frames in the background</summary>
     [FieldOffset(0x2D8)]

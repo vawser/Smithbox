@@ -10,11 +10,15 @@ public unsafe struct CSHkBehCharaCreater
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Slots of the characters being created</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("C147D0 creates it, entries of 48h bytes")]
+    public nint Slots;
 
+    /// <summary>Number of slots</summary>
     [FieldOffset(0x28)]
-    public uint Unk_28;
+    [Source("C147D0 sets it to 600h")]
+    public int SlotCapacity;
 
     [FieldOffset(0x30)]
     public DLPlainLightMutex DLPlainLightMutex;

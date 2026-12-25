@@ -11,8 +11,10 @@ public unsafe struct CSChrTaeAnimEvent
     public nint Vtable;
 
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    public uint Unk_10;
 
+    /// <summary>Character that plays the animation</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("425F90 reads the modules of the character from it")]
+    public ChrIns* Owner;
 }

@@ -10,6 +10,8 @@ public unsafe struct CSTrophyImp
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>The part that talks to the trophy service of the platform.</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("E75480 creates it, E75280 and E75460 pass their work on to it")]
+    public CSTrophyPlatformImp* PlatformImp;
 }

@@ -60,8 +60,15 @@ public unsafe struct EquipInventoryData
     [Source("1F5170 walks up to this plus 1; 1F61C0 saves it")]
     public int LastEntryIndex;
 
+    /// <summary>Number the next picked up item gets, for sorting by the order of pick-up.</summary>
+    [FieldOffset(0x74)]
+    [Source("constructor 1F4EF0 starts it at 1; 1F62A0 and 1F6AA0 add an entry with this number (754180) and count it up; saved with the entries (1F6780, 1F61C0)")]
+    public int NextAcquireNumber;
+
+    /// <summary>True for the storage box, false for the items a player carries.</summary>
     [FieldOffset(0x78)]
-    public byte Unk_78;
+    [Source("constructor argument of 1F4EF0; 1F6E70 skips the effects of carrying an item when it is set; same as in ER")]
+    public bool IsStorageBox;
 
     /// <summary>True for the local player's own inventory.</summary>
     [FieldOffset(0x79)]

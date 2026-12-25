@@ -7,6 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x15C)]
 public unsafe struct SfxDebugDrawer
 {
+    /// <summary>Not named yet. Seen: passed as r8 to virtual 0 of CS::CSSfxImp+1B0.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 

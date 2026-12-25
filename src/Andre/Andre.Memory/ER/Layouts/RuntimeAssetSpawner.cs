@@ -77,8 +77,10 @@ public unsafe struct RuntimeAssetSpawner
     [Source("the lot the last creation used, -1 before it")]
     public int RollingObjLotId;
 
+    /// <summary>Allocator of the rolling object list.</summary>
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("69A2C0 frees the entries of the list after it with it")]
+    public nint RollingObjAllocator;
 
     /// <summary>List of the rolling objects alive.</summary>
     [FieldOffset(0x38)]
@@ -155,8 +157,10 @@ public unsafe struct RuntimeAssetSpawner
     [Source("the ground ray is this long, centred on the player's height, 512 by default")]
     public float EnvObjRayHeight;
 
+    /// <summary>Allocator of the environment object list.</summary>
     [FieldOffset(0x78)]
-    public ulong Unk_78;
+    [Source("69A2C0 frees the entries of the list after it with it")]
+    public nint EnvObjAllocator;
 
     /// <summary>List of the environment objects alive.</summary>
     [FieldOffset(0x80)]

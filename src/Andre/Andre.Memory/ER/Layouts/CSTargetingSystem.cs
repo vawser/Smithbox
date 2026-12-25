@@ -26,6 +26,7 @@ public unsafe struct CSTargetingSystem
     [FieldOffset(0x2C0)]
     public nint TargetAccessorBase_2C0;
 
+    /// <summary>Not named yet. Seen: changed by a calculation with itself (xor CS::CSTargetingSystem+300); bits 1000h tested; bits 10000h tested.</summary>
     [FieldOffset(0x300)]
     public uint Unk_300;
 
@@ -39,8 +40,15 @@ public unsafe struct CSTargetingSystem
     [Source("AI Lua GetPrevTargetState returns it; 344CD0 copies TargetState here at each update")]
     public int PreviousTargetState;
 
+    /// <summary>Handle of the battle target one update earlier, -1 for none.</summary>
+    [FieldOffset(0x320)]
+    [Source("33BC70 moves BattleTargetHandle here each update")]
+    public long PreviousBattleTargetHandle;
+
+    /// <summary>Handle of the character the AI fights, -1 for none.</summary>
     [FieldOffset(0x328)]
-    public ulong Unk_328;
+    [Source("33BC70 stores the handle of the target while TargetState is 6, else -1")]
+    public long BattleTargetHandle;
 
     /// <summary>vtable of an embedded CS::CSTargetAccessorBase, whose own fields aren't traced</summary>
     [FieldOffset(0x380)]
@@ -58,9 +66,13 @@ public unsafe struct CSTargetingSystem
     [FieldOffset(0x430)]
     public nint TargetAccessorBase_430;
 
+    /// <summary>Seconds the character has been on a ladder.</summary>
     [FieldOffset(0x470)]
-    public float Unk_470;
+    [Source("33C320 counts it up to 30 while 4525D0 says the AI's character is on a ladder, else sets 0")]
+    public float LadderTime;
 
+    /// <summary>Seconds the target has been on a ladder near the character's height.</summary>
     [FieldOffset(0x474)]
-    public float Unk_474;
+    [Source("33C320 counts it up to 30 while the LadderState of the target (2C1CE0) is set and it is less than 5 metres higher or lower, else sets 0")]
+    public float TargetLadderTime;
 }

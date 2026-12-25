@@ -10,8 +10,10 @@ public unsafe struct GeomModelDelayCreator
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Allocator of the request list.</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("69E9A0 frees the list after it with it")]
+    public nint RequestAllocator;
 
     /// <summary>Start of the queued model requests.</summary>
     [FieldOffset(0x10)]
@@ -47,6 +49,13 @@ public unsafe struct GeomModelDelayCreator
     [Source("created in the constructor and started by update")]
     public CSEzWork* Work;
 
+    /// <summary>Memory of the work piece that is handed to the worker threads; holds an object only while the work runs.</summary>
     [FieldOffset(0xB0)]
-    public ulong Unk_B0;
+    [Source("69E4F0 takes 48 bytes for it, 69E9A0 waits for the work, destroys the object in it and frees the memory")]
+    public nint WorkItem;
+
+    /// <summary>Handle of the running work.</summary>
+    [FieldOffset(0xB8)]
+    [Source("69E9A0 waits for the work with it and releases it")]
+    public nint WorkHandle;
 }

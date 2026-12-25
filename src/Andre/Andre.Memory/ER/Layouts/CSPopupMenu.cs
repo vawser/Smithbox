@@ -20,6 +20,7 @@ public unsafe struct CSPopupMenu
     [Source("set when a popup window is opened (7F1E80); 80EB40 answers is-open by testing it")]
     public nint CurrentMenuJob;
 
+    /// <summary>Not named yet. Seen: is an index into a table at CS::CSPopupMenu+D0; set to 0.</summary>
     [FieldOffset(0x118)]
     public ulong Unk_118;
 
@@ -56,14 +57,17 @@ public unsafe struct CSPopupMenu
     [Source("ESD GetValueFromNumberSelectDialog returns it (77C0B0); the clear command sets -1")]
     public int NumberSelectResult;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; points to an object: calls its virtual 50.</summary>
     [FieldOffset(0x1B0)]
     public ulong Unk_1B0;
 
     [FieldOffset(0x1B8)]
     public WorldMapTileBackReader* WorldMapTileBackReader_1B8;
 
+    /// <summary>Number of system messages of the multiplayer waiting to be shown, 4 at most</summary>
     [FieldOffset(0x1D8)]
-    public ulong Unk_1D8;
+    [Source("7EF840 adds a text for 5F7180 only while fewer than 4 wait")]
+    public ulong AnnounceCount;
 
     /// <summary>False to keep tutorial messages from being shown</summary>
     [FieldOffset(0x1E0)]
@@ -89,36 +93,55 @@ public unsafe struct CSPopupMenu
     [FieldOffset(0x248)]
     public WorldMapTileBackReader* WorldMapTileBackReader_248;
 
+    /// <summary>World map data, also used by the compass</summary>
     [FieldOffset(0x250)]
-    public WorldMapViewModel* WorldMapViewModel;
+    [Source("made in 7EEB70, used by 777950 and 8880D0")]
+    public WorldMapView* WorldMap;
 
+    /// <summary>Data of the gesture menu</summary>
     [FieldOffset(0x258)]
-    public GestureEquipViewModel* GestureEquipViewModel;
+    [Source("made in the constructor 7ED130")]
+    public GestureEquipViewModel* GestureEquip;
 
+    /// <summary>Data of the multiplayer menu</summary>
     [FieldOffset(0x260)]
-    public MultiPlayViewModel* MultiPlayViewModel;
+    [Source("made in the constructor 7ED130")]
+    public MultiPlayViewModel* MultiPlay;
 
+    /// <summary>Data of the multiplayer password menu</summary>
     [FieldOffset(0x268)]
-    public KeywordViewModel* KeywordViewModel;
+    [Source("made in the constructor 7ED130")]
+    public KeywordViewModel* Keyword;
 
+    /// <summary>Data of the network menu</summary>
     [FieldOffset(0x270)]
-    public NetworkViewModel* NetworkViewModel;
+    [Source("made in the constructor 7ED130")]
+    public NetworkViewModel* Network;
 
+    /// <summary>Data of the top page of the main menu</summary>
     [FieldOffset(0x278)]
-    public MainTopViewModel* MainTopViewModel;
+    [Source("made in the constructor 7ED130")]
+    public MainTopViewModel* MainTop;
 
+    /// <summary>Data of the tutorial messages</summary>
     [FieldOffset(0x280)]
-    public CSTutorialViewModel* TutorialViewModel;
+    [Source("made in the constructor 7ED130, reset by 7EEAC0")]
+    public CSTutorialViewModel* Tutorial;
 
+    /// <summary>Data of the matchmaking menu</summary>
     [FieldOffset(0x288)]
-    public MatchingViewModel* MatchingViewModel;
+    [Source("made in the constructor 7ED130")]
+    public MatchingViewModel* Matching;
 
+    /// <summary>Not named yet. Seen: passed as rdx to AE6A00; set to 0.</summary>
     [FieldOffset(0x290)]
     public byte Unk_290;
 
+    /// <summary>Not named yet. Seen: compared with 0; address passed as rcx to 7AA890; address passed as rcx to 1BCBF0.</summary>
     [FieldOffset(0x298)]
     public ulong Unk_298;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to 1BCBF0; address passed as rcx to 7AA790; set to 0.</summary>
     [FieldOffset(0x2F8)]
     public ulong Unk_2F8;
 
@@ -132,6 +155,7 @@ public unsafe struct CSPopupMenu
     [Source("passed to MenuJob::WaitSec while the talk command list is set up (7F7FD0); 0.22 by default")]
     public float CommandListWaitTime;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 5683AFD; set to 0.</summary>
     [FieldOffset(0x318)]
     public ulong Unk_318;
 }

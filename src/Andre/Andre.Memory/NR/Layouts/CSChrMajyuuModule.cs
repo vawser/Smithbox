@@ -37,11 +37,17 @@ public unsafe struct CSChrMajyuuModule
 
     /// <summary>On the player: the beast still has to be set up for the first time.</summary>
     [FieldOffset(0x24)]
-    [Source("constructor sets it; 458960 prepares the beast once and clears it")]
+    [Source("458960 prepares the beast once while it is set and clears it; constructor 457270 starts it as false, what sets it was not found")]
     public bool NeedsBeastSetup;
 
+    /// <summary>The character should use the capsule of the beast.</summary>
+    [FieldOffset(0x25)]
+    [Source("469F00 copies it to CSChrPhysicsModule.UsesBeastCapsule and can clear it after a test against the physics world; constructor 457270 and 457690 set it")]
+    public bool WantsBeastCapsule;
+
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("first member of the list at SharedSpEffectList")]
+    public nint SharedSpEffectAllocator;
 
     /// <summary>On the beast: head of a list of SpEffect changes the player gets too.</summary>
     [FieldOffset(0x48)]
@@ -52,9 +58,11 @@ public unsafe struct CSChrMajyuuModule
     [Source("element count of the list at SharedSpEffectList")]
     public ulong SharedSpEffectCount;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x59)]
     public byte Unk_59;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x68)]
     public ulong Unk_68;
 }

@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSGparamRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded graphics parameter files (GPARAM)</summary>
-[GameClass("CS::CSGparamRepositoryImp", Vtable = 0x2C92238)]
+/// <summary>CS::CSGparamRepositoryImp. Holds the loaded graphics parameter files (GPARAM)</summary>
+[GameClass("CS::CSGparamRepositoryImp", Vtable = 0x2C92238, Size = 0xB8)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB8)]
 public unsafe struct CSGparamRepository
 {

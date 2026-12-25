@@ -7,8 +7,10 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x78)]
 public unsafe struct WeatherLotRegionMan
 {
+    /// <summary>Allocator of the region tree.</summary>
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("640A40 frees the entries of the tree after it with it")]
+    public nint MapRegionAllocator;
 
     /// <summary>Tree of each loaded map's weather lot regions, by map ID.</summary>
     [FieldOffset(0x8)]
@@ -20,8 +22,10 @@ public unsafe struct WeatherLotRegionMan
     [Source("grows and shrinks with the tree")]
     public long MapCount;
 
+    /// <summary>Allocator of the second tree.</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("641180 frees the entries of the tree after it with it")]
+    public nint FallbackMapRegionAllocator;
 
     /// <summary>Tree of regions used when the first tree has none around the player.</summary>
     [FieldOffset(0x20)]

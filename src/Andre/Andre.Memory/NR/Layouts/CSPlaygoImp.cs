@@ -18,10 +18,6 @@ public unsafe struct CSPlaygoImp
     [Source("constructor F7AFE0 makes it; the update F7B470 asks it for the install state")]
     public nint Platform;
 
-    /// <summary>vtable of an embedded CS::CSEzUpdateTask&lt;CS::CSEzRabbitTask,CS::CSPlaygoImp&gt;, whose own fields aren't traced</summary>
-    [FieldOffset(0x10)]
-    public nint EzUpdateTask_CSEzRabbitTask_CSPlaygoImp;
-
     /// <summary>The object the update task belongs to</summary>
     [FieldOffset(0x30)]
     [Source("constructor F7AFE0 writes its own object into the update task")]
@@ -37,6 +33,7 @@ public unsafe struct CSPlaygoImp
     [Source("the update F7B470 makes, runs and frees it")]
     public CSPrefetchForSlowStorageStep* PrefetchStep;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; passed as rcx to F61390.</summary>
     [FieldOffset(0x50)]
     public ulong Unk_50;
 

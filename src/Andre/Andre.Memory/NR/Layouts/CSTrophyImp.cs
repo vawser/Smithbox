@@ -10,9 +10,12 @@ public unsafe struct CSTrophyImp
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>The part that talks to the trophy service of the platform.</summary>
     [FieldOffset(0x8)]
-    public CSTrophyPlatformImp* TrophyPlatformImp;
+    [Source("FA3330 creates it, FA3780 passes its work on to it")]
+    public CSTrophyPlatformImp* PlatformImp;
 
+    /// <summary>Not named yet. Seen: changed by a calculation with itself (cmove CS::CSTrophyImp+10); compared with 0; set to 0.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 }

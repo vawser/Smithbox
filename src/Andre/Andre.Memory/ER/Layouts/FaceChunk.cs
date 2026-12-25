@@ -10,6 +10,7 @@ public unsafe struct FaceChunk
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: inc; set to 0.</summary>
     [FieldOffset(0x11E0)]
     public ulong Unk_11E0;
 }

@@ -24,7 +24,8 @@ public unsafe struct GXRenderingSystem
     public GXDrawSceneManager* DrawSceneManager;
 
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("1A07BA0 frees the list FreeSceneManagersBegin with it")]
+    public nint FreeSceneManagersAllocator;
 
     /// <summary>Draw scene managers that wait to be used again.</summary>
     [FieldOffset(0x30)]
@@ -35,8 +36,14 @@ public unsafe struct GXRenderingSystem
     [Source("end of the same list")]
     public nint FreeSceneManagersEnd;
 
+    [FieldOffset(0x40)]
+    [Source("third pointer of the list FreeSceneManagersBegin; 1A07BA0 clears it, 1A0DC80 compares it when adding")]
+    public nint FreeSceneManagersCapacityEnd;
+
+    /// <summary>Frame in which the draw scene manager was last emptied.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("1A08180 compares it with the frame counter of the graphics core and empties the draw scene manager lists only once per frame")]
+    public ulong LastResetFrame;
 
     [FieldOffset(0x50)]
     [Source("scene context created with the renderer's own init config")]
@@ -45,9 +52,6 @@ public unsafe struct GXRenderingSystem
     [FieldOffset(0xC500)]
     [Source("constructed in place")]
     public GXEnvironmentManager EnvironmentManager;
-
-    [FieldOffset(0xCF50)]
-    public uint Unk_CF50;
 
     /// <summary>Draws the models.</summary>
     [FieldOffset(0xD400)]
@@ -83,12 +87,15 @@ public unsafe struct GXRenderingSystem
     [Source("scene contexts add and remove themselves here")]
     public GXQualityListenerList* QualityListeners;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 10101h.</summary>
     [FieldOffset(0xD440)]
     public uint Unk_D440;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xD445)]
     public byte Unk_D445;
 
+    /// <summary>Not named yet. Seen: set to argument rcx; set to 0.</summary>
     [FieldOffset(0xD446)]
     public byte Unk_D446;
 
@@ -155,6 +162,7 @@ public unsafe struct GXRenderingSystem
     [Source("shaders get time 0 instead of TotalTime when set")]
     public bool UseZeroTime;
 
+    /// <summary>Not named yet. Seen: is an index into a table; used in add with GXSR::GXRenderingSystem+D4D4; add GXSR::GXRenderingSystem+D4D4.</summary>
     [FieldOffset(0xD4D4)]
     public uint Unk_D4D4;
 
@@ -164,36 +172,47 @@ public unsafe struct GXRenderingSystem
     [FieldOffset(0xD4F0)]
     public Vector4 Unk_D4F0;
 
+    /// <summary>Not named yet. Seen: is an index into a table; points to a table of 1-byte steps (UInt16); inc.</summary>
     [FieldOffset(0x13978)]
     public ulong Unk_13978;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x13980)]
     public ulong Unk_13980;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x13988)]
     public ulong Unk_13988;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x13990)]
     public ulong Unk_13990;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x13998)]
     public ulong Unk_13998;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x139A0)]
     public ulong Unk_139A0;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x139A8)]
     public ulong Unk_139A8;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x139B0)]
     public ulong Unk_139B0;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x139B8)]
     public ulong Unk_139B8;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x139C0)]
     public ulong Unk_139C0;
 
+    /// <summary>Not named yet. Seen: points to an object: calls its virtual 10; points to an object: reads its +0 (UInt64); passed as rcx to 13B4E0.</summary>
     [FieldOffset(0x139C8)]
     public ulong Unk_139C8;
 

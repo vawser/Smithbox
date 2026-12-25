@@ -149,7 +149,7 @@ public unsafe struct CSChrActionFlagModule
     /// Bit 3: IsThrownInvincible. Ordinary hits do nothing while the character is held in a throw (time act event 0 type 67 sets it; damage code 436530 then lets only the hit's kind 2 through)<br/>
     /// Bit 5: IsGuardWindow. The current animation guards (time act event 0 type 3 sets it with GuardBehaviorJudgeId; hit code 439E80 tests the guard only while it is set)<br/>
     /// Bit 7: DamageAnimDisabled (state machine 349 ダメージモーション無効か)<br/>
-    /// Bit 8: HasKnockBackOverride. KnockBackOverride counts for this frame (time act event 0 type 72 sets it and stores the value at 264)<br/>
+    /// Bit 8: HasKnockBackPushTime. KnockBackPushTime counts for this frame (time act event 0 type 72 sets it and stores the time at 264)<br/>
     /// Bit 12: IsWallBounceDisabled. The attack doesn't bounce off walls (time act event 0 type 56 sets it; 4389D0 returns before the wall reaction while it or bit 13 is set)<br/>
     /// Bit 13: IsWallBounceDisabled2. Same effect as IsWallBounceDisabled, set by another time act flag (time act event 0 type 57 sets it; 4389D0 returns before the wall reaction while it or bit 12 is set)<br/>
     /// Bit 14: IsTurningDisabled. The current animation doesn't let the character turn (inferred: time act event 0 type 7 sets it)<br/>
@@ -172,7 +172,7 @@ public unsafe struct CSChrActionFlagModule
     public readonly bool IsThrownInvincible => (Flags_58 >> 3 & 1) != 0;
     public readonly bool IsGuardWindow => (Flags_58 >> 5 & 1) != 0;
     public readonly bool DamageAnimDisabled => (Flags_58 >> 7 & 1) != 0;
-    public readonly bool HasKnockBackOverride => (Flags_58 >> 8 & 1) != 0;
+    public readonly bool HasKnockBackPushTime => (Flags_58 >> 8 & 1) != 0;
     public readonly bool IsWallBounceDisabled => (Flags_58 >> 12 & 1) != 0;
     public readonly bool IsWallBounceDisabled2 => (Flags_58 >> 13 & 1) != 0;
     public readonly bool IsTurningDisabled => (Flags_58 >> 14 & 1) != 0;
@@ -196,6 +196,7 @@ public unsafe struct CSChrActionFlagModule
     [Source("EnemyIns virtual 458 (4DAA60) adds these bits to the model mask; time act event 713 sets them through 3E8720")]
     public fixed int ShownModelMask[4];
 
+    /// <summary>Not named yet. Seen: address passed as rdx to 42C120; set to 0.</summary>
     [FieldOffset(0xC0)]
     public byte Unk_C0;
 
@@ -249,11 +250,28 @@ public unsafe struct CSChrActionFlagModule
     [Source("time act event 522 stores its argument; 3E7670 resets it each frame to NpcParam.disableLockOnAng; 3C9D20 draws it as a cone")]
     public float DisableLockOnAngle;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSChrActionFlagModule+230; set to the result of 5E1DD33; set to 0.</summary>
     [FieldOffset(0x234)]
     public uint Unk_234;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSChrActionFlagModule+238; set to the result of 5E1DD33; returned by 3E8850.</summary>
     [FieldOffset(0x23C)]
     public uint Unk_23C;
+
+    /// <summary>Multiplier for the forward part of the root motion; 1 is normal.</summary>
+    [FieldOffset(0x240)]
+    [Source("time act event 800 stores its first value through 3E7AB0; 3E7A10 multiplies the z part of the movement with it")]
+    public float ForwardMotionRate;
+
+    /// <summary>Multiplier for the sideways part of the root motion; 1 is normal.</summary>
+    [FieldOffset(0x244)]
+    [Source("time act event 800 stores its second value through 3E7AB0; 3E7A10 multiplies the x part of the movement with it")]
+    public float SideMotionRate;
+
+    /// <summary>Multiplier for the vertical part of the root motion; 1 is normal.</summary>
+    [FieldOffset(0x248)]
+    [Source("time act event 800 stores its third value through 3E7AB0; 3E7A10 multiplies the y part of the movement with it")]
+    public float VerticalMotionRate;
 
     /// <summary>Behaviour judge ID of the current guard; -1 is none.</summary>
     [FieldOffset(0x24C)]
@@ -270,10 +288,10 @@ public unsafe struct CSChrActionFlagModule
     [Source("special effect check 50C6C0 compares SpEffectParam.wetConditionDepth with it; reset to 0 each frame")]
     public byte WetConditionDepth;
 
-    /// <summary>Knockback value of the animation, used while HasKnockBackOverride is set.</summary>
+    /// <summary>Time in seconds the attacker is pushed back for when the distance to the hit character has to grow, used while HasKnockBackPushTime is set.</summary>
     [FieldOffset(0x264)]
-    [Source("time act event 0 type 72 stores its argument when it is above 0, else 0")]
-    public float KnockBackOverride;
+    [Source("time act event 0 type 72 stores its argument when it is above 0, else 0; 438DD0 divides the distance by it and hands it to 453EB0 as the time of the push")]
+    public float KnockBackPushTime;
 
     /// <summary>
     /// Flags collected during this frame; they are read from Flags_26C in the next one.<br/>

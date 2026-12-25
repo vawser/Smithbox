@@ -15,6 +15,7 @@ public unsafe struct FD4FileManager
     [Source("27D5F80 looks files up through it")]
     public CSFileRepository* FileRepository;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +B0 (UInt64); points to an object: reads its +A8 (UInt64).</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 

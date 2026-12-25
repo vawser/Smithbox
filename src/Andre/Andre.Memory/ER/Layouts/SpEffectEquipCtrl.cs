@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::SpEffectEquipCtrl. Its size isn't known: the struct ends at the last field found. Keeps the SpEffects that come from one kind of equipment or param on a character</summary>
-[GameClass("CS::SpEffectEquipCtrl", Vtable = 0x2A4F730)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x24)]
+/// <summary>CS::SpEffectEquipCtrl. Keeps the SpEffects that come from one kind of equipment or param on a character</summary>
+[GameClass("CS::SpEffectEquipCtrl", Vtable = 0x2A4F730, Size = 0x28)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct SpEffectEquipCtrl
 {
     [FieldOffset(0x0)]

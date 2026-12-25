@@ -9,4 +9,11 @@ public unsafe struct CSSgEzDraw
 {
     [FieldOffset(0x0)]
     public GXSgEntity Base;
+
+    /// <summary>vtable of an embedded GXBS::GXDrawItem, whose own fields aren't traced</summary>
+    [FieldOffset(0x80)]
+    public nint GXDrawItem;
+
+    [FieldOffset(0x88)]
+    public CSEzDraw* EzDraw;
 }

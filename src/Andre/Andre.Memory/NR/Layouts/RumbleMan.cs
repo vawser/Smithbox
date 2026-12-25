@@ -35,6 +35,7 @@ public unsafe struct RumbleMan
     [Source("start of the deque used by 586220")]
     public nint UsedPortsAllocator;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); tested for 0.</summary>
     [FieldOffset(0x5230)]
     public ulong Unk_5230;
 

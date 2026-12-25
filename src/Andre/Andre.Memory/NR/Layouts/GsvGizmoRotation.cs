@@ -22,6 +22,7 @@ public unsafe struct GsvGizmoRotation
     [FieldOffset(0x14)]
     public byte Unk_14;
 
+    /// <summary>Not named yet. Seen: returned by D0B410; asked for through D0B410 by D01FD0; tested for 0.</summary>
     [FieldOffset(0x18)]
     public byte Unk_18;
 }

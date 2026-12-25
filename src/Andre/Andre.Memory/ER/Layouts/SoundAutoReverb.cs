@@ -36,6 +36,7 @@ public unsafe struct SoundAutoReverb
     [Source("DBE800 drops hits whose slope is within +64 of flat")]
     public bool IsFloorIgnored;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x6)]
     public byte Unk_6;
 

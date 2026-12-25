@@ -33,15 +33,29 @@ public unsafe struct CSNetworkUserManager
     [Source("constructor stores the member function the task calls")]
     public nint TaskFunction;
 
+    [FieldOffset(0xB8)]
+    [Source("first member of the list CAC640 adds to")]
+    public nint TextChecksAllocator;
+
+    /// <summary>List of requests the platform answers.</summary>
     [FieldOffset(0xC0)]
-    public ulong Unk_C0;
+    [Source("CAC640 adds a request with a UTF-8 text once the platform library has taken it, CBDCF0 calls it as a step of the text check")]
+    public nint TextChecksHead;
 
     [FieldOffset(0xC8)]
-    public ulong Unk_C8;
+    [Source("CAC640 raises it")]
+    public long TextCheckCount;
 
+    [FieldOffset(0xD0)]
+    [Source("first member of the list CAC9C0 adds to")]
+    public nint WideTextChecksAllocator;
+
+    /// <summary>List of requests the platform answers.</summary>
     [FieldOffset(0xD8)]
-    public ulong Unk_D8;
+    [Source("CAC9C0 adds a request with a UTF-16 text once the platform library has taken it, CBDCF0 calls it as a step of the text check")]
+    public nint WideTextChecksHead;
 
     [FieldOffset(0xE0)]
-    public ulong Unk_E0;
+    [Source("CAC9C0 raises it")]
+    public long WideTextCheckCount;
 }

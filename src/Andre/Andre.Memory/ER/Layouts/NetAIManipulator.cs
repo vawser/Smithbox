@@ -73,6 +73,7 @@ public unsafe struct NetAIManipulator
     [Source("set for each received state, virtual 170 clears it")]
     public bool HasNewState;
 
+    /// <summary>Not named yet. Seen: returned by 3D3550 virtual CS::NetAIManipulator[178]; set to 0.</summary>
     [FieldOffset(0x1DE)]
     public byte Unk_1DE;
 }

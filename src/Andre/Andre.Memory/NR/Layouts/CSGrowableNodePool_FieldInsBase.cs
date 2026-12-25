@@ -20,6 +20,8 @@ public unsafe struct CSGrowableNodePool_FieldInsBase
     [Source("inferred: destructor 701540 frees it as an aligned block, the only one of the two; the other holds plain numbers in ER")]
     public nint Items;
 
+    /// <summary>Array of the slot numbers in use</summary>
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("inferred: destructor 701540 frees it as plain memory, the same template and order as the pool of map pieces")]
+    public nint ActiveIndices;
 }

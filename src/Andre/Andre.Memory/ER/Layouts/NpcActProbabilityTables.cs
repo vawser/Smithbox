@@ -8,7 +8,8 @@ namespace Andre.Memory.ER;
 public unsafe struct NpcActProbabilityTables
 {
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("map allocator, 374900 frees with it")]
+    public nint FieldsByGroupAllocator;
 
     /// <summary>Head of the map from act group to the numbers of the param fields in that group.</summary>
     [FieldOffset(0x8)]
@@ -20,7 +21,8 @@ public unsafe struct NpcActProbabilityTables
     public long GroupCount;
 
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("map allocator, 374900 frees with it")]
+    public nint FieldByBehaviorAllocator;
 
     /// <summary>Head of the map from behavior ID to the number of its param field.</summary>
     [FieldOffset(0x20)]
@@ -32,7 +34,8 @@ public unsafe struct NpcActProbabilityTables
     public long BehaviorCount;
 
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("map allocator, 374900 frees with it")]
+    public nint CharacterTablesAllocator;
 
     /// <summary>Head of the map from character to the param rows it added and the probabilities that result.</summary>
     [FieldOffset(0x38)]

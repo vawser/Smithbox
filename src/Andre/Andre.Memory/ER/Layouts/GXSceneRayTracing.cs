@@ -7,6 +7,18 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1C0)]
 public unsafe struct GXSceneRayTracing
 {
+    [FieldOffset(0x0)]
+    [Source("1A5C000 makes the ambient occlusion textures only when it is set")]
+    public bool MakesAoTextures;
+
+    [FieldOffset(0x1)]
+    [Source("1A5C000 makes the sun shadow textures only when it is set")]
+    public bool MakesSunShadowTextures;
+
+    [FieldOffset(0x2)]
+    [Source("1A5C000 halves the width and height of the sun shadow texture when set")]
+    public bool IsSunShadowHalfSize;
+
     [FieldOffset(0x4)]
     [Source("textures are made again when it changes")]
     public uint Width;

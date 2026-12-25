@@ -35,9 +35,11 @@ public unsafe struct CSFastTravelOverrideRegionMan
     [FieldOffset(0x30)]
     public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 5573CFF.</summary>
     [FieldOffset(0x260)]
     public ulong Unk_260;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as r9 to 5573CFF.</summary>
     [FieldOffset(0x268)]
     public ulong Unk_268;
 }

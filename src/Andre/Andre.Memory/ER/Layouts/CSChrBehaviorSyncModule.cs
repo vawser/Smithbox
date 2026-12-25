@@ -10,6 +10,10 @@ public unsafe struct CSChrBehaviorSyncModule
     [FieldOffset(0x0)]
     public CSChrModuleBase Base;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
+
     /// <summary>Time in seconds during which states from the network are ignored after a throw.</summary>
     [FieldOffset(0x18)]
     [Source("function 423AE0 sets it from GameSystemCommonParam.ignorNetStateSyncTime_ForThrow, 4240B0 counts it down")]

@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSChrSuperArmorModule. Its size isn't known: the struct ends at the last field found. Stance: the hidden value that breaks and opens an enemy to a critical hit</summary>
-[GameClass("CS::CSChrSuperArmorModule", Vtable = 0x2A3FC58)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x23)]
+/// <summary>CS::CSChrSuperArmorModule. Stance: the hidden value that breaks and opens an enemy to a critical hit</summary>
+[GameClass("CS::CSChrSuperArmorModule", Vtable = 0x2A3FC58, Size = 0x28)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct CSChrSuperArmorModule
 {
     [FieldOffset(0x0)]

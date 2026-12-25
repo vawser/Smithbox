@@ -7,12 +7,15 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xC58)]
 public unsafe struct SpEffectSyncQueue
 {
+    /// <summary>Not named yet. Seen: set to a pointer to CS::CSEzTask+0 (on CS::CSEzUpdateTask&lt;CS::CSEzRabbitTask,CS::WorldChrManImp&gt;); set to a pointer to CS::CSEzTask+0 (on FD4::FD4EzUpdateTask&lt;CS::CSEzTask,CS::WorldChrManImp&gt;); set to the result of 4AB970.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 

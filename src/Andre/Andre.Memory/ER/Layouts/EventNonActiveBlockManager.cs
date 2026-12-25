@@ -19,8 +19,10 @@ public unsafe struct EventNonActiveBlockManager
     [Source("count of the fixed vector, at 32 the oldest goes first")]
     public long RecentMapCount;
 
+    /// <summary>Off means that no unloaded maps are remembered.</summary>
     [FieldOffset(0x98)]
-    public byte Unk_98;
+    [Source("5FC100 and the other functions that add and remove maps do nothing while it is off; only the constructor's 0 was seen")]
+    public bool IsActive;
 
     [FieldOffset(0xA0)]
     [Source("container allocator")]

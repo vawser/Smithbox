@@ -28,7 +28,8 @@ public unsafe struct CSNpcBotMan
     public NpcBotSetup SecondBotSetup;
 
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("first member of the vector at BotsBegin")]
+    public nint BotsAllocator;
 
     /// <summary>The two places for bots, 16 bytes each: the handle, then at 9 whether the bot is to be removed.</summary>
     [FieldOffset(0x28)]
@@ -39,11 +40,17 @@ public unsafe struct CSNpcBotMan
     [Source("end of the vector that starts at BotsBegin")]
     public nint BotsEnd;
 
+    [FieldOffset(0x38)]
+    [Source("vector end of storage")]
+    public nint BotsCapacityEnd;
+
     /// <summary>Seconds until the next try to create the bots.</summary>
     [FieldOffset(0x40)]
     [Source("38D280 counts it down, sets 1 when no free place was found and tries again below 0")]
     public float SpawnRetryTimer;
 
+    /// <summary>Debug menu of the bots.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("38CED0 stores the address of a fixed object that many classes share; 38E730 adds a line for each bot")]
+    public nint DebugMenu;
 }

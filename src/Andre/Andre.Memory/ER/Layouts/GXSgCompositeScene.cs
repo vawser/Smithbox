@@ -11,7 +11,8 @@ public unsafe struct GXSgCompositeScene
     public GXSgCompositeSceneBase Base;
 
     [FieldOffset(0x130)]
-    public ulong Unk_130;
+    [Source("1A0DDC0 stores its second argument; 1A0F970, 1A0FA70 and 1A0FAA0 call functions of the rendering system on it")]
+    public GXRenderingSystem* RenderingSystem;
 
     [FieldOffset(0x138)]
     public GXDrawSceneManager* GXDrawSceneManager;

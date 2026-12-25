@@ -10,12 +10,17 @@ public unsafe struct CSMenuMan
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Values the menus share with the game</summary>
     [FieldOffset(0x8)]
+    [Source("read as CSMenuData by 65 functions, 768760 fills it")]
     public CSMenuData* MenuData;
 
+    /// <summary>Works out the player's status values for the menus</summary>
     [FieldOffset(0x10)]
-    public PlayerStatusCalculator* PlayerStatusCalculator;
+    [Source("destructor 766610 releases it as that class")]
+    public PlayerStatusCalculator* StatusCalculator;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0; set to 1.</summary>
     [FieldOffset(0x19)]
     public byte Unk_19;
 
@@ -44,7 +49,9 @@ public unsafe struct CSMenuMan
     [Source("load of menu:/71_MapTile.mtmskbnd kept here (767270)")]
     public nint MapTileMaskFile;
 
+    /// <summary>Opens the menus that the game world asks for</summary>
     [FieldOffset(0x80)]
+    [Source("5F7440 reads it as CSPopupMenu; created by 7ED130")]
     public CSPopupMenu* PopupMenu;
 
     /// <summary>State of each menu by menu id; bit 0 is open, 3 in the low bits is open and active</summary>
@@ -62,15 +69,18 @@ public unsafe struct CSMenuMan
     [Source("menu table row of PlayerStatusDialog sets this menu flag")]
     public int IsStatusMenuOpen;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x130)]
     public uint Unk_130;
 
     [FieldOffset(0x138)]
     public uint Unk_138;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x13C)]
     public uint Unk_13C;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x188)]
     public uint Unk_188;
 
@@ -104,9 +114,11 @@ public unsafe struct CSMenuMan
     [Source("tested by the action button prompt code (771600) and by the HUD shortcut code that switches items and spells (7769E0)")]
     public int IsActionPromptBlocked;
 
+    /// <summary>Not named yet. Seen: set to CS::CSMenuManImp+330.</summary>
     [FieldOffset(0x330)]
     public uint Unk_330;
 
+    /// <summary>Not named yet. Seen: set to CS::CSMenuManImp+338.</summary>
     [FieldOffset(0x338)]
     public uint Unk_338;
 
@@ -148,16 +160,21 @@ public unsafe struct CSMenuMan
     [Source("chosen by EquipParamWeapon.reinforceShopCategory 4 (7856B0)")]
     public int ReinforceLimitCategory4;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 1.</summary>
     [FieldOffset(0x494)]
     public uint Unk_494;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x498)]
     public uint Unk_498;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x658)]
     public byte Unk_658;
 
+    /// <summary>Menu that opens when the player uses certain goods or spells</summary>
     [FieldOffset(0x660)]
+    [Source("constructor 7663A0 calls 7C2540 on it")]
     public CSPlayerMenuCtrl PlayerMenuCtrl;
 
     /// <summary>vtable of an embedded CS::NullPlayerMenuCtrl, whose own fields aren't traced</summary>
@@ -197,26 +214,34 @@ public unsafe struct CSMenuMan
     [Source("tested against null by the pad, HUD and menu open checks")]
     public nint LoadingScreenJob;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0; set to 1.</summary>
     [FieldOffset(0x858)]
     public byte Unk_858;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x859)]
     public byte Unk_859;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x85A)]
     public byte Unk_85A;
 
+    /// <summary>Queue of the system messages shown over the game</summary>
     [FieldOffset(0x860)]
-    public FeSystemAnnounceViewModel* FeSystemAnnounceViewModel;
+    [Source("76B9E0 hands it to the HUD; destructor 766610")]
+    public FeSystemAnnounceViewModel* SystemAnnounce;
 
+    /// <summary>Runs the menu manager every frame</summary>
     [FieldOffset(0x868)]
-    public CSEzUpdateTask_CSEzTask EzUpdateTask_CSEzTask;
+    [Source("constructor 7663A0 sets it up and starts it")]
+    public CSEzUpdateTask_CSEzTask UpdateTask;
 
     /// <summary>Saved flags of the shop tabs the player has already seen</summary>
     [FieldOffset(0x890)]
     [Source("made by 766D50 from the save data chunk CustomShop_TabFlag_%u")]
     public nint CustomShopTabFlags;
 
+    /// <summary>Not named yet. Seen: set to the result of 59B9C84; compared with 0.</summary>
     [FieldOffset(0x89A)]
     public byte Unk_89A;
 
@@ -235,9 +260,12 @@ public unsafe struct CSMenuMan
     [Source("the text lookup returns one fixed string of repeated kana instead of the message (764BB0, 764CE0)")]
     public bool AreTextsReplaced;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x89E)]
     public byte Unk_89E;
 
+    /// <summary>Debug: True to offer every shop item, whether released or not</summary>
     [FieldOffset(0x89F)]
-    public byte Unk_89F;
+    [Source("ShopLineupParam::IsRelease (D4D0D0) returns true for every row when set")]
+    public bool IsShopStockUnlocked;
 }

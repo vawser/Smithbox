@@ -2,16 +2,18 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>FromNet::FNTicketSteam. Its size isn't known: the struct ends at the last field found. Requests login tickets from Steam, one at a time.</summary>
-[GameClass("FromNet::FNTicketSteam", Vtable = 0x3080860)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x98)]
+/// <summary>FromNet::FNTicketSteam. Requests login tickets from Steam, one at a time.</summary>
+[GameClass("FromNet::FNTicketSteam", Vtable = 0x3080860, Size = 0xB8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB8)]
 public unsafe struct FNTicketSteam
 {
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Bookkeeping of the queue behind it.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("constructor 1DC0FD0 makes it and stores a pointer back to the queue in it")]
+    public nint QueueProxy;
 
     /// <summary>Table of the blocks that hold the waiting requests.</summary>
     [FieldOffset(0x18)]
@@ -38,6 +40,7 @@ public unsafe struct FNTicketSteam
     [Source("1DC1B60 starts at once when it is 0, 1DC1910 clears it")]
     public nint CurrentRequest;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to 1DC2680; address passed as rcx to 1DC2370; set to 0.</summary>
     [FieldOffset(0x90)]
     public ulong Unk_90;
 }

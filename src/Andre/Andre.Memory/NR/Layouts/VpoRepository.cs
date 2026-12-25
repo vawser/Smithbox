@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::VpoRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded vertex shaders (VPO)</summary>
-[GameClass("CS::VpoRepositoryImp", Vtable = 0x2C949B8)]
+/// <summary>CS::VpoRepositoryImp. Holds the loaded vertex shaders (VPO)</summary>
+[GameClass("CS::VpoRepositoryImp", Vtable = 0x2C949B8, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct VpoRepository
 {

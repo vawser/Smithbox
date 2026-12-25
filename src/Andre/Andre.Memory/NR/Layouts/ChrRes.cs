@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::ChrRes. Its size isn't known: the struct ends at the last field found.</summary>
+/// <summary>CS::ChrRes. Its size isn't known: the struct ends at the last field found. Files of one character: models, animations, sounds, effects and AI scripts</summary>
 [GameClass("CS::ChrRes", Vtable = 0x2C15918)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x17E)]
 public unsafe struct ChrRes
@@ -10,11 +10,24 @@ public unsafe struct ChrRes
     [FieldOffset(0x0)]
     public FD4StepBase_ChrRes Base;
 
+    /// <summary>Not named yet. Seen: compared with 8.</summary>
     [FieldOffset(0x108)]
     public ulong Unk_108;
 
+    /// <summary>The files of the character are wanted; clear: they are unloaded.</summary>
+    [FieldOffset(0x118)]
+    [Source("3D8AC0 sets it with the state the ChrSetEntry asks for; the load step 4A7EA0 goes to the unload step 6 without it")]
+    public bool IsLoadRequested;
+
+    /// <summary>The high-resolution textures are wanted.</summary>
+    [FieldOffset(0x119)]
+    [Source("inferred: 3D8AC0 copies ChrIns+553.2; 4A7EA0 then loads one more part of ChrFiles")]
+    public bool IsHighTextureRequested;
+
+    /// <summary>The high-resolution textures are loaded or being loaded.</summary>
     [FieldOffset(0x11A)]
-    public byte Unk_11A;
+    [Source("inferred: 4A7EA0 sets it after 4D67F0 on ChrFiles, 4A7DF0 clears it")]
+    public bool IsHighTextureHeld;
 
     /// <summary>The talk sounds are loaded.</summary>
     [FieldOffset(0x11B)]
@@ -26,16 +39,20 @@ public unsafe struct ChrRes
     [Source("4A7F10 loads the bank of SoundAddBankId and sets it; 4A8850 unloads it")]
     public bool IsSoundAddBankLoaded;
 
+    /// <summary>The sounds of the Nightfarer are loaded.</summary>
     [FieldOffset(0x11D)]
-    public byte Unk_11D;
+    [Source("4A7F10 sets it with the bank of HeroId, 4A88D0 unloads the bank and clears it")]
+    public bool IsHeroSoundLoaded;
 
     /// <summary>The character is near enough to have its sounds loaded.</summary>
     [FieldOffset(0x11E)]
     [Source("3D8AC0 copies ChrIns 1F8.4 here")]
     public bool IsWithinSoundLoadDistance;
 
+    /// <summary>The sounds in the files of the character are loaded or being loaded.</summary>
     [FieldOffset(0x11F)]
-    public byte Unk_11F;
+    [Source("4A8940 sets it after 4D6800 on ChrFiles while 118 and 11E are set, otherwise clears it after 4D6820")]
+    public bool IsSoundHeld;
 
     /// <summary>Logic script of the character.</summary>
     [FieldOffset(0x120)]
@@ -57,20 +74,30 @@ public unsafe struct ChrRes
     [Source("setter 3D5FD0")]
     public int TalkId;
 
+    /// <summary>Nightfarer whose sounds are loaded, 0 for none.</summary>
     [FieldOffset(0x130)]
-    public byte Unk_130;
+    [Source("6667F0 copies PlayerGameData HeroId through 3D5FC0; 4A7F10 loads the sound bank of that hero")]
+    public byte HeroId;
 
+    /// <summary>Model, animation and texture files of the character, shared by all characters of the same ID.</summary>
     [FieldOffset(0x138)]
-    public ulong Unk_138;
+    [Source("4A7F10 stores what EneDatMan gives; 4A68A0 gives it back (4D8990)")]
+    public nint ChrFiles;
 
+    /// <summary>Loaded AI logic script.</summary>
     [FieldOffset(0x140)]
-    public ulong Unk_140;
+    [Source("4A7F10 loads aiscript %06d_logic with LogicId; 4A68A0 gives it back to LuaDatMan")]
+    public nint LogicScript;
 
+    /// <summary>Loaded AI battle script.</summary>
     [FieldOffset(0x148)]
-    public ulong Unk_148;
+    [Source("4A68A0 gives it back to LuaDatMan like LogicScript")]
+    public nint BattleScript;
 
+    /// <summary>Keeps the asset of LoadAssetId loaded.</summary>
     [FieldOffset(0x150)]
-    public ulong Unk_150;
+    [Source("4A7F10 creates it, 4A68A0 destroys it")]
+    public CSChrWorldGeomResProxy* LoadAssetFiles;
 
     /// <summary>Character whose textures are used instead.</summary>
     [FieldOffset(0x158)]
@@ -116,6 +143,11 @@ public unsafe struct ChrRes
     [FieldOffset(0x178)]
     [Source("setter 3D5F90 stores NpcParam.SfxResBankId")]
     public int SfxResBankId;
+
+    /// <summary>The character has low-resolution textures for the distance.</summary>
+    [FieldOffset(0x17C)]
+    [Source("3D27B0 stores whether PartsDrawParam.tex_lv01_BorderDist is not 0 (E97080)")]
+    public bool HasTextureLevels;
 
     /// <summary>The sounds are loaded only while the character is near.</summary>
     [FieldOffset(0x17D)]

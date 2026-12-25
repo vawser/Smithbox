@@ -44,18 +44,28 @@ public unsafe struct NetAIManipulator
     [Source("counted up by the frame time, 0 when a state arrives")]
     public float TimeSinceState;
 
+    [FieldOffset(0x108)]
+    [Source("vector allocator, constructor 3ACCE0")]
+    public nint TargetsAllocator;
+
+    /// <summary>Targets for the character's attacks, 0x50 bytes each.</summary>
     [FieldOffset(0x110)]
-    public ulong Unk_110;
+    [Source("3AD670 hands copies out, 3AD980 copies the list of another manipulator")]
+    public nint TargetsBegin;
 
     [FieldOffset(0x118)]
-    public ulong Unk_118;
+    [Source("3AD980 raises it by 0x50 for each target")]
+    public nint TargetsEnd;
 
     [FieldOffset(0x120)]
-    public ulong Unk_120;
+    [Source("3AD980 compares TargetsEnd with it before it adds a target")]
+    public nint TargetsCapacityEnd;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 33C630; set to 0.</summary>
     [FieldOffset(0x130)]
     public ulong Unk_130;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 33C630; set to 0.</summary>
     [FieldOffset(0x138)]
     public ulong Unk_138;
 
@@ -88,6 +98,7 @@ public unsafe struct NetAIManipulator
     [Source("3ADF50 sets it for a received state, virtual [188] clears it")]
     public bool HasNewState;
 
+    /// <summary>Not named yet. Seen: returned by 3AD880 virtual CS::NetAIManipulator[190]; set to 0.</summary>
     [FieldOffset(0x1CE)]
     public byte Unk_1CE;
 }

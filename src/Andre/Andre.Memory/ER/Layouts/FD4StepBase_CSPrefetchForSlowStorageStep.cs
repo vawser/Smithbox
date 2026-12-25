@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>FD4::FD4StepBase&lt;CS::CSPrefetchForSlowStorageStep&gt;. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("FD4::FD4StepBase<CS::CSPrefetchForSlowStorageStep>", Vtable = 0x2BE9BF8)]
+/// <summary>FD4::FD4StepBase&lt;CS::CSPrefetchForSlowStorageStep&gt;</summary>
+[GameClass("FD4::FD4StepBase<CS::CSPrefetchForSlowStorageStep>", Vtable = 0x2BE9BF8, Size = 0xA8)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct FD4StepBase_CSPrefetchForSlowStorageStep
 {

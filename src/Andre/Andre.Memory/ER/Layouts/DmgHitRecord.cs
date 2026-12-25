@@ -27,12 +27,23 @@ public unsafe struct DmgHitRecord
     [Source("bullets and attacks add one while they use the record; 51D6B0 sets and clears bit 30, 51DF70 sets bit 31")]
     public int UserCount;
 
+    /// <summary>Memory source of Text</summary>
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("51CD00 frees the text with it")]
+    public nint TextAllocator;
 
+    /// <summary>Text that names the attack or bullet the record is for</summary>
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("inferred: 3960B0 and 5245E0 make texts such as normal and the attack's ID and hand them to the function that takes a record (51DF70); 51CD00 frees it when TextCapacity is 10h or more, otherwise the characters stand here")]
+    public nint Text;
 
+    /// <summary>Characters in Text</summary>
+    [FieldOffset(0x38)]
+    [Source("51CD00 sets it to 0 with the text")]
+    public long TextLength;
+
+    /// <summary>Characters Text has room for</summary>
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("51CD00 compares it with 10h and sets it back to 0Fh")]
+    public long TextCapacity;
 }

@@ -35,6 +35,7 @@ public unsafe struct CSMultiForbiddenRegionImpl
     [Source("A771B0 combines the regions that hold the position, 509C10 tests 1 and 6FE300 tests 2")]
     public byte RegionFlags;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 96C77; tested for 0.</summary>
     [FieldOffset(0x40)]
     public uint Unk_40;
 }

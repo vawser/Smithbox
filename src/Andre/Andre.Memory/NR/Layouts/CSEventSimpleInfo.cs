@@ -38,6 +38,7 @@ public unsafe struct CSEventSimpleInfo
     [Source("61D490 sets it when the fade alpha is above 0, same use as in ER")]
     public bool IsScreenFaded;
 
+    /// <summary>Not named yet. Seen: returned by 61D480; passed as xmm0 to 7AB100; asked for through 61D480 by 60A1C0.</summary>
     [FieldOffset(0x31)]
     public byte Unk_31;
 }

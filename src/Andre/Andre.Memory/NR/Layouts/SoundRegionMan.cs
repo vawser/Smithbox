@@ -108,9 +108,11 @@ public unsafe struct SoundRegionMan
     [Source("C16410 from the region found at +2C0; EFAA50 uses it instead of MapDefaultInfoParam.isDisableAutoCliffWind")]
     public sbyte DisablesCliffWind;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 6BE8DE8; passed as rcx to C0C9D0; passed as rcx to C0C760.</summary>
     [FieldOffset(0x370)]
     public ulong Unk_370;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x378)]
     public ulong Unk_378;
 

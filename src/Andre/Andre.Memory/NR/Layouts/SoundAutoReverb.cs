@@ -18,6 +18,7 @@ public unsafe struct SoundAutoReverb
     [Source("the update returns without it")]
     public bool IsEnabled;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x2)]
     public byte Unk_2;
 

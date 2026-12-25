@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
@@ -52,33 +53,74 @@ public unsafe struct SoundOcclusionMan
     [Source("std::map count of +30")]
     public long RouteCount;
 
+    /// <summary>Allocator of the list at BoxListHead</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("AC53A0 frees the nodes of the list with it")]
+    public nint BoxListAllocator;
 
+    /// <summary>Head node of a second list of occlusion boxes, apart from the map Boxes</summary>
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("AC60C0 takes a box out of it (node +10) before it deletes the box; AC53A0 empties it")]
+    public nint BoxListHead;
 
+    /// <summary>Number of boxes in that list</summary>
+    [FieldOffset(0x58)]
+    [Source("AC60C0 lowers it, AC53A0 clears it")]
+    public long BoxListCount;
+
+    /// <summary>Allocator of the list at PortalListHead</summary>
     [FieldOffset(0x60)]
-    public ulong Unk_60;
+    [Source("AC53A0 frees the nodes of the list with it")]
+    public nint PortalListAllocator;
 
+    /// <summary>Head node of a second list of portals, apart from the map Portals</summary>
     [FieldOffset(0x68)]
-    public ulong Unk_68;
+    [Source("AC7AF0 takes a portal out of it (node +10) before it deletes the portal; AC53A0 empties it")]
+    public nint PortalListHead;
 
+    /// <summary>Number of portals in that list</summary>
+    [FieldOffset(0x70)]
+    [Source("AC53A0 clears it")]
+    public long PortalListCount;
+
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x78)]
     public ulong Unk_78;
 
     [FieldOffset(0x88)]
     public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x358)]
     public byte Unk_358;
 
+    /// <summary>Debug: portal picked for the test of the sound routes</summary>
     [FieldOffset(0x14E0)]
-    public ulong Unk_14E0;
+    [Source("AC5ED0 stores its argument, AC60C0 clears it")]
+    public nint TestPortal;
 
+    /// <summary>Debug: start point of the test of the sound routes</summary>
+    [FieldOffset(0x14F0)]
+    [Source("AC5ED0 stores the player's position in it; AC60C0 draws a line from it to the player")]
+    public Vector4 TestPosition;
+
+    /// <summary>Debug: map block of the test point</summary>
+    [FieldOffset(0x1500)]
+    [Source("AC5ED0 takes it from the picked portal by AC9A60")]
+    public int TestMapId;
+
+    /// <summary>Debug: whether the test of the sound routes was started</summary>
     [FieldOffset(0x1504)]
-    public ushort Unk_1504;
+    [Source("AC5ED0 sets it; AC60C0 skips the test when it is 0")]
+    public bool IsTestActive;
 
+    /// <summary>Debug: whether a test point is set</summary>
+    [FieldOffset(0x1505)]
+    [Source("AC5ED0 sets it, a pad button clears it; AC60C0 draws the test point while it is set")]
+    public bool HasTestPoint;
+
+    /// <summary>Debug: whether the test button was held in the last frame</summary>
     [FieldOffset(0x1506)]
-    public byte Unk_1506;
+    [Source("AC60C0 keeps the button state in it, so that one press counts once")]
+    public bool WasTestButtonDown;
 }

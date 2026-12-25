@@ -7,8 +7,10 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
 public unsafe struct PlayRegionPointMan
 {
+    /// <summary>Allocator of the point tree.</summary>
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("A636B0 frees the entries of the tree after it with it")]
+    public nint MapPointAllocator;
 
     /// <summary>Tree of each loaded map's play region points.</summary>
     [FieldOffset(0x8)]

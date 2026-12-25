@@ -1,10 +1,11 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
 /// <summary>GXBS::GXAntiAliasingFilter. Its size isn't known: the struct ends at the last field found. Anti-aliasing: FXAA, DLAA and temporal anti-aliasing (TempAA) with their settings and history images.</summary>
 [GameClass("GXBS::GXAntiAliasingFilter")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1D0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x230)]
 public unsafe struct GXAntiAliasingFilter
 {
     /// <summary>When true, the settings below keep their values and new ones are not copied in.</summary>
@@ -28,6 +29,11 @@ public unsafe struct GXAntiAliasingFilter
     [FieldOffset(0x10)]
     [Source("1C8B3EB doubles JitterCount when it is set")]
     public bool DoublesJitterCount;
+
+    /// <summary>Picture the filter works on.</summary>
+    [FieldOffset(0x18)]
+    [Source("function 1C8B910 copies it from its options and makes WorkTarget like it")]
+    public GXRenderTarget2D* ResultTarget;
 
     [FieldOffset(0x28)]
     [Source("1C8D5A0; label in 1E1A4B0")]
@@ -56,6 +62,11 @@ public unsafe struct GXAntiAliasingFilter
     [FieldOffset(0x48)]
     [Source("1C8D5A0; label in 1E1A4B0")]
     public float DlaaEpsilon;
+
+    /// <summary>Whether TempAA follows the movement of the camera when it mixes in earlier frames.</summary>
+    [FieldOffset(0x58)]
+    [Source("function 1C8A3F0 hands the shader a matrix from the last camera only while it is set, else one that changes nothing; starts at 1")]
+    public bool UsesReprojection;
 
     /// <summary>How much of the earlier frames TempAA keeps.</summary>
     [FieldOffset(0x5C)]
@@ -131,6 +142,28 @@ public unsafe struct GXAntiAliasingFilter
     [Source("1C8D5A0; labels FBWeightBorderDepth(0) to (2)")]
     public fixed float FeedbackBorderDepths[3];
 
+    /// <summary>Constant buffer of the TempAA shaders.</summary>
+    [FieldOffset(0xB8)]
+    [Source("function 1C8B910 makes it with 110h bytes; 1C8BCD0 fills it from the TempAA settings")]
+    public nint TempAAConstantBuffer;
+
+    /// <summary>Constant buffer shared by all modes.</summary>
+    [FieldOffset(0xC8)]
+    [Source("function 1C8B910 makes it with A0h bytes; 1C8BCD0 fills it for every mode")]
+    public nint ConstantBuffer;
+
+    [FieldOffset(0xD8)]
+    [Source("function 1C8B910 takes it from the target pool with the size and format of ResultTarget; 1C8BCD0 draws into it")]
+    public GXRenderTarget2D* WorkTarget;
+
+    [FieldOffset(0xE0)]
+    [Source("function 1C8B910 makes it from FxaaVertexShader")]
+    public nint FxaaInputLayout;
+
+    [FieldOffset(0xE8)]
+    [Source("function 1C8B910 makes it from TempAAVertexShader")]
+    public nint TempAAInputLayout;
+
     /// <summary>The image TempAA carries from frame to frame. The two textures swap roles every frame.</summary>
     [FieldOffset(0xF0)]
     [Source("1C8A3F0 creates the pair; 1C8BCD0 picks one with HistoryIndex")]
@@ -188,9 +221,26 @@ public unsafe struct GXAntiAliasingFilter
     [Source("1C8B255 passes the current exposure divided by it, then stores the current one")]
     public float LastExposure;
 
+    /// <summary>Projection of the last frame's camera.</summary>
+    [FieldOffset(0x140)]
+    [Source("function 1C8A3F0 stores the camera's projection at the end and builds the reprojection matrix with the old one")]
+    public Matrix4x4 LastProjectionMatrix;
+
+    /// <summary>View of the last frame's camera.</summary>
+    [FieldOffset(0x180)]
+    [Source("function 1C8A3F0 stores the camera's view at the end and builds the reprojection matrix with the old one")]
+    public Matrix4x4 LastViewMatrix;
+
     [FieldOffset(0x1C0)]
-    public ulong Unk_1C0;
+    [Source("function 1C8B910 loads \"FXAA.vpo\"; 1C8BCD0 uses it for every mode but TempAA")]
+    public nint FxaaVertexShader;
 
     [FieldOffset(0x1C8)]
-    public ulong Unk_1C8;
+    [Source("function 1C8B910 loads \"TempAA.vpo\"")]
+    public nint TempAAVertexShader;
+
+    /// <summary>Pixel shaders in this order: FXAA, FXAA3, FXAA3HQ, DLAA, TempAA, TempAA with stencil mask, TempAA first frame, sharpen, stencil copy, stencil preparation, motion vector widening, stencil and motion preparation.</summary>
+    [FieldOffset(0x1D0)]
+    [Source("function 1C8B910 loads the names listed at 3AB0180; 1C8BCD0 picks the first five by AntiAliasType")]
+    public fixed ulong PixelShaders[12];
 }

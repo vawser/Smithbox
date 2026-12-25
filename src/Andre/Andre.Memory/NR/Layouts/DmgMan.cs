@@ -30,6 +30,7 @@ public unsafe struct DmgMan
     [FieldOffset(0x24)]
     public float Unk_24;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 28 of CS::DmgManImpl; address passed as rcx to virtual 20 of CS::DmgManImpl.</summary>
     [FieldOffset(0x28)]
     public ulong Unk_28;
 
@@ -46,6 +47,7 @@ public unsafe struct DmgMan
     [Source("function 5383A0 adds one and keeps it below 16")]
     public int NextShapeCastTask;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 533C90; tested for 0.</summary>
     [FieldOffset(0x98)]
     public ulong Unk_98;
 
@@ -59,9 +61,12 @@ public unsafe struct DmgMan
     [Source("functions 534620, 535260 and 536EA0 draw hits when it is set, 538750 draws every attack with 532150")]
     public bool DebugDrawHits;
 
+    /// <summary>Writes the values of each active attack on the screen</summary>
     [FieldOffset(0xA2)]
-    public byte Unk_A2;
+    [Source("538750 calls 533530 for each active attack when it is set, like 527280 in ER")]
+    public bool DebugDrawAttackText;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 533530.</summary>
     [FieldOffset(0xA3)]
     public byte Unk_A3;
 
@@ -70,6 +75,7 @@ public unsafe struct DmgMan
     [Source("function 432790 draws a sphere at the attack's start position and one at the farthest point reached when it is set")]
     public bool DebugDrawAttackReach;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xA7)]
     public byte Unk_A7;
 }

@@ -19,6 +19,8 @@ public unsafe struct CSAiLua
     [Source("371910 makes it for the CSAiLuaCollectGabageFragmaent job")]
     public nint GarbageCollectWork;
 
+    /// <summary>Debug switch, off by default.</summary>
     [FieldOffset(0xD8)]
-    public byte Unk_D8;
+    [Source("371910 starts a collection at each call without waiting for GarbageCollectTimer when it is set; only the constructor writes it")]
+    public bool AlwaysCollectsGarbage;
 }

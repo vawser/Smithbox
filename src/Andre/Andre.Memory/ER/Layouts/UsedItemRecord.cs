@@ -7,9 +7,10 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct UsedItemRecord
 {
+    /// <summary>Points to a DLKR::DLAllocator</summary>
     [FieldOffset(0x0)]
     [Source("used to free the list")]
-    public DLAllocator* Allocator;
+    public nint Allocator;
 
     /// <summary>First entry of the list.</summary>
     [FieldOffset(0x8)]

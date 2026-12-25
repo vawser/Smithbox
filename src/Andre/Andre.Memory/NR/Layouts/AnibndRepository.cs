@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::AnibndRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded animation binders</summary>
-[GameClass("CS::AnibndRepositoryImp", Vtable = 0x2CA4FE8)]
+/// <summary>CS::AnibndRepositoryImp. Holds the loaded animation binders</summary>
+[GameClass("CS::AnibndRepositoryImp", Vtable = 0x2CA4FE8, Size = 0xA8)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct AnibndRepository
 {

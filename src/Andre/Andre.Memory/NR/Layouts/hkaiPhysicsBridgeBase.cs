@@ -14,9 +14,15 @@ public unsafe struct hkaiPhysicsBridgeBase
     [FieldOffset(0x18)]
     public nint Listener;
 
+    /// <summary>
+    /// Navigation world that gets the obstacles<br/>
+    /// Points to a hkaiWorld<br/>
+    /// </summary>
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("constructor 1529850 stores it")]
+    public nint World;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 14A1990; passed as rcx to 181B9E0; tested for 0.</summary>
     [FieldOffset(0x30)]
     public ulong Unk_30;
 }

@@ -8,7 +8,8 @@ namespace Andre.Memory.ER;
 public unsafe struct EventRetryPointCtrl
 {
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("list allocator, 6093A0 and 609AF0")]
+    public nint RetryPointsAllocator;
 
     /// <summary>Head of the list of retry points.</summary>
     [FieldOffset(0x8)]
@@ -28,6 +29,7 @@ public unsafe struct EventRetryPointCtrl
     [Source("6098C0 stores the player's dead state each frame")]
     public bool WasPlayerDead;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x21)]
     public byte Unk_21;
 }

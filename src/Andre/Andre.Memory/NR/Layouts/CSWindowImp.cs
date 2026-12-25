@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSWindowImp. Its size isn't known: the struct ends at the last field found. Game window: its size, screen mode and graphics settings</summary>
-[GameClass("CS::CSWindowImp", Vtable = 0x2CDCFA0)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x19B)]
+/// <summary>CS::CSWindowImp. Game window: its size, screen mode and graphics settings</summary>
+[GameClass("CS::CSWindowImp", Vtable = 0x2CDCFA0, Size = 0x1A0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1A0)]
 public unsafe struct CSWindowImp
 {
     [FieldOffset(0x0)]
@@ -98,14 +98,17 @@ public unsafe struct CSWindowImp
     [Source("compared with the focus of this frame, then set to it (FC4487, FC44E8)")]
     public bool HadFocusOnUpdate;
 
+    /// <summary>True in the frame the window gets the focus back</summary>
     [FieldOffset(0x5F)]
-    public byte Unk_5F;
+    [Source("inferred: no code that sets it was found; used as in ER, where the window sets the same member: FC3C60 returns it to PadManipulator 3B6FC0, which then drops the held actions")]
+    public bool HasJustGainedFocus;
 
     /// <summary>True when the drawing size must follow the new window size</summary>
     [FieldOffset(0x60)]
     [Source("set by the size message and the end of a drag (FC4CD7, FC4DFF), handled by FC6000")]
     public bool IsResizeAsked;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to argument rdx.</summary>
     [FieldOffset(0x61)]
     public byte Unk_61;
 
@@ -394,6 +397,7 @@ public unsafe struct CSWindowImp
     [Source("made with mode 2, its last entry gives the borderless size (FC3E41, FC3E65)")]
     public BorderlessModeList* BorderlessModes;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 20; tested for 0.</summary>
     [FieldOffset(0x190)]
     public ulong Unk_190;
 
@@ -402,6 +406,7 @@ public unsafe struct CSWindowImp
     [Source("set when the update minimizes the window itself in exclusive fullscreen (FC4466)")]
     public bool IsMinimizedByGame;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x19A)]
     public byte Unk_19A;
 }

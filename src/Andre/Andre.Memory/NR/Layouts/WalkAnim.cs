@@ -10,6 +10,7 @@ public unsafe struct WalkAnim
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: compared with -1; set to -1.</summary>
     [FieldOffset(0x54)]
     public uint Unk_54;
 }

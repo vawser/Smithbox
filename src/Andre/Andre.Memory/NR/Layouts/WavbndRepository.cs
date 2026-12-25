@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::WavbndRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the files of the repository for WAVBND binders</summary>
-[GameClass("CS::WavbndRepositoryImp", Vtable = 0x2CB2F90)]
+/// <summary>CS::WavbndRepositoryImp. Holds the files of the repository for WAVBND binders</summary>
+[GameClass("CS::WavbndRepositoryImp", Vtable = 0x2CB2F90, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct WavbndRepository
 {

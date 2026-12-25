@@ -33,15 +33,19 @@ public unsafe struct DistViewMan
     [Source("EMEVD 2003[75] Dummypoly ID argument, looked up on that asset")]
     public int DummyPolyId;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +410 (UInt64); passed as rcx to 5515E0; used in add with a calculation with DistViewMan&lt;CS::CSDistViewManagerImp&gt;+E8.</summary>
     [FieldOffset(0xE8)]
     public ulong Unk_E8;
 
+    /// <summary>Not named yet. Seen: set to a calculation with DistViewMan&lt;CS::CSDistViewManagerImp&gt;+E8; compared with a calculation with DistViewMan&lt;CS::CSDistViewManagerImp&gt;+E8; set to 0.</summary>
     [FieldOffset(0xF0)]
     public ulong Unk_F0;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x100)]
     public ushort Unk_100;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x102)]
     public byte Unk_102;
 }

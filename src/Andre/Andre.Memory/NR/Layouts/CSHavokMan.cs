@@ -15,9 +15,11 @@ public unsafe struct CSHavokMan
     [Source("inferred: returned by the start-up call of CS::CSFreeListMemorySystem and handed on with an error callback to Havok's base start-up")]
     public nint MemoryRouter;
 
+    /// <summary>Not named yet. Seen: passed as rdx to FEC440; set to 0.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 
+    /// <summary>Not named yet. Seen: compared with 0; passed as rcx to DB1CA0; passed as rdx to CB532E.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 
@@ -39,6 +41,11 @@ public unsafe struct CSHavokMan
     [Source("class created in D8B0B0")]
     public nint ThreadPool;
 
+    /// <summary>Pointer to the way tasks run: 0 on one thread, 1 task queue, 2 task scheduler</summary>
+    [FieldOffset(0x38)]
+    [Source("D91C50 reads and writes the int it points at")]
+    public nint ThreadMode;
+
     /// <summary>Number of threads that run physics</summary>
     [FieldOffset(0x40)]
     [Source("thread pool is created with one less, for the calling thread")]
@@ -49,6 +56,7 @@ public unsafe struct CSHavokMan
     [Source("when set, each thread gets a 2,000,000-byte timer buffer")]
     public bool UseThreadTimers;
 
+    /// <summary>Not named yet. Seen: passed as rcx to D90EA0; passed as rcx to F61390; tested for 0.</summary>
     [FieldOffset(0x48)]
     public ulong Unk_48;
 
@@ -168,6 +176,7 @@ public unsafe struct CSHavokMan
     [FieldOffset(0x1D8)]
     public CSEzUpdateTask_CSEzTask EzUpdateTask_CSEzTask_1D8;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 181B9E0; passed as rcx to 40BEF3; tested for 0.</summary>
     [FieldOffset(0x200)]
     public ulong Unk_200;
 
@@ -186,9 +195,12 @@ public unsafe struct CSHavokMan
     [Source("DB5C80 and DB5E10 set the limits only when it is on")]
     public bool LimitRagdollContactImpulse;
 
+    /// <summary>Whether ragdoll bodies added to the physics world are also given to the cloth</summary>
     [FieldOffset(0x212)]
-    public byte Unk_212;
+    [Source("inferred: DB4880 hands the bodies it adds to the world to the cloth manager (D84710) only when it is set")]
+    public bool AddRagdollsToCloth;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x213)]
     public byte Unk_213;
 }

@@ -40,6 +40,7 @@ public unsafe struct DLLogManager
     [Source("code after 21B388F stores at least 10400h and makes the second heap at 540 with it")]
     public uint BufferHeapSize;
 
+    /// <summary>Not named yet. Seen: passed as rdx to virtual 18 of DLLG::Strategy::DLBackgroundStrategy; set to 0.</summary>
     [FieldOffset(0x30)]
     public byte Unk_30;
 
@@ -53,6 +54,7 @@ public unsafe struct DLLogManager
     [Source("vtable of an embedded DLKR::DLPlainLightMutex, whose own fields aren't traced")]
     public nint SetupLock;
 
+    /// <summary>Not named yet. Seen: compared with DLLG::DLLogManagerImpl+98 Flags_98 {0:IsInitialized, 1:IsClosing}.</summary>
     [FieldOffset(0x90)]
     public ulong Unk_90;
 
@@ -65,18 +67,23 @@ public unsafe struct DLLogManager
     public readonly bool IsInitialized => (Flags_98 >> 0 & 1) != 0;
     public readonly bool IsClosing => (Flags_98 >> 1 & 1) != 0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 129E80.</summary>
     [FieldOffset(0xA0)]
     public ulong Unk_A0;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0xB0)]
     public ulong Unk_B0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 129E80.</summary>
     [FieldOffset(0x540)]
     public ulong Unk_540;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x550)]
     public ulong Unk_550;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x9E0)]
     public ulong Unk_9E0;
 

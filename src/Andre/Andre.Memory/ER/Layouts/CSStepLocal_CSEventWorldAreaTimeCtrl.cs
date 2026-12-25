@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSStepLocal&lt;CS::CSEventWorldAreaTimeCtrl&gt;. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSStepLocal<CS::CSEventWorldAreaTimeCtrl>", Vtable = 0x2A7B218)]
+/// <summary>CS::CSStepLocal&lt;CS::CSEventWorldAreaTimeCtrl&gt;</summary>
+[GameClass("CS::CSStepLocal<CS::CSEventWorldAreaTimeCtrl>", Vtable = 0x2A7B218, Size = 0xA8)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct CSStepLocal_CSEventWorldAreaTimeCtrl
 {

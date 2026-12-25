@@ -14,6 +14,7 @@ public unsafe struct CSMovieImp
     [FieldOffset(0x8)]
     public nint EzUpdateTask_CSEzRabbitTask_CSMovieImp;
 
+    /// <summary>Not named yet. Seen: set through E22400 to the result of 1EBD430, by DF2BB0 step "CSSystemStep::STEP_Init_forBootPhase3"; set to argument rcx.</summary>
     [FieldOffset(0x28)]
     public CSMovieImp* Unk_28;
 

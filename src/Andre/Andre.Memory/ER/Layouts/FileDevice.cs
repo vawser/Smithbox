@@ -25,33 +25,45 @@ public unsafe struct FileDevice
     [Source("constructor argument, used for the lists")]
     public nint Allocator;
 
+    /// <summary>The command queue of the load manager</summary>
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("constructor 26F31B0 stores its argument, the address of offset 20 of the load manager; 26F25A0 calls the memory functions in it")]
+    public nint ManagerCommands;
 
+    /// <summary>Pool of the blocks that packed files are read into; shared by all devices</summary>
     [FieldOffset(0x58)]
-    public ulong Unk_58;
+    [Source("26F2060 takes a block from it with 26F67B0 and reads the file into the block")]
+    public nint ReadBufferPool;
 
     /// <summary>Array of the threads that decompress data</summary>
     [FieldOffset(0x60)]
     [Source("start and post loops step through it by 180h")]
     public nint DecompressThreads;
 
+    /// <summary>The device that writes files into the memory cache</summary>
     [FieldOffset(0x68)]
-    public ulong Unk_68;
+    [Source("constructor 26F31B0 stores its argument, the device of kind 5; 26F2060 and 26F2420 post what was read without compression to it through 26F1A80")]
+    public FileDevice* MemoryDevice;
 
+    /// <summary>The memory cache; null unless this is the memory device</summary>
     [FieldOffset(0x70)]
-    public ulong Unk_70;
+    [Source("constructor 26F31B0 stores its argument, offset 260 of the load manager for kind 5 and null for the others; the thread 26F36B0 makes room in it")]
+    public nint MemoryCache;
 
+    /// <summary>Pool of the jobs that pass a read block on; shared by all devices</summary>
     [FieldOffset(0x78)]
-    public ulong Unk_78;
+    [Source("26F2060 makes the job for a block that was read with it (26F72F0), 26F29F0 gives the job back")]
+    public nint ReadJobPool;
 
     /// <summary>The load request the device is reading</summary>
     [FieldOffset(0x80)]
     [Source("set to the load request being read")]
     public nint CurrentRequest;
 
+    /// <summary>Queue of the blocks to unpack; shared by all devices</summary>
     [FieldOffset(0x88)]
-    public ulong Unk_88;
+    [Source("26F2060 puts the job of a packed block into it with 26F2FA0, then wakes the decompress threads")]
+    public nint DecompressQueue;
 
     /// <summary>The file read last; null again once a file was opened or closed</summary>
     [FieldOffset(0x90)]
@@ -68,42 +80,75 @@ public unsafe struct FileDevice
     [Source("taken around the load queue")]
     public DLPlainLightMutex LoadQueueLock;
 
+    /// <summary>Allocator of the open queue</summary>
     [FieldOffset(0x100)]
-    public ulong Unk_100;
+    [Source("destructor 1A12E0 and constructor 26F31B0 free nodes through it")]
+    public nint OpenQueueAllocator;
 
+    /// <summary>Head node of the open queue</summary>
     [FieldOffset(0x108)]
-    public ulong Unk_108;
+    [Source("constructor 26F31B0 walks the list from it")]
+    public nint OpenQueueHead;
 
     /// <summary>Number of requests in the open queue</summary>
     [FieldOffset(0x110)]
     [Source("raised and lowered with the open queue")]
     public ulong OpenQueueCount;
 
+    /// <summary>First request to close a file; the list links back to this place when it is empty</summary>
     [FieldOffset(0x128)]
-    public ulong Unk_128;
+    [Source("26F2C00 takes requests off here and closes their files with 26F9610")]
+    public nint FirstClose;
 
+    /// <summary>Last request to close a file</summary>
+    [FieldOffset(0x130)]
+    [Source("26F1C30 adds the posted requests of kind 2 behind it")]
+    public nint LastClose;
+
+    /// <summary>Allocator of the load queue</summary>
     [FieldOffset(0x138)]
-    public ulong Unk_138;
+    [Source("destructor 1A12E0 and constructor 26F31B0 free nodes through it")]
+    public nint LoadQueueAllocator;
 
+    /// <summary>Head node of the load queue</summary>
     [FieldOffset(0x140)]
-    public ulong Unk_140;
+    [Source("26F8EB0 puts a request back in the order of its priority from here")]
+    public nint LoadQueueHead;
 
     /// <summary>Number of requests in the load queue</summary>
     [FieldOffset(0x148)]
     [Source("26F31B0 clears it with the list at 138; raised and lowered with the load queue")]
     public ulong LoadQueueCount;
 
+    /// <summary>First request to write; the list links back to this place when it is empty</summary>
     [FieldOffset(0x160)]
-    public ulong Unk_160;
+    [Source("26F29F0 takes requests off here and writes their buffer to the file")]
+    public nint FirstWrite;
 
+    /// <summary>Last request to write</summary>
+    [FieldOffset(0x168)]
+    [Source("26F1C30 adds the posted requests of kind 4 behind it")]
+    public nint LastWrite;
+
+    /// <summary>First block to write into the memory cache; the list links back to this place when it is empty</summary>
     [FieldOffset(0x170)]
-    public ulong Unk_170;
+    [Source("26F29F0 takes jobs off here, writes the block to the file in the cache and gives the block back")]
+    public nint FirstCacheWrite;
 
+    /// <summary>Last block to write into the memory cache</summary>
     [FieldOffset(0x178)]
-    public ulong Unk_178;
+    [Source("26F1C30 adds the posted jobs of kind 5 behind it")]
+    public nint LastCacheWrite;
 
+    /// <summary>First request to let go of a file in the memory cache; the list links back to this place when it is empty</summary>
     [FieldOffset(0x180)]
-    public ulong Unk_180;
+    [Source("26F28D0 takes requests off here and takes their files out of the memory cache with 26F96B0")]
+    public nint FirstCacheRelease;
+
+    /// <summary>Last request to let go of a file in the memory cache</summary>
+    [FieldOffset(0x188)]
+    [Source("26F1C30 adds the posted requests of kind 6 behind it")]
+    public nint LastCacheRelease;
 
     /// <summary>Measured read speed, in bytes per second</summary>
     [FieldOffset(0x190)]
@@ -125,6 +170,12 @@ public unsafe struct FileDevice
     [Source("performance counter taken before a read")]
     public ulong ReadStartTick;
 
+    /// <summary>First and last entry of the newly posted requests of each kind: 1 open, 2 close, 3 load, 4 write, 5 write to the cache, 6 let go of a cached file</summary>
+    [FieldOffset(0x220)]
+    [Source("26F1C30 takes list n from 220 plus n times 16 when bit n of PostedKinds is set; 26F1A80 appends to list 5")]
+    public fixed ulong PostedLists[14];
+
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x290)]
     public uint Unk_290;
 
@@ -158,14 +209,19 @@ public unsafe struct FileDevice
     [Source("set when a file cannot be opened for lack of file objects; cleared when one is closed or the device has nothing left to do")]
     public bool IsOpenStalled;
 
+    /// <summary>True while no memory can be had for the file to load</summary>
     [FieldOffset(0x2A9)]
-    public byte Unk_2A9;
+    [Source("26F25A0 sets it when the memory for a load could not be had, tries ten more times and then only once per turn; any success clears it")]
+    public bool IsOutOfMemory;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x2AA)]
     public byte Unk_2AA;
 
+    /// <summary>True once files were taken out of the memory cache</summary>
     [FieldOffset(0x2AB)]
-    public byte Unk_2AB;
+    [Source("26F28D0 sets it when files left the cache; the thread 26F36B0 then moves the blocks of the cache together")]
+    public bool HasReleasedCache;
 
     /// <summary>True while the thread of the device is to go on</summary>
     [FieldOffset(0x2AC)]

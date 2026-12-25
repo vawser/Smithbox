@@ -10,9 +10,11 @@ public unsafe struct GXDepthStencilBuffer
     [FieldOffset(0x0)]
     public ulong Unk_0;
 
+    /// <summary>Not named yet. Seen: add 20h; tested for 0.</summary>
     [FieldOffset(0x40)]
     public ulong Unk_40;
 
+    /// <summary>Not named yet. Seen: copied to GXBS::GXRenderToTexture+38 DepthShaderResourceView.</summary>
     [FieldOffset(0x48)]
     public ulong Unk_48;
 
@@ -26,6 +28,7 @@ public unsafe struct GXDepthStencilBuffer
     [Source("1CA2C10 creates one per slice with the read-only byte set; 1CA33C0 returns one")]
     public nint ReadOnlyDepthViews;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; passed as rcx to 215CDB0.</summary>
     [FieldOffset(0x80)]
     public ulong Unk_80;
 }

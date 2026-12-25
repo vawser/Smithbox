@@ -48,6 +48,7 @@ public unsafe struct CSEzWork
     [Source("vtable of an embedded CS::CSEzUpdateTask<CS::CSEzRabbitTask,CS::CSEzWork>, whose own fields aren't traced")]
     public nint FinishTask;
 
+    /// <summary>Not named yet. Seen: set through E83120 to the result of 1EBD430, by E84CF0; set through E83120 to the result of 1EBD430, by 23C4F0; set through E83120 to the result of 1EBD430, by BFD5D0 sets up or destroys CS::CSHkAiSilhouetteGeneratorHelper.</summary>
     [FieldOffset(0xC8)]
     public CSEzWork* Unk_C8;
 

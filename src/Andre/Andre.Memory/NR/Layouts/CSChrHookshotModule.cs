@@ -43,6 +43,7 @@ public unsafe struct CSChrHookshotModule
     [Source("state machine 411 フックショット接近を中断するか")]
     public byte CancelHookshotApproach;
 
+    /// <summary>Not named yet. Seen: changed by a calculation with itself (or a calculation with CS::CSChrHookshotModule+CA); and F8h; and 1.</summary>
     [FieldOffset(0xCA)]
     public byte Unk_CA;
 
@@ -56,10 +57,22 @@ public unsafe struct CSChrHookshotModule
     public bool ClearHitTargetRequest;
 
     [FieldOffset(0xD8)]
-    public ulong Unk_D8;
+    [Source("first member of the list at E0")]
+    public nint PosesAllocator;
 
+    /// <summary>List of the places the claw shot uses.</summary>
     [FieldOffset(0xE0)]
-    public ulong Unk_E0;
+    [Source("inferred: 446E80 takes every entry out and ends the location object in it through C93240")]
+    public nint Poses;
+
+    [FieldOffset(0xE8)]
+    [Source("446E80 lowers it with each entry it takes out")]
+    public ulong PoseCount;
+
+    /// <summary>Why the last approach ended, as bits: 1 the target was reached, 2 a wall was in the way, 4 a fall was prevented.</summary>
+    [FieldOffset(0xF1)]
+    [Source("447D70 copies CancelHookshotApproach here whenever that is not 0; it adds 1 within ApproachStopDistance, 2 with CSChrPhysicsModule.IsTouchingWall and 4 with IsFallPrevented")]
+    public byte LastCancelReasons;
 
     /// <summary>Distance in metres from the target at which the approach ends.</summary>
     [FieldOffset(0xF4)]
@@ -76,12 +89,17 @@ public unsafe struct CSChrHookshotModule
     [Source("447440 stores the same distance as at 18; nothing resets it")]
     public float LastAttackerDistance;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x109)]
     public byte Unk_109;
 
+    /// <summary>Test switch: shows the ray of the claw shot.</summary>
     [FieldOffset(0x10A)]
-    public byte Unk_10A;
+    [Source("4456F0 draws the ray and the place it hit with CSEzDraw only while it is set")]
+    public bool IsAimRayShown;
 
+    /// <summary>Looks for a target all the time.</summary>
     [FieldOffset(0x10E)]
-    public byte Unk_10E;
+    [Source("3E1C20 runs the aim ray 4456F0 at every update while it is set; only the constructor writes it")]
+    public bool IsAimAlwaysUpdated;
 }

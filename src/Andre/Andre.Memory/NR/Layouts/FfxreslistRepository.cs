@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::FfxreslistRepositoryImp. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::FfxreslistRepositoryImp", Vtable = 0x2CA7268)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x5C)]
+/// <summary>CS::FfxreslistRepositoryImp</summary>
+[GameClass("CS::FfxreslistRepositoryImp", Vtable = 0x2CA7268, Size = 0xA0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct FfxreslistRepository
 {
     [FieldOffset(0x0)]

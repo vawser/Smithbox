@@ -50,23 +50,55 @@ public unsafe struct CSChrActionRequestModule
     [Source("functions 3A6680 and 3B6FC0 set the bit of an attack through 3E9820 even when they put another action into Requests for it")]
     public ulong AttackInputs;
 
+    /// <summary>The module itself, for the part that keeps the actions of each slot.</summary>
     [FieldOffset(0x50)]
-    public CSChrActionRequestModule* Unk_50;
+    [Source("function 3E8AE0 stores its owner here; 3EA020 reads the queued requests through it")]
+    public CSChrActionRequestModule* SlotOwner;
 
+    /// <summary>Allocator of the SlotAccepted list.</summary>
+    [FieldOffset(0x58)]
+    [Source("DLVector: allocator at the start")]
+    public nint SlotAcceptedAllocator;
+
+    /// <summary>First entry; each has a slot number and the accepted requests of that slot.</summary>
     [FieldOffset(0x60)]
-    public ulong Unk_60;
+    [Source("DLVector of 16-byte entries: 3E9A30 looks for the slot and takes its bits as accepted requests")]
+    public nint SlotAcceptedBegin;
 
+    /// <summary>Address after the last SlotAccepted entry.</summary>
     [FieldOffset(0x68)]
-    public ulong Unk_68;
+    [Source("DLVector: end of the used entries")]
+    public nint SlotAcceptedEnd;
 
+    /// <summary>Address after the last SlotAccepted entry there is room for.</summary>
+    [FieldOffset(0x70)]
+    [Source("DLVector: end of the buffer")]
+    public nint SlotAcceptedCapacityEnd;
+
+    /// <summary>Allocator of the SlotCancelable list.</summary>
+    [FieldOffset(0x78)]
+    [Source("DLVector: allocator at the start")]
+    public nint SlotCancelableAllocator;
+
+    /// <summary>First entry; each has a slot number and the actions that can cancel the animation of that slot.</summary>
     [FieldOffset(0x80)]
-    public ulong Unk_80;
+    [Source("DLVector of 16-byte entries: 3EA020 accepts a queued request for each slot whose bits allow it")]
+    public nint SlotCancelableBegin;
 
+    /// <summary>Address after the last SlotCancelable entry.</summary>
     [FieldOffset(0x88)]
-    public ulong Unk_88;
+    [Source("DLVector: end of the used entries")]
+    public nint SlotCancelableEnd;
 
+    /// <summary>Address after the last SlotCancelable entry there is room for.</summary>
+    [FieldOffset(0x90)]
+    [Source("DLVector: end of the buffer")]
+    public nint SlotCancelableCapacityEnd;
+
+    /// <summary>Slot whose animation the time act events belong to at the moment.</summary>
     [FieldOffset(0x98)]
-    public uint Unk_98;
+    [Source("function 3E98A0 marks an action as cancelable for this slot; 3E9A30 shows it when ShownSlot is negative")]
+    public int CurrentSlot;
 
     /// <summary>Actions whose input is remembered during this part of the animation.</summary>
     [FieldOffset(0xA0)]
@@ -150,6 +182,11 @@ public unsafe struct CSChrActionRequestModule
     [Source("function 3E9A30 copies QueuedRequests at the end of the update; nothing reads it")]
     public ulong LastQueuedRequests;
 
+    /// <summary>QueueableActions of the last update, kept for display.</summary>
+    [FieldOffset(0x140)]
+    [Source("update 3E9A30 copies QueueableActions here beside LastQueueableActions")]
+    public ulong LastQueueableShown;
+
     /// <summary>CancelableActions of the last update, kept for display.</summary>
     [FieldOffset(0x148)]
     [Source("function 3E9A30 copies CancelableActions before it clears them; nothing reads it")]
@@ -160,6 +197,13 @@ public unsafe struct CSChrActionRequestModule
     [Source("function 3E9A30 copies AiActionType at the end of the update; nothing reads it")]
     public int LastAiActionType;
 
+    /// <summary>Debug: slot whose actions are shown; -1 for the current one.</summary>
+    [FieldOffset(0x154)]
+    [Source("update 3E9A30 takes the actions kept for display from this slot, or from CurrentSlot when it is negative")]
+    public int ShownSlot;
+
+    /// <summary>Requests are accepted for each slot on its own.</summary>
     [FieldOffset(0x158)]
-    public byte Unk_158;
+    [Source("functions 3E91A0, 3E98A0 and 3E9A30 use the lists of the slots only while it is set; starts as true")]
+    public bool KeepsSlotActions;
 }

@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSChrToughnessModule. Its size isn't known: the struct ends at the last field found. Poise: how much the character withstands before a hit staggers it</summary>
-[GameClass("CS::CSChrToughnessModule", Vtable = 0x2A40BC0)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2E)]
+/// <summary>CS::CSChrToughnessModule. Poise: how much the character withstands before a hit staggers it</summary>
+[GameClass("CS::CSChrToughnessModule", Vtable = 0x2A40BC0, Size = 0x128)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x128)]
 public unsafe struct CSChrToughnessModule
 {
     [FieldOffset(0x0)]
@@ -60,6 +60,8 @@ public unsafe struct CSChrToughnessModule
     [Source("update 487490 copies IsBroken into it")]
     public bool WasBroken;
 
+    /// <summary>The maximum has to be computed again.</summary>
     [FieldOffset(0x2D)]
-    public byte Unk_2D;
+    [Source("update 487490 computes MaxToughness only while it is set and clears it; mounting (479280) sets it")]
+    public bool IsMaxToughnessDirty;
 }

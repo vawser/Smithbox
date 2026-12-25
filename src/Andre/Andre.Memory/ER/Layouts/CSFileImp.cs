@@ -20,9 +20,11 @@ public unsafe struct CSFileImp
     [Source("made here only if FileRepository is still null, then copied to it")]
     public nint OwnFileRepository;
 
+    /// <summary>Not named yet. Seen: set to a new object of 18h bytes; compared with 0; points to an object: reads its +0 (UInt64).</summary>
     [FieldOffset(0x18)]
     public CSFileImp_18* Unk_18;
 
+    /// <summary>Not named yet. Seen: set to the result of 2662DF0; points to an object: reads its +0 (UInt64); passed as rcx to 1EC9340.</summary>
     [FieldOffset(0x20)]
     public CSFileImp_20* Unk_20;
 
@@ -36,6 +38,7 @@ public unsafe struct CSFileImp
     [Source("two workers made here with the names LoadProcess_M and LoadProcess_S")]
     public LoadProcessWorkers* LoadProcessWorkers;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0xA0)]
     public ulong Unk_A0;
 }

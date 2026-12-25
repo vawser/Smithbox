@@ -73,6 +73,7 @@ public unsafe struct CSWindowImp
     [Source("set by Alt+Enter (E930A0), handled and cleared by the update")]
     public bool IsScreenModeToggleAsked;
 
+    /// <summary>Not named yet. Seen: compared with the result of E8C9F0; set to 0.</summary>
     [FieldOffset(0x50)]
     public ulong Unk_50;
 
@@ -396,9 +397,11 @@ public unsafe struct CSWindowImp
     [Source("mode 2 picks this list (E95000)")]
     public BorderlessModeList* BorderlessModes;
 
+    /// <summary>Not named yet. Seen: compared with argument rdx; points to an object: reads its +0 (UInt64); points to an object: calls its virtual 20.</summary>
     [FieldOffset(0x2718)]
     public ulong Unk_2718;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0; set to 1.</summary>
     [FieldOffset(0x2720)]
     public byte Unk_2720;
 }

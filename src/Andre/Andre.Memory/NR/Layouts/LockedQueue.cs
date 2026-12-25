@@ -12,6 +12,7 @@ public unsafe struct LockedQueue
     [Source("constructor 166B70 stores its argument; 166AC0 frees the blocks through it")]
     public nint Allocator;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x8)]
     public ulong Unk_8;
 

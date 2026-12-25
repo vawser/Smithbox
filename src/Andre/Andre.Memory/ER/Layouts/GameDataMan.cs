@@ -24,6 +24,7 @@ public unsafe struct GameDataMan
     [Source("array of 5 created together; indexed by player number 0 to 4")]
     public PlayerGameData* NetPlayerGameData;
 
+    /// <summary>Not named yet. Seen: copied to GameDataMan&lt;CS::GameDataMan&gt;+10 NetPlayerGameData; copied to GameDataMan&lt;CS::GameDataMan&gt;+14 NetPlayerGameData+4; set to the result of 688870.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 
@@ -89,6 +90,7 @@ public unsafe struct GameDataMan
     [Source("class name of the object created here")]
     public PcOptionData* PcOptionData;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x88)]
     public uint Unk_88;
 
@@ -107,11 +109,15 @@ public unsafe struct GameDataMan
     [Source("state 327 sets it, rune arc activation clears it; the revive script then applies PlayerCommonParam.systemEnchant_BigRune if no rune arc is active; saved")]
     public bool IsBigRuneEnchantPending;
 
+    /// <summary>The next map start gives the player the invasion item that comes with a Great Rune.</summary>
     [FieldOffset(0x8F)]
-    public byte Unk_8F;
+    [Source("AFAE50 gives the goods of GameSystemCommonParam.bigRuneGreaterDemonBreakInGoodsId through 255190, then clears it")]
+    public bool IsBigRuneInvasionItemPending;
 
+    /// <summary>The next map start gives the player the item for invading again.</summary>
     [FieldOffset(0x90)]
-    public byte Unk_90;
+    [Source("AFAE50 gives the re-invasion goods through 2553F0, then clears it")]
+    public bool IsRebreakInItemPending;
 
     /// <summary>Number of deaths of the character.</summary>
     [FieldOffset(0x94)]
@@ -123,8 +129,10 @@ public unsafe struct GameDataMan
     [Source("saved copy of the character type; put back into PlayerGameData when the map is set up, then reset")]
     public int SavedCharacterType;
 
+    /// <summary>SavedCharacterType holds a value that still has to be put back.</summary>
     [FieldOffset(0x9C)]
-    public byte Unk_9C;
+    [Source("256BB0 puts SavedCharacterType back only when it is set, 67D070 clears it")]
+    public bool HasSavedCharacterType;
 
     /// <summary>The player is in a multiplayer session.</summary>
     [FieldOffset(0x9D)]
@@ -156,17 +164,22 @@ public unsafe struct GameDataMan
     [Source("set when EMEVD 2003[11] shows a boss health bar, cleared when the boss is beaten or the player dies")]
     public bool IsBossFightActive;
 
+    /// <summary>Not named yet. Seen: returned by 78A5F0; set through 78AA30 to std::_Func_impl_no_alloc&lt;&lt;lambda_7f6a63fe7fa588c5e0d9470273d5e334&gt;,void&gt;+169, by 7E3860; set to argument rcx.</summary>
     [FieldOffset(0xC1)]
     public byte Unk_C1;
 
+    /// <summary>Not named yet. Seen: returned by 78A7D0; set to argument rcx.</summary>
     [FieldOffset(0xC2)]
     public byte Unk_C2;
 
+    /// <summary>Not named yet. Seen: returned by 78A6B0; set through 78AB00 to std::_Func_impl_no_alloc&lt;&lt;lambda_7f6a63fe7fa588c5e0d9470273d5e334&gt;,void&gt;+16A, by 7E3860; set through 78AB00 to CharMakeMenuListItemParam.value, by 78AC30.</summary>
     [FieldOffset(0xC3)]
     public byte Unk_C3;
 
+    /// <summary>Number of the party taken when the boss fight started.</summary>
     [FieldOffset(0xC4)]
-    public uint Unk_C4;
+    [Source("255AB0 copies it from the party data with IsBossFightActive, 257C90 resets it, A31AF0 writes it in the play log")]
+    public int BossFightPartyNumber;
 
     /// <summary>Entity ID of the current boss, 0 for none.</summary>
     [FieldOffset(0xC8)]
@@ -188,8 +201,10 @@ public unsafe struct GameDataMan
     [Source("set to \"DeathPenaltyProtection is not 0\" on death")]
     public bool HasDeathPenaltyProtection;
 
+    /// <summary>The restart after a death plays the other start animation.</summary>
     [FieldOffset(0xD9)]
-    public byte Unk_D9;
+    [Source("death restart 59FB20 reads it through 256B70 and uses event 50 instead of 5")]
+    public bool HasOtherDeathStart;
 
     /// <summary>Version of the game the character was created with, not the running version.</summary>
     [FieldOffset(0xE0)]
@@ -216,8 +231,10 @@ public unsafe struct GameDataMan
     [Source("result of the CSDlc check of the DLC list in the save")]
     public bool IsSaveDlcOwned;
 
+    /// <summary>Points to a DLKR::DLAllocator</summary>
     [FieldOffset(0xF8)]
-    public ulong Unk_F8;
+    [Source("first member of the vector at 100")]
+    public nint MissingDlcAllocator;
 
     /// <summary>First entry of the list of DLC numbers the save needs that are not installed.</summary>
     [FieldOffset(0x100)]
@@ -228,6 +245,10 @@ public unsafe struct GameDataMan
     [FieldOffset(0x108)]
     [Source("end of the list the load menu reads")]
     public nint MissingDlcEnd;
+
+    [FieldOffset(0x110)]
+    [Source("end of the memory of the vector at 100")]
+    public nint MissingDlcCapacityEnd;
 
     /// <summary>True while the player is penalized for bad connections; not used by the retail params.</summary>
     [FieldOffset(0x118)]
@@ -289,8 +310,10 @@ public unsafe struct GameDataMan
     [Source("set when the host's values replace the player's own")]
     public bool IsUsingHostClearCount;
 
+    /// <summary>Debug menu object for the player data.</summary>
     [FieldOffset(0x140)]
-    public ulong Unk_140;
+    [Source("inferred: made with the texts \"Player Game Data\" of the debug menu")]
+    public nint DebugMenu;
 
     /// <summary>CharaInitParam ID last applied to the player.</summary>
     [FieldOffset(0x14C)]
@@ -302,18 +325,23 @@ public unsafe struct GameDataMan
     [Source("used as RandomAppearSlot when not negative")]
     public int RandomAppearSlotOverride;
 
+    /// <summary>Not named yet. Seen: returned by 787B40; passed as rcx to 24E3D0.</summary>
     [FieldOffset(0x8D0)]
     public ulong Unk_8D0;
 
+    /// <summary>Not named yet. Seen: used in mulss with GameDataMan&lt;CS::GameDataMan&gt;+101 MissingDlcBegin+1.</summary>
     [FieldOffset(0x924)]
     public float Unk_924;
 
+    /// <summary>Not named yet. Seen: used in add with a calculation with GameDataMan&lt;CS::GameDataMan&gt;+101 MissingDlcBegin+1.</summary>
     [FieldOffset(0x928)]
     public byte Unk_928;
 
+    /// <summary>Not named yet. Seen: used in mulss with GameDataMan&lt;CS::GameDataMan&gt;+102 MissingDlcBegin+2.</summary>
     [FieldOffset(0x92C)]
     public float Unk_92C;
 
+    /// <summary>Not named yet. Seen: used in add with a calculation with GameDataMan&lt;CS::GameDataMan&gt;+102 MissingDlcBegin+2.</summary>
     [FieldOffset(0x930)]
     public byte Unk_930;
 }

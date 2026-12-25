@@ -7,6 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x5C)]
 public unsafe struct FD4ResCap
 {
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as r8 to virtual 10 of FD4::FD4ResCap; passed as r8 to virtual 8 of FD4::FD4ResCap.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 

@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::GfxRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded menu files (GFX)</summary>
-[GameClass("CS::GfxRepositoryImp", Vtable = 0x2CA74D8)]
+/// <summary>CS::GfxRepositoryImp. Holds the loaded menu files (GFX)</summary>
+[GameClass("CS::GfxRepositoryImp", Vtable = 0x2CA74D8, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct GfxRepository
 {

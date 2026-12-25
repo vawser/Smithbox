@@ -7,6 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct GXShaderContainer
 {
+    /// <summary>Not named yet. Seen: is an index into a table; passed as r8 to virtual 0 of CS::CSFfxShaderContainer; tested for 0.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 

@@ -11,18 +11,25 @@ public unsafe struct MoWwiseSoundObj
     [FieldOffset(0x0)]
     public DLReferenceCountObject Base;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); set through DC8220 to argument rdx, by DC8160 sets up or destroys CS::MoWwiseSoundObj; set to argument rdx.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 
+    /// <summary>Position and rotation the sound follows</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("DC8610 swaps it and counts references; DC8450 releases it")]
+    public CSFD4LocationMtx44Entity* Location;
 
+    /// <summary>Reverb type the object's buses were last set for</summary>
     [FieldOffset(0x28)]
-    public uint Unk_28;
+    [Source("DCB6A0 compares it with the reverb type of the buses before it sets the buses again")]
+    public int BusReverbType;
 
+    /// <summary>Not named yet. Seen: sub 1; tested for 0.</summary>
     [FieldOffset(0x30)]
     public uint Unk_30;
 
+    /// <summary>Not named yet. Seen: passed as xmm1 to 221C940.</summary>
     [FieldOffset(0x9C)]
     public float Unk_9C;
 
@@ -50,15 +57,19 @@ public unsafe struct MoWwiseSoundObj
     public byte Flags_161;
     public readonly bool IsIndoor => (Flags_161 >> 2 & 1) != 0;
 
+    /// <summary>Not named yet. Seen: compared with 0; nop.</summary>
     [FieldOffset(0x198)]
     public uint Unk_198;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x1C0)]
     public byte Unk_1C0;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x1E8)]
     public byte Unk_1E8;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x210)]
     public byte Unk_210;
 
@@ -72,6 +83,7 @@ public unsafe struct MoWwiseSoundObj
     [Source("head of the linked infos; it is stopped when 32 are playing")]
     public nint OldestPlayingSound;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +18 (UInt64); copied to another object; tested for 0.</summary>
     [FieldOffset(0x698)]
     public ulong Unk_698;
 
@@ -90,15 +102,19 @@ public unsafe struct MoWwiseSoundObj
     [Source("translation of the matrix given to DC98D0")]
     public Vector4 SfxPosition;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x6D7)]
     public byte Unk_6D7;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x6E8)]
     public ulong Unk_6E8;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x708)]
     public ulong Unk_708;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x710)]
     public ulong Unk_710;
 }

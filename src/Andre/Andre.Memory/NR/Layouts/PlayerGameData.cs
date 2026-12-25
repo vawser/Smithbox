@@ -314,6 +314,7 @@ public unsafe struct PlayerGameData
     [Source("20B580 stores the effects with SpEffectParam.saveCategory, 2099E0 applies them again; 96 pairs of SpEffect ID and float")]
     public nint SavedSpEffects;
 
+    /// <summary>Not named yet. Seen: set to a new object of 8h bytes; passed as rcx to E02480; passed as rdx to E01E60.</summary>
     [FieldOffset(0x708)]
     public ulong Unk_708;
 
@@ -322,8 +323,154 @@ public unsafe struct PlayerGameData
     [Source("2087C0 constructor argument")]
     public bool IsLocalPlayer;
 
+    /// <summary>Voice chat option of another player.</summary>
+    [FieldOffset(0x711)]
+    [Source("getter 20C510 returns it for other players and always false for the local player")]
+    public bool IsVoiceChatEnabled;
+
+    /// <summary>Not named yet. Seen: set to a new object of 8h bytes; passed as rcx to E02480; passed as rcx to 6EB18F1.</summary>
     [FieldOffset(0x718)]
     public ulong Unk_718;
+
+    /// <summary>Code from the network part of the platform, always 1 in the Steam version. What it stands for is not shown.</summary>
+    [FieldOffset(0x720)]
+    [Source("login 187C60 and the creation of the data 1FA740 store the answer of the platform network code E09070, which always returns 1")]
+    public int PlatformNetworkNumber;
+
+    /// <summary>Defense against physical damage.</summary>
+    [FieldOffset(0x728)]
+    [Source("6721B0; 830460 shows it for other players")]
+    public int PhysicalDefense;
+
+    /// <summary>Attack power of the first left hand weapon.</summary>
+    [FieldOffset(0x72C)]
+    [Source("671700 stores it, 830460 reads it")]
+    public int LeftWeapon1Attack;
+
+    /// <summary>Attack power of the first right hand weapon.</summary>
+    [FieldOffset(0x730)]
+    [Source("671700")]
+    public int RightWeapon1Attack;
+
+    /// <summary>Attack power of the second left hand weapon.</summary>
+    [FieldOffset(0x734)]
+    [Source("671700")]
+    public int LeftWeapon2Attack;
+
+    /// <summary>Attack power of the second right hand weapon.</summary>
+    [FieldOffset(0x738)]
+    [Source("671700")]
+    public int RightWeapon2Attack;
+
+    /// <summary>Attack power of the third left hand weapon.</summary>
+    [FieldOffset(0x73C)]
+    [Source("671700")]
+    public int LeftWeapon3Attack;
+
+    /// <summary>Attack power of the third right hand weapon.</summary>
+    [FieldOffset(0x740)]
+    [Source("671700")]
+    public int RightWeapon3Attack;
+
+    /// <summary>Defense against magic damage.</summary>
+    [FieldOffset(0x744)]
+    [Source("6721B0")]
+    public int MagicDefense;
+
+    /// <summary>Most weight of all items together.</summary>
+    [FieldOffset(0x748)]
+    [Source("672390 stores the base from 6CF8B0 times the SpEffect rate (507380)")]
+    public float MaxItemWeight;
+
+    /// <summary>MaxItemWeight before effects.</summary>
+    [FieldOffset(0x74C)]
+    [Source("672390 stores 6CF8B0")]
+    public float BaseMaxItemWeight;
+
+    /// <summary>Most equipped weight the player can carry.</summary>
+    [FieldOffset(0x750)]
+    [Source("672390 stores 673060; 830460 copies it to the status page")]
+    public float MaxEquipLoad;
+
+    /// <summary>Defense against slash damage.</summary>
+    [FieldOffset(0x754)]
+    [Source("6721B0")]
+    public int SlashDefense;
+
+    /// <summary>Defense against strike damage.</summary>
+    [FieldOffset(0x758)]
+    [Source("6721B0")]
+    public int StrikeDefense;
+
+    /// <summary>Defense against pierce damage.</summary>
+    [FieldOffset(0x75C)]
+    [Source("6721B0")]
+    public int PierceDefense;
+
+    /// <summary>Defense against fire damage.</summary>
+    [FieldOffset(0x760)]
+    [Source("6721B0")]
+    public int FireDefense;
+
+    /// <summary>Defense against lightning damage.</summary>
+    [FieldOffset(0x764)]
+    [Source("6721B0")]
+    public int LightningDefense;
+
+    /// <summary>Defense against holy damage.</summary>
+    [FieldOffset(0x768)]
+    [Source("6721B0")]
+    public int HolyDefense;
+
+    /// <summary>Damage negations. Always 0.</summary>
+    [FieldOffset(0x76C)]
+    [Source("inferred: the status message B40C10 sends the eight numbers right after the eight defenses; nothing sets them but the constructor")]
+    public fixed float DamageNegations[8];
+
+    /// <summary>Remaining resistance to each status ailment, 0 while the ailment lasts.</summary>
+    [FieldOffset(0x78C)]
+    [Source("66FA30 stores the ailment gauge of the resist module, 0 while the ailment lasts; the HUD 7E0C20 draws it (20C1E0)")]
+    public fixed int StatusGauges[7];
+
+    /// <summary>Full resistance to each status ailment.</summary>
+    [FieldOffset(0x7A8)]
+    [Source("66FA30 and 6722E0 store the full gauge of the resist module (3D0320) through 20D7F0")]
+    public fixed int MaxStatusGauges[7];
+
+    /// <summary>Seconds each status ailment still lasts, -1 for none.</summary>
+    [FieldOffset(0x7E0)]
+    [Source("66FA30 stores the time left (507200) of the effect with each ailment's state through 20D800; the HUD 7E0C20 draws it")]
+    public fixed float StatusTimesLeft[7];
+
+    /// <summary>Seconds each status ailment lasts in all, -1 for none.</summary>
+    [FieldOffset(0x7FC)]
+    [Source("66FA30 stores the full time (507390) of the same effect through 20D7E0")]
+    public fixed float StatusDurations[7];
+
+    /// <summary>Status ailments that have triggered, one bit each in the order of StatusGauges.</summary>
+    [FieldOffset(0x818)]
+    [Source("66FA30 copies the resist module's answer for each ailment (42D9C0) through 20D810, which sets or clears one bit")]
+    public uint TriggeredStatusBits;
+
+    /// <summary>Bit 0: IsDead. The character is dead (66FA30 copies the death flag of the character (3D45A0); the HUD 7E0C20 hides the ailment gauges with it)</summary>
+    [FieldOffset(0x81C)]
+    public byte Flags_81C;
+    public readonly bool IsDead => (Flags_81C >> 0 & 1) != 0;
+
+    /// <summary>Super armor of the character.</summary>
+    [FieldOffset(0x820)]
+    [Source("66FA30 and 6722E0 store the super armor module's value")]
+    public int SuperArmor;
+
+    /// <summary>Poise.</summary>
+    [FieldOffset(0x828)]
+    [Source("66FA30 stores the toughness module's value (4978F0); the status message B40C10 sends it after the stats")]
+    public float Poise;
+
+    /// <summary>Item discovery.</summary>
+    [FieldOffset(0x82C)]
+    [Source("66FA30 stores 6C7E40")]
+    public int ItemDiscovery;
 
     /// <summary>First of the effect lists the menu shows.</summary>
     [FieldOffset(0x830)]
@@ -360,18 +507,80 @@ public unsafe struct PlayerGameData
     [Source("209E20 copies it from the HeroStatusParam row of the hero and level")]
     public float AttackRateSub;
 
+    /// <summary>Special effects received from the other player, 64 entries.</summary>
     [FieldOffset(0x858)]
-    public ulong Unk_858;
+    [Source("20B6F0 allocates 200h bytes, 20D860 stores and 20C210 reads one of 64 entries of 8 bytes")]
+    public nint SpEffectSyncEntries;
+
+    /// <summary>Time from which the received effects count, in steps of 16 ms, as the sender gave it.</summary>
+    [FieldOffset(0x860)]
+    [Source("DE3010 stores it from the message, 672700 copies it to the character's member of this name")]
+    public uint SpEffectSyncStartTime;
+
+    /// <summary>Local time at which the effect data arrived, in steps of 16 ms.</summary>
+    [FieldOffset(0x864)]
+    [Source("DE3010 stores the clock (3CEFA0) when the message arrives, 672700 reads it")]
+    public uint SpEffectSyncReceiveTime;
 
     /// <summary>CharaInitParam row used in place of the player's own, -1 for none.</summary>
     [FieldOffset(0x868)]
     [Source("200AF0 and 30C320 write it, 20D090 sets -1; 209BC0 and 60A100 read it")]
     public int CharaInitParamIdOverride;
 
+    /// <summary>The other player has reported that the expedition's map is loaded.</summary>
+    [FieldOffset(0x86C)]
+    [Source("DDBBC0 sets it when the player's message arrives, matching step B590A0 waits for it, B5F190 clears it")]
+    public bool HasLoadedMap;
+
     /// <summary>The data of this NPC player is synchronized.</summary>
     [FieldOffset(0x86E)]
     [Source("202670 copies a bit of CharaInitParam")]
     public bool IsSyncTarget;
+
+    /// <summary>The data of this NPC player has arrived from the host.</summary>
+    [FieldOffset(0x86F)]
+    [Source("20A120 sets it after filling the data from a message, 669D70 then uses it for an NPC player with IsSyncTarget")]
+    public bool HasSyncData;
+
+    /// <summary>How the character's death is handled.</summary>
+    [FieldOffset(0x871)]
+    [Source("PlayerIns 66F2A0 stores it together with the character's own value; sent by DE3A10")]
+    public byte DeathHandlingMode;
+
+    /// <summary>Level of the expeditions a teammate has unlocked.</summary>
+    [FieldOffset(0x874)]
+    [Source("DF9830 stores a teammate's result of CSShareClearDataManager::CalcUnlockedModeLevel (B70D90)")]
+    public int UnlockedModeLevel;
+
+    /// <summary>The teammate is in an expedition or on the way into one.</summary>
+    [FieldOffset(0x878)]
+    [Source("inferred: DFC150 sends true outside the hub or while the matching steps run (B67000)")]
+    public bool IsInMatching;
+
+    /// <summary>How far a teammate has unlocked the changed maps.</summary>
+    [FieldOffset(0x87C)]
+    [Source("DF9830 stores a teammate's CSQuickMatchUtil::GetRareMapUnlockLevel (B474E0); B44EA0 compares it with 101")]
+    public int RareMapUnlockLevel;
+
+    /// <summary>Deep of Night rating of a teammate.</summary>
+    [FieldOffset(0x884)]
+    [Source("DF9830 stores the low 24 bits of the teammate's ChaosMatchRate (B4E5D0)")]
+    public int MemberChaosMatchRate;
+
+    /// <summary>The teammate owns the expansion.</summary>
+    [FieldOffset(0x889)]
+    [Source("DF9830 stores a teammate's result of the CSDlc check F4ADA0")]
+    public bool HasDlc;
+
+    /// <summary>How far a teammate has unlocked the changed maps of the expansion.</summary>
+    [FieldOffset(0x88C)]
+    [Source("DF9830 stores a teammate's CSQuickMatchUtil::GetDlcRareMapUnlockLevel (B47330)")]
+    public int DlcRareMapUnlockLevel;
+
+    /// <summary>The teammate's Remembrance mission needs its own map pattern.</summary>
+    [FieldOffset(0x890)]
+    [Source("DF9830 stores a teammate's 1FEBC0: MapPatternMapLotCondition.modifier1 of the running mission is 14")]
+    public bool HasMissionMapPattern;
 
     /// <summary>True keeps Covenant from being changed.</summary>
     [FieldOffset(0x891)]

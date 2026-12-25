@@ -10,6 +10,7 @@ public unsafe struct CSSyncTimingSendReceiver
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to DD8CC0.</summary>
     [FieldOffset(0x8)]
     public ulong Unk_8;
 

@@ -7,6 +7,7 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x8)]
 public unsafe struct CSRemoMan_E0
 {
+    /// <summary>Not named yet. Seen: passed as r8 to virtual 0 of CS::CSRemoMan+E0.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 }

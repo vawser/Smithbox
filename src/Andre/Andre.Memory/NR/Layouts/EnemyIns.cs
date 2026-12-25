@@ -1,4 +1,3 @@
-using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
@@ -51,9 +50,11 @@ public unsafe struct EnemyIns
     [Source("4DB930 creates it")]
     public NpcMutateSpEffectEquipCtrl* NpcMutateSpEffectEquipCtrl;
 
+    /// <summary>Not named yet. Seen: set to the result of 6CF7A0; returned by 4DAF70 virtual CS::EnemyIns[140]; set to 0.</summary>
     [FieldOffset(0x5E0)]
     public byte Unk_5E0;
 
+    /// <summary>Not named yet. Seen: returned by 4DAA50 virtual CS::EnemyIns[580].</summary>
     [FieldOffset(0x5E1)]
     public byte Unk_5E1;
 
@@ -62,21 +63,18 @@ public unsafe struct EnemyIns
     [Source("inferred: constructor 4D9310 stores the character itself; 4DC2E0 reads the requested action from it")]
     public ChrIns* CopySource;
 
+    /// <summary>Last action copied from CopySource; -1 none.</summary>
     [FieldOffset(0x5F0)]
-    public uint Unk_5F0;
+    [Source("4DC2E0 takes it from the event module of CopySource and gives it to the behaviour of this character while CopySource acts")]
+    public int CopiedActionAnimId;
 
+    /// <summary>Which parts of the model an event switched on.</summary>
     [FieldOffset(0x5F8)]
-    public Vector4 Unk_5F8;
+    [Source("virtual 448 (4DB4B0) switches it on; 4DAC20 reads it for the model")]
+    public fixed uint DisplayMaskOverride[4];
 
+    /// <summary>Visible parts of the model as last sent to the other players.</summary>
     [FieldOffset(0x608)]
-    public uint Unk_608;
-
-    [FieldOffset(0x60C)]
-    public uint Unk_60C;
-
-    [FieldOffset(0x610)]
-    public uint Unk_610;
-
-    [FieldOffset(0x614)]
-    public uint Unk_614;
+    [Source("4DC120 compares the mask of the model (AE4910) with it and tells the other players when it changed")]
+    public fixed uint SentDisplayMask[4];
 }

@@ -33,15 +33,19 @@ public unsafe struct GXSpeedTreeRenderer
     [Source("function 1FBEF30 makes five constant buffers of 220h to FF00h bytes and gives them to the instance handler")]
     public fixed ulong ConstantBuffers[5];
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x50)]
     public byte Unk_50;
 
+    /// <summary>Not named yet. Seen: address passed as rdx to 2117D70; passed as r8 to 2117EF0.</summary>
     [FieldOffset(0x60)]
     public ulong Unk_60;
 
+    /// <summary>Not named yet. Seen: set to a new object of 10h bytes.</summary>
     [FieldOffset(0x70)]
     public nint Unk_70;
 
+    /// <summary>Not named yet. Seen: set to the result of 1C83BA0.</summary>
     [FieldOffset(0x78)]
     public nint Unk_78;
 
@@ -49,6 +53,7 @@ public unsafe struct GXSpeedTreeRenderer
     [Source("number of entries made in the two arrays that follow")]
     public uint SlotCount;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 2123D20; address passed as rcx to 75568FD.</summary>
     [FieldOffset(0xA8)]
     public ulong Unk_A8;
 
@@ -60,6 +65,7 @@ public unsafe struct GXSpeedTreeRenderer
     [Source("array of SlotCount entries, all cleared at creation")]
     public nint SlotStates;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 11D620; tested for 0; set to 0.</summary>
     [FieldOffset(0xE0)]
     public ulong Unk_E0;
 }

@@ -40,9 +40,11 @@ public unsafe struct GXSceneRayTracing
     [FieldOffset(0x20)]
     public GXTexture2D* GXTexture2D;
 
+    /// <summary>Not named yet. Seen: set to a new object of 70h bytes; points to an object: reads its +0 (UInt64); passed as rcx to virtual 0 of GXSR::GXSceneContext+C530+28.</summary>
     [FieldOffset(0x28)]
     public GXSceneRayTracing_28* Unk_28;
 
+    /// <summary>Not named yet. Seen: set to a pointer to GXBS::GXTexture2D+0; compared with the result of 1C46070; points to an object: reads its +0 (UInt64).</summary>
     [FieldOffset(0x30)]
     public ulong Unk_30;
 

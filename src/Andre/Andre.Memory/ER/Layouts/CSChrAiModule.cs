@@ -10,6 +10,14 @@ public unsafe struct CSChrAiModule
     [FieldOffset(0x0)]
     public CSChrModuleBase Base;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +7B8 (UInt64); returned by 4354D0; passed as xmm0 to 4354D0.</summary>
+    [FieldOffset(0x18)]
+    public ulong Unk_18;
+
+    /// <summary>Not named yet. Seen: set to 0.</summary>
+    [FieldOffset(0x20)]
+    public byte Unk_20;
+
     /// <summary>The AI may walk off ledges for the moment.</summary>
     [FieldOffset(0x22)]
     [Source("inferred: function 435E10 sets it for a second, 461D40 skips the fall prevention with it")]

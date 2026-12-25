@@ -10,6 +10,7 @@ public unsafe struct GXRenderTarget2D
     [FieldOffset(0x0)]
     public GXTexture2D Base;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 8 of GXBS::GXRenderTarget2D; address passed as rcx to virtual 0 of GXBS::GXRenderTarget2D.</summary>
     [FieldOffset(0x70)]
     public ulong Unk_70;
 

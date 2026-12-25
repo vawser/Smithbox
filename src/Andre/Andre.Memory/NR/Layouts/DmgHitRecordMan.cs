@@ -79,12 +79,15 @@ public unsafe struct DmgHitRecordMan
     [Source("function 52EF20 counts records allocated once the pool is empty")]
     public int HeapPriorityRecordCount;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 534390; tested for 0.</summary>
     [FieldOffset(0x98)]
     public ulong Unk_98;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 52E670.</summary>
     [FieldOffset(0xA0)]
     public ulong Unk_A0;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 14C3872.</summary>
     [FieldOffset(0xA8)]
     public ulong Unk_A8;
 }

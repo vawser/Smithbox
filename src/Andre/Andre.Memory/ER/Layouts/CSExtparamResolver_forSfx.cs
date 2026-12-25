@@ -9,4 +9,9 @@ public unsafe struct CSExtparamResolver_forSfx
 {
     [FieldOffset(0x0)]
     public CSExtparamResolver Base;
+
+    /// <summary>Distance the expression reads, in metres</summary>
+    [FieldOffset(0x10)]
+    [Source("D9A630 and D994A0 store the distance from the camera to the map marker")]
+    public float Distance;
 }

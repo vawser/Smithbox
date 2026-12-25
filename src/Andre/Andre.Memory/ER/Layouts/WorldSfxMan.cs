@@ -45,8 +45,10 @@ public unsafe struct WorldSfxMan
     [Source("set to +5F90, elements CS::WorldGridAreaSfx of 40h bytes")]
     public nint GridAreas;
 
+    /// <summary>Pointers to all areas, dungeon and open field</summary>
     [FieldOffset(0x6110)]
-    public ulong Unk_6110;
+    [Source("AC04D0 and AC0760 walk it up to AllAreaCount")]
+    public fixed ulong AllAreas[34];
 
     /// <summary>Number of pointers in the list of all areas at +6110</summary>
     [FieldOffset(0x6220)]

@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>FD4::FD4StepTaskBase&lt;CS::CSRegulationStep&gt;. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("FD4::FD4StepTaskBase<CS::CSRegulationStep>", Vtable = 0x2CC4A98)]
+/// <summary>FD4::FD4StepTaskBase&lt;CS::CSRegulationStep&gt;</summary>
+[GameClass("FD4::FD4StepTaskBase<CS::CSRegulationStep>", Vtable = 0x2CC4A98, Size = 0xB0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
 public unsafe struct FD4StepTaskBase_CSRegulationStep
 {

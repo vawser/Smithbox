@@ -1,4 +1,3 @@
-using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
@@ -41,11 +40,14 @@ public unsafe struct WorldBlockMap
     [Source("update skips the fade code when it is set")]
     public bool DisablesFade;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x21)]
     public byte Unk_21;
 
+    /// <summary>The block's light entries have been created.</summary>
     [FieldOffset(0x22)]
-    public byte Unk_22;
+    [Source("72EEE0 sets it when it makes the light entries, 72F6B0 clears it when they are removed")]
+    public bool HasRegionLights;
 
     /// <summary>The block is registered with the environment map manager.</summary>
     [FieldOffset(0x23)]
@@ -57,17 +59,15 @@ public unsafe struct WorldBlockMap
     [Source("update adds 1 while IsReady is set and stops when IsReadyForFrames is set")]
     public int ReadyFrameCount;
 
+    /// <summary>Another set of display groups kept beside the main one. A change makes the block choose its pieces again, the choice itself does not use it.</summary>
     [FieldOffset(0x28)]
-    public Vector4 Unk_28;
+    [Source("72A230 compares it with its copy, a change picks the shown pieces again; set to all groups when the block is made")]
+    public fixed uint SecondDisplayMask[8];
 
-    [FieldOffset(0x38)]
-    public Vector4 Unk_38;
-
+    /// <summary>That mask at the last change.</summary>
     [FieldOffset(0x48)]
-    public Vector4 Unk_48;
-
-    [FieldOffset(0x58)]
-    public Vector4 Unk_58;
+    [Source("72A230 copies the mask here after comparing them")]
+    public fixed uint PreviousSecondDisplayMask[8];
 
     /// <summary>Display groups shown now, one bit each.</summary>
     [FieldOffset(0x68)]
@@ -79,17 +79,15 @@ public unsafe struct WorldBlockMap
     [Source("update copies the display mask here")]
     public fixed uint PreviousDisplayMask[8];
 
+    /// <summary>Groups whose pieces stay loaded but are not shown, one bit each. Tested against the display and draw groups of the MSB together.</summary>
     [FieldOffset(0xA8)]
-    public Vector4 Unk_A8;
+    [Source("72A230 and 71BB40 test it against each piece's display and draw groups when DisplayMask does not match")]
+    public fixed uint LoadMask[8];
 
-    [FieldOffset(0xB8)]
-    public Vector4 Unk_B8;
-
+    /// <summary>That mask at the last change.</summary>
     [FieldOffset(0xC8)]
-    public Vector4 Unk_C8;
-
-    [FieldOffset(0xD8)]
-    public Vector4 Unk_D8;
+    [Source("72A230 copies the mask here after comparing them")]
+    public fixed uint PreviousLoadMask[8];
 
     /// <summary>Number of map pieces.</summary>
     [FieldOffset(0xE8)]
@@ -111,8 +109,15 @@ public unsafe struct WorldBlockMap
     [Source("MapIns entries of 0x2B0 bytes")]
     public nint ExtraMapPieces;
 
+    /// <summary>Number of active map pieces at the last pass.</summary>
+    [FieldOffset(0x108)]
+    [Source("72A230 and 72D820 copy ActiveCount here after each pass")]
+    public int UpdatedPieceCount;
+
+    /// <summary>Allocator of the piece pointer list and the index list.</summary>
     [FieldOffset(0x118)]
-    public ulong Unk_118;
+    [Source("729CC0 frees both lists with it")]
+    public nint PieceListAllocator;
 
     /// <summary>Array of pointers to all map pieces.</summary>
     [FieldOffset(0x128)]
@@ -154,61 +159,128 @@ public unsafe struct WorldBlockMap
     [Source("update counts wanted pieces that are finished, IsReady compares it with the wanted count")]
     public int WantedFinishedCount;
 
+    /// <summary>Seconds to add to the next update.</summary>
     [FieldOffset(0x154)]
-    public float Unk_154;
+    [Source("72D820 adds it to the frame time and sets it to 0")]
+    public float UpdateTimeLeftOver;
 
+    /// <summary>Allocator of the block's light entries.</summary>
     [FieldOffset(0x158)]
-    public ulong Unk_158;
+    [Source("first member of the vector 72EEE0 fills")]
+    public nint RegionLightAllocator;
 
+    /// <summary>Start of the block's light entries.</summary>
     [FieldOffset(0x160)]
-    public ulong Unk_160;
+    [Source("72EEE0 adds entries of 0x110 bytes, 72F890 turns each on when its light region (entry +D8) is the one in use or negative")]
+    public nint RegionLights;
 
+    /// <summary>End of the light entries.</summary>
     [FieldOffset(0x168)]
-    public ulong Unk_168;
+    [Source("end of the vector")]
+    public nint RegionLightsEnd;
 
+    /// <summary>End of the memory of the light entries.</summary>
     [FieldOffset(0x170)]
-    public ulong Unk_170;
+    [Source("end of the memory of the vector")]
+    public nint RegionLightsCapacityEnd;
+
+    /// <summary>Strength of the light entries during cutscenes.</summary>
+    [FieldOffset(0x178)]
+    [Source("72F890 multiplies the strength of each light entry with it while a cutscene asks for it, 1 by default")]
+    public float CutsceneLightScale;
 
     /// <summary>Light region the block's light entries were made for.</summary>
     [FieldOffset(0x17C)]
     [Source("compared with the GD region in use, row of MapGdRegionInfoParam")]
     public int GdRegionId;
 
+    /// <summary>The cutscene scale was used in the last update.</summary>
     [FieldOffset(0x180)]
-    public byte Unk_180;
+    [Source("72F890 stores here whether the cutscene scale was used this frame and restores the strength when it no longer is")]
+    public bool UsedCutsceneLightScale;
 
+    /// <summary>The block's light entries may be on.</summary>
     [FieldOffset(0x181)]
-    public byte Unk_181;
+    [Source("72E6B0 returns whether the block is the player's map, or for open world blocks whether it is in the player's open world area, 72F890 turns the light entries on and off with it")]
+    public bool ShowsRegionLights;
 
+    /// <summary>Number of entries in the entity ID list.</summary>
+    [FieldOffset(0x184)]
+    [Source("72C9B0 counts the pieces with an entity ID")]
+    public int EntityIdCount;
+
+    /// <summary>List of the entity IDs of the pieces.</summary>
     [FieldOffset(0x188)]
-    public ulong Unk_188;
+    [Source("72C9B0 stores the entity ID (MSB part) and the handle of each piece, 16 bytes per entry")]
+    public nint EntityIds;
 
+    /// <summary>Number of entries in the group ID list.</summary>
     [FieldOffset(0x190)]
-    public uint Unk_190;
+    [Source("72C9B0 counts the group IDs of all pieces")]
+    public int EntityGroupIdCount;
 
+    /// <summary>List of the entity group IDs of the pieces, 16 bytes per entry.</summary>
     [FieldOffset(0x198)]
-    public ulong Unk_198;
+    [Source("72C9B0 stores each entity group ID (up to 8 a piece) and the handle of the piece, 5B47B0 takes the pieces out of the groups with it")]
+    public nint EntityGroupIds;
 
+    /// <summary>Allocator of the list after it.</summary>
     [FieldOffset(0x1A0)]
-    public ulong Unk_1A0;
+    [Source("first member of the vector 7319B0 fills")]
+    public nint DistanceSwitchAllocator;
 
+    /// <summary>Start of the list of map pieces that are swapped with other parts by the distance to the camera.</summary>
     [FieldOffset(0x1A8)]
-    public ulong Unk_1A8;
+    [Source("72C9B0 adds pieces that have an entry in the block's parts relation file (D5E230), 72D820 calls 71CA40 for each with the camera position, which shows or hides the linked parts by distance")]
+    public nint DistanceSwitchPieces;
 
+    /// <summary>End of that list.</summary>
     [FieldOffset(0x1B0)]
-    public ulong Unk_1B0;
+    [Source("end of the vector")]
+    public nint DistanceSwitchPiecesEnd;
 
+    /// <summary>End of the memory of that list.</summary>
+    [FieldOffset(0x1B8)]
+    [Source("end of the memory of the vector")]
+    public nint DistanceSwitchPiecesCapacityEnd;
+
+    /// <summary>Allocator of the tree after it.</summary>
     [FieldOffset(0x1C0)]
-    public ulong Unk_1C0;
+    [Source("72DD30 makes the tree head with it")]
+    public nint LinkedPieceAllocator;
 
+    /// <summary>Head of the tree of map pieces that belong to such a swap.</summary>
     [FieldOffset(0x1C8)]
-    public ulong Unk_1C8;
+    [Source("72C9B0 adds the pieces that the parts relation file names as linked parts (D5E0C0), by part key")]
+    public nint LinkedPieceTree;
 
+    /// <summary>Number of pieces in that tree.</summary>
+    [FieldOffset(0x1D0)]
+    [Source("728790 adds 1 for each new entry")]
+    public long LinkedPieceCount;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; points to an object: calls its virtual 50.</summary>
     [FieldOffset(0x1D8)]
     public ulong Unk_1D8;
 
+    /// <summary>Not named yet. Seen: set to the result of 72DCE0; compared with argument r9; points to an object: reads its +8 (UInt64).</summary>
     [FieldOffset(0x1E0)]
     public ulong Unk_1E0;
+
+    /// <summary>The block takes part in the choice of high detail tiles by height.</summary>
+    [FieldOffset(0x1F0)]
+    [Source("constructor sets it when the map's grid tiles have height settings")]
+    public bool HasHeightDetail;
+
+    /// <summary>The block counts as a high place for the player's current tile.</summary>
+    [FieldOffset(0x1F1)]
+    [Source("constructor and 72DBF0 store the answer of MapGridCreateHeightDetailLimitInfo.isHeightPlace for the block or whether the player is above the border")]
+    public bool IsHeightPlace;
+
+    /// <summary>IsHeightPlace has been set.</summary>
+    [FieldOffset(0x1F2)]
+    [Source("72DBF0 always applies the first answer and sets it")]
+    public bool IsHeightPlaceKnown;
 
     /// <summary>The block is fading in or out.</summary>
     [FieldOffset(0x1F3)]
@@ -220,9 +292,12 @@ public unsafe struct WorldBlockMap
     [Source("starts at 1.5 and is counted down")]
     public float FadeTimeLeft;
 
+    /// <summary>Seconds after a fade of the block before its pieces are set to fully shown again in every update; -1 when it has run out.</summary>
     [FieldOffset(0x1F8)]
-    public float Unk_1F8;
+    [Source("72FB50 sets 0.5 when a fade ends and counts it down; while it is not above 0 each update sets every piece to fully shown (72E2B0)")]
+    public float FadeRecheckTime;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x200)]
     public ulong Unk_200;
 }

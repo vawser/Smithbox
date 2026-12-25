@@ -10,8 +10,10 @@ public unsafe struct CSChrTalkModule
     [FieldOffset(0x0)]
     public CSChrModuleBase Base;
 
+    /// <summary>Talk script of the character; 0 is none.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("function 43F9E0 stores it and adds the character to CSWorldTalkMan when it is above 0")]
+    public int TalkId;
 
     /// <summary>A conversation with the character is open.</summary>
     [FieldOffset(0x19)]

@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>GXSG::GXVisbTestQueryHandleManager. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("GXSG::GXVisbTestQueryHandleManager", Vtable = 0x303C6A0)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x58)]
+/// <summary>GXSG::GXVisbTestQueryHandleManager</summary>
+[GameClass("GXSG::GXVisbTestQueryHandleManager", Vtable = 0x303C6A0, Size = 0x88)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x88)]
 public unsafe struct GXVisbTestQueryHandleManager
 {
     [FieldOffset(0x0)]
@@ -15,7 +15,8 @@ public unsafe struct GXVisbTestQueryHandleManager
     public nint Allocator;
 
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("1B7DE50 stores it at the start of the list FreeQueriesBegin; 1B7DF70 frees the list with it")]
+    public nint FreeQueriesAllocator;
 
     [FieldOffset(0x18)]
     [Source("filled with all queries when created")]
@@ -30,13 +31,21 @@ public unsafe struct GXVisbTestQueryHandleManager
     public nint FreeQueriesCapacityEnd;
 
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("1B7DE50 stores it at the start of the list PendingQueriesBegin; 1B7DF70 frees the list with it")]
+    public nint PendingQueriesAllocator;
 
+    /// <summary>Queries that the GPU still works on or whose result is still to be read.</summary>
     [FieldOffset(0x38)]
-    public ulong Unk_38;
+    [Source("1B7DF70 deletes every entry")]
+    public nint PendingQueriesBegin;
 
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("1B7DF70 stops there and resets it to the begin")]
+    public nint PendingQueriesEnd;
+
+    [FieldOffset(0x48)]
+    [Source("third pointer of the same list, cleared by 1B7DF70")]
+    public nint PendingQueriesCapacityEnd;
 
     [FieldOffset(0x50)]
     [Source("passed to each query")]

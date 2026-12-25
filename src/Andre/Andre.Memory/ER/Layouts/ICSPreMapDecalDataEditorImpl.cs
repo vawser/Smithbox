@@ -10,6 +10,7 @@ public unsafe struct ICSPreMapDecalDataEditorImpl
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +8 (UInt64); passed as rcx to B2EB30; passed as rcx to B2F5C0.</summary>
     [FieldOffset(0x8)]
     public ulong Unk_8;
 }

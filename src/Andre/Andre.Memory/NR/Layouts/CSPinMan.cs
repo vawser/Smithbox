@@ -11,7 +11,8 @@ public unsafe struct CSPinMan
     public nint Vtable;
 
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("first member of the list at PinList")]
+    public nint PinListAllocator;
 
     /// <summary>Head of a list with a pointer to every pin.</summary>
     [FieldOffset(0x10)]
@@ -67,12 +68,16 @@ public unsafe struct CSPinMan
     [Source("B9F950 sets 1, B9FF80 counts it down")]
     public float RemovedPinTimer;
 
+    /// <summary>Debug menu of the pins.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("B9F880 stores the address of a fixed object; B9E510 hands it to B9D6F0, which adds a line with the label of a new pin")]
+    public nint DebugMenu;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSPinManImp+54; set to -1.</summary>
     [FieldOffset(0x50)]
     public ulong Unk_50;
 
+    /// <summary>Not named yet. Seen: set to 0; set to 1.</summary>
     [FieldOffset(0x58)]
     public byte Unk_58;
 }

@@ -8,7 +8,8 @@ namespace Andre.Memory.NR;
 public unsafe struct GXSSAOFilter
 {
     [FieldOffset(0xC0)]
-    public ulong Unk_C0;
+    [Source("1D5E170, the pass that calculates the occlusion (ER 1B87F60), fills it")]
+    public nint AoConstantBuffer;
 
     [FieldOffset(0xF4)]
     [Source("CE4C75 sets the defaults of the whole block; label UseNormal in 1E177D0, whose block has the same order")]

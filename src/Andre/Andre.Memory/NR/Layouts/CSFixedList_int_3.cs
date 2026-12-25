@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSFixedList&lt;int,3&gt;. Its size isn't known: the struct ends at the last field found. List of up to three numbers without allocations; the nodes are inside</summary>
-[GameClass("CS::CSFixedList<int,3>", Vtable = 0x2C7A488)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x78)]
+/// <summary>CS::CSFixedList&lt;int,3&gt;. List of up to three numbers without allocations; the nodes are inside</summary>
+[GameClass("CS::CSFixedList<int,3>", Vtable = 0x2C7A488, Size = 0x98)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x98)]
 public unsafe struct CSFixedList_int_3
 {
     [FieldOffset(0x0)]

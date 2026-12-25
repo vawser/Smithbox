@@ -20,6 +20,7 @@ public unsafe struct GXShadowMap
     [Source("1E39530 creates or borrows it")]
     public GXDepthStencilBuffer* DepthTexture;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; tested for 0.</summary>
     [FieldOffset(0x150)]
     public ulong Unk_150;
 

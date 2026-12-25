@@ -7,6 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x8)]
 public unsafe struct CSEventStateImplement
 {
+    /// <summary>Not named yet. Seen: compared with 0; returned by 5B61D0; set to argument rdx.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 }

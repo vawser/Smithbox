@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::OnavRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded ONAV files</summary>
-[GameClass("CS::OnavRepositoryImp", Vtable = 0x2CAD918)]
+/// <summary>CS::OnavRepositoryImp. Holds the loaded ONAV files</summary>
+[GameClass("CS::OnavRepositoryImp", Vtable = 0x2CAD918, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct OnavRepository
 {

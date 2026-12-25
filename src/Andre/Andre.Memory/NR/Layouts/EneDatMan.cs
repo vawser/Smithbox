@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::EneDatManImp. Its size isn't known: the struct ends at the last field found. Loaded character models and their data, up to 64 at once</summary>
-[GameClass("CS::EneDatManImp", Vtable = 0x2C18018)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x261)]
+/// <summary>CS::EneDatManImp. Loaded character models and their data, up to 64 at once</summary>
+[GameClass("CS::EneDatManImp", Vtable = 0x2C18018, Size = 0x268)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x268)]
 public unsafe struct EneDatMan
 {
     [FieldOffset(0x0)]
@@ -30,8 +30,10 @@ public unsafe struct EneDatMan
     [Source("51E620 sets it to 5 while the world changes; while it is above 0 4D9060 keeps a reference to every loaded character, and lets them all go once it is 0")]
     public int KeepLoadedFrames;
 
+    /// <summary>Memory source of KeptLoadedChrs</summary>
     [FieldOffset(0x248)]
-    public ulong Unk_248;
+    [Source("4D9060 makes the entries of the list with it")]
+    public nint KeptLoadedChrsAllocator;
 
     /// <summary>Head node of the list of characters kept loaded</summary>
     [FieldOffset(0x250)]

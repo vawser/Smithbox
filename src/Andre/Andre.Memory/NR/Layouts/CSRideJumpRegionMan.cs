@@ -30,8 +30,10 @@ public unsafe struct CSRideJumpRegionMan
     [FieldOffset(0x20)]
     public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 
+    /// <summary>Allocator of DlcRegionMap</summary>
     [FieldOffset(0x248)]
-    public ulong Unk_248;
+    [Source("BA6CA0 and BA73D0 free the nodes of DlcRegionMap through it (BA9670)")]
+    public nint DlcRegionMapAllocator;
 
     /// <summary>Head node of the map from map block to its jump regions of the newer kind</summary>
     [FieldOffset(0x250)]

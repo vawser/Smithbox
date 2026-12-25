@@ -10,8 +10,20 @@ public unsafe struct CSGaitemImp
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Addresses of the item instances, by their index.</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("constructor 671F70 and the lookup by handle; index is the low part of the handle")]
+    public fixed ulong Items[5120];
+
+    /// <summary>One entry for each index: the handle given to the last item there.</summary>
+    [FieldOffset(0xA008)]
+    [Source("constructor 671F70; the handle of a slot's next item is made from the first half")]
+    public fixed ulong ItemSlots[5120];
+
+    /// <summary>Free indices for new item instances.</summary>
+    [FieldOffset(0x14008)]
+    [Source("ring that FreeIndexRead and FreeIndexWrite go through; constructor 671F70")]
+    public fixed int FreeIndices[5120];
 
     /// <summary>Position of the next free index to hand out.</summary>
     [FieldOffset(0x19008)]

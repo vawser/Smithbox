@@ -85,8 +85,10 @@ public unsafe struct CSNetBloodMessageDb
     [Source("1BFB90 drops the last one above it, constructor sets 10")]
     public int MaxRecentMessages;
 
+    /// <summary>Function that makes the regular download job.</summary>
     [FieldOffset(0xC8)]
-    public ulong Unk_C8;
+    [Source("constructor 1BC030 stores it with the timer, A5CD00 lets it make the next job when the time is up")]
+    public nint DownloadCallback;
 
     /// <summary>Seconds between message downloads.</summary>
     [FieldOffset(0xD0)]
@@ -104,13 +106,32 @@ public unsafe struct CSNetBloodMessageDb
     public nint DownloadJob;
 
     [FieldOffset(0xE0)]
-    public ulong Unk_E0;
+    [Source("first member of the job queue behind DownloadJob")]
+    public nint DownloadQueueAllocator;
 
     [FieldOffset(0xE8)]
-    public ulong Unk_E8;
+    [Source("second member of the same queue (7A9A00)")]
+    public nint DownloadQueueProxy;
 
+    /// <summary>Table of the blocks that hold the waiting jobs.</summary>
+    [FieldOffset(0xF0)]
+    [Source("7A9AB0 finds the first job through it")]
+    public nint DownloadQueueBlocks;
+
+    /// <summary>Size of the block table.</summary>
+    [FieldOffset(0xF8)]
+    [Source("7A9AB0 wraps the position with it")]
+    public ulong DownloadQueueBlockCount;
+
+    /// <summary>Position of the first waiting job.</summary>
+    [FieldOffset(0x100)]
+    [Source("7A9AB0 reads the first job at it")]
+    public ulong DownloadQueueStart;
+
+    /// <summary>Downloads waiting.</summary>
     [FieldOffset(0x108)]
-    public ulong Unk_108;
+    [Source("A5CD00 only adds a job when it is 0")]
+    public long QueuedDownloadJobs;
 
     /// <summary>Job that runs now from the second queue, or null.</summary>
     [FieldOffset(0x118)]
@@ -118,13 +139,32 @@ public unsafe struct CSNetBloodMessageDb
     public nint OwnMessageJob;
 
     [FieldOffset(0x120)]
-    public ulong Unk_120;
+    [Source("1C1210 adds the jobs for own messages to this queue")]
+    public nint OwnMessageQueueAllocator;
 
     [FieldOffset(0x128)]
-    public ulong Unk_128;
+    [Source("second member of the same queue (7A9A00)")]
+    public nint OwnMessageQueueProxy;
 
+    /// <summary>Table of the blocks that hold the waiting jobs.</summary>
+    [FieldOffset(0x130)]
+    [Source("7A9AB0 finds the first job through it")]
+    public nint OwnMessageQueueBlocks;
+
+    /// <summary>Size of the block table.</summary>
+    [FieldOffset(0x138)]
+    [Source("7A9AB0 wraps the position with it")]
+    public ulong OwnMessageQueueBlockCount;
+
+    /// <summary>Position of the first waiting job.</summary>
+    [FieldOffset(0x140)]
+    [Source("7A9AB0 reads the first job at it")]
+    public ulong OwnMessageQueueStart;
+
+    /// <summary>Jobs for own messages waiting.</summary>
     [FieldOffset(0x148)]
-    public ulong Unk_148;
+    [Source("7A9B50 raises it with each job 1C1210 adds")]
+    public long QueuedOwnMessageJobs;
 
     /// <summary>Rating that is being sent, or null.</summary>
     [FieldOffset(0x158)]

@@ -110,12 +110,15 @@ public unsafe struct WorldAreaTimeChange
     [Source("counted against BlackScreenTime")]
     public float BlackScreenTimer;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xED)]
     public byte Unk_ED;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xEE)]
     public byte Unk_EE;
 
+    /// <summary>Not named yet. Seen: returned by 60F900; passed as xmm0 to 601760; asked for through 60F900 by 5E5620.</summary>
     [FieldOffset(0xEF)]
     public byte Unk_EF;
 

@@ -10,6 +10,7 @@ public unsafe struct CSNowLoadingHelperImp
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as rcx to virtual 0 of CS::CSRand_forDLRandomGenerator&lt;DLUTD::DLRandomGeneratorXorshift&gt;; passed as rcx to F61390.</summary>
     [FieldOffset(0x8)]
     public ulong Unk_8;
 
@@ -51,6 +52,7 @@ public unsafe struct CSNowLoadingHelperImp
     [Source("receives PictureMovie before the next one is loaded (252FC0)")]
     public nint LastPictureMovie;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xBD)]
     public byte Unk_BD;
 

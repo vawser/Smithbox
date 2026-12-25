@@ -9,7 +9,8 @@ namespace Andre.Memory.NR;
 public unsafe struct CSRespawnPointMan
 {
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("first member of the tree at RespawnPointMap")]
+    public nint RespawnPointMapAllocator;
 
     /// <summary>Head of a tree map with the respawn points of the loaded maps.</summary>
     [FieldOffset(0x8)]
@@ -44,7 +45,8 @@ public unsafe struct CSRespawnPointMan
     public CSEzVoidTask_CSEzTask EzVoidTask_CSEzTask;
 
     [FieldOffset(0x270)]
-    public ulong Unk_270;
+    [Source("first member of the vector at PointListBegin")]
+    public nint PointListAllocator;
 
     [FieldOffset(0x278)]
     [Source("BA2850 and BA29A0 empty the vector")]
@@ -53,6 +55,14 @@ public unsafe struct CSRespawnPointMan
     [FieldOffset(0x280)]
     [Source("end of the vector that starts at PointListBegin")]
     public nint PointListEnd;
+
+    [FieldOffset(0x288)]
+    [Source("vector end of storage")]
+    public nint PointListCapacityEnd;
+
+    [FieldOffset(0x290)]
+    [Source("first member of the tree at ConditionalPointMap")]
+    public nint ConditionalPointAllocator;
 
     /// <summary>Head of a tree map with points that are only used when an event flag is on.</summary>
     [FieldOffset(0x298)]

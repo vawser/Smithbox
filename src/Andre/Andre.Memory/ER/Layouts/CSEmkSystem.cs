@@ -18,7 +18,8 @@ public unsafe struct CSEmkSystem
     public CSEmkEventIns* NewEventsHead;
 
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("list allocator, 586480")]
+    public nint FinishedEventsAllocator;
 
     /// <summary>Head of the list of records of events that ended.</summary>
     [FieldOffset(0x18)]
@@ -29,14 +30,23 @@ public unsafe struct CSEmkSystem
     [Source("list size beside its head")]
     public long FinishedEventCount;
 
+    /// <summary>The object that runs the EMEVD instructions.</summary>
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("event update 584050 hands each instruction to its function 569040, 583D90 a single one to 569490")]
+    public nint InstructionRunner;
 
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("map allocator")]
+    public nint MapEventsAllocator;
 
+    /// <summary>Head of the map from map ID to its EMEVD data.</summary>
     [FieldOffset(0x38)]
-    public ulong Unk_38;
+    [Source("589370 adds the EMEVD file of a loaded map under the map ID and starts the map's constructor events, 589700 takes a map out")]
+    public nint MapEventsHead;
+
+    [FieldOffset(0x40)]
+    [Source("map size beside its head, raised by 586860")]
+    public long MapEventCount;
 
     /// <summary>How many map constructor events have not finished yet.</summary>
     [FieldOffset(0x48)]
@@ -49,29 +59,69 @@ public unsafe struct CSEmkSystem
     [FieldOffset(0x80)]
     public CSEzUpdateTask_CSEzRabbitNoUpdateTask EzUpdateTask_CSEzRabbitNoUpdateTask_80;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 58B6B0.</summary>
     [FieldOffset(0xB0)]
     public ulong Unk_B0;
 
+    /// <summary>Not named yet. Seen: points to a table of 1-byte steps (UInt16); is an index into a table; points to an object: reads its +8 (UInt64).</summary>
     [FieldOffset(0xB8)]
     public ulong Unk_B8;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0xC8)]
     public ulong Unk_C8;
 
+    /// <summary>Not named yet. Seen: points to a table of 1-byte steps (UInt16); is an index into a table; points to an object: reads its +0 (UInt64).</summary>
     [FieldOffset(0xD0)]
     public ulong Unk_D0;
 
+    /// <summary>Event that waits until an instruction sent by another player arrives.</summary>
+    [FieldOffset(0xE0)]
+    [Source("588A20 stores the event of a synchronised instruction that waits for the network, 573960 calls it; 589040 clears it")]
+    public int WaitingEventId;
+
+    /// <summary>Slot number of the waiting event.</summary>
+    [FieldOffset(0xE4)]
+    [Source("588A20 copies it together with WaitingEventId, in the order of CSEventIns")]
+    public short WaitingSlotNumber;
+
+    /// <summary>Event ID plus slot number of the waiting event.</summary>
+    [FieldOffset(0xE8)]
+    [Source("588A20 stores it, 58A4B0 compares it with the event of a received message")]
+    public int WaitingEventFlagId;
+
+    /// <summary>Copy of the arguments of the waiting instruction, null while nothing waits.</summary>
     [FieldOffset(0xF0)]
-    public ulong Unk_F0;
+    [Source("588A20 copies the arguments of the instruction here, 589040 frees them")]
+    public nint WaitingArguments;
+
+    /// <summary>Size of WaitingArguments in bytes.</summary>
+    [FieldOffset(0xF8)]
+    [Source("588A20 allocates and copies that many bytes")]
+    public int WaitingArgumentSize;
+
+    /// <summary>Number of the waiting instruction within its bank.</summary>
+    [FieldOffset(0xFC)]
+    [Source("573960 passes the instruction number, 58A4B0 has the event run it when the message has arrived")]
+    public int WaitingInstruction;
 
     [FieldOffset(0x100)]
-    public ulong Unk_100;
+    [Source("list allocator, 58A4B0")]
+    public nint ReceivedSyncsAllocator;
 
+    /// <summary>Head of the list of event progress received from other players.</summary>
     [FieldOffset(0x108)]
-    public ulong Unk_108;
+    [Source("58A4B0 adds each event record that the network function C9DF80 returns and works through them one by one; 588930 drops those of an event that ends")]
+    public nint ReceivedSyncsHead;
 
+    [FieldOffset(0x110)]
+    [Source("list size beside its head")]
+    public long ReceivedSyncCount;
+
+    /// <summary>Conditions write down their description for debugging.</summary>
     [FieldOffset(0x118)]
-    public byte Unk_118;
+    [Source("582E80 asks a new condition of an event for its text only when it is set")]
+    public bool NamesConditions;
 
     /// <summary>The event that is updating right now, null outside of that.</summary>
     [FieldOffset(0x120)]

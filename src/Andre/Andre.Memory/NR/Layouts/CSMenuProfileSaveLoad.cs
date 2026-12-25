@@ -24,6 +24,17 @@ public unsafe struct CSMenuProfileSaveLoad
     [FieldOffset(0xFC8)]
     public nint MenuBookmarksSaveData;
 
+    /// <summary>Not named yet. Seen: compared with 2.</summary>
     [FieldOffset(0x1032)]
     public byte Unk_1032;
+
+    /// <summary>The matchmaking targets the Nightlords not beaten yet</summary>
+    [FieldOffset(0x1033)]
+    [Source("8DEE80; tested by 9EF700 beside the text _NoClearBossSelect")]
+    public bool IsNoClearBossSelected;
+
+    /// <summary>Nightlords chosen last for the matchmaking</summary>
+    [FieldOffset(0x1034)]
+    [Source("8DEE80 writes the chosen ids, 255 for unused; 872CD0 clears them for old saves")]
+    public fixed byte TargetBosses[20];
 }

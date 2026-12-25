@@ -1,4 +1,3 @@
-using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
@@ -28,15 +27,27 @@ public unsafe struct CSPairAnimManager
     [Source("function 4FBB40 grows the list when PairsEnd reaches it")]
     public nint PairsCapacityEnd;
 
+    /// <summary>Memory source of StartedPairs</summary>
+    [FieldOffset(0x40)]
+    [Source("4FBEA0 grows the list behind it")]
+    public nint StartedPairsAllocator;
+
+    /// <summary>Start of the pairs that begin their animation this frame</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("4FB550 starts the partner's half of every pair in the list and empties it each frame")]
+    public nint StartedPairsBegin;
 
+    /// <summary>End of the pairs that begin this frame</summary>
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("4FBEA0 adds a pair here whose halves are both in place")]
+    public nint StartedPairsEnd;
 
+    /// <summary>End of the memory reserved for StartedPairs</summary>
     [FieldOffset(0x58)]
-    public ulong Unk_58;
+    [Source("4FBEA0 compares StartedPairsEnd with it")]
+    public nint StartedPairsCapacityEnd;
 
+    /// <summary>Not named yet. Seen: passed as xmm1 to 3C3C60 sets up or destroys CS::CSHoverWarpConextBase.</summary>
     [FieldOffset(0x60)]
     public float Unk_60;
 
@@ -55,26 +66,40 @@ public unsafe struct CSPairAnimManager
     [Source("function 4FB620 handles the messages in it")]
     public nint PairReceiveQueue;
 
+    /// <summary>Memory source of FreeProxies</summary>
     [FieldOffset(0xA8)]
-    public ulong Unk_A8;
+    [Source("4FA8B0 grows the list behind it")]
+    public nint FreeProxiesAllocator;
 
+    /// <summary>Start of the spare collision bodies for characters in a pair</summary>
     [FieldOffset(0xB0)]
-    public ulong Unk_B0;
+    [Source("4FB0B0 frees every collision body in the list")]
+    public nint FreeProxiesBegin;
 
+    /// <summary>End of the spare collision bodies</summary>
     [FieldOffset(0xB8)]
-    public ulong Unk_B8;
+    [Source("4FBD20 takes the last collision body, 4FBDA0 puts one back")]
+    public nint FreeProxiesEnd;
 
+    /// <summary>End of the memory reserved for FreeProxies</summary>
     [FieldOffset(0xC0)]
-    public ulong Unk_C0;
+    [Source("4FB350 compares FreeProxiesEnd with it")]
+    public nint FreeProxiesCapacityEnd;
 
+    /// <summary>Waiting pairs stay as they are</summary>
     [FieldOffset(0xDC)]
-    public byte Unk_DC;
+    [Source("4FBEA0 neither counts the timers down nor starts or gives up a pair while it is set")]
+    public bool IsPairStartHeld;
 
+    /// <summary>Throws are allowed although something is in the way</summary>
     [FieldOffset(0xDD)]
-    public byte Unk_DD;
+    [Source("496D70 tests it at its end, as 486430 does in ER")]
+    public bool IsThrowPlaceCheckIgnored;
 
+    /// <summary>What is drawn for characters in a throw</summary>
     [FieldOffset(0xE0)]
-    public Vector4 Unk_E0;
+    [Source("491C90 joins it with the character's own bits to choose what to draw")]
+    public uint DebugDrawFlags;
 
     [FieldOffset(0xF0)]
     public uint Unk_F0;
@@ -82,6 +107,7 @@ public unsafe struct CSPairAnimManager
     [FieldOffset(0xF4)]
     public uint Unk_F4;
 
+    /// <summary>Not named yet. Seen: compared with -1.</summary>
     [FieldOffset(0x170)]
     public uint Unk_170;
 

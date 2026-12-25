@@ -13,6 +13,7 @@ public unsafe struct FD4StepTemplateBase_CSDebugChrCreator_FD4StepBaseInterface
     [FieldOffset(0x40)]
     public uint Unk_40;
 
+    /// <summary>Not named yet. Seen: returned by 541350 virtual FD4::FD4StepTemplateBase&lt;CS::CSDebugChrCreator,FD4::FD4StepBaseInterface&gt;[28]; set to 0; set to 1.</summary>
     [FieldOffset(0x48)]
     public byte Unk_48;
 }

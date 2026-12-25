@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::PpoRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded pixel shaders (PPO)</summary>
-[GameClass("CS::PpoRepositoryImp", Vtable = 0x2C94630)]
+/// <summary>CS::PpoRepositoryImp. Holds the loaded pixel shaders (PPO)</summary>
+[GameClass("CS::PpoRepositoryImp", Vtable = 0x2C94630, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct PpoRepository
 {

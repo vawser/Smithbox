@@ -15,20 +15,58 @@ public unsafe struct GsvGizmoManager
     [Source("constructor D01640 sets it; D018D0 does nothing without it")]
     public bool IsEnabled;
 
+    /// <summary>Pick controller in use, as an index of ControllersBegin; -1 for none</summary>
+    [FieldOffset(0xC)]
+    [Source("D01FD0 sets it to the index of a controller under the mouse and tests the controllers against it")]
+    public int ActiveIndex;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 8DE380.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 
+    /// <summary>Indices of the picked controllers, 4 bytes each</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("D01FD0 empties the list on a click beside everything")]
+    public nint SelectedIndicesBegin;
 
+    /// <summary>End of the entries in SelectedIndicesBegin</summary>
+    [FieldOffset(0x20)]
+    [Source("D01FD0 sets it back to the start to empty the list")]
+    public nint SelectedIndicesEnd;
+
+    /// <summary>Entry of HoveredIndicesBegin that is in use; -1 for none</summary>
+    [FieldOffset(0x30)]
+    [Source("D01FD0 stores the entry of the list that is ActiveIndex")]
+    public int HoveredPosition;
+
+    /// <summary>Allocator of the list of controllers under the mouse</summary>
     [FieldOffset(0x38)]
-    public ulong Unk_38;
+    [Source("D01FD0 passes it as the head of the vector when it enlarges the list")]
+    public nint HoveredIndicesAllocator;
 
+    /// <summary>Indices of the controllers under the mouse, 4 bytes each</summary>
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("D01FD0 fills it with the controllers under the mouse")]
+    public nint HoveredIndicesBegin;
 
+    /// <summary>End of the entries in HoveredIndicesBegin</summary>
+    [FieldOffset(0x48)]
+    [Source("D01FD0 sets it back to the start before it fills the list")]
+    public nint HoveredIndicesEnd;
+
+    /// <summary>End of the memory of HoveredIndicesBegin</summary>
+    [FieldOffset(0x50)]
+    [Source("D01FD0 enlarges the list when the end reaches it")]
+    public nint HoveredIndicesCapacityEnd;
+
+    /// <summary>Not named yet. Seen: passed as r8 to 7425E74.</summary>
     [FieldOffset(0x58)]
     public ulong Unk_58;
+
+    /// <summary>Handle in use: 1 moving, 2 turning, 3 scaling</summary>
+    [FieldOffset(0x68)]
+    [Source("D02EF4 picks Rotation for 2 and Scale for 3")]
+    public int Mode;
 
     /// <summary>Camera the handles are seen through</summary>
     [FieldOffset(0x70)]

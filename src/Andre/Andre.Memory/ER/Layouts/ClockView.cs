@@ -2,13 +2,13 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>What CS::CSFeManImp points to at 0x82B0. It has no vtable, so the game doesn't tell its name. Clock shown on the HUD while time passes</summary>
-[GameClass("CS::CSFeManImp+82B0")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x69)]
+/// <summary>CS::ClockViewModel. Clock shown on the HUD while time passes</summary>
+[GameClass("CS::ClockViewModel", Vtable = 0x2AD1FC8, Size = 0x80)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x80)]
 public unsafe struct ClockView
 {
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    public nint Vtable;
 
     /// <summary>Seconds the clock takes to fade in or out</summary>
     [FieldOffset(0x38)]

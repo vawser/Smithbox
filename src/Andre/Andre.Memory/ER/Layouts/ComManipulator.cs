@@ -24,8 +24,10 @@ public unsafe struct ComManipulator
     [FieldOffset(0xE0)]
     public nint TargetAccessorBase;
 
+    /// <summary>Handle of the character the AI controls.</summary>
     [FieldOffset(0x150)]
-    public ulong Unk_150;
+    [Source("constructor 3CDE20 takes it from the character, 3CE000 gives it to 37B3E0 with the AI's map ID")]
+    public long CharacterHandle;
 
     /// <summary>Map ID the AI is made for.</summary>
     [FieldOffset(0x158)]

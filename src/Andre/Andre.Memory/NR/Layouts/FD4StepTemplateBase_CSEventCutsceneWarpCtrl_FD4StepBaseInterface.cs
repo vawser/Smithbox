@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>FD4::FD4StepTemplateBase&lt;CS::CSEventCutsceneWarpCtrl,FD4::FD4StepBaseInterface&gt;. Its size isn't known: the struct ends at the last field found. Step machine of the warp that follows a cutscene: a table of steps, the step that runs now and the step asked for next</summary>
-[GameClass("FD4::FD4StepTemplateBase<CS::CSEventCutsceneWarpCtrl,FD4::FD4StepBaseInterface>", Vtable = 0x2C2B690)]
+/// <summary>FD4::FD4StepTemplateBase&lt;CS::CSEventCutsceneWarpCtrl,FD4::FD4StepBaseInterface&gt;. Step machine of the warp that follows a cutscene: a table of steps, the step that runs now and the step asked for next</summary>
+[GameClass("FD4::FD4StepTemplateBase<CS::CSEventCutsceneWarpCtrl,FD4::FD4StepBaseInterface>", Vtable = 0x2C2B690, Size = 0xA8)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct FD4StepTemplateBase_CSEventCutsceneWarpCtrl_FD4StepBaseInterface
 {
@@ -55,12 +55,15 @@ public unsafe struct FD4StepTemplateBase_CSEventCutsceneWarpCtrl_FD4StepBaseInte
     [Source("gates the counts, the step name and the forced step in Execute")]
     public bool IsDebugInfoActive;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x68)]
     public ulong Unk_68;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x70)]
     public ulong Unk_70;
 
+    /// <summary>Not named yet. Seen: compared with 8; set to 7.</summary>
     [FieldOffset(0x88)]
     public ulong Unk_88;
 

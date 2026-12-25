@@ -7,6 +7,7 @@ namespace Andre.Memory.NR;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xE80)]
 public unsafe struct LoadManager
 {
+    /// <summary>Not named yet. Seen: passed as r8 to virtual 8 of DLCR2D::LoadManagerImpl.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 
@@ -29,6 +30,21 @@ public unsafe struct LoadManager
     [FieldOffset(0x50)]
     [Source("vtable of an embedded DLKR::DLPlainLightMutex, whose own fields aren't traced")]
     public nint CommandLock;
+
+    /// <summary>First free entry of CommandPool: its byte offset in the lower half, a change counter in the upper half</summary>
+    [FieldOffset(0x88)]
+    [Source("constructor 28904E0 clears it when it makes the list")]
+    public ulong FreeCommand;
+
+    /// <summary>Allocator of CommandPool</summary>
+    [FieldOffset(0x90)]
+    [Source("constructor 28904E0 stores the allocator CommandPool was made with")]
+    public nint CommandAllocator;
+
+    /// <summary>Memory of the commands for the manager thread</summary>
+    [FieldOffset(0x98)]
+    [Source("constructor 28904E0 allocates it with 18h bytes for each command and links the entries")]
+    public nint CommandPool;
 
     /// <summary>Oldest command that waits for the manager thread; null for none</summary>
     [FieldOffset(0xA0)]
@@ -65,6 +81,76 @@ public unsafe struct LoadManager
     [Source("171D70 raises the ushort of a slot that is given back and puts it in the upper half of the request id; 288D064 compares it")]
     public nint SlotGenerations;
 
+    /// <summary>Counts the free blocks in ReadBuffers</summary>
+    [FieldOffset(0x188)]
+    [Source("constructor 28904E0 makes it with 21DC270, a DLPlainSemaphore, with the number of blocks for both its counts")]
+    public fixed byte ReadBufferSemaphore[24];
+
+    /// <summary>Allocator of ReadBuffers</summary>
+    [FieldOffset(0x1A0)]
+    [Source("constructor 28904E0 stores it with the memory it gave")]
+    public nint ReadBufferAllocator;
+
+    /// <summary>Memory of the blocks that packed files are read into</summary>
+    [FieldOffset(0x1A8)]
+    [Source("constructor 28904E0 allocates it and writes the mark 1234567h and the number of the next free block into each block")]
+    public nint ReadBuffers;
+
+    /// <summary>Size of ReadBuffers, in bytes</summary>
+    [FieldOffset(0x1B8)]
+    [Source("constructor 28904E0 stores the size it asked for")]
+    public ulong ReadBuffersSize;
+
+    /// <summary>Number of blocks in ReadBuffers</summary>
+    [FieldOffset(0x1C0)]
+    [Source("constructor 28904E0 stores it, also the count of the semaphore")]
+    public uint ReadBufferCount;
+
+    /// <summary>Distance between two blocks, in bytes; a block starts with a head of 10h bytes</summary>
+    [FieldOffset(0x1C8)]
+    [Source("constructor 28904E0 steps through the blocks with it")]
+    public ulong ReadBufferStride;
+
+    /// <summary>Allocator of the file objects</summary>
+    [FieldOffset(0x1D0)]
+    [Source("constructor 28904E0 stores the allocator of the loader")]
+    public nint FileAllocator;
+
+    /// <summary>First free entry of FileHandlePool: its byte offset in the lower half, a change counter in the upper half</summary>
+    [FieldOffset(0x1D8)]
+    [Source("constructor 28904E0 clears it when it makes the list")]
+    public ulong FreeFileHandle;
+
+    /// <summary>Allocator of FileHandlePool</summary>
+    [FieldOffset(0x1E0)]
+    [Source("constructor 28904E0 stores it with the memory it gave")]
+    public nint FileHandleAllocator;
+
+    /// <summary>Memory of the open file handles, 50h bytes each</summary>
+    [FieldOffset(0x1E8)]
+    [Source("constructor 28904E0 allocates it with 50h bytes for each entry")]
+    public nint FileHandlePool;
+
+    /// <summary>The memory cache the open files use</summary>
+    [FieldOffset(0x1F0)]
+    [Source("constructor 28904E0 stores the address of the memory cache at 2A0 of this object")]
+    public nint MemoryCache;
+
+    /// <summary>First free entry of DeviceRequestPool; null when all are in use</summary>
+    [FieldOffset(0x280)]
+    [Source("constructor 28904E0 links all entries behind it")]
+    public nint FreeDeviceRequest;
+
+    /// <summary>Allocator of DeviceRequestPool</summary>
+    [FieldOffset(0x288)]
+    [Source("constructor 28904E0 stores it with the memory it gave")]
+    public nint DeviceRequestAllocator;
+
+    /// <summary>Memory of the requests that are posted to the devices, D0h bytes each</summary>
+    [FieldOffset(0x290)]
+    [Source("constructor 28904E0 allocates it with D0h bytes for each entry")]
+    public nint DeviceRequestPool;
+
     /// <summary>Device named ROM</summary>
     [FieldOffset(0x318)]
     [Source("28904E0 constructs it with the kind 1, named ROM")]
@@ -79,6 +165,11 @@ public unsafe struct LoadManager
     [FieldOffset(0x9E8)]
     [Source("code at 597B487 constructs it with the kind 5, named MEM; the other two devices get a pointer to it")]
     public FileDevice MemoryDevice;
+
+    /// <summary>True while the queue of blocks to unpack exists</summary>
+    [FieldOffset(0xD6F)]
+    [Source("constructor 28904E0 makes the queue at D50 only when it isn't set")]
+    public bool IsDecompressQueueReady;
 
     /// <summary>Array of the threads that decompress data, 1A0h bytes each</summary>
     [FieldOffset(0xDA0)]

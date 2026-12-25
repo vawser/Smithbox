@@ -2,14 +2,15 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSTargetingSystem. Its size isn't known: the struct ends at the last field found. Finds and remembers the targets of one AI, and how alert it is.</summary>
-[GameClass("CS::CSTargetingSystem", Vtable = 0x2C04D30)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x538)]
+/// <summary>CS::CSTargetingSystem. Finds and remembers the targets of one AI, and how alert it is.</summary>
+[GameClass("CS::CSTargetingSystem", Vtable = 0x2C04D30, Size = 0x540)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x540)]
 public unsafe struct CSTargetingSystem
 {
     [FieldOffset(0x0)]
     public CSTargetingSystemBase Base;
 
+    /// <summary>Not named yet. Seen: changed by a calculation with itself (xor CS::CSTargetingSystem+380); bits 1000h tested; bits 10000h tested.</summary>
     [FieldOffset(0x380)]
     public uint Unk_380;
 
@@ -33,9 +34,13 @@ public unsafe struct CSTargetingSystem
     [Source("2F1A80 stores the handle of the target while the state is 7, else -1")]
     public long BattleTargetHandle;
 
+    /// <summary>Seconds the character has been on a ladder.</summary>
     [FieldOffset(0x530)]
-    public float Unk_530;
+    [Source("2F1A80 counts it up to 30 while the owner's virtual B8 says the character is on a ladder, else sets 0")]
+    public float LadderTime;
 
+    /// <summary>Seconds the target has been on a ladder near the character's height.</summary>
     [FieldOffset(0x534)]
-    public float Unk_534;
+    [Source("2F1A80 counts it up to 30 while the target's ladder state (271330) is set and it is less than 5 metres higher or lower, else sets 0")]
+    public float TargetLadderTime;
 }

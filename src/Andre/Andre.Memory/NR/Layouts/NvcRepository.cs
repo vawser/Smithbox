@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::NvcRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded NVC files</summary>
-[GameClass("CS::NvcRepositoryImp", Vtable = 0x2CA00B8)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
+/// <summary>CS::NvcRepositoryImp. Holds the loaded NVC files</summary>
+[GameClass("CS::NvcRepositoryImp", Vtable = 0x2CA00B8, Size = 0xA8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct NvcRepository
 {
     [FieldOffset(0x0)]

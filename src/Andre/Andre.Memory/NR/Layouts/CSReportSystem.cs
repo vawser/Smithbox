@@ -10,6 +10,11 @@ public unsafe struct CSReportSystem
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Allocator of the report system</summary>
+    [FieldOffset(0x8)]
+    [Source("constructor 64B1A6E stores the allocator from its settings")]
+    public nint Allocator;
+
     /// <summary>The log destination that collects the messages</summary>
     [FieldOffset(0x18)]
     [Source("F97250 updates it each frame; destructor F96CA0 frees it")]

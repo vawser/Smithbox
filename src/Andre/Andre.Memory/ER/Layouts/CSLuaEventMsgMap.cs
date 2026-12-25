@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSLuaEventMsgMap. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSLuaEventMsgMap", Vtable = 0x2A6F238)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
+/// <summary>CS::CSLuaEventMsgMap</summary>
+[GameClass("CS::CSLuaEventMsgMap", Vtable = 0x2A6F238, Size = 0x40)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x40)]
 public unsafe struct CSLuaEventMsgMap
 {
     [FieldOffset(0x0)]
@@ -24,8 +24,15 @@ public unsafe struct CSLuaEventMsgMap
     public long MessageCount;
 
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("list allocator, constructor 5B71B0")]
+    public nint FinishedMessagesAllocator;
 
+    /// <summary>Head of the list of script handlers that have already run and won't run again.</summary>
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("5B7F90 moves a handler that only runs once from MessagesHead here after its call")]
+    public nint FinishedMessagesHead;
+
+    [FieldOffset(0x30)]
+    [Source("list size beside its head")]
+    public long FinishedMessageCount;
 }

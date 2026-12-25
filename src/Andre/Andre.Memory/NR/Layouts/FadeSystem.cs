@@ -3,16 +3,18 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSFD4FadeSystem. Its size isn't known: the struct ends at the last field found. Mixes the full screen fade plates into one colour</summary>
-[GameClass("CS::CSFD4FadeSystem", Vtable = 0x2C8EC70)]
+/// <summary>CS::CSFD4FadeSystem. Mixes the full screen fade plates into one colour</summary>
+[GameClass("CS::CSFD4FadeSystem", Vtable = 0x2C8EC70, Size = 0x30)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct FadeSystem
 {
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Allocator of the plate list.</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("C77600 frees the entries of the list after it with it")]
+    public nint PlateAllocator;
 
     /// <summary>Tree of fade plates by ID.</summary>
     [FieldOffset(0x10)]

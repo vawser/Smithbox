@@ -45,6 +45,7 @@ public unsafe struct CSActionButtonMan
     [Source("clears the two selection requests while off")]
     public bool IsSwitchAllowed;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+3651; compared with 0; set to 0.</summary>
     [FieldOffset(0x2B)]
     public byte Unk_2B;
 
@@ -53,12 +54,21 @@ public unsafe struct CSActionButtonMan
     [Source("copied from the selected entry")]
     public int DisplayedTextId;
 
+    /// <summary>The shown prompt has a text of its own instead of the param's.</summary>
     [FieldOffset(0x30)]
-    public Vector4 Unk_30;
+    [Source("A64D10 copies it from the selected entry and then takes OverrideTextId for DisplayedTextId")]
+    public bool HasOverrideText;
 
+    /// <summary>Text ID of the shown prompt's own text, -1 for none.</summary>
+    [FieldOffset(0x34)]
+    [Source("A64D10 puts it into DisplayedTextId when HasOverrideText is set")]
+    public int OverrideTextId;
+
+    /// <summary>Not named yet. Seen: passed as xmm1 to 769120.</summary>
     [FieldOffset(0x40)]
     public Vector4 Unk_40;
 
+    /// <summary>Not named yet. Seen: passed as xmm0 to 769120.</summary>
     [FieldOffset(0x50)]
     public Vector4 Unk_50;
 
@@ -66,8 +76,10 @@ public unsafe struct CSActionButtonMan
     [FieldOffset(0x60)]
     public nint FD4TimeTemplate_float;
 
+    /// <summary>Seconds until prompts can run again after an event animation.</summary>
     [FieldOffset(0x68)]
-    public float Unk_68;
+    [Source("A64D10 sets it to 0.05 while the player's event animation holds prompts back and lowers it by the frame time")]
+    public float EventAnimBlockTime;
 
     /// <summary>vtable of an embedded FD4::FD4TimeTemplate&lt;float&gt;, whose own fields aren't traced</summary>
     [FieldOffset(0x70)]
@@ -78,17 +90,19 @@ public unsafe struct CSActionButtonMan
     [Source("compared with GameSystemCommonParam.actionButtonInputCancelTime")]
     public float ButtonHoldTime;
 
+    /// <summary>A prompt has used the button press.</summary>
     [FieldOffset(0x80)]
-    public byte Unk_80;
+    [Source("A65460 sets it when a prompt answers the button press; A65A90 then clears the execute requests")]
+    public bool RequestTaken;
 
     [FieldOffset(0x81)]
     [Source("A65A90 sets it from the input, A65460 runs the selected prompt when set")]
     public bool ExecuteRequested;
 
-    /// <summary>The button for mounting was pressed.</summary>
+    /// <summary>The button that skips a talk line was pressed; it only counts for the prompt that skips talk.</summary>
     [FieldOffset(0x82)]
-    [Source("A65460 accepts it only for ActionButtonParam 6001")]
-    public bool RideExecuteRequested;
+    [Source("A65460 accepts it only for ActionButtonParam 6001, the prompt that skips talk, which B04600 offers while a talk text is shown")]
+    public bool TalkSkipRequested;
 
     /// <summary>The current button press no longer runs a prompt.</summary>
     [FieldOffset(0x83)]
@@ -112,8 +126,10 @@ public unsafe struct CSActionButtonMan
     [Source("A66290 moves the selection back")]
     public bool SelectPreviousRequested;
 
+    /// <summary>Debug switch that runs every prompt in reach as if the button were pressed.</summary>
     [FieldOffset(0x88)]
-    public byte Unk_88;
+    [Source("A65A90 sets both execute requests while it is on; only the constructor writes it")]
+    public bool ForcesExecute;
 
     [FieldOffset(0x90)]
     public DLPlainLightMutex DLPlainLightMutex;

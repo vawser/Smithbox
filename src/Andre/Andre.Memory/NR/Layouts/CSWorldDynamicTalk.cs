@@ -11,7 +11,8 @@ public unsafe struct CSWorldDynamicTalk
     public nint Vtable;
 
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("vector allocator, FE7590 frees with it")]
+    public nint TalksAllocator;
 
     /// <summary>Array of pointers to the talks.</summary>
     [FieldOffset(0x10)]

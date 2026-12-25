@@ -15,6 +15,7 @@ public unsafe struct CSHkAiNvmRepository
     [Source("constructor D32500 has it set up as a resource table by 27D3820")]
     public FD4ResCapHashHolder ResCaps;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0xA0)]
     public ulong Unk_A0;
 }

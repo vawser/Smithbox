@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSComThinkOwner. Its size isn't known: the struct ends at the last field found. What a CSAiThink sees of its character.</summary>
-[GameClass("CS::CSComThinkOwner", Vtable = 0x2A068A8)]
+/// <summary>CS::CSComThinkOwner. What a CSAiThink sees of its character.</summary>
+[GameClass("CS::CSComThinkOwner", Vtable = 0x2A068A8, Size = 0x18)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSComThinkOwner
 {

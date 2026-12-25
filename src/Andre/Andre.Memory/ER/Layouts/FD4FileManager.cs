@@ -15,6 +15,7 @@ public unsafe struct FD4FileManager
     [Source("file look-up goes through it")]
     public CSFileRepository* FileRepository;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +A0 (UInt64); points to an object: reads its +A8 (UInt64); passed as rcx to 2662DB0.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 
@@ -26,6 +27,7 @@ public unsafe struct FD4FileManager
     [FieldOffset(0x2C)]
     public uint Unk_2C;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x30)]
     public ushort Unk_30;
 }

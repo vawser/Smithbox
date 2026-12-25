@@ -10,8 +10,10 @@ public unsafe struct RendMan
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>List of the scenes that are drawn.</summary>
     [FieldOffset(0x8)]
-    public RendMan_8* Unk_8;
+    [Source("CCA810 passes it to the constructor of StageRend, which keeps it as SceneList")]
+    public RendMan_8* SceneList;
 
     [FieldOffset(0x10)]
     public StageRend* StageRend;
@@ -19,10 +21,14 @@ public unsafe struct RendMan
     [FieldOffset(0x18)]
     public GXSgLayerFlat* GXSgLayerFlat;
 
+    /// <summary>Debug drawing that is part of the scene.</summary>
     [FieldOffset(0x20)]
+    [Source("CCA810 adds it to the layer at 18")]
     public CSSgEzDraw* SgEzDraw;
 
+    /// <summary>Debug lines and text drawn in the world.</summary>
     [FieldOffset(0x28)]
+    [Source("CC9F40 draws it with the camera of the stage")]
     public CSEzDraw* EzDraw;
 
     [FieldOffset(0x30)]
@@ -55,6 +61,7 @@ public unsafe struct RendMan
     [FieldOffset(0x80)]
     public CSEzDraw* EzDraw_80;
 
+    /// <summary>Not named yet. Seen: set to a new object of 28h bytes; points to an object: reads its +0 (UInt64); passed as rcx to 5529D4D.</summary>
     [FieldOffset(0x88)]
     public RendMan_88* Unk_88;
 

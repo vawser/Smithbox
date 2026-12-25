@@ -18,6 +18,16 @@ public unsafe struct CollectorDropNode
     [Source("580F70 takes an item out with it")]
     public CollectorDropNode* Previous;
 
+    /// <summary>Next item lying at the same place.</summary>
+    [FieldOffset(0x10)]
+    [Source("57CF30 walks the group; 580F70 takes the item out of it")]
+    public CollectorDropNode* NextInGroup;
+
+    /// <summary>Previous item lying at the same place, empty for the first one.</summary>
+    [FieldOffset(0x18)]
+    [Source("572D10 only allows picking up an item without a previous one; 580F70 takes the item out")]
+    public CollectorDropNode* PreviousInGroup;
+
     /// <summary>Item with its category in the top digit.</summary>
     [FieldOffset(0x28)]
     [Source("57D0A0 reads it; 575490 logs it")]
@@ -38,6 +48,11 @@ public unsafe struct CollectorDropNode
     [Source("577960 compares it")]
     public long OwnerHandle;
 
+    /// <summary>Event flag switched on when the item is picked up.</summary>
+    [FieldOffset(0x90)]
+    [Source("576F00 fills it with the item lot's event flag, changed for the player by 5E17F0")]
+    public int PickupFlagId;
+
     /// <summary>Packed ID of the map Position is relative to.</summary>
     [FieldOffset(0x94)]
     [Source("57D0A0 hands it on with Position")]
@@ -48,11 +63,40 @@ public unsafe struct CollectorDropNode
     [Source("57D0A0")]
     public Vector3 Position;
 
-    [FieldOffset(0xCA)]
-    public ushort Unk_CA;
+    /// <summary>Turn of the item around the vertical axis, in radians.</summary>
+    [FieldOffset(0xB0)]
+    [Source("577DF0 and 578110 turn the action button region by it")]
+    public float RotationY;
 
+    /// <summary>Dummy polygon the pick-up effect is attached to.</summary>
+    [FieldOffset(0xB4)]
+    [Source("starts at 90; 576F00 looks up this dummy polygon for the position")]
+    public int EffectDummyPolyId;
+
+    /// <summary>Added to the radius in which the item can be picked up.</summary>
+    [FieldOffset(0xBC)]
+    [Source("577DF0 and 578110 pass it to the action button region with the item, like the other game does")]
+    public float ExtraPickupRadius;
+
+    /// <summary>Bits: 0-3 rarity, 4 other effect colour, 6 shown, 7-8 number of the only player who can see it (0 for all), 11 pick-up is delayed.</summary>
+    [FieldOffset(0xCA)]
+    [Source("bits 0-3 rarity from the item lot, 4 other effect colour (572220), 6 shown (57CDD0), 7-8 number of the only player who sees it (572C10), 11 pick-up delayed")]
+    public ushort Flags;
+
+    /// <summary>Which ItemLotParam table ItemLotId belongs to.</summary>
+    [FieldOffset(0xDC)]
+    [Source("578B80 looks ItemLotId up in ItemLotParam_enemy or ItemLotParam_map by it (E8F910)")]
+    public byte ItemLotTable;
+
+    /// <summary>Pick-up effect of the item.</summary>
+    [FieldOffset(0xF0)]
+    [Source("570DD0 stops the effect (C93240) and releases the object; 582E20 moves it with the item")]
+    public nint EffectObject;
+
+    /// <summary>True while the pick-up effect still has to be created.</summary>
     [FieldOffset(0xF8)]
-    public byte Unk_F8;
+    [Source("572220 sets it when the effect can't be created yet, 578B80 then tries again every frame")]
+    public bool IsEffectPending;
 
     /// <summary>True while the item cannot be picked up yet.</summary>
     [FieldOffset(0xF9)]

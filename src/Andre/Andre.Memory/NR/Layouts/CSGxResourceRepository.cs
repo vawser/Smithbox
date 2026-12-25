@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSGxResourceRepository. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSGxResourceRepository", Vtable = 0x2C91430)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x11)]
+/// <summary>CS::CSGxResourceRepository</summary>
+[GameClass("CS::CSGxResourceRepository", Vtable = 0x2C91430, Size = 0x18)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
 public unsafe struct CSGxResourceRepository
 {
     [FieldOffset(0x0)]

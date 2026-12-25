@@ -11,11 +11,14 @@ public unsafe struct MoWwiseSoundObj
     [FieldOffset(0x0)]
     public DLReferenceCountObject Base;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); set through 5E1D838 to argument rdx, by 728A75; set to argument rdx.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 
+    /// <summary>Position and rotation the sound follows</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("F0F2A0 swaps it and counts references")]
+    public CSFD4LocationMtx44Entity* Location;
 
     /// <summary>Reverb type the object's buses were last set for</summary>
     [FieldOffset(0x28)]
@@ -65,12 +68,15 @@ public unsafe struct MoWwiseSoundObj
     [Source("translation of the matrix given to F105D0")]
     public Vector4 SfxPosition;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x6D7)]
     public byte Unk_6D7;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x6E0)]
     public ulong Unk_6E0;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x6E8)]
     public ulong Unk_6E8;
 }

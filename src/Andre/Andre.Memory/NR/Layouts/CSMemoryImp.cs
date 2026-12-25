@@ -20,6 +20,7 @@ public unsafe struct CSMemoryImp
     [Source("2816100 stores it, then allocates the map of heaps with it")]
     public nint OwnAllocator;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x2B0)]
     public byte Unk_2B0;
 }

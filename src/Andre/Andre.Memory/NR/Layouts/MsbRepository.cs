@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::MsbRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded map files (MSB)</summary>
-[GameClass("CS::MsbRepositoryImp", Vtable = 0x2CA8610)]
+/// <summary>CS::MsbRepositoryImp. Holds the loaded map files (MSB)</summary>
+[GameClass("CS::MsbRepositoryImp", Vtable = 0x2CA8610, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct MsbRepository
 {

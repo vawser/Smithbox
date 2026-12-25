@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSGrowableNodePool&lt;CS::MapIns *&gt;. Its size isn't known: the struct ends at the last field found. Pool of items that can grow, with a list of the slots in use</summary>
-[GameClass("CS::CSGrowableNodePool<CS::MapIns *>", Vtable = 0x2A947B0)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
+/// <summary>CS::CSGrowableNodePool&lt;CS::MapIns *&gt;. Pool of items that can grow, with a list of the slots in use</summary>
+[GameClass("CS::CSGrowableNodePool<CS::MapIns *>", Vtable = 0x2A947B0, Size = 0x30)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct CSGrowableNodePool_MapIns
 {
     [FieldOffset(0x0)]

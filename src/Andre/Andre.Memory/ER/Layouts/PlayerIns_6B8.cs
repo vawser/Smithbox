@@ -7,9 +7,11 @@ namespace Andre.Memory.ER;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xD0)]
 public unsafe struct PlayerIns_6B8
 {
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; tested for 0.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; tested for 0.</summary>
     [FieldOffset(0x8)]
     public ulong Unk_8;
 
@@ -17,9 +19,11 @@ public unsafe struct PlayerIns_6B8
     [FieldOffset(0x18)]
     public nint DLInplaceStr_1_64_DLCodedStr_1;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 8; tested for 0.</summary>
     [FieldOffset(0xC0)]
     public ulong Unk_C0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 8; tested for 0.</summary>
     [FieldOffset(0xC8)]
     public ulong Unk_C8;
 }

@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::WorldInfo. Its size isn't known: the struct ends at the last field found. Areas and blocks of the maps the game knows about</summary>
-[GameClass("CS::WorldInfo", Vtable = 0x2A82BE8)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x150)]
+/// <summary>CS::WorldInfo. Areas and blocks of the maps the game knows about</summary>
+[GameClass("CS::WorldInfo", Vtable = 0x2A82BE8, Size = 0xB760)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB760)]
 public unsafe struct WorldInfo
 {
     [FieldOffset(0x0)]

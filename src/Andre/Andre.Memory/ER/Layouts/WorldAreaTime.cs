@@ -157,6 +157,7 @@ public unsafe struct WorldAreaTime
     [Source("the online host adds delta time and sends the clock when it passes 60")]
     public float ClockSyncTimer;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0xF8)]
     public ulong Unk_F8;
 

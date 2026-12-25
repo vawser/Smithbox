@@ -10,6 +10,11 @@ public unsafe struct CSEventCutsceneWarpCtrl
     [FieldOffset(0x0)]
     public CSStepLocal_CSEventCutsceneWarpCtrl Base;
 
+    /// <summary>A warp waits for the end of the cutscene.</summary>
+    [FieldOffset(0xA8)]
+    [Source("5FEA60, the step StandBy, goes on to WaitFinishCutscene when it is set")]
+    public bool IsRequested;
+
     /// <summary>Map to warp to.</summary>
     [FieldOffset(0xAC)]
     [Source("STEP_WaitFinishCutscene splits it into the four map numbers for the warp")]

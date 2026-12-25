@@ -10,6 +10,7 @@ public unsafe struct CSActionButtonRegionSystem
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSActionButtonRegionSystemImp+28; set to 0.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 

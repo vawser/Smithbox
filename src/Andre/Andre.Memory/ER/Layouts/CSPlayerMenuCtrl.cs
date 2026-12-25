@@ -25,15 +25,19 @@ public unsafe struct CSPlayerMenuCtrl
     [Source("1 when asked for, 2 when the menu is open, 3 or 4 when answered (7C3100, 7C37C0), 5 when closed or cancelled")]
     public int State;
 
+    /// <summary>Not named yet. Seen: returned by 7C28E0 virtual CS::CSPlayerMenuCtrl[A0].</summary>
     [FieldOffset(0x14)]
     public uint Unk_14;
 
+    /// <summary>Not named yet. Seen: returned by 7C28F0 virtual CS::CSPlayerMenuCtrl[C8]; set to 0.</summary>
     [FieldOffset(0x3C)]
     public byte Unk_3C;
 
+    /// <summary>Not named yet. Seen: returned by 7C28C0 virtual CS::CSPlayerMenuCtrl[D0]; set to 0; set to 1.</summary>
     [FieldOffset(0x3D)]
     public byte Unk_3D;
 
+    /// <summary>Not named yet. Seen: returned by 7C29A0 virtual CS::CSPlayerMenuCtrl[D8]; set to 0.</summary>
     [FieldOffset(0x44)]
     public byte Unk_44;
 }

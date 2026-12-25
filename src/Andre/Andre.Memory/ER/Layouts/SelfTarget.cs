@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSAiThink::SelfTarget. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSAiThink::SelfTarget", Vtable = 0x2A05390)]
+/// <summary>CS::CSAiThink::SelfTarget</summary>
+[GameClass("CS::CSAiThink::SelfTarget", Vtable = 0x2A05390, Size = 0x10)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct SelfTarget
 {

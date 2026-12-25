@@ -10,6 +10,7 @@ public unsafe struct RMIMethodRunner
     [FieldOffset(0x0)]
     public ulong Unk_0;
 
+    /// <summary>Not named yet. Seen: compared with 0; compared with 1; dec.</summary>
     [FieldOffset(0x108)]
     public uint Unk_108;
 }

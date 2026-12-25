@@ -10,6 +10,7 @@ public unsafe struct MainTopViewModel
     [FieldOffset(0x0)]
     public MenuViewModel Base;
 
+    /// <summary>Not named yet. Seen: compared with 0; passed as rdx to E7A9F0; set to 0.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 }

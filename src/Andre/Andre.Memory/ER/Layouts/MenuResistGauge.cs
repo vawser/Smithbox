@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::MenuResistGauge. Its size isn't known: the struct ends at the last field found. Gauges of the status build-up shown on the HUD</summary>
-[GameClass("CS::MenuResistGauge", Vtable = 0x2AA3420)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
+/// <summary>CS::MenuResistGauge. Gauges of the status build-up shown on the HUD</summary>
+[GameClass("CS::MenuResistGauge", Vtable = 0x2AA3420, Size = 0x28)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
 public unsafe struct MenuResistGauge
 {
     [FieldOffset(0x0)]

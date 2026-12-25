@@ -30,6 +30,7 @@ public unsafe struct DistViewMan
     [Source("EMEVD 2003[75] Dummypoly ID argument, looked up on that asset")]
     public int DummyPolyId;
 
+    /// <summary>Not named yet. Seen: tested for 0.</summary>
     [FieldOffset(0xC0)]
     public ulong Unk_C0;
 
@@ -38,9 +39,11 @@ public unsafe struct DistViewMan
     [Source("5653B0 sets it with the far view weather and 565400 clears it; 5652D0 returns it to nine other functions")]
     public bool IsActive;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xD8)]
     public byte Unk_D8;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xDA)]
     public byte Unk_DA;
 }

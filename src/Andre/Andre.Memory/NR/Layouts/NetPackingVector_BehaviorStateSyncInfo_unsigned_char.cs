@@ -15,12 +15,15 @@ public unsafe struct NetPackingVector_BehaviorStateSyncInfo_unsigned_char
     [Source("vtable of an embedded CS::NetPackingVector<CS::BehaviorStringId,unsigned char>, whose own fields aren't traced")]
     public nint BehaviorEvents;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 4F6EB0.</summary>
     [FieldOffset(0x30)]
     public ulong Unk_30;
 
+    /// <summary>Not named yet. Seen: set to the result of 4F8070; is an index into a table; compared with CS::NetPackingVector&lt;CS::BehaviorStateSyncInfo,unsigned char&gt;+40.</summary>
     [FieldOffset(0x38)]
     public ulong Unk_38;
 
+    /// <summary>Not named yet. Seen: changed by a calculation with itself (add 2); set to the result of 4F8070; compared with CS::NetPackingVector&lt;CS::BehaviorStateSyncInfo,unsigned char&gt;+38.</summary>
     [FieldOffset(0x40)]
     public ulong Unk_40;
 

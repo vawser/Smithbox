@@ -10,6 +10,10 @@ public unsafe struct CSChrLadderModule
     [FieldOffset(0x0)]
     public CSChrModuleBase Base;
 
+    /// <summary>Not named yet. Seen: copied to another object; set to -1.</summary>
+    [FieldOffset(0x10)]
+    public ulong Unk_10;
+
     [FieldOffset(0x18)]
     [Source("state machine 267 はしごアクション状態取得")]
     public sbyte LadderState;
@@ -18,4 +22,8 @@ public unsafe struct CSChrLadderModule
     [FieldOffset(0x40)]
     public byte Flags_40;
     public readonly bool IsLadderActionReady => (Flags_40 >> 1 & 1) != 0;
+
+    /// <summary>Not named yet. Seen: bits 1 tested; and FCh.</summary>
+    [FieldOffset(0x48)]
+    public byte Unk_48;
 }

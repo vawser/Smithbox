@@ -54,8 +54,51 @@ public unsafe struct GXCamera
     [Source("width divided by height is used when it is 0")]
     public float AspectRatio;
 
+    /// <summary>Sideways shift of the picture as a part of its width.</summary>
+    [FieldOffset(0x74)]
+    [Source("function 1A55CA0 moves the finished projection by twice this value, only when its last argument is set")]
+    public float PictureOffsetX;
+
+    /// <summary>Upward or downward shift of the picture as a part of its height.</summary>
+    [FieldOffset(0x78)]
+    [Source("function 1A55CA0 moves the finished projection by minus twice this value, only when its last argument is set")]
+    public float PictureOffsetY;
+
+    /// <summary>Number of tiles across and down when the picture is drawn in parts.</summary>
+    [FieldOffset(0x80)]
+    [Source("function 1A56C60 divides the picture width and height by it; 0 counts as 1")]
+    public int TilesPerSide;
+
+    /// <summary>Tile that is drawn, counted row by row.</summary>
+    [FieldOffset(0x84)]
+    [Source("function 1A56C60 takes its remainder and quotient by TilesPerSide as column and row")]
+    public int TileIndex;
+
+    /// <summary>Extra pixels drawn around the tile.</summary>
+    [FieldOffset(0x88)]
+    [Source("function 1A56C60 widens the tile on each side by it divided by TileWidth or TileHeight")]
+    public uint TileBorder;
+
+    [FieldOffset(0x8C)]
+    [Source("function 1A56C60 divides TileBorder by it for the width; 0 adds no border")]
+    public uint TileWidth;
+
+    [FieldOffset(0x90)]
+    [Source("function 1A56C60 divides TileBorder by it for the height; 0 adds no border")]
+    public uint TileHeight;
+
     /// <summary>1 for an orthographic projection, otherwise perspective.</summary>
     [FieldOffset(0x94)]
     [Source("1 builds an orthographic projection, else perspective")]
     public int ProjectionType;
+
+    /// <summary>Sideways shift of the view, in picture heights.</summary>
+    [FieldOffset(0x98)]
+    [Source("function 1A56C60 adds it times the picture height at the near plane to the left and right planes")]
+    public float FrustumShiftX;
+
+    /// <summary>Upward or downward shift of the view, in picture heights.</summary>
+    [FieldOffset(0x9C)]
+    [Source("function 1A56C60 adds it times the picture height at the near plane to the top and bottom planes")]
+    public float FrustumShiftY;
 }

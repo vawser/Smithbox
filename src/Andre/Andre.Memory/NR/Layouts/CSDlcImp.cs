@@ -10,8 +10,10 @@ public unsafe struct CSDlcImp
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>The part that asks the platform which DLC are owned.</summary>
     [FieldOffset(0x8)]
-    public CSDlcPlatformImp_forSteam* DlcPlatformImp_forSteam;
+    [Source("F4A0C0 creates it, F4AC70 and F4AD60 call it")]
+    public CSDlcPlatformImp_forSteam* PlatformImp;
 
     /// <summary>1 for each DLC number that is installed.</summary>
     [FieldOffset(0x10)]
@@ -39,26 +41,44 @@ public unsafe struct CSDlcImp
     public byte DlcState;
 
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("first member of the vector at 50")]
+    public nint DlcCharacterIdsAllocator;
 
+    /// <summary>First character number whose files are in the DLC archives, 4 bytes each.</summary>
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("F4B9F0 searches the sorted list for a character number; F4A670 and F4A700 to F4A760 then pick the archives ending in _dlc1")]
+    public nint DlcCharacterIdsBegin;
 
     [FieldOffset(0x58)]
-    public ulong Unk_58;
+    [Source("end of the vector that starts at DlcCharacterIdsBegin")]
+    public nint DlcCharacterIdsEnd;
+
+    [FieldOffset(0x60)]
+    [Source("vector end of storage")]
+    public nint DlcCharacterIdsCapacityEnd;
 
     [FieldOffset(0x68)]
-    public ulong Unk_68;
+    [Source("first member of the vector at 70")]
+    public nint DlcAssetIdsAllocator;
 
+    /// <summary>First asset number whose files are in the DLC archives, 4 bytes each.</summary>
     [FieldOffset(0x70)]
-    public ulong Unk_70;
+    [Source("F4A520 searches the sorted list for an asset of kind 1; the asset file names of E1BF00, E1C1C0, E1C810 and E1CB20 use the answer")]
+    public nint DlcAssetIdsBegin;
 
     [FieldOffset(0x78)]
-    public ulong Unk_78;
+    [Source("end of the vector that starts at DlcAssetIdsBegin")]
+    public nint DlcAssetIdsEnd;
 
+    [FieldOffset(0x80)]
+    [Source("vector end of storage")]
+    public nint DlcAssetIdsCapacityEnd;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x88)]
     public ulong Unk_88;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x90)]
     public ulong Unk_90;
 }

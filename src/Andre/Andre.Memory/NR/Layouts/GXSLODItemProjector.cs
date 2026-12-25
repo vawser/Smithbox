@@ -8,24 +8,33 @@ namespace Andre.Memory.NR;
 public unsafe struct GXSLODItemProjector
 {
     [FieldOffset(0x8)]
-    public byte Unk_8;
+    [Source("1E5F750 sets it at the end and does nothing when it is already set")]
+    public bool IsReady;
 
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("1E5F750 stores it; 1E609E0 frees every target with it")]
+    public nint Allocator;
 
+    /// <summary>Number of textures drawn into at once.</summary>
     [FieldOffset(0x18)]
-    public uint Unk_18;
+    [Source("1E5F750 counts the texture formats in 4-byte steps")]
+    public int RenderTargetCount;
 
+    /// <summary>Array of the textures drawn into.</summary>
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("1E609E0 destroys it as an array of objects before RenderTargetViews; 1E60740 gets the count to make them")]
+    public nint RenderTargets;
 
+    /// <summary>Array of the views used to draw into RenderTargets.</summary>
     [FieldOffset(0x38)]
-    public ulong Unk_38;
+    [Source("1E609E0 frees an array of pointers, one per format")]
+    public nint RenderTargetViews;
 
+    /// <summary>Depth buffer the model is drawn with.</summary>
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("1E609E0 releases it")]
+    public GXDepthStencilBuffer* DepthBuffer;
 
-    /// <summary>Points to a GXSR::GXSLODBillboardTexParamUpdater</summary>
     [FieldOffset(0x48)]
-    public nint GXSLODBillboardTexParamUpdater;
+    public GXSLODBillboardTexParamUpdater* GXSLODBillboardTexParamUpdater;
 }

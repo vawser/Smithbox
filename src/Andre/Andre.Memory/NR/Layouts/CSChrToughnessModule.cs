@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSChrToughnessModule. Its size isn't known: the struct ends at the last field found. Poise: how much the character withstands before a hit staggers it</summary>
-[GameClass("CS::CSChrToughnessModule", Vtable = 0x2C14C90)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x2E)]
+/// <summary>CS::CSChrToughnessModule. Poise: how much the character withstands before a hit staggers it</summary>
+[GameClass("CS::CSChrToughnessModule", Vtable = 0x2C14C90, Size = 0x128)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x128)]
 public unsafe struct CSChrToughnessModule
 {
     [FieldOffset(0x0)]

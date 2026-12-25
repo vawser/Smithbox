@@ -11,6 +11,7 @@ public unsafe struct CSRagdollIns
     [FieldOffset(0x0)]
     public CSPhysIns Base;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x60)]
     public ulong Unk_60;
 
@@ -32,8 +33,10 @@ public unsafe struct CSRagdollIns
     [Source("DB4630 walks 20h bytes for each constraint of +78")]
     public nint ConstraintStates;
 
+    /// <summary>Havok ragdoll of the character</summary>
     [FieldOffset(0xE0)]
-    public ulong Unk_E0;
+    [Source("DB8A40 gets the pose of the bones from it; DB31C0 frees it")]
+    public nint RagdollInstance;
 
     /// <summary>Collision filter setting the bodies have now</summary>
     [FieldOffset(0xE8)]
@@ -45,6 +48,7 @@ public unsafe struct CSRagdollIns
     [Source("3A0970 writes the wanted setting, DB5940 the applied one")]
     public int WantedFilterSetting;
 
+    /// <summary>Not named yet. Seen: set to CS::ChrCtrl+134 RagdollFilterSetting; compared with CS::CSRagdollIns+E8 AppliedFilterSetting; compared with 26h.</summary>
     [FieldOffset(0xF0)]
     public uint Unk_F0;
 
@@ -53,6 +57,7 @@ public unsafe struct CSRagdollIns
     [Source("8 bytes per body, bit value 2 tested in DB4240 and DB5940")]
     public nint BodyFlags;
 
+    /// <summary>Not named yet. Seen: compared with 3; returned by DB5690.</summary>
     [FieldOffset(0x100)]
     public uint Unk_100;
 
@@ -66,6 +71,7 @@ public unsafe struct CSRagdollIns
     [Source("DB5940 clears it after updating the filter")]
     public bool IsFilterUpdatePending;
 
+    /// <summary>Not named yet. Seen: passed as rcx to DBFAF0; set through DB5C60 to 0, by 3A1190; set through DB5C60 to CS::ChrCtrl+C0 RagdollMapper, by 3A1190.</summary>
     [FieldOffset(0x120)]
     public ulong Unk_120;
 
@@ -74,29 +80,25 @@ public unsafe struct CSRagdollIns
     [Source("DB5940 compares each body index with it and treats that body apart; the constructor sets -1")]
     public int SpecialFilterBody;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x1FC)]
     public byte Unk_1FC;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as rcx to virtual 0 of CS::CSIgnoreHitPartsMask; passed as rcx to 47F0E0.</summary>
     [FieldOffset(0x200)]
     public ulong Unk_200;
 
+    /// <summary>Places the ragdoll in the world</summary>
     [FieldOffset(0x210)]
-    public Vector4 Unk_210;
-
-    [FieldOffset(0x220)]
-    public Vector4 Unk_220;
-
-    [FieldOffset(0x230)]
-    public Vector4 Unk_230;
-
-    [FieldOffset(0x240)]
-    public Vector4 Unk_240;
+    [Source("DB8A40 multiplies the bone positions by it")]
+    public Matrix4x4 WorldTransform;
 
     /// <summary>Debug: draws the ragdoll bodies</summary>
     [FieldOffset(0x250)]
     [Source("DB4510 then runs DB8A40, which draws each body and, with +253, its name")]
     public bool DrawBodies;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x251)]
     public byte Unk_251;
 
@@ -115,12 +117,15 @@ public unsafe struct CSRagdollIns
     [Source("DB5850 turns motion mode 3 into 2 when it is set")]
     public bool ReplaceFixedPhysics;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x255)]
     public byte Unk_255;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 18E0D0; tested for 0; set to 0.</summary>
     [FieldOffset(0x258)]
     public ulong Unk_258;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 98A556; tested for 0; set to 0.</summary>
     [FieldOffset(0x260)]
     public ulong Unk_260;
 

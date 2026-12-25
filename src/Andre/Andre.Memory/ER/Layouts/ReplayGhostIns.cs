@@ -10,11 +10,15 @@ public unsafe struct ReplayGhostIns
     [FieldOffset(0x0)]
     public PlayerIns Base;
 
+    /// <summary>The recording this ghost plays.</summary>
     [FieldOffset(0x740)]
-    public ulong Unk_740;
+    [Source("constructor 4F1920 stores it and raises its reference count; 4F2220 reads the place and playing time from it")]
+    public ReplayData* Replay;
 
+    /// <summary>Role of the player shown by the sign or ghost; 31 none.</summary>
     [FieldOffset(0x748)]
-    public byte Unk_748;
+    [Source("inferred: 4F2050 turns it into a character type (1DAFE0) to look up RoleParam; 31 when not set")]
+    public int RoleType;
 
     /// <summary>Other than 0: the ghost fades out.</summary>
     [FieldOffset(0x74C)]
@@ -31,6 +35,8 @@ public unsafe struct ReplayGhostIns
     [Source("4F2050 uses NetworkParam.replayBonfirePhantomParamId when set")]
     public bool IsBonfireGhost;
 
-    [FieldOffset(0x755)]
-    public ushort Unk_755;
+    /// <summary>The ghost is of a player with the same group password.</summary>
+    [FieldOffset(0x756)]
+    [Source("4F2050 uses NetworkParam.replayBonfirePhantomParamIdForCodename when set; 6F2CA0 copies it from the recording (+21C)")]
+    public bool IsGroupMember;
 }

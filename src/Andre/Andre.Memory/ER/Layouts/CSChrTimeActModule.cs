@@ -15,8 +15,10 @@ public unsafe struct CSChrTimeActModule
     [Source("function 430A70 sets it, 430B80 reads it")]
     public nint TimeActResource;
 
+    /// <summary>Plays the events of one animation.</summary>
     [FieldOffset(0x18)]
-    public CSChrTaeAnimEvent* ChrTaeAnimEvent;
+    [Source("functions 430F40 and 4310B0 give it the animation and let it play the events")]
+    public CSChrTaeAnimEvent* AnimEvent;
 
     /// <summary>Ring of 10 animations of 16 bytes each: animation ID (int), time of the frame before, current time and length of the animation (floats, seconds). The entry before AnimWriteIndex is the latest one.</summary>
     [FieldOffset(0x20)]
@@ -37,4 +39,8 @@ public unsafe struct CSChrTimeActModule
     [FieldOffset(0xC8)]
     [Source("behaviour script act 2020, function 431200")]
     public int SpecialInterpolationAnimId;
+
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
+    [FieldOffset(0xD4)]
+    public ushort Unk_D4;
 }

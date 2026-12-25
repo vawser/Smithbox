@@ -8,22 +8,34 @@ namespace Andre.Memory.NR;
 public unsafe struct CSShareClearDataManager
 {
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("first member of the job queue counted at 28")]
+    public nint UploadQueueAllocator;
 
+    [FieldOffset(0x8)]
+    [Source("second member of the same queue (80CAD0)")]
+    public nint UploadQueueProxy;
+
+    /// <summary>Table of the blocks that hold the waiting jobs.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("80C9D0 finds the first job through it")]
+    public nint UploadQueueBlocks;
 
+    /// <summary>Size of the block table.</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("80C9D0 wraps the position with it")]
+    public ulong UploadQueueBlockCount;
 
+    /// <summary>Position of the first waiting job.</summary>
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("80C9D0 reads the first job at it")]
+    public ulong UploadQueueStart;
 
     /// <summary>Uploads waiting.</summary>
     [FieldOffset(0x28)]
     [Source("B71840, which sends the player's clear data, adds its job to this queue (B71D7A), update B71550 starts the next one when it isn't 0")]
     public long QueuedUploadJobs;
 
+    /// <summary>Not named yet. Seen: tested for 0.</summary>
     [FieldOffset(0x30)]
     public uint Unk_30;
 
@@ -31,6 +43,29 @@ public unsafe struct CSShareClearDataManager
     [FieldOffset(0x38)]
     [Source("update B71550 moves the next job of the upload queue here")]
     public nint UploadJob;
+
+    [FieldOffset(0x40)]
+    [Source("first member of the job queue counted at 68")]
+    public nint DownloadQueueAllocator;
+
+    [FieldOffset(0x48)]
+    [Source("second member of the same queue (80CAD0)")]
+    public nint DownloadQueueProxy;
+
+    /// <summary>Table of the blocks that hold the waiting jobs.</summary>
+    [FieldOffset(0x50)]
+    [Source("80C9D0 finds the first job through it")]
+    public nint DownloadQueueBlocks;
+
+    /// <summary>Size of the block table.</summary>
+    [FieldOffset(0x58)]
+    [Source("80C9D0 wraps the position with it")]
+    public ulong DownloadQueueBlockCount;
+
+    /// <summary>Position of the first waiting job.</summary>
+    [FieldOffset(0x60)]
+    [Source("80C9D0 reads the first job at it")]
+    public ulong DownloadQueueStart;
 
     /// <summary>Jobs waiting in the second queue.</summary>
     [FieldOffset(0x68)]

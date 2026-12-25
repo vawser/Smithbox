@@ -20,6 +20,7 @@ public unsafe struct ScaleformTexRepository
     [Source("inferred: tree head; EB3800, called when textures are reloaded (EC3B50), makes each texture again through TextureManager and takes the entry out")]
     public nint Textures;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +8 (UInt64); address passed as rcx to 6B0C2BA.</summary>
     [FieldOffset(0xA0)]
     public ulong Unk_A0;
 
@@ -28,6 +29,7 @@ public unsafe struct ScaleformTexRepository
     [Source("tree head searched by name for icon images (EB2820, called by 794E30)")]
     public nint Images;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +8 (UInt64); address passed as rcx to EB22D4.</summary>
     [FieldOffset(0xD0)]
     public ulong Unk_D0;
 }

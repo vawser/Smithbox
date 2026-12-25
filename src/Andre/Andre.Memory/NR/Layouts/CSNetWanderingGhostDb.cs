@@ -23,9 +23,11 @@ public unsafe struct CSNetWanderingGhostDb
     [Source("18C290 raises it")]
     public long GhostCount;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 712724A.</summary>
     [FieldOffset(0x20)]
     public ulong Unk_20;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x28)]
     public ulong Unk_28;
 }

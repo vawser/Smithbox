@@ -25,6 +25,7 @@ public unsafe struct ActPntMan
     [Source("function 715630 takes one, 715810 puts one back")]
     public LockOnPoint* FirstFreePoint;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x2430)]
     public ulong Unk_2430;
 

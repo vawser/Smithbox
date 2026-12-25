@@ -8,7 +8,8 @@ namespace Andre.Memory.NR;
 public unsafe struct CSJamaisVuMan
 {
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("first member of the tree at RecorderMap")]
+    public nint RecorderMapAllocator;
 
     /// <summary>Head of a tree map from a character handle to its recorder.</summary>
     [FieldOffset(0x8)]
@@ -18,6 +19,10 @@ public unsafe struct CSJamaisVuMan
     [FieldOffset(0x10)]
     [Source("element count of the tree at RecorderMap")]
     public ulong RecorderCount;
+
+    [FieldOffset(0x18)]
+    [Source("first member of the vector at 20")]
+    public nint ReplayedCharactersAllocator;
 
     /// <summary>Handles of the characters whose damage was replayed.</summary>
     [FieldOffset(0x20)]
@@ -29,16 +34,20 @@ public unsafe struct CSJamaisVuMan
     public nint ReplayedCharactersEnd;
 
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("733490 grows the vector when the end reaches it")]
+    public nint ReplayedCharactersCapacityEnd;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rdx to 5969DEC.</summary>
     [FieldOffset(0x38)]
     public ulong Unk_38;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +8 (UInt64); address passed as rcx to 5969DEC; copied to another object.</summary>
     [FieldOffset(0x40)]
     public ulong Unk_40;
 
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("first member of the tree at ActionRequestMap")]
+    public nint ActionRequestAllocator;
 
     /// <summary>Head of a tree map from a character handle to its last recorded action request.</summary>
     [FieldOffset(0x58)]
@@ -69,6 +78,7 @@ public unsafe struct CSJamaisVuMan
     [Source("constructed here with this class as owner")]
     public CSEzUpdateTask_CSEzTask UpdateTask;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x120)]
     public byte Unk_120;
 

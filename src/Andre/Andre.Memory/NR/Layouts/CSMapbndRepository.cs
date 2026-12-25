@@ -2,8 +2,8 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSMapbndRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded map binders</summary>
-[GameClass("CS::CSMapbndRepositoryImp", Vtable = 0x2CA7B60)]
+/// <summary>CS::CSMapbndRepositoryImp. Holds the loaded map binders</summary>
+[GameClass("CS::CSMapbndRepositoryImp", Vtable = 0x2CA7B60, Size = 0xA0)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
 public unsafe struct CSMapbndRepository
 {

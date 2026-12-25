@@ -20,6 +20,7 @@ public unsafe struct ChrCtrl
     [Source("same use as in ER, function 3993D0")]
     public ChrManipulator* Manipulator;
 
+    /// <summary>Not named yet. Seen: set to the result of 399060; passed as rcx to 3993A0; passed as rcx to 3990B0.</summary>
     [FieldOffset(0x20)]
     public nint Unk_20;
 
@@ -36,23 +37,34 @@ public unsafe struct ChrCtrl
     [Source("3A0FC0 removes that many entries from 38")]
     public uint CollisionListenerCount;
 
+    /// <summary>Connects the bones of the ragdoll to those of the character.</summary>
     [FieldOffset(0xC0)]
-    public ulong Unk_C0;
+    [Source("3A1190 takes it from the character's files and gives it to the ragdoll")]
+    public nint RagdollMapper;
 
+    /// <summary>Not named yet. Seen: set to a new object of 40h bytes; passed as rcx to 397CB0; tested for 0.</summary>
     [FieldOffset(0xC8)]
     public ChrCtrl_C8* Unk_C8;
 
+    /// <summary>Moves the character to a given place over a short time.</summary>
     [FieldOffset(0xD0)]
-    public ChrCtrl_D0* Unk_D0;
+    [Source("3993D0 makes it (constructor 3C1580)")]
+    public CSChrHoverWarpCtrl* HoverWarp;
 
+    /// <summary>Movement of jumps that the AI starts.</summary>
     [FieldOffset(0xD8)]
-    public CSAiJumpMoveCtrl* AiJumpMoveCtrl;
+    [Source("3993D0 makes it")]
+    public CSAiJumpMoveCtrl* AiJumpMove;
 
+    /// <summary>Lets the shown model glide after a sudden shift.</summary>
     [FieldOffset(0xE0)]
-    public CSChrModelPosEasing* ChrModelPosEasing;
+    [Source("3993D0 makes it; 399D10 resets it when the model is loaded")]
+    public CSChrModelPosEasing* ModelPosEasing;
 
+    /// <summary>Lets the shown model glide on landing at the edge of a wall.</summary>
     [FieldOffset(0xE8)]
-    public CSChrModelPosEasingWallEdgeLanding* ChrModelPosEasingWallEdgeLanding;
+    [Source("3993D0 makes it; 399D10 resets it when the model is loaded")]
+    public CSChrModelPosEasingWallEdgeLanding* WallEdgeLandingEasing;
 
     /// <summary>
     /// Bit 0: IsHitDisabledByDeath. Collision is off because the character is dead (39CD80 writes it: set by the death code 3DD3D0, cleared at the revive)<br/>
@@ -86,8 +98,10 @@ public unsafe struct ChrCtrl
     [FieldOffset(0x11C)]
     public float Unk_11C;
 
+    /// <summary>Which kinds of objects the ragdoll collides with.</summary>
     [FieldOffset(0x134)]
-    public uint Unk_134;
+    [Source("39F2C0 picks it from the team kind and state of the character; 3A1190 and 39F2C0 give it to the ragdoll")]
+    public uint RagdollFilterSetting;
 
     /// <summary>Movement taken from the animation.</summary>
     [FieldOffset(0x188)]
@@ -140,6 +154,21 @@ public unsafe struct ChrCtrl
     [FieldOffset(0x308)]
     public CSFD4LocationMtx44ChrEntity* CSFD4LocationMtx44ChrEntity;
 
+    /// <summary>Height difference above which the feet are corrected (metres).</summary>
+    [FieldOffset(0x318)]
+    [Source("39D1E0 copies NpcParam.footIkErrorHeightLimit")]
+    public float FootIkErrorHeightLimit;
+
+    /// <summary>How fast the correction of the feet starts.</summary>
+    [FieldOffset(0x31C)]
+    [Source("39D1E0 copies NpcParam.footIkErrorOnGain")]
+    public float FootIkErrorOnGain;
+
+    /// <summary>How fast the correction of the feet stops.</summary>
+    [FieldOffset(0x320)]
+    [Source("39D1E0 copies NpcParam.footIkErrorOffGain")]
+    public float FootIkErrorOffGain;
+
     /// <summary>Leans with the slope of the ground.</summary>
     [FieldOffset(0x338)]
     [Source("39C4A0 copies NpcParam.isUnduration")]
@@ -167,6 +196,16 @@ public unsafe struct ChrCtrl
     [FieldOffset(0x34C)]
     [Source("state machine 544 斜度取得")]
     public float SlopeAngle;
+
+    /// <summary>Which characters and navigation mesh it collides with; the value in use.</summary>
+    [FieldOffset(0x3B9)]
+    [Source("3AB530 and 3BA8F0 copy NpcParam.chrHitGroupAndNavimesh; 39D540 works the collision out again when it differs from 3BA")]
+    public byte HitGroupAndNavmesh;
+
+    /// <summary>HitGroupAndNavmesh of the param.</summary>
+    [FieldOffset(0x3BA)]
+    [Source("3AB530 and 3BA8F0 copy NpcParam.chrHitGroupAndNavimesh; 39D540 puts it back")]
+    public byte DefaultHitGroupAndNavmesh;
 
     /// <summary>Controls the character instead of Manipulator.</summary>
     [FieldOffset(0x3C0)]

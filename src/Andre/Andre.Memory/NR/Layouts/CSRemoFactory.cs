@@ -10,6 +10,7 @@ public unsafe struct CSRemoFactory
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 214E8D0.</summary>
     [FieldOffset(0x8)]
     public ulong Unk_8;
 }

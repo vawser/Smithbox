@@ -3,9 +3,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSSoundImp. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("CS::CSSoundImp", Vtable = 0x2CB6528)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x506)]
+/// <summary>CS::CSSoundImp</summary>
+[GameClass("CS::CSSoundImp", Vtable = 0x2CB6528, Size = 0x510)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x510)]
 public unsafe struct CSSound
 {
     [FieldOffset(0x0)]
@@ -173,8 +173,10 @@ public unsafe struct CSSound
     [Source("EF5350 sets it when a cutscene draws during the mute, then compares +14C with +150")]
     public bool HasCutsceneDrawnInMute;
 
+    /// <summary>Whether the player is a guest in someone else's session</summary>
     [FieldOffset(0x143)]
-    public byte Unk_143;
+    [Source("EFAA50 sets it each update to whether SessionState is 6")]
+    public bool IsInOthersSession;
 
     /// <summary>Seconds sound has been muted without a cutscene; the mute ends at 3</summary>
     [FieldOffset(0x148)]
@@ -289,13 +291,20 @@ public unsafe struct CSSound
     [Source("created as \"ResidentEnvSound\", plays the event of SoundCommonIngameParam row 1")]
     public MoWwiseSoundObj* ResidentEnvSoundObj;
 
+    /// <summary>Effector at the player's position, used to read the effects that touch it</summary>
     [FieldOffset(0x220)]
-    public ulong Unk_220;
+    [Source("EF3FE0 creates an effector at the main player's position; EF54E0 reads the effects that touch it")]
+    public nint EffectorHandle;
 
     /// <summary>Test of how far the listener is indoors</summary>
     [FieldOffset(0x228)]
     [Source("registered with the render stage as \"SoundListerTester\"")]
     public nint ListenerIndoorProbe;
+
+    /// <summary>Position of the shape that probes whether the listener is indoors</summary>
+    [FieldOffset(0x240)]
+    [Source("EFBC00 writes it and draws the probe shape there")]
+    public Vector4 ListenerProbePosition;
 
     /// <summary>Size of the listener's indoor test</summary>
     [FieldOffset(0x250)]
@@ -472,6 +481,7 @@ public unsafe struct CSSound
     [Source("EF4C90 multiplies it into the volume; set to 0 at map end and 1 in game")]
     public float MapFadeVolume;
 
+    /// <summary>Not named yet. Seen: mulss CS::CSSoundImp+324 MapFadeVolume.</summary>
     [FieldOffset(0x328)]
     public float Unk_328;
 
@@ -480,12 +490,15 @@ public unsafe struct CSSound
     [Source("EF4E90 multiplies it into the volume; the update sets 0 or 1 from a static flag")]
     public float MuteVolume;
 
+    /// <summary>Not named yet. Seen: used in mulss with a calculation with CS::CSSoundImp+328.</summary>
     [FieldOffset(0x330)]
     public float Unk_330;
 
+    /// <summary>Not named yet. Seen: used in mulss with a calculation with CS::CSSoundImp+328.</summary>
     [FieldOffset(0x334)]
     public float Unk_334;
 
+    /// <summary>Not named yet. Seen: used in mulss with a calculation with CS::CSSoundImp+328.</summary>
     [FieldOffset(0x338)]
     public float Unk_338;
 
@@ -519,9 +532,11 @@ public unsafe struct CSSound
     [Source("EFA3C0: when 0 banks are unloaded at once, else after their time at entry +24 runs out")]
     public bool IsVoiceBankUnloadDelayed;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x378)]
     public ulong Unk_378;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 6D6B72; set to 0.</summary>
     [FieldOffset(0x388)]
     public ulong Unk_388;
 
@@ -541,40 +556,52 @@ public unsafe struct CSSound
     [Source("EF0FF0 creates it (EE5A90)")]
     public nint DebugSoundPlayer;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x3A0)]
     public byte Unk_3A0;
 
+    /// <summary>Debug: draws the shape that probes whether the listener is indoors</summary>
     [FieldOffset(0x3A2)]
-    public byte Unk_3A2;
+    [Source("EFBC00 draws the probe shape when it is set (EFBEBD)")]
+    public bool DrawListenerProbe;
 
     /// <summary>vtable of an embedded DLUT::DLNonCopyable, whose own fields aren't traced</summary>
     [FieldOffset(0x3A8)]
     public nint DLNonCopyable_3A8;
 
+    /// <summary>Not named yet. Seen: compared with CS::CSSoundImp+3F0; points to an object: reads its +0 (UInt64); points to an object: reads its +8 (UInt64).</summary>
     [FieldOffset(0x3E8)]
     public ulong Unk_3E8;
 
+    /// <summary>Not named yet. Seen: compared with CS::CSSoundImp+3E8; compared with a calculation with CS::CSSoundImp+3E8.</summary>
     [FieldOffset(0x3F0)]
     public ulong Unk_3F0;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x400)]
     public ulong Unk_400;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x408)]
     public ulong Unk_408;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 135740.</summary>
     [FieldOffset(0x420)]
     public ulong Unk_420;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 135740.</summary>
     [FieldOffset(0x428)]
     public ulong Unk_428;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 135740.</summary>
     [FieldOffset(0x438)]
     public ulong Unk_438;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 135740.</summary>
     [FieldOffset(0x440)]
     public ulong Unk_440;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x450)]
     public byte Unk_450;
 
@@ -598,12 +625,15 @@ public unsafe struct CSSound
     [Source("EF54E0 ORs it into the multi-vision state")]
     public bool ForceMultiVisionEvent;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x4A8)]
     public ulong Unk_4A8;
 
+    /// <summary>Not named yet. Seen: compared with CS::CSSoundImp+4B8; points to an object: reads its +0 (UInt64); points to an object: reads its +8 (UInt64).</summary>
     [FieldOffset(0x4B0)]
     public ulong Unk_4B0;
 
+    /// <summary>Not named yet. Seen: compared with a calculation with CS::CSSoundImp+4B0; compared with CS::CSSoundImp+4B0; set to 0.</summary>
     [FieldOffset(0x4B8)]
     public ulong Unk_4B8;
 

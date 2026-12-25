@@ -51,12 +51,15 @@ public unsafe struct MoWwiseMan
     [Source("F0E590 stores it from option byte +6 divided by 10")]
     public float VoiceVolume;
 
+    /// <summary>Not named yet. Seen: copied to CS::MoWwiseManImp+B7C; set to 0.</summary>
     [FieldOffset(0xB8)]
     public uint Unk_B8;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0xC0)]
     public ulong Unk_C0;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0xC8)]
     public ulong Unk_C8;
 
@@ -194,12 +197,15 @@ public unsafe struct MoWwiseMan
     [Source("F0E250 stores the hash and sends the state RareMapCondition")]
     public uint RareMapConditionState;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0x9A0)]
     public ulong Unk_9A0;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0x9A8)]
     public ulong Unk_9A8;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x9C8)]
     public ulong Unk_9C8;
 
@@ -208,9 +214,11 @@ public unsafe struct MoWwiseMan
     [Source("used instead of the wanted type when it isn't -1")]
     public int ForcedReverbType;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68.</summary>
     [FieldOffset(0xB88)]
     public ulong Unk_B88;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to 0.</summary>
     [FieldOffset(0xB90)]
     public ulong Unk_B90;
 }

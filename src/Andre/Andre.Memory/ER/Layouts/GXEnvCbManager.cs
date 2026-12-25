@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>GXSR::GXEnvCbManager. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("GXSR::GXEnvCbManager", Vtable = 0x2F26258)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xF8)]
+/// <summary>GXSR::GXEnvCbManager</summary>
+[GameClass("GXSR::GXEnvCbManager", Vtable = 0x2F26258, Size = 0x100)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x100)]
 public unsafe struct GXEnvCbManager
 {
     [FieldOffset(0x0)]

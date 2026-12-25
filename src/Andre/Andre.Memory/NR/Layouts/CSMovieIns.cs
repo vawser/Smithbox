@@ -15,6 +15,7 @@ public unsafe struct CSMovieIns
     [Source("F68130 creates it (F67D60) and stores it at 5E1E36A")]
     public CSMovieGxTexture* Texture;
 
+    /// <summary>Not named yet. Seen: passed as rcx to F6866C; tested for 0.</summary>
     [FieldOffset(0xC0)]
     public ulong Unk_C0;
 
@@ -28,6 +29,7 @@ public unsafe struct CSMovieIns
     [Source("F6959D stores the volume F67B10 made from its own factor and the volumes of MoWwiseManImp (EF0840)")]
     public float Volume;
 
+    /// <summary>Not named yet. Seen: address passed as rcx to virtual 20 of CS::CSMovieIns.</summary>
     [FieldOffset(0x108)]
     public ulong Unk_108;
 

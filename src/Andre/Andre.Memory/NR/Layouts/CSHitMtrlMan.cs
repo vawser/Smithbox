@@ -20,6 +20,7 @@ public unsafe struct CSHitMtrlMan
     [Source("constructor 566890 allocates 190h bytes; 566C10 fills 100 numbers from HitMtrlParam.replaceMateiralId_Rain where WeatherParam.WetTime is over 0; 566A20 reads it")]
     public nint RainMaterialIds;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSHitMtrlManImp+1C; returned by 566B70; passed as xmm0 to 63D540 reads CalcCorrectGraph.stageMaxVal0.</summary>
     [FieldOffset(0x18)]
     public uint Unk_18;
 

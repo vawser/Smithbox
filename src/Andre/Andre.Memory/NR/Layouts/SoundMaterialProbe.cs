@@ -5,7 +5,7 @@ namespace Andre.Memory.NR;
 
 /// <summary>What CS::CSSoundImp points to at 0x208. It has no vtable, so the game doesn't tell its name. Casts rays around the player and tells Wwise which ground materials (default, grass, water, swamp, magma) lie in five zones</summary>
 [GameClass("CS::CSSoundImp+208")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x7085)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x7148)]
 public unsafe struct SoundMaterialProbe
 {
     /// <summary>Whether the probe is running</summary>
@@ -183,9 +183,8 @@ public unsafe struct SoundMaterialProbe
     [Source("F02050 adds the other zones' ratios times +98")]
     public fixed float CenterMixedRatios[5];
 
+    /// <summary>Material ratios for Wwise: 25 entries of a float ratio and a bool that says it changed</summary>
     [FieldOffset(0x7080)]
-    public float Unk_7080;
-
-    [FieldOffset(0x7084)]
-    public byte Unk_7084;
+    [Source("F01900 walks 19h entries of 8 bytes, a float and a changed mark, sends the changed ones to the sound object and clears the mark")]
+    public fixed byte SentRatios[200];
 }

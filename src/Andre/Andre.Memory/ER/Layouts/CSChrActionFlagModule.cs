@@ -113,9 +113,21 @@ public unsafe struct CSChrActionFlagModule
 
     /// <summary>
     /// What the current animation allows or switches on in this frame. Cleared every frame.<br/>
+    /// Bit 0: IsInvincible. Every hit is ignored (time act event 0 type 94 sets it; hit test 3F3DC0 returns true for it before any other check of the animation)<br/>
+    /// Bit 1: IsDodging. The current animation dodges: hits that don't pierce a dodge are ignored (time act event 0 type 8 sets it; hit test 3F3DC0 ignores the hit for it unless the attack is marked to hit dodging characters)<br/>
     /// Bit 2: IsThrowInvincible. Ordinary hits don't lower the character's HP. During a throw they wear down the throw instead (time act event 0 type 68 sets it; damage code 444BD0 then skips the HP damage and lowers the throw's EscapeHp instead; env 205)<br/>
+    /// Bit 3: IsThrownInvincible. Ordinary hits do nothing while the character is held in a throw (time act event 0 type 67 sets it, beside type 68 for IsThrowInvincible)<br/>
+    /// Bit 6: IsGuardWindow. The current animation guards (time act event 0 type 3 sets it; hit code 446540 and 4478F0 test the guard only while it is set)<br/>
     /// Bit 8: DamageAnimDisabled (state machine 349 ダメージモーション無効か)<br/>
+    /// Bit 9: HasKnockBackPushTime. KnockBackPushTime counts for this frame (time act event 0 type 72 sets it and stores the time at 218; 446D90 tests it)<br/>
+    /// Bit 13: IsWallBounceDisabled. The attack doesn't bounce off walls (time act event 0 type 56 sets it; 4469A0 returns before the wall reaction while it or bit 14 is set)<br/>
+    /// Bit 14: IsWallBounceDisabled2. Same effect as IsWallBounceDisabled, set by another time act flag (time act event 0 type 57 sets it for characters whose virtual 130 is true; 4469A0 returns before the wall reaction while it or bit 13 is set)<br/>
+    /// Bit 15: IsTurningDisabled. The current animation doesn't let the character turn (time act event 0 type 7 sets it; the movement update 3CC000 leaves the turning speed out while it is set)<br/>
+    /// Bit 17: IsUnableToDieByAnim. HP stops at 1 during this part of the animation (time act event 0 type 96 sets it; can't-die check 437D30 reads it)<br/>
     /// Bit 18: IsPreciseShootingPossible. Precision aiming is allowed (behaviour script act 2012 SetIsPreciseShootingPossible)<br/>
+    /// Bit 21: ForcesSuperArmorBreak. The attack breaks the target's stance whatever is left of it (time act event 0 type 102 sets it; the stance damage code 47E4E0 reads it for the break)<br/>
+    /// Bit 24: HasAimYawOffset. AimYawOffset counts for this frame (time act event 705 (42BE00) sets it with AimYawOffset; the debug drawing 3EA4D0 uses that only while it is set)<br/>
+    /// Bit 25: IsFadedByAnim. The animation fades the character out or in (time act event 197 (429FC0) sets it together with the opacity it works out; 488B80 updates no body effects while it is set)<br/>
     /// Bit 26: CanDualCast (state machine 331 二重詠唱可能か)<br/>
     /// Bit 29: IsBuddyWarpAllowed. A spirit ash may warp to its summoner (behaviour script act 2040 AllowBuddyWarp)<br/>
     /// Bit 31: AdditiveDamageBlendDisabled (state machine 336 部位・ダメージ加算ブレンド無効か)<br/>
@@ -123,9 +135,21 @@ public unsafe struct CSChrActionFlagModule
     [FieldOffset(0x40)]
     [Source("function 406140 clears all 8 bytes each frame, time act event 0 and behaviour script acts set its bits")]
     public ulong AnimFlags;
+    public readonly bool IsInvincible => (AnimFlags >> 0 & 1) != 0;
+    public readonly bool IsDodging => (AnimFlags >> 1 & 1) != 0;
     public readonly bool IsThrowInvincible => (AnimFlags >> 2 & 1) != 0;
+    public readonly bool IsThrownInvincible => (AnimFlags >> 3 & 1) != 0;
+    public readonly bool IsGuardWindow => (AnimFlags >> 6 & 1) != 0;
     public readonly bool DamageAnimDisabled => (AnimFlags >> 8 & 1) != 0;
+    public readonly bool HasKnockBackPushTime => (AnimFlags >> 9 & 1) != 0;
+    public readonly bool IsWallBounceDisabled => (AnimFlags >> 13 & 1) != 0;
+    public readonly bool IsWallBounceDisabled2 => (AnimFlags >> 14 & 1) != 0;
+    public readonly bool IsTurningDisabled => (AnimFlags >> 15 & 1) != 0;
+    public readonly bool IsUnableToDieByAnim => (AnimFlags >> 17 & 1) != 0;
     public readonly bool IsPreciseShootingPossible => (AnimFlags >> 18 & 1) != 0;
+    public readonly bool ForcesSuperArmorBreak => (AnimFlags >> 21 & 1) != 0;
+    public readonly bool HasAimYawOffset => (AnimFlags >> 24 & 1) != 0;
+    public readonly bool IsFadedByAnim => (AnimFlags >> 25 & 1) != 0;
     public readonly bool CanDualCast => (AnimFlags >> 26 & 1) != 0;
     public readonly bool IsBuddyWarpAllowed => (AnimFlags >> 29 & 1) != 0;
     public readonly bool AdditiveDamageBlendDisabled => (AnimFlags >> 31 & 1) != 0;
@@ -140,11 +164,82 @@ public unsafe struct CSChrActionFlagModule
     [Source("EnemyIns vfunc 448 adds these bits to the model mask")]
     public fixed int ShownModelMask[4];
 
-    [FieldOffset(0xA8)]
-    public float Unk_A8;
+    /// <summary>Not named yet. Seen: set to 0.</summary>
+    [FieldOffset(0x78)]
+    public byte Unk_78;
 
+    /// <summary>Turn speed the current animation asks for; -1 is none.</summary>
+    [FieldOffset(0x84)]
+    [Source("time act event 224 (42CA60) stores it through 407020; 406140 resets it to -1")]
+    public float TurnSpeed;
+
+    /// <summary>Turn speed the current animation asks for while locked on; -1 is none.</summary>
+    [FieldOffset(0x88)]
+    [Source("time act event 706 (42A270) stores it through 406D00; 406140 resets it to -1")]
+    public float LockOnTurnSpeed;
+
+    /// <summary>Turn speed the current animation asks for the turning of the joints; -1 is none.</summary>
+    [FieldOffset(0x8C)]
+    [Source("function 406BB0 stores the turn speed of the joints; 406140 resets it to -1")]
+    public float JointTurnSpeed;
+
+    /// <summary>Lowest priority value any of the three turn speeds came with in this frame; 99 is none.</summary>
+    [FieldOffset(0x90)]
+    [Source("functions 407020, 406D00 and 406BB0 lower it with their own priority; 406140 resets it to 99")]
+    public sbyte TurnSpeedPriority;
+
+    /// <summary>Priority value TurnSpeed was set with; lower wins, 99 is none.</summary>
+    [FieldOffset(0x91)]
+    [Source("function 407020 replaces TurnSpeed only when the new value isn't higher")]
+    public sbyte NormalTurnSpeedPriority;
+
+    /// <summary>Priority value LockOnTurnSpeed was set with; lower wins, 99 is none.</summary>
+    [FieldOffset(0x92)]
+    [Source("function 406D00 replaces LockOnTurnSpeed only when the new value isn't higher")]
+    public sbyte LockOnTurnSpeedPriority;
+
+    /// <summary>Priority value JointTurnSpeed was set with; lower wins, 99 is none.</summary>
+    [FieldOffset(0x93)]
+    [Source("function 406BB0 replaces JointTurnSpeed only when the new value isn't higher")]
+    public sbyte JointTurnSpeedPriority;
+
+    /// <summary>Angle in radians between the direction the character faces and the one the animation aims in, while HasAimYawOffset is set.</summary>
+    [FieldOffset(0xA8)]
+    [Source("time act event 705 (42BE00) stores it, turned from degrees into radians; only the debug drawing 3EA4D0 is seen reading it, which turns the drawn direction by it")]
+    public float AimYawOffset;
+
+    /// <summary>Number of bones held in place (BoneFixOn and BoneFixPos in the behaviour graph).</summary>
+    [FieldOffset(0x1C8)]
+    [Source("DLFixedVector: function 406140 counts it down when it removes an entry; the entries start at C0 with 16 bytes each")]
+    public long BoneFixCount;
+
+    /// <summary>Angle in degrees of the cone below the character in which it can't be locked on to. 0 is none.</summary>
     [FieldOffset(0x1E0)]
-    public float Unk_1E0;
+    [Source("time act event 522 stores its argument; 406140 resets it each frame to NpcParam.disableLockOnAng")]
+    public float DisableLockOnAngle;
+
+    /// <summary>Not named yet. Seen: copied to CS::CSChrActionFlagModule+1E8; set to the result of 4B3490; set to 0.</summary>
+    [FieldOffset(0x1EC)]
+    public uint Unk_1EC;
+
+    /// <summary>Not named yet. Seen: copied to CS::CSChrActionFlagModule+1F0; set to the result of 4B3490; asked for through 407070 by 401930 virtual CS::ChrIns[C8].</summary>
+    [FieldOffset(0x1F4)]
+    public uint Unk_1F4;
+
+    /// <summary>Multiplier for the forward part of the root motion; 1 is normal.</summary>
+    [FieldOffset(0x1F8)]
+    [Source("time act event 800 stores its first value through 406620; 406570 multiplies the z part of the movement with it")]
+    public float ForwardMotionRate;
+
+    /// <summary>Multiplier for the sideways part of the root motion; 1 is normal.</summary>
+    [FieldOffset(0x1FC)]
+    [Source("time act event 800 stores its second value through 406620; 406570 multiplies the x part of the movement with it")]
+    public float SideMotionRate;
+
+    /// <summary>Multiplier for the vertical part of the root motion; 1 is normal.</summary>
+    [FieldOffset(0x200)]
+    [Source("time act event 800 stores its third value through 406620; 406570 multiplies the y part of the movement with it")]
+    public float VerticalMotionRate;
 
     /// <summary>Behaviour judge ID of the current guard.</summary>
     [FieldOffset(0x204)]
@@ -155,6 +250,16 @@ public unsafe struct CSChrActionFlagModule
     [FieldOffset(0x208)]
     [Source("the enemy super armor update multiplies the recovery by it; reset to 1 each frame")]
     public float SuperArmorRecoveryRate;
+
+    /// <summary>How deep in water the animation says the character is, for effects that depend on it.</summary>
+    [FieldOffset(0x20C)]
+    [Source("time act event 511 stores it; special effect check 4FD390 gets it from 406A80 and compares it with SpEffectParam.wetConditionDepth; reset to 0 each frame")]
+    public byte WetConditionDepth;
+
+    /// <summary>Time in seconds the attacker is pushed back for when the distance to the hit character has to grow, used while HasKnockBackPushTime is set.</summary>
+    [FieldOffset(0x218)]
+    [Source("time act event 0 type 72 stores its argument when it is above 0, else 0; 446D90 divides the distance by it and hands it to 450CE0 as the time of the push")]
+    public float KnockBackPushTime;
 
     /// <summary>
     /// Flags collected during this frame; they are read from Flags_220 in the next one.<br/>

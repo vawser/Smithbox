@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSGrowableNodePool&lt;CS::CSWorldGeomDynamicIns *&gt;. Its size isn't known: the struct ends at the last field found. Pool of items that can grow, with a list of the slots in use</summary>
-[GameClass("CS::CSGrowableNodePool<CS::CSWorldGeomDynamicIns *>", Vtable = 0x2C33178)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x28)]
+/// <summary>CS::CSGrowableNodePool&lt;CS::CSWorldGeomDynamicIns *&gt;. Pool of items that can grow, with a list of the slots in use</summary>
+[GameClass("CS::CSGrowableNodePool<CS::CSWorldGeomDynamicIns *>", Vtable = 0x2C33178, Size = 0x30)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct CSGrowableNodePool_CSWorldGeomDynamicIns
 {
     [FieldOffset(0x0)]
@@ -20,6 +20,8 @@ public unsafe struct CSGrowableNodePool_CSWorldGeomDynamicIns
     [Source("inferred: destructor 6E4B20 frees it as an aligned block, the only one of the two; the other holds plain numbers in ER")]
     public nint Items;
 
+    /// <summary>Array of the slot numbers in use</summary>
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("inferred: destructor 6E4B20 frees it as plain memory beside Items, the same order as in ER")]
+    public nint ActiveIndices;
 }

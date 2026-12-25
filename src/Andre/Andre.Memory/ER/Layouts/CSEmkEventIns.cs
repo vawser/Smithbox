@@ -67,18 +67,41 @@ public unsafe struct CSEmkEventIns
     [Source("constructor builds it with the update function of the event")]
     public CSEzUpdateTask_CSEzRabbitNoUpdateTask UpdateTask;
 
+    /// <summary>How much the event writes to the debug log, 0 for nothing.</summary>
     [FieldOffset(0x120)]
-    public byte Unk_120;
+    [Source("the event's function 583F60 returns it; from 1 on 584050 logs the end of a wait, from 3 on each change of the conditions (585380)")]
+    public byte LogLevel;
 
     [FieldOffset(0x121)]
     public byte Unk_121;
 
+    /// <summary>How many times the event restarted; wraps around at 256.</summary>
+    [FieldOffset(0x123)]
+    [Source("5843C0 adds 1 at each restart of the event, 583FE0 too")]
+    public byte RestartCount;
+
+    /// <summary>One bit for each of the first 512 instructions.</summary>
+    [FieldOffset(0x124)]
+    [Source("584050 tests the bit of InstructionIndex through 585E30 and stops the event there")]
+    public fixed byte Breakpoints[64];
+
+    /// <summary>The event is held at a breakpoint.</summary>
     [FieldOffset(0x164)]
-    public byte Unk_164;
+    [Source("584050 sets it at a breakpoint and runs no instruction while it is set")]
+    public bool IsAtBreakpoint;
 
+    /// <summary>Go on from the breakpoint the event is held at.</summary>
     [FieldOffset(0x165)]
-    public byte Unk_165;
+    [Source("584050 leaves out the breakpoint test when set, then clears it")]
+    public bool SkipsBreakpoint;
 
+    /// <summary>Run a single instruction.</summary>
     [FieldOffset(0x166)]
-    public byte Unk_166;
+    [Source("584050 runs an instruction in spite of IsAtBreakpoint when set, then clears it")]
+    public bool RunsOneInstruction;
+
+    /// <summary>One bit for each of the first 512 instructions.</summary>
+    [FieldOffset(0x167)]
+    [Source("584050 leaves out an instruction whose bit is clear (585E30)")]
+    public fixed byte EnabledInstructions[64];
 }

@@ -177,6 +177,7 @@ public unsafe struct GXQualitySettings
     [Source("Gconfig_EffectQuality.cs_upScaleEnabledType is 2")]
     public bool EffectUpscaleForced;
 
+    /// <summary>Not named yet. Seen: copied to another object.</summary>
     [FieldOffset(0x64)]
     public uint Unk_64;
 

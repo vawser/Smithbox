@@ -50,6 +50,11 @@ public unsafe struct EquipInventoryData
     [Source("every walk over the inventory runs up to this plus 1; saved")]
     public int LastEntryIndex;
 
+    /// <summary>Number the next picked up item gets, for sorting by the order of pick-up.</summary>
+    [FieldOffset(0x84)]
+    [Source("constructor 24BBF0 starts it at 1; 24CFD0 and 24DDA0 add an entry with this number (713C40) and count it up; saved with the entries (24CE50, 24D5C0)")]
+    public int NextAcquireNumber;
+
     /// <summary>Throwing pots carried, per pot group.</summary>
     [FieldOffset(0x88)]
     [Source("counted for goods with goodsType 0 by EquipParamGoods.potGroupId")]
@@ -60,9 +65,10 @@ public unsafe struct EquipInventoryData
     [Source("counted for goods with goodsType 11 by EquipParamGoods.potGroupId")]
     public fixed int PotContainerCounts[16];
 
+    /// <summary>Points to a DLKR::DLAllocator</summary>
     [FieldOffset(0x108)]
     [Source("allocator of the list after it")]
-    public DLAllocator* NewestListAllocator;
+    public nint NewestListAllocator;
 
     /// <summary>Indices of the most recently acquired items.</summary>
     [FieldOffset(0x110)]

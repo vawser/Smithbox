@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSItemGetMenuManImpl. Its size isn't known: the struct ends at the last field found. Keeps the items the player just picked up until the HUD has shown them</summary>
-[GameClass("CS::CSItemGetMenuManImpl", Vtable = 0x2C3B8E8)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x18)]
+/// <summary>CS::CSItemGetMenuManImpl. Keeps the items the player just picked up until the HUD has shown them</summary>
+[GameClass("CS::CSItemGetMenuManImpl", Vtable = 0x2C3B8E8, Size = 0x30)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x30)]
 public unsafe struct CSItemGetMenuMan
 {
     [FieldOffset(0x0)]

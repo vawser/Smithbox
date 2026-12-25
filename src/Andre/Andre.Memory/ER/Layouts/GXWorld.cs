@@ -10,10 +10,11 @@ public unsafe struct GXWorld
     [FieldOffset(0x0)]
     public GXSgWorld Base;
 
-    /// <summary>Points to a GXSR::GXDecalManager</summary>
     [FieldOffset(0x30)]
-    public nint GXDecalManager;
+    public GXDecalManager* GXDecalManager;
 
+    /// <summary>The world as the ray tracing hardware sees it.</summary>
     [FieldOffset(0x38)]
-    public nint Unk_38;
+    [Source("1A83140 creates it and calls 1AB13B0, which makes a buffer named TLAS Buffer")]
+    public GXWorld_38* RayTracingScene;
 }

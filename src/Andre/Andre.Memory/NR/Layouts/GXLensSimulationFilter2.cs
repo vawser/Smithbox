@@ -4,7 +4,7 @@ namespace Andre.Memory.NR;
 
 /// <summary>GXBS::GXLensSimulationFilter2. Its size isn't known: the struct ends at the last field found. Depth of field, calculated from a camera lens or from fixed near and far distances.</summary>
 [GameClass("GXBS::GXLensSimulationFilter2")]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1C0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x208)]
 public unsafe struct GXLensSimulationFilter2
 {
     [FieldOffset(0x8)]
@@ -218,13 +218,20 @@ public unsafe struct GXLensSimulationFilter2
     public GXRenderTarget2D* HalfCocTexture1;
 
     [FieldOffset(0x138)]
-    public ulong Unk_138;
+    [Source("1DBDC60 makes it with C0h bytes; 1DBF2F0 fills it")]
+    public nint ConstantBuffer;
+
+    [FieldOffset(0x148)]
+    [Source("1DBDC60 makes it with 400h bytes, like Elden Ring's 1BDB200, which fills it with the blur samples")]
+    public nint BlurSamplesConstantBuffer;
 
     /// <summary>When true, the settings above keep their values and new ones are not copied in.</summary>
     [FieldOffset(0x158)]
     [Source("1DC0640 copies the settings only while it is 0")]
     public bool IgnoresSettings;
 
-    [FieldOffset(0x1B8)]
-    public ulong Unk_1B8;
+    /// <summary>Pixel shaders of the passes.</summary>
+    [FieldOffset(0x160)]
+    [Source("1DBDC60 loads 15h shaders by the names at 3AB1B60")]
+    public fixed ulong PixelShaders[21];
 }

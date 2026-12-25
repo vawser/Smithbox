@@ -20,6 +20,7 @@ public unsafe struct NpcSpEffectEquipCtrl
     [Source("500040 sets it and makes a single slot; 5000D0 then reads NpcParam.day2SpEffectID")]
     public bool IsDay2Effect;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x31)]
     public byte Unk_31;
 }

@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.ER;
 
-/// <summary>CS::CSRand_forDLRandomGenerator&lt;DLUTD::DLRandomGeneratorSFMT&gt;. Its size isn't known: the struct ends at the last field found. Random number generator of the Mersenne Twister kind (SFMT)</summary>
-[GameClass("CS::CSRand_forDLRandomGenerator<DLUTD::DLRandomGeneratorSFMT>", Vtable = 0x2A84188)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x9E8)]
+/// <summary>CS::CSRand_forDLRandomGenerator&lt;DLUTD::DLRandomGeneratorSFMT&gt;. Random number generator of the Mersenne Twister kind (SFMT)</summary>
+[GameClass("CS::CSRand_forDLRandomGenerator<DLUTD::DLRandomGeneratorSFMT>", Vtable = 0x2A84188, Size = 0x9F0)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x9F0)]
 public unsafe struct CSRand_forDLRandomGenerator_DLRandomGeneratorSFMT
 {
     [FieldOffset(0x0)]

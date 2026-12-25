@@ -70,8 +70,10 @@ public unsafe struct CSNetBloodStainDb
     [Source("1C7150 lowers it")]
     public long ReplayCount;
 
+    /// <summary>Function that makes the regular download job.</summary>
     [FieldOffset(0xB0)]
-    public ulong Unk_B0;
+    [Source("constructor 1C4890 stores it with the timer, A5CD00 lets it make the next job when the time is up")]
+    public nint DownloadCallback;
 
     /// <summary>Seconds between bloodstain downloads.</summary>
     [FieldOffset(0xB8)]
@@ -94,10 +96,12 @@ public unsafe struct CSNetBloodStainDb
     public nint DownloadJob;
 
     [FieldOffset(0xD0)]
-    public ulong Unk_D0;
+    [Source("first member of the job queue counted at F8")]
+    public nint DownloadQueueAllocator;
 
     [FieldOffset(0xD8)]
-    public ulong Unk_D8;
+    [Source("second member of the same queue (7A9A00)")]
+    public nint DownloadQueueProxy;
 
     /// <summary>Downloads waiting.</summary>
     [FieldOffset(0xF8)]

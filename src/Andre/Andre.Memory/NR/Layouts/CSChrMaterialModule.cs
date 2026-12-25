@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSChrMaterialModule. Its size isn't known: the struct ends at the last field found. Material the character stands on and is made of</summary>
-[GameClass("CS::CSChrMaterialModule", Vtable = 0x2C130D8)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x1C)]
+/// <summary>CS::CSChrMaterialModule. Material the character stands on and is made of</summary>
+[GameClass("CS::CSChrMaterialModule", Vtable = 0x2C130D8, Size = 0x20)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct CSChrMaterialModule
 {
     [FieldOffset(0x0)]

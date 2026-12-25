@@ -11,15 +11,16 @@ public unsafe struct GXSLODBillboardResource
     public nint Vtable;
 
     [FieldOffset(0x10)]
-    public byte Unk_10;
+    [Source("1C720C0 sets it at the end and does nothing when it is already set")]
+    public bool IsReady;
 
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("1C720C0 stores it and creates the texture object from it")]
+    public nint Allocator;
 
     [FieldOffset(0x20)]
     public GXSLODResourceMetaData GXSLODResourceMetaData;
 
-    /// <summary>Points to a GXSR::GXSLODBillboardTexture</summary>
     [FieldOffset(0x130)]
-    public nint GXSLODBillboardTexture;
+    public GXSLODBillboardTexture* GXSLODBillboardTexture;
 }

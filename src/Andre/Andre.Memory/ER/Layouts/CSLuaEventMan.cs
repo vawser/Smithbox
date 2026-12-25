@@ -8,15 +8,18 @@ namespace Andre.Memory.ER;
 public unsafe struct CSLuaEventMan
 {
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("58DA10 makes it")]
+    public CSLuaEventObserver* Observer;
 
     [FieldOffset(0x8)]
     [Source("constructor makes it")]
     public CSLuaEventProxy* EventProxy;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 40; address passed as rdx to 1B85C0.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 }

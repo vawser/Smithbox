@@ -10,6 +10,8 @@ public unsafe struct CSBehCharaProxyDriver
     [FieldOffset(0x0)]
     public hkbCharacterControllerDriver Base;
 
+    /// <summary>Character that is moved</summary>
     [FieldOffset(0xB0)]
-    public ulong Unk_B0;
+    [Source("D7F950 reads the modules and the control of the character from it")]
+    public ChrIns* Owner;
 }

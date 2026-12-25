@@ -10,6 +10,7 @@ public unsafe struct CSChrModelIns
     [FieldOffset(0x0)]
     public CSModelIns Base;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 0; tested for 0.</summary>
     [FieldOffset(0x120)]
     public ulong Unk_120;
 }

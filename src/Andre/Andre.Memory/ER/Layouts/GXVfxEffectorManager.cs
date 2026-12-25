@@ -46,18 +46,12 @@ public unsafe struct GXVfxEffectorManager
     [Source("slot and serial number stored per slot in 1CB26A0")]
     public nint HandleTable;
 
+    /// <summary>Transform a new effector starts with</summary>
     [FieldOffset(0x50)]
-    public Vector4 Unk_50;
+    [Source("1CB2120 copies it into a new effector")]
+    public Matrix4x4 DefaultTransform;
 
-    [FieldOffset(0x60)]
-    public Vector4 Unk_60;
-
-    [FieldOffset(0x70)]
-    public Vector4 Unk_70;
-
-    [FieldOffset(0x80)]
-    public Vector4 Unk_80;
-
+    /// <summary>Not named yet. Seen: passed as xmm0 to 1EBD430; copied to another object; set to 0.</summary>
     [FieldOffset(0x90)]
     public Vector4 Unk_90;
 
@@ -124,17 +118,30 @@ public unsafe struct GXVfxEffectorManager
     [Source("set at the end of 1CB0CD0, checked before every use")]
     public bool IsInitialized;
 
+    /// <summary>Allocator of the list of effectors that end by themselves</summary>
     [FieldOffset(0x120)]
-    public ulong Unk_120;
+    [Source("1CB2D60 passes it as the head of the vector at +128")]
+    public nint TimedEffectorsAllocator;
 
+    /// <summary>Start of the list of effectors that end by themselves</summary>
     [FieldOffset(0x128)]
-    public ulong Unk_128;
+    [Source("1CB1110 walks entries of 18h bytes: handle, lifetime, time passed; one over its lifetime goes to the removals")]
+    public nint TimedEffectorsBegin;
 
+    /// <summary>End of the list of effectors that end by themselves</summary>
     [FieldOffset(0x130)]
-    public ulong Unk_130;
+    [Source("end of the vector at +128 (1CB1110)")]
+    public nint TimedEffectorsEnd;
 
+    /// <summary>End of the memory of the list of effectors that end by themselves</summary>
+    [FieldOffset(0x138)]
+    [Source("1CB2D60 compares the end with it before it enlarges the list")]
+    public nint TimedEffectorsCapacityEnd;
+
+    /// <summary>Allocator of the list of effectors waiting to be removed</summary>
     [FieldOffset(0x140)]
-    public ulong Unk_140;
+    [Source("1CAF7B0 passes it as the head of the vector at +148")]
+    public nint PendingRemovalsAllocator;
 
     /// <summary>Start of the effector slots to be removed</summary>
     [FieldOffset(0x148)]

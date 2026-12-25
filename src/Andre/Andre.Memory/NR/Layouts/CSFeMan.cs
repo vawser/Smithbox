@@ -11,6 +11,7 @@ public unsafe struct CSFeMan
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +10 (UInt64); set through 7BEE60 to argument rdx, by 7B5210; set to argument rdx.</summary>
     [FieldOffset(0x10)]
     public ulong Unk_10;
 
@@ -19,6 +20,7 @@ public unsafe struct CSFeMan
     [Source("ctor argument, used as the menu manager")]
     public CSMenuMan* MenuMan;
 
+    /// <summary>Not named yet. Seen: compared with 0; address passed as rcx to 80D540; address passed as rcx to 80D6C0.</summary>
     [FieldOffset(0x70)]
     public ulong Unk_70;
 
@@ -132,10 +134,30 @@ public unsafe struct CSFeMan
     [Source("cleared by 7D0100 with the other parts of the HUD; the slot behind it is filled by 7CA260")]
     public bool IsQuickItemShown;
 
+    /// <summary>True when the quick item slot holds an item</summary>
+    [FieldOffset(0x120)]
+    [Source("7CA260 sets it when the slot's item ID isn't -1")]
+    public bool HasQuickItem;
+
+    /// <summary>Number of the shown quick item the player has</summary>
+    [FieldOffset(0x268)]
+    [Source("7CA260 stores the count of the slot's item, 999 for a negative one")]
+    public int QuickItemCount;
+
+    /// <summary>Name of the shown quick item</summary>
+    [FieldOffset(0x270)]
+    [Source("menu text of the slot's item (8BBC20 in 7CA260)")]
+    public nint QuickItemName;
+
     /// <summary>True when the player's level is too low to use the quick item</summary>
     [FieldOffset(0x2B1)]
     [Source("EquipParamGoods.useLevel is above the player level (7CBDF0)")]
     public bool IsQuickItemLevelTooLow;
+
+    /// <summary>True when the player lacks the FP for the quick item</summary>
+    [FieldOffset(0x2B2)]
+    [Source("7CA260 sets it when the player's FP is below the item's cost (8BA320)")]
+    public bool HasTooLittleFpForItem;
 
     /// <summary>True while only the current and next quick items are shown</summary>
     [FieldOffset(0x348)]
@@ -161,6 +183,16 @@ public unsafe struct CSFeMan
     [FieldOffset(0xAB0)]
     [Source("cleared by 7D0100; the slot behind it is filled by 7CFBE0 with the left weapon in use")]
     public bool IsLeftWeaponShown;
+
+    /// <summary>True when the left weapon slot holds an item</summary>
+    [FieldOffset(0xAB8)]
+    [Source("7CFBE0, called for the slot at AB8 by 7CBDF0, sets it when the slot's item ID isn't -1")]
+    public bool HasLeftWeapon;
+
+    /// <summary>Name of the shown left weapon</summary>
+    [FieldOffset(0xC08)]
+    [Source("menu text of the slot's item (8BBC20 in 7CFBE0)")]
+    public nint LeftWeaponName;
 
     [FieldOffset(0xC98)]
     public uint Unk_C98;
@@ -205,6 +237,7 @@ public unsafe struct CSFeMan
     [Source("set while LeftHighlightTime runs (7CBDF0)")]
     public bool IsLeftHighlighted;
 
+    /// <summary>Not named yet. Seen: set to CS::CSFeManImp+D34 IsLeftHighlighted; compared with 0; set to 1.</summary>
     [FieldOffset(0xD38)]
     public byte Unk_D38;
 
@@ -218,6 +251,16 @@ public unsafe struct CSFeMan
     [Source("cleared by 7D0100; the slot behind it is filled by 7CFBE0 with the right weapon in use")]
     public bool IsRightWeaponShown;
 
+    /// <summary>True when the right weapon slot holds an item</summary>
+    [FieldOffset(0xD88)]
+    [Source("like HasLeftWeapon, for the slot at D88 (7CFBE0 called by 7CBDF0)")]
+    public bool HasRightWeapon;
+
+    /// <summary>Name of the shown right weapon</summary>
+    [FieldOffset(0xED8)]
+    [Source("menu text of the slot's item (8BBC20 in 7CFBE0)")]
+    public nint RightWeaponName;
+
     [FieldOffset(0xF68)]
     public uint Unk_F68;
 
@@ -226,6 +269,7 @@ public unsafe struct CSFeMan
     [Source("cleared when the left weapon is held in both hands (7CBDF0)")]
     public bool IsRightSkillIconShown;
 
+    /// <summary>Not named yet. Seen: compared with 1; set to 0.</summary>
     [FieldOffset(0xF6D)]
     public byte Unk_F6D;
 
@@ -264,6 +308,7 @@ public unsafe struct CSFeMan
     [Source("set while RightHighlightTime runs (7CBDF0)")]
     public bool IsRightHighlighted;
 
+    /// <summary>Not named yet. Seen: set to CS::CSFeManImp+1004 IsRightHighlighted; compared with 0; set to 1.</summary>
     [FieldOffset(0x1008)]
     public byte Unk_1008;
 
@@ -337,6 +382,7 @@ public unsafe struct CSFeMan
     [Source("set when the ultimate art became ready (7CBDF0)")]
     public bool HasUltimateJustFilled;
 
+    /// <summary>Not named yet. Seen: set to 1; set to 0.</summary>
     [FieldOffset(0x115F)]
     public byte Unk_115F;
 
@@ -380,6 +426,7 @@ public unsafe struct CSFeMan
     [Source("end of that list (7D8210)")]
     public nint CompassPlayersEnd;
 
+    /// <summary>Not named yet. Seen: compared with CS::CSFeManImp+1260 CompassPlayersEnd.</summary>
     [FieldOffset(0x1268)]
     public ulong Unk_1268;
 
@@ -393,12 +440,15 @@ public unsafe struct CSFeMan
     [Source("end of that list (7D8210)")]
     public nint CompassPinsEnd;
 
+    /// <summary>Not named yet. Seen: compared with CS::CSFeManImp+12A0; add A0h.</summary>
     [FieldOffset(0x1298)]
     public ulong Unk_1298;
 
+    /// <summary>Not named yet. Seen: compared with a calculation with CS::CSFeManImp+1298; compared with CS::CSFeManImp+1298.</summary>
     [FieldOffset(0x12A0)]
     public ulong Unk_12A0;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0; set to 1.</summary>
     [FieldOffset(0x1340)]
     public byte Unk_1340;
 
@@ -537,6 +587,11 @@ public unsafe struct CSFeMan
     [Source("copied from EnemyTagDamage (7C8A90)")]
     public int EnemyTagDamageShown;
 
+    /// <summary>HP the first enemy had when its bar came up</summary>
+    [FieldOffset(0x155C)]
+    [Source("copy of EnemyTagStartHp (7C8A90)")]
+    public int EnemyTagStartHpShown;
+
     /// <summary>Status icons of the first enemy HP bar</summary>
     [FieldOffset(0x1570)]
     [Source("copy of the icon list of the tag (7C8A90)")]
@@ -547,6 +602,7 @@ public unsafe struct CSFeMan
     [Source("copy of the icon list of the tag (7C8A90)")]
     public nint EnemyTagStatusIconsEnd;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 7BAB70.</summary>
     [FieldOffset(0x1588)]
     public uint Unk_1588;
 
@@ -585,12 +641,15 @@ public unsafe struct CSFeMan
     [Source("sum of the two damage numbers of the bar (7C8070)")]
     public int BossBarDamage;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1AB8; is an index into a table; compared with CS::CSFeManImp+1AB8.</summary>
     [FieldOffset(0x1AB0)]
     public ulong Unk_1AB0;
 
+    /// <summary>Not named yet. Seen: compared with CS::CSFeManImp+1AB0; passed as rdx to 2695450; set to CS::CSFeManImp+1AB0.</summary>
     [FieldOffset(0x1AB8)]
     public ulong Unk_1AB8;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 7BAB70; set to CS::CSFeManImp+FFF8.</summary>
     [FieldOffset(0x1AC8)]
     public uint Unk_1AC8;
 
@@ -674,31 +733,72 @@ public unsafe struct CSFeMan
     [Source("whole number of PlayerTagScreenY (7CEFC0)")]
     public int PlayerTagY;
 
+    /// <summary>Distance given to the first player tag for drawing</summary>
+    [FieldOffset(0x26B8)]
+    [Source("7CEFC0 copies PlayerTagDistance here")]
+    public float PlayerTagShownDistance;
+
+    /// <summary>Direction given to the first player tag for drawing</summary>
+    [FieldOffset(0x26BC)]
+    [Source("7CEFC0 copies PlayerTagDirection here")]
+    public float PlayerTagShownDirection;
+
+    /// <summary>Not named yet. Seen: set to the result of 825C40; compared with 1.</summary>
     [FieldOffset(0x26C1)]
     public byte Unk_26C1;
 
+    /// <summary>Not named yet. Seen: shl 4.</summary>
     [FieldOffset(0x2708)]
     public ulong Unk_2708;
+
+    /// <summary>True while the first status effect is running, False while it builds up</summary>
+    [FieldOffset(0x2BB0)]
+    [Source("first of 7 entries of 68h bytes; 7CF3B0 sets it while time is left on the status effect")]
+    public bool IsResistGaugeActive;
+
+    /// <summary>True when the first status effect gauge is shown</summary>
+    [FieldOffset(0x2BB1)]
+    [Source("7CF3B0 sets it for every gauge in use")]
+    public bool IsResistGaugeShown;
+
+    /// <summary>Filled length of the first status effect gauge</summary>
+    [FieldOffset(0x2BB4)]
+    [Source("7CF3B0, share of the gauge times its length")]
+    public int ResistGaugeFill;
+
+    /// <summary>Length of the first status effect gauge</summary>
+    [FieldOffset(0x2BC4)]
+    [Source("7CF3B0, from the maximum of the gauge")]
+    public int ResistGaugeLength;
 
     /// <summary>True when an action button prompt is shown</summary>
     [FieldOffset(0x3660)]
     [Source("set by 7C67E0 when there is a prompt to show")]
     public bool IsActionPromptShown;
 
+    /// <summary>Not named yet. Seen: used in subss with CS::CSFeManImp+366C.</summary>
     [FieldOffset(0x3664)]
     public float Unk_3664;
 
+    /// <summary>Not named yet. Seen: subss CS::CSFeManImp+3664.</summary>
     [FieldOffset(0x366C)]
     public float Unk_366C;
+
+    /// <summary>True when ActionPromptText holds the text of a prompt</summary>
+    [FieldOffset(0x3678)]
+    [Source("7C67E0 clears it and sets it once ActionPromptText is stored")]
+    public bool HasPromptText;
 
     /// <summary>Text of the action button prompt</summary>
     [FieldOffset(0x3680)]
     [Source("text looked up by 7C67E0")]
     public nint ActionPromptText;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 1.</summary>
     [FieldOffset(0x36C2)]
     public byte Unk_36C2;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 1.</summary>
     [FieldOffset(0x36C3)]
     public byte Unk_36C3;
 
@@ -707,6 +807,12 @@ public unsafe struct CSFeMan
     [Source("set when more than one prompt can be chosen (7C67E0)")]
     public bool HasSeveralPrompts;
 
+    /// <summary>Text telling that the prompt can be switched</summary>
+    [FieldOffset(0x3750)]
+    [Source("menu text; 7C67E0 stores it (773F00) next to HasSeveralPrompts")]
+    public nint SwitchPromptText;
+
+    /// <summary>Not named yet. Seen: compared with 0; set to 0; set to 1.</summary>
     [FieldOffset(0x3790)]
     public byte Unk_3790;
 
@@ -768,6 +874,16 @@ public unsafe struct CSFeMan
     [Source("whole number of FriendScreenY (7C8F20)")]
     public int FriendMarkerY;
 
+    /// <summary>First of the player's status icons on the HUD</summary>
+    [FieldOffset(0x3868)]
+    [Source("7CFE40 empties the list and fills it from WantedStatusIcons")]
+    public nint StatusIcons;
+
+    /// <summary>End of the status icons on the HUD</summary>
+    [FieldOffset(0x3870)]
+    [Source("end of the list at StatusIcons (7CFE40)")]
+    public nint StatusIconsEnd;
+
     /// <summary>True when the status icons of the player are shown</summary>
     [FieldOffset(0x3884)]
     [Source("set and cleared with the other parts of the HUD (7D0100)")]
@@ -798,6 +914,7 @@ public unsafe struct CSFeMan
     [Source("filled only for the Revenant (7CBA80), cleared by 7D0100")]
     public bool IsRevenantPanelShown;
 
+    /// <summary>Not named yet. Seen: set to the result of 66D5F0; compared with 0; set to 0.</summary>
     [FieldOffset(0x44B1)]
     public byte Unk_44B1;
 
@@ -962,6 +1079,7 @@ public unsafe struct CSFeMan
     [Source("written by 7D92F0")]
     public float RecluseTargetScreenY;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0xCA10)]
     public Vector4 Unk_CA10;
 
@@ -980,9 +1098,11 @@ public unsafe struct CSFeMan
     [Source("7DBA10 sets it for a player, or a creature of theirs, that has special effect state 508 and is nearer than MenuCommonParam.compassFriendGuestInnerDistance; copied to IsFriendMarkerShown")]
     public bool HasFriendMarker;
 
+    /// <summary>Not named yet. Seen: set to argument rdx; set to FFh.</summary>
     [FieldOffset(0xCA40)]
     public byte Unk_CA40;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 72D39BA.</summary>
     [FieldOffset(0xCA48)]
     public ulong Unk_CA48;
 
@@ -1015,6 +1135,11 @@ public unsafe struct CSFeMan
     [FieldOffset(0xCA84)]
     [Source("raised by each hit (7DD520), cleared by EnemyTagDamageTime")]
     public int EnemyTagDamage;
+
+    /// <summary>HP the first enemy had when its bar came up</summary>
+    [FieldOffset(0xCA88)]
+    [Source("7C8A90 copies it next to EnemyTagDamage into the shown values")]
+    public int EnemyTagStartHp;
 
     /// <summary>Seconds since the first enemy was last seen or hurt</summary>
     [FieldOffset(0xCA8C)]
@@ -1066,6 +1191,7 @@ public unsafe struct CSFeMan
     [Source("raised by each hit, cleared 2.3 seconds after the last one (7D8020)")]
     public int BossDamage;
 
+    /// <summary>Not named yet. Seen: add CS::CSFeManImp+CE08 BossDamage.</summary>
     [FieldOffset(0xCE0C)]
     public uint Unk_CE0C;
 
@@ -1094,9 +1220,11 @@ public unsafe struct CSFeMan
     [Source("first of 7 entries of 0x98 bytes written by 7DA8B0")]
     public bool IsPartySlotUsed;
 
+    /// <summary>Not named yet. Seen: tested for 0.</summary>
     [FieldOffset(0xCF38)]
     public ulong Unk_CF38;
 
+    /// <summary>Not named yet. Seen: compared with 8.</summary>
     [FieldOffset(0xCF50)]
     public ulong Unk_CF50;
 
@@ -1170,9 +1298,11 @@ public unsafe struct CSFeMan
     [Source("the position lies on the screen and in front of the camera (7D9F80)")]
     public bool IsPlayerTagOnScreen;
 
+    /// <summary>Not named yet. Seen: tested for 0.</summary>
     [FieldOffset(0xD378)]
     public ulong Unk_D378;
 
+    /// <summary>Not named yet. Seen: compared with 8.</summary>
     [FieldOffset(0xD390)]
     public ulong Unk_D390;
 
@@ -1181,11 +1311,24 @@ public unsafe struct CSFeMan
     [Source("written by 7D9F80")]
     public ulong PlayerTagChrHandle;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+2718.</summary>
     [FieldOffset(0xD3A8)]
     public byte Unk_D3A8;
 
+    /// <summary>HP of the two other players at the last update</summary>
     [FieldOffset(0xD5F0)]
-    public uint Unk_D5F0;
+    [Source("7C5710 compares each with the HP of the other player's data, shows the loss as damage (7DD3F0) and stores the new HP")]
+    public fixed int NetPlayerLastHps[2];
+
+    /// <summary>First of the status icons the player has</summary>
+    [FieldOffset(0xD608)]
+    [Source("7CFE40 sorts and copies the list into StatusIcons")]
+    public nint WantedStatusIcons;
+
+    /// <summary>End of the status icons the player has</summary>
+    [FieldOffset(0xD610)]
+    [Source("end of the list at WantedStatusIcons (7CFE40)")]
+    public nint WantedStatusIconsEnd;
 
     /// <summary>Place name of the area the player is in. A negative id is shown whenever it changes, a positive one only when nothing was shown before</summary>
     [FieldOffset(0xD8A8)]
@@ -1212,6 +1355,7 @@ public unsafe struct CSFeMan
     [Source("set on arrival after a warp (C3CAF0); 7CA750 clears it and does nothing else that frame")]
     public bool IsPlaceNameSkipped;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0xD8B9)]
     public byte Unk_D8B9;
 
@@ -1245,18 +1389,23 @@ public unsafe struct CSFeMan
     [Source("7C9280 compares it with CSItemGetMenuManImpl.FirstEntry and stores that entry after copying it (7C9595)")]
     public nint LastItemGetEntry;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 50; address passed as rcx to 7BEB70.</summary>
     [FieldOffset(0xD8D8)]
     public ulong Unk_D8D8;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); tested for 0; set to 0.</summary>
     [FieldOffset(0xD8E0)]
     public ulong Unk_D8E0;
 
+    /// <summary>Not named yet. Seen: is an index into a table; points to a table of 8-byte steps (UInt64); set to 0.</summary>
     [FieldOffset(0xD8E8)]
     public ulong Unk_D8E8;
 
+    /// <summary>Not named yet. Seen: is an index into a table; used in sub with a calculation with CS::CSFeManImp+D8F0; tested for 0.</summary>
     [FieldOffset(0xD8F0)]
     public ulong Unk_D8F0;
 
+    /// <summary>Not named yet. Seen: changed by a calculation with itself (and CS::CSFeManImp+D8F8); is an index into a table; set to 0.</summary>
     [FieldOffset(0xD8F8)]
     public ulong Unk_D8F8;
 
@@ -1280,6 +1429,7 @@ public unsafe struct CSFeMan
     [Source("constructor")]
     public ItemSummaryViewModel ItemSummary;
 
+    /// <summary>Not named yet. Seen: compared with 0; address passed as rcx to 80D540; address passed as rcx to 80D6C0.</summary>
     [FieldOffset(0xEF38)]
     public ulong Unk_EF38;
 
@@ -1308,24 +1458,30 @@ public unsafe struct CSFeMan
     [Source("vtable of an embedded CS::OperationGuideViewModel, whose own fields aren't traced")]
     public nint OperationGuide;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0xFEB1)]
     public byte Unk_FEB1;
 
     [FieldOffset(0xFEC8)]
     public float Unk_FEC8;
 
+    /// <summary>Not named yet. Seen: compared with 0; points to an object: reads its +8 (UInt8); points to an object: reads its +14 (Float32).</summary>
     [FieldOffset(0xFED8)]
     public ulong Unk_FED8;
 
+    /// <summary>Not named yet. Seen: compared with 0; address passed as rcx to 6028B0.</summary>
     [FieldOffset(0xFEE0)]
     public uint Unk_FEE0;
 
+    /// <summary>Not named yet. Seen: address passed as rdx to 518F30; address passed as rdx to 5F7FB0; shr 1Ch.</summary>
     [FieldOffset(0xFEE8)]
     public uint Unk_FEE8;
 
+    /// <summary>Not named yet. Seen: tested for 0.</summary>
     [FieldOffset(0xFEF0)]
     public ulong Unk_FEF0;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0xFF40)]
     public ulong Unk_FF40;
 
@@ -1349,51 +1505,67 @@ public unsafe struct CSFeMan
     [Source("the entry that begins here replaces all three boss bars (7C8070)")]
     public bool IsBossBarForced;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A29.</summary>
     [FieldOffset(0xFF59)]
     public byte Unk_FF59;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A2A.</summary>
     [FieldOffset(0xFF5A)]
     public byte Unk_FF5A;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A30 BossBarHandle.</summary>
     [FieldOffset(0xFF60)]
     public ulong Unk_FF60;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A38.</summary>
     [FieldOffset(0xFF68)]
     public uint Unk_FF68;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A3C.</summary>
     [FieldOffset(0xFF6C)]
     public uint Unk_FF6C;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A40 BossBarHp; passed as xmm0 to 114AC0.</summary>
     [FieldOffset(0xFF70)]
     public Vector4 Unk_FF70;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A50.</summary>
     [FieldOffset(0xFF80)]
     public byte Unk_FF80;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A58 BossBarName.</summary>
     [FieldOffset(0xFF88)]
     public ulong Unk_FF88;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A90.</summary>
     [FieldOffset(0xFFC0)]
     public ulong Unk_FFC0;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A98 BossBarDamage.</summary>
     [FieldOffset(0xFFC8)]
     public uint Unk_FFC8;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1A9C.</summary>
     [FieldOffset(0xFFCC)]
     public uint Unk_FFCC;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1AA0.</summary>
     [FieldOffset(0xFFD0)]
     public byte Unk_FFD0;
 
+    /// <summary>Not named yet. Seen: passed as rdx to 8124B5.</summary>
     [FieldOffset(0xFFE0)]
     public ulong Unk_FFE0;
 
+    /// <summary>Not named yet. Seen: passed as r8 to 8124B5.</summary>
     [FieldOffset(0xFFE8)]
     public ulong Unk_FFE8;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1AC8.</summary>
     [FieldOffset(0xFFF8)]
     public uint Unk_FFF8;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+1ACC; returned by 7C8070; passed as xmm0 to 7CECA0.</summary>
     [FieldOffset(0xFFFC)]
     public byte Unk_FFFC;
 
@@ -1407,38 +1579,55 @@ public unsafe struct CSFeMan
     [Source("added to the direction of every marker before CompassHeading is taken off (7D8210)")]
     public int CompassNorthOffset;
 
+    /// <summary>Debug: True to show a test icon among the status icons</summary>
     [FieldOffset(0x10010)]
-    public ushort Unk_10010;
+    [Source("7CFE40 adds TestIconId to the status icons when set; no code of the game sets it")]
+    public bool IsTestIconShown;
 
+    /// <summary>Debug: True to fill all places with the test icon</summary>
+    [FieldOffset(0x10011)]
+    [Source("53AA9A1 goes on filling the places of the status icons while it is set")]
+    public bool IsTestIconRepeated;
+
+    /// <summary>Debug: Icon shown by IsTestIconShown</summary>
     [FieldOffset(0x10014)]
-    public uint Unk_10014;
+    [Source("7CFE40 loads this icon; 4E26h by default")]
+    public int TestIconId;
 
     /// <summary>False to turn the place name banners off</summary>
     [FieldOffset(0x10030)]
     [Source("tested before a place name banner is shown")]
     public bool IsPlaceNameEnabled;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x10031)]
     public byte Unk_10031;
 
+    /// <summary>Not named yet. Seen: tested for 0; set to -1.</summary>
     [FieldOffset(0x10034)]
     public ulong Unk_10034;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x1003C)]
     public byte Unk_1003C;
 
+    /// <summary>Not named yet. Seen: compared with 74h; tested for 0; set to -1.</summary>
     [FieldOffset(0x10040)]
     public ulong Unk_10040;
 
+    /// <summary>Not named yet. Seen: set to 0.</summary>
     [FieldOffset(0x10048)]
     public ushort Unk_10048;
 
+    /// <summary>Not named yet. Seen: compared with 0; compared with 1; passed as rdx to 786710.</summary>
     [FieldOffset(0x1004C)]
     public uint Unk_1004C;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x10050)]
     public uint Unk_10050;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x10054)]
     public byte Unk_10054;
 
@@ -1447,21 +1636,27 @@ public unsafe struct CSFeMan
     [Source("puts the friend marker at 960, 300 (7C8F20)")]
     public bool IsFriendMarkerForced;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x1005E)]
     public byte Unk_1005E;
 
+    /// <summary>Not named yet. Seen: compared with 0.</summary>
     [FieldOffset(0x1005F)]
     public byte Unk_1005F;
 
+    /// <summary>Not named yet. Seen: copied to CS::CSFeManImp+4950 HasRemembranceSecondLine; tested for 0; set to 0.</summary>
     [FieldOffset(0x10060)]
     public ushort Unk_10060;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x10062)]
     public byte Unk_10062;
 
+    /// <summary>Not named yet. Seen: compared with 2; compared with -1; compared with 1.</summary>
     [FieldOffset(0x10064)]
     public ulong Unk_10064;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x1006C)]
     public byte Unk_1006C;
 }

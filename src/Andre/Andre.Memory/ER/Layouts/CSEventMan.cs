@@ -65,12 +65,15 @@ public unsafe struct CSEventMan
     [FieldOffset(0xC8)]
     public CSEventFadeWarpCtrl* EventFadeWarpCtrl;
 
+    /// <summary>Not named yet. Seen: set to a new object of 18h bytes; passed as rcx to 6027E0; passed as rcx to E1D770.</summary>
     [FieldOffset(0xD0)]
     public EventFadeCtrl* Unk_D0;
 
+    /// <summary>Not named yet. Seen: used in EMEVD 2003[73] Increase Enemy Soul Drop Amount; used in EMEVD 2003[72] ; set to a new object of 28h bytes.</summary>
     [FieldOffset(0xD8)]
     public CSEventReduceBloodStainSoulCtrl* Unk_D8;
 
+    /// <summary>Not named yet. Seen: set to a new object of 28h bytes; points to an object: reads its +18 (UInt64); passed as rcx to 6097F0.</summary>
     [FieldOffset(0xE0)]
     public EventRetryPointCtrl* Unk_E0;
 

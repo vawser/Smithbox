@@ -23,6 +23,7 @@ public unsafe struct SummonBuddyManager
     [Source("function 4BED00 sets it to 0 when it empties the map")]
     public long BuddyGroupCount;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +FFFFFFFFFFFFFFF0 (UInt64); passed as rcx to E1D770; tested for 0.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 
@@ -51,20 +52,33 @@ public unsafe struct SummonBuddyManager
     [Source("function 4B8690 copies NearbyStoneId when a summon starts, 4B8240 clears it")]
     public int ActiveStoneId;
 
+    /// <summary>Memory source of NearbyStones</summary>
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("4B5180 makes the entry of the list with it, called by 4B8130")]
+    public nint NearbyStonesAllocator;
 
+    /// <summary>Head node of the list of summoning stones in range</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("4B8130 empties the list and adds the stone the player came to when 4BCC80 finds its data")]
+    public nint NearbyStones;
 
+    /// <summary>Entries in NearbyStones</summary>
+    [FieldOffset(0x50)]
+    [Source("4B8130 adds one for each entry")]
+    public long NearbyStonesCount;
+
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 68; address passed as rcx to 4BF1C0.</summary>
     [FieldOffset(0x58)]
     public ulong Unk_58;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); passed as r9 to 4BF1C0.</summary>
     [FieldOffset(0x60)]
     public ulong Unk_60;
 
+    /// <summary>Memory source of BuddiesByPlayer</summary>
     [FieldOffset(0x70)]
-    public ulong Unk_70;
+    [Source("destructor 4B6BE0 frees the head of BuddiesByPlayer with it")]
+    public nint BuddiesByPlayerAllocator;
 
     /// <summary>Head node of the map from player to that player's spirits</summary>
     [FieldOffset(0x78)]
@@ -86,8 +100,10 @@ public unsafe struct SummonBuddyManager
     [Source("functions 4B9F50 and 4BA6F0 write it, 4BBEB0 adds BuddyParam.y_angle")]
     public float SpawnYaw;
 
+    /// <summary>Memory source of StoneTargetMap</summary>
     [FieldOffset(0xC8)]
-    public ulong Unk_C8;
+    [Source("4B8030 adds an entry with it, 4B6BE0 frees the head")]
+    public nint StoneTargetMapAllocator;
 
     /// <summary>Head node of the map from a stone's character handle to the check whether its enemies are still alive</summary>
     [FieldOffset(0xD0)]
@@ -109,9 +125,11 @@ public unsafe struct SummonBuddyManager
     [Source("constructor 4C0C50 reads the GameSystemCommonParam.buddyWarp values")]
     public nint BuddyWarp;
 
+    /// <summary>Not named yet. Seen: compared with 0; passed as rdx to 5ABBD40; set to 0.</summary>
     [FieldOffset(0xF0)]
     public ulong Unk_F0;
 
+    /// <summary>Not named yet. Seen: compared with 0; passed as rdx to D602D0; passed as rcx to E1D770.</summary>
     [FieldOffset(0x100)]
     public ulong Unk_100;
 }

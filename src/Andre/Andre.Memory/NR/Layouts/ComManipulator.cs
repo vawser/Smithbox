@@ -20,17 +20,31 @@ public unsafe struct ComManipulator
     [Source("3A4110 sets up the AI with it")]
     public CSComThinkOwner AiThinkOwner;
 
+    /// <summary>vtable of an embedded CS::CSTargetAccessorBase, whose own fields aren't traced</summary>
+    [FieldOffset(0xE0)]
+    public nint TargetAccessorBase;
+
+    [FieldOffset(0x150)]
+    [Source("vector allocator, constructor 3A3C60")]
+    public nint TargetsAllocator;
+
+    /// <summary>Targets for the character's attacks, 0x50 bytes each.</summary>
     [FieldOffset(0x158)]
-    public ulong Unk_158;
+    [Source("3A4930 empties it and has 271560 fill it from the AI, then hands copies out")]
+    public nint TargetsBegin;
 
     [FieldOffset(0x160)]
-    public ulong Unk_160;
+    [Source("271560 raises it by 0x50 for each target")]
+    public nint TargetsEnd;
 
     [FieldOffset(0x168)]
-    public ulong Unk_168;
+    [Source("271560 compares TargetsEnd with it before it adds a target")]
+    public nint TargetsCapacityEnd;
 
+    /// <summary>Handle of the character the AI controls.</summary>
     [FieldOffset(0x170)]
-    public ulong Unk_170;
+    [Source("constructor 3A3C60 takes it from the character, 3A4110 uses it to set up the AI")]
+    public long CharacterHandle;
 
     /// <summary>Map ID the AI is made for.</summary>
     [FieldOffset(0x178)]

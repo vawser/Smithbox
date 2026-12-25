@@ -87,6 +87,16 @@ public unsafe struct FileDevice
     [Source("28947C0 stops at 0 and lowers it for each request it takes")]
     public ulong OpenQueueCount;
 
+    /// <summary>First request to close a file; the list links back to this place when it is empty</summary>
+    [FieldOffset(0x128)]
+    [Source("the thread 28953E0 only ends when the list is empty; 2893400 fills it with the posted requests of kind 2")]
+    public nint FirstClose;
+
+    /// <summary>Last request to close a file</summary>
+    [FieldOffset(0x130)]
+    [Source("2893400 adds the posted requests of kind 2 behind it")]
+    public nint LastClose;
+
     /// <summary>Allocator of the load queue</summary>
     [FieldOffset(0x138)]
     [Source("2893DC0 frees the node it took off through it")]
@@ -102,17 +112,35 @@ public unsafe struct FileDevice
     [Source("2893DC0 stops at 0 and lowers it for each request it takes")]
     public ulong LoadQueueCount;
 
+    /// <summary>First request to write; the list links back to this place when it is empty</summary>
     [FieldOffset(0x160)]
-    public ulong Unk_160;
+    [Source("2894430 takes requests off here and writes their buffer to the file")]
+    public nint FirstWrite;
 
+    /// <summary>Last request to write</summary>
+    [FieldOffset(0x168)]
+    [Source("2893400 adds the posted requests of kind 4 behind it")]
+    public nint LastWrite;
+
+    /// <summary>First block to write into the memory cache; the list links back to this place when it is empty</summary>
     [FieldOffset(0x170)]
-    public ulong Unk_170;
+    [Source("2894430 takes jobs off here and writes their block to the file in the cache")]
+    public nint FirstCacheWrite;
 
+    /// <summary>Last block to write into the memory cache</summary>
     [FieldOffset(0x178)]
-    public ulong Unk_178;
+    [Source("2893400 adds the posted jobs of kind 5 behind it")]
+    public nint LastCacheWrite;
 
+    /// <summary>First request to let go of a file in the memory cache; the list links back to this place when it is empty</summary>
     [FieldOffset(0x180)]
-    public ulong Unk_180;
+    [Source("28942A0 takes requests off here and takes their files out of the memory cache")]
+    public nint FirstCacheRelease;
+
+    /// <summary>Last request to let go of a file in the memory cache</summary>
+    [FieldOffset(0x188)]
+    [Source("2893400 adds the posted requests of kind 6 behind it")]
+    public nint LastCacheRelease;
 
     /// <summary>Measured read speed, in bytes per second</summary>
     [FieldOffset(0x190)]
@@ -168,6 +196,11 @@ public unsafe struct FileDevice
     [FieldOffset(0x2A8)]
     [Source("28947C0 sets it when no more files can be opened (result F0E in the low bytes) and returns at once while it is set; 28942A0 clears it after closing files")]
     public bool IsOpenStalled;
+
+    /// <summary>True once files were taken out of the memory cache</summary>
+    [FieldOffset(0x2AB)]
+    [Source("28942A0 sets it when files left the cache")]
+    public bool HasReleasedCache;
 
     /// <summary>True while the thread of the device is to go on</summary>
     [FieldOffset(0x2AC)]

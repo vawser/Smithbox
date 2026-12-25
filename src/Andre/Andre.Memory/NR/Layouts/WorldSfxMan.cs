@@ -45,8 +45,10 @@ public unsafe struct WorldSfxMan
     [Source("BF4003 points it to +4410")]
     public nint GridAreas;
 
+    /// <summary>Pointers to all areas, dungeon and open field</summary>
     [FieldOffset(0x4690)]
-    public ulong Unk_4690;
+    [Source("BF3FA0 clears F0h bytes and fills it, up to AllAreaCount at +4780")]
+    public fixed ulong AllAreas[30];
 
     /// <summary>Number of pointers in the list of all areas at +4690</summary>
     [FieldOffset(0x4780)]

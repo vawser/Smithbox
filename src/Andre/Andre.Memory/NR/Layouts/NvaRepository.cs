@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::NvaRepositoryImp. Its size isn't known: the struct ends at the last field found. Holds the loaded navmesh lists (NVA)</summary>
-[GameClass("CS::NvaRepositoryImp", Vtable = 0x2C9FE68)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA0)]
+/// <summary>CS::NvaRepositoryImp. Holds the loaded navmesh lists (NVA)</summary>
+[GameClass("CS::NvaRepositoryImp", Vtable = 0x2C9FE68, Size = 0xA8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xA8)]
 public unsafe struct NvaRepository
 {
     [FieldOffset(0x0)]

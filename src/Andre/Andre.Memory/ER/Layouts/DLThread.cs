@@ -63,6 +63,7 @@ public unsafe struct DLThread
     [Source("constructor writes 3, in the place of the encoding of a string")]
     public byte NameEncoding;
 
+    /// <summary>Not named yet. Seen: set to a pointer to DLKR::DLThread+A0; sub 30h.</summary>
     [FieldOffset(0xA8)]
     public ulong Unk_A8;
 

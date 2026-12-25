@@ -3,9 +3,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.NR;
 
-/// <summary>CS::CSWorldTalkManImpl. Its size isn't known: the struct ends at the last field found. Runs the talk scripts (ESD) of all loaded maps and tracks who is speaking to the player.</summary>
-[GameClass("CS::CSWorldTalkManImpl", Vtable = 0x2CDF170)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x7318)]
+/// <summary>CS::CSWorldTalkManImpl. Runs the talk scripts (ESD) of all loaded maps and tracks who is speaking to the player.</summary>
+[GameClass("CS::CSWorldTalkManImpl", Vtable = 0x2CDF170, Size = 0x7320)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x7320)]
 public unsafe struct CSWorldTalkMan
 {
     [FieldOffset(0x0)]
@@ -51,6 +51,7 @@ public unsafe struct CSWorldTalkMan
     [Source("constructor FE8120 adds 1 for every pointer it puts in AllAreas")]
     public int AllAreaCount;
 
+    /// <summary>Not named yet. Seen: points to an object: reads its +0 (UInt64); points to an object: calls its virtual 18; points to an object: calls its virtual 10.</summary>
     [FieldOffset(0x7278)]
     public ulong Unk_7278;
 
@@ -64,9 +65,12 @@ public unsafe struct CSWorldTalkMan
     [Source("constructor FE8120 makes a CSEventControlEzState")]
     public CSEventControlEzState* EventControlTalk;
 
+    /// <summary>The player used a talk prompt or the prompt that skips talk in this frame. A talk line that is playing then ends early.</summary>
     [FieldOffset(0x7290)]
-    public byte Unk_7290;
+    [Source("C35830 stores each frame whether the prompt ActionButtonParam 6001 (skip talk) was used, FD9550 sets it for an ESD prompt; FCF1B0 then goes on to the next line, ESD function 4 needs it")]
+    public bool IsTalkPromptUsed;
 
+    /// <summary>Not named yet. Seen: used in ESD function 4 ; set to -1.</summary>
     [FieldOffset(0x7294)]
     public uint Unk_7294;
 
@@ -75,6 +79,7 @@ public unsafe struct CSWorldTalkMan
     [Source("item, magic and pad input checks treat a running talk line as none when set")]
     public bool CanActWhileTalking;
 
+    /// <summary>Not named yet. Seen: used in ESD function 4 ; set to 0.</summary>
     [FieldOffset(0x7299)]
     public byte Unk_7299;
 
@@ -93,8 +98,10 @@ public unsafe struct CSWorldTalkMan
     [Source("42E9F0 looks up TalkParam with it")]
     public int CurrentTalkParamId;
 
+    /// <summary>Distance used for a talk line without its own, in metres.</summary>
     [FieldOffset(0x72B4)]
-    public float Unk_72B4;
+    [Source("FD5570 compares the distance to the player with it when the talk has no distance of its own")]
+    public float DefaultTalkDistance;
 
     /// <summary>Distance from which the player counts as having left the conversation, in metres; 2.5 by default.</summary>
     [FieldOffset(0x72B8)]
@@ -149,6 +156,11 @@ public unsafe struct CSWorldTalkMan
     [Source("ESD command TurnCharacterToFaceEntity uses it")]
     public CSEventTurnCtrl* TurnCtrl;
 
+    /// <summary>The player died at once from falling.</summary>
+    [FieldOffset(0x72F8)]
+    [Source("441EE0 sets it; ESD function 228 PlayerDiedFromFallInstantly returns it in FD9550")]
+    public bool DiedFromFallInstantly;
+
     [FieldOffset(0x72F9)]
     [Source("442810 sets it for the player; ESD PlayerDiedFromFallDamage follows it")]
     public bool DiedFromFall;
@@ -170,6 +182,7 @@ public unsafe struct CSWorldTalkMan
     [Source("ESD CompareBonfireLevel tests it above 0 when UseDebugBonfireState is set")]
     public int DebugBonfireLevel;
 
+    /// <summary>Not named yet. Seen: compared with FFh.</summary>
     [FieldOffset(0x7306)]
     public sbyte Unk_7306;
 
@@ -178,6 +191,7 @@ public unsafe struct CSWorldTalkMan
     [Source("FE9A70 adds 1 at the end of each update")]
     public int FrameCount;
 
+    /// <summary>Not named yet. Seen: passed as rcx to 80FEC9; tested for 0.</summary>
     [FieldOffset(0x7310)]
     public ulong Unk_7310;
 }
