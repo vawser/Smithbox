@@ -179,11 +179,12 @@ public static class MoppCompiler
             }
             else
             {
+                // The 32-bit one replaces the base (the 8- and 16-bit ones add to it), so it holds the whole key
                 code.Add(0x0B);
-                code.Add((byte)(delta >> 24));
-                code.Add((byte)(delta >> 16));
-                code.Add((byte)(delta >> 8));
-                code.Add((byte)delta);
+                code.Add((byte)(minKey >> 24));
+                code.Add((byte)(minKey >> 16));
+                code.Add((byte)(minKey >> 8));
+                code.Add((byte)minKey);
             }
 
             keyBase = minKey;

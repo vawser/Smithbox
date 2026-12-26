@@ -15,7 +15,7 @@ namespace Havok.Builders;
 /// <list type="bullet">
 /// <item>01-04 RESCALE k: x y z region offsets (in the current byte), then k more bits of precision</item>
 /// <item>05/06 JUMP8/16: relative to the instruction's end. 70: JUMP to an absolute 32-bit address (a chunk)</item>
-/// <item>09/0A/0B TERM_REOFFSET8/16/32: the base added to the terminals after it</item>
+/// <item>09/0A TERM_REOFFSET8/16: added to the base of the terminals after it. 0B TERM_REOFFSET32: replaces that base</item>
 /// <item>10-1C SPLIT dir hi lo jump8: left (next) if the query reaches below hi, right (end + jump) if above lo;
 ///   10/11/12 are the X/Y/Z axes, 13-1C the diagonals</item>
 /// <item>20-22 SPLIT X/Y/Z plane jump8, one plane value for both sides</item>
@@ -104,7 +104,7 @@ public static class MoppCode
                     case 0x70: pc = code[pc + 1] << 24 | code[pc + 2] << 16 | code[pc + 3] << 8 | code[pc + 4]; continue;
                     case 0x09: s = s with { Base = s.Base + code[pc + 1] }; pc += 2; continue;
                     case 0x0A: s = s with { Base = s.Base + (uint)(code[pc + 1] << 8 | code[pc + 2]) }; pc += 3; continue;
-                    case 0x0B: s = s with { Base = s.Base + (uint)(code[pc + 1] << 24 | code[pc + 2] << 16 | code[pc + 3] << 8 | code[pc + 4]) }; pc += 5; continue;
+                    case 0x0B: s = s with { Base = (uint)(code[pc + 1] << 24 | code[pc + 2] << 16 | code[pc + 3] << 8 | code[pc + 4]) }; pc += 5; continue;
                     case >= 0x10 and <= 0x1C: Visit(pc + 4 + code[pc + 3], s, depth + 1); pc += 4; continue;
                     case >= 0x20 and <= 0x22: Visit(pc + 3 + code[pc + 2], s, depth + 1); pc += 3; continue;
                     case >= 0x23 and <= 0x25: Visit(pc + 7 + (code[pc + 5] << 8 | code[pc + 6]), s, depth + 1); pc += 7 + (code[pc + 3] << 8 | code[pc + 4]); continue;
@@ -163,10 +163,11 @@ public static class MoppCode
                     // The region and base carry into the chunk (resetting either loses triangles in the games' codes)
                     pc = c[pc + 1] << 24 | c[pc + 2] << 16 | c[pc + 3] << 8 | c[pc + 4];
                     break;
-                // Re-offsets add up: a 32-bit one gives the subpart, 8- and 16-bit ones step within it
+                // 8- and 16-bit re-offsets add to the base, a 32-bit one replaces it (DarkSoulsII.exe SotFS: 09 at 140E2EF31
+                // adds, 0B at 140E33967 stores)
                 case 0x09: s = s with { Base = s.Base + c[pc + 1] }; pc += 2; break;
                 case 0x0A: s = s with { Base = s.Base + (uint)(c[pc + 1] << 8 | c[pc + 2]) }; pc += 3; break;
-                case 0x0B: s = s with { Base = s.Base + (uint)(c[pc + 1] << 24 | c[pc + 2] << 16 | c[pc + 3] << 8 | c[pc + 4]) }; pc += 5; break;
+                case 0x0B: s = s with { Base = (uint)(c[pc + 1] << 24 | c[pc + 2] << 16 | c[pc + 3] << 8 | c[pc + 4]) }; pc += 5; break;
                 case >= 0x10 and <= 0x1C:
                 {
                     var end = pc + 4;
